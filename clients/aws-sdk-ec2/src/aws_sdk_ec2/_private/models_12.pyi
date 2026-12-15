@@ -15,14 +15,11 @@ from ..models import (
     ClientVpnConnectionStatus,
     DeviceOptions,
     EncryptionSupport,
-    FailoverAvailabilityZone,
     IKEVersionsListValue,
-    InitializationStatusDetails,
     InstanceMonitoring,
     InstanceStateChange,
     IpPermission,
     IpPermissionDict,
-    MultiAvailabilityZoneStatusDetails,
     MultiAvailabilityZoneVolumeConfiguration,
     NatGatewayAddress,
     NativeApplicationOidcOptions,
@@ -43,12 +40,307 @@ from ..models import (
     SecurityGroupRuleDescription,
     SecurityGroupRuleDescriptionDict,
     SubnetAssociation,
-    Tag,
-    TargetConfiguration,
+    VolumePlacementResponse,
     VpnAdditionalKeyExchange,
     VpnTunnelLogOptions,
     _SerdeShape,
 )
+
+class SupportedAdditionalProcessorFeature(UnknownEnumMixin, StrEnum):
+    AMD_SEV_SNP = "amd-sev-snp"
+    NESTED_VIRTUALIZATION = "nested-virtualization"
+
+@dataclass(kw_only=True)
+class SupportedRegionDetail(_SerdeShape):
+    """Describes a supported Region."""
+
+    region: str | None = ...
+    """The Region code."""
+    service_state: str | None = ...
+    """
+    The service state. The possible values are `Pending`, `Available`,
+    `Deleting`, `Deleted`, `Failed`, and `Closed`.
+    """
+
+@dataclass(kw_only=True)
+class Tag(_SerdeShape):
+    """Describes a tag."""
+
+    key: str | None = ...
+    """
+    The key of the tag.
+
+    Constraints: Tag keys are case-sensitive and accept a maximum of 127
+    Unicode characters. May not begin with `aws:`.
+    """
+    value: str | None = ...
+    """
+    The value of the tag.
+
+    Constraints: Tag values are case-sensitive and accept a maximum of 256
+    Unicode characters.
+    """
+
+class TagDict(TypedDict, total=False):
+    """Dictionary form of `Tag`."""
+
+    key: str | None
+    """
+    The key of the tag.
+
+    Constraints: Tag keys are case-sensitive and accept a maximum of 127
+    Unicode characters. May not begin with `aws:`.
+    """
+    value: str | None
+    """
+    The value of the tag.
+
+    Constraints: Tag values are case-sensitive and accept a maximum of 256
+    Unicode characters.
+    """
+
+@dataclass(kw_only=True)
+class TagDescription(_SerdeShape):
+    """Describes a tag."""
+
+    key: str | None = ...
+    """The tag key."""
+    resource_id: str | None = ...
+    """The ID of the resource."""
+    resource_type: str | None = ...
+    """The resource type."""
+    value: str | None = ...
+    """The tag value."""
+
+@dataclass(kw_only=True)
+class TagFieldSpecificationRequest(_SerdeShape):
+    """
+    A single resource's tag configuration associated with the Flow Logs
+    Amazon EC2 Tags feature fields in your custom log format.
+    """
+
+    resource_type: str | None = ...
+    """
+    The resource type for the tag keys associated with the Flow Logs Amazon
+    EC2 Tags feature fields in your custom log format.
+    """
+    tag_keys: list[str] | None = ...
+    """
+    The tag keys on your tagged resources to be displayed by the Flow Logs
+    Amazon EC2 Tags feature fields in your custom log format.
+    """
+
+class TagFieldSpecificationRequestDict(TypedDict, total=False):
+    """Dictionary form of `TagFieldSpecificationRequest`."""
+
+    resource_type: str | None
+    """
+    The resource type for the tag keys associated with the Flow Logs Amazon
+    EC2 Tags feature fields in your custom log format.
+    """
+    tag_keys: Sequence[str] | None
+    """
+    The tag keys on your tagged resources to be displayed by the Flow Logs
+    Amazon EC2 Tags feature fields in your custom log format.
+    """
+
+@dataclass(kw_only=True)
+class TagFieldSpecificationResponse(_SerdeShape):
+    """
+    A single resource's tag configuration associated with the Flow Logs
+    Amazon EC2 Tags feature fields in your custom log format.
+    """
+
+    resource_type: str | None = ...
+    """
+    The resource type for the tag keys associated with the Flow Logs Amazon
+    EC2 Tags feature fields in your custom log format.
+    """
+    tag_keys: list[str] | None = ...
+    """
+    The tag keys on your tagged resources to be displayed by the Flow Logs
+    Amazon EC2 Tags feature fields in your custom log format.
+    """
+
+class TaggableResourceType(UnknownEnumMixin, StrEnum):
+    NETWORK_INTERFACE = "network-interface"
+    INSTANCE = "instance"
+    AUTO_SCALING_GROUP = "auto-scaling-group"
+
+@dataclass(kw_only=True)
+class TagSpecification(_SerdeShape):
+    """
+    The tags to apply to a resource when the resource is being created. When
+    you specify a tag, you must specify the resource type to tag, otherwise
+    the request will fail.
+
+    Note:
+        The `Valid Values` lists all the resource types that can be tagged.
+        However, the action you're using might not support tagging all of these
+        resource types. If you try to tag a resource type that is unsupported
+        for the action you're using, you'll get an error.
+    """
+
+    resource_type: str | None = ...
+    """The type of resource to tag on creation."""
+    tags: list[Tag] | None = ...
+    """The tags to apply to the resource."""
+
+class TagSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `TagSpecification`."""
+
+    resource_type: str | None
+    """The type of resource to tag on creation."""
+    tags: Sequence[Tag | TagDict] | None
+    """The tags to apply to the resource."""
+
+@dataclass(kw_only=True)
+class TargetCapacitySpecification(_SerdeShape):
+    """
+    The number of units to request. You can choose to set the target
+    capacity in terms of instances or a performance characteristic that is
+    important to your application workload, such as vCPUs, memory, or I/O.
+    If the request type is `maintain`, you can specify a target capacity of
+    0 and add capacity later.
+
+    You can use the On-Demand Instance `MaxTotalPrice` parameter, the Spot
+    Instance `MaxTotalPrice`, or both to ensure that your fleet cost does
+    not exceed your budget. If you set a maximum price per hour for the
+    On-Demand Instances and Spot Instances in your request, EC2 Fleet will
+    launch instances until it reaches the maximum amount that you're
+    willing to pay. When the maximum amount you're willing to pay is
+    reached, the fleet stops launching instances even if it hasn't met the
+    target capacity. The `MaxTotalPrice` parameters are located in
+    [OnDemandOptions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptions.html)
+    and
+    [SpotOptions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptions).
+    """
+
+    total_target_capacity: int | None = ...
+    """The number of units to request, filled the default target capacity type."""
+    on_demand_target_capacity: int | None = ...
+    """
+    The number of On-Demand units to request. If you specify a target
+    capacity for Spot units, you cannot specify a target capacity for
+    On-Demand units.
+    """
+    spot_target_capacity: int | None = ...
+    """
+    The maximum number of Spot units to launch. If you specify a target
+    capacity for On-Demand units, you cannot specify a target capacity for
+    Spot units.
+    """
+    default_target_capacity_type: str | None = ...
+    """The default target capacity type."""
+    target_capacity_unit_type: str | None = ...
+    """The unit for the target capacity."""
+
+@dataclass(kw_only=True)
+class TargetCapacitySpecificationRequest(_SerdeShape):
+    """
+    The number of units to request. You can choose to set the target
+    capacity as the number of instances. Or you can set the target capacity
+    to a performance characteristic that is important to your application
+    workload, such as vCPUs, memory, or I/O. If the request type is
+    `maintain`, you can specify a target capacity of 0 and add capacity
+    later.
+
+    You can use the On-Demand Instance `MaxTotalPrice` parameter, the Spot
+    Instance `MaxTotalPrice` parameter, or both parameters to ensure that
+    your fleet cost does not exceed your budget. If you set a maximum price
+    per hour for the On-Demand Instances and Spot Instances in your request,
+    EC2 Fleet will launch instances until it reaches the maximum amount that
+    you're willing to pay. When the maximum amount you're willing to pay
+    is reached, the fleet stops launching instances even if it hasn't met
+    the target capacity. The `MaxTotalPrice` parameters are located in
+    [OnDemandOptionsRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptionsRequest)
+    and
+    [SpotOptionsRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptionsRequest).
+    """
+
+    total_target_capacity: int | None = ...
+    """
+    The number of units to request, filled using the default target capacity
+    type.
+    """
+    on_demand_target_capacity: int | None = ...
+    """The number of On-Demand units to request."""
+    spot_target_capacity: int | None = ...
+    """The number of Spot units to request."""
+    default_target_capacity_type: str | None = ...
+    """The default target capacity type."""
+    target_capacity_unit_type: str | None = ...
+    """
+    The unit for the target capacity. You can specify this parameter only
+    when using attributed-based instance type selection.
+
+    Default: `units` (the number of instances)
+    """
+
+class TargetCapacitySpecificationRequestDict(TypedDict, total=False):
+    """Dictionary form of `TargetCapacitySpecificationRequest`."""
+
+    total_target_capacity: int | None
+    """
+    The number of units to request, filled using the default target capacity
+    type.
+    """
+    on_demand_target_capacity: int | None
+    """The number of On-Demand units to request."""
+    spot_target_capacity: int | None
+    """The number of Spot units to request."""
+    default_target_capacity_type: str | None
+    """The default target capacity type."""
+    target_capacity_unit_type: str | None
+    """
+    The unit for the target capacity. You can specify this parameter only
+    when using attributed-based instance type selection.
+
+    Default: `units` (the number of instances)
+    """
+
+class TargetCapacityUnitType(UnknownEnumMixin, StrEnum):
+    VCPU = "vcpu"
+    MEMORY_MIB = "memory-mib"
+    UNITS = "units"
+
+@dataclass(kw_only=True)
+class TargetConfiguration(_SerdeShape):
+    """Information about the Convertible Reserved Instance offering."""
+
+    instance_count: int | None = ...
+    """
+    The number of instances the Convertible Reserved Instance offering can
+    be applied to. This parameter is reserved and cannot be specified in a
+    request
+    """
+    offering_id: str | None = ...
+    """The ID of the Convertible Reserved Instance offering."""
+
+@dataclass(kw_only=True)
+class TargetConfigurationRequest(_SerdeShape):
+    """Details about the target configuration."""
+
+    instance_count: int | None = ...
+    """
+    The number of instances the Convertible Reserved Instance offering can
+    be applied to. This parameter is reserved and cannot be specified in a
+    request
+    """
+    offering_id: str | None = ...
+    """The Convertible Reserved Instance offering ID."""
+
+class TargetConfigurationRequestDict(TypedDict, total=False):
+    """Dictionary form of `TargetConfigurationRequest`."""
+
+    instance_count: int | None
+    """
+    The number of instances the Convertible Reserved Instance offering can
+    be applied to. This parameter is reserved and cannot be specified in a
+    request
+    """
+    offering_id: str | None
+    """The Convertible Reserved Instance offering ID."""
 
 @dataclass(kw_only=True)
 class TargetGroup(_SerdeShape):
@@ -4709,6 +5001,8 @@ class Volume(_SerdeShape):
     initialization rate) specified for the volume during creation, in MiB/s.
     If no volume initialization rate was specified, the value is `null`.
     """
+    volume_placement: VolumePlacementResponse | None = ...
+    """Reserved for future use."""
     volume_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the volume."""
     owner_id: str | None = ...
@@ -4871,282 +5165,3 @@ class VolumeDetailDict(TypedDict, total=False):
 
     size: int | None
     """The size of the volume, in GiB."""
-
-@dataclass(kw_only=True)
-class VolumeFailoverInfo(_SerdeShape):
-    """
-    Describes a single volume that was failed over, including its active and
-    standby Availability Zones before and after the failover.
-    """
-
-    volume_id: str | None = ...
-    """The ID of the volume."""
-    source_active_availability_zone: str | None = ...
-    """The name of the Availability Zone that was active before the failover."""
-    source_active_availability_zone_id: str | None = ...
-    """The ID of the Availability Zone that was active before the failover."""
-    source_standby_availability_zones: list[FailoverAvailabilityZone] | None = ...
-    """
-    The Availability Zone that was standby before the failover. Each entry
-    includes the Availability Zone name and ID.
-    """
-    target_active_availability_zone: str | None = ...
-    """
-    The name of the Availability Zone that will become active after the
-    failover.
-    """
-    target_active_availability_zone_id: str | None = ...
-    """
-    The ID of the Availability Zone that will become active after the
-    failover.
-    """
-    target_standby_availability_zones: list[FailoverAvailabilityZone] | None = ...
-    """
-    The Availability Zone that will become standby after the failover. Each
-    entry includes the Availability Zone name and ID.
-    """
-
-@dataclass(kw_only=True)
-class VolumeModification(_SerdeShape):
-    """Describes the modification status of an EBS volume."""
-
-    volume_id: str | None = ...
-    """The ID of the volume."""
-    modification_state: str | None = ...
-    """The current modification state."""
-    status_message: str | None = ...
-    """A status message about the modification progress or failure."""
-    target_size: int | None = ...
-    """The target size of the volume, in GiB."""
-    target_iops: int | None = ...
-    """The target IOPS rate of the volume."""
-    target_volume_type: str | None = ...
-    """The target EBS volume type of the volume."""
-    target_throughput: int | None = ...
-    """The target throughput of the volume, in MiB/s."""
-    target_multi_attach_enabled: bool | None = ...
-    """The target setting for Amazon EBS Multi-Attach."""
-    original_size: int | None = ...
-    """The original size of the volume, in GiB."""
-    original_iops: int | None = ...
-    """The original IOPS rate of the volume."""
-    original_volume_type: str | None = ...
-    """The original EBS volume type of the volume."""
-    original_throughput: int | None = ...
-    """The original throughput of the volume, in MiB/s."""
-    original_multi_attach_enabled: bool | None = ...
-    """The original setting for Amazon EBS Multi-Attach."""
-    progress: int | None = ...
-    """The modification progress, from 0 to 100 percent complete."""
-    start_time: datetime | None = ...
-    """The modification start time."""
-    end_time: datetime | None = ...
-    """The modification completion or failure time."""
-    operator: OperatorResponse | None = ...
-    """The service provider that manages the resource."""
-    original_multi_availability_zone_configuration: (
-        MultiAvailabilityZoneVolumeConfiguration | None
-    ) = ...
-    """
-    The Multi-Availability Zone configuration of the volume before the
-    modification.
-    """
-    target_multi_availability_zone_configuration: (
-        MultiAvailabilityZoneVolumeConfiguration | None
-    ) = ...
-    """
-    The Multi-Availability Zone configuration that the volume is being
-    modified to.
-    """
-    target_trim_on_attach: str | None = ...
-    """The `TrimOnAttach` setting that the volume is being modified to."""
-    original_trim_on_attach: str | None = ...
-    """The `TrimOnAttach` setting of the volume before the modification."""
-
-class VolumeModificationState(UnknownEnumMixin, StrEnum):
-    MODIFYING = "modifying"
-    OPTIMIZING = "optimizing"
-    COMPLETED = "completed"
-    FAILED = "failed"
-
-@dataclass(kw_only=True)
-class VolumeRecycleBinInfo(_SerdeShape):
-    """Information about a volume that is currently in the Recycle Bin."""
-
-    volume_id: str | None = ...
-    """The ID of the volume."""
-    volume_type: str | None = ...
-    """The volume type."""
-    state: str | None = ...
-    """The state of the volume."""
-    size: int | None = ...
-    """The size of the volume, in GiB."""
-    iops: int | None = ...
-    """The number of I/O operations per second (IOPS) for the volume."""
-    throughput: int | None = ...
-    """The throughput that the volume supports, in MiB/s."""
-    outpost_arn: str | None = ...
-    """
-    The ARN of the Outpost on which the volume is stored. For more
-    information, see [Amazon EBS volumes on
-    Outposts](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-outposts.html)
-    in the *Amazon EBS User Guide*.
-    """
-    availability_zone: str | None = ...
-    """The Availability Zone for the volume."""
-    availability_zone_id: str | None = ...
-    """The ID of the Availability Zone for the volume."""
-    source_volume_id: str | None = ...
-    """The ID of the source volume."""
-    snapshot_id: str | None = ...
-    """The snapshot from which the volume was created, if applicable."""
-    operator: OperatorResponse | None = ...
-    """The service provider that manages the volume."""
-    create_time: datetime | None = ...
-    """The time stamp when volume creation was initiated."""
-    recycle_bin_enter_time: datetime | None = ...
-    """The date and time when the volume entered the Recycle Bin."""
-    recycle_bin_exit_time: datetime | None = ...
-    """
-    The date and time when the volume is to be permanently deleted from the
-    Recycle Bin.
-    """
-    multi_availability_zone_configuration: (
-        MultiAvailabilityZoneVolumeConfiguration | None
-    ) = ...
-    """
-    The Multi-Availability Zone configuration of the volume when it was sent
-    to the Recycle Bin. Returned only for Multi-Availability Zone volumes.
-    """
-
-class VolumeState(UnknownEnumMixin, StrEnum):
-    CREATING = "creating"
-    AVAILABLE = "available"
-    IN_USE = "in-use"
-    DELETING = "deleting"
-    DELETED = "deleted"
-    ERROR = "error"
-
-@dataclass(kw_only=True)
-class VolumeStatusAction(_SerdeShape):
-    """Describes a volume status operation code."""
-
-    code: str | None = ...
-    """The code identifying the operation, for example, `enable-volume-io`."""
-    description: str | None = ...
-    """A description of the operation."""
-    event_id: str | None = ...
-    """The ID of the event associated with this operation."""
-    event_type: str | None = ...
-    """The event type associated with this operation."""
-
-@dataclass(kw_only=True)
-class VolumeStatusAttachmentStatus(_SerdeShape):
-    """Information about the instances to which the volume is attached."""
-
-    io_performance: str | None = ...
-    """The maximum IOPS supported by the attached instance."""
-    instance_id: str | None = ...
-    """The ID of the attached instance."""
-
-@dataclass(kw_only=True)
-class VolumeStatusDetails(_SerdeShape):
-    """Describes a volume status."""
-
-    name: str | None = ...
-    """
-    The name of the volume status.
-
-    - `io-enabled` - Indicates the volume I/O status. For more information,
-      see [Amazon EBS volume status
-      checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
-
-    - `io-performance` - Indicates the volume performance status. For more
-      information, see [Amazon EBS volume status
-      checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
-
-    - `initialization-state` - Indicates the status of the volume
-      initialization process. For more information, see [Initialize Amazon
-      EBS
-      volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html).
-    """
-    status: str | None = ...
-    """The intended status of the volume status."""
-
-@dataclass(kw_only=True)
-class VolumeStatusEvent(_SerdeShape):
-    """Describes a volume status event."""
-
-    description: str | None = ...
-    """A description of the event."""
-    event_id: str | None = ...
-    """The ID of this event."""
-    event_type: str | None = ...
-    """The type of this event."""
-    not_after: datetime | None = ...
-    """The latest end time of the event."""
-    not_before: datetime | None = ...
-    """The earliest start time of the event."""
-    instance_id: str | None = ...
-    """The ID of the instance associated with the event."""
-
-@dataclass(kw_only=True)
-class VolumeStatusInfo(_SerdeShape):
-    """Describes the status of a volume."""
-
-    details: list[VolumeStatusDetails] | None = ...
-    """The details of the volume status."""
-    status: str | None = ...
-    """The status of the volume."""
-
-class VolumeStatusInfoStatus(UnknownEnumMixin, StrEnum):
-    OK = "ok"
-    IMPAIRED = "impaired"
-    INSUFFICIENT_DATA = "insufficient-data"
-    WARNING = "warning"
-
-@dataclass(kw_only=True)
-class VolumeStatusItem(_SerdeShape):
-    """Describes the volume status."""
-
-    actions: list[VolumeStatusAction] | None = ...
-    """The details of the operation."""
-    availability_zone: str | None = ...
-    """The Availability Zone of the volume."""
-    outpost_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Outpost."""
-    events: list[VolumeStatusEvent] | None = ...
-    """A list of events associated with the volume."""
-    volume_id: str | None = ...
-    """The volume ID."""
-    volume_status: VolumeStatusInfo | None = ...
-    """The volume status."""
-    attachment_statuses: list[VolumeStatusAttachmentStatus] | None = ...
-    """Information about the instances to which the volume is attached."""
-    initialization_status_details: InitializationStatusDetails | None = ...
-    """
-    Information about the volume initialization. It can take up to 5 minutes
-    for the volume initialization information to be updated.
-
-    Only available for volumes created from snapshots. Not available for
-    empty volumes created without a snapshot.
-
-    For more information, see [Initialize Amazon EBS
-    volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html).
-    """
-    availability_zone_id: str | None = ...
-    """The ID of the Availability Zone."""
-    operator: OperatorResponse | None = ...
-    """The service provider that manages the resource."""
-    multi_availability_zone_status_details: (
-        MultiAvailabilityZoneStatusDetails | None
-    ) = ...
-    """
-    The status information related to the Multi-Availability Zone volume.
-    Returned only for Multi-Availability Zone volumes.
-    """
-
-class VolumeStatusName(UnknownEnumMixin, StrEnum):
-    IO_ENABLED = "io-enabled"
-    IO_PERFORMANCE = "io-performance"
-    INITIALIZATION_STATE = "initialization-state"

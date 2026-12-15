@@ -548,6 +548,8 @@ if TYPE_CHECKING:
         DisableAllowedImagesSettingsOutput,
         DisableApplicationStatusCheckSuppressionOutput,
         DisableAwsNetworkPerformanceMetricSubscriptionOutput,
+        DisableAwsOrganizationsFeatureOutput,
+        DisableAwsOrganizationsManagementOutput,
         DisableCapacityManagerOutput,
         DisableEbsEncryptionByDefaultOutput,
         DisableFastLaunchOutput,
@@ -591,6 +593,8 @@ if TYPE_CHECKING:
         EnableAllowedImagesSettingsOutput,
         EnableApplicationStatusCheckSuppressionOutput,
         EnableAwsNetworkPerformanceMetricSubscriptionOutput,
+        EnableAwsOrganizationsFeatureOutput,
+        EnableAwsOrganizationsManagementOutput,
         EnableCapacityManagerOutput,
         EnableEbsEncryptionByDefaultOutput,
         EnableFastLaunchOutput,
@@ -623,6 +627,7 @@ if TYPE_CHECKING:
         GetAssociatedEnclaveCertificateIamRolesOutput,
         GetAssociatedIpv6PoolCidrsOutput,
         GetAwsNetworkPerformanceDataOutput,
+        GetAwsOrganizationsFeatureStateOutput,
         GetCapacityManagerAttributesOutput,
         GetCapacityManagerMetricDataOutput,
         GetCapacityManagerMetricDimensionsOutput,
@@ -24049,6 +24054,14 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
           health status for instances, indicating whether applications running
           on the instance are functioning properly.
 
+        - **Performance status checks** - Amazon EC2 monitors for hardware
+          issues that affect the performance of accelerated computing instances
+          without making the instance unreachable. Performance status checks run
+          only on supported accelerated instance types. For more information,
+          see [Status checks for your
+          instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html)
+          in the *Amazon EC2 User Guide*.
+
         - **Scheduled events** - Amazon EC2 can schedule events (such as reboot,
           stop, or terminate) for your instances related to hardware issues,
           software updates, or system maintenance. For more information, see
@@ -41427,6 +41440,117 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         )
 
     @_overload
+    async def disable_aws_organizations_feature(
+        self,
+        request: _models.DisableAwsOrganizationsFeatureInput
+        | _models.DisableAwsOrganizationsFeatureInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DisableAwsOrganizationsFeatureOutput: ...
+
+    @_overload
+    async def disable_aws_organizations_feature(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DisableAwsOrganizationsFeatureInputDict],
+    ) -> DisableAwsOrganizationsFeatureOutput:
+        """
+        Disables the specified feature of the Amazon EC2 integration with Amazon
+        Web Services Organizations for your organization in the specified Amazon
+        Web Services Region. Call this operation from the management account or
+        the delegated administrator for Amazon EC2.
+
+        Disabling image organization path stamping stops Amazon EC2 from
+        recording the organization path on new AMIs. AMIs that already have an
+        organization path keep it.
+
+        For more information, see [Manage image organization path
+        stamping](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features)
+        in the *Amazon EC2 User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DisableAwsOrganizationsFeatureOutput`.
+        """
+
+    async def disable_aws_organizations_feature(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DisableAwsOrganizationsFeatureOutput:
+        return await self._invoke(
+            self._select_input(_models.DISABLE_AWS_ORGANIZATIONS_FEATURE, args, kwargs),
+            _models.DISABLE_AWS_ORGANIZATIONS_FEATURE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def disable_aws_organizations_management(
+        self,
+        request: _models.DisableAwsOrganizationsManagementInput
+        | _models.DisableAwsOrganizationsManagementInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DisableAwsOrganizationsManagementOutput: ...
+
+    @_overload
+    async def disable_aws_organizations_management(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DisableAwsOrganizationsManagementInputDict],
+    ) -> DisableAwsOrganizationsManagementOutput:
+        """
+        Disables the Amazon EC2 integration with Amazon Web Services
+        Organizations for your organization in the specified Amazon Web Services
+        Region. Call this operation from the management account. You must first
+        disable every feature of the integration with
+        [DisableAwsOrganizationsFeature](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html).
+        While any feature is enabled, this operation returns
+        `OperationNotPermitted`.
+
+        After you turn off the integration, Amazon EC2 no longer reads your
+        organization's structure in that Region. AMIs that already have an
+        organization path keep it.
+
+        For more information, see [Turn off the
+        integration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable)
+        in the *Amazon EC2 User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DisableAwsOrganizationsManagementOutput`.
+        """
+
+    async def disable_aws_organizations_management(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DisableAwsOrganizationsManagementOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.DISABLE_AWS_ORGANIZATIONS_MANAGEMENT, args, kwargs
+            ),
+            _models.DISABLE_AWS_ORGANIZATIONS_MANAGEMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def disable_capacity_manager(
         self,
         request: _models.DisableCapacityManagerInput
@@ -43563,6 +43687,121 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         )
 
     @_overload
+    async def enable_aws_organizations_feature(
+        self,
+        request: _models.EnableAwsOrganizationsFeatureInput
+        | _models.EnableAwsOrganizationsFeatureInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> EnableAwsOrganizationsFeatureOutput: ...
+
+    @_overload
+    async def enable_aws_organizations_feature(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.EnableAwsOrganizationsFeatureInputDict],
+    ) -> EnableAwsOrganizationsFeatureOutput:
+        """
+        Enables the specified feature of the Amazon EC2 integration with Amazon
+        Web Services Organizations for your organization in the specified Amazon
+        Web Services Region. Feature enablement is per Region, so enable the
+        feature in each Region where you want it to apply. Call this operation
+        from the management account or the delegated administrator for Amazon
+        EC2. You must first turn on the integration with
+        [EnableAwsOrganizationsManagement](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsManagement.html).
+
+        After you enable image organization path stamping, you can see the
+        organization path of the owning account on AMIs that accounts in your
+        organization create in that Region.
+
+        For more information, see [Manage image organization path
+        stamping](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features)
+        in the *Amazon EC2 User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `EnableAwsOrganizationsFeatureOutput`.
+        """
+
+    async def enable_aws_organizations_feature(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> EnableAwsOrganizationsFeatureOutput:
+        return await self._invoke(
+            self._select_input(_models.ENABLE_AWS_ORGANIZATIONS_FEATURE, args, kwargs),
+            _models.ENABLE_AWS_ORGANIZATIONS_FEATURE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def enable_aws_organizations_management(
+        self,
+        request: _models.EnableAwsOrganizationsManagementInput
+        | _models.EnableAwsOrganizationsManagementInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> EnableAwsOrganizationsManagementOutput: ...
+
+    @_overload
+    async def enable_aws_organizations_management(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.EnableAwsOrganizationsManagementInputDict],
+    ) -> EnableAwsOrganizationsManagementOutput:
+        """
+        Enables the Amazon EC2 integration with Amazon Web Services
+        Organizations for your organization in the specified Amazon Web Services
+        Region. Call this operation from the management account, after you
+        enable trusted access for the service principal
+        `organizations.ec2.amazonaws.com` in Amazon Web Services Organizations.
+
+        This operation creates the service-linked role
+        `AWSServiceRoleForEC2Organizations` in the management account if it
+        doesn't exist yet. No feature is enabled by default. To enable image
+        organization path stamping in the same call, pass
+        `image-organization-path-stamping` in the `Features` parameter.
+
+        For more information, see [Set up the Amazon EC2 integration with Amazon
+        Web Services
+        Organizations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html)
+        in the *Amazon EC2 User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `EnableAwsOrganizationsManagementOutput`.
+        """
+
+    async def enable_aws_organizations_management(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> EnableAwsOrganizationsManagementOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.ENABLE_AWS_ORGANIZATIONS_MANAGEMENT, args, kwargs
+            ),
+            _models.ENABLE_AWS_ORGANIZATIONS_MANAGEMENT,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def enable_capacity_manager(
         self,
         request: _models.EnableCapacityManagerInput
@@ -45297,6 +45536,57 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
             output_token=("next_token",),
             items=("data_responses",),
             stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    async def get_aws_organizations_feature_state(
+        self,
+        request: _models.GetAwsOrganizationsFeatureStateInput
+        | _models.GetAwsOrganizationsFeatureStateInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetAwsOrganizationsFeatureStateOutput: ...
+
+    @_overload
+    async def get_aws_organizations_feature_state(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetAwsOrganizationsFeatureStateInputDict],
+    ) -> GetAwsOrganizationsFeatureStateOutput:
+        """
+        Gets the state of the specified feature of the Amazon EC2 integration
+        with Amazon Web Services Organizations for your organization in the
+        specified Amazon Web Services Region. Call this operation from the
+        management account or the delegated administrator for Amazon EC2.
+
+        For more information, see [Manage image organization path
+        stamping](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features)
+        in the *Amazon EC2 User Guide*.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetAwsOrganizationsFeatureStateOutput`.
+        """
+
+    async def get_aws_organizations_feature_state(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetAwsOrganizationsFeatureStateOutput:
+        return await self._invoke(
+            self._select_input(
+                _models.GET_AWS_ORGANIZATIONS_FEATURE_STATE, args, kwargs
+            ),
+            _models.GET_AWS_ORGANIZATIONS_FEATURE_STATE,
+            [],
+            plugins,
         )
 
     @_overload
@@ -56504,8 +56794,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         registered to you and that you created an RPKI ROA to authorize Amazon
         ASNs 16509 and 14618 to advertise the address range. For the Amazon Web
         Services GovCloud (US) Regions, authorize only ASN 8987. For the Amazon
-        Web Services European Sovereign Cloud, authorize ASNs 16509 and 214101.
-        For more information, see [Bring your own IP addresses
+        Web Services European Sovereign Cloud, authorize only ASN 214101. For
+        more information, see [Bring your own IP addresses
         (BYOIP)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html)
         in the *Amazon EC2 User Guide*.
 

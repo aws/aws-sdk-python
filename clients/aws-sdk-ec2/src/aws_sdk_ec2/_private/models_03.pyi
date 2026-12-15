@@ -49,7 +49,6 @@ from ..models import (
     DhcpOptions,
     EgressOnlyInternetGateway,
     ElasticGpus,
-    ExportImageTask,
     FailedQueuedPurchaseDeletion,
     Filter,
     FilterDict,
@@ -58,6 +57,7 @@ from ..models import (
     InstanceTagNotificationAttribute,
     IpamPoolCidr,
     LocalGatewayVirtualInterface,
+    LocalGatewayVirtualInterfaceGroup,
     ManagedPrefixList,
     RouteServer,
     RouteServerEndpoint,
@@ -108,6 +108,49 @@ from ..models import (
     VpcEncryptionControl,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DeleteLocalGatewayVirtualInterfaceGroupOutput(_SerdeShape):
+    """Dataclass for DeleteLocalGatewayVirtualInterfaceGroupOutput structure."""
+
+    local_gateway_virtual_interface_group: (
+        LocalGatewayVirtualInterfaceGroup | None
+    ) = ...
+    """Information about the deleted local gateway virtual interface group."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteLocalGatewayVirtualInterfaceInput(_SerdeShape):
+    """Dataclass for DeleteLocalGatewayVirtualInterfaceInput structure."""
+
+    local_gateway_virtual_interface_id: str | None = ...
+    """The ID of the local virtual interface to delete."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class DeleteLocalGatewayVirtualInterfaceInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteLocalGatewayVirtualInterfaceInput`."""
+
+    local_gateway_virtual_interface_id: str | None
+    """The ID of the local virtual interface to delete."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
 
 @dataclass(kw_only=True)
 class DeleteLocalGatewayVirtualInterfaceOutput(_SerdeShape):
@@ -7769,39 +7812,3 @@ class DescribeExportImageTasksInputDict(TypedDict, total=False):
     """The maximum number of results to return in a single call."""
     next_token: str | None
     """A token that indicates the next page of results."""
-
-@dataclass(kw_only=True)
-class DescribeExportImageTasksOutput(_SerdeShape):
-    """Dataclass for DescribeExportImageTasksOutput structure."""
-
-    export_image_tasks: list[ExportImageTask] | None = ...
-    """Information about the export image tasks."""
-    next_token: str | None = ...
-    """
-    The token to use to get the next page of results. This value is `null`
-    when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeExportTasksInput(_SerdeShape):
-    """Dataclass for DescribeExportTasksInput structure."""
-
-    filters: list[Filter] | None = ...
-    """the filters for the export tasks."""
-    export_task_ids: list[str] | None = ...
-    """The export task IDs."""
-
-class DescribeExportTasksInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeExportTasksInput`."""
-
-    filters: Sequence[Filter | FilterDict] | None
-    """the filters for the export tasks."""
-    export_task_ids: Sequence[str] | None
-    """The export task IDs."""

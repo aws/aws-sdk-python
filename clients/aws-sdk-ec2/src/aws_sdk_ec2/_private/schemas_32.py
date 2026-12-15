@@ -27,6 +27,7 @@ _iT = "instanceType"
 _AFNI = "AdditionalFlexibleNetworkInterfaces"
 _req = "required"
 _def = "default"
+_IPAI = "IpamPoolAllocationId"
 _IGI = "InternetGatewayId"
 _iGI = "internetGatewayId"
 _NCI = "NetworkCardIndex"
@@ -104,10 +105,6 @@ _mIe = "memoryInfo"
 _FIpga = "FpgaInfo"
 _GPS = "GpuPartitionSize"
 _LGC = "LogicalGpuCount"
-_GDMI = "GpuDeviceMemoryInfo"
-_GDN = "GpuDeviceName"
-_Wo = "Workload"
-_WL = "WorkloadsList"
 _GDI = "GpuDeviceInfo"
 _lGC = "logicalGpuCount"
 _gPS = "gpuPartitionSize"
@@ -390,21 +387,16 @@ _cDIPRomama = "com.amazonaws.ec2#DescribeIpamPoliciesResult"
 _IPpamo = "IpamPolicies"
 _iPSpa = "ipamPolicySet"
 _DIPes = "DescribeIpamPolicies"
-
-GPU_DEVICE_MEMORY_INFO: StaticSchema = (
-    18,
-    n0,
-    _GDMI,
-    0,
-    (_SIMB,),
-    ((lambda: schemas.GPU_DEVICE_MEMORY_SIZE, {_aQN: _SIMB, _sN: _sIMB}),),
-)
-
-GPU_DEVICE_NAME: StaticSchema = (3, n0, _GDN, 0)
-
-WORKLOAD: StaticSchema = (3, n0, _Wo, 0)
-
-WORKLOADS_LIST: StaticSchema = (16, n0, _WL, 0, (_me,), ((WORKLOAD, {_sN: _i}),))
+_DIPAMR = "DescribeIpamPoolAllocationsMaxResults"
+_DIPAI = "DescribeIpamPoolAllocationsInput"
+_cDIPAR = "com.amazonaws.ec2#DescribeIpamPoolAllocationsRequest"
+_IPAIp = "IpamPoolAllocationIds"
+_IPASp = "IpamPoolAllocationSet"
+_DIPAO = "DescribeIpamPoolAllocationsOutput"
+_cDIPARo = "com.amazonaws.ec2#DescribeIpamPoolAllocationsResult"
+_IPApam = "IpamPoolAllocations"
+_iPAS = "ipamPoolAllocationSet"
+_DIPA = "DescribeIpamPoolAllocations"
 
 GPU_DEVICE_INFO: StaticSchema = (
     18,
@@ -413,13 +405,13 @@ GPU_DEVICE_INFO: StaticSchema = (
     0,
     (_N, _Manu, _Cou, _LGC, _GPS, _Wor, _MIe),
     (
-        (GPU_DEVICE_NAME, {_aQN: _N, _sN: _nam}),
+        (lambda: schemas.GPU_DEVICE_NAME, {_aQN: _N, _sN: _nam}),
         (lambda: schemas.GPU_DEVICE_MANUFACTURER_NAME, {_aQN: _Manu, _sN: _manu}),
         (lambda: schemas.GPU_DEVICE_COUNT, {_aQN: _Cou, _sN: _cou}),
         (lambda: schemas.LOGICAL_GPU_COUNT, {_aQN: _LGC, _sN: _lGC}),
         (lambda: schemas.GPU_PARTITION_SIZE, {_aQN: _GPS, _sN: _gPS}),
-        (WORKLOADS_LIST, {_aQN: _WSo, _sN: _wS}),
-        (GPU_DEVICE_MEMORY_INFO, {_aQN: _MIe, _sN: _mIe}),
+        (lambda: schemas.WORKLOADS_LIST, {_aQN: _WSo, _sN: _wS}),
+        (lambda: schemas.GPU_DEVICE_MEMORY_INFO, {_aQN: _MIe, _sN: _mIe}),
     ),
 )
 
@@ -1496,4 +1488,43 @@ IPAM_POLICY_SET: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.IPAM_POLICY, {_sN: _i}),),
+)
+
+DESCRIBE_IPAM_POOL_ALLOCATIONS_MAX_RESULTS: StaticSchema = (7, n0, _DIPAMR, 0)
+
+DESCRIBE_IPAM_POOL_ALLOCATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIPAI,
+    {_sSI: _cDIPAR, _sm: None},
+    (_DR, _IPAIp, _Fil, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.VALUE_STRING_LIST, {_sN: _IPAI}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (DESCRIBE_IPAM_POOL_ALLOCATIONS_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+DESCRIBE_IPAM_POOL_ALLOCATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIPAO,
+    {_sSI: _cDIPARo, _smit: None},
+    (_IPApam, _NTex),
+    (
+        (lambda: schemas.IPAM_POOL_ALLOCATION_SET, {_aQN: _IPASp, _sN: _iPAS}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_IPAM_POOL_ALLOCATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _DIPA,
+    0,
+    DESCRIBE_IPAM_POOL_ALLOCATIONS_INPUT,
+    DESCRIBE_IPAM_POOL_ALLOCATIONS_OUTPUT,
+    (),
 )

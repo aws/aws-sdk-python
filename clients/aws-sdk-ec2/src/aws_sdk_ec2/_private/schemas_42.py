@@ -78,9 +78,6 @@ _UR = "UnsuccessfulResults"
 _URS = "UnsuccessfulResultSet"
 _uRS = "unsuccessfulResultSet"
 _sU = "smithy.api#Unit"
-_IRDAI = "IpamResourceDiscoveryAssociationId"
-_IRDA = "IpamResourceDiscoveryAssociation"
-_iRDA = "ipamResourceDiscoveryAssociation"
 _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
 _RSI = "RouteServerId"
@@ -145,6 +142,10 @@ _AISS = "AllowedImagesSettingsState"
 _aISS = "allowedImagesSettingsState"
 _Ou = "Output"
 _outp = "output"
+_AOF = "AwsOrganizationsFeature"
+_IOPS = "IMAGE_ORGANIZATION_PATH_STAMPING"
+_iops = "image-organization-path-stamping"
+_Fe = "Feature"
 _CMSa = "CapacityManagerStatus"
 _cMSa = "capacityManagerStatus"
 _OArg = "OrganizationsAccess"
@@ -166,11 +167,6 @@ _SCAE = "SerialConsoleAccessEnabled"
 _sCAE = "serialConsoleAccessEnabled"
 _bns = "block_new_sharing"
 _bns_ = "block-new-sharing"
-_DIRDIi = "DisassociateIpamResourceDiscoveryInput"
-_cDIRDRomam = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryRequest"
-_DIRDOi = "DisassociateIpamResourceDiscoveryOutput"
-_cDIRDRomama = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryResult"
-_DIRDi = "DisassociateIpamResourceDiscovery"
 _DKKII = "DisassociateKmsKeyIdInput"
 _cDKKIR = "com.amazonaws.ec2#DisassociateKmsKeyIdRequest"
 _DKKIO = "DisassociateKmsKeyIdOutput"
@@ -265,6 +261,18 @@ _cEANPMSR = "com.amazonaws.ec2#EnableAwsNetworkPerformanceMetricSubscriptionRequ
 _EANPMSO = "EnableAwsNetworkPerformanceMetricSubscriptionOutput"
 _cEANPMSRo = "com.amazonaws.ec2#EnableAwsNetworkPerformanceMetricSubscriptionResult"
 _EANPMS = "EnableAwsNetworkPerformanceMetricSubscription"
+_EAOFI = "EnableAwsOrganizationsFeatureInput"
+_cEAOFR = "com.amazonaws.ec2#EnableAwsOrganizationsFeatureRequest"
+_EAOFO = "EnableAwsOrganizationsFeatureOutput"
+_cEAOFRo = "com.amazonaws.ec2#EnableAwsOrganizationsFeatureResult"
+_EAOF = "EnableAwsOrganizationsFeature"
+_AOFL = "AwsOrganizationsFeatureList"
+_EAOMI = "EnableAwsOrganizationsManagementInput"
+_cEAOMR = "com.amazonaws.ec2#EnableAwsOrganizationsManagementRequest"
+_Fea = "Features"
+_EAOMO = "EnableAwsOrganizationsManagementOutput"
+_cEAOMRo = "com.amazonaws.ec2#EnableAwsOrganizationsManagementResult"
+_EAOM = "EnableAwsOrganizationsManagement"
 _ECMI = "EnableCapacityManagerInput"
 _cECMR = "com.amazonaws.ec2#EnableCapacityManagerRequest"
 _ECMO = "EnableCapacityManagerOutput"
@@ -358,44 +366,14 @@ _cESCAR = "com.amazonaws.ec2#EnableSerialConsoleAccessRequest"
 _ESCAO = "EnableSerialConsoleAccessOutput"
 _cESCARo = "com.amazonaws.ec2#EnableSerialConsoleAccessResult"
 _ESCA = "EnableSerialConsoleAccess"
-_ESBPAI = "EnableSnapshotBlockPublicAccessInput"
-_cESBPAR = "com.amazonaws.ec2#EnableSnapshotBlockPublicAccessRequest"
-_ESBPAO = "EnableSnapshotBlockPublicAccessOutput"
-_cESBPARo = "com.amazonaws.ec2#EnableSnapshotBlockPublicAccessResult"
-_ESBPA = "EnableSnapshotBlockPublicAccess"
 
-DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT: StaticSchema = (
-    18,
+AWS_ORGANIZATIONS_FEATURE: StaticSchema = (
+    14,
     n0,
-    _DIRDIi,
-    {_sSI: _cDIRDRomam, _sm: None},
-    (_DR, _IRDAI),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (
-            lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION_ID,
-            {_sO: None, _smi: None},
-        ),
-    ),
-)
-
-DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DIRDOi,
-    {_sSI: _cDIRDRomama, _smit: None},
-    (_IRDA,),
-    ((lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION, {_aQN: _IRDA, _sN: _iRDA}),),
-)
-
-DISASSOCIATE_IPAM_RESOURCE_DISCOVERY: StaticOperationSchema = (
-    23,
-    n0,
-    _DIRDi,
+    _AOF,
     0,
-    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT,
-    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT,
-    (),
+    (_IOPS,),
+    ((-1, {_sV: _iops}),),
 )
 
 DISASSOCIATE_KMS_KEY_ID_INPUT: StaticSchema = (
@@ -979,6 +957,74 @@ ENABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION: StaticOperationSchema = (
     0,
     ENABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION_INPUT,
     ENABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION_OUTPUT,
+    (),
+)
+
+ENABLE_AWS_ORGANIZATIONS_FEATURE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _EAOFI,
+    {_sSI: _cEAOFR, _sm: None},
+    (_Fe, _DR),
+    (
+        (AWS_ORGANIZATIONS_FEATURE, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+ENABLE_AWS_ORGANIZATIONS_FEATURE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _EAOFO,
+    {_sSI: _cEAOFRo, _smit: None},
+    (_R,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
+)
+
+ENABLE_AWS_ORGANIZATIONS_FEATURE: StaticOperationSchema = (
+    23,
+    n0,
+    _EAOF,
+    0,
+    ENABLE_AWS_ORGANIZATIONS_FEATURE_INPUT,
+    ENABLE_AWS_ORGANIZATIONS_FEATURE_OUTPUT,
+    (),
+)
+
+AWS_ORGANIZATIONS_FEATURE_LIST: StaticSchema = (
+    16,
+    n0,
+    _AOFL,
+    0,
+    (_me,),
+    ((AWS_ORGANIZATIONS_FEATURE, {_sN: _i}),),
+)
+
+ENABLE_AWS_ORGANIZATIONS_MANAGEMENT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _EAOMI,
+    {_sSI: _cEAOMR, _sm: None},
+    (_DR, _Fea),
+    ((lambda: schemas.BOOLEAN, 0), (AWS_ORGANIZATIONS_FEATURE_LIST, {_sN: _Fe})),
+)
+
+ENABLE_AWS_ORGANIZATIONS_MANAGEMENT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _EAOMO,
+    {_sSI: _cEAOMRo, _smit: None},
+    (_R,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
+)
+
+ENABLE_AWS_ORGANIZATIONS_MANAGEMENT: StaticOperationSchema = (
+    23,
+    n0,
+    _EAOM,
+    0,
+    ENABLE_AWS_ORGANIZATIONS_MANAGEMENT_INPUT,
+    ENABLE_AWS_ORGANIZATIONS_MANAGEMENT_OUTPUT,
     (),
 )
 
@@ -1594,36 +1640,5 @@ ENABLE_SERIAL_CONSOLE_ACCESS: StaticOperationSchema = (
     0,
     ENABLE_SERIAL_CONSOLE_ACCESS_INPUT,
     ENABLE_SERIAL_CONSOLE_ACCESS_OUTPUT,
-    (),
-)
-
-ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _ESBPAI,
-    {_sSI: _cESBPAR, _sm: None},
-    (_St, _DR),
-    (
-        (lambda: schemas.SNAPSHOT_BLOCK_PUBLIC_ACCESS_STATE, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ESBPAO,
-    {_sSI: _cESBPARo, _smit: None},
-    (_St,),
-    ((lambda: schemas.SNAPSHOT_BLOCK_PUBLIC_ACCESS_STATE, {_aQN: _St, _sN: _st}),),
-)
-
-ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS: StaticOperationSchema = (
-    23,
-    n0,
-    _ESBPA,
-    0,
-    ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_INPUT,
-    ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_OUTPUT,
     (),
 )

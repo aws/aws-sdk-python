@@ -13,6 +13,7 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    LayerVersionContentOutput,
     LoggingConfig,
     LoggingConfigDict,
     OnFailure,
@@ -168,7 +169,10 @@ class AddLayerVersionPermissionInput(_SerdeShape):
     """Dataclass for AddLayerVersionPermissionInput structure."""
 
     layer_name: str | None = ...
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None = ...
     """The version number."""
     statement_id: str | None = ...
@@ -205,7 +209,10 @@ class AddLayerVersionPermissionInputDict(TypedDict, total=False):
     """Dictionary form of `AddLayerVersionPermissionInput`."""
 
     layer_name: Required[str]
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None
     """The version number."""
     statement_id: Required[str]
@@ -3174,6 +3181,83 @@ class CreateFunctionUrlConfigOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class CreateLayerInput(_SerdeShape):
+    """Dataclass for CreateLayerInput structure."""
+
+    layer_name: str | None = ...
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
+    description: str | None = ...
+    """A description of the layer."""
+    tags: dict[str, str] | None = ...
+    """A list of tags to apply to the layer."""
+
+class CreateLayerInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateLayerInput`."""
+
+    layer_name: Required[str]
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
+    description: str | None
+    """A description of the layer."""
+    tags: Mapping[str, str] | None
+    """A list of tags to apply to the layer."""
+
+@dataclass(kw_only=True)
+class CreateLayerOutput(_SerdeShape):
+    """Dataclass for CreateLayerOutput structure."""
+
+    layer_name: str | None = ...
+    """The name of the layer."""
+    layer_arn: str | None = ...
+    """The ARN of the layer."""
+    description: str | None = ...
+    """The description of the layer."""
+    state: str | None = ...
+    """
+    The current state of the layer. Possible values are `Pending`, `Active`,
+    `Failed`, and `Deleting`.
+    """
+    last_modified: str | None = ...
+    """The date and time that the layer was last modified."""
+    state_reason: str | None = ...
+    """
+    The reason for the layer's current state. You get this value only when
+    `State` is `Failed`.
+    """
+    state_reason_code: str | None = ...
+    """
+    The reason code for the layer's current state. You get this value only
+    when `State` is `Failed`.
+    """
+    last_update_status: str | None = ...
+    """
+    The status of the last update to the layer. CreateLayer doesn't return
+    this value.
+    """
+    last_update_status_reason: str | None = ...
+    """
+    The reason for the last update to the layer. You get this value only
+    when `LastUpdateStatus` is `Failed`.
+    """
+    last_update_status_reason_code: str | None = ...
+    """
+    The reason code for the last update to the layer. You get this value
+    only when `LastUpdateStatus` is `Failed`.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DeadLetterConfig(_SerdeShape):
     """
     The [dead-letter
@@ -3856,11 +3940,58 @@ class DeleteFunctionUrlConfigOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class DeleteLayerInput(_SerdeShape):
+    """Dataclass for DeleteLayerInput structure."""
+
+    layer_name: str | None = ...
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
+
+class DeleteLayerInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteLayerInput`."""
+
+    layer_name: Required[str]
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
+
+@dataclass(kw_only=True)
+class DeleteLayerOutput(_SerdeShape):
+    """Dataclass for DeleteLayerOutput structure."""
+
+    layer_name: str | None = ...
+    """The name of the layer."""
+    layer_arn: str | None = ...
+    """The ARN of the layer."""
+    description: str | None = ...
+    """The description of the layer."""
+    state: str | None = ...
+    """
+    The current state of the layer. Possible values are `Pending`, `Active`,
+    `Failed`, and `Deleting`.
+    """
+    last_modified: str | None = ...
+    """The date and time that the layer was last modified."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DeleteLayerVersionInput(_SerdeShape):
     """Dataclass for DeleteLayerVersionInput structure."""
 
     layer_name: str | None = ...
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None = ...
     """The version number."""
 
@@ -3868,7 +3999,10 @@ class DeleteLayerVersionInputDict(TypedDict, total=False):
     """Dictionary form of `DeleteLayerVersionInput`."""
 
     layer_name: Required[str]
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None
     """The version number."""
 
@@ -7081,6 +7215,72 @@ class GetFunctionUrlConfigOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class GetLayerInput(_SerdeShape):
+    """Dataclass for GetLayerInput structure."""
+
+    layer_name: str | None = ...
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
+
+class GetLayerInputDict(TypedDict, total=False):
+    """Dictionary form of `GetLayerInput`."""
+
+    layer_name: Required[str]
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
+
+@dataclass(kw_only=True)
+class GetLayerOutput(_SerdeShape):
+    """Dataclass for GetLayerOutput structure."""
+
+    layer_name: str | None = ...
+    """The name of the layer."""
+    layer_arn: str | None = ...
+    """The ARN of the layer."""
+    description: str | None = ...
+    """The description of the layer."""
+    state: str | None = ...
+    """
+    The current state of the layer. Possible values are `Pending`, `Active`,
+    `Failed`, and `Deleting`.
+    """
+    last_modified: str | None = ...
+    """The date and time that the layer was last modified."""
+    state_reason: str | None = ...
+    """
+    The reason for the layer's current state. You get this value only when
+    `State` is `Failed`.
+    """
+    state_reason_code: str | None = ...
+    """
+    The reason code for the layer's current state. You get this value only
+    when `State` is `Failed`.
+    """
+    last_update_status: str | None = ...
+    """The status of the last update to the layer."""
+    last_update_status_reason: str | None = ...
+    """
+    The reason for the last update to the layer. You get this value only
+    when `LastUpdateStatus` is `Failed`.
+    """
+    last_update_status_reason_code: str | None = ...
+    """
+    The reason code for the last update to the layer. You get this value
+    only when `LastUpdateStatus` is `Failed`.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class GetLayerVersionByArnInput(_SerdeShape):
     """Dataclass for GetLayerVersionByArnInput structure."""
 
@@ -7143,7 +7343,10 @@ class GetLayerVersionInput(_SerdeShape):
     """Dataclass for GetLayerVersionInput structure."""
 
     layer_name: str | None = ...
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None = ...
     """The version number."""
 
@@ -7151,7 +7354,10 @@ class GetLayerVersionInputDict(TypedDict, total=False):
     """Dictionary form of `GetLayerVersionInput`."""
 
     layer_name: Required[str]
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None
     """The version number."""
 
@@ -7205,7 +7411,10 @@ class GetLayerVersionPolicyInput(_SerdeShape):
     """Dataclass for GetLayerVersionPolicyInput structure."""
 
     layer_name: str | None = ...
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None = ...
     """The version number."""
 
@@ -7213,7 +7422,10 @@ class GetLayerVersionPolicyInputDict(TypedDict, total=False):
     """Dictionary form of `GetLayerVersionPolicyInput`."""
 
     layer_name: Required[str]
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None
     """The version number."""
 
@@ -8564,235 +8776,5 @@ class Layer(_SerdeShape):
     signing_job_arn: str | None = ...
     """The Amazon Resource Name (ARN) of a signing job."""
 
-@dataclass(kw_only=True)
-class LayersListItem(_SerdeShape):
-    """
-    Details about an [Lambda
-    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
-    """
-
-    layer_name: str | None = ...
-    """The name of the layer."""
-    layer_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the function layer."""
-    latest_matching_version: LayerVersionsListItem | None = ...
-    """The newest version of the layer."""
-
-@dataclass(kw_only=True)
-class LayerVersionContentInput(_SerdeShape):
-    """
-    A ZIP archive that contains the contents of an [Lambda
-    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
-    You can specify either an Amazon S3 location, or upload a layer archive
-    directly.
-    """
-
-    s3_bucket: str | None = ...
-    """The Amazon S3 bucket of the layer archive."""
-    s3_key: str | None = ...
-    """The Amazon S3 key of the layer archive."""
-    s3_object_version: str | None = ...
-    """For versioned objects, the version of the layer archive object to use."""
-    s3_object_storage_mode: str | None = ...
-    """
-    Specifies how the layer archive is stored. Valid values:
-
-    - `COPY` (default) -- Uploads a copy of your layer archive to Lambda.
-
-    - `REFERENCE` -- Lambda references the layer archive from the specified
-      Amazon S3 bucket.
-    """
-    zip_file: bytes | None = ...
-    """
-    The base64-encoded contents of the layer archive. Amazon Web Services
-    SDK and Amazon Web Services CLI clients handle the encoding for you.
-    """
-
-class LayerVersionContentInputDict(TypedDict, total=False):
-    """Dictionary form of `LayerVersionContentInput`."""
-
-    s3_bucket: str | None
-    """The Amazon S3 bucket of the layer archive."""
-    s3_key: str | None
-    """The Amazon S3 key of the layer archive."""
-    s3_object_version: str | None
-    """For versioned objects, the version of the layer archive object to use."""
-    s3_object_storage_mode: str | None
-    """
-    Specifies how the layer archive is stored. Valid values:
-
-    - `COPY` (default) -- Uploads a copy of your layer archive to Lambda.
-
-    - `REFERENCE` -- Lambda references the layer archive from the specified
-      Amazon S3 bucket.
-    """
-    zip_file: bytes | None
-    """
-    The base64-encoded contents of the layer archive. Amazon Web Services
-    SDK and Amazon Web Services CLI clients handle the encoding for you.
-    """
-
-@dataclass(kw_only=True)
-class LayerVersionContentOutput(_SerdeShape):
-    """
-    Details about a version of an [Lambda
-    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
-    """
-
-    location: str | None = ...
-    """A link to the layer archive in Amazon S3 that is valid for 10 minutes."""
-    code_sha256: str | None = ...
-    """The SHA-256 hash of the layer archive."""
-    code_size: int = ...
-    """The size of the layer archive in bytes."""
-    signing_profile_version_arn: str | None = ...
-    """The Amazon Resource Name (ARN) for a signing profile version."""
-    signing_job_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of a signing job."""
-    resolved_s3_object: ResolvedS3Object | None = ...
-    """The resolved Amazon S3 object that contains the layer archive."""
-
-@dataclass(kw_only=True)
-class LayerVersionsListItem(_SerdeShape):
-    """
-    Details about a version of an [Lambda
-    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
-    """
-
-    layer_version_arn: str | None = ...
-    """The ARN of the layer version."""
-    version: int = ...
-    """The version number."""
-    description: str | None = ...
-    """The description of the version."""
-    created_date: str | None = ...
-    """
-    The date that the version was created, in ISO 8601 format. For example,
-    `2018-11-27T15:10:45.123+0000`.
-    """
-    compatible_architectures: list[str] | None = ...
-    """
-    A list of compatible [instruction set
-    architectures](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html).
-    """
-    compatible_runtimes: list[str] | None = ...
-    """
-    The layer's compatible runtimes.
-
-    The following list includes deprecated runtimes. For more information,
-    see [Runtime use after
-    deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).
-
-    For a list of all currently supported runtimes, see [Supported
-    runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported).
-    """
-    license_info: str | None = ...
-    """The layer's open-source license."""
-
-@dataclass(kw_only=True)
-class ListAliasesInput(_SerdeShape):
-    """Dataclass for ListAliasesInput structure."""
-
-    function_name: str | None = ...
-    """
-    The name or ARN of the Lambda function.
-
-    **Name formats**
-
-    - **Function name** - `MyFunction`.
-
-    - **Function ARN** -
-      `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
-    - **Partial ARN** - `123456789012:function:MyFunction`.
-
-    The length constraint applies only to the full ARN. If you specify only
-    the function name, it is limited to 64 characters in length.
-    """
-    function_version: str | None = ...
-    """
-    Specify a function version to only list aliases that invoke that
-    version.
-    """
-    marker: str | None = ...
-    """
-    Specify the pagination token that's returned by a previous request to
-    retrieve the next page of results.
-    """
-    max_items: int | None = ...
-    """Limit the number of aliases returned."""
-
-class ListAliasesInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAliasesInput`."""
-
-    function_name: Required[str]
-    """
-    The name or ARN of the Lambda function.
-
-    **Name formats**
-
-    - **Function name** - `MyFunction`.
-
-    - **Function ARN** -
-      `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
-    - **Partial ARN** - `123456789012:function:MyFunction`.
-
-    The length constraint applies only to the full ARN. If you specify only
-    the function name, it is limited to 64 characters in length.
-    """
-    function_version: str | None
-    """
-    Specify a function version to only list aliases that invoke that
-    version.
-    """
-    marker: str | None
-    """
-    Specify the pagination token that's returned by a previous request to
-    retrieve the next page of results.
-    """
-    max_items: int | None
-    """Limit the number of aliases returned."""
-
-@dataclass(kw_only=True)
-class ListAliasesOutput(_SerdeShape):
-    """Dataclass for ListAliasesOutput structure."""
-
-    next_marker: str | None = ...
-    """The pagination token that's included if more results are available."""
-    aliases: list[AliasConfiguration] | None = ...
-    """A list of aliases."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListCapacityProvidersInput(_SerdeShape):
-    """Dataclass for ListCapacityProvidersInput structure."""
-
-    state: str | None = ...
-    """Filter capacity providers by their current state."""
-    marker: str | None = ...
-    """
-    Specify the pagination token that's returned by a previous request to
-    retrieve the next page of results.
-    """
-    max_items: int | None = ...
-    """The maximum number of capacity providers to return."""
-
-class ListCapacityProvidersInputDict(TypedDict, total=False):
-    """Dictionary form of `ListCapacityProvidersInput`."""
-
-    state: str | None
-    """Filter capacity providers by their current state."""
-    marker: str | None
-    """
-    Specify the pagination token that's returned by a previous request to
-    retrieve the next page of results.
-    """
-    max_items: int | None
-    """The maximum number of capacity providers to return."""
+class LayerLastUpdateStatusReasonCode(UnknownEnumMixin, StrEnum):
+    INTERNAL_ERROR = "InternalError"

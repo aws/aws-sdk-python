@@ -36,25 +36,31 @@ _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
+_II = "InstanceId"
+_iI = "instanceId"
+_AIt = "AttachmentId"
+_aIt = "attachmentId"
 _IT = "InstanceType"
 _iT = "instanceType"
 _RNe = "RegionName"
-_Des = "Description"
 _stan = "standard"
-_PIP = "PublicIpv4Pool"
-_NBG = "NetworkBorderGroup"
-_nBG = "networkBorderGroup"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
-_desc = "description"
-_PIo = "PoolId"
-_pIo = "poolId"
 _CTl = "ClientToken"
 _cTl = "clientToken"
 _sco = "scope"
 _RSI = "RouteServerId"
 _RTIo = "RouteTableId"
+_NCI = "NetworkCardIndex"
+_EQC = "EnaQueueCount"
+_DI = "DeviceIndex"
+_dI = "deviceIndex"
+_nCI = "networkCardIndex"
 _Sc = "Scope"
+_DOT = "DeleteOnTermination"
+_dOT = "deleteOnTermination"
+_ATtt = "AttachTime"
+_aTtt = "attachTime"
 _RILI = "ReservedInstancesListingId"
 _rILI = "reservedInstancesListingId"
 _iC = "instanceCount"
@@ -87,9 +93,14 @@ _Pla = "Platform"
 _plat = "platform"
 _REGIONAL = "REGIONAL"
 _rNe = "regionName"
+_IApv = "Ipv6Address"
 _SIec = "SecondaryInterfaces"
+_iApv = "ipv6Address"
+_eQC = "enaQueueCount"
 _SIS = "SecondaryInterfaceSet"
 _sIS = "secondaryInterfaceSet"
+_IOIn = "InstanceOwnerId"
+_iOIn = "instanceOwnerId"
 _RRVTI = "ReplaceRootVolumeTaskId"
 _RSEI = "RouteServerEndpointId"
 _RSPI = "RouteServerPeerId"
@@ -119,23 +130,6 @@ _End = "End"
 _end = "end"
 _Star = "Start"
 _star = "start"
-_PIPR = "PublicIpv4PoolRange"
-_FAir = "FirstAddress"
-_fAi = "firstAddress"
-_LAa = "LastAddress"
-_lAa = "lastAddress"
-_ACd = "AddressCount"
-_aCd = "addressCount"
-_AAC = "AvailableAddressCount"
-_aAC = "availableAddressCount"
-_PIPRS = "PublicIpv4PoolRangeSet"
-_PAR = "PoolAddressRanges"
-_PARS = "PoolAddressRangeSet"
-_pARS = "poolAddressRangeSet"
-_TACo = "TotalAddressCount"
-_tACo = "totalAddressCount"
-_TAAC = "TotalAvailableAddressCount"
-_tAAC = "totalAvailableAddressCount"
 _PIPS = "PublicIpv4PoolSet"
 _RNSL = "RegionNameStringList"
 _DRIe = "DescribeRegionsInput"
@@ -381,49 +375,12 @@ _SIIL = "SecondaryInterfaceIdList"
 _DSIIe = "DescribeSecondaryInterfacesInput"
 _cDSIRom = "com.amazonaws.ec2#DescribeSecondaryInterfacesRequest"
 _SIIec = "SecondaryInterfaceIds"
+_SIAe = "SecondaryInterfaceAttachment"
+_SIIA = "SecondaryInterfaceIpv6Address"
+_SIIAL = "SecondaryInterfaceIpv6AddressList"
 _DSIOe = "DescribeSecondaryInterfacesOutput"
 _cDSIRoma = "com.amazonaws.ec2#DescribeSecondaryInterfacesResult"
 _DSIesc = "DescribeSecondaryInterfaces"
-
-PUBLIC_IPV4_POOL_RANGE: StaticSchema = (
-    18,
-    n0,
-    _PIPR,
-    0,
-    (_FAir, _LAa, _ACd, _AAC),
-    (
-        (lambda: schemas.STRING, {_aQN: _FAir, _sN: _fAi}),
-        (lambda: schemas.STRING, {_aQN: _LAa, _sN: _lAa}),
-        (lambda: schemas.INTEGER, {_aQN: _ACd, _sN: _aCd}),
-        (lambda: schemas.INTEGER, {_aQN: _AAC, _sN: _aAC}),
-    ),
-)
-
-PUBLIC_IPV4_POOL_RANGE_SET: StaticSchema = (
-    16,
-    n0,
-    _PIPRS,
-    0,
-    (_me,),
-    ((PUBLIC_IPV4_POOL_RANGE, {_sN: _i}),),
-)
-
-PUBLIC_IPV4_POOL: StaticSchema = (
-    18,
-    n0,
-    _PIP,
-    0,
-    (_PIo, _Des, _PAR, _TACo, _TAAC, _NBG, _Tag),
-    (
-        (lambda: schemas.STRING, {_aQN: _PIo, _sN: _pIo}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (PUBLIC_IPV4_POOL_RANGE_SET, {_aQN: _PARS, _sN: _pARS}),
-        (lambda: schemas.INTEGER, {_aQN: _TACo, _sN: _tACo}),
-        (lambda: schemas.INTEGER, {_aQN: _TAAC, _sN: _tAAC}),
-        (lambda: schemas.STRING, {_aQN: _NBG, _sN: _nBG}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
 
 PUBLIC_IPV4_POOL_SET: StaticSchema = (
     16,
@@ -431,7 +388,7 @@ PUBLIC_IPV4_POOL_SET: StaticSchema = (
     _PIPS,
     0,
     (_me,),
-    ((PUBLIC_IPV4_POOL, {_sN: _i}),),
+    ((lambda: schemas.PUBLIC_IPV4_POOL, {_sN: _i}),),
 )
 
 REGION_NAME_STRING_LIST: StaticSchema = (
@@ -1580,4 +1537,41 @@ DESCRIBE_SECONDARY_INTERFACES: StaticOperationSchema = (
     DESCRIBE_SECONDARY_INTERFACES_INPUT,
     DESCRIBE_SECONDARY_INTERFACES_OUTPUT,
     (),
+)
+
+SECONDARY_INTERFACE_ATTACHMENT: StaticSchema = (
+    18,
+    n0,
+    _SIAe,
+    0,
+    (_AIt, _ATtt, _DOT, _DI, _EQC, _II, _IOIn, _NCI, _Sta),
+    (
+        (lambda: schemas.STRING, {_aQN: _AIt, _sN: _aIt}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ATtt, _sN: _aTtt}),
+        (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
+        (lambda: schemas.INTEGER, {_aQN: _DI, _sN: _dI}),
+        (lambda: schemas.INTEGER, {_aQN: _EQC, _sN: _eQC}),
+        (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
+        (lambda: schemas.STRING, {_aQN: _IOIn, _sN: _iOIn}),
+        (lambda: schemas.INTEGER, {_aQN: _NCI, _sN: _nCI}),
+        (lambda: schemas.ATTACHMENT_STATUS, {_aQN: _Sta, _sN: _sta}),
+    ),
+)
+
+SECONDARY_INTERFACE_IPV6_ADDRESS: StaticSchema = (
+    18,
+    n0,
+    _SIIA,
+    0,
+    (_IApv,),
+    ((lambda: schemas.STRING, {_aQN: _IApv, _sN: _iApv}),),
+)
+
+SECONDARY_INTERFACE_IPV6_ADDRESS_LIST: StaticSchema = (
+    16,
+    n0,
+    _SIIAL,
+    0,
+    (_me,),
+    ((SECONDARY_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
 )

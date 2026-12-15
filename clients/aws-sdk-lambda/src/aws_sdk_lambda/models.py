@@ -91,6 +91,8 @@ _registry = ModelRegistry(
         "CreateFunctionOutput": "CREATE_FUNCTION_OUTPUT",
         "CreateFunctionUrlConfigInput": "CREATE_FUNCTION_URL_CONFIG_INPUT",
         "CreateFunctionUrlConfigOutput": "CREATE_FUNCTION_URL_CONFIG_OUTPUT",
+        "CreateLayerInput": "CREATE_LAYER_INPUT",
+        "CreateLayerOutput": "CREATE_LAYER_OUTPUT",
         "DeadLetterConfig": "DEAD_LETTER_CONFIG",
         "DeleteAliasInput": "DELETE_ALIAS_INPUT",
         "DeleteAliasOutput": "DELETE_ALIAS_OUTPUT",
@@ -112,6 +114,8 @@ _registry = ModelRegistry(
         "DeleteFunctionOutput": "DELETE_FUNCTION_OUTPUT",
         "DeleteFunctionUrlConfigInput": "DELETE_FUNCTION_URL_CONFIG_INPUT",
         "DeleteFunctionUrlConfigOutput": "DELETE_FUNCTION_URL_CONFIG_OUTPUT",
+        "DeleteLayerInput": "DELETE_LAYER_INPUT",
+        "DeleteLayerOutput": "DELETE_LAYER_OUTPUT",
         "DeleteLayerVersionInput": "DELETE_LAYER_VERSION_INPUT",
         "DeleteLayerVersionOutput": "DELETE_LAYER_VERSION_OUTPUT",
         "DeleteProvisionedConcurrencyConfigInput": "DELETE_PROVISIONED_CONCURRENCY_CONFIG_INPUT",
@@ -212,6 +216,8 @@ _registry = ModelRegistry(
         "GetFunctionScalingConfigOutput": "GET_FUNCTION_SCALING_CONFIG_OUTPUT",
         "GetFunctionUrlConfigInput": "GET_FUNCTION_URL_CONFIG_INPUT",
         "GetFunctionUrlConfigOutput": "GET_FUNCTION_URL_CONFIG_OUTPUT",
+        "GetLayerInput": "GET_LAYER_INPUT",
+        "GetLayerOutput": "GET_LAYER_OUTPUT",
         "GetLayerVersionByArnInput": "GET_LAYER_VERSION_BY_ARN_INPUT",
         "GetLayerVersionByArnOutput": "GET_LAYER_VERSION_BY_ARN_OUTPUT",
         "GetLayerVersionInput": "GET_LAYER_VERSION_INPUT",
@@ -266,7 +272,11 @@ _registry = ModelRegistry(
         "LastUpdateStatus": "LAST_UPDATE_STATUS",
         "LastUpdateStatusReasonCode": "LAST_UPDATE_STATUS_REASON_CODE",
         "Layer": "LAYER",
+        "LayerLastUpdateStatusReasonCode": "LAYER_LAST_UPDATE_STATUS_REASON_CODE",
         "LayersListItem": "LAYERS_LIST_ITEM",
+        "LayerState": "LAYER_STATE",
+        "LayerStateFilter": "LAYER_STATE_FILTER",
+        "LayerStateReasonCode": "LAYER_STATE_REASON_CODE",
         "LayerVersionContentInput": "LAYER_VERSION_CONTENT_INPUT",
         "LayerVersionContentOutput": "LAYER_VERSION_CONTENT_OUTPUT",
         "LayerVersionsListItem": "LAYER_VERSIONS_LIST_ITEM",
@@ -436,6 +446,8 @@ _registry = ModelRegistry(
         "UpdateFunctionEventInvokeConfigOutput": "UPDATE_FUNCTION_EVENT_INVOKE_CONFIG_OUTPUT",
         "UpdateFunctionUrlConfigInput": "UPDATE_FUNCTION_URL_CONFIG_INPUT",
         "UpdateFunctionUrlConfigOutput": "UPDATE_FUNCTION_URL_CONFIG_OUTPUT",
+        "UpdateLayerInput": "UPDATE_LAYER_INPUT",
+        "UpdateLayerOutput": "UPDATE_LAYER_OUTPUT",
         "UpdateRuntimeOn": "UPDATE_RUNTIME_ON",
         "VpcConfig": "VPC_CONFIG",
         "VpcConfigResponse": "VPC_CONFIG_RESPONSE",
@@ -518,6 +530,8 @@ _registry = ModelRegistry(
             "CreateFunctionOutput",
             "CreateFunctionUrlConfigInput",
             "CreateFunctionUrlConfigOutput",
+            "CreateLayerInput",
+            "CreateLayerOutput",
             "DeadLetterConfig",
             "DeleteAliasInput",
             "DeleteAliasOutput",
@@ -539,6 +553,8 @@ _registry = ModelRegistry(
             "DeleteFunctionOutput",
             "DeleteFunctionUrlConfigInput",
             "DeleteFunctionUrlConfigOutput",
+            "DeleteLayerInput",
+            "DeleteLayerOutput",
             "DeleteLayerVersionInput",
             "DeleteLayerVersionOutput",
             "DeleteProvisionedConcurrencyConfigInput",
@@ -639,6 +655,8 @@ _registry = ModelRegistry(
             "GetFunctionScalingConfigOutput",
             "GetFunctionUrlConfigInput",
             "GetFunctionUrlConfigOutput",
+            "GetLayerInput",
+            "GetLayerOutput",
             "GetLayerVersionByArnInput",
             "GetLayerVersionByArnOutput",
             "GetLayerVersionInput",
@@ -690,6 +708,10 @@ _registry = ModelRegistry(
             "LastUpdateStatus",
             "LastUpdateStatusReasonCode",
             "Layer",
+            "LayerLastUpdateStatusReasonCode",
+            "LayerState",
+            "LayerStateFilter",
+            "LayerStateReasonCode",
             "LayerVersionContentInput",
             "LayerVersionContentOutput",
             "LayerVersionsListItem",
@@ -860,6 +882,8 @@ _registry = ModelRegistry(
             "UpdateFunctionEventInvokeConfigOutput",
             "UpdateFunctionUrlConfigInput",
             "UpdateFunctionUrlConfigOutput",
+            "UpdateLayerInput",
+            "UpdateLayerOutput",
             "UpdateRuntimeOn",
             "VpcConfig",
             "VpcConfigResponse",
@@ -884,6 +908,7 @@ _operation_names = (
     "CREATE_EVENT_SOURCE_MAPPING",
     "CREATE_FUNCTION",
     "CREATE_FUNCTION_URL_CONFIG",
+    "CREATE_LAYER",
     "DELETE_ALIAS",
     "DELETE_CAPACITY_PROVIDER",
     "DELETE_CODE_SIGNING_CONFIG",
@@ -894,6 +919,7 @@ _operation_names = (
     "DELETE_FUNCTION_CONCURRENCY",
     "DELETE_FUNCTION_EVENT_INVOKE_CONFIG",
     "DELETE_FUNCTION_URL_CONFIG",
+    "DELETE_LAYER",
     "DELETE_LAYER_VERSION",
     "DELETE_PROVISIONED_CONCURRENCY_CONFIG",
     "DELETE_RESOURCE_POLICY",
@@ -913,6 +939,7 @@ _operation_names = (
     "GET_FUNCTION_RECURSION_CONFIG",
     "GET_FUNCTION_SCALING_CONFIG",
     "GET_FUNCTION_URL_CONFIG",
+    "GET_LAYER",
     "GET_LAYER_VERSION",
     "GET_LAYER_VERSION_BY_ARN",
     "GET_LAYER_VERSION_POLICY",
@@ -966,6 +993,7 @@ _operation_names = (
     "UPDATE_FUNCTION_CONFIGURATION",
     "UPDATE_FUNCTION_EVENT_INVOKE_CONFIG",
     "UPDATE_FUNCTION_URL_CONFIG",
+    "UPDATE_LAYER",
 )
 for _operation_name in _operation_names:
     globals().pop(_operation_name, None)
@@ -1902,6 +1930,7 @@ _operation_data["PUBLISH_VERSION"] = (
 _operation_data["GET_ACCOUNT_SETTINGS"] = (
     "GET_ACCOUNT_SETTINGS",
     (
+        "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",
     ),
@@ -1930,10 +1959,56 @@ _operation_data["GET_RESOURCE_POLICY"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["CREATE_LAYER"] = (
+    "CREATE_LAYER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_LAYER"] = (
+    "DELETE_LAYER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_LAYER"] = (
+    "GET_LAYER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["LIST_LAYERS"] = (
     "LIST_LAYERS",
     (
         "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ServiceException",
+        "com.amazonaws.lambda#TooManyRequestsException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_LAYER"] = (
+    "UPDATE_LAYER",
+    (
+        "com.amazonaws.lambda#InvalidParameterValueException",
+        "com.amazonaws.lambda#ResourceConflictException",
+        "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",
     ),
@@ -2048,6 +2123,7 @@ _operation_data["REMOVE_PERMISSION"] = (
         "com.amazonaws.lambda#InvalidParameterValueException",
         "com.amazonaws.lambda#PreconditionFailedException",
         "com.amazonaws.lambda#PublicPolicyException",
+        "com.amazonaws.lambda#ResourceConflictException",
         "com.amazonaws.lambda#ResourceNotFoundException",
         "com.amazonaws.lambda#ServiceException",
         "com.amazonaws.lambda#TooManyRequestsException",

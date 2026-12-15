@@ -134,6 +134,7 @@ _OACPK = "OAuthCustomParametersKey"
 _OACPV = "OAuthCustomParametersValue"
 _OACP = "OAuthCustomParameters"
 _OADRU = "OAuthDefaultReturnUrl"
+_OAESD = "OAuthEnableScopeDiscovery"
 _OAGT = "OAuthGrantType"
 _CC_ = "CLIENT_CREDENTIALS"
 _AC_ = "AUTHORIZATION_CODE"
@@ -145,6 +146,7 @@ _OACPu = "OAuthCredentialProvider"
 _cPu = "customParameters"
 _gT = "grantType"
 _dRU = "defaultReturnUrl"
+_eSD = "enableScopeDiscovery"
 _JWTSA = "JWTSvidAudience"
 _JWTSAL = "JWTSvidAudienceList"
 _SSA = "SvidSigningAlgorithm"
@@ -728,6 +730,8 @@ O_AUTH_CUSTOM_PARAMETERS: StaticSchema = (
 
 O_AUTH_DEFAULT_RETURN_URL: StaticSchema = (3, n0, _OADRU, 0)
 
+O_AUTH_ENABLE_SCOPE_DISCOVERY: StaticSchema = (2, n0, _OAESD, 0)
+
 O_AUTH_GRANT_TYPE: StaticSchema = (
     14,
     n0,
@@ -748,13 +752,14 @@ O_AUTH_CREDENTIAL_PROVIDER: StaticSchema = (
     n0,
     _OACPu,
     0,
-    (_pAr, _sco, _cPu, _gT, _dRU),
+    (_pAr, _sco, _cPu, _gT, _dRU, _eSD),
     (
         (O_AUTH_CREDENTIAL_PROVIDER_ARN, 1),
         (O_AUTH_SCOPES, 1),
         (O_AUTH_CUSTOM_PARAMETERS, 0),
         (O_AUTH_GRANT_TYPE, {_smi: _CC_}),
         (O_AUTH_DEFAULT_RETURN_URL, 0),
+        (O_AUTH_ENABLE_SCOPE_DISCOVERY, 0),
     ),
 )
 

@@ -18,6 +18,9 @@ _smi = "smithy.api#input"
 _sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
+_smith = "smithy.api#error"
+_c = "client"
+_sE = "smithy.api#httpError"
 _T = "Type"
 _Me = "Message"
 _R = "Reason"
@@ -53,7 +56,6 @@ _NM = "NextMarker"
 _CT = "CheckpointToken"
 _CTl = "ClientToken"
 _DEA = "DurableExecutionArn"
-_TI = "TenantId"
 _smithya = "smithy.api#sensitive"
 _NADS = "NextAttemptDelaySeconds"
 _Id = "Id"
@@ -75,10 +77,8 @@ _CSD = "CallbackStartedDetails"
 _CSDa = "CallbackSucceededDetails"
 _CTOD = "CallbackTimedOutDetails"
 _CIFD = "ChainedInvokeFailedDetails"
-_EI = "EventInput"
 _CISD = "ChainedInvokeStartedDetails"
 _Inp = "Input"
-_EV = "ExecutedVersion"
 _CISDh = "ChainedInvokeStoppedDetails"
 _CISDha = "ChainedInvokeSucceededDetails"
 _CITOD = "ChainedInvokeTimedOutDetails"
@@ -258,79 +258,11 @@ _UUID = "UUID"
 _LPR = "LastProcessingResult"
 _STR = "StateTransitionReason"
 _CESM = "CreateEventSourceMapping"
-
-EVENT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _EI,
-    0,
-    (_Pa, _Tru),
-    ((lambda: schemas.INPUT_PAYLOAD, 0), (lambda: schemas.TRUNCATED, 0)),
-)
-
-CHAINED_INVOKE_STARTED_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CISD,
-    0,
-    (_FN, _TI, _Inp, _EV, _DEA),
-    (
-        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 1),
-        (lambda: schemas.TENANT_ID, 0),
-        (EVENT_INPUT, 0),
-        (lambda: schemas.VERSION_WITH_LATEST_PUBLISHED, 0),
-        (lambda: schemas.DURABLE_EXECUTION_ARN, 0),
-    ),
-)
-
-CHAINED_INVOKE_STOPPED_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CISDh,
-    0,
-    (_E,),
-    ((lambda: schemas.EVENT_ERROR, 1),),
-)
-
-CHAINED_INVOKE_SUCCEEDED_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CISDha,
-    0,
-    (_Re,),
-    ((lambda: schemas.EVENT_RESULT, 1),),
-)
-
-CHAINED_INVOKE_TIMED_OUT_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CITOD,
-    0,
-    (_E,),
-    ((lambda: schemas.EVENT_ERROR, 1),),
-)
-
-CONTEXT_FAILED_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CFDo,
-    0,
-    (_E,),
-    ((lambda: schemas.EVENT_ERROR, 1),),
-)
-
-CONTEXT_STARTED_DETAILS: StaticSchema = (18, n0, _CSDo, 0)
-
-CONTEXT_SUCCEEDED_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CSDon,
-    0,
-    (_Re,),
-    ((lambda: schemas.EVENT_RESULT, 1),),
-)
-
-EVENT_ID: StaticSchema = (7, n0, _EIv, {_sm: 1})
+_DESMI = "DeleteEventSourceMappingInput"
+_cDESMR = "com.amazonaws.lambda#DeleteEventSourceMappingRequest"
+_DESMO = "DeleteEventSourceMappingOutput"
+_RIUE = "ResourceInUseException"
+_DESM = "DeleteEventSourceMapping"
 
 EVENT_TYPE: StaticSchema = (
     14,
@@ -452,7 +384,7 @@ EXECUTION_STARTED_DETAILS: StaticSchema = (
     _ESD,
     0,
     (_Inp, _ETxe),
-    ((EVENT_INPUT, 1), (lambda: schemas.DURATION_SECONDS, 1)),
+    ((lambda: schemas.EVENT_INPUT, 1), (lambda: schemas.DURATION_SECONDS, 1)),
 )
 
 EXECUTION_STOPPED_DETAILS: StaticSchema = (
@@ -595,7 +527,7 @@ EVENT: StaticSchema = (
     (
         (EVENT_TYPE, 0),
         (lambda: schemas.OPERATION_SUB_TYPE, 0),
-        (EVENT_ID, {_sm: 1}),
+        (lambda: schemas.EVENT_ID, {_sm: 1}),
         (lambda: schemas.OPERATION_ID, 0),
         (lambda: schemas.OPERATION_NAME, 0),
         (lambda: schemas.EXECUTION_TIMESTAMP, 0),
@@ -605,20 +537,20 @@ EVENT: StaticSchema = (
         (EXECUTION_FAILED_DETAILS, 0),
         (EXECUTION_TIMED_OUT_DETAILS, 0),
         (EXECUTION_STOPPED_DETAILS, 0),
-        (CONTEXT_STARTED_DETAILS, 0),
-        (CONTEXT_SUCCEEDED_DETAILS, 0),
-        (CONTEXT_FAILED_DETAILS, 0),
+        (lambda: schemas.CONTEXT_STARTED_DETAILS, 0),
+        (lambda: schemas.CONTEXT_SUCCEEDED_DETAILS, 0),
+        (lambda: schemas.CONTEXT_FAILED_DETAILS, 0),
         (WAIT_STARTED_DETAILS, 0),
         (WAIT_SUCCEEDED_DETAILS, 0),
         (WAIT_CANCELLED_DETAILS, 0),
         (STEP_STARTED_DETAILS, 0),
         (STEP_SUCCEEDED_DETAILS, 0),
         (STEP_FAILED_DETAILS, 0),
-        (CHAINED_INVOKE_STARTED_DETAILS, 0),
-        (CHAINED_INVOKE_SUCCEEDED_DETAILS, 0),
+        (lambda: schemas.CHAINED_INVOKE_STARTED_DETAILS, 0),
+        (lambda: schemas.CHAINED_INVOKE_SUCCEEDED_DETAILS, 0),
         (lambda: schemas.CHAINED_INVOKE_FAILED_DETAILS, 0),
-        (CHAINED_INVOKE_TIMED_OUT_DETAILS, 0),
-        (CHAINED_INVOKE_STOPPED_DETAILS, 0),
+        (lambda: schemas.CHAINED_INVOKE_TIMED_OUT_DETAILS, 0),
+        (lambda: schemas.CHAINED_INVOKE_STOPPED_DETAILS, 0),
         (lambda: schemas.CALLBACK_STARTED_DETAILS, 0),
         (lambda: schemas.CALLBACK_SUCCEEDED_DETAILS, 0),
         (lambda: schemas.CALLBACK_FAILED_DETAILS, 0),
@@ -1273,3 +1205,123 @@ FILTER_CRITERIA_ERROR: StaticSchema = (
 )
 
 UUID_STRING: StaticSchema = (3, n0, _UUIDS, 0)
+
+DELETE_EVENT_SOURCE_MAPPING_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DESMI,
+    {_sSI: _cDESMR, _smi: None},
+    (_UUID,),
+    ((UUID_STRING, 9),),
+)
+
+DELETE_EVENT_SOURCE_MAPPING_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DESMO,
+    {_sSI: _cESMC, _smit: None},
+    (
+        _UUID,
+        _SPt,
+        _SPT,
+        _BS,
+        _MBWIS,
+        _PF,
+        _ESA,
+        _FCi,
+        _FCE,
+        _KMSKA,
+        _MCe,
+        _LC,
+        _SCc,
+        _FA,
+        _LM,
+        _LPR,
+        _Sta,
+        _STR,
+        _DCe,
+        _Top,
+        _Que,
+        _SACo,
+        _SMES,
+        _MRAIS,
+        _BBOFE,
+        _MRA,
+        _TWIS,
+        _FRTu,
+        _AMKESC,
+        _SMKESC,
+        _DDBESC,
+        _ESMA,
+        _PPC,
+    ),
+    (
+        (UUID_STRING, 0),
+        (EVENT_SOURCE_POSITION, 0),
+        (DATE, 0),
+        (BATCH_SIZE, 0),
+        (MAXIMUM_BATCHING_WINDOW_IN_SECONDS, 0),
+        (PARALLELIZATION_FACTOR, 0),
+        (lambda: schemas.ARN, 0),
+        (FILTER_CRITERIA, 0),
+        (FILTER_CRITERIA_ERROR, 0),
+        (lambda: schemas.KMS_KEY_ARN, 0),
+        (EVENT_SOURCE_MAPPING_METRICS_CONFIG, 0),
+        (EVENT_SOURCE_MAPPING_LOGGING_CONFIG, 0),
+        (SCALING_CONFIG, 0),
+        (lambda: schemas.FUNCTION_ARN, 0),
+        (DATE, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.STRING, 0),
+        (DESTINATION_CONFIG, 0),
+        (TOPICS, 0),
+        (QUEUES, 0),
+        (SOURCE_ACCESS_CONFIGURATIONS, 0),
+        (SELF_MANAGED_EVENT_SOURCE, 0),
+        (MAXIMUM_RECORD_AGE_IN_SECONDS, 0),
+        (BISECT_BATCH_ON_FUNCTION_ERROR, 0),
+        (MAXIMUM_RETRY_ATTEMPTS_EVENT_SOURCE_MAPPING, 0),
+        (TUMBLING_WINDOW_IN_SECONDS, 0),
+        (FUNCTION_RESPONSE_TYPE_LIST, 0),
+        (lambda: schemas.AMAZON_MANAGED_KAFKA_EVENT_SOURCE_CONFIG, 0),
+        (SELF_MANAGED_KAFKA_EVENT_SOURCE_CONFIG, 0),
+        (DOCUMENT_DB_EVENT_SOURCE_CONFIG, 0),
+        (EVENT_SOURCE_MAPPING_ARN, 0),
+        (PROVISIONED_POLLER_CONFIG, 0),
+    ),
+)
+
+DELETE_EVENT_SOURCE_MAPPING: StaticOperationSchema = (
+    23,
+    n0,
+    _DESM,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "DELETE",
+                "uri": "/2015-03-31/event-source-mappings/{UUID}",
+                "code": 202,
+            }
+        )
+    },
+    DELETE_EVENT_SOURCE_MAPPING_INPUT,
+    DELETE_EVENT_SOURCE_MAPPING_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
+        lambda: RESOURCE_IN_USE_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+RESOURCE_IN_USE_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _RIUE,
+    {_smith: _c, _sE: 400},
+    (_T, _Me),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
+)

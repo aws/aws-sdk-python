@@ -20,7 +20,6 @@ from ..models import (
     AvailabilityZoneAddressDict,
     BlockDeviceMapping,
     BlockDeviceMappingDict,
-    CancellationTerms,
     CustomerGateway,
     DestinationOptionsRequest,
     DestinationOptionsRequestDict,
@@ -58,8 +57,6 @@ from ..models import (
     InstanceEventWindow,
     InstanceEventWindowTimeRangeRequest,
     InstanceEventWindowTimeRangeRequestDict,
-    InstanceFlexCostAllocationPolicyDocument,
-    InstanceFlexCostAllocationPolicyDocumentDict,
     InstanceRequirementsRequest,
     InstanceRequirementsRequestDict,
     InternetGateway,
@@ -95,18 +92,13 @@ from ..models import (
     MetricCategory,
     ModificationQuoteCurrentConfiguration,
     ModificationTerms,
-    NatFlexCostAllocationPolicyDocument,
-    NatFlexCostAllocationPolicyDocumentDict,
     NatGateway,
-    NetworkAcl,
     NewDhcpConfiguration,
     NewDhcpConfigurationDict,
     OnDemandOptionsRequest,
     OnDemandOptionsRequestDict,
     OperatorRequest,
     OperatorRequestDict,
-    PcxFlexCostAllocationPolicyDocument,
-    PcxFlexCostAllocationPolicyDocumentDict,
     PerformanceFactorReference,
     PerformanceFactorReferenceDict,
     PerformanceFactorReferenceRequest,
@@ -143,6 +135,48 @@ from ..models import (
     Vpc,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class CancelImportTaskOutput(_SerdeShape):
+    """Dataclass for CancelImportTaskOutput structure."""
+
+    import_task_id: str | None = ...
+    """The ID of the task being canceled."""
+    previous_state: str | None = ...
+    """The current state of the task being canceled."""
+    state: str | None = ...
+    """The current state of the task being canceled."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CancellationTerms(_SerdeShape):
+    """
+    Describes the cancellation terms for cancelling a future-dated Capacity
+    Reservation during its commitment duration.
+    """
+
+    cancellation_type: str | None = ...
+    """
+    The type of cancellation charge. Possible values include
+    `commitment-wind-down`.
+    """
+    reservation_state: str | None = ...
+    """
+    The state that the Capacity Reservation will transition to after
+    cancellation.
+    """
+    committed_instance_count: int | None = ...
+    """The number of instances under commitment after cancellation."""
+    charge_commitment_duration_hours: int | None = ...
+    """The number of hours for which cancellation charges will apply."""
+    charge_end_date: datetime | None = ...
+    """The date and time at which cancellation charges will stop."""
 
 @dataclass(kw_only=True)
 class CancelledSpotInstanceRequest(_SerdeShape):
@@ -10736,151 +10770,3 @@ class CreateNetworkAclInputDict(TypedDict, total=False):
     """
     vpc_id: str | None
     """The ID of the VPC."""
-
-@dataclass(kw_only=True)
-class CreateNetworkAclOutput(_SerdeShape):
-    """Dataclass for CreateNetworkAclOutput structure."""
-
-    network_acl: NetworkAcl | None = ...
-    """Information about the network ACL."""
-    client_token: str | None = ...
-    """
-    Unique, case-sensitive identifier to ensure the idempotency of the
-    request. Only returned if a client token was provided in the request.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateNetworkingFlexCostAllocationPolicyInput(_SerdeShape):
-    """Dataclass for CreateNetworkingFlexCostAllocationPolicyInput structure."""
-
-    network_resource_type: str | None = ...
-    """
-    The type of network resource that the policy applies to. This parameter
-    is required. Valid values are `natgw` (NAT gateway), `pcx` (Amazon VPC
-    peering connection), and `ec2` (EC2 instance).
-
-    Specify the policy document that matches the resource type:
-    `NatFcaPolicyDocument` for `natgw`, `InstanceFcaPolicyDocument` for
-    `ec2`, or `PcxFcaPolicyDocument` for `pcx`. Don't specify a policy
-    document for a different resource type.
-    """
-    nat_fca_policy_document: NatFlexCostAllocationPolicyDocument | None = ...
-    """
-    The policy document that defines cost allocation for NAT gateways.
-    Provide this document when `NetworkResourceType` is `natgw`.
-    """
-    instance_fca_policy_document: InstanceFlexCostAllocationPolicyDocument | None = ...
-    """
-    The policy document that defines cost allocation for EC2 instances.
-    Provide this document when `NetworkResourceType` is `ec2`.
-    """
-    pcx_fca_policy_document: PcxFlexCostAllocationPolicyDocument | None = ...
-    """
-    The policy document that defines cost allocation for Amazon VPC peering
-    connections. Provide this document when `NetworkResourceType` is `pcx`.
-    """
-    show_back_enabled: bool | None = ...
-    """
-    Specifies whether showback reporting is enabled for the policy.
-
-    Default: `true`
-    """
-    description: str | None = ...
-    """
-    A description for the policy. The description can be up to 1024
-    characters long.
-    """
-    tag_specifications: list[TagSpecification] | None = ...
-    """The tags to assign to the policy."""
-    client_token: str | None = ...
-    """
-    Unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class CreateNetworkingFlexCostAllocationPolicyInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateNetworkingFlexCostAllocationPolicyInput`."""
-
-    network_resource_type: str | None
-    """
-    The type of network resource that the policy applies to. This parameter
-    is required. Valid values are `natgw` (NAT gateway), `pcx` (Amazon VPC
-    peering connection), and `ec2` (EC2 instance).
-
-    Specify the policy document that matches the resource type:
-    `NatFcaPolicyDocument` for `natgw`, `InstanceFcaPolicyDocument` for
-    `ec2`, or `PcxFcaPolicyDocument` for `pcx`. Don't specify a policy
-    document for a different resource type.
-    """
-    nat_fca_policy_document: (
-        NatFlexCostAllocationPolicyDocument
-        | NatFlexCostAllocationPolicyDocumentDict
-        | None
-    )
-    """
-    The policy document that defines cost allocation for NAT gateways.
-    Provide this document when `NetworkResourceType` is `natgw`.
-    """
-    instance_fca_policy_document: (
-        InstanceFlexCostAllocationPolicyDocument
-        | InstanceFlexCostAllocationPolicyDocumentDict
-        | None
-    )
-    """
-    The policy document that defines cost allocation for EC2 instances.
-    Provide this document when `NetworkResourceType` is `ec2`.
-    """
-    pcx_fca_policy_document: (
-        PcxFlexCostAllocationPolicyDocument
-        | PcxFlexCostAllocationPolicyDocumentDict
-        | None
-    )
-    """
-    The policy document that defines cost allocation for Amazon VPC peering
-    connections. Provide this document when `NetworkResourceType` is `pcx`.
-    """
-    show_back_enabled: bool | None
-    """
-    Specifies whether showback reporting is enabled for the policy.
-
-    Default: `true`
-    """
-    description: str | None
-    """
-    A description for the policy. The description can be up to 1024
-    characters long.
-    """
-    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
-    """The tags to assign to the policy."""
-    client_token: str | None
-    """
-    Unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. For more information, see [Ensuring
-    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
-
-    This field is autopopulated if not provided.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """

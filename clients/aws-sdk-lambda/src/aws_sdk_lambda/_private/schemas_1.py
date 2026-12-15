@@ -35,22 +35,12 @@ _me = "member"
 _APl = "AllowedPublishers"
 _Wa = "Warn"
 _E = "Error"
-_CPN = "CapacityProviderName"
-_CPSC = "CapacityProviderScalingConfig"
 _Ta = "Tags"
-_PT = "PropagateTags"
-_TC = "TelemetryConfig"
 _KMSKA = "KMSKeyArn"
-_CP = "CapacityProvider"
 _LM = "LastModified"
 _Mar = "Marker"
 _MI = "MaxItems"
 _NM = "NextMarker"
-_UCPI = "UpdateCapacityProviderInput"
-_cUCPR = "com.amazonaws.lambda#UpdateCapacityProviderRequest"
-_UCPO = "UpdateCapacityProviderOutput"
-_cUCPRo = "com.amazonaws.lambda#UpdateCapacityProviderResponse"
-_UCP = "UpdateCapacityProvider"
 _CSCI = "CodeSigningConfigId"
 _CSP = "CodeSigningPolicy"
 _En = "Enforce"
@@ -242,61 +232,23 @@ _ER = "EventResult"
 _CSDa = "CallbackSucceededDetails"
 _CTOD = "CallbackTimedOutDetails"
 _CIFD = "ChainedInvokeFailedDetails"
+_EI = "EventInput"
+_CISD = "ChainedInvokeStartedDetails"
+_Inp = "Input"
+_EV = "ExecutedVersion"
+_CISDh = "ChainedInvokeStoppedDetails"
+_CISDha = "ChainedInvokeSucceededDetails"
+_CITOD = "ChainedInvokeTimedOutDetails"
+_CFDo = "ContextFailedDetails"
+_CSDo = "ContextStartedDetails"
+_CSDon = "ContextSucceededDetails"
+_EIv = "EventId"
 _Eve = "Events"
 _GDEHO = "GetDurableExecutionHistoryOutput"
 _cGDEHRo = "com.amazonaws.lambda#GetDurableExecutionHistoryResponse"
 _GDEH = "GetDurableExecutionHistory"
 _B = "Blob"
-_FLu = "FunctionList"
-
-UPDATE_CAPACITY_PROVIDER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _UCPI,
-    {_sSI: _cUCPR, _smi: None},
-    (_CPN, _CPSC, _PT, _TC),
-    (
-        (lambda: schemas.CAPACITY_PROVIDER_NAME, 9),
-        (lambda: schemas.CAPACITY_PROVIDER_SCALING_CONFIG, 0),
-        (lambda: schemas.PROPAGATE_TAGS, 0),
-        (lambda: schemas.CAPACITY_PROVIDER_TELEMETRY_CONFIG, 0),
-    ),
-)
-
-UPDATE_CAPACITY_PROVIDER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _UCPO,
-    {_sSI: _cUCPRo, _smit: None},
-    (_CP,),
-    ((lambda: schemas.CAPACITY_PROVIDER, 1),),
-)
-
-UPDATE_CAPACITY_PROVIDER: StaticOperationSchema = (
-    23,
-    n0,
-    _UCP,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/2025-11-30/capacity-providers/{CapacityProviderName}",
-                "code": 202,
-            }
-        )
-    },
-    UPDATE_CAPACITY_PROVIDER_INPUT,
-    UPDATE_CAPACITY_PROVIDER_OUTPUT,
-    (
-        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
-        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-CODE_SIGNING_CONFIG_ID: StaticSchema = (3, n0, _CSCI, 0)
+_RP = "ResourcePolicy"
 
 CODE_SIGNING_POLICY: StaticSchema = (
     14,
@@ -365,7 +317,7 @@ CODE_SIGNING_CONFIG: StaticSchema = (
     0,
     (_CSCI, _CSCA, _D, _APl, _CSPo, _LM),
     (
-        (CODE_SIGNING_CONFIG_ID, 1),
+        (lambda: schemas.CODE_SIGNING_CONFIG_ID, 1),
         (CODE_SIGNING_CONFIG_ARN, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ALLOWED_PUBLISHERS, 1),
@@ -1318,13 +1270,72 @@ CHAINED_INVOKE_FAILED_DETAILS: StaticSchema = (
     ((EVENT_ERROR, 1),),
 )
 
+EVENT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _EI,
+    0,
+    (_Pa, _Tru),
+    ((INPUT_PAYLOAD, 0), (TRUNCATED, 0)),
+)
+
+CHAINED_INVOKE_STARTED_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _CISD,
+    0,
+    (_FN, _TI, _Inp, _EV, _DEA),
+    (
+        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 1),
+        (TENANT_ID, 0),
+        (EVENT_INPUT, 0),
+        (VERSION_WITH_LATEST_PUBLISHED, 0),
+        (DURABLE_EXECUTION_ARN, 0),
+    ),
+)
+
+CHAINED_INVOKE_STOPPED_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _CISDh,
+    0,
+    (_E,),
+    ((EVENT_ERROR, 1),),
+)
+
+CHAINED_INVOKE_SUCCEEDED_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _CISDha,
+    0,
+    (_Re,),
+    ((EVENT_RESULT, 1),),
+)
+
+CHAINED_INVOKE_TIMED_OUT_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _CITOD,
+    0,
+    (_E,),
+    ((EVENT_ERROR, 1),),
+)
+
+CONTEXT_FAILED_DETAILS: StaticSchema = (18, n0, _CFDo, 0, (_E,), ((EVENT_ERROR, 1),))
+
+CONTEXT_STARTED_DETAILS: StaticSchema = (18, n0, _CSDo, 0)
+
+CONTEXT_SUCCEEDED_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _CSDon,
+    0,
+    (_Re,),
+    ((EVENT_RESULT, 1),),
+)
+
+EVENT_ID: StaticSchema = (7, n0, _EIv, {_sm: 1})
+
 BLOB: StaticSchema = (1, n0, _B, 4)
 
-FUNCTION_LIST: StaticSchema = (
-    16,
-    n0,
-    _FLu,
-    0,
-    (_me,),
-    ((lambda: schemas.FUNCTION_CONFIGURATION, 0),),
-)
+RESOURCE_POLICY: StaticSchema = (3, n0, _RP, 0)

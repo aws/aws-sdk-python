@@ -179,6 +179,15 @@ from ..models import (
     _SerdeShape,
 )
 
+class RestApiMethod(UnknownEnumMixin, StrEnum):
+    GET = "GET"
+    DELETE = "DELETE"
+    HEAD = "HEAD"
+    OPTIONS = "OPTIONS"
+    PATCH = "PATCH"
+    PUT = "PUT"
+    POST = "POST"
+
 class ResultDestination(UnknownEnumMixin, StrEnum):
     """
     Where evaluation results are written: dedicated results log group
@@ -1895,13 +1904,10 @@ class StringValidationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class StripeConfigurationInput(_SerdeShape):
     """
-    Stripe configuration - a restricted key the merchant creates in the
-    Stripe Dashboard. Stripe documents these as restricted API keys:
-    https://docs.stripe.com/keys/restricted-api-keys The key is supplied
-    only as a Secrets Manager reference. AgentCore accepts a restricted key
-    (`rk_live_*` or `rk_test_*`) and rejects a secret key
-    (`sk_*`) or a publishable key (`pk_*`). Rotate by pointing
-    restrictedKeyConfig at a new secret version.
+    Stripe configuration: a restricted API key for the merchant's own
+    Stripe account. You create the restricted key in the Stripe Dashboard.
+    The key must be a restricted key (`rk_live_` or `rk_test_`); a secret
+    key (`sk_`) or a publishable key (`pk_`) is rejected.
     """
 
     restricted_key: str = ...
@@ -1913,9 +1919,14 @@ class StripeConfigurationInput(_SerdeShape):
     """
     restricted_key_source: str | None = ...
     """
-    Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for
-    the merchant. Optional --- supply restrictedKey inline and MANAGED is
-    implied, matching CoinbaseCDP and StripePrivy.
+    Where the restricted key is stored. If you provide `restrictedKey` and
+    omit this field, `MANAGED` is used.
+
+    - `MANAGED` - AgentCore stores the restricted key that you provide in
+      `restrictedKey`.
+
+    - `EXTERNAL` - The restricted key is in your own Amazon Web Services
+      Secrets Manager secret, referenced by `restrictedKeyConfig`.
     """
     restricted_key_config: SecretReference | None = ...
     """
@@ -1926,10 +1937,9 @@ class StripeConfigurationInput(_SerdeShape):
     """
     publishable_key: str | None = ...
     """
-    Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by
-    Stripe's design, so it is stored as a plain attribute on the provider
-    record, never in Secrets Manager. Its mode must match the restricted
-    key's (pk_test_ with rk_test_, pk_live_ with rk_live_).
+    The Stripe publishable key, which begins with `pk_live_` or `pk_test_`.
+    Optional. Its mode must match the restricted key's: use `pk_test_` with
+    `rk_test_` and `pk_live_` with `rk_live_`.
     """
 
 class StripeConfigurationInputDict(TypedDict, total=False):
@@ -1944,9 +1954,14 @@ class StripeConfigurationInputDict(TypedDict, total=False):
     """
     restricted_key_source: str | None
     """
-    Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for
-    the merchant. Optional --- supply restrictedKey inline and MANAGED is
-    implied, matching CoinbaseCDP and StripePrivy.
+    Where the restricted key is stored. If you provide `restrictedKey` and
+    omit this field, `MANAGED` is used.
+
+    - `MANAGED` - AgentCore stores the restricted key that you provide in
+      `restrictedKey`.
+
+    - `EXTERNAL` - The restricted key is in your own Amazon Web Services
+      Secrets Manager secret, referenced by `restrictedKeyConfig`.
     """
     restricted_key_config: SecretReference | SecretReferenceDict | None
     """
@@ -1957,21 +1972,16 @@ class StripeConfigurationInputDict(TypedDict, total=False):
     """
     publishable_key: str | None
     """
-    Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by
-    Stripe's design, so it is stored as a plain attribute on the provider
-    record, never in Secrets Manager. Its mode must match the restricted
-    key's (pk_test_ with rk_test_, pk_live_ with rk_live_).
+    The Stripe publishable key, which begins with `pk_live_` or `pk_test_`.
+    Optional. Its mode must match the restricted key's: use `pk_test_` with
+    `rk_test_` and `pk_live_` with `rk_live_`.
     """
 
 @dataclass(kw_only=True)
 class StripeConfigurationOutput(_SerdeShape):
     """
-    Stripe configuration output with secret ARNs Stripe configuration output
-    for a MANUAL provider. Scoped to MANUAL on purpose. A QUICK_CREATE
-    provider holds an OAuth access and refresh token and no restricted key,
-    so it needs its own output shape rather than reusing this one ---
-    sharing it would leave a caller unable to tell which credential members
-    to expect, since neither shape carries a mode discriminator.
+    Stripe configuration output, with the ARN of the secret that holds the
+    restricted key.
     """
 
     restricted_key_arn: Secret
@@ -1982,14 +1992,18 @@ class StripeConfigurationOutput(_SerdeShape):
     """
     restricted_key_json_key: str | None = ...
     """
-    The key within the Secrets Manager secret's JSON payload that holds the
-    restricted key. Present only when the secret stores the value under a
-    named key rather than as the whole payload.
+    The key in the secret's JSON value that holds the restricted key.
+    Present only when the secret stores the restricted key under a named
+    key.
     """
     restricted_key_source: str | None = ...
     """
-    Where the restricted key is stored: MANAGED (inline) or EXTERNAL
-    (Secrets Manager reference).
+    Where the restricted key is stored.
+
+    - `MANAGED` - AgentCore stores the restricted key.
+
+    - `EXTERNAL` - The restricted key is in your own Amazon Web Services
+      Secrets Manager secret.
     """
     connected_account_id: str | None = ...
     """
@@ -2001,11 +2015,7 @@ class StripeConfigurationOutput(_SerdeShape):
     account is NOT implemented, so do not rely on this field as a control.
     """
     publishable_key: str | None = ...
-    """
-    Stripe publishable key stored on the provider record. Present only when
-    the merchant supplied one at create/update. Public by design, so it is
-    echoed in plaintext, not as a secret ARN.
-    """
+    """The Stripe publishable key. Present only if you provided one."""
 
 @dataclass(kw_only=True)
 class StripePrivyConfigurationInput(_SerdeShape):

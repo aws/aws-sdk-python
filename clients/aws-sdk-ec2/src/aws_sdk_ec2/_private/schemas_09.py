@@ -84,6 +84,7 @@ _CO_ = "CAPACITY_OPTIMIZED"
 _COP = "CAPACITY_OPTIMIZED_PRIORITIZED"
 _PCO = "PRICE_CAPACITY_OPTIMIZED"
 _AITS = "AllowedInstanceTypeSet"
+_IIn = "InstanceIds"
 _DOI = "DhcpOptionsId"
 _IIP = "IamInstanceProfile"
 _KKI = "KmsKeyId"
@@ -419,6 +420,10 @@ _eM = "errorMessage"
 _CFES = "CreateFleetErrorsSet"
 _FIl = "FleetId"
 _IISn = "InstanceIdsSet"
+_CFIre = "CreateFleetInstance"
+_iIns = "instanceIds"
+_Pla = "Platform"
+_plat = "platform"
 _CFO = "CreateFleetOutput"
 _cCFRo = "com.amazonaws.ec2#CreateFleetResult"
 _fIl = "fleetId"
@@ -1487,6 +1492,24 @@ INSTANCE_IDS_SET: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.INSTANCE_ID, {_sN: _i}),),
+)
+
+CREATE_FLEET_INSTANCE: StaticSchema = (
+    18,
+    n0,
+    _CFIre,
+    0,
+    (_LTAO, _Li, _IIn, _IT, _Pla, _AZI, _AZ, _SIu),
+    (
+        (LAUNCH_TEMPLATE_AND_OVERRIDES_RESPONSE, {_aQN: _LTAO, _sN: _lTAO}),
+        (INSTANCE_LIFECYCLE, {_aQN: _Li, _sN: _lif}),
+        (INSTANCE_IDS_SET, {_aQN: _IIn, _sN: _iIns}),
+        (lambda: schemas.INSTANCE_TYPE, {_aQN: _IT, _sN: _iT}),
+        (lambda: schemas.PLATFORM_VALUES, {_aQN: _Pla, _sN: _plat}),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
+        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
+    ),
 )
 
 INTERNET_GATEWAY: StaticSchema = (

@@ -8,6 +8,7 @@ from . import schemas
 
 
 n0 = "com.amazonaws.lambda"
+_sV = "smithy.api#enumValue"
 _s = "smithy.api#required"
 _sm = "smithy.api#default"
 _SI = "StatementId"
@@ -35,6 +36,12 @@ _V = "Version"
 _me = "member"
 _E = "Error"
 _Ta = "Tags"
+_No = "None"
+_Pe = "Pending"
+_Ac = "Active"
+_Fa = "Failed"
+_Del = "Deleting"
+_Sta = "State"
 _LM = "LastModified"
 _Mar = "Marker"
 _MI = "MaxItems"
@@ -55,9 +62,14 @@ _SOV = "S3ObjectVersion"
 _ZF = "ZipFile"
 _LVA = "LayerVersionArn"
 _La = "Layers"
+_LUS = "LastUpdateStatus"
+_LUSR = "LastUpdateStatusReason"
+_LUSRC = "LastUpdateStatusReasonCode"
 _CSod = "CodeSize"
 _SPVAi = "SigningProfileVersionArn"
 _SJA = "SigningJobArn"
+_SR = "StateReason"
+_SRCt = "StateReasonCode"
 _CSode = "CodeSha256"
 _RSO = "ResolvedS3Object"
 _Lo = "Location"
@@ -66,35 +78,32 @@ _RPCE = "RequestedProvisionedConcurrentExecutions"
 _APCE = "AvailableProvisionedConcurrentExecutions"
 _APCEl = "AllocatedProvisionedConcurrentExecutions"
 _SRt = "StatusReason"
-_GFEICI = "GetFunctionEventInvokeConfigInput"
-_cGFEICR = "com.amazonaws.lambda#GetFunctionEventInvokeConfigRequest"
 _MEAIS = "MaximumEventAgeInSeconds"
-_GFEICO = "GetFunctionEventInvokeConfigOutput"
 _cFEIC = "com.amazonaws.lambda#FunctionEventInvokeConfig"
-_GFEIC = "GetFunctionEventInvokeConfig"
-_GRPI = "GetResourcePolicyInput"
-_cGRPR = "com.amazonaws.lambda#GetResourcePolicyRequest"
-_RP = "ResourcePolicy"
-_GRPO = "GetResourcePolicyOutput"
-_cGRPRo = "com.amazonaws.lambda#GetResourcePolicyResponse"
-_GRP = "GetResourcePolicy"
-_MLLI = "MaxLayerListItems"
+_LAa = "LayerArn"
+_LSF = "LayerStateFilter"
+_LSFa = "LayerStateFilters"
 _LLI = "ListLayersInput"
 _cLLR = "com.amazonaws.lambda#ListLayersRequest"
 _CAo = "CompatibleArchitecture"
 _CR = "CompatibleRuntime"
+_State = "States"
 _CAom = "CompatibleArchitectures"
 _CRo = "CompatibleRuntimes"
 _LI = "LicenseInfo"
 _LVLI = "LayerVersionsListItem"
 _CDr = "CreatedDate"
-_LAa = "LayerArn"
 _LLIa = "LayersListItem"
 _LMV = "LatestMatchingVersion"
 _LLa = "LayersList"
 _LLO = "ListLayersOutput"
 _cLLRo = "com.amazonaws.lambda#ListLayersResponse"
 _LLi = "ListLayers"
+_ULI = "UpdateLayerInput"
+_cULR = "com.amazonaws.lambda#UpdateLayerRequest"
+_ULO = "UpdateLayerOutput"
+_cULRo = "com.amazonaws.lambda#UpdateLayerResponse"
+_ULp = "UpdateLayer"
 _DLVI = "DeleteLayerVersionInput"
 _cDLVR = "com.amazonaws.lambda#DeleteLayerVersionRequest"
 _DLVO = "DeleteLayerVersionOutput"
@@ -217,116 +226,42 @@ _aw = "aws.api#service"
 _aws = "aws.auth#sigv4"
 _aJ = "aws.protocols#restJson1"
 
-GET_FUNCTION_EVENT_INVOKE_CONFIG_INPUT: StaticSchema = (
-    18,
+LAYER_STATE_FILTER: StaticSchema = (
+    14,
     n0,
-    _GFEICI,
-    {_sSI: _cGFEICR, _smi: None},
-    (_FN, _Q),
+    _LSF,
+    0,
+    (_No, _Ac, _Del, _Fa, _Pe),
     (
-        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 9),
-        (lambda: schemas.NUMERIC_LATEST_PUBLISHED_OR_ALIAS_QUALIFIER, {_sQ: _Q}),
+        (-1, {_sV: _No}),
+        (-1, {_sV: _Ac}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _Fa}),
+        (-1, {_sV: _Pe}),
     ),
 )
 
-GET_FUNCTION_EVENT_INVOKE_CONFIG_OUTPUT: StaticSchema = (
-    18,
+LAYER_STATE_FILTERS: StaticSchema = (
+    16,
     n0,
-    _GFEICO,
-    {_sSI: _cFEIC, _smit: None},
-    (_LM, _FA, _MRA, _MEAIS, _DCe),
-    (
-        (lambda: schemas.DATE, 0),
-        (lambda: schemas.FUNCTION_ARN, 0),
-        (lambda: MAXIMUM_RETRY_ATTEMPTS, 0),
-        (lambda: MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
-        (lambda: schemas.DESTINATION_CONFIG, 0),
-    ),
+    _LSFa,
+    0,
+    (_me,),
+    ((LAYER_STATE_FILTER, 0),),
 )
-
-GET_FUNCTION_EVENT_INVOKE_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _GFEIC,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2019-09-25/functions/{FunctionName}/event-invoke-config",
-                "code": 200,
-            }
-        )
-    },
-    GET_FUNCTION_EVENT_INVOKE_CONFIG_INPUT,
-    GET_FUNCTION_EVENT_INVOKE_CONFIG_OUTPUT,
-    (
-        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-MAXIMUM_EVENT_AGE_IN_SECONDS: StaticSchema = (7, n0, _MEAIS, 0)
-
-MAXIMUM_RETRY_ATTEMPTS: StaticSchema = (7, n0, _MRA, 0)
-
-GET_RESOURCE_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GRPI,
-    {_sSI: _cGRPR, _smi: None},
-    (_RAe,),
-    ((lambda: schemas.POLICY_RESOURCE_ARN, 9),),
-)
-
-GET_RESOURCE_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GRPO,
-    {_sSI: _cGRPRo, _smit: None},
-    (_Po, _RI),
-    ((lambda: RESOURCE_POLICY, 0), (lambda: schemas.REVISION_ID, 0)),
-)
-
-GET_RESOURCE_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _GRP,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2026-07-09/resource-policy/{ResourceArn}",
-                "code": 200,
-            }
-        )
-    },
-    GET_RESOURCE_POLICY_INPUT,
-    GET_RESOURCE_POLICY_OUTPUT,
-    (
-        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-RESOURCE_POLICY: StaticSchema = (3, n0, _RP, 0)
-
-MAX_LAYER_LIST_ITEMS: StaticSchema = (7, n0, _MLLI, 0)
 
 LIST_LAYERS_INPUT: StaticSchema = (
     18,
     n0,
     _LLI,
     {_sSI: _cLLR, _smi: None},
-    (_CAo, _CR, _Mar, _MI),
+    (_CAo, _CR, _Mar, _MI, _State),
     (
         (lambda: schemas.ARCHITECTURE, {_sQ: _CAo}),
         (lambda: schemas.RUNTIME, {_sQ: _CR}),
         (lambda: schemas.STRING, {_sQ: _Mar}),
-        (MAX_LAYER_LIST_ITEMS, {_sQ: _MI}),
+        (lambda: schemas.MAX_LAYER_LIST_ITEMS, {_sQ: _MI}),
+        (LAYER_STATE_FILTERS, {_sQ: _State}),
     ),
 )
 
@@ -394,20 +329,71 @@ LAYER_VERSIONS_LIST_ITEM: StaticSchema = (
     ),
 )
 
-LAYER_ARN: StaticSchema = (3, n0, _LAa, 0)
-
-LAYER_NAME: StaticSchema = (3, n0, _LN, 0)
-
 LAYERS_LIST_ITEM: StaticSchema = (
     18,
     n0,
     _LLIa,
     0,
-    (_LN, _LAa, _LMV),
-    ((LAYER_NAME, 0), (LAYER_ARN, 0), (LAYER_VERSIONS_LIST_ITEM, 0)),
+    (_LN, _LAa, _D, _Sta, _LMV),
+    (
+        (lambda: schemas.LAYER_NAME, 0),
+        (lambda: schemas.LAYER_ARN, 0),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.LAYER_STATE, 0),
+        (LAYER_VERSIONS_LIST_ITEM, 0),
+    ),
 )
 
 LAYERS_LIST: StaticSchema = (16, n0, _LLa, 0, (_me,), ((LAYERS_LIST_ITEM, 0),))
+
+UPDATE_LAYER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ULI,
+    {_sSI: _cULR, _smi: None},
+    (_LN, _D),
+    ((lambda: schemas.LAYER_NAME_OR_ARN, 9), (lambda: schemas.DESCRIPTION, 0)),
+)
+
+UPDATE_LAYER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ULO,
+    {_sSI: _cULRo, _smit: None},
+    (_LN, _LAa, _D, _Sta, _LM, _SR, _SRCt, _LUS, _LUSR, _LUSRC),
+    (
+        (lambda: schemas.LAYER_NAME, 0),
+        (lambda: schemas.LAYER_ARN, 0),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.LAYER_STATE, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STATE_REASON, 0),
+        (lambda: schemas.LAYER_STATE_REASON_CODE, 0),
+        (lambda: schemas.LAST_UPDATE_STATUS, 0),
+        (lambda: schemas.LAST_UPDATE_STATUS_REASON, 0),
+        (lambda: schemas.LAYER_LAST_UPDATE_STATUS_REASON_CODE, 0),
+    ),
+)
+
+UPDATE_LAYER: StaticOperationSchema = (
+    23,
+    n0,
+    _ULp,
+    {
+        _smithy: MappingProxyType(
+            {"method": "PUT", "uri": "/2018-10-31/layers/{LayerName}", "code": 202}
+        )
+    },
+    UPDATE_LAYER_INPUT,
+    UPDATE_LAYER_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 DELETE_LAYER_VERSION_INPUT: StaticSchema = (
     18,
@@ -466,7 +452,7 @@ GET_LAYER_VERSION_OUTPUT: StaticSchema = (
     (_Cont, _LAa, _LVA, _D, _CDr, _V, _CAom, _CRo, _LI),
     (
         (lambda: LAYER_VERSION_CONTENT_OUTPUT, 0),
-        (LAYER_ARN, 0),
+        (lambda: schemas.LAYER_ARN, 0),
         (lambda: schemas.LAYER_VERSION_ARN, 0),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.TIMESTAMP, 0),
@@ -533,7 +519,7 @@ GET_LAYER_VERSION_BY_ARN_OUTPUT: StaticSchema = (
     (_Cont, _LAa, _LVA, _D, _CDr, _V, _CAom, _CRo, _LI),
     (
         (LAYER_VERSION_CONTENT_OUTPUT, 0),
-        (LAYER_ARN, 0),
+        (lambda: schemas.LAYER_ARN, 0),
         (lambda: schemas.LAYER_VERSION_ARN, 0),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.TIMESTAMP, 0),
@@ -622,7 +608,7 @@ LIST_LAYER_VERSIONS_INPUT: StaticSchema = (
         (lambda: schemas.RUNTIME, {_sQ: _CR}),
         (lambda: schemas.LAYER_NAME_OR_ARN, 9),
         (lambda: schemas.STRING, {_sQ: _Mar}),
-        (MAX_LAYER_LIST_ITEMS, {_sQ: _MI}),
+        (lambda: schemas.MAX_LAYER_LIST_ITEMS, {_sQ: _MI}),
     ),
 )
 
@@ -706,7 +692,7 @@ PUBLISH_LAYER_VERSION_OUTPUT: StaticSchema = (
     (_Cont, _LAa, _LVA, _D, _CDr, _V, _CAom, _CRo, _LI),
     (
         (LAYER_VERSION_CONTENT_OUTPUT, 0),
-        (LAYER_ARN, 0),
+        (lambda: schemas.LAYER_ARN, 0),
         (lambda: schemas.LAYER_VERSION_ARN, 0),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.TIMESTAMP, 0),
@@ -843,8 +829,8 @@ FUNCTION_EVENT_INVOKE_CONFIG: StaticSchema = (
     (
         (lambda: schemas.DATE, 0),
         (lambda: schemas.FUNCTION_ARN, 0),
-        (MAXIMUM_RETRY_ATTEMPTS, 0),
-        (MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
+        (lambda: schemas.MAXIMUM_RETRY_ATTEMPTS, 0),
+        (lambda: schemas.MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
         (lambda: schemas.DESTINATION_CONFIG, 0),
     ),
 )
@@ -934,6 +920,7 @@ REMOVE_PERMISSION: StaticOperationSchema = (
         lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
         lambda: schemas.PRECONDITION_FAILED_EXCEPTION,
         lambda: schemas.PUBLIC_POLICY_EXCEPTION,
+        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
@@ -1102,8 +1089,8 @@ PUT_FUNCTION_EVENT_INVOKE_CONFIG_INPUT: StaticSchema = (
     (
         (lambda: schemas.NAMESPACED_FUNCTION_NAME, 9),
         (lambda: schemas.NUMERIC_LATEST_PUBLISHED_OR_ALIAS_QUALIFIER, {_sQ: _Q}),
-        (MAXIMUM_RETRY_ATTEMPTS, 0),
-        (MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
+        (lambda: schemas.MAXIMUM_RETRY_ATTEMPTS, 0),
+        (lambda: schemas.MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
         (lambda: schemas.DESTINATION_CONFIG, 0),
     ),
 )
@@ -1117,8 +1104,8 @@ PUT_FUNCTION_EVENT_INVOKE_CONFIG_OUTPUT: StaticSchema = (
     (
         (lambda: schemas.DATE, 0),
         (lambda: schemas.FUNCTION_ARN, 0),
-        (MAXIMUM_RETRY_ATTEMPTS, 0),
-        (MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
+        (lambda: schemas.MAXIMUM_RETRY_ATTEMPTS, 0),
+        (lambda: schemas.MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
         (lambda: schemas.DESTINATION_CONFIG, 0),
     ),
 )
@@ -1155,7 +1142,7 @@ PUT_RESOURCE_POLICY_INPUT: StaticSchema = (
     (_RAe, _Po, _RI),
     (
         (lambda: schemas.POLICY_RESOURCE_ARN, 9),
-        (RESOURCE_POLICY, 1),
+        (lambda: schemas.RESOURCE_POLICY, 1),
         (lambda: schemas.REVISION_ID, 0),
     ),
 )
@@ -1166,7 +1153,7 @@ PUT_RESOURCE_POLICY_OUTPUT: StaticSchema = (
     _PRPO,
     {_sSI: _cPRPRo, _smit: None},
     (_Po, _RI),
-    ((RESOURCE_POLICY, 0), (lambda: schemas.REVISION_ID, 0)),
+    ((lambda: schemas.RESOURCE_POLICY, 0), (lambda: schemas.REVISION_ID, 0)),
 )
 
 PUT_RESOURCE_POLICY: StaticOperationSchema = (
@@ -1412,8 +1399,8 @@ UPDATE_FUNCTION_EVENT_INVOKE_CONFIG_INPUT: StaticSchema = (
     (
         (lambda: schemas.NAMESPACED_FUNCTION_NAME, 9),
         (lambda: schemas.NUMERIC_LATEST_PUBLISHED_OR_ALIAS_QUALIFIER, {_sQ: _Q}),
-        (MAXIMUM_RETRY_ATTEMPTS, 0),
-        (MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
+        (lambda: schemas.MAXIMUM_RETRY_ATTEMPTS, 0),
+        (lambda: schemas.MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
         (lambda: schemas.DESTINATION_CONFIG, 0),
     ),
 )
@@ -1427,8 +1414,8 @@ UPDATE_FUNCTION_EVENT_INVOKE_CONFIG_OUTPUT: StaticSchema = (
     (
         (lambda: schemas.DATE, 0),
         (lambda: schemas.FUNCTION_ARN, 0),
-        (MAXIMUM_RETRY_ATTEMPTS, 0),
-        (MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
+        (lambda: schemas.MAXIMUM_RETRY_ATTEMPTS, 0),
+        (lambda: schemas.MAXIMUM_EVENT_AGE_IN_SECONDS, 0),
         (lambda: schemas.DESTINATION_CONFIG, 0),
     ),
 )

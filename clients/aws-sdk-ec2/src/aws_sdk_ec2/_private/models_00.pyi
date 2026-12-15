@@ -5627,6 +5627,13 @@ class AvailableCapacity(_SerdeShape):
     Host.
     """
 
+class AwsOrganizationsFeature(UnknownEnumMixin, StrEnum):
+    IMAGE_ORGANIZATION_PATH_STAMPING = "image-organization-path-stamping"
+
+class AwsOrganizationsFeatureStateValue(UnknownEnumMixin, StrEnum):
+    ENABLED = "enabled"
+    DISABLED = "disabled"
+
 class BandwidthWeightingType(UnknownEnumMixin, StrEnum):
     DEFAULT = "default"
     VPC_1 = "vpc-1"
@@ -6575,45 +6582,3 @@ class CancelImportTaskInputDict(TypedDict, total=False):
     """
     import_task_id: str | None
     """The ID of the import image or import snapshot task to be canceled."""
-
-@dataclass(kw_only=True)
-class CancelImportTaskOutput(_SerdeShape):
-    """Dataclass for CancelImportTaskOutput structure."""
-
-    import_task_id: str | None = ...
-    """The ID of the task being canceled."""
-    previous_state: str | None = ...
-    """The current state of the task being canceled."""
-    state: str | None = ...
-    """The current state of the task being canceled."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CancellationTerms(_SerdeShape):
-    """
-    Describes the cancellation terms for cancelling a future-dated Capacity
-    Reservation during its commitment duration.
-    """
-
-    cancellation_type: str | None = ...
-    """
-    The type of cancellation charge. Possible values include
-    `commitment-wind-down`.
-    """
-    reservation_state: str | None = ...
-    """
-    The state that the Capacity Reservation will transition to after
-    cancellation.
-    """
-    committed_instance_count: int | None = ...
-    """The number of instances under commitment after cancellation."""
-    charge_commitment_duration_hours: int | None = ...
-    """The number of hours for which cancellation charges will apply."""
-    charge_end_date: datetime | None = ...
-    """The date and time at which cancellation charges will stop."""

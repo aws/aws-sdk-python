@@ -168,7 +168,6 @@ _OK_ = "OK"
 _IMPAIRED = "IMPAIRED"
 _smithy = "smithy.waiters#waitable"
 _mR = "maxResults"
-_CVCSl = "ClientVpnConnectionSet"
 _CVEIL = "ClientVpnEndpointIdList"
 _DCVEMR = "DescribeClientVpnEndpointMaxResults"
 _DCVEIe = "DescribeClientVpnEndpointsInput"
@@ -414,6 +413,15 @@ _eTSx = "exportTaskSet"
 _DET = "DescribeExportTasks"
 _FLIIL = "FastLaunchImageIdList"
 _DFLIRMR = "DescribeFastLaunchImagesRequestMaxResults"
+_DFLII = "DescribeFastLaunchImagesInput"
+_cDFLIR = "com.amazonaws.ec2#DescribeFastLaunchImagesRequest"
+_IIma = "ImageIds"
+_DFLIO = "DescribeFastLaunchImagesOutput"
+_cDFLIRo = "com.amazonaws.ec2#DescribeFastLaunchImagesResult"
+_FLIa = "FastLaunchImages"
+_FLISa = "FastLaunchImageSet"
+_fLISa = "fastLaunchImageSet"
+_DFLIe = "DescribeFastLaunchImages"
 
 DISK_IMAGE_FORMAT: StaticSchema = (
     14,
@@ -422,15 +430,6 @@ DISK_IMAGE_FORMAT: StaticSchema = (
     0,
     (_VMDK, _RAW, _VHD),
     ((-1, {_sV: _VMDK}), (-1, {_sV: _RAW}), (-1, {_sV: _VHD})),
-)
-
-CLIENT_VPN_CONNECTION_SET: StaticSchema = (
-    16,
-    n0,
-    _CVCSl,
-    0,
-    (_me,),
-    ((lambda: schemas.CLIENT_VPN_CONNECTION, {_sN: _i}),),
 )
 
 CLIENT_VPN_ENDPOINT_ID_LIST: StaticSchema = (
@@ -1818,3 +1817,43 @@ FAST_LAUNCH_IMAGE_ID_LIST: StaticSchema = (
 )
 
 DESCRIBE_FAST_LAUNCH_IMAGES_REQUEST_MAX_RESULTS: StaticSchema = (7, n0, _DFLIRMR, 0)
+
+DESCRIBE_FAST_LAUNCH_IMAGES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DFLII,
+    {_sSI: _cDFLIR, _sm: None},
+    (_IIma, _Fil, _MR, _NTex, _DR),
+    (
+        (FAST_LAUNCH_IMAGE_ID_LIST, {_sN: _IIm}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (DESCRIBE_FAST_LAUNCH_IMAGES_REQUEST_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DESCRIBE_FAST_LAUNCH_IMAGES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DFLIO,
+    {_sSI: _cDFLIRo, _smit: None},
+    (_FLIa, _NTex),
+    (
+        (
+            lambda: schemas.DESCRIBE_FAST_LAUNCH_IMAGES_SUCCESS_SET,
+            {_aQN: _FLISa, _sN: _fLISa},
+        ),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_FAST_LAUNCH_IMAGES: StaticOperationSchema = (
+    23,
+    n0,
+    _DFLIe,
+    0,
+    DESCRIBE_FAST_LAUNCH_IMAGES_INPUT,
+    DESCRIBE_FAST_LAUNCH_IMAGES_OUTPUT,
+    (),
+)

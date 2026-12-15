@@ -3961,6 +3961,150 @@ class RDSClient(AwsClient[RDSConfig]):
         )
 
     @_overload
+    def wait_until_branch_available(
+        self,
+        request: _models.DescribeBranchesInput | _models.DescribeBranchesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeBranchesOutput | None: ...
+
+    @_overload
+    def wait_until_branch_available(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeBranchesInputDict],
+    ) -> _models.DescribeBranchesOutput | None:
+        """
+        Polls `describe_branches` until the BranchAvailable waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 60.
+
+        Returns:
+            The matching `DescribeBranchesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_branch_available(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeBranchesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_BRANCHES, args, kwargs),
+                _models.DESCRIBE_BRANCHES,
+            ),
+            _models.DESCRIBE_BRANCHES,
+            self.describe_branches,
+            "BranchAvailable",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_branch_deleted(
+        self,
+        request: _models.DescribeBranchesInput | _models.DescribeBranchesInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeBranchesOutput | None: ...
+
+    @_overload
+    def wait_until_branch_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeBranchesInputDict],
+    ) -> _models.DescribeBranchesOutput | None:
+        """
+        Polls `describe_branches` until the BranchDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 60.
+
+        Returns:
+            The matching `DescribeBranchesOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_branch_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeBranchesOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_BRANCHES, args, kwargs),
+                _models.DESCRIBE_BRANCHES,
+            ),
+            _models.DESCRIBE_BRANCHES,
+            self.describe_branches,
+            "BranchDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
     def describe_certificates(
         self,
         request: _models.DescribeCertificatesInput
@@ -4292,6 +4436,150 @@ class RDSClient(AwsClient[RDSConfig]):
             output_token=("marker",),
             items=("data_groups",),
             stop_on_same_token=stop_on_same_token,
+        )
+
+    @_overload
+    def wait_until_data_group_active(
+        self,
+        request: _models.DescribeDataGroupsInput | _models.DescribeDataGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDataGroupsOutput | None: ...
+
+    @_overload
+    def wait_until_data_group_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDataGroupsInputDict],
+    ) -> _models.DescribeDataGroupsOutput | None:
+        """
+        Polls `describe_data_groups` until the DataGroupActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDataGroupsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_data_group_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDataGroupsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DATA_GROUPS, args, kwargs),
+                _models.DESCRIBE_DATA_GROUPS,
+            ),
+            _models.DESCRIBE_DATA_GROUPS,
+            self.describe_data_groups,
+            "DataGroupActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    def wait_until_data_group_deleted(
+        self,
+        request: _models.DescribeDataGroupsInput | _models.DescribeDataGroupsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.DescribeDataGroupsOutput | None: ...
+
+    @_overload
+    def wait_until_data_group_deleted(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.DescribeDataGroupsInputDict],
+    ) -> _models.DescribeDataGroupsOutput | None:
+        """
+        Polls `describe_data_groups` until the DataGroupDeleted waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 15.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 1800.
+
+        Returns:
+            The matching `DescribeDataGroupsOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    def wait_until_data_group_deleted(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.DescribeDataGroupsOutput | None:
+        return wait(
+            self._build_input(
+                self._select_input(_models.DESCRIBE_DATA_GROUPS, args, kwargs),
+                _models.DESCRIBE_DATA_GROUPS,
+            ),
+            _models.DESCRIBE_DATA_GROUPS,
+            self.describe_data_groups,
+            "DataGroupDeleted",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload

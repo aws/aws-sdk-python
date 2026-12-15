@@ -37,7 +37,6 @@ _PIo = "PoolId"
 _pIo = "poolId"
 _OA = "OutpostArn"
 _HI = "HostIds"
-_IPAI = "IpamPoolAllocationId"
 _IIp = "IpamId"
 _IRDI = "IpamResourceDiscoveryId"
 _IRDAI = "IpamResourceDiscoveryAssociationId"
@@ -64,6 +63,8 @@ _kPI = "keyPairId"
 _kN = "keyName"
 _KFe = "KeyFingerprint"
 _kF = "keyFingerprint"
+_MCI = "MetricCategoryId"
+_MCIe = "MetricCategoryIds"
 _RAes = "ResolveAlias"
 _LTV = "LaunchTemplateVersion"
 _LGVIGI = "LocalGatewayVirtualInterfaceGroupId"
@@ -83,16 +84,6 @@ _nT = "nextToken"
 _smithy = "smithy.waiters#waitable"
 _PIoo = "PoolIds"
 _IMR = "IncludeManagedResources"
-_DIPAMR = "DescribeIpamPoolAllocationsMaxResults"
-_DIPAI = "DescribeIpamPoolAllocationsInput"
-_cDIPAR = "com.amazonaws.ec2#DescribeIpamPoolAllocationsRequest"
-_IPAIp = "IpamPoolAllocationIds"
-_IPASp = "IpamPoolAllocationSet"
-_DIPAO = "DescribeIpamPoolAllocationsOutput"
-_cDIPARo = "com.amazonaws.ec2#DescribeIpamPoolAllocationsResult"
-_IPApam = "IpamPoolAllocations"
-_iPAS = "ipamPoolAllocationSet"
-_DIPA = "DescribeIpamPoolAllocations"
 _DIPIesc = "DescribeIpamPoolsInput"
 _cDIPRomamaz = "com.amazonaws.ec2#DescribeIpamPoolsRequest"
 _IPIpam = "IpamPoolIds"
@@ -330,51 +321,22 @@ _mMTS = "macModificationTaskSet"
 _DMMT = "DescribeMacModificationTasks"
 _DMPLIe = "DescribeManagedPrefixListsInput"
 _cDMPLRom = "com.amazonaws.ec2#DescribeManagedPrefixListsRequest"
+_MPLS = "ManagedPrefixListSet"
 _DMPLOe = "DescribeManagedPrefixListsOutput"
 _cDMPLRoma = "com.amazonaws.ec2#DescribeManagedPrefixListsResult"
 _PLre = "PrefixLists"
 _PLSr = "PrefixListSet"
 _pLSr = "prefixListSet"
 _DMPLe = "DescribeManagedPrefixLists"
-
-DESCRIBE_IPAM_POOL_ALLOCATIONS_MAX_RESULTS: StaticSchema = (7, n0, _DIPAMR, 0)
-
-DESCRIBE_IPAM_POOL_ALLOCATIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DIPAI,
-    {_sSI: _cDIPAR, _sm: None},
-    (_DR, _IPAIp, _Fil, _MR, _NTex),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.VALUE_STRING_LIST, {_sN: _IPAI}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (DESCRIBE_IPAM_POOL_ALLOCATIONS_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-DESCRIBE_IPAM_POOL_ALLOCATIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DIPAO,
-    {_sSI: _cDIPARo, _smit: None},
-    (_IPApam, _NTex),
-    (
-        (lambda: schemas.IPAM_POOL_ALLOCATION_SET, {_aQN: _IPASp, _sN: _iPAS}),
-        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_IPAM_POOL_ALLOCATIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _DIPA,
-    0,
-    DESCRIBE_IPAM_POOL_ALLOCATIONS_INPUT,
-    DESCRIBE_IPAM_POOL_ALLOCATIONS_OUTPUT,
-    (),
-)
+_DMCMR = "DescribeMetricCategoriesMaxResults"
+_DMCIe = "DescribeMetricCategoriesInput"
+_cDMCRom = "com.amazonaws.ec2#DescribeMetricCategoriesRequest"
+_DMCOe = "DescribeMetricCategoriesOutput"
+_cDMCRoma = "com.amazonaws.ec2#DescribeMetricCategoriesResult"
+_MCet = "MetricCategories"
+_MCS = "MetricCategorySet"
+_mCS = "metricCategorySet"
+_DMCe = "DescribeMetricCategories"
 
 DESCRIBE_IPAM_POOLS_INPUT: StaticSchema = (
     18,
@@ -1591,7 +1553,7 @@ DESCRIBE_MANAGED_PREFIX_LISTS_OUTPUT: StaticSchema = (
     (_NTex, _PLre),
     (
         (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.MANAGED_PREFIX_LIST_SET, {_aQN: _PLSr, _sN: _pLSr}),
+        (lambda: MANAGED_PREFIX_LIST_SET, {_aQN: _PLSr, _sN: _pLSr}),
     ),
 )
 
@@ -1602,5 +1564,53 @@ DESCRIBE_MANAGED_PREFIX_LISTS: StaticOperationSchema = (
     0,
     DESCRIBE_MANAGED_PREFIX_LISTS_INPUT,
     DESCRIBE_MANAGED_PREFIX_LISTS_OUTPUT,
+    (),
+)
+
+MANAGED_PREFIX_LIST_SET: StaticSchema = (
+    16,
+    n0,
+    _MPLS,
+    0,
+    (_me,),
+    ((lambda: schemas.MANAGED_PREFIX_LIST, {_sN: _i}),),
+)
+
+DESCRIBE_METRIC_CATEGORIES_MAX_RESULTS: StaticSchema = (7, n0, _DMCMR, 0)
+
+DESCRIBE_METRIC_CATEGORIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DMCIe,
+    {_sSI: _cDMCRom, _sm: None},
+    (_MCIe, _Fil, _MR, _NTex, _DR),
+    (
+        (lambda: schemas.METRIC_CATEGORY_ID_LIST, {_sN: _MCI}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (DESCRIBE_METRIC_CATEGORIES_MAX_RESULTS, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DESCRIBE_METRIC_CATEGORIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMCOe,
+    {_sSI: _cDMCRoma, _smit: None},
+    (_MCet, _NTex),
+    (
+        (lambda: schemas.METRIC_CATEGORY_LIST, {_aQN: _MCS, _sN: _mCS}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_METRIC_CATEGORIES: StaticOperationSchema = (
+    23,
+    n0,
+    _DMCe,
+    0,
+    DESCRIBE_METRIC_CATEGORIES_INPUT,
+    DESCRIBE_METRIC_CATEGORIES_OUTPUT,
     (),
 )

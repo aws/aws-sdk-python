@@ -147,6 +147,9 @@ _LO = "LOG_ONLY"
 _ENFORCE = "ENFORCE"
 _GPEC = "GatewayPolicyEngineConfiguration"
 _MIc = "McpInstructions"
+_LFM = "ListingFailureMode"
+_FF = "FAIL_FAST"
+_SF = "SKIP_FAILED"
 _STe = "SearchType"
 _SEMANTIC = "SEMANTIC"
 _SCe = "SessionConfiguration"
@@ -162,6 +165,7 @@ _sTe = "searchType"
 _sCe = "sessionConfiguration"
 _sCtr = "streamingConfiguration"
 _dMLTP = "disableMcpListToolsPagination"
+_lFMi = "listingFailureMode"
 _GPC = "GatewayProtocolConfiguration"
 _mc = "mcp"
 _GPT = "GatewayProtocolType"
@@ -799,6 +803,15 @@ GATEWAY_POLICY_ENGINE_CONFIGURATION: StaticSchema = (
 
 MCP_INSTRUCTIONS: StaticSchema = (3, n0, _MIc, 4)
 
+LISTING_FAILURE_MODE: StaticSchema = (
+    14,
+    n0,
+    _LFM,
+    0,
+    (_FF, _SF),
+    ((-1, {_sVm: _FF}), (-1, {_sVm: _SF})),
+)
+
 SEARCH_TYPE: StaticSchema = (14, n0, _STe, 0, (_SEMANTIC,), ((-1, {_sVm: _SEMANTIC}),))
 
 SESSION_CONFIGURATION: StaticSchema = (18, n0, _SCe, 0, (_sTIS,), ((7, 0),))
@@ -814,7 +827,7 @@ MCP_GATEWAY_CONFIGURATION: StaticSchema = (
     n0,
     _MCPGC,
     0,
-    (_sVu, _ins, _sTe, _sCe, _sCtr, _dMLTP),
+    (_sVu, _ins, _sTe, _sCe, _sCtr, _dMLTP, _lFMi),
     (
         (MCP_SUPPORTED_VERSIONS, 0),
         (MCP_INSTRUCTIONS, 0),
@@ -822,6 +835,7 @@ MCP_GATEWAY_CONFIGURATION: StaticSchema = (
         (SESSION_CONFIGURATION, 0),
         (STREAMING_CONFIGURATION, 0),
         (2, 0),
+        (LISTING_FAILURE_MODE, 0),
     ),
 )
 

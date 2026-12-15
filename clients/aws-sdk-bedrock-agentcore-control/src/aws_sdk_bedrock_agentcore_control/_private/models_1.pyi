@@ -5844,6 +5844,9 @@ class HarnessGatewayOutboundAuthOauth(_SerdeShape):
     The `AUTHORIZATION_CODE` grant type is not supported for outbound
     authentication from a harness to an AgentCore Gateway, even when
     `defaultReturnUrl` is specified.
+
+    Scope discovery (`enableScopeDiscovery`) is not supported for outbound
+    authentication from a harness to an AgentCore Gateway.
     """
 
     value: OAuthCredentialProvider
@@ -5887,6 +5890,9 @@ class HarnessGatewayOutboundAuthOauthDict(TypedDict):
     The `AUTHORIZATION_CODE` grant type is not supported for outbound
     authentication from a harness to an AgentCore Gateway, even when
     `defaultReturnUrl` is specified.
+
+    Scope discovery (`enableScopeDiscovery`) is not supported for outbound
+    authentication from a harness to an AgentCore Gateway.
     """
 
 HarnessGatewayOutboundAuthDict = Union[

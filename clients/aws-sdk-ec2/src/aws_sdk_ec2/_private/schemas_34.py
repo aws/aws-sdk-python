@@ -54,10 +54,14 @@ _Reso = "Resource"
 _MB = "ManagedBy"
 _mB = "managedBy"
 _Des = "Description"
+_PIP = "PublicIpv4Pool"
+_NBG = "NetworkBorderGroup"
+_nBG = "networkBorderGroup"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _desc = "description"
 _PIo = "PoolId"
+_pIo = "poolId"
 _OA = "OutpostArn"
 _FPI = "FcaPolicyId"
 _fPI = "fcaPolicyId"
@@ -78,8 +82,6 @@ _SDt = "StartDate"
 _sDt = "startDate"
 _eD = "endDate"
 _NIIe = "NetworkInterfaceIds"
-_MCI = "MetricCategoryId"
-_MCIe = "MetricCategoryIds"
 _APIAsso = "AssociatePublicIpAddress"
 _NIe = "NetworkInterfaces"
 _aPIA = "associatePublicIpAddress"
@@ -130,20 +132,10 @@ _filt = "filter"
 _attr = "attribute"
 _IMR = "IncludeManagedResources"
 _GNr = "GroupNames"
-_MPLS = "ManagedPrefixListSet"
 _PLre = "PrefixLists"
 _PLSr = "PrefixListSet"
 _pLSr = "prefixListSet"
-_DMCMR = "DescribeMetricCategoriesMaxResults"
-_DMCIe = "DescribeMetricCategoriesInput"
-_cDMCRom = "com.amazonaws.ec2#DescribeMetricCategoriesRequest"
 _MCL = "MetricCategoryList"
-_DMCOe = "DescribeMetricCategoriesOutput"
-_cDMCRoma = "com.amazonaws.ec2#DescribeMetricCategoriesResult"
-_MCet = "MetricCategories"
-_MCS = "MetricCategorySet"
-_mCS = "metricCategorySet"
-_DMCe = "DescribeMetricCategories"
 _DMAMR = "DescribeMovingAddressesMaxResults"
 _DMAI = "DescribeMovingAddressesInput"
 _cDMAR = "com.amazonaws.ec2#DescribeMovingAddressesRequest"
@@ -377,60 +369,29 @@ _PMR = "PoolMaxResults"
 _PIPISL = "PublicIpv4PoolIdStringList"
 _DPIPIe = "DescribePublicIpv4PoolsInput"
 _cDPIPRom = "com.amazonaws.ec2#DescribePublicIpv4PoolsRequest"
+_PIPR = "PublicIpv4PoolRange"
+_FAir = "FirstAddress"
+_fAi = "firstAddress"
+_LAa = "LastAddress"
+_lAa = "lastAddress"
+_ACd = "AddressCount"
+_aCd = "addressCount"
+_AAC = "AvailableAddressCount"
+_aAC = "availableAddressCount"
+_PIPRS = "PublicIpv4PoolRangeSet"
+_PAR = "PoolAddressRanges"
+_PARS = "PoolAddressRangeSet"
+_pARS = "poolAddressRangeSet"
+_TACo = "TotalAddressCount"
+_tACo = "totalAddressCount"
+_TAAC = "TotalAvailableAddressCount"
+_tAAC = "totalAvailableAddressCount"
 _PIPS = "PublicIpv4PoolSet"
 _DPIPOe = "DescribePublicIpv4PoolsOutput"
 _cDPIPRoma = "com.amazonaws.ec2#DescribePublicIpv4PoolsResult"
 _PIPu = "PublicIpv4Pools"
 _pIPS = "publicIpv4PoolSet"
 _DPIPe = "DescribePublicIpv4Pools"
-
-MANAGED_PREFIX_LIST_SET: StaticSchema = (
-    16,
-    n0,
-    _MPLS,
-    0,
-    (_me,),
-    ((lambda: schemas.MANAGED_PREFIX_LIST, {_sN: _i}),),
-)
-
-DESCRIBE_METRIC_CATEGORIES_MAX_RESULTS: StaticSchema = (7, n0, _DMCMR, 0)
-
-DESCRIBE_METRIC_CATEGORIES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DMCIe,
-    {_sSI: _cDMCRom, _sm: None},
-    (_MCIe, _Fil, _MR, _NTex, _DR),
-    (
-        (lambda: schemas.METRIC_CATEGORY_ID_LIST, {_sN: _MCI}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (DESCRIBE_METRIC_CATEGORIES_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_METRIC_CATEGORIES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DMCOe,
-    {_sSI: _cDMCRoma, _smit: None},
-    (_MCet, _NTex),
-    (
-        (lambda: METRIC_CATEGORY_LIST, {_aQN: _MCS, _sN: _mCS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_METRIC_CATEGORIES: StaticOperationSchema = (
-    23,
-    n0,
-    _DMCe,
-    0,
-    DESCRIBE_METRIC_CATEGORIES_INPUT,
-    DESCRIBE_METRIC_CATEGORIES_OUTPUT,
-    (),
-)
 
 METRIC_CATEGORY_LIST: StaticSchema = (
     16,
@@ -1734,4 +1695,44 @@ DESCRIBE_PUBLIC_IPV4_POOLS: StaticOperationSchema = (
     DESCRIBE_PUBLIC_IPV4_POOLS_INPUT,
     DESCRIBE_PUBLIC_IPV4_POOLS_OUTPUT,
     (),
+)
+
+PUBLIC_IPV4_POOL_RANGE: StaticSchema = (
+    18,
+    n0,
+    _PIPR,
+    0,
+    (_FAir, _LAa, _ACd, _AAC),
+    (
+        (lambda: schemas.STRING, {_aQN: _FAir, _sN: _fAi}),
+        (lambda: schemas.STRING, {_aQN: _LAa, _sN: _lAa}),
+        (lambda: schemas.INTEGER, {_aQN: _ACd, _sN: _aCd}),
+        (lambda: schemas.INTEGER, {_aQN: _AAC, _sN: _aAC}),
+    ),
+)
+
+PUBLIC_IPV4_POOL_RANGE_SET: StaticSchema = (
+    16,
+    n0,
+    _PIPRS,
+    0,
+    (_me,),
+    ((PUBLIC_IPV4_POOL_RANGE, {_sN: _i}),),
+)
+
+PUBLIC_IPV4_POOL: StaticSchema = (
+    18,
+    n0,
+    _PIP,
+    0,
+    (_PIo, _Des, _PAR, _TACo, _TAAC, _NBG, _Tag),
+    (
+        (lambda: schemas.STRING, {_aQN: _PIo, _sN: _pIo}),
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (PUBLIC_IPV4_POOL_RANGE_SET, {_aQN: _PARS, _sN: _pARS}),
+        (lambda: schemas.INTEGER, {_aQN: _TACo, _sN: _tACo}),
+        (lambda: schemas.INTEGER, {_aQN: _TAAC, _sN: _tAAC}),
+        (lambda: schemas.STRING, {_aQN: _NBG, _sN: _nBG}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
 )

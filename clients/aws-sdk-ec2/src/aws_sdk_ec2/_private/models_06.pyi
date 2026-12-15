@@ -62,12 +62,6 @@ from ..models import (
     IpamDiscoveredResourceCidr,
     IpamDiscoveredRoute,
     IpamInternetRegistryAssociation,
-    IpamInternetRegistryAssociationAsn,
-    IpamInternetRegistryAssociationCidr,
-    IpamPolicyDocument,
-    IpamPolicyOrganizationTarget,
-    IpamPoolAllocation,
-    IpamPoolCidr,
     Ipv6CidrAssociation,
     LoadPermission,
     MetricDataResult,
@@ -101,6 +95,127 @@ from ..models import (
     VolumeFailoverInfo,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class ElasticGpuSpecificationResponse(_SerdeShape):
+    """
+    Deprecated.
+
+    Note:
+        Amazon Elastic Graphics reached end of life on January 8, 2024.
+    """
+
+    type: str | None = ...
+    """
+    Deprecated.
+
+    Note:
+        Amazon Elastic Graphics reached end of life on January 8, 2024.
+    """
+
+class ElasticGpuState(UnknownEnumMixin, StrEnum):
+    ATTACHED = "ATTACHED"
+
+class ElasticGpuStatus(UnknownEnumMixin, StrEnum):
+    OK = "OK"
+    IMPAIRED = "IMPAIRED"
+
+@dataclass(kw_only=True)
+class ElasticInferenceAccelerator(_SerdeShape):
+    """
+    Note:
+        Amazon Elastic Inference is no longer available.
+
+    Describes an elastic inference accelerator.
+    """
+
+    type: str | None = ...
+    """
+    The type of elastic inference accelerator. The possible values are
+    `eia1.medium`, `eia1.large`, `eia1.xlarge`, `eia2.medium`, `eia2.large`,
+    and `eia2.xlarge`.
+    """
+    count: int | None = ...
+    """
+    The number of elastic inference accelerators to attach to the instance.
+
+    Default: 1
+    """
+
+class ElasticInferenceAcceleratorDict(TypedDict, total=False):
+    """Dictionary form of `ElasticInferenceAccelerator`."""
+
+    type: str | None
+    """
+    The type of elastic inference accelerator. The possible values are
+    `eia1.medium`, `eia1.large`, `eia1.xlarge`, `eia2.medium`, `eia2.large`,
+    and `eia2.xlarge`.
+    """
+    count: int | None
+    """
+    The number of elastic inference accelerators to attach to the instance.
+
+    Default: 1
+    """
+
+@dataclass(kw_only=True)
+class ElasticInferenceAcceleratorAssociation(_SerdeShape):
+    """
+    Note:
+        Amazon Elastic Inference is no longer available.
+
+    Describes the association between an instance and an elastic inference
+    accelerator.
+    """
+
+    elastic_inference_accelerator_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the elastic inference accelerator."""
+    elastic_inference_accelerator_association_id: str | None = ...
+    """The ID of the association."""
+    elastic_inference_accelerator_association_state: str | None = ...
+    """The state of the elastic inference accelerator."""
+    elastic_inference_accelerator_association_time: datetime | None = ...
+    """
+    The time at which the elastic inference accelerator is associated with
+    an instance.
+    """
+
+@dataclass(kw_only=True)
+class EnableAddressTransferInput(_SerdeShape):
+    """Dataclass for EnableAddressTransferInput structure."""
+
+    allocation_id: str | None = ...
+    """The allocation ID of an Elastic IP address."""
+    transfer_account_id: str | None = ...
+    """
+    The ID of the account that you want to transfer the Elastic IP address
+    to.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableAddressTransferInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableAddressTransferInput`."""
+
+    allocation_id: str | None
+    """The allocation ID of an Elastic IP address."""
+    transfer_account_id: str | None
+    """
+    The ID of the account that you want to transfer the Elastic IP address
+    to.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
 
 @dataclass(kw_only=True)
 class EnableAddressTransferOutput(_SerdeShape):
@@ -320,6 +435,100 @@ class EnableAwsNetworkPerformanceMetricSubscriptionOutput(_SerdeShape):
 
     output: bool | None = ...
     """Indicates whether the subscribe action was successful."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableAwsOrganizationsFeatureInput(_SerdeShape):
+    """Dataclass for EnableAwsOrganizationsFeatureInput structure."""
+
+    feature: str | None = ...
+    """The feature to enable, for example `image-organization-path-stamping`."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class EnableAwsOrganizationsFeatureInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableAwsOrganizationsFeatureInput`."""
+
+    feature: str | None
+    """The feature to enable, for example `image-organization-path-stamping`."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class EnableAwsOrganizationsFeatureOutput(_SerdeShape):
+    """Dataclass for EnableAwsOrganizationsFeatureOutput structure."""
+
+    return_: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class EnableAwsOrganizationsManagementInput(_SerdeShape):
+    """Dataclass for EnableAwsOrganizationsManagementInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    features: list[str] | None = ...
+    """
+    The features to enable in the specified Amazon Web Services Region when
+    you turn on the integration. Features that you pass here need no further
+    enablement in that Region. To enable a feature later in the same Region,
+    use
+    [EnableAwsOrganizationsFeature](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsFeature.html).
+    """
+
+class EnableAwsOrganizationsManagementInputDict(TypedDict, total=False):
+    """Dictionary form of `EnableAwsOrganizationsManagementInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    features: Sequence[str] | None
+    """
+    The features to enable in the specified Amazon Web Services Region when
+    you turn on the integration. Features that you pass here need no further
+    enablement in that Region. To enable a feature later in the same Region,
+    use
+    [EnableAwsOrganizationsFeature](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsFeature.html).
+    """
+
+@dataclass(kw_only=True)
+class EnableAwsOrganizationsManagementOutput(_SerdeShape):
+    """Dataclass for EnableAwsOrganizationsManagementOutput structure."""
+
+    return_: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -5541,6 +5750,49 @@ class GetAwsNetworkPerformanceDataOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class GetAwsOrganizationsFeatureStateInput(_SerdeShape):
+    """Dataclass for GetAwsOrganizationsFeatureStateInput structure."""
+
+    feature: str | None = ...
+    """The feature to check, for example `image-organization-path-stamping`."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class GetAwsOrganizationsFeatureStateInputDict(TypedDict, total=False):
+    """Dictionary form of `GetAwsOrganizationsFeatureStateInput`."""
+
+    feature: str | None
+    """The feature to check, for example `image-organization-path-stamping`."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class GetAwsOrganizationsFeatureStateOutput(_SerdeShape):
+    """Dataclass for GetAwsOrganizationsFeatureStateOutput structure."""
+
+    feature: str | None = ...
+    """The feature whose state is returned."""
+    state: str | None = ...
+    """The state of the feature in the specified Amazon Web Services Region."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class GetCapacityManagerAttributesInput(_SerdeShape):
     """Dataclass for GetCapacityManagerAttributesInput structure."""
 
@@ -7633,455 +7885,6 @@ class GetIpamDiscoveredRoutesOutput(_SerdeShape):
     """The discovered BGP routes."""
     next_token: str | None = ...
     """The token to use to retrieve the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamInternetRegistryAssociationAsnsInput(_SerdeShape):
-    """Dataclass for GetIpamInternetRegistryAssociationAsnsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: str | None = ...
-    """The ID of the IPAM internet registry association."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    filters: list[Filter] | None = ...
-    """One or more filters to apply to the results."""
-
-class GetIpamInternetRegistryAssociationAsnsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamInternetRegistryAssociationAsnsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: str | None
-    """The ID of the IPAM internet registry association."""
-    max_results: int | None
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters to apply to the results."""
-
-@dataclass(kw_only=True)
-class GetIpamInternetRegistryAssociationAsnsOutput(_SerdeShape):
-    """Dataclass for GetIpamInternetRegistryAssociationAsnsOutput structure."""
-
-    next_token: str | None = ...
-    """The token to use to retrieve the next page of results."""
-    ipam_internet_registry_association_asns: (
-        list[IpamInternetRegistryAssociationAsn] | None
-    ) = ...
-    """The ASNs registered with the internet registry."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamInternetRegistryAssociationCidrsInput(_SerdeShape):
-    """Dataclass for GetIpamInternetRegistryAssociationCidrsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: str | None = ...
-    """The ID of the IPAM internet registry association."""
-    max_results: int | None = ...
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    filters: list[Filter] | None = ...
-    """One or more filters to apply to the results."""
-
-class GetIpamInternetRegistryAssociationCidrsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamInternetRegistryAssociationCidrsInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_internet_registry_association_id: str | None
-    """The ID of the IPAM internet registry association."""
-    max_results: int | None
-    """
-    The maximum number of results to return in a single call. If not
-    specified, all available results are returned. To retrieve the remaining
-    results, make another call with the returned `nextToken` value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters to apply to the results."""
-
-@dataclass(kw_only=True)
-class GetIpamInternetRegistryAssociationCidrsOutput(_SerdeShape):
-    """Dataclass for GetIpamInternetRegistryAssociationCidrsOutput structure."""
-
-    next_token: str | None = ...
-    """The token to use to retrieve the next page of results."""
-    ipam_internet_registry_association_cidrs: (
-        list[IpamInternetRegistryAssociationCidr] | None
-    ) = ...
-    """The CIDRs registered with the internet registry."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamPolicyAllocationRulesInput(_SerdeShape):
-    """Dataclass for GetIpamPolicyAllocationRulesInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_policy_id: str | None = ...
-    """The ID of the IPAM policy for which to get allocation rules."""
-    filters: list[Filter] | None = ...
-    """One or more filters for the allocation rules."""
-    locale: str | None = ...
-    """The locale for which to get the allocation rules."""
-    resource_type: str | None = ...
-    """
-    The resource type for which to get the allocation rules.
-
-    The Amazon Web Services service or resource type that can use IP
-    addresses through IPAM policies. Supported services and resource types
-    include:
-
-    - Elastic IP addresses
-
-    - Application Load Balancers
-
-    - Amazon RDS
-
-    - NAT gateways in regional availability mode
-
-    - Lambda Network Connector
-
-    - Automated Internet Firewall
-    """
-    max_results: int | None = ...
-    """The maximum number of results to return in a single call."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamPolicyAllocationRulesInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_policy_id: str | None
-    """The ID of the IPAM policy for which to get allocation rules."""
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters for the allocation rules."""
-    locale: str | None
-    """The locale for which to get the allocation rules."""
-    resource_type: str | None
-    """
-    The resource type for which to get the allocation rules.
-
-    The Amazon Web Services service or resource type that can use IP
-    addresses through IPAM policies. Supported services and resource types
-    include:
-
-    - Elastic IP addresses
-
-    - Application Load Balancers
-
-    - Amazon RDS
-
-    - NAT gateways in regional availability mode
-
-    - Lambda Network Connector
-
-    - Automated Internet Firewall
-    """
-    max_results: int | None
-    """The maximum number of results to return in a single call."""
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamPolicyAllocationRulesOutput(_SerdeShape):
-    """Dataclass for GetIpamPolicyAllocationRulesOutput structure."""
-
-    ipam_policy_documents: list[IpamPolicyDocument] | None = ...
-    """
-    The IPAM policy documents containing the allocation rules.
-
-    Allocation rules are optional configurations within an IPAM policy that
-    map Amazon Web Services resource types to specific IPAM pools. If no
-    rules are defined, the resource types default to using Amazon-provided
-    IP addresses.
-    """
-    next_token: str | None = ...
-    """The token to use to retrieve the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamPolicyOrganizationTargetsInput(_SerdeShape):
-    """Dataclass for GetIpamPolicyOrganizationTargetsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    max_results: int | None = ...
-    """The maximum number of results to return in a single call."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    ipam_policy_id: str | None = ...
-    """
-    The ID of the IPAM policy for which to get Amazon Web Services
-    Organizations targets.
-    """
-    filters: list[Filter] | None = ...
-    """One or more filters for the Amazon Web Services Organizations targets."""
-
-class GetIpamPolicyOrganizationTargetsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamPolicyOrganizationTargetsInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    max_results: int | None
-    """The maximum number of results to return in a single call."""
-    next_token: str | None
-    """The token for the next page of results."""
-    ipam_policy_id: str | None
-    """
-    The ID of the IPAM policy for which to get Amazon Web Services
-    Organizations targets.
-    """
-    filters: Sequence[Filter | FilterDict] | None
-    """One or more filters for the Amazon Web Services Organizations targets."""
-
-@dataclass(kw_only=True)
-class GetIpamPolicyOrganizationTargetsOutput(_SerdeShape):
-    """Dataclass for GetIpamPolicyOrganizationTargetsOutput structure."""
-
-    organization_targets: list[IpamPolicyOrganizationTarget] | None = ...
-    """
-    The IDs of the Amazon Web Services Organizations targets.
-
-    A target can be an individual Amazon Web Services account or an entity
-    within an Amazon Web Services Organization to which an IPAM policy can
-    be applied.
-    """
-    next_token: str | None = ...
-    """The token to use to retrieve the next page of results."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamPoolAllocationsInput(_SerdeShape):
-    """Dataclass for GetIpamPoolAllocationsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_pool_id: str | None = ...
-    """The ID of the IPAM pool you want to see the allocations for."""
-    ipam_pool_allocation_id: str | None = ...
-    """The ID of the allocation."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters for the request. For more information about
-    filtering, see [Filtering CLI
-    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
-    """
-    max_results: int | None = ...
-    """The maximum number of results you would like returned per page."""
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamPoolAllocationsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamPoolAllocationsInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_pool_id: str | None
-    """The ID of the IPAM pool you want to see the allocations for."""
-    ipam_pool_allocation_id: str | None
-    """The ID of the allocation."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters for the request. For more information about
-    filtering, see [Filtering CLI
-    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
-    """
-    max_results: int | None
-    """The maximum number of results you would like returned per page."""
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamPoolAllocationsOutput(_SerdeShape):
-    """Dataclass for GetIpamPoolAllocationsOutput structure."""
-
-    ipam_pool_allocations: list[IpamPoolAllocation] | None = ...
-    """The IPAM pool allocations you want information on."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class GetIpamPoolCidrsInput(_SerdeShape):
-    """Dataclass for GetIpamPoolCidrsInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_pool_id: str | None = ...
-    """The ID of the IPAM pool you want the CIDR for."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters for the request. For more information about
-    filtering, see [Filtering CLI
-    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-
-class GetIpamPoolCidrsInputDict(TypedDict, total=False):
-    """Dictionary form of `GetIpamPoolCidrsInput`."""
-
-    dry_run: bool | None
-    """
-    A check for whether you have the required permissions for the action
-    without actually making the request and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    ipam_pool_id: str | None
-    """The ID of the IPAM pool you want the CIDR for."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters for the request. For more information about
-    filtering, see [Filtering CLI
-    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
-    """
-    max_results: int | None
-    """
-    The maximum number of items to return for this request. To get the next
-    page of items, make another request with the token returned in the
-    output. For more information, see
-    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-
-@dataclass(kw_only=True)
-class GetIpamPoolCidrsOutput(_SerdeShape):
-    """Dataclass for GetIpamPoolCidrsOutput structure."""
-
-    ipam_pool_cidrs: list[IpamPoolCidr] | None = ...
-    """Information about the CIDRs provisioned to an IPAM pool."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to

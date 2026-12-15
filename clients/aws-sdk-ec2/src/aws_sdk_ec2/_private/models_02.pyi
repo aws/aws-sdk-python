@@ -26,6 +26,8 @@ from ..models import (
     DnsOptionsSpecificationDict,
     Ec2InstanceConnectEndpoint,
     InstanceEventWindowStateChange,
+    InstanceFlexCostAllocationPolicyDocument,
+    InstanceFlexCostAllocationPolicyDocumentDict,
     InstanceIpv6Address,
     InstanceIpv6AddressDict,
     InstanceSpecification,
@@ -49,11 +51,13 @@ from ..models import (
     LocalGatewayRouteTable,
     LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
     LocalGatewayRouteTableVpcAssociation,
-    LocalGatewayVirtualInterfaceGroup,
     MetricPoint,
     MultiAvailabilityZoneVolumeConfiguration,
     MultiAvailabilityZoneVolumeConfigurationRequest,
     MultiAvailabilityZoneVolumeConfigurationRequestDict,
+    NatFlexCostAllocationPolicyDocument,
+    NatFlexCostAllocationPolicyDocumentDict,
+    NetworkAcl,
     NetworkInsightsAccessScope,
     NetworkInsightsAccessScopeContent,
     NetworkInsightsPath,
@@ -64,6 +68,8 @@ from ..models import (
     OperatorResponse,
     PathRequestFilter,
     PathRequestFilterDict,
+    PcxFlexCostAllocationPolicyDocument,
+    PcxFlexCostAllocationPolicyDocumentDict,
     PlacementGroup,
     PriceScheduleSpecification,
     PriceScheduleSpecificationDict,
@@ -145,6 +151,9 @@ from ..models import (
     VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest,
     VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict,
     VolumeAttachment,
+    VolumePlacement,
+    VolumePlacementDict,
+    VolumePlacementResponse,
     Vpc,
     VpcBlockPublicAccessExclusion,
     VpcEncryptionControl,
@@ -159,6 +168,154 @@ from ..models import (
     VpnGateway,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class CreateNetworkAclOutput(_SerdeShape):
+    """Dataclass for CreateNetworkAclOutput structure."""
+
+    network_acl: NetworkAcl | None = ...
+    """Information about the network ACL."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier to ensure the idempotency of the
+    request. Only returned if a client token was provided in the request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateNetworkingFlexCostAllocationPolicyInput(_SerdeShape):
+    """Dataclass for CreateNetworkingFlexCostAllocationPolicyInput structure."""
+
+    network_resource_type: str | None = ...
+    """
+    The type of network resource that the policy applies to. This parameter
+    is required. Valid values are `natgw` (NAT gateway), `pcx` (Amazon VPC
+    peering connection), and `ec2` (EC2 instance).
+
+    Specify the policy document that matches the resource type:
+    `NatFcaPolicyDocument` for `natgw`, `InstanceFcaPolicyDocument` for
+    `ec2`, or `PcxFcaPolicyDocument` for `pcx`. Don't specify a policy
+    document for a different resource type.
+    """
+    nat_fca_policy_document: NatFlexCostAllocationPolicyDocument | None = ...
+    """
+    The policy document that defines cost allocation for NAT gateways.
+    Provide this document when `NetworkResourceType` is `natgw`.
+    """
+    instance_fca_policy_document: InstanceFlexCostAllocationPolicyDocument | None = ...
+    """
+    The policy document that defines cost allocation for EC2 instances.
+    Provide this document when `NetworkResourceType` is `ec2`.
+    """
+    pcx_fca_policy_document: PcxFlexCostAllocationPolicyDocument | None = ...
+    """
+    The policy document that defines cost allocation for Amazon VPC peering
+    connections. Provide this document when `NetworkResourceType` is `pcx`.
+    """
+    show_back_enabled: bool | None = ...
+    """
+    Specifies whether showback reporting is enabled for the policy.
+
+    Default: `true`
+    """
+    description: str | None = ...
+    """
+    A description for the policy. The description can be up to 1024
+    characters long.
+    """
+    tag_specifications: list[TagSpecification] | None = ...
+    """The tags to assign to the policy."""
+    client_token: str | None = ...
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensuring
+    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class CreateNetworkingFlexCostAllocationPolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateNetworkingFlexCostAllocationPolicyInput`."""
+
+    network_resource_type: str | None
+    """
+    The type of network resource that the policy applies to. This parameter
+    is required. Valid values are `natgw` (NAT gateway), `pcx` (Amazon VPC
+    peering connection), and `ec2` (EC2 instance).
+
+    Specify the policy document that matches the resource type:
+    `NatFcaPolicyDocument` for `natgw`, `InstanceFcaPolicyDocument` for
+    `ec2`, or `PcxFcaPolicyDocument` for `pcx`. Don't specify a policy
+    document for a different resource type.
+    """
+    nat_fca_policy_document: (
+        NatFlexCostAllocationPolicyDocument
+        | NatFlexCostAllocationPolicyDocumentDict
+        | None
+    )
+    """
+    The policy document that defines cost allocation for NAT gateways.
+    Provide this document when `NetworkResourceType` is `natgw`.
+    """
+    instance_fca_policy_document: (
+        InstanceFlexCostAllocationPolicyDocument
+        | InstanceFlexCostAllocationPolicyDocumentDict
+        | None
+    )
+    """
+    The policy document that defines cost allocation for EC2 instances.
+    Provide this document when `NetworkResourceType` is `ec2`.
+    """
+    pcx_fca_policy_document: (
+        PcxFlexCostAllocationPolicyDocument
+        | PcxFlexCostAllocationPolicyDocumentDict
+        | None
+    )
+    """
+    The policy document that defines cost allocation for Amazon VPC peering
+    connections. Provide this document when `NetworkResourceType` is `pcx`.
+    """
+    show_back_enabled: bool | None
+    """
+    Specifies whether showback reporting is enabled for the policy.
+
+    Default: `true`
+    """
+    description: str | None
+    """
+    A description for the policy. The description can be up to 1024
+    characters long.
+    """
+    tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
+    """The tags to assign to the policy."""
+    client_token: str | None
+    """
+    Unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. For more information, see [Ensuring
+    idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+
+    This field is autopopulated if not provided.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
 
 @dataclass(kw_only=True)
 class CreateNetworkingFlexCostAllocationPolicyOutput(_SerdeShape):
@@ -6193,6 +6350,8 @@ class CreateVolumeInput(_SerdeShape):
 
     This field is autopopulated if not provided.
     """
+    volume_placement: VolumePlacement | None = ...
+    """Reserved for future use."""
     volume_initialization_rate: int | None = ...
     """
     Specifies the Amazon EBS Provisioned Rate for Volume Initialization
@@ -6439,6 +6598,8 @@ class CreateVolumeInputDict(TypedDict, total=False):
 
     This field is autopopulated if not provided.
     """
+    volume_placement: VolumePlacement | VolumePlacementDict | None
+    """Reserved for future use."""
     volume_initialization_rate: int | None
     """
     Specifies the Amazon EBS Provisioned Rate for Volume Initialization
@@ -6563,6 +6724,8 @@ class CreateVolumeOutput(_SerdeShape):
     initialization rate) specified for the volume during creation, in MiB/s.
     If no volume initialization rate was specified, the value is `null`.
     """
+    volume_placement: VolumePlacementResponse | None = ...
+    """Reserved for future use."""
     volume_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the volume."""
     owner_id: str | None = ...
@@ -9960,49 +10123,6 @@ class DeleteLocalGatewayVirtualInterfaceGroupInputDict(TypedDict, total=False):
 
     local_gateway_virtual_interface_group_id: str | None
     """The ID of the local gateway virtual interface group to delete."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DeleteLocalGatewayVirtualInterfaceGroupOutput(_SerdeShape):
-    """Dataclass for DeleteLocalGatewayVirtualInterfaceGroupOutput structure."""
-
-    local_gateway_virtual_interface_group: (
-        LocalGatewayVirtualInterfaceGroup | None
-    ) = ...
-    """Information about the deleted local gateway virtual interface group."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DeleteLocalGatewayVirtualInterfaceInput(_SerdeShape):
-    """Dataclass for DeleteLocalGatewayVirtualInterfaceInput structure."""
-
-    local_gateway_virtual_interface_id: str | None = ...
-    """The ID of the local virtual interface to delete."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DeleteLocalGatewayVirtualInterfaceInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteLocalGatewayVirtualInterfaceInput`."""
-
-    local_gateway_virtual_interface_id: str | None
-    """The ID of the local virtual interface to delete."""
     dry_run: bool | None
     """
     Checks whether you have the required permissions for the action, without

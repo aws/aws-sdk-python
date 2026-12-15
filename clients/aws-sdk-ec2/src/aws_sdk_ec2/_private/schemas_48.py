@@ -8,7 +8,6 @@ from . import schemas
 n0 = "com.amazonaws.ec2"
 _aQN = "aws.protocols#ec2QueryName"
 _sN = "smithy.api#xmlName"
-_sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
 _RT = "ResourceType"
@@ -44,6 +43,7 @@ _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
 _TGRTI = "TransitGatewayRouteTableId"
+_TGPTI = "TransitGatewayPolicyTableId"
 _VI = "VpcId"
 _dRr = "dryRun"
 _Id = "Id"
@@ -175,8 +175,6 @@ _STDn = "SnapshotTaskDetail"
 _sTD = "snapshotTaskDetail"
 _GNr = "GroupNames"
 _SInap = "SnapshotIds"
-_compli = "compliance"
-_go = "governance"
 _GIrou = "GroupIds"
 _LSaun = "LaunchSpecification"
 _lSau = "launchSpecification"
@@ -184,7 +182,14 @@ _VIol = "VolumeIds"
 _CRL = "CertificateRevocationList"
 _RNo = "RoleName"
 _VTOIA = "VpnTunnelOutsideIpAddress"
+_GTGPTEI = "GetTransitGatewayPolicyTableEntriesInput"
+_cGTGPTER = "com.amazonaws.ec2#GetTransitGatewayPolicyTableEntriesRequest"
 _TGPTEL = "TransitGatewayPolicyTableEntryList"
+_GTGPTEO = "GetTransitGatewayPolicyTableEntriesOutput"
+_cGTGPTERo = "com.amazonaws.ec2#GetTransitGatewayPolicyTableEntriesResult"
+_TGPTEr = "TransitGatewayPolicyTableEntries"
+_tGPTEr = "transitGatewayPolicyTableEntries"
+_GTGPTE = "GetTransitGatewayPolicyTableEntries"
 _GTGPLRI = "GetTransitGatewayPrefixListReferencesInput"
 _cGTGPLRR = "com.amazonaws.ec2#GetTransitGatewayPrefixListReferencesRequest"
 _TGPLRSr = "TransitGatewayPrefixListReferenceSet"
@@ -370,13 +375,49 @@ _LSIRB = "ListSnapshotsInRecycleBin"
 _LVIRBI = "ListVolumesInRecycleBinInput"
 _cLVIRBR = "com.amazonaws.ec2#ListVolumesInRecycleBinRequest"
 _VRBI = "VolumeRecycleBinInfo"
-_VRBIL = "VolumeRecycleBinInfoList"
 _LVIRBO = "ListVolumesInRecycleBinOutput"
 _cLVIRBRo = "com.amazonaws.ec2#ListVolumesInRecycleBinResult"
 _LVIRB = "ListVolumesInRecycleBin"
-_COPRHo = "CoolOffPeriodRequestHours"
-_RPRDe = "RetentionPeriodRequestDays"
-_LM = "LockMode"
+
+GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GTGPTEI,
+    {_sSI: _cGTGPTER, _sm: None},
+    (_TGPTI, _Fil, _MR, _NTex, _DR),
+    (
+        (lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GTGPTEO,
+    {_sSI: _cGTGPTERo, _smit: None},
+    (_TGPTEr, _NTex),
+    (
+        (
+            lambda: TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_LIST,
+            {_aQN: _TGPTEr, _sN: _tGPTEr},
+        ),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES: StaticOperationSchema = (
+    23,
+    n0,
+    _GTGPTE,
+    0,
+    GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_INPUT,
+    GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_OUTPUT,
+    (),
+)
 
 TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_LIST: StaticSchema = (
     16,
@@ -1499,7 +1540,7 @@ LIST_VOLUMES_IN_RECYCLE_BIN_OUTPUT: StaticSchema = (
     {_sSI: _cLVIRBRo, _smit: None},
     (_Vol, _NTex),
     (
-        (lambda: VOLUME_RECYCLE_BIN_INFO_LIST, {_aQN: _VSo, _sN: _vS}),
+        (lambda: schemas.VOLUME_RECYCLE_BIN_INFO_LIST, {_aQN: _VSo, _sN: _vS}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1558,26 +1599,4 @@ VOLUME_RECYCLE_BIN_INFO: StaticSchema = (
             {_aQN: _MAZC, _sN: _mAZC},
         ),
     ),
-)
-
-VOLUME_RECYCLE_BIN_INFO_LIST: StaticSchema = (
-    16,
-    n0,
-    _VRBIL,
-    0,
-    (_me,),
-    ((VOLUME_RECYCLE_BIN_INFO, {_sN: _i}),),
-)
-
-COOL_OFF_PERIOD_REQUEST_HOURS: StaticSchema = (7, n0, _COPRHo, 0)
-
-RETENTION_PERIOD_REQUEST_DAYS: StaticSchema = (7, n0, _RPRDe, 0)
-
-LOCK_MODE: StaticSchema = (
-    14,
-    n0,
-    _LM,
-    0,
-    (_compli, _go),
-    ((-1, {_sV: _compli}), (-1, {_sV: _go})),
 )

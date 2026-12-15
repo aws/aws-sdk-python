@@ -805,31 +805,33 @@ class AllowedWorkloadConfigurationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class AmazonPayConfigurationInput(_SerdeShape):
     """
-    Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP).
-    The merchant grants SP access in Seller Central out of band, then shares
-    merchantId, storeId, and authorizationToken: either the MWSAuthToken
-    (amzn.mws.) from the grant, or the delegated token from the V2
-    authorization-token exchange. The vend exchanges an MWSAuthToken with
-    the AgentCore Payments live SP key, signs each call
-    (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request,
-    and sends the delegated token in the X-Amz-Pay-AuthToken header.
-    https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+    Amazon Pay configuration. The merchant grants AgentCore access to its
+    Amazon Pay account in Seller Central, and then provides its merchant ID,
+    store ID, and authorization token.
     """
 
     merchant_id: str
-    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    """The Amazon Pay merchant ID (Seller ID) of the merchant account."""
     store_id: str
-    """Amazon Pay client store ID of the merchant's store."""
+    """The Amazon Pay client store ID of the merchant's store."""
     authorization_token: str = ...
     """
-    Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
-    exclusive with authorizationTokenConfig. AgentCore stores it as given
-    and exchanges an MWSAuthToken at vend.
+    The authorization token, provided inline: either the MWS authorization
+    token from the Seller Central grant or a delegated authorization token.
+    AgentCore stores it for you. Mutually exclusive with
+    `authorizationTokenConfig`.
     """
     authorization_token_source: str | None = ...
     """
-    Where the authorization token is stored: MANAGED by AgentCore or
-    EXTERNAL in your Secrets Manager secret.
+    Where the authorization token is stored. If you provide
+    `authorizationToken` and omit this field, `MANAGED` is used.
+
+    - `MANAGED` - AgentCore stores the authorization token that you provide
+      in `authorizationToken`.
+
+    - `EXTERNAL` - The authorization token is in your own Amazon Web
+      Services Secrets Manager secret, referenced by
+      `authorizationTokenConfig`.
     """
     authorization_token_config: SecretReference | None = ...
     """
@@ -837,31 +839,48 @@ class AmazonPayConfigurationInput(_SerdeShape):
     token (EXTERNAL). Mutually exclusive with authorizationToken.
     """
     environment: str
-    """Amazon Pay environment: LIVE or SANDBOX."""
+    """
+    The Amazon Pay environment of the merchant account.
+
+    - `LIVE` - The Amazon Pay production environment.
+
+    - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
+    """
     amazon_pay_region: str
     """
-    The Amazon Pay region the merchant's authorization token belongs to (NA
-    or EU). AgentCore uses it to pick the Amazon Pay API host and the
-    x-amz-pay-region value.
+    The Amazon Pay region that the merchant's authorization token belongs
+    to. AgentCore uses it to select the Amazon Pay API endpoint.
+
+    - `NA` - North America.
+
+    - `EU` - Europe.
     """
 
 class AmazonPayConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `AmazonPayConfigurationInput`."""
 
     merchant_id: Required[str]
-    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    """The Amazon Pay merchant ID (Seller ID) of the merchant account."""
     store_id: Required[str]
-    """Amazon Pay client store ID of the merchant's store."""
+    """The Amazon Pay client store ID of the merchant's store."""
     authorization_token: str | None
     """
-    Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
-    exclusive with authorizationTokenConfig. AgentCore stores it as given
-    and exchanges an MWSAuthToken at vend.
+    The authorization token, provided inline: either the MWS authorization
+    token from the Seller Central grant or a delegated authorization token.
+    AgentCore stores it for you. Mutually exclusive with
+    `authorizationTokenConfig`.
     """
     authorization_token_source: str | None
     """
-    Where the authorization token is stored: MANAGED by AgentCore or
-    EXTERNAL in your Secrets Manager secret.
+    Where the authorization token is stored. If you provide
+    `authorizationToken` and omit this field, `MANAGED` is used.
+
+    - `MANAGED` - AgentCore stores the authorization token that you provide
+      in `authorizationToken`.
+
+    - `EXTERNAL` - The authorization token is in your own Amazon Web
+      Services Secrets Manager secret, referenced by
+      `authorizationTokenConfig`.
     """
     authorization_token_config: SecretReference | SecretReferenceDict | None
     """
@@ -869,43 +888,67 @@ class AmazonPayConfigurationInputDict(TypedDict, total=False):
     token (EXTERNAL). Mutually exclusive with authorizationToken.
     """
     environment: Required[str]
-    """Amazon Pay environment: LIVE or SANDBOX."""
+    """
+    The Amazon Pay environment of the merchant account.
+
+    - `LIVE` - The Amazon Pay production environment.
+
+    - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
+    """
     amazon_pay_region: Required[str]
     """
-    The Amazon Pay region the merchant's authorization token belongs to (NA
-    or EU). AgentCore uses it to pick the Amazon Pay API host and the
-    x-amz-pay-region value.
+    The Amazon Pay region that the merchant's authorization token belongs
+    to. AgentCore uses it to select the Amazon Pay API endpoint.
+
+    - `NA` - North America.
+
+    - `EU` - Europe.
     """
 
 @dataclass(kw_only=True)
 class AmazonPayConfigurationOutput(_SerdeShape):
     """
-    Amazon Pay configuration output with secret ARNs. No SP key pair
-    (service-owned) and no raw token value.
+    Amazon Pay configuration output, with the ARN of the secret that holds
+    the authorization token.
     """
 
     merchant_id: str
-    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    """The Amazon Pay merchant ID (Seller ID) of the merchant account."""
     store_id: str
-    """Amazon Pay client store ID of the merchant's store."""
+    """The Amazon Pay client store ID of the merchant's store."""
     authorization_token_arn: Secret
     """ARN of the secret that holds the authorization token."""
     authorization_token_json_key: str | None = ...
     """
-    JSON key of the authorization token inside the secret value, for an
-    EXTERNAL secret.
+    The key in the secret's JSON value that holds the authorization token.
+    Present only when the secret stores the authorization token under a
+    named key.
     """
     authorization_token_source: str | None = ...
     """
-    Where the authorization token is stored: MANAGED by AgentCore or
-    EXTERNAL in your Secrets Manager secret.
+    Where the authorization token is stored.
+
+    - `MANAGED` - AgentCore stores the authorization token.
+
+    - `EXTERNAL` - The authorization token is in your own Amazon Web
+      Services Secrets Manager secret.
     """
     environment: str
-    """Amazon Pay environment: LIVE or SANDBOX."""
+    """
+    The Amazon Pay environment of the merchant account.
+
+    - `LIVE` - The Amazon Pay production environment.
+
+    - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
+    """
     amazon_pay_region: str | None = ...
     """
-    The Amazon Pay region the merchant's authorization token belongs to (NA
-    or EU).
+    The Amazon Pay region that the merchant's authorization token belongs
+    to.
+
+    - `NA` - North America.
+
+    - `EU` - Europe.
     """
 
 class AmazonPayEnvironmentType(UnknownEnumMixin, StrEnum):
@@ -7449,27 +7492,21 @@ class CredentialsProviderConfigurationStripePrivy(_SerdeShape):
 
 @dataclass
 class CredentialsProviderConfigurationStripe(_SerdeShape):
-    """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
-    """
+    """The credential provider configuration for a Stripe payment connector."""
 
     value: PaymentCredentialProviderConfiguration
 
 @dataclass
 class CredentialsProviderConfigurationPayPal(_SerdeShape):
-    """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
-    """
+    """The credential provider configuration for a PayPal payment connector."""
 
     value: PaymentCredentialProviderConfiguration
 
 @dataclass
 class CredentialsProviderConfigurationAmazonPay(_SerdeShape):
     """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
+    The credential provider configuration for an Amazon Pay payment
+    connector.
     """
 
     value: PaymentCredentialProviderConfiguration
@@ -7541,20 +7578,14 @@ class CredentialsProviderConfigurationStripeDict(TypedDict):
         PaymentCredentialProviderConfiguration
         | PaymentCredentialProviderConfigurationDict
     )
-    """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
-    """
+    """The credential provider configuration for a Stripe payment connector."""
 
 class CredentialsProviderConfigurationPayPalDict(TypedDict):
     pay_pal: (
         PaymentCredentialProviderConfiguration
         | PaymentCredentialProviderConfigurationDict
     )
-    """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
-    """
+    """The credential provider configuration for a PayPal payment connector."""
 
 class CredentialsProviderConfigurationAmazonPayDict(TypedDict):
     amazon_pay: (
@@ -7562,8 +7593,8 @@ class CredentialsProviderConfigurationAmazonPayDict(TypedDict):
         | PaymentCredentialProviderConfigurationDict
     )
     """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
+    The credential provider configuration for an Amazon Pay payment
+    connector.
     """
 
 class CredentialsProviderConfigurationAwsBillingDict(TypedDict):

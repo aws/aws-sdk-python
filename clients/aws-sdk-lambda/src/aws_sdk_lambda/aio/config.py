@@ -70,6 +70,8 @@ if TYPE_CHECKING:
         CreateFunctionOutput,
         CreateFunctionUrlConfigInput,
         CreateFunctionUrlConfigOutput,
+        CreateLayerInput,
+        CreateLayerOutput,
         DeleteAliasInput,
         DeleteAliasOutput,
         DeleteCapacityProviderInput,
@@ -90,6 +92,8 @@ if TYPE_CHECKING:
         DeleteFunctionOutput,
         DeleteFunctionUrlConfigInput,
         DeleteFunctionUrlConfigOutput,
+        DeleteLayerInput,
+        DeleteLayerOutput,
         DeleteLayerVersionInput,
         DeleteLayerVersionOutput,
         DeleteProvisionedConcurrencyConfigInput,
@@ -128,6 +132,8 @@ if TYPE_CHECKING:
         GetFunctionScalingConfigOutput,
         GetFunctionUrlConfigInput,
         GetFunctionUrlConfigOutput,
+        GetLayerInput,
+        GetLayerOutput,
         GetLayerVersionByArnInput,
         GetLayerVersionByArnOutput,
         GetLayerVersionInput,
@@ -234,6 +240,8 @@ if TYPE_CHECKING:
         UpdateFunctionEventInvokeConfigOutput,
         UpdateFunctionUrlConfigInput,
         UpdateFunctionUrlConfigOutput,
+        UpdateLayerInput,
+        UpdateLayerOutput,
     )
 
     _ServiceInterceptor = Union[
@@ -258,6 +266,7 @@ if TYPE_CHECKING:
         Interceptor[
             CreateFunctionUrlConfigInput, CreateFunctionUrlConfigOutput, Any, Any
         ],
+        Interceptor[CreateLayerInput, CreateLayerOutput, Any, Any],
         Interceptor[DeleteAliasInput, DeleteAliasOutput, Any, Any],
         Interceptor[
             DeleteCapacityProviderInput, DeleteCapacityProviderOutput, Any, Any
@@ -290,6 +299,7 @@ if TYPE_CHECKING:
         Interceptor[
             DeleteFunctionUrlConfigInput, DeleteFunctionUrlConfigOutput, Any, Any
         ],
+        Interceptor[DeleteLayerInput, DeleteLayerOutput, Any, Any],
         Interceptor[DeleteLayerVersionInput, DeleteLayerVersionOutput, Any, Any],
         Interceptor[
             DeleteProvisionedConcurrencyConfigInput,
@@ -336,6 +346,7 @@ if TYPE_CHECKING:
             GetFunctionScalingConfigInput, GetFunctionScalingConfigOutput, Any, Any
         ],
         Interceptor[GetFunctionUrlConfigInput, GetFunctionUrlConfigOutput, Any, Any],
+        Interceptor[GetLayerInput, GetLayerOutput, Any, Any],
         Interceptor[GetLayerVersionInput, GetLayerVersionOutput, Any, Any],
         Interceptor[GetLayerVersionByArnInput, GetLayerVersionByArnOutput, Any, Any],
         Interceptor[GetLayerVersionPolicyInput, GetLayerVersionPolicyOutput, Any, Any],
@@ -494,6 +505,7 @@ if TYPE_CHECKING:
         Interceptor[
             UpdateFunctionUrlConfigInput, UpdateFunctionUrlConfigOutput, Any, Any
         ],
+        Interceptor[UpdateLayerInput, UpdateLayerOutput, Any, Any],
     ]
 else:
     _ServiceInterceptor = Any

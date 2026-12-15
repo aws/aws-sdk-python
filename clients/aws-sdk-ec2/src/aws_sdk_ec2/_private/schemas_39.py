@@ -45,6 +45,7 @@ _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _desc = "description"
 _def = "default"
+_of = "off"
 _OA = "OutpostArn"
 _VIo = "VolumeId"
 _vIo = "volumeId"
@@ -59,6 +60,11 @@ _oper = "operator"
 _Vol = "Volumes"
 _VSo = "VolumeSet"
 _vS = "volumeSet"
+_bb = "block_bidirectional"
+_bb_ = "block-bidirectional"
+_bi = "block_ingress"
+_bi_ = "block-ingress"
+_IGBM = "InternetGatewayBlockMode"
 _lo = "local"
 _NA = "NotAfter"
 _nA = "notAfter"
@@ -118,13 +124,6 @@ _nB = "notBefore"
 _Ev = "Events"
 _ESv = "EventsSet"
 _eSv = "eventsSet"
-_VENGAAL = "VirtualEdgeNetworkGatewayAllowedAdvertisementList"
-_DVENGRMR = "DescribeVirtualEdgeNetworkGatewayRoutesMaxResults"
-_DVENGRIe = "DescribeVirtualEdgeNetworkGatewayRoutesInput"
-_cDVENGRRom = "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesRequest"
-_DVENGROe = "DescribeVirtualEdgeNetworkGatewayRoutesOutput"
-_cDVENGRRoma = "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesResult"
-_DVENGRe = "DescribeVirtualEdgeNetworkGatewayRoutes"
 _DVENGRTAMR = "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults"
 _VENGRTAIL = "VirtualEdgeNetworkGatewayRouteTableAssociationIdList"
 _DVENGRTAIe = "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput"
@@ -385,67 +384,24 @@ _DVBPAEMR = "DescribeVpcBlockPublicAccessExclusionsMaxResults"
 _DVBPAEIe = "DescribeVpcBlockPublicAccessExclusionsInput"
 _cDVBPAERom = "com.amazonaws.ec2#DescribeVpcBlockPublicAccessExclusionsRequest"
 _EIxc = "ExclusionIds"
+_VBPAEL = "VpcBlockPublicAccessExclusionList"
 _DVBPAEOe = "DescribeVpcBlockPublicAccessExclusionsOutput"
 _cDVBPAERoma = "com.amazonaws.ec2#DescribeVpcBlockPublicAccessExclusionsResult"
 _VBPAEp = "VpcBlockPublicAccessExclusions"
 _VBPAESp = "VpcBlockPublicAccessExclusionSet"
 _vBPAES = "vpcBlockPublicAccessExclusionSet"
 _DVBPAEe = "DescribeVpcBlockPublicAccessExclusions"
-
-VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_LIST: StaticSchema = (
-    16,
-    n0,
-    _VENGAAL,
-    0,
-    (_me,),
-    ((lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT, {_sN: _i}),),
-)
-
-DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_MAX_RESULTS: StaticSchema = (
-    7,
-    n0,
-    _DVENGRMR,
-    0,
-)
-
-DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DVENGRIe,
-    {_sSI: _cDVENGRRom, _sm: None},
-    (_DR, _Fil, _MR, _NTex),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DVENGROe,
-    {_sSI: _cDVENGRRoma, _smit: None},
-    (_VENGRi, _NTex),
-    (
-        (
-            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_LIST,
-            {_aQN: _VENGRS, _sN: _vENGRS},
-        ),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _DVENGRe,
-    0,
-    DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT,
-    DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_OUTPUT,
-    (),
-)
+_DVBPAOI = "DescribeVpcBlockPublicAccessOptionsInput"
+_cDVBPAOR = "com.amazonaws.ec2#DescribeVpcBlockPublicAccessOptionsRequest"
+_VBPAEA = "VpcBlockPublicAccessExclusionsAllowed"
+_allo = "allowed"
+_na_______ = "not_allowed"
+_na________ = "not-allowed"
+_VBPAO = "VpcBlockPublicAccessOptions"
+_DVBPAOO = "DescribeVpcBlockPublicAccessOptionsOutput"
+_cDVBPAORo = "com.amazonaws.ec2#DescribeVpcBlockPublicAccessOptionsResult"
+_vBPAO = "vpcBlockPublicAccessOptions"
+_DVBPAO = "DescribeVpcBlockPublicAccessOptions"
 
 DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_TABLE_ASSOCIATIONS_MAX_RESULTS: StaticSchema = (
     7,
@@ -1996,7 +1952,7 @@ DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_OUTPUT: StaticSchema = (
     (_VBPAEp, _NTex),
     (
         (
-            lambda: schemas.VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_LIST,
+            lambda: VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_LIST,
             {_aQN: _VBPAESp, _sN: _vBPAES},
         ),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
@@ -2011,4 +1967,59 @@ DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS: StaticOperationSchema = (
     DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_INPUT,
     DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_OUTPUT,
     (),
+)
+
+VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_LIST: StaticSchema = (
+    16,
+    n0,
+    _VBPAEL,
+    0,
+    (_me,),
+    ((lambda: schemas.VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION, {_sN: _i}),),
+)
+
+DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVBPAOI,
+    {_sSI: _cDVBPAOR, _sm: None},
+    (_DR,),
+    ((lambda: schemas.BOOLEAN, 0),),
+)
+
+DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVBPAOO,
+    {_sSI: _cDVBPAORo, _smit: None},
+    (_VBPAO,),
+    ((lambda: schemas.VPC_BLOCK_PUBLIC_ACCESS_OPTIONS, {_aQN: _VBPAO, _sN: _vBPAO}),),
+)
+
+DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _DVBPAO,
+    0,
+    DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_INPUT,
+    DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_OUTPUT,
+    (),
+)
+
+VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_ALLOWED: StaticSchema = (
+    14,
+    n0,
+    _VBPAEA,
+    0,
+    (_allo, _na_______),
+    ((-1, {_sV: _allo}), (-1, {_sV: _na________})),
+)
+
+INTERNET_GATEWAY_BLOCK_MODE: StaticSchema = (
+    14,
+    n0,
+    _IGBM,
+    0,
+    (_of, _bb, _bi),
+    ((-1, {_sV: _of}), (-1, {_sV: _bb_}), (-1, {_sV: _bi_})),
 )

@@ -657,19 +657,25 @@ class AmountDict(TypedDict, total=False):
 
 class AmountMode(UnknownEnumMixin, StrEnum):
     """
-    How to interpret the checkout amount for a payment intent. EXACT charges
-    the exact totalAmount (default, immediate buyer-present purchase). UPTO
-    treats totalAmount as a ceiling: off-session charges accumulate up to
-    it, and the service rejects any charge that would take the total above
-    it. Used by the save-and-reuse standing-instruction flow.
+    Specifies how the service interprets the total amount of a payment
+    intent.
     """
 
     EXACT = "EXACT"
+    """
+    Charges exactly the total amount. This is the default, for a purchase
+    that the buyer completes now.
+    """
     UPTO = "UPTO"
+    """
+    Treats the total amount as a maximum. Off-session charges can add up to
+    this amount, and the service rejects any charge that would take the
+    total above it. Use it with the `SETUP` capture strategy.
+    """
 
 @dataclass(kw_only=True)
 class AuthorizePaymentIntentInput(_SerdeShape):
-    """Request structure for authorizing a payment intent"""
+    """Request structure for authorizing a payment intent."""
 
     user_id: str | None = ...
     """The user ID associated with this payment intent."""
@@ -678,17 +684,27 @@ class AuthorizePaymentIntentInput(_SerdeShape):
     payment_manager_arn: str | None = ...
     """The ARN of the payment manager that owns this payment intent."""
     payment_intent_id: str | None = ...
-    """The ID of the payment intent to authorize (must be in INITIATED status)."""
+    """
+    The ID of the payment intent to authorize. The payment intent must be in
+    the `INITIATED` status.
+    """
     partner_callback_result: str | None = ...
     """
-    Optional callback result returned by the payment partner after browser
-    interaction. Stripe and PayPal do not require it in the current flow;
-    Amazon Pay uses it.
+    The result that the payment provider returns after the buyer completes
+    the provider's checkout. The content depends on the payment provider:
+
+    - Amazon Pay - Required. The Amazon Pay checkout session ID.
+
+    - PayPal - Not required.
+
+    - Stripe - Not required. The buyer confirms the payment in the browser.
     """
     client_token: str | None = ...
     """
-    Idempotency token to ensure request uniqueness. This field is
-    autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
     """
 
 class AuthorizePaymentIntentInputDict(TypedDict, total=False):
@@ -701,36 +717,49 @@ class AuthorizePaymentIntentInputDict(TypedDict, total=False):
     payment_manager_arn: Required[str]
     """The ARN of the payment manager that owns this payment intent."""
     payment_intent_id: Required[str]
-    """The ID of the payment intent to authorize (must be in INITIATED status)."""
+    """
+    The ID of the payment intent to authorize. The payment intent must be in
+    the `INITIATED` status.
+    """
     partner_callback_result: str | None
     """
-    Optional callback result returned by the payment partner after browser
-    interaction. Stripe and PayPal do not require it in the current flow;
-    Amazon Pay uses it.
+    The result that the payment provider returns after the buyer completes
+    the provider's checkout. The content depends on the payment provider:
+
+    - Amazon Pay - Required. The Amazon Pay checkout session ID.
+
+    - PayPal - Not required.
+
+    - Stripe - Not required. The buyer confirms the payment in the browser.
     """
     client_token: str | None
     """
-    Idempotency token to ensure request uniqueness. This field is
-    autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
 class AuthorizePaymentIntentOutput(_SerdeShape):
-    """Response structure for authorizing a payment intent"""
+    """Response structure for authorizing a payment intent."""
 
     payment_intent: PaymentIntent
     """
-    The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for
-    INSTANT). For INSTANT, if the provider accepted the capture but has not
-    settled it (capture status CAPTURE_PENDING), the intent stays INITIATED;
-    call AuthorizePaymentIntent again to refresh it. Its
-    partnerAuthorizationReference carries the provider authorization
-    reference.
+    The updated payment intent. Its status is `AUTHORIZED` for the `FUTURE`
+    capture strategy and `CAPTURED` for the `INSTANT` capture strategy. Its
+    `partnerAuthorizationReference` contains the payment provider's
+    authorization reference.
+
+    For the `INSTANT` capture strategy, if the payment provider accepted the
+    capture but hasn't settled it (capture status `CAPTURE_PENDING`), the
+    payment intent stays `INITIATED`. Call `AuthorizePaymentIntent` again to
+    refresh it.
     """
     capture: Capture | None = ...
     """
-    The capture created when captureStrategy=INSTANT (funds captured at
-    authorization).
+    The capture created at authorization, for the `INSTANT` capture
+    strategy.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1608,17 +1637,25 @@ class BrowserSessionSummary(_SerdeShape):
     """
 
 class BuyerApprovalStatus(UnknownEnumMixin, StrEnum):
-    """Buyer Approval state for the current PaymentIntent version."""
+    """The buyer approval status of the current version of a payment intent."""
 
     BUYER_APPROVAL_REQUIRED = "BUYER_APPROVAL_REQUIRED"
+    """
+    The buyer hasn't started approving the current version of the payment
+    intent.
+    """
     BUYER_APPROVAL_IN_PROGRESS = "BUYER_APPROVAL_IN_PROGRESS"
+    """The buyer opened the buyer approval URL and hasn't decided yet."""
     BUYER_APPROVAL_CONFIRMED = "BUYER_APPROVAL_CONFIRMED"
+    """The buyer approved the current version of the payment intent."""
     BUYER_APPROVAL_REJECTED = "BUYER_APPROVAL_REJECTED"
+    """The buyer declined the current version of the payment intent."""
     BUYER_APPROVAL_EXPIRED = "BUYER_APPROVAL_EXPIRED"
+    """The buyer approval expired before the buyer decided."""
 
 @dataclass(kw_only=True)
 class CancelPaymentIntentInput(_SerdeShape):
-    """Request structure for cancelling a payment intent"""
+    """Request structure for cancelling a payment intent."""
 
     user_id: str | None = ...
     """The user ID associated with this payment intent."""
@@ -1630,8 +1667,10 @@ class CancelPaymentIntentInput(_SerdeShape):
     """The ID of the payment intent to cancel."""
     client_token: str | None = ...
     """
-    Idempotency token to ensure request uniqueness. This field is
-    autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
     """
 
 class CancelPaymentIntentInputDict(TypedDict, total=False):
@@ -1647,16 +1686,18 @@ class CancelPaymentIntentInputDict(TypedDict, total=False):
     """The ID of the payment intent to cancel."""
     client_token: str | None
     """
-    Idempotency token to ensure request uniqueness. This field is
-    autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
 class CancelPaymentIntentOutput(_SerdeShape):
-    """Response structure for cancelling a payment intent"""
+    """Response structure for cancelling a payment intent."""
 
     payment_intent: PaymentIntent
-    """The updated payment intent (status CANCELLED)."""
+    """The updated payment intent, with the status `CANCELLED`."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -1676,29 +1717,42 @@ class CapacityProviderSessionStatus(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class Capture(_SerdeShape):
     """
-    A capture of previously-authorized funds against a payment intent.
-    Created by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+    A capture of funds for a payment intent. `CapturePaymentIntent` creates
+    a capture, and so does `AuthorizePaymentIntent` for the `INSTANT`
+    capture strategy.
     """
 
     capture_id: str
-    """The AgentCore identifier for this capture."""
+    """The ID of the capture."""
     capture_amount: PaymentIntentAmount
     """The amount captured."""
     status: str
-    """The status of this capture."""
+    """
+    The status of the capture. Valid values:
+
+    - `CAPTURE_PENDING` - The payment provider accepted the capture but
+      hasn't confirmed it yet, for example a PayPal capture with the status
+      `PENDING` or an Amazon Pay capture with the status `Pending`. A
+      pending capture isn't counted in the payment intent's
+      `capturedAmount` until it settles.
+
+    - `CAPTURED` - The funds were captured.
+
+    - `FAILED` - The capture failed.
+    """
     partner_capture_reference: str | None = ...
     """
-    The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay
-    capture id).
+    The payment provider's reference for the capture, such as the Stripe
+    PaymentIntent or charge ID, or the PayPal or Amazon Pay capture ID.
     """
     created_at: datetime
-    """The timestamp when this capture was created."""
+    """The time when the capture was created."""
     updated_at: datetime
-    """The timestamp when this capture was last updated."""
+    """The time when the capture was last updated."""
 
 @dataclass(kw_only=True)
 class CapturePaymentIntentInput(_SerdeShape):
-    """Request structure for capturing a payment intent"""
+    """Request structure for capturing a payment intent."""
 
     user_id: str | None = ...
     """The user ID associated with this payment intent."""
@@ -1708,21 +1762,29 @@ class CapturePaymentIntentInput(_SerdeShape):
     """The ARN of the payment manager that owns this payment intent."""
     payment_intent_id: str | None = ...
     """
-    The ID of the payment intent to capture (must be in AUTHORIZED or
-    PARTIALLY_CAPTURED status).
+    The ID of the payment intent to capture. The payment intent must be in
+    the `AUTHORIZED` or `PARTIALLY_CAPTURED` status, or, for the `SETUP`
+    capture strategy, in the `SAVED` status.
     """
     capture_amount: PaymentIntentAmount | None = ...
-    """The amount to capture. Omit to capture the remaining authorized amount."""
+    """
+    The amount to capture. If you omit it, the service captures the
+    remaining authorized amount, or, for the `SETUP` capture strategy,
+    charges the rest of the total amount.
+    """
     client_token: str | None = ...
     """
-    Idempotency token identifying this capture. AWS SDKs and the CLI
-    generate one automatically. An intent can be captured more than once
-    (partial captures), so the service cannot tell a retry from a new
-    capture on its own: the token is what makes them distinguishable. Reuse
-    the same clientToken when retrying the same capture (the original result
-    is returned and the provider is not charged again); a new clientToken
-    always requests a new capture. This field is autopopulated if not
-    provided.
+    A unique, case-sensitive identifier for this capture. The Amazon Web
+    Services SDKs and the Amazon Web Services CLI generate one
+    automatically.
+
+    Because you can capture a payment intent more than once, the token is
+    what distinguishes a retry from a new capture. To retry a capture, use
+    the same `clientToken`: the original result is returned, and the payment
+    provider doesn't charge the buyer again. A new `clientToken` always
+    requests a new capture.
+
+    This field is autopopulated if not provided.
     """
 
 class CapturePaymentIntentInputDict(TypedDict, total=False):
@@ -1736,31 +1798,39 @@ class CapturePaymentIntentInputDict(TypedDict, total=False):
     """The ARN of the payment manager that owns this payment intent."""
     payment_intent_id: Required[str]
     """
-    The ID of the payment intent to capture (must be in AUTHORIZED or
-    PARTIALLY_CAPTURED status).
+    The ID of the payment intent to capture. The payment intent must be in
+    the `AUTHORIZED` or `PARTIALLY_CAPTURED` status, or, for the `SETUP`
+    capture strategy, in the `SAVED` status.
     """
     capture_amount: PaymentIntentAmount | PaymentIntentAmountDict | None
-    """The amount to capture. Omit to capture the remaining authorized amount."""
+    """
+    The amount to capture. If you omit it, the service captures the
+    remaining authorized amount, or, for the `SETUP` capture strategy,
+    charges the rest of the total amount.
+    """
     client_token: str | None
     """
-    Idempotency token identifying this capture. AWS SDKs and the CLI
-    generate one automatically. An intent can be captured more than once
-    (partial captures), so the service cannot tell a retry from a new
-    capture on its own: the token is what makes them distinguishable. Reuse
-    the same clientToken when retrying the same capture (the original result
-    is returned and the provider is not charged again); a new clientToken
-    always requests a new capture. This field is autopopulated if not
-    provided.
+    A unique, case-sensitive identifier for this capture. The Amazon Web
+    Services SDKs and the Amazon Web Services CLI generate one
+    automatically.
+
+    Because you can capture a payment intent more than once, the token is
+    what distinguishes a retry from a new capture. To retry a capture, use
+    the same `clientToken`: the original result is returned, and the payment
+    provider doesn't charge the buyer again. A new `clientToken` always
+    requests a new capture.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
 class CapturePaymentIntentOutput(_SerdeShape):
-    """Response structure for capturing a payment intent"""
+    """Response structure for capturing a payment intent."""
 
     payment_intent: PaymentIntent
     """
-    The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED;
-    capturedAmount rolled up).
+    The updated payment intent, with the status `CAPTURED` or
+    `PARTIALLY_CAPTURED` and the updated `capturedAmount`.
     """
     capture: Capture
     """The capture that was created."""
@@ -1777,29 +1847,35 @@ class CaptureStatus(UnknownEnumMixin, StrEnum):
 
     CAPTURE_PENDING = "CAPTURE_PENDING"
     """
-    Capture acknowledged by the provider but not yet confirmed (PayPal
-    \"PENDING\", Amazon Pay \"Pending\"). Not counted in the intent's
-    capturedAmount until it settles.
+    The payment provider accepted the capture but hasn't confirmed it yet,
+    for example a PayPal capture with the status `PENDING` or an Amazon Pay
+    capture with the status `Pending`. A pending capture isn't counted in
+    the payment intent's `capturedAmount` until it settles.
     """
     CAPTURED = "CAPTURED"
-    """Funds captured."""
+    """The funds were captured."""
     FAILED = "FAILED"
-    """Capture failed."""
+    """The capture failed."""
 
 class CaptureStrategy(UnknownEnumMixin, StrEnum):
-    """
-    Capture timing strategy for a payment intent. INSTANT captures funds at
-    authorization FUTURE holds funds for a later CapturePaymentIntent. SETUP
-    saves a payment method with no charge (save-and-reuse). The service
-    starts a Stripe-hosted Checkout Session in setup mode; later
-    CapturePaymentIntent calls charge the saved method off-session, one or
-    more times, until the charges total the UPTO ceiling. SETUP is supported
-    for Stripe connectors only.
-    """
+    """Specifies when the funds for a payment intent are captured."""
 
     INSTANT = "INSTANT"
+    """Captures the funds when the payment intent is authorized."""
     FUTURE = "FUTURE"
+    """
+    Holds the funds when the payment intent is authorized, so that you can
+    capture them later with `CapturePaymentIntent`.
+    """
     SETUP = "SETUP"
+    """
+    Saves a payment method without charging it. The service starts a
+    Stripe-hosted Checkout Session in setup mode. Later
+    `CapturePaymentIntent` calls charge the saved payment method
+    off-session, one or more times, until the charges reach the total
+    amount. Use it with the `UPTO` amount mode. Supported for Stripe payment
+    connectors only.
+    """
 
 @dataclass(kw_only=True)
 class Certificate(_SerdeShape):
@@ -2843,7 +2919,7 @@ class CreateABTestOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateBuyerApprovalUrlInput(_SerdeShape):
-    """Request structure for creating a Buyer Approval URL."""
+    """Request structure for creating a buyer approval URL."""
 
     user_id: str | None = ...
     """The user ID associated with this payment intent."""
@@ -2852,13 +2928,19 @@ class CreateBuyerApprovalUrlInput(_SerdeShape):
     payment_manager_arn: str | None = ...
     """The ARN of the payment manager that owns this payment intent."""
     payment_intent_id: str | None = ...
-    """The ID of the payment intent whose current version requires approval."""
+    """The ID of the payment intent whose current version the buyer approves."""
     parent_origin: str | None = ...
-    """The exact origin that is permitted to embed the Buyer Approval widget."""
+    """
+    The exact origin of the web page that is permitted to embed the buyer
+    approval widget.
+    """
     client_token: str | None = ...
     """
-    Idempotency token used to replay the original created URL response. This
-    field is autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. A retry with the same token returns the
+    original URL.
+
+    This field is autopopulated if not provided.
     """
 
 class CreateBuyerApprovalUrlInputDict(TypedDict, total=False):
@@ -2871,21 +2953,27 @@ class CreateBuyerApprovalUrlInputDict(TypedDict, total=False):
     payment_manager_arn: Required[str]
     """The ARN of the payment manager that owns this payment intent."""
     payment_intent_id: Required[str]
-    """The ID of the payment intent whose current version requires approval."""
+    """The ID of the payment intent whose current version the buyer approves."""
     parent_origin: Required[str]
-    """The exact origin that is permitted to embed the Buyer Approval widget."""
+    """
+    The exact origin of the web page that is permitted to embed the buyer
+    approval widget.
+    """
     client_token: str | None
     """
-    Idempotency token used to replay the original created URL response. This
-    field is autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. A retry with the same token returns the
+    original URL.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
 class CreateBuyerApprovalUrlOutput(_SerdeShape):
-    """Response structure containing the opaque Buyer Approval URL."""
+    """Response structure for creating a buyer approval URL."""
 
     payment_intent_id: str
-    """The ID of the payment intent the buyer approval URL is for."""
+    """The ID of the payment intent that the buyer approval URL is for."""
     payment_intent_version: int
     """
     The version of the payment intent that the buyer approves through this
@@ -2894,7 +2982,7 @@ class CreateBuyerApprovalUrlOutput(_SerdeShape):
     buyer_approval_url: str
     """The URL that opens buyer approval for the payment intent."""
     expires_at: datetime
-    """Deadline for the first redemption of this URL."""
+    """The time by which the URL must first be opened."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -3097,7 +3185,7 @@ class CreatePaymentInstrumentOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreatePaymentIntentInput(_SerdeShape):
-    """Request structure for creating a payment intent"""
+    """Request structure for creating a payment intent."""
 
     user_id: str | None = ...
     """The user ID associated with this payment intent."""
@@ -3106,18 +3194,34 @@ class CreatePaymentIntentInput(_SerdeShape):
     payment_manager_arn: str | None = ...
     """The ARN of the payment manager that owns this payment intent."""
     payment_connector_id: str | None = ...
-    """The connector used for this payment intent."""
+    """The ID of the payment connector that processes this payment intent."""
     checkout_details: PaymentIntentCheckoutDetails | None = ...
     """
-    The checkout details for this payment intent including line items and
-    total amount.
+    The checkout details for this payment intent, including the line items
+    and the total amount.
     """
     capture_strategy: str | None = ...
-    """The capture timing strategy (INSTANT | FUTURE)."""
+    """
+    When the funds are captured. Valid values:
+
+    - `INSTANT` - Captures the funds when the payment intent is authorized.
+
+    - `FUTURE` - Holds the funds when the payment intent is authorized, so
+      that you can capture them later with `CapturePaymentIntent`.
+
+    - `SETUP` - Saves a payment method without charging it. The service
+      starts a Stripe-hosted Checkout Session in setup mode. Later
+      `CapturePaymentIntent` calls charge the saved payment method
+      off-session, one or more times, until the charges reach the total
+      amount. Use it with the `UPTO` amount mode. Supported for Stripe
+      payment connectors only.
+    """
     client_token: str | None = ...
     """
-    Idempotency token to ensure request uniqueness. This field is
-    autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
     """
 
 class CreatePaymentIntentInputDict(TypedDict, total=False):
@@ -3130,25 +3234,41 @@ class CreatePaymentIntentInputDict(TypedDict, total=False):
     payment_manager_arn: Required[str]
     """The ARN of the payment manager that owns this payment intent."""
     payment_connector_id: Required[str]
-    """The connector used for this payment intent."""
+    """The ID of the payment connector that processes this payment intent."""
     checkout_details: Required[
         PaymentIntentCheckoutDetails | PaymentIntentCheckoutDetailsDict
     ]
     """
-    The checkout details for this payment intent including line items and
-    total amount.
+    The checkout details for this payment intent, including the line items
+    and the total amount.
     """
     capture_strategy: Required[str]
-    """The capture timing strategy (INSTANT | FUTURE)."""
+    """
+    When the funds are captured. Valid values:
+
+    - `INSTANT` - Captures the funds when the payment intent is authorized.
+
+    - `FUTURE` - Holds the funds when the payment intent is authorized, so
+      that you can capture them later with `CapturePaymentIntent`.
+
+    - `SETUP` - Saves a payment method without charging it. The service
+      starts a Stripe-hosted Checkout Session in setup mode. Later
+      `CapturePaymentIntent` calls charge the saved payment method
+      off-session, one or more times, until the charges reach the total
+      amount. Use it with the `UPTO` amount mode. Supported for Stripe
+      payment connectors only.
+    """
     client_token: str | None
     """
-    Idempotency token to ensure request uniqueness. This field is
-    autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
 class CreatePaymentIntentOutput(_SerdeShape):
-    """Response structure for creating a payment intent"""
+    """Response structure for creating a payment intent."""
 
     payment_intent: PaymentIntent
     """The payment intent that you created."""
@@ -6188,7 +6308,7 @@ class GetPaymentInstrumentOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class GetPaymentIntentInput(_SerdeShape):
-    """Request structure for getting a payment intent"""
+    """Request structure for getting a payment intent."""
 
     user_id: str | None = ...
     """The user ID associated with this payment intent."""
@@ -6197,7 +6317,7 @@ class GetPaymentIntentInput(_SerdeShape):
     payment_manager_arn: str | None = ...
     """The ARN of the payment manager that owns this payment intent."""
     payment_intent_id: str | None = ...
-    """The ID of the payment intent to retrieve."""
+    """The ID of the payment intent to get."""
 
 class GetPaymentIntentInputDict(TypedDict, total=False):
     """Dictionary form of `GetPaymentIntentInput`."""
@@ -6209,11 +6329,11 @@ class GetPaymentIntentInputDict(TypedDict, total=False):
     payment_manager_arn: Required[str]
     """The ARN of the payment manager that owns this payment intent."""
     payment_intent_id: Required[str]
-    """The ID of the payment intent to retrieve."""
+    """The ID of the payment intent to get."""
 
 @dataclass(kw_only=True)
 class GetPaymentIntentOutput(_SerdeShape):
-    """Response structure for getting a payment intent"""
+    """Response structure for getting a payment intent."""
 
     payment_intent: PaymentIntent
     """The requested payment intent."""

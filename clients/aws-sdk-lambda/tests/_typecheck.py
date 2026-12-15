@@ -85,6 +85,9 @@ from aws_sdk_lambda.models import (
     CreateFunctionUrlConfigInput,
     CreateFunctionUrlConfigInputDict,
     CreateFunctionUrlConfigOutput,
+    CreateLayerInput,
+    CreateLayerInputDict,
+    CreateLayerOutput,
     DeadLetterConfig,
     DeadLetterConfigDict,
     DeleteAliasInput,
@@ -117,6 +120,9 @@ from aws_sdk_lambda.models import (
     DeleteFunctionUrlConfigInput,
     DeleteFunctionUrlConfigInputDict,
     DeleteFunctionUrlConfigOutput,
+    DeleteLayerInput,
+    DeleteLayerInputDict,
+    DeleteLayerOutput,
     DeleteLayerVersionInput,
     DeleteLayerVersionInputDict,
     DeleteLayerVersionOutput,
@@ -227,6 +233,9 @@ from aws_sdk_lambda.models import (
     GetFunctionUrlConfigInput,
     GetFunctionUrlConfigInputDict,
     GetFunctionUrlConfigOutput,
+    GetLayerInput,
+    GetLayerInputDict,
+    GetLayerOutput,
     GetLayerVersionByArnInput,
     GetLayerVersionByArnInputDict,
     GetLayerVersionByArnOutput,
@@ -456,6 +465,9 @@ from aws_sdk_lambda.models import (
     UpdateFunctionUrlConfigInput,
     UpdateFunctionUrlConfigInputDict,
     UpdateFunctionUrlConfigOutput,
+    UpdateLayerInput,
+    UpdateLayerInputDict,
+    UpdateLayerOutput,
     VpcConfig,
     VpcConfigDict,
     VpcConfigResponse,
@@ -537,6 +549,8 @@ CreateFunctionUrlConfigInput()
 CreateFunctionUrlConfigOutput(
     function_url=_, function_arn=_, auth_type=_, creation_time=_
 )
+CreateLayerInput()
+CreateLayerOutput()
 DeadLetterConfig()
 DeleteAliasInput()
 DeleteAliasOutput()
@@ -558,6 +572,8 @@ DeleteFunctionInput()
 DeleteFunctionOutput()
 DeleteFunctionUrlConfigInput()
 DeleteFunctionUrlConfigOutput()
+DeleteLayerInput()
+DeleteLayerOutput()
 DeleteLayerVersionInput()
 DeleteLayerVersionOutput()
 DeleteProvisionedConcurrencyConfigInput()
@@ -651,6 +667,8 @@ GetFunctionUrlConfigInput()
 GetFunctionUrlConfigOutput(
     function_url=_, function_arn=_, auth_type=_, creation_time=_, last_modified_time=_
 )
+GetLayerInput()
+GetLayerOutput()
 GetLayerVersionByArnInput()
 GetLayerVersionByArnOutput()
 GetLayerVersionInput()
@@ -808,6 +826,8 @@ UpdateFunctionUrlConfigInput()
 UpdateFunctionUrlConfigOutput(
     function_url=_, function_arn=_, auth_type=_, creation_time=_, last_modified_time=_
 )
+UpdateLayerInput()
+UpdateLayerOutput()
 VpcConfig()
 VpcConfigResponse()
 WaitCancelledDetails()
@@ -864,163 +884,167 @@ _params_20: CreateCodeSigningConfigInputDict = {"allowed_publishers": _}
 _params_21: CreateEventSourceMappingInputDict = {"function_name": _}
 _params_22: CreateFunctionInputDict = {"function_name": _, "role": _, "code": _}
 _params_23: CreateFunctionUrlConfigInputDict = {"function_name": _, "auth_type": _}
-_params_24: DeadLetterConfigDict = {}
-_params_25: DeleteAliasInputDict = {"function_name": _, "name": _}
-_params_26: DeleteCapacityProviderInputDict = {"capacity_provider_name": _}
-_params_27: DeleteCodeSigningConfigInputDict = {"code_signing_config_arn": _}
-_params_28: DeleteDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_29: DeleteEventSourceMappingInputDict = {"uuid": _}
-_params_30: DeleteFunctionCodeSigningConfigInputDict = {"function_name": _}
-_params_31: DeleteFunctionConcurrencyInputDict = {"function_name": _}
-_params_32: DeleteFunctionEventInvokeConfigInputDict = {"function_name": _}
-_params_33: DeleteFunctionInputDict = {"function_name": _}
-_params_34: DeleteFunctionUrlConfigInputDict = {"function_name": _}
-_params_35: DeleteLayerVersionInputDict = {"layer_name": _}
-_params_36: DeleteProvisionedConcurrencyConfigInputDict = {
+_params_24: CreateLayerInputDict = {"layer_name": _}
+_params_25: DeadLetterConfigDict = {}
+_params_26: DeleteAliasInputDict = {"function_name": _, "name": _}
+_params_27: DeleteCapacityProviderInputDict = {"capacity_provider_name": _}
+_params_28: DeleteCodeSigningConfigInputDict = {"code_signing_config_arn": _}
+_params_29: DeleteDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_30: DeleteEventSourceMappingInputDict = {"uuid": _}
+_params_31: DeleteFunctionCodeSigningConfigInputDict = {"function_name": _}
+_params_32: DeleteFunctionConcurrencyInputDict = {"function_name": _}
+_params_33: DeleteFunctionEventInvokeConfigInputDict = {"function_name": _}
+_params_34: DeleteFunctionInputDict = {"function_name": _}
+_params_35: DeleteFunctionUrlConfigInputDict = {"function_name": _}
+_params_36: DeleteLayerInputDict = {"layer_name": _}
+_params_37: DeleteLayerVersionInputDict = {"layer_name": _}
+_params_38: DeleteProvisionedConcurrencyConfigInputDict = {
     "function_name": _,
     "qualifier": _,
 }
-_params_37: DeleteResourcePolicyInputDict = {"resource_arn": _}
-_params_38: DestinationConfigDict = {}
-_params_39: DocumentDBEventSourceConfigDict = {}
-_params_40: DurableConfigDict = {}
-_params_41: EnvironmentDict = {}
-_params_42: EphemeralStorageDict = {"size": _}
-_params_43: ErrorObjectDict = {}
-_params_44: EventSourceMappingLoggingConfigDict = {}
-_params_45: EventSourceMappingMetricsConfigDict = {}
-_params_46: FileSystemConfigDict = {"arn": _, "local_mount_path": _}
-_params_47: FilterDict = {}
-_params_48: FilterCriteriaDict = {}
-_params_49: FunctionCodeDict = {}
-_params_50: FunctionRuntimeConfigDict = {"runtime_arn": _, "runtime_alias": _}
-_params_51: FunctionScalingConfigDict = {}
-_params_52: GetAccountSettingsInputDict = {}
-_params_53: GetAliasInputDict = {"function_name": _, "name": _}
-_params_54: GetCapacityProviderInputDict = {"capacity_provider_name": _}
-_params_55: GetCodeSigningConfigInputDict = {"code_signing_config_arn": _}
-_params_56: GetDurableExecutionHistoryInputDict = {"durable_execution_arn": _}
-_params_57: GetDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_58: GetDurableExecutionStateInputDict = {
+_params_39: DeleteResourcePolicyInputDict = {"resource_arn": _}
+_params_40: DestinationConfigDict = {}
+_params_41: DocumentDBEventSourceConfigDict = {}
+_params_42: DurableConfigDict = {}
+_params_43: EnvironmentDict = {}
+_params_44: EphemeralStorageDict = {"size": _}
+_params_45: ErrorObjectDict = {}
+_params_46: EventSourceMappingLoggingConfigDict = {}
+_params_47: EventSourceMappingMetricsConfigDict = {}
+_params_48: FileSystemConfigDict = {"arn": _, "local_mount_path": _}
+_params_49: FilterDict = {}
+_params_50: FilterCriteriaDict = {}
+_params_51: FunctionCodeDict = {}
+_params_52: FunctionRuntimeConfigDict = {"runtime_arn": _, "runtime_alias": _}
+_params_53: FunctionScalingConfigDict = {}
+_params_54: GetAccountSettingsInputDict = {}
+_params_55: GetAliasInputDict = {"function_name": _, "name": _}
+_params_56: GetCapacityProviderInputDict = {"capacity_provider_name": _}
+_params_57: GetCodeSigningConfigInputDict = {"code_signing_config_arn": _}
+_params_58: GetDurableExecutionHistoryInputDict = {"durable_execution_arn": _}
+_params_59: GetDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_60: GetDurableExecutionStateInputDict = {
     "durable_execution_arn": _,
     "checkpoint_token": _,
 }
-_params_59: GetEventSourceMappingInputDict = {"uuid": _}
-_params_60: GetFunctionCodeSigningConfigInputDict = {"function_name": _}
-_params_61: GetFunctionConcurrencyInputDict = {"function_name": _}
-_params_62: GetFunctionConfigurationInputDict = {"function_name": _}
-_params_63: GetFunctionEventInvokeConfigInputDict = {"function_name": _}
-_params_64: GetFunctionInputDict = {"function_name": _}
-_params_65: GetFunctionRecursionConfigInputDict = {"function_name": _}
-_params_66: GetFunctionScalingConfigInputDict = {"function_name": _, "qualifier": _}
-_params_67: GetFunctionUrlConfigInputDict = {"function_name": _}
-_params_68: GetLayerVersionByArnInputDict = {"arn": _}
-_params_69: GetLayerVersionInputDict = {"layer_name": _}
-_params_70: GetLayerVersionPolicyInputDict = {"layer_name": _}
-_params_71: GetPolicyInputDict = {"function_name": _}
-_params_72: GetProvisionedConcurrencyConfigInputDict = {
+_params_61: GetEventSourceMappingInputDict = {"uuid": _}
+_params_62: GetFunctionCodeSigningConfigInputDict = {"function_name": _}
+_params_63: GetFunctionConcurrencyInputDict = {"function_name": _}
+_params_64: GetFunctionConfigurationInputDict = {"function_name": _}
+_params_65: GetFunctionEventInvokeConfigInputDict = {"function_name": _}
+_params_66: GetFunctionInputDict = {"function_name": _}
+_params_67: GetFunctionRecursionConfigInputDict = {"function_name": _}
+_params_68: GetFunctionScalingConfigInputDict = {"function_name": _, "qualifier": _}
+_params_69: GetFunctionUrlConfigInputDict = {"function_name": _}
+_params_70: GetLayerInputDict = {"layer_name": _}
+_params_71: GetLayerVersionByArnInputDict = {"arn": _}
+_params_72: GetLayerVersionInputDict = {"layer_name": _}
+_params_73: GetLayerVersionPolicyInputDict = {"layer_name": _}
+_params_74: GetPolicyInputDict = {"function_name": _}
+_params_75: GetProvisionedConcurrencyConfigInputDict = {
     "function_name": _,
     "qualifier": _,
 }
-_params_73: GetResourcePolicyInputDict = {"resource_arn": _}
-_params_74: GetRuntimeManagementConfigInputDict = {"function_name": _}
-_params_75: ImageConfigDict = {}
-_params_76: InstanceRequirementsDict = {}
-_params_77: InvokeAsyncInputDict = {"function_name": _, "invoke_args": _}
-_params_78: InvokeInputDict = {"function_name": _}
-_params_79: InvokeWithResponseStreamInputDict = {"function_name": _}
-_params_80: KafkaSchemaRegistryAccessConfigDict = {}
-_params_81: KafkaSchemaRegistryConfigDict = {}
-_params_82: KafkaSchemaValidationConfigDict = {}
-_params_83: LambdaManagedInstancesCapacityProviderConfigDict = {
+_params_76: GetResourcePolicyInputDict = {"resource_arn": _}
+_params_77: GetRuntimeManagementConfigInputDict = {"function_name": _}
+_params_78: ImageConfigDict = {}
+_params_79: InstanceRequirementsDict = {}
+_params_80: InvokeAsyncInputDict = {"function_name": _, "invoke_args": _}
+_params_81: InvokeInputDict = {"function_name": _}
+_params_82: InvokeWithResponseStreamInputDict = {"function_name": _}
+_params_83: KafkaSchemaRegistryAccessConfigDict = {}
+_params_84: KafkaSchemaRegistryConfigDict = {}
+_params_85: KafkaSchemaValidationConfigDict = {}
+_params_86: LambdaManagedInstancesCapacityProviderConfigDict = {
     "capacity_provider_arn": _
 }
-_params_84: LayerVersionContentInputDict = {}
-_params_85: ListAliasesInputDict = {"function_name": _}
-_params_86: ListCapacityProvidersInputDict = {}
-_params_87: ListCodeSigningConfigsInputDict = {}
-_params_88: ListDurableExecutionsByFunctionInputDict = {"function_name": _}
-_params_89: ListEventSourceMappingsInputDict = {}
-_params_90: ListFunctionEventInvokeConfigsInputDict = {"function_name": _}
-_params_91: ListFunctionsByCodeSigningConfigInputDict = {"code_signing_config_arn": _}
-_params_92: ListFunctionsInputDict = {}
-_params_93: ListFunctionUrlConfigsInputDict = {"function_name": _}
-_params_94: ListFunctionVersionsByCapacityProviderInputDict = {
+_params_87: LayerVersionContentInputDict = {}
+_params_88: ListAliasesInputDict = {"function_name": _}
+_params_89: ListCapacityProvidersInputDict = {}
+_params_90: ListCodeSigningConfigsInputDict = {}
+_params_91: ListDurableExecutionsByFunctionInputDict = {"function_name": _}
+_params_92: ListEventSourceMappingsInputDict = {}
+_params_93: ListFunctionEventInvokeConfigsInputDict = {"function_name": _}
+_params_94: ListFunctionsByCodeSigningConfigInputDict = {"code_signing_config_arn": _}
+_params_95: ListFunctionsInputDict = {}
+_params_96: ListFunctionUrlConfigsInputDict = {"function_name": _}
+_params_97: ListFunctionVersionsByCapacityProviderInputDict = {
     "capacity_provider_name": _
 }
-_params_95: ListLayersInputDict = {}
-_params_96: ListLayerVersionsInputDict = {"layer_name": _}
-_params_97: ListProvisionedConcurrencyConfigsInputDict = {"function_name": _}
-_params_98: ListTagsInputDict = {"resource": _}
-_params_99: ListVersionsByFunctionInputDict = {"function_name": _}
-_params_100: LoggingConfigDict = {}
-_params_101: OnFailureDict = {}
-_params_102: OnSuccessDict = {}
-_params_103: OperationUpdateDict = {"id": _, "type": _, "action": _}
-_params_104: PauseDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_105: PropagateTagsDict = {}
-_params_106: ProvisionedPollerConfigDict = {}
-_params_107: PublishLayerVersionInputDict = {"layer_name": _, "content": _}
-_params_108: PublishVersionInputDict = {"function_name": _}
-_params_109: PutFunctionCodeSigningConfigInputDict = {
+_params_98: ListLayersInputDict = {}
+_params_99: ListLayerVersionsInputDict = {"layer_name": _}
+_params_100: ListProvisionedConcurrencyConfigsInputDict = {"function_name": _}
+_params_101: ListTagsInputDict = {"resource": _}
+_params_102: ListVersionsByFunctionInputDict = {"function_name": _}
+_params_103: LoggingConfigDict = {}
+_params_104: OnFailureDict = {}
+_params_105: OnSuccessDict = {}
+_params_106: OperationUpdateDict = {"id": _, "type": _, "action": _}
+_params_107: PauseDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_108: PropagateTagsDict = {}
+_params_109: ProvisionedPollerConfigDict = {}
+_params_110: PublishLayerVersionInputDict = {"layer_name": _, "content": _}
+_params_111: PublishVersionInputDict = {"function_name": _}
+_params_112: PutFunctionCodeSigningConfigInputDict = {
     "code_signing_config_arn": _,
     "function_name": _,
 }
-_params_110: PutFunctionConcurrencyInputDict = {
+_params_113: PutFunctionConcurrencyInputDict = {
     "function_name": _,
     "reserved_concurrent_executions": _,
 }
-_params_111: PutFunctionEventInvokeConfigInputDict = {"function_name": _}
-_params_112: PutFunctionRecursionConfigInputDict = {
+_params_114: PutFunctionEventInvokeConfigInputDict = {"function_name": _}
+_params_115: PutFunctionRecursionConfigInputDict = {
     "function_name": _,
     "recursive_loop": _,
 }
-_params_113: PutFunctionScalingConfigInputDict = {"function_name": _, "qualifier": _}
-_params_114: PutProvisionedConcurrencyConfigInputDict = {
+_params_116: PutFunctionScalingConfigInputDict = {"function_name": _, "qualifier": _}
+_params_117: PutProvisionedConcurrencyConfigInputDict = {
     "function_name": _,
     "qualifier": _,
     "provisioned_concurrent_executions": _,
 }
-_params_115: PutResourcePolicyInputDict = {"resource_arn": _, "policy": _}
-_params_116: PutRuntimeManagementConfigInputDict = {
+_params_118: PutResourcePolicyInputDict = {"resource_arn": _, "policy": _}
+_params_119: PutRuntimeManagementConfigInputDict = {
     "function_name": _,
     "update_runtime_on": _,
 }
-_params_117: RemoveLayerVersionPermissionInputDict = {
+_params_120: RemoveLayerVersionPermissionInputDict = {
     "layer_name": _,
     "statement_id": _,
 }
-_params_118: RemovePermissionInputDict = {"function_name": _, "statement_id": _}
-_params_119: ResumeDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_120: S3FilesConfigDict = {}
-_params_121: ScalingConfigDict = {}
-_params_122: SelfManagedEventSourceDict = {}
-_params_123: SelfManagedKafkaEventSourceConfigDict = {}
-_params_124: SendDurableExecutionCallbackFailureInputDict = {"callback_id": _}
-_params_125: SendDurableExecutionCallbackHeartbeatInputDict = {"callback_id": _}
-_params_126: SendDurableExecutionCallbackSuccessInputDict = {"callback_id": _}
-_params_127: SnapStartDict = {}
-_params_128: SourceAccessConfigurationDict = {}
-_params_129: StepOptionsDict = {}
-_params_130: StopDurableExecutionInputDict = {"durable_execution_arn": _}
-_params_131: TagResourceInputDict = {"resource": _, "tags": _}
-_params_132: TargetTrackingScalingPolicyDict = {
+_params_121: RemovePermissionInputDict = {"function_name": _, "statement_id": _}
+_params_122: ResumeDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_123: S3FilesConfigDict = {}
+_params_124: ScalingConfigDict = {}
+_params_125: SelfManagedEventSourceDict = {}
+_params_126: SelfManagedKafkaEventSourceConfigDict = {}
+_params_127: SendDurableExecutionCallbackFailureInputDict = {"callback_id": _}
+_params_128: SendDurableExecutionCallbackHeartbeatInputDict = {"callback_id": _}
+_params_129: SendDurableExecutionCallbackSuccessInputDict = {"callback_id": _}
+_params_130: SnapStartDict = {}
+_params_131: SourceAccessConfigurationDict = {}
+_params_132: StepOptionsDict = {}
+_params_133: StopDurableExecutionInputDict = {"durable_execution_arn": _}
+_params_134: TagResourceInputDict = {"resource": _, "tags": _}
+_params_135: TargetTrackingScalingPolicyDict = {
     "predefined_metric_type": _,
     "target_value": _,
 }
-_params_133: TenancyConfigDict = {"tenant_isolation_mode": _}
-_params_134: TracingConfigDict = {}
-_params_135: UntagResourceInputDict = {"resource": _, "tag_keys": _}
-_params_136: UpdateAliasInputDict = {"function_name": _, "name": _}
-_params_137: UpdateCapacityProviderInputDict = {"capacity_provider_name": _}
-_params_138: UpdateCodeSigningConfigInputDict = {"code_signing_config_arn": _}
-_params_139: UpdateEventSourceMappingInputDict = {"uuid": _}
-_params_140: UpdateFunctionCodeInputDict = {"function_name": _}
-_params_141: UpdateFunctionConfigurationInputDict = {"function_name": _}
-_params_142: UpdateFunctionEventInvokeConfigInputDict = {"function_name": _}
-_params_143: UpdateFunctionUrlConfigInputDict = {"function_name": _}
-_params_144: VpcConfigDict = {}
-_params_145: WaitOptionsDict = {}
+_params_136: TenancyConfigDict = {"tenant_isolation_mode": _}
+_params_137: TracingConfigDict = {}
+_params_138: UntagResourceInputDict = {"resource": _, "tag_keys": _}
+_params_139: UpdateAliasInputDict = {"function_name": _, "name": _}
+_params_140: UpdateCapacityProviderInputDict = {"capacity_provider_name": _}
+_params_141: UpdateCodeSigningConfigInputDict = {"code_signing_config_arn": _}
+_params_142: UpdateEventSourceMappingInputDict = {"uuid": _}
+_params_143: UpdateFunctionCodeInputDict = {"function_name": _}
+_params_144: UpdateFunctionConfigurationInputDict = {"function_name": _}
+_params_145: UpdateFunctionEventInvokeConfigInputDict = {"function_name": _}
+_params_146: UpdateFunctionUrlConfigInputDict = {"function_name": _}
+_params_147: UpdateLayerInputDict = {"layer_name": _}
+_params_148: VpcConfigDict = {}
+_params_149: WaitOptionsDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -1087,6 +1111,10 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     )
     await client.create_function_url_config(_request(CreateFunctionUrlConfigInput))
     await client.create_function_url_config(_request(CreateFunctionUrlConfigInputDict))
+    await client.create_layer(layer_name=_)
+    await client.create_layer(**_request(CreateLayerInputDict))
+    await client.create_layer(_request(CreateLayerInput))
+    await client.create_layer(_request(CreateLayerInputDict))
     await client.delete_alias(function_name=_, name=_)
     await client.delete_alias(**_request(DeleteAliasInputDict))
     await client.delete_alias(_request(DeleteAliasInput))
@@ -1151,6 +1179,10 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     )
     await client.delete_function_url_config(_request(DeleteFunctionUrlConfigInput))
     await client.delete_function_url_config(_request(DeleteFunctionUrlConfigInputDict))
+    await client.delete_layer(layer_name=_)
+    await client.delete_layer(**_request(DeleteLayerInputDict))
+    await client.delete_layer(_request(DeleteLayerInput))
+    await client.delete_layer(_request(DeleteLayerInputDict))
     await client.delete_layer_version(layer_name=_)
     await client.delete_layer_version(**_request(DeleteLayerVersionInputDict))
     await client.delete_layer_version(_request(DeleteLayerVersionInput))
@@ -1269,6 +1301,10 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     await client.get_function_url_config(**_request(GetFunctionUrlConfigInputDict))
     await client.get_function_url_config(_request(GetFunctionUrlConfigInput))
     await client.get_function_url_config(_request(GetFunctionUrlConfigInputDict))
+    await client.get_layer(layer_name=_)
+    await client.get_layer(**_request(GetLayerInputDict))
+    await client.get_layer(_request(GetLayerInput))
+    await client.get_layer(_request(GetLayerInputDict))
     await client.get_layer_version(layer_name=_)
     await client.get_layer_version(**_request(GetLayerVersionInputDict))
     await client.get_layer_version(_request(GetLayerVersionInput))
@@ -1615,6 +1651,10 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     )
     await client.update_function_url_config(_request(UpdateFunctionUrlConfigInput))
     await client.update_function_url_config(_request(UpdateFunctionUrlConfigInputDict))
+    await client.update_layer(layer_name=_)
+    await client.update_layer(**_request(UpdateLayerInputDict))
+    await client.update_layer(_request(UpdateLayerInput))
+    await client.update_layer(_request(UpdateLayerInputDict))
 
 
 def check_sync_calls(client: LambdaClient) -> None:
@@ -1659,6 +1699,10 @@ def check_sync_calls(client: LambdaClient) -> None:
     client.create_function_url_config(**_request(CreateFunctionUrlConfigInputDict))
     client.create_function_url_config(_request(CreateFunctionUrlConfigInput))
     client.create_function_url_config(_request(CreateFunctionUrlConfigInputDict))
+    client.create_layer(layer_name=_)
+    client.create_layer(**_request(CreateLayerInputDict))
+    client.create_layer(_request(CreateLayerInput))
+    client.create_layer(_request(CreateLayerInputDict))
     client.delete_alias(function_name=_, name=_)
     client.delete_alias(**_request(DeleteAliasInputDict))
     client.delete_alias(_request(DeleteAliasInput))
@@ -1711,6 +1755,10 @@ def check_sync_calls(client: LambdaClient) -> None:
     client.delete_function_url_config(**_request(DeleteFunctionUrlConfigInputDict))
     client.delete_function_url_config(_request(DeleteFunctionUrlConfigInput))
     client.delete_function_url_config(_request(DeleteFunctionUrlConfigInputDict))
+    client.delete_layer(layer_name=_)
+    client.delete_layer(**_request(DeleteLayerInputDict))
+    client.delete_layer(_request(DeleteLayerInput))
+    client.delete_layer(_request(DeleteLayerInputDict))
     client.delete_layer_version(layer_name=_)
     client.delete_layer_version(**_request(DeleteLayerVersionInputDict))
     client.delete_layer_version(_request(DeleteLayerVersionInput))
@@ -1805,6 +1853,10 @@ def check_sync_calls(client: LambdaClient) -> None:
     client.get_function_url_config(**_request(GetFunctionUrlConfigInputDict))
     client.get_function_url_config(_request(GetFunctionUrlConfigInput))
     client.get_function_url_config(_request(GetFunctionUrlConfigInputDict))
+    client.get_layer(layer_name=_)
+    client.get_layer(**_request(GetLayerInputDict))
+    client.get_layer(_request(GetLayerInput))
+    client.get_layer(_request(GetLayerInputDict))
     client.get_layer_version(layer_name=_)
     client.get_layer_version(**_request(GetLayerVersionInputDict))
     client.get_layer_version(_request(GetLayerVersionInput))
@@ -2101,3 +2153,7 @@ def check_sync_calls(client: LambdaClient) -> None:
     client.update_function_url_config(**_request(UpdateFunctionUrlConfigInputDict))
     client.update_function_url_config(_request(UpdateFunctionUrlConfigInput))
     client.update_function_url_config(_request(UpdateFunctionUrlConfigInputDict))
+    client.update_layer(layer_name=_)
+    client.update_layer(**_request(UpdateLayerInputDict))
+    client.update_layer(_request(UpdateLayerInput))
+    client.update_layer(_request(UpdateLayerInputDict))

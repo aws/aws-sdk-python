@@ -51,6 +51,7 @@ from ..models import (
     Tag,
     TransitGateway,
     TransitGatewayAssociation,
+    TransitGatewayConnect,
     TransitGatewayMeteringPolicy,
     TransitGatewayMulticastDomain,
     TransitGatewayMulticastDomainAssociations,
@@ -82,6 +83,8 @@ from ..models import (
     VolumeDetail,
     VolumeDetailDict,
     VolumeModification,
+    VolumePlacement,
+    VolumePlacementDict,
     VolumeStatusItem,
     Vpc,
     VpcBlockPublicAccessExclusion,
@@ -99,6 +102,78 @@ from ..models import (
     VpnGateway,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DescribeTransitGatewayConnectsOutput(_SerdeShape):
+    """Dataclass for DescribeTransitGatewayConnectsOutput structure."""
+
+    transit_gateway_connects: list[TransitGatewayConnect] | None = ...
+    """Information about the Connect attachments."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeTransitGatewayMeteringPoliciesInput(_SerdeShape):
+    """Dataclass for DescribeTransitGatewayMeteringPoliciesInput structure."""
+
+    transit_gateway_metering_policy_ids: list[str] | None = ...
+    """The IDs of the transit gateway metering policies to describe."""
+    filters: list[Filter] | None = ...
+    """
+    One or more filters to apply when describing transit gateway metering
+    policies.
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class DescribeTransitGatewayMeteringPoliciesInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeTransitGatewayMeteringPoliciesInput`."""
+
+    transit_gateway_metering_policy_ids: Sequence[str] | None
+    """The IDs of the transit gateway metering policies to describe."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters to apply when describing transit gateway metering
+    policies.
+    """
+    max_results: int | None
+    """
+    The maximum number of results to return with a single call. To retrieve
+    the remaining results, make another call with the returned `nextToken`
+    value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
 
 @dataclass(kw_only=True)
 class DescribeTransitGatewayMeteringPoliciesOutput(_SerdeShape):
@@ -5784,6 +5859,84 @@ class DisableAwsNetworkPerformanceMetricSubscriptionOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class DisableAwsOrganizationsFeatureInput(_SerdeShape):
+    """Dataclass for DisableAwsOrganizationsFeatureInput structure."""
+
+    feature: str | None = ...
+    """The feature to disable, for example `image-organization-path-stamping`."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class DisableAwsOrganizationsFeatureInputDict(TypedDict, total=False):
+    """Dictionary form of `DisableAwsOrganizationsFeatureInput`."""
+
+    feature: str | None
+    """The feature to disable, for example `image-organization-path-stamping`."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class DisableAwsOrganizationsFeatureOutput(_SerdeShape):
+    """Dataclass for DisableAwsOrganizationsFeatureOutput structure."""
+
+    return_: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DisableAwsOrganizationsManagementInput(_SerdeShape):
+    """Dataclass for DisableAwsOrganizationsManagementInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class DisableAwsOrganizationsManagementInputDict(TypedDict, total=False):
+    """Dictionary form of `DisableAwsOrganizationsManagementInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class DisableAwsOrganizationsManagementOutput(_SerdeShape):
+    """Dataclass for DisableAwsOrganizationsManagementOutput structure."""
+
+    return_: bool | None = ...
+    """Returns `true` if the request succeeds; otherwise, it returns an error."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class DisableCapacityManagerInput(_SerdeShape):
     """Dataclass for DisableCapacityManagerInput structure."""
 
@@ -8290,6 +8443,8 @@ class EbsBlockDevice(_SerdeShape):
     The index of the EBS card. Some instance types support multiple EBS
     cards. The default EBS card index is 0.
     """
+    volume_placement: VolumePlacement | None = ...
+    """Reserved for future use."""
 
 class EbsBlockDeviceDict(TypedDict, total=False):
     """Dictionary form of `EbsBlockDevice`."""
@@ -8515,6 +8670,8 @@ class EbsBlockDeviceDict(TypedDict, total=False):
     The index of the EBS card. Some instance types support multiple EBS
     cards. The default EBS card index is 0.
     """
+    volume_placement: VolumePlacement | VolumePlacementDict | None
+    """Reserved for future use."""
 
 @dataclass(kw_only=True)
 class EbsBlockDeviceResponse(_SerdeShape):
@@ -8658,10 +8815,7 @@ class EbsInstanceBlockDevice(_SerdeShape):
     multi_availability_zone_configuration: (
         MultiAvailabilityZoneVolumeConfiguration | None
     ) = ...
-    """
-    The Multi-Availability Zone configuration of the volume. Returned only
-    for Multi-Availability Zone volumes.
-    """
+    """Reserved for future use."""
     trim_state: str | None = ...
     """
     A read-only value that indicates whether the volume is reporting TRIM
@@ -8960,124 +9114,3 @@ class ElasticGpuSpecificationDict(TypedDict, total=False):
 
     type: str | None
     """The type of Elastic Graphics accelerator."""
-
-@dataclass(kw_only=True)
-class ElasticGpuSpecificationResponse(_SerdeShape):
-    """
-    Deprecated.
-
-    Note:
-        Amazon Elastic Graphics reached end of life on January 8, 2024.
-    """
-
-    type: str | None = ...
-    """
-    Deprecated.
-
-    Note:
-        Amazon Elastic Graphics reached end of life on January 8, 2024.
-    """
-
-class ElasticGpuState(UnknownEnumMixin, StrEnum):
-    ATTACHED = "ATTACHED"
-
-class ElasticGpuStatus(UnknownEnumMixin, StrEnum):
-    OK = "OK"
-    IMPAIRED = "IMPAIRED"
-
-@dataclass(kw_only=True)
-class ElasticInferenceAccelerator(_SerdeShape):
-    """
-    Note:
-        Amazon Elastic Inference is no longer available.
-
-    Describes an elastic inference accelerator.
-    """
-
-    type: str | None = ...
-    """
-    The type of elastic inference accelerator. The possible values are
-    `eia1.medium`, `eia1.large`, `eia1.xlarge`, `eia2.medium`, `eia2.large`,
-    and `eia2.xlarge`.
-    """
-    count: int | None = ...
-    """
-    The number of elastic inference accelerators to attach to the instance.
-
-    Default: 1
-    """
-
-class ElasticInferenceAcceleratorDict(TypedDict, total=False):
-    """Dictionary form of `ElasticInferenceAccelerator`."""
-
-    type: str | None
-    """
-    The type of elastic inference accelerator. The possible values are
-    `eia1.medium`, `eia1.large`, `eia1.xlarge`, `eia2.medium`, `eia2.large`,
-    and `eia2.xlarge`.
-    """
-    count: int | None
-    """
-    The number of elastic inference accelerators to attach to the instance.
-
-    Default: 1
-    """
-
-@dataclass(kw_only=True)
-class ElasticInferenceAcceleratorAssociation(_SerdeShape):
-    """
-    Note:
-        Amazon Elastic Inference is no longer available.
-
-    Describes the association between an instance and an elastic inference
-    accelerator.
-    """
-
-    elastic_inference_accelerator_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the elastic inference accelerator."""
-    elastic_inference_accelerator_association_id: str | None = ...
-    """The ID of the association."""
-    elastic_inference_accelerator_association_state: str | None = ...
-    """The state of the elastic inference accelerator."""
-    elastic_inference_accelerator_association_time: datetime | None = ...
-    """
-    The time at which the elastic inference accelerator is associated with
-    an instance.
-    """
-
-@dataclass(kw_only=True)
-class EnableAddressTransferInput(_SerdeShape):
-    """Dataclass for EnableAddressTransferInput structure."""
-
-    allocation_id: str | None = ...
-    """The allocation ID of an Elastic IP address."""
-    transfer_account_id: str | None = ...
-    """
-    The ID of the account that you want to transfer the Elastic IP address
-    to.
-    """
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class EnableAddressTransferInputDict(TypedDict, total=False):
-    """Dictionary form of `EnableAddressTransferInput`."""
-
-    allocation_id: str | None
-    """The allocation ID of an Elastic IP address."""
-    transfer_account_id: str | None
-    """
-    The ID of the account that you want to transfer the Elastic IP address
-    to.
-    """
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """

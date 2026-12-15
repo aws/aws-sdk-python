@@ -29,10 +29,172 @@ from ..models import (
     ParameterDict,
     PhysicalResourceIdContextKeyValuePair,
     PropertyDifference,
-    RegionalStatusDetail,
     ServiceError,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class RecordHandlerProgressOutput(_SerdeShape):
+    """Dataclass for RecordHandlerProgressOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class RegionalStackInstancesDeployment(_SerdeShape):
+    """
+    Provides visibility into the stack instances deployment stage for a
+    single Region, including per-stack-instance progress counts and a
+    completion percentage for that Region.
+    """
+
+    status: str | None = ...
+    """
+    The status of the stack instances deployment stage can be one of the
+    following values:
+
+    - `NOT_APPLICABLE`: The operation does not deploy stack instances, such
+      as a drift detection operation.
+
+    - `NOT_STARTED`: Stack instances deployment has not started. The
+      operation is still provisioning roles, has not begun, or failed before
+      this stage was reached.
+
+    - `IN_PROGRESS`: At least one stack instance has started deploying.
+
+    - `SUCCEEDED`: Deployment finished and succeeded for all stack instances
+      that were not skipped.
+
+    - `PARTIAL_SUCCESS`: Deployment finished with a mix of succeeded,
+      failed, and canceled stack instances.
+
+    - `FAILED`: Deployment finished and every stack instance that was not
+      skipped failed or was canceled.
+    """
+    succeeded_stack_instances_count: int | None = ...
+    """The number of stack instances that deployed successfully in this Region."""
+    failed_stack_instances_count: int | None = ...
+    """The number of stack instances that failed to deploy in this Region."""
+    completed_stack_instances_count: int | None = ...
+    """
+    The number of stack instances in this Region that have reached a final
+    state. This count includes stack instances that succeeded, failed, were
+    skipped, or were canceled.
+    """
+    pending_stack_instances_count: int | None = ...
+    """
+    The number of stack instances in this Region that have not reached a
+    final state. This is the total number of stack instances in this Region
+    minus the completed count.
+    """
+    cancelled_stack_instances_count: int | None = ...
+    """
+    The number of stack instances in this Region that were canceled because
+    the operation exceeded its failure tolerance or was stopped.
+    """
+    skipped_stack_instances_count: int | None = ...
+    """
+    The number of stack instances in this Region that were skipped because
+    role provisioning failed for their target account.
+    """
+    total_stack_instances_count: int | None = ...
+    """
+    The total number of stack instances targeted by this operation in this
+    Region.
+    """
+    percentage_completed: float | None = ...
+    """
+    The percentage of stack instances in this Region that have reached a
+    final state.
+    """
+
+@dataclass(kw_only=True)
+class RegionalStages(_SerdeShape):
+    """
+    Contains the progress information for the individual stages of a
+    StackSet operation in a single Region. Currently reports the stack
+    instances deployment stage for the Region.
+    """
+
+    regional_stack_instances_deployment: RegionalStackInstancesDeployment | None = ...
+    """
+    The progress detail for the stack instances deployment stage in this
+    Region.
+    """
+
+@dataclass(kw_only=True)
+class RegionalStatusDetail(_SerdeShape):
+    """
+    Contains the progress detail for a single Region of a StackSet
+    operation. This information is returned only by
+    DescribeStackSetOperation.
+    """
+
+    stages: RegionalStages | None = ...
+    """
+    The progress information for the individual stages of the operation in
+    this Region.
+    """
+
+class RegionConcurrencyType(UnknownEnumMixin, StrEnum):
+    SEQUENTIAL = "SEQUENTIAL"
+    PARALLEL = "PARALLEL"
+
+@dataclass(kw_only=True)
+class RegisterPublisherInput(_SerdeShape):
+    """Dataclass for RegisterPublisherInput structure."""
+
+    accept_terms_and_conditions: bool | None = ...
+    """
+    Whether you accept the [Terms and
+    Conditions](https://cloudformation-registry-documents.s3.amazonaws.com/Terms_and_Conditions_for_AWS_CloudFormation_Registry_Publishers.pdf)
+    for publishing extensions in the CloudFormation registry. You must
+    accept the terms and conditions in order to register to publish public
+    extensions to the CloudFormation registry.
+
+    The default is `false`.
+    """
+    connection_arn: str | None = ...
+    """
+    If you are using a Bitbucket or GitHub account for identity
+    verification, the Amazon Resource Name (ARN) for your connection to that
+    account.
+
+    For more information, see [Prerequisite: Registering your account to
+    publish CloudFormation
+    extensions](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html#publish-extension-prereqs)
+    in the *CloudFormation Command Line Interface (CLI) User Guide*.
+    """
+
+class RegisterPublisherInputDict(TypedDict, total=False):
+    """Dictionary form of `RegisterPublisherInput`."""
+
+    accept_terms_and_conditions: bool | None
+    """
+    Whether you accept the [Terms and
+    Conditions](https://cloudformation-registry-documents.s3.amazonaws.com/Terms_and_Conditions_for_AWS_CloudFormation_Registry_Publishers.pdf)
+    for publishing extensions in the CloudFormation registry. You must
+    accept the terms and conditions in order to register to publish public
+    extensions to the CloudFormation registry.
+
+    The default is `false`.
+    """
+    connection_arn: str | None
+    """
+    If you are using a Bitbucket or GitHub account for identity
+    verification, the Amazon Resource Name (ARN) for your connection to that
+    account.
+
+    For more information, see [Prerequisite: Registering your account to
+    publish CloudFormation
+    extensions](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html#publish-extension-prereqs)
+    in the *CloudFormation Command Line Interface (CLI) User Guide*.
+    """
 
 @dataclass(kw_only=True)
 class RegisterPublisherOutput(_SerdeShape):
@@ -4609,6 +4771,21 @@ class TypeNotFoundException(ServiceError, _SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class TypePolicyNotFoundException(ServiceError, _SerdeShape):
+    """
+    The specified resource type doesn't have a type policy. To create one,
+    use PutTypePolicy.
+    """
+
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
+@dataclass(kw_only=True)
 class TypeSummary(_SerdeShape):
     """
     Contains summary information about the specified CloudFormation
@@ -6510,6 +6687,21 @@ class ValidateTemplateOutput(_SerdeShape):
     optional.
     """
 
+@dataclass(kw_only=True)
+class ValidationException(ServiceError, _SerdeShape):
+    """
+    The request isn't valid. For example, the type policy document doesn't
+    meet the requirements for PutTypePolicy.
+    """
+
+    response_metadata: ErrorResponseMetadata = ...
+    """
+    Metadata about the response that produced this error. Use this to read
+    the error code or to recover the request identifiers a service's
+    support team needs in order to investigate a call. Members of the
+    metadata are individually optional.
+    """
+
 class ValidationStatus(UnknownEnumMixin, StrEnum):
     FAILED = "FAILED"
     SKIPPED = "SKIPPED"
@@ -6521,6 +6713,7 @@ class VersionBump(UnknownEnumMixin, StrEnum):
 class Visibility(UnknownEnumMixin, StrEnum):
     PUBLIC = "PUBLIC"
     PRIVATE = "PRIVATE"
+    ORG = "ORG"
 
 @dataclass(kw_only=True)
 class WarningDetail(_SerdeShape):

@@ -63,6 +63,7 @@ _SGe = "SecurityGroups"
 _SGS = "SecurityGroupSet"
 _sGS = "securityGroupSet"
 _MB = "ManagedBy"
+_acc = "account"
 _unm = "unmanaged"
 _mB = "managedBy"
 _IT = "InstanceType"
@@ -70,23 +71,6 @@ _iT = "instanceType"
 _Ser = "Service"
 _NBG = "NetworkBorderGroup"
 _nBG = "networkBorderGroup"
-_adv = "advertised"
-_dep = "deprovisioned"
-_fd__ = "failed_deprovision"
-_fd___ = "failed-deprovision"
-_fp__ = "failed_provision"
-_fp___ = "failed-provision"
-_pa____ = "pending_advertising"
-_pa_____ = "pending-advertising"
-_pd__ = "pending_deprovision"
-_pd___ = "pending-deprovision"
-_pp = "pending_provision"
-_pp_ = "pending-provision"
-_pw = "pending_withdrawal"
-_pw_ = "pending-withdrawal"
-_prov = "provisioned"
-_pnpa = "provisioned_not_publicly_advertisable"
-_pnpa_ = "provisioned-not-publicly-advertisable"
 _IF = "InstanceFamily"
 _HIS = "HostIdSet"
 _hIS = "hostIdSet"
@@ -120,15 +104,18 @@ _iIm = "imageId"
 _sIn = "snapshotId"
 _iu = "in_use"
 _iu_ = "in-use"
+_STs = "SseType"
+_sTs = "sseType"
 _IRn = "InstanceRequirements"
 _HTt = "HttpTokens"
 _HPRHL = "HttpPutResponseHopLimit"
 _HE = "HttpEndpoint"
 _Con = "Context"
 _iF = "instanceFamily"
-_regi = "regional"
 _AIcco = "AccountId"
 _ISI = "IpamScopeId"
+_IPIp = "IpamPolicyId"
+_iPIp = "ipamPolicyId"
 _KF = "KeyFormat"
 _KT = "KeyType"
 _IMT = "InstanceMetadataTags"
@@ -181,13 +168,29 @@ _ATr = "ArchitectureType"
 _ITSns = "InstanceTypeSet"
 _iTSns = "instanceTypeSet"
 _kT = "keyType"
-_glo = "global"
+_EEBD = "EbsEncryptionByDefault"
+_eEBD = "ebsEncryptionByDefault"
 _IBPAS = "ImageBlockPublicAccessState"
 _iBPAS = "imageBlockPublicAccessState"
 _ATrc = "ArchitectureTypes"
 _VTir = "VirtualizationTypes"
 _Scor = "Score"
 _scor = "score"
+_GEEBDI = "GetEbsEncryptionByDefaultInput"
+_cGEEBDR = "com.amazonaws.ec2#GetEbsEncryptionByDefaultRequest"
+_GEEBDO = "GetEbsEncryptionByDefaultOutput"
+_cGEEBDRo = "com.amazonaws.ec2#GetEbsEncryptionByDefaultResult"
+_GEEBD = "GetEbsEncryptionByDefault"
+_GEIPI = "GetEnabledIpamPolicyInput"
+_cGEIPR = "com.amazonaws.ec2#GetEnabledIpamPolicyRequest"
+_IPMB = "IpamPolicyManagedBy"
+_dafi = "delegated_administrator_for_ipam"
+_dafi_ = "delegated-administrator-for-ipam"
+_GEIPO = "GetEnabledIpamPolicyOutput"
+_cGEIPRo = "com.amazonaws.ec2#GetEnabledIpamPolicyResult"
+_IPEp = "IpamPolicyEnabled"
+_iPEp = "ipamPolicyEnabled"
+_GEIP = "GetEnabledIpamPolicy"
 _PLF = "PartitionLoadFrequency"
 _NONE = "NONE"
 _DAILY = "DAILY"
@@ -459,14 +462,84 @@ _iDRCS = "ipamDiscoveredResourceCidrSet"
 _GIDRC = "GetIpamDiscoveredResourceCidrs"
 _GIDRI = "GetIpamDiscoveredRoutesInput"
 _cGIDRR = "com.amazonaws.ec2#GetIpamDiscoveredRoutesRequest"
-_IBAT = "IpamByoipAdvertisementType"
-_IBCS = "IpamByoipCidrState"
 _IDRS = "IpamDiscoveredRouteSet"
 _GIDRO = "GetIpamDiscoveredRoutesOutput"
 _cGIDRRo = "com.amazonaws.ec2#GetIpamDiscoveredRoutesResult"
 _IDRpa = "IpamDiscoveredRoutes"
 _iDRS = "ipamDiscoveredRouteSet"
 _GIDR = "GetIpamDiscoveredRoutes"
+
+GET_EBS_ENCRYPTION_BY_DEFAULT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GEEBDI,
+    {_sSI: _cGEEBDR, _sm: None},
+    (_DR,),
+    ((lambda: schemas.BOOLEAN, 0),),
+)
+
+GET_EBS_ENCRYPTION_BY_DEFAULT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GEEBDO,
+    {_sSI: _cGEEBDRo, _smit: None},
+    (_EEBD, _STs),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _EEBD, _sN: _eEBD}),
+        (lambda: schemas.SSE_TYPE, {_aQN: _STs, _sN: _sTs}),
+    ),
+)
+
+GET_EBS_ENCRYPTION_BY_DEFAULT: StaticOperationSchema = (
+    23,
+    n0,
+    _GEEBD,
+    0,
+    GET_EBS_ENCRYPTION_BY_DEFAULT_INPUT,
+    GET_EBS_ENCRYPTION_BY_DEFAULT_OUTPUT,
+    (),
+)
+
+GET_ENABLED_IPAM_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GEIPI,
+    {_sSI: _cGEIPR, _sm: None},
+    (_DR,),
+    ((lambda: schemas.BOOLEAN, 0),),
+)
+
+GET_ENABLED_IPAM_POLICY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GEIPO,
+    {_sSI: _cGEIPRo, _smit: None},
+    (_IPEp, _IPIp, _MB),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _IPEp, _sN: _iPEp}),
+        (lambda: schemas.IPAM_POLICY_ID, {_aQN: _IPIp, _sN: _iPIp}),
+        (lambda: IPAM_POLICY_MANAGED_BY, {_aQN: _MB, _sN: _mB}),
+    ),
+)
+
+GET_ENABLED_IPAM_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _GEIP,
+    0,
+    GET_ENABLED_IPAM_POLICY_INPUT,
+    GET_ENABLED_IPAM_POLICY_OUTPUT,
+    (),
+)
+
+IPAM_POLICY_MANAGED_BY: StaticSchema = (
+    14,
+    n0,
+    _IPMB,
+    0,
+    (_acc, _dafi),
+    ((-1, {_sV: _acc}), (-1, {_sV: _dafi_})),
+)
 
 PARTITION_LOAD_FREQUENCY: StaticSchema = (
     14,
@@ -1569,33 +1642,4 @@ GET_IPAM_DISCOVERED_ROUTES: StaticOperationSchema = (
     GET_IPAM_DISCOVERED_ROUTES_INPUT,
     GET_IPAM_DISCOVERED_ROUTES_OUTPUT,
     (),
-)
-
-IPAM_BYOIP_ADVERTISEMENT_TYPE: StaticSchema = (
-    14,
-    n0,
-    _IBAT,
-    0,
-    (_regi, _glo),
-    ((-1, {_sV: _regi}), (-1, {_sV: _glo})),
-)
-
-IPAM_BYOIP_CIDR_STATE: StaticSchema = (
-    14,
-    n0,
-    _IBCS,
-    0,
-    (_adv, _dep, _fd__, _fp__, _pa____, _pd__, _pp, _pw, _prov, _pnpa),
-    (
-        (-1, {_sV: _adv}),
-        (-1, {_sV: _dep}),
-        (-1, {_sV: _fd___}),
-        (-1, {_sV: _fp___}),
-        (-1, {_sV: _pa_____}),
-        (-1, {_sV: _pd___}),
-        (-1, {_sV: _pp_}),
-        (-1, {_sV: _pw_}),
-        (-1, {_sV: _prov}),
-        (-1, {_sV: _pnpa_}),
-    ),
 )

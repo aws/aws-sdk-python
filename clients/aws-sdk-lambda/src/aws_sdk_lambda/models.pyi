@@ -103,6 +103,9 @@ from ._private.models_0 import (
     CreateFunctionUrlConfigInput as CreateFunctionUrlConfigInput,
     CreateFunctionUrlConfigInputDict as CreateFunctionUrlConfigInputDict,
     CreateFunctionUrlConfigOutput as CreateFunctionUrlConfigOutput,
+    CreateLayerInput as CreateLayerInput,
+    CreateLayerInputDict as CreateLayerInputDict,
+    CreateLayerOutput as CreateLayerOutput,
     DeadLetterConfig as DeadLetterConfig,
     DeadLetterConfigDict as DeadLetterConfigDict,
     DeleteAliasInput as DeleteAliasInput,
@@ -135,6 +138,9 @@ from ._private.models_0 import (
     DeleteFunctionUrlConfigInput as DeleteFunctionUrlConfigInput,
     DeleteFunctionUrlConfigInputDict as DeleteFunctionUrlConfigInputDict,
     DeleteFunctionUrlConfigOutput as DeleteFunctionUrlConfigOutput,
+    DeleteLayerInput as DeleteLayerInput,
+    DeleteLayerInputDict as DeleteLayerInputDict,
+    DeleteLayerOutput as DeleteLayerOutput,
     DeleteLayerVersionInput as DeleteLayerVersionInput,
     DeleteLayerVersionInputDict as DeleteLayerVersionInputDict,
     DeleteLayerVersionOutput as DeleteLayerVersionOutput,
@@ -268,6 +274,9 @@ from ._private.models_0 import (
     GetFunctionUrlConfigInput as GetFunctionUrlConfigInput,
     GetFunctionUrlConfigInputDict as GetFunctionUrlConfigInputDict,
     GetFunctionUrlConfigOutput as GetFunctionUrlConfigOutput,
+    GetLayerInput as GetLayerInput,
+    GetLayerInputDict as GetLayerInputDict,
+    GetLayerOutput as GetLayerOutput,
     GetLayerVersionByArnInput as GetLayerVersionByArnInput,
     GetLayerVersionByArnInputDict as GetLayerVersionByArnInputDict,
     GetLayerVersionByArnOutput as GetLayerVersionByArnOutput,
@@ -340,7 +349,14 @@ from ._private.models_0 import (
     LastUpdateStatus as LastUpdateStatus,
     LastUpdateStatusReasonCode as LastUpdateStatusReasonCode,
     Layer as Layer,
+    LayerLastUpdateStatusReasonCode as LayerLastUpdateStatusReasonCode,
+)
+
+from ._private.models_1 import (
     LayersListItem as LayersListItem,
+    LayerState as LayerState,
+    LayerStateFilter as LayerStateFilter,
+    LayerStateReasonCode as LayerStateReasonCode,
     LayerVersionContentInput as LayerVersionContentInput,
     LayerVersionContentInputDict as LayerVersionContentInputDict,
     LayerVersionContentOutput as LayerVersionContentOutput,
@@ -350,9 +366,6 @@ from ._private.models_0 import (
     ListAliasesOutput as ListAliasesOutput,
     ListCapacityProvidersInput as ListCapacityProvidersInput,
     ListCapacityProvidersInputDict as ListCapacityProvidersInputDict,
-)
-
-from ._private.models_1 import (
     ListCapacityProvidersOutput as ListCapacityProvidersOutput,
     ListCodeSigningConfigsInput as ListCodeSigningConfigsInput,
     ListCodeSigningConfigsInputDict as ListCodeSigningConfigsInputDict,
@@ -573,6 +586,9 @@ from ._private.models_1 import (
     UpdateFunctionUrlConfigInput as UpdateFunctionUrlConfigInput,
     UpdateFunctionUrlConfigInputDict as UpdateFunctionUrlConfigInputDict,
     UpdateFunctionUrlConfigOutput as UpdateFunctionUrlConfigOutput,
+    UpdateLayerInput as UpdateLayerInput,
+    UpdateLayerInputDict as UpdateLayerInputDict,
+    UpdateLayerOutput as UpdateLayerOutput,
     UpdateRuntimeOn as UpdateRuntimeOn,
     VpcConfig as VpcConfig,
     VpcConfigDict as VpcConfigDict,
@@ -620,6 +636,7 @@ CREATE_FUNCTION: APIOperation[CreateFunctionInput, CreateFunctionOutput]
 CREATE_FUNCTION_URL_CONFIG: APIOperation[
     CreateFunctionUrlConfigInput, CreateFunctionUrlConfigOutput
 ]
+CREATE_LAYER: APIOperation[CreateLayerInput, CreateLayerOutput]
 DELETE_ALIAS: APIOperation[DeleteAliasInput, DeleteAliasOutput]
 DELETE_CAPACITY_PROVIDER: APIOperation[
     DeleteCapacityProviderInput, DeleteCapacityProviderOutput
@@ -646,6 +663,7 @@ DELETE_FUNCTION_EVENT_INVOKE_CONFIG: APIOperation[
 DELETE_FUNCTION_URL_CONFIG: APIOperation[
     DeleteFunctionUrlConfigInput, DeleteFunctionUrlConfigOutput
 ]
+DELETE_LAYER: APIOperation[DeleteLayerInput, DeleteLayerOutput]
 DELETE_LAYER_VERSION: APIOperation[DeleteLayerVersionInput, DeleteLayerVersionOutput]
 DELETE_PROVISIONED_CONCURRENCY_CONFIG: APIOperation[
     DeleteProvisionedConcurrencyConfigInput, DeleteProvisionedConcurrencyConfigOutput
@@ -691,6 +709,7 @@ GET_FUNCTION_SCALING_CONFIG: APIOperation[
 GET_FUNCTION_URL_CONFIG: APIOperation[
     GetFunctionUrlConfigInput, GetFunctionUrlConfigOutput
 ]
+GET_LAYER: APIOperation[GetLayerInput, GetLayerOutput]
 GET_LAYER_VERSION: APIOperation[GetLayerVersionInput, GetLayerVersionOutput]
 GET_LAYER_VERSION_BY_ARN: APIOperation[
     GetLayerVersionByArnInput, GetLayerVersionByArnOutput
@@ -816,3 +835,4 @@ UPDATE_FUNCTION_EVENT_INVOKE_CONFIG: APIOperation[
 UPDATE_FUNCTION_URL_CONFIG: APIOperation[
     UpdateFunctionUrlConfigInput, UpdateFunctionUrlConfigOutput
 ]
+UPDATE_LAYER: APIOperation[UpdateLayerInput, UpdateLayerOutput]

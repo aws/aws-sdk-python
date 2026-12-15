@@ -62,8 +62,6 @@ _NI = "NetworkInterface"
 _Sub = "Subnet"
 _TGr = "TransitGateway"
 _RTe = "ResourceTypes"
-_IT = "InstanceType"
-_iT = "instanceType"
 _RNe = "RegionName"
 _Des = "Description"
 _ipv = "ipv4"
@@ -76,7 +74,6 @@ _cTl = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _ca = "cancelling"
 _SGIe = "SecurityGroupIds"
-_IIn = "InstanceIds"
 _SWD = "StartWeekDay"
 _SH = "StartHour"
 _EWD = "EndWeekDay"
@@ -126,6 +123,7 @@ _iop = "iops"
 _vT = "volumeType"
 _thr = "throughput"
 _VIR = "VolumeInitializationRate"
+_VPo = "VolumePlacement"
 _MAZC = "MultiAvailabilityZoneConfiguration"
 _mAZC = "multiAvailabilityZoneConfiguration"
 _par = "parquet"
@@ -152,14 +150,6 @@ _vSo = "volumeSize"
 _vN = "virtualName"
 _eb = "ebs"
 _nD = "noDevice"
-_LTAO = "LaunchTemplateAndOverrides"
-_lTAO = "launchTemplateAndOverrides"
-_Li = "Lifecycle"
-_lif = "lifecycle"
-_CFIre = "CreateFleetInstance"
-_iIns = "instanceIds"
-_Pla = "Platform"
-_plat = "platform"
 _CFIS = "CreateFleetInstancesSet"
 _DFF = "DestinationFileFormat"
 _pt_ = "plain_text"
@@ -433,34 +423,13 @@ _cCIERVTRo = "com.amazonaws.ec2#CreateIpamExternalResourceVerificationTokenResul
 _iERVT = "ipamExternalResourceVerificationToken"
 _CIERVT = "CreateIpamExternalResourceVerificationToken"
 
-CREATE_FLEET_INSTANCE: StaticSchema = (
-    18,
-    n0,
-    _CFIre,
-    0,
-    (_LTAO, _Li, _IIn, _IT, _Pla, _AZI, _AZ, _SIu),
-    (
-        (
-            lambda: schemas.LAUNCH_TEMPLATE_AND_OVERRIDES_RESPONSE,
-            {_aQN: _LTAO, _sN: _lTAO},
-        ),
-        (lambda: schemas.INSTANCE_LIFECYCLE, {_aQN: _Li, _sN: _lif}),
-        (lambda: schemas.INSTANCE_IDS_SET, {_aQN: _IIn, _sN: _iIns}),
-        (lambda: schemas.INSTANCE_TYPE, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.PLATFORM_VALUES, {_aQN: _Pla, _sN: _plat}),
-        (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
-    ),
-)
-
 CREATE_FLEET_INSTANCES_SET: StaticSchema = (
     16,
     n0,
     _CFIS,
     0,
     (_me,),
-    ((CREATE_FLEET_INSTANCE, {_sN: _i}),),
+    ((lambda: schemas.CREATE_FLEET_INSTANCE, {_sN: _i}),),
 )
 
 DESTINATION_FILE_FORMAT: StaticSchema = (
@@ -681,7 +650,23 @@ EBS_BLOCK_DEVICE: StaticSchema = (
     n0,
     _EBD,
     0,
-    (_DOT, _Io, _SIn, _VSol, _VT, _KKI, _Th, _OA, _AZ, _MAZC, _En, _VIR, _AZI, _ECI),
+    (
+        _DOT,
+        _Io,
+        _SIn,
+        _VSol,
+        _VT,
+        _KKI,
+        _Th,
+        _OA,
+        _AZ,
+        _MAZC,
+        _En,
+        _VIR,
+        _AZI,
+        _ECI,
+        _VPo,
+    ),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
         (lambda: schemas.INTEGER, {_aQN: _Io, _sN: _iop}),
@@ -700,6 +685,7 @@ EBS_BLOCK_DEVICE: StaticSchema = (
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.INTEGER, 0),
+        (lambda: schemas.VOLUME_PLACEMENT, 0),
     ),
 )
 

@@ -39,6 +39,7 @@ if TYPE_CHECKING:
         DeleteStackInstancesOutput,
         DeleteStackOutput,
         DeleteStackSetOutput,
+        DeleteTypePolicyOutput,
         DeregisterTypeOutput,
         DescribeAccountLimitsOutput,
         DescribeChangeSetHooksOutput,
@@ -71,6 +72,7 @@ if TYPE_CHECKING:
         GetStackPolicyOutput,
         GetTemplateOutput,
         GetTemplateSummaryOutput,
+        GetTypePolicyOutput,
         ImportStacksToStackSetOutput,
         ListChangeSetsOutput,
         ListExportsOutput,
@@ -94,6 +96,7 @@ if TYPE_CHECKING:
         ListTypeVersionsOutput,
         ListTypesOutput,
         PublishTypeOutput,
+        PutTypePolicyOutput,
         RecordHandlerProgressOutput,
         RegisterPublisherOutput,
         RegisterTypeOutput,
@@ -1048,6 +1051,65 @@ class CloudFormationClient(AwsClient[CloudFormationConfig]):
         return self._invoke(
             self._select_input(_models.DELETE_STACK_SET, args, kwargs),
             _models.DELETE_STACK_SET,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def delete_type_policy(
+        self,
+        request: _models.DeleteTypePolicyInput | _models.DeleteTypePolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteTypePolicyOutput: ...
+
+    @_overload
+    def delete_type_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteTypePolicyInputDict],
+    ) -> DeleteTypePolicyOutput:
+        """
+        Deletes the type policy for a private resource type. The type must be in
+        your current account and Region. After you delete the policy, other
+        accounts can't use the type. Only the management account can call this
+        action. The account must belong to an organization in Organizations.
+
+        Deleting a type policy doesn't deregister or change the type. The type
+        stays registered in your account. The type might have no type policy. In
+        that case, the call still succeeds and changes nothing.
+
+        Before you delete a type policy, check your member accounts. They might
+        have stacks that use this type. After you delete the policy, those
+        accounts can't use the type. Stack operations that rely on it might
+        fail.
+
+        CloudFormation records `DeleteTypePolicy` calls as events in CloudTrail.
+        These events appear in the management account. We recommend that you
+        watch them.
+
+        For more about sharing resource types, see PutTypePolicy.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteTypePolicyOutput`.
+        """
+
+    def delete_type_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteTypePolicyOutput:
+        return self._invoke(
+            self._select_input(_models.DELETE_TYPE_POLICY, args, kwargs),
+            _models.DELETE_TYPE_POLICY,
             [],
             plugins,
         )
@@ -3798,6 +3860,56 @@ class CloudFormationClient(AwsClient[CloudFormationConfig]):
         )
 
     @_overload
+    def get_type_policy(
+        self,
+        request: _models.GetTypePolicyInput | _models.GetTypePolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetTypePolicyOutput: ...
+
+    @_overload
+    def get_type_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetTypePolicyInputDict],
+    ) -> GetTypePolicyOutput:
+        """
+        Returns the type policy for a private resource type. The type must be in
+        your current account and Region. A type policy says which accounts can
+        use the type. Those accounts are in your organization. Only the
+        management account can call this action. The account must belong to an
+        organization in Organizations.
+
+        The type might have no type policy yet. In that case, this action
+        returns a `TypePolicyNotFoundException` error.
+
+        For more about sharing resource types, see PutTypePolicy.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetTypePolicyOutput`.
+        """
+
+    def get_type_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetTypePolicyOutput:
+        return self._invoke(
+            self._select_input(_models.GET_TYPE_POLICY, args, kwargs),
+            _models.GET_TYPE_POLICY,
+            [],
+            plugins,
+        )
+
+    @_overload
     def import_stacks_to_stack_set(
         self,
         request: _models.ImportStacksToStackSetInput
@@ -6009,6 +6121,131 @@ class CloudFormationClient(AwsClient[CloudFormationConfig]):
         return self._invoke(
             self._select_input(_models.PUBLISH_TYPE, args, kwargs),
             _models.PUBLISH_TYPE,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def put_type_policy(
+        self,
+        request: _models.PutTypePolicyInput | _models.PutTypePolicyInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> PutTypePolicyOutput: ...
+
+    @_overload
+    def put_type_policy(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.PutTypePolicyInputDict],
+    ) -> PutTypePolicyOutput:
+        """
+        Creates or replaces the type policy for a private resource type. The
+        type must be in your current account and Region. A type policy shares
+        the type with other accounts. Those accounts are in your organization in
+        Organizations. Allowed accounts can use the type in their templates.
+        They refer to it by its type name. They don't need to register or
+        activate it.
+
+        You must call this action as the organization's management account.
+        That account must own the type. To register the type, use RegisterType.
+        You can share only private resource types (`RESOURCE`). You can't share
+        modules or Hooks. You can't share a type with accounts outside the
+        organization. A type policy works only in the Region where you create
+        it.
+
+        Each type has no more than one type policy. If a policy already exists,
+        `PutTypePolicy` replaces it.
+
+        A type policy uses the IAM JSON policy format. It can have 1 to 25
+        statements. The document can be up to 8,192 characters. A type policy
+        must meet the following requirements:
+
+        - `Version` must be `2012-10-17`.
+
+        - `Effect` must be `Allow` or `Deny`. An explicit `Deny` beats any
+          `Allow`.
+
+        - `Action` must be exactly `cloudformation:DescribeType`.
+
+        - `Resource` must be the unversioned ARN of the type. Use the ARN in the
+          management account and current Region. For example:
+          `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`.
+          Don't add a version ID. Don't add a trailing wildcard such as `/*`.
+
+        - `Principal` must be `"*"` or an `AWS` principal. An `AWS` principal
+          lists 1 to 50 account IDs or account root ARNs. A `"*"` principal must
+          also include a `Condition`. The condition must use
+          `aws:PrincipalOrgID` or `aws:PrincipalOrgPaths`.
+
+        - `Condition` supports only a few operators and keys. Use `StringEquals`
+          with `aws:PrincipalOrgID`. Or use `ForAnyValue:StringEquals` or
+          `ForAnyValue:StringLike` with `aws:PrincipalOrgPaths`. Condition
+          values must stay in your own organization. `ForAnyValue:StringEquals`
+          matches an account's full path. To cover an organizational unit (OU),
+          use `ForAnyValue:StringLike`. This also covers its child OUs. Use a
+          path that ends in `/*`.
+
+        - `NotAction`, `NotResource`, and `NotPrincipal` aren't supported.
+          `Sid` values must be alphanumeric.
+
+        A shared type has these security notes:
+
+        - **Credentials in member accounts** -- The type's execution role
+          isn't shared. The management account set that role. It did so when it
+          registered the type. In a member account, the type's handlers need
+          Amazon Web Services credentials. They get them from the stack
+          operation's `RoleARN` parameter. The caller sets this service role.
+          Without a `RoleARN`, the handlers get no credentials. CloudFormation
+          doesn't pass the caller's credentials to them. The shared type might
+          call Amazon Web Services services. Then the member account must set a
+          `RoleARN`. That role must grant the permissions the type needs.
+
+        - **Handler logs** -- The management account can set a logging
+          configuration (`LoggingConfig`). It sets this when it registers the
+          type. If it does, CloudFormation sends handler logs to the management
+          account's log group. These logs come from stack operations in member
+          accounts. They can include resource property values. They can also
+          include error messages.
+
+        - **Name precedence** -- Templates refer to types by name. A member
+          account might have its own private type with the same name. A public
+          or Amazon Web Services type might also share the name. In either case,
+          CloudFormation uses that type instead of the shared type. To prevent
+          this, deny `cloudformation:RegisterType` for those accounts. Use IAM
+          policies or service control policies (SCPs).
+
+        - **Monitoring** -- CloudFormation records `PutTypePolicy` and
+          `DeleteTypePolicy` calls as events in CloudTrail. These events appear
+          in the management account. Watch them. They track which accounts can
+          use your types.
+
+        To view a type policy, use GetTypePolicy. To stop sharing a type, use
+        DeleteTypePolicy.
+
+        Type policies aren't supported in the Amazon Web Services GovCloud (US)
+        Regions or the Amazon Web Services China Regions.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `PutTypePolicyOutput`.
+        """
+
+    def put_type_policy(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> PutTypePolicyOutput:
+        return self._invoke(
+            self._select_input(_models.PUT_TYPE_POLICY, args, kwargs),
+            _models.PUT_TYPE_POLICY,
             [],
             plugins,
         )

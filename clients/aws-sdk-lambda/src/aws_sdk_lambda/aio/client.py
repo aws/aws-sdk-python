@@ -36,6 +36,7 @@ if TYPE_CHECKING:
         CreateEventSourceMappingOutput,
         CreateFunctionOutput,
         CreateFunctionUrlConfigOutput,
+        CreateLayerOutput,
         DeleteAliasOutput,
         DeleteCapacityProviderOutput,
         DeleteCodeSigningConfigOutput,
@@ -46,6 +47,7 @@ if TYPE_CHECKING:
         DeleteFunctionEventInvokeConfigOutput,
         DeleteFunctionOutput,
         DeleteFunctionUrlConfigOutput,
+        DeleteLayerOutput,
         DeleteLayerVersionOutput,
         DeleteProvisionedConcurrencyConfigOutput,
         DeleteResourcePolicyOutput,
@@ -65,6 +67,7 @@ if TYPE_CHECKING:
         GetFunctionRecursionConfigOutput,
         GetFunctionScalingConfigOutput,
         GetFunctionUrlConfigOutput,
+        GetLayerOutput,
         GetLayerVersionByArnOutput,
         GetLayerVersionOutput,
         GetLayerVersionPolicyOutput,
@@ -117,6 +120,7 @@ if TYPE_CHECKING:
         UpdateFunctionConfigurationOutput,
         UpdateFunctionEventInvokeConfigOutput,
         UpdateFunctionUrlConfigOutput,
+        UpdateLayerOutput,
     )
 
 
@@ -779,6 +783,57 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         )
 
     @_overload
+    async def create_layer(
+        self,
+        request: _models.CreateLayerInput | _models.CreateLayerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> CreateLayerOutput: ...
+
+    @_overload
+    async def create_layer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.CreateLayerInputDict],
+    ) -> CreateLayerOutput:
+        """
+        Creates an [Lambda
+        layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+        resource. You can add a description and tags to the layer. You can use
+        tags with attribute-based access control (ABAC) to control access to the
+        layer and its versions. For more information, see [Define permissions
+        based on attributes with ABAC
+        authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html).
+        To add a version to the layer, use PublishLayerVersion.
+
+        The layer's `State` is `Pending` until the layer is ready. Use GetLayer
+        to check when the `State` is `Active`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `CreateLayerOutput`.
+        """
+
+    async def create_layer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> CreateLayerOutput:
+        return await self._invoke(
+            self._select_input(_models.CREATE_LAYER, args, kwargs),
+            _models.CREATE_LAYER,
+            [],
+            plugins,
+        )
+
+    @_overload
     async def delete_alias(
         self,
         request: _models.DeleteAliasInput | _models.DeleteAliasInputDict,
@@ -1231,6 +1286,55 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         return await self._invoke(
             self._select_input(_models.DELETE_FUNCTION_URL_CONFIG, args, kwargs),
             _models.DELETE_FUNCTION_URL_CONFIG,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def delete_layer(
+        self,
+        request: _models.DeleteLayerInput | _models.DeleteLayerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DeleteLayerOutput: ...
+
+    @_overload
+    async def delete_layer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DeleteLayerInputDict],
+    ) -> DeleteLayerOutput:
+        """
+        Deletes an [Lambda
+        layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+        resource and all of its versions. Lambda also deletes the permissions of
+        each version and the tags of the layer.
+
+        The layer enters the `Deleting` state and might not be deleted
+        immediately. You can't recover a deleted layer. If the layer name has
+        versions but no layer resource, `DeleteLayer` returns
+        `ResourceNotFoundException`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DeleteLayerOutput`.
+        """
+
+    async def delete_layer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DeleteLayerOutput:
+        return await self._invoke(
+            self._select_input(_models.DELETE_LAYER, args, kwargs),
+            _models.DELETE_LAYER,
             [],
             plugins,
         )
@@ -2661,6 +2765,202 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
             _models.GET_FUNCTION_URL_CONFIG,
             [],
             plugins,
+        )
+
+    @_overload
+    async def get_layer(
+        self,
+        request: _models.GetLayerInput | _models.GetLayerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> GetLayerOutput: ...
+
+    @_overload
+    async def get_layer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.GetLayerInputDict],
+    ) -> GetLayerOutput:
+        """
+        Gets information about an [Lambda
+        layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+        resource, including its state and description. To get information about
+        a version of the layer, use GetLayerVersion.
+
+        If the layer name has versions but no layer resource, GetLayer returns
+        `ResourceNotFoundException`. To get information about those versions,
+        use ListLayerVersions and GetLayerVersion.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetLayerOutput`.
+        """
+
+    async def get_layer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> GetLayerOutput:
+        return await self._invoke(
+            self._select_input(_models.GET_LAYER, args, kwargs),
+            _models.GET_LAYER,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def wait_until_layer_active(
+        self,
+        request: _models.GetLayerInput | _models.GetLayerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetLayerOutput | None: ...
+
+    @_overload
+    async def wait_until_layer_active(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetLayerInputDict],
+    ) -> _models.GetLayerOutput | None:
+        """
+        Waits for the layer's State to be Active. This waiter uses GetLayer
+        API. This should be used after new layer creation.
+
+        Polls `get_layer` until the LayerActive waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `GetLayerOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_layer_active(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetLayerOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_LAYER, args, kwargs), _models.GET_LAYER
+            ),
+            _models.GET_LAYER,
+            self.get_layer,
+            "LayerActive",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
+        )
+
+    @_overload
+    async def wait_until_layer_updated(
+        self,
+        request: _models.GetLayerInput | _models.GetLayerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+    ) -> _models.GetLayerOutput | None: ...
+
+    @_overload
+    async def wait_until_layer_updated(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: _Unpack[_models.GetLayerInputDict],
+    ) -> _models.GetLayerOutput | None:
+        """
+        Waits for the layer's LastUpdateStatus to be Successful. This waiter
+        uses GetLayer API. This should be used after layer updates.
+
+        Polls `get_layer` until the LayerUpdated waiter succeeds or fails.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration for each
+                attempt.
+            max_wait_time:
+                Maximum seconds to wait, including requests.
+            min_delay:
+                Minimum seconds between attempts. Defaults to 1.
+            max_delay:
+                Maximum seconds between attempts. Defaults to 300.
+
+        Returns:
+            The matching `GetLayerOutput`, or None if the waiter succeeded on an error.
+
+        Raises:
+            ValueError: If a time is invalid.
+            WaiterFailureError: If the resource reached a failed state or an
+                attempt raised an error the waiter doesn't expect, such as a
+                connection error. See `last_error`.
+            WaiterTimeoutError: If the waiter didn't finish within `max_wait_time`.
+        """
+
+    async def wait_until_layer_updated(
+        self,
+        /,
+        *args: object,
+        plugins: list[Plugin] | None = None,
+        max_wait_time: float,
+        min_delay: float | None = None,
+        max_delay: float | None = None,
+        **kwargs: object,
+    ) -> _models.GetLayerOutput | None:
+        return await wait_async(
+            self._build_input(
+                self._select_input(_models.GET_LAYER, args, kwargs), _models.GET_LAYER
+            ),
+            _models.GET_LAYER,
+            self.get_layer,
+            "LayerUpdated",
+            plugins,
+            max_wait_time=max_wait_time,
+            min_delay=min_delay,
+            max_delay=max_delay,
         )
 
     @_overload
@@ -4674,10 +4974,11 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         **kwargs: _Unpack[_models.ListTagsInputDict],
     ) -> ListTagsOutput:
         """
-        Returns a function, event source mapping, or code signing
-        configuration's
-        [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html). You
-        can also view function tags with GetFunction.
+        Returns the
+        [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) of a
+        function, event source mapping, code signing configuration, capacity
+        provider, network connector, customer-managed runtime, or layer. You can
+        also view function tags with GetFunction.
 
         Args:
             plugins:
@@ -5723,7 +6024,9 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
     ) -> TagResourceOutput:
         """
         Adds [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html)
-        to a function, event source mapping, or code signing configuration.
+        to a function, event source mapping, code signing configuration,
+        capacity provider, network connector, customer-managed runtime, or
+        layer.
 
         Args:
             plugins:
@@ -5766,7 +6069,8 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         """
         Removes
         [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) from a
-        function, event source mapping, or code signing configuration.
+        function, event source mapping, code signing configuration, capacity
+        provider, network connector, customer-managed runtime, or layer.
 
         Args:
             plugins:
@@ -6245,6 +6549,54 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         return await self._invoke(
             self._select_input(_models.UPDATE_FUNCTION_URL_CONFIG, args, kwargs),
             _models.UPDATE_FUNCTION_URL_CONFIG,
+            [],
+            plugins,
+        )
+
+    @_overload
+    async def update_layer(
+        self,
+        request: _models.UpdateLayerInput | _models.UpdateLayerInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> UpdateLayerOutput: ...
+
+    @_overload
+    async def update_layer(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.UpdateLayerInputDict],
+    ) -> UpdateLayerOutput:
+        """
+        Updates the description of an [Lambda
+        layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
+        resource. The layer must be in the `Active` state. To change the
+        layer's tags, use TagResource.
+
+        The layer's `LastUpdateStatus` is `InProgress` until the update
+        finishes. Use GetLayer to check when the `LastUpdateStatus` is
+        `Successful`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `UpdateLayerOutput`.
+        """
+
+    async def update_layer(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> UpdateLayerOutput:
+        return await self._invoke(
+            self._select_input(_models.UPDATE_LAYER, args, kwargs),
+            _models.UPDATE_LAYER,
             [],
             plugins,
         )

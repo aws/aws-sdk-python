@@ -1101,6 +1101,10 @@ if TYPE_CHECKING:
         DisableApplicationStatusCheckSuppressionOutput,
         DisableAwsNetworkPerformanceMetricSubscriptionInput,
         DisableAwsNetworkPerformanceMetricSubscriptionOutput,
+        DisableAwsOrganizationsFeatureInput,
+        DisableAwsOrganizationsFeatureOutput,
+        DisableAwsOrganizationsManagementInput,
+        DisableAwsOrganizationsManagementOutput,
         DisableCapacityManagerInput,
         DisableCapacityManagerOutput,
         DisableEbsEncryptionByDefaultInput,
@@ -1187,6 +1191,10 @@ if TYPE_CHECKING:
         EnableApplicationStatusCheckSuppressionOutput,
         EnableAwsNetworkPerformanceMetricSubscriptionInput,
         EnableAwsNetworkPerformanceMetricSubscriptionOutput,
+        EnableAwsOrganizationsFeatureInput,
+        EnableAwsOrganizationsFeatureOutput,
+        EnableAwsOrganizationsManagementInput,
+        EnableAwsOrganizationsManagementOutput,
         EnableCapacityManagerInput,
         EnableCapacityManagerOutput,
         EnableEbsEncryptionByDefaultInput,
@@ -1251,6 +1259,8 @@ if TYPE_CHECKING:
         GetAssociatedIpv6PoolCidrsOutput,
         GetAwsNetworkPerformanceDataInput,
         GetAwsNetworkPerformanceDataOutput,
+        GetAwsOrganizationsFeatureStateInput,
+        GetAwsOrganizationsFeatureStateOutput,
         GetCapacityManagerAttributesInput,
         GetCapacityManagerAttributesOutput,
         GetCapacityManagerMetricDataInput,
@@ -3831,6 +3841,18 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[
+            DisableAwsOrganizationsFeatureInput,
+            DisableAwsOrganizationsFeatureOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DisableAwsOrganizationsManagementInput,
+            DisableAwsOrganizationsManagementOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
             DisableCapacityManagerInput, DisableCapacityManagerOutput, Any, Any
         ],
         Interceptor[
@@ -4026,6 +4048,18 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[
+            EnableAwsOrganizationsFeatureInput,
+            EnableAwsOrganizationsFeatureOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            EnableAwsOrganizationsManagementInput,
+            EnableAwsOrganizationsManagementOutput,
+            Any,
+            Any,
+        ],
         Interceptor[EnableCapacityManagerInput, EnableCapacityManagerOutput, Any, Any],
         Interceptor[
             EnableEbsEncryptionByDefaultInput,
@@ -4151,6 +4185,12 @@ if TYPE_CHECKING:
         Interceptor[
             GetAwsNetworkPerformanceDataInput,
             GetAwsNetworkPerformanceDataOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            GetAwsOrganizationsFeatureStateInput,
+            GetAwsOrganizationsFeatureStateOutput,
             Any,
             Any,
         ],

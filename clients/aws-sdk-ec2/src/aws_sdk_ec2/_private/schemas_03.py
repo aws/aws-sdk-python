@@ -111,7 +111,6 @@ _NGAa = "NatGatewayAddresses"
 _NGASa = "NatGatewayAddressSet"
 _nGAS = "natGatewayAddressSet"
 _ASCI = "ApplicationStatusCheckId"
-_CKVPRS = "CustomKeyValuePairRequestSet"
 _AASCI = "AssociateApplicationStatusCheckInput"
 _cAASCR = "com.amazonaws.ec2#AssociateApplicationStatusCheckRequest"
 _TTA = "TargetTagAssociations"
@@ -418,6 +417,9 @@ _smith = "smithy.api#sensitive"
 _GN = "GroupName"
 _gN = "groupName"
 _pre = "prefix"
+_PN = "PartitionNumber"
+_pN = "partitionNumber"
+_VPo = "VolumePlacement"
 _Ten = "Tenancy"
 _ten = "tenancy"
 _CPIo = "CoipPoolId"
@@ -427,11 +429,8 @@ _in__ = "ip-name"
 _rn_ = "resource_name"
 _rn__ = "resource-name"
 _SUD = "SensitiveUserData"
-_PGI = "PlacementGroupId"
 _Pl = "Placement"
 _aff = "affinity"
-_PNa = "PartitionNumber"
-_pN = "partitionNumber"
 _HIo = "HostId"
 _hI = "hostId"
 _SDp = "SpreadDomain"
@@ -457,15 +456,6 @@ _FCAPAIL = "FlexCostAllocationPolicyAssociationIdList"
 _SAN = "SnapshotAttributeName"
 _cVP = "createVolumePermission"
 
-CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
-    16,
-    n0,
-    _CKVPRS,
-    0,
-    (_me,),
-    ((lambda: schemas.CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
-)
-
 ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT: StaticSchema = (
     18,
     n0,
@@ -474,7 +464,7 @@ ASSOCIATE_APPLICATION_STATUS_CHECK_INPUT: StaticSchema = (
     (_ASCI, _TTA, _IIn, _CTl, _DR),
     (
         (lambda: schemas.APPLICATION_STATUS_CHECK_ID, {_sO: None, _smi: None}),
-        (CUSTOM_KEY_VALUE_PAIR_REQUEST_SET, {_sN: _TTAa}),
+        (lambda: schemas.CUSTOM_KEY_VALUE_PAIR_REQUEST_SET, {_sN: _TTAa}),
         (lambda: schemas.INSTANCE_ID_LIST, {_sN: _II}),
         (lambda: schemas.STRING, 2),
         (lambda: schemas.BOOLEAN, 0),
@@ -1630,26 +1620,33 @@ HOSTNAME_TYPE: StaticSchema = (
 
 SENSITIVE_USER_DATA: StaticSchema = (3, n0, _SUD, 4)
 
-PLACEMENT_GROUP_ID: StaticSchema = (3, n0, _PGI, 0)
-
 PLACEMENT: StaticSchema = (
     18,
     n0,
     _Pl,
     0,
-    (_AZI, _Af, _GN, _PNa, _HIo, _Ten, _SDp, _HRGA, _GIr, _AZ),
+    (_AZI, _Af, _GN, _PN, _HIo, _Ten, _SDp, _HRGA, _GIr, _AZ),
     (
         (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
         (lambda: schemas.STRING, {_aQN: _Af, _sN: _aff}),
         (lambda: schemas.PLACEMENT_GROUP_NAME, {_aQN: _GN, _sN: _gN}),
-        (lambda: schemas.INTEGER, {_aQN: _PNa, _sN: _pN}),
+        (lambda: schemas.INTEGER, {_aQN: _PN, _sN: _pN}),
         (lambda: schemas.STRING, {_aQN: _HIo, _sN: _hI}),
         (lambda: schemas.TENANCY, {_aQN: _Ten, _sN: _ten}),
         (lambda: schemas.STRING, {_aQN: _SDp, _sN: _sDp}),
         (lambda: schemas.STRING, {_aQN: _HRGA, _sN: _hRGA}),
-        (PLACEMENT_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
+        (lambda: schemas.PLACEMENT_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
         (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
     ),
+)
+
+VOLUME_PLACEMENT: StaticSchema = (
+    18,
+    n0,
+    _VPo,
+    0,
+    (_GIr, _PN),
+    ((lambda: schemas.PLACEMENT_GROUP_ID, 0), (lambda: schemas.INTEGER, 0)),
 )
 
 OPERATOR_REQUEST: StaticSchema = (
