@@ -1048,7 +1048,7 @@ class PutSessionOutput(_SerdeShape):
     """
     session_id: str | None = ...
     """The identifier of the session that received the data."""
-    audio_stream: StreamingBlob | None = ...
+    audio_stream: StreamingBlob = ...
     """
     If the requested content type was audio, the audio version of the
     message to convey to the user.
@@ -1244,7 +1244,7 @@ class RecognizeUtteranceInput(_SerdeShape):
 
       - text/plain; charset=utf-8
     """
-    input_stream: StreamingBlob | None = ...
+    input_stream: StreamingBlob = ...
     """
     User input in PCM or Opus audio format or text format as described in
     the `requestContentType` parameter.
@@ -1337,7 +1337,7 @@ class RecognizeUtteranceInputDict(TypedDict, total=False):
 
       - text/plain; charset=utf-8
     """
-    input_stream: SyncStreamingBlob | None
+    input_stream: SyncStreamingBlob
     """
     User input in PCM or Opus audio format or text format as described in
     the `requestContentType` parameter.
@@ -1429,7 +1429,7 @@ class AsyncRecognizeUtteranceInputDict(TypedDict, total=False):
 
       - text/plain; charset=utf-8
     """
-    input_stream: StreamingBlob | None
+    input_stream: StreamingBlob
     """
     User input in PCM or Opus audio format or text format as described in
     the `requestContentType` parameter.
@@ -1509,7 +1509,7 @@ class RecognizeUtteranceOutput(_SerdeShape):
     and decompress the contents. See the example for a simple function to
     decode and decompress the contents.
     """
-    audio_stream: StreamingBlob | None = ...
+    audio_stream: StreamingBlob = ...
     """
     The prompt or statement to send to the user. This is based on the bot
     configuration and context. For example, if Amazon Lex V2 did not

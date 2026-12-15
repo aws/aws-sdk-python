@@ -1,4 +1,0 @@
-{
-  "type": "breaking",
-  "description": "Model members with a modeled default are now typed `T | None` and default to `None`. The client applies the modeled default when it serializes a nested structure and when it deserializes a response, and leaves unset top-level input members out of the request. Code that reads a defaulted member from a model it built must handle `None`. This includes streaming output members, such as `SynthesizeSpeechOutput.audio_stream`, which are typed `StreamingBlob | None` though a response always sets them."
-}

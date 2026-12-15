@@ -69,7 +69,6 @@ async def test_create_upload_list_complete(s3: AsyncS3Client, bucket: str) -> No
         )
     )
     output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
-    assert output.body is not None
     assert await read_body(output.body) == b"".join(parts)
 
 

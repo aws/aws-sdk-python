@@ -7950,7 +7950,7 @@ class InvokeAsyncInput(_SerdeShape):
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
     """
-    invoke_args: StreamingBlob | None = ...
+    invoke_args: StreamingBlob = ...
     """The JSON that you want to provide to your Lambda function as input."""
 
 class InvokeAsyncInputDict(TypedDict, total=False):
@@ -7976,7 +7976,7 @@ class InvokeAsyncInputDict(TypedDict, total=False):
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
     """
-    invoke_args: Required[SyncStreamingBlob]
+    invoke_args: SyncStreamingBlob
     """The JSON that you want to provide to your Lambda function as input."""
 
 class AsyncInvokeAsyncInputDict(TypedDict, total=False):
@@ -8001,7 +8001,7 @@ class AsyncInvokeAsyncInputDict(TypedDict, total=False):
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
     """
-    invoke_args: Required[StreamingBlob]
+    invoke_args: StreamingBlob
     """The JSON that you want to provide to your Lambda function as input."""
 
 @dataclass(kw_only=True)

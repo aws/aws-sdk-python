@@ -1314,7 +1314,6 @@ _params_187: PutObjectAnnotationInputDict = {
     "bucket": _,
     "key": _,
     "annotation_name": _,
-    "annotation_payload": _,
 }
 _params_188: PutObjectInputDict = {"bucket": _, "key": _}
 _params_189: PutObjectLegalHoldInputDict = {"bucket": _, "key": _}
@@ -2051,9 +2050,7 @@ async def check_async_calls(client: AsyncS3Client) -> None:
     await client.put_object_acl(**_request(PutObjectAclInputDict))
     await client.put_object_acl(_request(PutObjectAclInput))
     await client.put_object_acl(_request(PutObjectAclInputDict))
-    await client.put_object_annotation(
-        bucket=_, key=_, annotation_name=_, annotation_payload=_
-    )
+    await client.put_object_annotation(bucket=_, key=_, annotation_name=_)
     await client.put_object_annotation(**_request(PutObjectAnnotationInputDict))
     await client.put_object_annotation(_request(PutObjectAnnotationInput))
     await client.put_object_annotation(_request(PutObjectAnnotationInputDict))
@@ -2760,9 +2757,7 @@ def check_sync_calls(client: S3Client) -> None:
     client.put_object_acl(**_request(PutObjectAclInputDict))
     client.put_object_acl(_request(PutObjectAclInput))
     client.put_object_acl(_request(PutObjectAclInputDict))
-    client.put_object_annotation(
-        bucket=_, key=_, annotation_name=_, annotation_payload=_
-    )
+    client.put_object_annotation(bucket=_, key=_, annotation_name=_)
     client.put_object_annotation(**_request(PutObjectAnnotationInputDict))
     client.put_object_annotation(_request(PutObjectAnnotationInput))
     client.put_object_annotation(_request(PutObjectAnnotationInputDict))

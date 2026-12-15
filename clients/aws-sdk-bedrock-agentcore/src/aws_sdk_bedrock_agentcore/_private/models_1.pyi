@@ -2283,7 +2283,7 @@ class InvokeAgentRuntimeOutput(_SerdeShape):
     The MIME type of the response data. This indicates how to interpret the
     response data. Common values include application/json for JSON data.
     """
-    response: StreamingBlob | None = ...
+    response: StreamingBlob = ...
     """
     The response data from the agent runtime. The format of this data
     depends on the specific agent configuration and the requested accept

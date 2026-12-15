@@ -949,7 +949,7 @@ _params_76: GetResourcePolicyInputDict = {"resource_arn": _}
 _params_77: GetRuntimeManagementConfigInputDict = {"function_name": _}
 _params_78: ImageConfigDict = {}
 _params_79: InstanceRequirementsDict = {}
-_params_80: InvokeAsyncInputDict = {"function_name": _, "invoke_args": _}
+_params_80: InvokeAsyncInputDict = {"function_name": _}
 _params_81: InvokeInputDict = {"function_name": _}
 _params_82: InvokeWithResponseStreamInputDict = {"function_name": _}
 _params_83: KafkaSchemaRegistryAccessConfigDict = {}
@@ -1349,7 +1349,7 @@ async def check_async_calls(client: AsyncLambdaClient) -> None:
     await client.invoke(**_request(InvokeInputDict))
     await client.invoke(_request(InvokeInput))
     await client.invoke(_request(InvokeInputDict))
-    await client.invoke_async(function_name=_, invoke_args=_)
+    await client.invoke_async(function_name=_)
     await client.invoke_async(**_request(InvokeAsyncInputDict))
     await client.invoke_async(_request(InvokeAsyncInput))
     await client.invoke_async(_request(InvokeAsyncInputDict))
@@ -1897,7 +1897,7 @@ def check_sync_calls(client: LambdaClient) -> None:
     client.invoke(**_request(InvokeInputDict))
     client.invoke(_request(InvokeInput))
     client.invoke(_request(InvokeInputDict))
-    client.invoke_async(function_name=_, invoke_args=_)
+    client.invoke_async(function_name=_)
     client.invoke_async(**_request(InvokeAsyncInputDict))
     client.invoke_async(_request(InvokeAsyncInput))
     client.invoke_async(_request(InvokeAsyncInputDict))

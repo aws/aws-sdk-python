@@ -46,7 +46,6 @@ async def test_force_path_style(make_s3: S3Factory, bucket: str) -> None:
     s3 = await make_s3(ClientOptions(force_path_style=True, interceptors=(recorder,)))
     await s3.put_object(PutObjectInput(bucket=bucket, key=KEY, body=BODY))
     output = await s3.get_object(GetObjectInput(bucket=bucket, key=KEY))
-    assert output.body is not None
     assert await read_body(output.body) == BODY
 
     destination = recorder.requests[-1].destination
@@ -71,7 +70,6 @@ async def test_dotted_bucket_name_uses_path_style(make_s3: S3Factory) -> None:
         )
         await s3.put_object(PutObjectInput(bucket=name, key=KEY, body=BODY))
         output = await s3.get_object(GetObjectInput(bucket=name, key=KEY))
-        assert output.body is not None
         assert await read_body(output.body) == BODY
         assert recorder.requests[-1].destination.path == f"/{name}/{KEY}"
     finally:

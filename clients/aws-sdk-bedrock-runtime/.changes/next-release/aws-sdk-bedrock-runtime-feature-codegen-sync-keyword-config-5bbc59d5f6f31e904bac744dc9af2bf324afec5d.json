@@ -1,0 +1,4 @@
+{
+  "type": "feature",
+  "description": "Codegen sync for [smithy-python c010236...5bbc59d](https://github.com/smithy-lang/smithy-python/compare/c0102363b952a390f7aca8f9201ae1e3ab5ab21c...5bbc59d5f6f31e904bac744dc9af2bf324afec5d): `BedrockRuntimeClient` and `AsyncBedrockRuntimeClient` accept config fields as keyword arguments, such as `BedrockRuntimeClient(region=\"us-west-2\")`, and resolve them when the client first needs its config. `BedrockRuntimeConfigOverrides` and `AsyncBedrockRuntimeConfigOverrides` type these arguments."
+}

@@ -60,7 +60,6 @@ async def test_put_and_validate(s3: AsyncS3Client, bucket: str) -> None:
         output = await s3.get_object(
             GetObjectInput(bucket=bucket, key=key, checksum_mode=ChecksumMode.ENABLED)
         )
-        assert output.body is not None
         assert await read_body(output.body) == body
         assert getattr(output, field) == sent
 
@@ -83,7 +82,6 @@ async def test_round_trip_across_byte_lengths(s3: AsyncS3Client, bucket: str) ->
         output = await s3.get_object(
             GetObjectInput(bucket=bucket, key=key, checksum_mode=ChecksumMode.ENABLED)
         )
-        assert output.body is not None
         assert await read_body(output.body) == body
 
     await run_concurrently(

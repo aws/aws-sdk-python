@@ -165,7 +165,6 @@ def test_should_validate_checksum_on_get_object(
         )
     )
 
-    assert output.body is not None
     assert read_streaming_blob(output.body) == body.encode()
 
 
@@ -253,7 +252,6 @@ def test_should_ignore_the_checksum_header_and_perform_no_checksum_validation_if
     output = client.get_object(GetObjectInput(bucket="bucket", key="key"))
 
     assert not isinstance(output.body, ChecksumStream)
-    assert output.body is not None
     assert read_streaming_blob(output.body) == b"hi_extra_bytes"
 
 
