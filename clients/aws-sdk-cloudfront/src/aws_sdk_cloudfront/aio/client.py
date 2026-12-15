@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,7 @@ from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncCloudFrontConfig, Plugin
+from .config import AsyncCloudFrontConfig, AsyncCloudFrontConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -202,6 +202,14 @@ class AsyncCloudFrontClient(AsyncAwsClient[AsyncCloudFrontConfig]):
     features, see the [Amazon CloudFront Developer
     Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html).
     """
+
+    def __init__(
+        self,
+        config: AsyncCloudFrontConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncCloudFrontConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def associate_alias(
@@ -9517,8 +9525,8 @@ class AsyncCloudFrontClient(AsyncAwsClient[AsyncCloudFrontConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncCloudFrontConfig:
-        return await AsyncCloudFrontConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncCloudFrontConfig:
+        return await AsyncCloudFrontConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncCloudFrontConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

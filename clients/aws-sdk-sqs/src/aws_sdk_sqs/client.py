@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -14,7 +14,7 @@ from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, SQSConfig
+from .config import Plugin, SQSConfig, SQSConfigOverrides
 
 from typing import TYPE_CHECKING
 
@@ -96,6 +96,14 @@ class SQSClient(AwsClient[SQSConfig]):
       - [Regions and
         Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#sqs_region)
     """
+
+    def __init__(
+        self,
+        config: SQSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[SQSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def add_permission(
@@ -1647,8 +1655,8 @@ class SQSClient(AwsClient[SQSConfig]):
             plugins,
         )
 
-    def _new_config(self) -> SQSConfig:
-        return SQSConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> SQSConfig:
+        return SQSConfig.resolve(**inputs)
 
     def _post_setup(self, config: SQSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

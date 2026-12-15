@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -13,7 +13,11 @@ from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, TranscribeStreamingConfig
+from .config import (
+    Plugin,
+    TranscribeStreamingConfig,
+    TranscribeStreamingConfigOverrides,
+)
 
 from typing import TYPE_CHECKING
 
@@ -46,6 +50,14 @@ class TranscribeStreamingClient(AwsClient[TranscribeStreamingConfig]):
       clinical notes from patient-clinician conversations using generative
       AI. Refer to [here] for details.
     """
+
+    def __init__(
+        self,
+        config: TranscribeStreamingConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[TranscribeStreamingConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def get_medical_scribe_stream(
@@ -93,8 +105,8 @@ class TranscribeStreamingClient(AwsClient[TranscribeStreamingConfig]):
             plugins,
         )
 
-    def _new_config(self) -> TranscribeStreamingConfig:
-        return TranscribeStreamingConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> TranscribeStreamingConfig:
+        return TranscribeStreamingConfig.resolve(**inputs)
 
     def _post_setup(self, config: TranscribeStreamingConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

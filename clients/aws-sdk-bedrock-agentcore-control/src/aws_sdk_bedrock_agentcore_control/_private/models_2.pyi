@@ -511,7 +511,7 @@ class LinkedinOauth2ProviderConfigInput(_SerdeShape):
     The client ID for the LinkedIn OAuth2 provider. This identifier is
     assigned by LinkedIn when you register your application.
     """
-    client_secret: str = ...
+    client_secret: str | None = ...
     """
     The client secret for the LinkedIn OAuth2 provider. This secret is
     assigned by LinkedIn and used along with the client ID to authenticate
@@ -842,7 +842,7 @@ class ListApiKeyCredentialProvidersInput(_SerdeShape):
 
     next_token: str | None = ...
     """Pagination token."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return."""
 
 class ListApiKeyCredentialProvidersInputDict(TypedDict, total=False):
@@ -1851,7 +1851,7 @@ class ListingMode(UnknownEnumMixin, StrEnum):
 class ListMemoriesInput(_SerdeShape):
     """Dataclass for ListMemoriesInput structure."""
 
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 10. The maximum value is 50.
@@ -1900,7 +1900,7 @@ class ListOauth2CredentialProvidersInput(_SerdeShape):
 
     next_token: str | None = ...
     """Pagination token."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return."""
 
 class ListOauth2CredentialProvidersInputDict(TypedDict, total=False):
@@ -2046,7 +2046,7 @@ class ListPaymentCredentialProvidersInput(_SerdeShape):
 
     next_token: str | None = ...
     """Pagination token."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return."""
 
 class ListPaymentCredentialProvidersInputDict(TypedDict, total=False):
@@ -2823,7 +2823,7 @@ class ListWorkloadIdentitiesInput(_SerdeShape):
 
     next_token: str | None = ...
     """Pagination token."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return."""
 
 class ListWorkloadIdentitiesInputDict(TypedDict, total=False):
@@ -3011,7 +3011,7 @@ class MatchModelEntry(_SerdeShape):
     The model ID or pattern to match. With the `StringLike` operator, you
     can use `*` and `?` as wildcards, for example `anthropic.claude-*`.
     """
-    operator: str = ...
+    operator: str | None = ...
     """
     The operator to use when comparing the requested model to the value:
 
@@ -3784,7 +3784,7 @@ class MessageBasedTrigger(_SerdeShape):
 class MessageBasedTriggerInput(_SerdeShape):
     """The trigger configuration based on a message."""
 
-    message_count: int = ...
+    message_count: int | None = ...
     """The number of messages that trigger memory processing."""
 
 class MessageBasedTriggerInputDict(TypedDict, total=False):
@@ -3889,7 +3889,7 @@ class MicrosoftOauth2ProviderConfigInput(_SerdeShape):
 
     client_id: str
     """The client ID for the Microsoft OAuth2 provider."""
-    client_secret: str = ...
+    client_secret: str | None = ...
     """The client secret for the Microsoft OAuth2 provider."""
     client_secret_config: SecretReference | None = ...
     """
@@ -4806,7 +4806,7 @@ class OAuthCredentialProvider(_SerdeShape):
     parameters provide additional configuration for the OAuth authentication
     process.
     """
-    grant_type: str = ...
+    grant_type: str | None = ...
     """
     Specifies the kind of credentials to use for authorization:
 
@@ -5623,7 +5623,7 @@ class PayPalConfigurationInput(_SerdeShape):
 
     client_id: str
     """PayPal REST app client ID."""
-    client_secret: str = ...
+    client_secret: str | None = ...
     """
     Inline client secret. AgentCore stores it for you (clientSecretSource
     MANAGED). Mutually exclusive with clientSecretConfig.
@@ -5820,7 +5820,7 @@ class Policy(_SerdeShape):
     """
     status: str
     """The current status of the policy."""
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """The current enforcement mode of the policy."""
     definition: PolicyDefinition
     """
@@ -6521,7 +6521,7 @@ class PolicySummary(_SerdeShape):
     """The Amazon Resource Name (ARN) of the policy."""
     status: str
     """The current status of the policy."""
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """The current enforcement mode of the policy."""
 
 class PolicyValidationMode(UnknownEnumMixin, StrEnum):
@@ -6784,13 +6784,13 @@ class ProviderPrefix(_SerdeShape):
     model IDs during translation.
     """
 
-    strip: bool = ...
+    strip: bool | None = ...
     """
     Whether clients can omit the provider prefix from model IDs. If `true`,
     the gateway accepts model IDs without the prefix and restores the full
     prefixed form before forwarding to the provider. The default is `false`.
     """
-    separator: str = ...
+    separator: str | None = ...
     """
     The single character that separates the provider prefix from the model
     name (for example, `.`). The default is `.`.
@@ -7083,7 +7083,7 @@ class RecordingConfig(_SerdeShape):
     browser sessions are recorded.
     """
 
-    enabled: bool = ...
+    enabled: bool | None = ...
     """
     Indicates whether recording is enabled for the browser. When set to
     true, browser sessions are recorded.

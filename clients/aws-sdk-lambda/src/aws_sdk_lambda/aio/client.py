@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -21,7 +21,7 @@ from ..models import (
     InvokeWithResponseStreamResponseEvent,
     _InvokeWithResponseStreamResponseEventDeserializer,
 )
-from .config import AsyncLambdaConfig, Plugin
+from .config import AsyncLambdaConfig, AsyncLambdaConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -212,6 +212,14 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
     Certificate Manager
     FAQs.](http://aws.amazon.com/certificate-manager/faqs/#certificates)
     """
+
+    def __init__(
+        self,
+        config: AsyncLambdaConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncLambdaConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def add_layer_version_permission(
@@ -6601,8 +6609,8 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncLambdaConfig:
-        return await AsyncLambdaConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncLambdaConfig:
+        return await AsyncLambdaConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncLambdaConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

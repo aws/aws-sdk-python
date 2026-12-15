@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,7 @@ from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncEC2Config, Plugin
+from .config import AsyncEC2Config, AsyncEC2ConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -935,6 +935,14 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
     - [Amazon Web Services SDKs](https://builder.aws.com/build/tools)
     """
+
+    def __init__(
+        self,
+        config: AsyncEC2Config | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncEC2ConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def accept_address_transfer(
@@ -61139,8 +61147,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncEC2Config:
-        return await AsyncEC2Config.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncEC2Config:
+        return await AsyncEC2Config.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncEC2Config) -> None:
         if config.aws_credentials_identity_resolver is None:

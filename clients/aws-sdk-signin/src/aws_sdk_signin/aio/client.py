@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -14,7 +14,7 @@ from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncSigninConfig, Plugin
+from .config import AsyncSigninConfig, AsyncSigninConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -47,6 +47,14 @@ class AsyncSigninClient(AsyncAwsClient[AsyncSigninConfig]):
     AWS Sign-In manages authentication for AWS services. It implements OAuth
     2.0, providing secure token exchange and refresh capabilities.
     """
+
+    def __init__(
+        self,
+        config: AsyncSigninConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncSigninConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def batch_revoke_sessions(
@@ -885,8 +893,8 @@ class AsyncSigninClient(AsyncAwsClient[AsyncSigninConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncSigninConfig:
-        return await AsyncSigninConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncSigninConfig:
+        return await AsyncSigninConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncSigninConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -1,0 +1,4 @@
+{
+  "type": "feature",
+  "description": "`BedrockAgentCoreClient` now has the `invoke_code_interpreter` and `invoke_harness` operations, which return an `OutputEventStream` that you read with a `for` loop."
+}

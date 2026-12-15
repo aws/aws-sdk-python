@@ -3,18 +3,43 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
+from smithy_core.eventstream import OutputEventStream
 from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import BedrockAgentRuntimeConfig, Plugin
+from .config import (
+    BedrockAgentRuntimeConfig,
+    BedrockAgentRuntimeConfigOverrides,
+    Plugin,
+)
+from .models import (
+    AgenticRetrieveStreamOutput,
+    AgenticRetrieveStreamResponseOutput,
+    FlowResponseStream,
+    InlineAgentResponseStream,
+    InvokeAgentOutput,
+    InvokeFlowOutput,
+    InvokeInlineAgentOutput,
+    OptimizePromptOutput,
+    OptimizedPromptStream,
+    ResponseStream,
+    RetrieveAndGenerateStreamOutput,
+    RetrieveAndGenerateStreamResponseOutput,
+    _AgenticRetrieveStreamResponseOutputDeserializer,
+    _FlowResponseStreamDeserializer,
+    _InlineAgentResponseStreamDeserializer,
+    _OptimizedPromptStreamDeserializer,
+    _ResponseStreamDeserializer,
+    _RetrieveAndGenerateStreamResponseOutputDeserializer,
+)
 
 from typing import TYPE_CHECKING
 
@@ -68,6 +93,77 @@ class BedrockAgentRuntimeClient(AwsClient[BedrockAgentRuntimeConfig]):
     Contains APIs related to model invocation and querying of knowledge
     bases.
     """
+
+    def __init__(
+        self,
+        config: BedrockAgentRuntimeConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[BedrockAgentRuntimeConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
+
+    @_overload
+    def agentic_retrieve_stream(
+        self,
+        request: _models.AgenticRetrieveStreamInput
+        | _models.AgenticRetrieveStreamInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[
+        AgenticRetrieveStreamResponseOutput, AgenticRetrieveStreamOutput
+    ]: ...
+
+    @_overload
+    def agentic_retrieve_stream(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.AgenticRetrieveStreamInputDict],
+    ) -> OutputEventStream[
+        AgenticRetrieveStreamResponseOutput, AgenticRetrieveStreamOutput
+    ]:
+        """
+        Retrieves information from one or more knowledge bases using an agentic
+        approach. Agentic retrieval uses a foundation model to intelligently
+        decompose complex queries into sub-queries and iteratively retrieve
+        relevant information from your knowledge bases. This approach improves
+        retrieval accuracy for complex, multi-step questions that a single
+        retrieval pass might not fully address.
+
+        The operation returns results through a stream that includes retrieval
+        results, trace events for visibility into the process, and a generated
+        response synthesized from the results by default, which can be turned
+        off.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def agentic_retrieve_stream(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[
+        AgenticRetrieveStreamResponseOutput, AgenticRetrieveStreamOutput
+    ]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.AGENTIC_RETRIEVE_STREAM, args, kwargs),
+            _models.AGENTIC_RETRIEVE_STREAM,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            AgenticRetrieveStreamResponseOutput,
+            _AgenticRetrieveStreamResponseOutputDeserializer().deserialize,
+        )
 
     @_overload
     def check_ingested_document_acl(
@@ -789,6 +885,212 @@ class BedrockAgentRuntimeClient(AwsClient[BedrockAgentRuntimeConfig]):
         )
 
     @_overload
+    def invoke_agent(
+        self,
+        request: _models.InvokeAgentInput | _models.InvokeAgentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[ResponseStream, InvokeAgentOutput]: ...
+
+    @_overload
+    def invoke_agent(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeAgentInputDict],
+    ) -> OutputEventStream[ResponseStream, InvokeAgentOutput]:
+        """
+        Note:
+            Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer
+            open to new customers. For capabilities similar to Bedrock Agents
+            Classic, explore Amazon Bedrock AgentCore. Existing customers can
+            continue to use the service as normal. For more information, see [Amazon
+            Bedrock Agents Classic availability
+            change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
+        Note:
+
+        Sends a prompt for the agent to process and respond to. Note the
+        following fields for the request:
+
+        - To continue the same conversation with an agent, use the same
+          `sessionId` value in the request.
+
+        - To activate trace enablement, turn `enableTrace` to `true`. Trace
+          enablement helps you follow the agent's reasoning process that led it
+          to the information it processed, the actions it took, and the final
+          result it yielded. For more information, see [Trace
+          enablement](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html#trace-events).
+
+        - End a conversation by setting `endSession` to `true`.
+
+        - In the `sessionState` object, you can include attributes for the
+          session or prompt or, if you configured an action group to return
+          control, results from invocation of the action group.
+
+        The response contains both **chunk** and **trace** attributes.
+
+        The final response is returned in the `bytes` field of the `chunk`
+        object. The `InvokeAgent` returns one chunk for the entire interaction.
+
+        - The `attribution` object contains citations for parts of the response.
+
+        - If you set `enableTrace` to `true` in the request, you can trace the
+          agent's steps and reasoning process that led it to the response.
+
+        - If the action predicted was configured to return control, the response
+          returns parameters for the action, elicited from the user, in the
+          `returnControl` field.
+
+        - Errors are also surfaced in the response.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_agent(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[ResponseStream, InvokeAgentOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_AGENT, args, kwargs),
+            _models.INVOKE_AGENT,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call, ResponseStream, _ResponseStreamDeserializer().deserialize
+        )
+
+    @_overload
+    def invoke_flow(
+        self,
+        request: _models.InvokeFlowInput | _models.InvokeFlowInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[FlowResponseStream, InvokeFlowOutput]: ...
+
+    @_overload
+    def invoke_flow(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeFlowInputDict],
+    ) -> OutputEventStream[FlowResponseStream, InvokeFlowOutput]:
+        """
+        Invokes an alias of a flow to run the inputs that you specify and return
+        the output of each node as a stream. If there's an error, the error is
+        returned. For more information, see [Test a flow in Amazon
+        Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-test.html)
+        in the [Amazon Bedrock User
+        Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html).
+
+        Note:
+            The CLI doesn't support streaming operations in Amazon Bedrock,
+            including `InvokeFlow`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_flow(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[FlowResponseStream, InvokeFlowOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_FLOW, args, kwargs),
+            _models.INVOKE_FLOW,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call, FlowResponseStream, _FlowResponseStreamDeserializer().deserialize
+        )
+
+    @_overload
+    def invoke_inline_agent(
+        self,
+        request: _models.InvokeInlineAgentInput | _models.InvokeInlineAgentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[InlineAgentResponseStream, InvokeInlineAgentOutput]: ...
+
+    @_overload
+    def invoke_inline_agent(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeInlineAgentInputDict],
+    ) -> OutputEventStream[InlineAgentResponseStream, InvokeInlineAgentOutput]:
+        """
+        Invokes an inline Amazon Bedrock agent using the configurations you
+        provide with the request.
+
+        - Specify the following fields for security purposes.
+
+          - (Optional) `customerEncryptionKeyArn` -- The Amazon Resource Name
+            (ARN) of a KMS key to encrypt the creation of the agent.
+
+          - (Optional) `idleSessionTTLinSeconds` -- Specify the number of
+            seconds for which the agent should maintain session information.
+            After this time expires, the subsequent `InvokeInlineAgent` request
+            begins a new session.
+
+        - To override the default prompt behavior for agent orchestration and to
+          use advanced prompts, include a `promptOverrideConfiguration` object.
+          For more information, see [Advanced
+          prompts](https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompts.html).
+
+        - The agent instructions will not be honored if your agent has only one
+          knowledge base, uses default prompts, has no action group, and user
+          input is disabled.
+
+        Note:
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_inline_agent(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[InlineAgentResponseStream, InvokeInlineAgentOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_INLINE_AGENT, args, kwargs),
+            _models.INVOKE_INLINE_AGENT,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            InlineAgentResponseStream,
+            _InlineAgentResponseStreamDeserializer().deserialize,
+        )
+
+    @_overload
     def list_flow_execution_events(
         self,
         request: _models.ListFlowExecutionEventsInput
@@ -1381,6 +1683,56 @@ class BedrockAgentRuntimeClient(AwsClient[BedrockAgentRuntimeConfig]):
         )
 
     @_overload
+    def optimize_prompt(
+        self,
+        request: _models.OptimizePromptInput | _models.OptimizePromptInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[OptimizedPromptStream, OptimizePromptOutput]: ...
+
+    @_overload
+    def optimize_prompt(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.OptimizePromptInputDict],
+    ) -> OutputEventStream[OptimizedPromptStream, OptimizePromptOutput]:
+        """
+        Optimizes a prompt for the task that you specify. For more information,
+        see [Optimize a
+        prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html)
+        in the [Amazon Bedrock User
+        Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def optimize_prompt(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[OptimizedPromptStream, OptimizePromptOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.OPTIMIZE_PROMPT, args, kwargs),
+            _models.OPTIMIZE_PROMPT,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            OptimizedPromptStream,
+            _OptimizedPromptStreamDeserializer().deserialize,
+        )
+
+    @_overload
     def put_invocation_step(
         self,
         request: _models.PutInvocationStepInput | _models.PutInvocationStepInputDict,
@@ -1694,6 +2046,73 @@ class BedrockAgentRuntimeClient(AwsClient[BedrockAgentRuntimeConfig]):
         )
 
     @_overload
+    def retrieve_and_generate_stream(
+        self,
+        request: _models.RetrieveAndGenerateStreamInput
+        | _models.RetrieveAndGenerateStreamInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[
+        RetrieveAndGenerateStreamResponseOutput, RetrieveAndGenerateStreamOutput
+    ]: ...
+
+    @_overload
+    def retrieve_and_generate_stream(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.RetrieveAndGenerateStreamInputDict],
+    ) -> OutputEventStream[
+        RetrieveAndGenerateStreamResponseOutput, RetrieveAndGenerateStreamOutput
+    ]:
+        """
+        Queries a knowledge base and generates responses based on the retrieved
+        results, with output in streaming format.
+
+        Note:
+            This API cannot be used with managed knowledge bases. Use
+            [AgenticRetrieveStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_AgenticRetrieveStream.html)
+            or
+            [Retrieve](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html)
+            with managed knowledge bases.
+        Note:
+            The CLI doesn't support streaming operations in Amazon Bedrock,
+            including `InvokeModelWithResponseStream`.
+
+        This operation requires permission for the
+        ` bedrock:RetrieveAndGenerate` action.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def retrieve_and_generate_stream(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[
+        RetrieveAndGenerateStreamResponseOutput, RetrieveAndGenerateStreamOutput
+    ]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.RETRIEVE_AND_GENERATE_STREAM, args, kwargs),
+            _models.RETRIEVE_AND_GENERATE_STREAM,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            RetrieveAndGenerateStreamResponseOutput,
+            _RetrieveAndGenerateStreamResponseOutputDeserializer().deserialize,
+        )
+
+    @_overload
     def start_flow_execution(
         self,
         request: _models.StartFlowExecutionInput | _models.StartFlowExecutionInputDict,
@@ -1915,8 +2334,8 @@ class BedrockAgentRuntimeClient(AwsClient[BedrockAgentRuntimeConfig]):
             plugins,
         )
 
-    def _new_config(self) -> BedrockAgentRuntimeConfig:
-        return BedrockAgentRuntimeConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> BedrockAgentRuntimeConfig:
+        return BedrockAgentRuntimeConfig.resolve(**inputs)
 
     def _post_setup(self, config: BedrockAgentRuntimeConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

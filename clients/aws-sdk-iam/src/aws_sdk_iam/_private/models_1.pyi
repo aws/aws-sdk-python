@@ -652,7 +652,7 @@ class ListAccessKeysOutput(_SerdeShape):
 
     access_key_metadata: list[AccessKeyMetadata]
     """A list of objects containing metadata about the access keys."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -736,7 +736,7 @@ class ListAccountAliasesOutput(_SerdeShape):
     A list of aliases associated with the account. Amazon Web Services
     supports only one alias per account.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -863,7 +863,7 @@ class ListAttachedGroupPoliciesOutput(_SerdeShape):
 
     attached_policies: list[AttachedPolicy] | None = ...
     """A list of the attached policies."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -990,7 +990,7 @@ class ListAttachedRolePoliciesOutput(_SerdeShape):
 
     attached_policies: list[AttachedPolicy] | None = ...
     """A list of the attached policies."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1117,7 +1117,7 @@ class ListAttachedUserPoliciesOutput(_SerdeShape):
 
     attached_policies: list[AttachedPolicy] | None = ...
     """A list of the attached policies."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1204,7 +1204,7 @@ class ListDelegationRequestsOutput(_SerdeShape):
     value to use for the `Marker` parameter in a subsequent pagination
     request.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1365,7 +1365,7 @@ class ListEntitiesForPolicyOutput(_SerdeShape):
     """A list of IAM users that the policy is attached to."""
     policy_roles: list[PolicyRole] | None = ...
     """A list of IAM roles that the policy is attached to."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1471,7 +1471,7 @@ class ListGroupPoliciesOutput(_SerdeShape):
     consisting of upper and lowercase alphanumeric characters with no
     spaces. You can also include any of the following characters: _+=,.@-
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1570,7 +1570,7 @@ class ListGroupsForUserOutput(_SerdeShape):
 
     groups: list[Group]
     """A list of groups."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1681,7 +1681,7 @@ class ListGroupsOutput(_SerdeShape):
 
     groups: list[Group]
     """A list of groups."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1780,7 +1780,7 @@ class ListInstanceProfilesForRoleOutput(_SerdeShape):
 
     instance_profiles: list[InstanceProfile]
     """A list of instance profiles."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1891,7 +1891,7 @@ class ListInstanceProfilesOutput(_SerdeShape):
 
     instance_profiles: list[InstanceProfile]
     """A list of instance profiles."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -1991,7 +1991,7 @@ class ListInstanceProfileTagsOutput(_SerdeShape):
     tags are attached to the specified resource, the response contains an
     empty list.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -2090,7 +2090,7 @@ class ListMFADevicesOutput(_SerdeShape):
 
     mfa_devices: list[MFADevice]
     """A list of MFA devices."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -2193,7 +2193,7 @@ class ListMFADeviceTagsOutput(_SerdeShape):
     Each tag consists of a key name and an associated value. If no tags are
     attached to the specified resource, the response contains an empty list.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -2323,7 +2323,7 @@ class ListOpenIDConnectProviderTagsOutput(_SerdeShape):
     associated value. If no tags are attached to the specified resource, the
     response contains an empty list.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -2477,7 +2477,7 @@ class ListPoliciesGrantingServiceAccessOutput(_SerdeShape):
     the permissions policies attached to the specified identity (user,
     group, or role).
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -2514,7 +2514,7 @@ class ListPoliciesInput(_SerdeShape):
     This parameter is optional. If it is not included, or if it is set to
     `All`, all policies are returned.
     """
-    only_attached: bool = ...
+    only_attached: bool | None = ...
     """
     A flag to filter the results to only the attached policies.
 
@@ -2642,7 +2642,7 @@ class ListPoliciesOutput(_SerdeShape):
 
     policies: list[Policy] | None = ...
     """A list of policies."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -2742,7 +2742,7 @@ class ListPolicyTagsOutput(_SerdeShape):
     tags are attached to the specified resource, the response contains an
     empty list.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -2848,7 +2848,7 @@ class ListPolicyVersionsOutput(_SerdeShape):
     policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-versions.html)
     in the *IAM User Guide*.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -2947,7 +2947,7 @@ class ListRolePoliciesOutput(_SerdeShape):
 
     policy_names: list[str]
     """A list of policy names."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3058,7 +3058,7 @@ class ListRolesOutput(_SerdeShape):
 
     roles: list[Role]
     """A list of roles."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3157,7 +3157,7 @@ class ListRoleTagsOutput(_SerdeShape):
     consists of a key name and an associated value. If no tags are attached
     to the specified resource, the response contains an empty list.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3287,7 +3287,7 @@ class ListSAMLProviderTagsOutput(_SerdeShape):
     name and an associated value. If no tags are attached to the specified
     resource, the response contains an empty list.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3398,7 +3398,7 @@ class ListServerCertificatesOutput(_SerdeShape):
 
     server_certificate_metadata_list: list[ServerCertificateMetadata]
     """A list of server certificates."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3498,7 +3498,7 @@ class ListServerCertificateTagsOutput(_SerdeShape):
     no tags are attached to the specified resource, the response contains an
     empty list.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3617,7 +3617,7 @@ class ListServiceSpecificCredentialsOutput(_SerdeShape):
     When IsTruncated is true, this element is present and contains the value
     to use for the Marker parameter in a subsequent pagination request.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3706,7 +3706,7 @@ class ListSigningCertificatesOutput(_SerdeShape):
 
     certificates: list[SigningCertificate]
     """A list of the user's signing certificate information."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3809,7 +3809,7 @@ class ListSSHPublicKeysOutput(_SerdeShape):
 
     ssh_public_keys: list[SSHPublicKeyMetadata] | None = ...
     """A list of the SSH public keys assigned to IAM user."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -3908,7 +3908,7 @@ class ListUserPoliciesOutput(_SerdeShape):
 
     policy_names: list[str]
     """A list of policy names."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4019,7 +4019,7 @@ class ListUsersOutput(_SerdeShape):
 
     users: list[User]
     """A list of users."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4118,7 +4118,7 @@ class ListUserTagsOutput(_SerdeShape):
     consists of a key name and an associated value. If no tags are attached
     to the specified resource, the response contains an empty list.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4214,7 +4214,7 @@ class ListVirtualMFADevicesOutput(_SerdeShape):
     The list of virtual MFA devices in the current account that match the
     `AssignmentStatus` value that was passed in the request.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4311,7 +4311,7 @@ class ListWorkloadIdentityProviderOutboundSignersOutput(_SerdeShape):
     The outbound signers on this page. The list is empty when the provider
     has no signers.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4403,7 +4403,7 @@ class ListWorkloadIdentityProvidersOutput(_SerdeShape):
     A list of providers. The list is empty when the collection holds no
     provider.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4504,7 +4504,7 @@ class ListWorkloadIdentityProviderTagsOutput(_SerdeShape):
     Each tag consists of a key name and an associated value. The list is
     empty when the provider carries no tags.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4623,7 +4623,7 @@ class ListWorkloadIdentityTemplatesOutput(_SerdeShape):
 
     workload_identity_templates: list[WorkloadIdentityTemplateSummary]
     """A list of templates. The list is empty when nothing matches."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4724,7 +4724,7 @@ class ListWorkloadIdentityTemplateTagsOutput(_SerdeShape):
     Each tag consists of a key name and an associated value. The list is
     empty when the template carries no tags.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -4767,7 +4767,7 @@ class LoginProfile(_SerdeShape):
     """
     create_date: datetime
     """The date when the password for the user was created."""
-    password_reset_required: bool = ...
+    password_reset_required: bool | None = ...
     """
     Specifies whether the user is required to set a new password on next
     sign-in.
@@ -4886,7 +4886,7 @@ class ManagedPolicyDetail(_SerdeShape):
     identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)
     in the *IAM User Guide*.
     """
-    is_attachable: bool = ...
+    is_attachable: bool | None = ...
     """
     Specifies whether the policy can be attached to an IAM user, group, or
     role.
@@ -4978,7 +4978,7 @@ class OpenIDConnectProviderListEntry(_SerdeShape):
     (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
     in the *Amazon Web Services General Reference*.
     """
-    is_trusted_identity_propagation_enabled: bool = ...
+    is_trusted_identity_propagation_enabled: bool | None = ...
     """
     Specifies whether trusted identity propagation is enabled for the OpenID
     Connect (OIDC) provider. This is `true` when an IAM Identity Center
@@ -5086,7 +5086,7 @@ class OrganizationsDecisionDetail(_SerdeShape):
     simulation.
     """
 
-    allowed_by_organizations: bool = ...
+    allowed_by_organizations: bool | None = ...
     """
     Specifies whether the simulated operation is allowed by the
     Organizations service control policies that impact the simulated user's
@@ -5115,7 +5115,7 @@ class ParameterDefinition(_SerdeShape):
     """
     description: str | None = ...
     """A description of the parameter."""
-    is_required: bool = ...
+    is_required: bool | None = ...
     """
     Specifies whether you must supply a value for the parameter when you
     create a role from the template.
@@ -5125,7 +5125,7 @@ class ParameterDefinition(_SerdeShape):
     The value that the service uses for the parameter when you do not supply
     one.
     """
-    immutable: bool = ...
+    immutable: bool | None = ...
     """
     Specifies whether you can change the parameter value after you create
     the role.
@@ -5151,29 +5151,29 @@ class PasswordPolicy(_SerdeShape):
 
     minimum_password_length: int | None = ...
     """Minimum length to require for IAM user passwords."""
-    require_symbols: bool = ...
+    require_symbols: bool | None = ...
     """
     Specifies whether IAM user passwords must contain at least one of the
     following symbols:
 
     ! @ # $ % ^ & * ( ) _ + - = [ ] { } | '
     """
-    require_numbers: bool = ...
+    require_numbers: bool | None = ...
     """
     Specifies whether IAM user passwords must contain at least one numeric
     character (0 to 9).
     """
-    require_uppercase_characters: bool = ...
+    require_uppercase_characters: bool | None = ...
     """
     Specifies whether IAM user passwords must contain at least one uppercase
     character (A to Z).
     """
-    require_lowercase_characters: bool = ...
+    require_lowercase_characters: bool | None = ...
     """
     Specifies whether IAM user passwords must contain at least one lowercase
     character (a to z).
     """
-    allow_users_to_change_password: bool = ...
+    allow_users_to_change_password: bool | None = ...
     """
     Specifies whether IAM users are allowed to change their own password.
     Gives IAM users permissions to `iam:ChangePassword` for only their user
@@ -5181,7 +5181,7 @@ class PasswordPolicy(_SerdeShape):
     attach a permissions policy to each user, rather the permissions are
     applied at the account-level for all users by IAM.
     """
-    expire_passwords: bool = ...
+    expire_passwords: bool | None = ...
     """
     Indicates whether passwords in the account expire. Returns true if
     `MaxPasswordAge` contains a value greater than 0. Returns false if
@@ -5239,7 +5239,7 @@ class PermissionsBoundaryDecisionDetail(_SerdeShape):
     a policy simulation when the boundary is applied to an IAM entity.
     """
 
-    allowed_by_permissions_boundary: bool = ...
+    allowed_by_permissions_boundary: bool | None = ...
     """
     Specifies whether an action is allowed by a permissions boundary that is
     applied to an IAM entity (user or role). A value of `true` means that
@@ -5317,7 +5317,7 @@ class Policy(_SerdeShape):
     identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)
     in the *IAM User Guide*.
     """
-    is_attachable: bool = ...
+    is_attachable: bool | None = ...
     """
     Specifies whether the policy can be attached to an IAM user, group, or
     role.
@@ -5753,7 +5753,7 @@ class PolicyVersion(_SerdeShape):
     Policy version identifiers always begin with `v` (always lowercase).
     When a policy is created, the first policy version is `v1`.
     """
-    is_default_version: bool = ...
+    is_default_version: bool | None = ...
     """
     Specifies whether the policy version is set as the policy's default
     version.
@@ -5776,9 +5776,9 @@ class Position(_SerdeShape):
     type.
     """
 
-    line: int = ...
+    line: int | None = ...
     """The line containing the specified position in the document."""
-    column: int = ...
+    column: int | None = ...
     """
     The column in the line containing the specified position in the
     document.
@@ -7072,7 +7072,7 @@ class RoleTemplateVersion(_SerdeShape):
     The identifier of the Amazon Web Services service that manages the role
     template.
     """
-    enabled: bool = ...
+    enabled: bool | None = ...
     """
     Specifies whether the role template is enabled. When a template is
     disabled, you cannot create roles from it.
@@ -7138,7 +7138,7 @@ class RoleTemplateVersion(_SerdeShape):
     The maximum session duration (in seconds) for roles that are created
     from this template.
     """
-    version_enabled: bool = ...
+    version_enabled: bool | None = ...
     """
     Specifies whether this specific minor version of the role template is
     enabled.
@@ -7220,7 +7220,7 @@ class SAMLProviderListEntry(_SerdeShape):
     """The expiration date and time for the SAML provider."""
     create_date: datetime | None = ...
     """The date and time when the SAML provider was created."""
-    is_trusted_identity_propagation_enabled: bool = ...
+    is_trusted_identity_propagation_enabled: bool | None = ...
     """
     Specifies whether trusted identity propagation is enabled for the SAML
     provider. This is `true` when an IAM Identity Center instance is
@@ -7467,14 +7467,14 @@ class ServiceSpecificCredential(_SerdeShape):
     """
     service_name: str
     """The name of the service associated with the service-specific credential."""
-    service_user_name: str = ...
+    service_user_name: str | None = ...
     """
     The generated user name for the service-specific credential. This value
     is generated by combining the IAM user's name combined with the ID
     number of the Amazon Web Services account, as in `jane-at-123456789012`,
     for example. This value cannot be configured by the user.
     """
-    service_password: str = ...
+    service_password: str | None = ...
     """The generated password for the service-specific credential."""
     service_credential_alias: str | None = ...
     """
@@ -7515,7 +7515,7 @@ class ServiceSpecificCredentialMetadata(_SerdeShape):
     The status of the service-specific credential. `Active` means that the
     key is valid for API calls, while `Inactive` means it is not.
     """
-    service_user_name: str = ...
+    service_user_name: str | None = ...
     """The generated user name for the service-specific credential."""
     service_credential_alias: str | None = ...
     """
@@ -8156,7 +8156,7 @@ class SimulateCustomPolicyOutput(_SerdeShape):
 
     evaluation_results: list[EvaluationResult] | None = ...
     """The results of the simulation."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -8691,7 +8691,7 @@ class SimulatePrincipalPolicyOutput(_SerdeShape):
 
     evaluation_results: list[EvaluationResult] | None = ...
     """The results of the simulation."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request

@@ -1274,7 +1274,7 @@ class BranchFilter(_SerdeShape):
 
     name: str
     """The name of the branch to filter by."""
-    include_parent_branches: bool = ...
+    include_parent_branches: bool | None = ...
     """
     Specifies whether to include parent branches in the results. Set to true
     to include parent branches, or false to exclude them.
@@ -2017,7 +2017,7 @@ class CloudWatchLogsSource(_SerdeShape):
     The list of agent service names to filter traces within the specified
     log groups.
     """
-    log_group_names: list[str] = ...
+    log_group_names: list[str] | None = ...
     """
     The list of CloudWatch log group names to read agent traces from.
     Maximum of 10 log groups.
@@ -2159,7 +2159,7 @@ class CloudWatchLogsTraceConfigDict(TypedDict, total=False):
 class CloudWatchOutputConfig(_SerdeShape):
     """CloudWatch Logs destination for batch evaluation results."""
 
-    log_group_name: str = ...
+    log_group_name: str | None = ...
     """
     The name of the CloudWatch log group where evaluation results will be
     written. This value doesn't apply when `resultDestination` is
@@ -2168,7 +2168,7 @@ class CloudWatchOutputConfig(_SerdeShape):
     `/aws/bedrock-agentcore/evaluations/` namespace, apart from the
     service-managed default group.
     """
-    log_stream_name: str = ...
+    log_stream_name: str | None = ...
     """
     The name of the CloudWatch log stream where evaluation results will be
     written.
@@ -2179,7 +2179,7 @@ class CloudWatchOutputConfig(_SerdeShape):
     published. If you omit this value, the service publishes metrics to
     `Bedrock-AgentCore/Evaluations`. This value can't begin with `AWS/`.
     """
-    result_destination: str = ...
+    result_destination: str | None = ...
     """
     The destination where evaluation results are written. Valid values:
 
@@ -2427,7 +2427,7 @@ class CoinbaseCdpTokenRequestInput(_SerdeShape):
     """
     request_path: str
     """The path of the payment API request."""
-    include_wallet_auth_token: bool = ...
+    include_wallet_auth_token: bool | None = ...
     """
     Set to true for wallet write operations (requires walletSecret
     configured).

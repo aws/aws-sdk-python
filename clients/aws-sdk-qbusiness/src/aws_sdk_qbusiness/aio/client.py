@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -21,7 +21,7 @@ from ..models import (
     ChatOutputStream,
     _ChatOutputStreamDeserializer,
 )
-from .config import AsyncQBusinessConfig, Plugin
+from .config import AsyncQBusinessConfig, AsyncQBusinessConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -150,6 +150,14 @@ class AsyncQBusinessClient(AsyncAwsClient[AsyncQBusinessConfig]):
     - *[Amazon Web Services General
       Reference](https://docs.aws.amazon.com/general/latest/gr/amazonq.html)*
     """
+
+    def __init__(
+        self,
+        config: AsyncQBusinessConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncQBusinessConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def associate_permission(
@@ -5060,8 +5068,8 @@ class AsyncQBusinessClient(AsyncAwsClient[AsyncQBusinessConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncQBusinessConfig:
-        return await AsyncQBusinessConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncQBusinessConfig:
+        return await AsyncQBusinessConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncQBusinessConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

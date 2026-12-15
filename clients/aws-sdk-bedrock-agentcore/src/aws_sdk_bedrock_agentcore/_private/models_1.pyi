@@ -2283,7 +2283,7 @@ class InvokeAgentRuntimeOutput(_SerdeShape):
     The MIME type of the response data. This indicates how to interpret the
     response data. Common values include application/json for JSON data.
     """
-    response: StreamingBlob = ...
+    response: StreamingBlob | None = ...
     """
     The response data from the agent runtime. The format of this data
     depends on the specific agent configuration and the requested accept
@@ -3194,7 +3194,7 @@ class ListActorsInput(_SerdeShape):
     The identifier of the AgentCore Memory resource for which to list
     actors.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -3588,14 +3588,14 @@ class ListEventsInput(_SerdeShape):
     """The identifier of the session for which to list events."""
     actor_id: str | None = ...
     """The identifier of the actor for which to list events."""
-    include_payloads: bool = ...
+    include_payloads: bool | None = ...
     """
     Specifies whether to include event payloads in the response. Set to true
     to include payloads, or false to exclude them.
     """
     filter: FilterInput | None = ...
     """Filter criteria to apply when listing events."""
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -3663,7 +3663,7 @@ class ListMemoryExtractionJobsInput(_SerdeShape):
 
     memory_id: str | None = ...
     """The unique identifier of the memory to list extraction jobs for."""
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -3738,7 +3738,7 @@ class ListMemoryRecordsInput(_SerdeShape):
     The memory strategy identifier to filter memory records by. If
     specified, only memory records with this strategy ID are returned.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -3989,7 +3989,7 @@ class ListSessionsInput(_SerdeShape):
     """
     actor_id: str | None = ...
     """The identifier of the actor for which to list sessions."""
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -4890,7 +4890,7 @@ class OAuthCredentialProvider(_SerdeShape):
     """The OAuth 2.0 scopes to request when obtaining an access token."""
     custom_parameters: dict[str, str] | None = ...
     """Additional custom parameters to include in the OAuth 2.0 token request."""
-    grant_type: str = ...
+    grant_type: str | None = ...
     """The OAuth 2.0 grant type to use for authentication."""
     default_return_url: str | None = ...
     """The default return URL for the OAuth 2.0 authorization flow."""
@@ -6854,7 +6854,7 @@ class RetrieveMemoryRecordsInput(_SerdeShape):
     previous response in the next request to retrieve the next set of
     results.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -7252,7 +7252,7 @@ class SearchCriteria(_SerdeShape):
     """The search query to use for finding relevant memory records."""
     memory_strategy_id: str | None = ...
     """The memory strategy identifier to filter memory records by."""
-    top_k: int = ...
+    top_k: int | None = ...
     """
     The maximum number of top-scoring memory records to return. This value
     is used for semantic search ranking.
@@ -7291,7 +7291,7 @@ class SearchRegistryRecordsInput(_SerdeShape):
     Amazon Web Services Resource Name (ARN) or the 12-character alphanumeric
     registry ID.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of records to return in a single call. Valid values
     are 1 through 20. The default value is 10.

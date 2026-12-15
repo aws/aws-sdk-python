@@ -286,7 +286,7 @@ class RoleCredentials(_SerdeShape):
     Resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html)
     in the *AWS IAM User Guide*.
     """
-    expiration: int = ...
+    expiration: int | None = ...
     """The date on which temporary security credentials expire."""
 
 @dataclass(kw_only=True)

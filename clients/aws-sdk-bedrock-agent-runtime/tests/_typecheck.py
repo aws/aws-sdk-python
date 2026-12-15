@@ -1290,6 +1290,12 @@ async def check_async_calls(client: AsyncBedrockAgentRuntimeClient) -> None:
 
 def check_sync_calls(client: BedrockAgentRuntimeClient) -> None:
     pass
+    client.agentic_retrieve_stream(
+        messages=_, retrievers=_, agentic_retrieve_configuration=_
+    )
+    client.agentic_retrieve_stream(**_request(AgenticRetrieveStreamInputDict))
+    client.agentic_retrieve_stream(_request(AgenticRetrieveStreamInput))
+    client.agentic_retrieve_stream(_request(AgenticRetrieveStreamInputDict))
     client.check_ingested_document_acl(
         knowledge_base_id=_, data_source_id=_, document_id=_, user_context=_
     )
@@ -1356,6 +1362,18 @@ def check_sync_calls(client: BedrockAgentRuntimeClient) -> None:
     client.get_session(**_request(GetSessionInputDict))
     client.get_session(_request(GetSessionInput))
     client.get_session(_request(GetSessionInputDict))
+    client.invoke_agent(agent_id=_, agent_alias_id=_, session_id=_)
+    client.invoke_agent(**_request(InvokeAgentInputDict))
+    client.invoke_agent(_request(InvokeAgentInput))
+    client.invoke_agent(_request(InvokeAgentInputDict))
+    client.invoke_flow(flow_identifier=_, flow_alias_identifier=_, inputs=_)
+    client.invoke_flow(**_request(InvokeFlowInputDict))
+    client.invoke_flow(_request(InvokeFlowInput))
+    client.invoke_flow(_request(InvokeFlowInputDict))
+    client.invoke_inline_agent(foundation_model=_, instruction=_, session_id=_)
+    client.invoke_inline_agent(**_request(InvokeInlineAgentInputDict))
+    client.invoke_inline_agent(_request(InvokeInlineAgentInput))
+    client.invoke_inline_agent(_request(InvokeInlineAgentInputDict))
     client.list_flow_execution_events(
         flow_identifier=_, flow_alias_identifier=_, execution_identifier=_, event_type=_
     )
@@ -1382,6 +1400,10 @@ def check_sync_calls(client: BedrockAgentRuntimeClient) -> None:
     client.list_tags_for_resource(**_request(ListTagsForResourceInputDict))
     client.list_tags_for_resource(_request(ListTagsForResourceInput))
     client.list_tags_for_resource(_request(ListTagsForResourceInputDict))
+    client.optimize_prompt(input=_, target_model_id=_)
+    client.optimize_prompt(**_request(OptimizePromptInputDict))
+    client.optimize_prompt(_request(OptimizePromptInput))
+    client.optimize_prompt(_request(OptimizePromptInputDict))
     client.put_invocation_step(
         session_identifier=_, invocation_identifier=_, invocation_step_time=_, payload=_
     )
@@ -1400,6 +1422,10 @@ def check_sync_calls(client: BedrockAgentRuntimeClient) -> None:
     client.retrieve_and_generate(**_request(RetrieveAndGenerateOperationInputDict))
     client.retrieve_and_generate(_request(RetrieveAndGenerateOperationInput))
     client.retrieve_and_generate(_request(RetrieveAndGenerateOperationInputDict))
+    client.retrieve_and_generate_stream(input=_)
+    client.retrieve_and_generate_stream(**_request(RetrieveAndGenerateStreamInputDict))
+    client.retrieve_and_generate_stream(_request(RetrieveAndGenerateStreamInput))
+    client.retrieve_and_generate_stream(_request(RetrieveAndGenerateStreamInputDict))
     client.start_flow_execution(flow_identifier=_, flow_alias_identifier=_, inputs=_)
     client.start_flow_execution(**_request(StartFlowExecutionInputDict))
     client.start_flow_execution(_request(StartFlowExecutionInput))

@@ -933,7 +933,7 @@ class SearchCertificatesInput(_SerdeShape):
     multiple filters using AND, OR, and NOT logical operators to create
     complex queries.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """The maximum number of results to return in the response. Default is 100."""
     next_token: str | None = ...
     """
@@ -941,7 +941,7 @@ class SearchCertificatesInput(_SerdeShape):
     request after you receive a response with truncated results. Set it to
     the value of `NextToken` from the response you just received.
     """
-    sort_by: str = ...
+    sort_by: str | None = ...
     """
     Specifies the field to sort results by. Valid values are CREATED_AT,
     NOT_AFTER, STATUS, RENEWAL_STATUS, EXPORTED, IN_USE, NOT_BEFORE,
@@ -949,7 +949,7 @@ class SearchCertificatesInput(_SerdeShape):
     RENEWAL_ELIGIBILITY, ISSUED_AT, MANAGED_BY, EXPORT_OPTION,
     VALIDATION_METHOD, and IMPORTED_AT.
     """
-    sort_order: str = ...
+    sort_order: str | None = ...
     """
     Specifies the order of sorted results. Valid values are ASCENDING or
     DESCENDING.

@@ -1623,7 +1623,7 @@ class BulkOperationDescription(_SerdeShape):
     The time when the operation reached a terminal status. DynamoDB omits
     this value while the operation remains in progress.
     """
-    processed_item_count: int = ...
+    processed_item_count: int | None = ...
     """
     The number of input items that DynamoDB has processed. This count
     includes successful writes, parsing or validation failures, and
@@ -1641,7 +1641,7 @@ class BulkOperationDescription(_SerdeShape):
     """
     bulk_operation_usage: list[BulkOperationUsage] | None = ...
     """Usage information for the table and its indexes."""
-    failed_item_count: int = ...
+    failed_item_count: int | None = ...
     """
     The number of processed input items that failed because of parsing or
     validation errors. This count is included in `ProcessedItemCount`.
@@ -4755,7 +4755,7 @@ class Endpoint(_SerdeShape):
 
     address: str
     """IP address of the endpoint."""
-    cache_period_in_minutes: int = ...
+    cache_period_in_minutes: int | None = ...
     """Endpoint cache time to live (TTL) value."""
 
 @dataclass(kw_only=True)
@@ -6865,7 +6865,7 @@ class ImportTableDescription(_SerdeShape):
     bucket name (required), key prefix (optional) and bucket account owner
     ID (optional).
     """
-    error_count: int = ...
+    error_count: int | None = ...
     """
     The number of errors occurred on importing the source file into the
     target table.
@@ -6898,9 +6898,9 @@ class ImportTableDescription(_SerdeShape):
     """
     processed_size_bytes: int | None = ...
     """The total size of data processed from the source file, in Bytes."""
-    processed_item_count: int = ...
+    processed_item_count: int | None = ...
     """The total number of items processed from the source file."""
-    imported_item_count: int = ...
+    imported_item_count: int | None = ...
     """The number of items successfully imported into the new table."""
     failure_code: str | None = ...
     """
@@ -7766,7 +7766,7 @@ class ListContributorInsightsInput(_SerdeShape):
     """
     next_token: str | None = ...
     """A token to for the desired page, if there is one."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return per page."""
 
 class ListContributorInsightsInputDict(TypedDict, total=False):
@@ -9369,7 +9369,7 @@ class PutResourcePolicyInput(_SerdeShape):
     To conditionally attach a policy when no policy exists for the resource,
     specify `NO_POLICY` for the revision ID.
     """
-    confirm_remove_self_resource_access: bool = ...
+    confirm_remove_self_resource_access: bool | None = ...
     """
     Set this parameter to `true` to confirm that you want to remove your
     permissions to change the policy of this resource in the future.
@@ -10136,7 +10136,7 @@ class QueryOutput(_SerdeShape):
     in this array consists of an attribute name and the value for that
     attribute.
     """
-    count: int = ...
+    count: int | None = ...
     """
     The number of items in the response.
 
@@ -10147,7 +10147,7 @@ class QueryOutput(_SerdeShape):
     If you did not use a filter in the request, then `Count` and
     `ScannedCount` are the same.
     """
-    scanned_count: int = ...
+    scanned_count: int | None = ...
     """
     The number of items evaluated, before any `QueryFilter` is applied. A
     high `ScannedCount` value with few, or no, `Count` results indicates an

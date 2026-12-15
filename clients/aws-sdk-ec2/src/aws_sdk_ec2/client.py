@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import EC2Config, Plugin
+from .config import EC2Config, EC2ConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -935,6 +935,14 @@ class EC2Client(AwsClient[EC2Config]):
 
     - [Amazon Web Services SDKs](https://builder.aws.com/build/tools)
     """
+
+    def __init__(
+        self,
+        config: EC2Config | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[EC2ConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def accept_address_transfer(
@@ -61043,8 +61051,8 @@ class EC2Client(AwsClient[EC2Config]):
             plugins,
         )
 
-    def _new_config(self) -> EC2Config:
-        return EC2Config.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> EC2Config:
+        return EC2Config.resolve(**inputs)
 
     def _post_setup(self, config: EC2Config) -> None:
         if config.aws_credentials_identity_resolver is None:

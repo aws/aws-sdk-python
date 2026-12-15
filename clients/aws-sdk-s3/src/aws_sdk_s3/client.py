@@ -3,21 +3,27 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
+from smithy_core.eventstream import OutputEventStream
 from smithy_core.pagination import ItemPaginator, Paginator
 from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
 from .checksums import flexible_checksums_plugin
-from .config import Plugin, S3Config
+from .config import Plugin, S3Config, S3ConfigOverrides
 from .head_errors import head_not_found_plugin
+from .models import (
+    SelectObjectContentEventStream,
+    SelectObjectContentOutput,
+    _SelectObjectContentEventStreamDeserializer,
+)
 
 from typing import TYPE_CHECKING
 
@@ -176,6 +182,14 @@ class S3Client(AwsClient[S3Config]):
     """
 
     _client_plugins = (flexible_checksums_plugin,)
+
+    def __init__(
+        self,
+        config: S3Config | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[S3ConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def abort_multipart_upload(
@@ -12131,6 +12145,169 @@ class S3Client(AwsClient[S3Config]):
         )
 
     @_overload
+    def select_object_content(
+        self,
+        request: _models.SelectObjectContentInput
+        | _models.SelectObjectContentInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[
+        SelectObjectContentEventStream, SelectObjectContentOutput
+    ]: ...
+
+    @_overload
+    def select_object_content(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.SelectObjectContentInputDict],
+    ) -> OutputEventStream[SelectObjectContentEventStream, SelectObjectContentOutput]:
+        """
+        Note:
+            This operation is not supported for directory buckets.
+
+        This action filters the contents of an Amazon S3 object based on a
+        simple structured query language (SQL) statement. In the request, along
+        with the SQL expression, you must also specify a data serialization
+        format (JSON, CSV, or Apache Parquet) of the object. Amazon S3 uses this
+        format to parse object data into records, and returns only records that
+        match the specified SQL expression. You must also specify the data
+        serialization format for the response.
+
+        This functionality is not supported for Amazon S3 on Outposts.
+
+        For more information about Amazon S3 Select, see [Selecting Content from
+        Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/selecting-content-from-objects.html)
+        and [SELECT
+        Command](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-glacier-select-sql-reference-select.html)
+        in the *Amazon S3 User Guide*.
+
+        Permissions
+
+        :   You must have the `s3:GetObject` permission for this
+            operation. Amazon S3 Select does not support anonymous access. For
+            more information about permissions, see [Specifying Permissions in a
+            Policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html)
+            in the *Amazon S3 User Guide*.
+
+        Object Data Formats
+
+        :   You can use Amazon S3 Select to query objects that have the
+            following format properties:
+
+            - *CSV, JSON, and Parquet* - Objects must be in CSV, JSON, or
+              Parquet format.
+
+            - *UTF-8* - UTF-8 is the only encoding type Amazon S3 Select
+              supports.
+
+            - *GZIP or BZIP2* - CSV and JSON files can be compressed using GZIP
+              or BZIP2. GZIP and BZIP2 are the only compression formats that
+              Amazon S3 Select supports for CSV and JSON files. Amazon S3 Select
+              supports columnar compression for Parquet using GZIP or Snappy.
+              Amazon S3 Select does not support whole-object compression for
+              Parquet objects.
+
+            - *Server-side encryption* - Amazon S3 Select supports querying
+              objects that are protected with server-side encryption.
+
+              For objects that are encrypted with customer-provided encryption
+              keys (SSE-C), you must use HTTPS, and you must use the headers
+              that are documented in the
+              [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).
+              For more information about SSE-C, see [Server-Side Encryption
+              (Using Customer-Provided Encryption
+              Keys)](https://docs.aws.amazon.com/AmazonS3/latest/dev/ServerSideEncryptionCustomerKeys.html)
+              in the *Amazon S3 User Guide*.
+
+              For objects that are encrypted with Amazon S3 managed keys
+              (SSE-S3) and Amazon Web Services KMS keys (SSE-KMS), server-side
+              encryption is handled transparently, so you don't need to specify
+              anything. For more information about server-side encryption,
+              including SSE-S3 and SSE-KMS, see [Protecting Data Using
+              Server-Side
+              Encryption](https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html)
+              in the *Amazon S3 User Guide*.
+
+        Working with the Response Body
+
+        :   Given the response size is unknown, Amazon S3 Select streams the
+            response as a series of messages and includes a `Transfer-Encoding`
+            header with `chunked` as its value in the response. For more
+            information, see [Appendix: SelectObjectContent
+            Response](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTSelectObjectAppendix.html).
+
+        GetObject Support
+
+        :   The `SelectObjectContent` action does not support the following
+            `GetObject` functionality. For more information, see
+            [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html).
+
+            - `Range`: Although you can specify a scan range for an Amazon S3
+              Select request (see [SelectObjectContentRequest -
+              ScanRange](https://docs.aws.amazon.com/AmazonS3/latest/API/API_SelectObjectContent.html#AmazonS3-SelectObjectContent-request-ScanRange)
+              in the request parameters), you cannot specify the range of bytes
+              of an object to return.
+
+            - The `GLACIER`, `DEEP_ARCHIVE`, and `REDUCED_REDUNDANCY` storage
+              classes, or the `ARCHIVE_ACCESS` and `DEEP_ARCHIVE_ACCESS` access
+              tiers of the `INTELLIGENT_TIERING` storage class: You cannot query
+              objects in the `GLACIER`, `DEEP_ARCHIVE`, or `REDUCED_REDUNDANCY`
+              storage classes, nor objects in the `ARCHIVE_ACCESS` or
+              `DEEP_ARCHIVE_ACCESS` access tiers of the `INTELLIGENT_TIERING`
+              storage class. For more information about storage classes, see
+              [Using Amazon S3 storage
+              classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)
+              in the *Amazon S3 User Guide*.
+
+        Special Errors
+
+        :   For a list of special errors for this operation, see [List of SELECT
+            Object Content Error
+            Codes](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#SelectObjectContentErrorCodeList)
+
+        The following operations are related to `SelectObjectContent`:
+
+        - [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+
+        - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
+
+        - [PutBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html)
+
+        Warning:
+            You must URL encode any signed header values that contain spaces. For
+            example, if your header value is `my file.txt`, containing two spaces
+            after `my`, you must URL encode this value to `my%20%20file.txt`.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def select_object_content(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[SelectObjectContentEventStream, SelectObjectContentOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.SELECT_OBJECT_CONTENT, args, kwargs),
+            _models.SELECT_OBJECT_CONTENT,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            SelectObjectContentEventStream,
+            _SelectObjectContentEventStreamDeserializer().deserialize,
+        )
+
+    @_overload
     def update_bucket_metadata_annotation_table_configuration(
         self,
         request: _models.UpdateBucketMetadataAnnotationTableConfigurationInput
@@ -13139,8 +13316,8 @@ class S3Client(AwsClient[S3Config]):
             plugins,
         )
 
-    def _new_config(self) -> S3Config:
-        return S3Config.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> S3Config:
+        return S3Config.resolve(**inputs)
 
     def _post_setup(self, config: S3Config) -> None:
         if config.aws_credentials_identity_resolver is None:

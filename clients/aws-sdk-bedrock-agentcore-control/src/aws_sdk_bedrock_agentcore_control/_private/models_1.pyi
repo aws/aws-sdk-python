@@ -358,7 +358,7 @@ class DeletePolicyOutput(_SerdeShape):
     The status of the policy deletion operation. This provides information
     about any issues that occurred during the deletion process.
     """
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """The enforcement mode of the deleted policy."""
     definition: PolicyDefinition
     """
@@ -731,7 +731,7 @@ class EbsVolumeConfiguration(_SerdeShape):
     """
     size_gi_b: int
     """The size of the volume, in GiB."""
-    volume_type: str = ...
+    volume_type: str | None = ...
     """
     The Amazon EBS volume type. If you do not specify a type, the default is
     `gp3`.
@@ -1019,7 +1019,7 @@ class EphemeralEBSVolumeConfiguration(_SerdeShape):
     configurations for a capacity provider.
     """
 
-    volume_type: str = ...
+    volume_type: str | None = ...
     """
     The Amazon EBS volume type. If you do not specify a type, the default is
     `gp3`.
@@ -2804,7 +2804,7 @@ class GatewaySummary(_SerdeShape):
     """The timestamp when the gateway was last updated."""
     authorizer_type: str
     """The type of authorizer used by the gateway."""
-    protocol_type: str = ...
+    protocol_type: str | None = ...
     """The protocol type used by the gateway."""
     workload_identity_template_arn: str | None = ...
     """
@@ -3803,7 +3803,7 @@ class GetGatewayOutput(_SerdeShape):
     """The description of the gateway."""
     role_arn: str | None = ...
     """The IAM role ARN that provides permissions for the gateway."""
-    protocol_type: str = ...
+    protocol_type: str | None = ...
     """Protocol applied to a gateway."""
     protocol_configuration: GatewayProtocolConfiguration | None = ...
     """
@@ -4127,7 +4127,7 @@ class GetMemoryInput(_SerdeShape):
 
     memory_id: str | None = ...
     """The unique identifier of the memory to retrieve."""
-    view: str = ...
+    view: str | None = ...
     """The level of detail to return for the memory."""
 
 class GetMemoryInputDict(TypedDict, total=False):
@@ -4259,7 +4259,7 @@ class GetOnlineEvaluationConfigOutput(_SerdeShape):
     The data source configuration specifying CloudWatch log groups and
     service names to monitor.
     """
-    evaluators: list[EvaluatorReference] = ...
+    evaluators: list[EvaluatorReference] | None = ...
     """The list of evaluators applied during online evaluation."""
     insights: list[Insight] | None = ...
     """The list of insight types configured for this evaluation."""
@@ -4852,7 +4852,7 @@ class GetPolicyOutput(_SerdeShape):
     """
     status: str
     """The current status of the policy."""
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """The current enforcement mode of the policy."""
     definition: PolicyDefinition
     """
@@ -4928,7 +4928,7 @@ class GetPolicySummaryOutput(_SerdeShape):
     """The Amazon Resource Name (ARN) of the policy."""
     status: str
     """The current status of the policy."""
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """The current enforcement mode of the policy."""
     response_metadata: ResponseMetadata = ...
     """
@@ -5207,7 +5207,7 @@ class GithubOauth2ProviderConfigInput(_SerdeShape):
 
     client_id: str
     """The client ID for the GitHub OAuth2 provider."""
-    client_secret: str = ...
+    client_secret: str | None = ...
     """The client secret for the GitHub OAuth2 provider."""
     client_secret_config: SecretReference | None = ...
     """
@@ -5259,7 +5259,7 @@ class GoogleOauth2ProviderConfigInput(_SerdeShape):
 
     client_id: str
     """The client ID for the Google OAuth2 provider."""
-    client_secret: str = ...
+    client_secret: str | None = ...
     """The client secret for the Google OAuth2 provider."""
     client_secret_config: SecretReference | None = ...
     """
@@ -6057,12 +6057,12 @@ class HarnessHookLambdaTarget(_SerdeShape):
 
     arn: str
     """The ARN of the Lambda function to invoke."""
-    timeout_seconds: int = ...
+    timeout_seconds: int | None = ...
     """
     The maximum number of seconds to wait for the Lambda function response.
     The default is 60 seconds.
     """
-    failure_mode: str = ...
+    failure_mode: str | None = ...
     """
     The behavior when the Lambda function times out, returns an error, or
     returns an invalid response. The default is `DENY`.
@@ -7369,7 +7369,7 @@ class IncludedOauth2ProviderConfigInput(_SerdeShape):
     The client ID for the supported OAuth2 provider. This identifier is
     assigned by the OAuth2 provider when you register your application.
     """
-    client_secret: str = ...
+    client_secret: str | None = ...
     """
     The client secret for the supported OAuth2 provider. This secret is
     assigned by the OAuth2 provider and used along with the client ID to

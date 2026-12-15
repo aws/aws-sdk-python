@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,7 @@ from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncRDSConfig, Plugin
+from .config import AsyncRDSConfig, AsyncRDSConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -273,6 +273,14 @@ class AsyncRDSClient(AsyncAwsClient[AsyncRDSConfig]):
       Query
       API](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Using_the_Query_API.html).
     """
+
+    def __init__(
+        self,
+        config: AsyncRDSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncRDSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def add_db_cluster_to_db_cluster_group(
@@ -14498,8 +14506,8 @@ class AsyncRDSClient(AsyncAwsClient[AsyncRDSConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncRDSConfig:
-        return await AsyncRDSConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncRDSConfig:
+        return await AsyncRDSConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncRDSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

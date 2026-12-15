@@ -553,7 +553,7 @@ class AgenticRetrieveCodeExecutionDocument(_SerdeShape):
 class AgenticRetrieveConfiguration(_SerdeShape):
     """Configuration settings for the agentic retrieval operation."""
 
-    foundation_model_type: str = ...
+    foundation_model_type: str | None = ...
     """
     The type of foundation model to use. CUSTOM uses a specified model,
     MANAGED uses the service default.
@@ -575,7 +575,7 @@ class AgenticRetrieveConfiguration(_SerdeShape):
     The reranking model configuration. Required when rerankingModelType is
     CUSTOM.
     """
-    max_agent_iteration: int = ...
+    max_agent_iteration: int | None = ...
     """The maximum number of agent iterations for retrieval."""
 
 class AgenticRetrieveConfigurationDict(TypedDict, total=False):
@@ -1386,7 +1386,7 @@ class AgenticRetrieveStreamInput(_SerdeShape):
         AgenticRetrieveInstructionConfiguration | None
     ) = ...
     """A retrieval instruction to apply to this request."""
-    generate_response: bool = ...
+    generate_response: bool | None = ...
     """Whether to generate a response based on the retrieved results."""
 
 class AgenticRetrieveStreamInputDict(TypedDict, total=False):

@@ -1,0 +1,4 @@
+{
+  "type": "feature",
+  "description": "Codegen sync for [smithy-python c010236...56a6ede](https://github.com/smithy-lang/smithy-python/compare/c0102363b952a390f7aca8f9201ae1e3ab5ab21c...56a6ede14ba680bb999f48cceda9668e76af51da): `KMSClient` and `AsyncKMSClient` accept config fields as keyword arguments, such as `KMSClient(region=\"us-west-2\")`, and resolve them when the client first needs its config. `KMSConfigOverrides` and `AsyncKMSConfigOverrides` type these arguments."
+}

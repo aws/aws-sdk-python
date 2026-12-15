@@ -1223,7 +1223,7 @@ class CreateDelegationRequestInput(_SerdeShape):
     [SendDelegationToken](https://docs.aws.amazon.com/IAM/latest/APIReference/API_SendDelegationToken.html)
     API.
     """
-    only_send_by_owner: bool = ...
+    only_send_by_owner: bool | None = ...
     """
     Specifies whether the delegation token should only be sent by the owner.
 
@@ -1562,7 +1562,7 @@ class CreateLoginProfileInput(_SerdeShape):
     might restrict the ability to type certain characters because they have
     special meaning within that tool.
     """
-    password_reset_required: bool = ...
+    password_reset_required: bool | None = ...
     """
     Specifies whether the user is required to set a new password on next
     sign-in.
@@ -2130,7 +2130,7 @@ class CreatePolicyVersionInput(_SerdeShape):
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
-    set_as_default: bool = ...
+    set_as_default: bool | None = ...
     """
     Specifies whether to set this version as the policy's default version.
 
@@ -3827,7 +3827,7 @@ class DelegationRequest(_SerdeShape):
     [RejectDelegationRequest](https://docs.aws.amazon.com/IAM/latest/APIReference/API_RejectDelegationRequest.html)
     API documentation.
     """
-    only_send_by_owner: bool = ...
+    only_send_by_owner: bool | None = ...
     """
     A flag indicating whether the
     [SendDelegationToken](https://docs.aws.amazon.com/IAM/latest/APIReference/API_SendDelegationToken.html)
@@ -6299,7 +6299,7 @@ class GetAccountAuthorizationDetailsOutput(_SerdeShape):
     """A list containing information about IAM roles."""
     policies: list[ManagedPolicyDetail] | None = ...
     """A list containing information about managed policies."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -6596,7 +6596,7 @@ class GetDelegationRequestInput(_SerdeShape):
 
     delegation_request_id: str | None = ...
     """The unique identifier of the delegation request to retrieve."""
-    delegation_permission_check: bool = ...
+    delegation_permission_check: bool | None = ...
     """
     Specifies whether to perform a permission check for the delegation
     request.
@@ -6752,7 +6752,7 @@ class GetGroupOutput(_SerdeShape):
     """A structure that contains details about the group."""
     users: list[User]
     """A list of users in the group."""
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -7293,7 +7293,7 @@ class GetOrganizationsAccessReportOutput(_SerdeShape):
     An object that contains details about the most recent attempt to access
     the service.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -7347,7 +7347,7 @@ class GetOutboundWebIdentityFederationInfoOutput(_SerdeShape):
     OpenID Connect (OIDC) discovery endpoints contain verification keys and
     metadata necessary for token verification.
     """
-    jwt_vending_enabled: bool = ...
+    jwt_vending_enabled: bool | None = ...
     """
     Indicates whether outbound identity federation is currently enabled for
     your Amazon Web Services account. When true, IAM principals in the
@@ -7894,7 +7894,7 @@ class GetServiceLastAccessedDetailsOutput(_SerdeShape):
     This field is null if the job is still in progress, as indicated by a
     job status value of `IN_PROGRESS`.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request
@@ -8036,7 +8036,7 @@ class GetServiceLastAccessedDetailsWithEntitiesOutput(_SerdeShape):
     entity (user or role) used group or policy permissions in an attempt to
     access the specified Amazon Web Services service.
     """
-    is_truncated: bool = ...
+    is_truncated: bool | None = ...
     """
     A flag that indicates whether there are more items to return. If your
     results were truncated, you can make a subsequent pagination request

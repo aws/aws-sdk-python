@@ -2796,6 +2796,17 @@ def check_sync_calls(client: S3Client) -> None:
     client.restore_object(**_request(RestoreObjectInputDict))
     client.restore_object(_request(RestoreObjectInput))
     client.restore_object(_request(RestoreObjectInputDict))
+    client.select_object_content(
+        bucket=_,
+        key=_,
+        expression=_,
+        expression_type=_,
+        input_serialization=_,
+        output_serialization=_,
+    )
+    client.select_object_content(**_request(SelectObjectContentInputDict))
+    client.select_object_content(_request(SelectObjectContentInput))
+    client.select_object_content(_request(SelectObjectContentInputDict))
     client.update_bucket_metadata_annotation_table_configuration(
         bucket=_, annotation_table_configuration=_
     )

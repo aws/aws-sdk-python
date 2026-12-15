@@ -4504,7 +4504,7 @@ class LoggingConfig(_SerdeShape):
         in the *Amazon CloudFront Developer Guide*.
     """
 
-    enabled: bool = ...
+    enabled: bool | None = ...
     """
     Specifies whether you want CloudFront to save access logs to an Amazon
     S3 bucket. If you don't want to enable logging when you create a
@@ -4514,7 +4514,7 @@ class LoggingConfig(_SerdeShape):
     specify values for `Bucket` and `prefix`, the values are automatically
     deleted.
     """
-    include_cookies: bool = ...
+    include_cookies: bool | None = ...
     """
     Specifies whether you want CloudFront to include cookies in access logs,
     specify `true` for `IncludeCookies`. If you choose to include cookies in
@@ -4524,12 +4524,12 @@ class LoggingConfig(_SerdeShape):
     cookies for an existing distribution, specify `false` for
     `IncludeCookies`.
     """
-    bucket: str = ...
+    bucket: str | None = ...
     """
     The Amazon S3 bucket to store the access logs in, for example,
     `amzn-s3-demo-bucket.s3.amazonaws.com`.
     """
-    prefix: str = ...
+    prefix: str | None = ...
     """
     An optional string that you want CloudFront to prefix to the access log
     `filenames` for this distribution, for example, `myprefix/`. If you want

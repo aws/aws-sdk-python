@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -26,7 +26,11 @@ from ..models import (
     _InvokeAgentRuntimeCommandStreamOutputDeserializer,
     _InvokeHarnessStreamOutputDeserializer,
 )
-from .config import AsyncBedrockAgentCoreConfig, Plugin
+from .config import (
+    AsyncBedrockAgentCoreConfig,
+    AsyncBedrockAgentCoreConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -123,6 +127,14 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
     Plane actions process and handle data or workloads within Amazon Web
     Services services.
     """
+
+    def __init__(
+        self,
+        config: AsyncBedrockAgentCoreConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncBedrockAgentCoreConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def authorize_payment_intent(
@@ -4814,8 +4826,8 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncBedrockAgentCoreConfig:
-        return await AsyncBedrockAgentCoreConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncBedrockAgentCoreConfig:
+        return await AsyncBedrockAgentCoreConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncBedrockAgentCoreConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

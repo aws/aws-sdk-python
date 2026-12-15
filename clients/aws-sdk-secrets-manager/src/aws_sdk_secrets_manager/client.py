@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -14,7 +14,7 @@ from smithy_core.pagination import ItemPaginator, Paginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, SecretsManagerConfig
+from .config import Plugin, SecretsManagerConfig, SecretsManagerConfigOverrides
 
 from typing import TYPE_CHECKING
 
@@ -96,6 +96,14 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
     [Amazon Web Services CloudTrail User
     Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloud_trail_top_level.html).
     """
+
+    def __init__(
+        self,
+        config: SecretsManagerConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[SecretsManagerConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def associate_cross_account_replica(
@@ -2147,8 +2155,8 @@ class SecretsManagerClient(AwsClient[SecretsManagerConfig]):
             plugins,
         )
 
-    def _new_config(self) -> SecretsManagerConfig:
-        return SecretsManagerConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> SecretsManagerConfig:
+        return SecretsManagerConfig.resolve(**inputs)
 
     def _post_setup(self, config: SecretsManagerConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

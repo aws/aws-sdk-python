@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -13,7 +13,7 @@ from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncSSOOIDCConfig, Plugin
+from .config import AsyncSSOOIDCConfig, AsyncSSOOIDCConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -80,6 +80,14 @@ class AsyncSSOOIDCClient(AsyncAwsClient[AsyncSSOOIDCConfig]):
     Center?](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
     in the *IAM Identity Center User Guide*.
     """
+
+    def __init__(
+        self,
+        config: AsyncSSOOIDCConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncSSOOIDCConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def create_token(
@@ -266,8 +274,8 @@ class AsyncSSOOIDCClient(AsyncAwsClient[AsyncSSOOIDCConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncSSOOIDCConfig:
-        return await AsyncSSOOIDCConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncSSOOIDCConfig:
+        return await AsyncSSOOIDCConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncSSOOIDCConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

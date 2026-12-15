@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -13,7 +13,7 @@ from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncSTSConfig, Plugin
+from .config import AsyncSTSConfig, AsyncSTSConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -78,6 +78,14 @@ class AsyncSTSClient(AsyncAwsClient[AsyncSTSConfig]):
     CloudTrail](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html)
     in the *IAM User Guide*.
     """
+
+    def __init__(
+        self,
+        config: AsyncSTSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncSTSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def assume_role(
@@ -1569,8 +1577,8 @@ class AsyncSTSClient(AsyncAwsClient[AsyncSTSConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncSTSConfig:
-        return await AsyncSTSConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncSTSConfig:
+        return await AsyncSTSConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncSTSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

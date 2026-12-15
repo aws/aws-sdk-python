@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -22,7 +22,7 @@ from ..models import (
     _SelectObjectContentEventStreamDeserializer,
 )
 from .checksums import flexible_checksums_plugin
-from .config import AsyncS3Config, Plugin
+from .config import AsyncS3Config, AsyncS3ConfigOverrides, Plugin
 from .head_errors import head_not_found_plugin
 
 from typing import TYPE_CHECKING
@@ -182,6 +182,14 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
     """
 
     _client_plugins = (flexible_checksums_plugin,)
+
+    def __init__(
+        self,
+        config: AsyncS3Config | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncS3ConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def abort_multipart_upload(
@@ -13322,8 +13330,8 @@ class AsyncS3Client(AsyncAwsClient[AsyncS3Config]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncS3Config:
-        return await AsyncS3Config.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncS3Config:
+        return await AsyncS3Config.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncS3Config) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import ECSConfig, Plugin
+from .config import ECSConfig, ECSConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -136,6 +136,14 @@ class ECSClient(AwsClient[ECSConfig]):
     your own cluster management and configuration management systems. You
     also don't need to worry about scaling your management infrastructure.
     """
+
+    def __init__(
+        self,
+        config: ECSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[ECSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def associate_gateway_with_cluster(
@@ -6289,8 +6297,8 @@ class ECSClient(AwsClient[ECSConfig]):
             plugins,
         )
 
-    def _new_config(self) -> ECSConfig:
-        return ECSConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> ECSConfig:
+        return ECSConfig.resolve(**inputs)
 
     def _post_setup(self, config: ECSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

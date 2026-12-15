@@ -13,10 +13,14 @@ from typing import (
 )
 
 from smithy_aws_core.auth.sigv4 import SigV4AuthScheme
-from smithy_aws_core.config.aws_config import AwsConfig, AwsConfigOverrides
-from smithy_aws_core.config.filesystem import FileSystem
+from smithy_aws_core.config.aws_config import (
+    AwsConfig,
+    AwsConfigOverrides,
+    http_client_config,
+)
 from smithy_aws_core.config.resolvers import (
     EndpointUriResolver,
+    ignores_configured_endpoint_urls,
     resolve_use_dualstack_endpoint_program,
     resolve_use_fips_endpoint_program,
 )
@@ -69,7 +73,7 @@ _PROTOCOL_SETTINGS = ProtocolSettings(
 )
 
 
-class _SageMakerRuntimeHTTP2ConfigOverrides(AwsConfigOverrides, total=False):
+class SageMakerRuntimeHTTP2ConfigOverrides(AwsConfigOverrides, total=False):
     endpoint_resolver: EndpointResolver | None
     protocol: (
         ClientProtocol[Any, Any] | ProtocolConstructor[ClientProtocol[Any, Any]] | None
@@ -161,6 +165,7 @@ class SageMakerRuntimeHTTP2Config(AwsConfig):
         "endpoint_uri": FieldSpec(
             default=None,
             resolver=EndpointUriResolver("sagemaker_runtime_http2").program,
+            skip_resolver=ignores_configured_endpoint_urls,
         ),
         "endpoint_resolver": FieldSpec(
             default_factory=lambda: BddEndpointResolver(
@@ -177,7 +182,11 @@ class SageMakerRuntimeHTTP2Config(AwsConfig):
             }
         ),
         "auth_scheme_resolver": FieldSpec(default_factory=HTTPAuthSchemeResolver),
-        "transport": FieldSpec(default_factory=lambda: Urllib3HTTPClient()),
+        "transport": FieldSpec(
+            default_from=lambda config: Urllib3HTTPClient(
+                client_config=http_client_config(config)
+            )
+        ),
     }
 
     def set_auth_scheme(self, scheme: AuthScheme[Any, Any, Any, Any]) -> None:
@@ -191,25 +200,13 @@ class SageMakerRuntimeHTTP2Config(AwsConfig):
 
     @classmethod
     def resolve(  # pyright: ignore[reportIncompatibleMethodOverride]
-        cls,
-        *,
-        profile: str | None = None,
-        fs: FileSystem | None = None,
-        config_file_path: str | None = None,
-        credentials_file_path: str | None = None,
-        **overrides: Unpack[_SageMakerRuntimeHTTP2ConfigOverrides],
+        cls, **overrides: Unpack[SageMakerRuntimeHTTP2ConfigOverrides]
     ) -> Self:
         """
         Resolve config from environment, config files, defaults, and explicit
         overrides.
         """
-        return cls._resolve(
-            profile=profile,
-            fs=fs,
-            config_file_path=config_file_path,
-            credentials_file_path=credentials_file_path,
-            overrides=overrides,
-        )
+        return cls._resolve(overrides=overrides)
 
 
 Plugin: TypeAlias = Callable[[SageMakerRuntimeHTTP2Config], None]

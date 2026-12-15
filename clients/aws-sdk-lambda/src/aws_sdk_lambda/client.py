@@ -3,19 +3,25 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
+from smithy_core.eventstream import OutputEventStream
 from smithy_core.pagination import ItemPaginator
 from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import LambdaConfig, Plugin
+from .config import LambdaConfig, LambdaConfigOverrides, Plugin
+from .models import (
+    InvokeWithResponseStreamOutput,
+    InvokeWithResponseStreamResponseEvent,
+    _InvokeWithResponseStreamResponseEventDeserializer,
+)
 
 from typing import TYPE_CHECKING
 
@@ -206,6 +212,14 @@ class LambdaClient(AwsClient[LambdaConfig]):
     Certificate Manager
     FAQs.](http://aws.amazon.com/certificate-manager/faqs/#certificates)
     """
+
+    def __init__(
+        self,
+        config: LambdaConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[LambdaConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def add_layer_version_permission(
@@ -3413,6 +3427,68 @@ class LambdaClient(AwsClient[LambdaConfig]):
         )
 
     @_overload
+    def invoke_with_response_stream(
+        self,
+        request: _models.InvokeWithResponseStreamInput
+        | _models.InvokeWithResponseStreamInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[
+        InvokeWithResponseStreamResponseEvent, InvokeWithResponseStreamOutput
+    ]: ...
+
+    @_overload
+    def invoke_with_response_stream(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeWithResponseStreamInputDict],
+    ) -> OutputEventStream[
+        InvokeWithResponseStreamResponseEvent, InvokeWithResponseStreamOutput
+    ]:
+        """
+        Configure your Lambda Event Functions to stream response payloads back
+        to clients. For more information, see [Configuring a Lambda function to
+        stream
+        responses](https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html).
+
+        This operation requires permission for the
+        [lambda:InvokeFunction](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_awslambda.html)
+        action. For details on how to set up permissions for cross-account
+        invocations, see [Granting function access to other
+        accounts](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html#permissions-resource-xaccountinvoke).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_with_response_stream(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[
+        InvokeWithResponseStreamResponseEvent, InvokeWithResponseStreamOutput
+    ]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_WITH_RESPONSE_STREAM, args, kwargs),
+            _models.INVOKE_WITH_RESPONSE_STREAM,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            InvokeWithResponseStreamResponseEvent,
+            _InvokeWithResponseStreamResponseEventDeserializer().deserialize,
+        )
+
+    @_overload
     def list_aliases(
         self,
         request: _models.ListAliasesInput | _models.ListAliasesInputDict,
@@ -6509,8 +6585,8 @@ class LambdaClient(AwsClient[LambdaConfig]):
             plugins,
         )
 
-    def _new_config(self) -> LambdaConfig:
-        return LambdaConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> LambdaConfig:
+        return LambdaConfig.resolve(**inputs)
 
     def _post_setup(self, config: LambdaConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

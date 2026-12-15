@@ -3,18 +3,30 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
+from smithy_core.eventstream import OutputEventStream
 from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import BedrockAgentCoreConfig, Plugin
+from .config import BedrockAgentCoreConfig, BedrockAgentCoreConfigOverrides, Plugin
+from .models import (
+    CodeInterpreterStreamOutput,
+    InvokeAgentRuntimeCommandOutput,
+    InvokeAgentRuntimeCommandStreamOutput,
+    InvokeCodeInterpreterOutput,
+    InvokeHarnessOutput,
+    InvokeHarnessStreamOutput,
+    _CodeInterpreterStreamOutputDeserializer,
+    _InvokeAgentRuntimeCommandStreamOutputDeserializer,
+    _InvokeHarnessStreamOutputDeserializer,
+)
 
 from typing import TYPE_CHECKING
 
@@ -111,6 +123,14 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
     Plane actions process and handle data or workloads within Amazon Web
     Services services.
     """
+
+    def __init__(
+        self,
+        config: BedrockAgentCoreConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[BedrockAgentCoreConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def authorize_payment_intent(
@@ -2190,6 +2210,70 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         )
 
     @_overload
+    def invoke_agent_runtime_command(
+        self,
+        request: _models.InvokeAgentRuntimeCommandInput
+        | _models.InvokeAgentRuntimeCommandInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[
+        InvokeAgentRuntimeCommandStreamOutput, InvokeAgentRuntimeCommandOutput
+    ]: ...
+
+    @_overload
+    def invoke_agent_runtime_command(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeAgentRuntimeCommandInputDict],
+    ) -> OutputEventStream[
+        InvokeAgentRuntimeCommandStreamOutput, InvokeAgentRuntimeCommandOutput
+    ]:
+        """
+        Executes a command in a runtime session container and streams the output
+        back to the caller. This operation allows you to run shell commands
+        within the agent runtime environment and receive real-time streaming
+        responses including standard output and standard error.
+
+        To invoke a command, you must specify the agent runtime ARN and a
+        runtime session ID. The command execution supports streaming responses,
+        allowing you to receive output as it becomes available through
+        `contentStart`, `contentDelta`, and `contentStop` events.
+
+        To use this operation, you must have the
+        `bedrock-agentcore:InvokeAgentRuntimeCommand` permission.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_agent_runtime_command(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[
+        InvokeAgentRuntimeCommandStreamOutput, InvokeAgentRuntimeCommandOutput
+    ]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_AGENT_RUNTIME_COMMAND, args, kwargs),
+            _models.INVOKE_AGENT_RUNTIME_COMMAND,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            InvokeAgentRuntimeCommandStreamOutput,
+            _InvokeAgentRuntimeCommandStreamOutputDeserializer().deserialize,
+        )
+
+    @_overload
     def invoke_browser(
         self,
         request: _models.InvokeBrowserInput | _models.InvokeBrowserInputDict,
@@ -2244,6 +2328,118 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
             _models.INVOKE_BROWSER,
             [],
             plugins,
+        )
+
+    @_overload
+    def invoke_code_interpreter(
+        self,
+        request: _models.InvokeCodeInterpreterInput
+        | _models.InvokeCodeInterpreterInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[
+        CodeInterpreterStreamOutput, InvokeCodeInterpreterOutput
+    ]: ...
+
+    @_overload
+    def invoke_code_interpreter(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeCodeInterpreterInputDict],
+    ) -> OutputEventStream[CodeInterpreterStreamOutput, InvokeCodeInterpreterOutput]:
+        """
+        Executes code within an active code interpreter session in Amazon
+        Bedrock AgentCore. This operation processes the provided code, runs it
+        in a secure environment, and returns the execution results including
+        output, errors, and generated visualizations.
+
+        To execute code, you must specify the code interpreter identifier,
+        session ID, and the code to run in the arguments parameter. The
+        operation returns a stream containing the execution results, which can
+        include text output, error messages, and data visualizations.
+
+        This operation is subject to request rate limiting based on your
+        account's service quotas.
+
+        The following operations are related to `InvokeCodeInterpreter`:
+
+        - [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
+
+        - [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_code_interpreter(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[CodeInterpreterStreamOutput, InvokeCodeInterpreterOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_CODE_INTERPRETER, args, kwargs),
+            _models.INVOKE_CODE_INTERPRETER,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            CodeInterpreterStreamOutput,
+            _CodeInterpreterStreamOutputDeserializer().deserialize,
+        )
+
+    @_overload
+    def invoke_harness(
+        self,
+        request: _models.InvokeHarnessInput | _models.InvokeHarnessInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[InvokeHarnessStreamOutput, InvokeHarnessOutput]: ...
+
+    @_overload
+    def invoke_harness(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeHarnessInputDict],
+    ) -> OutputEventStream[InvokeHarnessStreamOutput, InvokeHarnessOutput]:
+        """
+        Operation to invoke a Harness.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_harness(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[InvokeHarnessStreamOutput, InvokeHarnessOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_HARNESS, args, kwargs),
+            _models.INVOKE_HARNESS,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            InvokeHarnessStreamOutput,
+            _InvokeHarnessStreamOutputDeserializer().deserialize,
         )
 
     @_overload
@@ -4614,8 +4810,8 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
             plugins,
         )
 
-    def _new_config(self) -> BedrockAgentCoreConfig:
-        return BedrockAgentCoreConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> BedrockAgentCoreConfig:
+        return BedrockAgentCoreConfig.resolve(**inputs)
 
     def _post_setup(self, config: BedrockAgentCoreConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

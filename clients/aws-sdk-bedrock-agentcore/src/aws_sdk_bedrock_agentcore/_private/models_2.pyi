@@ -308,7 +308,7 @@ class StartBrowserSessionInput(_SerdeShape):
     The name of the browser session. This name helps you identify and manage
     the session. The name does not need to be unique.
     """
-    session_timeout_seconds: int = ...
+    session_timeout_seconds: int | None = ...
     """
     The duration in seconds (time-to-live) after which the session
     automatically terminates, regardless of ongoing activity. Defaults to
@@ -484,7 +484,7 @@ class StartCodeInterpreterSessionInput(_SerdeShape):
     The name of the code interpreter session. This name helps you identify
     and manage the session. The name does not need to be unique.
     """
-    session_timeout_seconds: int = ...
+    session_timeout_seconds: int | None = ...
     """
     The duration in seconds (time-to-live) after which the session
     automatically terminates, regardless of ongoing activity. Defaults to
@@ -1072,7 +1072,7 @@ class StripePrivyTokenRequestInput(_SerdeShape):
     """The path of the Stripe Privy API request."""
     request_body: str
     """Request body JSON for the Privy API call."""
-    include_authorization_signature: bool = ...
+    include_authorization_signature: bool | None = ...
     """Set to true to generate privy-authorization-signature."""
 
 class StripePrivyTokenRequestInputDict(TypedDict, total=False):

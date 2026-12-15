@@ -233,7 +233,7 @@ class LambdaFunctionFlowNodeConfiguration(_SerdeShape):
     in the Amazon Bedrock User Guide.
     """
 
-    lambda_arn: str = ...
+    lambda_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the Lambda function to invoke."""
 
 class LambdaFunctionFlowNodeConfigurationDict(TypedDict, total=False):
@@ -263,9 +263,9 @@ class LexFlowNodeConfiguration(_SerdeShape):
     in the Amazon Bedrock User Guide.
     """
 
-    bot_alias_arn: str = ...
+    bot_alias_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the Amazon Lex bot alias to invoke."""
-    locale_id: str = ...
+    locale_id: str | None = ...
     """The Region to invoke the Amazon Lex bot in."""
 
 class LexFlowNodeConfigurationDict(TypedDict, total=False):
@@ -1381,7 +1381,7 @@ class LoopControllerFlowNodeConfiguration(_SerdeShape):
     Specifies the condition that determines when the flow exits the DoWhile
     loop. The loop executes until this condition evaluates to true.
     """
-    max_iterations: int = ...
+    max_iterations: int | None = ...
     """
     Specifies the maximum number of times the DoWhile loop can iterate
     before the flow exits the loop.
@@ -1641,7 +1641,7 @@ class MemoryConfiguration(_SerdeShape):
 
     enabled_memory_types: list[str]
     """The type of memory that is stored."""
-    storage_days: int = ...
+    storage_days: int | None = ...
     """
     The number of days the agent is configured to retain the conversational
     context.
@@ -2608,7 +2608,7 @@ class PerformanceConfiguration(_SerdeShape):
     retrieval and generation process.
     """
 
-    latency: str = ...
+    latency: str | None = ...
     """The latency optimization setting."""
 
 class PerformanceConfigurationDict(TypedDict, total=False):
@@ -2970,14 +2970,14 @@ class PromptFlowNodeConfigurationDict(TypedDict, total=False):
 class PromptFlowNodeInlineConfiguration(_SerdeShape):
     """Contains configurations for a prompt defined inline in the node."""
 
-    template_type: str = ...
+    template_type: str | None = ...
     """The type of prompt template."""
     template_configuration: PromptTemplateConfiguration
     """
     Contains a prompt and variables in the prompt that can be replaced with
     values at runtime.
     """
-    model_id: str = ...
+    model_id: str | None = ...
     """
     The unique identifier of the model or [inference
     profile](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html)
@@ -3026,7 +3026,7 @@ class PromptFlowNodeResourceConfiguration(_SerdeShape):
     node.
     """
 
-    prompt_arn: str = ...
+    prompt_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the prompt from Prompt management."""
 
 class PromptFlowNodeResourceConfigurationDict(TypedDict, total=False):
@@ -4214,7 +4214,7 @@ class RetrievalFlowNodeS3Configuration(_SerdeShape):
     retrieve data to return as the output from the node.
     """
 
-    bucket_name: str = ...
+    bucket_name: str | None = ...
     """The name of the Amazon S3 bucket from which to retrieve data."""
 
 class RetrievalFlowNodeS3ConfigurationDict(TypedDict, total=False):
@@ -5208,7 +5208,7 @@ class StorageFlowNodeS3Configuration(_SerdeShape):
     input into the node.
     """
 
-    bucket_name: str = ...
+    bucket_name: str | None = ...
     """
     The name of the Amazon S3 bucket in which to store the input into the
     node.

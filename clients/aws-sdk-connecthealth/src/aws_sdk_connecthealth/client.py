@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -14,7 +14,7 @@ from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import ConnectHealthConfig, Plugin
+from .config import ConnectHealthConfig, ConnectHealthConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -63,6 +63,14 @@ class ConnectHealthClient(AwsClient[ConnectHealthConfig]):
     We recommend that you use the AWS SDKs to make programmatic API calls to
     Amazon Connect Health.
     """
+
+    def __init__(
+        self,
+        config: ConnectHealthConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[ConnectHealthConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def activate_subscription(
@@ -1215,8 +1223,8 @@ class ConnectHealthClient(AwsClient[ConnectHealthConfig]):
             plugins,
         )
 
-    def _new_config(self) -> ConnectHealthConfig:
-        return ConnectHealthConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> ConnectHealthConfig:
+        return ConnectHealthConfig.resolve(**inputs)
 
     def _post_setup(self, config: ConnectHealthConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

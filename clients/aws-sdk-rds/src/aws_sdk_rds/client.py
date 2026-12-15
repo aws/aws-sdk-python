@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, RDSConfig
+from .config import Plugin, RDSConfig, RDSConfigOverrides
 
 from typing import TYPE_CHECKING
 
@@ -273,6 +273,14 @@ class RDSClient(AwsClient[RDSConfig]):
       Query
       API](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Using_the_Query_API.html).
     """
+
+    def __init__(
+        self,
+        config: RDSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[RDSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def add_db_cluster_to_db_cluster_group(
@@ -14448,8 +14456,8 @@ class RDSClient(AwsClient[RDSConfig]):
             plugins,
         )
 
-    def _new_config(self) -> RDSConfig:
-        return RDSConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> RDSConfig:
+        return RDSConfig.resolve(**inputs)
 
     def _post_setup(self, config: RDSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -13,7 +13,11 @@ from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import BedrockDataAutomationRuntimeConfig, Plugin
+from .config import (
+    BedrockDataAutomationRuntimeConfig,
+    BedrockDataAutomationRuntimeConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -33,6 +37,14 @@ logger = logging.getLogger(__name__)
 
 class BedrockDataAutomationRuntimeClient(AwsClient[BedrockDataAutomationRuntimeConfig]):
     """Amazon Bedrock Data Automation Runtime"""
+
+    def __init__(
+        self,
+        config: BedrockDataAutomationRuntimeConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[BedrockDataAutomationRuntimeConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def get_data_automation_status(
@@ -284,8 +296,8 @@ class BedrockDataAutomationRuntimeClient(AwsClient[BedrockDataAutomationRuntimeC
             plugins,
         )
 
-    def _new_config(self) -> BedrockDataAutomationRuntimeConfig:
-        return BedrockDataAutomationRuntimeConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> BedrockDataAutomationRuntimeConfig:
+        return BedrockDataAutomationRuntimeConfig.resolve(**inputs)
 
     def _post_setup(self, config: BedrockDataAutomationRuntimeConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

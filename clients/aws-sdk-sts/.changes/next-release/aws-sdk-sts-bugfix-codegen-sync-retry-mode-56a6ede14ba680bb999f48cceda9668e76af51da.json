@@ -1,0 +1,4 @@
+{
+  "type": "bugfix",
+  "description": "The `retry_mode` set by `AWS_RETRY_MODE` or the shared AWS config file is now case-insensitive."
+}

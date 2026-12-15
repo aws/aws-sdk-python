@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import IAMConfig, Plugin
+from .config import IAMConfig, IAMConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -303,6 +303,14 @@ class IAMClient(AwsClient[IAMConfig]):
       This set of topics walk you through the process of signing a request
       using an access key ID and secret access key.
     """
+
+    def __init__(
+        self,
+        config: IAMConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[IAMConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def accept_delegation_request(
@@ -14961,8 +14969,8 @@ class IAMClient(AwsClient[IAMConfig]):
             plugins,
         )
 
-    def _new_config(self) -> IAMConfig:
-        return IAMConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> IAMConfig:
+        return IAMConfig.resolve(**inputs)
 
     def _post_setup(self, config: IAMConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

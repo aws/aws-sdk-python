@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -13,7 +13,7 @@ from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, SSOOIDCConfig
+from .config import Plugin, SSOOIDCConfig, SSOOIDCConfigOverrides
 
 from typing import TYPE_CHECKING
 
@@ -80,6 +80,14 @@ class SSOOIDCClient(AwsClient[SSOOIDCConfig]):
     Center?](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
     in the *IAM Identity Center User Guide*.
     """
+
+    def __init__(
+        self,
+        config: SSOOIDCConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[SSOOIDCConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def create_token(
@@ -266,8 +274,8 @@ class SSOOIDCClient(AwsClient[SSOOIDCConfig]):
             plugins,
         )
 
-    def _new_config(self) -> SSOOIDCConfig:
-        return SSOOIDCConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> SSOOIDCConfig:
+        return SSOOIDCConfig.resolve(**inputs)
 
     def _post_setup(self, config: SSOOIDCConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

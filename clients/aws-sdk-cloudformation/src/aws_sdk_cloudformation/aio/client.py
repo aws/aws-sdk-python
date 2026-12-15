@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,11 @@ from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncCloudFormationConfig, Plugin
+from .config import (
+    AsyncCloudFormationConfig,
+    AsyncCloudFormationConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -147,6 +151,14 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
     Services product, you can find the product's technical documentation at
     [docs.aws.amazon.com](https://docs.aws.amazon.com/).
     """
+
+    def __init__(
+        self,
+        config: AsyncCloudFormationConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncCloudFormationConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def activate_organizations_access(
@@ -7282,8 +7294,8 @@ class AsyncCloudFormationClient(AsyncAwsClient[AsyncCloudFormationConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncCloudFormationConfig:
-        return await AsyncCloudFormationConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncCloudFormationConfig:
+        return await AsyncCloudFormationConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncCloudFormationConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

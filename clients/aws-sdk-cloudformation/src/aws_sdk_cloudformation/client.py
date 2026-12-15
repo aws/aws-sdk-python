@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import CloudFormationConfig, Plugin
+from .config import CloudFormationConfig, CloudFormationConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -147,6 +147,14 @@ class CloudFormationClient(AwsClient[CloudFormationConfig]):
     Services product, you can find the product's technical documentation at
     [docs.aws.amazon.com](https://docs.aws.amazon.com/).
     """
+
+    def __init__(
+        self,
+        config: CloudFormationConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[CloudFormationConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def activate_organizations_access(
@@ -7260,8 +7268,8 @@ class CloudFormationClient(AwsClient[CloudFormationConfig]):
             plugins,
         )
 
-    def _new_config(self) -> CloudFormationConfig:
-        return CloudFormationConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> CloudFormationConfig:
+        return CloudFormationConfig.resolve(**inputs)
 
     def _post_setup(self, config: CloudFormationConfig) -> None:
         if config.aws_credentials_identity_resolver is None:
