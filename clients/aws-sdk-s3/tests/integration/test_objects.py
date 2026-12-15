@@ -45,6 +45,7 @@ async def test_object_crud(s3: AsyncS3Client, bucket: str) -> None:
     assert head.e_tag == put.e_tag
 
     output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
+    assert output.body is not None
     assert await read_body(output.body) == b"hello"
 
     await s3.delete_object(DeleteObjectInput(bucket=bucket, key=key))
@@ -91,6 +92,7 @@ async def test_keys_with_special_characters(s3: AsyncS3Client, bucket: str) -> N
         await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=name.encode()))
 
         output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
+        assert output.body is not None
         assert await read_body(output.body) == name.encode()
 
         listed = await s3.list_objects_v2(ListObjectsV2Input(bucket=bucket, prefix=key))
@@ -109,6 +111,7 @@ async def test_bytes_bodies(s3: AsyncS3Client, bucket: str) -> None:
         head = await s3.head_object(HeadObjectInput(bucket=bucket, key=key))
         assert head.content_length == len(body)
         output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
+        assert output.body is not None
         assert await read_body(output.body) == body
 
     await run_concurrently(
@@ -121,6 +124,7 @@ async def test_stream_body(s3: AsyncS3Client, bucket: str) -> None:
     key = _key("stream")
     await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=io.BytesIO(body)))
     output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
+    assert output.body is not None
     assert await read_body(output.body) == body
 
 
@@ -133,6 +137,7 @@ async def test_file_body(s3: AsyncS3Client, bucket: str, tmp_path: Path) -> None
         with path.open("rb") as f:
             await s3.put_object(PutObjectInput(bucket=bucket, key=key, body=f))
         output = await s3.get_object(GetObjectInput(bucket=bucket, key=key))
+        assert output.body is not None
         assert await read_body(output.body) == data
 
     await run_concurrently(
@@ -146,6 +151,7 @@ async def test_ranged_get(s3: AsyncS3Client, bucket: str) -> None:
     output = await s3.get_object(
         GetObjectInput(bucket=bucket, key=key, range="bytes=2-5")
     )
+    assert output.body is not None
     assert await read_body(output.body) == b"2345"
     assert output.content_range == "bytes 2-5/10"
 
@@ -183,6 +189,7 @@ async def test_copy_object(s3: AsyncS3Client, bucket: str) -> None:
         CopyObjectInput(bucket=bucket, key=target, copy_source=f"{bucket}/{source}")
     )
     output = await s3.get_object(GetObjectInput(bucket=bucket, key=target))
+    assert output.body is not None
     assert await read_body(output.body) == b"copied"
 
 
@@ -267,6 +274,7 @@ async def test_sse_c_with_caller_computed_key_md5(
             sse_customer_key_md5=key_md5,
         )
     )
+    assert output.body is not None
     assert await read_body(output.body) == b"secret"
     assert output.sse_customer_algorithm == "AES256"
 

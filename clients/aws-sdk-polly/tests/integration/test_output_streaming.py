@@ -32,5 +32,6 @@ async def test_synthesize_speech() -> None:
         assert response.content_type == "audio/mpeg"
         assert response.request_characters == len(TEST_TEXT)
 
+        assert response.audio_stream is not None
         audio = await read_streaming_blob_async(response.audio_stream)
         assert len(audio) > 0
