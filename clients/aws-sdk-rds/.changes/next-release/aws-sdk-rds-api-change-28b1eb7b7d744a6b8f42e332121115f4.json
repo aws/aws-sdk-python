@@ -1,0 +1,4 @@
+{
+  "type": "api-change",
+  "description": "Adds the KmsKeyId parameter to RestoreDBInstanceFromDBSnapshot and RestoreDBInstanceToPointInTime, the UPGRADING status for DB cluster groups, and the BranchAvailable, BranchDeleted, DataGroupActive, and DataGroupDeleted waiters."
+}

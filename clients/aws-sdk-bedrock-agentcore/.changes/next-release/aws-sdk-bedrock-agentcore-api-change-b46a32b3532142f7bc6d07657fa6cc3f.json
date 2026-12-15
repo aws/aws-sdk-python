@@ -1,0 +1,4 @@
+{
+  "type": "api-change",
+  "description": "Adds the enableScopeDiscovery option to OAuth credential providers for gateway outbound auth, and updates the documentation for the payment intent APIs."
+}

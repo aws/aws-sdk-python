@@ -1,0 +1,4 @@
+{
+  "type": "api-change",
+  "description": "Adds the listingFailureMode option to MCP gateway configurations, which sets how the gateway handles a target that fails during an MCP list operation, and the enableScopeDiscovery option to OAuth credential providers."
+}
