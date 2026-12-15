@@ -38,6 +38,7 @@ from aws_sdk_sts.models import (
 )
 from smithy_aws_core.aio.identity import AsyncIdentityChain
 from smithy_aws_core.aio.identity.chain.provider import AsyncChainSetup
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity
@@ -631,12 +632,17 @@ def web_identity_env(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.usefixtures("web_identity_env")
 async def test_env_provider_adds_resolver(mode: Mode) -> None:
-    resolver = _added_resolver(mode, await _setup(mode, "env"))
+    setup = await _setup(mode, "env")
 
+    resolver = _added_resolver(mode, setup)
     assert resolver._role_arn == ROLE_ARN
     assert resolver._web_identity_token_file == Path("/var/run/secrets/token")
     assert resolver._role_session_name == "env-session"
     assert resolver._region == "us-west-2"
+    assert setup.resolvers[0].feature_ids == (
+        AwsFeatureId.CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN,
+        AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE_WEB_ID,
+    )
 
 
 @pytest.mark.usefixtures("web_identity_env")
@@ -699,6 +705,10 @@ async def test_profile_provider_adds_resolver(
     assert resolver._web_identity_token_file == Path("/var/run/secrets/token")
     assert resolver._role_session_name == "profile-session"
     assert resolver._region == "eu-west-1"
+    assert setup.resolvers[0].feature_ids == (
+        AwsFeatureId.CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN,
+        AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE_WEB_ID,
+    )
 
 
 @pytest.mark.parametrize(

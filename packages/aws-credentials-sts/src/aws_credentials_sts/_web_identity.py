@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.identity import AWSCredentialsIdentity, AWSIdentityProperties
 from smithy_core.exceptions import SmithyError, SmithyIdentityError
 from smithy_core.interfaces.identity import IdentityResolver
@@ -34,6 +35,18 @@ DEFAULT_ROLE_SESSION_NAME = f"aws-sdk-python-{uuid.uuid4().hex[:16]}"
 
 It's generated once per process and shared by every web identity resolver.
 """
+
+ENV_FEATURE_IDS = (
+    AwsFeatureId.CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN,
+    AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE_WEB_ID,
+)
+"""The features recorded when the environment provider's resolver returns credentials."""
+
+PROFILE_FEATURE_IDS = (
+    AwsFeatureId.CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN,
+    AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE_WEB_ID,
+)
+"""The features recorded when the profile provider's resolver returns credentials."""
 
 _WEB_IDENTITY_TOKEN_FILE_ENV = "AWS_WEB_IDENTITY_TOKEN_FILE"
 _ROLE_ARN_ENV = "AWS_ROLE_ARN"

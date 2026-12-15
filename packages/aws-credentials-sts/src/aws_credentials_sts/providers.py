@@ -1,12 +1,19 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import Standard, StandardProvider
 from smithy_aws_core.identity.chain.provider import ChainSetup
 from smithy_core.interfaces.identity import Identity
 
 from ._assume_role import is_assume_role_profile
-from ._web_identity import WebIdentityConfig, env_config, profile_config
+from ._web_identity import (
+    ENV_FEATURE_IDS,
+    PROFILE_FEATURE_IDS,
+    WebIdentityConfig,
+    env_config,
+    profile_config,
+)
 from .resolvers import (
     ProfileAssumeRoleCredentialsResolver,
     WebIdentityCredentialsResolver,
@@ -45,15 +52,11 @@ class ProfileAssumeRoleProvider:
             )
 
 
-# TODO: Declare feature_ids on the web identity providers once smithy-aws-core
-# releases the web identity feature IDs: CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN and
-# CREDENTIALS_STS_ASSUME_ROLE_WEB_ID for the environment provider, and
-# CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN and CREDENTIALS_STS_ASSUME_ROLE_WEB_ID for
-# the profile provider.
-
-
 class WebIdentityTokenEnvProvider:
     """Adds a web identity resolver configured by environment variables."""
+
+    feature_ids: tuple[AwsFeatureId, ...] = ENV_FEATURE_IDS
+    """The features recorded when this provider's resolver returns credentials."""
 
     @property
     def name(self) -> str:
@@ -79,6 +82,9 @@ class WebIdentityTokenEnvProvider:
 
 class ProfileWebIdentityProvider:
     """Adds a web identity resolver configured by the active profile."""
+
+    feature_ids: tuple[AwsFeatureId, ...] = PROFILE_FEATURE_IDS
+    """The features recorded when this provider's resolver returns credentials."""
 
     @property
     def name(self) -> str:

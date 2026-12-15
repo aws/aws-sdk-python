@@ -1,12 +1,19 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 from smithy_aws_core.aio.identity.chain.provider import AsyncChainSetup
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import Standard, StandardProvider
 from smithy_core.interfaces.identity import Identity
 
 from .._assume_role import is_assume_role_profile
-from .._web_identity import WebIdentityConfig, env_config, profile_config
+from .._web_identity import (
+    ENV_FEATURE_IDS,
+    PROFILE_FEATURE_IDS,
+    WebIdentityConfig,
+    env_config,
+    profile_config,
+)
 from .resolvers import (
     AsyncProfileAssumeRoleCredentialsResolver,
     AsyncWebIdentityCredentialsResolver,
@@ -50,6 +57,9 @@ class AsyncProfileAssumeRoleProvider:
 class AsyncWebIdentityTokenEnvProvider:
     """Adds a web identity resolver configured by environment variables."""
 
+    feature_ids: tuple[AwsFeatureId, ...] = ENV_FEATURE_IDS
+    """The features recorded when this provider's resolver returns credentials."""
+
     @property
     def name(self) -> str:
         """Return the canonical provider name."""
@@ -76,6 +86,9 @@ class AsyncWebIdentityTokenEnvProvider:
 
 class AsyncProfileWebIdentityProvider:
     """Adds a web identity resolver configured by the active profile."""
+
+    feature_ids: tuple[AwsFeatureId, ...] = PROFILE_FEATURE_IDS
+    """The features recorded when this provider's resolver returns credentials."""
 
     @property
     def name(self) -> str:
