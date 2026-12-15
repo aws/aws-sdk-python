@@ -805,31 +805,33 @@ class AllowedWorkloadConfigurationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class AmazonPayConfigurationInput(_SerdeShape):
     """
-    Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP).
-    The merchant grants SP access in Seller Central out of band, then shares
-    merchantId, storeId, and authorizationToken: either the MWSAuthToken
-    (amzn.mws.) from the grant, or the delegated token from the V2
-    authorization-token exchange. The vend exchanges an MWSAuthToken with
-    the AgentCore Payments live SP key, signs each call
-    (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request,
-    and sends the delegated token in the X-Amz-Pay-AuthToken header.
-    https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+    Amazon Pay configuration. The merchant grants AgentCore access to its
+    Amazon Pay account in Seller Central, and then provides its merchant ID,
+    store ID, and authorization token.
     """
 
     merchant_id: str
-    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    """The Amazon Pay merchant ID (Seller ID) of the merchant account."""
     store_id: str
-    """Amazon Pay client store ID of the merchant's store."""
-    authorization_token: str = ...
+    """The Amazon Pay client store ID of the merchant's store."""
+    authorization_token: str | None = ...
     """
-    Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
-    exclusive with authorizationTokenConfig. AgentCore stores it as given
-    and exchanges an MWSAuthToken at vend.
+    The authorization token, provided inline: either the MWS authorization
+    token from the Seller Central grant or a delegated authorization token.
+    AgentCore stores it for you. Mutually exclusive with
+    `authorizationTokenConfig`.
     """
     authorization_token_source: str | None = ...
     """
-    Where the authorization token is stored: MANAGED by AgentCore or
-    EXTERNAL in your Secrets Manager secret.
+    Where the authorization token is stored. If you provide
+    `authorizationToken` and omit this field, `MANAGED` is used.
+
+    - `MANAGED` - AgentCore stores the authorization token that you provide
+      in `authorizationToken`.
+
+    - `EXTERNAL` - The authorization token is in your own Amazon Web
+      Services Secrets Manager secret, referenced by
+      `authorizationTokenConfig`.
     """
     authorization_token_config: SecretReference | None = ...
     """
@@ -837,31 +839,48 @@ class AmazonPayConfigurationInput(_SerdeShape):
     token (EXTERNAL). Mutually exclusive with authorizationToken.
     """
     environment: str
-    """Amazon Pay environment: LIVE or SANDBOX."""
+    """
+    The Amazon Pay environment of the merchant account.
+
+    - `LIVE` - The Amazon Pay production environment.
+
+    - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
+    """
     amazon_pay_region: str
     """
-    The Amazon Pay region the merchant's authorization token belongs to (NA
-    or EU). AgentCore uses it to pick the Amazon Pay API host and the
-    x-amz-pay-region value.
+    The Amazon Pay region that the merchant's authorization token belongs
+    to. AgentCore uses it to select the Amazon Pay API endpoint.
+
+    - `NA` - North America.
+
+    - `EU` - Europe.
     """
 
 class AmazonPayConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `AmazonPayConfigurationInput`."""
 
     merchant_id: Required[str]
-    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    """The Amazon Pay merchant ID (Seller ID) of the merchant account."""
     store_id: Required[str]
-    """Amazon Pay client store ID of the merchant's store."""
+    """The Amazon Pay client store ID of the merchant's store."""
     authorization_token: str | None
     """
-    Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
-    exclusive with authorizationTokenConfig. AgentCore stores it as given
-    and exchanges an MWSAuthToken at vend.
+    The authorization token, provided inline: either the MWS authorization
+    token from the Seller Central grant or a delegated authorization token.
+    AgentCore stores it for you. Mutually exclusive with
+    `authorizationTokenConfig`.
     """
     authorization_token_source: str | None
     """
-    Where the authorization token is stored: MANAGED by AgentCore or
-    EXTERNAL in your Secrets Manager secret.
+    Where the authorization token is stored. If you provide
+    `authorizationToken` and omit this field, `MANAGED` is used.
+
+    - `MANAGED` - AgentCore stores the authorization token that you provide
+      in `authorizationToken`.
+
+    - `EXTERNAL` - The authorization token is in your own Amazon Web
+      Services Secrets Manager secret, referenced by
+      `authorizationTokenConfig`.
     """
     authorization_token_config: SecretReference | SecretReferenceDict | None
     """
@@ -869,43 +888,67 @@ class AmazonPayConfigurationInputDict(TypedDict, total=False):
     token (EXTERNAL). Mutually exclusive with authorizationToken.
     """
     environment: Required[str]
-    """Amazon Pay environment: LIVE or SANDBOX."""
+    """
+    The Amazon Pay environment of the merchant account.
+
+    - `LIVE` - The Amazon Pay production environment.
+
+    - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
+    """
     amazon_pay_region: Required[str]
     """
-    The Amazon Pay region the merchant's authorization token belongs to (NA
-    or EU). AgentCore uses it to pick the Amazon Pay API host and the
-    x-amz-pay-region value.
+    The Amazon Pay region that the merchant's authorization token belongs
+    to. AgentCore uses it to select the Amazon Pay API endpoint.
+
+    - `NA` - North America.
+
+    - `EU` - Europe.
     """
 
 @dataclass(kw_only=True)
 class AmazonPayConfigurationOutput(_SerdeShape):
     """
-    Amazon Pay configuration output with secret ARNs. No SP key pair
-    (service-owned) and no raw token value.
+    Amazon Pay configuration output, with the ARN of the secret that holds
+    the authorization token.
     """
 
     merchant_id: str
-    """Amazon Pay merchant ID (Seller ID) of the merchant account."""
+    """The Amazon Pay merchant ID (Seller ID) of the merchant account."""
     store_id: str
-    """Amazon Pay client store ID of the merchant's store."""
+    """The Amazon Pay client store ID of the merchant's store."""
     authorization_token_arn: Secret
     """ARN of the secret that holds the authorization token."""
     authorization_token_json_key: str | None = ...
     """
-    JSON key of the authorization token inside the secret value, for an
-    EXTERNAL secret.
+    The key in the secret's JSON value that holds the authorization token.
+    Present only when the secret stores the authorization token under a
+    named key.
     """
     authorization_token_source: str | None = ...
     """
-    Where the authorization token is stored: MANAGED by AgentCore or
-    EXTERNAL in your Secrets Manager secret.
+    Where the authorization token is stored.
+
+    - `MANAGED` - AgentCore stores the authorization token.
+
+    - `EXTERNAL` - The authorization token is in your own Amazon Web
+      Services Secrets Manager secret.
     """
     environment: str
-    """Amazon Pay environment: LIVE or SANDBOX."""
+    """
+    The Amazon Pay environment of the merchant account.
+
+    - `LIVE` - The Amazon Pay production environment.
+
+    - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
+    """
     amazon_pay_region: str | None = ...
     """
-    The Amazon Pay region the merchant's authorization token belongs to (NA
-    or EU).
+    The Amazon Pay region that the merchant's authorization token belongs
+    to.
+
+    - `NA` - North America.
+
+    - `EU` - Europe.
     """
 
 class AmazonPayEnvironmentType(UnknownEnumMixin, StrEnum):
@@ -1138,7 +1181,7 @@ class ApprovalConfiguration(_SerdeShape):
     becoming active.
     """
 
-    auto_approval: bool = ...
+    auto_approval: bool | None = ...
     """
     Whether registry records are auto-approved. When set to `true`, records
     are automatically approved upon creation. When set to `false` (the
@@ -1168,7 +1211,7 @@ class AtlassianOauth2ProviderConfigInput(_SerdeShape):
     The client ID for the Atlassian OAuth2 provider. This identifier is
     assigned by Atlassian when you register your application.
     """
-    client_secret: str = ...
+    client_secret: str | None = ...
     """
     The client secret for the Atlassian OAuth2 provider. This secret is
     assigned by Atlassian and used along with the client ID to authenticate
@@ -1552,7 +1595,7 @@ class BrowserNetworkConfiguration(_SerdeShape):
     browser connects to the network.
     """
 
-    network_mode: str = ...
+    network_mode: str | None = ...
     """
     The network mode for the browser. This field specifies how the browser
     connects to the network.
@@ -1635,7 +1678,7 @@ class BrowserSigningConfigInput(_SerdeShape):
     message signatures.
     """
 
-    enabled: bool = ...
+    enabled: bool | None = ...
     """
     Specifies whether browser signing is enabled. When enabled, the browser
     will cryptographically sign HTTP requests to identify itself as an AI
@@ -1660,7 +1703,7 @@ class BrowserSigningConfigOutput(_SerdeShape):
     authentication.
     """
 
-    enabled: bool = ...
+    enabled: bool | None = ...
     """
     Indicates whether browser signing is currently enabled for cryptographic
     agent identification using HTTP message signatures.
@@ -2095,7 +2138,7 @@ class CircuitBreakerConfiguration(_SerdeShape):
     in a fallback chain.
     """
 
-    mode: str = ...
+    mode: str | None = ...
     """
     Specifies whether you want the circuit breaker turned on. To turn it
     off, set this value to `DISABLED`. The default is `ENABLED`.
@@ -2192,7 +2235,7 @@ class CloudWatchLogsInputConfig(_SerdeShape):
     for online evaluation.
     """
 
-    log_group_names: list[str] = ...
+    log_group_names: list[str] | None = ...
     """The list of CloudWatch log group names to monitor for agent traces."""
     log_group_name_prefixes: list[str] | None = ...
     """
@@ -2232,7 +2275,7 @@ class CloudWatchOutputConfig(_SerdeShape):
     embedded metric format (EMF) for monitoring.
     """
 
-    log_group_name: str = ...
+    log_group_name: str | None = ...
     """
     The name of the CloudWatch log group where evaluation results will be
     written. An existing log group is used as-is; otherwise the service
@@ -2248,7 +2291,7 @@ class CloudWatchOutputConfig(_SerdeShape):
     published. If you omit this value, the service publishes metrics to
     `Bedrock-AgentCore/Evaluations`. This value can't begin with `AWS/`.
     """
-    result_destination: str = ...
+    result_destination: str | None = ...
     """
     The destination where evaluation results are written. Valid values:
 
@@ -2441,7 +2484,7 @@ class CodeInterpreterNetworkConfiguration(_SerdeShape):
     how the code interpreter connects to the network.
     """
 
-    network_mode: str = ...
+    network_mode: str | None = ...
     """
     The network mode for the code interpreter. This field specifies how the
     code interpreter connects to the network.
@@ -2510,7 +2553,7 @@ class CoinbaseCdpConfigurationInput(_SerdeShape):
 
     api_key_id: str
     """The API key identifier provided by Coinbase Developer Platform."""
-    api_key_secret: str = ...
+    api_key_secret: str | None = ...
     """The API key secret provided by Coinbase Developer Platform."""
     api_key_secret_source: str | None = ...
     """
@@ -2526,7 +2569,7 @@ class CoinbaseCdpConfigurationInput(_SerdeShape):
     used to extract the API key secret value from the secret. Required when
     `apiKeySecretSource` is set to `EXTERNAL`.
     """
-    wallet_secret: str = ...
+    wallet_secret: str | None = ...
     """The wallet secret provided by Coinbase Developer Platform."""
     wallet_secret_source: str | None = ...
     """
@@ -3263,7 +3306,7 @@ class ContentConfiguration(_SerdeShape):
 
     type: str
     """Type of content to stream."""
-    level: str = ...
+    level: str | None = ...
     """Level of detail for streamed content."""
 
 class ContentConfigurationDict(TypedDict, total=False):
@@ -3654,7 +3697,7 @@ class CreateApiKeyCredentialProviderInput(_SerdeShape):
     The name of the API key credential provider. The name must be unique
     within your account.
     """
-    api_key: str = ...
+    api_key: str | None = ...
     """
     The API key to use for authentication. This value is encrypted and
     stored securely.
@@ -4729,7 +4772,7 @@ class CreateGatewayInput(_SerdeShape):
     The Amazon Resource Name (ARN) of the IAM role that provides permissions
     for the gateway to access Amazon Web Services services.
     """
-    protocol_type: str = ...
+    protocol_type: str | None = ...
     """The protocol type for the gateway."""
     protocol_configuration: GatewayProtocolConfiguration | None = ...
     """
@@ -4922,7 +4965,7 @@ class CreateGatewayOutput(_SerdeShape):
     The Amazon Resource Name (ARN) of the IAM role associated with the
     gateway.
     """
-    protocol_type: str = ...
+    protocol_type: str | None = ...
     """The protocol type of the gateway."""
     protocol_configuration: GatewayProtocolConfiguration | None = ...
     """The configuration settings for the protocol used by the gateway."""
@@ -6076,7 +6119,9 @@ class CreatePaymentConnectorInput(_SerdeShape):
     The type of payment connector, which determines the payment provider
     integration.
     """
-    credential_provider_configurations: list[CredentialsProviderConfiguration] = ...
+    credential_provider_configurations: (
+        list[CredentialsProviderConfiguration] | None
+    ) = ...
     """
     The credential provider configurations for the payment connector. These
     configurations specify how the connector authenticates with the payment
@@ -6741,7 +6786,7 @@ class CreatePolicyInput(_SerdeShape):
     descriptions are essential for policy governance, auditing, and
     troubleshooting.
     """
-    validation_mode: str = ...
+    validation_mode: str | None = ...
     """
     The validation mode for the policy creation. Determines how Cedar
     analyzer validation results are handled during policy creation.
@@ -6754,7 +6799,7 @@ class CreatePolicyInput(_SerdeShape):
     policies to ensure correctness, and IGNORE_ALL_FINDINGS only when you
     understand and accept the analyzer findings.
     """
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """
     The enforcement mode for the policy. Run this policy in `LOG_ONLY` mode
     to collect data on how it affects your application. Once you are
@@ -6884,7 +6929,7 @@ class CreatePolicyOutput(_SerdeShape):
     The current status of the policy. A status of `ACTIVE` indicates the
     policy is ready for use.
     """
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """The enforcement mode of the created policy."""
     definition: PolicyDefinition
     """
@@ -7449,27 +7494,21 @@ class CredentialsProviderConfigurationStripePrivy(_SerdeShape):
 
 @dataclass
 class CredentialsProviderConfigurationStripe(_SerdeShape):
-    """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
-    """
+    """The credential provider configuration for a Stripe payment connector."""
 
     value: PaymentCredentialProviderConfiguration
 
 @dataclass
 class CredentialsProviderConfigurationPayPal(_SerdeShape):
-    """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
-    """
+    """The credential provider configuration for a PayPal payment connector."""
 
     value: PaymentCredentialProviderConfiguration
 
 @dataclass
 class CredentialsProviderConfigurationAmazonPay(_SerdeShape):
     """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
+    The credential provider configuration for an Amazon Pay payment
+    connector.
     """
 
     value: PaymentCredentialProviderConfiguration
@@ -7541,20 +7580,14 @@ class CredentialsProviderConfigurationStripeDict(TypedDict):
         PaymentCredentialProviderConfiguration
         | PaymentCredentialProviderConfigurationDict
     )
-    """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
-    """
+    """The credential provider configuration for a Stripe payment connector."""
 
 class CredentialsProviderConfigurationPayPalDict(TypedDict):
     pay_pal: (
         PaymentCredentialProviderConfiguration
         | PaymentCredentialProviderConfigurationDict
     )
-    """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
-    """
+    """The credential provider configuration for a PayPal payment connector."""
 
 class CredentialsProviderConfigurationAmazonPayDict(TypedDict):
     amazon_pay: (
@@ -7562,8 +7595,8 @@ class CredentialsProviderConfigurationAmazonPayDict(TypedDict):
         | PaymentCredentialProviderConfigurationDict
     )
     """
-    Configuration for a payment credential provider that stores
-    authentication credentials for a payment provider.
+    The credential provider configuration for an Amazon Pay payment
+    connector.
     """
 
 class CredentialsProviderConfigurationAwsBillingDict(TypedDict):
@@ -8232,9 +8265,9 @@ class CustomOauth2ProviderConfigInput(_SerdeShape):
 
     oauth_discovery: Oauth2Discovery
     """The OAuth2 discovery information for the custom provider."""
-    client_id: str = ...
+    client_id: str | None = ...
     """The client ID for the custom OAuth2 provider."""
-    client_secret: str = ...
+    client_secret: str | None = ...
     """The client secret for the custom OAuth2 provider."""
     client_secret_config: SecretReference | None = ...
     """

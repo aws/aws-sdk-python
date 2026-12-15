@@ -89,8 +89,10 @@ _cre = "creating"
 _ACTIVE = "ACTIVE"
 _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
+_GIr = "GroupId"
 _no = "none"
 _priv = "private"
+_gIr = "groupId"
 _IIm = "ImageId"
 _DI = "DeviceIndex"
 _dev = "device"
@@ -382,6 +384,10 @@ _VS = "VolumeState"
 _iu = "in_use"
 _iu_ = "in-use"
 _TOA = "TrimOnAttach"
+_PGI = "PlacementGroupId"
+_VPR = "VolumePlacementResponse"
+_PN = "PartitionNumber"
+_pN = "partitionNumber"
 _Vo = "Volume"
 _oAu = "outpostArn"
 _sVI = "sourceVolumeId"
@@ -397,6 +403,8 @@ _Op = "Operator"
 _oper = "operator"
 _VIR = "VolumeInitializationRate"
 _vIR = "volumeInitializationRate"
+_VPo = "VolumePlacement"
+_vPo = "volumePlacement"
 _VAol = "VolumeArn"
 _vA = "volumeArn"
 _MAZC = "MultiAvailabilityZoneConfiguration"
@@ -426,7 +434,7 @@ _PRIVATE = "PRIVATE"
 _IVE = "IpVersionEnum"
 _IPV = "IPV4"
 _IPV_ = "IPV6"
-_PN = "PortNumber"
+_PNo = "PortNumber"
 _NPE = "NetworkProtocolEnum"
 _HTTP = "HTTP"
 _ht = "http"
@@ -449,7 +457,6 @@ _HCPDROe = "HealthCheckPathDestinationResponseObject"
 _HCPDRL = "HealthCheckPathDestinationResponseList"
 _HCPSROe = "HealthCheckPathSourceResponseObject"
 _HCPROe = "HealthCheckPathResponseObject"
-_HCPRLe = "HealthCheckPathResponseList"
 _CASCO = "CreateApplicationStatusCheckOutput"
 _cCASCRo = "com.amazonaws.ec2#CreateApplicationStatusCheckResult"
 _ASCp = "ApplicationStatusCheck"
@@ -1491,6 +1498,20 @@ TRIM_ON_ATTACH: StaticSchema = (
     ((-1, {_sV: _en}), (-1, {_sV: _d})),
 )
 
+PLACEMENT_GROUP_ID: StaticSchema = (3, n0, _PGI, 0)
+
+VOLUME_PLACEMENT_RESPONSE: StaticSchema = (
+    18,
+    n0,
+    _VPR,
+    0,
+    (_GIr, _PN),
+    (
+        (PLACEMENT_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
+        (lambda: schemas.INTEGER, {_aQN: _PN, _sN: _pN}),
+    ),
+)
+
 VOLUME: StaticSchema = (
     18,
     n0,
@@ -1509,6 +1530,7 @@ VOLUME: StaticSchema = (
         _STs,
         _Op,
         _VIR,
+        _VPo,
         _VAol,
         _OIw,
         _MAZC,
@@ -1536,6 +1558,7 @@ VOLUME: StaticSchema = (
         (SSE_TYPE, {_aQN: _STs, _sN: _sTs}),
         (OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
         (lambda: schemas.INTEGER, {_aQN: _VIR, _sN: _vIR}),
+        (VOLUME_PLACEMENT_RESPONSE, {_aQN: _VPo, _sN: _vPo}),
         (lambda: schemas.STRING, {_aQN: _VAol, _sN: _vA}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION, {_aQN: _MAZC, _sN: _mAZC}),
@@ -1615,7 +1638,7 @@ IP_VERSION_ENUM: StaticSchema = (
     ((-1, {_sV: _ipv}), (-1, {_sV: _ipv_})),
 )
 
-PORT_NUMBER: StaticSchema = (7, n0, _PN, 0)
+PORT_NUMBER: StaticSchema = (7, n0, _PNo, 0)
 
 NETWORK_PROTOCOL_ENUM: StaticSchema = (
     14,
@@ -1738,15 +1761,6 @@ HEALTH_CHECK_PATH_RESPONSE_OBJECT: StaticSchema = (
         (HEALTH_CHECK_PATH_SOURCE_RESPONSE_OBJECT, {_aQN: _Sou, _sN: _so}),
         (HEALTH_CHECK_PATH_DESTINATION_RESPONSE_LIST, {_aQN: _DSe, _sN: _dSe}),
     ),
-)
-
-HEALTH_CHECK_PATH_RESPONSE_LIST: StaticSchema = (
-    16,
-    n0,
-    _HCPRLe,
-    0,
-    (_me,),
-    ((HEALTH_CHECK_PATH_RESPONSE_OBJECT, {_sN: _i}),),
 )
 
 TARGET_CAPACITY_UNIT_TYPE: StaticSchema = (

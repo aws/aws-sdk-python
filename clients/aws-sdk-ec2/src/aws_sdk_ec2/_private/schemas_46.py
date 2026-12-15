@@ -47,6 +47,23 @@ _nBG = "networkBorderGroup"
 _Asn = "Asn"
 _asn = "asn"
 _IPI = "IpamPoolId"
+_adv = "advertised"
+_dep = "deprovisioned"
+_fd__ = "failed_deprovision"
+_fd___ = "failed-deprovision"
+_fp__ = "failed_provision"
+_fp___ = "failed-provision"
+_pa____ = "pending_advertising"
+_pa_____ = "pending-advertising"
+_pd__ = "pending_deprovision"
+_pd___ = "pending-deprovision"
+_pp = "pending_provision"
+_pp_ = "pending-provision"
+_pw = "pending_withdrawal"
+_pw_ = "pending-withdrawal"
+_prov = "provisioned"
+_pnpa = "provisioned_not_publicly_advertisable"
+_pnpa_ = "provisioned-not-publicly-advertisable"
 _desc = "description"
 _ATdv = "AdvertisementType"
 _aTd = "advertisementType"
@@ -71,6 +88,7 @@ _ST = "StartTime"
 _man = "managed"
 _Ve = "Version"
 _ver = "version"
+_regi = "regional"
 _cip = "create_in_progress"
 _cip_ = "create-in-progress"
 _cc_ = "create_complete"
@@ -120,6 +138,7 @@ _IPASp = "IpamPoolAllocationSet"
 _IPApam = "IpamPoolAllocations"
 _iPAS = "ipamPoolAllocationSet"
 _unk = "unknown"
+_glo = "global"
 _OTI = "OrganizationTargetId"
 _ign = "ignored"
 _RCes = "ResourceCidr"
@@ -133,6 +152,8 @@ _RTSes = "ResourceTagSet"
 _rTSes = "resourceTagSet"
 _IUp = "IpUsage"
 _iU = "ipUsage"
+_IBAT = "IpamByoipAdvertisementType"
+_IBCS = "IpamByoipCidrState"
 _IDRp = "IpamDiscoveredRoute"
 _IDRS = "IpamDiscoveredRouteSet"
 _GIIRAAI = "GetIpamInternetRegistryAssociationAsnsInput"
@@ -336,12 +357,35 @@ _cGMPLARo = "com.amazonaws.ec2#GetManagedPrefixListAssociationsResult"
 _PLAre = "PrefixListAssociations"
 _pLAS = "prefixListAssociationSet"
 _GMPLA = "GetManagedPrefixListAssociations"
-_GMPLEI = "GetManagedPrefixListEntriesInput"
-_cGMPLER = "com.amazonaws.ec2#GetManagedPrefixListEntriesRequest"
-_TVa = "TargetVersion"
-_GMPLEO = "GetManagedPrefixListEntriesOutput"
-_cGMPLERo = "com.amazonaws.ec2#GetManagedPrefixListEntriesResult"
-_GMPLE = "GetManagedPrefixListEntries"
+
+IPAM_BYOIP_ADVERTISEMENT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _IBAT,
+    0,
+    (_regi, _glo),
+    ((-1, {_sV: _regi}), (-1, {_sV: _glo})),
+)
+
+IPAM_BYOIP_CIDR_STATE: StaticSchema = (
+    14,
+    n0,
+    _IBCS,
+    0,
+    (_adv, _dep, _fd__, _fp__, _pa____, _pd__, _pp, _pw, _prov, _pnpa),
+    (
+        (-1, {_sV: _adv}),
+        (-1, {_sV: _dep}),
+        (-1, {_sV: _fd___}),
+        (-1, {_sV: _fp___}),
+        (-1, {_sV: _pa_____}),
+        (-1, {_sV: _pd___}),
+        (-1, {_sV: _pp_}),
+        (-1, {_sV: _pw_}),
+        (-1, {_sV: _prov}),
+        (-1, {_sV: _pnpa_}),
+    ),
+)
 
 IPAM_DISCOVERED_ROUTE: StaticSchema = (
     18,
@@ -355,8 +399,8 @@ IPAM_DISCOVERED_ROUTE: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _ROI, _sN: _rOI}),
         (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
         (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
-        (lambda: schemas.IPAM_BYOIP_CIDR_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.IPAM_BYOIP_ADVERTISEMENT_TYPE, {_aQN: _ATdv, _sN: _aTd}),
+        (IPAM_BYOIP_CIDR_STATE, {_aQN: _St, _sN: _st}),
+        (IPAM_BYOIP_ADVERTISEMENT_TYPE, {_aQN: _ATdv, _sN: _aTd}),
         (lambda: schemas.STRING, {_aQN: _NBG, _sN: _nBG}),
         (lambda: schemas.STRING, {_aQN: _PIo, _sN: _pIo}),
         (lambda: schemas.STRING, {_aQN: _IPI, _sN: _iPI}),
@@ -1242,8 +1286,8 @@ IPAM_ROUTE_PROTECTION_FINDING: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _RR, _sN: _rR}),
         (lambda: schemas.IPAM_POOL_ID, {_aQN: _IPI, _sN: _iPI}),
         (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
-        (lambda: schemas.IPAM_BYOIP_CIDR_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.IPAM_BYOIP_ADVERTISEMENT_TYPE, {_aQN: _ATdv, _sN: _aTd}),
+        (IPAM_BYOIP_CIDR_STATE, {_aQN: _St, _sN: _st}),
+        (IPAM_BYOIP_ADVERTISEMENT_TYPE, {_aQN: _ATdv, _sN: _aTd}),
         (lambda: schemas.STRING, {_aQN: _NBG, _sN: _nBG}),
         (lambda: schemas.STRING, {_aQN: _PIo, _sN: _pIo}),
         (lambda: schemas.STRING, {_aQN: _Asn, _sN: _asn}),
@@ -1471,7 +1515,7 @@ GET_MANAGED_PREFIX_LIST_ASSOCIATIONS_OUTPUT: StaticSchema = (
     {_sSI: _cGMPLARo, _smit: None},
     (_PLAre, _NTex),
     (
-        (lambda: PREFIX_LIST_ASSOCIATION_SET, {_aQN: _PLAS, _sN: _pLAS}),
+        (lambda: schemas.PREFIX_LIST_ASSOCIATION_SET, {_aQN: _PLAS, _sN: _pLAS}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1496,50 +1540,4 @@ PREFIX_LIST_ASSOCIATION: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _RIe, _sN: _rI}),
         (lambda: schemas.STRING, {_aQN: _ROe, _sN: _rOe}),
     ),
-)
-
-PREFIX_LIST_ASSOCIATION_SET: StaticSchema = (
-    16,
-    n0,
-    _PLAS,
-    0,
-    (_me,),
-    ((PREFIX_LIST_ASSOCIATION, {_sN: _i}),),
-)
-
-GET_MANAGED_PREFIX_LIST_ENTRIES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GMPLEI,
-    {_sSI: _cGMPLER, _sm: None},
-    (_DR, _PLI, _TVa, _MR, _NTex),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.LONG, 0),
-        (lambda: schemas.PREFIX_LIST_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-GET_MANAGED_PREFIX_LIST_ENTRIES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GMPLEO,
-    {_sSI: _cGMPLERo, _smit: None},
-    (_Ent, _NTex),
-    (
-        (lambda: schemas.PREFIX_LIST_ENTRY_SET, {_aQN: _ESn, _sN: _eSn}),
-        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-GET_MANAGED_PREFIX_LIST_ENTRIES: StaticOperationSchema = (
-    23,
-    n0,
-    _GMPLE,
-    0,
-    GET_MANAGED_PREFIX_LIST_ENTRIES_INPUT,
-    GET_MANAGED_PREFIX_LIST_ENTRIES_OUTPUT,
-    (),
 )

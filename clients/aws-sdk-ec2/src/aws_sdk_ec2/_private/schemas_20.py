@@ -138,6 +138,8 @@ _Op = "Operator"
 _oper = "operator"
 _VIR = "VolumeInitializationRate"
 _vIR = "volumeInitializationRate"
+_VPo = "VolumePlacement"
+_vPo = "volumePlacement"
 _VAol = "VolumeArn"
 _vA = "volumeArn"
 _MAZC = "MultiAvailabilityZoneConfiguration"
@@ -516,6 +518,7 @@ CREATE_VOLUME_INPUT: StaticSchema = (
         _MAE,
         _Th,
         _CTl,
+        _VPo,
         _VIR,
         _Op,
         _MAZC,
@@ -536,6 +539,7 @@ CREATE_VOLUME_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 2),
+        (lambda: schemas.VOLUME_PLACEMENT, 0),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.OPERATOR_REQUEST, 0),
         (lambda: schemas.MULTI_AVAILABILITY_ZONE_VOLUME_CONFIGURATION_REQUEST, 0),
@@ -562,6 +566,7 @@ CREATE_VOLUME_OUTPUT: StaticSchema = (
         _STs,
         _Op,
         _VIR,
+        _VPo,
         _VAol,
         _OIw,
         _MAZC,
@@ -589,6 +594,7 @@ CREATE_VOLUME_OUTPUT: StaticSchema = (
         (lambda: schemas.SSE_TYPE, {_aQN: _STs, _sN: _sTs}),
         (lambda: schemas.OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
         (lambda: schemas.INTEGER, {_aQN: _VIR, _sN: _vIR}),
+        (lambda: schemas.VOLUME_PLACEMENT_RESPONSE, {_aQN: _VPo, _sN: _vPo}),
         (lambda: schemas.STRING, {_aQN: _VAol, _sN: _vA}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (

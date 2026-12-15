@@ -1520,7 +1520,7 @@ class CreateKeyInput(_SerdeShape):
     external key store, you must use the `XksKeyId` parameter to specify an
     external key that serves as key material for the KMS key.
     """
-    bypass_policy_lockout_safety_check: bool = ...
+    bypass_policy_lockout_safety_check: bool | None = ...
     """
     Skips (\"bypasses\") the key policy lockout safety check. The default
     value is false.
@@ -3380,7 +3380,7 @@ class DescribeCustomKeyStoresOutput(_SerdeShape):
     When `Truncated` is true, this element is present and contains the value
     to use for the `Marker` parameter in a subsequent request.
     """
-    truncated: bool = ...
+    truncated: bool | None = ...
     """
     A flag that indicates whether there are more items in the list. When
     this value is true, the list in this response is truncated. To get more
@@ -5654,7 +5654,7 @@ class GetKeyRotationStatusInputDict(TypedDict, total=False):
 class GetKeyRotationStatusOutput(_SerdeShape):
     """Dataclass for GetKeyRotationStatusOutput structure."""
 
-    key_rotation_enabled: bool = ...
+    key_rotation_enabled: bool | None = ...
     """A Boolean value that specifies whether key rotation is enabled."""
     key_id: str | None = ...
     """Identifies the specified symmetric encryption KMS key."""
@@ -6777,7 +6777,7 @@ class KeyMetadata(_SerdeShape):
     """
     creation_date: datetime | None = ...
     """The date and time when the KMS key was created."""
-    enabled: bool = ...
+    enabled: bool | None = ...
     """
     Specifies whether the KMS key is enabled. When `KeyState` is `Enabled`
     this value is true, otherwise it is false.
@@ -7204,7 +7204,7 @@ class ListAliasesOutput(_SerdeShape):
     When `Truncated` is true, this element is present and contains the value
     to use for the `Marker` parameter in a subsequent request.
     """
-    truncated: bool = ...
+    truncated: bool | None = ...
     """
     A flag that indicates whether there are more items in the list. When
     this value is true, the list in this response is truncated. To get more
@@ -7349,7 +7349,7 @@ class ListGrantsOutput(_SerdeShape):
     When `Truncated` is true, this element is present and contains the value
     to use for the `Marker` parameter in a subsequent request.
     """
-    truncated: bool = ...
+    truncated: bool | None = ...
     """
     A flag that indicates whether there are more items in the list. When
     this value is true, the list in this response is truncated. To get more
@@ -7461,7 +7461,7 @@ class ListKeyPoliciesOutput(_SerdeShape):
     When `Truncated` is true, this element is present and contains the value
     to use for the `Marker` parameter in a subsequent request.
     """
-    truncated: bool = ...
+    truncated: bool | None = ...
     """
     A flag that indicates whether there are more items in the list. When
     this value is true, the list in this response is truncated. To get more
@@ -7585,7 +7585,7 @@ class ListKeyRotationsOutput(_SerdeShape):
     When `Truncated` is true, this element is present and contains the value
     to use for the `Marker` parameter in a subsequent request.
     """
-    truncated: bool = ...
+    truncated: bool | None = ...
     """
     A flag that indicates whether there are more items in the list. When
     this value is true, the list in this response is truncated. To get more
@@ -7734,7 +7734,7 @@ class ListKeysOutput(_SerdeShape):
     When `Truncated` is true, this element is present and contains the value
     to use for the `Marker` parameter in a subsequent request.
     """
-    truncated: bool = ...
+    truncated: bool | None = ...
     """
     A flag that indicates whether there are more items in the list. When
     this value is true, the list in this response is truncated. To get more
@@ -7847,7 +7847,7 @@ class ListResourceTagsOutput(_SerdeShape):
 
     Do not assume or infer any information from this value.
     """
-    truncated: bool = ...
+    truncated: bool | None = ...
     """
     A flag that indicates whether there are more items in the list. When
     this value is true, the list in this response is truncated. To get more
@@ -7960,7 +7960,7 @@ class ListRetirableGrantsOutput(_SerdeShape):
     When `Truncated` is true, this element is present and contains the value
     to use for the `Marker` parameter in a subsequent request.
     """
-    truncated: bool = ...
+    truncated: bool | None = ...
     """
     A flag that indicates whether there are more items in the list. When
     this value is true, the list in this response is truncated. To get more
@@ -8148,7 +8148,7 @@ class PutKeyPolicyInput(_SerdeShape):
     Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
     in the Identity and Access Management User Guide .
     """
-    bypass_policy_lockout_safety_check: bool = ...
+    bypass_policy_lockout_safety_check: bool | None = ...
     """
     Skips (\"bypasses\") the key policy lockout safety check. The default
     value is false.
@@ -8820,7 +8820,7 @@ class ReplicateKeyInput(_SerdeShape):
     Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
     in the Identity and Access Management User Guide .
     """
-    bypass_policy_lockout_safety_check: bool = ...
+    bypass_policy_lockout_safety_check: bool | None = ...
     """
     Skips (\"bypasses\") the key policy lockout safety check. The default
     value is false.
@@ -10977,7 +10977,7 @@ class VerifyMacOutput(_SerdeShape):
 
     key_id: str | None = ...
     """The HMAC KMS key used in the verification."""
-    mac_valid: bool = ...
+    mac_valid: bool | None = ...
     """
     A Boolean value that indicates whether the HMAC was verified. A value of
     `True` indicates that the HMAC (`Mac`) was generated with the specified
@@ -11007,7 +11007,7 @@ class VerifyOutput(_SerdeShape):
     ARN](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id-key-ARN))
     of the asymmetric KMS key that was used to verify the signature.
     """
-    signature_valid: bool = ...
+    signature_valid: bool | None = ...
     """
     A Boolean value that indicates whether the signature was verified. A
     value of `True` indicates that the `Signature` was produced by signing

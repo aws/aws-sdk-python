@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import DynamoDBConfig, Plugin
+from .config import DynamoDBConfig, DynamoDBConfigOverrides, Plugin
 from .retries import dynamodb_retry_plugin
 
 from typing import TYPE_CHECKING
@@ -115,6 +115,14 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
     """
 
     _client_plugins = (dynamodb_retry_plugin,)
+
+    def __init__(
+        self,
+        config: DynamoDBConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[DynamoDBConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def batch_execute_statement(
@@ -4689,8 +4697,8 @@ class DynamoDBClient(AwsClient[DynamoDBConfig]):
             plugins,
         )
 
-    def _new_config(self) -> DynamoDBConfig:
-        return DynamoDBConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> DynamoDBConfig:
+        return DynamoDBConfig.resolve(**inputs)
 
     def _post_setup(self, config: DynamoDBConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

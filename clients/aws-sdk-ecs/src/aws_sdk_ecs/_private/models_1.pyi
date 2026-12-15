@@ -2614,7 +2614,7 @@ class ListAccountSettingsInput(_SerdeShape):
         Federated users assume the account setting of the root user and can't
         have explicit account settings set for them.
     """
-    effective_settings: bool = ...
+    effective_settings: bool | None = ...
     """
     Determines whether to return the effective settings. If `true`, the
     account settings for the root user or the default setting for the
@@ -2634,7 +2634,7 @@ class ListAccountSettingsInput(_SerdeShape):
         to retrieve the next items in a list and not for other programmatic
         purposes.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of account setting results returned by
     `ListAccountSettings` in paginated output. When this parameter is used,
@@ -5220,7 +5220,7 @@ class ManagedApplicationAutoScalingPolicy(_SerdeShape):
     service. Valid values are `TargetTrackingScaling`, `StepScaling`, and
     `PredictiveScaling`.
     """
-    target_value: float = ...
+    target_value: float | None = ...
     """The target value for the auto scaling metric."""
     metric: str
     """
@@ -5297,7 +5297,7 @@ class ManagedInstancesLocalStorageConfiguration(_SerdeShape):
     container instance.
     """
 
-    use_local_storage: bool = ...
+    use_local_storage: bool | None = ...
     """
     Use instance store volumes for data storage when available. EBS volumes
     are not provisioned for data storage. If the container instance has
@@ -5561,9 +5561,9 @@ class ManagedScalableTarget(_SerdeShape):
     """Information about why the scalable target is in the current status."""
     updated_at: datetime
     """The Unix timestamp for when the target was most recently updated."""
-    min_capacity: int = ...
+    min_capacity: int | None = ...
     """The minimum value to scale to in response to a scale-in activity."""
-    max_capacity: int = ...
+    max_capacity: int | None = ...
     """The maximum value to scale to in response to a scale-out activity."""
 
 @dataclass(kw_only=True)
@@ -5762,12 +5762,12 @@ class ManagedTargetGroup(_SerdeShape):
     """The Unix timestamp for when the target group was last updated."""
     health_check_path: str
     """The destination for health checks on the targets."""
-    health_check_port: int = ...
+    health_check_port: int | None = ...
     """
     The port the load balancer uses when performing health checks on
     targets.
     """
-    port: int = ...
+    port: int | None = ...
     """The port on which the targets receive traffic."""
 
 class ManagedTerminationProtection(UnknownEnumMixin, StrEnum):
@@ -6883,7 +6883,7 @@ class ProtectedTask(_SerdeShape):
 
     task_arn: str | None = ...
     """The task ARN."""
-    protection_enabled: bool = ...
+    protection_enabled: bool | None = ...
     """
     The protection status of the task. If scale-in protection is on for a
     task, the value is `true`. Otherwise, it is `false`.
@@ -8915,17 +8915,17 @@ class Resource(_SerdeShape):
     The type of the resource. Valid values: `INTEGER`, `DOUBLE`, `LONG`, or
     `STRINGSET`.
     """
-    double_value: float = ...
+    double_value: float | None = ...
     """
     When the `doubleValue` type is set, the value of the resource must be a
     double precision floating-point type.
     """
-    long_value: int = ...
+    long_value: int | None = ...
     """
     When the `longValue` type is set, the value of the resource must be an
     extended precision floating-point type.
     """
-    integer_value: int = ...
+    integer_value: int | None = ...
     """
     When the `integerValue` type is set, the value of the resource must be
     an integer.
@@ -9010,7 +9010,7 @@ class ResourceRequirement(_SerdeShape):
     in the *Amazon Elastic Container Service Developer Guide*
     """
 
-    value: str = ...
+    value: str | None = ...
     """
     The value for the specified resource type.
 
@@ -9153,14 +9153,14 @@ class RunTaskInput(_SerdeShape):
     The number of instantiations of the specified task to place on your
     cluster. You can specify up to 10 tasks for each call.
     """
-    enable_ecs_managed_tags: bool = ...
+    enable_ecs_managed_tags: bool | None = ...
     """
     Specifies whether to use Amazon ECS managed tags for the task. For more
     information, see [Tagging Your Amazon ECS
     Resources](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
-    enable_execute_command: bool = ...
+    enable_execute_command: bool | None = ...
     """
     Determines whether to use the execute command functionality for the
     containers in this task. If `true`, this enables execute command
@@ -9780,7 +9780,7 @@ class Scale(_SerdeShape):
     keep running in the task set.
     """
 
-    value: float = ...
+    value: float | None = ...
     """
     The value, specified as a percent total of a service's `desiredCount`,
     to scale the task set. Accepted values are numbers between 0 and 100.
@@ -9926,7 +9926,7 @@ class Service(_SerdeShape):
     The status of the service. The valid values are `ACTIVE`, `DRAINING`, or
     `INACTIVE`.
     """
-    desired_count: int = ...
+    desired_count: int | None = ...
     """
     The desired number of instantiations of the task definition to keep
     running on the service. This value is specified when the service is
@@ -9935,9 +9935,9 @@ class Service(_SerdeShape):
     , and it can be modified with
     [UpdateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_UpdateService.html).
     """
-    running_count: int = ...
+    running_count: int | None = ...
     """The number of tasks in the cluster that are in the `RUNNING` state."""
-    pending_count: int = ...
+    pending_count: int | None = ...
     """The number of tasks in the cluster that are in the `PENDING` state."""
     launch_type: str | None = ...
     """
@@ -10087,7 +10087,7 @@ class Service(_SerdeShape):
     """
     created_by: str | None = ...
     """The principal that created the service."""
-    enable_ecs_managed_tags: bool = ...
+    enable_ecs_managed_tags: bool | None = ...
     """
     Determines whether to use Amazon ECS managed tags for the tasks in the
     service. For more information, see [Tagging Your Amazon ECS
@@ -10100,7 +10100,7 @@ class Service(_SerdeShape):
     service to the task. If no value is specified, the tags aren't
     propagated.
     """
-    enable_execute_command: bool = ...
+    enable_execute_command: bool | None = ...
     """
     Determines whether the execute command functionality is turned on for
     the service. If `true`, the execute command functionality is turned on
@@ -10314,7 +10314,7 @@ class ServiceConnectConfiguration(_SerdeShape):
     in the *Amazon Elastic Container Service Developer Guide*.
     """
 
-    enabled: bool = ...
+    enabled: bool | None = ...
     """Specifies whether to use Service Connect with this service."""
     namespace: str | None = ...
     """
@@ -10929,11 +10929,11 @@ class ServiceCurrentRevisionSummary(_SerdeShape):
 
     arn: str | None = ...
     """The ARN of the current service revision."""
-    requested_task_count: int = ...
+    requested_task_count: int | None = ...
     """The number of requested tasks in the current service revision"""
-    running_task_count: int = ...
+    running_task_count: int | None = ...
     """The number of running tasks of the current service revision"""
-    pending_task_count: int = ...
+    pending_task_count: int | None = ...
     """The number of pending tasks in the current service revision"""
 
 @dataclass(kw_only=True)
@@ -11169,12 +11169,12 @@ class ServiceDeploymentCircuitBreaker(_SerdeShape):
     The circuit breaker status. Amazon ECS is not using the circuit breaker
     for service deployment failures when the status is `DISABLED`.
     """
-    failure_count: int = ...
+    failure_count: int | None = ...
     """
     The number of times the circuit breaker detected a service deploymeny
     failure.
     """
-    threshold: int = ...
+    threshold: int | None = ...
     """
     The threshhold which determines that the service deployment failed.
 
@@ -11746,7 +11746,7 @@ class ServiceRevision(_SerdeShape):
     """The network configuration for a task or service."""
     container_images: list[ContainerImage] | None = ...
     """The container images the service revision uses."""
-    guard_duty_enabled: bool = ...
+    guard_duty_enabled: bool | None = ...
     """Indicates whether Runtime Monitoring is turned on."""
     service_connect_configuration: ServiceConnectConfiguration | None = ...
     """
@@ -11860,11 +11860,11 @@ class ServiceRevisionSummary(_SerdeShape):
 
     arn: str | None = ...
     """The ARN of the service revision."""
-    requested_task_count: int = ...
+    requested_task_count: int | None = ...
     """The number of requested tasks for the service revision."""
-    running_task_count: int = ...
+    running_task_count: int | None = ...
     """The number of running tasks for the service revision."""
-    pending_task_count: int = ...
+    pending_task_count: int | None = ...
     """The number of pending tasks for the service revision."""
     requested_test_traffic_weight: float | None = ...
     """
@@ -12071,14 +12071,14 @@ class StartTaskInput(_SerdeShape):
     instances where you would like to place your task. You can specify up to
     10 container instances.
     """
-    enable_ecs_managed_tags: bool = ...
+    enable_ecs_managed_tags: bool | None = ...
     """
     Specifies whether to use Amazon ECS managed tags for the task. For more
     information, see [Tagging Your Amazon ECS
     Resources](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
-    enable_execute_command: bool = ...
+    enable_execute_command: bool | None = ...
     """
     Whether or not the execute command functionality is turned on for the
     task. If `true`, this turns on the execute command functionality on all
@@ -12963,7 +12963,7 @@ class Task(_SerdeShape):
     The desired status of the task. For more information, see [Task
     Lifecycle](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-lifecycle.html).
     """
-    enable_execute_command: bool = ...
+    enable_execute_command: bool | None = ...
     """
     Determines whether execute command functionality is turned on for this
     task. If `true`, execute command functionality is turned on all the
@@ -13136,7 +13136,7 @@ class Task(_SerdeShape):
     """The Amazon Resource Name (ARN) of the task."""
     task_definition_arn: str | None = ...
     """The ARN of the task definition that creates the task."""
-    version: int = ...
+    version: int | None = ...
     """
     The version counter for the task. Every time a task experiences a change
     that starts a CloudWatch event, the version counter is incremented. If
@@ -13248,7 +13248,7 @@ class TaskDefinition(_SerdeShape):
     the same task on a single container instance when port mappings are
     used.
     """
-    revision: int = ...
+    revision: int | None = ...
     """
     The revision of the task in a particular family. The revision is a
     version number of a task definition in a family. When you register a

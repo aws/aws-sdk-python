@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -14,7 +14,7 @@ from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, SNSConfig
+from .config import Plugin, SNSConfig, SNSConfigOverrides
 
 from typing import TYPE_CHECKING
 
@@ -91,6 +91,14 @@ class SNSClient(AwsClient[SNSConfig]):
     For a list of available SDKs, go to [Tools for Amazon Web
     Services](http://aws.amazon.com/tools/).
     """
+
+    def __init__(
+        self,
+        config: SNSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[SNSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def add_permission(
@@ -2741,8 +2749,8 @@ class SNSClient(AwsClient[SNSConfig]):
             plugins,
         )
 
-    def _new_config(self) -> SNSConfig:
-        return SNSConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> SNSConfig:
+        return SNSConfig.resolve(**inputs)
 
     def _post_setup(self, config: SNSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

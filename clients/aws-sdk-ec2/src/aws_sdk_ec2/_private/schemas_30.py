@@ -167,6 +167,7 @@ _UTd = "UdpTimeout"
 _Prim = "Primary"
 _prim = "primary"
 _ITnte = "InterfaceType"
+_BW = "BandwidthWeighting"
 _RIa = "RamdiskId"
 _Mon = "Monitoring"
 _DAT = "DisableApiTermination"
@@ -213,6 +214,7 @@ _IPSpvr = "Ipv6PrefixSet"
 _iPSp = "ipv6PrefixSet"
 _eSS = "enaSrdSpecification"
 _eQC = "enaQueueCount"
+_bW = "bandwidthWeighting"
 _dAT = "disableApiTermination"
 _iISB = "instanceInitiatedShutdownBehavior"
 _uDs = "userData"
@@ -291,8 +293,6 @@ _iPsu = "isPublic"
 _Arc = "Architecture"
 _arch = "architecture"
 _ITIm = "ImportTaskIds"
-_IILCR = "ImportImageLicenseConfigurationResponse"
-_IILSLR = "ImportImageLicenseSpecificationListResponse"
 _SU = "SensitiveUrl"
 _UBD = "UserBucketDetails"
 _SDn = "SnapshotDetail"
@@ -444,6 +444,8 @@ _IIPLn = "InstanceIpv6PrefixList"
 _IPIA = "InstancePrivateIpAddress"
 _IPIAL = "InstancePrivateIpAddressList"
 _INI = "InstanceNetworkInterface"
+_INIL = "InstanceNetworkInterfaceList"
+_INPO = "InstanceNetworkPerformanceOptions"
 _DIOesc = "DescribeInstancesOutput"
 _cDIRomamazo = "com.amazonaws.ec2#DescribeInstancesResult"
 _Reser = "Reservations"
@@ -458,24 +460,6 @@ INSTANCE_ID_STRING_LIST: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.INSTANCE_ID, {_sN: _II}),),
-)
-
-IMPORT_IMAGE_LICENSE_CONFIGURATION_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _IILCR,
-    0,
-    (_LCA,),
-    ((lambda: schemas.STRING, {_aQN: _LCA, _sN: _lCA}),),
-)
-
-IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_RESPONSE: StaticSchema = (
-    16,
-    n0,
-    _IILSLR,
-    0,
-    (_me,),
-    ((IMPORT_IMAGE_LICENSE_CONFIGURATION_RESPONSE, {_sN: _i}),),
 )
 
 SENSITIVE_URL: StaticSchema = (3, n0, _SU, 4)
@@ -560,7 +544,10 @@ IMPORT_IMAGE_TASK: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _Sta, _sN: _sta}),
         (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_RESPONSE, {_aQN: _LSic, _sN: _lSic}),
+        (
+            lambda: schemas.IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_RESPONSE,
+            {_aQN: _LSic, _sN: _lSic},
+        ),
         (lambda: schemas.STRING, {_aQN: _UO, _sN: _uO}),
         (lambda: schemas.BOOT_MODE_VALUES, {_aQN: _BMo, _sN: _bMo}),
     ),
@@ -1814,4 +1801,22 @@ INSTANCE_NETWORK_INTERFACE: StaticSchema = (
         (CONNECTION_TRACKING_SPECIFICATION_RESPONSE, {_aQN: _CTC, _sN: _cTC}),
         (lambda: schemas.OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
     ),
+)
+
+INSTANCE_NETWORK_INTERFACE_LIST: StaticSchema = (
+    16,
+    n0,
+    _INIL,
+    0,
+    (_me,),
+    ((INSTANCE_NETWORK_INTERFACE, {_sN: _i}),),
+)
+
+INSTANCE_NETWORK_PERFORMANCE_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _INPO,
+    0,
+    (_BW,),
+    ((lambda: schemas.INSTANCE_BANDWIDTH_WEIGHTING, {_aQN: _BW, _sN: _bW}),),
 )

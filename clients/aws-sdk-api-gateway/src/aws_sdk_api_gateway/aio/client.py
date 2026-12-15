@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,7 @@ from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
 from .accept_header import accept_header_plugin
-from .config import AsyncAPIGatewayConfig, Plugin
+from .config import AsyncAPIGatewayConfig, AsyncAPIGatewayConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -161,6 +161,14 @@ class AsyncAPIGatewayClient(AsyncAwsClient[AsyncAPIGatewayConfig]):
     """
 
     _client_plugins = (accept_header_plugin,)
+
+    def __init__(
+        self,
+        config: AsyncAPIGatewayConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncAPIGatewayConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def create_api_key(
@@ -6080,8 +6088,8 @@ class AsyncAPIGatewayClient(AsyncAwsClient[AsyncAPIGatewayConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncAPIGatewayConfig:
-        return await AsyncAPIGatewayConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncAPIGatewayConfig:
+        return await AsyncAPIGatewayConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncAPIGatewayConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

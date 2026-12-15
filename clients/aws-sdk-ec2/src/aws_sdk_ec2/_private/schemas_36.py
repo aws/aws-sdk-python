@@ -46,10 +46,6 @@ _AZ = "AvailabilityZone"
 _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
-_II = "InstanceId"
-_iI = "instanceId"
-_AIt = "AttachmentId"
-_aIt = "attachmentId"
 _SG = "SecurityGroup"
 _SGe = "SecurityGroups"
 _AIS = "ActiveInstanceSet"
@@ -62,21 +58,14 @@ _sMt = "statusMessage"
 _desc = "description"
 _OA = "OutpostArn"
 _IAp = "Ipv6Addresses"
+_Ti = "Timestamp"
+_ti = "timestamp"
 _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
 _GIr = "GroupId"
 _gIr = "groupId"
-_NCI = "NetworkCardIndex"
-_EQC = "EnaQueueCount"
-_DI = "DeviceIndex"
-_dI = "deviceIndex"
-_nCI = "networkCardIndex"
 _VIo = "VolumeId"
-_DOT = "DeleteOnTermination"
-_dOT = "deleteOnTermination"
 _vIo = "volumeId"
-_ATtt = "AttachTime"
-_aTtt = "attachTime"
 _At = "Attachment"
 _atta = "attachment"
 _UIs = "UserId"
@@ -97,6 +86,7 @@ _sTt = "startTime"
 _Prog = "Progress"
 _prog = "progress"
 _SFRI = "SpotFleetRequestId"
+_SFRIp = "SpotFleetRequestIds"
 _sFRI = "spotFleetRequestId"
 _En = "Encrypted"
 _enc = "encrypted"
@@ -108,13 +98,10 @@ _STs = "SseType"
 _sTs = "sseType"
 _VSol = "VolumeSize"
 _vSo = "volumeSize"
-_IApv = "Ipv6Address"
 _SITe = "SecondaryInterfaceType"
 _SSIe = "SecondarySubnetId"
 _VM = "VlanMode"
 _SIeco = "SecondaryInterface"
-_iApv = "ipv6Address"
-_eQC = "enaQueueCount"
 _sSIe = "secondarySubnetId"
 _IASp = "Ipv6AddressSet"
 _iASp = "ipv6AddressSet"
@@ -133,8 +120,6 @@ _pAe = "peerAddress"
 _pBA = "peerBgpAsn"
 _CSon = "ConfigurationState"
 _cSo = "configurationState"
-_IOIn = "InstanceOwnerId"
-_iOIn = "instanceOwnerId"
 _MAa = "MacAddress"
 _mAa = "macAddress"
 _SDC = "SourceDestCheck"
@@ -188,6 +173,8 @@ _smithy = "smithy.waiters#waitable"
 _mR = "maxResults"
 _IC__ = "INSTANCE_CHANGE"
 _ETv = "EventType"
+_EIv = "EventInformation"
+_eIv = "eventInformation"
 _eTv = "eventType"
 _HRS = "HistoryRecordSet"
 _HRi = "HistoryRecords"
@@ -205,9 +192,6 @@ _SInap = "SnapshotIds"
 _SLVII = "ServiceLinkVirtualInterfaceId"
 _SLVIIe = "ServiceLinkVirtualInterfaceIds"
 _GIrou = "GroupIds"
-_SIAe = "SecondaryInterfaceAttachment"
-_SIIA = "SecondaryInterfaceIpv6Address"
-_SIIAL = "SecondaryInterfaceIpv6AddressList"
 _SIIAe = "SecondaryInterfaceIpv4Address"
 _SIIALe = "SecondaryInterfaceIpv4AddressList"
 _PIAriv = "PrivateIpv4Addresses"
@@ -406,46 +390,18 @@ _INFORMATION = "INFORMATION"
 _DSFRHMR = "DescribeSpotFleetRequestHistoryMaxResults"
 _DSFRHI = "DescribeSpotFleetRequestHistoryInput"
 _cDSFRHR = "com.amazonaws.ec2#DescribeSpotFleetRequestHistoryRequest"
+_HRis = "HistoryRecord"
 _DSFRHO = "DescribeSpotFleetRequestHistoryOutput"
 _cDSFRHRo = "com.amazonaws.ec2#DescribeSpotFleetRequestHistoryResponse"
 _DSFRH = "DescribeSpotFleetRequestHistory"
-
-SECONDARY_INTERFACE_ATTACHMENT: StaticSchema = (
-    18,
-    n0,
-    _SIAe,
-    0,
-    (_AIt, _ATtt, _DOT, _DI, _EQC, _II, _IOIn, _NCI, _Sta),
-    (
-        (lambda: schemas.STRING, {_aQN: _AIt, _sN: _aIt}),
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ATtt, _sN: _aTtt}),
-        (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
-        (lambda: schemas.INTEGER, {_aQN: _DI, _sN: _dI}),
-        (lambda: schemas.INTEGER, {_aQN: _EQC, _sN: _eQC}),
-        (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
-        (lambda: schemas.STRING, {_aQN: _IOIn, _sN: _iOIn}),
-        (lambda: schemas.INTEGER, {_aQN: _NCI, _sN: _nCI}),
-        (lambda: schemas.ATTACHMENT_STATUS, {_aQN: _Sta, _sN: _sta}),
-    ),
-)
-
-SECONDARY_INTERFACE_IPV6_ADDRESS: StaticSchema = (
-    18,
-    n0,
-    _SIIA,
-    0,
-    (_IApv,),
-    ((lambda: schemas.STRING, {_aQN: _IApv, _sN: _iApv}),),
-)
-
-SECONDARY_INTERFACE_IPV6_ADDRESS_LIST: StaticSchema = (
-    16,
-    n0,
-    _SIIAL,
-    0,
-    (_me,),
-    ((SECONDARY_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
-)
+_DSFRI = "DescribeSpotFleetRequestsInput"
+_cDSFRR = "com.amazonaws.ec2#DescribeSpotFleetRequestsRequest"
+_SFRCS = "SpotFleetRequestConfigSet"
+_DSFRO = "DescribeSpotFleetRequestsOutput"
+_cDSFRRo = "com.amazonaws.ec2#DescribeSpotFleetRequestsResponse"
+_SFRCp = "SpotFleetRequestConfigs"
+_sFRCS = "spotFleetRequestConfigSet"
+_DSFR = "DescribeSpotFleetRequests"
 
 SECONDARY_INTERFACE_IPV4_ADDRESS: StaticSchema = (
     18,
@@ -492,7 +448,7 @@ SECONDARY_INTERFACE: StaticSchema = (
     (
         (lambda: schemas.AVAILABILITY_ZONE_NAME, {_aQN: _AZ, _sN: _aZ}),
         (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
-        (SECONDARY_INTERFACE_ATTACHMENT, {_aQN: _At, _sN: _atta}),
+        (lambda: schemas.SECONDARY_INTERFACE_ATTACHMENT, {_aQN: _At, _sN: _atta}),
         (lambda: schemas.STRING, {_aQN: _MAa, _sN: _mAa}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (SECONDARY_INTERFACE_IPV4_ADDRESS_LIST, {_aQN: _PIASriv, _sN: _pIASri}),
@@ -505,7 +461,10 @@ SECONDARY_INTERFACE: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _SDC, _sN: _sDC}),
         (lambda: schemas.SECONDARY_INTERFACE_STATUS, {_aQN: _Sta, _sN: _sta}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (SECONDARY_INTERFACE_IPV6_ADDRESS_LIST, {_aQN: _IASp, _sN: _iASp}),
+        (
+            lambda: schemas.SECONDARY_INTERFACE_IPV6_ADDRESS_LIST,
+            {_aQN: _IASp, _sN: _iASp},
+        ),
         (lambda: schemas.SECONDARY_INTERFACE_VLAN_MODE, {_aQN: _VM, _sN: _vM}),
     ),
 )
@@ -2079,7 +2038,7 @@ DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_OUTPUT: StaticSchema = (
     {_sSI: _cDSFRHRo, _smit: None},
     (_HRi, _LET, _NTex, _SFRI, _ST),
     (
-        (lambda: schemas.HISTORY_RECORDS, {_aQN: _HRS, _sN: _hRS}),
+        (lambda: HISTORY_RECORDS, {_aQN: _HRS, _sN: _hRS}),
         (lambda: schemas.DATE_TIME, {_aQN: _LET, _sN: _lET}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
         (lambda: schemas.STRING, {_aQN: _SFRI, _sN: _sFRI}),
@@ -2094,5 +2053,63 @@ DESCRIBE_SPOT_FLEET_REQUEST_HISTORY: StaticOperationSchema = (
     0,
     DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_INPUT,
     DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_OUTPUT,
+    (),
+)
+
+HISTORY_RECORD: StaticSchema = (
+    18,
+    n0,
+    _HRis,
+    0,
+    (_EIv, _ETv, _Ti),
+    (
+        (lambda: schemas.EVENT_INFORMATION, {_aQN: _EIv, _sN: _eIv}),
+        (EVENT_TYPE, {_aQN: _ETv, _sN: _eTv}),
+        (lambda: schemas.DATE_TIME, {_aQN: _Ti, _sN: _ti}),
+    ),
+)
+
+HISTORY_RECORDS: StaticSchema = (
+    16,
+    n0,
+    _HRi,
+    0,
+    (_me,),
+    ((HISTORY_RECORD, {_sN: _i}),),
+)
+
+DESCRIBE_SPOT_FLEET_REQUESTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DSFRI,
+    {_sSI: _cDSFRR, _sm: None},
+    (_DR, _SFRIp, _NTex, _MR),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+        (lambda: schemas.SPOT_FLEET_REQUEST_ID_LIST, {_aQN: _SFRI, _sN: _sFRI}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+    ),
+)
+
+DESCRIBE_SPOT_FLEET_REQUESTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DSFRO,
+    {_sSI: _cDSFRRo, _smit: None},
+    (_NTex, _SFRCp),
+    (
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+        (lambda: schemas.SPOT_FLEET_REQUEST_CONFIG_SET, {_aQN: _SFRCS, _sN: _sFRCS}),
+    ),
+)
+
+DESCRIBE_SPOT_FLEET_REQUESTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DSFR,
+    0,
+    DESCRIBE_SPOT_FLEET_REQUESTS_INPUT,
+    DESCRIBE_SPOT_FLEET_REQUESTS_OUTPUT,
     (),
 )

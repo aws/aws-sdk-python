@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -14,7 +14,11 @@ from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncCloudFrontKeyValueStoreConfig, Plugin
+from .config import (
+    AsyncCloudFrontKeyValueStoreConfig,
+    AsyncCloudFrontKeyValueStoreConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -41,6 +45,14 @@ class AsyncCloudFrontKeyValueStoreClient(
     KeyValueStore](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html)
     in the *Amazon CloudFront Developer Guide*.
     """
+
+    def __init__(
+        self,
+        config: AsyncCloudFrontKeyValueStoreConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncCloudFrontKeyValueStoreConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def delete_key(
@@ -352,8 +364,10 @@ class AsyncCloudFrontKeyValueStoreClient(
             plugins,
         )
 
-    async def _new_config(self) -> AsyncCloudFrontKeyValueStoreConfig:
-        return await AsyncCloudFrontKeyValueStoreConfig.resolve()
+    async def _new_config(
+        self, inputs: dict[str, Any]
+    ) -> AsyncCloudFrontKeyValueStoreConfig:
+        return await AsyncCloudFrontKeyValueStoreConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncCloudFrontKeyValueStoreConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

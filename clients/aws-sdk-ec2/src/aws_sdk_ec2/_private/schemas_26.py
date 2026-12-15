@@ -365,6 +365,7 @@ _PCSS = "PostureComplianceStatusSet"
 _pCSS = "postureComplianceStatusSet"
 _APLET = "AuthorizationPolicyLastEvaluatedTime"
 _aPLET = "authorizationPolicyLastEvaluatedTime"
+_CVCSl = "ClientVpnConnectionSet"
 _DCVCO = "DescribeClientVpnConnectionsOutput"
 _cDCVCRo = "com.amazonaws.ec2#DescribeClientVpnConnectionsResult"
 _Conn = "Connections"
@@ -1378,7 +1379,7 @@ DESCRIBE_CLIENT_VPN_CONNECTIONS_OUTPUT: StaticSchema = (
     {_sSI: _cDCVCRo, _smit: None},
     (_Conn, _NTex),
     (
-        (lambda: schemas.CLIENT_VPN_CONNECTION_SET, {_aQN: _Conn, _sN: _conn}),
+        (lambda: CLIENT_VPN_CONNECTION_SET, {_aQN: _Conn, _sN: _conn}),
         (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1455,4 +1456,13 @@ CLIENT_VPN_CONNECTION: StaticSchema = (
         (lambda: schemas.VALUE_STRING_LIST, {_aQN: _PCSS, _sN: _pCSS}),
         (lambda: schemas.STRING, {_aQN: _APLET, _sN: _aPLET}),
     ),
+)
+
+CLIENT_VPN_CONNECTION_SET: StaticSchema = (
+    16,
+    n0,
+    _CVCSl,
+    0,
+    (_me,),
+    ((CLIENT_VPN_CONNECTION, {_sN: _i}),),
 )

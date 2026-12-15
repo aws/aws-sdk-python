@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -21,7 +21,7 @@ from ..models import (
     StartMedicalScribeListeningSessionOutput,
     _MedicalScribeOutputStreamDeserializer,
 )
-from .config import AsyncConnectHealthConfig, Plugin
+from .config import AsyncConnectHealthConfig, AsyncConnectHealthConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -70,6 +70,14 @@ class AsyncConnectHealthClient(AsyncAwsClient[AsyncConnectHealthConfig]):
     We recommend that you use the AWS SDKs to make programmatic API calls to
     Amazon Connect Health.
     """
+
+    def __init__(
+        self,
+        config: AsyncConnectHealthConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncConnectHealthConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def activate_subscription(
@@ -1285,8 +1293,8 @@ class AsyncConnectHealthClient(AsyncAwsClient[AsyncConnectHealthConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncConnectHealthConfig:
-        return await AsyncConnectHealthConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncConnectHealthConfig:
+        return await AsyncConnectHealthConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncConnectHealthConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

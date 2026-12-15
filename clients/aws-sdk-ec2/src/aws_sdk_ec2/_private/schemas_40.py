@@ -19,7 +19,10 @@ _sm = "smithy.api#input"
 _sO = "smithy.api#clientOptional"
 _smi = "smithy.api#required"
 _DR = "DryRun"
+_ATd = "AddressTransfer"
+_AI = "AllocationId"
 _smit = "smithy.api#output"
+_aT = "addressTransfer"
 _R = "Return"
 _r = "return"
 _TGAI = "TransitGatewayAttachmentId"
@@ -64,7 +67,6 @@ _lUT = "lastUpdateTimestamp"
 _sIe = "serviceId"
 _Rea = "Reason"
 _rea = "reason"
-_of = "off"
 _CTl = "ClientToken"
 _sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
@@ -101,10 +103,6 @@ _ATtt = "AttachTime"
 _aTtt = "attachTime"
 _VGI = "VpnGatewayId"
 _Fo = "Force"
-_bb = "block_bidirectional"
-_bb_ = "block-bidirectional"
-_bi = "block_ingress"
-_bi_ = "block-ingress"
 _IGBM = "InternetGatewayBlockMode"
 _iGBM = "internetGatewayBlockMode"
 _VECI = "VpcEncryptionControlId"
@@ -165,23 +163,12 @@ _MR = "MaxResults"
 _nT = "nextToken"
 _smithy = "smithy.waiters#waitable"
 _mR = "maxResults"
-_VBPAEL = "VpcBlockPublicAccessExclusionList"
-_DVBPAOI = "DescribeVpcBlockPublicAccessOptionsInput"
-_cDVBPAOR = "com.amazonaws.ec2#DescribeVpcBlockPublicAccessOptionsRequest"
-_VBPAEA = "VpcBlockPublicAccessExclusionsAllowed"
-_allo = "allowed"
-_na_______ = "not_allowed"
-_na________ = "not-allowed"
 _VBPAS = "VpcBlockPublicAccessState"
 _VBPAO = "VpcBlockPublicAccessOptions"
 _ARw = "AwsRegion"
 _aRw = "awsRegion"
 _EAx = "ExclusionsAllowed"
 _eAx = "exclusionsAllowed"
-_DVBPAOO = "DescribeVpcBlockPublicAccessOptionsOutput"
-_cDVBPAORo = "com.amazonaws.ec2#DescribeVpcBlockPublicAccessOptionsResult"
-_vBPAO = "vpcBlockPublicAccessOptions"
-_DVBPAO = "DescribeVpcBlockPublicAccessOptions"
 _VCLIL = "VpcClassicLinkIdList"
 _DVCLI = "DescribeVpcClassicLinkInput"
 _cDVCLR = "com.amazonaws.ec2#DescribeVpcClassicLinkRequest"
@@ -396,61 +383,22 @@ _DVIet = "DetachVolumeInput"
 _cDVRomamaz = "com.amazonaws.ec2#DetachVolumeRequest"
 _DVOet = "DetachVolumeOutput"
 _DVet = "DetachVolume"
-
-VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION_LIST: StaticSchema = (
-    16,
-    n0,
-    _VBPAEL,
-    0,
-    (_me,),
-    ((lambda: schemas.VPC_BLOCK_PUBLIC_ACCESS_EXCLUSION, {_sN: _i}),),
-)
-
-DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DVBPAOI,
-    {_sSI: _cDVBPAOR, _sm: None},
-    (_DR,),
-    ((lambda: schemas.BOOLEAN, 0),),
-)
-
-DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DVBPAOO,
-    {_sSI: _cDVBPAORo, _smit: None},
-    (_VBPAO,),
-    ((lambda: VPC_BLOCK_PUBLIC_ACCESS_OPTIONS, {_aQN: _VBPAO, _sN: _vBPAO}),),
-)
-
-DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _DVBPAO,
-    0,
-    DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_INPUT,
-    DESCRIBE_VPC_BLOCK_PUBLIC_ACCESS_OPTIONS_OUTPUT,
-    (),
-)
-
-VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_ALLOWED: StaticSchema = (
-    14,
-    n0,
-    _VBPAEA,
-    0,
-    (_allo, _na_______),
-    ((-1, {_sV: _allo}), (-1, {_sV: _na________})),
-)
-
-INTERNET_GATEWAY_BLOCK_MODE: StaticSchema = (
-    14,
-    n0,
-    _IGBM,
-    0,
-    (_of, _bb, _bi),
-    ((-1, {_sV: _of}), (-1, {_sV: _bb_}), (-1, {_sV: _bi_})),
-)
+_DVGIet = "DetachVpnGatewayInput"
+_cDVGRoma = "com.amazonaws.ec2#DetachVpnGatewayRequest"
+_DVGOet = "DetachVpnGatewayOutput"
+_DVGet = "DetachVpnGateway"
+_DATIi = "DisableAddressTransferInput"
+_cDATRom = "com.amazonaws.ec2#DisableAddressTransferRequest"
+_DATOi = "DisableAddressTransferOutput"
+_cDATRoma = "com.amazonaws.ec2#DisableAddressTransferResult"
+_DATi = "DisableAddressTransfer"
+_DAISI = "DisableAllowedImagesSettingsInput"
+_cDAISR = "com.amazonaws.ec2#DisableAllowedImagesSettingsRequest"
+_DAISO = "DisableAllowedImagesSettingsOutput"
+_cDAISRo = "com.amazonaws.ec2#DisableAllowedImagesSettingsResult"
+_AISS = "AllowedImagesSettingsState"
+_aISS = "allowedImagesSettingsState"
+_DAIS = "DisableAllowedImagesSettings"
 
 VPC_BLOCK_PUBLIC_ACCESS_STATE: StaticSchema = (
     14,
@@ -471,11 +419,14 @@ VPC_BLOCK_PUBLIC_ACCESS_OPTIONS: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _AAIw, _sN: _aAI}),
         (lambda: schemas.STRING, {_aQN: _ARw, _sN: _aRw}),
         (VPC_BLOCK_PUBLIC_ACCESS_STATE, {_aQN: _St, _sN: _st}),
-        (INTERNET_GATEWAY_BLOCK_MODE, {_aQN: _IGBM, _sN: _iGBM}),
+        (lambda: schemas.INTERNET_GATEWAY_BLOCK_MODE, {_aQN: _IGBM, _sN: _iGBM}),
         (lambda: schemas.STRING, {_aQN: _Rea, _sN: _rea}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LUT, _sN: _lUT}),
         (lambda: schemas.MANAGED_BY, {_aQN: _MB, _sN: _mB}),
-        (VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_ALLOWED, {_aQN: _EAx, _sN: _eAx}),
+        (
+            lambda: schemas.VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_ALLOWED,
+            {_aQN: _EAx, _sN: _eAx},
+        ),
     ),
 )
 
@@ -1789,5 +1740,94 @@ DETACH_VOLUME: StaticOperationSchema = (
     0,
     DETACH_VOLUME_INPUT,
     DETACH_VOLUME_OUTPUT,
+    (),
+)
+
+DETACH_VPN_GATEWAY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVGIet,
+    {_sSI: _cDVGRoma, _sm: None},
+    (_VI, _VGI, _DR),
+    (
+        (lambda: schemas.VPC_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.VPN_GATEWAY_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+    ),
+)
+
+DETACH_VPN_GATEWAY_OUTPUT: StaticSchema = (18, n0, _DVGOet, {_sSI: _sU, _smit: None})
+
+DETACH_VPN_GATEWAY: StaticOperationSchema = (
+    23,
+    n0,
+    _DVGet,
+    0,
+    DETACH_VPN_GATEWAY_INPUT,
+    DETACH_VPN_GATEWAY_OUTPUT,
+    (),
+)
+
+DISABLE_ADDRESS_TRANSFER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DATIi,
+    {_sSI: _cDATRom, _sm: None},
+    (_AI, _DR),
+    (
+        (lambda: schemas.ALLOCATION_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DISABLE_ADDRESS_TRANSFER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DATOi,
+    {_sSI: _cDATRoma, _smit: None},
+    (_ATd,),
+    ((lambda: schemas.ADDRESS_TRANSFER, {_aQN: _ATd, _sN: _aT}),),
+)
+
+DISABLE_ADDRESS_TRANSFER: StaticOperationSchema = (
+    23,
+    n0,
+    _DATi,
+    0,
+    DISABLE_ADDRESS_TRANSFER_INPUT,
+    DISABLE_ADDRESS_TRANSFER_OUTPUT,
+    (),
+)
+
+DISABLE_ALLOWED_IMAGES_SETTINGS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAISI,
+    {_sSI: _cDAISR, _sm: None},
+    (_DR,),
+    ((lambda: schemas.BOOLEAN, 0),),
+)
+
+DISABLE_ALLOWED_IMAGES_SETTINGS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAISO,
+    {_sSI: _cDAISRo, _smit: None},
+    (_AISS,),
+    (
+        (
+            lambda: schemas.ALLOWED_IMAGES_SETTINGS_DISABLED_STATE,
+            {_aQN: _AISS, _sN: _aISS},
+        ),
+    ),
+)
+
+DISABLE_ALLOWED_IMAGES_SETTINGS: StaticOperationSchema = (
+    23,
+    n0,
+    _DAIS,
+    0,
+    DISABLE_ALLOWED_IMAGES_SETTINGS_INPUT,
+    DISABLE_ALLOWED_IMAGES_SETTINGS_OUTPUT,
     (),
 )

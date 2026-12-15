@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -14,7 +14,11 @@ from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncBedrockDataAutomationConfig, Plugin
+from .config import (
+    AsyncBedrockDataAutomationConfig,
+    AsyncBedrockDataAutomationConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -57,6 +61,14 @@ class AsyncBedrockDataAutomationClient(
     AsyncAwsClient[AsyncBedrockDataAutomationConfig]
 ):
     """Amazon Bedrock Data Automation BuildTime"""
+
+    def __init__(
+        self,
+        config: AsyncBedrockDataAutomationConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncBedrockDataAutomationConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def copy_blueprint_stage(
@@ -1542,8 +1554,10 @@ class AsyncBedrockDataAutomationClient(
             plugins,
         )
 
-    async def _new_config(self) -> AsyncBedrockDataAutomationConfig:
-        return await AsyncBedrockDataAutomationConfig.resolve()
+    async def _new_config(
+        self, inputs: dict[str, Any]
+    ) -> AsyncBedrockDataAutomationConfig:
+        return await AsyncBedrockDataAutomationConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncBedrockDataAutomationConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

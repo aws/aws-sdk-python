@@ -54,11 +54,12 @@ test-unit:
 	uv run --no-project --python $(PYTHON_VERSION) --with pytest python -m pytest scripts/release/tests -q
 
 test-functional:
+	# Generated smoke tests call live services and need a smoke_client fixture, so they do not run here.
 	# pytest exits 5 when a generated protocol test file has no cases.
 	@set -e; for p in $(PROJECTS); do \
-		[ -n "$$(find $$p/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' 2>/dev/null)" ] || continue; \
+		[ -n "$$(find $$p/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' -not -path '*/tests/smoke/*' 2>/dev/null)" ] || continue; \
 		echo "== $$p"; \
-		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration || [ $$? -eq 5 ]; \
+		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration --ignore=$$p/tests/smoke || [ $$? -eq 5 ]; \
 	done
 
 # Each project tests its own service, so projects run at once. -k runs every project

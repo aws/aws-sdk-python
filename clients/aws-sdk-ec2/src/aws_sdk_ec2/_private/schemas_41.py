@@ -20,11 +20,8 @@ _smi = "smithy.api#required"
 _DR = "DryRun"
 _p = "pending"
 _d = "disabled"
-_ATd = "AddressTransfer"
 _PI = "PublicIp"
-_AI = "AllocationId"
 _smit = "smithy.api#output"
-_aT = "addressTransfer"
 _CRI = "CapacityReservationId"
 _R = "Return"
 _r = "return"
@@ -99,13 +96,15 @@ _ATss = "AssociationTarget"
 _IEW = "InstanceEventWindow"
 _iEW = "instanceEventWindow"
 _aA = "asnAssociation"
+_IRDAI = "IpamResourceDiscoveryAssociationId"
+_IRDA = "IpamResourceDiscoveryAssociation"
+_iRDA = "ipamResourceDiscoveryAssociation"
 _SIn = "SnapshotId"
 _RSI = "RouteServerId"
 _rSI = "routeServerId"
 _RTIo = "RouteTableId"
 _rTIo = "routeTableId"
 _IIm = "ImageId"
-_VGI = "VpnGatewayId"
 _Fo = "Force"
 _iIm = "imageId"
 _SSI = "SourceSnapshotId"
@@ -146,22 +145,6 @@ _DTi = "DisablingTime"
 _dTi = "disablingTime"
 _DTis = "DisabledTime"
 _dTis = "disabledTime"
-_DVGIet = "DetachVpnGatewayInput"
-_cDVGRoma = "com.amazonaws.ec2#DetachVpnGatewayRequest"
-_DVGOet = "DetachVpnGatewayOutput"
-_DVGet = "DetachVpnGateway"
-_DATIi = "DisableAddressTransferInput"
-_cDATRom = "com.amazonaws.ec2#DisableAddressTransferRequest"
-_DATOi = "DisableAddressTransferOutput"
-_cDATRoma = "com.amazonaws.ec2#DisableAddressTransferResult"
-_DATi = "DisableAddressTransfer"
-_DAISI = "DisableAllowedImagesSettingsInput"
-_cDAISR = "com.amazonaws.ec2#DisableAllowedImagesSettingsRequest"
-_DAISO = "DisableAllowedImagesSettingsOutput"
-_cDAISRo = "com.amazonaws.ec2#DisableAllowedImagesSettingsResult"
-_AISS = "AllowedImagesSettingsState"
-_aISS = "allowedImagesSettingsState"
-_DAIS = "DisableAllowedImagesSettings"
 _DASCSI = "DisableApplicationStatusCheckSuppressionInput"
 _cDASCSR = "com.amazonaws.ec2#DisableApplicationStatusCheckSuppressionRequest"
 _SSRO = "SuccessfulSuppressionResponseObject"
@@ -180,6 +163,17 @@ _cDANPMSRoma = "com.amazonaws.ec2#DisableAwsNetworkPerformanceMetricSubscription
 _Ou = "Output"
 _outp = "output"
 _DANPMSi = "DisableAwsNetworkPerformanceMetricSubscription"
+_DAOFI = "DisableAwsOrganizationsFeatureInput"
+_cDAOFR = "com.amazonaws.ec2#DisableAwsOrganizationsFeatureRequest"
+_Fe = "Feature"
+_DAOFO = "DisableAwsOrganizationsFeatureOutput"
+_cDAOFRo = "com.amazonaws.ec2#DisableAwsOrganizationsFeatureResult"
+_DAOF = "DisableAwsOrganizationsFeature"
+_DAOMI = "DisableAwsOrganizationsManagementInput"
+_cDAOMR = "com.amazonaws.ec2#DisableAwsOrganizationsManagementRequest"
+_DAOMO = "DisableAwsOrganizationsManagementOutput"
+_cDAOMRo = "com.amazonaws.ec2#DisableAwsOrganizationsManagementResult"
+_DAOM = "DisableAwsOrganizationsManagement"
 _DCMI = "DisableCapacityManagerInput"
 _cDCMR = "com.amazonaws.ec2#DisableCapacityManagerRequest"
 _CMSa = "CapacityManagerStatus"
@@ -348,95 +342,11 @@ _cDIBRomam = "com.amazonaws.ec2#DisassociateIpamByoasnRequest"
 _DIBOi = "DisassociateIpamByoasnOutput"
 _cDIBRomama = "com.amazonaws.ec2#DisassociateIpamByoasnResult"
 _DIBi = "DisassociateIpamByoasn"
-
-DETACH_VPN_GATEWAY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DVGIet,
-    {_sSI: _cDVGRoma, _sm: None},
-    (_VI, _VGI, _DR),
-    (
-        (lambda: schemas.VPC_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.VPN_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-    ),
-)
-
-DETACH_VPN_GATEWAY_OUTPUT: StaticSchema = (18, n0, _DVGOet, {_sSI: _sU, _smit: None})
-
-DETACH_VPN_GATEWAY: StaticOperationSchema = (
-    23,
-    n0,
-    _DVGet,
-    0,
-    DETACH_VPN_GATEWAY_INPUT,
-    DETACH_VPN_GATEWAY_OUTPUT,
-    (),
-)
-
-DISABLE_ADDRESS_TRANSFER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DATIi,
-    {_sSI: _cDATRom, _sm: None},
-    (_AI, _DR),
-    (
-        (lambda: schemas.ALLOCATION_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DISABLE_ADDRESS_TRANSFER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DATOi,
-    {_sSI: _cDATRoma, _smit: None},
-    (_ATd,),
-    ((lambda: schemas.ADDRESS_TRANSFER, {_aQN: _ATd, _sN: _aT}),),
-)
-
-DISABLE_ADDRESS_TRANSFER: StaticOperationSchema = (
-    23,
-    n0,
-    _DATi,
-    0,
-    DISABLE_ADDRESS_TRANSFER_INPUT,
-    DISABLE_ADDRESS_TRANSFER_OUTPUT,
-    (),
-)
-
-DISABLE_ALLOWED_IMAGES_SETTINGS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAISI,
-    {_sSI: _cDAISR, _sm: None},
-    (_DR,),
-    ((lambda: schemas.BOOLEAN, 0),),
-)
-
-DISABLE_ALLOWED_IMAGES_SETTINGS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAISO,
-    {_sSI: _cDAISRo, _smit: None},
-    (_AISS,),
-    (
-        (
-            lambda: schemas.ALLOWED_IMAGES_SETTINGS_DISABLED_STATE,
-            {_aQN: _AISS, _sN: _aISS},
-        ),
-    ),
-)
-
-DISABLE_ALLOWED_IMAGES_SETTINGS: StaticOperationSchema = (
-    23,
-    n0,
-    _DAIS,
-    0,
-    DISABLE_ALLOWED_IMAGES_SETTINGS_INPUT,
-    DISABLE_ALLOWED_IMAGES_SETTINGS_OUTPUT,
-    (),
-)
+_DIRDIi = "DisassociateIpamResourceDiscoveryInput"
+_cDIRDRomam = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryRequest"
+_DIRDOi = "DisassociateIpamResourceDiscoveryOutput"
+_cDIRDRomama = "com.amazonaws.ec2#DisassociateIpamResourceDiscoveryResult"
+_DIRDi = "DisassociateIpamResourceDiscovery"
 
 DISABLE_APPLICATION_STATUS_CHECK_SUPPRESSION_INPUT: StaticSchema = (
     18,
@@ -549,6 +459,65 @@ DISABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION: StaticOperationSchema = (
     0,
     DISABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION_INPUT,
     DISABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION_OUTPUT,
+    (),
+)
+
+DISABLE_AWS_ORGANIZATIONS_FEATURE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAOFI,
+    {_sSI: _cDAOFR, _sm: None},
+    (_Fe, _DR),
+    (
+        (lambda: schemas.AWS_ORGANIZATIONS_FEATURE, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DISABLE_AWS_ORGANIZATIONS_FEATURE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAOFO,
+    {_sSI: _cDAOFRo, _smit: None},
+    (_R,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
+)
+
+DISABLE_AWS_ORGANIZATIONS_FEATURE: StaticOperationSchema = (
+    23,
+    n0,
+    _DAOF,
+    0,
+    DISABLE_AWS_ORGANIZATIONS_FEATURE_INPUT,
+    DISABLE_AWS_ORGANIZATIONS_FEATURE_OUTPUT,
+    (),
+)
+
+DISABLE_AWS_ORGANIZATIONS_MANAGEMENT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAOMI,
+    {_sSI: _cDAOMR, _sm: None},
+    (_DR,),
+    ((lambda: schemas.BOOLEAN, 0),),
+)
+
+DISABLE_AWS_ORGANIZATIONS_MANAGEMENT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAOMO,
+    {_sSI: _cDAOMRo, _smit: None},
+    (_R,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _R, _sN: _r}),),
+)
+
+DISABLE_AWS_ORGANIZATIONS_MANAGEMENT: StaticOperationSchema = (
+    23,
+    n0,
+    _DAOM,
+    0,
+    DISABLE_AWS_ORGANIZATIONS_MANAGEMENT_INPUT,
+    DISABLE_AWS_ORGANIZATIONS_MANAGEMENT_OUTPUT,
     (),
 )
 
@@ -1532,5 +1501,39 @@ DISASSOCIATE_IPAM_BYOASN: StaticOperationSchema = (
     0,
     DISASSOCIATE_IPAM_BYOASN_INPUT,
     DISASSOCIATE_IPAM_BYOASN_OUTPUT,
+    (),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIRDIi,
+    {_sSI: _cDIRDRomam, _sm: None},
+    (_DR, _IRDAI),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (
+            lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION_ID,
+            {_sO: None, _smi: None},
+        ),
+    ),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIRDOi,
+    {_sSI: _cDIRDRomama, _smit: None},
+    (_IRDA,),
+    ((lambda: schemas.IPAM_RESOURCE_DISCOVERY_ASSOCIATION, {_aQN: _IRDA, _sN: _iRDA}),),
+)
+
+DISASSOCIATE_IPAM_RESOURCE_DISCOVERY: StaticOperationSchema = (
+    23,
+    n0,
+    _DIRDi,
+    0,
+    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_INPUT,
+    DISASSOCIATE_IPAM_RESOURCE_DISCOVERY_OUTPUT,
     (),
 )

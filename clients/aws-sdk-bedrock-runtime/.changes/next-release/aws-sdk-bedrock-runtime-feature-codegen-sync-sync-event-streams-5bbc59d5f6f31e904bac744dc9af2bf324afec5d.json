@@ -1,0 +1,4 @@
+{
+  "type": "feature",
+  "description": "`BedrockRuntimeClient` now has the `converse_stream` and `invoke_model_with_response_stream` operations, which return an `OutputEventStream` that you read with a `for` loop. `invoke_model_with_bidirectional_stream`, which also sends events, is still on `AsyncBedrockRuntimeClient` only."
+}

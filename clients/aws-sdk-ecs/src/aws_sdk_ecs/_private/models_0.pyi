@@ -1027,7 +1027,7 @@ class CapacityProviderStrategyItem(_SerdeShape):
 
     capacity_provider: str
     """The short name of the capacity provider."""
-    weight: int = ...
+    weight: int | None = ...
     """
     The *weight* value designates the relative percentage of the total
     number of tasks launched that should use the specified capacity
@@ -1071,7 +1071,7 @@ class CapacityProviderStrategyItem(_SerdeShape):
     capacityProviderB has weight `4`, then for every 1 task on A, 4 tasks
     will run on B.
     """
-    base: int = ...
+    base: int | None = ...
     """
     The *base* value designates how many tasks, at a minimum, to run on the
     specified capacity provider for each service. Only one capacity provider
@@ -1306,16 +1306,16 @@ class Cluster(_SerdeShape):
         this behavior is subject to change in the future. We don't
         recommend that you rely on `INACTIVE` clusters persisting.
     """
-    registered_container_instances_count: int = ...
+    registered_container_instances_count: int | None = ...
     """
     The number of container instances registered into the cluster. This
     includes container instances in both `ACTIVE` and `DRAINING` status.
     """
-    running_tasks_count: int = ...
+    running_tasks_count: int | None = ...
     """The number of tasks in the cluster that are in the `RUNNING` state."""
-    pending_tasks_count: int = ...
+    pending_tasks_count: int | None = ...
     """The number of tasks in the cluster that are in the `PENDING` state."""
-    active_services_count: int = ...
+    active_services_count: int | None = ...
     """
     The number of services that are running on the cluster in an `ACTIVE`
     state. You can view these services with
@@ -1874,7 +1874,7 @@ class ContainerDefinition(_SerdeShape):
     """
     repository_credentials: RepositoryCredentials | None = ...
     """The private repository authentication credentials to use."""
-    cpu: int = ...
+    cpu: int | None = ...
     """
     The number of `cpu` units reserved for the container. This parameter
     maps to `CpuShares` in the docker container create command and the
@@ -3438,7 +3438,7 @@ class ContainerInstance(_SerdeShape):
     """
     capacity_provider_name: str | None = ...
     """The capacity provider that's associated with the container instance."""
-    version: int = ...
+    version: int | None = ...
     """
     The version counter for the container instance. Every time a container
     instance experiences a change that triggers a CloudWatch event, the
@@ -3502,19 +3502,19 @@ class ContainerInstance(_SerdeShape):
     """
     status_reason: str | None = ...
     """The reason that the container instance reached its current status."""
-    agent_connected: bool = ...
+    agent_connected: bool | None = ...
     """
     This parameter returns `true` if the agent is connected to Amazon ECS.
     An instance with an agent that may be unhealthy or stopped return
     `false`. Only instances connected to an agent can accept task placement
     requests.
     """
-    running_tasks_count: int = ...
+    running_tasks_count: int | None = ...
     """
     The number of tasks on the container instance that have a desired status
     (`desiredStatus`) of `RUNNING`.
     """
-    pending_tasks_count: int = ...
+    pending_tasks_count: int | None = ...
     """
     The number of tasks on the container instance that are in the `PENDING`
     status.
@@ -4354,14 +4354,14 @@ class CreateDaemonInput(_SerdeShape):
     [TagResource](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TagResource.html)
     API action.
     """
-    enable_ecs_managed_tags: bool = ...
+    enable_ecs_managed_tags: bool | None = ...
     """
     Specifies whether to turn on Amazon ECS managed tags for the tasks in
     the daemon. For more information, see [Tagging your Amazon ECS
     resources](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
-    enable_execute_command: bool = ...
+    enable_execute_command: bool | None = ...
     """
     Determines whether the execute command functionality is turned on for
     the daemon. If `true`, the execute command functionality is turned on
@@ -5434,7 +5434,7 @@ class CreateServiceInput(_SerdeShape):
       with this prefix. Tags with this prefix do not count against your tags
       per resource limit.
     """
-    enable_ecs_managed_tags: bool = ...
+    enable_ecs_managed_tags: bool | None = ...
     """
     Specifies whether to turn on Amazon ECS managed tags for the tasks
     within the service. For more information, see [Tagging your Amazon ECS
@@ -5460,7 +5460,7 @@ class CreateServiceInput(_SerdeShape):
 
     The default is `NONE`.
     """
-    enable_execute_command: bool = ...
+    enable_execute_command: bool | None = ...
     """
     Determines whether the execute command functionality is turned on for
     the service. If `true`, this enables execute command functionality on
@@ -6227,7 +6227,7 @@ class DaemonAlarmConfiguration(_SerdeShape):
 
     alarm_names: list[str] | None = ...
     """The CloudWatch alarm names to monitor during a daemon deployment."""
-    enable: bool = ...
+    enable: bool | None = ...
     """
     Determines whether to use the CloudWatch alarm option in the daemon
     deployment process. The default value is `false`.
@@ -6250,9 +6250,9 @@ class DaemonCapacityProvider(_SerdeShape):
 
     arn: str | None = ...
     """The Amazon Resource Name (ARN) of the capacity provider."""
-    running_count: int = ...
+    running_count: int | None = ...
     """The number of daemon tasks running on this capacity provider."""
-    without_daemon_count: int = ...
+    without_daemon_count: int | None = ...
     """
     The number of instances on this capacity provider that are running
     without the daemon task. This applies to daemons that aren't critical,
@@ -6268,7 +6268,7 @@ class DaemonCircuitBreaker(_SerdeShape):
     deployment has failed.
     """
 
-    failure_count: int = ...
+    failure_count: int | None = ...
     """
     The number of times the circuit breaker detected a daemon deployment
     failure.
@@ -6278,7 +6278,7 @@ class DaemonCircuitBreaker(_SerdeShape):
     The circuit breaker status. Amazon ECS is not using the circuit breaker
     for daemon deployment failures when the status is `DISABLED`.
     """
-    threshold: int = ...
+    threshold: int | None = ...
     """The threshold which determines that the daemon deployment failed."""
 
 @dataclass(kw_only=True)
@@ -6317,7 +6317,7 @@ class DaemonContainerDefinition(_SerdeShape):
     The container health check command and associated configuration
     parameters for the container.
     """
-    cpu: int = ...
+    cpu: int | None = ...
     """The number of `cpu` units reserved for the container."""
     essential: bool | None = ...
     """
@@ -6637,7 +6637,7 @@ class DaemonDeploymentConfiguration(_SerdeShape):
     alarms are triggered during a deployment, the deployment can be
     automatically rolled back.
     """
-    bake_time_in_minutes: int = ...
+    bake_time_in_minutes: int | None = ...
     """
     The amount of time (in minutes) to wait after a successful deployment
     step before proceeding. This allows time to monitor for issues before
@@ -6913,9 +6913,9 @@ class DaemonRevisionDetail(_SerdeShape):
     """The Amazon Resource Name (ARN) of the daemon revision."""
     capacity_providers: list[DaemonCapacityProvider] | None = ...
     """The capacity providers associated with this daemon revision."""
-    total_running_count: int = ...
+    total_running_count: int | None = ...
     """The total number of daemon tasks running for this revision."""
-    total_without_daemon_count: int = ...
+    total_without_daemon_count: int | None = ...
     """
     The total number of instances running without the daemon task for this
     revision, across all capacity providers. These instances aren't
@@ -6971,7 +6971,7 @@ class DaemonTaskDefinition(_SerdeShape):
     """The full Amazon Resource Name (ARN) of the daemon task definition."""
     family: str | None = ...
     """The name of a family that this daemon task definition is registered to."""
-    revision: int = ...
+    revision: int | None = ...
     """
     The revision of the daemon task in a particular family. The revision is
     a version number of a daemon task definition in a family. When you
@@ -7666,16 +7666,16 @@ class Deployment(_SerdeShape):
     The most recent task definition that was specified for the tasks in the
     service to use.
     """
-    desired_count: int = ...
+    desired_count: int | None = ...
     """
     The most recent desired count of tasks that was specified for the
     service to deploy or maintain.
     """
-    pending_count: int = ...
+    pending_count: int | None = ...
     """The number of tasks in the deployment that are in the `PENDING` status."""
-    running_count: int = ...
+    running_count: int | None = ...
     """The number of tasks in the deployment that are in the `RUNNING` status."""
-    failed_tasks: int = ...
+    failed_tasks: int | None = ...
     """
     The number of consecutively failed tasks in the deployment. A task is
     considered a failure if the service scheduler can't launch the task,
@@ -7802,14 +7802,14 @@ class DeploymentAlarms(_SerdeShape):
 
     alarm_names: list[str]
     """One or more CloudWatch alarm names. Use a \",\" to separate the alarms."""
-    rollback: bool = ...
+    rollback: bool | None = ...
     """
     Determines whether to configure Amazon ECS to roll back the service if a
     service deployment fails. If rollback is used, when a service deployment
     fails, the service is rolled back to the last deployment that completed
     successfully.
     """
-    enable: bool = ...
+    enable: bool | None = ...
     """
     Determines whether to use the CloudWatch alarm option in the service
     deployment process.
@@ -7854,12 +7854,12 @@ class DeploymentCircuitBreaker(_SerdeShape):
     in the *Amazon Elastic Container Service Developer Guide*.
     """
 
-    enable: bool = ...
+    enable: bool | None = ...
     """
     Determines whether to use the deployment circuit breaker logic for the
     service.
     """
-    rollback: bool = ...
+    rollback: bool | None = ...
     """
     Determines whether to configure Amazon ECS to roll back the service if a
     service deployment fails. If rollback is on, when a service deployment
@@ -8541,7 +8541,7 @@ class DeploymentEarlySuccessCriteria(_SerdeShape):
     deployment completes.
     """
 
-    enable: bool = ...
+    enable: bool | None = ...
     """
     Specifies whether to use the early success criteria for the service
     deployment. When set to `false`, the deployment uses the default
@@ -10689,7 +10689,7 @@ class EphemeralStorage(_SerdeShape):
         - Linux platform version `1.4.0` or later.
     """
 
-    size_in_gi_b: int = ...
+    size_in_gi_b: int | None = ...
     """
     The total amount, in GiB, of ephemeral storage to set for the task. The
     minimum supported value is `21` GiB and the maximum supported value is
@@ -10788,7 +10788,7 @@ class ExecuteCommandInput(_SerdeShape):
     """
     command: str | None = ...
     """The command to run on the container."""
-    interactive: bool = ...
+    interactive: bool | None = ...
     """Use this flag to run your command in interactive mode."""
     task: str | None = ...
     """
@@ -10834,7 +10834,7 @@ class ExecuteCommandLogConfiguration(_SerdeShape):
     Note:
         The CloudWatch log group must already be created.
     """
-    cloud_watch_encryption_enabled: bool = ...
+    cloud_watch_encryption_enabled: bool | None = ...
     """
     Determines whether to use encryption on the CloudWatch logs. If not
     specified, encryption will be off.
@@ -10846,7 +10846,7 @@ class ExecuteCommandLogConfiguration(_SerdeShape):
     Note:
         The S3 bucket must already be created.
     """
-    s3_encryption_enabled: bool = ...
+    s3_encryption_enabled: bool | None = ...
     """
     Determines whether to use encryption on the S3 logs. If not specified,
     encryption is not used.
@@ -10899,7 +10899,7 @@ class ExecuteCommandOutput(_SerdeShape):
     """The Amazon Resource Name (ARN) of the container."""
     container_name: str | None = ...
     """The name of the container."""
-    interactive: bool = ...
+    interactive: bool | None = ...
     """
     Determines whether the execute command session is running in interactive
     mode. Amazon ECS only supports initiating interactive sessions, so you

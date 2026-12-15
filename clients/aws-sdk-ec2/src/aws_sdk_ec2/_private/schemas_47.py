@@ -67,6 +67,7 @@ _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
 _II = "InstanceId"
 _iI = "instanceId"
+_PLI = "PrefixListId"
 _Sub = "Subnet"
 _NIASAI = "NetworkInsightsAccessScopeAnalysisId"
 _NIASI = "NetworkInsightsAccessScopeId"
@@ -102,6 +103,9 @@ _TCUT = "TargetCapacityUnitType"
 _ver = "version"
 _CAr = "CreatedAt"
 _cAr = "createdAt"
+_Ent = "Entries"
+_ESn = "EntrySet"
+_eSn = "entrySet"
 _NRT = "NetworkResourceType"
 _NFPD = "NatFcaPolicyDocument"
 _IFPD = "InstanceFcaPolicyDocument"
@@ -144,8 +148,15 @@ _activa = "activated"
 _IRWM = "InstanceRequirementsWithMetadata"
 _Scor = "Score"
 _scor = "score"
+_PLAS = "PrefixListAssociationSet"
+_GMPLEI = "GetManagedPrefixListEntriesInput"
+_cGMPLER = "com.amazonaws.ec2#GetManagedPrefixListEntriesRequest"
+_TVa = "TargetVersion"
 _PLE = "PrefixListEntry"
 _PLES = "PrefixListEntrySet"
+_GMPLEO = "GetManagedPrefixListEntriesOutput"
+_cGMPLERo = "com.amazonaws.ec2#GetManagedPrefixListEntriesResult"
+_GMPLE = "GetManagedPrefixListEntries"
 _GMRVI = "GetManagedResourceVisibilityInput"
 _cGMRVR = "com.amazonaws.ec2#GetManagedResourceVisibilityRequest"
 _MRDV = "ManagedResourceDefaultVisibility"
@@ -376,13 +387,52 @@ _TGPTAL = "TransitGatewayPolicyTableAssociationList"
 _GTGPTAO = "GetTransitGatewayPolicyTableAssociationsOutput"
 _cGTGPTARo = "com.amazonaws.ec2#GetTransitGatewayPolicyTableAssociationsResult"
 _GTGPTA = "GetTransitGatewayPolicyTableAssociations"
-_GTGPTEI = "GetTransitGatewayPolicyTableEntriesInput"
-_cGTGPTER = "com.amazonaws.ec2#GetTransitGatewayPolicyTableEntriesRequest"
-_GTGPTEO = "GetTransitGatewayPolicyTableEntriesOutput"
-_cGTGPTERo = "com.amazonaws.ec2#GetTransitGatewayPolicyTableEntriesResult"
-_TGPTEr = "TransitGatewayPolicyTableEntries"
-_tGPTEr = "transitGatewayPolicyTableEntries"
-_GTGPTE = "GetTransitGatewayPolicyTableEntries"
+
+PREFIX_LIST_ASSOCIATION_SET: StaticSchema = (
+    16,
+    n0,
+    _PLAS,
+    0,
+    (_me,),
+    ((lambda: schemas.PREFIX_LIST_ASSOCIATION, {_sN: _i}),),
+)
+
+GET_MANAGED_PREFIX_LIST_ENTRIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GMPLEI,
+    {_sSI: _cGMPLER, _sm: None},
+    (_DR, _PLI, _TVa, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.PREFIX_LIST_RESOURCE_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.LONG, 0),
+        (lambda: schemas.PREFIX_LIST_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_MANAGED_PREFIX_LIST_ENTRIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GMPLEO,
+    {_sSI: _cGMPLERo, _smit: None},
+    (_Ent, _NTex),
+    (
+        (lambda: PREFIX_LIST_ENTRY_SET, {_aQN: _ESn, _sN: _eSn}),
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+GET_MANAGED_PREFIX_LIST_ENTRIES: StaticOperationSchema = (
+    23,
+    n0,
+    _GMPLE,
+    0,
+    GET_MANAGED_PREFIX_LIST_ENTRIES_INPUT,
+    GET_MANAGED_PREFIX_LIST_ENTRIES_OUTPUT,
+    (),
+)
 
 PREFIX_LIST_ENTRY: StaticSchema = (
     18,
@@ -1553,44 +1603,4 @@ TRANSIT_GATEWAY_POLICY_TABLE_ASSOCIATION_LIST: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ASSOCIATION, {_sN: _i}),),
-)
-
-GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GTGPTEI,
-    {_sSI: _cGTGPTER, _sm: None},
-    (_TGPTI, _Fil, _MR, _NTex, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GTGPTEO,
-    {_sSI: _cGTGPTERo, _smit: None},
-    (_TGPTEr, _NTex),
-    (
-        (
-            lambda: schemas.TRANSIT_GATEWAY_POLICY_TABLE_ENTRY_LIST,
-            {_aQN: _TGPTEr, _sN: _tGPTEr},
-        ),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES: StaticOperationSchema = (
-    23,
-    n0,
-    _GTGPTE,
-    0,
-    GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_INPUT,
-    GET_TRANSIT_GATEWAY_POLICY_TABLE_ENTRIES_OUTPUT,
-    (),
 )

@@ -3,18 +3,30 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
+from smithy_core.eventstream import OutputEventStream
 from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import BedrockAgentCoreConfig, Plugin
+from .config import BedrockAgentCoreConfig, BedrockAgentCoreConfigOverrides, Plugin
+from .models import (
+    CodeInterpreterStreamOutput,
+    InvokeAgentRuntimeCommandOutput,
+    InvokeAgentRuntimeCommandStreamOutput,
+    InvokeCodeInterpreterOutput,
+    InvokeHarnessOutput,
+    InvokeHarnessStreamOutput,
+    _CodeInterpreterStreamOutputDeserializer,
+    _InvokeAgentRuntimeCommandStreamOutputDeserializer,
+    _InvokeHarnessStreamOutputDeserializer,
+)
 
 from typing import TYPE_CHECKING
 
@@ -112,6 +124,14 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
     Services services.
     """
 
+    def __init__(
+        self,
+        config: BedrockAgentCoreConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[BedrockAgentCoreConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
+
     @_overload
     def authorize_payment_intent(
         self,
@@ -131,16 +151,14 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.AuthorizePaymentIntentInputDict],
     ) -> AuthorizePaymentIntentOutput:
         """
-        Authorize a payment intent with its stored payment connector. Completes
-        provider authorization and transitions the intent to AUTHORIZED
-        (captureStrategy=FUTURE --- funds held) or CAPTURED
-        (captureStrategy=INSTANT --- funds captured). For Stripe this is a
-        server-side verify of the browser-confirmed authorization; for
-        PayPal/Amazon Pay it is a mandatory server call that produces the
-        authorization/charge-permission. The partnerCallbackResult varies by
-        partner: - Stripe: not required (confirmed client-side) - PayPal: not
-        required - Amazon Pay: amazonCheckoutSessionId (required)
-        Authentication: IAM or OAuth
+        Authorizes a payment intent with its payment connector. For the `FUTURE`
+        capture strategy, the funds are held and the payment intent moves to
+        `AUTHORIZED`. For the `INSTANT` capture strategy, the funds are captured
+        and the payment intent moves to `CAPTURED`.
+
+        For Stripe, this operation verifies the authorization that the buyer
+        confirmed in the browser. For PayPal and Amazon Pay, this operation
+        creates the authorization with the payment provider.
 
         Args:
             plugins:
@@ -311,11 +329,14 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.CancelPaymentIntentInputDict],
     ) -> CancelPaymentIntentOutput:
         """
-        Cancel a payment intent. Cancels an intent that has not been captured: a
-        pre-authorization intent is abandoned (CANCELLED), and an authorized
-        (held) intent has its authorization released / voided. Terminal intents
-        (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
-        Authentication: IAM or OAuth
+        Cancels a payment intent that hasn't been captured. You can cancel a
+        payment intent in the `CREATED`, `INITIATED`, or `AUTHORIZED` status. A
+        payment intent that the payment provider has authorized has its
+        authorization released (voided). The payment intent moves to
+        `CANCELLED`.
+
+        Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the
+        `SETUP` capture strategy, cancellation is supported for Stripe only.
 
         Args:
             plugins:
@@ -357,18 +378,25 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.CapturePaymentIntentInputDict],
     ) -> CapturePaymentIntentOutput:
         """
-        Capture previously-authorized funds for a payment intent (FUTURE capture
-        strategy). Settles funds held at Authorize using the intent's
-        partnerAuthorizationReference. Transitions the intent to CAPTURED
-        (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents
-        (already captured at Authorize). Supported for Stripe and PayPal. If the
-        provider accepts the capture but has not settled it yet (e.g. PayPal
-        capture status PENDING), the capture is returned with status
-        CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and
-        the intent status is unchanged. Do not retry with a new clientToken: the
-        capture already exists at the provider. Any later CapturePaymentIntent
-        call first refreshes pending captures, and GetPaymentIntent lists them.
-        Authentication: IAM or OAuth
+        Captures funds for a payment intent. For the `FUTURE` capture strategy,
+        this operation captures funds that were held at authorization. For the
+        `SETUP` capture strategy, it charges the saved payment method
+        off-session. You don't call this operation for the `INSTANT` capture
+        strategy, which captures the funds at authorization.
+
+        The payment intent moves to `CAPTURED` when the full amount is captured,
+        or to `PARTIALLY_CAPTURED` when part of it is. Supported for Stripe,
+        PayPal, and Amazon Pay payment connectors. Amazon Pay supports one
+        capture per authorization.
+
+        If the payment provider accepts the capture but hasn't settled it yet,
+        for example a PayPal capture with the status `PENDING`, the capture is
+        returned with the status `CAPTURE_PENDING`. A pending capture isn't
+        counted in the payment intent's `capturedAmount`, and the payment
+        intent status doesn't change. Don't retry with a new `clientToken`,
+        because the capture already exists with the payment provider. Later
+        `CapturePaymentIntent` calls refresh pending captures, and
+        `GetPaymentIntent` lists them.
 
         Args:
             plugins:
@@ -497,8 +525,9 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.CreateBuyerApprovalUrlInputDict],
     ) -> CreateBuyerApprovalUrlOutput:
         """
-        Create an opaque URL for collecting buyer approval of the current
-        PaymentIntent version. Authentication: IAM or OAuth
+        Creates a URL that the buyer opens to approve the current version of a
+        payment intent. The URL is opaque, and it must first be opened before
+        the time in `expiresAt`.
 
         Args:
             plugins:
@@ -630,11 +659,14 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.CreatePaymentIntentInputDict],
     ) -> CreatePaymentIntentOutput:
         """
-        Create a new payment intent. A payment intent represents a customer's
-        intention to make a payment. It captures the checkout details (line
-        items, total amount, return URL) and serves as the entry point for the
-        traditional payment flow before a specific connector is selected.
-        Authentication: IAM or OAuth
+        Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create
+        and manage payment intents, which represent a buyer's intention to pay
+        a merchant. `CreatePaymentIntent` creates a payment intent that records
+        the checkout details, such as the line items, the total amount, and the
+        return URL, and the payment connector that processes the payment.
+
+        Before the payment can proceed, the buyer approves the payment intent
+        through the URL that `CreateBuyerApprovalUrl` returns.
 
         Args:
             plugins:
@@ -1653,8 +1685,8 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.GetPaymentIntentInputDict],
     ) -> GetPaymentIntentOutput:
         """
-        Get a payment intent by ID. Returns the full payment intent record from
-        the database. Authentication: IAM or OAuth
+        Gets a payment intent, including its checkout details, status, and
+        captures.
 
         Args:
             plugins:
@@ -2081,11 +2113,11 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.InitiatePaymentIntentInputDict],
     ) -> InitiatePaymentIntentOutput:
         """
-        Initiate the approved payment intent with its stored payment connector.
-        Creates a partner-side payment session only after Buyer Approval is
-        confirmed for the current PaymentIntent version. The connector is
-        selected at CreatePaymentIntent and loaded by the service.
-        Authentication: IAM or OAuth
+        Initiates a payment intent with its payment connector after the buyer
+        approves it. This operation creates a payment session with the payment
+        provider, and it succeeds only after buyer approval is confirmed for the
+        current version of the payment intent. The payment connector is the one
+        that you specified when you created the payment intent.
 
         Args:
             plugins:
@@ -2178,6 +2210,70 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         )
 
     @_overload
+    def invoke_agent_runtime_command(
+        self,
+        request: _models.InvokeAgentRuntimeCommandInput
+        | _models.InvokeAgentRuntimeCommandInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[
+        InvokeAgentRuntimeCommandStreamOutput, InvokeAgentRuntimeCommandOutput
+    ]: ...
+
+    @_overload
+    def invoke_agent_runtime_command(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeAgentRuntimeCommandInputDict],
+    ) -> OutputEventStream[
+        InvokeAgentRuntimeCommandStreamOutput, InvokeAgentRuntimeCommandOutput
+    ]:
+        """
+        Executes a command in a runtime session container and streams the output
+        back to the caller. This operation allows you to run shell commands
+        within the agent runtime environment and receive real-time streaming
+        responses including standard output and standard error.
+
+        To invoke a command, you must specify the agent runtime ARN and a
+        runtime session ID. The command execution supports streaming responses,
+        allowing you to receive output as it becomes available through
+        `contentStart`, `contentDelta`, and `contentStop` events.
+
+        To use this operation, you must have the
+        `bedrock-agentcore:InvokeAgentRuntimeCommand` permission.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_agent_runtime_command(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[
+        InvokeAgentRuntimeCommandStreamOutput, InvokeAgentRuntimeCommandOutput
+    ]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_AGENT_RUNTIME_COMMAND, args, kwargs),
+            _models.INVOKE_AGENT_RUNTIME_COMMAND,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            InvokeAgentRuntimeCommandStreamOutput,
+            _InvokeAgentRuntimeCommandStreamOutputDeserializer().deserialize,
+        )
+
+    @_overload
     def invoke_browser(
         self,
         request: _models.InvokeBrowserInput | _models.InvokeBrowserInputDict,
@@ -2232,6 +2328,118 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
             _models.INVOKE_BROWSER,
             [],
             plugins,
+        )
+
+    @_overload
+    def invoke_code_interpreter(
+        self,
+        request: _models.InvokeCodeInterpreterInput
+        | _models.InvokeCodeInterpreterInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[
+        CodeInterpreterStreamOutput, InvokeCodeInterpreterOutput
+    ]: ...
+
+    @_overload
+    def invoke_code_interpreter(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeCodeInterpreterInputDict],
+    ) -> OutputEventStream[CodeInterpreterStreamOutput, InvokeCodeInterpreterOutput]:
+        """
+        Executes code within an active code interpreter session in Amazon
+        Bedrock AgentCore. This operation processes the provided code, runs it
+        in a secure environment, and returns the execution results including
+        output, errors, and generated visualizations.
+
+        To execute code, you must specify the code interpreter identifier,
+        session ID, and the code to run in the arguments parameter. The
+        operation returns a stream containing the execution results, which can
+        include text output, error messages, and data visualizations.
+
+        This operation is subject to request rate limiting based on your
+        account's service quotas.
+
+        The following operations are related to `InvokeCodeInterpreter`:
+
+        - [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
+
+        - [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_code_interpreter(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[CodeInterpreterStreamOutput, InvokeCodeInterpreterOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_CODE_INTERPRETER, args, kwargs),
+            _models.INVOKE_CODE_INTERPRETER,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            CodeInterpreterStreamOutput,
+            _CodeInterpreterStreamOutputDeserializer().deserialize,
+        )
+
+    @_overload
+    def invoke_harness(
+        self,
+        request: _models.InvokeHarnessInput | _models.InvokeHarnessInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[InvokeHarnessStreamOutput, InvokeHarnessOutput]: ...
+
+    @_overload
+    def invoke_harness(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeHarnessInputDict],
+    ) -> OutputEventStream[InvokeHarnessStreamOutput, InvokeHarnessOutput]:
+        """
+        Operation to invoke a Harness.
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_harness(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[InvokeHarnessStreamOutput, InvokeHarnessOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_HARNESS, args, kwargs),
+            _models.INVOKE_HARNESS,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            InvokeHarnessStreamOutput,
+            _InvokeHarnessStreamOutputDeserializer().deserialize,
         )
 
     @_overload
@@ -4602,8 +4810,8 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
             plugins,
         )
 
-    def _new_config(self) -> BedrockAgentCoreConfig:
-        return BedrockAgentCoreConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> BedrockAgentCoreConfig:
+        return BedrockAgentCoreConfig.resolve(**inputs)
 
     def _post_setup(self, config: BedrockAgentCoreConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

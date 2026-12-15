@@ -269,6 +269,12 @@ _LFVBCPO = "ListFunctionVersionsByCapacityProviderOutput"
 _cLFVBCPRo = "com.amazonaws.lambda#ListFunctionVersionsByCapacityProviderResponse"
 _FVu = "FunctionVersions"
 _LFVBCP = "ListFunctionVersionsByCapacityProvider"
+_UCPI = "UpdateCapacityProviderInput"
+_cUCPR = "com.amazonaws.lambda#UpdateCapacityProviderRequest"
+_UCPO = "UpdateCapacityProviderOutput"
+_cUCPRo = "com.amazonaws.lambda#UpdateCapacityProviderResponse"
+_UCP = "UpdateCapacityProvider"
+_CSCI = "CodeSigningConfigId"
 
 ACCELERATOR_MEMORY_GB: StaticSchema = (
     15,
@@ -1234,3 +1240,52 @@ FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER_LIST: StaticSchema = (
     (_me,),
     ((FUNCTION_VERSIONS_BY_CAPACITY_PROVIDER_LIST_ITEM, 0),),
 )
+
+UPDATE_CAPACITY_PROVIDER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _UCPI,
+    {_sSI: _cUCPR, _smi: None},
+    (_CPN, _CPSC, _PT, _TC),
+    (
+        (CAPACITY_PROVIDER_NAME, 9),
+        (CAPACITY_PROVIDER_SCALING_CONFIG, 0),
+        (PROPAGATE_TAGS, 0),
+        (CAPACITY_PROVIDER_TELEMETRY_CONFIG, 0),
+    ),
+)
+
+UPDATE_CAPACITY_PROVIDER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _UCPO,
+    {_sSI: _cUCPRo, _smit: None},
+    (_CP,),
+    ((CAPACITY_PROVIDER, 1),),
+)
+
+UPDATE_CAPACITY_PROVIDER: StaticOperationSchema = (
+    23,
+    n0,
+    _UCP,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/2025-11-30/capacity-providers/{CapacityProviderName}",
+                "code": 202,
+            }
+        )
+    },
+    UPDATE_CAPACITY_PROVIDER_INPUT,
+    UPDATE_CAPACITY_PROVIDER_OUTPUT,
+    (
+        INVALID_PARAMETER_VALUE_EXCEPTION,
+        RESOURCE_CONFLICT_EXCEPTION,
+        RESOURCE_NOT_FOUND_EXCEPTION,
+        SERVICE_EXCEPTION,
+        TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+CODE_SIGNING_CONFIG_ID: StaticSchema = (3, n0, _CSCI, 0)

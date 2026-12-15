@@ -114,7 +114,7 @@ class GetLatestConfigurationOutput(_SerdeShape):
         token is valid for up to 24 hours. If a `GetLatestConfiguration` call
         uses an expired token, the system returns `BadRequestException`.
     """
-    next_poll_interval_in_seconds: int = ...
+    next_poll_interval_in_seconds: int | None = ...
     """
     The amount of time the client should wait before polling for
     configuration updates again. Use `RequiredMinimumPollIntervalInSeconds`

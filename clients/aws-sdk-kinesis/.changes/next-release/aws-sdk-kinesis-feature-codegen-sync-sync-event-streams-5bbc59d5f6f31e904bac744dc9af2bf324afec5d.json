@@ -1,0 +1,4 @@
+{
+  "type": "feature",
+  "description": "`KinesisClient` now has the `subscribe_to_shard` operation, which returns an `OutputEventStream` that you read with a `for` loop."
+}

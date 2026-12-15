@@ -38,11 +38,13 @@ _Ena = "Enabled"
 _s_ = "s3"
 _succe = "success"
 _TMTI = "TrafficMirrorTargetId"
-_TMSI = "TrafficMirrorSessionId"
 _TGAransi = "TransitGatewayAttachments"
 _tGArans = "transitGatewayAttachments"
 _VAGI = "VerifiedAccessGroupId"
 _VAEI = "VerifiedAccessEndpointId"
+_VENGRi = "VirtualEdgeNetworkGatewayRoutes"
+_VENGRS = "VirtualEdgeNetworkGatewayRouteSet"
+_vENGRS = "virtualEdgeNetworkGatewayRouteSet"
 _SUCCESS = "SUCCESS"
 _Fi = "Filter"
 _Fil = "Filters"
@@ -50,16 +52,6 @@ _NTex = "NextToken"
 _MR = "MaxResults"
 _nT = "nextToken"
 _AIsso = "AssociationIds"
-_DTMSIe = "DescribeTrafficMirrorSessionsInput"
-_cDTMSRom = "com.amazonaws.ec2#DescribeTrafficMirrorSessionsRequest"
-_TMSIr = "TrafficMirrorSessionIds"
-_TMSS = "TrafficMirrorSessionSet"
-_DTMSOe = "DescribeTrafficMirrorSessionsOutput"
-_cDTMSRoma = "com.amazonaws.ec2#DescribeTrafficMirrorSessionsResult"
-_TMSr = "TrafficMirrorSessions"
-_tMSS = "trafficMirrorSessionSet"
-_DTMSe = "DescribeTrafficMirrorSessions"
-_TMTIL = "TrafficMirrorTargetIdList"
 _DTMTIe = "DescribeTrafficMirrorTargetsInput"
 _cDTMTRom = "com.amazonaws.ec2#DescribeTrafficMirrorTargetsRequest"
 _TMTIr = "TrafficMirrorTargetIds"
@@ -288,6 +280,7 @@ _DVENGAAIe = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput"
 _cDVENGAARom = (
     "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest"
 )
+_VENGAAL = "VirtualEdgeNetworkGatewayAllowedAdvertisementList"
 _DVENGAAOe = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput"
 _cDVENGAARoma = (
     "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult"
@@ -296,61 +289,12 @@ _VENGAAi = "VirtualEdgeNetworkGatewayAllowedAdvertisements"
 _VENGAASi = "VirtualEdgeNetworkGatewayAllowedAdvertisementSet"
 _vENGAAS = "virtualEdgeNetworkGatewayAllowedAdvertisementSet"
 _DVENGAAe = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"
-
-DESCRIBE_TRAFFIC_MIRROR_SESSIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTMSIe,
-    {_sSI: _cDTMSRom, _sm: None},
-    (_TMSIr, _DR, _Fil, _MR, _NTex),
-    (
-        (lambda: schemas.TRAFFIC_MIRROR_SESSION_ID_LIST, {_sN: _TMSI}),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.TRAFFIC_MIRRORING_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-DESCRIBE_TRAFFIC_MIRROR_SESSIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DTMSOe,
-    {_sSI: _cDTMSRoma, _smit: None},
-    (_TMSr, _NTex),
-    (
-        (lambda: TRAFFIC_MIRROR_SESSION_SET, {_aQN: _TMSS, _sN: _tMSS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_TRAFFIC_MIRROR_SESSIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _DTMSe,
-    0,
-    DESCRIBE_TRAFFIC_MIRROR_SESSIONS_INPUT,
-    DESCRIBE_TRAFFIC_MIRROR_SESSIONS_OUTPUT,
-    (),
-)
-
-TRAFFIC_MIRROR_SESSION_SET: StaticSchema = (
-    16,
-    n0,
-    _TMSS,
-    0,
-    (_me,),
-    ((lambda: schemas.TRAFFIC_MIRROR_SESSION, {_sN: _i}),),
-)
-
-TRAFFIC_MIRROR_TARGET_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _TMTIL,
-    0,
-    (_me,),
-    ((lambda: schemas.TRAFFIC_MIRROR_TARGET_ID, {_sN: _i}),),
-)
+_DVENGRMR = "DescribeVirtualEdgeNetworkGatewayRoutesMaxResults"
+_DVENGRIe = "DescribeVirtualEdgeNetworkGatewayRoutesInput"
+_cDVENGRRom = "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesRequest"
+_DVENGROe = "DescribeVirtualEdgeNetworkGatewayRoutesOutput"
+_cDVENGRRoma = "com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesResult"
+_DVENGRe = "DescribeVirtualEdgeNetworkGatewayRoutes"
 
 DESCRIBE_TRAFFIC_MIRROR_TARGETS_INPUT: StaticSchema = (
     18,
@@ -359,7 +303,7 @@ DESCRIBE_TRAFFIC_MIRROR_TARGETS_INPUT: StaticSchema = (
     {_sSI: _cDTMTRom, _sm: None},
     (_TMTIr, _DR, _Fil, _MR, _NTex),
     (
-        (TRAFFIC_MIRROR_TARGET_ID_LIST, {_sN: _TMTI}),
+        (lambda: schemas.TRAFFIC_MIRROR_TARGET_ID_LIST, {_sN: _TMTI}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.TRAFFIC_MIRRORING_MAX_RESULTS, 0),
@@ -1498,7 +1442,7 @@ DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_OUTPUT: StaticSchem
     (_VENGAAi, _NTex),
     (
         (
-            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_LIST,
+            lambda: VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_LIST,
             {_aQN: _VENGAASi, _sN: _vENGAAS},
         ),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
@@ -1512,5 +1456,60 @@ DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS: StaticOperationSch
     0,
     DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_INPUT,
     DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENTS_OUTPUT,
+    (),
+)
+
+VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT_LIST: StaticSchema = (
+    16,
+    n0,
+    _VENGAAL,
+    0,
+    (_me,),
+    ((lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ALLOWED_ADVERTISEMENT, {_sN: _i}),),
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_MAX_RESULTS: StaticSchema = (
+    7,
+    n0,
+    _DVENGRMR,
+    0,
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGRIe,
+    {_sSI: _cDVENGRRom, _sm: None},
+    (_DR, _Fil, _MR, _NTex),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_MAX_RESULTS, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DVENGROe,
+    {_sSI: _cDVENGRRoma, _smit: None},
+    (_VENGRi, _NTex),
+    (
+        (
+            lambda: schemas.VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTE_LIST,
+            {_aQN: _VENGRS, _sN: _vENGRS},
+        ),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _DVENGRe,
+    0,
+    DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_INPUT,
+    DESCRIBE_VIRTUAL_EDGE_NETWORK_GATEWAY_ROUTES_OUTPUT,
     (),
 )

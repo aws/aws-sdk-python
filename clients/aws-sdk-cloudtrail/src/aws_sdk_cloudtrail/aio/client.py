@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -14,7 +14,7 @@ from smithy_core.aio.pagination import AsyncItemPaginator, AsyncPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncCloudTrailConfig, Plugin
+from .config import AsyncCloudTrailConfig, AsyncCloudTrailConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -114,6 +114,14 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     for information about the data that is included with each Amazon Web
     Services API call listed in the log files.
     """
+
+    def __init__(
+        self,
+        config: AsyncCloudTrailConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncCloudTrailConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def add_tags(
@@ -4100,8 +4108,8 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncCloudTrailConfig:
-        return await AsyncCloudTrailConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncCloudTrailConfig:
+        return await AsyncCloudTrailConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncCloudTrailConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -29,7 +29,11 @@ from ..models import (
     _InvokeModelWithBidirectionalStreamOutputDeserializer,
     _ResponseStreamDeserializer,
 )
-from .config import AsyncBedrockRuntimeConfig, Plugin
+from .config import (
+    AsyncBedrockRuntimeConfig,
+    AsyncBedrockRuntimeConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -54,6 +58,14 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
     Describes the API operations for running inference using Amazon Bedrock
     models.
     """
+
+    def __init__(
+        self,
+        config: AsyncBedrockRuntimeConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncBedrockRuntimeConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def apply_guardrail(
@@ -840,8 +852,8 @@ class AsyncBedrockRuntimeClient(AsyncAwsClient[AsyncBedrockRuntimeConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncBedrockRuntimeConfig:
-        return await AsyncBedrockRuntimeConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncBedrockRuntimeConfig:
+        return await AsyncBedrockRuntimeConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncBedrockRuntimeConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

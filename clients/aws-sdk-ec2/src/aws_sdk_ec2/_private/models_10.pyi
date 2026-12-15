@@ -10,6 +10,7 @@ from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    AccessScopePath,
     AdditionalDetail,
     AddressAttribute,
     AlternatePathHint,
@@ -37,6 +38,8 @@ from ..models import (
     ConnectionTrackingConfiguration,
     CreditSpecificationRequest,
     CreditSpecificationRequestDict,
+    DefaultConnectionTrackingConfiguration,
+    EfaInfo,
     ElasticGpuSpecification,
     ElasticGpuSpecificationDict,
     Explanation,
@@ -133,6 +136,315 @@ from ..models import (
     UnsuccessfulItem,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class NetworkAclAssociation(_SerdeShape):
+    """Describes an association between a network ACL and a subnet."""
+
+    network_acl_association_id: str | None = ...
+    """The ID of the association between a network ACL and a subnet."""
+    network_acl_id: str | None = ...
+    """The ID of the network ACL."""
+    subnet_id: str | None = ...
+    """The ID of the subnet."""
+
+@dataclass(kw_only=True)
+class NetworkAclEntry(_SerdeShape):
+    """Describes an entry in a network ACL."""
+
+    cidr_block: str | None = ...
+    """The IPv4 network range to allow or deny, in CIDR notation."""
+    egress: bool | None = ...
+    """
+    Indicates whether the rule is an egress rule (applied to traffic leaving
+    the subnet).
+    """
+    icmp_type_code: IcmpTypeCode | None = ...
+    """ICMP protocol: The ICMP type and code."""
+    ipv6_cidr_block: str | None = ...
+    """The IPv6 network range to allow or deny, in CIDR notation."""
+    port_range: PortRange | None = ...
+    """TCP or UDP protocols: The range of ports the rule applies to."""
+    protocol: str | None = ...
+    """The protocol number. A value of \"-1\" means all protocols."""
+    rule_action: str | None = ...
+    """Indicates whether to allow or deny the traffic that matches the rule."""
+    rule_number: int | None = ...
+    """
+    The rule number for the entry. ACL entries are processed in ascending
+    order by rule number.
+    """
+
+@dataclass(kw_only=True)
+class NetworkBandwidthGbps(_SerdeShape):
+    """
+    The minimum and maximum amount of network bandwidth, in gigabits per
+    second (Gbps).
+
+    Note:
+        Setting the minimum bandwidth does not guarantee that your instance will
+        achieve the minimum bandwidth. Amazon EC2 will identify instance types
+        that support the specified minimum bandwidth, but the actual bandwidth
+        of your instance might go below the specified minimum at times. For more
+        information, see [Available instance
+        bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth)
+        in the *Amazon EC2 User Guide*.
+    """
+
+    min: float | None = ...
+    """
+    The minimum amount of network bandwidth, in Gbps. If this parameter is
+    not specified, there is no minimum limit.
+    """
+    max: float | None = ...
+    """
+    The maximum amount of network bandwidth, in Gbps. If this parameter is
+    not specified, there is no maximum limit.
+    """
+
+class NetworkBandwidthGbpsDict(TypedDict, total=False):
+    """Dictionary form of `NetworkBandwidthGbps`."""
+
+    min: float | None
+    """
+    The minimum amount of network bandwidth, in Gbps. If this parameter is
+    not specified, there is no minimum limit.
+    """
+    max: float | None
+    """
+    The maximum amount of network bandwidth, in Gbps. If this parameter is
+    not specified, there is no maximum limit.
+    """
+
+@dataclass(kw_only=True)
+class NetworkBandwidthGbpsRequest(_SerdeShape):
+    """
+    The minimum and maximum amount of network bandwidth, in gigabits per
+    second (Gbps).
+
+    Note:
+        Setting the minimum bandwidth does not guarantee that your instance will
+        achieve the minimum bandwidth. Amazon EC2 will identify instance types
+        that support the specified minimum bandwidth, but the actual bandwidth
+        of your instance might go below the specified minimum at times. For more
+        information, see [Available instance
+        bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth)
+        in the *Amazon EC2 User Guide*.
+    """
+
+    min: float | None = ...
+    """
+    The minimum amount of network bandwidth, in Gbps. To specify no minimum
+    limit, omit this parameter.
+    """
+    max: float | None = ...
+    """
+    The maximum amount of network bandwidth, in Gbps. To specify no maximum
+    limit, omit this parameter.
+    """
+
+class NetworkBandwidthGbpsRequestDict(TypedDict, total=False):
+    """Dictionary form of `NetworkBandwidthGbpsRequest`."""
+
+    min: float | None
+    """
+    The minimum amount of network bandwidth, in Gbps. To specify no minimum
+    limit, omit this parameter.
+    """
+    max: float | None
+    """
+    The maximum amount of network bandwidth, in Gbps. To specify no maximum
+    limit, omit this parameter.
+    """
+
+@dataclass(kw_only=True)
+class NetworkCardInfo(_SerdeShape):
+    """Describes the network card support of the instance type."""
+
+    network_card_index: int | None = ...
+    """The index of the network card."""
+    network_performance: str | None = ...
+    """The network performance of the network card."""
+    maximum_network_interfaces: int | None = ...
+    """The maximum number of network interfaces for the network card."""
+    additional_flexible_network_interfaces: int | None = ...
+    """
+    The number of additional network interfaces that can be attached to an
+    instance when using flexible Elastic Network Adapter (ENA) queues. This
+    number is in addition to the base number specified by
+    `maximumNetworkInterfaces`.
+    """
+    baseline_bandwidth_in_gbps: float | None = ...
+    """The baseline network performance of the network card, in Gbps."""
+    peak_bandwidth_in_gbps: float | None = ...
+    """The peak (burst) network performance of the network card, in Gbps."""
+    default_ena_queue_count_per_interface: int | None = ...
+    """The default number of the ENA queues for each interface."""
+    maximum_ena_queue_count: int | None = ...
+    """The maximum number of the ENA queues."""
+    maximum_ena_queue_count_per_interface: int | None = ...
+    """The maximum number of the ENA queues for each interface."""
+    interface_types: list[str] | None = ...
+    """The supported interface types for the network card."""
+
+class NetworkCardInterfaceType(UnknownEnumMixin, StrEnum):
+    INTERFACE = "interface"
+    EFA = "efa"
+    EFA_ONLY = "efa-only"
+    SECONDARY = "secondary"
+
+@dataclass(kw_only=True)
+class NetworkFirewallAssociation(_SerdeShape):
+    """
+    Describes an Automated Internet Firewall that inspects traffic between a
+    VPC and its internet gateway or egress-only internet gateway.
+    """
+
+    firewall_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the firewall."""
+    firewall_onboarding_status: str | None = ...
+    """
+    The status of the firewall for the VPC. Possible values:
+
+    - `active`: The firewall inspects traffic for the VPC.
+
+    - `disabling`: Amazon Web Services is removing the firewall from the
+      VPC.
+
+    - `pending`: Amazon Web Services is setting up the firewall for the VPC.
+      The firewall might not inspect traffic yet.
+    """
+    firewall_mode: str | None = ...
+    """
+    The mode of the firewall. Possible values:
+
+    - `enforce`: The firewall applies its policy to traffic.
+
+    - `monitor`: The firewall logs traffic that its policy would act on, but
+      doesn't block it.
+    """
+
+class NetworkFirewallConnectivityType(UnknownEnumMixin, StrEnum):
+    FLEXIBLE = "flexible"
+    OUTBOUND_ONLY = "outbound-only"
+    BIDIRECTIONAL = "bidirectional"
+    EXCLUDE = "exclude"
+    AZ_UNSUPPORTED = "az-unsupported"
+
+@dataclass(kw_only=True)
+class NetworkInfo(_SerdeShape):
+    """Describes the networking features of the instance type."""
+
+    network_performance: str | None = ...
+    """The network performance."""
+    maximum_network_interfaces: int | None = ...
+    """The maximum number of network interfaces for the instance type."""
+    maximum_network_cards: int | None = ...
+    """
+    The maximum number of physical network cards that can be allocated to
+    the instance.
+    """
+    default_network_card_index: int | None = ...
+    """The index of the default network card, starting at 0."""
+    network_cards: list[NetworkCardInfo] | None = ...
+    """Describes the network cards for the instance type."""
+    ipv4_addresses_per_interface: int | None = ...
+    """The maximum number of IPv4 addresses per network interface."""
+    ipv6_addresses_per_interface: int | None = ...
+    """The maximum number of IPv6 addresses per network interface."""
+    ipv6_supported: bool | None = ...
+    """Indicates whether IPv6 is supported."""
+    ena_support: str | None = ...
+    """Indicates whether Elastic Network Adapter (ENA) is supported."""
+    efa_supported: bool | None = ...
+    """Indicates whether Elastic Fabric Adapter (EFA) is supported."""
+    efa_info: EfaInfo | None = ...
+    """Describes the Elastic Fabric Adapters for the instance type."""
+    encryption_in_transit_supported: bool | None = ...
+    """
+    Indicates whether the instance type automatically encrypts in-transit
+    traffic between instances.
+    """
+    ena_srd_supported: bool | None = ...
+    """
+    Indicates whether the instance type supports ENA Express. ENA Express
+    uses Amazon Web Services Scalable Reliable Datagram (SRD) technology to
+    increase the maximum bandwidth used per stream and minimize tail latency
+    of network traffic between EC2 instances.
+    """
+    bandwidth_weightings: list[str] | None = ...
+    """
+    A list of valid settings for configurable bandwidth weighting for the
+    instance type, if supported.
+    """
+    flexible_ena_queues_support: str | None = ...
+    """Indicates whether changing the number of ENA queues is supported."""
+    connection_tracking_configuration: (
+        DefaultConnectionTrackingConfiguration | None
+    ) = ...
+    """Indicates conntrack information for the instance type"""
+    secondary_network_supported: bool | None = ...
+    """
+    Indicates whether secondary interface attachments from secondary network
+    are supported.
+    """
+    maximum_secondary_network_interfaces: int | None = ...
+    """The maximum number of secondary interfaces for the instance type."""
+    ipv4_addresses_per_secondary_interface: int | None = ...
+    """The maximum number of IPv4 addresses per secondary interface."""
+
+@dataclass(kw_only=True)
+class NetworkInsightsAccessScope(_SerdeShape):
+    """Describes a Network Access Scope."""
+
+    network_insights_access_scope_id: str | None = ...
+    """The ID of the Network Access Scope."""
+    network_insights_access_scope_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the Network Access Scope."""
+    created_date: datetime | None = ...
+    """The creation date."""
+    updated_date: datetime | None = ...
+    """The last updated date."""
+    tags: list[Tag] | None = ...
+    """The tags."""
+
+@dataclass(kw_only=True)
+class NetworkInsightsAccessScopeAnalysis(_SerdeShape):
+    """Describes a Network Access Scope analysis."""
+
+    network_insights_access_scope_analysis_id: str | None = ...
+    """The ID of the Network Access Scope analysis."""
+    network_insights_access_scope_analysis_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the Network Access Scope analysis."""
+    network_insights_access_scope_id: str | None = ...
+    """The ID of the Network Access Scope."""
+    status: str | None = ...
+    """The status."""
+    status_message: str | None = ...
+    """The status message."""
+    warning_message: str | None = ...
+    """The warning message."""
+    start_date: datetime | None = ...
+    """The analysis start date."""
+    end_date: datetime | None = ...
+    """The analysis end date."""
+    findings_found: str | None = ...
+    """Indicates whether there are findings."""
+    analyzed_eni_count: int | None = ...
+    """The number of network interfaces analyzed."""
+    tags: list[Tag] | None = ...
+    """The tags."""
+
+@dataclass(kw_only=True)
+class NetworkInsightsAccessScopeContent(_SerdeShape):
+    """Describes the Network Access Scope content."""
+
+    network_insights_access_scope_id: str | None = ...
+    """The ID of the Network Access Scope."""
+    match_paths: list[AccessScopePath] | None = ...
+    """The paths to match."""
+    exclude_paths: list[AccessScopePath] | None = ...
+    """The paths to exclude."""
 
 @dataclass(kw_only=True)
 class NetworkInsightsAnalysis(_SerdeShape):
@@ -968,6 +1280,21 @@ class OutpostLag(_SerdeShape):
 class OutputFormat(UnknownEnumMixin, StrEnum):
     CSV = "csv"
     PARQUET = "parquet"
+
+@dataclass(kw_only=True)
+class OwnerOrganizationPath(_SerdeShape):
+    """
+    The organization path of the account that owns an AMI, as it was when
+    the AMI was created.
+    """
+
+    path: str | None = ...
+    """
+    The organization path, in the format of the `aws:PrincipalOrgPaths`
+    condition key. The path starts with the organization ID and the root ID,
+    followed by the organizational units (OUs) from the root down to the
+    account's parent, for example `o-123/r-xxx/ou-def/ou-abc/`.
+    """
 
 @dataclass(kw_only=True)
 class PacketHeaderStatement(_SerdeShape):
@@ -7249,268 +7576,4 @@ class ResetEbsDefaultKmsKeyIdInputDict(TypedDict, total=False):
     actually making the request, and provides an error response. If you have
     the required permissions, the error response is `DryRunOperation`.
     Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ResetEbsDefaultKmsKeyIdOutput(_SerdeShape):
-    """Dataclass for ResetEbsDefaultKmsKeyIdOutput structure."""
-
-    kms_key_id: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the default KMS key for EBS encryption
-    by default.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ResetFpgaImageAttributeInput(_SerdeShape):
-    """Dataclass for ResetFpgaImageAttributeInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    fpga_image_id: str | None = ...
-    """The ID of the AFI."""
-    attribute: str | None = ...
-    """The attribute."""
-
-class ResetFpgaImageAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetFpgaImageAttributeInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    fpga_image_id: str | None
-    """The ID of the AFI."""
-    attribute: str | None
-    """The attribute."""
-
-class ResetFpgaImageAttributeName(UnknownEnumMixin, StrEnum):
-    LOAD_PERMISSION = "loadPermission"
-
-@dataclass(kw_only=True)
-class ResetFpgaImageAttributeOutput(_SerdeShape):
-    """Dataclass for ResetFpgaImageAttributeOutput structure."""
-
-    return_: bool | None = ...
-    """Is `true` if the request succeeds, and an error otherwise."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ResetImageAttributeInput(_SerdeShape):
-    """Contains the parameters for ResetImageAttribute."""
-
-    attribute: str | None = ...
-    """
-    The attribute to reset (currently you can only reset the launch
-    permission attribute).
-    """
-    image_id: str | None = ...
-    """The ID of the AMI."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ResetImageAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetImageAttributeInput`."""
-
-    attribute: str | None
-    """
-    The attribute to reset (currently you can only reset the launch
-    permission attribute).
-    """
-    image_id: str | None
-    """The ID of the AMI."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ResetImageAttributeName(UnknownEnumMixin, StrEnum):
-    LAUNCH_PERMISSION = "launchPermission"
-
-@dataclass(kw_only=True)
-class ResetImageAttributeOutput(_SerdeShape):
-    """Dataclass for ResetImageAttributeOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ResetInstanceAttributeInput(_SerdeShape):
-    """Dataclass for ResetInstanceAttributeInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    attribute: str | None = ...
-    """
-    The attribute to reset.
-
-    Warning:
-        You can only reset the following attributes: `kernel` | `ramdisk` |
-        `sourceDestCheck`.
-    """
-
-class ResetInstanceAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetInstanceAttributeInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the operation,
-    without actually making the request, and provides an error response. If
-    you have the required permissions, the error response is
-    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-    """
-    instance_id: str | None
-    """The ID of the instance."""
-    attribute: str | None
-    """
-    The attribute to reset.
-
-    Warning:
-        You can only reset the following attributes: `kernel` | `ramdisk` |
-        `sourceDestCheck`.
-    """
-
-@dataclass(kw_only=True)
-class ResetInstanceAttributeOutput(_SerdeShape):
-    """Dataclass for ResetInstanceAttributeOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ResetNetworkInterfaceAttributeInput(_SerdeShape):
-    """Contains the parameters for ResetNetworkInterfaceAttribute."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_interface_id: str | None = ...
-    """The ID of the network interface."""
-    source_dest_check: str | None = ...
-    """The source/destination checking attribute. Resets the value to `true`."""
-
-class ResetNetworkInterfaceAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetNetworkInterfaceAttributeInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-    network_interface_id: str | None
-    """The ID of the network interface."""
-    source_dest_check: str | None
-    """The source/destination checking attribute. Resets the value to `true`."""
-
-@dataclass(kw_only=True)
-class ResetNetworkInterfaceAttributeOutput(_SerdeShape):
-    """Dataclass for ResetNetworkInterfaceAttributeOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ResetSnapshotAttributeInput(_SerdeShape):
-    """Dataclass for ResetSnapshotAttributeInput structure."""
-
-    attribute: str | None = ...
-    """
-    The attribute to reset. Currently, only the attribute for permission to
-    create volumes can be reset.
-    """
-    snapshot_id: str | None = ...
-    """The ID of the snapshot."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ResetSnapshotAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetSnapshotAttributeInput`."""
-
-    attribute: str | None
-    """
-    The attribute to reset. Currently, only the attribute for permission to
-    create volumes can be reset.
-    """
-    snapshot_id: str | None
-    """The ID of the snapshot."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ResetSnapshotAttributeOutput(_SerdeShape):
-    """Dataclass for ResetSnapshotAttributeOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
     """

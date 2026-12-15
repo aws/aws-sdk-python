@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -14,7 +14,7 @@ from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import CognitoIdentityConfig, Plugin
+from .config import CognitoIdentityConfig, CognitoIdentityConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -71,6 +71,14 @@ class CognitoIdentityClient(AwsClient[CognitoIdentityConfig]):
     For more information see [Amazon Cognito Federated
     Identities](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html).
     """
+
+    def __init__(
+        self,
+        config: CognitoIdentityConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[CognitoIdentityConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def create_identity_pool(
@@ -1256,8 +1264,8 @@ class CognitoIdentityClient(AwsClient[CognitoIdentityConfig]):
             plugins,
         )
 
-    def _new_config(self) -> CognitoIdentityConfig:
-        return CognitoIdentityConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> CognitoIdentityConfig:
+        return CognitoIdentityConfig.resolve(**inputs)
 
     def _post_setup(self, config: CognitoIdentityConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

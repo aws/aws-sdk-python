@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,7 @@ from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncACMConfig, Plugin
+from .config import AsyncACMConfig, AsyncACMConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -89,6 +89,14 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
     information about using ACM, see the [Certificate Manager User
     Guide](https://docs.aws.amazon.com/acm/latest/userguide/).
     """
+
+    def __init__(
+        self,
+        config: AsyncACMConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncACMConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def add_tags_to_certificate(
@@ -4142,8 +4150,8 @@ class AsyncACMClient(AsyncAwsClient[AsyncACMConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncACMConfig:
-        return await AsyncACMConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncACMConfig:
+        return await AsyncACMConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncACMConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

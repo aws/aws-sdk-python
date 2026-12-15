@@ -3,19 +3,25 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
+from smithy_core.eventstream import OutputEventStream
 from smithy_core.pagination import ItemPaginator, Paginator
 from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import KinesisConfig, Plugin
+from .config import KinesisConfig, KinesisConfigOverrides, Plugin
+from .models import (
+    SubscribeToShardEventStream,
+    SubscribeToShardOutput,
+    _SubscribeToShardEventStreamDeserializer,
+)
 
 from typing import TYPE_CHECKING
 
@@ -89,6 +95,14 @@ class KinesisClient(AwsClient[KinesisConfig]):
     ingests data once and fans it out to multiple consumer applications for
     real-time processing.
     """
+
+    def __init__(
+        self,
+        config: KinesisConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[KinesisConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def acknowledge_dead_letter_queue_records(
@@ -3321,6 +3335,82 @@ class KinesisClient(AwsClient[KinesisConfig]):
         )
 
     @_overload
+    def subscribe_to_shard(
+        self,
+        request: _models.SubscribeToShardInput | _models.SubscribeToShardInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[SubscribeToShardEventStream, SubscribeToShardOutput]: ...
+
+    @_overload
+    def subscribe_to_shard(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.SubscribeToShardInputDict],
+    ) -> OutputEventStream[SubscribeToShardEventStream, SubscribeToShardOutput]:
+        """
+        This operation establishes an HTTP/2 connection between the consumer you
+        specify in the `ConsumerARN` parameter and the shard you specify in the
+        `ShardId` parameter. After the connection is successfully established,
+        Kinesis Data Streams pushes records from the shard to the consumer over
+        this connection. Before you call this operation, call
+        RegisterStreamConsumer to register the consumer with Kinesis Data
+        Streams.
+
+        When the `SubscribeToShard` call succeeds, your consumer starts
+        receiving events of type SubscribeToShardEvent over the HTTP/2
+        connection for up to 5 minutes, after which time you need to call
+        `SubscribeToShard` again to renew the subscription if you want to
+        continue to receive records.
+
+        You can make one call to `SubscribeToShard` per second per registered
+        consumer per shard. For example, if you have a 4000 shard stream and two
+        registered stream consumers, you can make one `SubscribeToShard` request
+        per second for each combination of shard and registered consumer,
+        allowing you to subscribe both consumers to all 4000 shards in one
+        second.
+
+        If you call `SubscribeToShard` again with the same `ConsumerARN` and
+        `ShardId` within 5 seconds of a successful call, you'll get a
+        `ResourceInUseException`. If you call `SubscribeToShard` 5 seconds or
+        more after a successful call, the second call takes over the
+        subscription and the previous connection expires or fails with a
+        `ResourceInUseException`.
+
+        For an example of how to use this operation, see [Develop enhanced
+        fan-out consumers with the Amazon Web Services SDK for
+        Java](https://docs.aws.amazon.com/streams/latest/dev/building-enhanced-consumers-api.html).
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def subscribe_to_shard(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[SubscribeToShardEventStream, SubscribeToShardOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.SUBSCRIBE_TO_SHARD, args, kwargs),
+            _models.SUBSCRIBE_TO_SHARD,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call,
+            SubscribeToShardEventStream,
+            _SubscribeToShardEventStreamDeserializer().deserialize,
+        )
+
+    @_overload
     def tag_resource(
         self,
         request: _models.TagResourceInput | _models.TagResourceInputDict,
@@ -4035,8 +4125,8 @@ class KinesisClient(AwsClient[KinesisConfig]):
             plugins,
         )
 
-    def _new_config(self) -> KinesisConfig:
-        return KinesisConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> KinesisConfig:
+        return KinesisConfig.resolve(**inputs)
 
     def _post_setup(self, config: KinesisConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

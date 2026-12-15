@@ -21,11 +21,16 @@ from ..models import (
     CloudWatchLogOptionsSpecificationDict,
     DnsEntry,
     DnsOptions,
+    FailoverAvailabilityZone,
     IKEVersionsRequestListValue,
     IKEVersionsRequestListValueDict,
+    InitializationStatusDetails,
     Ipv6CidrBlock,
     LastError,
+    MultiAvailabilityZoneStatusDetails,
+    MultiAvailabilityZoneVolumeConfiguration,
     NetworkFirewallAssociation,
+    OperatorResponse,
     PayerResponsibilityEntry,
     Phase1DHGroupNumbersRequestListValue,
     Phase1DHGroupNumbersRequestListValueDict,
@@ -46,6 +51,311 @@ from ..models import (
     VgwTelemetry,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class VolumeFailoverInfo(_SerdeShape):
+    """
+    Describes a single volume that was failed over, including its active and
+    standby Availability Zones before and after the failover.
+    """
+
+    volume_id: str | None = ...
+    """The ID of the volume."""
+    source_active_availability_zone: str | None = ...
+    """The name of the Availability Zone that was active before the failover."""
+    source_active_availability_zone_id: str | None = ...
+    """The ID of the Availability Zone that was active before the failover."""
+    source_standby_availability_zones: list[FailoverAvailabilityZone] | None = ...
+    """
+    The Availability Zone that was standby before the failover. Each entry
+    includes the Availability Zone name and ID.
+    """
+    target_active_availability_zone: str | None = ...
+    """
+    The name of the Availability Zone that will become active after the
+    failover.
+    """
+    target_active_availability_zone_id: str | None = ...
+    """
+    The ID of the Availability Zone that will become active after the
+    failover.
+    """
+    target_standby_availability_zones: list[FailoverAvailabilityZone] | None = ...
+    """
+    The Availability Zone that will become standby after the failover. Each
+    entry includes the Availability Zone name and ID.
+    """
+
+@dataclass(kw_only=True)
+class VolumeModification(_SerdeShape):
+    """Describes the modification status of an EBS volume."""
+
+    volume_id: str | None = ...
+    """The ID of the volume."""
+    modification_state: str | None = ...
+    """The current modification state."""
+    status_message: str | None = ...
+    """A status message about the modification progress or failure."""
+    target_size: int | None = ...
+    """The target size of the volume, in GiB."""
+    target_iops: int | None = ...
+    """The target IOPS rate of the volume."""
+    target_volume_type: str | None = ...
+    """The target EBS volume type of the volume."""
+    target_throughput: int | None = ...
+    """The target throughput of the volume, in MiB/s."""
+    target_multi_attach_enabled: bool | None = ...
+    """The target setting for Amazon EBS Multi-Attach."""
+    original_size: int | None = ...
+    """The original size of the volume, in GiB."""
+    original_iops: int | None = ...
+    """The original IOPS rate of the volume."""
+    original_volume_type: str | None = ...
+    """The original EBS volume type of the volume."""
+    original_throughput: int | None = ...
+    """The original throughput of the volume, in MiB/s."""
+    original_multi_attach_enabled: bool | None = ...
+    """The original setting for Amazon EBS Multi-Attach."""
+    progress: int | None = ...
+    """The modification progress, from 0 to 100 percent complete."""
+    start_time: datetime | None = ...
+    """The modification start time."""
+    end_time: datetime | None = ...
+    """The modification completion or failure time."""
+    operator: OperatorResponse | None = ...
+    """The service provider that manages the resource."""
+    original_multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfiguration | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration of the volume before the
+    modification.
+    """
+    target_multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfiguration | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration that the volume is being
+    modified to.
+    """
+    target_trim_on_attach: str | None = ...
+    """The `TrimOnAttach` setting that the volume is being modified to."""
+    original_trim_on_attach: str | None = ...
+    """The `TrimOnAttach` setting of the volume before the modification."""
+
+class VolumeModificationState(UnknownEnumMixin, StrEnum):
+    MODIFYING = "modifying"
+    OPTIMIZING = "optimizing"
+    COMPLETED = "completed"
+    FAILED = "failed"
+
+@dataclass(kw_only=True)
+class VolumePlacement(_SerdeShape):
+    """Reserved for future use."""
+
+    group_id: str | None = ...
+    """Reserved for future use."""
+    partition_number: int | None = ...
+    """Reserved for future use."""
+
+class VolumePlacementDict(TypedDict, total=False):
+    """Dictionary form of `VolumePlacement`."""
+
+    group_id: str | None
+    """Reserved for future use."""
+    partition_number: int | None
+    """Reserved for future use."""
+
+@dataclass(kw_only=True)
+class VolumePlacementResponse(_SerdeShape):
+    """Reserved for future use."""
+
+    group_id: str | None = ...
+    """Reserved for future use."""
+    partition_number: int | None = ...
+    """Reserved for future use."""
+
+@dataclass(kw_only=True)
+class VolumeRecycleBinInfo(_SerdeShape):
+    """Information about a volume that is currently in the Recycle Bin."""
+
+    volume_id: str | None = ...
+    """The ID of the volume."""
+    volume_type: str | None = ...
+    """The volume type."""
+    state: str | None = ...
+    """The state of the volume."""
+    size: int | None = ...
+    """The size of the volume, in GiB."""
+    iops: int | None = ...
+    """The number of I/O operations per second (IOPS) for the volume."""
+    throughput: int | None = ...
+    """The throughput that the volume supports, in MiB/s."""
+    outpost_arn: str | None = ...
+    """
+    The ARN of the Outpost on which the volume is stored. For more
+    information, see [Amazon EBS volumes on
+    Outposts](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-outposts.html)
+    in the *Amazon EBS User Guide*.
+    """
+    availability_zone: str | None = ...
+    """The Availability Zone for the volume."""
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone for the volume."""
+    source_volume_id: str | None = ...
+    """The ID of the source volume."""
+    snapshot_id: str | None = ...
+    """The snapshot from which the volume was created, if applicable."""
+    operator: OperatorResponse | None = ...
+    """The service provider that manages the volume."""
+    create_time: datetime | None = ...
+    """The time stamp when volume creation was initiated."""
+    recycle_bin_enter_time: datetime | None = ...
+    """The date and time when the volume entered the Recycle Bin."""
+    recycle_bin_exit_time: datetime | None = ...
+    """
+    The date and time when the volume is to be permanently deleted from the
+    Recycle Bin.
+    """
+    multi_availability_zone_configuration: (
+        MultiAvailabilityZoneVolumeConfiguration | None
+    ) = ...
+    """
+    The Multi-Availability Zone configuration of the volume when it was sent
+    to the Recycle Bin. Returned only for Multi-Availability Zone volumes.
+    """
+
+class VolumeState(UnknownEnumMixin, StrEnum):
+    CREATING = "creating"
+    AVAILABLE = "available"
+    IN_USE = "in-use"
+    DELETING = "deleting"
+    DELETED = "deleted"
+    ERROR = "error"
+
+@dataclass(kw_only=True)
+class VolumeStatusAction(_SerdeShape):
+    """Describes a volume status operation code."""
+
+    code: str | None = ...
+    """The code identifying the operation, for example, `enable-volume-io`."""
+    description: str | None = ...
+    """A description of the operation."""
+    event_id: str | None = ...
+    """The ID of the event associated with this operation."""
+    event_type: str | None = ...
+    """The event type associated with this operation."""
+
+@dataclass(kw_only=True)
+class VolumeStatusAttachmentStatus(_SerdeShape):
+    """Information about the instances to which the volume is attached."""
+
+    io_performance: str | None = ...
+    """The maximum IOPS supported by the attached instance."""
+    instance_id: str | None = ...
+    """The ID of the attached instance."""
+
+@dataclass(kw_only=True)
+class VolumeStatusDetails(_SerdeShape):
+    """Describes a volume status."""
+
+    name: str | None = ...
+    """
+    The name of the volume status.
+
+    - `io-enabled` - Indicates the volume I/O status. For more information,
+      see [Amazon EBS volume status
+      checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
+
+    - `io-performance` - Indicates the volume performance status. For more
+      information, see [Amazon EBS volume status
+      checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
+
+    - `initialization-state` - Indicates the status of the volume
+      initialization process. For more information, see [Initialize Amazon
+      EBS
+      volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html).
+    """
+    status: str | None = ...
+    """The intended status of the volume status."""
+
+@dataclass(kw_only=True)
+class VolumeStatusEvent(_SerdeShape):
+    """Describes a volume status event."""
+
+    description: str | None = ...
+    """A description of the event."""
+    event_id: str | None = ...
+    """The ID of this event."""
+    event_type: str | None = ...
+    """The type of this event."""
+    not_after: datetime | None = ...
+    """The latest end time of the event."""
+    not_before: datetime | None = ...
+    """The earliest start time of the event."""
+    instance_id: str | None = ...
+    """The ID of the instance associated with the event."""
+
+@dataclass(kw_only=True)
+class VolumeStatusInfo(_SerdeShape):
+    """Describes the status of a volume."""
+
+    details: list[VolumeStatusDetails] | None = ...
+    """The details of the volume status."""
+    status: str | None = ...
+    """The status of the volume."""
+
+class VolumeStatusInfoStatus(UnknownEnumMixin, StrEnum):
+    OK = "ok"
+    IMPAIRED = "impaired"
+    INSUFFICIENT_DATA = "insufficient-data"
+    WARNING = "warning"
+
+@dataclass(kw_only=True)
+class VolumeStatusItem(_SerdeShape):
+    """Describes the volume status."""
+
+    actions: list[VolumeStatusAction] | None = ...
+    """The details of the operation."""
+    availability_zone: str | None = ...
+    """The Availability Zone of the volume."""
+    outpost_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the Outpost."""
+    events: list[VolumeStatusEvent] | None = ...
+    """A list of events associated with the volume."""
+    volume_id: str | None = ...
+    """The volume ID."""
+    volume_status: VolumeStatusInfo | None = ...
+    """The volume status."""
+    attachment_statuses: list[VolumeStatusAttachmentStatus] | None = ...
+    """Information about the instances to which the volume is attached."""
+    initialization_status_details: InitializationStatusDetails | None = ...
+    """
+    Information about the volume initialization. It can take up to 5 minutes
+    for the volume initialization information to be updated.
+
+    Only available for volumes created from snapshots. Not available for
+    empty volumes created without a snapshot.
+
+    For more information, see [Initialize Amazon EBS
+    volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html).
+    """
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone."""
+    operator: OperatorResponse | None = ...
+    """The service provider that manages the resource."""
+    multi_availability_zone_status_details: (
+        MultiAvailabilityZoneStatusDetails | None
+    ) = ...
+    """
+    The status information related to the Multi-Availability Zone volume.
+    Returned only for Multi-Availability Zone volumes.
+    """
+
+class VolumeStatusName(UnknownEnumMixin, StrEnum):
+    IO_ENABLED = "io-enabled"
+    IO_PERFORMANCE = "io-performance"
+    INITIALIZATION_STATE = "initialization-state"
 
 class VolumeType(UnknownEnumMixin, StrEnum):
     STANDARD = "standard"

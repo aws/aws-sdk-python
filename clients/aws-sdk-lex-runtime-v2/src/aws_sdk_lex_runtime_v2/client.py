@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -13,7 +13,7 @@ from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import LexRuntimeV2Config, Plugin
+from .config import LexRuntimeV2Config, LexRuntimeV2ConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -35,6 +35,14 @@ class LexRuntimeV2Client(AwsClient[LexRuntimeV2Config]):
     This section contains documentation for the Amazon Lex V2 Runtime V2 API
     operations.
     """
+
+    def __init__(
+        self,
+        config: LexRuntimeV2Config | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[LexRuntimeV2ConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def delete_session(
@@ -339,8 +347,8 @@ class LexRuntimeV2Client(AwsClient[LexRuntimeV2Config]):
             plugins,
         )
 
-    def _new_config(self) -> LexRuntimeV2Config:
-        return LexRuntimeV2Config.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> LexRuntimeV2Config:
+        return LexRuntimeV2Config.resolve(**inputs)
 
     def _post_setup(self, config: LexRuntimeV2Config) -> None:
         if config.aws_credentials_identity_resolver is None:

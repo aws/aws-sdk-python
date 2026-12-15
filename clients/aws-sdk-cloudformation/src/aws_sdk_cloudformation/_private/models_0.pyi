@@ -3687,6 +3687,41 @@ class DeleteStackSetOutput(_SerdeShape):
     optional.
     """
 
+@dataclass(kw_only=True)
+class DeleteTypePolicyInput(_SerdeShape):
+    """Dataclass for DeleteTypePolicyInput structure."""
+
+    type: str | None = ...
+    """The kind of extension. The only supported value is `RESOURCE`."""
+    type_name: str | None = ...
+    """
+    The name of the private resource type whose type policy you want to
+    delete, for example `MyOrg::Storage::Bucket`.
+    """
+
+class DeleteTypePolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteTypePolicyInput`."""
+
+    type: str | None
+    """The kind of extension. The only supported value is `RESOURCE`."""
+    type_name: str | None
+    """
+    The name of the private resource type whose type policy you want to
+    delete, for example `MyOrg::Storage::Bucket`.
+    """
+
+@dataclass(kw_only=True)
+class DeleteTypePolicyOutput(_SerdeShape):
+    """Dataclass for DeleteTypePolicyOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
 class DeletionMode(UnknownEnumMixin, StrEnum):
     STANDARD = "STANDARD"
     FORCE_DELETE_STACK = "FORCE_DELETE_STACK"
@@ -6786,6 +6821,59 @@ class GetTemplateSummaryOutput(_SerdeShape):
     optional.
     """
 
+@dataclass(kw_only=True)
+class GetTypePolicyInput(_SerdeShape):
+    """Dataclass for GetTypePolicyInput structure."""
+
+    type: str | None = ...
+    """The kind of extension. The only supported value is `RESOURCE`."""
+    type_name: str | None = ...
+    """
+    The name of the private resource type whose type policy you want to
+    return, for example `MyOrg::Storage::Bucket`.
+    """
+
+class GetTypePolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `GetTypePolicyInput`."""
+
+    type: str | None
+    """The kind of extension. The only supported value is `RESOURCE`."""
+    type_name: str | None
+    """
+    The name of the private resource type whose type policy you want to
+    return, for example `MyOrg::Storage::Bucket`.
+    """
+
+@dataclass(kw_only=True)
+class GetTypePolicyOutput(_SerdeShape):
+    """Dataclass for GetTypePolicyOutput structure."""
+
+    policy_document: str | None = ...
+    """
+    The type policy document, in JSON format. CloudFormation returns the
+    policy in a normalized form, so key order and whitespace might differ
+    from the document that you specified in PutTypePolicy.
+    """
+    organization_id: str | None = ...
+    """
+    The ID of the organization in Organizations that the type policy applies
+    to.
+    """
+    owner_account_id: str | None = ...
+    """
+    The ID of the Amazon Web Services account that owns the resource type
+    and the type policy. This is the management account of the organization.
+    """
+    updated_at: datetime | None = ...
+    """The date and time when the type policy was created or last updated."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
 class HandlerErrorCode(UnknownEnumMixin, StrEnum):
     NOT_UPDATABLE = "NotUpdatable"
     INVALID_REQUEST = "InvalidRequest"
@@ -9718,6 +9806,67 @@ class PublishTypeOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class PutTypePolicyInput(_SerdeShape):
+    """Dataclass for PutTypePolicyInput structure."""
+
+    type: str | None = ...
+    """The kind of extension. The only supported value is `RESOURCE`."""
+    type_name: str | None = ...
+    """
+    The name of the private resource type to share, for example
+    `MyOrg::Storage::Bucket`. The resource type must be registered in the
+    management account in the current Region and must not be deprecated.
+    """
+    policy_document: str | None = ...
+    """
+    The type policy document, in JSON format, that specifies which accounts
+    in your organization can use the resource type. The document can be up
+    to 8,192 characters.
+
+    Each statement's `Resource` must be exactly the unversioned ARN of the
+    resource type, for example
+    `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`,
+    with no version ID and no trailing wildcard. For the full list of policy
+    requirements, see PutTypePolicy.
+    """
+
+class PutTypePolicyInputDict(TypedDict, total=False):
+    """Dictionary form of `PutTypePolicyInput`."""
+
+    type: str | None
+    """The kind of extension. The only supported value is `RESOURCE`."""
+    type_name: str | None
+    """
+    The name of the private resource type to share, for example
+    `MyOrg::Storage::Bucket`. The resource type must be registered in the
+    management account in the current Region and must not be deprecated.
+    """
+    policy_document: str | None
+    """
+    The type policy document, in JSON format, that specifies which accounts
+    in your organization can use the resource type. The document can be up
+    to 8,192 characters.
+
+    Each statement's `Resource` must be exactly the unversioned ARN of the
+    resource type, for example
+    `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`,
+    with no version ID and no trailing wildcard. For the full list of policy
+    requirements, see PutTypePolicy.
+    """
+
+@dataclass(kw_only=True)
+class PutTypePolicyOutput(_SerdeShape):
+    """Dataclass for PutTypePolicyOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class RecordHandlerProgressInput(_SerdeShape):
     """Dataclass for RecordHandlerProgressInput structure."""
 
@@ -9794,167 +9943,4 @@ class RecordHandlerProgressInputDict(TypedDict, total=False):
     """
     Reserved for use by the [CloudFormation
     CLI](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html).
-    """
-
-@dataclass(kw_only=True)
-class RecordHandlerProgressOutput(_SerdeShape):
-    """Dataclass for RecordHandlerProgressOutput structure."""
-
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class RegionalStackInstancesDeployment(_SerdeShape):
-    """
-    Provides visibility into the stack instances deployment stage for a
-    single Region, including per-stack-instance progress counts and a
-    completion percentage for that Region.
-    """
-
-    status: str | None = ...
-    """
-    The status of the stack instances deployment stage can be one of the
-    following values:
-
-    - `NOT_APPLICABLE`: The operation does not deploy stack instances, such
-      as a drift detection operation.
-
-    - `NOT_STARTED`: Stack instances deployment has not started. The
-      operation is still provisioning roles, has not begun, or failed before
-      this stage was reached.
-
-    - `IN_PROGRESS`: At least one stack instance has started deploying.
-
-    - `SUCCEEDED`: Deployment finished and succeeded for all stack instances
-      that were not skipped.
-
-    - `PARTIAL_SUCCESS`: Deployment finished with a mix of succeeded,
-      failed, and canceled stack instances.
-
-    - `FAILED`: Deployment finished and every stack instance that was not
-      skipped failed or was canceled.
-    """
-    succeeded_stack_instances_count: int | None = ...
-    """The number of stack instances that deployed successfully in this Region."""
-    failed_stack_instances_count: int | None = ...
-    """The number of stack instances that failed to deploy in this Region."""
-    completed_stack_instances_count: int | None = ...
-    """
-    The number of stack instances in this Region that have reached a final
-    state. This count includes stack instances that succeeded, failed, were
-    skipped, or were canceled.
-    """
-    pending_stack_instances_count: int | None = ...
-    """
-    The number of stack instances in this Region that have not reached a
-    final state. This is the total number of stack instances in this Region
-    minus the completed count.
-    """
-    cancelled_stack_instances_count: int | None = ...
-    """
-    The number of stack instances in this Region that were canceled because
-    the operation exceeded its failure tolerance or was stopped.
-    """
-    skipped_stack_instances_count: int | None = ...
-    """
-    The number of stack instances in this Region that were skipped because
-    role provisioning failed for their target account.
-    """
-    total_stack_instances_count: int | None = ...
-    """
-    The total number of stack instances targeted by this operation in this
-    Region.
-    """
-    percentage_completed: float | None = ...
-    """
-    The percentage of stack instances in this Region that have reached a
-    final state.
-    """
-
-@dataclass(kw_only=True)
-class RegionalStages(_SerdeShape):
-    """
-    Contains the progress information for the individual stages of a
-    StackSet operation in a single Region. Currently reports the stack
-    instances deployment stage for the Region.
-    """
-
-    regional_stack_instances_deployment: RegionalStackInstancesDeployment | None = ...
-    """
-    The progress detail for the stack instances deployment stage in this
-    Region.
-    """
-
-@dataclass(kw_only=True)
-class RegionalStatusDetail(_SerdeShape):
-    """
-    Contains the progress detail for a single Region of a StackSet
-    operation. This information is returned only by
-    DescribeStackSetOperation.
-    """
-
-    stages: RegionalStages | None = ...
-    """
-    The progress information for the individual stages of the operation in
-    this Region.
-    """
-
-class RegionConcurrencyType(UnknownEnumMixin, StrEnum):
-    SEQUENTIAL = "SEQUENTIAL"
-    PARALLEL = "PARALLEL"
-
-@dataclass(kw_only=True)
-class RegisterPublisherInput(_SerdeShape):
-    """Dataclass for RegisterPublisherInput structure."""
-
-    accept_terms_and_conditions: bool | None = ...
-    """
-    Whether you accept the [Terms and
-    Conditions](https://cloudformation-registry-documents.s3.amazonaws.com/Terms_and_Conditions_for_AWS_CloudFormation_Registry_Publishers.pdf)
-    for publishing extensions in the CloudFormation registry. You must
-    accept the terms and conditions in order to register to publish public
-    extensions to the CloudFormation registry.
-
-    The default is `false`.
-    """
-    connection_arn: str | None = ...
-    """
-    If you are using a Bitbucket or GitHub account for identity
-    verification, the Amazon Resource Name (ARN) for your connection to that
-    account.
-
-    For more information, see [Prerequisite: Registering your account to
-    publish CloudFormation
-    extensions](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html#publish-extension-prereqs)
-    in the *CloudFormation Command Line Interface (CLI) User Guide*.
-    """
-
-class RegisterPublisherInputDict(TypedDict, total=False):
-    """Dictionary form of `RegisterPublisherInput`."""
-
-    accept_terms_and_conditions: bool | None
-    """
-    Whether you accept the [Terms and
-    Conditions](https://cloudformation-registry-documents.s3.amazonaws.com/Terms_and_Conditions_for_AWS_CloudFormation_Registry_Publishers.pdf)
-    for publishing extensions in the CloudFormation registry. You must
-    accept the terms and conditions in order to register to publish public
-    extensions to the CloudFormation registry.
-
-    The default is `false`.
-    """
-    connection_arn: str | None
-    """
-    If you are using a Bitbucket or GitHub account for identity
-    verification, the Amazon Resource Name (ARN) for your connection to that
-    account.
-
-    For more information, see [Prerequisite: Registering your account to
-    publish CloudFormation
-    extensions](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html#publish-extension-prereqs)
-    in the *CloudFormation Command Line Interface (CLI) User Guide*.
     """

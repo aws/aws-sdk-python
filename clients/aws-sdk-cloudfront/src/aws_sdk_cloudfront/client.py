@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import CloudFrontConfig, Plugin
+from .config import CloudFrontConfig, CloudFrontConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -202,6 +202,14 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
     features, see the [Amazon CloudFront Developer
     Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html).
     """
+
+    def __init__(
+        self,
+        config: CloudFrontConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[CloudFrontConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def associate_alias(
@@ -9503,8 +9511,8 @@ class CloudFrontClient(AwsClient[CloudFrontConfig]):
             plugins,
         )
 
-    def _new_config(self) -> CloudFrontConfig:
-        return CloudFrontConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> CloudFrontConfig:
+        return CloudFrontConfig.resolve(**inputs)
 
     def _post_setup(self, config: CloudFrontConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

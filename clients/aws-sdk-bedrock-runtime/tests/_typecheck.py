@@ -591,6 +591,10 @@ def check_sync_calls(client: BedrockRuntimeClient) -> None:
     client.converse(**_request(ConverseInputDict))
     client.converse(_request(ConverseInput))
     client.converse(_request(ConverseInputDict))
+    client.converse_stream(model_id=_)
+    client.converse_stream(**_request(ConverseStreamInputDict))
+    client.converse_stream(_request(ConverseStreamInput))
+    client.converse_stream(_request(ConverseStreamInputDict))
     client.count_tokens(model_id=_, input=_)
     client.count_tokens(**_request(CountTokensOperationInputDict))
     client.count_tokens(_request(CountTokensOperationInput))
@@ -607,6 +611,16 @@ def check_sync_calls(client: BedrockRuntimeClient) -> None:
     client.invoke_model(**_request(InvokeModelInputDict))
     client.invoke_model(_request(InvokeModelInput))
     client.invoke_model(_request(InvokeModelInputDict))
+    client.invoke_model_with_response_stream(model_id=_)
+    client.invoke_model_with_response_stream(
+        **_request(InvokeModelWithResponseStreamInputDict)
+    )
+    client.invoke_model_with_response_stream(
+        _request(InvokeModelWithResponseStreamInput)
+    )
+    client.invoke_model_with_response_stream(
+        _request(InvokeModelWithResponseStreamInputDict)
+    )
     client.list_async_invokes()
     client.list_async_invokes(**_request(ListAsyncInvokesInputDict))
     client.list_async_invokes(_request(ListAsyncInvokesInput))

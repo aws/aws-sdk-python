@@ -214,6 +214,8 @@ _ICSn = "InstanceCreditSpecifications"
 _IEI = "InstanceEventId"
 _NB = "NotBefore"
 _LSoc = "LockState"
+_compli = "compliance"
+_go = "governance"
 _lSoc = "lockState"
 _LDo = "LockDuration"
 _lDo = "lockDuration"
@@ -232,6 +234,9 @@ _SMh = "ShadowMode"
 _IFCS = "InstanceFamilyCreditSpecification"
 _iFCS = "instanceFamilyCreditSpecification"
 _AId = "AdditionalInfo"
+_VRBIL = "VolumeRecycleBinInfoList"
+_COPRHo = "CoolOffPeriodRequestHours"
+_RPRDe = "RetentionPeriodRequestDays"
 _LM = "LockMode"
 _LSIo = "LockSnapshotInput"
 _cLSR = "com.amazonaws.ec2#LockSnapshotRequest"
@@ -405,6 +410,28 @@ _MIEWO = "ModifyInstanceEventWindowOutput"
 _cMIEWRo = "com.amazonaws.ec2#ModifyInstanceEventWindowResult"
 _MIEW = "ModifyInstanceEventWindow"
 
+VOLUME_RECYCLE_BIN_INFO_LIST: StaticSchema = (
+    16,
+    n0,
+    _VRBIL,
+    0,
+    (_me,),
+    ((lambda: schemas.VOLUME_RECYCLE_BIN_INFO, {_sN: _i}),),
+)
+
+COOL_OFF_PERIOD_REQUEST_HOURS: StaticSchema = (7, n0, _COPRHo, 0)
+
+RETENTION_PERIOD_REQUEST_DAYS: StaticSchema = (7, n0, _RPRDe, 0)
+
+LOCK_MODE: StaticSchema = (
+    14,
+    n0,
+    _LM,
+    0,
+    (_compli, _go),
+    ((-1, {_sV: _compli}), (-1, {_sV: _go})),
+)
+
 LOCK_SNAPSHOT_INPUT: StaticSchema = (
     18,
     n0,
@@ -414,9 +441,9 @@ LOCK_SNAPSHOT_INPUT: StaticSchema = (
     (
         (lambda: schemas.SNAPSHOT_ID, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.LOCK_MODE, {_sO: None, _smi: None}),
-        (lambda: schemas.COOL_OFF_PERIOD_REQUEST_HOURS, 0),
-        (lambda: schemas.RETENTION_PERIOD_REQUEST_DAYS, 0),
+        (LOCK_MODE, {_sO: None, _smi: None}),
+        (COOL_OFF_PERIOD_REQUEST_HOURS, 0),
+        (RETENTION_PERIOD_REQUEST_DAYS, 0),
         (lambda: schemas.MILLISECOND_DATE_TIME, 0),
     ),
 )

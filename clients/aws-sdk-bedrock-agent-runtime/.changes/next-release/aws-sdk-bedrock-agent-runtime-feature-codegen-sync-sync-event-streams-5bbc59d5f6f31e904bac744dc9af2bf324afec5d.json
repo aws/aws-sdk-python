@@ -1,0 +1,4 @@
+{
+  "type": "feature",
+  "description": "`BedrockAgentRuntimeClient` now has the `agentic_retrieve_stream`, `invoke_agent`, `invoke_flow`, `invoke_inline_agent`, `optimize_prompt`, and `retrieve_and_generate_stream` operations, which return an `OutputEventStream` that you read with a `for` loop."
+}

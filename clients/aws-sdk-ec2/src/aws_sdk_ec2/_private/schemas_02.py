@@ -462,7 +462,7 @@ _cAARoma = "com.amazonaws.ec2#AssociateAddressResult"
 _AAss = "AssociateAddress"
 _IIL = "InstanceIdList"
 _CTKVRP = "CustomTagKeyValueRequestPair"
-_RGI = "RouteGatewayId"
+_CKVPRS = "CustomKeyValuePairRequestSet"
 _GIr = "GroupId"
 _GISL = "GroupIdStringList"
 _gIr = "groupId"
@@ -483,6 +483,7 @@ _FIl = "FleetId"
 _PV = "PlatformValues"
 _IAT = "IpAddressType"
 _du = "dualstack"
+_ABV = "AttributeBooleanValue"
 
 INSTANCE_HEALTH_STATUS: StaticSchema = (
     14,
@@ -1681,7 +1682,14 @@ CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR: StaticSchema = (
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
-ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
+CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
+    16,
+    n0,
+    _CKVPRS,
+    0,
+    (_me,),
+    ((CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
+)
 
 GROUP_ID_STRING_LIST: StaticSchema = (
     16,
@@ -1737,4 +1745,13 @@ IP_ADDRESS_TYPE: StaticSchema = (
     0,
     (_ipv, _du, _ipv_),
     ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
+)
+
+ATTRIBUTE_BOOLEAN_VALUE: StaticSchema = (
+    18,
+    n0,
+    _ABV,
+    0,
+    (_Va,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _Va, _sN: _va}),),
 )

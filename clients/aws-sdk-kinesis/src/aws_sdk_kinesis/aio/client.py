@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -21,7 +21,7 @@ from ..models import (
     SubscribeToShardOutput,
     _SubscribeToShardEventStreamDeserializer,
 )
-from .config import AsyncKinesisConfig, Plugin
+from .config import AsyncKinesisConfig, AsyncKinesisConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -95,6 +95,14 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
     ingests data once and fans it out to multiple consumer applications for
     real-time processing.
     """
+
+    def __init__(
+        self,
+        config: AsyncKinesisConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncKinesisConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def acknowledge_dead_letter_queue_records(
@@ -4119,8 +4127,8 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncKinesisConfig:
-        return await AsyncKinesisConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncKinesisConfig:
+        return await AsyncKinesisConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncKinesisConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

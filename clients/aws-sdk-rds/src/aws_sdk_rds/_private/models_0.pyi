@@ -15490,6 +15490,8 @@ class DBClusterGroup(_SerdeShape):
 
     - `modifying` - Amazon RDS is applying a change to the DB cluster group.
 
+    - `upgrading` - Amazon RDS is upgrading the DB cluster group.
+
     - `deleting` - Amazon RDS is deleting the DB cluster group.
 
     - `incompatible-restore` - Amazon RDS couldn't restore the DB cluster
@@ -15934,6 +15936,7 @@ class DBClusterGroupStatus(UnknownEnumMixin, StrEnum):
     DELETING = "deleting"
     MODIFYING = "modifying"
     INCOMPATIBLE_RESTORE = "incompatible-restore"
+    UPGRADING = "upgrading"
 
 @dataclass(kw_only=True)
 class DBClusterMember(_SerdeShape):

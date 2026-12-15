@@ -22,6 +22,7 @@ _smi = "smithy.api#required"
 _TSa = "TagSpecifications"
 _DR = "DryRun"
 _p = "pending"
+_d = "disabled"
 _smit = "smithy.api#output"
 _R = "Return"
 _r = "return"
@@ -31,6 +32,7 @@ _St = "State"
 _st = "state"
 _Re = "Region"
 _reg = "region"
+_en = "enabled"
 _C = "Code"
 _co = "code"
 _Me = "Message"
@@ -43,6 +45,8 @@ _TGRTI = "TransitGatewayRouteTableId"
 _VI = "VpcId"
 _vI = "vpcId"
 _dRr = "dryRun"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
 _act = "active"
 _Ci = "Cidr"
 _ci = "cidr"
@@ -147,12 +151,18 @@ _IWm = "ImageWatermarks"
 _IWS = "ImageWatermarkSet"
 _iWS = "imageWatermarkSet"
 _azi_ = "availability-zone-id"
+_Fe = "Feature"
 _CMSa = "CapacityManagerStatus"
 _cMSa = "capacityManagerStatus"
 _OArg = "OrganizationsAccess"
 _oArg = "organizationsAccess"
 _Prop = "Propagation"
 _propa = "propagation"
+_ESBPAI = "EnableSnapshotBlockPublicAccessInput"
+_cESBPAR = "com.amazonaws.ec2#EnableSnapshotBlockPublicAccessRequest"
+_ESBPAO = "EnableSnapshotBlockPublicAccessOutput"
+_cESBPARo = "com.amazonaws.ec2#EnableSnapshotBlockPublicAccessResult"
+_ESBPA = "EnableSnapshotBlockPublicAccess"
 _ETGRTPI = "EnableTransitGatewayRouteTablePropagationInput"
 _cETGRTPR = "com.amazonaws.ec2#EnableTransitGatewayRouteTablePropagationRequest"
 _ETGRTPO = "EnableTransitGatewayRouteTablePropagationOutput"
@@ -361,6 +371,13 @@ _cGANPDRo = "com.amazonaws.ec2#GetAwsNetworkPerformanceDataResult"
 _DRSat = "DataResponseSet"
 _dRSa = "dataResponseSet"
 _GANPD = "GetAwsNetworkPerformanceData"
+_GAOFSI = "GetAwsOrganizationsFeatureStateInput"
+_cGAOFSR = "com.amazonaws.ec2#GetAwsOrganizationsFeatureStateRequest"
+_AOFSV = "AwsOrganizationsFeatureStateValue"
+_GAOFSO = "GetAwsOrganizationsFeatureStateOutput"
+_cGAOFSRo = "com.amazonaws.ec2#GetAwsOrganizationsFeatureStateResult"
+_fe = "feature"
+_GAOFS = "GetAwsOrganizationsFeatureState"
 _GCMAI = "GetCapacityManagerAttributesInput"
 _cGCMAR = "com.amazonaws.ec2#GetCapacityManagerAttributesRequest"
 _ISng = "IngestionStatus"
@@ -427,8 +444,37 @@ _DCim = "DimensionCondition"
 _Dime = "Dimension"
 _CMCa = "CapacityManagerCondition"
 _CMCS = "CapacityManagerConditionSet"
-_GB = "GroupBy"
-_GBS = "GroupBySet"
+
+ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ESBPAI,
+    {_sSI: _cESBPAR, _sm: None},
+    (_St, _DR),
+    (
+        (lambda: schemas.SNAPSHOT_BLOCK_PUBLIC_ACCESS_STATE, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ESBPAO,
+    {_sSI: _cESBPARo, _smit: None},
+    (_St,),
+    ((lambda: schemas.SNAPSHOT_BLOCK_PUBLIC_ACCESS_STATE, {_aQN: _St, _sN: _st}),),
+)
+
+ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS: StaticOperationSchema = (
+    23,
+    n0,
+    _ESBPA,
+    0,
+    ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_INPUT,
+    ENABLE_SNAPSHOT_BLOCK_PUBLIC_ACCESS_OUTPUT,
+    (),
+)
 
 ENABLE_TRANSIT_GATEWAY_ROUTE_TABLE_PROPAGATION_INPUT: StaticSchema = (
     18,
@@ -1344,6 +1390,49 @@ DATA_RESPONSE: StaticSchema = (
 
 DATA_RESPONSES: StaticSchema = (16, n0, _DRat, 0, (_me,), ((DATA_RESPONSE, {_sN: _i}),))
 
+GET_AWS_ORGANIZATIONS_FEATURE_STATE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GAOFSI,
+    {_sSI: _cGAOFSR, _sm: None},
+    (_Fe, _DR),
+    (
+        (lambda: schemas.AWS_ORGANIZATIONS_FEATURE, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+GET_AWS_ORGANIZATIONS_FEATURE_STATE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GAOFSO,
+    {_sSI: _cGAOFSRo, _smit: None},
+    (_Fe, _St),
+    (
+        (lambda: schemas.AWS_ORGANIZATIONS_FEATURE, {_aQN: _Fe, _sN: _fe}),
+        (lambda: AWS_ORGANIZATIONS_FEATURE_STATE_VALUE, {_aQN: _St, _sN: _st}),
+    ),
+)
+
+GET_AWS_ORGANIZATIONS_FEATURE_STATE: StaticOperationSchema = (
+    23,
+    n0,
+    _GAOFS,
+    0,
+    GET_AWS_ORGANIZATIONS_FEATURE_STATE_INPUT,
+    GET_AWS_ORGANIZATIONS_FEATURE_STATE_OUTPUT,
+    (),
+)
+
+AWS_ORGANIZATIONS_FEATURE_STATE_VALUE: StaticSchema = (
+    14,
+    n0,
+    _AOFSV,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sV: _en}), (-1, {_sV: _d})),
+)
+
 GET_CAPACITY_MANAGER_ATTRIBUTES_INPUT: StaticSchema = (
     18,
     n0,
@@ -1482,52 +1571,3 @@ CAPACITY_MANAGER_CONDITION_SET: StaticSchema = (
     (_me,),
     ((CAPACITY_MANAGER_CONDITION, {_sN: _i}),),
 )
-
-GROUP_BY: StaticSchema = (
-    14,
-    n0,
-    _GB,
-    0,
-    (
-        _RR_,
-        _AZI_,
-        _AI_,
-        _AN_,
-        _IF__,
-        _IT_,
-        _IP__,
-        _RA_,
-        _RI_,
-        _RT_,
-        _RCT_,
-        _RST,
-        _RET_,
-        _REDT,
-        _TENANCY,
-        _RS_,
-        _RIMC,
-        _RUFO,
-    ),
-    (
-        (-1, {_sV: _rr}),
-        (-1, {_sV: _azi_}),
-        (-1, {_sV: _ai}),
-        (-1, {_sV: _an}),
-        (-1, {_sV: _if___}),
-        (-1, {_sV: _it}),
-        (-1, {_sV: _ip___________}),
-        (-1, {_sV: _ra_}),
-        (-1, {_sV: _ri__}),
-        (-1, {_sV: _rt__}),
-        (-1, {_sV: _rct}),
-        (-1, {_sV: _rst}),
-        (-1, {_sV: _ret_}),
-        (-1, {_sV: _redt}),
-        (-1, {_sV: _ten}),
-        (-1, {_sV: _rs__}),
-        (-1, {_sV: _rimc}),
-        (-1, {_sV: _rufo}),
-    ),
-)
-
-GROUP_BY_SET: StaticSchema = (16, n0, _GBS, 0, (_me,), ((GROUP_BY, {_sN: _i}),))

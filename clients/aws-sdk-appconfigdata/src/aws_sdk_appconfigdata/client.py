@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -13,7 +13,7 @@ from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import AppConfigDataConfig, Plugin
+from .config import AppConfigDataConfig, AppConfigDataConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -82,6 +82,14 @@ class AppConfigDataClient(AwsClient[AppConfigDataConfig]):
     configuration](http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-retrieving-the-configuration)
     in the *AppConfig User Guide*.
     """
+
+    def __init__(
+        self,
+        config: AppConfigDataConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AppConfigDataConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def get_latest_configuration(
@@ -190,8 +198,8 @@ class AppConfigDataClient(AwsClient[AppConfigDataConfig]):
             plugins,
         )
 
-    def _new_config(self) -> AppConfigDataConfig:
-        return AppConfigDataConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> AppConfigDataConfig:
+        return AppConfigDataConfig.resolve(**inputs)
 
     def _post_setup(self, config: AppConfigDataConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

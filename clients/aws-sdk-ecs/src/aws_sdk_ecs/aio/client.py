@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,7 @@ from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncECSConfig, Plugin
+from .config import AsyncECSConfig, AsyncECSConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -136,6 +136,14 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
     your own cluster management and configuration management systems. You
     also don't need to worry about scaling your management infrastructure.
     """
+
+    def __init__(
+        self,
+        config: AsyncECSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncECSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def associate_gateway_with_cluster(
@@ -6293,8 +6301,8 @@ class AsyncECSClient(AsyncAwsClient[AsyncECSConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncECSConfig:
-        return await AsyncECSConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncECSConfig:
+        return await AsyncECSConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncECSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

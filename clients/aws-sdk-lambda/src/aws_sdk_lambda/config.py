@@ -13,10 +13,14 @@ from typing import (
 )
 
 from smithy_aws_core.auth.sigv4 import SigV4AuthScheme
-from smithy_aws_core.config.aws_config import AwsConfig, AwsConfigOverrides
-from smithy_aws_core.config.filesystem import FileSystem
+from smithy_aws_core.config.aws_config import (
+    AwsConfig,
+    AwsConfigOverrides,
+    http_client_config,
+)
 from smithy_aws_core.config.resolvers import (
     EndpointUriResolver,
+    ignores_configured_endpoint_urls,
     resolve_use_dualstack_endpoint_program,
     resolve_use_fips_endpoint_program,
 )
@@ -65,6 +69,8 @@ if TYPE_CHECKING:
         CreateFunctionOutput,
         CreateFunctionUrlConfigInput,
         CreateFunctionUrlConfigOutput,
+        CreateLayerInput,
+        CreateLayerOutput,
         DeleteAliasInput,
         DeleteAliasOutput,
         DeleteCapacityProviderInput,
@@ -85,6 +91,8 @@ if TYPE_CHECKING:
         DeleteFunctionOutput,
         DeleteFunctionUrlConfigInput,
         DeleteFunctionUrlConfigOutput,
+        DeleteLayerInput,
+        DeleteLayerOutput,
         DeleteLayerVersionInput,
         DeleteLayerVersionOutput,
         DeleteProvisionedConcurrencyConfigInput,
@@ -123,6 +131,8 @@ if TYPE_CHECKING:
         GetFunctionScalingConfigOutput,
         GetFunctionUrlConfigInput,
         GetFunctionUrlConfigOutput,
+        GetLayerInput,
+        GetLayerOutput,
         GetLayerVersionByArnInput,
         GetLayerVersionByArnOutput,
         GetLayerVersionInput,
@@ -229,6 +239,8 @@ if TYPE_CHECKING:
         UpdateFunctionEventInvokeConfigOutput,
         UpdateFunctionUrlConfigInput,
         UpdateFunctionUrlConfigOutput,
+        UpdateLayerInput,
+        UpdateLayerOutput,
     )
 
     _ServiceInterceptor = Union[
@@ -253,6 +265,7 @@ if TYPE_CHECKING:
         Interceptor[
             CreateFunctionUrlConfigInput, CreateFunctionUrlConfigOutput, Any, Any
         ],
+        Interceptor[CreateLayerInput, CreateLayerOutput, Any, Any],
         Interceptor[DeleteAliasInput, DeleteAliasOutput, Any, Any],
         Interceptor[
             DeleteCapacityProviderInput, DeleteCapacityProviderOutput, Any, Any
@@ -285,6 +298,7 @@ if TYPE_CHECKING:
         Interceptor[
             DeleteFunctionUrlConfigInput, DeleteFunctionUrlConfigOutput, Any, Any
         ],
+        Interceptor[DeleteLayerInput, DeleteLayerOutput, Any, Any],
         Interceptor[DeleteLayerVersionInput, DeleteLayerVersionOutput, Any, Any],
         Interceptor[
             DeleteProvisionedConcurrencyConfigInput,
@@ -331,6 +345,7 @@ if TYPE_CHECKING:
             GetFunctionScalingConfigInput, GetFunctionScalingConfigOutput, Any, Any
         ],
         Interceptor[GetFunctionUrlConfigInput, GetFunctionUrlConfigOutput, Any, Any],
+        Interceptor[GetLayerInput, GetLayerOutput, Any, Any],
         Interceptor[GetLayerVersionInput, GetLayerVersionOutput, Any, Any],
         Interceptor[GetLayerVersionByArnInput, GetLayerVersionByArnOutput, Any, Any],
         Interceptor[GetLayerVersionPolicyInput, GetLayerVersionPolicyOutput, Any, Any],
@@ -489,6 +504,7 @@ if TYPE_CHECKING:
         Interceptor[
             UpdateFunctionUrlConfigInput, UpdateFunctionUrlConfigOutput, Any, Any
         ],
+        Interceptor[UpdateLayerInput, UpdateLayerOutput, Any, Any],
     ]
 else:
     _ServiceInterceptor = Any
@@ -500,7 +516,7 @@ _PROTOCOL_SETTINGS = ProtocolSettings(
 )
 
 
-class _LambdaConfigOverrides(AwsConfigOverrides, total=False):
+class LambdaConfigOverrides(AwsConfigOverrides, total=False):
     endpoint_resolver: EndpointResolver | None
     protocol: (
         ClientProtocol[Any, Any] | ProtocolConstructor[ClientProtocol[Any, Any]] | None
@@ -590,7 +606,9 @@ class LambdaConfig(AwsConfig):
         "aws_session_token": FieldSpec(default=None),
         **AwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
-            default=None, resolver=EndpointUriResolver("lambda").program
+            default=None,
+            resolver=EndpointUriResolver("lambda").program,
+            skip_resolver=ignores_configured_endpoint_urls,
         ),
         "endpoint_resolver": FieldSpec(
             default_factory=lambda: BddEndpointResolver(
@@ -607,7 +625,11 @@ class LambdaConfig(AwsConfig):
             }
         ),
         "auth_scheme_resolver": FieldSpec(default_factory=HTTPAuthSchemeResolver),
-        "transport": FieldSpec(default_factory=lambda: Urllib3HTTPClient()),
+        "transport": FieldSpec(
+            default_from=lambda config: Urllib3HTTPClient(
+                client_config=http_client_config(config)
+            )
+        ),
     }
 
     def set_auth_scheme(self, scheme: AuthScheme[Any, Any, Any, Any]) -> None:
@@ -621,25 +643,13 @@ class LambdaConfig(AwsConfig):
 
     @classmethod
     def resolve(  # pyright: ignore[reportIncompatibleMethodOverride]
-        cls,
-        *,
-        profile: str | None = None,
-        fs: FileSystem | None = None,
-        config_file_path: str | None = None,
-        credentials_file_path: str | None = None,
-        **overrides: Unpack[_LambdaConfigOverrides],
+        cls, **overrides: Unpack[LambdaConfigOverrides]
     ) -> Self:
         """
         Resolve config from environment, config files, defaults, and explicit
         overrides.
         """
-        return cls._resolve(
-            profile=profile,
-            fs=fs,
-            config_file_path=config_file_path,
-            credentials_file_path=credentials_file_path,
-            overrides=overrides,
-        )
+        return cls._resolve(overrides=overrides)
 
 
 Plugin: TypeAlias = Callable[[LambdaConfig], None]

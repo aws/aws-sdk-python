@@ -10,6 +10,7 @@ from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    ApplicationStatusSummary,
     AthenaIntegration,
     AthenaIntegrationDict,
     BlockDeviceMapping,
@@ -23,6 +24,7 @@ from ..models import (
     ConnectionTrackingSpecificationRequestDict,
     DiskInfo,
     EbsInfo,
+    EbsStatusSummary,
     EnaSrdSpecificationRequest,
     EnaSrdSpecificationRequestDict,
     FleetLaunchTemplateOverrides,
@@ -40,6 +42,9 @@ from ..models import (
     InstanceNetworkInterfaceSpecification,
     InstanceRequirements,
     InstanceRequirementsDict,
+    InstanceSecondaryInterfaceIpv6AddressRequest,
+    InstanceSecondaryInterfaceIpv6AddressRequestDict,
+    MediaAcceleratorInfo,
     MemoryInfo,
     MultiAvailabilityZoneVolumeConfiguration,
     MultiAvailabilityZoneVolumeConfigurationRequest,
@@ -48,6 +53,7 @@ from ..models import (
     NeuronInfo,
     NitroTpmInfo,
     OperatorResponse,
+    PerformanceStatusSummary,
     PlacementGroupInfo,
     PoolCidrBlock,
     PrefixListId,
@@ -75,6 +81,346 @@ from ..models import (
     VolumeRecycleBinInfo,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class InstanceSecondaryInterfacePrivateIpAddress(_SerdeShape):
+    """Describes a private IPv4 address for a secondary interface."""
+
+    private_ip_address: str | None = ...
+    """The private IPv4 address."""
+
+@dataclass(kw_only=True)
+class InstanceSecondaryInterfacePrivateIpAddressRequest(_SerdeShape):
+    """Describes a private IPv4 address for a secondary interface request."""
+
+    private_ip_address: str | None = ...
+    """The private IPv4 address."""
+
+class InstanceSecondaryInterfacePrivateIpAddressRequestDict(TypedDict, total=False):
+    """Dictionary form of `InstanceSecondaryInterfacePrivateIpAddressRequest`."""
+
+    private_ip_address: str | None
+    """The private IPv4 address."""
+
+@dataclass(kw_only=True)
+class InstanceSecondaryInterfaceSpecificationRequest(_SerdeShape):
+    """Describes a secondary interface specification for launching an instance."""
+
+    delete_on_termination: bool | None = ...
+    """
+    Indicates whether the secondary interface is deleted when the instance
+    is terminated.
+
+    The only supported value for this field is `true`.
+    """
+    device_index: int | None = ...
+    """The device index for the secondary interface attachment."""
+    private_ip_addresses: (
+        list[InstanceSecondaryInterfacePrivateIpAddressRequest] | None
+    ) = ...
+    """The private IPv4 addresses to assign to the secondary interface."""
+    private_ip_address_count: int | None = ...
+    """
+    The number of private IPv4 addresses to assign to the secondary
+    interface.
+    """
+    ipv6_addresses: list[InstanceSecondaryInterfaceIpv6AddressRequest] | None = ...
+    """
+    The IPv6 addresses to assign to the secondary interface. You can specify
+    this parameter only for a secondary interface in an IPv6 secondary
+    subnet. You can't specify both `Ipv6Addresses` and `Ipv6AddressCount`.
+    Supported only for `virtual-edge` secondary networks.
+    """
+    ipv6_address_count: int | None = ...
+    """
+    The number of IPv6 addresses to assign to the secondary interface. The
+    value must be greater than 0. You can specify this parameter only for a
+    secondary interface in an IPv6 secondary subnet. You can't specify both
+    `Ipv6Addresses` and `Ipv6AddressCount`. Supported only for
+    `virtual-edge` secondary networks.
+    """
+    secondary_subnet_id: str | None = ...
+    """The ID of the secondary subnet."""
+    interface_type: str | None = ...
+    """The type of secondary interface."""
+    network_card_index: int | None = ...
+    """
+    The index of the network card. The network card must support secondary
+    interfaces.
+    """
+    ena_queue_count: int | None = ...
+    """
+    The number of ENA queues to create for the secondary interface. The
+    value must be a power of 2 and can't exceed the maximum for each
+    interface. The total for the interfaces on a network card can't exceed
+    the network card's maximum. If you don't specify a value, Amazon EC2
+    uses the network card's default. Supported only for `virtual-edge`
+    secondary networks.
+    """
+    vlan_mode: str | None = ...
+    """
+    The VLAN mode of the secondary interface. Required for secondary
+    interfaces in `virtual-edge` secondary networks, and not supported for
+    secondary interfaces in `rdma` secondary networks.
+    """
+
+class InstanceSecondaryInterfaceSpecificationRequestDict(TypedDict, total=False):
+    """Dictionary form of `InstanceSecondaryInterfaceSpecificationRequest`."""
+
+    delete_on_termination: bool | None
+    """
+    Indicates whether the secondary interface is deleted when the instance
+    is terminated.
+
+    The only supported value for this field is `true`.
+    """
+    device_index: int | None
+    """The device index for the secondary interface attachment."""
+    private_ip_addresses: (
+        Sequence[
+            InstanceSecondaryInterfacePrivateIpAddressRequest
+            | InstanceSecondaryInterfacePrivateIpAddressRequestDict
+        ]
+        | None
+    )
+    """The private IPv4 addresses to assign to the secondary interface."""
+    private_ip_address_count: int | None
+    """
+    The number of private IPv4 addresses to assign to the secondary
+    interface.
+    """
+    ipv6_addresses: (
+        Sequence[
+            InstanceSecondaryInterfaceIpv6AddressRequest
+            | InstanceSecondaryInterfaceIpv6AddressRequestDict
+        ]
+        | None
+    )
+    """
+    The IPv6 addresses to assign to the secondary interface. You can specify
+    this parameter only for a secondary interface in an IPv6 secondary
+    subnet. You can't specify both `Ipv6Addresses` and `Ipv6AddressCount`.
+    Supported only for `virtual-edge` secondary networks.
+    """
+    ipv6_address_count: int | None
+    """
+    The number of IPv6 addresses to assign to the secondary interface. The
+    value must be greater than 0. You can specify this parameter only for a
+    secondary interface in an IPv6 secondary subnet. You can't specify both
+    `Ipv6Addresses` and `Ipv6AddressCount`. Supported only for
+    `virtual-edge` secondary networks.
+    """
+    secondary_subnet_id: str | None
+    """The ID of the secondary subnet."""
+    interface_type: str | None
+    """The type of secondary interface."""
+    network_card_index: int | None
+    """
+    The index of the network card. The network card must support secondary
+    interfaces.
+    """
+    ena_queue_count: int | None
+    """
+    The number of ENA queues to create for the secondary interface. The
+    value must be a power of 2 and can't exceed the maximum for each
+    interface. The total for the interfaces on a network card can't exceed
+    the network card's maximum. If you don't specify a value, Amazon EC2
+    uses the network card's default. Supported only for `virtual-edge`
+    secondary networks.
+    """
+    vlan_mode: str | None
+    """
+    The VLAN mode of the secondary interface. Required for secondary
+    interfaces in `virtual-edge` secondary networks, and not supported for
+    secondary interfaces in `rdma` secondary networks.
+    """
+
+@dataclass(kw_only=True)
+class InstanceSpecification(_SerdeShape):
+    """The instance details to specify which volumes should be snapshotted."""
+
+    instance_id: str | None = ...
+    """The instance to specify which volumes should be snapshotted."""
+    exclude_boot_volume: bool | None = ...
+    """Excludes the root volume from being snapshotted."""
+    exclude_data_volume_ids: list[str] | None = ...
+    """
+    The IDs of the data (non-root) volumes to exclude from the multi-volume
+    snapshot set. If you specify the ID of the root volume, the request
+    fails. To exclude the root volume, use **ExcludeBootVolume**.
+
+    You can specify up to 40 volume IDs per request.
+    """
+
+class InstanceSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `InstanceSpecification`."""
+
+    instance_id: str | None
+    """The instance to specify which volumes should be snapshotted."""
+    exclude_boot_volume: bool | None
+    """Excludes the root volume from being snapshotted."""
+    exclude_data_volume_ids: Sequence[str] | None
+    """
+    The IDs of the data (non-root) volumes to exclude from the multi-volume
+    snapshot set. If you specify the ID of the root volume, the request
+    fails. To exclude the root volume, use **ExcludeBootVolume**.
+
+    You can specify up to 40 volume IDs per request.
+    """
+
+@dataclass(kw_only=True)
+class InstanceState(_SerdeShape):
+    """Describes the current state of an instance."""
+
+    code: int | None = ...
+    """
+    The state of the instance as a 16-bit unsigned integer.
+
+    The high byte is all of the bits between 2^8 and (2^16)-1, which
+    equals decimal values between 256 and 65,535. These numerical values are
+    used for internal purposes and should be ignored.
+
+    The low byte is all of the bits between 2^0 and (2^8)-1, which equals
+    decimal values between 0 and 255.
+
+    The valid values for instance-state-code will all be in the range of the
+    low byte and they are:
+
+    - `0` : `pending`
+
+    - `16` : `running`
+
+    - `32` : `shutting-down`
+
+    - `48` : `terminated`
+
+    - `64` : `stopping`
+
+    - `80` : `stopped`
+
+    You can ignore the high byte value by zeroing out all of the bits above
+    2^8 or 256 in decimal.
+    """
+    name: str | None = ...
+    """The current state of the instance."""
+
+@dataclass(kw_only=True)
+class InstanceStateChange(_SerdeShape):
+    """Describes an instance state change."""
+
+    instance_id: str | None = ...
+    """The ID of the instance."""
+    current_state: InstanceState | None = ...
+    """The current state of the instance."""
+    previous_state: InstanceState | None = ...
+    """The previous state of the instance."""
+
+class InstanceStateName(UnknownEnumMixin, StrEnum):
+    PENDING = "pending"
+    RUNNING = "running"
+    SHUTTING_DOWN = "shutting-down"
+    TERMINATED = "terminated"
+    STOPPING = "stopping"
+    STOPPED = "stopped"
+
+@dataclass(kw_only=True)
+class InstanceStatus(_SerdeShape):
+    """
+    Describes the status of an instance, including system status, instance
+    status, attached EBS status, application status, and performance status.
+    """
+
+    availability_zone: str | None = ...
+    """The Availability Zone of the instance."""
+    availability_zone_id: str | None = ...
+    """The ID of the Availability Zone of the instance."""
+    outpost_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the Outpost."""
+    operator: OperatorResponse | None = ...
+    """The service provider that manages the instance."""
+    events: list[InstanceStatusEvent] | None = ...
+    """Any scheduled events associated with the instance."""
+    instance_id: str | None = ...
+    """The ID of the instance."""
+    instance_state: InstanceState | None = ...
+    """
+    The intended state of the instance. DescribeInstanceStatus requires that
+    an instance be in the `running` state.
+    """
+    instance_status: InstanceStatusSummary | None = ...
+    """
+    Reports impaired functionality that stems from issues internal to the
+    instance, such as impaired reachability.
+    """
+    system_status: InstanceStatusSummary | None = ...
+    """
+    Reports impaired functionality that stems from issues related to the
+    systems that support an instance, such as hardware failures and network
+    connectivity problems.
+    """
+    attached_ebs_status: EbsStatusSummary | None = ...
+    """
+    Reports impaired functionality that stems from an attached Amazon EBS
+    volume that is unreachable and unable to complete I/O operations.
+    """
+    application_status: ApplicationStatusSummary | None = ...
+    """Reports the application-level health status for the instance."""
+    performance_status: PerformanceStatusSummary | None = ...
+    """
+    Reports the performance-related health status for the instance. This
+    information is returned only when performance status checks are enabled
+    for the instance.
+    """
+
+@dataclass(kw_only=True)
+class InstanceStatusDetails(_SerdeShape):
+    """Describes the instance status."""
+
+    impaired_since: datetime | None = ...
+    """
+    The time when a status check failed. For an instance that was launched
+    and impaired, this is the time when the instance was launched.
+    """
+    name: str | None = ...
+    """The type of instance status."""
+    status: str | None = ...
+    """The status."""
+
+@dataclass(kw_only=True)
+class InstanceStatusEvent(_SerdeShape):
+    """Describes a scheduled event for an instance."""
+
+    instance_event_id: str | None = ...
+    """The ID of the event."""
+    code: str | None = ...
+    """The event code."""
+    description: str | None = ...
+    """
+    A description of the event.
+
+    After a scheduled event is completed, it can still be described for up
+    to a week. If the event has been completed, this description starts with
+    the following text: [Completed].
+    """
+    not_after: datetime | None = ...
+    """The latest scheduled end time for the event."""
+    not_before: datetime | None = ...
+    """The earliest scheduled start time for the event."""
+    not_before_deadline: datetime | None = ...
+    """The deadline for starting the event."""
+
+@dataclass(kw_only=True)
+class InstanceStatusSummary(_SerdeShape):
+    """Describes the status of an instance."""
+
+    details: list[InstanceStatusDetails] | None = ...
+    """The system instance health or application instance health."""
+    status: str | None = ...
+    """The status."""
+
+class InstanceStorageEncryptionSupport(UnknownEnumMixin, StrEnum):
+    UNSUPPORTED = "unsupported"
+    REQUIRED = "required"
 
 @dataclass(kw_only=True)
 class InstanceStorageInfo(_SerdeShape):
@@ -8215,181 +8561,3 @@ class MacSystemIntegrityProtectionConfigurationRequestDict(TypedDict, total=Fals
 class MacSystemIntegrityProtectionSettingStatus(UnknownEnumMixin, StrEnum):
     ENABLED = "enabled"
     DISABLED = "disabled"
-
-@dataclass(kw_only=True)
-class MaintenanceDetails(_SerdeShape):
-    """Details for Site-to-Site VPN tunnel endpoint maintenance events."""
-
-    pending_maintenance: str | None = ...
-    """Verify existence of a pending maintenance."""
-    maintenance_auto_applied_after: datetime | None = ...
-    """
-    The timestamp after which Amazon Web Services will automatically apply
-    maintenance.
-    """
-    last_maintenance_applied: datetime | None = ...
-    """Timestamp of last applied maintenance."""
-
-class ManagedBy(UnknownEnumMixin, StrEnum):
-    ACCOUNT = "account"
-    DECLARATIVE_POLICY = "declarative-policy"
-
-@dataclass(kw_only=True)
-class ManagedPrefixList(_SerdeShape):
-    """Describes a managed prefix list."""
-
-    prefix_list_id: str | None = ...
-    """The ID of the prefix list."""
-    address_family: str | None = ...
-    """The IP address version."""
-    state: str | None = ...
-    """The current state of the prefix list."""
-    state_message: str | None = ...
-    """The state message."""
-    prefix_list_arn: str | None = ...
-    """The Amazon Resource Name (ARN) for the prefix list."""
-    prefix_list_name: str | None = ...
-    """The name of the prefix list."""
-    max_entries: int | None = ...
-    """The maximum number of entries for the prefix list."""
-    version: int | None = ...
-    """The version of the prefix list."""
-    tags: list[Tag] | None = ...
-    """The tags for the prefix list."""
-    owner_id: str | None = ...
-    """The ID of the owner of the prefix list."""
-    ipam_prefix_list_resolver_target_id: str | None = ...
-    """
-    The ID of the IPAM prefix list resolver target associated with this
-    managed prefix list. When set, this prefix list becomes an IPAM managed
-    prefix list.
-
-    An IPAM-managed prefix list is a customer-managed prefix list that has
-    been associated with an IPAM prefix list resolver target. When a prefix
-    list becomes IPAM managed, its CIDRs are automatically synchronized
-    based on the IPAM prefix list resolver's CIDR selection rules, and
-    direct CIDR modifications are restricted.
-    """
-    ipam_prefix_list_resolver_sync_enabled: bool | None = ...
-    """
-    Indicates whether synchronization with an IPAM prefix list resolver is
-    enabled for this managed prefix list. When enabled, the prefix list
-    CIDRs are automatically updated based on the resolver's CIDR selection
-    rules.
-    """
-
-class ManagedResourceDefaultVisibility(UnknownEnumMixin, StrEnum):
-    HIDDEN = "hidden"
-    VISIBLE = "visible"
-
-@dataclass(kw_only=True)
-class ManagedResourceVisibilitySettings(_SerdeShape):
-    """Describes the managed resource visibility settings for the account."""
-
-    default_visibility: str | None = ...
-    """
-    The default visibility setting for managed resources. A value of
-    `hidden` indicates that managed resources are not included in Describe
-    operation responses by default. A value of `visible` indicates that
-    managed resources are included by default.
-    """
-
-class MarketType(UnknownEnumMixin, StrEnum):
-    SPOT = "spot"
-    CAPACITY_BLOCK = "capacity-block"
-    INTERRUPTIBLE_CAPACITY_RESERVATION = "interruptible-capacity-reservation"
-    ON_DEMAND = "on-demand"
-
-@dataclass(kw_only=True)
-class MediaAcceleratorInfo(_SerdeShape):
-    """Describes the media accelerators for the instance type."""
-
-    accelerators: list[MediaDeviceInfo] | None = ...
-    """Describes the media accelerators for the instance type."""
-    total_media_memory_in_mi_b: int | None = ...
-    """
-    The total size of the memory for the media accelerators for the instance
-    type, in MiB.
-    """
-
-@dataclass(kw_only=True)
-class MediaDeviceInfo(_SerdeShape):
-    """Describes the media accelerators for the instance type."""
-
-    count: int | None = ...
-    """The number of media accelerators for the instance type."""
-    name: str | None = ...
-    """The name of the media accelerator."""
-    manufacturer: str | None = ...
-    """The manufacturer of the media accelerator."""
-    memory_info: MediaDeviceMemoryInfo | None = ...
-    """Describes the memory available to the media accelerator."""
-
-@dataclass(kw_only=True)
-class MediaDeviceMemoryInfo(_SerdeShape):
-    """Describes the memory available to the media accelerator."""
-
-    size_in_mi_b: int | None = ...
-    """The size of the memory available to each media accelerator, in MiB."""
-
-class MembershipType(UnknownEnumMixin, StrEnum):
-    STATIC = "static"
-    IGMP = "igmp"
-
-@dataclass(kw_only=True)
-class MemoryGiBPerVCpu(_SerdeShape):
-    """The minimum and maximum amount of memory per vCPU, in GiB."""
-
-    min: float | None = ...
-    """
-    The minimum amount of memory per vCPU, in GiB. If this parameter is not
-    specified, there is no minimum limit.
-    """
-    max: float | None = ...
-    """
-    The maximum amount of memory per vCPU, in GiB. If this parameter is not
-    specified, there is no maximum limit.
-    """
-
-class MemoryGiBPerVCpuDict(TypedDict, total=False):
-    """Dictionary form of `MemoryGiBPerVCpu`."""
-
-    min: float | None
-    """
-    The minimum amount of memory per vCPU, in GiB. If this parameter is not
-    specified, there is no minimum limit.
-    """
-    max: float | None
-    """
-    The maximum amount of memory per vCPU, in GiB. If this parameter is not
-    specified, there is no maximum limit.
-    """
-
-@dataclass(kw_only=True)
-class MemoryGiBPerVCpuRequest(_SerdeShape):
-    """The minimum and maximum amount of memory per vCPU, in GiB."""
-
-    min: float | None = ...
-    """
-    The minimum amount of memory per vCPU, in GiB. To specify no minimum
-    limit, omit this parameter.
-    """
-    max: float | None = ...
-    """
-    The maximum amount of memory per vCPU, in GiB. To specify no maximum
-    limit, omit this parameter.
-    """
-
-class MemoryGiBPerVCpuRequestDict(TypedDict, total=False):
-    """Dictionary form of `MemoryGiBPerVCpuRequest`."""
-
-    min: float | None
-    """
-    The minimum amount of memory per vCPU, in GiB. To specify no minimum
-    limit, omit this parameter.
-    """
-    max: float | None
-    """
-    The maximum amount of memory per vCPU, in GiB. To specify no maximum
-    limit, omit this parameter.
-    """

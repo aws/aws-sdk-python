@@ -289,6 +289,7 @@ _mC = "metadataConfiguration"
 _GAR = "GetAgentRuntime"
 _UD = "UpdatedDescription"
 _oV = "optionalValue"
+_AKCPA = "ApiKeyCredentialProviderArn"
 _RPB = "ResourcePolicyBody"
 _UAC = "UpdatedAuthorizerConfiguration"
 
@@ -1223,6 +1224,8 @@ GET_AGENT_RUNTIME: StaticOperationSchema = (
 RUNTIME_METADATA_CONFIGURATION: StaticSchema = (18, n0, _RMC, 0, (_rMMDSV,), ((2, 1),))
 
 UPDATED_DESCRIPTION: StaticSchema = (18, n0, _UD, 0, (_oV,), ((DESCRIPTION, 0),))
+
+API_KEY_CREDENTIAL_PROVIDER_ARN: StaticSchema = (3, n0, _AKCPA, 0)
 
 RESOURCE_POLICY_BODY: StaticSchema = (3, n0, _RPB, 0)
 

@@ -132,7 +132,7 @@ class BatchResultErrorEntry(_SerdeShape):
     """An error code representing why the action failed on this entry."""
     message: str | None = ...
     """A message explaining why the action failed on this entry."""
-    sender_fault: bool = ...
+    sender_fault: bool | None = ...
     """
     Specifies whether the error happened due to the caller of the batch API
     action.
@@ -155,7 +155,7 @@ class CheckIfPhoneNumberIsOptedOutInputDict(TypedDict, total=False):
 class CheckIfPhoneNumberIsOptedOutOutput(_SerdeShape):
     """The response from the `CheckIfPhoneNumberIsOptedOut` action."""
 
-    is_opted_out: bool = ...
+    is_opted_out: bool | None = ...
     """
     Indicates whether the phone number is opted out:
 
@@ -1196,7 +1196,7 @@ class GetSMSSandboxAccountStatusInputDict(TypedDict, total=False):
 class GetSMSSandboxAccountStatusOutput(_SerdeShape):
     """Dataclass for GetSMSSandboxAccountStatusOutput structure."""
 
-    is_in_sandbox: bool = ...
+    is_in_sandbox: bool | None = ...
     """
     Indicates whether the calling Amazon Web Services account is in the SMS
     sandbox.
@@ -4114,7 +4114,7 @@ class SubscribeInput(_SerdeShape):
 
       - `Pending` -- The default state while the replay initiates.
     """
-    return_subscription_arn: bool = ...
+    return_subscription_arn: bool | None = ...
     """
     Sets whether the response from the `Subscribe` request includes the
     subscription ARN, even if the subscription is not yet confirmed.

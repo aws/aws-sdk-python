@@ -96,6 +96,9 @@ from ._private.models_0 import (
     DeleteStackSetInput as DeleteStackSetInput,
     DeleteStackSetInputDict as DeleteStackSetInputDict,
     DeleteStackSetOutput as DeleteStackSetOutput,
+    DeleteTypePolicyInput as DeleteTypePolicyInput,
+    DeleteTypePolicyInputDict as DeleteTypePolicyInputDict,
+    DeleteTypePolicyOutput as DeleteTypePolicyOutput,
     DeletionMode as DeletionMode,
     DeploymentConfig as DeploymentConfig,
     DeploymentConfigDict as DeploymentConfigDict,
@@ -214,6 +217,9 @@ from ._private.models_0 import (
     GetTemplateSummaryInput as GetTemplateSummaryInput,
     GetTemplateSummaryInputDict as GetTemplateSummaryInputDict,
     GetTemplateSummaryOutput as GetTemplateSummaryOutput,
+    GetTypePolicyInput as GetTypePolicyInput,
+    GetTypePolicyInputDict as GetTypePolicyInputDict,
+    GetTypePolicyOutput as GetTypePolicyOutput,
     HandlerErrorCode as HandlerErrorCode,
     HookCategory as HookCategory,
     HookFailureMode as HookFailureMode,
@@ -332,8 +338,14 @@ from ._private.models_0 import (
     PublishTypeInput as PublishTypeInput,
     PublishTypeInputDict as PublishTypeInputDict,
     PublishTypeOutput as PublishTypeOutput,
+    PutTypePolicyInput as PutTypePolicyInput,
+    PutTypePolicyInputDict as PutTypePolicyInputDict,
+    PutTypePolicyOutput as PutTypePolicyOutput,
     RecordHandlerProgressInput as RecordHandlerProgressInput,
     RecordHandlerProgressInputDict as RecordHandlerProgressInputDict,
+)
+
+from ._private.models_1 import (
     RecordHandlerProgressOutput as RecordHandlerProgressOutput,
     RegionalStackInstancesDeployment as RegionalStackInstancesDeployment,
     RegionalStages as RegionalStages,
@@ -341,9 +353,6 @@ from ._private.models_0 import (
     RegionConcurrencyType as RegionConcurrencyType,
     RegisterPublisherInput as RegisterPublisherInput,
     RegisterPublisherInputDict as RegisterPublisherInputDict,
-)
-
-from ._private.models_1 import (
     RegisterPublisherOutput as RegisterPublisherOutput,
     RegisterTypeInput as RegisterTypeInput,
     RegisterTypeInputDict as RegisterTypeInputDict,
@@ -494,6 +503,7 @@ from ._private.models_1 import (
     TypeFilters as TypeFilters,
     TypeFiltersDict as TypeFiltersDict,
     TypeNotFoundException as TypeNotFoundException,
+    TypePolicyNotFoundException as TypePolicyNotFoundException,
     TypeSummary as TypeSummary,
     TypeTestsStatus as TypeTestsStatus,
     TypeVersionSummary as TypeVersionSummary,
@@ -515,6 +525,7 @@ from ._private.models_1 import (
     ValidateTemplateInput as ValidateTemplateInput,
     ValidateTemplateInputDict as ValidateTemplateInputDict,
     ValidateTemplateOutput as ValidateTemplateOutput,
+    ValidationException as ValidationException,
     ValidationStatus as ValidationStatus,
     VersionBump as VersionBump,
     Visibility as Visibility,
@@ -572,6 +583,7 @@ DELETE_STACK_INSTANCES: APIOperation[
     DeleteStackInstancesInput, DeleteStackInstancesOutput
 ]
 DELETE_STACK_SET: APIOperation[DeleteStackSetInput, DeleteStackSetOutput]
+DELETE_TYPE_POLICY: APIOperation[DeleteTypePolicyInput, DeleteTypePolicyOutput]
 DEREGISTER_TYPE: APIOperation[DeregisterTypeInput, DeregisterTypeOutput]
 DESCRIBE_ACCOUNT_LIMITS: APIOperation[
     DescribeAccountLimitsInput, DescribeAccountLimitsOutput
@@ -640,6 +652,7 @@ GET_HOOK_RESULT: APIOperation[GetHookResultInput, GetHookResultOutput]
 GET_STACK_POLICY: APIOperation[GetStackPolicyInput, GetStackPolicyOutput]
 GET_TEMPLATE: APIOperation[GetTemplateInput, GetTemplateOutput]
 GET_TEMPLATE_SUMMARY: APIOperation[GetTemplateSummaryInput, GetTemplateSummaryOutput]
+GET_TYPE_POLICY: APIOperation[GetTypePolicyInput, GetTypePolicyOutput]
 IMPORT_STACKS_TO_STACK_SET: APIOperation[
     ImportStacksToStackSetInput, ImportStacksToStackSetOutput
 ]
@@ -683,6 +696,7 @@ LIST_TYPE_REGISTRATIONS: APIOperation[
 LIST_TYPES: APIOperation[ListTypesInput, ListTypesOutput]
 LIST_TYPE_VERSIONS: APIOperation[ListTypeVersionsInput, ListTypeVersionsOutput]
 PUBLISH_TYPE: APIOperation[PublishTypeInput, PublishTypeOutput]
+PUT_TYPE_POLICY: APIOperation[PutTypePolicyInput, PutTypePolicyOutput]
 RECORD_HANDLER_PROGRESS: APIOperation[
     RecordHandlerProgressInput, RecordHandlerProgressOutput
 ]

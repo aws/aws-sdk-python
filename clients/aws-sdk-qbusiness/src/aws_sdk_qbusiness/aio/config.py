@@ -17,10 +17,11 @@ from smithy_aws_core.aio.config.aws_config import (
     AsyncAwsConfig,
     AsyncAwsConfigOverrides,
 )
-from smithy_aws_core.aio.config.filesystem import AsyncFileSystem
 from smithy_aws_core.aio.protocols import AsyncRestJsonClientProtocol
+from smithy_aws_core.config.aws_config import http_client_config
 from smithy_aws_core.config.resolvers import (
     EndpointUriResolver,
+    ignores_configured_endpoint_urls,
     resolve_use_fips_endpoint_program,
 )
 from smithy_aws_core.config.types import FieldSpec
@@ -367,7 +368,7 @@ _PROTOCOL_SETTINGS = ProtocolSettings(
 )
 
 
-class _AsyncQBusinessConfigOverrides(AsyncAwsConfigOverrides, total=False):
+class AsyncQBusinessConfigOverrides(AsyncAwsConfigOverrides, total=False):
     endpoint_resolver: EndpointResolver | AsyncEndpointResolver | None
     protocol: (
         ClientProtocol[Any, Any] | ProtocolConstructor[ClientProtocol[Any, Any]] | None
@@ -447,7 +448,9 @@ class AsyncQBusinessConfig(AsyncAwsConfig):
         "aws_session_token": FieldSpec(default=None),
         **AsyncAwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
-            default=None, resolver=EndpointUriResolver("qbusiness").program
+            default=None,
+            resolver=EndpointUriResolver("qbusiness").program,
+            skip_resolver=ignores_configured_endpoint_urls,
         ),
         "endpoint_resolver": FieldSpec(
             default_factory=lambda: BddEndpointResolver(
@@ -464,7 +467,11 @@ class AsyncQBusinessConfig(AsyncAwsConfig):
             }
         ),
         "auth_scheme_resolver": FieldSpec(default_factory=HTTPAuthSchemeResolver),
-        "transport": FieldSpec(default_factory=lambda: AIOHTTPClient()),
+        "transport": FieldSpec(
+            default_from=lambda config: AIOHTTPClient(
+                client_config=http_client_config(config)
+            )
+        ),
     }
 
     def set_auth_scheme(self, scheme: AsyncAuthScheme[Any, Any, Any, Any]) -> None:
@@ -478,25 +485,13 @@ class AsyncQBusinessConfig(AsyncAwsConfig):
 
     @classmethod
     async def resolve(  # pyright: ignore[reportIncompatibleMethodOverride]
-        cls,
-        *,
-        profile: str | None = None,
-        fs: AsyncFileSystem | None = None,
-        config_file_path: str | None = None,
-        credentials_file_path: str | None = None,
-        **overrides: Unpack[_AsyncQBusinessConfigOverrides],
+        cls, **overrides: Unpack[AsyncQBusinessConfigOverrides]
     ) -> Self:
         """
         Resolve config from environment, config files, defaults, and explicit
         overrides.
         """
-        return await cls._resolve(
-            profile=profile,
-            fs=fs,
-            config_file_path=config_file_path,
-            credentials_file_path=credentials_file_path,
-            overrides=overrides,
-        )
+        return await cls._resolve(overrides=overrides)
 
 
 Plugin: TypeAlias = Callable[[AsyncQBusinessConfig], None]

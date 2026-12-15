@@ -1,0 +1,4 @@
+{
+  "type": "api-change",
+  "description": "Adds enableScopeDiscovery to the shared OAuth credential provider configuration. Scope discovery isn't supported for outbound authentication from a harness to a gateway."
+}

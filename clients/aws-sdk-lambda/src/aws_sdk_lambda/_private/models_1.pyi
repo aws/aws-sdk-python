@@ -12,6 +12,7 @@ from smithy_core.types import UnknownEnumMixin
 from ..models import (
     AcceleratorConfig,
     AcceleratorConfigDict,
+    AliasConfiguration,
     AliasRoutingConfiguration,
     AliasRoutingConfigurationDict,
     AllowedPublishers,
@@ -82,14 +83,272 @@ from ..models import (
     KafkaSchemaRegistryConfig,
     KafkaSchemaRegistryConfigDict,
     Layer,
-    LayerVersionContentInput,
-    LayerVersionContentInputDict,
-    LayerVersionContentOutput,
-    LayerVersionsListItem,
-    LayersListItem,
     ServiceError,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class LayersListItem(_SerdeShape):
+    """
+    Details about an [Lambda
+    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
+    """
+
+    layer_name: str | None = ...
+    """The name of the layer."""
+    layer_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the function layer."""
+    description: str | None = ...
+    """
+    The description of the layer. Not returned for layer versions that have
+    no parent layer.
+    """
+    state: str | None = ...
+    """
+    The current state of the layer. Possible values are `Pending`, `Active`,
+    `Failed`, and `Deleting`. Not returned for layer versions that have no
+    parent layer.
+    """
+    latest_matching_version: LayerVersionsListItem | None = ...
+    """
+    The newest version of the layer. Not returned when the layer has no
+    versions or is in the `Deleting` state.
+    """
+
+class LayerState(UnknownEnumMixin, StrEnum):
+    ACTIVE = "Active"
+    DELETING = "Deleting"
+    FAILED = "Failed"
+    PENDING = "Pending"
+
+class LayerStateFilter(UnknownEnumMixin, StrEnum):
+    NONE = "None"
+    ACTIVE = "Active"
+    DELETING = "Deleting"
+    FAILED = "Failed"
+    PENDING = "Pending"
+
+class LayerStateReasonCode(UnknownEnumMixin, StrEnum):
+    INTERNAL_ERROR = "InternalError"
+
+@dataclass(kw_only=True)
+class LayerVersionContentInput(_SerdeShape):
+    """
+    A ZIP archive that contains the contents of an [Lambda
+    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
+    You can specify either an Amazon S3 location, or upload a layer archive
+    directly.
+    """
+
+    s3_bucket: str | None = ...
+    """The Amazon S3 bucket of the layer archive."""
+    s3_key: str | None = ...
+    """The Amazon S3 key of the layer archive."""
+    s3_object_version: str | None = ...
+    """For versioned objects, the version of the layer archive object to use."""
+    s3_object_storage_mode: str | None = ...
+    """
+    Specifies how the layer archive is stored. Valid values:
+
+    - `COPY` (default) -- Uploads a copy of your layer archive to Lambda.
+
+    - `REFERENCE` -- Lambda references the layer archive from the specified
+      Amazon S3 bucket.
+    """
+    zip_file: bytes | None = ...
+    """
+    The base64-encoded contents of the layer archive. Amazon Web Services
+    SDK and Amazon Web Services CLI clients handle the encoding for you.
+    """
+
+class LayerVersionContentInputDict(TypedDict, total=False):
+    """Dictionary form of `LayerVersionContentInput`."""
+
+    s3_bucket: str | None
+    """The Amazon S3 bucket of the layer archive."""
+    s3_key: str | None
+    """The Amazon S3 key of the layer archive."""
+    s3_object_version: str | None
+    """For versioned objects, the version of the layer archive object to use."""
+    s3_object_storage_mode: str | None
+    """
+    Specifies how the layer archive is stored. Valid values:
+
+    - `COPY` (default) -- Uploads a copy of your layer archive to Lambda.
+
+    - `REFERENCE` -- Lambda references the layer archive from the specified
+      Amazon S3 bucket.
+    """
+    zip_file: bytes | None
+    """
+    The base64-encoded contents of the layer archive. Amazon Web Services
+    SDK and Amazon Web Services CLI clients handle the encoding for you.
+    """
+
+@dataclass(kw_only=True)
+class LayerVersionContentOutput(_SerdeShape):
+    """
+    Details about a version of an [Lambda
+    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
+    """
+
+    location: str | None = ...
+    """A link to the layer archive in Amazon S3 that is valid for 10 minutes."""
+    code_sha256: str | None = ...
+    """The SHA-256 hash of the layer archive."""
+    code_size: int | None = ...
+    """The size of the layer archive in bytes."""
+    signing_profile_version_arn: str | None = ...
+    """The Amazon Resource Name (ARN) for a signing profile version."""
+    signing_job_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of a signing job."""
+    resolved_s3_object: ResolvedS3Object | None = ...
+    """The resolved Amazon S3 object that contains the layer archive."""
+
+@dataclass(kw_only=True)
+class LayerVersionsListItem(_SerdeShape):
+    """
+    Details about a version of an [Lambda
+    layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html).
+    """
+
+    layer_version_arn: str | None = ...
+    """The ARN of the layer version."""
+    version: int | None = ...
+    """The version number."""
+    description: str | None = ...
+    """The description of the version."""
+    created_date: str | None = ...
+    """
+    The date that the version was created, in ISO 8601 format. For example,
+    `2018-11-27T15:10:45.123+0000`.
+    """
+    compatible_architectures: list[str] | None = ...
+    """
+    A list of compatible [instruction set
+    architectures](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html).
+    """
+    compatible_runtimes: list[str] | None = ...
+    """
+    The layer's compatible runtimes.
+
+    The following list includes deprecated runtimes. For more information,
+    see [Runtime use after
+    deprecation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels).
+
+    For a list of all currently supported runtimes, see [Supported
+    runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported).
+    """
+    license_info: str | None = ...
+    """The layer's open-source license."""
+
+@dataclass(kw_only=True)
+class ListAliasesInput(_SerdeShape):
+    """Dataclass for ListAliasesInput structure."""
+
+    function_name: str | None = ...
+    """
+    The name or ARN of the Lambda function.
+
+    **Name formats**
+
+    - **Function name** - `MyFunction`.
+
+    - **Function ARN** -
+      `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
+
+    - **Partial ARN** - `123456789012:function:MyFunction`.
+
+    The length constraint applies only to the full ARN. If you specify only
+    the function name, it is limited to 64 characters in length.
+    """
+    function_version: str | None = ...
+    """
+    Specify a function version to only list aliases that invoke that
+    version.
+    """
+    marker: str | None = ...
+    """
+    Specify the pagination token that's returned by a previous request to
+    retrieve the next page of results.
+    """
+    max_items: int | None = ...
+    """Limit the number of aliases returned."""
+
+class ListAliasesInputDict(TypedDict, total=False):
+    """Dictionary form of `ListAliasesInput`."""
+
+    function_name: Required[str]
+    """
+    The name or ARN of the Lambda function.
+
+    **Name formats**
+
+    - **Function name** - `MyFunction`.
+
+    - **Function ARN** -
+      `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
+
+    - **Partial ARN** - `123456789012:function:MyFunction`.
+
+    The length constraint applies only to the full ARN. If you specify only
+    the function name, it is limited to 64 characters in length.
+    """
+    function_version: str | None
+    """
+    Specify a function version to only list aliases that invoke that
+    version.
+    """
+    marker: str | None
+    """
+    Specify the pagination token that's returned by a previous request to
+    retrieve the next page of results.
+    """
+    max_items: int | None
+    """Limit the number of aliases returned."""
+
+@dataclass(kw_only=True)
+class ListAliasesOutput(_SerdeShape):
+    """Dataclass for ListAliasesOutput structure."""
+
+    next_marker: str | None = ...
+    """The pagination token that's included if more results are available."""
+    aliases: list[AliasConfiguration] | None = ...
+    """A list of aliases."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ListCapacityProvidersInput(_SerdeShape):
+    """Dataclass for ListCapacityProvidersInput structure."""
+
+    state: str | None = ...
+    """Filter capacity providers by their current state."""
+    marker: str | None = ...
+    """
+    Specify the pagination token that's returned by a previous request to
+    retrieve the next page of results.
+    """
+    max_items: int | None = ...
+    """The maximum number of capacity providers to return."""
+
+class ListCapacityProvidersInputDict(TypedDict, total=False):
+    """Dictionary form of `ListCapacityProvidersInput`."""
+
+    state: str | None
+    """Filter capacity providers by their current state."""
+    marker: str | None
+    """
+    Specify the pagination token that's returned by a previous request to
+    retrieve the next page of results.
+    """
+    max_items: int | None
+    """The maximum number of capacity providers to return."""
 
 @dataclass(kw_only=True)
 class ListCapacityProvidersOutput(_SerdeShape):
@@ -201,7 +460,7 @@ class ListDurableExecutionsByFunctionInput(_SerdeShape):
     """
     marker: str | None = ...
     """Pagination token from a previous request to continue retrieving results."""
-    max_items: int = ...
+    max_items: int | None = ...
     """Maximum number of executions to return (1-1000). Default is 100."""
 
 class ListDurableExecutionsByFunctionInputDict(TypedDict, total=False):
@@ -738,6 +997,13 @@ class ListLayersInput(_SerdeShape):
     """A pagination token returned by a previous call."""
     max_items: int | None = ...
     """The maximum number of layers to return."""
+    states: list[str] | None = ...
+    """
+    Filters the list by layer state. Use `None` to list only layers that
+    have versions but no layer resource. If you don't specify a state, the
+    list includes every layer, including layers that have versions but no
+    layer resource.
+    """
 
 class ListLayersInputDict(TypedDict, total=False):
     """Dictionary form of `ListLayersInput`."""
@@ -762,6 +1028,13 @@ class ListLayersInputDict(TypedDict, total=False):
     """A pagination token returned by a previous call."""
     max_items: int | None
     """The maximum number of layers to return."""
+    states: Sequence[str] | None
+    """
+    Filters the list by layer state. Use `None` to list only layers that
+    have versions but no layer resource. If you don't specify a state, the
+    list includes every layer, including layers that have versions but no
+    layer resource.
+    """
 
 @dataclass(kw_only=True)
 class ListLayersOutput(_SerdeShape):
@@ -803,7 +1076,10 @@ class ListLayerVersionsInput(_SerdeShape):
     runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported).
     """
     layer_name: str | None = ...
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     marker: str | None = ...
     """A pagination token returned by a previous call."""
     max_items: int | None = ...
@@ -829,7 +1105,10 @@ class ListLayerVersionsInputDict(TypedDict, total=False):
     runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported).
     """
     layer_name: Required[str]
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     marker: str | None
     """A pagination token returned by a previous call."""
     max_items: int | None
@@ -934,7 +1213,8 @@ class ListTagsInput(_SerdeShape):
     resource: str | None = ...
     """
     The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    support adding tags to function aliases or versions.
+    support tags on versions or aliases, for example function versions or
+    function aliases.
     """
 
 class ListTagsInputDict(TypedDict, total=False):
@@ -943,7 +1223,8 @@ class ListTagsInputDict(TypedDict, total=False):
     resource: Required[str]
     """
     The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    support adding tags to function aliases or versions.
+    support tags on versions or aliases, for example function versions or
+    function aliases.
     """
 
 @dataclass(kw_only=True)
@@ -951,7 +1232,7 @@ class ListTagsOutput(_SerdeShape):
     """Dataclass for ListTagsOutput structure."""
 
     tags: dict[str, str] | None = ...
-    """The function's tags."""
+    """The resource's tags."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -1477,7 +1758,7 @@ class PauseDurableExecutionInput(_SerdeShape):
     A description of why you're pausing the execution. Lambda records the
     reason in the execution history.
     """
-    execution_timeout_paused: bool = ...
+    execution_timeout_paused: bool | None = ...
     """
     Specifies whether to pause the execution timeout while the execution is
     paused. If `true`, Lambda extends the execution timeout by the time the
@@ -1742,7 +2023,10 @@ class PublishLayerVersionInput(_SerdeShape):
     """Dataclass for PublishLayerVersionInput structure."""
 
     layer_name: str | None = ...
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     description: str | None = ...
     """The description of the version."""
     content: LayerVersionContentInput | None = ...
@@ -1779,7 +2063,10 @@ class PublishLayerVersionInputDict(TypedDict, total=False):
     """Dictionary form of `PublishLayerVersionInput`."""
 
     layer_name: Required[str]
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     description: str | None
     """The description of the version."""
     content: Required[LayerVersionContentInput | LayerVersionContentInputDict]
@@ -1829,7 +2116,7 @@ class PublishLayerVersionOutput(_SerdeShape):
     The date that the layer version was created, in [ISO-8601
     format](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD).
     """
-    version: int = ...
+    version: int | None = ...
     """The version number."""
     compatible_architectures: list[str] | None = ...
     """
@@ -1966,7 +2253,7 @@ class PublishVersionOutput(_SerdeShape):
     """The function's execution role."""
     handler: str | None = ...
     """The function that Lambda calls to begin running your function."""
-    code_size: int = ...
+    code_size: int | None = ...
     """The size of the function's deployment package, in bytes."""
     description: str | None = ...
     """The function's description."""
@@ -2916,7 +3203,10 @@ class RemoveLayerVersionPermissionInput(_SerdeShape):
     """Dataclass for RemoveLayerVersionPermissionInput structure."""
 
     layer_name: str | None = ...
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None = ...
     """The version number."""
     statement_id: str | None = ...
@@ -2932,7 +3222,10 @@ class RemoveLayerVersionPermissionInputDict(TypedDict, total=False):
     """Dictionary form of `RemoveLayerVersionPermissionInput`."""
 
     layer_name: Required[str]
-    """The name or Amazon Resource Name (ARN) of the layer."""
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
     version_number: int | None
     """The version number."""
     statement_id: Required[str]
@@ -3194,7 +3487,7 @@ class ResumeDurableExecutionOutput(_SerdeShape):
 class RetryDetails(_SerdeShape):
     """Information about retry attempts for an operation."""
 
-    current_attempt: int = ...
+    current_attempt: int | None = ...
     """The current attempt number for this operation."""
     next_attempt_delay_seconds: int | None = ...
     """The delay before the next retry attempt, in seconds."""
@@ -4091,7 +4384,7 @@ class StateReasonCode(UnknownEnumMixin, StrEnum):
 class StepDetails(_SerdeShape):
     """Details about a step operation."""
 
-    attempt: int = ...
+    attempt: int | None = ...
     """The current attempt number for this step."""
     next_attempt_timestamp: datetime | None = ...
     """
@@ -4202,7 +4495,11 @@ class TagResourceInput(_SerdeShape):
     """Dataclass for TagResourceInput structure."""
 
     resource: str | None = ...
-    """The resource's Amazon Resource Name (ARN)."""
+    """
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    support adding tags to versions or aliases, for example function
+    versions or function aliases.
+    """
     tags: dict[str, str] | None = ...
     """A list of tags to apply to the resource."""
 
@@ -4210,7 +4507,11 @@ class TagResourceInputDict(TypedDict, total=False):
     """Dictionary form of `TagResourceInput`."""
 
     resource: Required[str]
-    """The resource's Amazon Resource Name (ARN)."""
+    """
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    support adding tags to versions or aliases, for example function
+    versions or function aliases.
+    """
     tags: Required[Mapping[str, str]]
     """A list of tags to apply to the resource."""
 
@@ -4377,7 +4678,11 @@ class UntagResourceInput(_SerdeShape):
     """Dataclass for UntagResourceInput structure."""
 
     resource: str | None = ...
-    """The resource's Amazon Resource Name (ARN)."""
+    """
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    support removing tags from versions or aliases, for example function
+    versions or function aliases.
+    """
     tag_keys: list[str] | None = ...
     """A list of tag keys to remove from the resource."""
 
@@ -4385,7 +4690,11 @@ class UntagResourceInputDict(TypedDict, total=False):
     """Dictionary form of `UntagResourceInput`."""
 
     resource: Required[str]
-    """The resource's Amazon Resource Name (ARN)."""
+    """
+    The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    support removing tags from versions or aliases, for example function
+    versions or function aliases.
+    """
     tag_keys: Required[Sequence[str]]
     """A list of tag keys to remove from the resource."""
 
@@ -5260,14 +5569,14 @@ class UpdateFunctionCodeInput(_SerdeShape):
     string array with one of the valid values (arm64 or x86_64). The default
     value is `x86_64`.
     """
-    publish: bool = ...
+    publish: bool | None = ...
     """
     Set to true to publish a new version of the function after updating the
     code. This has the same effect as calling PublishVersion separately.
     """
     publish_to: str | None = ...
     """Specifies where to publish the function version or configuration."""
-    dry_run: bool = ...
+    dry_run: bool | None = ...
     """
     Set to true to validate the request parameters and access permissions
     without modifying the function code.
@@ -5403,7 +5712,7 @@ class UpdateFunctionCodeOutput(_SerdeShape):
     """The function's execution role."""
     handler: str | None = ...
     """The function that Lambda calls to begin running your function."""
-    code_size: int = ...
+    code_size: int | None = ...
     """The size of the function's deployment package, in bytes."""
     description: str | None = ...
     """The function's description."""
@@ -5970,7 +6279,7 @@ class UpdateFunctionConfigurationOutput(_SerdeShape):
     """The function's execution role."""
     handler: str | None = ...
     """The function that Lambda calls to begin running your function."""
-    code_size: int = ...
+    code_size: int | None = ...
     """The size of the function's deployment package, in bytes."""
     description: str | None = ...
     """The function's description."""
@@ -6430,6 +6739,84 @@ class UpdateFunctionUrlConfigOutput(_SerdeShape):
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class UpdateLayerInput(_SerdeShape):
+    """Dataclass for UpdateLayerInput structure."""
+
+    layer_name: str | None = ...
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
+    description: str | None = ...
+    """
+    A description of the layer. If you don't specify a description, Lambda
+    keeps the current one. To remove the description, specify an empty
+    string.
+    """
+
+class UpdateLayerInputDict(TypedDict, total=False):
+    """Dictionary form of `UpdateLayerInput`."""
+
+    layer_name: Required[str]
+    """
+    The name or Amazon Resource Name (ARN) of the layer. If you specify only
+    the layer name, it is limited to 140 characters in length.
+    """
+    description: str | None
+    """
+    A description of the layer. If you don't specify a description, Lambda
+    keeps the current one. To remove the description, specify an empty
+    string.
+    """
+
+@dataclass(kw_only=True)
+class UpdateLayerOutput(_SerdeShape):
+    """Dataclass for UpdateLayerOutput structure."""
+
+    layer_name: str | None = ...
+    """The name of the layer."""
+    layer_arn: str | None = ...
+    """The ARN of the layer."""
+    description: str | None = ...
+    """The description of the layer."""
+    state: str | None = ...
+    """
+    The current state of the layer. Possible values are `Pending`, `Active`,
+    `Failed`, and `Deleting`.
+    """
+    last_modified: str | None = ...
+    """The date and time that the layer was last modified."""
+    state_reason: str | None = ...
+    """
+    The reason for the layer's current state. You get this value only when
+    `State` is `Failed`.
+    """
+    state_reason_code: str | None = ...
+    """
+    The reason code for the layer's current state. You get this value only
+    when `State` is `Failed`.
+    """
+    last_update_status: str | None = ...
+    """The status of the last update to the layer."""
+    last_update_status_reason: str | None = ...
+    """
+    The reason for the last update to the layer. You get this value only
+    when `LastUpdateStatus` is `Failed`.
+    """
+    last_update_status_reason_code: str | None = ...
+    """
+    The reason code for the last update to the layer. You get this value
+    only when `LastUpdateStatus` is `Failed`.
     """
     response_metadata: ResponseMetadata = ...
     """

@@ -130,6 +130,7 @@ _DBOe = "DescribeBranchesOutput"
 _cDBRo = "com.amazonaws.rds#DescribeBranchesResponse"
 _Bra = "Branches"
 _DBe = "DescribeBranches"
+_smithyw = "smithy.waiters#waitable"
 _DCI = "DescribeCertificatesInput"
 _cDCM = "com.amazonaws.rds#DescribeCertificatesMessage"
 _CIe = "CertificateIdentifier"
@@ -253,7 +254,6 @@ _DDBCOe = "DescribeDBClustersOutput"
 _cDBCM = "com.amazonaws.rds#DBClusterMessage"
 _DBCl = "DBClusters"
 _DDBCe = "DescribeDBClusters"
-_smithyw = "smithy.waiters#waitable"
 _DDBCSAI = "DescribeDBClusterSnapshotAttributesInput"
 _cDDBCSAM = "com.amazonaws.rds#DescribeDBClusterSnapshotAttributesMessage"
 _AVL = "AttributeValueList"
@@ -382,7 +382,132 @@ DESCRIBE_BRANCHES: StaticOperationSchema = (
     23,
     n0,
     _DBe,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "BranchAvailable": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Branches[].Status",
+                                                    "expected": "available",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Branches[].Status",
+                                                    "expected": "deleting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Branches[].Status",
+                                                    "expected": "failed",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Branches[].Status",
+                                                    "expected": "insufficient-capacity",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "Branches[].Status",
+                                                    "expected": "incompatible-network",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 1,
+                        "maxDelay": 60,
+                    }
+                ),
+                "BranchDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(Branches) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "BranchNotFoundFault"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 1,
+                        "maxDelay": 60,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_BRANCHES_INPUT,
     DESCRIBE_BRANCHES_OUTPUT,
     (
@@ -555,7 +680,116 @@ DESCRIBE_DATA_GROUPS: StaticOperationSchema = (
     23,
     n0,
     _DDGe,
-    0,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "DataGroupActive": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DataGroups[].Status",
+                                                    "expected": "active",
+                                                    "comparator": "allStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DataGroups[].Status",
+                                                    "expected": "create-failed",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DataGroups[].Status",
+                                                    "expected": "inaccessible-encryption-credentials",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "DataGroups[].Status",
+                                                    "expected": "deleting",
+                                                    "comparator": "anyStringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 15,
+                        "maxDelay": 1800,
+                    }
+                ),
+                "DataGroupDeleted": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "length(DataGroups) == `0`",
+                                                    "expected": "true",
+                                                    "comparator": "booleanEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "DataGroupNotFoundFault"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 15,
+                        "maxDelay": 1800,
+                    }
+                ),
+            }
+        )
+    },
     DESCRIBE_DATA_GROUPS_INPUT,
     DESCRIBE_DATA_GROUPS_OUTPUT,
     (

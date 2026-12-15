@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, PollyConfig
+from .config import Plugin, PollyConfig, PollyConfigOverrides
 
 from typing import TYPE_CHECKING
 
@@ -58,6 +58,14 @@ class PollyClient(AwsClient[PollyConfig]):
     Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html)
     in the *IAM User Guide*.
     """
+
+    def __init__(
+        self,
+        config: PollyConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[PollyConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def create_voice(
@@ -947,8 +955,8 @@ class PollyClient(AwsClient[PollyConfig]):
             plugins,
         )
 
-    def _new_config(self) -> PollyConfig:
-        return PollyConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> PollyConfig:
+        return PollyConfig.resolve(**inputs)
 
     def _post_setup(self, config: PollyConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

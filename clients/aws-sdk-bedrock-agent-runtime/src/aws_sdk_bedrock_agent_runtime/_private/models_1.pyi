@@ -857,9 +857,9 @@ class KnowledgeBaseQuery(_SerdeShape):
       -- in the `retrievalQuery` field
     """
 
-    type: str = ...
+    type: str | None = ...
     """The type of query being performed."""
-    text: str = ...
+    text: str | None = ...
     """The text of the query made to the knowledge base."""
     image: InputImage | None = ...
     """
@@ -1077,7 +1077,7 @@ class KnowledgeBaseVectorSearchConfiguration(_SerdeShape):
       -- in the `vectorSearchConfiguration` field
     """
 
-    number_of_results: int = ...
+    number_of_results: int | None = ...
     """The number of source chunks to retrieve."""
     override_search_type: str | None = ...
     """
@@ -1292,7 +1292,7 @@ class ListInvocationsInput(_SerdeShape):
     provided in the request, enter the token returned in the `nextToken`
     field in the response in this field to return the next batch of results.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in the response. If the total
     number of results is greater than this value, use the token returned in
@@ -1364,7 +1364,7 @@ class ListInvocationStepsInput(_SerdeShape):
     provided in the request, enter the token returned in the `nextToken`
     field in the response in this field to return the next batch of results.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in the response. If the total
     number of results is greater than this value, use the token returned in
@@ -1433,7 +1433,7 @@ class ListInvocationStepsOutput(_SerdeShape):
 class ListSessionsInput(_SerdeShape):
     """Dataclass for ListSessionsInput structure."""
 
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in the response. If the total
     number of results is greater than this value, use the token returned in
@@ -2667,7 +2667,7 @@ class PerformanceConfigLatency(UnknownEnumMixin, StrEnum):
 class PerformanceConfiguration(_SerdeShape):
     """Performance settings for a model."""
 
-    latency: str = ...
+    latency: str | None = ...
     """To use a latency-optimized version of the model, set to `optimized`."""
 
 class PerformanceConfigurationDict(TypedDict, total=False):
@@ -3008,7 +3008,7 @@ class PromptCreationConfigurations(_SerdeShape):
     older context which is no longer useful during the ongoing agent
     session.
     """
-    exclude_previous_thinking_steps: bool = ...
+    exclude_previous_thinking_steps: bool | None = ...
     """
     If `true`, the service removes any content between `<thinking>` tags
     from previous conversations in an agent session. The service will only
@@ -4300,7 +4300,7 @@ class RetrievalResultContent(_SerdeShape):
 
     type: str | None = ...
     """The type of content in the retrieval result."""
-    text: str = ...
+    text: str | None = ...
     """The cited text from the data source."""
     byte_content: str | None = ...
     """
@@ -5546,7 +5546,7 @@ class StopFlowExecutionOutput(_SerdeShape):
 class StreamingConfigurations(_SerdeShape):
     """Configurations for streaming."""
 
-    stream_final_response: bool = ...
+    stream_final_response: bool | None = ...
     """
     Specifies whether to enable streaming for the final response. This is
     set to `false` by default.

@@ -319,8 +319,8 @@ def token_from_response(
         raise SmithyIdentityError(
             "SSO OIDC CreateToken response did not contain an access token."
         )
-    # ``expiresIn`` is a plain integer in the model, so a missing member reads as 0.
-    if response.expires_in <= 0:
+    # ``expiresIn`` defaults to 0 in the model, so a missing member reads as 0.
+    if response.expires_in is None or response.expires_in <= 0:
         raise SmithyIdentityError(
             "SSO OIDC CreateToken response did not contain a valid expiration."
         )

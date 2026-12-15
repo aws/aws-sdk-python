@@ -276,6 +276,8 @@ from ._private.models_00 import (
     AvailabilityZoneState as AvailabilityZoneState,
     AvailabilityZoneSubGeography as AvailabilityZoneSubGeography,
     AvailableCapacity as AvailableCapacity,
+    AwsOrganizationsFeature as AwsOrganizationsFeature,
+    AwsOrganizationsFeatureStateValue as AwsOrganizationsFeatureStateValue,
     BandwidthWeightingType as BandwidthWeightingType,
     BareMetal as BareMetal,
     BaselineEbsBandwidthMbps as BaselineEbsBandwidthMbps,
@@ -335,11 +337,11 @@ from ._private.models_00 import (
     CancelImageLaunchPermissionOutput as CancelImageLaunchPermissionOutput,
     CancelImportTaskInput as CancelImportTaskInput,
     CancelImportTaskInputDict as CancelImportTaskInputDict,
-    CancelImportTaskOutput as CancelImportTaskOutput,
-    CancellationTerms as CancellationTerms,
 )
 
 from ._private.models_01 import (
+    CancelImportTaskOutput as CancelImportTaskOutput,
+    CancellationTerms as CancellationTerms,
     CancelledSpotInstanceRequest as CancelledSpotInstanceRequest,
     CancelReservedInstancesListingInput as CancelReservedInstancesListingInput,
     CancelReservedInstancesListingInputDict as CancelReservedInstancesListingInputDict,
@@ -670,12 +672,12 @@ from ._private.models_01 import (
     CreateNetworkAclEntryOutput as CreateNetworkAclEntryOutput,
     CreateNetworkAclInput as CreateNetworkAclInput,
     CreateNetworkAclInputDict as CreateNetworkAclInputDict,
-    CreateNetworkAclOutput as CreateNetworkAclOutput,
-    CreateNetworkingFlexCostAllocationPolicyInput as CreateNetworkingFlexCostAllocationPolicyInput,
-    CreateNetworkingFlexCostAllocationPolicyInputDict as CreateNetworkingFlexCostAllocationPolicyInputDict,
 )
 
 from ._private.models_02 import (
+    CreateNetworkAclOutput as CreateNetworkAclOutput,
+    CreateNetworkingFlexCostAllocationPolicyInput as CreateNetworkingFlexCostAllocationPolicyInput,
+    CreateNetworkingFlexCostAllocationPolicyInputDict as CreateNetworkingFlexCostAllocationPolicyInputDict,
     CreateNetworkingFlexCostAllocationPolicyOutput as CreateNetworkingFlexCostAllocationPolicyOutput,
     CreateNetworkInsightsAccessScopeInput as CreateNetworkInsightsAccessScopeInput,
     CreateNetworkInsightsAccessScopeInputDict as CreateNetworkInsightsAccessScopeInputDict,
@@ -1047,12 +1049,12 @@ from ._private.models_02 import (
     DeleteLocalGatewayRouteTableVpcAssociationOutput as DeleteLocalGatewayRouteTableVpcAssociationOutput,
     DeleteLocalGatewayVirtualInterfaceGroupInput as DeleteLocalGatewayVirtualInterfaceGroupInput,
     DeleteLocalGatewayVirtualInterfaceGroupInputDict as DeleteLocalGatewayVirtualInterfaceGroupInputDict,
-    DeleteLocalGatewayVirtualInterfaceGroupOutput as DeleteLocalGatewayVirtualInterfaceGroupOutput,
-    DeleteLocalGatewayVirtualInterfaceInput as DeleteLocalGatewayVirtualInterfaceInput,
-    DeleteLocalGatewayVirtualInterfaceInputDict as DeleteLocalGatewayVirtualInterfaceInputDict,
 )
 
 from ._private.models_03 import (
+    DeleteLocalGatewayVirtualInterfaceGroupOutput as DeleteLocalGatewayVirtualInterfaceGroupOutput,
+    DeleteLocalGatewayVirtualInterfaceInput as DeleteLocalGatewayVirtualInterfaceInput,
+    DeleteLocalGatewayVirtualInterfaceInputDict as DeleteLocalGatewayVirtualInterfaceInputDict,
     DeleteLocalGatewayVirtualInterfaceOutput as DeleteLocalGatewayVirtualInterfaceOutput,
     DeleteManagedPrefixListInput as DeleteManagedPrefixListInput,
     DeleteManagedPrefixListInputDict as DeleteManagedPrefixListInputDict,
@@ -1424,12 +1426,12 @@ from ._private.models_03 import (
     DescribeElasticGpusOutput as DescribeElasticGpusOutput,
     DescribeExportImageTasksInput as DescribeExportImageTasksInput,
     DescribeExportImageTasksInputDict as DescribeExportImageTasksInputDict,
-    DescribeExportImageTasksOutput as DescribeExportImageTasksOutput,
-    DescribeExportTasksInput as DescribeExportTasksInput,
-    DescribeExportTasksInputDict as DescribeExportTasksInputDict,
 )
 
 from ._private.models_04 import (
+    DescribeExportImageTasksOutput as DescribeExportImageTasksOutput,
+    DescribeExportTasksInput as DescribeExportTasksInput,
+    DescribeExportTasksInputDict as DescribeExportTasksInputDict,
     DescribeExportTasksOutput as DescribeExportTasksOutput,
     DescribeFastLaunchImagesInput as DescribeFastLaunchImagesInput,
     DescribeFastLaunchImagesInputDict as DescribeFastLaunchImagesInputDict,
@@ -1800,12 +1802,12 @@ from ._private.models_04 import (
     DescribeTransitGatewayConnectPeersOutput as DescribeTransitGatewayConnectPeersOutput,
     DescribeTransitGatewayConnectsInput as DescribeTransitGatewayConnectsInput,
     DescribeTransitGatewayConnectsInputDict as DescribeTransitGatewayConnectsInputDict,
-    DescribeTransitGatewayConnectsOutput as DescribeTransitGatewayConnectsOutput,
-    DescribeTransitGatewayMeteringPoliciesInput as DescribeTransitGatewayMeteringPoliciesInput,
-    DescribeTransitGatewayMeteringPoliciesInputDict as DescribeTransitGatewayMeteringPoliciesInputDict,
 )
 
 from ._private.models_05 import (
+    DescribeTransitGatewayConnectsOutput as DescribeTransitGatewayConnectsOutput,
+    DescribeTransitGatewayMeteringPoliciesInput as DescribeTransitGatewayMeteringPoliciesInput,
+    DescribeTransitGatewayMeteringPoliciesInputDict as DescribeTransitGatewayMeteringPoliciesInputDict,
     DescribeTransitGatewayMeteringPoliciesOutput as DescribeTransitGatewayMeteringPoliciesOutput,
     DescribeTransitGatewayMulticastDomainsInput as DescribeTransitGatewayMulticastDomainsInput,
     DescribeTransitGatewayMulticastDomainsInputDict as DescribeTransitGatewayMulticastDomainsInputDict,
@@ -1989,6 +1991,12 @@ from ._private.models_05 import (
     DisableAwsNetworkPerformanceMetricSubscriptionInput as DisableAwsNetworkPerformanceMetricSubscriptionInput,
     DisableAwsNetworkPerformanceMetricSubscriptionInputDict as DisableAwsNetworkPerformanceMetricSubscriptionInputDict,
     DisableAwsNetworkPerformanceMetricSubscriptionOutput as DisableAwsNetworkPerformanceMetricSubscriptionOutput,
+    DisableAwsOrganizationsFeatureInput as DisableAwsOrganizationsFeatureInput,
+    DisableAwsOrganizationsFeatureInputDict as DisableAwsOrganizationsFeatureInputDict,
+    DisableAwsOrganizationsFeatureOutput as DisableAwsOrganizationsFeatureOutput,
+    DisableAwsOrganizationsManagementInput as DisableAwsOrganizationsManagementInput,
+    DisableAwsOrganizationsManagementInputDict as DisableAwsOrganizationsManagementInputDict,
+    DisableAwsOrganizationsManagementOutput as DisableAwsOrganizationsManagementOutput,
     DisableCapacityManagerInput as DisableCapacityManagerInput,
     DisableCapacityManagerInputDict as DisableCapacityManagerInputDict,
     DisableCapacityManagerOutput as DisableCapacityManagerOutput,
@@ -2155,6 +2163,9 @@ from ._private.models_05 import (
     ElasticGpus as ElasticGpus,
     ElasticGpuSpecification as ElasticGpuSpecification,
     ElasticGpuSpecificationDict as ElasticGpuSpecificationDict,
+)
+
+from ._private.models_06 import (
     ElasticGpuSpecificationResponse as ElasticGpuSpecificationResponse,
     ElasticGpuState as ElasticGpuState,
     ElasticGpuStatus as ElasticGpuStatus,
@@ -2163,9 +2174,6 @@ from ._private.models_05 import (
     ElasticInferenceAcceleratorAssociation as ElasticInferenceAcceleratorAssociation,
     EnableAddressTransferInput as EnableAddressTransferInput,
     EnableAddressTransferInputDict as EnableAddressTransferInputDict,
-)
-
-from ._private.models_06 import (
     EnableAddressTransferOutput as EnableAddressTransferOutput,
     EnableAllowedImagesSettingsInput as EnableAllowedImagesSettingsInput,
     EnableAllowedImagesSettingsInputDict as EnableAllowedImagesSettingsInputDict,
@@ -2176,6 +2184,12 @@ from ._private.models_06 import (
     EnableAwsNetworkPerformanceMetricSubscriptionInput as EnableAwsNetworkPerformanceMetricSubscriptionInput,
     EnableAwsNetworkPerformanceMetricSubscriptionInputDict as EnableAwsNetworkPerformanceMetricSubscriptionInputDict,
     EnableAwsNetworkPerformanceMetricSubscriptionOutput as EnableAwsNetworkPerformanceMetricSubscriptionOutput,
+    EnableAwsOrganizationsFeatureInput as EnableAwsOrganizationsFeatureInput,
+    EnableAwsOrganizationsFeatureInputDict as EnableAwsOrganizationsFeatureInputDict,
+    EnableAwsOrganizationsFeatureOutput as EnableAwsOrganizationsFeatureOutput,
+    EnableAwsOrganizationsManagementInput as EnableAwsOrganizationsManagementInput,
+    EnableAwsOrganizationsManagementInputDict as EnableAwsOrganizationsManagementInputDict,
+    EnableAwsOrganizationsManagementOutput as EnableAwsOrganizationsManagementOutput,
     EnableCapacityManagerInput as EnableCapacityManagerInput,
     EnableCapacityManagerInputDict as EnableCapacityManagerInputDict,
     EnableCapacityManagerOutput as EnableCapacityManagerOutput,
@@ -2405,6 +2419,9 @@ from ._private.models_06 import (
     GetAwsNetworkPerformanceDataInput as GetAwsNetworkPerformanceDataInput,
     GetAwsNetworkPerformanceDataInputDict as GetAwsNetworkPerformanceDataInputDict,
     GetAwsNetworkPerformanceDataOutput as GetAwsNetworkPerformanceDataOutput,
+    GetAwsOrganizationsFeatureStateInput as GetAwsOrganizationsFeatureStateInput,
+    GetAwsOrganizationsFeatureStateInputDict as GetAwsOrganizationsFeatureStateInputDict,
+    GetAwsOrganizationsFeatureStateOutput as GetAwsOrganizationsFeatureStateOutput,
     GetCapacityManagerAttributesInput as GetCapacityManagerAttributesInput,
     GetCapacityManagerAttributesInputDict as GetCapacityManagerAttributesInputDict,
     GetCapacityManagerAttributesOutput as GetCapacityManagerAttributesOutput,
@@ -2495,6 +2512,9 @@ from ._private.models_06 import (
     GetIpamDiscoveredRoutesInput as GetIpamDiscoveredRoutesInput,
     GetIpamDiscoveredRoutesInputDict as GetIpamDiscoveredRoutesInputDict,
     GetIpamDiscoveredRoutesOutput as GetIpamDiscoveredRoutesOutput,
+)
+
+from ._private.models_07 import (
     GetIpamInternetRegistryAssociationAsnsInput as GetIpamInternetRegistryAssociationAsnsInput,
     GetIpamInternetRegistryAssociationAsnsInputDict as GetIpamInternetRegistryAssociationAsnsInputDict,
     GetIpamInternetRegistryAssociationAsnsOutput as GetIpamInternetRegistryAssociationAsnsOutput,
@@ -2513,9 +2533,6 @@ from ._private.models_06 import (
     GetIpamPoolCidrsInput as GetIpamPoolCidrsInput,
     GetIpamPoolCidrsInputDict as GetIpamPoolCidrsInputDict,
     GetIpamPoolCidrsOutput as GetIpamPoolCidrsOutput,
-)
-
-from ._private.models_07 import (
     GetIpamPrefixListResolverRulesInput as GetIpamPrefixListResolverRulesInput,
     GetIpamPrefixListResolverRulesInputDict as GetIpamPrefixListResolverRulesInputDict,
     GetIpamPrefixListResolverRulesOutput as GetIpamPrefixListResolverRulesOutput,
@@ -2834,6 +2851,9 @@ from ._private.models_07 import (
     InstanceSecondaryInterfaceIpv6Address as InstanceSecondaryInterfaceIpv6Address,
     InstanceSecondaryInterfaceIpv6AddressRequest as InstanceSecondaryInterfaceIpv6AddressRequest,
     InstanceSecondaryInterfaceIpv6AddressRequestDict as InstanceSecondaryInterfaceIpv6AddressRequestDict,
+)
+
+from ._private.models_08 import (
     InstanceSecondaryInterfacePrivateIpAddress as InstanceSecondaryInterfacePrivateIpAddress,
     InstanceSecondaryInterfacePrivateIpAddressRequest as InstanceSecondaryInterfacePrivateIpAddressRequest,
     InstanceSecondaryInterfacePrivateIpAddressRequestDict as InstanceSecondaryInterfacePrivateIpAddressRequestDict,
@@ -2849,9 +2869,6 @@ from ._private.models_07 import (
     InstanceStatusEvent as InstanceStatusEvent,
     InstanceStatusSummary as InstanceStatusSummary,
     InstanceStorageEncryptionSupport as InstanceStorageEncryptionSupport,
-)
-
-from ._private.models_08 import (
     InstanceStorageInfo as InstanceStorageInfo,
     InstanceTagNotificationAttribute as InstanceTagNotificationAttribute,
     InstanceTopology as InstanceTopology,
@@ -3137,6 +3154,9 @@ from ._private.models_08 import (
     MacSystemIntegrityProtectionConfigurationRequest as MacSystemIntegrityProtectionConfigurationRequest,
     MacSystemIntegrityProtectionConfigurationRequestDict as MacSystemIntegrityProtectionConfigurationRequestDict,
     MacSystemIntegrityProtectionSettingStatus as MacSystemIntegrityProtectionSettingStatus,
+)
+
+from ._private.models_09 import (
     MaintenanceDetails as MaintenanceDetails,
     ManagedBy as ManagedBy,
     ManagedPrefixList as ManagedPrefixList,
@@ -3151,9 +3171,6 @@ from ._private.models_08 import (
     MemoryGiBPerVCpuDict as MemoryGiBPerVCpuDict,
     MemoryGiBPerVCpuRequest as MemoryGiBPerVCpuRequest,
     MemoryGiBPerVCpuRequestDict as MemoryGiBPerVCpuRequestDict,
-)
-
-from ._private.models_09 import (
     MemoryInfo as MemoryInfo,
     MemoryMiB as MemoryMiB,
     MemoryMiBDict as MemoryMiBDict,
@@ -3504,6 +3521,9 @@ from ._private.models_09 import (
     NativeApplicationOidcOptions as NativeApplicationOidcOptions,
     NestedVirtualizationSpecification as NestedVirtualizationSpecification,
     NetworkAcl as NetworkAcl,
+)
+
+from ._private.models_10 import (
     NetworkAclAssociation as NetworkAclAssociation,
     NetworkAclEntry as NetworkAclEntry,
     NetworkBandwidthGbps as NetworkBandwidthGbps,
@@ -3518,9 +3538,6 @@ from ._private.models_09 import (
     NetworkInsightsAccessScope as NetworkInsightsAccessScope,
     NetworkInsightsAccessScopeAnalysis as NetworkInsightsAccessScopeAnalysis,
     NetworkInsightsAccessScopeContent as NetworkInsightsAccessScopeContent,
-)
-
-from ._private.models_10 import (
     NetworkInsightsAnalysis as NetworkInsightsAnalysis,
     NetworkInsightsPath as NetworkInsightsPath,
     NetworkInterface as NetworkInterface,
@@ -3564,6 +3581,7 @@ from ._private.models_10 import (
     OperatorResponse as OperatorResponse,
     OutpostLag as OutpostLag,
     OutputFormat as OutputFormat,
+    OwnerOrganizationPath as OwnerOrganizationPath,
     PacketHeaderStatement as PacketHeaderStatement,
     PacketHeaderStatementRequest as PacketHeaderStatementRequest,
     PacketHeaderStatementRequestDict as PacketHeaderStatementRequestDict,
@@ -3836,6 +3854,9 @@ from ._private.models_10 import (
     ResetAddressAttributeOutput as ResetAddressAttributeOutput,
     ResetEbsDefaultKmsKeyIdInput as ResetEbsDefaultKmsKeyIdInput,
     ResetEbsDefaultKmsKeyIdInputDict as ResetEbsDefaultKmsKeyIdInputDict,
+)
+
+from ._private.models_11 import (
     ResetEbsDefaultKmsKeyIdOutput as ResetEbsDefaultKmsKeyIdOutput,
     ResetFpgaImageAttributeInput as ResetFpgaImageAttributeInput,
     ResetFpgaImageAttributeInputDict as ResetFpgaImageAttributeInputDict,
@@ -3854,9 +3875,6 @@ from ._private.models_10 import (
     ResetSnapshotAttributeInput as ResetSnapshotAttributeInput,
     ResetSnapshotAttributeInputDict as ResetSnapshotAttributeInputDict,
     ResetSnapshotAttributeOutput as ResetSnapshotAttributeOutput,
-)
-
-from ._private.models_11 import (
     ResourceStatement as ResourceStatement,
     ResourceStatementRequest as ResourceStatementRequest,
     ResourceStatementRequestDict as ResourceStatementRequestDict,
@@ -4159,6 +4177,9 @@ from ._private.models_11 import (
     SummaryStatus as SummaryStatus,
     SupportabilityMarketType as SupportabilityMarketType,
     SupportabilityScore as SupportabilityScore,
+)
+
+from ._private.models_12 import (
     SupportedAdditionalProcessorFeature as SupportedAdditionalProcessorFeature,
     SupportedRegionDetail as SupportedRegionDetail,
     Tag as Tag,
@@ -4177,9 +4198,6 @@ from ._private.models_11 import (
     TargetConfiguration as TargetConfiguration,
     TargetConfigurationRequest as TargetConfigurationRequest,
     TargetConfigurationRequestDict as TargetConfigurationRequestDict,
-)
-
-from ._private.models_12 import (
     TargetGroup as TargetGroup,
     TargetGroupDict as TargetGroupDict,
     TargetGroupsConfig as TargetGroupsConfig,
@@ -4459,9 +4477,15 @@ from ._private.models_12 import (
     VolumeAttributeName as VolumeAttributeName,
     VolumeDetail as VolumeDetail,
     VolumeDetailDict as VolumeDetailDict,
+)
+
+from ._private.models_13 import (
     VolumeFailoverInfo as VolumeFailoverInfo,
     VolumeModification as VolumeModification,
     VolumeModificationState as VolumeModificationState,
+    VolumePlacement as VolumePlacement,
+    VolumePlacementDict as VolumePlacementDict,
+    VolumePlacementResponse as VolumePlacementResponse,
     VolumeRecycleBinInfo as VolumeRecycleBinInfo,
     VolumeState as VolumeState,
     VolumeStatusAction as VolumeStatusAction,
@@ -4472,9 +4496,6 @@ from ._private.models_12 import (
     VolumeStatusInfoStatus as VolumeStatusInfoStatus,
     VolumeStatusItem as VolumeStatusItem,
     VolumeStatusName as VolumeStatusName,
-)
-
-from ._private.models_13 import (
     VolumeType as VolumeType,
     Vpc as Vpc,
     VpcAttachment as VpcAttachment,
@@ -6029,6 +6050,12 @@ DISABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION: APIOperation[
     DisableAwsNetworkPerformanceMetricSubscriptionInput,
     DisableAwsNetworkPerformanceMetricSubscriptionOutput,
 ]
+DISABLE_AWS_ORGANIZATIONS_FEATURE: APIOperation[
+    DisableAwsOrganizationsFeatureInput, DisableAwsOrganizationsFeatureOutput
+]
+DISABLE_AWS_ORGANIZATIONS_MANAGEMENT: APIOperation[
+    DisableAwsOrganizationsManagementInput, DisableAwsOrganizationsManagementOutput
+]
 DISABLE_CAPACITY_MANAGER: APIOperation[
     DisableCapacityManagerInput, DisableCapacityManagerOutput
 ]
@@ -6161,6 +6188,12 @@ ENABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION: APIOperation[
     EnableAwsNetworkPerformanceMetricSubscriptionInput,
     EnableAwsNetworkPerformanceMetricSubscriptionOutput,
 ]
+ENABLE_AWS_ORGANIZATIONS_FEATURE: APIOperation[
+    EnableAwsOrganizationsFeatureInput, EnableAwsOrganizationsFeatureOutput
+]
+ENABLE_AWS_ORGANIZATIONS_MANAGEMENT: APIOperation[
+    EnableAwsOrganizationsManagementInput, EnableAwsOrganizationsManagementOutput
+]
 ENABLE_CAPACITY_MANAGER: APIOperation[
     EnableCapacityManagerInput, EnableCapacityManagerOutput
 ]
@@ -6251,6 +6284,9 @@ GET_ASSOCIATED_IPV6_POOL_CIDRS: APIOperation[
 ]
 GET_AWS_NETWORK_PERFORMANCE_DATA: APIOperation[
     GetAwsNetworkPerformanceDataInput, GetAwsNetworkPerformanceDataOutput
+]
+GET_AWS_ORGANIZATIONS_FEATURE_STATE: APIOperation[
+    GetAwsOrganizationsFeatureStateInput, GetAwsOrganizationsFeatureStateOutput
 ]
 GET_CAPACITY_MANAGER_ATTRIBUTES: APIOperation[
     GetCapacityManagerAttributesInput, GetCapacityManagerAttributesOutput

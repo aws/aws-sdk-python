@@ -100,6 +100,7 @@ _sIn = "snapshotId"
 _VT = "VolumeType"
 _Io = "Iops"
 _Th = "Throughput"
+_PN = "PartitionNumber"
 _iop = "iops"
 _vT = "volumeType"
 _thr = "throughput"
@@ -135,7 +136,6 @@ _HTt = "HttpTokens"
 _HPRHL = "HttpPutResponseHopLimit"
 _HE = "HttpEndpoint"
 _Pl = "Placement"
-_PNa = "PartitionNumber"
 _HIo = "HostId"
 _SDp = "SpreadDomain"
 _HRGA = "HostResourceGroupArn"
@@ -979,7 +979,7 @@ LAUNCH_TEMPLATE_PLACEMENT_REQUEST: StaticSchema = (
     n0,
     _LTPR,
     0,
-    (_AZ, _AZI, _Af, _GN, _HIo, _Ten, _SDp, _HRGA, _PNa, _GIr),
+    (_AZ, _AZI, _Af, _GN, _HIo, _Ten, _SDp, _HRGA, _PN, _GIr),
     (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.AVAILABILITY_ZONE_ID, 0),

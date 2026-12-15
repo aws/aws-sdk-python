@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -20,7 +20,11 @@ from ..models import (
     ResponseStreamEvent,
     _ResponseStreamEventDeserializer,
 )
-from .config import AsyncSageMakerRuntimeHTTP2Config, Plugin
+from .config import (
+    AsyncSageMakerRuntimeHTTP2Config,
+    AsyncSageMakerRuntimeHTTP2ConfigOverrides,
+    Plugin,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -30,6 +34,14 @@ class AsyncSageMakerRuntimeHTTP2Client(
     AsyncAwsClient[AsyncSageMakerRuntimeHTTP2Config]
 ):
     """The Amazon SageMaker AI runtime HTTP/2 API."""
+
+    def __init__(
+        self,
+        config: AsyncSageMakerRuntimeHTTP2Config | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncSageMakerRuntimeHTTP2ConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def invoke_endpoint_with_bidirectional_stream(
@@ -127,8 +139,10 @@ class AsyncSageMakerRuntimeHTTP2Client(
             _ResponseStreamEventDeserializer().deserialize,
         )
 
-    async def _new_config(self) -> AsyncSageMakerRuntimeHTTP2Config:
-        return await AsyncSageMakerRuntimeHTTP2Config.resolve()
+    async def _new_config(
+        self, inputs: dict[str, Any]
+    ) -> AsyncSageMakerRuntimeHTTP2Config:
+        return await AsyncSageMakerRuntimeHTTP2Config.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncSageMakerRuntimeHTTP2Config) -> None:
         if config.aws_credentials_identity_resolver is None:
