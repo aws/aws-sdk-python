@@ -6,15 +6,18 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from aws_sdk_codegen_integrations import (
-    AwsSdkPackageFilesIntegration,
-    S3HeadNotFoundIntegration,
-)
 from smithy_python.clients import ClientGenerator, ClientPlan
 from smithy_python.exceptions import CodegenError
 from smithy_python.generation import ClientSettings
 from smithy_python.integrations import CodegenIntegration, load_integrations
 from smithy_python.model import load_model
+
+from aws_sdk_codegen_integrations import (
+    AwsSdkPackageFilesIntegration,
+    Route53IdPrefixIntegration,
+    S3HeadNotFoundIntegration,
+)
+from aws_sdk_codegen_integrations.route53_id_prefix import id_members
 
 _NOT_FOUND = "com.amazonaws.s3#NotFound"
 
@@ -63,12 +66,16 @@ def _generate(
     return output
 
 
-def test_entry_points_register_both_integrations() -> None:
+def test_entry_points_register_every_integration() -> None:
     names = {e.name for e in entry_points(group="smithy_python.integrations")}
-    assert {"aws-sdk-package-files", "s3-head-not-found"} <= names
+    assert {"aws-sdk-package-files", "route53-id-prefix", "s3-head-not-found"} <= names
     loaded = load_integrations()
-    assert any(isinstance(i, AwsSdkPackageFilesIntegration) for i in loaded)
-    assert any(isinstance(i, S3HeadNotFoundIntegration) for i in loaded)
+    for integration in (
+        AwsSdkPackageFilesIntegration,
+        Route53IdPrefixIntegration,
+        S3HeadNotFoundIntegration,
+    ):
+        assert any(isinstance(i, integration) for i in loaded)
 
 
 def test_package_files(tmp_path: Path) -> None:
@@ -168,3 +175,93 @@ def test_head_not_found_modules(tmp_path: Path) -> None:
         source = (package / module).read_text()
         assert config in source
         assert "config.interceptors.append(HeadNotFoundInterceptor())" in source
+
+
+_ROUTE53 = "com.amazonaws.route53"
+
+
+def _route53_shapes(sdk_id: str) -> dict[str, Any]:
+    def operation(name: str, members: dict[str, str]) -> dict[str, Any]:
+        shapes[f"{_ROUTE53}#{name}"] = {
+            "type": "operation",
+            "input": {"target": f"{_ROUTE53}#{name}Request"},
+        }
+        shapes[f"{_ROUTE53}#{name}Request"] = {
+            "type": "structure",
+            "members": {
+                member: {"target": f"{_ROUTE53}#{target}"}
+                for member, target in members.items()
+            },
+            "traits": {"smithy.api#input": {}},
+        }
+        return {"target": f"{_ROUTE53}#{name}"}
+
+    shapes: dict[str, Any] = {
+        f"{_ROUTE53}#{name}": {"type": "string"}
+        for name in ("ResourceId", "ChangeId", "TagResourceId", "Name")
+    }
+    shapes[f"{_ROUTE53}#AWSDnsV20130401"] = {
+        "type": "service",
+        "version": "2013-04-01",
+        "operations": [
+            operation("GetHostedZone", {"Id": "ResourceId", "Name": "Name"}),
+            operation("GetChange", {"Id": "ChangeId"}),
+            operation("ChangeTagsForResource", {"ResourceId": "TagResourceId"}),
+            operation(
+                "GetHostedZoneChangeBatch",
+                {"HostedZoneId": "ResourceId", "ChangeId": "ResourceId"},
+            ),
+        ],
+        "traits": {
+            "smithy.protocols#rpcv2Cbor": {},
+            "smithy.api#title": "Amazon Route 53",
+            "aws.api#service": {"sdkId": sdk_id},
+        },
+    }
+    return shapes
+
+
+def test_route53_id_prefix_applies_only_to_route53() -> None:
+    integration = Route53IdPrefixIntegration()
+    for sdk_id, applies in (("Route 53", True), ("Route 53 Domains", False)):
+        model = load_model({"smithy": "2.0", "shapes": _route53_shapes(sdk_id)})
+        (service,) = model.services()
+        assert integration.matches(service) is applies
+
+
+def test_route53_id_prefix_maps_top_level_members_that_target_id_shapes() -> None:
+    plan = ClientPlan.from_model(
+        load_model({"smithy": "2.0", "shapes": _route53_shapes("Route 53")}),
+        ClientSettings("aws_sdk_route_53", "0.0.1", None),
+    )
+
+    assert id_members(plan) == {
+        "GetHostedZone": ("id",),
+        "GetChange": ("id",),
+        "GetHostedZoneChangeBatch": ("hosted_zone_id", "change_id"),
+    }
+
+
+def test_route53_id_prefix_modules(tmp_path: Path) -> None:
+    package = (
+        _generate(tmp_path, _route53_shapes("Route 53"), Route53IdPrefixIntegration())
+        / "src/aws_sdk_example"
+    )
+
+    interceptor = (package / "_private/ids.py").read_text()
+    assert '"GetHostedZoneChangeBatch": ("hosted_zone_id", "change_id"),' in interceptor
+    assert "ChangeTagsForResource" not in interceptor
+    assert (
+        "class StripIdPrefixInterceptor(Interceptor[Any, Any, Any, Any]):"
+        in interceptor
+    )
+    for module, config in (
+        ("ids.py", "from aws_sdk_example.config import Config"),
+        ("aio/ids.py", "from aws_sdk_example.aio.config import AsyncConfig"),
+    ):
+        assert config in (package / module).read_text()
+    for client in ("client.py", "aio/client.py"):
+        assert (
+            "_client_plugins = (strip_id_prefix_plugin,)"
+            in (package / client).read_text()
+        )

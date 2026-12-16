@@ -7,6 +7,11 @@ point group, so ``smithy-python generate client`` applies them.
 """
 
 from .package_files import AwsSdkPackageFilesIntegration
+from .route53_id_prefix import Route53IdPrefixIntegration
 from .s3_head_not_found import S3HeadNotFoundIntegration
 
-__all__ = ["AwsSdkPackageFilesIntegration", "S3HeadNotFoundIntegration"]
+__all__ = [
+    "AwsSdkPackageFilesIntegration",
+    "Route53IdPrefixIntegration",
+    "S3HeadNotFoundIntegration",
+]

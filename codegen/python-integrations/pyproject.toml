@@ -9,6 +9,7 @@ dependencies = ["smithy-python>=0.8.0"]
 # smithy-python generate client loads every integration in this group.
 [project.entry-points."smithy_python.integrations"]
 aws-sdk-package-files = "aws_sdk_codegen_integrations.package_files:AwsSdkPackageFilesIntegration"
+route53-id-prefix = "aws_sdk_codegen_integrations.route53_id_prefix:Route53IdPrefixIntegration"
 s3-head-not-found = "aws_sdk_codegen_integrations.s3_head_not_found:S3HeadNotFoundIntegration"
 
 [dependency-groups]
