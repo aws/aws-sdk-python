@@ -1,4 +1,0 @@
-{
-  "type": "feature",
-  "description": "`LambdaClient` now has the `invoke_with_response_stream` operation, which returns an `OutputEventStream` that you read with a `for` loop."
-}

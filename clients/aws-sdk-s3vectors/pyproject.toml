@@ -2,7 +2,7 @@
 
 [project]
 name = "aws_sdk_s3vectors"
-version = "0.14.0"
+version = "0.15.0"
 description = "Python client for Amazon S3 Vectors"
 readme = "README.md"
 requires-python = ">=3.12"

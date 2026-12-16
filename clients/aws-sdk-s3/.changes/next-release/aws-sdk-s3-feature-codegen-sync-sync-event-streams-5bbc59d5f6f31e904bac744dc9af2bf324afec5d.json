@@ -1,4 +1,0 @@
-{
-  "type": "feature",
-  "description": "`S3Client` now has the `select_object_content` operation, which returns an `OutputEventStream` that you read with a `for` loop."
-}

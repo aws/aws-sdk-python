@@ -1,4 +1,0 @@
-{
-  "type": "enhancement",
-  "description": "Strip the resource-type prefix from Route 53 IDs in requests, so an ID such as `/hostedzone/Z123` from one response can be passed to the next request."
-}
