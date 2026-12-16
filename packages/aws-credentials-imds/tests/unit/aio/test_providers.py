@@ -11,6 +11,7 @@ from aws_credentials_imds.aio.providers import AsyncEc2InstanceMetadataProvider
 from aws_credentials_imds.aio.resolvers import AsyncIMDSCredentialsResolver
 from aws_credentials_imds.client import IMDSConfigurationError
 from smithy_aws_core.aio.identity.chain.provider import AsyncChainSetup
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity
@@ -115,6 +116,7 @@ async def test_registers_non_terminal_resolver(
         StandardProvider.EC2_INSTANCE_METADATA.canonical_name
     )
     assert isinstance(setup.resolvers[0].resolver, AsyncIMDSCredentialsResolver)
+    assert setup.resolvers[0].feature_ids == (AwsFeatureId.CREDENTIALS_IMDS,)
 
 
 @pytest.mark.parametrize("value", ["true", "True", "TRUE"])

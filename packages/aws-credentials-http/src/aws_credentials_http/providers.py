@@ -1,5 +1,6 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import Standard, StandardProvider
 from smithy_aws_core.identity.chain.provider import ChainSetup
@@ -11,6 +12,9 @@ from .resolvers import ContainerCredentialsResolver
 
 class EcsContainerProvider:
     """Adds a container credential resolver to the credential chain."""
+
+    feature_ids: tuple[AwsFeatureId, ...] = (AwsFeatureId.CREDENTIALS_HTTP,)
+    """The features recorded when this provider's resolver returns credentials."""
 
     @property
     def name(self) -> str:

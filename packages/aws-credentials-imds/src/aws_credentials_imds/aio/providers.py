@@ -1,6 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 from smithy_aws_core.aio.identity.chain.provider import AsyncChainSetup
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import Standard, StandardProvider
 from smithy_core.interfaces.identity import Identity
@@ -11,6 +12,9 @@ from .resolvers import AsyncIMDSCredentialsResolver
 
 class AsyncEc2InstanceMetadataProvider:
     """Adds an IMDS resolver to the async credential chain."""
+
+    feature_ids: tuple[AwsFeatureId, ...] = (AwsFeatureId.CREDENTIALS_IMDS,)
+    """The features recorded when this provider's resolver returns credentials."""
 
     @property
     def name(self) -> str:
