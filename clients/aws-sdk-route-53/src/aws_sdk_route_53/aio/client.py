@@ -16,6 +16,7 @@ from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
 from .config import AsyncRoute53Config, AsyncRoute53ConfigOverrides, Plugin
+from .ids import strip_id_prefix_plugin
 
 from typing import TYPE_CHECKING
 
@@ -239,6 +240,8 @@ class AsyncRoute53Client(AsyncAwsClient[AsyncRoute53Config]):
     Route 53 console, see the [Amazon Route 53 Developer
     Guide](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/).
     """
+
+    _client_plugins = (strip_id_prefix_plugin,)
 
     def __init__(
         self,

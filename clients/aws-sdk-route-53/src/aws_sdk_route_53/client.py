@@ -16,6 +16,7 @@ from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
 from .config import Plugin, Route53Config, Route53ConfigOverrides
+from .ids import strip_id_prefix_plugin
 
 from typing import TYPE_CHECKING
 
@@ -239,6 +240,8 @@ class Route53Client(AwsClient[Route53Config]):
     Route 53 console, see the [Amazon Route 53 Developer
     Guide](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/).
     """
+
+    _client_plugins = (strip_id_prefix_plugin,)
 
     def __init__(
         self,
