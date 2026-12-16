@@ -23,55 +23,70 @@ jobs:
       - name: Get changed model files
         id: changed-models
         run: |
-          changed_models=$(git diff --name-only origin/${GITHUB_BASE_REF}...HEAD -- 'codegen/aws-models/*.json' | xargs -I {} basename {} .json)
-          echo "models<<EOF" >> $GITHUB_OUTPUT
-          echo "$changed_models" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
+          # Models added in this PR are new services and need a "feature" entry.
+          # Models modified in this PR are existing services and need an "api-change" entry.
+          # Deleted models are skipped since their client is removed along with them.
+          new_models=$(git diff --name-only --no-renames --diff-filter=A origin/${GITHUB_BASE_REF}...HEAD -- 'codegen/aws-models/*.json' | xargs -r -I {} basename {} .json)
+          existing_models=$(git diff --name-only --no-renames --diff-filter=M origin/${GITHUB_BASE_REF}...HEAD -- 'codegen/aws-models/*.json' | xargs -r -I {} basename {} .json)
+          {
+            echo "new<<EOF"
+            echo "$new_models"
+            echo "EOF"
+            echo "existing<<EOF"
+            echo "$existing_models"
+            echo "EOF"
+          } >> $GITHUB_OUTPUT
 
       - name: Check for changelog entries
         run: |
           missing_changelogs=""
 
-          while IFS= read -r service; do
-            [ -z "$service" ] && continue
-
-            # New services must be skipped since they have no client package yet.
-            # Our release infra generates a changelog entry for us.
-            if [ ! -d "clients/aws-sdk-${service}" ]; then
-              echo "Skipping new service '${service}' (no package yet; changelog generated through release infra)."
-              continue
-            fi
-
-            changelog_dir="clients/aws-sdk-${service}/.changes/next-release"
+          # Usage: check_service <service> <required changelog type>
+          check_service() {
+            local service="$1"
+            local change_type="$2"
+            local changelog_dir="clients/aws-sdk-${service}/.changes/next-release"
 
             if [ ! -d "$changelog_dir" ]; then
-              missing_changelogs="${missing_changelogs}\n  - ${service} (directory does not exist: ${changelog_dir})"
-              continue
+              missing_changelogs="${missing_changelogs}\n  - ${service} (needs '${change_type}' entry; directory does not exist: ${changelog_dir})"
+              return
             fi
 
-            # Check for valid changelog JSON files with required fields
-            valid_entry_found=false
             for file in "$changelog_dir"/*.json; do
               [ -e "$file" ] || continue
-              if jq -e '.type == "api-change" and .description' "$file" > /dev/null 2>&1; then
-                valid_entry_found=true
-                break
+              if jq -e --arg type "$change_type" '.type == $type and .description' "$file" > /dev/null 2>&1; then
+                return
               fi
             done
 
-            if [ "$valid_entry_found" = false ]; then
-              missing_changelogs="${missing_changelogs}\n  - ${service} (no valid changelog entry in ${changelog_dir})"
+            missing_changelogs="${missing_changelogs}\n  - ${service} (no valid '${change_type}' entry in ${changelog_dir})"
+          }
+
+          while IFS= read -r service; do
+            [ -z "$service" ] && continue
+            # New models must be added together with their generated client.
+            if [ ! -d "clients/aws-sdk-${service}" ]; then
+              missing_changelogs="${missing_changelogs}\n  - ${service} (new model has no client; generate clients/aws-sdk-${service} and add a 'feature' entry)"
+              continue
             fi
-          done <<< "${STEPS_CHANGED_MODELS_OUTPUTS_MODELS}"
+            check_service "$service" "feature"
+          done <<< "${NEW_MODELS}"
+
+          while IFS= read -r service; do
+            [ -z "$service" ] && continue
+            check_service "$service" "api-change"
+          done <<< "${EXISTING_MODELS}"
 
           if [ -n "$missing_changelogs" ]; then
             printf "::error::Missing changelog entries for the following services:%b\n" "$missing_changelogs"
             echo ""
-            echo "Please add a changelog entry in clients/aws-sdk-<service>/.changes/next-release/ for each modified model."
-            echo "Entry must be a JSON file with 'type: \"api-change\"' and 'description' fields."
+            echo "Please add a changelog entry in clients/aws-sdk-<service>/.changes/next-release/ for each added or modified model."
+            echo "New models need a generated client and a JSON file with 'type: \"feature\"' and 'description' fields."
+            echo "Modified models need a JSON file with 'type: \"api-change\"' and 'description' fields."
             exit 1
           fi
 
-          echo "All modified models have corresponding changelog entries."
+          echo "All added and modified models have corresponding changelog entries."
         env:
-          STEPS_CHANGED_MODELS_OUTPUTS_MODELS: ${{ steps.changed-models.outputs.models }}
+          NEW_MODELS: ${{ steps.changed-models.outputs.new }}
+          EXISTING_MODELS: ${{ steps.changed-models.outputs.existing }}
