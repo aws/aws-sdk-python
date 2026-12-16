@@ -164,7 +164,7 @@
   "aws_sdk_rekognition": 1,
   "aws_sdk_rekognition (all public modules)": 12,
   "aws_sdk_route_53": 1,
-  "aws_sdk_route_53 (all public modules)": 12,
+  "aws_sdk_route_53 (all public modules)": 15,
   "aws_sdk_s3": 1,
   "aws_sdk_s3 (all public modules)": 18,
   "aws_sdk_s3_control": 1,
