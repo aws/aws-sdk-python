@@ -73,12 +73,8 @@ _AO = "ApplyOn"
 _TCe = "TenancyConfig"
 _TCr = "TracingConfig"
 _IAFDS = "Ipv6AllowedForDualStack"
-_CFI = "CreateFunctionInput"
-_cCFR = "com.amazonaws.lambda#CreateFunctionRequest"
 _Ro = "Role"
 _Cod = "Code"
-_Pu = "Publish"
-_PTu = "PublishTo"
 _La = "Layers"
 _FSCi = "FileSystemConfigs"
 _RCu = "RuntimeConfig"
@@ -159,14 +155,12 @@ _DDEr = "DrainingDurableExecutions"
 _TCR = "TracingConfigResponse"
 _VI = "VpcId"
 _VCR = "VpcConfigResponse"
-_CFO = "CreateFunctionOutput"
 _cFC = "com.amazonaws.lambda#FunctionConfiguration"
 _CSode = "CodeSha256"
 _MA = "MasterArn"
 _CSon = "ConfigSha256"
 _FVPCPLEE = "FunctionVersionsPerCapacityProviderLimitExceededException"
 _ICSE = "InvalidCodeSignatureException"
-_CFr = "CreateFunction"
 _He = "Header"
 _HL = "HeadersList"
 _MAa = "MaxAge"
@@ -230,199 +224,34 @@ _cGFCR = "com.amazonaws.lambda#GetFunctionConcurrencyRequest"
 _GFCO = "GetFunctionConcurrencyOutput"
 _cGFCRo = "com.amazonaws.lambda#GetFunctionConcurrencyResponse"
 _GFC = "GetFunctionConcurrency"
+_GFCIe = "GetFunctionConfigurationInput"
+_cGFCRom = "com.amazonaws.lambda#GetFunctionConfigurationRequest"
+_GFCOe = "GetFunctionConfigurationOutput"
+_GFCe = "GetFunctionConfiguration"
+_UFN = "UnqualifiedFunctionName"
+_GFRCI = "GetFunctionRecursionConfigInput"
+_cGFRCR = "com.amazonaws.lambda#GetFunctionRecursionConfigRequest"
+_RL = "RecursiveLoop"
+_All = "Allow"
+_Ter = "Terminate"
+_GFRCO = "GetFunctionRecursionConfigOutput"
+_cGFRCRo = "com.amazonaws.lambda#GetFunctionRecursionConfigResponse"
+_GFRC = "GetFunctionRecursionConfig"
+_PFQ = "PublishedFunctionQualifier"
+_GFSCI = "GetFunctionScalingConfigInput"
+_cGFSCR = "com.amazonaws.lambda#GetFunctionScalingConfigRequest"
+_FSCEE = "FunctionScalingConfigExecutionEnvironments"
+_FSCu = "FunctionScalingConfig"
+_MEE = "MinExecutionEnvironments"
+_MEEa = "MaxExecutionEnvironments"
+_GFSCO = "GetFunctionScalingConfigOutput"
+_cGFSCRo = "com.amazonaws.lambda#GetFunctionScalingConfigResponse"
+_AFSC = "AppliedFunctionScalingConfig"
+_RFSC = "RequestedFunctionScalingConfig"
+_GFSC = "GetFunctionScalingConfig"
 _URO = "UpdateRuntimeOn"
 _FUu = "FunctionUpdate"
-
-CREATE_FUNCTION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CFI,
-    {_sSI: _cCFR, _smi: None},
-    (
-        _FN,
-        _Ru,
-        _Ro,
-        _H,
-        _Cod,
-        _D,
-        _Tim,
-        _MS,
-        _Pu,
-        _PTu,
-        _VC,
-        _PTa,
-        _DLC,
-        _Env,
-        _KMSKA,
-        _TCr,
-        _Ta,
-        _La,
-        _FSCi,
-        _CSCA,
-        _ICm,
-        _Arch,
-        _ESp,
-        _SSn,
-        _LC,
-        _TCe,
-        _CPC,
-        _DC,
-        _RCu,
-        _AC,
-    ),
-    (
-        (lambda: schemas.FUNCTION_NAME, 1),
-        (lambda: schemas.RUNTIME, 0),
-        (lambda: schemas.ROLE_ARN, 1),
-        (lambda: schemas.HANDLER, 0),
-        (lambda: schemas.FUNCTION_CODE, 1),
-        (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.TIMEOUT, 0),
-        (lambda: schemas.MEMORY_SIZE, 0),
-        (lambda: schemas.BOOLEAN, {_sm: False}),
-        (lambda: schemas.FUNCTION_VERSION_LATEST_PUBLISHED, 0),
-        (lambda: schemas.VPC_CONFIG, 0),
-        (lambda: schemas.PACKAGE_TYPE, 0),
-        (lambda: schemas.DEAD_LETTER_CONFIG, 0),
-        (lambda: schemas.ENVIRONMENT, 0),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-        (lambda: schemas.TRACING_CONFIG, 0),
-        (lambda: schemas.TAGS, 0),
-        (lambda: schemas.LAYER_LIST, 0),
-        (lambda: schemas.FILE_SYSTEM_CONFIG_LIST, 0),
-        (lambda: schemas.CODE_SIGNING_CONFIG_ARN, 0),
-        (lambda: schemas.IMAGE_CONFIG, 0),
-        (lambda: schemas.ARCHITECTURES_LIST, 0),
-        (lambda: schemas.EPHEMERAL_STORAGE, 0),
-        (lambda: schemas.SNAP_START, 0),
-        (lambda: schemas.LOGGING_CONFIG, 0),
-        (lambda: schemas.TENANCY_CONFIG, 0),
-        (lambda: schemas.CAPACITY_PROVIDER_CONFIG, 0),
-        (lambda: schemas.DURABLE_CONFIG, 0),
-        (lambda: schemas.FUNCTION_RUNTIME_CONFIG, 0),
-        (lambda: schemas.ACCELERATOR_CONFIG, 0),
-    ),
-)
-
-CREATE_FUNCTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CFO,
-    {_sSI: _cFC, _smit: None},
-    (
-        _FN,
-        _FA,
-        _Ru,
-        _Ro,
-        _H,
-        _CSod,
-        _D,
-        _Tim,
-        _MS,
-        _LM,
-        _CSode,
-        _V,
-        _VC,
-        _DLC,
-        _Env,
-        _KMSKA,
-        _TCr,
-        _MA,
-        _RI,
-        _La,
-        _Sta,
-        _SR,
-        _SRCt,
-        _LUS,
-        _LUSR,
-        _LUSRC,
-        _FSCi,
-        _SPVAi,
-        _SJA,
-        _PTa,
-        _ICR,
-        _Arch,
-        _ESp,
-        _SSn,
-        _RVC,
-        _LC,
-        _TCe,
-        _CPC,
-        _CSon,
-        _DC,
-        _RCu,
-        _AC,
-    ),
-    (
-        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 0),
-        (lambda: schemas.NAME_SPACED_FUNCTION_ARN, 0),
-        (lambda: schemas.RUNTIME, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.HANDLER, 0),
-        (lambda: schemas.LONG, {_sm: 0}),
-        (lambda: schemas.DESCRIPTION, 0),
-        (lambda: schemas.TIMEOUT, 0),
-        (lambda: schemas.MEMORY_SIZE, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.VERSION, 0),
-        (lambda: VPC_CONFIG_RESPONSE, 0),
-        (lambda: schemas.DEAD_LETTER_CONFIG, 0),
-        (lambda: ENVIRONMENT_RESPONSE, 0),
-        (lambda: schemas.KMS_KEY_ARN, 0),
-        (lambda: TRACING_CONFIG_RESPONSE, 0),
-        (lambda: schemas.FUNCTION_ARN, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: LAYERS_REFERENCE_LIST, 0),
-        (lambda: schemas.STATE, 0),
-        (lambda: STATE_REASON, 0),
-        (lambda: STATE_REASON_CODE, 0),
-        (lambda: LAST_UPDATE_STATUS, 0),
-        (lambda: LAST_UPDATE_STATUS_REASON, 0),
-        (lambda: LAST_UPDATE_STATUS_REASON_CODE, 0),
-        (lambda: schemas.FILE_SYSTEM_CONFIG_LIST, 0),
-        (lambda: schemas.ARN, 0),
-        (lambda: schemas.ARN, 0),
-        (lambda: schemas.PACKAGE_TYPE, 0),
-        (lambda: IMAGE_CONFIG_RESPONSE, 0),
-        (lambda: schemas.ARCHITECTURES_LIST, 0),
-        (lambda: schemas.EPHEMERAL_STORAGE, 0),
-        (lambda: SNAP_START_RESPONSE, 0),
-        (lambda: RUNTIME_VERSION_CONFIG, 0),
-        (lambda: schemas.LOGGING_CONFIG, 0),
-        (lambda: schemas.TENANCY_CONFIG, 0),
-        (lambda: schemas.CAPACITY_PROVIDER_CONFIG, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.DURABLE_CONFIG, 0),
-        (lambda: schemas.FUNCTION_RUNTIME_CONFIG, 0),
-        (lambda: schemas.ACCELERATOR_CONFIG, 0),
-    ),
-)
-
-CREATE_FUNCTION: StaticOperationSchema = (
-    23,
-    n0,
-    _CFr,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/2015-03-31/functions", "code": 201}
-        )
-    },
-    CREATE_FUNCTION_INPUT,
-    CREATE_FUNCTION_OUTPUT,
-    (
-        lambda: schemas.CODE_SIGNING_CONFIG_NOT_FOUND_EXCEPTION,
-        lambda: schemas.CODE_STORAGE_EXCEEDED_EXCEPTION,
-        lambda: schemas.CODE_VERIFICATION_FAILED_EXCEPTION,
-        lambda: FUNCTION_VERSIONS_PER_CAPACITY_PROVIDER_LIMIT_EXCEEDED_EXCEPTION,
-        lambda: INVALID_CODE_SIGNATURE_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
-        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
+_LAa = "LayerArn"
 
 SENSITIVE_STRING: StaticSchema = (3, n0, _SSe, 4)
 
@@ -1394,6 +1223,427 @@ GET_FUNCTION_CONCURRENCY: StaticOperationSchema = (
     ),
 )
 
+GET_FUNCTION_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GFCIe,
+    {_sSI: _cGFCRom, _smi: None},
+    (_FN, _Q),
+    (
+        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 9),
+        (lambda: schemas.NUMERIC_LATEST_PUBLISHED_OR_ALIAS_QUALIFIER, {_sQ: _Q}),
+    ),
+)
+
+GET_FUNCTION_CONFIGURATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GFCOe,
+    {_sSI: _cFC, _smit: None},
+    (
+        _FN,
+        _FA,
+        _Ru,
+        _Ro,
+        _H,
+        _CSod,
+        _D,
+        _Tim,
+        _MS,
+        _LM,
+        _CSode,
+        _V,
+        _VC,
+        _DLC,
+        _Env,
+        _KMSKA,
+        _TCr,
+        _MA,
+        _RI,
+        _La,
+        _Sta,
+        _SR,
+        _SRCt,
+        _LUS,
+        _LUSR,
+        _LUSRC,
+        _FSCi,
+        _SPVAi,
+        _SJA,
+        _PTa,
+        _ICR,
+        _Arch,
+        _ESp,
+        _SSn,
+        _RVC,
+        _LC,
+        _TCe,
+        _CPC,
+        _CSon,
+        _DC,
+        _RCu,
+        _AC,
+    ),
+    (
+        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 0),
+        (lambda: schemas.NAME_SPACED_FUNCTION_ARN, 0),
+        (lambda: schemas.RUNTIME, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.HANDLER, 0),
+        (lambda: schemas.LONG, {_sm: 0}),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.TIMEOUT, 0),
+        (lambda: schemas.MEMORY_SIZE, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.VERSION, 0),
+        (VPC_CONFIG_RESPONSE, 0),
+        (lambda: schemas.DEAD_LETTER_CONFIG, 0),
+        (ENVIRONMENT_RESPONSE, 0),
+        (lambda: schemas.KMS_KEY_ARN, 0),
+        (TRACING_CONFIG_RESPONSE, 0),
+        (lambda: schemas.FUNCTION_ARN, 0),
+        (lambda: schemas.STRING, 0),
+        (LAYERS_REFERENCE_LIST, 0),
+        (lambda: schemas.STATE, 0),
+        (STATE_REASON, 0),
+        (STATE_REASON_CODE, 0),
+        (LAST_UPDATE_STATUS, 0),
+        (LAST_UPDATE_STATUS_REASON, 0),
+        (LAST_UPDATE_STATUS_REASON_CODE, 0),
+        (lambda: schemas.FILE_SYSTEM_CONFIG_LIST, 0),
+        (lambda: schemas.ARN, 0),
+        (lambda: schemas.ARN, 0),
+        (lambda: schemas.PACKAGE_TYPE, 0),
+        (IMAGE_CONFIG_RESPONSE, 0),
+        (lambda: schemas.ARCHITECTURES_LIST, 0),
+        (lambda: schemas.EPHEMERAL_STORAGE, 0),
+        (SNAP_START_RESPONSE, 0),
+        (RUNTIME_VERSION_CONFIG, 0),
+        (lambda: schemas.LOGGING_CONFIG, 0),
+        (lambda: schemas.TENANCY_CONFIG, 0),
+        (lambda: schemas.CAPACITY_PROVIDER_CONFIG, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.DURABLE_CONFIG, 0),
+        (lambda: schemas.FUNCTION_RUNTIME_CONFIG, 0),
+        (lambda: schemas.ACCELERATOR_CONFIG, 0),
+    ),
+)
+
+GET_FUNCTION_CONFIGURATION: StaticOperationSchema = (
+    23,
+    n0,
+    _GFCe,
+    {
+        _smithyw: MappingProxyType(
+            {
+                "FunctionActive": MappingProxyType(
+                    {
+                        "documentation": "Waits for the function's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new function creation.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Active",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Pending",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                    }
+                ),
+                "FunctionUpdated": MappingProxyType(
+                    {
+                        "documentation": "Waits for the function's LastUpdateStatus to be Successful. This waiter uses GetFunctionConfiguration API. This should be used after function updates.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "Successful",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "InProgress",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 300,
+                    }
+                ),
+                "PublishedVersionActive": MappingProxyType(
+                    {
+                        "documentation": "Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new version is published.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Active",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Pending",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                        "maxDelay": 1560,
+                    }
+                ),
+            }
+        ),
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2015-03-31/functions/{FunctionName}/configuration",
+                "code": 200,
+            }
+        ),
+    },
+    GET_FUNCTION_CONFIGURATION_INPUT,
+    GET_FUNCTION_CONFIGURATION_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+UNQUALIFIED_FUNCTION_NAME: StaticSchema = (3, n0, _UFN, 0)
+
+GET_FUNCTION_RECURSION_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GFRCI,
+    {_sSI: _cGFRCR, _smi: None},
+    (_FN,),
+    ((UNQUALIFIED_FUNCTION_NAME, 9),),
+)
+
+GET_FUNCTION_RECURSION_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GFRCO,
+    {_sSI: _cGFRCRo, _smit: None},
+    (_RL,),
+    ((lambda: RECURSIVE_LOOP, 0),),
+)
+
+GET_FUNCTION_RECURSION_CONFIG: StaticOperationSchema = (
+    23,
+    n0,
+    _GFRC,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2024-08-31/functions/{FunctionName}/recursion-config",
+                "code": 200,
+            }
+        )
+    },
+    GET_FUNCTION_RECURSION_CONFIG_INPUT,
+    GET_FUNCTION_RECURSION_CONFIG_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+RECURSIVE_LOOP: StaticSchema = (
+    14,
+    n0,
+    _RL,
+    0,
+    (_All, _Ter),
+    ((-1, {_sV: _All}), (-1, {_sV: _Ter})),
+)
+
+PUBLISHED_FUNCTION_QUALIFIER: StaticSchema = (3, n0, _PFQ, 0)
+
+GET_FUNCTION_SCALING_CONFIG_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GFSCI,
+    {_sSI: _cGFSCR, _smi: None},
+    (_FN, _Q),
+    (
+        (UNQUALIFIED_FUNCTION_NAME, 9),
+        (PUBLISHED_FUNCTION_QUALIFIER, {_sQ: _Q, _s: None}),
+    ),
+)
+
+GET_FUNCTION_SCALING_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GFSCO,
+    {_sSI: _cGFSCRo, _smit: None},
+    (_FA, _AFSC, _RFSC),
+    (
+        (lambda: schemas.FUNCTION_ARN, 0),
+        (lambda: FUNCTION_SCALING_CONFIG, 0),
+        (lambda: FUNCTION_SCALING_CONFIG, 0),
+    ),
+)
+
+GET_FUNCTION_SCALING_CONFIG: StaticOperationSchema = (
+    23,
+    n0,
+    _GFSC,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2025-11-30/functions/{FunctionName}/function-scaling-config",
+                "code": 200,
+            }
+        )
+    },
+    GET_FUNCTION_SCALING_CONFIG_INPUT,
+    GET_FUNCTION_SCALING_CONFIG_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+FUNCTION_SCALING_CONFIG_EXECUTION_ENVIRONMENTS: StaticSchema = (7, n0, _FSCEE, 0)
+
+FUNCTION_SCALING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _FSCu,
+    0,
+    (_MEE, _MEEa),
+    (
+        (FUNCTION_SCALING_CONFIG_EXECUTION_ENVIRONMENTS, 0),
+        (FUNCTION_SCALING_CONFIG_EXECUTION_ENVIRONMENTS, 0),
+    ),
+)
+
 UPDATE_RUNTIME_ON: StaticSchema = (
     14,
     n0,
@@ -1402,3 +1652,5 @@ UPDATE_RUNTIME_ON: StaticSchema = (
     (_Au, _Ma, _FUu),
     ((-1, {_sV: _Au}), (-1, {_sV: _Ma}), (-1, {_sV: _FUu})),
 )
+
+LAYER_ARN: StaticSchema = (3, n0, _LAa, 0)

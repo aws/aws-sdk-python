@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
 from .accept_header import accept_header_plugin
-from .config import APIGatewayConfig, Plugin
+from .config import APIGatewayConfig, APIGatewayConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -161,6 +161,14 @@ class APIGatewayClient(AwsClient[APIGatewayConfig]):
     """
 
     _client_plugins = (accept_header_plugin,)
+
+    def __init__(
+        self,
+        config: APIGatewayConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[APIGatewayConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def create_api_key(
@@ -6074,8 +6082,8 @@ class APIGatewayClient(AwsClient[APIGatewayConfig]):
             plugins,
         )
 
-    def _new_config(self) -> APIGatewayConfig:
-        return APIGatewayConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> APIGatewayConfig:
+        return APIGatewayConfig.resolve(**inputs)
 
     def _post_setup(self, config: APIGatewayConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

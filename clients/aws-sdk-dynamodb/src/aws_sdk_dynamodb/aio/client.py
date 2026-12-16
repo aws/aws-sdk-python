@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,7 @@ from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncDynamoDBConfig, Plugin
+from .config import AsyncDynamoDBConfig, AsyncDynamoDBConfigOverrides, Plugin
 from .retries import dynamodb_retry_plugin
 
 from typing import TYPE_CHECKING
@@ -115,6 +115,14 @@ class AsyncDynamoDBClient(AsyncAwsClient[AsyncDynamoDBConfig]):
     """
 
     _client_plugins = (dynamodb_retry_plugin,)
+
+    def __init__(
+        self,
+        config: AsyncDynamoDBConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncDynamoDBConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def batch_execute_statement(
@@ -4693,8 +4701,8 @@ class AsyncDynamoDBClient(AsyncAwsClient[AsyncDynamoDBConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncDynamoDBConfig:
-        return await AsyncDynamoDBConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncDynamoDBConfig:
+        return await AsyncDynamoDBConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncDynamoDBConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -67,6 +67,8 @@ _desc = "description"
 _IF = "InstanceFamily"
 _CTl = "ClientToken"
 _cTl = "clientToken"
+_HIS = "HostIdSet"
+_hIS = "hostIdSet"
 _ASll = "AllocationStrategy"
 _IIn = "InstanceIds"
 _Ti = "Timestamp"
@@ -89,6 +91,8 @@ _iIm = "imageId"
 _sIn = "snapshotId"
 _CTr = "CreateTime"
 _cTr = "createTime"
+_Cou = "Count"
+_cou = "count"
 _unav = "unavailable"
 _TTC = "TotalTargetCapacity"
 _FCu = "FulfilledCapacity"
@@ -192,9 +196,6 @@ _NTex = "NextToken"
 _Attr = "Attribute"
 _MR = "MaxResults"
 _nT = "nextToken"
-_DFLII = "DescribeFastLaunchImagesInput"
-_cDFLIR = "com.amazonaws.ec2#DescribeFastLaunchImagesRequest"
-_IIma = "ImageIds"
 _FLLTSR = "FastLaunchLaunchTemplateSpecificationResponse"
 _FLRTa = "FastLaunchResourceType"
 _SNAPSHOT = "SNAPSHOT"
@@ -218,12 +219,6 @@ _sTR = "stateTransitionReason"
 _STT = "StateTransitionTime"
 _sTT = "stateTransitionTime"
 _DFLISS = "DescribeFastLaunchImagesSuccessSet"
-_DFLIO = "DescribeFastLaunchImagesOutput"
-_cDFLIRo = "com.amazonaws.ec2#DescribeFastLaunchImagesResult"
-_FLIa = "FastLaunchImages"
-_FLISa = "FastLaunchImageSet"
-_fLISa = "fastLaunchImageSet"
-_DFLIe = "DescribeFastLaunchImages"
 _DFSRMR = "DescribeFastSnapshotRestoresMaxResults"
 _DFSRI = "DescribeFastSnapshotRestoresInput"
 _cDFSRR = "com.amazonaws.ec2#DescribeFastSnapshotRestoresRequest"
@@ -454,6 +449,12 @@ _HRIS = "HostReservationIdSet"
 _DHRI = "DescribeHostReservationsInput"
 _cDHRR = "com.amazonaws.ec2#DescribeHostReservationsRequest"
 _RHIS = "ResponseHostIdSet"
+_HRo = "HostReservation"
+_End = "End"
+_end = "end"
+_hRI = "hostReservationId"
+_Star = "Start"
+_star = "start"
 _HRSo = "HostReservationSet"
 _DHROe = "DescribeHostReservationsOutput"
 _cDHRRo = "com.amazonaws.ec2#DescribeHostReservationsResult"
@@ -461,43 +462,6 @@ _hRSo = "hostReservationSet"
 _DHR = "DescribeHostReservations"
 
 FPGA_IMAGE_ID: StaticSchema = (3, n0, _FII, 0)
-
-DESCRIBE_FAST_LAUNCH_IMAGES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DFLII,
-    {_sSI: _cDFLIR, _sm: None},
-    (_IIma, _Fil, _MR, _NTex, _DR),
-    (
-        (lambda: schemas.FAST_LAUNCH_IMAGE_ID_LIST, {_sN: _IIm}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.DESCRIBE_FAST_LAUNCH_IMAGES_REQUEST_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_FAST_LAUNCH_IMAGES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DFLIO,
-    {_sSI: _cDFLIRo, _smit: None},
-    (_FLIa, _NTex),
-    (
-        (lambda: DESCRIBE_FAST_LAUNCH_IMAGES_SUCCESS_SET, {_aQN: _FLISa, _sN: _fLISa}),
-        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_FAST_LAUNCH_IMAGES: StaticOperationSchema = (
-    23,
-    n0,
-    _DFLIe,
-    0,
-    DESCRIBE_FAST_LAUNCH_IMAGES_INPUT,
-    DESCRIBE_FAST_LAUNCH_IMAGES_OUTPUT,
-    (),
-)
 
 FAST_LAUNCH_LAUNCH_TEMPLATE_SPECIFICATION_RESPONSE: StaticSchema = (
     18,
@@ -1550,7 +1514,7 @@ DESCRIBE_HOST_RESERVATIONS_OUTPUT: StaticSchema = (
     {_sSI: _cDHRRo, _smit: None},
     (_HRSo, _NTex),
     (
-        (lambda: schemas.HOST_RESERVATION_SET, {_aQN: _HRSo, _sN: _hRSo}),
+        (lambda: HOST_RESERVATION_SET, {_aQN: _HRSo, _sN: _hRSo}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1572,4 +1536,37 @@ RESPONSE_HOST_ID_SET: StaticSchema = (
     0,
     (_me,),
     ((lambda: schemas.STRING, {_sN: _i}),),
+)
+
+HOST_RESERVATION: StaticSchema = (
+    18,
+    n0,
+    _HRo,
+    0,
+    (_Cou, _CC, _Dur, _End, _HIS, _HRI, _HP, _IF, _OI, _POa, _Star, _St, _UPp, _Tag),
+    (
+        (lambda: schemas.INTEGER, {_aQN: _Cou, _sN: _cou}),
+        (lambda: schemas.CURRENCY_CODE_VALUES, {_aQN: _CC, _sN: _cC}),
+        (lambda: schemas.INTEGER, {_aQN: _Dur, _sN: _dur}),
+        (lambda: schemas.DATE_TIME, {_aQN: _End, _sN: _end}),
+        (RESPONSE_HOST_ID_SET, {_aQN: _HIS, _sN: _hIS}),
+        (HOST_RESERVATION_ID, {_aQN: _HRI, _sN: _hRI}),
+        (lambda: schemas.STRING, {_aQN: _HP, _sN: _hP}),
+        (lambda: schemas.STRING, {_aQN: _IF, _sN: _iF}),
+        (lambda: schemas.OFFERING_ID, {_aQN: _OI, _sN: _oIf}),
+        (PAYMENT_OPTION, {_aQN: _POa, _sN: _pOa}),
+        (lambda: schemas.DATE_TIME, {_aQN: _Star, _sN: _star}),
+        (lambda: schemas.RESERVATION_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _UPp, _sN: _uPp}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+    ),
+)
+
+HOST_RESERVATION_SET: StaticSchema = (
+    16,
+    n0,
+    _HRSo,
+    0,
+    (_me,),
+    ((HOST_RESERVATION, {_sN: _i}),),
 )

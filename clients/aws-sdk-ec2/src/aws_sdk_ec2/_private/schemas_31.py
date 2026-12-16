@@ -132,7 +132,6 @@ _kN = "keyName"
 _KI = "KernelId"
 _IApv = "Ipv6Address"
 _ITnte = "InterfaceType"
-_BW = "BandwidthWeighting"
 _RIa = "RamdiskId"
 _SSIe = "SecondarySubnetId"
 _VM = "VlanMode"
@@ -150,7 +149,6 @@ _GS = "GroupSet"
 _gS = "groupSet"
 _iTnt = "interfaceType"
 _eQC = "enaQueueCount"
-_bW = "bandwidthWeighting"
 _sSIe = "secondarySubnetId"
 _IASp = "Ipv6AddressSet"
 _iASp = "ipv6AddressSet"
@@ -249,8 +247,6 @@ _LTa = "LaunchTime"
 _lTa = "launchTime"
 _iSnst = "instanceState"
 _IMR = "IncludeManagedResources"
-_INIL = "InstanceNetworkInterfaceList"
-_INPO = "InstanceNetworkPerformanceOptions"
 _PDNOR = "PrivateDnsNameOptionsResponse"
 _ISIA = "InstanceSecondaryInterfaceAttachment"
 _ISIIA = "InstanceSecondaryInterfaceIpv6Address"
@@ -465,30 +461,16 @@ _GPS = "GpuPartitionSize"
 _LGC = "LogicalGpuCount"
 _GDMN = "GpuDeviceManufacturerName"
 _GDMS = "GpuDeviceMemorySize"
+_GDMI = "GpuDeviceMemoryInfo"
+_GDN = "GpuDeviceName"
+_Wo = "Workload"
+_WL = "WorkloadsList"
 _DITOes = "DescribeInstanceTypesOutput"
 _cDITRoma = "com.amazonaws.ec2#DescribeInstanceTypesResult"
 _ITSns = "InstanceTypeSet"
 _iTSns = "instanceTypeSet"
 _DITe = "DescribeInstanceTypes"
 _IIUSL = "InstanceIdUpdateStringList"
-
-INSTANCE_NETWORK_INTERFACE_LIST: StaticSchema = (
-    16,
-    n0,
-    _INIL,
-    0,
-    (_me,),
-    ((lambda: schemas.INSTANCE_NETWORK_INTERFACE, {_sN: _i}),),
-)
-
-INSTANCE_NETWORK_PERFORMANCE_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _INPO,
-    0,
-    (_BW,),
-    ((lambda: schemas.INSTANCE_BANDWIDTH_WEIGHTING, {_aQN: _BW, _sN: _bW}),),
-)
 
 PRIVATE_DNS_NAME_OPTIONS_RESPONSE: StaticSchema = (
     18,
@@ -672,7 +654,7 @@ INSTANCE: StaticSchema = (
             lambda: schemas.ELASTIC_INFERENCE_ACCELERATOR_ASSOCIATION_LIST,
             {_aQN: _EIAASl, _sN: _eIAASl},
         ),
-        (INSTANCE_NETWORK_INTERFACE_LIST, {_aQN: _NIS, _sN: _nIS}),
+        (lambda: schemas.INSTANCE_NETWORK_INTERFACE_LIST, {_aQN: _NIS, _sN: _nIS}),
         (lambda: schemas.STRING, {_aQN: _OA, _sN: _oAu}),
         (lambda: schemas.STRING, {_aQN: _RDN, _sN: _rDN}),
         (lambda: schemas.DEVICE_TYPE, {_aQN: _RDT, _sN: _rDT}),
@@ -703,7 +685,7 @@ INSTANCE: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _TSp, _sN: _tSp}),
         (lambda: schemas.INSTANCE_MAINTENANCE_OPTIONS, {_aQN: _MOa, _sN: _mOa}),
         (lambda: schemas.INSTANCE_BOOT_MODE_VALUES, {_aQN: _CIBM, _sN: _cIBM}),
-        (INSTANCE_NETWORK_PERFORMANCE_OPTIONS, {_aQN: _NPO, _sN: _nPO}),
+        (lambda: schemas.INSTANCE_NETWORK_PERFORMANCE_OPTIONS, {_aQN: _NPO, _sN: _nPO}),
         (lambda: schemas.OPERATOR_RESPONSE, {_aQN: _Op, _sN: _oper}),
         (INSTANCE_SECONDARY_INTERFACE_LIST, {_aQN: _SIS, _sN: _sIS}),
         (lambda: schemas.STRING, {_aQN: _II, _sN: _iI}),
@@ -1570,6 +1552,21 @@ LOGICAL_GPU_COUNT: StaticSchema = (7, n0, _LGC, 0)
 GPU_DEVICE_MANUFACTURER_NAME: StaticSchema = (3, n0, _GDMN, 0)
 
 GPU_DEVICE_MEMORY_SIZE: StaticSchema = (7, n0, _GDMS, 0)
+
+GPU_DEVICE_MEMORY_INFO: StaticSchema = (
+    18,
+    n0,
+    _GDMI,
+    0,
+    (_SIMB,),
+    ((GPU_DEVICE_MEMORY_SIZE, {_aQN: _SIMB, _sN: _sIMB}),),
+)
+
+GPU_DEVICE_NAME: StaticSchema = (3, n0, _GDN, 0)
+
+WORKLOAD: StaticSchema = (3, n0, _Wo, 0)
+
+WORKLOADS_LIST: StaticSchema = (16, n0, _WL, 0, (_me,), ((WORKLOAD, {_sN: _i}),))
 
 INSTANCE_ID_UPDATE_STRING_LIST: StaticSchema = (
     16,

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -13,7 +13,7 @@ from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncAppConfigDataConfig, Plugin
+from .config import AsyncAppConfigDataConfig, AsyncAppConfigDataConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -82,6 +82,14 @@ class AsyncAppConfigDataClient(AsyncAwsClient[AsyncAppConfigDataConfig]):
     configuration](http://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-retrieving-the-configuration)
     in the *AppConfig User Guide*.
     """
+
+    def __init__(
+        self,
+        config: AsyncAppConfigDataConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncAppConfigDataConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def get_latest_configuration(
@@ -190,8 +198,8 @@ class AsyncAppConfigDataClient(AsyncAwsClient[AsyncAppConfigDataConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncAppConfigDataConfig:
-        return await AsyncAppConfigDataConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncAppConfigDataConfig:
+        return await AsyncAppConfigDataConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncAppConfigDataConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

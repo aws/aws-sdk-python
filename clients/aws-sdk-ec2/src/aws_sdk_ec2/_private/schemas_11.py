@@ -117,11 +117,6 @@ _DIP_ = "DELETE_IN_PROGRESS"
 _DC__ = "DELETE_COMPLETE"
 _DF_ = "DELETE_FAILED"
 _Ri = "Rir"
-_ripe = "ripe"
-_apn = "apnic"
-_ari = "arin"
-_lac = "lacnic"
-_nic = "nicbr"
 _CIIRAI = "CreateIpamInternetRegistryAssociationInput"
 _cCIIRAR = "com.amazonaws.ec2#CreateIpamInternetRegistryAssociationRequest"
 _OHr = "OrganizationHandle"
@@ -353,21 +348,6 @@ _ppk = "ppk"
 
 IPAM_INTERNET_REGISTRY_ASSOCIATION_ID: StaticSchema = (3, n0, _IIRAI, 0)
 
-RIR: StaticSchema = (
-    14,
-    n0,
-    _Ri,
-    0,
-    (_ripe, _apn, _ari, _lac, _nic),
-    (
-        (-1, {_sV: _ripe}),
-        (-1, {_sV: _apn}),
-        (-1, {_sV: _ari}),
-        (-1, {_sV: _lac}),
-        (-1, {_sV: _nic}),
-    ),
-)
-
 CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_INPUT: StaticSchema = (
     18,
     n0,
@@ -377,7 +357,7 @@ CREATE_IPAM_INTERNET_REGISTRY_ASSOCIATION_INPUT: StaticSchema = (
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.IPAM_ID, {_sO: None, _smi: None}),
-        (RIR, {_sO: None, _smi: None}),
+        (lambda: schemas.RIR, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
@@ -451,7 +431,7 @@ IPAM_INTERNET_REGISTRY_ASSOCIATION: StaticSchema = (
         (lambda: schemas.RESOURCE_ARN, {_aQN: _IIRAA, _sN: _iIRAA}),
         (lambda: schemas.IPAM_ID, {_aQN: _IIp, _sN: _iIp}),
         (lambda: schemas.STRING, {_aQN: _IR, _sN: _iRp}),
-        (RIR, {_aQN: _Ri, _sN: _rir}),
+        (lambda: schemas.RIR, {_aQN: _Ri, _sN: _rir}),
         (lambda: schemas.STRING, {_aQN: _OHr, _sN: _oHr}),
         (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
         (IPAM_INTERNET_REGISTRY_ASSOCIATION_STATE, {_aQN: _St, _sN: _st}),

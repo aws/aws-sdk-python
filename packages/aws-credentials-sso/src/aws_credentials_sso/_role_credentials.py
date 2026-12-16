@@ -40,8 +40,9 @@ def identity_from_response(
         credentials is None
         or credentials.access_key_id is None
         or credentials.secret_access_key is None
-        # ``expiration`` is a plain integer in the model, so a missing member reads
-        # as 0, which would make the credentials expire in 1970.
+        # ``expiration`` defaults to 0 in the model, so a missing member reads as 0,
+        # which would make the credentials expire in 1970.
+        or credentials.expiration is None
         or credentials.expiration <= 0
     ):
         raise SmithyIdentityError(

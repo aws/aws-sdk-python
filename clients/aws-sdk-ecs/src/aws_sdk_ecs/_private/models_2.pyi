@@ -156,7 +156,7 @@ class TaskDefinitionStatus(UnknownEnumMixin, StrEnum):
 class TaskEphemeralStorage(_SerdeShape):
     """The amount of ephemeral storage to allocate for the task."""
 
-    size_in_gi_b: int = ...
+    size_in_gi_b: int | None = ...
     """
     The total amount, in GiB, of the ephemeral storage to set for the task.
     The minimum supported value is `20` GiB and the maximum supported value
@@ -679,14 +679,14 @@ class TaskSet(_SerdeShape):
     """
     task_definition: str | None = ...
     """The task definition that the task set is using."""
-    computed_desired_count: int = ...
+    computed_desired_count: int | None = ...
     """
     The computed desired count for the task set. This is calculated by
     multiplying the service's `desiredCount` by the task set's `scale`
     percentage. The result is always rounded up. For example, if the
     computed desired count is 1.2, it rounds up to 2 tasks.
     """
-    pending_count: int = ...
+    pending_count: int | None = ...
     """
     The number of tasks in the task set that are in the `PENDING` status
     during a deployment. A task in the `PENDING` state is preparing to enter
@@ -694,7 +694,7 @@ class TaskSet(_SerdeShape):
     launches for the first time or when it's restarted after being in the
     `STOPPED` state.
     """
-    running_count: int = ...
+    running_count: int | None = ...
     """
     The number of tasks in the task set that are in the `RUNNING` status
     during a deployment. A task in the `RUNNING` state is running and ready
@@ -891,7 +891,7 @@ class ThresholdConfiguration(_SerdeShape):
     service desired count. For `COUNT`, Amazon ECS uses `value` directly as
     the threshold. The default is `BOUNDED_PERCENT`.
     """
-    value: int = ...
+    value: int | None = ...
     """
     Specifies the integer that Amazon ECS uses to calculate the failure
     threshold. When `type` is `COUNT`, this value is the failure threshold
@@ -1004,7 +1004,7 @@ class Tmpfs(_SerdeShape):
 
     container_path: str
     """The absolute file path where the tmpfs volume is to be mounted."""
-    size: int = ...
+    size: int | None = ...
     """The maximum size (in MiB) of the tmpfs volume."""
     mount_options: list[str] | None = ...
     """
@@ -1221,12 +1221,12 @@ class Ulimit(_SerdeShape):
 
     name: str
     """The `type` of the `ulimit`."""
-    soft_limit: int = ...
+    soft_limit: int | None = ...
     """
     The soft limit for the `ulimit` type. The value can be specified in
     bytes, seconds, or as a count, depending on the `type` of the `ulimit`.
     """
-    hard_limit: int = ...
+    hard_limit: int | None = ...
     """
     The hard limit for the `ulimit` type. The value can be specified in
     bytes, seconds, or as a count, depending on the `type` of the `ulimit`.
@@ -1655,14 +1655,14 @@ class UpdateDaemonInput(_SerdeShape):
     tasks. If you don't specify a value, the tags aren't propagated. You
     can only propagate tags to daemon tasks during task creation.
     """
-    enable_ecs_managed_tags: bool = ...
+    enable_ecs_managed_tags: bool | None = ...
     """
     Specifies whether to turn on Amazon ECS managed tags for the tasks in
     the daemon. For more information, see [Tagging your Amazon ECS
     resources](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
-    enable_execute_command: bool = ...
+    enable_execute_command: bool | None = ...
     """
     If `true`, the execute command functionality is turned on for all tasks
     in the daemon. If `false`, the execute command functionality is turned
@@ -2423,7 +2423,7 @@ class UpdateServiceInput(_SerdeShape):
 
     This parameter triggers a new service deployment.
     """
-    force_new_deployment: bool = ...
+    force_new_deployment: bool | None = ...
     """
     Determines whether to force a new deployment of the service. By default,
     deployments aren't forced. You can use this option to start a new
@@ -3033,7 +3033,7 @@ class UpdateTaskProtectionInput(_SerdeShape):
     """
     tasks: list[str] | None = ...
     """A list of up to 10 task IDs or full ARN entries."""
-    protection_enabled: bool = ...
+    protection_enabled: bool | None = ...
     """
     Specify `true` to mark a task for protection and `false` to unset
     protection, making it eligible for termination.

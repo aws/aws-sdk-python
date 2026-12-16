@@ -1846,7 +1846,7 @@ class AutomatedReasoningPolicyDefinition(_SerdeShape):
     for accuracy and logical consistency.
     """
 
-    version: str = ...
+    version: str | None = ...
     """The version of the policy definition format."""
     types: list[AutomatedReasoningPolicyDefinitionType] | None = ...
     """
@@ -4751,7 +4751,7 @@ class CreateMarketplaceModelEndpointInput(_SerdeShape):
     The configuration for the endpoint, including the number and type of
     instances to use.
     """
-    accept_eula: bool = ...
+    accept_eula: bool | None = ...
     """
     Indicates whether you accept the end-user license agreement (EULA) for
     the model. Set to `true` to accept the EULA.
@@ -5160,7 +5160,7 @@ class CreateModelInvocationJobInput(_SerdeShape):
     information, see [Tagging Amazon Bedrock
     resources](https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html).
     """
-    model_invocation_type: str = ...
+    model_invocation_type: str | None = ...
     """The invocation endpoint for ModelInvocationJob"""
 
 class CreateModelInvocationJobInputDict(TypedDict, total=False):
@@ -6133,7 +6133,7 @@ class DeleteAutomatedReasoningPolicyInput(_SerdeShape):
     The Amazon Resource Name (ARN) of the Automated Reasoning policy to
     delete.
     """
-    force: bool = ...
+    force: bool | None = ...
     """
     Specifies whether to force delete the automated reasoning policy even if
     it has active resources. When `false`, Amazon Bedrock validates if all
@@ -6715,7 +6715,7 @@ class EvaluationBedrockModel(_SerdeShape):
 
     model_identifier: str
     """The ARN of the Amazon Bedrock model or inference profile specified."""
-    inference_params: str = ...
+    inference_params: str | None = ...
     """
     Each Amazon Bedrock support different inference parameters that change
     how the model behaves during inference.
@@ -7333,7 +7333,7 @@ class EvaluationSummary(_SerdeShape):
     """Specifies whether the evaluation job is automated or human-based."""
     evaluation_task_types: list[str]
     """The type of task for model evaluation."""
-    model_identifiers: list[str] = ...
+    model_identifiers: list[str] | None = ...
     """
     The Amazon Resource Names (ARNs) of the model(s) used for the evaluation
     job.

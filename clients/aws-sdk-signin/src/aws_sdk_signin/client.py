@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -14,7 +14,7 @@ from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, SigninConfig
+from .config import Plugin, SigninConfig, SigninConfigOverrides
 
 from typing import TYPE_CHECKING
 
@@ -47,6 +47,14 @@ class SigninClient(AwsClient[SigninConfig]):
     AWS Sign-In manages authentication for AWS services. It implements OAuth
     2.0, providing secure token exchange and refresh capabilities.
     """
+
+    def __init__(
+        self,
+        config: SigninConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[SigninConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def batch_revoke_sessions(
@@ -885,8 +893,8 @@ class SigninClient(AwsClient[SigninConfig]):
             plugins,
         )
 
-    def _new_config(self) -> SigninConfig:
-        return SigninConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> SigninConfig:
+        return SigninConfig.resolve(**inputs)
 
     def _post_setup(self, config: SigninConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

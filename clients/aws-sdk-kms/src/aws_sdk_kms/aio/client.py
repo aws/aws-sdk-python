@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -14,7 +14,7 @@ from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncKMSConfig, Plugin
+from .config import AsyncKMSConfig, AsyncKMSConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -200,6 +200,14 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
     - GenerateDataKeyWithoutPlaintext
     """
+
+    def __init__(
+        self,
+        config: AsyncKMSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncKMSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def cancel_key_deletion(
@@ -6649,8 +6657,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncKMSConfig:
-        return await AsyncKMSConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncKMSConfig:
+        return await AsyncKMSConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncKMSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

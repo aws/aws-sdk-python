@@ -84,6 +84,7 @@ _Fo = "Force"
 _IRPRD = "IpamRoutingPolicyRegistrationDelta"
 _iRPRD = "ipamRoutingPolicyRegistrationDelta"
 _RIIes = "ReservedInstancesId"
+_PN = "PartitionNumber"
 _ded = "dedicated"
 _Ten = "Tenancy"
 _ten = "tenancy"
@@ -100,7 +101,6 @@ _HTt = "HttpTokens"
 _HPRHL = "HttpPutResponseHopLimit"
 _HE = "HttpEndpoint"
 _aff = "affinity"
-_PNa = "PartitionNumber"
 _HIo = "HostId"
 _hI = "hostId"
 _HRGA = "HostResourceGroupArn"
@@ -588,7 +588,7 @@ MODIFY_INSTANCE_PLACEMENT_INPUT: StaticSchema = (
     n0,
     _MIPI,
     {_sSI: _cMIPR, _sm: None},
-    (_GN, _PNa, _HRGA, _GIr, _II, _Ten, _Af, _HIo),
+    (_GN, _PN, _HRGA, _GIr, _II, _Ten, _Af, _HIo),
     (
         (lambda: schemas.PLACEMENT_GROUP_NAME, 0),
         (lambda: schemas.INTEGER, 0),

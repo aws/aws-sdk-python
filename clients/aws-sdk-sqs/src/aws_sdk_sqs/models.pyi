@@ -152,7 +152,7 @@ class BatchResultErrorEntry(_SerdeShape):
 
     id: str
     """The `Id` of an entry in a batch request."""
-    sender_fault: bool = ...
+    sender_fault: bool | None = ...
     """
     Specifies whether the error happened due to the caller of the batch API
     action.
@@ -179,7 +179,7 @@ class CancelMessageMoveTaskInputDict(TypedDict, total=False):
 class CancelMessageMoveTaskOutput(_SerdeShape):
     """Dataclass for CancelMessageMoveTaskOutput structure."""
 
-    approximate_number_of_messages_moved: int = ...
+    approximate_number_of_messages_moved: int | None = ...
     """
     The approximate number of messages already moved to the destination
     queue.
@@ -1820,7 +1820,7 @@ class ListMessageMoveTasksResultEntry(_SerdeShape):
     If a `MaxNumberOfMessagesPerSecond` has not been specified in the
     `StartMessageMoveTask` request, this field value will be NULL.
     """
-    approximate_number_of_messages_moved: int = ...
+    approximate_number_of_messages_moved: int | None = ...
     """
     The approximate number of messages already moved to the destination
     queue.
@@ -1833,7 +1833,7 @@ class ListMessageMoveTasksResultEntry(_SerdeShape):
     """
     failure_reason: str | None = ...
     """The task failure reason (only included if the task status is FAILED)."""
-    started_timestamp: int = ...
+    started_timestamp: int | None = ...
     """The timestamp of starting the message movement task."""
 
 @dataclass(kw_only=True)

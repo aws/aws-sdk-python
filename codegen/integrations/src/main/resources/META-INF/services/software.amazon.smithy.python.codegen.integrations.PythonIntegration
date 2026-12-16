@@ -1,2 +1,3 @@
 software.amazon.aws.sdk.python.codegen.AwsSdkPackageFilesIntegration
 software.amazon.aws.sdk.python.codegen.S3HeadNotFoundIntegration
+software.amazon.aws.sdk.python.codegen.Route53IdPrefixIntegration

@@ -220,7 +220,7 @@ class ListKeysInput(_SerdeShape):
     available. Make the next call using the returned token to retrieve the
     next page.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     Maximum number of results that are returned per call. The default is 10
     and maximum allowed page is 50.

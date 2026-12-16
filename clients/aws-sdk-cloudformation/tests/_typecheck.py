@@ -70,6 +70,9 @@ from aws_sdk_cloudformation.models import (
     DeleteStackSetInput,
     DeleteStackSetInputDict,
     DeleteStackSetOutput,
+    DeleteTypePolicyInput,
+    DeleteTypePolicyInputDict,
+    DeleteTypePolicyOutput,
     DeploymentConfig,
     DeploymentConfigDict,
     DeploymentTargets,
@@ -173,6 +176,9 @@ from aws_sdk_cloudformation.models import (
     GetTemplateSummaryInput,
     GetTemplateSummaryInputDict,
     GetTemplateSummaryOutput,
+    GetTypePolicyInput,
+    GetTypePolicyInputDict,
+    GetTypePolicyOutput,
     HookResultSummary,
     HookTarget,
     ImportStacksToStackSetInput,
@@ -261,6 +267,9 @@ from aws_sdk_cloudformation.models import (
     PublishTypeInput,
     PublishTypeInputDict,
     PublishTypeOutput,
+    PutTypePolicyInput,
+    PutTypePolicyInputDict,
+    PutTypePolicyOutput,
     RecordHandlerProgressInput,
     RecordHandlerProgressInputDict,
     RecordHandlerProgressOutput,
@@ -454,6 +463,8 @@ DeleteStackInstancesOutput()
 DeleteStackOutput()
 DeleteStackSetInput()
 DeleteStackSetOutput()
+DeleteTypePolicyInput()
+DeleteTypePolicyOutput()
 DeploymentConfig()
 DeploymentTargets()
 DeregisterTypeInput()
@@ -522,6 +533,8 @@ GetTemplateInput()
 GetTemplateOutput()
 GetTemplateSummaryInput()
 GetTemplateSummaryOutput()
+GetTypePolicyInput()
+GetTypePolicyOutput()
 HookResultSummary()
 HookTarget()
 ImportStacksToStackSetInput()
@@ -583,6 +596,8 @@ PhysicalResourceIdContextKeyValuePair()
 PropertyDifference()
 PublishTypeInput()
 PublishTypeOutput()
+PutTypePolicyInput()
+PutTypePolicyOutput()
 RecordHandlerProgressInput()
 RecordHandlerProgressOutput()
 RegionalStackInstancesDeployment()
@@ -705,103 +720,106 @@ _params_15: DeleteGeneratedTemplateInputDict = {}
 _params_16: DeleteStackInputDict = {}
 _params_17: DeleteStackInstancesInputDict = {}
 _params_18: DeleteStackSetInputDict = {}
-_params_19: DeploymentConfigDict = {}
-_params_20: DeploymentTargetsDict = {}
-_params_21: DeregisterTypeInputDict = {}
-_params_22: DescribeAccountLimitsInputDict = {}
-_params_23: DescribeChangeSetHooksInputDict = {}
-_params_24: DescribeChangeSetInputDict = {}
-_params_25: DescribeEventsInputDict = {}
-_params_26: DescribeGeneratedTemplateInputDict = {}
-_params_27: DescribeOrganizationsAccessInputDict = {}
-_params_28: DescribePublisherInputDict = {}
-_params_29: DescribeResourceScanInputDict = {}
-_params_30: DescribeStackDriftDetectionStatusInputDict = {}
-_params_31: DescribeStackEventsInputDict = {}
-_params_32: DescribeStackInstanceInputDict = {}
-_params_33: DescribeStackRefactorInputDict = {}
-_params_34: DescribeStackResourceDriftsInputDict = {}
-_params_35: DescribeStackResourceInputDict = {}
-_params_36: DescribeStackResourcesInputDict = {}
-_params_37: DescribeStackSetInputDict = {}
-_params_38: DescribeStackSetOperationInputDict = {}
-_params_39: DescribeStacksInputDict = {}
-_params_40: DescribeTypeInputDict = {}
-_params_41: DescribeTypeRegistrationInputDict = {}
-_params_42: DetectStackDriftInputDict = {}
-_params_43: DetectStackResourceDriftInputDict = {}
-_params_44: DetectStackSetDriftInputDict = {}
-_params_45: EstimateTemplateCostInputDict = {}
-_params_46: EventFilterDict = {}
-_params_47: ExecuteChangeSetInputDict = {}
-_params_48: ExecuteStackRefactorInputDict = {}
-_params_49: GetGeneratedTemplateInputDict = {}
-_params_50: GetHookResultInputDict = {}
-_params_51: GetStackPolicyInputDict = {}
-_params_52: GetTemplateInputDict = {}
-_params_53: GetTemplateSummaryInputDict = {}
-_params_54: ImportStacksToStackSetInputDict = {}
-_params_55: ListChangeSetsInputDict = {}
-_params_56: ListExportsInputDict = {}
-_params_57: ListGeneratedTemplatesInputDict = {}
-_params_58: ListHookResultsInputDict = {}
-_params_59: ListImportsInputDict = {}
-_params_60: ListResourceScanRelatedResourcesInputDict = {}
-_params_61: ListResourceScanResourcesInputDict = {}
-_params_62: ListResourceScansInputDict = {}
-_params_63: ListStackInstanceResourceDriftsInputDict = {}
-_params_64: ListStackInstancesInputDict = {}
-_params_65: ListStackRefactorActionsInputDict = {}
-_params_66: ListStackRefactorsInputDict = {}
-_params_67: ListStackResourcesInputDict = {}
-_params_68: ListStackSetAutoDeploymentTargetsInputDict = {}
-_params_69: ListStackSetOperationResultsInputDict = {}
-_params_70: ListStackSetOperationsInputDict = {}
-_params_71: ListStackSetsInputDict = {}
-_params_72: ListStacksInputDict = {}
-_params_73: ListTypeRegistrationsInputDict = {}
-_params_74: ListTypesInputDict = {}
-_params_75: ListTypeVersionsInputDict = {}
-_params_76: LoggingConfigDict = {}
-_params_77: ManagedExecutionDict = {}
-_params_78: OperationResultFilterDict = {}
-_params_79: ParameterDict = {}
-_params_80: PublishTypeInputDict = {}
-_params_81: RecordHandlerProgressInputDict = {}
-_params_82: RegisterPublisherInputDict = {}
-_params_83: RegisterTypeInputDict = {}
-_params_84: RemoveAliasInputDict = {}
-_params_85: ResourceDefinitionDict = {}
-_params_86: ResourceLocationDict = {}
-_params_87: ResourceMappingDict = {}
-_params_88: ResourceToImportDict = {}
-_params_89: RollbackConfigurationDict = {}
-_params_90: RollbackStackInputDict = {}
-_params_91: RollbackTriggerDict = {}
-_params_92: ScanFilterDict = {}
-_params_93: ScannedResourceIdentifierDict = {}
-_params_94: SetAliasInputDict = {}
-_params_95: SetStackPolicyInputDict = {}
-_params_96: SetTypeConfigurationInputDict = {}
-_params_97: SetTypeDefaultVersionInputDict = {}
-_params_98: SignalResourceInputDict = {}
-_params_99: StackDefinitionDict = {}
-_params_100: StackInstanceFilterDict = {}
-_params_101: StackSetOperationPreferencesDict = {}
-_params_102: StartResourceScanInputDict = {}
-_params_103: StopStackSetOperationInputDict = {}
-_params_104: TagDict = {}
-_params_105: TemplateConfigurationDict = {}
-_params_106: TemplateSummaryConfigDict = {}
-_params_107: TestTypeInputDict = {}
-_params_108: TypeConfigurationIdentifierDict = {}
-_params_109: TypeFiltersDict = {}
-_params_110: UpdateGeneratedTemplateInputDict = {}
-_params_111: UpdateStackInputDict = {}
-_params_112: UpdateStackInstancesInputDict = {}
-_params_113: UpdateStackSetInputDict = {}
-_params_114: UpdateTerminationProtectionInputDict = {}
-_params_115: ValidateTemplateInputDict = {}
+_params_19: DeleteTypePolicyInputDict = {}
+_params_20: DeploymentConfigDict = {}
+_params_21: DeploymentTargetsDict = {}
+_params_22: DeregisterTypeInputDict = {}
+_params_23: DescribeAccountLimitsInputDict = {}
+_params_24: DescribeChangeSetHooksInputDict = {}
+_params_25: DescribeChangeSetInputDict = {}
+_params_26: DescribeEventsInputDict = {}
+_params_27: DescribeGeneratedTemplateInputDict = {}
+_params_28: DescribeOrganizationsAccessInputDict = {}
+_params_29: DescribePublisherInputDict = {}
+_params_30: DescribeResourceScanInputDict = {}
+_params_31: DescribeStackDriftDetectionStatusInputDict = {}
+_params_32: DescribeStackEventsInputDict = {}
+_params_33: DescribeStackInstanceInputDict = {}
+_params_34: DescribeStackRefactorInputDict = {}
+_params_35: DescribeStackResourceDriftsInputDict = {}
+_params_36: DescribeStackResourceInputDict = {}
+_params_37: DescribeStackResourcesInputDict = {}
+_params_38: DescribeStackSetInputDict = {}
+_params_39: DescribeStackSetOperationInputDict = {}
+_params_40: DescribeStacksInputDict = {}
+_params_41: DescribeTypeInputDict = {}
+_params_42: DescribeTypeRegistrationInputDict = {}
+_params_43: DetectStackDriftInputDict = {}
+_params_44: DetectStackResourceDriftInputDict = {}
+_params_45: DetectStackSetDriftInputDict = {}
+_params_46: EstimateTemplateCostInputDict = {}
+_params_47: EventFilterDict = {}
+_params_48: ExecuteChangeSetInputDict = {}
+_params_49: ExecuteStackRefactorInputDict = {}
+_params_50: GetGeneratedTemplateInputDict = {}
+_params_51: GetHookResultInputDict = {}
+_params_52: GetStackPolicyInputDict = {}
+_params_53: GetTemplateInputDict = {}
+_params_54: GetTemplateSummaryInputDict = {}
+_params_55: GetTypePolicyInputDict = {}
+_params_56: ImportStacksToStackSetInputDict = {}
+_params_57: ListChangeSetsInputDict = {}
+_params_58: ListExportsInputDict = {}
+_params_59: ListGeneratedTemplatesInputDict = {}
+_params_60: ListHookResultsInputDict = {}
+_params_61: ListImportsInputDict = {}
+_params_62: ListResourceScanRelatedResourcesInputDict = {}
+_params_63: ListResourceScanResourcesInputDict = {}
+_params_64: ListResourceScansInputDict = {}
+_params_65: ListStackInstanceResourceDriftsInputDict = {}
+_params_66: ListStackInstancesInputDict = {}
+_params_67: ListStackRefactorActionsInputDict = {}
+_params_68: ListStackRefactorsInputDict = {}
+_params_69: ListStackResourcesInputDict = {}
+_params_70: ListStackSetAutoDeploymentTargetsInputDict = {}
+_params_71: ListStackSetOperationResultsInputDict = {}
+_params_72: ListStackSetOperationsInputDict = {}
+_params_73: ListStackSetsInputDict = {}
+_params_74: ListStacksInputDict = {}
+_params_75: ListTypeRegistrationsInputDict = {}
+_params_76: ListTypesInputDict = {}
+_params_77: ListTypeVersionsInputDict = {}
+_params_78: LoggingConfigDict = {}
+_params_79: ManagedExecutionDict = {}
+_params_80: OperationResultFilterDict = {}
+_params_81: ParameterDict = {}
+_params_82: PublishTypeInputDict = {}
+_params_83: PutTypePolicyInputDict = {}
+_params_84: RecordHandlerProgressInputDict = {}
+_params_85: RegisterPublisherInputDict = {}
+_params_86: RegisterTypeInputDict = {}
+_params_87: RemoveAliasInputDict = {}
+_params_88: ResourceDefinitionDict = {}
+_params_89: ResourceLocationDict = {}
+_params_90: ResourceMappingDict = {}
+_params_91: ResourceToImportDict = {}
+_params_92: RollbackConfigurationDict = {}
+_params_93: RollbackStackInputDict = {}
+_params_94: RollbackTriggerDict = {}
+_params_95: ScanFilterDict = {}
+_params_96: ScannedResourceIdentifierDict = {}
+_params_97: SetAliasInputDict = {}
+_params_98: SetStackPolicyInputDict = {}
+_params_99: SetTypeConfigurationInputDict = {}
+_params_100: SetTypeDefaultVersionInputDict = {}
+_params_101: SignalResourceInputDict = {}
+_params_102: StackDefinitionDict = {}
+_params_103: StackInstanceFilterDict = {}
+_params_104: StackSetOperationPreferencesDict = {}
+_params_105: StartResourceScanInputDict = {}
+_params_106: StopStackSetOperationInputDict = {}
+_params_107: TagDict = {}
+_params_108: TemplateConfigurationDict = {}
+_params_109: TemplateSummaryConfigDict = {}
+_params_110: TestTypeInputDict = {}
+_params_111: TypeConfigurationIdentifierDict = {}
+_params_112: TypeFiltersDict = {}
+_params_113: UpdateGeneratedTemplateInputDict = {}
+_params_114: UpdateStackInputDict = {}
+_params_115: UpdateStackInstancesInputDict = {}
+_params_116: UpdateStackSetInputDict = {}
+_params_117: UpdateTerminationProtectionInputDict = {}
+_params_118: ValidateTemplateInputDict = {}
 
 
 def _request[T](form: type[T]) -> T:
@@ -900,6 +918,10 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.delete_stack_set(**_request(DeleteStackSetInputDict))
     await client.delete_stack_set(_request(DeleteStackSetInput))
     await client.delete_stack_set(_request(DeleteStackSetInputDict))
+    await client.delete_type_policy()
+    await client.delete_type_policy(**_request(DeleteTypePolicyInputDict))
+    await client.delete_type_policy(_request(DeleteTypePolicyInput))
+    await client.delete_type_policy(_request(DeleteTypePolicyInputDict))
     await client.deregister_type()
     await client.deregister_type(**_request(DeregisterTypeInputDict))
     await client.deregister_type(_request(DeregisterTypeInput))
@@ -1060,6 +1082,10 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.get_template_summary(**_request(GetTemplateSummaryInputDict))
     await client.get_template_summary(_request(GetTemplateSummaryInput))
     await client.get_template_summary(_request(GetTemplateSummaryInputDict))
+    await client.get_type_policy()
+    await client.get_type_policy(**_request(GetTypePolicyInputDict))
+    await client.get_type_policy(_request(GetTypePolicyInput))
+    await client.get_type_policy(_request(GetTypePolicyInputDict))
     await client.import_stacks_to_stack_set()
     await client.import_stacks_to_stack_set(**_request(ImportStacksToStackSetInputDict))
     await client.import_stacks_to_stack_set(_request(ImportStacksToStackSetInput))
@@ -1184,6 +1210,10 @@ async def check_async_calls(client: AsyncCloudFormationClient) -> None:
     await client.publish_type(**_request(PublishTypeInputDict))
     await client.publish_type(_request(PublishTypeInput))
     await client.publish_type(_request(PublishTypeInputDict))
+    await client.put_type_policy()
+    await client.put_type_policy(**_request(PutTypePolicyInputDict))
+    await client.put_type_policy(_request(PutTypePolicyInput))
+    await client.put_type_policy(_request(PutTypePolicyInputDict))
     await client.record_handler_progress()
     await client.record_handler_progress(**_request(RecordHandlerProgressInputDict))
     await client.record_handler_progress(_request(RecordHandlerProgressInput))
@@ -1354,6 +1384,10 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.delete_stack_set(**_request(DeleteStackSetInputDict))
     client.delete_stack_set(_request(DeleteStackSetInput))
     client.delete_stack_set(_request(DeleteStackSetInputDict))
+    client.delete_type_policy()
+    client.delete_type_policy(**_request(DeleteTypePolicyInputDict))
+    client.delete_type_policy(_request(DeleteTypePolicyInput))
+    client.delete_type_policy(_request(DeleteTypePolicyInputDict))
     client.deregister_type()
     client.deregister_type(**_request(DeregisterTypeInputDict))
     client.deregister_type(_request(DeregisterTypeInput))
@@ -1494,6 +1528,10 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.get_template_summary(**_request(GetTemplateSummaryInputDict))
     client.get_template_summary(_request(GetTemplateSummaryInput))
     client.get_template_summary(_request(GetTemplateSummaryInputDict))
+    client.get_type_policy()
+    client.get_type_policy(**_request(GetTypePolicyInputDict))
+    client.get_type_policy(_request(GetTypePolicyInput))
+    client.get_type_policy(_request(GetTypePolicyInputDict))
     client.import_stacks_to_stack_set()
     client.import_stacks_to_stack_set(**_request(ImportStacksToStackSetInputDict))
     client.import_stacks_to_stack_set(_request(ImportStacksToStackSetInput))
@@ -1608,6 +1646,10 @@ def check_sync_calls(client: CloudFormationClient) -> None:
     client.publish_type(**_request(PublishTypeInputDict))
     client.publish_type(_request(PublishTypeInput))
     client.publish_type(_request(PublishTypeInputDict))
+    client.put_type_policy()
+    client.put_type_policy(**_request(PutTypePolicyInputDict))
+    client.put_type_policy(_request(PutTypePolicyInput))
+    client.put_type_policy(_request(PutTypePolicyInputDict))
     client.record_handler_progress()
     client.record_handler_progress(**_request(RecordHandlerProgressInputDict))
     client.record_handler_progress(_request(RecordHandlerProgressInput))

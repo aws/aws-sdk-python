@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.9.0
+
+### Dependencies
+* Bump `smithy-core` from `~=0.14.0` to `~=0.15.0`.
+* Bump `smithy-http` from `~=0.11.0` to `~=0.12.0`.
+* Bump `smithy-aws-core` from `~=0.17.0` to `~=0.18.0`.
+* Bump `aws-sdk-sts` from `~=0.14.0` to `~=0.15.0`.
+
 ## v0.8.0
 
 ### Breaking Changes

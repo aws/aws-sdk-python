@@ -83,11 +83,13 @@ def write_client_package(root: Path, sync_client: str, async_client: str) -> Pat
     # Like generated clients, they inherit from smithy's base clients.
     (package / "client.py").write_text(
         "from smithy_aws_core.client import AwsClient\n"
+        "from smithy_core.eventstream import OutputEventStream\n"
         f"from .models import {models}\n"
         f"class FakeClient(AwsClient[object]):\n{sync_client}"
     )
     (package / "aio" / "client.py").write_text(
         "from smithy_aws_core.aio.client import AsyncAwsClient\n"
+        "from smithy_core.aio.eventstream import AsyncOutputEventStream\n"
         f"from ..models import {models}\n"
         f"class AsyncFakeClient(AsyncAwsClient[object]):\n{async_client}"
     )
@@ -130,10 +132,11 @@ def test_operation_inputs_and_streams(
         "{ .md-path__link }"
     ) in page
     assert f"::: {operation.module_path}" in page
-    if stream_type:
-        # Event streams are only available on the async client.
+    if stream_type is StreamType.DUPLEX:
+        # Bidirectional streams are only available on the async client.
         assert operation.sync_module_path is None
         assert '!!! info "Async only"' in page
+        assert "uses a bidirectional event stream" in page
         assert '=== "Sync"' not in page
     else:
         assert operation.sync_module_path == operation.module_path.replace(
@@ -164,6 +167,12 @@ def test_operation_inputs_and_streams(
         "Pass the input as keyword arguments, a positional dictionary, or a "
         "positional model object."
     ) in page
+    if stream_type is StreamType.OUTPUT:
+        # The sync client returns the sync twin of the async output stream.
+        assert (
+            "This operation returns an `AsyncOutputEventStream` for server-to-client "
+            "streaming, or an `OutputEventStream` on the sync client."
+        ) in page
     for name in (operation.event_input_type, operation.event_output_type):
         if name:
             assert any(union.name == name for union in client.models.unions)
@@ -210,13 +219,19 @@ def test_index_documents_both_client_modes(tmp_path: Path) -> None:
     assert 'toc_label: "Plugin (Sync)"' in config_section
     assert 'toc_label: "Plugin (Async)"' in config_section
 
-    assert "available only on `AsyncBedrockRuntimeClient`" in client_section
+    assert (
+        "Operations that use bidirectional event streams are available only on "
+        "`AsyncBedrockRuntimeClient`"
+    ) in client_section
     assert "under [Operations](#operations)" in client_section
     names = generator._index_sections(client)[0].links
     assert (
-        "[`converse_stream`](operations/converse_stream.md) "
+        "[`invoke_model_with_bidirectional_stream`]"
+        "(operations/invoke_model_with_bidirectional_stream.md) "
         '<span class="mode-badge">Async only</span>'
     ) in names
+    # Output streams are on both clients, so they carry no badge.
+    assert "[`converse_stream`](operations/converse_stream.md)" in names
     assert "[`converse`](operations/converse.md)" in names
 
     # Bidirectional streams need the CRT transport, so installation covers it.
@@ -367,6 +382,33 @@ def test_sync_operations_must_match_their_async_counterparts(
     generator = DocStubGenerator(package, tmp_path / "docs")
     with pytest.raises(ValueError, match=error):
         generator._analyze_client_package(package.name)
+
+
+@pytest.mark.parametrize(
+    ("sync_output", "matches"),
+    [
+        ("OutputEventStream[PingOutput]", True),
+        ("OutputEventStream[OtherOutput]", False),
+    ],
+)
+def test_sync_output_streams_match_their_async_twin(
+    tmp_path: Path, sync_output: str, matches: bool
+) -> None:
+    """A sync output stream matches the async one when their type arguments do."""
+    signature = "def ping(self, input: PingInput | PingInputDict) -> {}: ...\n"
+    package = write_client_package(
+        tmp_path,
+        "    " + signature.format(sync_output),
+        "    async " + signature.format("AsyncOutputEventStream[PingOutput]"),
+    )
+    generator = DocStubGenerator(package, tmp_path / "docs")
+    if not matches:
+        with pytest.raises(ValueError, match="sync and async return types differ"):
+            generator._analyze_client_package(package.name)
+        return
+    [operation] = generator._analyze_client_package(package.name).operations
+    assert operation.stream_type is StreamType.OUTPUT
+    assert operation.sync_module_path == "aws_sdk_fake.client.FakeClient.ping"
 
 
 def test_matching_sync_operation_is_documented(tmp_path: Path) -> None:
@@ -676,7 +718,8 @@ def test_clients_show_their_constructor_and_configs_do_not(
     client_name, config_name = client.rsplit(".", 1)[1], config.rsplit(".", 1)[1]
     assert (
         f"{client_name}(config: {config_name} | None = None, "
-        "plugins: list[Plugin] | None = None)"
+        "plugins: list[Plugin] | None = None, "
+        f"**inputs: Unpack[{config_name}Overrides])"
     ) in client_text
     # Its members, inherited ones included, are documented separately.
     assert "_config" not in client_text

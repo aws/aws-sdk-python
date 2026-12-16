@@ -104,6 +104,11 @@ from ..models import (
     PrivateDnsNameOptionsRequestDict,
     PropagatingVgw,
     ReferencedSecurityGroup,
+    SupportedRegionDetail,
+    Tag,
+    TagDict,
+    TagSpecification,
+    TagSpecificationDict,
     TransitGatewayMulticastGroup,
     TransitGatewayRoute,
     UserBucket,
@@ -112,6 +117,270 @@ from ..models import (
     UserIdGroupPair,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class ResetEbsDefaultKmsKeyIdOutput(_SerdeShape):
+    """Dataclass for ResetEbsDefaultKmsKeyIdOutput structure."""
+
+    kms_key_id: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the default KMS key for EBS encryption
+    by default.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ResetFpgaImageAttributeInput(_SerdeShape):
+    """Dataclass for ResetFpgaImageAttributeInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    fpga_image_id: str | None = ...
+    """The ID of the AFI."""
+    attribute: str | None = ...
+    """The attribute."""
+
+class ResetFpgaImageAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `ResetFpgaImageAttributeInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    fpga_image_id: str | None
+    """The ID of the AFI."""
+    attribute: str | None
+    """The attribute."""
+
+class ResetFpgaImageAttributeName(UnknownEnumMixin, StrEnum):
+    LOAD_PERMISSION = "loadPermission"
+
+@dataclass(kw_only=True)
+class ResetFpgaImageAttributeOutput(_SerdeShape):
+    """Dataclass for ResetFpgaImageAttributeOutput structure."""
+
+    return_: bool | None = ...
+    """Is `true` if the request succeeds, and an error otherwise."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ResetImageAttributeInput(_SerdeShape):
+    """Contains the parameters for ResetImageAttribute."""
+
+    attribute: str | None = ...
+    """
+    The attribute to reset (currently you can only reset the launch
+    permission attribute).
+    """
+    image_id: str | None = ...
+    """The ID of the AMI."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class ResetImageAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `ResetImageAttributeInput`."""
+
+    attribute: str | None
+    """
+    The attribute to reset (currently you can only reset the launch
+    permission attribute).
+    """
+    image_id: str | None
+    """The ID of the AMI."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class ResetImageAttributeName(UnknownEnumMixin, StrEnum):
+    LAUNCH_PERMISSION = "launchPermission"
+
+@dataclass(kw_only=True)
+class ResetImageAttributeOutput(_SerdeShape):
+    """Dataclass for ResetImageAttributeOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ResetInstanceAttributeInput(_SerdeShape):
+    """Dataclass for ResetInstanceAttributeInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    instance_id: str | None = ...
+    """The ID of the instance."""
+    attribute: str | None = ...
+    """
+    The attribute to reset.
+
+    Warning:
+        You can only reset the following attributes: `kernel` | `ramdisk` |
+        `sourceDestCheck`.
+    """
+
+class ResetInstanceAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `ResetInstanceAttributeInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    instance_id: str | None
+    """The ID of the instance."""
+    attribute: str | None
+    """
+    The attribute to reset.
+
+    Warning:
+        You can only reset the following attributes: `kernel` | `ramdisk` |
+        `sourceDestCheck`.
+    """
+
+@dataclass(kw_only=True)
+class ResetInstanceAttributeOutput(_SerdeShape):
+    """Dataclass for ResetInstanceAttributeOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ResetNetworkInterfaceAttributeInput(_SerdeShape):
+    """Contains the parameters for ResetNetworkInterfaceAttribute."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    network_interface_id: str | None = ...
+    """The ID of the network interface."""
+    source_dest_check: str | None = ...
+    """The source/destination checking attribute. Resets the value to `true`."""
+
+class ResetNetworkInterfaceAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `ResetNetworkInterfaceAttributeInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+    network_interface_id: str | None
+    """The ID of the network interface."""
+    source_dest_check: str | None
+    """The source/destination checking attribute. Resets the value to `true`."""
+
+@dataclass(kw_only=True)
+class ResetNetworkInterfaceAttributeOutput(_SerdeShape):
+    """Dataclass for ResetNetworkInterfaceAttributeOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ResetSnapshotAttributeInput(_SerdeShape):
+    """Dataclass for ResetSnapshotAttributeInput structure."""
+
+    attribute: str | None = ...
+    """
+    The attribute to reset. Currently, only the attribute for permission to
+    create volumes can be reset.
+    """
+    snapshot_id: str | None = ...
+    """The ID of the snapshot."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class ResetSnapshotAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `ResetSnapshotAttributeInput`."""
+
+    attribute: str | None
+    """
+    The attribute to reset. Currently, only the attribute for permission to
+    create volumes can be reset.
+    """
+    snapshot_id: str | None
+    """The ID of the snapshot."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class ResetSnapshotAttributeOutput(_SerdeShape):
+    """Dataclass for ResetSnapshotAttributeOutput structure."""
+
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class ResourceStatement(_SerdeShape):
@@ -8687,299 +8956,3 @@ class SupportabilityScore(UnknownEnumMixin, StrEnum):
     MEDIUM = "medium"
     LOW = "low"
     UNSUPPORTED = "unsupported"
-
-class SupportedAdditionalProcessorFeature(UnknownEnumMixin, StrEnum):
-    AMD_SEV_SNP = "amd-sev-snp"
-    NESTED_VIRTUALIZATION = "nested-virtualization"
-
-@dataclass(kw_only=True)
-class SupportedRegionDetail(_SerdeShape):
-    """Describes a supported Region."""
-
-    region: str | None = ...
-    """The Region code."""
-    service_state: str | None = ...
-    """
-    The service state. The possible values are `Pending`, `Available`,
-    `Deleting`, `Deleted`, `Failed`, and `Closed`.
-    """
-
-@dataclass(kw_only=True)
-class Tag(_SerdeShape):
-    """Describes a tag."""
-
-    key: str | None = ...
-    """
-    The key of the tag.
-
-    Constraints: Tag keys are case-sensitive and accept a maximum of 127
-    Unicode characters. May not begin with `aws:`.
-    """
-    value: str | None = ...
-    """
-    The value of the tag.
-
-    Constraints: Tag values are case-sensitive and accept a maximum of 256
-    Unicode characters.
-    """
-
-class TagDict(TypedDict, total=False):
-    """Dictionary form of `Tag`."""
-
-    key: str | None
-    """
-    The key of the tag.
-
-    Constraints: Tag keys are case-sensitive and accept a maximum of 127
-    Unicode characters. May not begin with `aws:`.
-    """
-    value: str | None
-    """
-    The value of the tag.
-
-    Constraints: Tag values are case-sensitive and accept a maximum of 256
-    Unicode characters.
-    """
-
-@dataclass(kw_only=True)
-class TagDescription(_SerdeShape):
-    """Describes a tag."""
-
-    key: str | None = ...
-    """The tag key."""
-    resource_id: str | None = ...
-    """The ID of the resource."""
-    resource_type: str | None = ...
-    """The resource type."""
-    value: str | None = ...
-    """The tag value."""
-
-@dataclass(kw_only=True)
-class TagFieldSpecificationRequest(_SerdeShape):
-    """
-    A single resource's tag configuration associated with the Flow Logs
-    Amazon EC2 Tags feature fields in your custom log format.
-    """
-
-    resource_type: str | None = ...
-    """
-    The resource type for the tag keys associated with the Flow Logs Amazon
-    EC2 Tags feature fields in your custom log format.
-    """
-    tag_keys: list[str] | None = ...
-    """
-    The tag keys on your tagged resources to be displayed by the Flow Logs
-    Amazon EC2 Tags feature fields in your custom log format.
-    """
-
-class TagFieldSpecificationRequestDict(TypedDict, total=False):
-    """Dictionary form of `TagFieldSpecificationRequest`."""
-
-    resource_type: str | None
-    """
-    The resource type for the tag keys associated with the Flow Logs Amazon
-    EC2 Tags feature fields in your custom log format.
-    """
-    tag_keys: Sequence[str] | None
-    """
-    The tag keys on your tagged resources to be displayed by the Flow Logs
-    Amazon EC2 Tags feature fields in your custom log format.
-    """
-
-@dataclass(kw_only=True)
-class TagFieldSpecificationResponse(_SerdeShape):
-    """
-    A single resource's tag configuration associated with the Flow Logs
-    Amazon EC2 Tags feature fields in your custom log format.
-    """
-
-    resource_type: str | None = ...
-    """
-    The resource type for the tag keys associated with the Flow Logs Amazon
-    EC2 Tags feature fields in your custom log format.
-    """
-    tag_keys: list[str] | None = ...
-    """
-    The tag keys on your tagged resources to be displayed by the Flow Logs
-    Amazon EC2 Tags feature fields in your custom log format.
-    """
-
-class TaggableResourceType(UnknownEnumMixin, StrEnum):
-    NETWORK_INTERFACE = "network-interface"
-    INSTANCE = "instance"
-    AUTO_SCALING_GROUP = "auto-scaling-group"
-
-@dataclass(kw_only=True)
-class TagSpecification(_SerdeShape):
-    """
-    The tags to apply to a resource when the resource is being created. When
-    you specify a tag, you must specify the resource type to tag, otherwise
-    the request will fail.
-
-    Note:
-        The `Valid Values` lists all the resource types that can be tagged.
-        However, the action you're using might not support tagging all of these
-        resource types. If you try to tag a resource type that is unsupported
-        for the action you're using, you'll get an error.
-    """
-
-    resource_type: str | None = ...
-    """The type of resource to tag on creation."""
-    tags: list[Tag] | None = ...
-    """The tags to apply to the resource."""
-
-class TagSpecificationDict(TypedDict, total=False):
-    """Dictionary form of `TagSpecification`."""
-
-    resource_type: str | None
-    """The type of resource to tag on creation."""
-    tags: Sequence[Tag | TagDict] | None
-    """The tags to apply to the resource."""
-
-@dataclass(kw_only=True)
-class TargetCapacitySpecification(_SerdeShape):
-    """
-    The number of units to request. You can choose to set the target
-    capacity in terms of instances or a performance characteristic that is
-    important to your application workload, such as vCPUs, memory, or I/O.
-    If the request type is `maintain`, you can specify a target capacity of
-    0 and add capacity later.
-
-    You can use the On-Demand Instance `MaxTotalPrice` parameter, the Spot
-    Instance `MaxTotalPrice`, or both to ensure that your fleet cost does
-    not exceed your budget. If you set a maximum price per hour for the
-    On-Demand Instances and Spot Instances in your request, EC2 Fleet will
-    launch instances until it reaches the maximum amount that you're
-    willing to pay. When the maximum amount you're willing to pay is
-    reached, the fleet stops launching instances even if it hasn't met the
-    target capacity. The `MaxTotalPrice` parameters are located in
-    [OnDemandOptions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptions.html)
-    and
-    [SpotOptions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptions).
-    """
-
-    total_target_capacity: int | None = ...
-    """The number of units to request, filled the default target capacity type."""
-    on_demand_target_capacity: int | None = ...
-    """
-    The number of On-Demand units to request. If you specify a target
-    capacity for Spot units, you cannot specify a target capacity for
-    On-Demand units.
-    """
-    spot_target_capacity: int | None = ...
-    """
-    The maximum number of Spot units to launch. If you specify a target
-    capacity for On-Demand units, you cannot specify a target capacity for
-    Spot units.
-    """
-    default_target_capacity_type: str | None = ...
-    """The default target capacity type."""
-    target_capacity_unit_type: str | None = ...
-    """The unit for the target capacity."""
-
-@dataclass(kw_only=True)
-class TargetCapacitySpecificationRequest(_SerdeShape):
-    """
-    The number of units to request. You can choose to set the target
-    capacity as the number of instances. Or you can set the target capacity
-    to a performance characteristic that is important to your application
-    workload, such as vCPUs, memory, or I/O. If the request type is
-    `maintain`, you can specify a target capacity of 0 and add capacity
-    later.
-
-    You can use the On-Demand Instance `MaxTotalPrice` parameter, the Spot
-    Instance `MaxTotalPrice` parameter, or both parameters to ensure that
-    your fleet cost does not exceed your budget. If you set a maximum price
-    per hour for the On-Demand Instances and Spot Instances in your request,
-    EC2 Fleet will launch instances until it reaches the maximum amount that
-    you're willing to pay. When the maximum amount you're willing to pay
-    is reached, the fleet stops launching instances even if it hasn't met
-    the target capacity. The `MaxTotalPrice` parameters are located in
-    [OnDemandOptionsRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptionsRequest)
-    and
-    [SpotOptionsRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptionsRequest).
-    """
-
-    total_target_capacity: int | None = ...
-    """
-    The number of units to request, filled using the default target capacity
-    type.
-    """
-    on_demand_target_capacity: int | None = ...
-    """The number of On-Demand units to request."""
-    spot_target_capacity: int | None = ...
-    """The number of Spot units to request."""
-    default_target_capacity_type: str | None = ...
-    """The default target capacity type."""
-    target_capacity_unit_type: str | None = ...
-    """
-    The unit for the target capacity. You can specify this parameter only
-    when using attributed-based instance type selection.
-
-    Default: `units` (the number of instances)
-    """
-
-class TargetCapacitySpecificationRequestDict(TypedDict, total=False):
-    """Dictionary form of `TargetCapacitySpecificationRequest`."""
-
-    total_target_capacity: int | None
-    """
-    The number of units to request, filled using the default target capacity
-    type.
-    """
-    on_demand_target_capacity: int | None
-    """The number of On-Demand units to request."""
-    spot_target_capacity: int | None
-    """The number of Spot units to request."""
-    default_target_capacity_type: str | None
-    """The default target capacity type."""
-    target_capacity_unit_type: str | None
-    """
-    The unit for the target capacity. You can specify this parameter only
-    when using attributed-based instance type selection.
-
-    Default: `units` (the number of instances)
-    """
-
-class TargetCapacityUnitType(UnknownEnumMixin, StrEnum):
-    VCPU = "vcpu"
-    MEMORY_MIB = "memory-mib"
-    UNITS = "units"
-
-@dataclass(kw_only=True)
-class TargetConfiguration(_SerdeShape):
-    """Information about the Convertible Reserved Instance offering."""
-
-    instance_count: int | None = ...
-    """
-    The number of instances the Convertible Reserved Instance offering can
-    be applied to. This parameter is reserved and cannot be specified in a
-    request
-    """
-    offering_id: str | None = ...
-    """The ID of the Convertible Reserved Instance offering."""
-
-@dataclass(kw_only=True)
-class TargetConfigurationRequest(_SerdeShape):
-    """Details about the target configuration."""
-
-    instance_count: int | None = ...
-    """
-    The number of instances the Convertible Reserved Instance offering can
-    be applied to. This parameter is reserved and cannot be specified in a
-    request
-    """
-    offering_id: str | None = ...
-    """The Convertible Reserved Instance offering ID."""
-
-class TargetConfigurationRequestDict(TypedDict, total=False):
-    """Dictionary form of `TargetConfigurationRequest`."""
-
-    instance_count: int | None
-    """
-    The number of instances the Convertible Reserved Instance offering can
-    be applied to. This parameter is reserved and cannot be specified in a
-    request
-    """
-    offering_id: str | None
-    """The Convertible Reserved Instance offering ID."""

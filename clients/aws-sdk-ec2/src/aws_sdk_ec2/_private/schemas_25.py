@@ -455,7 +455,6 @@ _LV_ = "Linux/UNIX (Amazon VPC)"
 _WAV = "Windows_Amazon_VPC_"
 _WV = "Windows (Amazon VPC)"
 _RSMR = "RouteServerMaxResults"
-_TMMR = "TrafficMirroringMaxResults"
 _TGMR = "TransitGatewayMaxResults"
 _GVCDMR = "GVCDMaxResults"
 
@@ -1750,8 +1749,6 @@ RI_PRODUCT_DESCRIPTION: StaticSchema = (
 )
 
 ROUTE_SERVER_MAX_RESULTS: StaticSchema = (7, n0, _RSMR, 0)
-
-TRAFFIC_MIRRORING_MAX_RESULTS: StaticSchema = (7, n0, _TMMR, 0)
 
 TRANSIT_GATEWAY_MAX_RESULTS: StaticSchema = (7, n0, _TGMR, 0)
 

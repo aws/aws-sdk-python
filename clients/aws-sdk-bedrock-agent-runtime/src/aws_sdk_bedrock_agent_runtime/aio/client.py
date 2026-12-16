@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -35,7 +35,11 @@ from ..models import (
     _ResponseStreamDeserializer,
     _RetrieveAndGenerateStreamResponseOutputDeserializer,
 )
-from .config import AsyncBedrockAgentRuntimeConfig, Plugin
+from .config import (
+    AsyncBedrockAgentRuntimeConfig,
+    AsyncBedrockAgentRuntimeConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -89,6 +93,14 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
     Contains APIs related to model invocation and querying of knowledge
     bases.
     """
+
+    def __init__(
+        self,
+        config: AsyncBedrockAgentRuntimeConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncBedrockAgentRuntimeConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def agentic_retrieve_stream(
@@ -2332,8 +2344,10 @@ class AsyncBedrockAgentRuntimeClient(AsyncAwsClient[AsyncBedrockAgentRuntimeConf
             plugins,
         )
 
-    async def _new_config(self) -> AsyncBedrockAgentRuntimeConfig:
-        return await AsyncBedrockAgentRuntimeConfig.resolve()
+    async def _new_config(
+        self, inputs: dict[str, Any]
+    ) -> AsyncBedrockAgentRuntimeConfig:
+        return await AsyncBedrockAgentRuntimeConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncBedrockAgentRuntimeConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

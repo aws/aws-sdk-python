@@ -91,6 +91,7 @@ _fut = "future"
 _ca = "cancelling"
 _sU = "smithy.api#Unit"
 _sco = "scope"
+_RGI = "RouteGatewayId"
 _GIr = "GroupId"
 _IIPI = "Ipv6IpamPoolId"
 _INL = "Ipv6NetmaskLength"
@@ -469,7 +470,6 @@ _cri = "critical"
 _eSna = "enaSupport"
 _rDN = "rootDeviceName"
 _IANn = "InstanceAttributeName"
-_ABV = "AttributeBooleanValue"
 _PLMR = "PrefixListMaxResults"
 _SGRIL = "SecurityGroupRuleIdList"
 
@@ -481,6 +481,8 @@ ALLOCATION_TYPE: StaticSchema = (
     (_us, _fut, _ca),
     ((-1, {_sV: _us}), (-1, {_sV: _fut}), (-1, {_sV: _ca})),
 )
+
+ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
 
 ASSOCIATE_TRUNK_INTERFACE_INPUT: StaticSchema = (
     18,
@@ -1713,15 +1715,6 @@ INSTANCE_ATTRIBUTE_NAME: StaticSchema = (
         (-1, {_sV: _eOn}),
         (-1, {_sV: _dASi}),
     ),
-)
-
-ATTRIBUTE_BOOLEAN_VALUE: StaticSchema = (
-    18,
-    n0,
-    _ABV,
-    0,
-    (_Va,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _Va, _sN: _va}),),
 )
 
 PREFIX_LIST_MAX_RESULTS: StaticSchema = (7, n0, _PLMR, 0)

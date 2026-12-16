@@ -150,7 +150,7 @@ class AudioInputEvent(_SerdeShape):
     A unique identifier that your application assigns to the event. You can
     use this to identify events in logs.
     """
-    client_timestamp_millis: int = ...
+    client_timestamp_millis: int | None = ...
     """
     A timestamp set by the client of the date and time that the event was
     sent to Amazon Lex V2.
@@ -213,7 +213,7 @@ class ConfidenceScore(_SerdeShape):
     that an intent is the one that satisfies the user's intent.
     """
 
-    score: float = ...
+    score: float | None = ...
     """
     A score that indicates how confident Amazon Lex V2 is that an intent
     satisfies the user's intent. Ranges between 0.00 and 1.00. Higher
@@ -277,7 +277,7 @@ class ConfigurationEvent(_SerdeShape):
     [`type`](https://docs.aws.amazon.com/lexv2/latest/dg/API_runtime_DialogAction.html#lexv2-Type-runtime_DialogAction-type)
     field.
     """
-    disable_playback: bool = ...
+    disable_playback: bool | None = ...
     """
     Determines whether Amazon Lex V2 should send audio responses to the
     client application.
@@ -293,7 +293,7 @@ class ConfigurationEvent(_SerdeShape):
     A unique identifier that your application assigns to the event. You can
     use this to identify events in logs.
     """
-    client_timestamp_millis: int = ...
+    client_timestamp_millis: int | None = ...
     """
     A timestamp set by the client of the date and time that the event was
     sent to Amazon Lex V2.
@@ -491,7 +491,7 @@ class DisconnectionEvent(_SerdeShape):
     A unique identifier that your application assigns to the event. You can
     use this to identify events in logs.
     """
-    client_timestamp_millis: int = ...
+    client_timestamp_millis: int | None = ...
     """
     A timestamp set by the client of the date and time that the event was
     sent to Amazon Lex V2.
@@ -516,7 +516,7 @@ class DTMFInputEvent(_SerdeShape):
     A unique identifier that your application assigns to the event. You can
     use this to identify events in logs.
     """
-    client_timestamp_millis: int = ...
+    client_timestamp_millis: int | None = ...
     """
     A timestamp set by the client of the date and time that the event was
     sent to Amazon Lex V2.
@@ -901,7 +901,7 @@ class PlaybackCompletionEvent(_SerdeShape):
     A unique identifier that your application assigns to the event. You can
     use this to identify events in logs.
     """
-    client_timestamp_millis: int = ...
+    client_timestamp_millis: int | None = ...
     """
     A timestamp set by the client of the date and time that the event was
     sent to Amazon Lex V2.
@@ -1337,7 +1337,7 @@ class RecognizeUtteranceInputDict(TypedDict, total=False):
 
       - text/plain; charset=utf-8
     """
-    input_stream: SyncStreamingBlob | None
+    input_stream: SyncStreamingBlob
     """
     User input in PCM or Opus audio format or text format as described in
     the `requestContentType` parameter.
@@ -1429,7 +1429,7 @@ class AsyncRecognizeUtteranceInputDict(TypedDict, total=False):
 
       - text/plain; charset=utf-8
     """
-    input_stream: StreamingBlob | None
+    input_stream: StreamingBlob
     """
     User input in PCM or Opus audio format or text format as described in
     the `requestContentType` parameter.
@@ -1677,22 +1677,22 @@ class SentimentResponse(_SerdeShape):
 class SentimentScore(_SerdeShape):
     """The individual sentiment responses for the utterance."""
 
-    positive: float = ...
+    positive: float | None = ...
     """
     The level of confidence that Amazon Comprehend has in the accuracy of
     its detection of the `POSITIVE` sentiment.
     """
-    negative: float = ...
+    negative: float | None = ...
     """
     The level of confidence that Amazon Comprehend has in the accuracy of
     its detection of the `NEGATIVE` sentiment.
     """
-    neutral: float = ...
+    neutral: float | None = ...
     """
     The level of confidence that Amazon Comprehend has in the accuracy of
     its detection of the `NEUTRAL` sentiment.
     """
-    mixed: float = ...
+    mixed: float | None = ...
     """
     The level of confidence that Amazon Comprehend has in the accuracy of
     its detection of the `MIXED` sentiment.
@@ -2136,7 +2136,7 @@ class TextInputEvent(_SerdeShape):
     A unique identifier that your application assigns to the event. You can
     use this to identify events in logs.
     """
-    client_timestamp_millis: int = ...
+    client_timestamp_millis: int | None = ...
     """
     A timestamp set by the client of the date and time that the event was
     sent to Amazon Lex V2.

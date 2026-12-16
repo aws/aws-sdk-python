@@ -8,12 +8,12 @@ from . import schemas
 
 
 n0 = "com.amazonaws.cloudformation"
+_AFT = "AccountFilterType"
 _sV = "smithy.api#enumValue"
-_FAILED = "FAILED"
-_SKIPPED = "SKIPPED"
 _S = "Status"
 _SR = "StatusReason"
 _m = "member"
+_AU = "AccountsUrl"
 _s = "smithy.api#input"
 _sm = "smithy.api#output"
 _smi = "smithy.api#error"
@@ -23,14 +23,10 @@ _aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _sO = "smithy.api#clientOptional"
 _smit = "smithy.api#required"
-_RESOURCE = "RESOURCE"
-_MODULE = "MODULE"
-_HOOK = "HOOK"
 _TN = "TypeName"
 _T = "Type"
 _Ar = "Arn"
 _AD = "AutoDeployment"
-_Ti = "Timestamp"
 _CA = "CallAs"
 _CRT = "ClientRequestToken"
 _SN = "StackName"
@@ -38,24 +34,11 @@ _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
 _Cap = "Capabilities"
 _CSI = "ChangeSetId"
-_Me = "Metadata"
 _Ta = "Tags"
 _LRI = "LogicalResourceId"
-_PRI = "PhysicalResourceId"
 _Rea = "Reason"
-_SRDS = "StackResourceDriftStatus"
-_DELETED = "DELETED"
-_RT = "ResourceType"
 _Cha = "Changes"
-_HFM = "HookFailureMode"
-_HIP = "HookInvocationPoint"
-_TVI = "TypeVersionId"
 _CSN = "ChangeSetName"
-_CIP = "CREATE_IN_PROGRESS"
-_CC = "CREATE_COMPLETE"
-_DIP = "DELETE_IN_PROGRESS"
-_DC = "DELETE_COMPLETE"
-_DF = "DELETE_FAILED"
 _CTr = "CreationTime"
 _Des = "Description"
 _ES = "ExecutionStatus"
@@ -65,29 +48,60 @@ _SI = "StackId"
 _PCSI = "ParentChangeSetId"
 _RCSI = "RootChangeSetId"
 _RARNo = "RoleARN"
+_DR = "DisableRollback"
 _STANDARD = "STANDARD"
 _DCe = "DeploymentConfig"
 _DMe = "DeploymentMode"
+_DV = "DisableValidation"
 _NARNo = "NotificationARNs"
 _OSF = "OnStackFailure"
-_ROLLBACK = "ROLLBACK"
 _Para = "Parameters"
+_RTe = "ResourceTypes"
 _RCo = "RollbackConfiguration"
 _TB = "TemplateBody"
 _TURL = "TemplateURL"
 _GTN = "GeneratedTemplateName"
-_TCe = "TemplateConfiguration"
-_Reso = "Resources"
-_GTI = "GeneratedTemplateId"
+_ETP = "EnableTerminationProtection"
+_OF = "OnFailure"
+_REOC = "RetainExceptOnCreate"
+_SPB = "StackPolicyBody"
+_SPURL = "StackPolicyURL"
+_CSIr = "CreateStackInput"
+_TIM = "TimeoutInMinutes"
 _OI = "OperationId"
+_CSO = "CreateStackOutput"
+_CSr = "CreateStack"
+_OUI = "OrganizationalUnitId"
+_OUIL = "OrganizationalUnitIdList"
 _DT = "DeploymentTargets"
 _Acc = "Accounts"
+_OUIr = "OrganizationalUnitIds"
+_CM = "ConcurrencyMode"
+_SFT = "STRICT_FAILURE_TOLERANCE"
+_SFT_ = "SOFT_FAILURE_TOLERANCE"
+_FTC = "FailureToleranceCount"
+_FTP = "FailureTolerancePercentage"
+_MCC = "MaxConcurrentCount"
+_MCP = "MaxConcurrentPercentage"
+_RCT = "RegionConcurrencyType"
+_SEQUENTIAL = "SEQUENTIAL"
+_PARALLEL = "PARALLEL"
+_Reg = "Region"
+_RLe = "RegionList"
+_SSOP = "StackSetOperationPreferences"
+_RO = "RegionOrder"
 _SSN = "StackSetName"
+_CSII = "CreateStackInstancesInput"
 _Regi = "Regions"
+_PO = "ParameterOverrides"
 _OP = "OperationPreferences"
 _sT = "smithy.api#idempotencyToken"
+_CSIO = "CreateStackInstancesOutput"
+_OIAEE = "OperationIdAlreadyExistsException"
+_OIPE = "OperationInProgressException"
 _SSNFE = "StackSetNotFoundException"
 _SRE = "StaleRequestException"
+_CSIre = "CreateStackInstances"
 _ESC = "EnableStackCreation"
 _RLes = "ResourceLocation"
 _RMe = "ResourceMapping"
@@ -144,7 +158,9 @@ _DSSI = "DeleteStackSetInput"
 _DSSO = "DeleteStackSetOutput"
 _SSNEE = "StackSetNotEmptyException"
 _DSS = "DeleteStackSet"
-_RTeg = "RegistryType"
+_DTPI = "DeleteTypePolicyInput"
+_DTPO = "DeleteTypePolicyOutput"
+_DTP = "DeleteTypePolicy"
 _DTIe = "DeregisterTypeInput"
 _VI = "VersionId"
 _DTOe = "DeregisterTypeOutput"
@@ -160,92 +176,232 @@ _SDS = "StackDriftStatus"
 _DCSOe = "DescribeChangeSetOutput"
 _DCSe = "DescribeChangeSet"
 _smith = "smithy.waiters#waitable"
-_DCSHI = "DescribeChangeSetHooksInput"
-_DCSHO = "DescribeChangeSetHooksOutput"
-_H = "Hooks"
-_DCSH = "DescribeChangeSetHooks"
-_FEF = "FailedEventsFilter"
-_EFv = "EventFilter"
-_FE = "FailedEvents"
-_DEI = "DescribeEventsInput"
-_Fi = "Filters"
-_DSe = "DetailedStatus"
-_CC_ = "CONFIGURATION_COMPLETE"
-_VF = "VALIDATION_FAILED"
-_EI = "EventId"
-_ETv = "EventType"
-_SE = "STACK_EVENT"
-_PE = "PROGRESS_EVENT"
-_VE = "VALIDATION_ERROR"
-_PE_ = "PROVISIONING_ERROR"
-_HIE = "HOOK_INVOCATION_ERROR"
-_HS = "HookStatus"
-_HIP_ = "HOOK_IN_PROGRESS"
-_HCS = "HOOK_COMPLETE_SUCCEEDED"
-_HCF = "HOOK_COMPLETE_FAILED"
-_HF = "HOOK_FAILED"
-_HSR = "HookStatusReason"
-_HT = "HookType"
-_OT = "OperationType"
-_CS_ = "CREATE_STACK"
-_US = "UPDATE_STACK"
-_DS_ = "DELETE_STACK"
-_CR_ = "CONTINUE_ROLLBACK"
-_CC__ = "CREATE_CHANGESET"
-_RP = "ResourceProperties"
-_RSe = "ResourceStatus"
-_CF = "CREATE_FAILED"
-_DS__ = "DELETE_SKIPPED"
-_UIP = "UPDATE_IN_PROGRESS"
-_UF = "UPDATE_FAILED"
-_UC = "UPDATE_COMPLETE"
-_IF = "IMPORT_FAILED"
-_IC = "IMPORT_COMPLETE"
-_IIP = "IMPORT_IN_PROGRESS"
-_IRIP = "IMPORT_ROLLBACK_IN_PROGRESS"
-_IRF = "IMPORT_ROLLBACK_FAILED"
-_IRC = "IMPORT_ROLLBACK_COMPLETE"
-_EF_ = "EXPORT_FAILED"
-_EC__ = "EXPORT_COMPLETE"
-_EIP_ = "EXPORT_IN_PROGRESS"
-_ERIP = "EXPORT_ROLLBACK_IN_PROGRESS"
-_ERF = "EXPORT_ROLLBACK_FAILED"
-_ERC = "EXPORT_ROLLBACK_COMPLETE"
-_URIP = "UPDATE_ROLLBACK_IN_PROGRESS"
-_URC = "UPDATE_ROLLBACK_COMPLETE"
-_URF = "UPDATE_ROLLBACK_FAILED"
-_RIP_ = "ROLLBACK_IN_PROGRESS"
-_RC_ = "ROLLBACK_COMPLETE"
-_RF = "ROLLBACK_FAILED"
-_RSR = "ResourceStatusReason"
-_VN = "ValidationName"
-_VP = "ValidationPath"
-_VS = "ValidationStatus"
-_VSR = "ValidationStatusReason"
-_OE = "OperationEvent"
-_OS = "OperationStatus"
-_ST = "StartTime"
-_ETn = "EndTime"
-_VFM = "ValidationFailureMode"
-_OEp = "OperationEvents"
-_DEO = "DescribeEventsOutput"
-_DE = "DescribeEvents"
-_DGTIe = "DescribeGeneratedTemplateInput"
-_LUT = "LastUpdatedTime"
-_TSR = "TemplateStatusReason"
-_TW = "TotalWarnings"
-_DGTOe = "DescribeGeneratedTemplateOutput"
-_Pr = "Progress"
-_DGTe = "DescribeGeneratedTemplate"
-_HII = "HookInvocationId"
-_SINFE = "StackInstanceNotFoundException"
-_SRDI = "StackResourceDriftInformation"
-_LCT = "LastCheckTimestamp"
 _MR = "MaxResults"
 _EN = "ExportName"
-_SSS = "StackSetStatus"
-_ACTIVE = "ACTIVE"
 _SSNOI = "StackSetNameOrId"
+
+CREATE_STACK_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CSIr,
+    {_s: None},
+    (
+        _SN,
+        _TB,
+        _TURL,
+        _Para,
+        _DR,
+        _RCo,
+        _TIM,
+        _NARNo,
+        _Cap,
+        _RTe,
+        _RARNo,
+        _OF,
+        _SPB,
+        _SPURL,
+        _Ta,
+        _CRT,
+        _ETP,
+        _REOC,
+        _DCe,
+        _DV,
+    ),
+    (
+        (lambda: schemas.STACK_NAME, {_sO: None, _smit: None}),
+        (lambda: schemas.TEMPLATE_BODY, 0),
+        (lambda: schemas.TEMPLATE_URL, 0),
+        (lambda: schemas.PARAMETERS, 0),
+        (lambda: schemas.DISABLE_ROLLBACK, 0),
+        (lambda: schemas.ROLLBACK_CONFIGURATION, 0),
+        (lambda: schemas.TIMEOUT_MINUTES, 0),
+        (lambda: schemas.NOTIFICATION_AR_NS, 0),
+        (lambda: schemas.CAPABILITIES, 0),
+        (lambda: schemas.RESOURCE_TYPES, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.ON_FAILURE, 0),
+        (lambda: schemas.STACK_POLICY_BODY, 0),
+        (lambda: schemas.STACK_POLICY_URL, 0),
+        (lambda: schemas.TAGS, 0),
+        (lambda: schemas.CLIENT_REQUEST_TOKEN, 0),
+        (lambda: schemas.ENABLE_TERMINATION_PROTECTION, 0),
+        (lambda: schemas.RETAIN_EXCEPT_ON_CREATE, 0),
+        (lambda: schemas.DEPLOYMENT_CONFIG, 0),
+        (lambda: schemas.DISABLE_VALIDATION, 0),
+    ),
+)
+
+CREATE_STACK_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSO,
+    {_sm: None},
+    (_SI, _OI),
+    ((lambda: schemas.STACK_ID, 0), (lambda: schemas.OPERATION_ID, 0)),
+)
+
+CREATE_STACK: StaticOperationSchema = (
+    23,
+    n0,
+    _CSr,
+    0,
+    CREATE_STACK_INPUT,
+    CREATE_STACK_OUTPUT,
+    (
+        lambda: schemas.ALREADY_EXISTS_EXCEPTION,
+        lambda: schemas.INSUFFICIENT_CAPABILITIES_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.TOKEN_ALREADY_EXISTS_EXCEPTION,
+    ),
+)
+
+ORGANIZATIONAL_UNIT_ID: StaticSchema = (3, n0, _OUI, 0)
+
+ORGANIZATIONAL_UNIT_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _OUIL,
+    0,
+    (_m,),
+    ((ORGANIZATIONAL_UNIT_ID, 0),),
+)
+
+DEPLOYMENT_TARGETS: StaticSchema = (
+    18,
+    n0,
+    _DT,
+    0,
+    (_Acc, _AU, _OUIr, _AFT),
+    (
+        (lambda: schemas.ACCOUNT_LIST, 0),
+        (lambda: schemas.ACCOUNTS_URL, 0),
+        (ORGANIZATIONAL_UNIT_ID_LIST, 0),
+        (lambda: schemas.ACCOUNT_FILTER_TYPE, 0),
+    ),
+)
+
+CONCURRENCY_MODE: StaticSchema = (
+    14,
+    n0,
+    _CM,
+    0,
+    (_SFT, _SFT_),
+    ((-1, {_sV: _SFT}), (-1, {_sV: _SFT_})),
+)
+
+FAILURE_TOLERANCE_COUNT: StaticSchema = (7, n0, _FTC, 0)
+
+FAILURE_TOLERANCE_PERCENTAGE: StaticSchema = (7, n0, _FTP, 0)
+
+MAX_CONCURRENT_COUNT: StaticSchema = (7, n0, _MCC, 0)
+
+MAX_CONCURRENT_PERCENTAGE: StaticSchema = (7, n0, _MCP, 0)
+
+REGION_CONCURRENCY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RCT,
+    0,
+    (_SEQUENTIAL, _PARALLEL),
+    ((-1, {_sV: _SEQUENTIAL}), (-1, {_sV: _PARALLEL})),
+)
+
+REGION: StaticSchema = (3, n0, _Reg, 0)
+
+REGION_LIST: StaticSchema = (16, n0, _RLe, 0, (_m,), ((REGION, 0),))
+
+STACK_SET_OPERATION_PREFERENCES: StaticSchema = (
+    18,
+    n0,
+    _SSOP,
+    0,
+    (_RCT, _RO, _FTC, _FTP, _MCC, _MCP, _CM),
+    (
+        (REGION_CONCURRENCY_TYPE, 0),
+        (REGION_LIST, 0),
+        (FAILURE_TOLERANCE_COUNT, 0),
+        (FAILURE_TOLERANCE_PERCENTAGE, 0),
+        (MAX_CONCURRENT_COUNT, 0),
+        (MAX_CONCURRENT_PERCENTAGE, 0),
+        (CONCURRENCY_MODE, 0),
+    ),
+)
+
+STACK_SET_NAME: StaticSchema = (3, n0, _SSN, 0)
+
+CREATE_STACK_INSTANCES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CSII,
+    {_s: None},
+    (_SSN, _Acc, _DT, _Regi, _PO, _OP, _OI, _CA),
+    (
+        (STACK_SET_NAME, {_sO: None, _smit: None}),
+        (lambda: schemas.ACCOUNT_LIST, 0),
+        (DEPLOYMENT_TARGETS, 0),
+        (REGION_LIST, {_sO: None, _smit: None}),
+        (lambda: schemas.PARAMETERS, 0),
+        (STACK_SET_OPERATION_PREFERENCES, 0),
+        (lambda: schemas.CLIENT_REQUEST_TOKEN, 2),
+        (lambda: schemas.CALL_AS, 0),
+    ),
+)
+
+CREATE_STACK_INSTANCES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSIO,
+    {_sm: None},
+    (_OI,),
+    ((lambda: schemas.CLIENT_REQUEST_TOKEN, 0),),
+)
+
+CREATE_STACK_INSTANCES: StaticOperationSchema = (
+    23,
+    n0,
+    _CSIre,
+    0,
+    CREATE_STACK_INSTANCES_INPUT,
+    CREATE_STACK_INSTANCES_OUTPUT,
+    (
+        lambda: schemas.INVALID_OPERATION_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: OPERATION_ID_ALREADY_EXISTS_EXCEPTION,
+        lambda: OPERATION_IN_PROGRESS_EXCEPTION,
+        lambda: STACK_SET_NOT_FOUND_EXCEPTION,
+        lambda: STALE_REQUEST_EXCEPTION,
+    ),
+)
+
+OPERATION_ID_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _OIAEE,
+    {
+        _smi: _c,
+        _sE: 409,
+        _aQE: MappingProxyType(
+            {"code": "OperationIdAlreadyExistsException", "httpResponseCode": 409}
+        ),
+    },
+    (_M,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
+
+OPERATION_IN_PROGRESS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _OIPE,
+    {
+        _smi: _c,
+        _sE: 409,
+        _aQE: MappingProxyType(
+            {"code": "OperationInProgressException", "httpResponseCode": 409}
+        ),
+    },
+    (_M,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
 
 STACK_SET_NOT_FOUND_EXCEPTION: StaticSchema = (
     18,
@@ -418,7 +574,7 @@ CREATE_STACK_SET_INPUT: StaticSchema = (
         _SSOB,
     ),
     (
-        (lambda: schemas.STACK_SET_NAME, {_sO: None, _smit: None}),
+        (STACK_SET_NAME, {_sO: None, _smit: None}),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.TEMPLATE_BODY, 0),
         (lambda: schemas.TEMPLATE_URL, 0),
@@ -624,11 +780,11 @@ DELETE_STACK_INSTANCES_INPUT: StaticSchema = (
     {_s: None},
     (_SSN, _Acc, _DT, _Regi, _OP, _RS, _OI, _CA),
     (
-        (lambda: schemas.STACK_SET_NAME, {_sO: None, _smit: None}),
+        (STACK_SET_NAME, {_sO: None, _smit: None}),
         (lambda: schemas.ACCOUNT_LIST, 0),
-        (lambda: schemas.DEPLOYMENT_TARGETS, 0),
-        (lambda: schemas.REGION_LIST, {_sO: None, _smit: None}),
-        (lambda: schemas.STACK_SET_OPERATION_PREFERENCES, 0),
+        (DEPLOYMENT_TARGETS, 0),
+        (REGION_LIST, {_sO: None, _smit: None}),
+        (STACK_SET_OPERATION_PREFERENCES, 0),
         (RETAIN_STACKS, {_sO: None, _smit: None}),
         (lambda: schemas.CLIENT_REQUEST_TOKEN, 2),
         (lambda: schemas.CALL_AS, 0),
@@ -653,8 +809,8 @@ DELETE_STACK_INSTANCES: StaticOperationSchema = (
     DELETE_STACK_INSTANCES_OUTPUT,
     (
         lambda: schemas.INVALID_OPERATION_EXCEPTION,
-        lambda: schemas.OPERATION_ID_ALREADY_EXISTS_EXCEPTION,
-        lambda: schemas.OPERATION_IN_PROGRESS_EXCEPTION,
+        OPERATION_ID_ALREADY_EXISTS_EXCEPTION,
+        OPERATION_IN_PROGRESS_EXCEPTION,
         STACK_SET_NOT_FOUND_EXCEPTION,
         STALE_REQUEST_EXCEPTION,
     ),
@@ -666,10 +822,7 @@ DELETE_STACK_SET_INPUT: StaticSchema = (
     _DSSI,
     {_s: None},
     (_SSN, _CA),
-    (
-        (lambda: schemas.STACK_SET_NAME, {_sO: None, _smit: None}),
-        (lambda: schemas.CALL_AS, 0),
-    ),
+    ((STACK_SET_NAME, {_sO: None, _smit: None}), (lambda: schemas.CALL_AS, 0)),
 )
 
 DELETE_STACK_SET_OUTPUT: StaticSchema = (18, n0, _DSSO, {_sm: None})
@@ -681,10 +834,7 @@ DELETE_STACK_SET: StaticOperationSchema = (
     0,
     DELETE_STACK_SET_INPUT,
     DELETE_STACK_SET_OUTPUT,
-    (
-        lambda: schemas.OPERATION_IN_PROGRESS_EXCEPTION,
-        lambda: STACK_SET_NOT_EMPTY_EXCEPTION,
-    ),
+    (OPERATION_IN_PROGRESS_EXCEPTION, lambda: STACK_SET_NOT_EMPTY_EXCEPTION),
 )
 
 STACK_SET_NOT_EMPTY_EXCEPTION: StaticSchema = (
@@ -702,16 +852,29 @@ STACK_SET_NOT_EMPTY_EXCEPTION: StaticSchema = (
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
-REGISTRY_TYPE: StaticSchema = (
-    14,
+DELETE_TYPE_POLICY_INPUT: StaticSchema = (
+    18,
     n0,
-    _RTeg,
-    0,
-    (_RESOURCE, _MODULE, _HOOK),
-    ((-1, {_sV: _RESOURCE}), (-1, {_sV: _MODULE}), (-1, {_sV: _HOOK})),
+    _DTPI,
+    {_s: None},
+    (_T, _TN),
+    (
+        (lambda: schemas.REGISTRY_TYPE, {_sO: None, _smit: None}),
+        (lambda: schemas.TYPE_NAME, {_sO: None, _smit: None}),
+    ),
 )
 
-TYPE_VERSION_ID: StaticSchema = (3, n0, _TVI, 0)
+DELETE_TYPE_POLICY_OUTPUT: StaticSchema = (18, n0, _DTPO, {_sm: None})
+
+DELETE_TYPE_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _DTP,
+    0,
+    DELETE_TYPE_POLICY_INPUT,
+    DELETE_TYPE_POLICY_OUTPUT,
+    (lambda: schemas.CFN_REGISTRY_EXCEPTION, lambda: schemas.TYPE_NOT_FOUND_EXCEPTION),
+)
 
 DEREGISTER_TYPE_INPUT: StaticSchema = (
     18,
@@ -721,9 +884,9 @@ DEREGISTER_TYPE_INPUT: StaticSchema = (
     (_Ar, _T, _TN, _VI),
     (
         (lambda: schemas.PRIVATE_TYPE_ARN, 0),
-        (REGISTRY_TYPE, 0),
+        (lambda: schemas.REGISTRY_TYPE, 0),
         (lambda: schemas.TYPE_NAME, 0),
-        (TYPE_VERSION_ID, 0),
+        (lambda: schemas.TYPE_VERSION_ID, 0),
     ),
 )
 
@@ -907,380 +1070,9 @@ DESCRIBE_CHANGE_SET: StaticOperationSchema = (
     (lambda: schemas.CHANGE_SET_NOT_FOUND_EXCEPTION,),
 )
 
-DESCRIBE_CHANGE_SET_HOOKS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSHI,
-    {_s: None},
-    (_CSN, _SN, _NT, _LRI),
-    (
-        (lambda: schemas.CHANGE_SET_NAME_OR_ID, {_sO: None, _smit: None}),
-        (lambda: schemas.STACK_NAME_OR_ID, 0),
-        (NEXT_TOKEN, 0),
-        (lambda: schemas.LOGICAL_RESOURCE_ID, 0),
-    ),
-)
-
-DESCRIBE_CHANGE_SET_HOOKS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCSHO,
-    {_sm: None},
-    (_CSI, _CSN, _H, _S, _NT, _SI, _SN),
-    (
-        (lambda: schemas.CHANGE_SET_ID, 0),
-        (lambda: schemas.CHANGE_SET_NAME, 0),
-        (lambda: schemas.CHANGE_SET_HOOKS, 0),
-        (lambda: schemas.CHANGE_SET_HOOKS_STATUS, 0),
-        (NEXT_TOKEN, 0),
-        (lambda: schemas.STACK_ID, 0),
-        (lambda: schemas.STACK_NAME, 0),
-    ),
-)
-
-DESCRIBE_CHANGE_SET_HOOKS: StaticOperationSchema = (
-    23,
-    n0,
-    _DCSH,
-    0,
-    DESCRIBE_CHANGE_SET_HOOKS_INPUT,
-    DESCRIBE_CHANGE_SET_HOOKS_OUTPUT,
-    (lambda: schemas.CHANGE_SET_NOT_FOUND_EXCEPTION,),
-)
-
-FAILED_EVENTS_FILTER: StaticSchema = (2, n0, _FEF, 0)
-
-EVENT_FILTER: StaticSchema = (18, n0, _EFv, 0, (_FE,), ((FAILED_EVENTS_FILTER, 0),))
-
-DESCRIBE_EVENTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DEI,
-    {_s: None},
-    (_SN, _CSN, _OI, _Fi, _NT),
-    (
-        (lambda: schemas.STACK_NAME_OR_ID, 0),
-        (lambda: schemas.CHANGE_SET_NAME_OR_ID, 0),
-        (lambda: schemas.OPERATION_ID, 0),
-        (EVENT_FILTER, 0),
-        (NEXT_TOKEN, 0),
-    ),
-)
-
-DESCRIBE_EVENTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DEO,
-    {_sm: None},
-    (_OEp, _NT),
-    ((lambda: OPERATION_EVENTS, 0), (NEXT_TOKEN, 0)),
-)
-
-DESCRIBE_EVENTS: StaticOperationSchema = (
-    23,
-    n0,
-    _DE,
-    0,
-    DESCRIBE_EVENTS_INPUT,
-    DESCRIBE_EVENTS_OUTPUT,
-    (),
-)
-
-DETAILED_STATUS: StaticSchema = (
-    14,
-    n0,
-    _DSe,
-    0,
-    (_CC_, _VF),
-    ((-1, {_sV: _CC_}), (-1, {_sV: _VF})),
-)
-
-EVENT_ID: StaticSchema = (3, n0, _EI, 0)
-
-EVENT_TYPE: StaticSchema = (
-    14,
-    n0,
-    _ETv,
-    0,
-    (_SE, _PE, _VE, _PE_, _HIE),
-    (
-        (-1, {_sV: _SE}),
-        (-1, {_sV: _PE}),
-        (-1, {_sV: _VE}),
-        (-1, {_sV: _PE_}),
-        (-1, {_sV: _HIE}),
-    ),
-)
-
-HOOK_STATUS: StaticSchema = (
-    14,
-    n0,
-    _HS,
-    0,
-    (_HIP_, _HCS, _HCF, _HF),
-    ((-1, {_sV: _HIP_}), (-1, {_sV: _HCS}), (-1, {_sV: _HCF}), (-1, {_sV: _HF})),
-)
-
-HOOK_STATUS_REASON: StaticSchema = (3, n0, _HSR, 0)
-
-HOOK_TYPE: StaticSchema = (3, n0, _HT, 0)
-
-OPERATION_TYPE: StaticSchema = (
-    14,
-    n0,
-    _OT,
-    0,
-    (_CS_, _US, _DS_, _CR_, _ROLLBACK, _CC__),
-    (
-        (-1, {_sV: _CS_}),
-        (-1, {_sV: _US}),
-        (-1, {_sV: _DS_}),
-        (-1, {_sV: _CR_}),
-        (-1, {_sV: _ROLLBACK}),
-        (-1, {_sV: _CC__}),
-    ),
-)
-
-RESOURCE_PROPERTIES: StaticSchema = (3, n0, _RP, 0)
-
-RESOURCE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _RSe,
-    0,
-    (
-        _CIP,
-        _CF,
-        _CC,
-        _DIP,
-        _DF,
-        _DC,
-        _DS__,
-        _UIP,
-        _UF,
-        _UC,
-        _IF,
-        _IC,
-        _IIP,
-        _IRIP,
-        _IRF,
-        _IRC,
-        _EF_,
-        _EC__,
-        _EIP_,
-        _ERIP,
-        _ERF,
-        _ERC,
-        _URIP,
-        _URC,
-        _URF,
-        _RIP_,
-        _RC_,
-        _RF,
-    ),
-    (
-        (-1, {_sV: _CIP}),
-        (-1, {_sV: _CF}),
-        (-1, {_sV: _CC}),
-        (-1, {_sV: _DIP}),
-        (-1, {_sV: _DF}),
-        (-1, {_sV: _DC}),
-        (-1, {_sV: _DS__}),
-        (-1, {_sV: _UIP}),
-        (-1, {_sV: _UF}),
-        (-1, {_sV: _UC}),
-        (-1, {_sV: _IF}),
-        (-1, {_sV: _IC}),
-        (-1, {_sV: _IIP}),
-        (-1, {_sV: _IRIP}),
-        (-1, {_sV: _IRF}),
-        (-1, {_sV: _IRC}),
-        (-1, {_sV: _EF_}),
-        (-1, {_sV: _EC__}),
-        (-1, {_sV: _EIP_}),
-        (-1, {_sV: _ERIP}),
-        (-1, {_sV: _ERF}),
-        (-1, {_sV: _ERC}),
-        (-1, {_sV: _URIP}),
-        (-1, {_sV: _URC}),
-        (-1, {_sV: _URF}),
-        (-1, {_sV: _RIP_}),
-        (-1, {_sV: _RC_}),
-        (-1, {_sV: _RF}),
-    ),
-)
-
-RESOURCE_STATUS_REASON: StaticSchema = (3, n0, _RSR, 0)
-
-VALIDATION_NAME: StaticSchema = (3, n0, _VN, 0)
-
-VALIDATION_PATH: StaticSchema = (3, n0, _VP, 0)
-
-VALIDATION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _VS,
-    0,
-    (_FAILED, _SKIPPED),
-    ((-1, {_sV: _FAILED}), (-1, {_sV: _SKIPPED})),
-)
-
-VALIDATION_STATUS_REASON: StaticSchema = (3, n0, _VSR, 0)
-
-OPERATION_EVENT: StaticSchema = (
-    18,
-    n0,
-    _OE,
-    0,
-    (
-        _EI,
-        _SI,
-        _OI,
-        _OT,
-        _OS,
-        _ETv,
-        _LRI,
-        _PRI,
-        _RT,
-        _Ti,
-        _ST,
-        _ETn,
-        _RSe,
-        _RSR,
-        _RP,
-        _CRT,
-        _HT,
-        _HS,
-        _HSR,
-        _HIP,
-        _HFM,
-        _DSe,
-        _VFM,
-        _VN,
-        _VS,
-        _VSR,
-        _VP,
-    ),
-    (
-        (EVENT_ID, 0),
-        (lambda: schemas.STACK_ID, 0),
-        (lambda: schemas.OPERATION_ID, 0),
-        (OPERATION_TYPE, 0),
-        (lambda: schemas.BEACON_STACK_OPERATION_STATUS, 0),
-        (EVENT_TYPE, 0),
-        (lambda: schemas.LOGICAL_RESOURCE_ID, 0),
-        (lambda: schemas.PHYSICAL_RESOURCE_ID, 0),
-        (lambda: schemas.RESOURCE_TYPE, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (RESOURCE_STATUS, 0),
-        (RESOURCE_STATUS_REASON, 0),
-        (RESOURCE_PROPERTIES, 0),
-        (lambda: schemas.CLIENT_REQUEST_TOKEN, 0),
-        (HOOK_TYPE, 0),
-        (HOOK_STATUS, 0),
-        (HOOK_STATUS_REASON, 0),
-        (lambda: schemas.HOOK_INVOCATION_POINT, 0),
-        (lambda: schemas.HOOK_FAILURE_MODE, 0),
-        (DETAILED_STATUS, 0),
-        (lambda: schemas.HOOK_FAILURE_MODE, 0),
-        (VALIDATION_NAME, 0),
-        (VALIDATION_STATUS, 0),
-        (VALIDATION_STATUS_REASON, 0),
-        (VALIDATION_PATH, 0),
-    ),
-)
-
-OPERATION_EVENTS: StaticSchema = (16, n0, _OEp, 0, (_m,), ((OPERATION_EVENT, 0),))
-
-DESCRIBE_GENERATED_TEMPLATE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DGTIe,
-    {_s: None},
-    (_GTN,),
-    ((lambda: schemas.GENERATED_TEMPLATE_NAME, {_sO: None, _smit: None}),),
-)
-
-DESCRIBE_GENERATED_TEMPLATE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DGTOe,
-    {_sm: None},
-    (_GTI, _GTN, _Reso, _S, _SR, _CTr, _LUT, _Pr, _SI, _TCe, _TW),
-    (
-        (lambda: schemas.GENERATED_TEMPLATE_ID, 0),
-        (lambda: schemas.GENERATED_TEMPLATE_NAME, 0),
-        (lambda: schemas.RESOURCE_DETAILS, 0),
-        (lambda: schemas.GENERATED_TEMPLATE_STATUS, 0),
-        (lambda: TEMPLATE_STATUS_REASON, 0),
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: LAST_UPDATED_TIME, 0),
-        (lambda: schemas.TEMPLATE_PROGRESS, 0),
-        (lambda: schemas.STACK_ID, 0),
-        (lambda: schemas.TEMPLATE_CONFIGURATION, 0),
-        (lambda: schemas.TOTAL_WARNINGS, 0),
-    ),
-)
-
-DESCRIBE_GENERATED_TEMPLATE: StaticOperationSchema = (
-    23,
-    n0,
-    _DGTe,
-    0,
-    DESCRIBE_GENERATED_TEMPLATE_INPUT,
-    DESCRIBE_GENERATED_TEMPLATE_OUTPUT,
-    (lambda: schemas.GENERATED_TEMPLATE_NOT_FOUND_EXCEPTION,),
-)
-
-LAST_UPDATED_TIME: StaticSchema = (4, n0, _LUT, 0)
-
-TEMPLATE_STATUS_REASON: StaticSchema = (3, n0, _TSR, 0)
-
-HOOK_INVOCATION_ID: StaticSchema = (3, n0, _HII, 0)
-
 REASON: StaticSchema = (3, n0, _Rea, 0)
 
-STACK_INSTANCE_NOT_FOUND_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _SINFE,
-    {
-        _smi: _c,
-        _sE: 404,
-        _aQE: MappingProxyType(
-            {"code": "StackInstanceNotFoundException", "httpResponseCode": 404}
-        ),
-    },
-    (_M,),
-    ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
-
-STACK_RESOURCE_DRIFT_INFORMATION: StaticSchema = (
-    18,
-    n0,
-    _SRDI,
-    0,
-    (_SRDS, _LCT),
-    (
-        (lambda: schemas.STACK_RESOURCE_DRIFT_STATUS, {_sO: None, _smit: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-METADATA: StaticSchema = (3, n0, _Me, 0)
-
 EXPORT_NAME: StaticSchema = (3, n0, _EN, 0)
-
-STACK_SET_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SSS,
-    0,
-    (_ACTIVE, _DELETED),
-    ((-1, {_sV: _ACTIVE}), (-1, {_sV: _DELETED})),
-)
 
 STACK_SET_NAME_OR_ID: StaticSchema = (3, n0, _SSNOI, 0)
 

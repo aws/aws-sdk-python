@@ -65,7 +65,6 @@ _aT = "authorizerType"
 _gA = "gatewayArn"
 _sRta = "statusReasons"
 _it = "items"
-_AKCPA = "ApiKeyCredentialProviderArn"
 _cPre = "credentialProvider"
 _iPn = "inlinePayload"
 _conne = "connector"
@@ -222,8 +221,6 @@ _aw = "aws.auth#sigv4"
 _aws = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 _smithyapi = "smithy.api#cors"
-
-API_KEY_CREDENTIAL_PROVIDER_ARN: StaticSchema = (3, n0, _AKCPA, 0)
 
 DELETE_REGISTRY_INPUT: StaticSchema = (
     18,

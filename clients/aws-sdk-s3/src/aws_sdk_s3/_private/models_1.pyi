@@ -7212,7 +7212,7 @@ class PutObjectAnnotationInput(_SerdeShape):
 
     Length Constraints: Minimum length of 1. Maximum length of 512 bytes.
     """
-    annotation_payload: StreamingBlob | None = ...
+    annotation_payload: StreamingBlob = ...
     """
     The annotation payload. Must be between 1 byte and 1 MiB in size, and
     must be valid UTF-8 encoded text. If the payload contains invalid UTF-8
@@ -7292,7 +7292,7 @@ class PutObjectAnnotationInputDict(TypedDict, total=False):
 
     Length Constraints: Minimum length of 1. Maximum length of 512 bytes.
     """
-    annotation_payload: Required[SyncStreamingBlob]
+    annotation_payload: SyncStreamingBlob
     """
     The annotation payload. Must be between 1 byte and 1 MiB in size, and
     must be valid UTF-8 encoded text. If the payload contains invalid UTF-8
@@ -7371,7 +7371,7 @@ class AsyncPutObjectAnnotationInputDict(TypedDict, total=False):
 
     Length Constraints: Minimum length of 1. Maximum length of 512 bytes.
     """
-    annotation_payload: Required[StreamingBlob]
+    annotation_payload: StreamingBlob
     """
     The annotation payload. Must be between 1 byte and 1 MiB in size, and
     must be valid UTF-8 encoded text. If the payload contains invalid UTF-8
@@ -8200,7 +8200,7 @@ class PutObjectInputDict(TypedDict, total=False):
 
         - This functionality is not supported for Amazon S3 on Outposts.
     """
-    body: SyncStreamingBlob | None
+    body: SyncStreamingBlob
     """Object data."""
     bucket: Required[str]
     """
@@ -8873,7 +8873,7 @@ class AsyncPutObjectInputDict(TypedDict, total=False):
 
         - This functionality is not supported for Amazon S3 on Outposts.
     """
-    body: StreamingBlob | None
+    body: StreamingBlob
     """Object data."""
     bucket: Required[str]
     """
@@ -14492,7 +14492,7 @@ class UploadPartInputDict(TypedDict, total=False):
     `AsyncUploadPartInputDict` for an async stream.
     """
 
-    body: SyncStreamingBlob | None
+    body: SyncStreamingBlob
     """Object data."""
     bucket: Required[str]
     """
@@ -14724,7 +14724,7 @@ class AsyncUploadPartInputDict(TypedDict, total=False):
     streaming body may also be an async stream.
     """
 
-    body: StreamingBlob | None
+    body: StreamingBlob
     """Object data."""
     bucket: Required[str]
     """
@@ -15532,7 +15532,7 @@ class WriteGetObjectResponseInputDict(TypedDict, total=False):
     A single use encrypted token that maps `WriteGetObjectResponse` to the
     end user `GetObject` request.
     """
-    body: SyncStreamingBlob | None
+    body: SyncStreamingBlob
     """The object data."""
     status_code: int | None
     """
@@ -15854,7 +15854,7 @@ class AsyncWriteGetObjectResponseInputDict(TypedDict, total=False):
     A single use encrypted token that maps `WriteGetObjectResponse` to the
     end user `GetObject` request.
     """
-    body: StreamingBlob | None
+    body: StreamingBlob
     """The object data."""
     status_code: int | None
     """

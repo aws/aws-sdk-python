@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -14,7 +14,7 @@ from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncSSOConfig, Plugin
+from .config import AsyncSSOConfig, AsyncSSOConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -56,6 +56,14 @@ class AsyncSSOClient(AsyncAwsClient[AsyncSSOConfig]):
         about the AWS SDKs, including how to download and install them, see
         [Tools for Amazon Web Services](http://aws.amazon.com/tools/).
     """
+
+    def __init__(
+        self,
+        config: AsyncSSOConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncSSOConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def get_role_credentials(
@@ -365,8 +373,8 @@ class AsyncSSOClient(AsyncAwsClient[AsyncSSOConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncSSOConfig:
-        return await AsyncSSOConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncSSOConfig:
+        return await AsyncSSOConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncSSOConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -17,9 +17,10 @@ from smithy_aws_core.aio.config.aws_config import (
     AsyncAwsConfig,
     AsyncAwsConfigOverrides,
 )
-from smithy_aws_core.aio.config.filesystem import AsyncFileSystem
+from smithy_aws_core.config.aws_config import http_client_config
 from smithy_aws_core.config.resolvers import (
     EndpointUriResolver,
+    ignores_configured_endpoint_urls,
     resolve_use_dualstack_endpoint_program,
     resolve_use_fips_endpoint_program,
 )
@@ -1106,6 +1107,10 @@ if TYPE_CHECKING:
         DisableApplicationStatusCheckSuppressionOutput,
         DisableAwsNetworkPerformanceMetricSubscriptionInput,
         DisableAwsNetworkPerformanceMetricSubscriptionOutput,
+        DisableAwsOrganizationsFeatureInput,
+        DisableAwsOrganizationsFeatureOutput,
+        DisableAwsOrganizationsManagementInput,
+        DisableAwsOrganizationsManagementOutput,
         DisableCapacityManagerInput,
         DisableCapacityManagerOutput,
         DisableEbsEncryptionByDefaultInput,
@@ -1192,6 +1197,10 @@ if TYPE_CHECKING:
         EnableApplicationStatusCheckSuppressionOutput,
         EnableAwsNetworkPerformanceMetricSubscriptionInput,
         EnableAwsNetworkPerformanceMetricSubscriptionOutput,
+        EnableAwsOrganizationsFeatureInput,
+        EnableAwsOrganizationsFeatureOutput,
+        EnableAwsOrganizationsManagementInput,
+        EnableAwsOrganizationsManagementOutput,
         EnableCapacityManagerInput,
         EnableCapacityManagerOutput,
         EnableEbsEncryptionByDefaultInput,
@@ -1256,6 +1265,8 @@ if TYPE_CHECKING:
         GetAssociatedIpv6PoolCidrsOutput,
         GetAwsNetworkPerformanceDataInput,
         GetAwsNetworkPerformanceDataOutput,
+        GetAwsOrganizationsFeatureStateInput,
+        GetAwsOrganizationsFeatureStateOutput,
         GetCapacityManagerAttributesInput,
         GetCapacityManagerAttributesOutput,
         GetCapacityManagerMetricDataInput,
@@ -3836,6 +3847,18 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[
+            DisableAwsOrganizationsFeatureInput,
+            DisableAwsOrganizationsFeatureOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            DisableAwsOrganizationsManagementInput,
+            DisableAwsOrganizationsManagementOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
             DisableCapacityManagerInput, DisableCapacityManagerOutput, Any, Any
         ],
         Interceptor[
@@ -4031,6 +4054,18 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[
+            EnableAwsOrganizationsFeatureInput,
+            EnableAwsOrganizationsFeatureOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            EnableAwsOrganizationsManagementInput,
+            EnableAwsOrganizationsManagementOutput,
+            Any,
+            Any,
+        ],
         Interceptor[EnableCapacityManagerInput, EnableCapacityManagerOutput, Any, Any],
         Interceptor[
             EnableEbsEncryptionByDefaultInput,
@@ -4156,6 +4191,12 @@ if TYPE_CHECKING:
         Interceptor[
             GetAwsNetworkPerformanceDataInput,
             GetAwsNetworkPerformanceDataOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            GetAwsOrganizationsFeatureStateInput,
+            GetAwsOrganizationsFeatureStateOutput,
             Any,
             Any,
         ],
@@ -5231,7 +5272,7 @@ _PROTOCOL_SETTINGS = ProtocolSettings(
 )
 
 
-class _AsyncEC2ConfigOverrides(AsyncAwsConfigOverrides, total=False):
+class AsyncEC2ConfigOverrides(AsyncAwsConfigOverrides, total=False):
     endpoint_resolver: EndpointResolver | AsyncEndpointResolver | None
     protocol: (
         ClientProtocol[Any, Any] | ProtocolConstructor[ClientProtocol[Any, Any]] | None
@@ -5321,7 +5362,9 @@ class AsyncEC2Config(AsyncAwsConfig):
         "aws_session_token": FieldSpec(default=None),
         **AsyncAwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
-            default=None, resolver=EndpointUriResolver("ec2").program
+            default=None,
+            resolver=EndpointUriResolver("ec2").program,
+            skip_resolver=ignores_configured_endpoint_urls,
         ),
         "endpoint_resolver": FieldSpec(
             default_factory=lambda: BddEndpointResolver(
@@ -5338,7 +5381,11 @@ class AsyncEC2Config(AsyncAwsConfig):
             }
         ),
         "auth_scheme_resolver": FieldSpec(default_factory=HTTPAuthSchemeResolver),
-        "transport": FieldSpec(default_factory=lambda: AIOHTTPClient()),
+        "transport": FieldSpec(
+            default_from=lambda config: AIOHTTPClient(
+                client_config=http_client_config(config)
+            )
+        ),
     }
 
     def set_auth_scheme(self, scheme: AsyncAuthScheme[Any, Any, Any, Any]) -> None:
@@ -5352,25 +5399,13 @@ class AsyncEC2Config(AsyncAwsConfig):
 
     @classmethod
     async def resolve(  # pyright: ignore[reportIncompatibleMethodOverride]
-        cls,
-        *,
-        profile: str | None = None,
-        fs: AsyncFileSystem | None = None,
-        config_file_path: str | None = None,
-        credentials_file_path: str | None = None,
-        **overrides: Unpack[_AsyncEC2ConfigOverrides],
+        cls, **overrides: Unpack[AsyncEC2ConfigOverrides]
     ) -> Self:
         """
         Resolve config from environment, config files, defaults, and explicit
         overrides.
         """
-        return await cls._resolve(
-            profile=profile,
-            fs=fs,
-            config_file_path=config_file_path,
-            credentials_file_path=credentials_file_path,
-            overrides=overrides,
-        )
+        return await cls._resolve(overrides=overrides)
 
 
 Plugin: TypeAlias = Callable[[AsyncEC2Config], None]

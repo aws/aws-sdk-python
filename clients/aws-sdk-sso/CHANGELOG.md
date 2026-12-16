@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.15.0
+
+### Breaking Changes
+* Model members with a modeled default are now typed `T | None` and default to `None`. The client applies the modeled default when it serializes a nested structure and when it deserializes a response, and leaves unset top-level input members out of the request. Code that reads a defaulted member from a model it built must handle `None`.
+
+### Features
+* Add the `ignore_configured_endpoint_urls` config option, set in code, by `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS`, or by the `ignore_configured_endpoint_urls` key in the shared AWS config file. When it is set, the client ignores endpoint URLs configured in the environment and shared config files.
+* Codegen sync for [smithy-python c010236...5bbc59d](https://github.com/smithy-lang/smithy-python/compare/c0102363b952a390f7aca8f9201ae1e3ab5ab21c...5bbc59d5f6f31e904bac744dc9af2bf324afec5d): `SSOClient` and `AsyncSSOClient` accept config fields as keyword arguments, such as `SSOClient(region="us-west-2")`, and resolve them when the client first needs its config. `SSOConfigOverrides` and `AsyncSSOConfigOverrides` type these arguments.
+* Add the `auth_scheme_preference` config option, set in code, by `AWS_AUTH_SCHEME_PREFERENCE`, or by the `auth_scheme_preference` key in the shared AWS config file. The client tries the auth schemes it names first, in order, and ignores names the operation does not support.
+* Add the `defaults_mode` config option, set in code, by `AWS_DEFAULTS_MODE`, or by the `defaults_mode` key in the shared AWS config file, and the `connect_timeout` config option. The default `standard` mode sets a 3.1 second connect timeout on the default transport. `legacy` keeps the transport's own default, and `auto` picks a mode from the environment the client runs in.
+
+### Bug fixes
+* The `retry_mode` set by `AWS_RETRY_MODE` or the shared AWS config file is now case-insensitive.
+
+### Dependencies
+* Bump `smithy-aws-core` from `~=0.17.0` to `~=0.18.0`.
+* Bump `smithy-http` from `~=0.11.0` to `~=0.12.0`.
+* Bump `smithy-core` from `~=0.14.0` to `~=0.15.0`.
+
 ## v0.14.0
 
 ### Breaking Changes

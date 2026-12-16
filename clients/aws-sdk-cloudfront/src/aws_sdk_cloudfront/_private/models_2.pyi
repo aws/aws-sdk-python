@@ -3003,7 +3003,7 @@ class S3OriginConfig(_SerdeShape):
     website endpoint, use the `CustomOriginConfig` element instead.
     """
 
-    origin_access_identity: str = ...
+    origin_access_identity: str | None = ...
     """
     Note:
         If you're using origin access control (OAC) instead of origin access
@@ -6614,7 +6614,7 @@ class ViewerFallbackDict(TypedDict, total=False):
 class ViewerMtlsConfig(_SerdeShape):
     """A viewer mTLS configuration."""
 
-    mode: str = ...
+    mode: str | None = ...
     """The viewer mTLS mode."""
     trust_store_config: TrustStoreConfig | None = ...
     """

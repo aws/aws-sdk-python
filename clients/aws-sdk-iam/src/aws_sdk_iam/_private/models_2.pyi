@@ -440,7 +440,7 @@ class UpdateAccountPasswordPolicyInput(_SerdeShape):
     If you do not specify a value for this parameter, then the operation
     uses the default value of `6`.
     """
-    require_symbols: bool = ...
+    require_symbols: bool | None = ...
     """
     Specifies whether IAM user passwords must contain at least one of the
     following non-alphanumeric characters:
@@ -451,7 +451,7 @@ class UpdateAccountPasswordPolicyInput(_SerdeShape):
     uses the default value of `false`. The result is that passwords do not
     require at least one symbol character.
     """
-    require_numbers: bool = ...
+    require_numbers: bool | None = ...
     """
     Specifies whether IAM user passwords must contain at least one numeric
     character (0 to 9).
@@ -460,7 +460,7 @@ class UpdateAccountPasswordPolicyInput(_SerdeShape):
     uses the default value of `false`. The result is that passwords do not
     require at least one numeric character.
     """
-    require_uppercase_characters: bool = ...
+    require_uppercase_characters: bool | None = ...
     """
     Specifies whether IAM user passwords must contain at least one uppercase
     character from the ISO basic Latin alphabet (A to Z).
@@ -469,7 +469,7 @@ class UpdateAccountPasswordPolicyInput(_SerdeShape):
     uses the default value of `false`. The result is that passwords do not
     require at least one uppercase character.
     """
-    require_lowercase_characters: bool = ...
+    require_lowercase_characters: bool | None = ...
     """
     Specifies whether IAM user passwords must contain at least one lowercase
     character from the ISO basic Latin alphabet (a to z).
@@ -478,7 +478,7 @@ class UpdateAccountPasswordPolicyInput(_SerdeShape):
     uses the default value of `false`. The result is that passwords do not
     require at least one lowercase character.
     """
-    allow_users_to_change_password: bool = ...
+    allow_users_to_change_password: bool | None = ...
     """
     Allows all IAM users in your account to use the Amazon Web Services
     Management Console to change their own passwords. For more information,
@@ -1042,7 +1042,7 @@ class UpdateOpenIDConnectProviderInput(_SerdeShape):
     `IdentityCenterInstanceArn` and `RemoveIdentityCenterInstance` in the
     same request.
     """
-    remove_context_provider: bool = ...
+    remove_context_provider: bool | None = ...
     """
     Specifies whether to remove the existing context provider configuration
     from the OIDC provider. Set this value to `true` to remove the context
@@ -1052,7 +1052,7 @@ class UpdateOpenIDConnectProviderInput(_SerdeShape):
     request, specify either a new `ContextProvider` value or
     `RemoveContextProvider`, but not both.
     """
-    remove_identity_center_instance: bool = ...
+    remove_identity_center_instance: bool | None = ...
     """
     Specifies whether to disassociate the IAM Identity Center instance from
     the OIDC provider. Set this value to `true` to remove the association.
@@ -1419,14 +1419,14 @@ class UpdateSAMLProviderInput(_SerdeShape):
     [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html)
     in the *IAM Identity Center API Reference*.
     """
-    remove_context_provider: bool = ...
+    remove_context_provider: bool | None = ...
     """
     Specifies whether to remove the existing trusted identity propagation
     context provider configuration from the SAML provider. When set to
     `true`, the context provider is removed. This parameter is mutually
     exclusive with `ContextProvider`.
     """
-    remove_identity_center_instance: bool = ...
+    remove_identity_center_instance: bool | None = ...
     """
     Specifies whether to disassociate the IAM Identity Center instance from
     the SAML provider. When set to `true`, the instance is disassociated.

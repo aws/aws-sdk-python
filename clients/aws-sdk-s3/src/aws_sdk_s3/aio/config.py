@@ -17,10 +17,11 @@ from smithy_aws_core.aio.config.aws_config import (
     AsyncAwsConfig,
     AsyncAwsConfigOverrides,
 )
-from smithy_aws_core.aio.config.filesystem import AsyncFileSystem
 from smithy_aws_core.aio.protocols import AsyncRestXmlClientProtocol
+from smithy_aws_core.config.aws_config import http_client_config
 from smithy_aws_core.config.resolvers import (
     EndpointUriResolver,
+    ignores_configured_endpoint_urls,
     resolve_bool_program,
     resolve_disable_host_prefix_injection_program,
     resolve_request_checksum_calculation_program,
@@ -648,7 +649,7 @@ def _resolve_disable_s3_express_session_auth(
     )
 
 
-class _AsyncS3ConfigOverrides(AsyncAwsConfigOverrides, total=False):
+class AsyncS3ConfigOverrides(AsyncAwsConfigOverrides, total=False):
     endpoint_resolver: EndpointResolver | AsyncEndpointResolver | None
     protocol: (
         ClientProtocol[Any, Any] | ProtocolConstructor[ClientProtocol[Any, Any]] | None
@@ -814,7 +815,9 @@ class AsyncS3Config(AsyncAwsConfig):
         ),
         **AsyncAwsConfig._FIELDS,
         "endpoint_uri": FieldSpec(
-            default=None, resolver=EndpointUriResolver("s3").program
+            default=None,
+            resolver=EndpointUriResolver("s3").program,
+            skip_resolver=ignores_configured_endpoint_urls,
         ),
         "endpoint_resolver": FieldSpec(
             default_factory=lambda: BddEndpointResolver(
@@ -831,7 +834,11 @@ class AsyncS3Config(AsyncAwsConfig):
             }
         ),
         "auth_scheme_resolver": FieldSpec(default_factory=HTTPAuthSchemeResolver),
-        "transport": FieldSpec(default_factory=lambda: AIOHTTPClient()),
+        "transport": FieldSpec(
+            default_from=lambda config: AIOHTTPClient(
+                client_config=http_client_config(config)
+            )
+        ),
     }
 
     def set_auth_scheme(self, scheme: AsyncAuthScheme[Any, Any, Any, Any]) -> None:
@@ -845,25 +852,13 @@ class AsyncS3Config(AsyncAwsConfig):
 
     @classmethod
     async def resolve(  # pyright: ignore[reportIncompatibleMethodOverride]
-        cls,
-        *,
-        profile: str | None = None,
-        fs: AsyncFileSystem | None = None,
-        config_file_path: str | None = None,
-        credentials_file_path: str | None = None,
-        **overrides: Unpack[_AsyncS3ConfigOverrides],
+        cls, **overrides: Unpack[AsyncS3ConfigOverrides]
     ) -> Self:
         """
         Resolve config from environment, config files, defaults, and explicit
         overrides.
         """
-        return await cls._resolve(
-            profile=profile,
-            fs=fs,
-            config_file_path=config_file_path,
-            credentials_file_path=credentials_file_path,
-            overrides=overrides,
-        )
+        return await cls._resolve(overrides=overrides)
 
 
 Plugin: TypeAlias = Callable[[AsyncS3Config], None]

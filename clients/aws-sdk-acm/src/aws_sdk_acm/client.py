@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -15,7 +15,7 @@ from smithy_core.waiters import wait
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import ACMConfig, Plugin
+from .config import ACMConfig, ACMConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -89,6 +89,14 @@ class ACMClient(AwsClient[ACMConfig]):
     information about using ACM, see the [Certificate Manager User
     Guide](https://docs.aws.amazon.com/acm/latest/userguide/).
     """
+
+    def __init__(
+        self,
+        config: ACMConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[ACMConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def add_tags_to_certificate(
@@ -4122,8 +4130,8 @@ class ACMClient(AwsClient[ACMConfig]):
             plugins,
         )
 
-    def _new_config(self) -> ACMConfig:
-        return ACMConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> ACMConfig:
+        return ACMConfig.resolve(**inputs)
 
     def _post_setup(self, config: ACMConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

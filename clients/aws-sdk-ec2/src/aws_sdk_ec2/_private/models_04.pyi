@@ -16,6 +16,7 @@ from ..models import (
     CreateVolumePermission,
     Ec2InstanceConnectEndpoint,
     EnclaveOptions,
+    ExportImageTask,
     ExportTask,
     FastLaunchLaunchTemplateSpecificationResponse,
     FastLaunchSnapshotConfigurationResponse,
@@ -143,10 +144,45 @@ from ..models import (
     TrafficMirrorSession,
     TrafficMirrorTarget,
     TransitGatewayAttachment,
-    TransitGatewayConnect,
     TransitGatewayConnectPeer,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class DescribeExportImageTasksOutput(_SerdeShape):
+    """Dataclass for DescribeExportImageTasksOutput structure."""
+
+    export_image_tasks: list[ExportImageTask] | None = ...
+    """Information about the export image tasks."""
+    next_token: str | None = ...
+    """
+    The token to use to get the next page of results. This value is `null`
+    when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DescribeExportTasksInput(_SerdeShape):
+    """Dataclass for DescribeExportTasksInput structure."""
+
+    filters: list[Filter] | None = ...
+    """the filters for the export tasks."""
+    export_task_ids: list[str] | None = ...
+    """The export task IDs."""
+
+class DescribeExportTasksInputDict(TypedDict, total=False):
+    """Dictionary form of `DescribeExportTasksInput`."""
+
+    filters: Sequence[Filter | FilterDict] | None
+    """the filters for the export tasks."""
+    export_task_ids: Sequence[str] | None
+    """The export task IDs."""
 
 @dataclass(kw_only=True)
 class DescribeExportTasksOutput(_SerdeShape):
@@ -2022,6 +2058,10 @@ class DescribeImagesInput(_SerdeShape):
       recommend that you use the **Owner** request parameter instead of this
       filter.
 
+    - `owner-organization-path` - The organization path of the owning
+      account, in the format of the `aws:PrincipalOrgPaths` condition key
+      (for example, `o-123/r-xxx/ou-def/ou-abc/`).
+
     - `platform` - The platform. The only supported value is `windows`.
 
     - `product-code` - The product code.
@@ -2295,6 +2335,10 @@ class DescribeImagesInputDict(TypedDict, total=False):
     - `owner-id` - The Amazon Web Services account ID of the owner. We
       recommend that you use the **Owner** request parameter instead of this
       filter.
+
+    - `owner-organization-path` - The organization path of the owning
+      account, in the format of the `aws:PrincipalOrgPaths` condition key
+      (for example, `o-123/r-xxx/ou-def/ou-abc/`).
 
     - `platform` - The platform. The only supported value is `windows`.
 
@@ -4815,6 +4859,17 @@ class DescribeInstanceStatusInput(_SerdeShape):
     - `application-status.status` - The application status of the instance
       (`ok` | `impaired` | `initializing` | `insufficient-data` |
       `not-applicable`).
+
+    - `performance-status.status` - The performance status of the instance
+      (`ok` | `impaired` | `initializing` | `insufficient-data` |
+      `not-applicable`).
+
+    - `performance-status.impaired-since` - The date and time when the
+      performance status became impaired (for example,
+      `2014-09-15T17:15:20.000Z`).
+
+    - `performance-status.remediation` - The recommended action to remediate
+      the impaired instance, if one is available (for example, `reboot`).
     """
     include_all_instances: bool | None = ...
     """
@@ -4930,6 +4985,17 @@ class DescribeInstanceStatusInputDict(TypedDict, total=False):
     - `application-status.status` - The application status of the instance
       (`ok` | `impaired` | `initializing` | `insufficient-data` |
       `not-applicable`).
+
+    - `performance-status.status` - The performance status of the instance
+      (`ok` | `impaired` | `initializing` | `insufficient-data` |
+      `not-applicable`).
+
+    - `performance-status.impaired-since` - The date and time when the
+      performance status became impaired (for example,
+      `2014-09-15T17:15:20.000Z`).
+
+    - `performance-status.remediation` - The recommended action to remediate
+      the impaired instance, if one is available (for example, `reboot`).
     """
     include_all_instances: bool | None
     """
@@ -15485,78 +15551,6 @@ class DescribeTransitGatewayConnectsInputDict(TypedDict, total=False):
 
     - `transport-transit-gateway-attachment-id` - The ID of the transit
       gateway attachment from which the Connect attachment was created.
-    """
-    max_results: int | None
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None
-    """The token for the next page of results."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayConnectsOutput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayConnectsOutput structure."""
-
-    transit_gateway_connects: list[TransitGatewayConnect] | None = ...
-    """Information about the Connect attachments."""
-    next_token: str | None = ...
-    """
-    The token to use to retrieve the next page of results. This value is
-    `null` when there are no more results to return.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeTransitGatewayMeteringPoliciesInput(_SerdeShape):
-    """Dataclass for DescribeTransitGatewayMeteringPoliciesInput structure."""
-
-    transit_gateway_metering_policy_ids: list[str] | None = ...
-    """The IDs of the transit gateway metering policies to describe."""
-    filters: list[Filter] | None = ...
-    """
-    One or more filters to apply when describing transit gateway metering
-    policies.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of results to return with a single call. To retrieve
-    the remaining results, make another call with the returned `nextToken`
-    value.
-    """
-    next_token: str | None = ...
-    """The token for the next page of results."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class DescribeTransitGatewayMeteringPoliciesInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeTransitGatewayMeteringPoliciesInput`."""
-
-    transit_gateway_metering_policy_ids: Sequence[str] | None
-    """The IDs of the transit gateway metering policies to describe."""
-    filters: Sequence[Filter | FilterDict] | None
-    """
-    One or more filters to apply when describing transit gateway metering
-    policies.
     """
     max_results: int | None
     """

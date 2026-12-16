@@ -1,0 +1,24 @@
+{
+  "changes": [
+    {
+      "type": "dependency",
+      "description": "Bump `smithy-core` from `~=0.14.0` to `~=0.15.0`."
+    },
+    {
+      "type": "dependency",
+      "description": "Bump `smithy-http` from `~=0.11.0` to `~=0.12.0`."
+    },
+    {
+      "type": "dependency",
+      "description": "Bump `smithy-aws-core` from `~=0.17.0` to `~=0.18.0`."
+    },
+    {
+      "type": "dependency",
+      "description": "Bump `aws-sdk-sso` from `~=0.14.0` to `~=0.15.0`."
+    },
+    {
+      "type": "dependency",
+      "description": "Bump `aws-sdk-sso-oidc` from `~=0.14.0` to `~=0.15.0`."
+    }
+  ]
+}

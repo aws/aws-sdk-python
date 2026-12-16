@@ -1240,6 +1240,7 @@ from ._private.models_2 import (
     ListHarnessVersionsInput as ListHarnessVersionsInput,
     ListHarnessVersionsInputDict as ListHarnessVersionsInputDict,
     ListHarnessVersionsOutput as ListHarnessVersionsOutput,
+    ListingFailureMode as ListingFailureMode,
     ListingMode as ListingMode,
     ListMemoriesInput as ListMemoriesInput,
     ListMemoriesInputDict as ListMemoriesInputDict,
@@ -1692,10 +1693,10 @@ from ._private.models_2 import (
     ResponseInterceptionMode as ResponseInterceptionMode,
     ResponseStreamingConfiguration as ResponseStreamingConfiguration,
     ResponseStreamingConfigurationDict as ResponseStreamingConfigurationDict,
-    RestApiMethod as RestApiMethod,
 )
 
 from ._private.models_3 import (
+    RestApiMethod as RestApiMethod,
     ResultDestination as ResultDestination,
     RetryableConflictException as RetryableConflictException,
     RootVolumeConfiguration as RootVolumeConfiguration,

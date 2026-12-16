@@ -521,6 +521,12 @@ _suc = "succeeded"
 _IRDAI = "IpamResourceDiscoveryAssociationId"
 _LGRI = "LocalGatewayRoutetableId"
 _ISI = "IpamScopeId"
+_Ri = "Rir"
+_ripe = "ripe"
+_apn = "apnic"
+_ari = "arin"
+_lac = "lacnic"
+_nic = "nicbr"
 _MPa = "MatchPaths"
 _EP = "ExcludePaths"
 _NIAS = "NetworkInsightsAccessScope"
@@ -1630,6 +1636,21 @@ IPAM_RESOURCE_DISCOVERY_ASSOCIATION_ID: StaticSchema = (3, n0, _IRDAI, 0)
 LOCAL_GATEWAY_ROUTETABLE_ID: StaticSchema = (3, n0, _LGRI, 0)
 
 IPAM_SCOPE_ID: StaticSchema = (3, n0, _ISI, 0)
+
+RIR: StaticSchema = (
+    14,
+    n0,
+    _Ri,
+    0,
+    (_ripe, _apn, _ari, _lac, _nic),
+    (
+        (-1, {_sV: _ripe}),
+        (-1, {_sV: _apn}),
+        (-1, {_sV: _ari}),
+        (-1, {_sV: _lac}),
+        (-1, {_sV: _nic}),
+    ),
+)
 
 NETWORK_INSIGHTS_ACCESS_SCOPE: StaticSchema = (
     18,

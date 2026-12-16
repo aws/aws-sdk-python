@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -16,7 +16,11 @@ from smithy_core.documents import Document
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncBedrockAgentCoreControlConfig, Plugin
+from .config import (
+    AsyncBedrockAgentCoreControlConfig,
+    AsyncBedrockAgentCoreControlConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -211,6 +215,14 @@ class AsyncBedrockAgentCoreControlClient(
     Control plane actions configure, create, modify, and monitor Amazon Web
     Services resources.
     """
+
+    def __init__(
+        self,
+        config: AsyncBedrockAgentCoreControlConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncBedrockAgentCoreControlConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def add_dataset_examples(
@@ -10957,8 +10969,10 @@ class AsyncBedrockAgentCoreControlClient(
             plugins,
         )
 
-    async def _new_config(self) -> AsyncBedrockAgentCoreControlConfig:
-        return await AsyncBedrockAgentCoreControlConfig.resolve()
+    async def _new_config(
+        self, inputs: dict[str, Any]
+    ) -> AsyncBedrockAgentCoreControlConfig:
+        return await AsyncBedrockAgentCoreControlConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncBedrockAgentCoreControlConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

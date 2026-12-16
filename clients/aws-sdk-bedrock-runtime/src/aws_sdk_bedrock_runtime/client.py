@@ -3,20 +3,29 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.chain.resolver import IdentityChain
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
+from smithy_core.eventstream import OutputEventStream
 from smithy_core.pagination import ItemPaginator
 from smithy_http.identity import TokenIdentity
 from smithy_http.identity.token import StaticTokenResolver
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import BedrockRuntimeConfig, Plugin
+from .config import BedrockRuntimeConfig, BedrockRuntimeConfigOverrides, Plugin
+from .models import (
+    ConverseStreamOperationOutput,
+    ConverseStreamOutput,
+    InvokeModelWithResponseStreamOutput,
+    ResponseStream,
+    _ConverseStreamOutputDeserializer,
+    _ResponseStreamDeserializer,
+)
 
 from typing import TYPE_CHECKING
 
@@ -41,6 +50,14 @@ class BedrockRuntimeClient(AwsClient[BedrockRuntimeConfig]):
     Describes the API operations for running inference using Amazon Bedrock
     models.
     """
+
+    def __init__(
+        self,
+        config: BedrockRuntimeConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[BedrockRuntimeConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def apply_guardrail(
@@ -180,6 +197,113 @@ class BedrockRuntimeClient(AwsClient[BedrockRuntimeConfig]):
             _models.CONVERSE,
             [],
             plugins,
+        )
+
+    @_overload
+    def converse_stream(
+        self,
+        request: _models.ConverseStreamInput | _models.ConverseStreamInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[ConverseStreamOutput, ConverseStreamOperationOutput]: ...
+
+    @_overload
+    def converse_stream(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ConverseStreamInputDict],
+    ) -> OutputEventStream[ConverseStreamOutput, ConverseStreamOperationOutput]:
+        """
+        Sends messages to the specified Amazon Bedrock model and returns the
+        response in a stream. `ConverseStream` provides a consistent API that
+        works with all Amazon Bedrock models that support messages. This allows
+        you to write code once and use it with different models. Should a model
+        have unique inference parameters, you can also pass those unique
+        parameters to the model.
+
+        To find out if a model supports streaming, call
+        [GetFoundationModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetFoundationModel.html)
+        and check the `responseStreamingSupported` field in the response.
+
+        Note:
+            The CLI doesn't support streaming operations in Amazon Bedrock,
+            including `ConverseStream`.
+
+        Data retention for this request depends on the applicable account or
+        project configuration and the model's data retention policy.
+
+        You can submit a prompt by including it in the `messages` field,
+        specifying the `modelId` of a foundation model or inference profile to
+        run inference on it, and including any other fields that are relevant to
+        your use case.
+
+        You can also submit a prompt from Prompt management by specifying the
+        ARN of the prompt version and including a map of variables to values in
+        the `promptVariables` field. You can append more messages to the prompt
+        by using the `messages` field. If you use a prompt from Prompt
+        management, you can't include the following fields in the request:
+        `additionalModelRequestFields`, `inferenceConfig`, `system`, or
+        `toolConfig`. Instead, these fields must be defined through Prompt
+        management. For more information, see [Use a prompt from Prompt
+        management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-use.html).
+
+        For information about the Converse API, see *Use the Converse API* in
+        the *Amazon Bedrock User Guide*. To use a guardrail, see *Use a
+        guardrail with the Converse API* in the *Amazon Bedrock User Guide*. To
+        use a tool with a model, see *Tool use (Function calling)* in the
+        *Amazon Bedrock User Guide*
+
+        For example code, see *Conversation streaming example* in the *Amazon
+        Bedrock User Guide*.
+
+        This operation requires permission for the
+        `bedrock:InvokeModelWithResponseStream` action on both the inference
+        target and the project. If you omit `projectIdentifier` or specify
+        `default`, this includes permission on the default project for your
+        account.
+
+        Warning:
+            To deny all inference access to resources that you specify in the
+            modelId field, you need to deny access to the `bedrock:InvokeModel` and
+            `bedrock:InvokeModelWithResponseStream` actions. Doing this also denies
+            access to the resource through the base inference actions
+            ([InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html)
+            and
+            [InvokeModelWithResponseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html)).
+            For more information see [Deny access for inference on specific
+            models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
+
+        For troubleshooting some of the common errors you might encounter when
+        using the `ConverseStream` API, see [Troubleshooting Amazon Bedrock API
+        Error
+        Codes](https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html)
+        in the Amazon Bedrock User Guide
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def converse_stream(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[ConverseStreamOutput, ConverseStreamOperationOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.CONVERSE_STREAM, args, kwargs),
+            _models.CONVERSE_STREAM,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call, ConverseStreamOutput, _ConverseStreamOutputDeserializer().deserialize
         )
 
     @_overload
@@ -406,6 +530,87 @@ class BedrockRuntimeClient(AwsClient[BedrockRuntimeConfig]):
         )
 
     @_overload
+    def invoke_model_with_response_stream(
+        self,
+        request: _models.InvokeModelWithResponseStreamInput
+        | _models.InvokeModelWithResponseStreamInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> OutputEventStream[ResponseStream, InvokeModelWithResponseStreamOutput]: ...
+
+    @_overload
+    def invoke_model_with_response_stream(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.InvokeModelWithResponseStreamInputDict],
+    ) -> OutputEventStream[ResponseStream, InvokeModelWithResponseStreamOutput]:
+        """
+        Invoke the specified Amazon Bedrock model to run inference using the
+        prompt and inference parameters provided in the request body. The
+        response is returned in a stream.
+
+        To see if a model supports streaming, call
+        [GetFoundationModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetFoundationModel.html)
+        and check the `responseStreamingSupported` field in the response.
+
+        Note:
+            The CLI doesn't support streaming operations in Amazon Bedrock,
+            including `InvokeModelWithResponseStream`.
+
+        For example code, see *Invoke model with streaming code example* in the
+        *Amazon Bedrock User Guide*.
+
+        This operation requires permission for the
+        `bedrock:InvokeModelWithResponseStream` action on both the inference
+        target and the project. If you omit `projectIdentifier` or specify
+        `default`, this includes permission on the default project for your
+        account.
+
+        Warning:
+            To deny all inference access to resources that you specify in the
+            modelId field, you need to deny access to the `bedrock:InvokeModel` and
+            `bedrock:InvokeModelWithResponseStream` actions. Doing this also denies
+            access to the resource through the Converse API actions
+            ([Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
+            and
+            [ConverseStream](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html)).
+            For more information see [Deny access for inference on specific
+            models](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-deny-inference).
+
+        For troubleshooting some of the common errors you might encounter when
+        using the `InvokeModelWithResponseStream` API, see [Troubleshooting
+        Amazon Bedrock API Error
+        Codes](https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html)
+        in the Amazon Bedrock User Guide
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An `OutputEventStream` for server-to-client streaming.
+        """
+
+    def invoke_model_with_response_stream(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> OutputEventStream[ResponseStream, InvokeModelWithResponseStreamOutput]:
+        pipeline, call = self._prepare_call(
+            self._select_input(_models.INVOKE_MODEL_WITH_RESPONSE_STREAM, args, kwargs),
+            _models.INVOKE_MODEL_WITH_RESPONSE_STREAM,
+            [],
+            plugins,
+        )
+        return pipeline.output_stream(
+            call, ResponseStream, _ResponseStreamDeserializer().deserialize
+        )
+
+    @_overload
     def list_async_invokes(
         self,
         request: _models.ListAsyncInvokesInput | _models.ListAsyncInvokesInputDict,
@@ -561,8 +766,8 @@ class BedrockRuntimeClient(AwsClient[BedrockRuntimeConfig]):
             plugins,
         )
 
-    def _new_config(self) -> BedrockRuntimeConfig:
-        return BedrockRuntimeConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> BedrockRuntimeConfig:
+        return BedrockRuntimeConfig.resolve(**inputs)
 
     def _post_setup(self, config: BedrockRuntimeConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

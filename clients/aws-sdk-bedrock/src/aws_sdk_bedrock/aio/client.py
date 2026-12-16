@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -16,7 +16,7 @@ from smithy_http.aio.interfaces import AsyncHTTPClient
 from smithy_http.identity import TokenIdentity
 
 from .. import __version__, models as _models
-from .config import AsyncBedrockConfig, Plugin
+from .config import AsyncBedrockConfig, AsyncBedrockConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -166,6 +166,14 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
     Describes the API operations for creating, managing, fine-turning, and
     evaluating Amazon Bedrock models.
     """
+
+    def __init__(
+        self,
+        config: AsyncBedrockConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncBedrockConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def archive_project(
@@ -7811,8 +7819,8 @@ class AsyncBedrockClient(AsyncAwsClient[AsyncBedrockConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncBedrockConfig:
-        return await AsyncBedrockConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncBedrockConfig:
+        return await AsyncBedrockConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncBedrockConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -240,7 +240,7 @@ class CreateTokenOutput(_SerdeShape):
     Used to notify the client that the returned token is an access token.
     The supported token type is `Bearer`.
     """
-    expires_in: int = ...
+    expires_in: int | None = ...
     """Indicates the time in seconds when an access token will expire."""
     refresh_token: str | None = ...
     """
@@ -476,7 +476,7 @@ class CreateTokenWithIAMOutput(_SerdeShape):
     Used to notify the requester that the returned token is an access token.
     The supported token type is `Bearer`.
     """
-    expires_in: int = ...
+    expires_in: int | None = ...
     """Indicates the time in seconds when an access token will expire."""
     refresh_token: str | None = ...
     """
@@ -860,12 +860,12 @@ class RegisterClientOutput(_SerdeShape):
     A secret string generated for the client. The client will use this
     string to get authenticated by the service in subsequent calls.
     """
-    client_id_issued_at: int = ...
+    client_id_issued_at: int | None = ...
     """
     Indicates the time at which the `clientId` and `clientSecret` were
     issued.
     """
-    client_secret_expires_at: int = ...
+    client_secret_expires_at: int | None = ...
     """
     Indicates the time at which the `clientId` and `clientSecret` will
     become invalid.
@@ -974,12 +974,12 @@ class StartDeviceAuthorizationOutput(_SerdeShape):
     browser. This process skips the manual step in which the user visits the
     verification page and enters their code.
     """
-    expires_in: int = ...
+    expires_in: int | None = ...
     """
     Indicates the number of seconds in which the verification code will
     become invalid.
     """
-    interval: int = ...
+    interval: int | None = ...
     """
     Indicates the number of seconds the client must wait between attempts
     when polling for a session.

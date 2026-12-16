@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -14,7 +14,11 @@ from smithy_core.aio.pagination import AsyncItemPaginator, AsyncPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncSecretsManagerConfig, Plugin
+from .config import (
+    AsyncSecretsManagerConfig,
+    AsyncSecretsManagerConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -96,6 +100,14 @@ class AsyncSecretsManagerClient(AsyncAwsClient[AsyncSecretsManagerConfig]):
     [Amazon Web Services CloudTrail User
     Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloud_trail_top_level.html).
     """
+
+    def __init__(
+        self,
+        config: AsyncSecretsManagerConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncSecretsManagerConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def associate_cross_account_replica(
@@ -2147,8 +2159,8 @@ class AsyncSecretsManagerClient(AsyncAwsClient[AsyncSecretsManagerConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncSecretsManagerConfig:
-        return await AsyncSecretsManagerConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncSecretsManagerConfig:
+        return await AsyncSecretsManagerConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncSecretsManagerConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -22,7 +22,7 @@ from ..models import (
     StartSpeechSynthesisStreamOutput,
     _StartSpeechSynthesisStreamEventStreamDeserializer,
 )
-from .config import AsyncPollyConfig, Plugin
+from .config import AsyncPollyConfig, AsyncPollyConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -65,6 +65,14 @@ class AsyncPollyClient(AsyncAwsClient[AsyncPollyConfig]):
     Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html)
     in the *IAM User Guide*.
     """
+
+    def __init__(
+        self,
+        config: AsyncPollyConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncPollyConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def create_voice(
@@ -1034,8 +1042,8 @@ class AsyncPollyClient(AsyncAwsClient[AsyncPollyConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncPollyConfig:
-        return await AsyncPollyConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncPollyConfig:
+        return await AsyncPollyConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncPollyConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

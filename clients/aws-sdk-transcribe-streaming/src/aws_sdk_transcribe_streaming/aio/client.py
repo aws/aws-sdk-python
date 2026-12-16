@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -30,7 +30,11 @@ from ..models import (
     _MedicalTranscriptResultStreamDeserializer,
     _TranscriptResultStreamDeserializer,
 )
-from .config import AsyncTranscribeStreamingConfig, Plugin
+from .config import (
+    AsyncTranscribeStreamingConfig,
+    AsyncTranscribeStreamingConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -63,6 +67,14 @@ class AsyncTranscribeStreamingClient(AsyncAwsClient[AsyncTranscribeStreamingConf
       clinical notes from patient-clinician conversations using generative
       AI. Refer to [here] for details.
     """
+
+    def __init__(
+        self,
+        config: AsyncTranscribeStreamingConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncTranscribeStreamingConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def get_medical_scribe_stream(
@@ -428,8 +440,10 @@ class AsyncTranscribeStreamingClient(AsyncAwsClient[AsyncTranscribeStreamingConf
             _TranscriptResultStreamDeserializer().deserialize,
         )
 
-    async def _new_config(self) -> AsyncTranscribeStreamingConfig:
-        return await AsyncTranscribeStreamingConfig.resolve()
+    async def _new_config(
+        self, inputs: dict[str, Any]
+    ) -> AsyncTranscribeStreamingConfig:
+        return await AsyncTranscribeStreamingConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncTranscribeStreamingConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

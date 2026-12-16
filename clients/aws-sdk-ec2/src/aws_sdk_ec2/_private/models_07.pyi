@@ -20,7 +20,6 @@ from ..models import (
     AcceleratorTotalMemoryMiBRequestDict,
     AccessScopeAnalysisFinding,
     ApplicationStatus,
-    ApplicationStatusSummary,
     AvailableCapacity,
     BaselineEbsBandwidthMbps,
     BaselineEbsBandwidthMbpsDict,
@@ -54,7 +53,6 @@ from ..models import (
     EbsInstanceBlockDevice,
     EbsInstanceBlockDeviceSpecification,
     EbsInstanceBlockDeviceSpecificationDict,
-    EbsStatusSummary,
     ElasticGpuAssociation,
     ElasticInferenceAcceleratorAssociation,
     EnaSrdSpecificationRequest,
@@ -66,7 +64,15 @@ from ..models import (
     FlexCostAllocationCidrRangeSpecifications,
     FlexCostAllocationCidrRangeSpecificationsDict,
     FlexCostAllocationPolicyVersion,
+    InstanceSecondaryInterfacePrivateIpAddress,
+    InstanceState,
     InstanceTypeSpecification,
+    IpamInternetRegistryAssociationAsn,
+    IpamInternetRegistryAssociationCidr,
+    IpamPolicyDocument,
+    IpamPolicyOrganizationTarget,
+    IpamPoolAllocation,
+    IpamPoolCidr,
     IpamPrefixListResolverRule,
     IpamPrefixListResolverVersion,
     IpamPrefixListResolverVersionEntry,
@@ -101,7 +107,7 @@ from ..models import (
     NetworkInterfaceCountRequest,
     NetworkInterfaceCountRequestDict,
     OperatorResponse,
-    PerformanceStatusSummary,
+    OwnerOrganizationPath,
     Placement,
     PlacementDict,
     PrefixListAssociation,
@@ -167,6 +173,455 @@ from ..models import (
     VpnConnectionDeviceType,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class GetIpamInternetRegistryAssociationAsnsInput(_SerdeShape):
+    """Dataclass for GetIpamInternetRegistryAssociationAsnsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: str | None = ...
+    """The ID of the IPAM internet registry association."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    filters: list[Filter] | None = ...
+    """One or more filters to apply to the results."""
+
+class GetIpamInternetRegistryAssociationAsnsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamInternetRegistryAssociationAsnsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: str | None
+    """The ID of the IPAM internet registry association."""
+    max_results: int | None
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    filters: Sequence[Filter | FilterDict] | None
+    """One or more filters to apply to the results."""
+
+@dataclass(kw_only=True)
+class GetIpamInternetRegistryAssociationAsnsOutput(_SerdeShape):
+    """Dataclass for GetIpamInternetRegistryAssociationAsnsOutput structure."""
+
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    ipam_internet_registry_association_asns: (
+        list[IpamInternetRegistryAssociationAsn] | None
+    ) = ...
+    """The ASNs registered with the internet registry."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamInternetRegistryAssociationCidrsInput(_SerdeShape):
+    """Dataclass for GetIpamInternetRegistryAssociationCidrsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: str | None = ...
+    """The ID of the IPAM internet registry association."""
+    max_results: int | None = ...
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    filters: list[Filter] | None = ...
+    """One or more filters to apply to the results."""
+
+class GetIpamInternetRegistryAssociationCidrsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamInternetRegistryAssociationCidrsInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the operation,
+    without actually making the request, and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_internet_registry_association_id: str | None
+    """The ID of the IPAM internet registry association."""
+    max_results: int | None
+    """
+    The maximum number of results to return in a single call. If not
+    specified, all available results are returned. To retrieve the remaining
+    results, make another call with the returned `nextToken` value.
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+    filters: Sequence[Filter | FilterDict] | None
+    """One or more filters to apply to the results."""
+
+@dataclass(kw_only=True)
+class GetIpamInternetRegistryAssociationCidrsOutput(_SerdeShape):
+    """Dataclass for GetIpamInternetRegistryAssociationCidrsOutput structure."""
+
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    ipam_internet_registry_association_cidrs: (
+        list[IpamInternetRegistryAssociationCidr] | None
+    ) = ...
+    """The CIDRs registered with the internet registry."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamPolicyAllocationRulesInput(_SerdeShape):
+    """Dataclass for GetIpamPolicyAllocationRulesInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_policy_id: str | None = ...
+    """The ID of the IPAM policy for which to get allocation rules."""
+    filters: list[Filter] | None = ...
+    """One or more filters for the allocation rules."""
+    locale: str | None = ...
+    """The locale for which to get the allocation rules."""
+    resource_type: str | None = ...
+    """
+    The resource type for which to get the allocation rules.
+
+    The Amazon Web Services service or resource type that can use IP
+    addresses through IPAM policies. Supported services and resource types
+    include:
+
+    - Elastic IP addresses
+
+    - Application Load Balancers
+
+    - Amazon RDS
+
+    - NAT gateways in regional availability mode
+
+    - Lambda Network Connector
+
+    - Automated Internet Firewall
+    """
+    max_results: int | None = ...
+    """The maximum number of results to return in a single call."""
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamPolicyAllocationRulesInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_policy_id: str | None
+    """The ID of the IPAM policy for which to get allocation rules."""
+    filters: Sequence[Filter | FilterDict] | None
+    """One or more filters for the allocation rules."""
+    locale: str | None
+    """The locale for which to get the allocation rules."""
+    resource_type: str | None
+    """
+    The resource type for which to get the allocation rules.
+
+    The Amazon Web Services service or resource type that can use IP
+    addresses through IPAM policies. Supported services and resource types
+    include:
+
+    - Elastic IP addresses
+
+    - Application Load Balancers
+
+    - Amazon RDS
+
+    - NAT gateways in regional availability mode
+
+    - Lambda Network Connector
+
+    - Automated Internet Firewall
+    """
+    max_results: int | None
+    """The maximum number of results to return in a single call."""
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamPolicyAllocationRulesOutput(_SerdeShape):
+    """Dataclass for GetIpamPolicyAllocationRulesOutput structure."""
+
+    ipam_policy_documents: list[IpamPolicyDocument] | None = ...
+    """
+    The IPAM policy documents containing the allocation rules.
+
+    Allocation rules are optional configurations within an IPAM policy that
+    map Amazon Web Services resource types to specific IPAM pools. If no
+    rules are defined, the resource types default to using Amazon-provided
+    IP addresses.
+    """
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamPolicyOrganizationTargetsInput(_SerdeShape):
+    """Dataclass for GetIpamPolicyOrganizationTargetsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None = ...
+    """The maximum number of results to return in a single call."""
+    next_token: str | None = ...
+    """The token for the next page of results."""
+    ipam_policy_id: str | None = ...
+    """
+    The ID of the IPAM policy for which to get Amazon Web Services
+    Organizations targets.
+    """
+    filters: list[Filter] | None = ...
+    """One or more filters for the Amazon Web Services Organizations targets."""
+
+class GetIpamPolicyOrganizationTargetsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamPolicyOrganizationTargetsInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    max_results: int | None
+    """The maximum number of results to return in a single call."""
+    next_token: str | None
+    """The token for the next page of results."""
+    ipam_policy_id: str | None
+    """
+    The ID of the IPAM policy for which to get Amazon Web Services
+    Organizations targets.
+    """
+    filters: Sequence[Filter | FilterDict] | None
+    """One or more filters for the Amazon Web Services Organizations targets."""
+
+@dataclass(kw_only=True)
+class GetIpamPolicyOrganizationTargetsOutput(_SerdeShape):
+    """Dataclass for GetIpamPolicyOrganizationTargetsOutput structure."""
+
+    organization_targets: list[IpamPolicyOrganizationTarget] | None = ...
+    """
+    The IDs of the Amazon Web Services Organizations targets.
+
+    A target can be an individual Amazon Web Services account or an entity
+    within an Amazon Web Services Organization to which an IPAM policy can
+    be applied.
+    """
+    next_token: str | None = ...
+    """The token to use to retrieve the next page of results."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamPoolAllocationsInput(_SerdeShape):
+    """Dataclass for GetIpamPoolAllocationsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_pool_id: str | None = ...
+    """The ID of the IPAM pool you want to see the allocations for."""
+    ipam_pool_allocation_id: str | None = ...
+    """The ID of the allocation."""
+    filters: list[Filter] | None = ...
+    """
+    One or more filters for the request. For more information about
+    filtering, see [Filtering CLI
+    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
+    """
+    max_results: int | None = ...
+    """The maximum number of results you would like returned per page."""
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamPoolAllocationsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamPoolAllocationsInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_pool_id: str | None
+    """The ID of the IPAM pool you want to see the allocations for."""
+    ipam_pool_allocation_id: str | None
+    """The ID of the allocation."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters for the request. For more information about
+    filtering, see [Filtering CLI
+    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
+    """
+    max_results: int | None
+    """The maximum number of results you would like returned per page."""
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamPoolAllocationsOutput(_SerdeShape):
+    """Dataclass for GetIpamPoolAllocationsOutput structure."""
+
+    ipam_pool_allocations: list[IpamPoolAllocation] | None = ...
+    """The IPAM pool allocations you want information on."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class GetIpamPoolCidrsInput(_SerdeShape):
+    """Dataclass for GetIpamPoolCidrsInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_pool_id: str | None = ...
+    """The ID of the IPAM pool you want the CIDR for."""
+    filters: list[Filter] | None = ...
+    """
+    One or more filters for the request. For more information about
+    filtering, see [Filtering CLI
+    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
+    """
+    max_results: int | None = ...
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None = ...
+    """The token for the next page of results."""
+
+class GetIpamPoolCidrsInputDict(TypedDict, total=False):
+    """Dictionary form of `GetIpamPoolCidrsInput`."""
+
+    dry_run: bool | None
+    """
+    A check for whether you have the required permissions for the action
+    without actually making the request and provides an error response. If
+    you have the required permissions, the error response is
+    `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    """
+    ipam_pool_id: str | None
+    """The ID of the IPAM pool you want the CIDR for."""
+    filters: Sequence[Filter | FilterDict] | None
+    """
+    One or more filters for the request. For more information about
+    filtering, see [Filtering CLI
+    output](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html).
+    """
+    max_results: int | None
+    """
+    The maximum number of items to return for this request. To get the next
+    page of items, make another request with the token returned in the
+    output. For more information, see
+    [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+    """
+    next_token: str | None
+    """The token for the next page of results."""
+
+@dataclass(kw_only=True)
+class GetIpamPoolCidrsOutput(_SerdeShape):
+    """Dataclass for GetIpamPoolCidrsOutput structure."""
+
+    ipam_pool_cidrs: list[IpamPoolCidr] | None = ...
+    """Information about the CIDRs provisioned to an IPAM pool."""
+    next_token: str | None = ...
+    """
+    The token to use to retrieve the next page of results. This value is
+    `null` when there are no more results to return.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
 
 @dataclass(kw_only=True)
 class GetIpamPrefixListResolverRulesInput(_SerdeShape):
@@ -3964,6 +4419,21 @@ class Image(_SerdeShape):
     The instance type specification for the AMI, which defines which
     instance types are compatible with this image.
     """
+    owner_organization_paths: list[OwnerOrganizationPath] | None = ...
+    """
+    The organization path of the account that owns the AMI, as it was when
+    the AMI was created, in the format of the `aws:PrincipalOrgPaths`
+    condition key. When present, the list contains one path. Amazon EC2
+    records the path when the owning account creates the AMI, if the
+    account's organization has image organization path stamping enabled in
+    that Amazon Web Services Region. The path doesn't change if the account
+    later moves to another organizational unit or organization, and Amazon
+    EC2 doesn't add it to AMIs that already exist.
+
+    For more information, see [Organization path on
+    AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html)
+    in the *Amazon EC2 User Guide*.
+    """
     image_id: str | None = ...
     """The ID of the AMI."""
     image_location: str | None = ...
@@ -4071,6 +4541,15 @@ class ImageCriterion(_SerdeShape):
     - 12-digit account ID: Allow AMIs created by this account. One or more
       account IDs can be specified.
 
+    - Organization path: Allow AMIs whose owning account is in the specified
+      organization or organizational unit (OU). Use the format of the
+      `aws:PrincipalOrgPaths` condition key, for example `o-123/*` for an
+      organization or `o-123/r-xxx/ou-def/` for an OU. An AMI matches only
+      if it has an organization path. For more information, see [Allow AMIs
+      by organization
+      path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
+      in the *Amazon EC2 User Guide*.
+
     - `none`: Allow AMIs created by your own account only.
 
     Maximum: 200 values
@@ -4166,6 +4645,15 @@ class ImageCriterionRequest(_SerdeShape):
     - 12-digit account ID: Allow AMIs created by the specified accounts. One
       or more account IDs can be specified.
 
+    - Organization path: Allow AMIs whose owning account is in the specified
+      organization or organizational unit (OU). Use the format of the
+      `aws:PrincipalOrgPaths` condition key, for example `o-123/*` for an
+      organization or `o-123/r-xxx/ou-def/` for an OU. An AMI matches only
+      if it has an organization path. For more information, see [Allow AMIs
+      by organization
+      path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
+      in the *Amazon EC2 User Guide*.
+
     - `none`: Allow AMIs created by your own account only. When `none` is
       specified, no other values can be specified.
 
@@ -4239,6 +4727,15 @@ class ImageCriterionRequestDict(TypedDict, total=False):
 
     - 12-digit account ID: Allow AMIs created by the specified accounts. One
       or more account IDs can be specified.
+
+    - Organization path: Allow AMIs whose owning account is in the specified
+      organization or organizational unit (OU). Use the format of the
+      `aws:PrincipalOrgPaths` condition key, for example `o-123/*` for an
+      organization or `o-123/r-xxx/ou-def/` for an OU. An AMI matches only
+      if it has an organization path. For more information, see [Allow AMIs
+      by organization
+      path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
+      in the *Amazon EC2 User Guide*.
 
     - `none`: Allow AMIs created by your own account only. When `none` is
       specified, no other values can be specified.
@@ -9397,343 +9894,3 @@ class InstanceSecondaryInterfaceIpv6AddressRequestDict(TypedDict, total=False):
 
     ipv6_address: str | None
     """The IPv6 address."""
-
-@dataclass(kw_only=True)
-class InstanceSecondaryInterfacePrivateIpAddress(_SerdeShape):
-    """Describes a private IPv4 address for a secondary interface."""
-
-    private_ip_address: str | None = ...
-    """The private IPv4 address."""
-
-@dataclass(kw_only=True)
-class InstanceSecondaryInterfacePrivateIpAddressRequest(_SerdeShape):
-    """Describes a private IPv4 address for a secondary interface request."""
-
-    private_ip_address: str | None = ...
-    """The private IPv4 address."""
-
-class InstanceSecondaryInterfacePrivateIpAddressRequestDict(TypedDict, total=False):
-    """Dictionary form of `InstanceSecondaryInterfacePrivateIpAddressRequest`."""
-
-    private_ip_address: str | None
-    """The private IPv4 address."""
-
-@dataclass(kw_only=True)
-class InstanceSecondaryInterfaceSpecificationRequest(_SerdeShape):
-    """Describes a secondary interface specification for launching an instance."""
-
-    delete_on_termination: bool | None = ...
-    """
-    Indicates whether the secondary interface is deleted when the instance
-    is terminated.
-
-    The only supported value for this field is `true`.
-    """
-    device_index: int | None = ...
-    """The device index for the secondary interface attachment."""
-    private_ip_addresses: (
-        list[InstanceSecondaryInterfacePrivateIpAddressRequest] | None
-    ) = ...
-    """The private IPv4 addresses to assign to the secondary interface."""
-    private_ip_address_count: int | None = ...
-    """
-    The number of private IPv4 addresses to assign to the secondary
-    interface.
-    """
-    ipv6_addresses: list[InstanceSecondaryInterfaceIpv6AddressRequest] | None = ...
-    """
-    The IPv6 addresses to assign to the secondary interface. You can specify
-    this parameter only for a secondary interface in an IPv6 secondary
-    subnet. You can't specify both `Ipv6Addresses` and `Ipv6AddressCount`.
-    Supported only for `virtual-edge` secondary networks.
-    """
-    ipv6_address_count: int | None = ...
-    """
-    The number of IPv6 addresses to assign to the secondary interface. The
-    value must be greater than 0. You can specify this parameter only for a
-    secondary interface in an IPv6 secondary subnet. You can't specify both
-    `Ipv6Addresses` and `Ipv6AddressCount`. Supported only for
-    `virtual-edge` secondary networks.
-    """
-    secondary_subnet_id: str | None = ...
-    """The ID of the secondary subnet."""
-    interface_type: str | None = ...
-    """The type of secondary interface."""
-    network_card_index: int | None = ...
-    """
-    The index of the network card. The network card must support secondary
-    interfaces.
-    """
-    ena_queue_count: int | None = ...
-    """
-    The number of ENA queues to create for the secondary interface. The
-    value must be a power of 2 and can't exceed the maximum for each
-    interface. The total for the interfaces on a network card can't exceed
-    the network card's maximum. If you don't specify a value, Amazon EC2
-    uses the network card's default. Supported only for `virtual-edge`
-    secondary networks.
-    """
-    vlan_mode: str | None = ...
-    """
-    The VLAN mode of the secondary interface. Required for secondary
-    interfaces in `virtual-edge` secondary networks, and not supported for
-    secondary interfaces in `rdma` secondary networks.
-    """
-
-class InstanceSecondaryInterfaceSpecificationRequestDict(TypedDict, total=False):
-    """Dictionary form of `InstanceSecondaryInterfaceSpecificationRequest`."""
-
-    delete_on_termination: bool | None
-    """
-    Indicates whether the secondary interface is deleted when the instance
-    is terminated.
-
-    The only supported value for this field is `true`.
-    """
-    device_index: int | None
-    """The device index for the secondary interface attachment."""
-    private_ip_addresses: (
-        Sequence[
-            InstanceSecondaryInterfacePrivateIpAddressRequest
-            | InstanceSecondaryInterfacePrivateIpAddressRequestDict
-        ]
-        | None
-    )
-    """The private IPv4 addresses to assign to the secondary interface."""
-    private_ip_address_count: int | None
-    """
-    The number of private IPv4 addresses to assign to the secondary
-    interface.
-    """
-    ipv6_addresses: (
-        Sequence[
-            InstanceSecondaryInterfaceIpv6AddressRequest
-            | InstanceSecondaryInterfaceIpv6AddressRequestDict
-        ]
-        | None
-    )
-    """
-    The IPv6 addresses to assign to the secondary interface. You can specify
-    this parameter only for a secondary interface in an IPv6 secondary
-    subnet. You can't specify both `Ipv6Addresses` and `Ipv6AddressCount`.
-    Supported only for `virtual-edge` secondary networks.
-    """
-    ipv6_address_count: int | None
-    """
-    The number of IPv6 addresses to assign to the secondary interface. The
-    value must be greater than 0. You can specify this parameter only for a
-    secondary interface in an IPv6 secondary subnet. You can't specify both
-    `Ipv6Addresses` and `Ipv6AddressCount`. Supported only for
-    `virtual-edge` secondary networks.
-    """
-    secondary_subnet_id: str | None
-    """The ID of the secondary subnet."""
-    interface_type: str | None
-    """The type of secondary interface."""
-    network_card_index: int | None
-    """
-    The index of the network card. The network card must support secondary
-    interfaces.
-    """
-    ena_queue_count: int | None
-    """
-    The number of ENA queues to create for the secondary interface. The
-    value must be a power of 2 and can't exceed the maximum for each
-    interface. The total for the interfaces on a network card can't exceed
-    the network card's maximum. If you don't specify a value, Amazon EC2
-    uses the network card's default. Supported only for `virtual-edge`
-    secondary networks.
-    """
-    vlan_mode: str | None
-    """
-    The VLAN mode of the secondary interface. Required for secondary
-    interfaces in `virtual-edge` secondary networks, and not supported for
-    secondary interfaces in `rdma` secondary networks.
-    """
-
-@dataclass(kw_only=True)
-class InstanceSpecification(_SerdeShape):
-    """The instance details to specify which volumes should be snapshotted."""
-
-    instance_id: str | None = ...
-    """The instance to specify which volumes should be snapshotted."""
-    exclude_boot_volume: bool | None = ...
-    """Excludes the root volume from being snapshotted."""
-    exclude_data_volume_ids: list[str] | None = ...
-    """
-    The IDs of the data (non-root) volumes to exclude from the multi-volume
-    snapshot set. If you specify the ID of the root volume, the request
-    fails. To exclude the root volume, use **ExcludeBootVolume**.
-
-    You can specify up to 40 volume IDs per request.
-    """
-
-class InstanceSpecificationDict(TypedDict, total=False):
-    """Dictionary form of `InstanceSpecification`."""
-
-    instance_id: str | None
-    """The instance to specify which volumes should be snapshotted."""
-    exclude_boot_volume: bool | None
-    """Excludes the root volume from being snapshotted."""
-    exclude_data_volume_ids: Sequence[str] | None
-    """
-    The IDs of the data (non-root) volumes to exclude from the multi-volume
-    snapshot set. If you specify the ID of the root volume, the request
-    fails. To exclude the root volume, use **ExcludeBootVolume**.
-
-    You can specify up to 40 volume IDs per request.
-    """
-
-@dataclass(kw_only=True)
-class InstanceState(_SerdeShape):
-    """Describes the current state of an instance."""
-
-    code: int | None = ...
-    """
-    The state of the instance as a 16-bit unsigned integer.
-
-    The high byte is all of the bits between 2^8 and (2^16)-1, which
-    equals decimal values between 256 and 65,535. These numerical values are
-    used for internal purposes and should be ignored.
-
-    The low byte is all of the bits between 2^0 and (2^8)-1, which equals
-    decimal values between 0 and 255.
-
-    The valid values for instance-state-code will all be in the range of the
-    low byte and they are:
-
-    - `0` : `pending`
-
-    - `16` : `running`
-
-    - `32` : `shutting-down`
-
-    - `48` : `terminated`
-
-    - `64` : `stopping`
-
-    - `80` : `stopped`
-
-    You can ignore the high byte value by zeroing out all of the bits above
-    2^8 or 256 in decimal.
-    """
-    name: str | None = ...
-    """The current state of the instance."""
-
-@dataclass(kw_only=True)
-class InstanceStateChange(_SerdeShape):
-    """Describes an instance state change."""
-
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    current_state: InstanceState | None = ...
-    """The current state of the instance."""
-    previous_state: InstanceState | None = ...
-    """The previous state of the instance."""
-
-class InstanceStateName(UnknownEnumMixin, StrEnum):
-    PENDING = "pending"
-    RUNNING = "running"
-    SHUTTING_DOWN = "shutting-down"
-    TERMINATED = "terminated"
-    STOPPING = "stopping"
-    STOPPED = "stopped"
-
-@dataclass(kw_only=True)
-class InstanceStatus(_SerdeShape):
-    """
-    Describes the status of an instance, including system status, instance
-    status, attached EBS status, application status, and performance status.
-    """
-
-    availability_zone: str | None = ...
-    """The Availability Zone of the instance."""
-    availability_zone_id: str | None = ...
-    """The ID of the Availability Zone of the instance."""
-    outpost_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Outpost."""
-    operator: OperatorResponse | None = ...
-    """The service provider that manages the instance."""
-    events: list[InstanceStatusEvent] | None = ...
-    """Any scheduled events associated with the instance."""
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    instance_state: InstanceState | None = ...
-    """
-    The intended state of the instance. DescribeInstanceStatus requires that
-    an instance be in the `running` state.
-    """
-    instance_status: InstanceStatusSummary | None = ...
-    """
-    Reports impaired functionality that stems from issues internal to the
-    instance, such as impaired reachability.
-    """
-    system_status: InstanceStatusSummary | None = ...
-    """
-    Reports impaired functionality that stems from issues related to the
-    systems that support an instance, such as hardware failures and network
-    connectivity problems.
-    """
-    attached_ebs_status: EbsStatusSummary | None = ...
-    """
-    Reports impaired functionality that stems from an attached Amazon EBS
-    volume that is unreachable and unable to complete I/O operations.
-    """
-    application_status: ApplicationStatusSummary | None = ...
-    """Reports the application-level health status for the instance."""
-    performance_status: PerformanceStatusSummary | None = ...
-    """
-    Reports the performance-related health status for the instance. This
-    information is returned only when performance status checks are enabled
-    for the instance.
-    """
-
-@dataclass(kw_only=True)
-class InstanceStatusDetails(_SerdeShape):
-    """Describes the instance status."""
-
-    impaired_since: datetime | None = ...
-    """
-    The time when a status check failed. For an instance that was launched
-    and impaired, this is the time when the instance was launched.
-    """
-    name: str | None = ...
-    """The type of instance status."""
-    status: str | None = ...
-    """The status."""
-
-@dataclass(kw_only=True)
-class InstanceStatusEvent(_SerdeShape):
-    """Describes a scheduled event for an instance."""
-
-    instance_event_id: str | None = ...
-    """The ID of the event."""
-    code: str | None = ...
-    """The event code."""
-    description: str | None = ...
-    """
-    A description of the event.
-
-    After a scheduled event is completed, it can still be described for up
-    to a week. If the event has been completed, this description starts with
-    the following text: [Completed].
-    """
-    not_after: datetime | None = ...
-    """The latest scheduled end time for the event."""
-    not_before: datetime | None = ...
-    """The earliest scheduled start time for the event."""
-    not_before_deadline: datetime | None = ...
-    """The deadline for starting the event."""
-
-@dataclass(kw_only=True)
-class InstanceStatusSummary(_SerdeShape):
-    """Describes the status of an instance."""
-
-    details: list[InstanceStatusDetails] | None = ...
-    """The system instance health or application instance health."""
-    status: str | None = ...
-    """The status."""
-
-class InstanceStorageEncryptionSupport(UnknownEnumMixin, StrEnum):
-    UNSUPPORTED = "unsupported"
-    REQUIRED = "required"

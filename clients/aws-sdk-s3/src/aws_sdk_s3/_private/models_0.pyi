@@ -13534,7 +13534,8 @@ class GetPartOutput(_SerdeShape):
 
     Note:
         For completed multipart uploads, `GetPart` doesn't support the
-        `GLACIER`, `DEEP_ARCHIVE`, or `INTELLIGENT_TIERING` storage classes.
+        `GLACIER`, `DEEP_ARCHIVE`, or objects in the Archive Access tier or Deep
+        Archive Access tier of the `INTELLIGENT_TIERING` storage classes.
     """
     request_charged: str | None = ...
     """

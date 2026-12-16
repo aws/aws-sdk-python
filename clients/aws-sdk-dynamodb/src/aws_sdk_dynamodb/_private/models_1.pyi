@@ -1043,7 +1043,7 @@ class ScanOutput(_SerdeShape):
     in this array consists of an attribute name and the value for that
     attribute.
     """
-    count: int = ...
+    count: int | None = ...
     """
     The number of items in the response.
 
@@ -1054,7 +1054,7 @@ class ScanOutput(_SerdeShape):
     If you did not use a filter in the request, then `Count` is the same as
     `ScannedCount`.
     """
-    scanned_count: int = ...
+    scanned_count: int | None = ...
     """
     The number of items evaluated, before any `ScanFilter` is applied. A
     high `ScannedCount` value with few, or no, `Count` results indicates an
@@ -1106,7 +1106,7 @@ class SearchResultItem(_SerdeShape):
     A map of attribute names to `AttributeValue` objects, representing the
     projected attributes of the item returned by the vector search.
     """
-    score: float = ...
+    score: float | None = ...
     """
     The similarity score for this item relative to the search vector. The
     interpretation depends on the distance function configured for the

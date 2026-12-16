@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -26,7 +26,11 @@ from ..models import (
     _InvokeAgentRuntimeCommandStreamOutputDeserializer,
     _InvokeHarnessStreamOutputDeserializer,
 )
-from .config import AsyncBedrockAgentCoreConfig, Plugin
+from .config import (
+    AsyncBedrockAgentCoreConfig,
+    AsyncBedrockAgentCoreConfigOverrides,
+    Plugin,
+)
 
 from typing import TYPE_CHECKING
 
@@ -124,6 +128,14 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
     Services services.
     """
 
+    def __init__(
+        self,
+        config: AsyncBedrockAgentCoreConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncBedrockAgentCoreConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
+
     @_overload
     async def authorize_payment_intent(
         self,
@@ -143,16 +155,14 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.AuthorizePaymentIntentInputDict],
     ) -> AuthorizePaymentIntentOutput:
         """
-        Authorize a payment intent with its stored payment connector. Completes
-        provider authorization and transitions the intent to AUTHORIZED
-        (captureStrategy=FUTURE --- funds held) or CAPTURED
-        (captureStrategy=INSTANT --- funds captured). For Stripe this is a
-        server-side verify of the browser-confirmed authorization; for
-        PayPal/Amazon Pay it is a mandatory server call that produces the
-        authorization/charge-permission. The partnerCallbackResult varies by
-        partner: - Stripe: not required (confirmed client-side) - PayPal: not
-        required - Amazon Pay: amazonCheckoutSessionId (required)
-        Authentication: IAM or OAuth
+        Authorizes a payment intent with its payment connector. For the `FUTURE`
+        capture strategy, the funds are held and the payment intent moves to
+        `AUTHORIZED`. For the `INSTANT` capture strategy, the funds are captured
+        and the payment intent moves to `CAPTURED`.
+
+        For Stripe, this operation verifies the authorization that the buyer
+        confirmed in the browser. For PayPal and Amazon Pay, this operation
+        creates the authorization with the payment provider.
 
         Args:
             plugins:
@@ -323,11 +333,14 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.CancelPaymentIntentInputDict],
     ) -> CancelPaymentIntentOutput:
         """
-        Cancel a payment intent. Cancels an intent that has not been captured: a
-        pre-authorization intent is abandoned (CANCELLED), and an authorized
-        (held) intent has its authorization released / voided. Terminal intents
-        (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
-        Authentication: IAM or OAuth
+        Cancels a payment intent that hasn't been captured. You can cancel a
+        payment intent in the `CREATED`, `INITIATED`, or `AUTHORIZED` status. A
+        payment intent that the payment provider has authorized has its
+        authorization released (voided). The payment intent moves to
+        `CANCELLED`.
+
+        Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the
+        `SETUP` capture strategy, cancellation is supported for Stripe only.
 
         Args:
             plugins:
@@ -369,18 +382,25 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.CapturePaymentIntentInputDict],
     ) -> CapturePaymentIntentOutput:
         """
-        Capture previously-authorized funds for a payment intent (FUTURE capture
-        strategy). Settles funds held at Authorize using the intent's
-        partnerAuthorizationReference. Transitions the intent to CAPTURED
-        (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents
-        (already captured at Authorize). Supported for Stripe and PayPal. If the
-        provider accepts the capture but has not settled it yet (e.g. PayPal
-        capture status PENDING), the capture is returned with status
-        CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and
-        the intent status is unchanged. Do not retry with a new clientToken: the
-        capture already exists at the provider. Any later CapturePaymentIntent
-        call first refreshes pending captures, and GetPaymentIntent lists them.
-        Authentication: IAM or OAuth
+        Captures funds for a payment intent. For the `FUTURE` capture strategy,
+        this operation captures funds that were held at authorization. For the
+        `SETUP` capture strategy, it charges the saved payment method
+        off-session. You don't call this operation for the `INSTANT` capture
+        strategy, which captures the funds at authorization.
+
+        The payment intent moves to `CAPTURED` when the full amount is captured,
+        or to `PARTIALLY_CAPTURED` when part of it is. Supported for Stripe,
+        PayPal, and Amazon Pay payment connectors. Amazon Pay supports one
+        capture per authorization.
+
+        If the payment provider accepts the capture but hasn't settled it yet,
+        for example a PayPal capture with the status `PENDING`, the capture is
+        returned with the status `CAPTURE_PENDING`. A pending capture isn't
+        counted in the payment intent's `capturedAmount`, and the payment
+        intent status doesn't change. Don't retry with a new `clientToken`,
+        because the capture already exists with the payment provider. Later
+        `CapturePaymentIntent` calls refresh pending captures, and
+        `GetPaymentIntent` lists them.
 
         Args:
             plugins:
@@ -509,8 +529,9 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.CreateBuyerApprovalUrlInputDict],
     ) -> CreateBuyerApprovalUrlOutput:
         """
-        Create an opaque URL for collecting buyer approval of the current
-        PaymentIntent version. Authentication: IAM or OAuth
+        Creates a URL that the buyer opens to approve the current version of a
+        payment intent. The URL is opaque, and it must first be opened before
+        the time in `expiresAt`.
 
         Args:
             plugins:
@@ -642,11 +663,14 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.CreatePaymentIntentInputDict],
     ) -> CreatePaymentIntentOutput:
         """
-        Create a new payment intent. A payment intent represents a customer's
-        intention to make a payment. It captures the checkout details (line
-        items, total amount, return URL) and serves as the entry point for the
-        traditional payment flow before a specific connector is selected.
-        Authentication: IAM or OAuth
+        Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create
+        and manage payment intents, which represent a buyer's intention to pay
+        a merchant. `CreatePaymentIntent` creates a payment intent that records
+        the checkout details, such as the line items, the total amount, and the
+        return URL, and the payment connector that processes the payment.
+
+        Before the payment can proceed, the buyer approves the payment intent
+        through the URL that `CreateBuyerApprovalUrl` returns.
 
         Args:
             plugins:
@@ -1665,8 +1689,8 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.GetPaymentIntentInputDict],
     ) -> GetPaymentIntentOutput:
         """
-        Get a payment intent by ID. Returns the full payment intent record from
-        the database. Authentication: IAM or OAuth
+        Gets a payment intent, including its checkout details, status, and
+        captures.
 
         Args:
             plugins:
@@ -2093,11 +2117,11 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
         **kwargs: _Unpack[_models.InitiatePaymentIntentInputDict],
     ) -> InitiatePaymentIntentOutput:
         """
-        Initiate the approved payment intent with its stored payment connector.
-        Creates a partner-side payment session only after Buyer Approval is
-        confirmed for the current PaymentIntent version. The connector is
-        selected at CreatePaymentIntent and loaded by the service.
-        Authentication: IAM or OAuth
+        Initiates a payment intent with its payment connector after the buyer
+        approves it. This operation creates a payment session with the payment
+        provider, and it succeeds only after buyer approval is confirmed for the
+        current version of the payment intent. The payment connector is the one
+        that you specified when you created the payment intent.
 
         Args:
             plugins:
@@ -4802,8 +4826,8 @@ class AsyncBedrockAgentCoreClient(AsyncAwsClient[AsyncBedrockAgentCoreConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncBedrockAgentCoreConfig:
-        return await AsyncBedrockAgentCoreConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncBedrockAgentCoreConfig:
+        return await AsyncBedrockAgentCoreConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncBedrockAgentCoreConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

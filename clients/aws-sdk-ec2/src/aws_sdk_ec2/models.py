@@ -224,6 +224,8 @@ _registry = ModelRegistry(
         "AvailabilityZoneState": "AVAILABILITY_ZONE_STATE",
         "AvailabilityZoneSubGeography": "AVAILABILITY_ZONE_SUB_GEOGRAPHY",
         "AvailableCapacity": "AVAILABLE_CAPACITY",
+        "AwsOrganizationsFeature": "AWS_ORGANIZATIONS_FEATURE",
+        "AwsOrganizationsFeatureStateValue": "AWS_ORGANIZATIONS_FEATURE_STATE_VALUE",
         "BandwidthWeightingType": "BANDWIDTH_WEIGHTING_TYPE",
         "BareMetal": "BARE_METAL",
         "BaselineEbsBandwidthMbps": "BASELINE_EBS_BANDWIDTH_MBPS",
@@ -1394,6 +1396,10 @@ _registry = ModelRegistry(
         "DisableApplicationStatusCheckSuppressionOutput": "DISABLE_APPLICATION_STATUS_CHECK_SUPPRESSION_OUTPUT",
         "DisableAwsNetworkPerformanceMetricSubscriptionInput": "DISABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION_INPUT",
         "DisableAwsNetworkPerformanceMetricSubscriptionOutput": "DISABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION_OUTPUT",
+        "DisableAwsOrganizationsFeatureInput": "DISABLE_AWS_ORGANIZATIONS_FEATURE_INPUT",
+        "DisableAwsOrganizationsFeatureOutput": "DISABLE_AWS_ORGANIZATIONS_FEATURE_OUTPUT",
+        "DisableAwsOrganizationsManagementInput": "DISABLE_AWS_ORGANIZATIONS_MANAGEMENT_INPUT",
+        "DisableAwsOrganizationsManagementOutput": "DISABLE_AWS_ORGANIZATIONS_MANAGEMENT_OUTPUT",
         "DisableCapacityManagerInput": "DISABLE_CAPACITY_MANAGER_INPUT",
         "DisableCapacityManagerOutput": "DISABLE_CAPACITY_MANAGER_OUTPUT",
         "DisableEbsEncryptionByDefaultInput": "DISABLE_EBS_ENCRYPTION_BY_DEFAULT_INPUT",
@@ -1527,6 +1533,10 @@ _registry = ModelRegistry(
         "EnableApplicationStatusCheckSuppressionOutput": "ENABLE_APPLICATION_STATUS_CHECK_SUPPRESSION_OUTPUT",
         "EnableAwsNetworkPerformanceMetricSubscriptionInput": "ENABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION_INPUT",
         "EnableAwsNetworkPerformanceMetricSubscriptionOutput": "ENABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION_OUTPUT",
+        "EnableAwsOrganizationsFeatureInput": "ENABLE_AWS_ORGANIZATIONS_FEATURE_INPUT",
+        "EnableAwsOrganizationsFeatureOutput": "ENABLE_AWS_ORGANIZATIONS_FEATURE_OUTPUT",
+        "EnableAwsOrganizationsManagementInput": "ENABLE_AWS_ORGANIZATIONS_MANAGEMENT_INPUT",
+        "EnableAwsOrganizationsManagementOutput": "ENABLE_AWS_ORGANIZATIONS_MANAGEMENT_OUTPUT",
         "EnableCapacityManagerInput": "ENABLE_CAPACITY_MANAGER_INPUT",
         "EnableCapacityManagerOutput": "ENABLE_CAPACITY_MANAGER_OUTPUT",
         "EnableEbsEncryptionByDefaultInput": "ENABLE_EBS_ENCRYPTION_BY_DEFAULT_INPUT",
@@ -1698,6 +1708,8 @@ _registry = ModelRegistry(
         "GetAssociatedIpv6PoolCidrsOutput": "GET_ASSOCIATED_IPV6_POOL_CIDRS_OUTPUT",
         "GetAwsNetworkPerformanceDataInput": "GET_AWS_NETWORK_PERFORMANCE_DATA_INPUT",
         "GetAwsNetworkPerformanceDataOutput": "GET_AWS_NETWORK_PERFORMANCE_DATA_OUTPUT",
+        "GetAwsOrganizationsFeatureStateInput": "GET_AWS_ORGANIZATIONS_FEATURE_STATE_INPUT",
+        "GetAwsOrganizationsFeatureStateOutput": "GET_AWS_ORGANIZATIONS_FEATURE_STATE_OUTPUT",
         "GetCapacityManagerAttributesInput": "GET_CAPACITY_MANAGER_ATTRIBUTES_INPUT",
         "GetCapacityManagerAttributesOutput": "GET_CAPACITY_MANAGER_ATTRIBUTES_OUTPUT",
         "GetCapacityManagerMetricDataInput": "GET_CAPACITY_MANAGER_METRIC_DATA_INPUT",
@@ -2557,6 +2569,7 @@ _registry = ModelRegistry(
         "OperatorResponse": "OPERATOR_RESPONSE",
         "OutpostLag": "OUTPOST_LAG",
         "OutputFormat": "OUTPUT_FORMAT",
+        "OwnerOrganizationPath": "OWNER_ORGANIZATION_PATH",
         "PacketHeaderStatement": "PACKET_HEADER_STATEMENT",
         "PacketHeaderStatementRequest": "PACKET_HEADER_STATEMENT_REQUEST",
         "PartitionLoadFrequency": "PARTITION_LOAD_FREQUENCY",
@@ -3260,6 +3273,8 @@ _registry = ModelRegistry(
         "VolumeFailoverInfo": "VOLUME_FAILOVER_INFO",
         "VolumeModification": "VOLUME_MODIFICATION",
         "VolumeModificationState": "VOLUME_MODIFICATION_STATE",
+        "VolumePlacement": "VOLUME_PLACEMENT",
+        "VolumePlacementResponse": "VOLUME_PLACEMENT_RESPONSE",
         "VolumeRecycleBinInfo": "VOLUME_RECYCLE_BIN_INFO",
         "VolumeState": "VOLUME_STATE",
         "VolumeStatusAction": "VOLUME_STATUS_ACTION",
@@ -3534,6 +3549,8 @@ _registry = ModelRegistry(
             "AvailabilityZoneState",
             "AvailabilityZoneSubGeography",
             "AvailableCapacity",
+            "AwsOrganizationsFeature",
+            "AwsOrganizationsFeatureStateValue",
             "BandwidthWeightingType",
             "BareMetal",
             "BaselineEbsBandwidthMbps",
@@ -4704,6 +4721,10 @@ _registry = ModelRegistry(
             "DisableApplicationStatusCheckSuppressionOutput",
             "DisableAwsNetworkPerformanceMetricSubscriptionInput",
             "DisableAwsNetworkPerformanceMetricSubscriptionOutput",
+            "DisableAwsOrganizationsFeatureInput",
+            "DisableAwsOrganizationsFeatureOutput",
+            "DisableAwsOrganizationsManagementInput",
+            "DisableAwsOrganizationsManagementOutput",
             "DisableCapacityManagerInput",
             "DisableCapacityManagerOutput",
             "DisableEbsEncryptionByDefaultInput",
@@ -4842,6 +4863,10 @@ _registry = ModelRegistry(
             "EnableApplicationStatusCheckSuppressionOutput",
             "EnableAwsNetworkPerformanceMetricSubscriptionInput",
             "EnableAwsNetworkPerformanceMetricSubscriptionOutput",
+            "EnableAwsOrganizationsFeatureInput",
+            "EnableAwsOrganizationsFeatureOutput",
+            "EnableAwsOrganizationsManagementInput",
+            "EnableAwsOrganizationsManagementOutput",
             "EnableCapacityManagerInput",
             "EnableCapacityManagerOutput",
             "EnableEbsEncryptionByDefaultInput",
@@ -5008,6 +5033,8 @@ _registry = ModelRegistry(
             "GetAssociatedIpv6PoolCidrsOutput",
             "GetAwsNetworkPerformanceDataInput",
             "GetAwsNetworkPerformanceDataOutput",
+            "GetAwsOrganizationsFeatureStateInput",
+            "GetAwsOrganizationsFeatureStateOutput",
             "GetCapacityManagerAttributesInput",
             "GetCapacityManagerAttributesOutput",
             "GetCapacityManagerMetricDataInput",
@@ -5867,6 +5894,7 @@ _registry = ModelRegistry(
             "OperatorResponse",
             "OutpostLag",
             "OutputFormat",
+            "OwnerOrganizationPath",
             "PacketHeaderStatement",
             "PacketHeaderStatementRequest",
             "PartitionLoadFrequency",
@@ -6569,6 +6597,8 @@ _registry = ModelRegistry(
             "VolumeFailoverInfo",
             "VolumeModification",
             "VolumeModificationState",
+            "VolumePlacement",
+            "VolumePlacementResponse",
             "VolumeRecycleBinInfo",
             "VolumeState",
             "VolumeStatusAction",
@@ -7171,6 +7201,8 @@ _operation_names = (
     "DISABLE_ALLOWED_IMAGES_SETTINGS",
     "DISABLE_APPLICATION_STATUS_CHECK_SUPPRESSION",
     "DISABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION",
+    "DISABLE_AWS_ORGANIZATIONS_FEATURE",
+    "DISABLE_AWS_ORGANIZATIONS_MANAGEMENT",
     "DISABLE_CAPACITY_MANAGER",
     "DISABLE_EBS_ENCRYPTION_BY_DEFAULT",
     "DISABLE_FAST_LAUNCH",
@@ -7214,6 +7246,8 @@ _operation_names = (
     "ENABLE_ALLOWED_IMAGES_SETTINGS",
     "ENABLE_APPLICATION_STATUS_CHECK_SUPPRESSION",
     "ENABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION",
+    "ENABLE_AWS_ORGANIZATIONS_FEATURE",
+    "ENABLE_AWS_ORGANIZATIONS_MANAGEMENT",
     "ENABLE_CAPACITY_MANAGER",
     "ENABLE_EBS_ENCRYPTION_BY_DEFAULT",
     "ENABLE_FAST_LAUNCH",
@@ -7246,6 +7280,7 @@ _operation_names = (
     "GET_ASSOCIATED_ENCLAVE_CERTIFICATE_IAM_ROLES",
     "GET_ASSOCIATED_IPV6_POOL_CIDRS",
     "GET_AWS_NETWORK_PERFORMANCE_DATA",
+    "GET_AWS_ORGANIZATIONS_FEATURE_STATE",
     "GET_CAPACITY_MANAGER_ATTRIBUTES",
     "GET_CAPACITY_MANAGER_METRIC_DATA",
     "GET_CAPACITY_MANAGER_METRIC_DIMENSIONS",
@@ -10399,6 +10434,18 @@ _operation_data["DISABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DISABLE_AWS_ORGANIZATIONS_FEATURE"] = (
+    "DISABLE_AWS_ORGANIZATIONS_FEATURE",
+    (),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DISABLE_AWS_ORGANIZATIONS_MANAGEMENT"] = (
+    "DISABLE_AWS_ORGANIZATIONS_MANAGEMENT",
+    (),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DISABLE_CAPACITY_MANAGER"] = (
     "DISABLE_CAPACITY_MANAGER",
     (),
@@ -10653,6 +10700,18 @@ _operation_data["ENABLE_AWS_NETWORK_PERFORMANCE_METRIC_SUBSCRIPTION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["ENABLE_AWS_ORGANIZATIONS_FEATURE"] = (
+    "ENABLE_AWS_ORGANIZATIONS_FEATURE",
+    (),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["ENABLE_AWS_ORGANIZATIONS_MANAGEMENT"] = (
+    "ENABLE_AWS_ORGANIZATIONS_MANAGEMENT",
+    (),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["ENABLE_CAPACITY_MANAGER"] = (
     "ENABLE_CAPACITY_MANAGER",
     (),
@@ -10817,6 +10876,12 @@ _operation_data["GET_ASSOCIATED_IPV6_POOL_CIDRS"] = (
 
 _operation_data["GET_AWS_NETWORK_PERFORMANCE_DATA"] = (
     "GET_AWS_NETWORK_PERFORMANCE_DATA",
+    (),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_AWS_ORGANIZATIONS_FEATURE_STATE"] = (
+    "GET_AWS_ORGANIZATIONS_FEATURE_STATE",
     (),
     ("aws.auth#sigv4",),
 )

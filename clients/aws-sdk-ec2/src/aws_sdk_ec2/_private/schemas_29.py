@@ -24,7 +24,6 @@ _DR = "DryRun"
 _p = "pending"
 _d = "disabled"
 _smit = "smithy.api#output"
-_OI = "OfferingId"
 _av = "available"
 _St = "State"
 _st = "state"
@@ -70,8 +69,6 @@ _aP = "autoPlacement"
 _CTl = "ClientToken"
 _cTl = "clientToken"
 _HI = "HostIds"
-_HIS = "HostIdSet"
-_hIS = "hostIdSet"
 _AMIT = "AllowsMultipleInstanceTypes"
 _IIm = "ImageId"
 _WK = "WatermarkKey"
@@ -80,13 +77,11 @@ _UIs = "UserId"
 _uI = "userId"
 _RIep = "ReportId"
 _ITI = "ImportTaskId"
-_CC = "CurrencyCode"
-_cC = "currencyCode"
 _SII = "SourceImageId"
 _iIm = "imageId"
 _oAu = "outpostArn"
-_Cou = "Count"
-_cou = "count"
+_Pa = "Path"
+_pat = "path"
 _ITSn = "InstanceTypeSpecification"
 _BDM = "BlockDeviceMapping"
 _HIo = "HostId"
@@ -108,15 +103,15 @@ _AIcc = "AccountIds"
 _AIcco = "AccountId"
 _rIe = "reportId"
 _KI = "KernelId"
+_LCA = "LicenseConfigurationArn"
 _RIa = "RamdiskId"
 _aSS = "amdSevSnp"
+_lCA = "licenseConfigurationArn"
 _kI = "kernelId"
 _cOp = "cpuOptions"
 _SRt = "StateReason"
 _sRt = "stateReason"
 _Ow = "Owner"
-_Dur = "Duration"
-_dur = "duration"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
@@ -141,21 +136,8 @@ _gro = "group"
 _PCro = "ProductCodes"
 _Own = "Owners"
 _Pu = "Public"
-_POa = "PaymentOption"
-_HP = "HourlyPrice"
-_hP = "hourlyPrice"
-_oIf = "offeringId"
-_pOa = "paymentOption"
-_UPp = "UpfrontPrice"
-_uPp = "upfrontPrice"
 _HRI = "HostReservationId"
-_HRo = "HostReservation"
-_End = "End"
-_end = "end"
 _hRI = "hostReservationId"
-_Star = "Start"
-_star = "start"
-_HRSo = "HostReservationSet"
 _DHIes = "DescribeHostsInput"
 _cDHR = "com.amazonaws.ec2#DescribeHostsRequest"
 _filt = "filter"
@@ -326,6 +308,8 @@ _SITu = "SupportedInstanceTypes"
 _sITS = "supportedInstanceTypeSet"
 _UIT = "UnsupportedInstanceTypes"
 _uITS = "unsupportedInstanceTypeSet"
+_OOP = "OwnerOrganizationPath"
+_OOPL = "OwnerOrganizationPathList"
 _DTev = "DeviceType"
 _is__ = "instance_store"
 _is___ = "instance-store"
@@ -382,6 +366,9 @@ _IWS = "ImageWatermarkSet"
 _iWS = "imageWatermarkSet"
 _sRc = "scanResults"
 _iTS = "instanceTypeSpecification"
+_OOPw = "OwnerOrganizationPaths"
+_OOPS = "OwnerOrganizationPathSet"
+_oOPS = "ownerOrganizationPathSet"
 _ILm = "ImageLocation"
 _iL = "imageLocation"
 _iSma = "imageState"
@@ -451,6 +438,8 @@ _ITIL = "ImportTaskIdList"
 _DIITI = "DescribeImportImageTasksInput"
 _cDIITR = "com.amazonaws.ec2#DescribeImportImageTasksRequest"
 _ITIm = "ImportTaskIds"
+_IILCR = "ImportImageLicenseConfigurationResponse"
+_IILSLR = "ImportImageLicenseSpecificationListResponse"
 _DIITO = "DescribeImportImageTasksOutput"
 _cDIITRo = "com.amazonaws.ec2#DescribeImportImageTasksResult"
 _IITm = "ImportImageTasks"
@@ -458,39 +447,6 @@ _IITS = "ImportImageTaskSet"
 _iITS = "importImageTaskSet"
 _DIIT = "DescribeImportImageTasks"
 _ATr = "ArchitectureType"
-
-HOST_RESERVATION: StaticSchema = (
-    18,
-    n0,
-    _HRo,
-    0,
-    (_Cou, _CC, _Dur, _End, _HIS, _HRI, _HP, _IF, _OI, _POa, _Star, _St, _UPp, _Tag),
-    (
-        (lambda: schemas.INTEGER, {_aQN: _Cou, _sN: _cou}),
-        (lambda: schemas.CURRENCY_CODE_VALUES, {_aQN: _CC, _sN: _cC}),
-        (lambda: schemas.INTEGER, {_aQN: _Dur, _sN: _dur}),
-        (lambda: schemas.DATE_TIME, {_aQN: _End, _sN: _end}),
-        (lambda: schemas.RESPONSE_HOST_ID_SET, {_aQN: _HIS, _sN: _hIS}),
-        (lambda: schemas.HOST_RESERVATION_ID, {_aQN: _HRI, _sN: _hRI}),
-        (lambda: schemas.STRING, {_aQN: _HP, _sN: _hP}),
-        (lambda: schemas.STRING, {_aQN: _IF, _sN: _iF}),
-        (lambda: schemas.OFFERING_ID, {_aQN: _OI, _sN: _oIf}),
-        (lambda: schemas.PAYMENT_OPTION, {_aQN: _POa, _sN: _pOa}),
-        (lambda: schemas.DATE_TIME, {_aQN: _Star, _sN: _star}),
-        (lambda: schemas.RESERVATION_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.STRING, {_aQN: _UPp, _sN: _uPp}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
-
-HOST_RESERVATION_SET: StaticSchema = (
-    16,
-    n0,
-    _HRSo,
-    0,
-    (_me,),
-    ((HOST_RESERVATION, {_sN: _i}),),
-)
 
 DESCRIBE_HOSTS_INPUT: StaticSchema = (
     18,
@@ -1260,6 +1216,24 @@ INSTANCE_TYPE_SPECIFICATION: StaticSchema = (
     ),
 )
 
+OWNER_ORGANIZATION_PATH: StaticSchema = (
+    18,
+    n0,
+    _OOP,
+    0,
+    (_Pa,),
+    ((lambda: schemas.STRING, {_aQN: _Pa, _sN: _pat}),),
+)
+
+OWNER_ORGANIZATION_PATH_LIST: StaticSchema = (
+    16,
+    n0,
+    _OOPL,
+    0,
+    (_me,),
+    ((OWNER_ORGANIZATION_PATH, {_sN: _i}),),
+)
+
 DEVICE_TYPE: StaticSchema = (
     14,
     n0,
@@ -1357,6 +1331,7 @@ IMAGE: StaticSchema = (
         _IWm,
         _SRc,
         _ITSn,
+        _OOPw,
         _IIm,
         _ILm,
         _St,
@@ -1400,6 +1375,7 @@ IMAGE: StaticSchema = (
         (IMAGE_WATERMARK_LIST, {_aQN: _IWS, _sN: _iWS}),
         (SCAN_RESULTS, {_aQN: _SRc, _sN: _sRc}),
         (INSTANCE_TYPE_SPECIFICATION, {_aQN: _ITSn, _sN: _iTS}),
+        (OWNER_ORGANIZATION_PATH_LIST, {_aQN: _OOPS, _sN: _oOPS}),
         (lambda: schemas.STRING, {_aQN: _IIm, _sN: _iIm}),
         (lambda: schemas.STRING, {_aQN: _ILm, _sN: _iL}),
         (IMAGE_STATE, {_aQN: _ISma, _sN: _iSma}),
@@ -1716,6 +1692,24 @@ DESCRIBE_IMPORT_IMAGE_TASKS: StaticOperationSchema = (
     DESCRIBE_IMPORT_IMAGE_TASKS_INPUT,
     DESCRIBE_IMPORT_IMAGE_TASKS_OUTPUT,
     (),
+)
+
+IMPORT_IMAGE_LICENSE_CONFIGURATION_RESPONSE: StaticSchema = (
+    18,
+    n0,
+    _IILCR,
+    0,
+    (_LCA,),
+    ((lambda: schemas.STRING, {_aQN: _LCA, _sN: _lCA}),),
+)
+
+IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_RESPONSE: StaticSchema = (
+    16,
+    n0,
+    _IILSLR,
+    0,
+    (_me,),
+    ((IMPORT_IMAGE_LICENSE_CONFIGURATION_RESPONSE, {_sN: _i}),),
 )
 
 ARCHITECTURE_TYPE: StaticSchema = (

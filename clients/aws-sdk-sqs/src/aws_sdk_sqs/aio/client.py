@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -14,7 +14,7 @@ from smithy_core.aio.pagination import AsyncItemPaginator
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncSQSConfig, Plugin
+from .config import AsyncSQSConfig, AsyncSQSConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -96,6 +96,14 @@ class AsyncSQSClient(AsyncAwsClient[AsyncSQSConfig]):
       - [Regions and
         Endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#sqs_region)
     """
+
+    def __init__(
+        self,
+        config: AsyncSQSConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncSQSConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def add_permission(
@@ -1647,8 +1655,8 @@ class AsyncSQSClient(AsyncAwsClient[AsyncSQSConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncSQSConfig:
-        return await AsyncSQSConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncSQSConfig:
+        return await AsyncSQSConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncSQSConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

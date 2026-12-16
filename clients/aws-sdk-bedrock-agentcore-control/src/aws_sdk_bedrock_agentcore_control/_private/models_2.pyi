@@ -511,7 +511,7 @@ class LinkedinOauth2ProviderConfigInput(_SerdeShape):
     The client ID for the LinkedIn OAuth2 provider. This identifier is
     assigned by LinkedIn when you register your application.
     """
-    client_secret: str = ...
+    client_secret: str | None = ...
     """
     The client secret for the LinkedIn OAuth2 provider. This secret is
     assigned by LinkedIn and used along with the client ID to authenticate
@@ -842,7 +842,7 @@ class ListApiKeyCredentialProvidersInput(_SerdeShape):
 
     next_token: str | None = ...
     """Pagination token."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return."""
 
 class ListApiKeyCredentialProvidersInputDict(TypedDict, total=False):
@@ -1814,6 +1814,35 @@ class ListHarnessVersionsOutput(_SerdeShape):
     optional.
     """
 
+class ListingFailureMode(UnknownEnumMixin, StrEnum):
+    """
+    Specifies how the gateway handles an MCP server target that fails during
+    a Model Context Protocol (MCP) list operation. Valid values include:
+
+    - `FAIL_FAST` - The gateway stops listing at the failed target and
+      returns an error without a pagination cursor. Targets after the failed
+      target aren't listed.
+
+    - `SKIP_FAILED` - The gateway skips the failed target and continues
+      listing the remaining targets. The response that skips a target
+      returns no items for that target, includes a pagination cursor, and
+      identifies the skipped target in `_meta.skippedTargets`.
+    """
+
+    FAIL_FAST = "FAIL_FAST"
+    """
+    The gateway stops listing at the failed target and returns an error
+    without a pagination cursor. Targets after the failed target aren't
+    listed.
+    """
+    SKIP_FAILED = "SKIP_FAILED"
+    """
+    The gateway skips the failed target and continues listing the remaining
+    targets. The response that skips a target returns no items for that
+    target, includes a pagination cursor, and identifies the skipped target
+    in `_meta.skippedTargets`.
+    """
+
 class ListingMode(UnknownEnumMixin, StrEnum):
     DEFAULT = "DEFAULT"
     DYNAMIC = "DYNAMIC"
@@ -1822,7 +1851,7 @@ class ListingMode(UnknownEnumMixin, StrEnum):
 class ListMemoriesInput(_SerdeShape):
     """Dataclass for ListMemoriesInput structure."""
 
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 10. The maximum value is 50.
@@ -1871,7 +1900,7 @@ class ListOauth2CredentialProvidersInput(_SerdeShape):
 
     next_token: str | None = ...
     """Pagination token."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return."""
 
 class ListOauth2CredentialProvidersInputDict(TypedDict, total=False):
@@ -2017,7 +2046,7 @@ class ListPaymentCredentialProvidersInput(_SerdeShape):
 
     next_token: str | None = ...
     """Pagination token."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return."""
 
 class ListPaymentCredentialProvidersInputDict(TypedDict, total=False):
@@ -2794,7 +2823,7 @@ class ListWorkloadIdentitiesInput(_SerdeShape):
 
     next_token: str | None = ...
     """Pagination token."""
-    max_results: int = ...
+    max_results: int | None = ...
     """Maximum number of results to return."""
 
 class ListWorkloadIdentitiesInputDict(TypedDict, total=False):
@@ -2982,7 +3011,7 @@ class MatchModelEntry(_SerdeShape):
     The model ID or pattern to match. With the `StringLike` operator, you
     can use `*` and `?` as wildcards, for example `anthropic.claude-*`.
     """
-    operator: str = ...
+    operator: str | None = ...
     """
     The operator to use when comparing the requested model to the value:
 
@@ -3184,6 +3213,15 @@ class MCPGatewayConfiguration(_SerdeShape):
     on an existing gateway, see
     [UpdateGateway](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html).
     """
+    listing_failure_mode: str | None = ...
+    """
+    Specifies what the gateway does when an MCP server target that lists its
+    capabilities dynamically fails during a Model Context Protocol (MCP)
+    list operation (`tools/list`, `prompts/list`, `resources/list`, or
+    `resources/templates/list`). The setting applies to all such targets on
+    the gateway. If you don't specify a value, the gateway uses
+    `FAIL_FAST`.
+    """
 
 class MCPGatewayConfigurationDict(TypedDict, total=False):
     """Dictionary form of `MCPGatewayConfiguration`."""
@@ -3222,6 +3260,15 @@ class MCPGatewayConfigurationDict(TypedDict, total=False):
     tools in paginated responses. For information about changing this value
     on an existing gateway, see
     [UpdateGateway](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html).
+    """
+    listing_failure_mode: str | None
+    """
+    Specifies what the gateway does when an MCP server target that lists its
+    capabilities dynamically fails during a Model Context Protocol (MCP)
+    list operation (`tools/list`, `prompts/list`, `resources/list`, or
+    `resources/templates/list`). The setting applies to all such targets on
+    the gateway. If you don't specify a value, the gateway uses
+    `FAIL_FAST`.
     """
 
 @dataclass(kw_only=True)
@@ -3737,7 +3784,7 @@ class MessageBasedTrigger(_SerdeShape):
 class MessageBasedTriggerInput(_SerdeShape):
     """The trigger configuration based on a message."""
 
-    message_count: int = ...
+    message_count: int | None = ...
     """The number of messages that trigger memory processing."""
 
 class MessageBasedTriggerInputDict(TypedDict, total=False):
@@ -3842,7 +3889,7 @@ class MicrosoftOauth2ProviderConfigInput(_SerdeShape):
 
     client_id: str
     """The client ID for the Microsoft OAuth2 provider."""
-    client_secret: str = ...
+    client_secret: str | None = ...
     """The client secret for the Microsoft OAuth2 provider."""
     client_secret_config: SecretReference | None = ...
     """
@@ -4759,7 +4806,7 @@ class OAuthCredentialProvider(_SerdeShape):
     parameters provide additional configuration for the OAuth authentication
     process.
     """
-    grant_type: str = ...
+    grant_type: str | None = ...
     """
     Specifies the kind of credentials to use for authorization:
 
@@ -4776,6 +4823,16 @@ class OAuthCredentialProvider(_SerdeShape):
     """
     The URL where the end user's browser is redirected after obtaining the
     authorization code. Generally points to the customer's application.
+    """
+    enable_scope_discovery: bool | None = ...
+    """
+    Specifies whether the gateway discovers the OAuth scopes that an MCP
+    server target requires. When set to `true`, the gateway sends
+    unauthenticated requests to the MCP server before it requests an access
+    token. It adds the scopes from the `WWW-Authenticate` header of each
+    `401` response to the scopes in `scopes`. When set to `false` or
+    omitted, the gateway uses only the scopes in `scopes`. This setting has
+    no effect on other target types.
     """
 
 class OAuthCredentialProviderDict(TypedDict, total=False):
@@ -4814,6 +4871,16 @@ class OAuthCredentialProviderDict(TypedDict, total=False):
     """
     The URL where the end user's browser is redirected after obtaining the
     authorization code. Generally points to the customer's application.
+    """
+    enable_scope_discovery: bool | None
+    """
+    Specifies whether the gateway discovers the OAuth scopes that an MCP
+    server target requires. When set to `true`, the gateway sends
+    unauthenticated requests to the MCP server before it requests an access
+    token. It adds the scopes from the `WWW-Authenticate` header of each
+    `401` response to the scopes in `scopes`. When set to `false` or
+    omitted, the gateway uses only the scopes in `scopes`. This setting has
+    no effect on other target types.
     """
 
 class OAuthGrantType(UnknownEnumMixin, StrEnum):
@@ -5258,8 +5325,11 @@ class PaymentConnectorType(UnknownEnumMixin, StrEnum):
     COINBASE_CDP = "CoinbaseCDP"
     STRIPE_PRIVY = "StripePrivy"
     STRIPE = "Stripe"
+    """A Stripe payment connector."""
     PAYPAL = "PayPal"
+    """A PayPal payment connector."""
     AMAZON_PAY = "AmazonPay"
+    """An Amazon Pay payment connector."""
     AWS_BILLING = "AwsBilling"
 
 @dataclass(kw_only=True)
@@ -5398,19 +5468,19 @@ class PaymentProviderConfigurationInputStripePrivyConfiguration(_SerdeShape):
 
 @dataclass
 class PaymentProviderConfigurationInputStripeConfiguration(_SerdeShape):
-    """Configuration for a Stripe payment credential provider."""
+    """The Stripe configuration."""
 
     value: StripeConfigurationInput
 
 @dataclass
 class PaymentProviderConfigurationInputPayPalConfiguration(_SerdeShape):
-    """Configuration for a PayPal payment credential provider."""
+    """The PayPal configuration."""
 
     value: PayPalConfigurationInput
 
 @dataclass
 class PaymentProviderConfigurationInputAmazonPayConfiguration(_SerdeShape):
-    """Configuration for an Amazon Pay payment credential provider."""
+    """The Amazon Pay configuration."""
 
     value: AmazonPayConfigurationInput
 
@@ -5456,17 +5526,17 @@ class PaymentProviderConfigurationInputStripePrivyConfigurationDict(TypedDict):
 
 class PaymentProviderConfigurationInputStripeConfigurationDict(TypedDict):
     stripe_configuration: StripeConfigurationInput | StripeConfigurationInputDict
-    """Configuration for a Stripe payment credential provider."""
+    """The Stripe configuration."""
 
 class PaymentProviderConfigurationInputPayPalConfigurationDict(TypedDict):
     pay_pal_configuration: PayPalConfigurationInput | PayPalConfigurationInputDict
-    """Configuration for a PayPal payment credential provider."""
+    """The PayPal configuration."""
 
 class PaymentProviderConfigurationInputAmazonPayConfigurationDict(TypedDict):
     amazon_pay_configuration: (
         AmazonPayConfigurationInput | AmazonPayConfigurationInputDict
     )
-    """Configuration for an Amazon Pay payment credential provider."""
+    """The Amazon Pay configuration."""
 
 PaymentProviderConfigurationInputDict = Union[
     PaymentProviderConfigurationInputCoinbaseCdpConfigurationDict
@@ -5494,19 +5564,19 @@ class PaymentProviderConfigurationOutputStripePrivyConfiguration(_SerdeShape):
 
 @dataclass
 class PaymentProviderConfigurationOutputStripeConfiguration(_SerdeShape):
-    """Configuration of a Stripe payment credential provider."""
+    """The Stripe configuration."""
 
     value: StripeConfigurationOutput
 
 @dataclass
 class PaymentProviderConfigurationOutputPayPalConfiguration(_SerdeShape):
-    """Configuration of a PayPal payment credential provider."""
+    """The PayPal configuration."""
 
     value: PayPalConfigurationOutput
 
 @dataclass
 class PaymentProviderConfigurationOutputAmazonPayConfiguration(_SerdeShape):
-    """Configuration of an Amazon Pay payment credential provider."""
+    """The Amazon Pay configuration."""
 
     value: AmazonPayConfigurationOutput
 
@@ -5545,23 +5615,29 @@ class PaymentsAuthorizerType(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class PayPalConfigurationInput(_SerdeShape):
     """
-    PayPal configuration - the merchant's own PayPal REST app
-    (clientId/clientSecret created in the PayPal Developer Dashboard).
-    AgentCore mints a short-lived OAuth2 access token from these credentials
-    when you request a token. https://developer.paypal.com/api/rest/
+    PayPal configuration: the client ID and client secret of the merchant's
+    own PayPal REST app, which you create in the PayPal Developer Dashboard.
+    AgentCore uses them to get a short-lived OAuth 2.0 access token when you
+    request a payment token.
     """
 
     client_id: str
     """PayPal REST app client ID."""
-    client_secret: str = ...
+    client_secret: str | None = ...
     """
     Inline client secret. AgentCore stores it for you (clientSecretSource
     MANAGED). Mutually exclusive with clientSecretConfig.
     """
     client_secret_source: str | None = ...
     """
-    Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
-    Manager reference).
+    Where the client secret is stored. If you provide `clientSecret` and
+    omit this field, `MANAGED` is used.
+
+    - `MANAGED` - AgentCore stores the client secret that you provide in
+      `clientSecret`.
+
+    - `EXTERNAL` - The client secret is in your own Amazon Web Services
+      Secrets Manager secret, referenced by `clientSecretConfig`.
     """
     client_secret_config: SecretReference | None = ...
     """
@@ -5569,7 +5645,13 @@ class PayPalConfigurationInput(_SerdeShape):
     (EXTERNAL). Mutually exclusive with clientSecret.
     """
     environment: str
-    """PayPal environment: LIVE or SANDBOX."""
+    """
+    The PayPal environment that the REST app belongs to.
+
+    - `LIVE` - The PayPal production environment.
+
+    - `SANDBOX` - The PayPal sandbox environment, for testing.
+    """
 
 class PayPalConfigurationInputDict(TypedDict, total=False):
     """Dictionary form of `PayPalConfigurationInput`."""
@@ -5583,8 +5665,14 @@ class PayPalConfigurationInputDict(TypedDict, total=False):
     """
     client_secret_source: str | None
     """
-    Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
-    Manager reference).
+    Where the client secret is stored. If you provide `clientSecret` and
+    omit this field, `MANAGED` is used.
+
+    - `MANAGED` - AgentCore stores the client secret that you provide in
+      `clientSecret`.
+
+    - `EXTERNAL` - The client secret is in your own Amazon Web Services
+      Secrets Manager secret, referenced by `clientSecretConfig`.
     """
     client_secret_config: SecretReference | SecretReferenceDict | None
     """
@@ -5592,11 +5680,20 @@ class PayPalConfigurationInputDict(TypedDict, total=False):
     (EXTERNAL). Mutually exclusive with clientSecret.
     """
     environment: Required[str]
-    """PayPal environment: LIVE or SANDBOX."""
+    """
+    The PayPal environment that the REST app belongs to.
+
+    - `LIVE` - The PayPal production environment.
+
+    - `SANDBOX` - The PayPal sandbox environment, for testing.
+    """
 
 @dataclass(kw_only=True)
 class PayPalConfigurationOutput(_SerdeShape):
-    """PayPal configuration output with secret ARNs"""
+    """
+    PayPal configuration output, with the ARN of the secret that holds the
+    client secret.
+    """
 
     client_id: str
     """PayPal REST app client ID."""
@@ -5604,17 +5701,26 @@ class PayPalConfigurationOutput(_SerdeShape):
     """ARN of the secret that holds the client secret."""
     client_secret_json_key: str | None = ...
     """
-    The key within the Secrets Manager secret's JSON payload that holds the
-    client secret. Present only when the secret stores the value under a
-    named key rather than as the whole payload.
+    The key in the secret's JSON value that holds the client secret.
+    Present only when the secret stores the client secret under a named key.
     """
     client_secret_source: str | None = ...
     """
-    Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
-    Manager reference).
+    Where the client secret is stored.
+
+    - `MANAGED` - AgentCore stores the client secret.
+
+    - `EXTERNAL` - The client secret is in your own Amazon Web Services
+      Secrets Manager secret.
     """
     environment: str
-    """PayPal environment: LIVE or SANDBOX."""
+    """
+    The PayPal environment that the REST app belongs to.
+
+    - `LIVE` - The PayPal production environment.
+
+    - `SANDBOX` - The PayPal sandbox environment, for testing.
+    """
 
 class PayPalEnvironmentType(UnknownEnumMixin, StrEnum):
     """
@@ -5623,7 +5729,9 @@ class PayPalEnvironmentType(UnknownEnumMixin, StrEnum):
     """
 
     LIVE = "LIVE"
+    """The PayPal production environment."""
     SANDBOX = "SANDBOX"
+    """The PayPal sandbox environment, for testing."""
 
 class Period(UnknownEnumMixin, StrEnum):
     """The time period for rate limiting."""
@@ -5712,7 +5820,7 @@ class Policy(_SerdeShape):
     """
     status: str
     """The current status of the policy."""
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """The current enforcement mode of the policy."""
     definition: PolicyDefinition
     """
@@ -6413,7 +6521,7 @@ class PolicySummary(_SerdeShape):
     """The Amazon Resource Name (ARN) of the policy."""
     status: str
     """The current status of the policy."""
-    enforcement_mode: str = ...
+    enforcement_mode: str | None = ...
     """The current enforcement mode of the policy."""
 
 class PolicyValidationMode(UnknownEnumMixin, StrEnum):
@@ -6676,13 +6784,13 @@ class ProviderPrefix(_SerdeShape):
     model IDs during translation.
     """
 
-    strip: bool = ...
+    strip: bool | None = ...
     """
     Whether clients can omit the provider prefix from model IDs. If `true`,
     the gateway accepts model IDs without the prefix and restores the full
     prefixed form before forwarding to the provider. The default is `false`.
     """
-    separator: str = ...
+    separator: str | None = ...
     """
     The single character that separates the provider prefix from the model
     name (for example, `.`). The default is `.`.
@@ -6975,7 +7083,7 @@ class RecordingConfig(_SerdeShape):
     browser sessions are recorded.
     """
 
-    enabled: bool = ...
+    enabled: bool | None = ...
     """
     Indicates whether recording is enabled for the browser. When set to
     true, browser sessions are recorded.
@@ -7570,12 +7678,3 @@ class ResponseStreamingConfigurationDict(TypedDict, total=False):
     gateway ignores the status code and headers that the interceptor returns
     for later batches.
     """
-
-class RestApiMethod(UnknownEnumMixin, StrEnum):
-    GET = "GET"
-    DELETE = "DELETE"
-    HEAD = "HEAD"
-    OPTIONS = "OPTIONS"
-    PATCH = "PATCH"
-    PUT = "PUT"
-    POST = "POST"

@@ -89,6 +89,8 @@ _registry = ModelRegistry(
         "DeleteStackOutput": "DELETE_STACK_OUTPUT",
         "DeleteStackSetInput": "DELETE_STACK_SET_INPUT",
         "DeleteStackSetOutput": "DELETE_STACK_SET_OUTPUT",
+        "DeleteTypePolicyInput": "DELETE_TYPE_POLICY_INPUT",
+        "DeleteTypePolicyOutput": "DELETE_TYPE_POLICY_OUTPUT",
         "DeletionMode": "DELETION_MODE",
         "DeploymentConfig": "DEPLOYMENT_CONFIG",
         "DeploymentConfigMode": "DEPLOYMENT_CONFIG_MODE",
@@ -172,6 +174,8 @@ _registry = ModelRegistry(
         "GetTemplateOutput": "GET_TEMPLATE_OUTPUT",
         "GetTemplateSummaryInput": "GET_TEMPLATE_SUMMARY_INPUT",
         "GetTemplateSummaryOutput": "GET_TEMPLATE_SUMMARY_OUTPUT",
+        "GetTypePolicyInput": "GET_TYPE_POLICY_INPUT",
+        "GetTypePolicyOutput": "GET_TYPE_POLICY_OUTPUT",
         "HandlerErrorCode": "HANDLER_ERROR_CODE",
         "HookCategory": "HOOK_CATEGORY",
         "HookFailureMode": "HOOK_FAILURE_MODE",
@@ -263,6 +267,8 @@ _registry = ModelRegistry(
         "PublisherStatus": "PUBLISHER_STATUS",
         "PublishTypeInput": "PUBLISH_TYPE_INPUT",
         "PublishTypeOutput": "PUBLISH_TYPE_OUTPUT",
+        "PutTypePolicyInput": "PUT_TYPE_POLICY_INPUT",
+        "PutTypePolicyOutput": "PUT_TYPE_POLICY_OUTPUT",
         "RecordHandlerProgressInput": "RECORD_HANDLER_PROGRESS_INPUT",
         "RecordHandlerProgressOutput": "RECORD_HANDLER_PROGRESS_OUTPUT",
         "RegionalStackInstancesDeployment": "REGIONAL_STACK_INSTANCES_DEPLOYMENT",
@@ -393,6 +399,7 @@ _registry = ModelRegistry(
         "TypeConfigurationNotFoundException": "TYPE_CONFIGURATION_NOT_FOUND_EXCEPTION",
         "TypeFilters": "TYPE_FILTERS",
         "TypeNotFoundException": "TYPE_NOT_FOUND_EXCEPTION",
+        "TypePolicyNotFoundException": "TYPE_POLICY_NOT_FOUND_EXCEPTION",
         "TypeSummary": "TYPE_SUMMARY",
         "TypeTestsStatus": "TYPE_TESTS_STATUS",
         "TypeVersionSummary": "TYPE_VERSION_SUMMARY",
@@ -408,6 +415,7 @@ _registry = ModelRegistry(
         "UpdateTerminationProtectionOutput": "UPDATE_TERMINATION_PROTECTION_OUTPUT",
         "ValidateTemplateInput": "VALIDATE_TEMPLATE_INPUT",
         "ValidateTemplateOutput": "VALIDATE_TEMPLATE_OUTPUT",
+        "ValidationException": "VALIDATION_EXCEPTION",
         "ValidationStatus": "VALIDATION_STATUS",
         "VersionBump": "VERSION_BUMP",
         "Visibility": "VISIBILITY",
@@ -487,6 +495,8 @@ _registry = ModelRegistry(
             "DeleteStackOutput",
             "DeleteStackSetInput",
             "DeleteStackSetOutput",
+            "DeleteTypePolicyInput",
+            "DeleteTypePolicyOutput",
             "DeletionMode",
             "DeploymentConfig",
             "DeploymentConfigMode",
@@ -570,6 +580,8 @@ _registry = ModelRegistry(
             "GetTemplateOutput",
             "GetTemplateSummaryInput",
             "GetTemplateSummaryOutput",
+            "GetTypePolicyInput",
+            "GetTypePolicyOutput",
             "HandlerErrorCode",
             "HookCategory",
             "HookFailureMode",
@@ -661,6 +673,8 @@ _registry = ModelRegistry(
             "PublishTypeInput",
             "PublishTypeOutput",
             "PublisherStatus",
+            "PutTypePolicyInput",
+            "PutTypePolicyOutput",
             "RecordHandlerProgressInput",
             "RecordHandlerProgressOutput",
             "RegionConcurrencyType",
@@ -791,6 +805,7 @@ _registry = ModelRegistry(
             "TypeConfigurationNotFoundException",
             "TypeFilters",
             "TypeNotFoundException",
+            "TypePolicyNotFoundException",
             "TypeSummary",
             "TypeTestsStatus",
             "TypeVersionSummary",
@@ -806,6 +821,7 @@ _registry = ModelRegistry(
             "UpdateTerminationProtectionOutput",
             "ValidateTemplateInput",
             "ValidateTemplateOutput",
+            "ValidationException",
             "ValidationStatus",
             "VersionBump",
             "Visibility",
@@ -838,6 +854,7 @@ _operation_names = (
     "DELETE_STACK",
     "DELETE_STACK_INSTANCES",
     "DELETE_STACK_SET",
+    "DELETE_TYPE_POLICY",
     "DEREGISTER_TYPE",
     "DESCRIBE_ACCOUNT_LIMITS",
     "DESCRIBE_CHANGE_SET",
@@ -870,6 +887,7 @@ _operation_names = (
     "GET_STACK_POLICY",
     "GET_TEMPLATE",
     "GET_TEMPLATE_SUMMARY",
+    "GET_TYPE_POLICY",
     "IMPORT_STACKS_TO_STACK_SET",
     "LIST_CHANGE_SETS",
     "LIST_EXPORTS",
@@ -893,6 +911,7 @@ _operation_names = (
     "LIST_TYPES",
     "LIST_TYPE_VERSIONS",
     "PUBLISH_TYPE",
+    "PUT_TYPE_POLICY",
     "RECORD_HANDLER_PROGRESS",
     "REGISTER_PUBLISHER",
     "REGISTER_TYPE",
@@ -1092,6 +1111,15 @@ _operation_data["DELETE_STACK_SET"] = (
     (
         "com.amazonaws.cloudformation#OperationInProgressException",
         "com.amazonaws.cloudformation#StackSetNotEmptyException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_TYPE_POLICY"] = (
+    "DELETE_TYPE_POLICY",
+    (
+        "com.amazonaws.cloudformation#CFNRegistryException",
+        "com.amazonaws.cloudformation#TypeNotFoundException",
     ),
     ("aws.auth#sigv4",),
 )
@@ -1296,6 +1324,16 @@ _operation_data["GET_TEMPLATE_SUMMARY"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_TYPE_POLICY"] = (
+    "GET_TYPE_POLICY",
+    (
+        "com.amazonaws.cloudformation#CFNRegistryException",
+        "com.amazonaws.cloudformation#TypeNotFoundException",
+        "com.amazonaws.cloudformation#TypePolicyNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["IMPORT_STACKS_TO_STACK_SET"] = (
     "IMPORT_STACKS_TO_STACK_SET",
     (
@@ -1434,6 +1472,16 @@ _operation_data["PUBLISH_TYPE"] = (
     (
         "com.amazonaws.cloudformation#CFNRegistryException",
         "com.amazonaws.cloudformation#TypeNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["PUT_TYPE_POLICY"] = (
+    "PUT_TYPE_POLICY",
+    (
+        "com.amazonaws.cloudformation#CFNRegistryException",
+        "com.amazonaws.cloudformation#TypeNotFoundException",
+        "com.amazonaws.cloudformation#ValidationException",
     ),
     ("aws.auth#sigv4",),
 )

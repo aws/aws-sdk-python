@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -20,7 +20,7 @@ from ..models import (
     StartConversationResponseEventStream,
     _StartConversationResponseEventStreamDeserializer,
 )
-from .config import AsyncLexRuntimeV2Config, Plugin
+from .config import AsyncLexRuntimeV2Config, AsyncLexRuntimeV2ConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -42,6 +42,14 @@ class AsyncLexRuntimeV2Client(AsyncAwsClient[AsyncLexRuntimeV2Config]):
     This section contains documentation for the Amazon Lex V2 Runtime V2 API
     operations.
     """
+
+    def __init__(
+        self,
+        config: AsyncLexRuntimeV2Config | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncLexRuntimeV2ConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def delete_session(
@@ -454,8 +462,8 @@ class AsyncLexRuntimeV2Client(AsyncAwsClient[AsyncLexRuntimeV2Config]):
             _StartConversationResponseEventStreamDeserializer().deserialize,
         )
 
-    async def _new_config(self) -> AsyncLexRuntimeV2Config:
-        return await AsyncLexRuntimeV2Config.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncLexRuntimeV2Config:
+        return await AsyncLexRuntimeV2Config.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncLexRuntimeV2Config) -> None:
         if config.aws_credentials_identity_resolver is None:

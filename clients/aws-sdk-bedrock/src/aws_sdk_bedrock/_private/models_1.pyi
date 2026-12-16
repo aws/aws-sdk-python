@@ -4885,7 +4885,7 @@ class InternalServerException(ServiceError, _SerdeShape):
 class InvocationLogsConfig(_SerdeShape):
     """Settings for using invocation logs to customize a model."""
 
-    use_prompt_response: bool = ...
+    use_prompt_response: bool | None = ...
     """
     Whether to use the model's response for training, or just the prompt.
     The default value is `False`.
@@ -5286,7 +5286,7 @@ class ListAutomatedReasoningPoliciesInput(_SerdeShape):
     The pagination token from a previous request to retrieve the next page
     of results.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """The maximum number of policies to return in a single call."""
 
 class ListAutomatedReasoningPoliciesInputDict(TypedDict, total=False):
@@ -5339,7 +5339,7 @@ class ListAutomatedReasoningPolicyBuildWorkflowsInput(_SerdeShape):
     A pagination token from a previous request to continue listing build
     workflows from where the previous request left off.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of build workflows to return in a single response.
     Valid range is 1-100.
@@ -5405,7 +5405,7 @@ class ListAutomatedReasoningPolicyTestCasesInput(_SerdeShape):
     The pagination token from a previous request to retrieve the next page
     of results.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """The maximum number of tests to return in a single call."""
 
 class ListAutomatedReasoningPolicyTestCasesInputDict(TypedDict, total=False):
@@ -5462,7 +5462,7 @@ class ListAutomatedReasoningPolicyTestResultsInput(_SerdeShape):
     A pagination token from a previous request to continue listing test
     results from where the previous request left off.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of test results to return in a single response. Valid
     range is 1-100.
@@ -6828,7 +6828,7 @@ class ListPromptRoutersInput(_SerdeShape):
     Specify the pagination token from a previous request to retrieve the
     next page of results.
     """
-    type: str = ...
+    type: str | None = ...
     """The type of the prompt routers, such as whether it's default or custom."""
 
 class ListPromptRoutersInputDict(TypedDict, total=False):

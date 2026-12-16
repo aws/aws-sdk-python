@@ -48,9 +48,6 @@ _II = "InstanceId"
 _iI = "instanceId"
 _ANt = "AttributeName"
 _aN = "attributeName"
-_MB = "ManagedBy"
-_acc = "account"
-_mB = "managedBy"
 _IT = "InstanceType"
 _iT = "instanceType"
 _RNe = "RegionName"
@@ -71,8 +68,6 @@ _ST = "StartTime"
 _sTt = "startTime"
 _RIep = "ReportId"
 _kKI = "kmsKeyId"
-_STs = "SseType"
-_sTs = "sseType"
 _unl = "unlimited"
 _li = "limited"
 _ded = "dedicated"
@@ -118,8 +113,6 @@ _sB = "s3Bucket"
 _SPr = "S3Prefix"
 _sP = "s3Prefix"
 _rNe = "regionName"
-_IPIp = "IpamPolicyId"
-_iPIp = "ipamPolicyId"
 _ASw = "AwsService"
 _aSw = "awsService"
 _CCp = "CpuCredits"
@@ -151,16 +144,50 @@ _hig = "high"
 _VTi = "VirtualizationType"
 _aIc = "accountId"
 _rIes = "reservationId"
+_azi_ = "availability-zone-id"
 _DEDICATED = "DEDICATED"
 _ATr = "ArchitectureType"
 _Ou = "Output"
 _outp = "output"
-_EEBD = "EbsEncryptionByDefault"
-_eEBD = "ebsEncryptionByDefault"
 _EDTa = "EarliestDatapointTimestamp"
 _eDTa = "earliestDatapointTimestamp"
+_RR_ = "RESOURCE_REGION"
+_rr = "resource-region"
+_AZI_ = "AVAILABILITY_ZONE_ID"
+_AI_ = "ACCOUNT_ID"
+_ai = "account-id"
+_AN_ = "ACCOUNT_NAME"
+_an = "account-name"
+_IF__ = "INSTANCE_FAMILY"
+_if___ = "instance-family"
+_IT_ = "INSTANCE_TYPE"
+_it = "instance-type"
+_IP__ = "INSTANCE_PLATFORM"
+_ip___________ = "instance-platform"
+_RA_ = "RESERVATION_ARN"
+_ra_ = "reservation-arn"
+_RI_ = "RESERVATION_ID"
+_ri__ = "reservation-id"
+_RT_ = "RESERVATION_TYPE"
+_rt__ = "reservation-type"
+_RCT_ = "RESERVATION_CREATE_TIMESTAMP"
+_rct = "reservation-create-timestamp"
+_RST = "RESERVATION_START_TIMESTAMP"
+_rst = "reservation-start-timestamp"
+_RET_ = "RESERVATION_END_TIMESTAMP"
+_ret_ = "reservation-end-timestamp"
+_REDT = "RESERVATION_END_DATE_TYPE"
+_redt = "reservation-end-date-type"
+_TENANCY = "TENANCY"
+_RS_ = "RESERVATION_STATE"
+_rs__ = "reservation-state"
+_RIMC = "RESERVATION_INSTANCE_MATCH_CRITERIA"
+_rimc = "reservation-instance-match-criteria"
+_RUFO = "RESERVATION_UNUSED_FINANCIAL_OWNER"
+_rufo = "reservation-unused-financial-owner"
 _Dime = "Dimension"
 _GB = "GroupBy"
+_GBS = "GroupBySet"
 _RTCHV = "RESERVATION_TOTAL_CAPACITY_HRS_VCPU"
 _rtchv = "reservation-total-capacity-hrs-vcpu"
 _RTCHI = "RESERVATION_TOTAL_CAPACITY_HRS_INST"
@@ -472,21 +499,6 @@ _cGEDKKIR = "com.amazonaws.ec2#GetEbsDefaultKmsKeyIdRequest"
 _GEDKKIO = "GetEbsDefaultKmsKeyIdOutput"
 _cGEDKKIRo = "com.amazonaws.ec2#GetEbsDefaultKmsKeyIdResult"
 _GEDKKI = "GetEbsDefaultKmsKeyId"
-_GEEBDI = "GetEbsEncryptionByDefaultInput"
-_cGEEBDR = "com.amazonaws.ec2#GetEbsEncryptionByDefaultRequest"
-_GEEBDO = "GetEbsEncryptionByDefaultOutput"
-_cGEEBDRo = "com.amazonaws.ec2#GetEbsEncryptionByDefaultResult"
-_GEEBD = "GetEbsEncryptionByDefault"
-_GEIPI = "GetEnabledIpamPolicyInput"
-_cGEIPR = "com.amazonaws.ec2#GetEnabledIpamPolicyRequest"
-_IPMB = "IpamPolicyManagedBy"
-_dafi = "delegated_administrator_for_ipam"
-_dafi_ = "delegated-administrator-for-ipam"
-_GEIPO = "GetEnabledIpamPolicyOutput"
-_cGEIPRo = "com.amazonaws.ec2#GetEnabledIpamPolicyResult"
-_IPEp = "IpamPolicyEnabled"
-_iPEp = "ipamPolicyEnabled"
-_GEIP = "GetEnabledIpamPolicy"
 
 CLIENT_VPN_AUTHORIZATION_POLICY_STATUS: StaticSchema = (
     14,
@@ -502,6 +514,55 @@ CLIENT_VPN_AUTHORIZATION_POLICY_STATUS: StaticSchema = (
         (-1, {_sV: _de}),
     ),
 )
+
+GROUP_BY: StaticSchema = (
+    14,
+    n0,
+    _GB,
+    0,
+    (
+        _RR_,
+        _AZI_,
+        _AI_,
+        _AN_,
+        _IF__,
+        _IT_,
+        _IP__,
+        _RA_,
+        _RI_,
+        _RT_,
+        _RCT_,
+        _RST,
+        _RET_,
+        _REDT,
+        _TENANCY,
+        _RS_,
+        _RIMC,
+        _RUFO,
+    ),
+    (
+        (-1, {_sV: _rr}),
+        (-1, {_sV: _azi_}),
+        (-1, {_sV: _ai}),
+        (-1, {_sV: _an}),
+        (-1, {_sV: _if___}),
+        (-1, {_sV: _it}),
+        (-1, {_sV: _ip___________}),
+        (-1, {_sV: _ra_}),
+        (-1, {_sV: _ri__}),
+        (-1, {_sV: _rt__}),
+        (-1, {_sV: _rct}),
+        (-1, {_sV: _rst}),
+        (-1, {_sV: _ret_}),
+        (-1, {_sV: _redt}),
+        (-1, {_sV: _ten}),
+        (-1, {_sV: _rs__}),
+        (-1, {_sV: _rimc}),
+        (-1, {_sV: _rufo}),
+    ),
+)
+
+GROUP_BY_SET: StaticSchema = (16, n0, _GBS, 0, (_me,), ((GROUP_BY, {_sN: _i}),))
 
 METRIC: StaticSchema = (
     14,
@@ -647,7 +708,7 @@ GET_CAPACITY_MANAGER_METRIC_DATA_INPUT: StaticSchema = (
         (lambda: schemas.MILLISECOND_DATE_TIME, {_sO: None, _smi: None}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_sO: None, _smi: None}),
         (PERIOD, {_sO: None, _smi: None}),
-        (lambda: schemas.GROUP_BY_SET, {_sN: _GB}),
+        (GROUP_BY_SET, {_sN: _GB}),
         (lambda: schemas.CAPACITY_MANAGER_CONDITION_SET, 0),
         (lambda: schemas.MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
@@ -817,7 +878,7 @@ GET_CAPACITY_MANAGER_METRIC_DIMENSIONS_INPUT: StaticSchema = (
     {_sSI: _cGCMMDRom, _sm: None},
     (_GB, _FB, _ST, _ETnd, _MN, _MR, _NTex, _DR),
     (
-        (lambda: schemas.GROUP_BY_SET, {_sN: _GB, _sO: None, _smi: None}),
+        (GROUP_BY_SET, {_sN: _GB, _sO: None, _smi: None}),
         (lambda: schemas.CAPACITY_MANAGER_CONDITION_SET, 0),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_sO: None, _smi: None}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_sO: None, _smi: None}),
@@ -1494,76 +1555,4 @@ GET_EBS_DEFAULT_KMS_KEY_ID: StaticOperationSchema = (
     GET_EBS_DEFAULT_KMS_KEY_ID_INPUT,
     GET_EBS_DEFAULT_KMS_KEY_ID_OUTPUT,
     (),
-)
-
-GET_EBS_ENCRYPTION_BY_DEFAULT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GEEBDI,
-    {_sSI: _cGEEBDR, _sm: None},
-    (_DR,),
-    ((lambda: schemas.BOOLEAN, 0),),
-)
-
-GET_EBS_ENCRYPTION_BY_DEFAULT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GEEBDO,
-    {_sSI: _cGEEBDRo, _smit: None},
-    (_EEBD, _STs),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _EEBD, _sN: _eEBD}),
-        (lambda: schemas.SSE_TYPE, {_aQN: _STs, _sN: _sTs}),
-    ),
-)
-
-GET_EBS_ENCRYPTION_BY_DEFAULT: StaticOperationSchema = (
-    23,
-    n0,
-    _GEEBD,
-    0,
-    GET_EBS_ENCRYPTION_BY_DEFAULT_INPUT,
-    GET_EBS_ENCRYPTION_BY_DEFAULT_OUTPUT,
-    (),
-)
-
-GET_ENABLED_IPAM_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GEIPI,
-    {_sSI: _cGEIPR, _sm: None},
-    (_DR,),
-    ((lambda: schemas.BOOLEAN, 0),),
-)
-
-GET_ENABLED_IPAM_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GEIPO,
-    {_sSI: _cGEIPRo, _smit: None},
-    (_IPEp, _IPIp, _MB),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _IPEp, _sN: _iPEp}),
-        (lambda: schemas.IPAM_POLICY_ID, {_aQN: _IPIp, _sN: _iPIp}),
-        (lambda: IPAM_POLICY_MANAGED_BY, {_aQN: _MB, _sN: _mB}),
-    ),
-)
-
-GET_ENABLED_IPAM_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _GEIP,
-    0,
-    GET_ENABLED_IPAM_POLICY_INPUT,
-    GET_ENABLED_IPAM_POLICY_OUTPUT,
-    (),
-)
-
-IPAM_POLICY_MANAGED_BY: StaticSchema = (
-    14,
-    n0,
-    _IPMB,
-    0,
-    (_acc, _dafi),
-    ((-1, {_sV: _acc}), (-1, {_sV: _dafi_})),
 )

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.aio.client import AsyncAwsClient
 from smithy_aws_core.aio.identity.chain import AsyncIdentityChain
@@ -15,7 +15,7 @@ from smithy_core.aio.waiters import wait_async
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
-from .config import AsyncIAMConfig, Plugin
+from .config import AsyncIAMConfig, AsyncIAMConfigOverrides, Plugin
 
 from typing import TYPE_CHECKING
 
@@ -303,6 +303,14 @@ class AsyncIAMClient(AsyncAwsClient[AsyncIAMConfig]):
       This set of topics walk you through the process of signing a request
       using an access key ID and secret access key.
     """
+
+    def __init__(
+        self,
+        config: AsyncIAMConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[AsyncIAMConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     async def accept_delegation_request(
@@ -15013,8 +15021,8 @@ class AsyncIAMClient(AsyncAwsClient[AsyncIAMConfig]):
             plugins,
         )
 
-    async def _new_config(self) -> AsyncIAMConfig:
-        return await AsyncIAMConfig.resolve()
+    async def _new_config(self, inputs: dict[str, Any]) -> AsyncIAMConfig:
+        return await AsyncIAMConfig.resolve(**inputs)
 
     async def _post_setup(self, config: AsyncIAMConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

@@ -152,6 +152,9 @@ class HarnessGatewayOutboundAuthOauth(_SerdeShape):
     The `AUTHORIZATION_CODE` grant type is not supported for outbound
     authentication from a harness to an AgentCore Gateway, even when
     `defaultReturnUrl` is specified.
+
+    Scope discovery (`enableScopeDiscovery`) is not supported for outbound
+    authentication from a harness to an AgentCore Gateway.
     """
 
     value: OAuthCredentialProvider
@@ -195,6 +198,9 @@ class HarnessGatewayOutboundAuthOauthDict(TypedDict):
     The `AUTHORIZATION_CODE` grant type is not supported for outbound
     authentication from a harness to an AgentCore Gateway, even when
     `defaultReturnUrl` is specified.
+
+    Scope discovery (`enableScopeDiscovery`) is not supported for outbound
+    authentication from a harness to an AgentCore Gateway.
     """
 
 HarnessGatewayOutboundAuthDict = Union[
@@ -1465,7 +1471,7 @@ IngestPayloadTypeDict = Union[
 
 @dataclass(kw_only=True)
 class InitiatePaymentIntentInput(_SerdeShape):
-    """Request structure for initiating a payment intent with a connector"""
+    """Request structure for initiating a payment intent."""
 
     user_id: str | None = ...
     """The user ID associated with this payment intent."""
@@ -1477,8 +1483,10 @@ class InitiatePaymentIntentInput(_SerdeShape):
     """The ID of the payment intent to initiate."""
     client_token: str | None = ...
     """
-    Idempotency token to ensure request uniqueness. This field is
-    autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
     """
 
 class InitiatePaymentIntentInputDict(TypedDict, total=False):
@@ -1494,29 +1502,39 @@ class InitiatePaymentIntentInputDict(TypedDict, total=False):
     """The ID of the payment intent to initiate."""
     client_token: str | None
     """
-    Idempotency token to ensure request uniqueness. This field is
-    autopopulated if not provided.
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
 class InitiatePaymentIntentOutput(_SerdeShape):
-    """Response structure for initiating a payment intent"""
+    """Response structure for initiating a payment intent."""
 
     payment_manager_arn: str
     """The ARN of the payment manager."""
     payment_connector_id: str
-    """The ID of the payment connector that was initiated."""
+    """
+    The ID of the payment connector that the payment intent was initiated
+    with.
+    """
     payment_intent_id: str
     """The ID of the payment intent that was initiated."""
     partner_intent_reference: str
-    """The partner reference identifier needed for frontend rendering."""
+    """
+    The payment provider's reference for the payment session, which your
+    checkout page uses to show the provider's payment experience.
+    """
     partner_intent_data: Document
     """
-    Partner intent data needed for frontend rendering (stringified JSON or
-    encrypted string). For the SETUP capture strategy (save-and-reuse), this
-    carries the Stripe-hosted Checkout Session URL the buyer opens to save a
-    payment method with no charge --- the setup Checkout Session is created
-    here, during InitiatePaymentIntent, not at CreatePaymentIntent.
+    The data that your checkout page needs to show the payment provider's
+    payment experience.
+
+    For the `SETUP` capture strategy, this contains the URL of the
+    Stripe-hosted Checkout Session where the buyer saves a payment method
+    without being charged. `InitiatePaymentIntent` creates this Checkout
+    Session; `CreatePaymentIntent` doesn't.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -3176,7 +3194,7 @@ class ListActorsInput(_SerdeShape):
     The identifier of the AgentCore Memory resource for which to list
     actors.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -3570,14 +3588,14 @@ class ListEventsInput(_SerdeShape):
     """The identifier of the session for which to list events."""
     actor_id: str | None = ...
     """The identifier of the actor for which to list events."""
-    include_payloads: bool = ...
+    include_payloads: bool | None = ...
     """
     Specifies whether to include event payloads in the response. Set to true
     to include payloads, or false to exclude them.
     """
     filter: FilterInput | None = ...
     """Filter criteria to apply when listing events."""
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -3645,7 +3663,7 @@ class ListMemoryExtractionJobsInput(_SerdeShape):
 
     memory_id: str | None = ...
     """The unique identifier of the memory to list extraction jobs for."""
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -3720,7 +3738,7 @@ class ListMemoryRecordsInput(_SerdeShape):
     The memory strategy identifier to filter memory records by. If
     specified, only memory records with this strategy ID are returned.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -3971,7 +3989,7 @@ class ListSessionsInput(_SerdeShape):
     """
     actor_id: str | None = ...
     """The identifier of the actor for which to list sessions."""
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -4533,21 +4551,17 @@ class MemoryRecordUpdateInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class Merchant(_SerdeShape):
-    """
-    A merchant (payee) that receives the payment. Copied into the Payment
-    Mandate `payee` from trusted server state when the buyer confirms; the
-    agent does not supply it at authorization.
-    """
+    """The merchant (payee) that receives a payment."""
 
     name: str
     """
-    The merchant name. The widget shows it to the buyer on the Trusted
-    Surface.
+    The name of the merchant. The buyer approval widget shows it to the
+    buyer.
     """
     website: str | None = ...
     """
-    The optional website URL. The widget shows it so the buyer can confirm
-    the payee.
+    The website URL of the merchant. The buyer approval widget shows it so
+    that the buyer can confirm who they are paying.
     """
 
 class MerchantDict(TypedDict, total=False):
@@ -4555,13 +4569,13 @@ class MerchantDict(TypedDict, total=False):
 
     name: Required[str]
     """
-    The merchant name. The widget shows it to the buyer on the Trusted
-    Surface.
+    The name of the merchant. The buyer approval widget shows it to the
+    buyer.
     """
     website: str | None
     """
-    The optional website URL. The widget shows it so the buyer can confirm
-    the payee.
+    The website URL of the merchant. The buyer approval widget shows it so
+    that the buyer can confirm who they are paying.
     """
 
 @dataclass(kw_only=True)
@@ -4876,10 +4890,15 @@ class OAuthCredentialProvider(_SerdeShape):
     """The OAuth 2.0 scopes to request when obtaining an access token."""
     custom_parameters: dict[str, str] | None = ...
     """Additional custom parameters to include in the OAuth 2.0 token request."""
-    grant_type: str = ...
+    grant_type: str | None = ...
     """The OAuth 2.0 grant type to use for authentication."""
     default_return_url: str | None = ...
     """The default return URL for the OAuth 2.0 authorization flow."""
+    enable_scope_discovery: bool | None = ...
+    """
+    Scope discovery is not supported for outbound authentication from a
+    harness to an AgentCore Gateway.
+    """
 
 class OAuthCredentialProviderDict(TypedDict, total=False):
     """Dictionary form of `OAuthCredentialProvider`."""
@@ -4894,6 +4913,11 @@ class OAuthCredentialProviderDict(TypedDict, total=False):
     """The OAuth 2.0 grant type to use for authentication."""
     default_return_url: str | None
     """The default return URL for the OAuth 2.0 authorization flow."""
+    enable_scope_discovery: bool | None
+    """
+    Scope discovery is not supported for outbound authentication from a
+    harness to an AgentCore Gateway.
+    """
 
 class OAuthGrantType(UnknownEnumMixin, StrEnum):
     CLIENT_CREDENTIALS = "CLIENT_CREDENTIALS"
@@ -5275,65 +5299,151 @@ class PaymentInstrumentType(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class PaymentIntent(_SerdeShape):
-    """Represents a payment intent"""
+    """
+    A payment intent, which represents a buyer's intention to pay a
+    merchant.
+    """
 
     payment_intent_id: str
-    """The unique identifier for this payment intent."""
+    """The ID of the payment intent."""
     payment_manager_arn: str
     """The ARN of the payment manager that owns this payment intent."""
     version: int
-    """The immutable version represented by this response."""
+    """
+    The version of the payment intent that this response represents. Buyer
+    approval applies to a specific version.
+    """
     buyer_approval_status: str
-    """Buyer Approval state for the current PaymentIntent version."""
+    """
+    The buyer approval status of the current version of the payment intent.
+    Valid values:
+
+    - `BUYER_APPROVAL_REQUIRED` - The buyer hasn't started approving the
+      current version of the payment intent.
+
+    - `BUYER_APPROVAL_IN_PROGRESS` - The buyer opened the buyer approval URL
+      and hasn't decided yet.
+
+    - `BUYER_APPROVAL_CONFIRMED` - The buyer approved the current version of
+      the payment intent.
+
+    - `BUYER_APPROVAL_REJECTED` - The buyer declined the current version of
+      the payment intent.
+
+    - `BUYER_APPROVAL_EXPIRED` - The buyer approval expired before the buyer
+      decided.
+    """
     payment_connector_id: str
-    """The single connector selected when this payment intent was created."""
+    """
+    The ID of the payment connector that you specified when you created the
+    payment intent.
+    """
     checkout_details: PaymentIntentCheckoutDetails
     """The checkout details for this payment intent."""
     status: str
-    """The current status of this payment intent."""
+    """
+    The status of the payment intent. Valid values:
+
+    - `CREATED` - The payment intent was created.
+
+    - `INITIATED` - The payment intent was initiated with the payment
+      provider.
+
+    - `AUTHORIZED` - The funds are authorized (held) but not yet captured.
+      Applies to the `FUTURE` capture strategy.
+
+    - `PARTIALLY_CAPTURED` - Part of the authorized funds was captured, and
+      more captures can follow. For the `SETUP` capture strategy, part of
+      the total amount was charged off-session, and more charges can follow
+      until the total amount is reached.
+
+    - `CAPTURED` - The funds were captured.
+
+    - `FAILED` - The payment failed, for example because it was declined,
+      the authorization expired, or a terminal error occurred.
+
+    - `CANCELLED` - The payment intent was cancelled before authorization,
+      or its authorization was voided.
+
+    - `SAVE_PENDING` - For the `SETUP` capture strategy, the Stripe-hosted
+      setup Checkout Session was created and is waiting for the buyer to
+      save a payment method.
+
+    - `SAVED` - For the `SETUP` capture strategy, a payment method was saved
+      and can be charged off-session.
+
+    - `SAVE_FAILED` - For the `SETUP` capture strategy, the buyer abandoned
+      or failed to save a payment method. This status is terminal.
+
+    - `REAUTH_REQUIRED` - For the `SETUP` capture strategy, the first
+      off-session charge requires the buyer to authenticate again. This
+      status is terminal. A later charge that requires authentication fails
+      without changing a `PARTIALLY_CAPTURED` payment intent.
+
+    - `PAYMENT_DECLINED` - For the `SETUP` capture strategy, the first
+      off-session charge against the saved payment method was declined. This
+      status is terminal. A later declined charge fails without changing a
+      `PARTIALLY_CAPTURED` payment intent.
+    """
     capture_strategy: str | None = ...
     """
-    The capture timing strategy for this intent (INSTANT | FUTURE). Set at
-    CreatePaymentIntent.
+    When the funds are captured. You set it when you create the payment
+    intent. Valid values:
+
+    - `INSTANT` - Captures the funds when the payment intent is authorized.
+
+    - `FUTURE` - Holds the funds when the payment intent is authorized, so
+      that you can capture them later with `CapturePaymentIntent`.
+
+    - `SETUP` - Saves a payment method without charging it. The service
+      starts a Stripe-hosted Checkout Session in setup mode. Later
+      `CapturePaymentIntent` calls charge the saved payment method
+      off-session, one or more times, until the charges reach the total
+      amount. Use it with the `UPTO` amount mode. Supported for Stripe
+      payment connectors only.
     """
     authorized_amount: PaymentIntentAmount | None = ...
     """
-    The amount held at Authorize (for FUTURE); normally equal to
-    checkoutDetails.totalAmount.
+    The amount held at authorization, for the `FUTURE` capture strategy. It
+    is normally equal to `checkoutDetails.totalAmount`.
     """
     captured_amount: PaymentIntentAmount | None = ...
-    """The cumulative amount captured across all captures (aggregate roll-up)."""
+    """The total amount captured across all captures."""
     partner_intent_reference: str | None = ...
-    """The PSP session reference created by InitiatePaymentIntent."""
+    """
+    The payment provider's reference for the payment session that
+    `InitiatePaymentIntent` created.
+    """
     partner_authorization_reference: str | None = ...
     """
-    The provider authorization reference produced at Authorize (Stripe pi_,
-    PayPal authorization_id, Amazon Pay chargeId). Consumed by
-    CapturePaymentIntent and CancelPaymentIntent.
+    The payment provider's authorization reference, such as the Stripe
+    PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay charge
+    ID. It is used to capture or cancel the payment intent.
     """
     captures: list[Capture] | None = ...
     """
-    The captures created against this intent (populated on Get). Empty until
-    first capture.
+    The captures of this payment intent, returned by `GetPaymentIntent`. The
+    list is empty until the first capture.
     """
     created_at: datetime
-    """The timestamp when this payment intent was created."""
+    """The time when the payment intent was created."""
     updated_at: datetime
-    """The timestamp when this payment intent was last updated."""
+    """The time when the payment intent was last updated."""
 
 @dataclass(kw_only=True)
 class PaymentIntentAmount(_SerdeShape):
-    """
-    Money amount with currency for payment intents, captures, and the
-    mandates and buyer approvals that bind to them. Separate from
-    `Amount`, which payment sessions use, so the currencies supported for
-    traditional commerce can grow without widening session budgets.
-    """
+    """A monetary amount and its currency, for a payment intent or a capture."""
 
     value: str
     """The numeric value of the amount."""
     currency: str
-    """The currency code for this amount."""
+    """
+    The currency of the amount. Valid values:
+
+    - `USD` - US dollar.
+
+    - `EUR` - Euro.
+    """
 
 class PaymentIntentAmountDict(TypedDict, total=False):
     """Dictionary form of `PaymentIntentAmount`."""
@@ -5341,14 +5451,20 @@ class PaymentIntentAmountDict(TypedDict, total=False):
     value: Required[str]
     """The numeric value of the amount."""
     currency: Required[str]
-    """The currency code for this amount."""
+    """
+    The currency of the amount. Valid values:
+
+    - `USD` - US dollar.
+
+    - `EUR` - Euro.
+    """
 
 @dataclass(kw_only=True)
 class PaymentIntentAmountBreakdown(_SerdeShape):
     """
-    The non-item parts of a payment intent's total. Each amount is
-    optional, must be zero or more, and must be in the same currency as
-    `totalAmount`.
+    The parts of a payment intent's total that aren't line items. Each
+    amount is optional, must be zero or more, and must be in the same
+    currency as `totalAmount`.
     """
 
     shipping: PaymentIntentAmount | None = ...
@@ -5376,44 +5492,48 @@ class PaymentIntentAmountBreakdownDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class PaymentIntentCheckoutDetails(_SerdeShape):
-    """Checkout details for a payment intent"""
+    """The checkout details for a payment intent."""
 
     line_items: list[PaymentLineItem] | None = ...
     """
-    The line items included in this payment intent. When present, the
-    service requires the sum of `amount` × `quantity` across them, plus
+    The line items in this payment intent. When you provide line items, the
+    sum of `amount` × `quantity` across them, plus
     `amountBreakdown.shipping` and `amountBreakdown.tax`, minus
-    `amountBreakdown.discount`, to equal `totalAmount`, or, for a SETUP
-    intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+    `amountBreakdown.discount`, must equal `totalAmount`. For a payment
+    intent that uses the `UPTO` amount mode, where `totalAmount` is a
+    maximum, the sum must not exceed it.
     """
     total_amount: PaymentIntentAmount
-    """The total amount for this payment intent."""
+    """The total amount of this payment intent."""
     amount_breakdown: PaymentIntentAmountBreakdown | None = ...
     """
-    The shipping, tax and discount that make up `totalAmount` alongside
-    the line items. Optional; absent means none of them apply.
+    The shipping, tax, and discount that make up `totalAmount` together with
+    the line items. If you omit it, none of them apply.
     """
     amount_mode: str | None = ...
     """
-    How to interpret totalAmount. EXACT (default) charges totalAmount
-    exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse
-    flow: off-session charges accumulate up to it, and the service rejects
-    any charge that would take the total above it. Optional; absent means
-    EXACT, so existing callers are unaffected.
+    How the service interprets `totalAmount`. If you omit it, the default is
+    `EXACT`. Valid values:
+
+    - `EXACT` - Charges exactly the total amount. This is the default, for a
+      purchase that the buyer completes now.
+
+    - `UPTO` - Treats the total amount as a maximum. Off-session charges can
+      add up to this amount, and the service rejects any charge that would
+      take the total above it. Use it with the `SETUP` capture strategy.
     """
     return_url: str | None = ...
-    """The URL to redirect to after payment selection."""
+    """The URL to redirect the buyer to after they select a payment method."""
     reference_id: str | None = ...
     """
-    The merchant's reference identifier. The service sends it to the
-    payment provider. Optional.
+    Your reference for this payment intent, such as an order number. The
+    service sends it to the payment provider.
     """
     merchant: Merchant
     """
-    The merchant (payee) that receives this payment. The service copies it
-    into the Payment Mandate `payee` when the buyer confirms, so the payee
-    is trusted server state --- the agent does not supply it at
-    authorization.
+    The merchant (payee) that receives this payment. The service records the
+    merchant when the buyer approves the payment intent, so the agent
+    doesn't provide it at authorization.
     """
 
 class PaymentIntentCheckoutDetailsDict(TypedDict, total=False):
@@ -5421,118 +5541,129 @@ class PaymentIntentCheckoutDetailsDict(TypedDict, total=False):
 
     line_items: Sequence[PaymentLineItem | PaymentLineItemDict] | None
     """
-    The line items included in this payment intent. When present, the
-    service requires the sum of `amount` × `quantity` across them, plus
+    The line items in this payment intent. When you provide line items, the
+    sum of `amount` × `quantity` across them, plus
     `amountBreakdown.shipping` and `amountBreakdown.tax`, minus
-    `amountBreakdown.discount`, to equal `totalAmount`, or, for a SETUP
-    intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+    `amountBreakdown.discount`, must equal `totalAmount`. For a payment
+    intent that uses the `UPTO` amount mode, where `totalAmount` is a
+    maximum, the sum must not exceed it.
     """
     total_amount: Required[PaymentIntentAmount | PaymentIntentAmountDict]
-    """The total amount for this payment intent."""
+    """The total amount of this payment intent."""
     amount_breakdown: (
         PaymentIntentAmountBreakdown | PaymentIntentAmountBreakdownDict | None
     )
     """
-    The shipping, tax and discount that make up `totalAmount` alongside
-    the line items. Optional; absent means none of them apply.
+    The shipping, tax, and discount that make up `totalAmount` together with
+    the line items. If you omit it, none of them apply.
     """
     amount_mode: str | None
     """
-    How to interpret totalAmount. EXACT (default) charges totalAmount
-    exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse
-    flow: off-session charges accumulate up to it, and the service rejects
-    any charge that would take the total above it. Optional; absent means
-    EXACT, so existing callers are unaffected.
+    How the service interprets `totalAmount`. If you omit it, the default is
+    `EXACT`. Valid values:
+
+    - `EXACT` - Charges exactly the total amount. This is the default, for a
+      purchase that the buyer completes now.
+
+    - `UPTO` - Treats the total amount as a maximum. Off-session charges can
+      add up to this amount, and the service rejects any charge that would
+      take the total above it. Use it with the `SETUP` capture strategy.
     """
     return_url: str | None
-    """The URL to redirect to after payment selection."""
+    """The URL to redirect the buyer to after they select a payment method."""
     reference_id: str | None
     """
-    The merchant's reference identifier. The service sends it to the
-    payment provider. Optional.
+    Your reference for this payment intent, such as an order number. The
+    service sends it to the payment provider.
     """
     merchant: Required[Merchant | MerchantDict]
     """
-    The merchant (payee) that receives this payment. The service copies it
-    into the Payment Mandate `payee` when the buyer confirms, so the payee
-    is trusted server state --- the agent does not supply it at
-    authorization.
+    The merchant (payee) that receives this payment. The service records the
+    merchant when the buyer approves the payment intent, so the agent
+    doesn't provide it at authorization.
     """
 
 class PaymentIntentCurrency(UnknownEnumMixin, StrEnum):
     """
-    Currency codes supported for payment intents. The charge currency must
-    be one the merchant's payment partner account accepts.
+    The currencies that payment intents support. The currency must be one
+    that the merchant's payment provider account accepts.
     """
 
     USD = "USD"
+    """US dollar."""
     EUR = "EUR"
+    """Euro."""
 
 class PaymentIntentStatus(UnknownEnumMixin, StrEnum):
-    """The status of a payment intent"""
+    """The status of a payment intent."""
 
     CREATED = "CREATED"
-    """Payment intent has been created."""
+    """The payment intent was created."""
     INITIATED = "INITIATED"
-    """Payment intent has been initiated with a partner."""
+    """The payment intent was initiated with the payment provider."""
     AUTHORIZED = "AUTHORIZED"
     """
-    Funds have been authorized (held) but not yet captured (FUTURE capture
-    strategy).
+    The funds are authorized (held) but not yet captured. Applies to the
+    `FUTURE` capture strategy.
     """
     PARTIALLY_CAPTURED = "PARTIALLY_CAPTURED"
     """
-    Part of the authorized funds has been captured; further captures may
-    follow. For SETUP (save-and-reuse), part of the UPTO ceiling has been
-    charged off-session; further charges may follow until the ceiling is
+    Part of the authorized funds was captured, and more captures can follow.
+    For the `SETUP` capture strategy, part of the total amount was charged
+    off-session, and more charges can follow until the total amount is
     reached.
     """
     CAPTURED = "CAPTURED"
-    """Funds have been captured."""
+    """The funds were captured."""
     FAILED = "FAILED"
-    """The payment failed (decline, authorization expiry, or terminal error)."""
+    """
+    The payment failed, for example because it was declined, the
+    authorization expired, or a terminal error occurred.
+    """
     CANCELLED = "CANCELLED"
     """
-    Payment intent has been cancelled (abandoned before authorization, or
-    authorization voided).
+    The payment intent was cancelled before authorization, or its
+    authorization was voided.
     """
     SAVE_PENDING = "SAVE_PENDING"
     """
-    SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was
-    created at InitiatePaymentIntent and is waiting for the buyer to save a
-    payment method.
+    For the `SETUP` capture strategy, the Stripe-hosted setup Checkout
+    Session was created and is waiting for the buyer to save a payment
+    method.
     """
     SAVED = "SAVED"
     """
-    SETUP (save-and-reuse): a payment method was saved and can be charged
-    off-session later.
+    For the `SETUP` capture strategy, a payment method was saved and can be
+    charged off-session.
     """
     SAVE_FAILED = "SAVE_FAILED"
     """
-    SETUP (save-and-reuse): the buyer abandoned or failed the hosted save.
-    Terminal.
+    For the `SETUP` capture strategy, the buyer abandoned or failed to save
+    a payment method. This status is terminal.
     """
     REAUTH_REQUIRED = "REAUTH_REQUIRED"
     """
-    SETUP (save-and-reuse): the first off-session charge needs the buyer to
-    authenticate again. Terminal. A later charge that needs authentication
-    fails without changing a PARTIALLY_CAPTURED intent.
+    For the `SETUP` capture strategy, the first off-session charge requires
+    the buyer to authenticate again. This status is terminal. A later charge
+    that requires authentication fails without changing a
+    `PARTIALLY_CAPTURED` payment intent.
     """
     PAYMENT_DECLINED = "PAYMENT_DECLINED"
     """
-    SETUP (save-and-reuse): the first off-session charge against the saved
-    method was declined. Terminal. A later declined charge fails without
-    changing a PARTIALLY_CAPTURED intent.
+    For the `SETUP` capture strategy, the first off-session charge against
+    the saved payment method was declined. This status is terminal. A later
+    declined charge fails without changing a `PARTIALLY_CAPTURED` payment
+    intent.
     """
 
 @dataclass(kw_only=True)
 class PaymentLineItem(_SerdeShape):
-    """A line item in a payment intent"""
+    """A line item in a payment intent."""
 
     sku: str
-    """The SKU identifier for this line item."""
+    """The SKU of this line item."""
     quantity: int
-    """The quantity of this line item. Defaults to 1 if not specified."""
+    """The quantity of this line item. Must be at least 1."""
     amount: PaymentIntentAmount
     """The unit price of one item. The line total is `amount` × `quantity`."""
 
@@ -5540,9 +5671,9 @@ class PaymentLineItemDict(TypedDict, total=False):
     """Dictionary form of `PaymentLineItem`."""
 
     sku: Required[str]
-    """The SKU identifier for this line item."""
+    """The SKU of this line item."""
     quantity: Required[int]
-    """The quantity of this line item. Defaults to 1 if not specified."""
+    """The quantity of this line item. Must be at least 1."""
     amount: Required[PaymentIntentAmount | PaymentIntentAmountDict]
     """The unit price of one item. The line total is `amount` × `quantity`."""
 
@@ -5650,15 +5781,18 @@ class PaymentTokenRequestInputStripePrivyTokenRequest(_SerdeShape):
 @dataclass
 class PaymentTokenRequestInputStripeTokenRequest(_SerdeShape):
     """
-    Request for the Stripe restricted key that the credential provider
-    stores.
+    The Stripe token request. Returns the Stripe restricted key that the
+    payment credential provider stores.
     """
 
     value: StripeTokenRequestInput
 
 @dataclass
 class PaymentTokenRequestInputPayPalTokenRequest(_SerdeShape):
-    """Request for a short-lived PayPal OAuth2 access token."""
+    """
+    The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access
+    token.
+    """
 
     value: PayPalTokenRequestInput
 
@@ -5701,13 +5835,16 @@ class PaymentTokenRequestInputStripePrivyTokenRequestDict(TypedDict):
 class PaymentTokenRequestInputStripeTokenRequestDict(TypedDict):
     stripe_token_request: StripeTokenRequestInput | StripeTokenRequestInputDict
     """
-    Request for the Stripe restricted key that the credential provider
-    stores.
+    The Stripe token request. Returns the Stripe restricted key that the
+    payment credential provider stores.
     """
 
 class PaymentTokenRequestInputPayPalTokenRequestDict(TypedDict):
     pay_pal_token_request: PayPalTokenRequestInput | PayPalTokenRequestInputDict
-    """Request for a short-lived PayPal OAuth2 access token."""
+    """
+    The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access
+    token.
+    """
 
 PaymentTokenRequestInputDict = Union[
     PaymentTokenRequestInputCoinbaseCdpTokenRequestDict
@@ -5734,15 +5871,15 @@ class PaymentTokenResponseOutputStripePrivyTokenResponse(_SerdeShape):
 
 @dataclass
 class PaymentTokenResponseOutputStripeTokenResponse(_SerdeShape):
-    """The Stripe restricted key that the credential provider stores."""
+    """The Stripe token response, containing the Stripe restricted key."""
 
     value: StripeTokenResponseOutput
 
 @dataclass
 class PaymentTokenResponseOutputPayPalTokenResponse(_SerdeShape):
     """
-    The short-lived PayPal OAuth2 access token and the environment it is
-    valid in.
+    The PayPal token response, containing a short-lived OAuth 2.0 access
+    token and its PayPal environment.
     """
 
     value: PayPalTokenResponseOutput
@@ -5790,9 +5927,10 @@ class PayPalEnvironmentType(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class PayPalTokenRequestInput(_SerdeShape):
     """
-    PayPal token request. Takes no parameters. The service mints a
-    short-lived OAuth2 bearer from the credential provider's PayPal client
-    ID and client secret.
+    PayPal token request parameters. This structure has no members. Set it
+    to request a short-lived PayPal OAuth 2.0 access token, which the
+    service creates from the client ID and client secret that the payment
+    credential provider stores.
     """
 
 class PayPalTokenRequestInputDict(TypedDict, total=False):
@@ -5801,28 +5939,32 @@ class PayPalTokenRequestInputDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class PayPalTokenResponseOutput(_SerdeShape):
     """
-    PayPal token response carrying the short-lived OAuth2 bearer and the
-    environment it is valid in.
+    PayPal token response, containing a short-lived OAuth 2.0 access token
+    and the PayPal environment that the token is valid in.
     """
 
     bearer_token: str
     """
-    Bearer credential for the Authorization header. A short-lived OAuth2
-    access token minted from the merchant's clientId/clientSecret. The
-    caller applies it as `Authorization: Bearer `<bearertoken>`{=html}`.
+    A short-lived PayPal OAuth 2.0 access token, created from the client ID
+    and client secret that the payment credential provider stores. Send it
+    in the `Authorization` header of PayPal API requests as a bearer token.
     """
     token_expiry: int | None = ...
-    """Unix timestamp (seconds) when the bearer token expires."""
+    """The time when the access token expires, as a Unix timestamp in seconds."""
     scope: str | None = ...
     """
-    Space-delimited OAuth2 scopes granted to the token, when PayPal returns
-    them.
+    The OAuth 2.0 scopes granted to the access token, separated by spaces.
+    Returned when PayPal provides them.
     """
     environment: str | None = ...
     """
-    The provider's PayPal environment. The bearer is valid only against
-    this environment's API: https://api-m.paypal.com for LIVE,
-    https://api-m.sandbox.paypal.com for SANDBOX.
+    The PayPal environment that the access token is valid in. Use the token
+    only with that environment's API. Valid values:
+
+    - `LIVE` - The PayPal live environment (`https://api-m.paypal.com`).
+
+    - `SANDBOX` - The PayPal sandbox environment
+      (`https://api-m.sandbox.paypal.com`).
     """
 
 @dataclass(kw_only=True)
@@ -6712,7 +6854,7 @@ class RetrieveMemoryRecordsInput(_SerdeShape):
     previous response in the next request to retrieve the next set of
     results.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of results to return in a single call. The default
     value is 20.
@@ -7110,7 +7252,7 @@ class SearchCriteria(_SerdeShape):
     """The search query to use for finding relevant memory records."""
     memory_strategy_id: str | None = ...
     """The memory strategy identifier to filter memory records by."""
-    top_k: int = ...
+    top_k: int | None = ...
     """
     The maximum number of top-scoring memory records to return. This value
     is used for semantic search ranking.
@@ -7149,7 +7291,7 @@ class SearchRegistryRecordsInput(_SerdeShape):
     Amazon Web Services Resource Name (ARN) or the 12-character alphanumeric
     registry ID.
     """
-    max_results: int = ...
+    max_results: int | None = ...
     """
     The maximum number of records to return in a single call. Valid values
     are 1 through 20. The default value is 10.

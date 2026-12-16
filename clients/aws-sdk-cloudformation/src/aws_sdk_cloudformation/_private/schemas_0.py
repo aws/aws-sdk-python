@@ -22,6 +22,7 @@ _AGSR = "AccountGateStatusReason"
 _AGR = "AccountGateResult"
 _S = "Status"
 _SR = "StatusReason"
+_AI = "AccountId"
 _LN = "LimitName"
 _LV = "LimitValue"
 _AL = "AccountLimit"
@@ -222,33 +223,19 @@ _Sn = "Snapshot"
 _RAD = "ReplaceAndDelete"
 _RAR = "ReplaceAndRetain"
 _RAS = "ReplaceAndSnapshot"
-_PDC = "PreviousDeploymentContext"
-_Rep = "Replacement"
-_Tr = "True"
-_F = "False"
-_Con = "Conditional"
-_DIR = "DriftIgnoredReason"
-_MBA = "MANAGED_BY_AWS"
-_WOP = "WRITE_ONLY_PROPERTY"
-_SP = "SENSITIVE_PROPERTY"
-_RDIA = "ResourceDriftIgnoredAttribute"
-_Rea = "Reason"
-_RDIAe = "ResourceDriftIgnoredAttributes"
-_SRDS = "StackResourceDriftStatus"
-_IS = "IN_SYNC"
-_MODIFIED = "MODIFIED"
-_DELETED = "DELETED"
-_NC = "NOT_CHECKED"
-_UNKNOWN = "UNKNOWN"
-_UNSUPPORTED = "UNSUPPORTED"
-_RT = "ResourceType"
-_Sc = "Scope"
-_RC = "ResourceChange"
-_Ac = "Action"
-_RDS = "ResourceDriftStatus"
-_Det = "Details"
+_TVI = "TypeVersionId"
 _CTl = "ClientToken"
-_RTe = "ResourceTypes"
+_RARNo = "RoleARN"
+_LEE = "LimitExceededException"
+_SPB = "StackPolicyBody"
+_SPURL = "StackPolicyURL"
+_OI = "OperationId"
+_ICSSE = "InvalidChangeSetStatusException"
+_RTeg = "RegistryType"
+_IPd = "IdentityProvider"
+_AM_ = "AWS_Marketplace"
+_GH = "GitHub"
+_B = "Bitbucket"
 
 ACCEPT_TERMS_AND_CONDITIONS: StaticSchema = (2, n0, _ATAC, 0)
 
@@ -287,6 +274,8 @@ ACCOUNT_GATE_RESULT: StaticSchema = (
     (_S, _SR),
     ((ACCOUNT_GATE_STATUS, 0), (ACCOUNT_GATE_STATUS_REASON, 0)),
 )
+
+ACCOUNT_ID: StaticSchema = (3, n0, _AI, 0)
 
 LIMIT_NAME: StaticSchema = (3, n0, _LN, 0)
 
@@ -994,105 +983,62 @@ POLICY_ACTION: StaticSchema = (
     ),
 )
 
-PREVIOUS_DEPLOYMENT_CONTEXT: StaticSchema = (3, n0, _PDC, 0)
-
-REPLACEMENT: StaticSchema = (
-    14,
-    n0,
-    _Rep,
-    0,
-    (_Tr, _F, _Con),
-    ((-1, {_sV: _Tr}), (-1, {_sV: _F}), (-1, {_sV: _Con})),
-)
-
-DRIFT_IGNORED_REASON: StaticSchema = (
-    14,
-    n0,
-    _DIR,
-    0,
-    (_MBA, _WOP, _SP),
-    ((-1, {_sV: _MBA}), (-1, {_sV: _WOP}), (-1, {_sV: _SP})),
-)
-
-RESOURCE_DRIFT_IGNORED_ATTRIBUTE: StaticSchema = (
-    18,
-    n0,
-    _RDIA,
-    0,
-    (_Pa, _Rea),
-    ((RESOURCE_PROPERTY_PATH, 0), (DRIFT_IGNORED_REASON, 0)),
-)
-
-RESOURCE_DRIFT_IGNORED_ATTRIBUTES: StaticSchema = (
-    16,
-    n0,
-    _RDIAe,
-    0,
-    (_m,),
-    ((RESOURCE_DRIFT_IGNORED_ATTRIBUTE, 0),),
-)
-
-STACK_RESOURCE_DRIFT_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SRDS,
-    0,
-    (_IS, _MODIFIED, _DELETED, _NC, _UNKNOWN, _UNSUPPORTED),
-    (
-        (-1, {_sV: _IS}),
-        (-1, {_sV: _MODIFIED}),
-        (-1, {_sV: _DELETED}),
-        (-1, {_sV: _NC}),
-        (-1, {_sV: _UNKNOWN}),
-        (-1, {_sV: _UNSUPPORTED}),
-    ),
-)
-
-RESOURCE_TYPE: StaticSchema = (3, n0, _RT, 0)
-
-SCOPE: StaticSchema = (16, n0, _Sc, 0, (_m,), ((RESOURCE_ATTRIBUTE, 0),))
-
-RESOURCE_CHANGE: StaticSchema = (
-    18,
-    n0,
-    _RC,
-    0,
-    (
-        _PA,
-        _Ac,
-        _LRI,
-        _PRI,
-        _RT,
-        _Rep,
-        _Sc,
-        _RDS,
-        _RDIAe,
-        _Det,
-        _CSI,
-        _MI,
-        _BC,
-        _AC,
-        _PDC,
-    ),
-    (
-        (POLICY_ACTION, 0),
-        (CHANGE_ACTION, 0),
-        (LOGICAL_RESOURCE_ID, 0),
-        (PHYSICAL_RESOURCE_ID, 0),
-        (RESOURCE_TYPE, 0),
-        (REPLACEMENT, 0),
-        (SCOPE, 0),
-        (STACK_RESOURCE_DRIFT_STATUS, 0),
-        (RESOURCE_DRIFT_IGNORED_ATTRIBUTES, 0),
-        (RESOURCE_CHANGE_DETAILS, 0),
-        (CHANGE_SET_ID, 0),
-        (MODULE_INFO, 0),
-        (BEFORE_CONTEXT, 0),
-        (AFTER_CONTEXT, 0),
-        (PREVIOUS_DEPLOYMENT_CONTEXT, 0),
-    ),
-)
-
 CLIENT_TOKEN: StaticSchema = (3, n0, _CTl, 0)
 
-RESOURCE_TYPES: StaticSchema = (16, n0, _RTe, 0, (_m,), ((RESOURCE_TYPE, 0),))
+ROLE_ARN: StaticSchema = (3, n0, _RARNo, 0)
+
+LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _LEE,
+    {
+        _smi: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "LimitExceededException", "httpResponseCode": 400}
+        ),
+    },
+    (_M,),
+    ((ERROR_MESSAGE, 0),),
+)
+
+STACK_POLICY_BODY: StaticSchema = (3, n0, _SPB, 0)
+
+STACK_POLICY_URL: StaticSchema = (3, n0, _SPURL, 0)
+
+OPERATION_ID: StaticSchema = (3, n0, _OI, 0)
+
+INVALID_CHANGE_SET_STATUS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _ICSSE,
+    {
+        _smi: _c,
+        _sE: 400,
+        _aQE: MappingProxyType(
+            {"code": "InvalidChangeSetStatus", "httpResponseCode": 400}
+        ),
+    },
+    (_M,),
+    ((ERROR_MESSAGE, 0),),
+)
+
+REGISTRY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RTeg,
+    0,
+    (_RESOURCE, _MODULE, _HOOK),
+    ((-1, {_sV: _RESOURCE}), (-1, {_sV: _MODULE}), (-1, {_sV: _HOOK})),
+)
+
+TYPE_VERSION_ID: StaticSchema = (3, n0, _TVI, 0)
+
+IDENTITY_PROVIDER: StaticSchema = (
+    14,
+    n0,
+    _IPd,
+    0,
+    (_AM_, _GH, _B),
+    ((-1, {_sV: _AM_}), (-1, {_sV: _GH}), (-1, {_sV: _B})),
+)

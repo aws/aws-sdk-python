@@ -107,6 +107,8 @@ _dOT = "deleteOnTermination"
 _GN = "GroupName"
 _gN = "groupName"
 _iIm = "imageId"
+_PN = "PartitionNumber"
+_pN = "partitionNumber"
 _oAu = "outpostArn"
 _Op = "Operator"
 _oper = "operator"
@@ -146,8 +148,6 @@ _LTI = "LaunchTemplateId"
 _LTN = "LaunchTemplateName"
 _Pl = "Placement"
 _aff = "affinity"
-_PNa = "PartitionNumber"
-_pN = "partitionNumber"
 _HIo = "HostId"
 _hI = "hostId"
 _SDp = "SpreadDomain"
@@ -599,7 +599,7 @@ LAUNCH_TEMPLATE_PLACEMENT: StaticSchema = (
     n0,
     _LTP,
     0,
-    (_AZ, _AZI, _Af, _GN, _HIo, _Ten, _SDp, _HRGA, _PNa, _GIr),
+    (_AZ, _AZI, _Af, _GN, _HIo, _Ten, _SDp, _HRGA, _PN, _GIr),
     (
         (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
         (lambda: schemas.AVAILABILITY_ZONE_ID, {_aQN: _AZI, _sN: _aZI}),
@@ -609,7 +609,7 @@ LAUNCH_TEMPLATE_PLACEMENT: StaticSchema = (
         (lambda: schemas.TENANCY, {_aQN: _Ten, _sN: _ten}),
         (lambda: schemas.STRING, {_aQN: _SDp, _sN: _sDp}),
         (lambda: schemas.STRING, {_aQN: _HRGA, _sN: _hRGA}),
-        (lambda: schemas.INTEGER, {_aQN: _PNa, _sN: _pN}),
+        (lambda: schemas.INTEGER, {_aQN: _PN, _sN: _pN}),
         (lambda: schemas.PLACEMENT_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
     ),
 )

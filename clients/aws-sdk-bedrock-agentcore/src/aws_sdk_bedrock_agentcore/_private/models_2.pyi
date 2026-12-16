@@ -308,7 +308,7 @@ class StartBrowserSessionInput(_SerdeShape):
     The name of the browser session. This name helps you identify and manage
     the session. The name does not need to be unique.
     """
-    session_timeout_seconds: int = ...
+    session_timeout_seconds: int | None = ...
     """
     The duration in seconds (time-to-live) after which the session
     automatically terminates, regardless of ongoing activity. Defaults to
@@ -484,7 +484,7 @@ class StartCodeInterpreterSessionInput(_SerdeShape):
     The name of the code interpreter session. This name helps you identify
     and manage the session. The name does not need to be unique.
     """
-    session_timeout_seconds: int = ...
+    session_timeout_seconds: int | None = ...
     """
     The duration in seconds (time-to-live) after which the session
     automatically terminates, regardless of ongoing activity. Defaults to
@@ -1072,7 +1072,7 @@ class StripePrivyTokenRequestInput(_SerdeShape):
     """The path of the Stripe Privy API request."""
     request_body: str
     """Request body JSON for the Privy API call."""
-    include_authorization_signature: bool = ...
+    include_authorization_signature: bool | None = ...
     """Set to true to generate privy-authorization-signature."""
 
 class StripePrivyTokenRequestInputDict(TypedDict, total=False):
@@ -1112,17 +1112,12 @@ class StripePrivyTokenResponseOutput(_SerdeShape):
 @dataclass(kw_only=True)
 class StripeTokenRequestInput(_SerdeShape):
     """
-    Stripe token request. Intentionally empty: the vend takes no parameters.
-    The member exists because paymentTokenRequest is @required and a union
-    needs exactly one member set, so a Stripe caller has to select this one.
-    Nothing about the request varies the result. No requestPath: unlike
-    Coinbase and Privy, Stripe is a bearer partner, so the declared path
-    cannot constrain anything. A signature is valid only over the call it
-    was computed for; a restricted key is not, and the caller can send it to
-    any path Stripe accepts. What limits a restricted key is the scope the
-    merchant set on it in the Stripe Dashboard. No requestHost: there is a
-    single Stripe host, api.stripe.com, in live and test mode alike, and the
-    mode comes from the key rather than from the caller.
+    Stripe token request parameters. This structure has no members. Set it
+    to request the Stripe restricted key that the payment credential
+    provider stores.
+
+    A Stripe restricted key can access only the resources that the merchant
+    granted it in the Stripe Dashboard.
     """
 
 class StripeTokenRequestInputDict(TypedDict, total=False):
@@ -1131,25 +1126,22 @@ class StripeTokenRequestInputDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class StripeTokenResponseOutput(_SerdeShape):
     """
-    Stripe token response carrying the bearer credential for the
-    Authorization header. One member, because that is all a bearer partner
-    needs. A MANUAL restricted key does not expire and only the merchant can
-    revoke it, so there is no expiry to report. Task 06's QUICK_CREATE
-    tokens do expire; adding an optional expiry member then is additive and
-    breaks no client.
+    Stripe token response, containing the restricted key and, when the
+    payment credential provider stores one, the publishable key.
     """
 
     bearer_token: str
     """
-    Bearer credential for the Authorization header. A merchant-created
-    restricted key (rk_live_* or rk_test_*) for a MANUAL connector. The
-    caller applies it as `Authorization: Bearer `<bearertoken>`{=html}`.
+    The Stripe restricted key that the payment credential provider stores,
+    with the `rk_live_` or `rk_test_` prefix. Send it in the `Authorization`
+    header of Stripe API requests as a bearer token.
     """
     publishable_key: str | None = ...
     """
-    Stripe publishable key (pk_live_* or pk_test_*). Present only when
-    one is stored on the provider. Public by design, so the caller returns
-    it to the browser for the Payment Element.
+    The Stripe publishable key, with the `pk_live_` or `pk_test_` prefix.
+    Returned only when the payment credential provider stores one. A
+    publishable key is meant for browser code, such as the Stripe Payment
+    Element.
     """
 
 @dataclass(kw_only=True)

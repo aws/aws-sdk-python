@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Unpack as _Unpack, cast, overload as _overload
+from typing import Any, Unpack as _Unpack, cast, overload as _overload
 
 from smithy_aws_core.client import AwsClient
 from smithy_aws_core.config.merged_config import MergedConfig
@@ -14,7 +14,7 @@ from smithy_core.pagination import ItemPaginator
 from smithy_http.interfaces import HTTPClient
 
 from . import __version__, models as _models
-from .config import Plugin, QBusinessConfig
+from .config import Plugin, QBusinessConfig, QBusinessConfigOverrides
 
 from typing import TYPE_CHECKING
 
@@ -143,6 +143,14 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
     - *[Amazon Web Services General
       Reference](https://docs.aws.amazon.com/general/latest/gr/amazonq.html)*
     """
+
+    def __init__(
+        self,
+        config: QBusinessConfig | None = None,
+        plugins: list[Plugin] | None = None,
+        **inputs: _Unpack[QBusinessConfigOverrides],
+    ) -> None:
+        super().__init__(config, plugins, **inputs)
 
     @_overload
     def associate_permission(
@@ -4997,8 +5005,8 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
             plugins,
         )
 
-    def _new_config(self) -> QBusinessConfig:
-        return QBusinessConfig.resolve()
+    def _new_config(self, inputs: dict[str, Any]) -> QBusinessConfig:
+        return QBusinessConfig.resolve(**inputs)
 
     def _post_setup(self, config: QBusinessConfig) -> None:
         if config.aws_credentials_identity_resolver is None:

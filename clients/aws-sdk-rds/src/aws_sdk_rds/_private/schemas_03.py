@@ -162,6 +162,8 @@ _RECI = "RoutingEndpointConfigurationInfo"
 _DBCGS = "DBClusterGroupStatus"
 _IR = "INCOMPATIBLE_RESTORE"
 _ir = "incompatible-restore"
+_UPGRADING = "UPGRADING"
+_upg = "upgrading"
 _DBCG = "DBClusterGroup"
 _DBCGRI = "DBClusterGroupResourceId"
 _DBCGA = "DBClusterGroupArn"
@@ -371,13 +373,14 @@ DB_CLUSTER_GROUP_STATUS: StaticSchema = (
     n0,
     _DBCGS,
     0,
-    (_CREATING, _AVAILABLE, _DELETING, _MODIFYING, _IR),
+    (_CREATING, _AVAILABLE, _DELETING, _MODIFYING, _IR, _UPGRADING),
     (
         (-1, {_sV: _cr}),
         (-1, {_sV: _av}),
         (-1, {_sV: _de}),
         (-1, {_sV: _mo}),
         (-1, {_sV: _ir}),
+        (-1, {_sV: _upg}),
     ),
 )
 

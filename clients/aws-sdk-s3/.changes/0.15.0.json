@@ -1,0 +1,44 @@
+{
+  "changes": [
+    {
+      "type": "api-change",
+      "description": "Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported."
+    },
+    {
+      "type": "feature",
+      "description": "Add the `defaults_mode` config option, set in code, by `AWS_DEFAULTS_MODE`, or by the `defaults_mode` key in the shared AWS config file, and the `connect_timeout` config option. The default `standard` mode sets a 3.1 second connect timeout on the default transport. `legacy` keeps the transport's own default, and `auto` picks a mode from the environment the client runs in."
+    },
+    {
+      "type": "feature",
+      "description": "Add the `auth_scheme_preference` config option, set in code, by `AWS_AUTH_SCHEME_PREFERENCE`, or by the `auth_scheme_preference` key in the shared AWS config file. The client tries the auth schemes it names first, in order, and ignores names the operation does not support."
+    },
+    {
+      "type": "feature",
+      "description": "Codegen sync for [smithy-python c010236...5bbc59d](https://github.com/smithy-lang/smithy-python/compare/c0102363b952a390f7aca8f9201ae1e3ab5ab21c...5bbc59d5f6f31e904bac744dc9af2bf324afec5d): `S3Client` and `AsyncS3Client` accept config fields as keyword arguments, such as `S3Client(region=\"us-west-2\")`, and resolve them when the client first needs its config. `S3ConfigOverrides` and `AsyncS3ConfigOverrides` type these arguments."
+    },
+    {
+      "type": "feature",
+      "description": "Add the `ignore_configured_endpoint_urls` config option, set in code, by `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS`, or by the `ignore_configured_endpoint_urls` key in the shared AWS config file. When it is set, the client ignores endpoint URLs configured in the environment and shared config files."
+    },
+    {
+      "type": "feature",
+      "description": "`S3Client` now has the `select_object_content` operation, which returns an `OutputEventStream` that you read with a `for` loop."
+    },
+    {
+      "type": "bugfix",
+      "description": "The `retry_mode` set by `AWS_RETRY_MODE` or the shared AWS config file is now case-insensitive."
+    },
+    {
+      "type": "dependency",
+      "description": "Bump `smithy-core` from `~=0.14.0` to `~=0.15.0`."
+    },
+    {
+      "type": "dependency",
+      "description": "Bump `smithy-aws-core` from `~=0.17.0` to `~=0.18.0`."
+    },
+    {
+      "type": "dependency",
+      "description": "Bump `smithy-http` from `~=0.11.0` to `~=0.12.0`."
+    }
+  ]
+}
