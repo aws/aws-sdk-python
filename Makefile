@@ -7,7 +7,7 @@ SMITHY_PYTHON ?= ../smithy-python
 # Clients per gradle build in `make clients`; lower it if the build runs out of heap.
 BATCH_SIZE ?= 25
 
-.PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
+.PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json pypi-existence publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -112,6 +112,13 @@ wwr: what-will-release ## Short alias for what-will-release.
 
 wwr-json: ## Gives release tooling the release plan as JSON on stdout, with no table or make echo to strip.
 	@uv run --no-project --python $(PYTHON_VERSION) python scripts/release/plan.py --json -
+
+# For packages added by hand in a pull request; GitHub runs it on each one.
+# Keep it out of static-analysis, since release builds add clients themselves.
+# Compares against PYPI_EXISTENCE_BASE; CI passes the pull request's base branch.
+PYPI_EXISTENCE_BASE ?= origin/develop
+pypi-existence: ## Catches new clients and packages that don't exist on PyPI, owned by aws, yet.
+	uv run --no-project --python $(PYTHON_VERSION) python scripts/release/pypi_existence.py $(PYPI_EXISTENCE_BASE)
 
 # Lets a lockstep minor release when clients have no change of their own, since the
 # planner rejects a lockstep release in which a client has no fragment.
