@@ -349,15 +349,9 @@ def resolve_credentials(
     instance_profile_name: str | None,
     discovered_profile_name: str | None = None,
 ) -> Program[tuple[str | None, AWSCredentialsIdentity]]:
-    """Resolve credentials for the configured or discovered instance profile.
+    """Resolve credentials, reusing the discovered name to skip the role lookup.
 
-    A configured name is always used as is. Otherwise a name discovered by an
-    earlier call is reused, so later calls skip discovery. If IMDS answers 404 for
-    that name, the instance profile was probably replaced, so the name is
-    discovered again, once, within the same call.
-
-    Returns the discovered name, or None when a configured name was used, along
-    with the credentials.
+    A 404 means the profile was likely replaced, so the name is looked up again.
     """
     if instance_profile_name is not None:
         identity = yield from _fetch_identity(get, instance_profile_name)
