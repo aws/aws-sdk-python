@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 from aws_credentials_http import ContainerCredentialsResolver, EcsContainerProvider
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import Standard, StandardProvider
 from smithy_aws_core.identity.chain.provider import ChainSetup
@@ -111,5 +112,6 @@ def test_registers_terminal_resolver_for_env_vars(
     assert setup.terminal
     assert len(setup.resolvers) == 1
     assert setup.resolvers[0].provider_name == "EcsContainer"
+    assert setup.resolvers[0].feature_ids == (AwsFeatureId.CREDENTIALS_HTTP,)
     resolver = setup.resolvers[0].resolver
     assert isinstance(resolver, ContainerCredentialsResolver)

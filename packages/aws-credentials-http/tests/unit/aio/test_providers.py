@@ -10,6 +10,7 @@ from aws_credentials_http.aio import (
     AsyncEcsContainerProvider,
 )
 from smithy_aws_core.aio.identity.chain.provider import AsyncChainSetup
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import Standard, StandardProvider
 from smithy_core.interfaces.identity import Identity
@@ -116,5 +117,6 @@ async def test_registers_terminal_resolver_for_env_vars(
     assert setup.terminal
     assert len(setup.resolvers) == 1
     assert setup.resolvers[0].provider_name == "EcsContainer"
+    assert setup.resolvers[0].feature_ids == (AwsFeatureId.CREDENTIALS_HTTP,)
     resolver = setup.resolvers[0].resolver
     assert isinstance(resolver, AsyncContainerCredentialsResolver)
