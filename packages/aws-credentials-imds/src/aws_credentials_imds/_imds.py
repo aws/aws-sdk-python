@@ -344,12 +344,33 @@ def get_metadata(
 
 
 def resolve_credentials(
-    *, get: Callable[[str], Any], instance_profile_name: str | None
+    *,
+    get: Callable[[str], Any],
+    instance_profile_name: str | None,
+    discovered_profile_name: str | None = None,
+) -> Program[tuple[str | None, AWSCredentialsIdentity]]:
+    """Resolve credentials, reusing the discovered name to skip the role lookup.
+
+    A 404 means the profile was likely replaced, so the name is looked up again.
+    """
+    if instance_profile_name is not None:
+        identity = yield from _fetch_identity(get, instance_profile_name)
+        return None, identity
+    if discovered_profile_name is not None:
+        try:
+            identity = yield from _fetch_identity(get, discovered_profile_name)
+            return discovered_profile_name, identity
+        except _IMDSRequestError as error:
+            if error.status != 404:
+                raise
+    profile: str = (yield lambda: get(_METADATA_PATH_BASE)).strip()
+    identity = yield from _fetch_identity(get, profile)
+    return profile, identity
+
+
+def _fetch_identity(
+    get: Callable[[str], Any], profile: str
 ) -> Program[AWSCredentialsIdentity]:
-    """Resolve credentials for the configured or discovered instance profile."""
-    profile = instance_profile_name
-    if profile is None:
-        profile = yield lambda: get(_METADATA_PATH_BASE)
     document: str = yield lambda: get(f"{_METADATA_PATH_BASE}{profile}")
     return _parse_identity(json.loads(document))
 
