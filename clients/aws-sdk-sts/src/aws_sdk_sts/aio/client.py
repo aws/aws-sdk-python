@@ -14,6 +14,7 @@ from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
 from .config import AsyncSTSConfig, AsyncSTSConfigOverrides, Plugin
+from .retries import sts_retry_plugin
 
 from typing import TYPE_CHECKING
 
@@ -78,6 +79,8 @@ class AsyncSTSClient(AsyncAwsClient[AsyncSTSConfig]):
     CloudTrail](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html)
     in the *IAM User Guide*.
     """
+
+    _client_plugins = (sts_retry_plugin,)
 
     def __init__(
         self,
