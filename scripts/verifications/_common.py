@@ -515,7 +515,7 @@ def tarjan(graph: dict[str, set[str]]) -> list[list[str]]:
         counter += 1
         stack.append(v)
         on_stack.add(v)
-        for w in graph.get(v, ()):
+        for w in sorted(graph.get(v, ())):
             if w not in index:
                 strongconnect(w)
                 low[v] = min(low[v], low[w])
