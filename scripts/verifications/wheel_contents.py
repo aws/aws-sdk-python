@@ -100,6 +100,8 @@ def _unreferenced_private_modules() -> list[Finding]:
             parts = target.split(".")
             referenced.update(".".join(parts[: i + 1]) for i in range(len(parts)))
     # Model data imports aren't indexed, so the packages holding it count as used.
+    # Model data is never flagged itself: _private/schemas imports its numbered
+    # shards by computed name, which no index sees.
     referenced.update(m.name for m in runtime_modules() if m.model_data)
     findings: list[Finding] = []
     for module in runtime_modules():

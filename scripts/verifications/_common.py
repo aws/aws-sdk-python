@@ -3,6 +3,7 @@
 """Shared package, module and import-graph index for the verification scripts."""
 
 import ast
+import fnmatch
 import functools
 import importlib.metadata
 import itertools
@@ -27,8 +28,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 PROJECT_GLOBS = ("clients/*/pyproject.toml", "packages/*/pyproject.toml")
 PROBE = HERE / "_probe.py"
-# Matched with and without suffix, so a generated models.pyi stub counts too.
-MODEL_DATA = ("models", "_private/schemas")
+# Globs relative to an import root, matched with and without suffix, so a
+# generated models.pyi stub counts too. Large clients split their schemas into
+# numbered shards, which _private/schemas imports by computed name on first use.
+MODEL_DATA = ("models", "_private/schemas", "_private/schemas_[0-9]*")
 AIO = "aio"
 CLIENTS = ROOT / "clients"
 # Hand-written, though it lives beside the generated clients.
@@ -288,7 +291,7 @@ def is_model_data(package: Package, path: Path) -> bool:
     if package.dir.parent.name != "clients":
         return False
     rel = path.relative_to(package.src).with_suffix("").as_posix().split("/", 1)[-1]
-    return rel in MODEL_DATA
+    return any(fnmatch.fnmatchcase(rel, pattern) for pattern in MODEL_DATA)
 
 
 def model_data_globs(package: Package) -> list[str]:
