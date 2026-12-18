@@ -164,6 +164,8 @@ class Module:
 
     @functools.cached_property
     def tree(self) -> ast.Module:
+        if _IN_WORKER:
+            _WORKER_TREES.append(self)
         return ast.parse(self.path.read_bytes(), filename=str(self.path))
 
     @property
@@ -192,10 +194,10 @@ class Module:
         if self.model_data:
             return []
         if not _IN_WORKER:
-            _load_all_imports()
+            _load_index()
             if "imports" in self.__dict__:
                 return self.__dict__["imports"]
-        return list(_ImportCollector(self).collect())
+        return self._collect_imports()
 
     @functools.cached_property
     def defined(self) -> set[str]:
@@ -203,7 +205,11 @@ class Module:
 
         Includes a sibling stub's bindings: lazily built models exist only there.
         """
-        return set(_top_level_bindings(self.tree.body)) | set(self.stub_names)
+        if not _IN_WORKER and not self.model_data:
+            _load_index()
+            if "defined" in self.__dict__:
+                return self.__dict__["defined"]
+        return self._collect_defined()
 
     @functools.cached_property
     def stub_names(self) -> list[str]:
@@ -234,6 +240,19 @@ class Module:
 
     @functools.cached_property
     def dunder_all(self) -> list[str] | None:
+        if not _IN_WORKER and not self.model_data:
+            _load_index()
+            if "dunder_all" in self.__dict__:
+                return self.__dict__["dunder_all"]
+        return self._collect_dunder_all()
+
+    def _collect_imports(self) -> list[Import]:
+        return list(_ImportCollector(self).collect())
+
+    def _collect_defined(self) -> set[str]:
+        return set(_top_level_bindings(self.tree.body)) | set(self.stub_names)
+
+    def _collect_dunder_all(self) -> list[str] | None:
         for node in self.tree.body:
             targets: list[ast.expr] = []
             value: ast.expr | None = None
@@ -320,7 +339,7 @@ def map_modules[T](fn: Callable[[Module], T], modules: Iterable[Module]) -> list
     index = module_index()
     if _IN_WORKER or len(names) < 2:
         return [fn(index[n]) for n in names]
-    workers = os.cpu_count() or 4
+    workers = jobs()
     with ProcessPoolExecutor(
         max_workers=workers, mp_context=_FORK, initializer=_mark_worker
     ) as pool:
@@ -332,6 +351,20 @@ def map_modules[T](fn: Callable[[Module], T], modules: Iterable[Module]) -> list
                 chunksize=max(1, len(names) // (workers * 4)),
             )
         )
+
+
+def jobs() -> int:
+    """Workers per pool: ``VERIFY_JOBS``, else the CPUs this process may use.
+
+    ``os.cpu_count()`` ignores ``taskset``, so the smaller of it and the CPU
+    affinity counts.
+    """
+    if requested := os.environ.get("VERIFY_JOBS"):
+        return max(1, int(requested))
+    counts = [os.cpu_count() or 4]
+    if hasattr(os, "sched_getaffinity"):
+        counts.append(len(os.sched_getaffinity(0)))
+    return max(1, min(counts))
 
 
 def module_findings(
@@ -489,7 +522,7 @@ def build_wheels(dest: Path) -> list[Path]:
                 f"uv build of {package.dist} failed:\n{proc.stderr[-3000:]}"
             )
 
-    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
+    with ThreadPoolExecutor(max_workers=jobs()) as pool:
         list(pool.map(one, packages()))
     return sorted(dest.glob("*.whl"))
 
@@ -771,6 +804,8 @@ def _soften(finding: Finding) -> Finding:
 # own functions; spawn would re-import __main__ and rebuild everything.
 _FORK = multiprocessing.get_context("fork")
 _IN_WORKER = False
+# Modules whose tree a worker parsed during its current task.
+_WORKER_TREES: list[Module] = []
 
 
 def _mark_worker() -> None:
@@ -779,22 +814,42 @@ def _mark_worker() -> None:
 
 
 def _apply[T](fn: Callable[[Module], T], name: str) -> T:
-    return fn(module_index()[name])
+    try:
+        return fn(module_index()[name])
+    finally:
+        # A tree holds ~30x its source in memory. Freeing those the task parsed keeps
+        # a worker at one task's trees instead of every tree it has parsed.
+        while _WORKER_TREES:
+            _WORKER_TREES.pop().__dict__.pop("tree", None)
 
 
 type _ImportRow = tuple[str, str | None, str | None, int, Context, bool]
+type _Facts = tuple[list[_ImportRow], set[str], list[str] | None]
 
 
-def _import_rows(module: Module) -> list[_ImportRow]:
-    return [
+def _facts(module: Module) -> _Facts:
+    rows = [
         (i.target, i.name, i.asname, i.line, i.context, i.guarded)
-        for i in module.imports
+        for i in module._collect_imports()
     ]
+    return (
+        rows,
+        module._collect_defined(),
+        module._collect_dunder_all(),
+    )
 
 
 @functools.cache
-def _load_all_imports() -> None:
-    """Collects every runtime module's imports in parallel the first time any is read."""
+def _load_index() -> None:
+    """Collects every runtime module's imports and bindings in parallel the first time any is read.
+
+    Model data is left out: its imports aren't indexed and its bindings are read
+    only on demand.
+    """
     modules = [m for m in runtime_modules() if not m.model_data]
-    for module, rows in zip(modules, map_modules(_import_rows, modules), strict=True):
+    for module, (rows, defined, dunder_all) in zip(
+        modules, map_modules(_facts, modules), strict=True
+    ):
         module.__dict__["imports"] = [Import(module, *row) for row in rows]
+        module.__dict__["defined"] = defined
+        module.__dict__["dunder_all"] = dunder_all
