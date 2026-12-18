@@ -9,7 +9,8 @@ import at a time, and nobody notices until it shows up as latency. The count of
 our own modules loaded is fixed by our code alone, so it is snapshotted in
 import-cost.json and any change must be reviewed like the API snapshot. Stdlib
 and third-party module counts and wall time vary with dependency versions,
-platform and host, so they are printed alongside but not gated. Our native
+platform and host, so they are printed alongside but not gated; wall time is
+one sample unless ``IMPORT_COST_SAMPLES`` asks for the fastest of more. Our native
 extensions are blocked so every host measures the same pure-Python fallback,
 whether or not it has a compiled build.
 """
@@ -28,8 +29,11 @@ from _common import (
     public_runtime_module_names,
     run,
 )
+from _probes import jobs
 
 SNAPSHOT = HERE / "import-cost.json"
+# Counts come from the first sample; more samples only steady the wall time.
+_SAMPLES = max(1, int(os.environ.get("IMPORT_COST_SAMPLES", "1")))
 _SCRIPT = """
 import importlib, importlib.machinery as machinery, sys, time
 
@@ -72,9 +76,14 @@ def check() -> list[Finding]:
                 m for m in public if m.split(".")[0] == root
             ]
     # Wall times are informational, so measuring in parallel only adds noise to them.
-    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
-        results = pool.map(lambda t: _measure(roots, t), scenarios.values())
-        for label, measured in zip(scenarios, results, strict=True):
+    with ThreadPoolExecutor(max_workers=jobs()) as pool:
+        # Largest first, so no long import starts last; results keep scenario order.
+        futures = {
+            label: pool.submit(_measure, roots, scenarios[label])
+            for label in sorted(scenarios, key=lambda s: -len(scenarios[s]))
+        }
+        for label in scenarios:
+            measured = futures[label].result()
             if isinstance(measured, str):
                 findings.append(Finding(f"import {label} failed: {measured}"))
                 continue
@@ -107,9 +116,9 @@ def check() -> list[Finding]:
 
 
 def _measure(roots: str, targets: list[str]) -> tuple[int, int, float] | str:
-    """Our and other new module counts and the fastest of three wall times, or the error output."""
+    """Our and other new module counts and the fastest wall time, or the error output."""
     samples: list[tuple[int, int, float]] = []
-    for _ in range(3):
+    for _ in range(_SAMPLES):
         proc = run([sys.executable, "-c", _SCRIPT, roots, *targets])
         if proc.returncode != 0:
             return proc.stderr.strip()[-300:]
