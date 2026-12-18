@@ -26,6 +26,12 @@ UV_RUN = uv run --python $(PYTHON_VERSION) --project
 VERIFY_VENV := .venv-verify
 VERIFY_STAMP := $(VERIFY_VENV)/.installed
 VERIFY = $(VERIFY_VENV)/bin/python scripts/verifications
+# One id per top-level make run, which sub-makes inherit. The import checks of one
+# run share a single probe of every module, saved under the verification venv.
+ifeq ($(origin VERIFY_RUN),undefined)
+VERIFY_RUN := $(shell echo $$(date +%s)-$$PPID)
+endif
+export VERIFY_RUN
 
 # Q Business is sunsetting; new application creation is unavailable.
 # Lex Runtime V2 builds a live bot in each run. The account quota allows 5

@@ -17,10 +17,10 @@ from _common import (
     import_to_dists,
     main,
     module_index,
-    probe,
     resolve_from,
     runtime_modules,
 )
+from _probes import probe
 from packaging.utils import canonicalize_name
 
 

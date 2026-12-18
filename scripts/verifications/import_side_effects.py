@@ -12,7 +12,8 @@ in our code that made it, and warning filters a dependency installs itself are
 not ours; the rest is attributed to the imported module.
 """
 
-from _common import Finding, main, probe, runtime_modules
+from _common import Finding, main, runtime_modules
+from _probes import probe
 
 
 def check() -> list[Finding]:

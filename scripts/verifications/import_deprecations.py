@@ -10,7 +10,8 @@ removes the API. Each module is imported in a fresh interpreter so the warning i
 attributed to the module that triggers it.
 """
 
-from _common import Finding, main, probe, runtime_modules
+from _common import Finding, main, runtime_modules
+from _probes import probe
 
 _CATEGORIES = frozenset(
     {"DeprecationWarning", "PendingDeprecationWarning", "FutureWarning"}

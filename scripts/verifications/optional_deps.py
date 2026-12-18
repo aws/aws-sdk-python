@@ -22,9 +22,9 @@ from _common import (
     main,
     make_venv,
     packages,
-    probe,
     runtime_modules,
 )
+from _probes import probe
 from packaging.utils import canonicalize_name
 
 
