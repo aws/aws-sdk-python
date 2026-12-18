@@ -536,6 +536,28 @@ def run(
     )
 
 
+def ruff_check(
+    args: list[str], targets: Iterable[Package]
+) -> tuple[subprocess.CompletedProcess[str], list[str]]:
+    """Runs ``ruff check`` once over the packages' sources, and its output lines in package order.
+
+    With no ``--config`` file, ruff configures each file from the closest
+    ``pyproject.toml``, which is the package's own, as one run per package with
+    ``--config`` would. ``--config`` key overrides still apply to every file.
+    """
+    chosen = list(targets)
+    ruff = str(Path(sys.executable).parent / "ruff")
+    proc = run([ruff, "check", *args, *(str(p.src) for p in chosen)])
+    position = {relative(p.dir): i for i, p in enumerate(chosen)}
+
+    def key(line: str) -> int:
+        project = "/".join(line.split(":", 1)[0].split("/")[:2])
+        return position.get(project, len(chosen))
+
+    # Within a package, ruff's path order is the one a run over the package alone has.
+    return proc, sorted(proc.stdout.splitlines(), key=key)
+
+
 def build_wheels(dest: Path) -> list[Path]:
     """Builds a wheel of every package into ``dest``."""
 

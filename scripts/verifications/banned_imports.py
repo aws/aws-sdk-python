@@ -10,10 +10,7 @@ flake8-tidy-imports banned-api rule (TID251) so the ban can later move into
 pyproject.toml unchanged.
 """
 
-import sys
-from pathlib import Path
-
-from _common import Finding, main, packages, run
+from _common import Finding, main, packages, ruff_check
 
 _BANNED = {
     "pytest": "test framework; not a runtime dependency",
@@ -25,37 +22,26 @@ _BANNED = {
 
 
 def check() -> list[Finding]:
-    findings: list[Finding] = []
-    ruff = str(Path(sys.executable).parent / "ruff")
-    for package in packages():
-        overrides: list[str] = []
-        for name, msg in _BANNED.items():
-            overrides += [
-                "--config",
-                f'lint.flake8-tidy-imports.banned-api."{name}".msg = "{msg}"',
-            ]
-        proc = run(
-            [
-                ruff,
-                "check",
-                "--config",
-                str(package.dir / "pyproject.toml"),
-                *overrides,
-                "--select",
-                "TID251",
-                "--output-format",
-                "concise",
-                "--no-cache",
-                str(package.src),
-            ]
-        )
-        for line in proc.stdout.splitlines():
-            if ": TID251" in line:
-                findings.append(Finding(line))
-        if proc.returncode not in (0, 1):
-            findings.append(
-                Finding(f"ruff failed for {package.dist}: {proc.stderr.strip()[-300:]}")
-            )
+    overrides: list[str] = []
+    for name, msg in _BANNED.items():
+        overrides += [
+            "--config",
+            f'lint.flake8-tidy-imports.banned-api."{name}".msg = "{msg}"',
+        ]
+    proc, lines = ruff_check(
+        [
+            *overrides,
+            "--select",
+            "TID251",
+            "--output-format",
+            "concise",
+            "--no-cache",
+        ],
+        packages(),
+    )
+    findings = [Finding(line) for line in lines if ": TID251" in line]
+    if proc.returncode not in (0, 1):
+        findings.append(Finding(f"ruff failed: {proc.stderr.strip()[-300:]}"))
     return findings
 
 
