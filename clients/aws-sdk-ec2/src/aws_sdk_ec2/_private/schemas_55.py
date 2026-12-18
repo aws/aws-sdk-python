@@ -87,7 +87,6 @@ _GIr = "GroupId"
 _G = "Groups"
 _IIm = "ImageId"
 _DI = "DeviceIndex"
-_smith = "smithy.api#sensitive"
 _DOT = "DeleteOnTermination"
 _GN = "GroupName"
 _IPper = "IpPermissions"
@@ -369,9 +368,8 @@ _WBCO = "WithdrawByoipCidrOutput"
 _cWBCRo = "com.amazonaws.ec2#WithdrawByoipCidrResult"
 _WBC = "WithdrawByoipCidr"
 _AECm = "AmazonEC2"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _aQ = "aws.protocols#ec2Query"
-_awsa = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 SCHEDULED_INSTANCES_EBS: StaticSchema = (
@@ -718,7 +716,7 @@ SEARCH_TRANSIT_GATEWAY_ROUTES_INPUT: StaticSchema = (
     (_TGRTI, _Fil, _MR, _DR, _NTex),
     (
         (lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi, _sO: None, _smi: None}),
+        (lambda: schemas.FILTER_LIST, {_sO: None, _sN: _Fi, _smi: None}),
         (lambda: schemas.TRANSIT_GATEWAY_MAX_RESULTS, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.STRING, 0),
@@ -827,7 +825,7 @@ START_INSTANCES_INPUT: StaticSchema = (
     {_sSI: _cSIR, _sm: None},
     (_IIn, _AId, _DR),
     (
-        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sO: None, _sN: _II, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _AId, _sN: _aId}),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
     ),
@@ -986,7 +984,7 @@ STOP_INSTANCES_INPUT: StaticSchema = (
     {_sSI: _cSIRom, _sm: None},
     (_IIn, _Hi, _SOS, _DR, _Fo),
     (
-        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sO: None, _sN: _II, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
@@ -1079,7 +1077,7 @@ TERMINATE_INSTANCES_INPUT: StaticSchema = (
     {_sSI: _cTIR, _sm: None},
     (_IIn, _Fo, _SOS, _DR),
     (
-        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sO: None, _sN: _II, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
@@ -1115,7 +1113,7 @@ UNASSIGN_IPV6_ADDRESSES_INPUT: StaticSchema = (
         (lambda: schemas.IP_PREFIX_LIST, {_sN: _IPpv}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
         (lambda: schemas.IPV6_ADDRESS_LIST, {_aQN: _IAp, _sN: _iA}),
     ),
@@ -1154,7 +1152,7 @@ UNASSIGN_PRIVATE_IP_ADDRESSES_INPUT: StaticSchema = (
         (lambda: schemas.IP_PREFIX_LIST, {_sN: _IPpvre}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
         (lambda: schemas.PRIVATE_IP_ADDRESS_STRING_LIST, {_aQN: _PIAr, _sN: _pIAr}),
     ),
@@ -1185,7 +1183,7 @@ UNASSIGN_PRIVATE_NAT_GATEWAY_ADDRESS_INPUT: StaticSchema = (
     (_NGI, _PIAri, _MDDS, _DR),
     (
         (lambda: schemas.NAT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.IP_LIST, {_sN: _PIAr, _sO: None, _smi: None}),
+        (lambda: schemas.IP_LIST, {_sO: None, _sN: _PIAr, _smi: None}),
         (lambda: schemas.DRAIN_SECONDS, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1251,7 +1249,7 @@ UNMONITOR_INSTANCES_INPUT: StaticSchema = (
     {_sSI: _cUIR, _sm: None},
     (_IIn, _MCIe, _DR),
     (
-        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sO: None, _sN: _II, _smi: None}),
         (lambda: schemas.METRIC_CATEGORY_ID_LIST, {_sN: _MCI}),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
     ),
@@ -1485,7 +1483,7 @@ VALIDATE_SECURITY_GROUP_QUOTAS_FOR_INTERFACE_INPUT: StaticSchema = (
     {_sSI: _cVSGQFIR, _sm: None},
     (_SGIe, _DR),
     (
-        (lambda: schemas.SECURITY_GROUP_ID_LIST, {_sN: _SGI, _sO: None, _smi: None}),
+        (lambda: schemas.SECURITY_GROUP_ID_LIST, {_sO: None, _sN: _SGI, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -1542,9 +1540,7 @@ AMAZON_EC2: StaticSchema = (
     n0,
     _AECm,
     {
-        _aw: MappingProxyType({"name": "ec2"}),
-        _aQ: None,
-        _awsa: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "EC2",
                 "arnNamespace": "ec2",
@@ -1553,6 +1549,7 @@ AMAZON_EC2: StaticSchema = (
                 "endpointPrefix": "ec2",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType({"uri": "http://ec2.amazonaws.com/doc/2016-11-15"}),
     },
 )

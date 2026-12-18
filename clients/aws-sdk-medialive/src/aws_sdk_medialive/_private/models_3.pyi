@@ -189,21 +189,21 @@ class PipelinePauseStateSettings(_SerdeShape):
     """Settings for pausing a pipeline."""
 
     pipeline_id: str | None = ...
-    """Pipeline ID to pause (\"PIPELINE_0\" or \"PIPELINE_1\")."""
+    """Pipeline ID to pause ("PIPELINE_0" or "PIPELINE_1")."""
 
 class PipelinePauseStateSettingsDict(TypedDict, total=False):
     """Dictionary form of `PipelinePauseStateSettings`."""
 
     pipeline_id: str | None
-    """Pipeline ID to pause (\"PIPELINE_0\" or \"PIPELINE_1\")."""
+    """Pipeline ID to pause ("PIPELINE_0" or "PIPELINE_1")."""
 
 class PreferredChannelPipeline(UnknownEnumMixin, StrEnum):
     """
     Indicates which pipeline is preferred by the multiplex for program
-    ingest. If set to \\\"PIPELINE_0\\\" or \\\"PIPELINE_1\\\" and an
+    ingest. If set to \\"PIPELINE_0\\" or \\"PIPELINE_1\\" and an
     unhealthy ingest causes the multiplex to switch to the non-preferred
     pipeline, it will switch back once that ingest is healthy again. If set
-    to \\\"CURRENTLY_ACTIVE\\\", it will not switch back to the other
+    to \\"CURRENTLY_ACTIVE\\", it will not switch back to the other
     pipeline based on it recovering to a healthy state, it will only switch
     if the active pipeline becomes unhealthy.
     """
@@ -240,8 +240,9 @@ class PurchaseOfferingInput(_SerdeShape):
     request_id: str | None = ...
     """
     Unique request ID to be specified. This is needed to prevent retries
-    from creating multiple resources. This field is autopopulated if not
-    provided.
+    from creating multiple resources.
+
+    This field is autopopulated if not provided.
     """
     start: str | None = ...
     """
@@ -266,8 +267,9 @@ class PurchaseOfferingInputDict(TypedDict, total=False):
     request_id: str | None
     """
     Unique request ID to be specified. This is needed to prevent retries
-    from creating multiple resources. This field is autopopulated if not
-    provided.
+    from creating multiple resources.
+
+    This field is autopopulated if not provided.
     """
     start: str | None
     """
@@ -1312,8 +1314,8 @@ class Scte20SourceSettings(_SerdeShape):
 
     convert608_to708: str | None = ...
     """
-    If upconvert, 608 data is both passed through via the \"608
-    compatibility bytes\" fields of the 708 wrapper as well as translated
+    If upconvert, 608 data is both passed through via the "608
+    compatibility bytes" fields of the 708 wrapper as well as translated
     into 708. 708 data present in the source content will be discarded.
     """
     source608_channel_number: int | None = ...
@@ -1327,8 +1329,8 @@ class Scte20SourceSettingsDict(TypedDict, total=False):
 
     convert608_to708: str | None
     """
-    If upconvert, 608 data is both passed through via the \"608
-    compatibility bytes\" fields of the 708 wrapper as well as translated
+    If upconvert, 608 data is both passed through via the "608
+    compatibility bytes" fields of the 708 wrapper as well as translated
     into 708. 708 data present in the source content will be discarded.
     """
     source608_channel_number: int | None
@@ -1368,7 +1370,7 @@ class Scte27SourceSettings(_SerdeShape):
     """
     The pid field is used in conjunction with the caption selector
     languageCode field as follows: - Specify PID and Language: Extracts
-    captions from that PID; the language is \"informational\". - Specify PID
+    captions from that PID; the language is "informational". - Specify PID
     and omit Language: Extracts the specified PID. - Omit PID and specify
     Language: Extracts the specified language, whichever PID that happens to
     be. - Omit PID and omit Language: Valid only if source is DVB-Sub that
@@ -1388,7 +1390,7 @@ class Scte27SourceSettingsDict(TypedDict, total=False):
     """
     The pid field is used in conjunction with the caption selector
     languageCode field as follows: - Specify PID and Language: Extracts
-    captions from that PID; the language is \"informational\". - Specify PID
+    captions from that PID; the language is "informational". - Specify PID
     and omit Language: Extracts the specified PID. - Omit PID and specify
     Language: Extracts the specified language, whichever PID that happens to
     be. - Omit PID and omit Language: Valid only if source is DVB-Sub that
@@ -1411,7 +1413,7 @@ class Scte35ArchiveAllowedFlag(UnknownEnumMixin, StrEnum):
     """
     Corresponds to the archive_allowed parameter. A value of
     ARCHIVE_NOT_ALLOWED corresponds to 0 (false) in the SCTE-35
-    specification. If you include one of the \"restriction\" flags then you
+    specification. If you include one of the "restriction" flags then you
     must include all four of them.
     """
 
@@ -1423,7 +1425,7 @@ class Scte35DeliveryRestrictions(_SerdeShape):
     """
     Corresponds to SCTE-35 delivery_not_restricted_flag parameter. To
     declare delivery restrictions, include this element and its four
-    \"restriction\" flags. To declare that there are no restrictions, omit
+    "restriction" flags. To declare that there are no restrictions, omit
     this element.
     """
 
@@ -1483,7 +1485,7 @@ class Scte35DescriptorSettingsDict(TypedDict, total=False):
 class Scte35DeviceRestrictions(UnknownEnumMixin, StrEnum):
     """
     Corresponds to the device_restrictions parameter in a
-    segmentation_descriptor. If you include one of the \"restriction\" flags
+    segmentation_descriptor. If you include one of the "restriction" flags
     then you must include all four of them.
     """
 
@@ -1505,7 +1507,7 @@ class Scte35InputScheduleActionSettings(_SerdeShape):
     input_attachment_name_reference: str | None = ...
     """
     In fixed mode, enter the name of the input attachment that you want to
-    use as a SCTE-35 input. (Don't enter the ID of the input.)\"
+    use as a SCTE-35 input. (Don't enter the ID of the input.)"
     """
     mode: str | None = ...
     """Whether the SCTE-35 input should be the active input or a fixed input."""
@@ -1516,7 +1518,7 @@ class Scte35InputScheduleActionSettingsDict(TypedDict, total=False):
     input_attachment_name_reference: str | None
     """
     In fixed mode, enter the name of the input attachment that you want to
-    use as a SCTE-35 input. (Don't enter the ID of the input.)\"
+    use as a SCTE-35 input. (Don't enter the ID of the input.)"
     """
     mode: str | None
     """Whether the SCTE-35 input should be the active input or a fixed input."""
@@ -1525,7 +1527,7 @@ class Scte35NoRegionalBlackoutFlag(UnknownEnumMixin, StrEnum):
     """
     Corresponds to the no_regional_blackout_flag parameter. A value of
     REGIONAL_BLACKOUT corresponds to 0 (false) in the SCTE-35 specification.
-    If you include one of the \"restriction\" flags then you must include
+    If you include one of the "restriction" flags then you must include
     all four of them.
     """
 
@@ -1591,9 +1593,9 @@ class Scte35SegmentationDescriptor(_SerdeShape):
     """
     Corresponds to SCTE-35 segmentation_type_id. One of the
     segmentation_type_id values listed in the SCTE-35 specification. On the
-    console, enter the ID in decimal (for example, \"52\"). In the CLI, API,
-    or an SDK, enter the ID in hex (for example, \"0x34\") or decimal (for
-    example, \"52\").
+    console, enter the ID in decimal (for example, "52"). In the CLI, API,
+    or an SDK, enter the ID in hex (for example, "0x34") or decimal (for
+    example, "52").
     """
     segmentation_upid: str | None = ...
     """
@@ -1601,16 +1603,16 @@ class Scte35SegmentationDescriptor(_SerdeShape):
     hexadecimal representation of the characters that make up the SCTE-35
     segmentation_upid value. Must contain an even number of hex characters.
     Do not include spaces between each hex pair. For example, the ASCII
-    \"ADS Information\" becomes hex \"41445320496e666f726d6174696f6e.
+    "ADS Information" becomes hex "41445320496e666f726d6174696f6e.
     """
     segmentation_upid_type: int | None = ...
     """
     Corresponds to SCTE-35 segmentation_upid_type. On the console, enter one
     of the types listed in the SCTE-35 specification, converted to a
-    decimal. For example, \"0x0C\" hex from the specification is \"12\" in
+    decimal. For example, "0x0C" hex from the specification is "12" in
     decimal. In the CLI, API, or an SDK, enter one of the types listed in
-    the SCTE-35 specification, in either hex (for example, \"0x0C\" ) or in
-    decimal (for example, \"12\").
+    the SCTE-35 specification, in either hex (for example, "0x0C" ) or in
+    decimal (for example, "12").
     """
     segments_expected: int | None = ...
     """
@@ -1656,9 +1658,9 @@ class Scte35SegmentationDescriptorDict(TypedDict, total=False):
     """
     Corresponds to SCTE-35 segmentation_type_id. One of the
     segmentation_type_id values listed in the SCTE-35 specification. On the
-    console, enter the ID in decimal (for example, \"52\"). In the CLI, API,
-    or an SDK, enter the ID in hex (for example, \"0x34\") or decimal (for
-    example, \"52\").
+    console, enter the ID in decimal (for example, "52"). In the CLI, API,
+    or an SDK, enter the ID in hex (for example, "0x34") or decimal (for
+    example, "52").
     """
     segmentation_upid: str | None
     """
@@ -1666,16 +1668,16 @@ class Scte35SegmentationDescriptorDict(TypedDict, total=False):
     hexadecimal representation of the characters that make up the SCTE-35
     segmentation_upid value. Must contain an even number of hex characters.
     Do not include spaces between each hex pair. For example, the ASCII
-    \"ADS Information\" becomes hex \"41445320496e666f726d6174696f6e.
+    "ADS Information" becomes hex "41445320496e666f726d6174696f6e.
     """
     segmentation_upid_type: int | None
     """
     Corresponds to SCTE-35 segmentation_upid_type. On the console, enter one
     of the types listed in the SCTE-35 specification, converted to a
-    decimal. For example, \"0x0C\" hex from the specification is \"12\" in
+    decimal. For example, "0x0C" hex from the specification is "12" in
     decimal. In the CLI, API, or an SDK, enter one of the types listed in
-    the SCTE-35 specification, in either hex (for example, \"0x0C\" ) or in
-    decimal (for example, \"12\").
+    the SCTE-35 specification, in either hex (for example, "0x0C" ) or in
+    decimal (for example, "12").
     """
     segments_expected: int | None
     """
@@ -1862,7 +1864,7 @@ class Scte35WebDeliveryAllowedFlag(UnknownEnumMixin, StrEnum):
     """
     Corresponds to the web_delivery_allowed_flag parameter. A value of
     WEB_DELIVERY_NOT_ALLOWED corresponds to 0 (false) in the SCTE-35
-    specification. If you include one of the \"restriction\" flags then you
+    specification. If you include one of the "restriction" flags then you
     must include all four of them.
     """
 
@@ -3769,7 +3771,7 @@ class TeletextSourceSettings(_SerdeShape):
     """
     Specifies the teletext page number within the data stream from which to
     extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused for
-    passthrough. Should be specified as a hexadecimal string with no \"0x\"
+    passthrough. Should be specified as a hexadecimal string with no "0x"
     prefix.
     """
 
@@ -3782,7 +3784,7 @@ class TeletextSourceSettingsDict(TypedDict, total=False):
     """
     Specifies the teletext page number within the data stream from which to
     extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused for
-    passthrough. Should be specified as a hexadecimal string with no \"0x\"
+    passthrough. Should be specified as a hexadecimal string with no "0x"
     prefix.
     """
 
@@ -3978,7 +3980,7 @@ class TimecodeConfig(_SerdeShape):
     Identifies the source for the timecode that will be associated with the
     events outputs. -Embedded (embedded): Initialize the output timecode
     with timecode from the the source. If no embedded timecode is detected
-    in the source, the system falls back to using \"Start at 0\"
+    in the source, the system falls back to using "Start at 0"
     (zerobased). -System Clock (systemclock): Use the UTC time. -Start at 0
     (zerobased): The time of the first frame of the event will be
     00:00:00:00.
@@ -3999,7 +4001,7 @@ class TimecodeConfigDict(TypedDict, total=False):
     Identifies the source for the timecode that will be associated with the
     events outputs. -Embedded (embedded): Initialize the output timecode
     with timecode from the the source. If no embedded timecode is detected
-    in the source, the system falls back to using \"Start at 0\"
+    in the source, the system falls back to using "Start at 0"
     (zerobased). -System Clock (systemclock): Use the UTC time. -Start at 0
     (zerobased): The time of the first frame of the event will be
     00:00:00:00.
@@ -5916,7 +5918,7 @@ class VideoDescription(_SerdeShape):
     around the edge of the encoded picture. Must be an even integer from 0
     (no border, the default) up to 100. The width and height of the
     VideoDescription must each be greater than twice this value. Cannot be
-    used together with {@link outputPositionRectangle} \\-- both govern the
+    used together with {@link outputPositionRectangle} -- both govern the
     position of the encoded content within the output frame.
     """
 
@@ -6003,7 +6005,7 @@ class VideoDescriptionDict(TypedDict, total=False):
     around the edge of the encoded picture. Must be an even integer from 0
     (no border, the default) up to 100. The width and height of the
     VideoDescription must each be greater than twice this value. Cannot be
-    used together with {@link outputPositionRectangle} \\-- both govern the
+    used together with {@link outputPositionRectangle} -- both govern the
     position of the encoded content within the output frame.
     """
 
@@ -6361,7 +6363,7 @@ class WebvttSourceSettings(_SerdeShape):
 
     group_id: str | None = ...
     """
-    Optional. The \"GROUP-ID\" attribute of the #EXT-X-MEDIA subtitle
+    Optional. The "GROUP-ID" attribute of the #EXT-X-MEDIA subtitle
     rendition to use from the HLS source. Specify it together with name; the
     pair must exactly match one rendition, otherwise this caption selector
     produces no captions. If neither groupId nor name is specified,
@@ -6372,7 +6374,7 @@ class WebvttSourceSettings(_SerdeShape):
     """
     name: str | None = ...
     """
-    Optional. The \"NAME\" attribute of the #EXT-X-MEDIA subtitle rendition
+    Optional. The "NAME" attribute of the #EXT-X-MEDIA subtitle rendition
     to use from the HLS source. Specify it together with groupId; the pair
     must exactly match one rendition, otherwise this caption selector
     produces no captions. If neither groupId nor name is specified,
@@ -6387,7 +6389,7 @@ class WebvttSourceSettingsDict(TypedDict, total=False):
 
     group_id: str | None
     """
-    Optional. The \"GROUP-ID\" attribute of the #EXT-X-MEDIA subtitle
+    Optional. The "GROUP-ID" attribute of the #EXT-X-MEDIA subtitle
     rendition to use from the HLS source. Specify it together with name; the
     pair must exactly match one rendition, otherwise this caption selector
     produces no captions. If neither groupId nor name is specified,
@@ -6398,7 +6400,7 @@ class WebvttSourceSettingsDict(TypedDict, total=False):
     """
     name: str | None
     """
-    Optional. The \"NAME\" attribute of the #EXT-X-MEDIA subtitle rendition
+    Optional. The "NAME" attribute of the #EXT-X-MEDIA subtitle rendition
     to use from the HLS source. Specify it together with groupId; the pair
     must exactly match one rendition, otherwise this caption selector
     produces no captions. If neither groupId nor name is specified,

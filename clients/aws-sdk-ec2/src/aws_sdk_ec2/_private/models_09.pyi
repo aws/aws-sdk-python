@@ -1120,8 +1120,7 @@ class ModifyCapacityReservationFleetInput(_SerdeShape):
     Capacity Reservation Fleet is guaranteed to expire between `13:30:55`
     and `14:30:55` on `5/31/2019`.
 
-    You can't specify **EndDate** and **RemoveEndDate** in the same
-    request.
+    You can't specify **EndDate** and **RemoveEndDate** in the same request.
     """
     dry_run: bool | None = ...
     """
@@ -1137,8 +1136,7 @@ class ModifyCapacityReservationFleetInput(_SerdeShape):
     not expire and it remains active until you explicitly cancel it using
     the **CancelCapacityReservationFleet** action.
 
-    You can't specify **RemoveEndDate** and **EndDate** in the same
-    request.
+    You can't specify **RemoveEndDate** and **EndDate** in the same request.
     """
 
 class ModifyCapacityReservationFleetInputDict(TypedDict, total=False):
@@ -1168,8 +1166,7 @@ class ModifyCapacityReservationFleetInputDict(TypedDict, total=False):
     Capacity Reservation Fleet is guaranteed to expire between `13:30:55`
     and `14:30:55` on `5/31/2019`.
 
-    You can't specify **EndDate** and **RemoveEndDate** in the same
-    request.
+    You can't specify **EndDate** and **RemoveEndDate** in the same request.
     """
     dry_run: bool | None
     """
@@ -1185,8 +1182,7 @@ class ModifyCapacityReservationFleetInputDict(TypedDict, total=False):
     not expire and it remains active until you explicitly cancel it using
     the **CancelCapacityReservationFleet** action.
 
-    You can't specify **RemoveEndDate** and **EndDate** in the same
-    request.
+    You can't specify **RemoveEndDate** and **EndDate** in the same request.
     """
 
 @dataclass(kw_only=True)
@@ -1219,8 +1215,8 @@ class ModifyCapacityReservationInput(_SerdeShape):
     """
     The date and time at which the Capacity Reservation expires. When a
     Capacity Reservation expires, the reserved capacity is released and you
-    can no longer launch instances into it. The Capacity Reservation's
-    state changes to `expired` when it reaches its end date and time.
+    can no longer launch instances into it. The Capacity Reservation's state
+    changes to `expired` when it reaches its end date and time.
 
     The Capacity Reservation is cancelled within an hour from the specified
     time. For example, if you specify 5/31/2019, 13:30:55, the Capacity
@@ -1238,7 +1234,6 @@ class ModifyCapacityReservationInput(_SerdeShape):
     - `unlimited` - The Capacity Reservation remains active until you
       explicitly cancel it. Do not provide an `EndDate` value if
       `EndDateType` is `unlimited`.
-
     - `limited` - The Capacity Reservation expires automatically at a
       specified date and time. You must provide an `EndDate` value if
       `EndDateType` is `limited`.
@@ -1307,8 +1302,8 @@ class ModifyCapacityReservationInputDict(TypedDict, total=False):
     """
     The date and time at which the Capacity Reservation expires. When a
     Capacity Reservation expires, the reserved capacity is released and you
-    can no longer launch instances into it. The Capacity Reservation's
-    state changes to `expired` when it reaches its end date and time.
+    can no longer launch instances into it. The Capacity Reservation's state
+    changes to `expired` when it reaches its end date and time.
 
     The Capacity Reservation is cancelled within an hour from the specified
     time. For example, if you specify 5/31/2019, 13:30:55, the Capacity
@@ -1326,7 +1321,6 @@ class ModifyCapacityReservationInputDict(TypedDict, total=False):
     - `unlimited` - The Capacity Reservation remains active until you
       explicitly cancel it. Do not provide an `EndDate` value if
       `EndDateType` is `unlimited`.
-
     - `limited` - The Capacity Reservation expires automatically at a
       specified date and time. You must provide an `EndDate` value if
       `EndDateType` is `limited`.
@@ -1426,7 +1420,6 @@ class ModifyClientVpnEndpointAuthorizationPolicyInput(_SerdeShape):
 
     - `enabled` - The authorization policy is evaluated and the results are
       logged, but access is not enforced.
-
     - `disabled` - The authorization policy is enforced.
 
     The default value is `disabled`.
@@ -1467,7 +1460,6 @@ class ModifyClientVpnEndpointAuthorizationPolicyInputDict(TypedDict, total=False
 
     - `enabled` - The authorization policy is evaluated and the results are
       logged, but access is not enforced.
-
     - `disabled` - The authorization policy is enforced.
 
     The default value is `disabled`.
@@ -1525,11 +1517,8 @@ class ModifyClientVpnEndpointInput(_SerdeShape):
     logged:
 
     - Client connection requests
-
     - Client connection results (successful and unsuccessful)
-
     - Reasons for unsuccessful client connection requests
-
     - Client connection termination time
     """
     dns_servers: DnsServersOptionsModifyStructure | None = ...
@@ -1647,11 +1636,8 @@ class ModifyClientVpnEndpointInputDict(TypedDict, total=False):
     logged:
 
     - Client connection requests
-
     - Client connection results (successful and unsuccessful)
-
     - Reasons for unsuccessful client connection requests
-
     - Client connection termination time
     """
     dns_servers: (
@@ -1838,12 +1824,9 @@ class ModifyEbsDefaultKmsKeyIdInput(_SerdeShape):
     You can specify the KMS key using any of the following:
 
     - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
     - Key alias. For example, alias/ExampleAlias.
-
     - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
+    arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
     - Alias ARN. For example,
       arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
 
@@ -1873,12 +1856,9 @@ class ModifyEbsDefaultKmsKeyIdInputDict(TypedDict, total=False):
     You can specify the KMS key using any of the following:
 
     - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
     - Key alias. For example, alias/ExampleAlias.
-
     - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
+    arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
     - Alias ARN. For example,
       arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
 
@@ -2204,14 +2184,13 @@ class ModifyIdentityIdFormatInput(_SerdeShape):
 
     resource: str | None = ...
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `route-table` |
-    `route-table-association` | `security-group` | `subnet` |
-    `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `route-table` | `route-table-association` | `security-group` | `subnet`
+    | `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
     | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
     `vpn-gateway`.
 
@@ -2232,14 +2211,13 @@ class ModifyIdentityIdFormatInputDict(TypedDict, total=False):
 
     resource: str | None
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `route-table` |
-    `route-table-association` | `security-group` | `subnet` |
-    `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `route-table` | `route-table-association` | `security-group` | `subnet`
+    | `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
     | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
     `vpn-gateway`.
 
@@ -2273,14 +2251,13 @@ class ModifyIdFormatInput(_SerdeShape):
 
     resource: str | None = ...
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `route-table` |
-    `route-table-association` | `security-group` | `subnet` |
-    `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `route-table` | `route-table-association` | `security-group` | `subnet`
+    | `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
     | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
     `vpn-gateway`.
 
@@ -2295,14 +2272,13 @@ class ModifyIdFormatInputDict(TypedDict, total=False):
 
     resource: str | None
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `route-table` |
-    `route-table-association` | `security-group` | `subnet` |
-    `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `route-table` | `route-table-association` | `security-group` | `subnet`
+    | `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
     | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
     `vpn-gateway`.
 
@@ -2386,8 +2362,9 @@ class ModifyImageAttributeInput(_SerdeShape):
 
     Warning:
         Do not use this parameter unless your AMI software supports IMDSv2.
-        After you set the value to `v2.0`, you can't undo it. The only way to
-        "reset" your AMI is to create a new AMI from the underlying snapshot.
+        After you set the value to `v2.0`, you can't undo it. The only way
+        to “reset” your AMI is to create a new AMI from the underlying
+        snapshot.
     """
     dry_run: bool | None = ...
     """
@@ -2460,8 +2437,9 @@ class ModifyImageAttributeInputDict(TypedDict, total=False):
 
     Warning:
         Do not use this parameter unless your AMI software supports IMDSv2.
-        After you set the value to `v2.0`, you can't undo it. The only way to
-        "reset" your AMI is to create a new AMI from the underlying snapshot.
+        After you set the value to `v2.0`, you can't undo it. The only way
+        to “reset” your AMI is to create a new AMI from the underlying
+        snapshot.
     """
     dry_run: bool | None
     """
@@ -2527,9 +2505,10 @@ class ModifyInstanceAttributeInput(_SerdeShape):
         doesn't support configurable bandwidth, first set the existing
         bandwidth configuration to `default` using the
         ModifyInstanceNetworkPerformanceOptions operation.
+
     Warning:
-        You can modify the following attributes only: `disableApiTermination` |
-        `instanceType` | `kernel` | `ramdisk` |
+        You can modify the following attributes only:
+        `disableApiTermination` | `instanceType` | `kernel` | `ramdisk` |
         `instanceInitiatedShutdownBehavior` | `blockDeviceMapping` |
         `userData` | `sourceDestCheck` | `groupSet` | `ebsOptimized` |
         `sriovNetSupport` | `enaSupport` | `nvmeSupport` | `disableApiStop`
@@ -2675,9 +2654,10 @@ class ModifyInstanceAttributeInputDict(TypedDict, total=False):
         doesn't support configurable bandwidth, first set the existing
         bandwidth configuration to `default` using the
         ModifyInstanceNetworkPerformanceOptions operation.
+
     Warning:
-        You can modify the following attributes only: `disableApiTermination` |
-        `instanceType` | `kernel` | `ramdisk` |
+        You can modify the following attributes only:
+        `disableApiTermination` | `instanceType` | `kernel` | `ramdisk` |
         `instanceInitiatedShutdownBehavior` | `blockDeviceMapping` |
         `userData` | `sourceDestCheck` | `groupSet` | `ebsOptimized` |
         `sriovNetSupport` | `enaSupport` | `nvmeSupport` | `disableApiStop`
@@ -2870,8 +2850,8 @@ class ModifyInstanceConnectEndpointInput(_SerdeShape):
 
     Note:
         `PreserveClientIp` is only supported on IPv4 EC2 Instance Connect
-        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType` must
-        be `ipv4`.
+        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType`
+        must be `ipv4`.
     """
     security_group_ids: list[str] | None = ...
     """
@@ -2887,7 +2867,6 @@ class ModifyInstanceConnectEndpointInput(_SerdeShape):
 
     - `true` - Use the IP address of the client. Your instance must have an
       IPv4 address.
-
     - `false` - Use the IP address of the network interface.
     """
 
@@ -2909,8 +2888,8 @@ class ModifyInstanceConnectEndpointInputDict(TypedDict, total=False):
 
     Note:
         `PreserveClientIp` is only supported on IPv4 EC2 Instance Connect
-        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType` must
-        be `ipv4`.
+        Endpoints. To use `PreserveClientIp`, the value for `IpAddressType`
+        must be `ipv4`.
     """
     security_group_ids: Sequence[str] | None
     """
@@ -2926,7 +2905,6 @@ class ModifyInstanceConnectEndpointInputDict(TypedDict, total=False):
 
     - `true` - Use the IP address of the client. Your instance must have an
       IPv4 address.
-
     - `false` - Use the IP address of the network interface.
     """
 
@@ -3163,19 +3141,14 @@ class ModifyInstanceEventWindowInput(_SerdeShape):
     Constraints:
 
     - Only hour and day of the week values are supported.
-
     - For day of the week values, you can specify either integers `0`
       through `6`, or alternative single values `SUN` through `SAT`.
-
     - The minute, month, and year must be specified by `*`.
-
     - The hour value must be one or a multiple range, for example, `0-4` or
       `0-4,20-23`.
-
     - Each hour range must be >= 2 hours, for example, `0-2` or `20-23`.
-
-    - The event window must be >= 4 hours. The combined total time ranges
-      in the event window must be >= 4 hours.
+    - The event window must be >= 4 hours. The combined total time ranges in
+      the event window must be >= 4 hours.
 
     For more information about cron expressions, see
     [cron](https://en.wikipedia.org/wiki/Cron) on the *Wikipedia website*.
@@ -3211,19 +3184,14 @@ class ModifyInstanceEventWindowInputDict(TypedDict, total=False):
     Constraints:
 
     - Only hour and day of the week values are supported.
-
     - For day of the week values, you can specify either integers `0`
       through `6`, or alternative single values `SUN` through `SAT`.
-
     - The minute, month, and year must be specified by `*`.
-
     - The hour value must be one or a multiple range, for example, `0-4` or
       `0-4,20-23`.
-
     - Each hour range must be >= 2 hours, for example, `0-2` or `20-23`.
-
-    - The event window must be >= 4 hours. The combined total time ranges
-      in the event window must be >= 4 hours.
+    - The event window must be >= 4 hours. The combined total time ranges in
+      the event window must be >= 4 hours.
 
     For more information about cron expressions, see
     [cron](https://en.wikipedia.org/wiki/Cron) on the *Wikipedia website*.
@@ -3263,7 +3231,6 @@ class ModifyInstanceMaintenanceOptionsInput(_SerdeShape):
       hardware (reboot migration). If successful, the `system-reboot` event
       is cleared. If unsuccessful, an in-place reboot occurs and the event
       remains scheduled.
-
     - `disabled` - Amazon EC2 keeps the instance on the same hardware
       (in-place reboot). The `system-reboot` event remains scheduled.
 
@@ -3299,7 +3266,6 @@ class ModifyInstanceMaintenanceOptionsInputDict(TypedDict, total=False):
       hardware (reboot migration). If successful, the `system-reboot` event
       is cleared. If unsuccessful, an in-place reboot occurs and the event
       remains scheduled.
-
     - `disabled` - Amazon EC2 keeps the instance on the same hardware
       (in-place reboot). The `system-reboot` event remains scheduled.
 
@@ -3336,7 +3302,6 @@ class ModifyInstanceMaintenanceOptionsOutput(_SerdeShape):
       hardware (reboot migration). If successful, the `system-reboot` event
       is cleared. If unsuccessful, an in-place reboot occurs and the event
       remains scheduled.
-
     - `disabled` - Amazon EC2 keeps the instance on the same hardware
       (in-place reboot). The `system-reboot` event remains scheduled.
 
@@ -3361,10 +3326,9 @@ class ModifyInstanceMetadataDefaultsInput(_SerdeShape):
     """
     Indicates whether IMDSv2 is required.
 
-    - `optional` -- IMDSv2 is optional, which means that you can use either
+    - `optional` – IMDSv2 is optional, which means that you can use either
       IMDSv2 or IMDSv1.
-
-    - `required` -- IMDSv2 is required, which means that IMDSv1 is disabled,
+    - `required` – IMDSv2 is required, which means that IMDSv1 is disabled,
       and you must use IMDSv2.
     """
     http_put_response_hop_limit: int | None = ...
@@ -3412,10 +3376,9 @@ class ModifyInstanceMetadataDefaultsInputDict(TypedDict, total=False):
     """
     Indicates whether IMDSv2 is required.
 
-    - `optional` -- IMDSv2 is optional, which means that you can use either
+    - `optional` – IMDSv2 is optional, which means that you can use either
       IMDSv2 or IMDSv1.
-
-    - `required` -- IMDSv2 is required, which means that IMDSv1 is disabled,
+    - `required` – IMDSv2 is required, which means that IMDSv1 is disabled,
       and you must use IMDSv2.
     """
     http_put_response_hop_limit: int | None
@@ -3489,7 +3452,6 @@ class ModifyInstanceMetadataOptionsInput(_SerdeShape):
       retrieve IAM role credentials without a session token, you receive the
       IMDSv1 role credentials. If you retrieve IAM role credentials using a
       valid session token, you receive the IMDSv2 role credentials.
-
     - `required` - IMDSv2 is required. You must send a session token in your
       instance metadata retrieval requests. With this option, retrieving the
       IAM role credentials always returns IMDSv2 credentials; IMDSv1
@@ -3500,7 +3462,6 @@ class ModifyInstanceMetadataOptionsInput(_SerdeShape):
     - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
       your instance is `v2.0` and the account level default is set to
       `no-preference`, the default is `required`.
-
     - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
       your instance is `v2.0`, but the account level default is set to
       `V1 or V2`, the default is `optional`.
@@ -3562,7 +3523,6 @@ class ModifyInstanceMetadataOptionsInputDict(TypedDict, total=False):
       retrieve IAM role credentials without a session token, you receive the
       IMDSv1 role credentials. If you retrieve IAM role credentials using a
       valid session token, you receive the IMDSv2 role credentials.
-
     - `required` - IMDSv2 is required. You must send a session token in your
       instance metadata retrieval requests. With this option, retrieving the
       IAM role credentials always returns IMDSv2 credentials; IMDSv1
@@ -3573,7 +3533,6 @@ class ModifyInstanceMetadataOptionsInputDict(TypedDict, total=False):
     - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
       your instance is `v2.0` and the account level default is set to
       `no-preference`, the default is `required`.
-
     - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
       your instance is `v2.0`, but the account level default is set to
       `V1 or V2`, the default is `optional`.
@@ -3735,7 +3694,7 @@ class ModifyInstancePlacementInput(_SerdeShape):
     tenancy of `default` or `dedicated`.
 
     To remove an instance from a placement group, specify an empty string
-    (\"\").
+    ("").
     """
     partition_number: int | None = ...
     """
@@ -3759,10 +3718,11 @@ class ModifyInstancePlacementInput(_SerdeShape):
     The tenancy for the instance.
 
     Note:
-        For T3 instances, you must launch the instance on a Dedicated Host to
-        use a tenancy of `host`. You can't change the tenancy from `host` to
-        `dedicated` or `default`. Attempting to make one of these unsupported
-        tenancy changes results in an `InvalidRequest` error code.
+        For T3 instances, you must launch the instance on a Dedicated Host
+        to use a tenancy of `host`. You can't change the tenancy from `host`
+        to `dedicated` or `default`. Attempting to make one of these
+        unsupported tenancy changes results in an `InvalidRequest` error
+        code.
     """
     affinity: str | None = ...
     """
@@ -3784,7 +3744,7 @@ class ModifyInstancePlacementInputDict(TypedDict, total=False):
     tenancy of `default` or `dedicated`.
 
     To remove an instance from a placement group, specify an empty string
-    (\"\").
+    ("").
     """
     partition_number: int | None
     """
@@ -3808,10 +3768,11 @@ class ModifyInstancePlacementInputDict(TypedDict, total=False):
     The tenancy for the instance.
 
     Note:
-        For T3 instances, you must launch the instance on a Dedicated Host to
-        use a tenancy of `host`. You can't change the tenancy from `host` to
-        `dedicated` or `default`. Attempting to make one of these unsupported
-        tenancy changes results in an `InvalidRequest` error code.
+        For T3 instances, you must launch the instance on a Dedicated Host
+        to use a tenancy of `host`. You can't change the tenancy from `host`
+        to `dedicated` or `default`. Attempting to make one of these
+        unsupported tenancy changes results in an `InvalidRequest` error
+        code.
     """
     affinity: str | None
     """
@@ -3888,7 +3849,6 @@ class ModifyIpamInput(_SerdeShape):
 
     - `ipam-owner` (default): The Amazon Web Services account which owns the
       IPAM is charged for all active IP addresses managed in IPAM.
-
     - `resource-owner`: The Amazon Web Services account that owns the IP
       address is charged for the active IP address.
     """
@@ -3948,7 +3908,6 @@ class ModifyIpamInputDict(TypedDict, total=False):
 
     - `ipam-owner` (default): The Amazon Web Services account which owns the
       IPAM is charged for all active IP addresses managed in IPAM.
-
     - `resource-owner`: The Amazon Web Services account that owns the IP
       address is charged for the active IP address.
     """
@@ -3991,15 +3950,10 @@ class ModifyIpamPolicyAllocationRulesInput(_SerdeShape):
     include:
 
     - Elastic IP addresses
-
     - Application Load Balancers
-
     - Amazon RDS
-
     - NAT gateways in regional availability mode
-
     - Lambda Network Connector
-
     - Automated Internet Firewall
     """
     allocation_rules: list[IpamPolicyAllocationRuleRequest] | None = ...
@@ -4035,15 +3989,10 @@ class ModifyIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
     include:
 
     - Elastic IP addresses
-
     - Application Load Balancers
-
     - Amazon RDS
-
     - NAT gateways in regional availability mode
-
     - Lambda Network Connector
-
     - Automated Internet Firewall
     """
     allocation_rules: (
@@ -4157,15 +4106,15 @@ class ModifyIpamPoolInput(_SerdeShape):
     allocation_min_netmask_length: int | None = ...
     """
     The minimum netmask length required for CIDR allocations in this IPAM
-    pool to be compliant. Possible netmask lengths for IPv4 addresses are
-    0 - 32. Possible netmask lengths for IPv6 addresses are 0 - 128. The
+    pool to be compliant. Possible netmask lengths for IPv4 addresses are 0
+    - 32. Possible netmask lengths for IPv6 addresses are 0 - 128. The
     minimum netmask length must be less than the maximum netmask length.
     """
     allocation_max_netmask_length: int | None = ...
     """
     The maximum netmask length possible for CIDR allocations in this IPAM
-    pool to be compliant. Possible netmask lengths for IPv4 addresses are
-    0 - 32. Possible netmask lengths for IPv6 addresses are 0 - 128.The
+    pool to be compliant. Possible netmask lengths for IPv4 addresses are 0
+    - 32. Possible netmask lengths for IPv6 addresses are 0 - 128.The
     maximum netmask length must be greater than the minimum netmask length.
     """
     allocation_default_netmask_length: int | None = ...
@@ -4218,15 +4167,15 @@ class ModifyIpamPoolInputDict(TypedDict, total=False):
     allocation_min_netmask_length: int | None
     """
     The minimum netmask length required for CIDR allocations in this IPAM
-    pool to be compliant. Possible netmask lengths for IPv4 addresses are
-    0 - 32. Possible netmask lengths for IPv6 addresses are 0 - 128. The
+    pool to be compliant. Possible netmask lengths for IPv4 addresses are 0
+    - 32. Possible netmask lengths for IPv6 addresses are 0 - 128. The
     minimum netmask length must be less than the maximum netmask length.
     """
     allocation_max_netmask_length: int | None
     """
     The maximum netmask length possible for CIDR allocations in this IPAM
-    pool to be compliant. Possible netmask lengths for IPv4 addresses are
-    0 - 32. Possible netmask lengths for IPv6 addresses are 0 - 128.The
+    pool to be compliant. Possible netmask lengths for IPv4 addresses are 0
+    - 32. Possible netmask lengths for IPv6 addresses are 0 - 128.The
     maximum netmask length must be greater than the minimum netmask length.
     """
     allocation_default_netmask_length: int | None
@@ -4435,7 +4384,7 @@ class ModifyIpamResourceCidrInput(_SerdeShape):
     """
     Determines if the resource is monitored by IPAM. If a resource is
     monitored, the resource is discovered by IPAM and you can view details
-    about the resource's CIDR.
+    about the resource’s CIDR.
     """
 
 class ModifyIpamResourceCidrInputDict(TypedDict, total=False):
@@ -4462,7 +4411,7 @@ class ModifyIpamResourceCidrInputDict(TypedDict, total=False):
     """
     Determines if the resource is monitored by IPAM. If a resource is
     monitored, the resource is discovered by IPAM and you can view details
-    about the resource's CIDR.
+    about the resource’s CIDR.
     """
 
 @dataclass(kw_only=True)
@@ -4517,11 +4466,11 @@ class ModifyIpamResourceDiscoveryInput(_SerdeShape):
     the *Amazon VPC IPAM User Guide*.
 
     Note:
-        The resulting set of exclusions must not result in \"overlap\", meaning
-        two or more OU exclusions must not exclude the same OU. For more
-        information and examples, see the Amazon Web Services CLI request
-        process in [Add or remove OU
-        exclusions](https://docs.aws.amazon.com/vpc/latest/ipam/exclude-ous.html#exclude-ous-create-delete)
+        The resulting set of exclusions must not result in "overlap",
+        meaning two or more OU exclusions must not exclude the same OU. For
+        more information and examples, see the Amazon Web Services CLI
+        request process in [Add or remove OU
+    exclusions](https://docs.aws.amazon.com/vpc/latest/ipam/exclude-ous.html#exclude-ous-create-delete)
         in the *Amazon VPC User Guide*.
     """
     remove_organizational_unit_exclusions: (
@@ -4538,11 +4487,11 @@ class ModifyIpamResourceDiscoveryInput(_SerdeShape):
     the *Amazon VPC IPAM User Guide*.
 
     Note:
-        The resulting set of exclusions must not result in \"overlap\", meaning
-        two or more OU exclusions must not exclude the same OU. For more
-        information and examples, see the Amazon Web Services CLI request
-        process in [Add or remove OU
-        exclusions](https://docs.aws.amazon.com/vpc/latest/ipam/exclude-ous.html#exclude-ous-create-delete)
+        The resulting set of exclusions must not result in "overlap",
+        meaning two or more OU exclusions must not exclude the same OU. For
+        more information and examples, see the Amazon Web Services CLI
+        request process in [Add or remove OU
+    exclusions](https://docs.aws.amazon.com/vpc/latest/ipam/exclude-ous.html#exclude-ous-create-delete)
         in the *Amazon VPC User Guide*.
     """
 
@@ -4590,11 +4539,11 @@ class ModifyIpamResourceDiscoveryInputDict(TypedDict, total=False):
     the *Amazon VPC IPAM User Guide*.
 
     Note:
-        The resulting set of exclusions must not result in \"overlap\", meaning
-        two or more OU exclusions must not exclude the same OU. For more
-        information and examples, see the Amazon Web Services CLI request
-        process in [Add or remove OU
-        exclusions](https://docs.aws.amazon.com/vpc/latest/ipam/exclude-ous.html#exclude-ous-create-delete)
+        The resulting set of exclusions must not result in "overlap",
+        meaning two or more OU exclusions must not exclude the same OU. For
+        more information and examples, see the Amazon Web Services CLI
+        request process in [Add or remove OU
+    exclusions](https://docs.aws.amazon.com/vpc/latest/ipam/exclude-ous.html#exclude-ous-create-delete)
         in the *Amazon VPC User Guide*.
     """
     remove_organizational_unit_exclusions: (
@@ -4615,11 +4564,11 @@ class ModifyIpamResourceDiscoveryInputDict(TypedDict, total=False):
     the *Amazon VPC IPAM User Guide*.
 
     Note:
-        The resulting set of exclusions must not result in \"overlap\", meaning
-        two or more OU exclusions must not exclude the same OU. For more
-        information and examples, see the Amazon Web Services CLI request
-        process in [Add or remove OU
-        exclusions](https://docs.aws.amazon.com/vpc/latest/ipam/exclude-ous.html#exclude-ous-create-delete)
+        The resulting set of exclusions must not result in "overlap",
+        meaning two or more OU exclusions must not exclude the same OU. For
+        more information and examples, see the Amazon Web Services CLI
+        request process in [Add or remove OU
+    exclusions](https://docs.aws.amazon.com/vpc/latest/ipam/exclude-ous.html#exclude-ous-create-delete)
         in the *Amazon VPC User Guide*.
     """
 
@@ -5345,12 +5294,12 @@ class ModifyNetworkInterfaceAttributeInput(_SerdeShape):
 
     ena_srd_specification: EnaSrdSpecification | None = ...
     """
-    Updates the ENA Express configuration for the network interface that's
+    Updates the ENA Express configuration for the network interface that’s
     attached to the instance.
     """
     enable_primary_ipv6: bool | None = ...
     """
-    If you're modifying a network interface in a dual-stack or IPv6-only
+    If you’re modifying a network interface in a dual-stack or IPv6-only
     subnet, you have the option to assign a primary IPv6 IP address. A
     primary IPv6 address is an IPv6 GUA address associated with an ENI that
     you have enabled to use a primary IPv6 address. Use this option if the
@@ -5417,12 +5366,12 @@ class ModifyNetworkInterfaceAttributeInputDict(TypedDict, total=False):
 
     ena_srd_specification: EnaSrdSpecification | EnaSrdSpecificationDict | None
     """
-    Updates the ENA Express configuration for the network interface that's
+    Updates the ENA Express configuration for the network interface that’s
     attached to the instance.
     """
     enable_primary_ipv6: bool | None
     """
-    If you're modifying a network interface in a dual-stack or IPv6-only
+    If you’re modifying a network interface in a dual-stack or IPv6-only
     subnet, you have the option to assign a primary IPv6 IP address. A
     primary IPv6 address is an IPv6 GUA address associated with an ENI that
     you have enabled to use a primary IPv6 address. Use this option if the
@@ -5595,12 +5544,10 @@ class ModifyPublicIpDnsNameOptionsInput(_SerdeShape):
       private IPv4 address and the IPv6 Global Unicast Address of the
       network interface. Requests from the internet resolve to both the
       public IPv4 and the IPv6 GUA address of the network interface.
-
     - `public-ipv4-dns-name`: An IPv4-enabled public hostname for a network
       interface. Requests from within the VPC resolve to the private primary
       IPv4 address of the network interface. Requests from the internet
       resolve to the public IPv4 address of the network interface.
-
     - `public-ipv6-dns-name`: An IPv6-enabled public hostname for a network
       interface. Requests from within the VPC or from the internet resolve
       to the IPv6 GUA of the network interface.
@@ -5630,12 +5577,10 @@ class ModifyPublicIpDnsNameOptionsInputDict(TypedDict, total=False):
       private IPv4 address and the IPv6 Global Unicast Address of the
       network interface. Requests from the internet resolve to both the
       public IPv4 and the IPv6 GUA address of the network interface.
-
     - `public-ipv4-dns-name`: An IPv4-enabled public hostname for a network
       interface. Requests from within the VPC resolve to the private primary
       IPv4 address of the network interface. Requests from the internet
       resolve to the public IPv4 address of the network interface.
-
     - `public-ipv6-dns-name`: An IPv6-enabled public hostname for a network
       interface. Requests from within the VPC or from the internet resolve
       to the IPv6 GUA of the network interface.
@@ -5721,10 +5666,8 @@ class ModifyRouteServerInput(_SerdeShape):
 
     - enable: Routes will be persisted in FIB and RIB after all BGP sessions
       are terminated.
-
     - disable: Routes will not be persisted in FIB and RIB after all BGP
       sessions are terminated.
-
     - reset: If a route server has persisted routes due to all BGP sessions
       having ended, reset will withdraw all routes and reset route server to
       an empty FIB and RIB.
@@ -5769,10 +5712,8 @@ class ModifyRouteServerInputDict(TypedDict, total=False):
 
     - enable: Routes will be persisted in FIB and RIB after all BGP sessions
       are terminated.
-
     - disable: Routes will not be persisted in FIB and RIB after all BGP
       sessions are terminated.
-
     - reset: If a route server has persisted routes due to all BGP sessions
       having ended, reset will withdraw all routes and reset route server to
       an empty FIB and RIB.
@@ -6551,8 +6492,8 @@ class ModifyTransitGatewayAttachmentNatConfigurationInput(_SerdeShape):
     """
     Specifies whether to enable or disable NAT gateway support for the
     attachment. To enable NAT gateway support, the attachment must have at
-    least one NAT gateway rule. You can't modify the NAT configuration
-    while NAT gateway support is `enabling` or `disabling`. If you omit this
+    least one NAT gateway rule. You can't modify the NAT configuration while
+    NAT gateway support is `enabling` or `disabling`. If you omit this
     parameter, the current value doesn't change.
     """
     nat_system_route_support: str | None = ...
@@ -6577,10 +6518,10 @@ class ModifyTransitGatewayAttachmentNatConfigurationInput(_SerdeShape):
     """
     Specifies whether to remove all NAT gateway rules from the attachment.
     If you omit this parameter, the transit gateway doesn't remove any
-    rules. You can't specify this parameter together with
-    `NatGatewayRules`. Because you can't enable NAT gateway support without
-    rules, also set `NatGatewaySupport` to `disable` in the same request if
-    NAT gateway support is currently enabled.
+    rules. You can't specify this parameter together with `NatGatewayRules`.
+    Because you can't enable NAT gateway support without rules, also set
+    `NatGatewaySupport` to `disable` in the same request if NAT gateway
+    support is currently enabled.
     """
     dry_run: bool | None = ...
     """
@@ -6591,7 +6532,10 @@ class ModifyTransitGatewayAttachmentNatConfigurationInput(_SerdeShape):
     """
 
 class ModifyTransitGatewayAttachmentNatConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyTransitGatewayAttachmentNatConfigurationInput`."""
+    """
+    Dictionary form of
+    `ModifyTransitGatewayAttachmentNatConfigurationInput`.
+    """
 
     transit_gateway_attachment_id: str | None
     """The ID of the transit gateway attachment."""
@@ -6599,8 +6543,8 @@ class ModifyTransitGatewayAttachmentNatConfigurationInputDict(TypedDict, total=F
     """
     Specifies whether to enable or disable NAT gateway support for the
     attachment. To enable NAT gateway support, the attachment must have at
-    least one NAT gateway rule. You can't modify the NAT configuration
-    while NAT gateway support is `enabling` or `disabling`. If you omit this
+    least one NAT gateway rule. You can't modify the NAT configuration while
+    NAT gateway support is `enabling` or `disabling`. If you omit this
     parameter, the current value doesn't change.
     """
     nat_system_route_support: str | None
@@ -6627,10 +6571,10 @@ class ModifyTransitGatewayAttachmentNatConfigurationInputDict(TypedDict, total=F
     """
     Specifies whether to remove all NAT gateway rules from the attachment.
     If you omit this parameter, the transit gateway doesn't remove any
-    rules. You can't specify this parameter together with
-    `NatGatewayRules`. Because you can't enable NAT gateway support without
-    rules, also set `NatGatewaySupport` to `disable` in the same request if
-    NAT gateway support is currently enabled.
+    rules. You can't specify this parameter together with `NatGatewayRules`.
+    Because you can't enable NAT gateway support without rules, also set
+    `NatGatewaySupport` to `disable` in the same request if NAT gateway
+    support is currently enabled.
     """
     dry_run: bool | None
     """
@@ -6895,15 +6839,10 @@ class ModifyTransitGatewayOptions(_SerdeShape):
     the following attachments:
 
     - Dynamic VPN
-
     - Static VPN
-
     - Direct Connect Gateway
-
     - Connect
-
     - VPN Concentrator
-
     - Client VPN
 
     You must first delete all transit gateway attachments configured prior
@@ -6967,15 +6906,10 @@ class ModifyTransitGatewayOptionsDict(TypedDict, total=False):
     the following attachments:
 
     - Dynamic VPN
-
     - Static VPN
-
     - Direct Connect Gateway
-
     - Connect
-
     - VPN Concentrator
-
     - Client VPN
 
     You must first delete all transit gateway attachments configured prior
@@ -7070,7 +7004,7 @@ class ModifyTransitGatewayPeeringAttachmentRequestOptions(_SerdeShape):
 
     The following value is valid:
 
-    - `always-on` -- Replicates traffic across multiple network paths while
+    - `always-on` – Replicates traffic across multiple network paths while
       multipath resilience is in effect.
 
     If `AllowMultipathResilience` is `true` and you don't specify a mode,
@@ -7078,7 +7012,10 @@ class ModifyTransitGatewayPeeringAttachmentRequestOptions(_SerdeShape):
     """
 
 class ModifyTransitGatewayPeeringAttachmentRequestOptionsDict(TypedDict, total=False):
-    """Dictionary form of `ModifyTransitGatewayPeeringAttachmentRequestOptions`."""
+    """
+    Dictionary form of
+    `ModifyTransitGatewayPeeringAttachmentRequestOptions`.
+    """
 
     allow_multipath_resilience: bool | None
     """
@@ -7096,7 +7033,7 @@ class ModifyTransitGatewayPeeringAttachmentRequestOptionsDict(TypedDict, total=F
 
     The following value is valid:
 
-    - `always-on` -- Replicates traffic across multiple network paths while
+    - `always-on` – Replicates traffic across multiple network paths while
       multipath resilience is in effect.
 
     If `AllowMultipathResilience` is `true` and you don't specify a mode,
@@ -7877,7 +7814,10 @@ class ModifyVerifiedAccessInstanceLoggingConfigurationInput(_SerdeShape):
     """
 
 class ModifyVerifiedAccessInstanceLoggingConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `ModifyVerifiedAccessInstanceLoggingConfigurationInput`."""
+    """
+    Dictionary form of
+    `ModifyVerifiedAccessInstanceLoggingConfigurationInput`.
+    """
 
     verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
@@ -8209,19 +8149,12 @@ class ModifyVolumeInput(_SerdeShape):
     The following are the supported volumes sizes for each volume type:
 
     - `gp2`: 1 - 16,384 GiB
-
     - `gp3`: 1 - 65,536 GiB
-
     - `gp3a`: 1 - 65,536 GiB
-
     - `io1`: 4 - 16,384 GiB
-
     - `io2`: 4 - 65,536 GiB
-
     - `io2a`: 4 - 65,536 GiB
-
     - `st1` and `sc1`: 125 - 16,384 GiB
-
     - `standard`: 1 - 1024 GiB
 
     Default: The existing size is retained.
@@ -8243,20 +8176,16 @@ class ModifyVolumeInput(_SerdeShape):
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
-
     - `gp3a`: 1,000 - 80,000 IOPS
-
     - `io1`: 100 - 64,000 IOPS
-
     - `io2`: 100 - 256,000 IOPS
-
     - `io2a`: 100 - 256,000 IOPS
 
     Note:
         [Instances built on the Nitro
-        System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-        can support up to 256,000 IOPS. Other instances can support up to 32,000
-        IOPS.
+    System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
+        can support up to 256,000 IOPS. Other instances can support up to
+        32,000 IOPS.
 
     Default: The existing value is retained if you keep the same volume
     type. If you change the volume type to `io1`, `io2`, `io2a`, `gp3`, or
@@ -8309,7 +8238,6 @@ class ModifyVolumeInput(_SerdeShape):
     Valid values:
 
     - `enabled`: The volume reports TRIM support to the operating system.
-
     - `disabled`: The volume does not report TRIM support to the operating
       system.
     """
@@ -8334,19 +8262,12 @@ class ModifyVolumeInputDict(TypedDict, total=False):
     The following are the supported volumes sizes for each volume type:
 
     - `gp2`: 1 - 16,384 GiB
-
     - `gp3`: 1 - 65,536 GiB
-
     - `gp3a`: 1 - 65,536 GiB
-
     - `io1`: 4 - 16,384 GiB
-
     - `io2`: 4 - 65,536 GiB
-
     - `io2a`: 4 - 65,536 GiB
-
     - `st1` and `sc1`: 125 - 16,384 GiB
-
     - `standard`: 1 - 1024 GiB
 
     Default: The existing size is retained.
@@ -8368,20 +8289,16 @@ class ModifyVolumeInputDict(TypedDict, total=False):
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
-
     - `gp3a`: 1,000 - 80,000 IOPS
-
     - `io1`: 100 - 64,000 IOPS
-
     - `io2`: 100 - 256,000 IOPS
-
     - `io2a`: 100 - 256,000 IOPS
 
     Note:
         [Instances built on the Nitro
-        System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-        can support up to 256,000 IOPS. Other instances can support up to 32,000
-        IOPS.
+    System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
+        can support up to 256,000 IOPS. Other instances can support up to
+        32,000 IOPS.
 
     Default: The existing value is retained if you keep the same volume
     type. If you change the volume type to `io1`, `io2`, `io2a`, `gp3`, or
@@ -8436,7 +8353,6 @@ class ModifyVolumeInputDict(TypedDict, total=False):
     Valid values:
 
     - `enabled`: The volume reports TRIM support to the operating system.
-
     - `disabled`: The volume does not report TRIM support to the operating
       system.
     """
@@ -8474,7 +8390,7 @@ class ModifyVpcAttributeInput(_SerdeShape):
     Indicates whether the DNS resolution is supported for the VPC. If
     enabled, queries to the Amazon provided DNS server at the
     169.254.169.253 IP address, or the reserved IP address at the base of
-    the VPC network range \"plus two\" succeed. If disabled, the Amazon
+    the VPC network range "plus two" succeed. If disabled, the Amazon
     provided DNS service in the VPC that resolves public DNS hostnames to IP
     addresses is not enabled.
 
@@ -8507,7 +8423,7 @@ class ModifyVpcAttributeInputDict(TypedDict, total=False):
     Indicates whether the DNS resolution is supported for the VPC. If
     enabled, queries to the Amazon provided DNS server at the
     169.254.169.253 IP address, or the reserved IP address at the base of
-    the VPC network range \"plus two\" succeed. If disabled, the Amazon
+    the VPC network range "plus two" succeed. If disabled, the Amazon
     provided DNS service in the VPC that resolves public DNS hostnames to IP
     addresses is not enabled.
 
@@ -8555,7 +8471,6 @@ class ModifyVpcBlockPublicAccessExclusionInput(_SerdeShape):
 
     - `allow-bidirectional`: Allow all internet traffic to and from the
       excluded VPCs and subnets.
-
     - `allow-egress`: Allow outbound internet traffic from the excluded VPCs
       and subnets. Block inbound internet traffic to the excluded VPCs and
       subnets. Only applies when VPC Block Public Access is set to
@@ -8580,7 +8495,6 @@ class ModifyVpcBlockPublicAccessExclusionInputDict(TypedDict, total=False):
 
     - `allow-bidirectional`: Allow all internet traffic to and from the
       excluded VPCs and subnets.
-
     - `allow-egress`: Allow outbound internet traffic from the excluded VPCs
       and subnets. Block inbound internet traffic to the excluded VPCs and
       subnets. Only applies when VPC Block Public Access is set to
@@ -8618,11 +8532,9 @@ class ModifyVpcBlockPublicAccessOptionsInput(_SerdeShape):
 
     - `off`: VPC BPA is not enabled and traffic is allowed to and from
       internet gateways and egress-only internet gateways in this Region.
-
     - `block-bidirectional`: Block all traffic to and from internet gateways
       and egress-only internet gateways in this Region (except for excluded
       VPCs and subnets).
-
     - `block-ingress`: Block all internet traffic to the VPCs in this Region
       (except for VPCs or subnets which are excluded). Only traffic to and
       from NAT gateways and egress-only internet gateways is allowed because
@@ -8645,11 +8557,9 @@ class ModifyVpcBlockPublicAccessOptionsInputDict(TypedDict, total=False):
 
     - `off`: VPC BPA is not enabled and traffic is allowed to and from
       internet gateways and egress-only internet gateways in this Region.
-
     - `block-bidirectional`: Block all traffic to and from internet gateways
       and egress-only internet gateways in this Region (except for excluded
       VPCs and subnets).
-
     - `block-ingress`: Block all internet traffic to the VPCs in this Region
       (except for VPCs or subnets which are excluded). Only traffic to and
       from NAT gateways and egress-only internet gateways is allowed because
@@ -9303,7 +9213,6 @@ class ModifyVpcEndpointServicePermissionsInput(_SerdeShape):
 
     - `vpc-endpoint` - Principals can create VPC endpoints that connect to
       the endpoint service.
-
     - `transit-gateway-attachment` - Principals can create transit gateway
       attachments that connect to the endpoint service. This permission type
       is supported only for Gateway Load Balancer endpoint services. You can
@@ -9344,7 +9253,6 @@ class ModifyVpcEndpointServicePermissionsInputDict(TypedDict, total=False):
 
     - `vpc-endpoint` - Principals can create VPC endpoints that connect to
       the endpoint service.
-
     - `transit-gateway-attachment` - Principals can create transit gateway
       attachments that connect to the endpoint service. This permission type
       is supported only for Gateway Load Balancer endpoint services. You can
@@ -9783,17 +9691,11 @@ class ModifyVpnTunnelOptionsSpecification(_SerdeShape):
     following CIDR blocks are reserved and cannot be used:
 
     - `169.254.0.0/30`
-
     - `169.254.1.0/30`
-
     - `169.254.2.0/30`
-
     - `169.254.3.0/30`
-
     - `169.254.4.0/30`
-
     - `169.254.5.0/30`
-
     - `169.254.169.252/30`
     """
     tunnel_inside_ipv6_cidr: str | None = ...
@@ -9919,16 +9821,16 @@ class ModifyVpnTunnelOptionsSpecification(_SerdeShape):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 1 IKE negotiations.
 
-    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` |
-    `20` | `21` | `22` | `23` | `24` | `35`
+    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` | `20` |
+    `21` | `22` | `23` | `24` | `35`
     """
     phase2_dh_group_numbers: list[Phase2DHGroupNumbersRequestListValue] | None = ...
     """
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 2 IKE negotiations.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     ike_versions: list[IKEVersionsRequestListValue] | None = ...
     """
@@ -9985,17 +9887,11 @@ class ModifyVpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     following CIDR blocks are reserved and cannot be used:
 
     - `169.254.0.0/30`
-
     - `169.254.1.0/30`
-
     - `169.254.2.0/30`
-
     - `169.254.3.0/30`
-
     - `169.254.4.0/30`
-
     - `169.254.5.0/30`
-
     - `169.254.169.252/30`
     """
     tunnel_inside_ipv6_cidr: str | None
@@ -10143,8 +10039,8 @@ class ModifyVpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 1 IKE negotiations.
 
-    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` |
-    `20` | `21` | `22` | `23` | `24` | `35`
+    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` | `20` |
+    `21` | `22` | `23` | `24` | `35`
     """
     phase2_dh_group_numbers: (
         Sequence[
@@ -10157,8 +10053,8 @@ class ModifyVpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 2 IKE negotiations.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     ike_versions: (
         Sequence[IKEVersionsRequestListValue | IKEVersionsRequestListValueDict] | None
@@ -10484,12 +10380,9 @@ class MultiAvailabilityZoneStatusDetails(_SerdeShape):
 
     - `in-sync`: The standby replica maintains the same data as the active
       replica.
-
     - `catching-up`: Replication has resumed and is catching up on data that
       was written to the active replica while the volume was out-of-sync.
-
     - `out-of-sync`: Replication has stopped and the volume was out-of-sync.
-
     - `insufficient-data`: There is not enough data to determine the
       replication data state.
     """
@@ -10505,9 +10398,7 @@ class MultiAvailabilityZoneStatusDetails(_SerdeShape):
     Valid values:
 
     - `ready`: The volume can fail over to its standby Availability Zone.
-
     - `not-ready`: The volume cannot fail over at this time.
-
     - `insufficient-data`: There is not enough data to determine failover
       readiness.
     """
@@ -10593,7 +10484,10 @@ class MultiAvailabilityZoneVolumeConfigurationModifyRequest(_SerdeShape):
     """
 
 class MultiAvailabilityZoneVolumeConfigurationModifyRequestDict(TypedDict, total=False):
-    """Dictionary form of `MultiAvailabilityZoneVolumeConfigurationModifyRequest`."""
+    """
+    Dictionary form of
+    `MultiAvailabilityZoneVolumeConfigurationModifyRequest`.
+    """
 
     configuration_type: str | None
     """
@@ -10749,24 +10643,19 @@ class NatGateway(_SerdeShape):
     If the NAT gateway could not be created, specifies the error message for
     the failure, that corresponds to the error code.
 
-    - For InsufficientFreeAddressesInSubnet: \"Subnet has insufficient free
-      addresses to create this NAT gateway\"
-
-    - For Gateway.NotAttached: \"Network vpc-xxxxxxxx has no Internet
-      gateway attached\"
-
-    - For InvalidAllocationID.NotFound: \"Elastic IP address
-      eipalloc-xxxxxxxx could not be associated with this NAT gateway\"
-
-    - For Resource.AlreadyAssociated: \"Elastic IP address eipalloc-xxxxxxxx
-      is already associated\"
-
-    - For InternalError: \"Network interface eni-xxxxxxxx, created and used
+    - For InsufficientFreeAddressesInSubnet: "Subnet has insufficient free
+      addresses to create this NAT gateway"
+    - For Gateway.NotAttached: "Network vpc-xxxxxxxx has no Internet gateway
+      attached"
+    - For InvalidAllocationID.NotFound: "Elastic IP address
+      eipalloc-xxxxxxxx could not be associated with this NAT gateway"
+    - For Resource.AlreadyAssociated: "Elastic IP address eipalloc-xxxxxxxx
+      is already associated"
+    - For InternalError: "Network interface eni-xxxxxxxx, created and used
       internally by this NAT gateway is in an invalid state. Please try
-      again.\"
-
-    - For InvalidSubnetID.NotFound: \"The specified subnet subnet-xxxxxxxx
-      does not exist or could not be found.\"
+      again."
+    - For InvalidSubnetID.NotFound: "The specified subnet subnet-xxxxxxxx
+      does not exist or could not be found."
     """
     nat_gateway_addresses: list[NatGatewayAddress] | None = ...
     """
@@ -10787,17 +10676,13 @@ class NatGateway(_SerdeShape):
 
     - `pending`: The NAT gateway is being created and is not ready to
       process traffic.
-
     - `failed`: The NAT gateway could not be created. Check the
       `failureCode` and `failureMessage` fields for the reason.
-
     - `available`: The NAT gateway is able to process traffic. This status
       remains until you delete the NAT gateway, and does not indicate the
       health of the NAT gateway.
-
     - `deleting`: The NAT gateway is in the process of being terminated and
       may still be processing traffic.
-
     - `deleted`: The NAT gateway has been terminated and is no longer
       processing traffic.
     """
@@ -10882,8 +10767,8 @@ class NatGatewayAddress(_SerdeShape):
     """The private IP address associated with the NAT gateway."""
     public_ip: str | None = ...
     """
-    [Public NAT gateway only] The Elastic IP address associated with the
-    NAT gateway.
+    [Public NAT gateway only] The Elastic IP address associated with the NAT
+    gateway.
     """
     association_id: str | None = ...
     """
@@ -10943,7 +10828,7 @@ class NatGatewayAttachedAppliance(_SerdeShape):
     type: str | None = ...
     """
     The type of appliance attached to the NAT Gateway. For network firewall
-    proxy functionality, this will be \"network-firewall-proxy\".
+    proxy functionality, this will be "network-firewall-proxy".
     """
     appliance_arn: str | None = ...
     """

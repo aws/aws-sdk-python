@@ -9,12 +9,10 @@ from . import schemas
 
 n0 = "com.amazonaws.lambda"
 _sV = "smithy.api#enumValue"
-_s = "smithy.api#required"
 _sm = "smithy.api#default"
 _A = "Action"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _RI = "RevisionId"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
@@ -120,7 +118,6 @@ _CIO = "ChainedInvokeOptions"
 _RCe = "ReplayChildren"
 _COo = "ContextOptions"
 _ED = "ErrorData"
-_smithya = "smithy.api#sensitive"
 _EM = "ErrorMessage"
 _ETr = "ErrorType"
 _STE = "StackTraceEntry"
@@ -151,7 +148,6 @@ _OUp = "OperationUpdates"
 _CDEI = "CheckpointDurableExecutionInput"
 _cCDER = "com.amazonaws.lambda#CheckpointDurableExecutionRequest"
 _U = "Updates"
-_sT = "smithy.api#idempotencyToken"
 _CIa = "CallbackId"
 _CD = "CallbackDetails"
 _Re = "Result"
@@ -248,7 +244,8 @@ _GDEHO = "GetDurableExecutionHistoryOutput"
 _cGDEHRo = "com.amazonaws.lambda#GetDurableExecutionHistoryResponse"
 _GDEH = "GetDurableExecutionHistory"
 _B = "Blob"
-_RP = "ResourcePolicy"
+
+CODE_SIGNING_CONFIG_ID: StaticSchema = (3, n0, _CSCI, 0)
 
 CODE_SIGNING_POLICY: StaticSchema = (
     14,
@@ -317,7 +314,7 @@ CODE_SIGNING_CONFIG: StaticSchema = (
     0,
     (_CSCI, _CSCA, _D, _APl, _CSPo, _LM),
     (
-        (lambda: schemas.CODE_SIGNING_CONFIG_ID, 1),
+        (CODE_SIGNING_CONFIG_ID, 1),
         (CODE_SIGNING_CONFIG_ARN, 1),
         (lambda: schemas.DESCRIPTION, 0),
         (lambda: schemas.ALLOWED_PUBLISHERS, 1),
@@ -1337,5 +1334,3 @@ CONTEXT_SUCCEEDED_DETAILS: StaticSchema = (
 EVENT_ID: StaticSchema = (7, n0, _EIv, {_sm: 1})
 
 BLOB: StaticSchema = (1, n0, _B, 4)
-
-RESOURCE_POLICY: StaticSchema = (3, n0, _RP, 0)

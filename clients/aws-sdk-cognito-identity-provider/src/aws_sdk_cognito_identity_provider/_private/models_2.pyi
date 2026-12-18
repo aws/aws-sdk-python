@@ -78,31 +78,24 @@ class UserImportJobType(_SerdeShape):
     The status of the user import job. One of the following:
 
     - `Created` - The job was created but not started.
-
     - `Pending` - A transition state. You have started the job, but it has
       not begun importing users yet.
-
     - `InProgress` - The job has started, and users are being imported.
-
     - `Stopping` - You have stopped the job, but the job has not stopped
       importing users yet.
-
     - `Stopped` - You have stopped the job, and the job has stopped
       importing users.
-
     - `Succeeded` - The job has completed successfully.
-
     - `Failed` - The job has stopped due to an error.
-
     - `Expired` - You created a job, but did not start the job within 24-48
-      hours. All data associated with the job was deleted, and the job
-      can't be started.
+      hours. All data associated with the job was deleted, and the job can't
+      be started.
     """
     cloud_watch_logs_role_arn: str | None = ...
     """
     The role Amazon Resource Name (ARN) for the Amazon CloudWatch Logging
-    role for the user import job. For more information, see \"Creating the
-    CloudWatch Logs IAM Role\" in the Amazon Cognito Developer Guide.
+    role for the user import job. For more information, see "Creating the
+    CloudWatch Logs IAM Role" in the Amazon Cognito Developer Guide.
     """
     imported_users: int | None = ...
     """The number of users that were successfully imported."""
@@ -158,7 +151,7 @@ class UsernameConfigurationType(_SerdeShape):
 
     :   Enables case sensitivity for all username input. When this option is
         set to `true`, users must sign in using the exact capitalization of
-        their given username, such as "UserName". This is the default value.
+        their given username, such as “UserName”. This is the default value.
 
     false
 
@@ -187,7 +180,7 @@ class UsernameConfigurationTypeDict(TypedDict, total=False):
 
     :   Enables case sensitivity for all username input. When this option is
         set to `true`, users must sign in using the exact capitalization of
-        their given username, such as "UserName". This is the default value.
+        their given username, such as “UserName”. This is the default value.
 
     false
 
@@ -322,9 +315,9 @@ class UserPoolClientType(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of the [Amazon Web Services Secrets
     Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html)
-    secret that stores this app client's secret, when Amazon Cognito
-    manages the secret in Secrets Manager. Retrieve the secret from Secrets
-    Manager by this ARN. The `SecretString` value is a JSON object with
+    secret that stores this app client's secret, when Amazon Cognito manages
+    the secret in Secrets Manager. Retrieve the secret from Secrets Manager
+    by this ARN. The `SecretString` value is a JSON object with
     `userPoolId`, `userPoolClientId`, and `clientSecretValue` fields. Use
     `clientSecretValue` as the app client secret. Amazon Cognito returns
     this ARN instead of `ClientSecret` for app clients whose secret it
@@ -451,9 +444,9 @@ class UserPoolClientType(_SerdeShape):
     you define with Lambda functions.
 
     Note:
-        If you don't specify a value for `ExplicitAuthFlows`, your app client
-        supports `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH`, and
-        `ALLOW_CUSTOM_AUTH`.
+        If you don't specify a value for `ExplicitAuthFlows`, your app
+        client supports `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH`,
+        and `ALLOW_CUSTOM_AUTH`.
 
     The values for authentication flow options include the following.
 
@@ -467,7 +460,7 @@ class UserPoolClientType(_SerdeShape):
       `CUSTOM_AUTH`.
 
       To activate this setting, your user pool must be in the [Essentials
-      tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
+    tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html)
       or higher.
 
     - `ALLOW_ADMIN_USER_PASSWORD_AUTH`: Enable admin based user password
@@ -487,19 +480,19 @@ class UserPoolClientType(_SerdeShape):
 
     - `ALLOW_REFRESH_TOKEN_AUTH`: Enable authflow to refresh tokens.
 
-    - `ALLOW_TOKEN_EXCHANGE_IMPERSONATION` -- Use this flow to request
+    - `ALLOW_TOKEN_EXCHANGE_IMPERSONATION` – Use this flow to request
       `GetDerivedToken` token exchanges without an `ActorToken`. The issued
       token represents the subject user directly.
 
-    - `ALLOW_TOKEN_EXCHANGE_DELEGATION` -- Use this flow to request
+    - `ALLOW_TOKEN_EXCHANGE_DELEGATION` – Use this flow to request
       `GetDerivedToken` token exchanges that include an `ActorToken`. The
       issued token carries an `act` claim that identifies the intermediary
       acting on the behalf of the subject.
 
     In some environments, you will see the values `ADMIN_NO_SRP_AUTH`,
-    `CUSTOM_AUTH_FLOW_ONLY`, or `USER_PASSWORD_AUTH`. You can't assign
-    these legacy `ExplicitAuthFlows` values to user pool clients at the same
-    time as values that begin with `ALLOW_`, like `ALLOW_USER_SRP_AUTH`.
+    `CUSTOM_AUTH_FLOW_ONLY`, or `USER_PASSWORD_AUTH`. You can't assign these
+    legacy `ExplicitAuthFlows` values to user pool clients at the same time
+    as values that begin with `ALLOW_`, like `ALLOW_USER_SRP_AUTH`.
     """
     supported_identity_providers: list[str] | None = ...
     """
@@ -525,9 +518,7 @@ class UserPoolClientType(_SerdeShape):
     A redirect URI must:
 
     - Be an absolute URI.
-
     - Be registered with the authorization server.
-
     - Not include a fragment component.
 
     See [OAuth 2.0 - Redirection
@@ -549,9 +540,7 @@ class UserPoolClientType(_SerdeShape):
     A redirect URI must:
 
     - Be an absolute URI.
-
     - Be registered with the authorization server.
-
     - Not include a fragment component.
 
     See [OAuth 2.0 - Redirection
@@ -604,11 +593,8 @@ class UserPoolClientType(_SerdeShape):
     following features in your app client.
 
     - `CallBackURLs`: Callback URLs.
-
     - `LogoutURLs`: Sign-out redirect URLs.
-
     - `AllowedOAuthScopes`: OAuth 2.0 scopes.
-
     - `AllowedOAuthFlows`: Support for authorization code, implicit, and
       client credentials OAuth 2.0 grants.
 
@@ -625,11 +611,11 @@ class UserPoolClientType(_SerdeShape):
     them to your Amazon Pinpoint campaign.
 
     Note:
-        In Amazon Web Services Regions where Amazon Pinpoint isn't available,
-        user pools only support sending events to Amazon Pinpoint projects in
-        Amazon Web Services Region us-east-1. In Regions where Amazon Pinpoint
-        is available, user pools support sending events to Amazon Pinpoint
-        projects within that same Region.
+        In Amazon Web Services Regions where Amazon Pinpoint isn't
+        available, user pools only support sending events to Amazon Pinpoint
+        projects in Amazon Web Services Region us-east-1. In Regions where
+        Amazon Pinpoint is available, user pools support sending events to
+        Amazon Pinpoint projects within that same Region.
     """
     prevent_user_existence_errors: str | None = ...
     """
@@ -662,9 +648,9 @@ class UserPoolClientType(_SerdeShape):
     `UserContextData` when you sign in Amazon Cognito native users with the
     `InitiateAuth` and `RespondToAuthChallenge` API operations.
 
-    When `EnablePropagateAdditionalUserContextData` is false, you can't
-    send your user's source IP address to Amazon Cognito threat protection
-    with unauthenticated API operations.
+    When `EnablePropagateAdditionalUserContextData` is false, you can't send
+    your user's source IP address to Amazon Cognito threat protection with
+    unauthenticated API operations.
     `EnablePropagateAdditionalUserContextData` doesn't affect whether you
     can send a source IP address in a `ContextData` parameter with the
     authenticated API operations `AdminInitiateAuth` and
@@ -966,12 +952,10 @@ class UserPoolType(_SerdeShape):
     """
     Can be one of the following values:
 
-    - `OFF` - MFA tokens aren't required and can't be specified during
-      user registration.
-
+    - `OFF` - MFA tokens aren't required and can't be specified during user
+      registration.
     - `ON` - MFA tokens are required for all user registrations. You can
       only specify required when you're initially creating a user pool.
-
     - `OPTIONAL` - Users have the option when registering to create an MFA
       token.
     """
@@ -1020,16 +1004,16 @@ class UserPoolType(_SerdeShape):
     :   The Identity and Access Management role that Amazon Cognito uses to
         send SMS messages isn't properly configured. For more information,
         see
-        [SmsConfigurationType](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SmsConfigurationType.html).
+    [SmsConfigurationType](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SmsConfigurationType.html).
 
     SNSSandbox
 
     :   The Amazon Web Services account is in the SNS SMS Sandbox and
-        messages will only reach verified end users. This parameter won't
+        messages will only reach verified end users. This parameter won’t
         get populated with SNSSandbox if the user creating the user pool
-        doesn't have SNS permissions. To learn how to move your Amazon Web
+        doesn’t have SNS permissions. To learn how to move your Amazon Web
         Services account out of the sandbox, see [Moving out of the SMS
-        sandbox](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox-moving-to-production.html).
+    sandbox](https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox-moving-to-production.html).
     """
     email_configuration_failure: str | None = ...
     """
@@ -1171,14 +1155,10 @@ class UserType(_SerdeShape):
     The user status. This can be one of the following:
 
     - `UNCONFIRMED`: User has been created but not confirmed.
-
     - `CONFIRMED`: User has been confirmed.
-
     - `EXTERNAL_PROVIDER`: User signed in with a third-party IdP.
-
     - `RESET_REQUIRED`: User is confirmed, but the user must request a code
       and reset their password before they can sign in.
-
     - `FORCE_CHANGE_PASSWORD`: The user is confirmed and the user can sign
       in using a temporary password, but on first sign-in, the user must
       change their password to a new value before doing anything else.
@@ -1249,7 +1229,7 @@ class VerificationMessageTemplateType(_SerdeShape):
     a verification code.
 
     For link, your template body must contain link text in the format
-    `{##Click here##}`. \"Click here\" in the example is a customizable
+    `{##Click here##}`. "Click here" in the example is a customizable
     string. For code, your template body must contain a code placeholder in
     the format `{####}`.
     """
@@ -1306,7 +1286,7 @@ class VerificationMessageTemplateTypeDict(TypedDict, total=False):
     a verification code.
 
     For link, your template body must contain link text in the format
-    `{##Click here##}`. \"Click here\" in the example is a customizable
+    `{##Click here##}`. "Click here" in the example is a customizable
     string. For code, your template body must contain a code placeholder in
     the format `{####}`.
     """
@@ -1478,11 +1458,9 @@ class WebAuthnConfigurationType(_SerdeShape):
     and security-key devices in a user pool. Configures the following:
 
     - Configuration for requiring user-verification support in passkeys.
-
     - The user pool relying-party ID. This is the domain, typically your
       user pool domain, that user's passkey providers should trust as a
       receiver of passkey authentication.
-
     - The providers that you want to allow as origins for passkey
       authentication.
     """
@@ -1497,10 +1475,8 @@ class WebAuthnConfigurationType(_SerdeShape):
     fully-qualified domain name of your custom domain:
 
     - The user pool is configured for passkey authentication.
-
     - The user pool has a custom domain, whether or not it also has a prefix
       domain.
-
     - Your application performs authentication with managed login or the
       classic hosted UI.
     """
@@ -1537,10 +1513,8 @@ class WebAuthnConfigurationTypeDict(TypedDict, total=False):
     fully-qualified domain name of your custom domain:
 
     - The user pool is configured for passkey authentication.
-
     - The user pool has a custom domain, whether or not it also has a prefix
       domain.
-
     - Your application performs authentication with managed login or the
       classic hosted UI.
     """
@@ -1581,8 +1555,8 @@ class WebAuthnCredentialDescription(_SerdeShape):
     """
     The general category of the passkey authenticator. Can be a platform, or
     on-device authenticator like a built-in fingerprint scanner, or a
-    cross-platform device that's not attached to the device like a
-    Bluetooth security key.
+    cross-platform device that's not attached to the device like a Bluetooth
+    security key.
     """
     authenticator_transports: list[str]
     """

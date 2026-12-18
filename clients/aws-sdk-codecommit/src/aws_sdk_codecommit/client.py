@@ -118,22 +118,15 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
 
     - BatchGetRepositories, which returns information about one or more
       repositories associated with your Amazon Web Services account.
-
     - CreateRepository, which creates an CodeCommit repository.
-
     - DeleteRepository, which deletes an CodeCommit repository.
-
     - GetRepository, which returns information about a specified repository.
-
     - ListRepositories, which lists all CodeCommit repositories associated
       with your Amazon Web Services account.
-
     - UpdateRepositoryDescription, which sets or updates the description of
       the repository.
-
     - UpdateRepositoryEncryptionKey, which updates the Key Management
       Service encryption key used to encrypt and decrypt a repository.
-
     - UpdateRepositoryName, which changes the name of the repository. If you
       change the name of a repository, no other users of that repository can
       access it until you send them the new HTTPS or SSH URL to use.
@@ -141,14 +134,10 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
     Branches, by calling the following:
 
     - CreateBranch, which creates a branch in a specified repository.
-
     - DeleteBranch, which deletes the specified branch in a repository
       unless it is the default branch.
-
     - GetBranch, which returns information about a specified branch.
-
     - ListBranches, which lists all branches for a specified repository.
-
     - UpdateDefaultBranch, which changes the default branch for a
       repository.
 
@@ -156,23 +145,17 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
 
     - DeleteFile, which deletes the content of a specified file from a
       specified branch.
-
     - GetBlob, which returns the base-64 encoded content of an individual
       Git blob object in a repository.
-
     - GetBlobDifferences, which returns a structured, line-level diff
       between two blob versions in a repository, with optional surrounding
       context lines.
-
     - GetFile, which returns the base-64 encoded content of a specified
       file.
-
     - GetFolder, which returns the contents of a specified folder or
       directory.
-
     - ListFileCommitHistory, which retrieves a list of commits and changes
       to a specified file.
-
     - PutFile, which adds or modifies a single file in a specified
       repository and branch.
 
@@ -180,12 +163,9 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
 
     - BatchGetCommits, which returns information about one or more commits
       in a repository.
-
     - CreateCommit, which creates a commit for changes to a repository.
-
     - GetCommit, which returns information about a commit, including commit
       messages and author and committer information.
-
     - GetDifferences, which returns information about the differences in a
       valid commit specifier (such as a branch, tag, HEAD, commit ID, or
       other fully qualified reference).
@@ -194,30 +174,22 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
 
     - BatchDescribeMergeConflicts, which returns information about conflicts
       in a merge between commits in a repository.
-
     - CreateUnreferencedMergeCommit, which creates an unreferenced commit
       between two branches or commits for the purpose of comparing them and
       identifying any potential conflicts.
-
     - DescribeMergeConflicts, which returns information about merge
       conflicts between the base, source, and destination versions of a file
       in a potential merge.
-
     - GetMergeCommit, which returns information about the merge between a
       source and destination commit.
-
     - GetMergeConflicts, which returns information about merge conflicts
       between the source and destination branch in a pull request.
-
     - GetMergeOptions, which returns information about the available merge
       options between two branches or commit specifiers.
-
     - MergeBranchesByFastForward, which merges two branches using the
       fast-forward merge option.
-
     - MergeBranchesBySquash, which merges two branches using the squash
       merge option.
-
     - MergeBranchesByThreeWay, which merges two branches using the three-way
       merge option.
 
@@ -225,65 +197,46 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
 
     - CreatePullRequest, which creates a pull request in a specified
       repository.
-
     - CreatePullRequestApprovalRule, which creates an approval rule for a
       specified pull request.
-
     - DeletePullRequestApprovalRule, which deletes an approval rule for a
       specified pull request.
-
     - DescribePullRequestEvents, which returns information about one or more
       pull request events.
-
     - EvaluatePullRequestApprovalRules, which evaluates whether a pull
       request has met all the conditions specified in its associated
       approval rules.
-
     - GetCommentsForPullRequest, which returns information about comments on
       a specified pull request.
-
     - GetPullRequest, which returns information about a specified pull
       request.
-
     - GetPullRequestApprovalStates, which returns information about the
       approval states for a specified pull request.
-
     - GetPullRequestOverrideState, which returns information about whether
       approval rules have been set aside (overriden) for a pull request, and
       if so, the Amazon Resource Name (ARN) of the user or identity that
       overrode the rules and their requirements for the pull request.
-
     - ListPullRequests, which lists all pull requests for a repository.
-
     - MergePullRequestByFastForward, which merges the source destination
       branch of a pull request into the specified destination branch for
       that pull request using the fast-forward merge option.
-
     - MergePullRequestBySquash, which merges the source destination branch
       of a pull request into the specified destination branch for that pull
       request using the squash merge option.
-
     - MergePullRequestByThreeWay, which merges the source destination branch
       of a pull request into the specified destination branch for that pull
       request using the three-way merge option.
-
     - OverridePullRequestApprovalRules, which sets aside all approval rule
       requirements for a pull request.
-
     - PostCommentForPullRequest, which posts a comment to a pull request at
       the specified line, file, or request.
-
     - UpdatePullRequestApprovalRuleContent, which updates the structure of
       an approval rule for a pull request.
-
     - UpdatePullRequestApprovalState, which updates the state of an approval
       on a pull request.
-
     - UpdatePullRequestDescription, which updates the description of a pull
       request.
-
     - UpdatePullRequestStatus, which updates the status of a pull request.
-
     - UpdatePullRequestTitle, which updates the title of a pull request.
 
     Approval rule templates, by calling the following:
@@ -293,50 +246,38 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
       with a repository, CodeCommit creates approval rules that match the
       template conditions on every pull request created in the specified
       repository.
-
     - BatchAssociateApprovalRuleTemplateWithRepositories, which associates a
       template with one or more specified repositories. After the template
       is associated with a repository, CodeCommit creates approval rules
       that match the template conditions on every pull request created in
       the specified repositories.
-
     - BatchDisassociateApprovalRuleTemplateFromRepositories, which removes
       the association between a template and specified repositories so that
       approval rules based on the template are not automatically created
       when pull requests are created in those repositories.
-
     - CreateApprovalRuleTemplate, which creates a template for approval
       rules that can then be associated with one or more repositories in
       your Amazon Web Services account.
-
     - DeleteApprovalRuleTemplate, which deletes the specified template. It
       does not remove approval rules on pull requests already created with
       the template.
-
     - DisassociateApprovalRuleTemplateFromRepository, which removes the
       association between a template and a repository so that approval rules
       based on the template are not automatically created when pull requests
       are created in the specified repository.
-
     - GetApprovalRuleTemplate, which returns information about an approval
       rule template.
-
     - ListApprovalRuleTemplates, which lists all approval rule templates in
       the Amazon Web Services Region in your Amazon Web Services account.
-
     - ListAssociatedApprovalRuleTemplatesForRepository, which lists all
       approval rule templates that are associated with a specified
       repository.
-
     - ListRepositoriesForApprovalRuleTemplate, which lists all repositories
       associated with the specified approval rule template.
-
     - UpdateApprovalRuleTemplateDescription, which updates the description
       of an approval rule template.
-
     - UpdateApprovalRuleTemplateName, which updates the name of an approval
       rule template.
-
     - UpdateApprovalRuleTemplateContent, which updates the content of an
       approval rule template.
 
@@ -344,23 +285,16 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
 
     - DeleteCommentContent, which deletes the content of a comment on a
       commit in a repository.
-
     - GetComment, which returns information about a comment on a commit.
-
     - GetCommentReactions, which returns information about emoji reactions
       to comments.
-
     - GetCommentsForComparedCommit, which returns information about comments
       on the comparison between two commit specifiers in a repository.
-
     - PostCommentForComparedCommit, which creates a comment on the
       comparison between two commit specifiers in a repository.
-
     - PostCommentReply, which creates a reply to a comment.
-
     - PutCommentReaction, which creates or updates an emoji reaction to a
       comment.
-
     - UpdateComment, which updates the content of a comment on a commit in a
       repository.
 
@@ -369,19 +303,15 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
 
     - ListTagsForResource, which gets information about Amazon Web
       Servicestags for a specified Amazon Resource Name (ARN) in CodeCommit.
-
     - TagResource, which adds or updates tags for a resource in CodeCommit.
-
     - UntagResource, which removes tags for a resource in CodeCommit.
 
     Triggers, by calling the following:
 
     - GetRepositoryTriggers, which returns information about triggers
       configured for a repository.
-
     - PutRepositoryTriggers, which replaces all triggers for a repository
       and can be used to create or delete triggers.
-
     - TestRepositoryTriggers, which tests the functionality of a repository
       trigger by sending data to the trigger target.
 
@@ -480,7 +410,8 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
                 invocations.
 
         Returns:
-            An instance of `BatchAssociateApprovalRuleTemplateWithRepositoriesOutput`.
+            An instance of
+            `BatchAssociateApprovalRuleTemplateWithRepositoriesOutput`.
         """
 
     def batch_associate_approval_rule_template_with_repositories(
@@ -573,7 +504,8 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
                 invocations.
 
         Returns:
-            An instance of `BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput`.
+            An instance of
+            `BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput`.
         """
 
     def batch_disassociate_approval_rule_template_from_repositories(
@@ -654,12 +586,12 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
         Returns information about one or more repositories.
 
         Note:
-            The description field for a repository accepts all HTML characters and
-            all valid Unicode characters. Applications that do not HTML-encode the
-            description and display it in a webpage can expose users to potentially
-            malicious code. Make sure that you HTML-encode the description field in
-            any application that uses this API to display the repository description
-            on a webpage.
+            The description field for a repository accepts all HTML characters
+            and all valid Unicode characters. Applications that do not
+            HTML-encode the description and display it in a webpage can expose
+            users to potentially malicious code. Make sure that you HTML-encode
+            the description field in any application that uses this API to
+            display the repository description on a webpage.
 
         Args:
             plugins:
@@ -750,8 +682,9 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
         Creates a branch in a repository and points the branch to a commit.
 
         Note:
-            Calling the create branch operation does not set a repository's default
-            branch. To do this, call the update default branch operation.
+            Calling the create branch operation does not set a repository's
+            default branch. To do this, call the update default branch
+            operation.
 
         Args:
             plugins:
@@ -965,9 +898,10 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
         merge commit.
 
         Note:
-            This unreferenced merge commit can only be accessed using the GetCommit
-            API or through git commands such as git fetch. To retrieve this commit,
-            you must specify its commit ID or otherwise reference it.
+            This unreferenced merge commit can only be accessed using the
+            GetCommit API or through git commands such as git fetch. To retrieve
+            this commit, you must specify its commit ID or otherwise reference
+            it.
 
         Args:
             plugins:
@@ -1231,9 +1165,9 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
         null repository ID is returned.
 
         Warning:
-            Deleting a repository also deletes all associated objects and metadata.
-            After a repository is deleted, all future push calls to the deleted
-            repository fail.
+            Deleting a repository also deletes all associated objects and
+            metadata. After a repository is deleted, all future push calls to
+            the deleted repository fail.
 
         Args:
             plugins:
@@ -1500,7 +1434,8 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
                 invocations.
 
         Returns:
-            An instance of `DisassociateApprovalRuleTemplateFromRepositoryOutput`.
+            An instance of
+            `DisassociateApprovalRuleTemplateFromRepositoryOutput`.
         """
 
     def disassociate_approval_rule_template_from_repository(
@@ -2737,12 +2672,12 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
         Returns information about a repository.
 
         Note:
-            The description field for a repository accepts all HTML characters and
-            all valid Unicode characters. Applications that do not HTML-encode the
-            description and display it in a webpage can expose users to potentially
-            malicious code. Make sure that you HTML-encode the description field in
-            any application that uses this API to display the repository description
-            on a webpage.
+            The description field for a repository accepts all HTML characters
+            and all valid Unicode characters. Applications that do not
+            HTML-encode the description and display it in a webpage can expose
+            users to potentially malicious code. Make sure that you HTML-encode
+            the description field in any application that uses this API to
+            display the repository description on a webpage.
 
         Args:
             plugins:
@@ -2945,7 +2880,8 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
                 invocations.
 
         Returns:
-            An instance of `ListAssociatedApprovalRuleTemplatesForRepositoryOutput`.
+            An instance of
+            `ListAssociatedApprovalRuleTemplatesForRepositoryOutput`.
         """
 
     def list_associated_approval_rule_templates_for_repository(
@@ -4488,8 +4424,8 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
 
         Note:
             If you use this operation to change the default branch name to the
-            current default branch name, a success message is returned even though
-            the default branch did not change.
+            current default branch name, a success message is returned even
+            though the default branch did not change.
 
         Args:
             plugins:
@@ -4751,12 +4687,12 @@ class CodeCommitClient(AwsClient[CodeCommitConfig]):
         Sets or changes the comment or description for a repository.
 
         Note:
-            The description field for a repository accepts all HTML characters and
-            all valid Unicode characters. Applications that do not HTML-encode the
-            description and display it in a webpage can expose users to potentially
-            malicious code. Make sure that you HTML-encode the description field in
-            any application that uses this API to display the repository description
-            on a webpage.
+            The description field for a repository accepts all HTML characters
+            and all valid Unicode characters. Applications that do not
+            HTML-encode the description and display it in a webpage can expose
+            users to potentially malicious code. Make sure that you HTML-encode
+            the description field in any application that uses this API to
+            display the repository description on a webpage.
 
         Args:
             plugins:

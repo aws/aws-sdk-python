@@ -33,7 +33,6 @@ _n = "name"
 _smithya = "smithy.api#http"
 _IE = "INTERNAL_ERROR"
 _AD = "ACCESS_DENIED"
-_smithyap = "smithy.api#sensitive"
 _ty = "type"
 _sCc = "scopeConfiguration"
 _aIVMS = "autoInstallVMScanner"
@@ -47,7 +46,6 @@ _FAILED = "FAILED"
 _PDF = "PDF"
 _IP = "IN_PROGRESS"
 _SN = "SCAN_NAME"
-_RIe = "ResourceId"
 _tRI = "targetResourceId"
 _sRt = "statusReason"
 _rem = "remediation"
@@ -255,8 +253,6 @@ _cLCSCRo = "com.amazonaws.inspector2#ListCisScanConfigurationsResponse"
 _sCcan = "scanConfigurations"
 _LCSC = "ListCisScanConfigurations"
 
-RESOURCE_ID: StaticSchema = (3, n0, _RIe, 0)
-
 SCAN_TYPE: StaticSchema = (3, n0, _STc, 0)
 
 RELATIONSHIP_STATUS: StaticSchema = (3, n0, _RSel, 0)
@@ -441,7 +437,7 @@ GET_CIS_SCAN_RESULT_DETAILS_INPUT: StaticSchema = (
     (_sAc, _tRI, _aI, _fCi, _sB, _sO, _nT, _mR),
     (
         (lambda: schemas.CIS_SCAN_ARN, 1),
-        (RESOURCE_ID, 1),
+        (lambda: schemas.RESOURCE_ID, 1),
         (lambda: schemas.ACCOUNT_ID, 1),
         (lambda: schemas.CIS_SCAN_RESULT_DETAILS_FILTER_CRITERIA, 0),
         (lambda: schemas.CIS_SCAN_RESULT_DETAILS_SORT_BY, {_smi: _CI}),
@@ -959,7 +955,7 @@ GET_ON_DEMAND_SCAN_STATUS_INPUT: StaticSchema = (
     _GODSSI,
     {_sSI: _cGODSSR, _smit: None},
     (_rIe, _sIc, _rT),
-    ((RESOURCE_ID, 1), (SCAN_ID, 1), (ON_DEMAND_RESOURCE_TYPE, 1)),
+    ((lambda: schemas.RESOURCE_ID, 1), (SCAN_ID, 1), (ON_DEMAND_RESOURCE_TYPE, 1)),
 )
 
 GET_ON_DEMAND_SCAN_STATUS_OUTPUT: StaticSchema = (
@@ -970,7 +966,7 @@ GET_ON_DEMAND_SCAN_STATUS_OUTPUT: StaticSchema = (
     (_sIc, _rIe, _rT, _sSca, _sSR, _sAt, _cAomp),
     (
         (SCAN_ID, 1),
-        (RESOURCE_ID, 1),
+        (lambda: schemas.RESOURCE_ID, 1),
         (ON_DEMAND_RESOURCE_TYPE, 1),
         (lambda: ON_DEMAND_SCAN_STATUS, 1),
         (lambda: ON_DEMAND_SCAN_STATUS_REASON, 0),

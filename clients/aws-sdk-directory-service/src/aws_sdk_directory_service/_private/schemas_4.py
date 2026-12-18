@@ -9,7 +9,6 @@ n0 = "com.amazonaws.directoryservice"
 _DI = "DirectoryId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _LUDT = "LastUpdatedDateTime"
 _sV = "smithy.api#enumValue"
 _smit = "smithy.api#output"
@@ -48,6 +47,8 @@ _SDT = "StartDateTime"
 _NV = "NewValue"
 _PV = "PreviousValue"
 _UA = "UpdateActivities"
+_OSUS = "OSUpdateSettings"
+_UV = "UpdateValue"
 _UIE = "UpdateInfoEntry"
 _Regio = "Region"
 _DLi = "DirectoryLimits"
@@ -202,6 +203,15 @@ _LSEO = "ListSchemaExtensionsOutput"
 _cLSERo = "com.amazonaws.directoryservice#ListSchemaExtensionsResult"
 _LSE = "ListSchemaExtensions"
 
+UPDATE_VALUE: StaticSchema = (
+    18,
+    n0,
+    _UV,
+    0,
+    (_OSUS,),
+    ((lambda: schemas.OS_UPDATE_SETTINGS, 0),),
+)
+
 UPDATE_INFO_ENTRY: StaticSchema = (
     18,
     n0,
@@ -213,8 +223,8 @@ UPDATE_INFO_ENTRY: StaticSchema = (
         (lambda: schemas.UPDATE_STATUS, 0),
         (lambda: schemas.UPDATE_STATUS_REASON, 0),
         (lambda: schemas.INITIATED_BY, 0),
-        (lambda: schemas.UPDATE_VALUE, 0),
-        (lambda: schemas.UPDATE_VALUE, 0),
+        (UPDATE_VALUE, 0),
+        (UPDATE_VALUE, 0),
         (lambda: schemas.START_DATE_TIME, 0),
         (lambda: schemas.LAST_UPDATED_DATE_TIME, 0),
     ),
@@ -977,7 +987,7 @@ LIST_SCHEMA_EXTENSIONS_OUTPUT: StaticSchema = (
     _LSEO,
     {_sSI: _cLSERo, _smit: None},
     (_SEIch, _NTe),
-    ((lambda: SCHEMA_EXTENSIONS_INFO, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+    ((lambda: schemas.SCHEMA_EXTENSIONS_INFO, 0), (lambda: schemas.NEXT_TOKEN, 0)),
 )
 
 LIST_SCHEMA_EXTENSIONS: StaticOperationSchema = (
@@ -1043,13 +1053,4 @@ SCHEMA_EXTENSION_INFO: StaticSchema = (
         (lambda: schemas.START_DATE_TIME, 0),
         (END_DATE_TIME, 0),
     ),
-)
-
-SCHEMA_EXTENSIONS_INFO: StaticSchema = (
-    16,
-    n0,
-    _SEIch,
-    0,
-    (_m,),
-    ((SCHEMA_EXTENSION_INFO, 0),),
 )

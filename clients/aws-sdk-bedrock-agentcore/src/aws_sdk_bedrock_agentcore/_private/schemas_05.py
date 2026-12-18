@@ -19,13 +19,10 @@ _eS = "executionStatus"
 _d = "description"
 _cA = "createdAt"
 _uA = "updatedAt"
-_smi = "smithy.api#sensitive"
 _sIe = "sessionId"
 _ex = "explanation"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sT = "smithy.api#idempotencyToken"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
 _smithya = "smithy.api#http"
@@ -41,8 +38,10 @@ _bEA = "batchEvaluationArn"
 _k = "key"
 _va = "value"
 _f = "filters"
+_vI = "versionId"
 _mR = "maxResults"
 _nT = "nextToken"
+_bAu = "bundleArn"
 _cB = "configurationBundle"
 _var = "variants"
 _gF = "gatewayFilter"
@@ -82,6 +81,7 @@ _cAo = "completedAt"
 _so = "source"
 _tNo = "toolName"
 _to = "tools"
+_RRCB = "RecommendationResultConfigurationBundle"
 _RECe = "RecommendationErrorCode"
 _REM = "RecommendationErrorMessage"
 _RE = "RecommendationExplanation"
@@ -217,6 +217,18 @@ _RLT = "ResourcesListType"
 _STco = "ScopeType"
 _SLT = "ScopesListType"
 
+RECOMMENDATION_RESULT_CONFIGURATION_BUNDLE: StaticSchema = (
+    18,
+    n0,
+    _RRCB,
+    0,
+    (_bAu, _vI),
+    (
+        (lambda: schemas.CONFIGURATION_BUNDLE_ARN, 1),
+        (lambda: schemas.CONFIGURATION_BUNDLE_VERSION_ID, 1),
+    ),
+)
+
 RECOMMENDATION_ERROR_CODE: StaticSchema = (3, n0, _RECe, 0)
 
 RECOMMENDATION_ERROR_MESSAGE: StaticSchema = (3, n0, _REM, 0)
@@ -231,7 +243,7 @@ SYSTEM_PROMPT_RECOMMENDATION_RESULT: StaticSchema = (
     (_rSP, _cB, _ex, _eCr, _eMr),
     (
         (lambda: schemas.SYSTEM_PROMPT_TEXT, 0),
-        (lambda: schemas.RECOMMENDATION_RESULT_CONFIGURATION_BUNDLE, 0),
+        (RECOMMENDATION_RESULT_CONFIGURATION_BUNDLE, 0),
         (RECOMMENDATION_EXPLANATION, 0),
         (RECOMMENDATION_ERROR_CODE, 0),
         (RECOMMENDATION_ERROR_MESSAGE, 0),
@@ -268,7 +280,7 @@ TOOL_DESCRIPTION_RECOMMENDATION_RESULT: StaticSchema = (
     (_to, _cB, _eCr, _eMr),
     (
         (TOOL_DESCRIPTION_RESULT_LIST, 0),
-        (lambda: schemas.RECOMMENDATION_RESULT_CONFIGURATION_BUNDLE, 0),
+        (RECOMMENDATION_RESULT_CONFIGURATION_BUNDLE, 0),
         (RECOMMENDATION_ERROR_CODE, 0),
         (RECOMMENDATION_ERROR_MESSAGE, 0),
     ),

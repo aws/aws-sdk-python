@@ -11,13 +11,12 @@ n0 = "com.amazonaws.applicationautoscaling"
 _AT = "AdjustmentType"
 _sV = "smithy.api#enumValue"
 _RI = "ResourceId"
-_s = "smithy.api#required"
 _Al = "Alarms"
 _m = "member"
 _ARN = "AmazonResourceName"
+_aQE = "aws.protocols#awsQueryError"
 _sm = "smithy.api#error"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _SD = "ScalableDimension"
 _SN = "ServiceNamespace"
@@ -202,9 +201,8 @@ _URO = "UntagResourceOutput"
 _cURRo = "com.amazonaws.applicationautoscaling#UntagResourceResponse"
 _UR = "UntagResource"
 _ASFS = "AnyScaleFrontendService"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 
 AMAZON_RESOURCE_NAME: StaticSchema = (3, n0, _ARN, 0)
 
@@ -514,11 +512,11 @@ FAILED_RESOURCE_ACCESS_EXCEPTION: StaticSchema = (
     n0,
     _FRAE,
     {
-        _sm: _cl,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "FailedResourceAccessException", "httpResponseCode": 400}
         ),
+        _sm: _cl,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -732,11 +730,11 @@ LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _LEE,
     {
-        _sm: _cl,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "LimitExceededException", "httpResponseCode": 400}
         ),
+        _sm: _cl,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -932,9 +930,7 @@ ANY_SCALE_FRONTEND_SERVICE: StaticSchema = (
     n0,
     _ASFS,
     {
-        _aw: MappingProxyType({"name": "application-autoscaling"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Application Auto Scaling",
                 "arnNamespace": "application-autoscaling",
@@ -944,5 +940,6 @@ ANY_SCALE_FRONTEND_SERVICE: StaticSchema = (
                 "endpointPrefix": "application-autoscaling",
             }
         ),
+        _a_: None,
     },
 )

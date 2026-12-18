@@ -42,17 +42,19 @@ _CC = "CandidateConfig"
 _ER = "EvaluationResults"
 _CI = "CandidateId"
 _Na = "Name"
+_ACTIVE = "ACTIVE"
 _Ar = "Arn"
 _De = "Description"
 _Tag = "Tags"
 _Ve = "Version"
 _AVg = "AgentVersions"
 _End = "Endpoint"
-_Metr = "Metric"
 _NAME = "NAME"
 _CT__ = "CREATION_TIME"
 _PENDING = "PENDING"
 _Pe = "Pending"
+_DELETING = "DELETING"
+_Del = "Deleting"
 _CB = "CreatedBy"
 _OCu = "OutputConfig"
 _Suc = "Succeeded"
@@ -62,19 +64,32 @@ _DESCENDING = "DESCENDING"
 _Des = "Descending"
 _AICv = "AvailableInstanceCount"
 _MPGN = "ModelPackageGroupName"
+_Act = "Active"
 _TICo = "TotalInstanceCount"
 _SMCRA = "SMCapacityReservationArn"
 _SMCRIa = "SMCapacityReservationId"
+_INACTIVE = "INACTIVE"
+_Ina = "Inactive"
 _Par = "Parameters"
 _SNt = "StepName"
 _EMr = "ErrorMessage"
+_CREATING = "CREATING"
+_Cr = "Creating"
 _ETv = "EventTime"
 _SUCCEEDED = "SUCCEEDED"
+_UPDATING = "UPDATING"
+_Up = "Updating"
+_DF__ = "DELETE_FAILED"
+_DFel = "DeleteFailed"
+_CJN = "CompilationJobName"
 _ENn = "EndpointName"
 _ENx = "ExtensionName"
 _EVx = "ExtensionVersion"
 _EA = "ExtensionArn"
 _DFN = "DeviceFleetName"
+_EPJN = "EdgePackagingJobName"
+_MNod = "ModelName"
+_MVo = "ModelVersion"
 _ECN = "EndpointConfigName"
 _EAn = "EndpointArn"
 _DCC = "DataCaptureConfig"
@@ -110,10 +125,11 @@ _MSA = "MonitoringScheduleArn"
 _CIlu = "ClusterId"
 _EAv = "EvaluatorArn"
 _MMCNOA = "ModelMonitorConfigNameOrArn"
-_RIec = "RecommendationId"
 _LGAi = "LineageGroupArn"
 _LMB = "LastModifiedBy"
 _DFA = "DeviceFleetArn"
+_EPJA = "EdgePackagingJobArn"
+_EPJS = "EdgePackagingJobStatus"
 _ESn = "EndpointStatus"
 _ESxp = "ExperimentSource"
 _FGS = "FeatureGroupStatus"
@@ -121,7 +137,6 @@ _LUS = "LastUpdateStatus"
 _OSS = "OfflineStoreStatus"
 _FDS = "FlowDefinitionStatus"
 _SRta = "StatusReason"
-_MLo = "ModelLatency"
 _LGN = "LineageGroupName"
 _CAreate = "CreatedAt"
 _MSSo = "MonitoringScheduleStatus"
@@ -129,7 +144,16 @@ _LMES = "LastMonitoringExecutionSummary"
 _TPEOI = "TrainingPlanExtensionOfferingId"
 _TPEr = "TrainingPlanExtensions"
 _DSev = "DeviceStats"
-_DSCy = "DynamicScalingConfiguration"
+_EMSdge = "EdgeModelStats"
+_EPJSd = "EdgePackagingJobSummary"
+_EPJSdg = "EdgePackagingJobSummaries"
+_Edg = "Edges"
+_EMRSAI = "EMRServerlessApplicationId"
+_EMRSJRI = "EMRServerlessJobRunId"
+_EMRSSM = "EMRServerlessStepMetadata"
+_AIp = "ApplicationId"
+_JRI = "JobRunId"
+_JRN = "JobRunName"
 _LFP = "LogFilePath"
 _EMRSM = "EMRStepMetadata"
 _SIt = "StepId"
@@ -252,6 +276,7 @@ _cGLGPRo = "com.amazonaws.sagemaker#GetLineageGroupPolicyResponse"
 _GLGP = "GetLineageGroupPolicy"
 _GMMCI = "GetModelMonitorConfigInput"
 _cGMMCR = "com.amazonaws.sagemaker#GetModelMonitorConfigRequest"
+_MMCS = "ModelMonitorConfigStatus"
 _MMCSR = "ModelMonitorConfigStatusReason"
 _MMCV = "ModelMonitorConfigVersion"
 _GMMCO = "GetModelMonitorConfigOutput"
@@ -313,17 +338,64 @@ _SPO = "ScalingPolicyObjective"
 _MIPM = "MinInvocationsPerMinute"
 _MIPMa = "MaxInvocationsPerMinute"
 _UPPC = "UtilizationPercentagePerCore"
-_GSCRI = "GetScalingConfigurationRecommendationInput"
-_cGSCRR = "com.amazonaws.sagemaker#GetScalingConfigurationRecommendationRequest"
-_IRJN = "InferenceRecommendationsJobName"
-_TCUPC = "TargetCpuUtilizationPerCore"
-_SPM = "ScalingPolicyMetric"
-_IPI = "InvocationsPerInstance"
-_GSCRO = "GetScalingConfigurationRecommendationOutput"
-_cGSCRRo = "com.amazonaws.sagemaker#GetScalingConfigurationRecommendationResponse"
-_GSCR = "GetScalingConfigurationRecommendation"
 
 MODEL_MONITOR_CONFIG_NAME_OR_ARN: StaticSchema = (3, n0, _MMCNOA, 0)
+
+EDGE_MODEL_STATS: StaticSchema = (
+    16,
+    n0,
+    _EMSdge,
+    0,
+    (_me,),
+    ((lambda: schemas.EDGE_MODEL_STAT, 0),),
+)
+
+EDGE_PACKAGING_JOB_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _EPJSd,
+    0,
+    (_EPJA, _EPJN, _EPJS, _CJN, _MNod, _MVo, _CT, _LMT),
+    (
+        (lambda: schemas.EDGE_PACKAGING_JOB_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.EDGE_PACKAGING_JOB_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.ENTITY_NAME, 0),
+        (lambda: schemas.ENTITY_NAME, 0),
+        (lambda: schemas.EDGE_VERSION, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+EDGE_PACKAGING_JOB_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _EPJSdg,
+    0,
+    (_me,),
+    ((EDGE_PACKAGING_JOB_SUMMARY, 0),),
+)
+
+EDGES: StaticSchema = (16, n0, _Edg, 0, (_me,), ((lambda: schemas.EDGE, 0),))
+
+EMR_SERVERLESS_APPLICATION_ID: StaticSchema = (3, n0, _EMRSAI, 0)
+
+EMR_SERVERLESS_JOB_RUN_ID: StaticSchema = (3, n0, _EMRSJRI, 0)
+
+EMR_SERVERLESS_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _EMRSSM,
+    0,
+    (_AIp, _JRI, _JRN, _LFP),
+    (
+        (EMR_SERVERLESS_APPLICATION_ID, 0),
+        (EMR_SERVERLESS_JOB_RUN_ID, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.STRING1024, 0),
+    ),
+)
 
 EMR_STEP_METADATA: StaticSchema = (
     18,
@@ -962,7 +1034,7 @@ GET_DEVICE_FLEET_REPORT_OUTPUT: StaticSchema = (
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.DEVICE_STATS, 0),
         (lambda: schemas.AGENT_VERSIONS, 0),
-        (lambda: schemas.EDGE_MODEL_STATS, 0),
+        (EDGE_MODEL_STATS, 0),
     ),
 )
 
@@ -1097,7 +1169,7 @@ GET_MODEL_MONITOR_CONFIG_OUTPUT: StaticSchema = (
         (lambda: schemas.MONITORING_SOURCE, {_sO: None, _s: None}),
         (lambda: schemas.EVALUATION_CONFIG, 0),
         (lambda: schemas.MODEL_MONITOR_SCHEDULE_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_MONITOR_CONFIG_STATUS, {_sO: None, _s: None}),
+        (lambda: MODEL_MONITOR_CONFIG_STATUS, {_sO: None, _s: None}),
         (lambda: MODEL_MONITOR_CONFIG_STATUS_REASON, 0),
         (lambda: MODEL_MONITOR_CONFIG_VERSION, 0),
         (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
@@ -1114,6 +1186,23 @@ GET_MODEL_MONITOR_CONFIG: StaticOperationSchema = (
     GET_MODEL_MONITOR_CONFIG_INPUT,
     GET_MODEL_MONITOR_CONFIG_OUTPUT,
     (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+MODEL_MONITOR_CONFIG_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MMCS,
+    0,
+    (_CREATING, _ACTIVE, _INACTIVE, _UPDATING, _DELETING, _FAILED, _DF__),
+    (
+        (-1, {_sV: _Cr}),
+        (-1, {_sV: _Act}),
+        (-1, {_sV: _Ina}),
+        (-1, {_sV: _Up}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _F}),
+        (-1, {_sV: _DFel}),
+    ),
 )
 
 MODEL_MONITOR_CONFIG_STATUS_REASON: StaticSchema = (3, n0, _MMCSR, 0)
@@ -1330,54 +1419,3 @@ SCALING_POLICY_OBJECTIVE: StaticSchema = (
 )
 
 UTILIZATION_PERCENTAGE_PER_CORE: StaticSchema = (7, n0, _UPPC, 0)
-
-GET_SCALING_CONFIGURATION_RECOMMENDATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GSCRI,
-    {_sSI: _cGSCRR, _sm: None},
-    (_IRJN, _RIec, _ENn, _TCUPC, _SPO),
-    (
-        (lambda: schemas.RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.ENDPOINT_NAME, 0),
-        (UTILIZATION_PERCENTAGE_PER_CORE, 0),
-        (SCALING_POLICY_OBJECTIVE, 0),
-    ),
-)
-
-GET_SCALING_CONFIGURATION_RECOMMENDATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GSCRO,
-    {_sSI: _cGSCRRo, _smi: None},
-    (_IRJN, _RIec, _ENn, _TCUPC, _SPO, _Metr, _DSCy),
-    (
-        (lambda: schemas.RECOMMENDATION_JOB_NAME, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.ENDPOINT_NAME, 0),
-        (UTILIZATION_PERCENTAGE_PER_CORE, 0),
-        (SCALING_POLICY_OBJECTIVE, 0),
-        (lambda: SCALING_POLICY_METRIC, 0),
-        (lambda: schemas.DYNAMIC_SCALING_CONFIGURATION, 0),
-    ),
-)
-
-GET_SCALING_CONFIGURATION_RECOMMENDATION: StaticOperationSchema = (
-    23,
-    n0,
-    _GSCR,
-    0,
-    GET_SCALING_CONFIGURATION_RECOMMENDATION_INPUT,
-    GET_SCALING_CONFIGURATION_RECOMMENDATION_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-SCALING_POLICY_METRIC: StaticSchema = (
-    18,
-    n0,
-    _SPM,
-    0,
-    (_IPI, _MLo),
-    ((lambda: schemas.INTEGER, 0), (lambda: schemas.INTEGER, 0)),
-)

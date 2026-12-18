@@ -20,7 +20,6 @@ _N = "Name"
 _ET = "ETag"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
@@ -206,9 +205,8 @@ _VDCO = "VerifyDnsConfigurationOutput"
 _cVDCRo = "com.amazonaws.cloudfront#VerifyDnsConfigurationResult"
 _VDC = "VerifyDnsConfiguration"
 _C_ = "Cloudfront2020_05_31"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _aX = "aws.protocols#restXml"
-_aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 UPDATE_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY_INPUT: StaticSchema = (
@@ -220,7 +218,7 @@ UPDATE_CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.CLOUD_FRONT_ORIGIN_ACCESS_IDENTITY_CONFIG,
-            {_sN: _CFOAIC, _smi: None, _sP: None},
+            {_sN: _CFOAIC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
@@ -375,7 +373,7 @@ UPDATE_CONTINUOUS_DEPLOYMENT_POLICY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.CONTINUOUS_DEPLOYMENT_POLICY_CONFIG,
-            {_sN: _CDPC, _smi: None, _sP: None},
+            {_sN: _CDPC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
@@ -427,7 +425,7 @@ UPDATE_DISTRIBUTION_INPUT: StaticSchema = (
     {_sSI: _cUDR, _smit: None},
     (_DC, _Id, _IM),
     (
-        (lambda: schemas.DISTRIBUTION_CONFIG, {_sN: _DC, _smi: None, _sP: None}),
+        (lambda: schemas.DISTRIBUTION_CONFIG, {_sN: _DC, _sP: None, _smi: None}),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
     ),
@@ -756,7 +754,7 @@ UPDATE_FIELD_LEVEL_ENCRYPTION_CONFIG_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.FIELD_LEVEL_ENCRYPTION_CONFIG,
-            {_sN: _FLEC, _smi: None, _sP: None},
+            {_sN: _FLEC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
@@ -814,7 +812,7 @@ UPDATE_FIELD_LEVEL_ENCRYPTION_PROFILE_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.FIELD_LEVEL_ENCRYPTION_PROFILE_CONFIG,
-            {_sN: _FLEPC, _smi: None, _sP: None},
+            {_sN: _FLEPC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
@@ -915,7 +913,7 @@ UPDATE_KEY_GROUP_INPUT: StaticSchema = (
     {_sSI: _cUKGR, _smit: None},
     (_KGC, _Id, _IM),
     (
-        (lambda: schemas.KEY_GROUP_CONFIG, {_sN: _KGC, _smi: None, _sP: None}),
+        (lambda: schemas.KEY_GROUP_CONFIG, {_sN: _KGC, _sP: None, _smi: None}),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
     ),
@@ -1003,7 +1001,7 @@ UPDATE_ORIGIN_ACCESS_CONTROL_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.ORIGIN_ACCESS_CONTROL_CONFIG,
-            {_sN: _OACC, _smi: None, _sP: None},
+            {_sN: _OACC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
@@ -1054,7 +1052,7 @@ UPDATE_ORIGIN_REQUEST_POLICY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.ORIGIN_REQUEST_POLICY_CONFIG,
-            {_sN: _ORPC, _smi: None, _sP: None},
+            {_sN: _ORPC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
@@ -1107,7 +1105,7 @@ UPDATE_PUBLIC_KEY_INPUT: StaticSchema = (
     {_sSI: _cUPKR, _smit: None},
     (_PKC, _Id, _IM),
     (
-        (lambda: schemas.PUBLIC_KEY_CONFIG, {_sN: _PKC, _smi: None, _sP: None}),
+        (lambda: schemas.PUBLIC_KEY_CONFIG, {_sN: _PKC, _sP: None, _smi: None}),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
     ),
@@ -1195,7 +1193,7 @@ UPDATE_RESPONSE_HEADERS_POLICY_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.RESPONSE_HEADERS_POLICY_CONFIG,
-            {_sN: _RHPC, _smi: None, _sP: None},
+            {_sN: _RHPC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
@@ -1253,7 +1251,7 @@ UPDATE_STREAMING_DISTRIBUTION_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.STREAMING_DISTRIBUTION_CONFIG,
-            {_sN: _SDC, _smi: None, _sP: None},
+            {_sN: _SDC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
@@ -1357,7 +1355,7 @@ UPDATE_VPC_ORIGIN_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.VPC_ORIGIN_ENDPOINT_CONFIG,
-            {_sN: _VOEC, _smi: None, _sP: None},
+            {_sN: _VOEC, _sP: None, _smi: None},
         ),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_, _smi: None}),
@@ -1475,9 +1473,7 @@ CLOUDFRONT2020_05_31: StaticSchema = (
     n0,
     _C_,
     {
-        _aw: MappingProxyType({"name": "cloudfront"}),
-        _aX: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "CloudFront",
                 "arnNamespace": "cloudfront",
@@ -1486,6 +1482,7 @@ CLOUDFRONT2020_05_31: StaticSchema = (
                 "endpointPrefix": "cloudfront",
             }
         ),
+        _aX: None,
         _sNm: MappingProxyType(
             {"uri": "http://cloudfront.amazonaws.com/doc/2020-05-31/"}
         ),

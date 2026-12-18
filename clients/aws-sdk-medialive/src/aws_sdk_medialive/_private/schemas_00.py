@@ -385,386 +385,331 @@ _DMP = "DVBDASH_6_MAIN_PROGRAM"
 _DCF = "DVBDASH_7_CLEAN_FEED"
 _sMMtr = "__stringMin1Max35"
 _ADLCC = "AudioDescriptionLanguageCodeControl"
-_sMt = "__stringMax255"
-_RS = "RemixSettings"
-_CMh = "ChannelMappings"
-_cMh = "channelMappings"
-_CI = "ChannelsIn"
-_cI = "channelsIn"
-_CO = "ChannelsOut"
-_cO = "channelsOut"
 
-__BOOLEAN: StaticSchema = (2, n0, _b, 0)
+BOOLEAN: StaticSchema = (2, n0, _b, 0)
 
-__DOUBLE: StaticSchema = (10, n0, _d, 0)
+DOUBLE: StaticSchema = (10, n0, _d, 0)
 
-__DOUBLE_MIN0: StaticSchema = (10, n0, _dM, 0)
+DOUBLE_MIN0: StaticSchema = (10, n0, _dM, 0)
 
-__DOUBLE_MIN0_MAX1: StaticSchema = (10, n0, _dMM, 0)
+DOUBLE_MIN0_MAX1: StaticSchema = (10, n0, _dMM, 0)
 
-__DOUBLE_MIN0_MAX100: StaticSchema = (10, n0, _dMMo, 0)
+DOUBLE_MIN0_MAX100: StaticSchema = (10, n0, _dMMo, 0)
 
-__DOUBLE_MIN0_MAX5000: StaticSchema = (10, n0, _dMMou, 0)
+DOUBLE_MIN0_MAX5000: StaticSchema = (10, n0, _dMMou, 0)
 
-__DOUBLE_MIN1: StaticSchema = (10, n0, _dMo, 0)
+DOUBLE_MIN1: StaticSchema = (10, n0, _dMo, 0)
 
-__DOUBLE_MIN1_MAX10: StaticSchema = (10, n0, _dMMoub, 0)
+DOUBLE_MIN1_MAX10: StaticSchema = (10, n0, _dMMoub, 0)
 
-__DOUBLE_MIN1_MAX65535: StaticSchema = (10, n0, _dMMoubl, 0)
+DOUBLE_MIN1_MAX65535: StaticSchema = (10, n0, _dMMoubl, 0)
 
-__DOUBLE_MIN32_MAX46: StaticSchema = (10, n0, _dMMouble, 0)
+DOUBLE_MIN32_MAX46: StaticSchema = (10, n0, _dMMouble, 0)
 
-__DOUBLE_MIN34_MAX40: StaticSchema = (10, n0, _dMMoublei, 0)
+DOUBLE_MIN34_MAX40: StaticSchema = (10, n0, _dMMoublei, 0)
 
-__DOUBLE_MIN40_MAX48: StaticSchema = (10, n0, _dMMoublein, 0)
+DOUBLE_MIN40_MAX48: StaticSchema = (10, n0, _dMMoublein, 0)
 
-__DOUBLE_MIN_NEGATIVE1_MAX5: StaticSchema = (10, n0, _dMNM, 0)
+DOUBLE_MIN_NEGATIVE1_MAX5: StaticSchema = (10, n0, _dMNM, 0)
 
-__DOUBLE_MIN_NEGATIVE59_MAX0: StaticSchema = (10, n0, _dMNMo, 0)
+DOUBLE_MIN_NEGATIVE59_MAX0: StaticSchema = (10, n0, _dMNMo, 0)
 
-__DOUBLE_MIN_NEGATIVE60_MAX60: StaticSchema = (10, n0, _dMNMou, 0)
+DOUBLE_MIN_NEGATIVE60_MAX60: StaticSchema = (10, n0, _dMNMou, 0)
 
-__DOUBLE_MIN_NEGATIVE8_MAX0: StaticSchema = (10, n0, _dMNMoub, 0)
+DOUBLE_MIN_NEGATIVE8_MAX0: StaticSchema = (10, n0, _dMNMoub, 0)
 
-__INTEGER: StaticSchema = (7, n0, _i, 0)
+INTEGER: StaticSchema = (7, n0, _i, 0)
 
-__INTEGER_MAX5: StaticSchema = (7, n0, _iM, 0)
+INTEGER_MAX5: StaticSchema = (7, n0, _iM, 0)
 
-__INTEGER_MIN0: StaticSchema = (7, n0, _iMn, 0)
+INTEGER_MIN0: StaticSchema = (7, n0, _iMn, 0)
 
-__INTEGER_MIN0_MAX10: StaticSchema = (7, n0, _iMM, 0)
+INTEGER_MIN0_MAX10: StaticSchema = (7, n0, _iMM, 0)
 
-__INTEGER_MIN0_MAX100: StaticSchema = (7, n0, _iMMn, 0)
+INTEGER_MIN0_MAX100: StaticSchema = (7, n0, _iMMn, 0)
 
-__INTEGER_MIN0_MAX1000: StaticSchema = (7, n0, _iMMnt, 0)
+INTEGER_MIN0_MAX1000: StaticSchema = (7, n0, _iMMnt, 0)
 
-__INTEGER_MIN0_MAX10000: StaticSchema = (7, n0, _iMMnte, 0)
+INTEGER_MIN0_MAX10000: StaticSchema = (7, n0, _iMMnte, 0)
 
-__INTEGER_MIN0_MAX1000000: StaticSchema = (7, n0, _iMMnteg, 0)
+INTEGER_MIN0_MAX1000000: StaticSchema = (7, n0, _iMMnteg, 0)
 
-__INTEGER_MIN0_MAX100000000: StaticSchema = (7, n0, _iMMntege, 0)
+INTEGER_MIN0_MAX100000000: StaticSchema = (7, n0, _iMMntege, 0)
 
-__INTEGER_MIN0_MAX128: StaticSchema = (7, n0, _iMMnteger, 0)
+INTEGER_MIN0_MAX128: StaticSchema = (7, n0, _iMMnteger, 0)
 
-__INTEGER_MIN0_MAX15: StaticSchema = (7, n0, _iMMntegeri, 0)
+INTEGER_MIN0_MAX15: StaticSchema = (7, n0, _iMMntegeri, 0)
 
-__INTEGER_MIN0_MAX2000: StaticSchema = (7, n0, _iMMntegerin, 0)
+INTEGER_MIN0_MAX2000: StaticSchema = (7, n0, _iMMntegerin, 0)
 
-__INTEGER_MIN0_MAX255: StaticSchema = (7, n0, _iMMntegerina, 0)
+INTEGER_MIN0_MAX255: StaticSchema = (7, n0, _iMMntegerina, 0)
 
-__INTEGER_MIN0_MAX3: StaticSchema = (7, n0, _iMMntegerinax, 0)
+INTEGER_MIN0_MAX3: StaticSchema = (7, n0, _iMMntegerinax, 0)
 
-__INTEGER_MIN0_MAX30: StaticSchema = (7, n0, _iMMntegerinax_, 0)
+INTEGER_MIN0_MAX30: StaticSchema = (7, n0, _iMMntegerinax_, 0)
 
-__INTEGER_MIN0_MAX32768: StaticSchema = (7, n0, _iMMntegerinax__, 0)
+INTEGER_MIN0_MAX32768: StaticSchema = (7, n0, _iMMntegerinax__, 0)
 
-__INTEGER_MIN0_MAX3600: StaticSchema = (7, n0, _iMMntegerinax___, 0)
+INTEGER_MIN0_MAX3600: StaticSchema = (7, n0, _iMMntegerinax___, 0)
 
-__INTEGER_MIN0_MAX40000000: StaticSchema = (7, n0, _iMMntegerinax____, 0)
+INTEGER_MIN0_MAX40000000: StaticSchema = (7, n0, _iMMntegerinax____, 0)
 
-__INTEGER_MIN0_MAX500: StaticSchema = (7, n0, _iMMntegerinax_____, 0)
+INTEGER_MIN0_MAX500: StaticSchema = (7, n0, _iMMntegerinax_____, 0)
 
-__INTEGER_MIN0_MAX600: StaticSchema = (7, n0, _iMMntegerinax______, 0)
+INTEGER_MIN0_MAX600: StaticSchema = (7, n0, _iMMntegerinax______, 0)
 
-__INTEGER_MIN0_MAX65535: StaticSchema = (7, n0, _iMMntegerinax_______, 0)
+INTEGER_MIN0_MAX65535: StaticSchema = (7, n0, _iMMntegerinax_______, 0)
 
-__INTEGER_MIN0_MAX65536: StaticSchema = (7, n0, _iMMntegerinax________, 0)
+INTEGER_MIN0_MAX65536: StaticSchema = (7, n0, _iMMntegerinax________, 0)
 
-__INTEGER_MIN0_MAX7: StaticSchema = (7, n0, _iMMntegerinax_________, 0)
+INTEGER_MIN0_MAX7: StaticSchema = (7, n0, _iMMntegerinax_________, 0)
 
-__INTEGER_MIN0_MAX8000000: StaticSchema = (7, n0, _iMMntegerinax__________, 0)
+INTEGER_MIN0_MAX8000000: StaticSchema = (7, n0, _iMMntegerinax__________, 0)
 
-__INTEGER_MIN0_MAX8190: StaticSchema = (7, n0, _iMMntegerinax___________, 0)
+INTEGER_MIN0_MAX8190: StaticSchema = (7, n0, _iMMntegerinax___________, 0)
 
-__INTEGER_MIN0_MAX8191: StaticSchema = (7, n0, _iMMntegerinax____________, 0)
+INTEGER_MIN0_MAX8191: StaticSchema = (7, n0, _iMMntegerinax____________, 0)
 
-__INTEGER_MIN1: StaticSchema = (7, n0, _iMnt, 0)
+INTEGER_MIN1: StaticSchema = (7, n0, _iMnt, 0)
 
-__INTEGER_MIN100: StaticSchema = (7, n0, _iMnte, 0)
+INTEGER_MIN100: StaticSchema = (7, n0, _iMnte, 0)
 
-__INTEGER_MIN1000: StaticSchema = (7, n0, _iMnteg, 0)
+INTEGER_MIN1000: StaticSchema = (7, n0, _iMnteg, 0)
 
-__INTEGER_MIN1000000_MAX100000000: StaticSchema = (
-    7,
-    n0,
-    _iMMntegerinax_____________,
-    0,
-)
+INTEGER_MIN1000000_MAX100000000: StaticSchema = (7, n0, _iMMntegerinax_____________, 0)
 
-__INTEGER_MIN100000_MAX100000000: StaticSchema = (
-    7,
-    n0,
-    _iMMntegerinax______________,
-    0,
-)
+INTEGER_MIN100000_MAX100000000: StaticSchema = (7, n0, _iMMntegerinax______________, 0)
 
-__INTEGER_MIN100000_MAX40000000: StaticSchema = (
-    7,
-    n0,
-    _iMMntegerinax_______________,
-    0,
-)
+INTEGER_MIN100000_MAX40000000: StaticSchema = (7, n0, _iMMntegerinax_______________, 0)
 
-__INTEGER_MIN100000_MAX80000000: StaticSchema = (
-    7,
-    n0,
-    _iMMntegerinax________________,
-    0,
-)
+INTEGER_MIN100000_MAX80000000: StaticSchema = (7, n0, _iMMntegerinax________________, 0)
 
-__INTEGER_MIN1000_MAX30000: StaticSchema = (7, n0, _iMMntegerinax_________________, 0)
+INTEGER_MIN1000_MAX30000: StaticSchema = (7, n0, _iMMntegerinax_________________, 0)
 
-__INTEGER_MIN10_MAX86400: StaticSchema = (7, n0, _iMMntegerinax__________________, 0)
+INTEGER_MIN10_MAX86400: StaticSchema = (7, n0, _iMMntegerinax__________________, 0)
 
-__INTEGER_MIN1_MAX10: StaticSchema = (7, n0, _iMMntegerinax___________________, 0)
+INTEGER_MIN1_MAX10: StaticSchema = (7, n0, _iMMntegerinax___________________, 0)
 
-__INTEGER_MIN1_MAX1000: StaticSchema = (7, n0, _iMMntegerinax____________________, 0)
+INTEGER_MIN1_MAX1000: StaticSchema = (7, n0, _iMMntegerinax____________________, 0)
 
-__INTEGER_MIN1_MAX1000000: StaticSchema = (
-    7,
-    n0,
-    _iMMntegerinax_____________________,
-    0,
-)
+INTEGER_MIN1_MAX1000000: StaticSchema = (7, n0, _iMMntegerinax_____________________, 0)
 
-__INTEGER_MIN1_MAX15: StaticSchema = (7, n0, _iMMntegerinax______________________, 0)
+INTEGER_MIN1_MAX15: StaticSchema = (7, n0, _iMMntegerinax______________________, 0)
 
-__INTEGER_MIN1_MAX16: StaticSchema = (7, n0, _iMMntegerinax_______________________, 0)
+INTEGER_MIN1_MAX16: StaticSchema = (7, n0, _iMMntegerinax_______________________, 0)
 
-__INTEGER_MIN1_MAX20: StaticSchema = (7, n0, _iMMntegerinax________________________, 0)
+INTEGER_MIN1_MAX20: StaticSchema = (7, n0, _iMMntegerinax________________________, 0)
 
-__INTEGER_MIN1_MAX3003: StaticSchema = (
-    7,
-    n0,
-    _iMMntegerinax_________________________,
-    0,
-)
+INTEGER_MIN1_MAX3003: StaticSchema = (7, n0, _iMMntegerinax_________________________, 0)
 
-__INTEGER_MIN1_MAX31: StaticSchema = (
-    7,
-    n0,
-    _iMMntegerinax__________________________,
-    0,
-)
+INTEGER_MIN1_MAX31: StaticSchema = (7, n0, _iMMntegerinax__________________________, 0)
 
-__INTEGER_MIN1_MAX32: StaticSchema = (
-    7,
-    n0,
-    _iMMntegerinax___________________________,
-    0,
-)
+INTEGER_MIN1_MAX32: StaticSchema = (7, n0, _iMMntegerinax___________________________, 0)
 
-__INTEGER_MIN1_MAX3600000: StaticSchema = (
+INTEGER_MIN1_MAX3600000: StaticSchema = (
     7,
     n0,
     _iMMntegerinax____________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX4: StaticSchema = (
+INTEGER_MIN1_MAX4: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_____________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX5: StaticSchema = (
+INTEGER_MIN1_MAX5: StaticSchema = (
     7,
     n0,
     _iMMntegerinax______________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX51: StaticSchema = (
+INTEGER_MIN1_MAX51: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_______________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX511: StaticSchema = (
+INTEGER_MIN1_MAX511: StaticSchema = (
     7,
     n0,
     _iMMntegerinax________________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX6: StaticSchema = (
+INTEGER_MIN1_MAX6: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_________________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX63: StaticSchema = (
+INTEGER_MIN1_MAX63: StaticSchema = (
     7,
     n0,
     _iMMntegerinax__________________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX65535: StaticSchema = (
+INTEGER_MIN1_MAX65535: StaticSchema = (
     7,
     n0,
     _iMMntegerinax___________________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX8: StaticSchema = (
+INTEGER_MIN1_MAX8: StaticSchema = (
     7,
     n0,
     _iMMntegerinax____________________________________,
     0,
 )
 
-__INTEGER_MIN1_MAX800: StaticSchema = (
+INTEGER_MIN1_MAX800: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_____________________________________,
     0,
 )
 
-__INTEGER_MIN256_MAX3840: StaticSchema = (
+INTEGER_MIN256_MAX3840: StaticSchema = (
     7,
     n0,
     _iMMntegerinax______________________________________,
     0,
 )
 
-__INTEGER_MIN25_MAX10000: StaticSchema = (
+INTEGER_MIN25_MAX10000: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_______________________________________,
     0,
 )
 
-__INTEGER_MIN25_MAX2000: StaticSchema = (
+INTEGER_MIN25_MAX2000: StaticSchema = (
     7,
     n0,
     _iMMntegerinax________________________________________,
     0,
 )
 
-__INTEGER_MIN2_MAX8192: StaticSchema = (
+INTEGER_MIN2_MAX8192: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_________________________________________,
     0,
 )
 
-__INTEGER_MIN3: StaticSchema = (7, n0, _iMntege, 0)
+INTEGER_MIN3: StaticSchema = (7, n0, _iMntege, 0)
 
-__INTEGER_MIN30: StaticSchema = (7, n0, _iMnteger, 0)
+INTEGER_MIN30: StaticSchema = (7, n0, _iMnteger, 0)
 
-__INTEGER_MIN32_MAX8191: StaticSchema = (
+INTEGER_MIN32_MAX8191: StaticSchema = (
     7,
     n0,
     _iMMntegerinax__________________________________________,
     0,
 )
 
-__INTEGER_MIN40_MAX16000: StaticSchema = (
+INTEGER_MIN40_MAX16000: StaticSchema = (
     7,
     n0,
     _iMMntegerinax___________________________________________,
     0,
 )
 
-__INTEGER_MIN4_MAX20: StaticSchema = (
+INTEGER_MIN4_MAX20: StaticSchema = (
     7,
     n0,
     _iMMntegerinax____________________________________________,
     0,
 )
 
-__INTEGER_MIN50000_MAX12000000: StaticSchema = (
+INTEGER_MIN50000_MAX12000000: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_____________________________________________,
     0,
 )
 
-__INTEGER_MIN50000_MAX24000000: StaticSchema = (
+INTEGER_MIN50000_MAX24000000: StaticSchema = (
     7,
     n0,
     _iMMntegerinax______________________________________________,
     0,
 )
 
-__INTEGER_MIN64_MAX2160: StaticSchema = (
+INTEGER_MIN64_MAX2160: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_______________________________________________,
     0,
 )
 
-__INTEGER_MIN800_MAX3000: StaticSchema = (
+INTEGER_MIN800_MAX3000: StaticSchema = (
     7,
     n0,
     _iMMntegerinax________________________________________________,
     0,
 )
 
-__INTEGER_MIN80_MAX800: StaticSchema = (
+INTEGER_MIN80_MAX800: StaticSchema = (
     7,
     n0,
     _iMMntegerinax_________________________________________________,
     0,
 )
 
-__INTEGER_MIN96_MAX600: StaticSchema = (
+INTEGER_MIN96_MAX600: StaticSchema = (
     7,
     n0,
     _iMMntegerinax__________________________________________________,
     0,
 )
 
-__INTEGER_MIN_NEGATIVE1: StaticSchema = (7, n0, _iMN, 0)
+INTEGER_MIN_NEGATIVE1: StaticSchema = (7, n0, _iMN, 0)
 
-__INTEGER_MIN_NEGATIVE1000_MAX1000: StaticSchema = (7, n0, _iMNM, 0)
+INTEGER_MIN_NEGATIVE1000_MAX1000: StaticSchema = (7, n0, _iMNM, 0)
 
-__INTEGER_MIN_NEGATIVE5_MAX5: StaticSchema = (7, n0, _iMNMn, 0)
+INTEGER_MIN_NEGATIVE5_MAX5: StaticSchema = (7, n0, _iMNMn, 0)
 
-__INTEGER_MIN_NEGATIVE60_MAX6: StaticSchema = (7, n0, _iMNMnt, 0)
+INTEGER_MIN_NEGATIVE60_MAX6: StaticSchema = (7, n0, _iMNMnt, 0)
 
-__INTEGER_MIN_NEGATIVE60_MAX60: StaticSchema = (7, n0, _iMNMnte, 0)
+INTEGER_MIN_NEGATIVE60_MAX60: StaticSchema = (7, n0, _iMNMnte, 0)
 
-__LIST_OF__INTEGER: StaticSchema = (16, n0, _li, 0, (_m,), ((__INTEGER, 0),))
+LIST_OF_INTEGER: StaticSchema = (16, n0, _li, 0, (_m,), ((INTEGER, 0),))
 
-__STRING: StaticSchema = (3, n0, _s, 0)
+STRING: StaticSchema = (3, n0, _s, 0)
 
-__LIST_OF__STRING: StaticSchema = (16, n0, _ls, 0, (_m,), ((__STRING, 0),))
+LIST_OF_STRING: StaticSchema = (16, n0, _ls, 0, (_m,), ((STRING, 0),))
 
-__STRING_MIN7_MAX11_PATTERN_AWS097: StaticSchema = (3, n0, _sMMPA, 0)
+STRING_MIN7_MAX11_PATTERN_AWS097: StaticSchema = (3, n0, _sMMPA, 0)
 
-__LIST_OF__STRING_MIN7_MAX11_PATTERN_AWS097: StaticSchema = (
+LIST_OF_STRING_MIN7_MAX11_PATTERN_AWS097: StaticSchema = (
     16,
     n0,
     _ls_,
     0,
     (_m,),
-    ((__STRING_MIN7_MAX11_PATTERN_AWS097, 0),),
+    ((STRING_MIN7_MAX11_PATTERN_AWS097, 0),),
 )
 
-__STRING_PATTERN_S: StaticSchema = (3, n0, _sPS, 0)
+STRING_PATTERN_S: StaticSchema = (3, n0, _sPS, 0)
 
-__LIST_OF__STRING_PATTERN_S: StaticSchema = (
+LIST_OF_STRING_PATTERN_S: StaticSchema = (
     16,
     n0,
     _ls__,
     0,
     (_m,),
-    ((__STRING_PATTERN_S, 0),),
+    ((STRING_PATTERN_S, 0),),
 )
 
-OUTPUT_LOCATION_REF: StaticSchema = (
-    18,
-    n0,
-    _OLR,
-    0,
-    (_DRI,),
-    ((__STRING, {_sN: _dRI}),),
-)
+OUTPUT_LOCATION_REF: StaticSchema = (18, n0, _OLR, 0, (_DRI,), ((STRING, {_sN: _dRI}),))
 
 ADDITIONAL_DESTINATIONS: StaticSchema = (
     18,
@@ -775,7 +720,7 @@ ADDITIONAL_DESTINATIONS: StaticSchema = (
     ((OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),),
 )
 
-__LIST_OF_ADDITIONAL_DESTINATIONS: StaticSchema = (
+LIST_OF_ADDITIONAL_DESTINATIONS: StaticSchema = (
     16,
     n0,
     _lOAD,
@@ -791,12 +736,12 @@ INPUT_CHANNEL_LEVEL: StaticSchema = (
     0,
     (_G, _IC),
     (
-        (__INTEGER_MIN_NEGATIVE60_MAX6, {_sO: None, _sN: _g, _sm: None}),
-        (__INTEGER_MIN0_MAX15, {_sO: None, _sN: _iC, _sm: None}),
+        (INTEGER_MIN_NEGATIVE60_MAX6, {_sO: None, _sN: _g, _sm: None}),
+        (INTEGER_MIN0_MAX15, {_sO: None, _sN: _iC, _sm: None}),
     ),
 )
 
-__LIST_OF_INPUT_CHANNEL_LEVEL: StaticSchema = (
+LIST_OF_INPUT_CHANNEL_LEVEL: StaticSchema = (
     16,
     n0,
     _lOICL,
@@ -812,12 +757,12 @@ AUDIO_CHANNEL_MAPPING: StaticSchema = (
     0,
     (_ICLn, _OC),
     (
-        (__LIST_OF_INPUT_CHANNEL_LEVEL, {_sO: None, _sN: _iCL, _sm: None}),
-        (__INTEGER_MIN0_MAX7, {_sO: None, _sN: _oC, _sm: None}),
+        (LIST_OF_INPUT_CHANNEL_LEVEL, {_sO: None, _sN: _iCL, _sm: None}),
+        (INTEGER_MIN0_MAX7, {_sO: None, _sN: _oC, _sm: None}),
     ),
 )
 
-__LIST_OF_AUDIO_CHANNEL_MAPPING: StaticSchema = (
+LIST_OF_AUDIO_CHANNEL_MAPPING: StaticSchema = (
     16,
     n0,
     _lOACM,
@@ -855,7 +800,7 @@ DASH_ROLE_AUDIO: StaticSchema = (
     ),
 )
 
-__LIST_OF_DASH_ROLE_AUDIO: StaticSchema = (
+LIST_OF_DASH_ROLE_AUDIO: StaticSchema = (
     16,
     n0,
     _lODRA,
@@ -900,9 +845,9 @@ AUDIO_NORMALIZATION_SETTINGS: StaticSchema = (
     (
         (AUDIO_NORMALIZATION_ALGORITHM, {_sN: _a}),
         (AUDIO_NORMALIZATION_ALGORITHM_CONTROL, {_sN: _aC}),
-        (__DOUBLE_MIN_NEGATIVE59_MAX0, {_sN: _tL}),
+        (DOUBLE_MIN_NEGATIVE59_MAX0, {_sN: _tL}),
         (AUDIO_NORMALIZATION_PEAK_CALCULATION, {_sN: _pC}),
-        (__DOUBLE_MIN_NEGATIVE8_MAX0, {_sN: _pLT}),
+        (DOUBLE_MIN_NEGATIVE8_MAX0, {_sN: _pLT}),
     ),
 )
 
@@ -924,7 +869,7 @@ AUDIO_DESCRIPTION_AUDIO_TYPE_CONTROL: StaticSchema = (
     ((-1, {_sV: _FI}), (-1, {_sV: _UC})),
 )
 
-__STRING_MIN2_MAX2: StaticSchema = (3, n0, _sMM, 0)
+STRING_MIN2_MAX2: StaticSchema = (3, n0, _sMM, 0)
 
 NIELSEN_WATERMARKS_CBET_STEPASIDE: StaticSchema = (
     14,
@@ -935,7 +880,7 @@ NIELSEN_WATERMARKS_CBET_STEPASIDE: StaticSchema = (
     ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
 )
 
-__STRING_MIN1_MAX7: StaticSchema = (3, n0, _sMMt, 0)
+STRING_MIN1_MAX7: StaticSchema = (3, n0, _sMMt, 0)
 
 NIELSEN_CBET: StaticSchema = (
     18,
@@ -944,9 +889,9 @@ NIELSEN_CBET: StaticSchema = (
     0,
     (_CCDS, _CS, _C),
     (
-        (__STRING_MIN2_MAX2, {_sO: None, _sN: _cCDS, _sm: None}),
+        (STRING_MIN2_MAX2, {_sO: None, _sN: _cCDS, _sm: None}),
         (NIELSEN_WATERMARKS_CBET_STEPASIDE, {_sO: None, _sN: _cS, _sm: None}),
-        (__STRING_MIN1_MAX7, {_sO: None, _sN: _c, _sm: None}),
+        (STRING_MIN1_MAX7, {_sO: None, _sN: _c, _sm: None}),
     ),
 )
 
@@ -986,8 +931,8 @@ NIELSEN_NAES_II_NW: StaticSchema = (
     0,
     (_CDS, _S, _T),
     (
-        (__STRING_MIN2_MAX2, {_sO: None, _sN: _cDS, _sm: None}),
-        (__DOUBLE_MIN1_MAX65535, {_sO: None, _sN: _si, _sm: None}),
+        (STRING_MIN2_MAX2, {_sO: None, _sN: _cDS, _sm: None}),
+        (DOUBLE_MIN1_MAX65535, {_sO: None, _sN: _si, _sm: None}),
         (NIELSEN_WATERMARK_TIMEZONES, {_sN: _t}),
     ),
 )
@@ -999,8 +944,8 @@ NIELSEN_NW_ONLY: StaticSchema = (
     0,
     (_CDS, _S, _T),
     (
-        (__STRING_MIN2_MAX2, {_sO: None, _sN: _cDS, _sm: None}),
-        (__DOUBLE_MIN1_MAX65535, {_sO: None, _sN: _si, _sm: None}),
+        (STRING_MIN2_MAX2, {_sO: None, _sN: _cDS, _sm: None}),
+        (DOUBLE_MIN1_MAX65535, {_sO: None, _sN: _si, _sm: None}),
         (NIELSEN_WATERMARK_TIMEZONES, {_sN: _t}),
     ),
 )
@@ -1104,13 +1049,13 @@ AAC_SETTINGS: StaticSchema = (
     0,
     (_B, _CMo, _IT, _P, _RCM, _RF, _SR, _Sp, _VQ),
     (
-        (__DOUBLE, {_sN: _bi}),
+        (DOUBLE, {_sN: _bi}),
         (AAC_CODING_MODE, {_sN: _cM}),
         (AAC_INPUT_TYPE, {_sN: _iT}),
         (AAC_PROFILE, {_sN: _p}),
         (AAC_RATE_CONTROL_MODE, {_sN: _rCM}),
         (AAC_RAW_FORMAT, {_sN: _rF}),
-        (__DOUBLE, {_sN: _sR}),
+        (DOUBLE, {_sN: _sR}),
         (AAC_SPEC, {_sN: _sp}),
         (AAC_VBR_QUALITY, {_sN: _vQ}),
     ),
@@ -1186,10 +1131,10 @@ AC3_SETTINGS: StaticSchema = (
     0,
     (_B, _BM, _CMo, _Di, _DP, _LF, _MC, _ACt),
     (
-        (__DOUBLE, {_sN: _bi}),
+        (DOUBLE, {_sN: _bi}),
         (AC3_BITSTREAM_MODE, {_sN: _bM}),
         (AC3_CODING_MODE, {_sN: _cM}),
-        (__INTEGER_MIN1_MAX31, {_sN: _di}),
+        (INTEGER_MIN1_MAX31, {_sN: _di}),
         (AC3_DRC_PROFILE, {_sN: _dP}),
         (AC3_LFE_FILTER, {_sN: _lF}),
         (AC3_METADATA_CONTROL, {_sN: _mC}),
@@ -1245,13 +1190,13 @@ EAC3_ATMOS_SETTINGS: StaticSchema = (
     0,
     (_B, _CMo, _Di, _DL, _DR, _HT, _ST),
     (
-        (__DOUBLE, {_sN: _bi}),
+        (DOUBLE, {_sN: _bi}),
         (EAC3_ATMOS_CODING_MODE, {_sN: _cM}),
-        (__INTEGER_MIN1_MAX31, {_sN: _di}),
+        (INTEGER_MIN1_MAX31, {_sN: _di}),
         (EAC3_ATMOS_DRC_LINE, {_sN: _dL}),
         (EAC3_ATMOS_DRC_RF, {_sN: _dR}),
-        (__DOUBLE, {_sN: _hT}),
-        (__DOUBLE, {_sN: _sT}),
+        (DOUBLE, {_sN: _hT}),
+        (DOUBLE, {_sN: _sT}),
     ),
 )
 
@@ -1430,19 +1375,19 @@ EAC3_SETTINGS: StaticSchema = (
     ),
     (
         (EAC3_ATTENUATION_CONTROL, {_sN: _aCt}),
-        (__DOUBLE, {_sN: _bi}),
+        (DOUBLE, {_sN: _bi}),
         (EAC3_BITSTREAM_MODE, {_sN: _bM}),
         (EAC3_CODING_MODE, {_sN: _cM}),
         (EAC3_DC_FILTER, {_sN: _dF}),
-        (__INTEGER_MIN1_MAX31, {_sN: _di}),
+        (INTEGER_MIN1_MAX31, {_sN: _di}),
         (EAC3_DRC_LINE, {_sN: _dL}),
         (EAC3_DRC_RF, {_sN: _dR}),
         (EAC3_LFE_CONTROL, {_sN: _lC}),
         (EAC3_LFE_FILTER, {_sN: _lF}),
-        (__DOUBLE, {_sN: _lRCML}),
-        (__DOUBLE, {_sN: _lRSML}),
-        (__DOUBLE, {_sN: _lRCMLt}),
-        (__DOUBLE, {_sN: _lRSMLt}),
+        (DOUBLE, {_sN: _lRCML}),
+        (DOUBLE, {_sN: _lRSML}),
+        (DOUBLE, {_sN: _lRCMLt}),
+        (DOUBLE, {_sN: _lRSMLt}),
         (EAC3_METADATA_CONTROL, {_sN: _mC}),
         (EAC3_PASSTHROUGH_CONTROL, {_sN: _pCa}),
         (EAC3_PHASE_CONTROL, {_sN: _pCh}),
@@ -1467,7 +1412,7 @@ MP2_SETTINGS: StaticSchema = (
     _MSp,
     0,
     (_B, _CMo, _SR),
-    ((__DOUBLE, {_sN: _bi}), (MP2_CODING_MODE, {_sN: _cM}), (__DOUBLE, {_sN: _sR})),
+    ((DOUBLE, {_sN: _bi}), (MP2_CODING_MODE, {_sN: _cM}), (DOUBLE, {_sN: _sR})),
 )
 
 PASS_THROUGH_SETTINGS: StaticSchema = (18, n0, _PTS, 0)
@@ -1492,7 +1437,7 @@ WAV_SETTINGS: StaticSchema = (
     _WS,
     0,
     (_BD, _CMo, _SR),
-    ((__DOUBLE, {_sN: _bD}), (WAV_CODING_MODE, {_sN: _cM}), (__DOUBLE, {_sN: _sR})),
+    ((DOUBLE, {_sN: _bD}), (WAV_CODING_MODE, {_sN: _cM}), (DOUBLE, {_sN: _sR})),
 )
 
 AUDIO_CODEC_SETTINGS: StaticSchema = (
@@ -1529,7 +1474,7 @@ DVB_DASH_ACCESSIBILITY: StaticSchema = (
     ),
 )
 
-__STRING_MIN1_MAX35: StaticSchema = (3, n0, _sMMtr, 0)
+STRING_MIN1_MAX35: StaticSchema = (3, n0, _sMMtr, 0)
 
 AUDIO_DESCRIPTION_LANGUAGE_CODE_CONTROL: StaticSchema = (
     14,
@@ -1538,19 +1483,4 @@ AUDIO_DESCRIPTION_LANGUAGE_CODE_CONTROL: StaticSchema = (
     0,
     (_FI, _UC),
     ((-1, {_sV: _FI}), (-1, {_sV: _UC})),
-)
-
-__STRING_MAX255: StaticSchema = (3, n0, _sMt, 0)
-
-REMIX_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _RS,
-    0,
-    (_CMh, _CI, _CO),
-    (
-        (__LIST_OF_AUDIO_CHANNEL_MAPPING, {_sO: None, _sN: _cMh, _sm: None}),
-        (__INTEGER_MIN1_MAX16, {_sN: _cI}),
-        (__INTEGER_MIN1_MAX8, {_sN: _cO}),
-    ),
 )

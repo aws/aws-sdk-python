@@ -123,12 +123,12 @@ class AccessEntry(_SerdeShape):
     deleted. We recommend that you delete the access entry with an ARN for
     an IAM principal that you delete. If you don't delete the access entry
     and ever recreate the IAM principal, even if it has the same ARN, the
-    access entry won't work. This is because even though the ARN is the
-    same for the recreated IAM principal, the `roleID` or `userID` (you can
-    see this with the Security Token Service `GetCallerIdentity` API) is
+    access entry won't work. This is because even though the ARN is the same
+    for the recreated IAM principal, the `roleID` or `userID` (you can see
+    this with the Security Token Service `GetCallerIdentity` API) is
     different for the recreated IAM principal than it was for the original
-    IAM principal. Even though you don't see the IAM principal's `roleID`
-    or `userID` for an access entry, Amazon EKS stores it with the access
+    IAM principal. Even though you don't see the IAM principal's `roleID` or
+    `userID` for an access entry, Amazon EKS stores it with the access
     entry.
     """
     kubernetes_groups: list[str] | None = ...
@@ -270,9 +270,9 @@ class AckConfigResponse(_SerdeShape):
     """
     Indicates whether ACK controllers resolve resource references to
     resources in a different Kubernetes namespace. This value reflects the
-    setting that's in effect, and is `false` if you never specified a
-    value. Capabilities that were using cross-namespace references before
-    this setting became available have this value set to `true`, so their
+    setting that's in effect, and is `false` if you never specified a value.
+    Capabilities that were using cross-namespace references before this
+    setting became available have this value set to `true`, so their
     behavior is unchanged.
     """
     disabled_services: list[str] | None = ...
@@ -291,9 +291,9 @@ class ActivateCertificateAuthorityInput(_SerdeShape):
     """The name of your cluster."""
     certificate_authority_id: str | None = ...
     """
-    The ID of the certificate authority to activate as the cluster's
-    signing certificate authority. This certificate authority must already
-    exist on the cluster and have a `distributionStatus` of `COMPLETE`.
+    The ID of the certificate authority to activate as the cluster's signing
+    certificate authority. This certificate authority must already exist on
+    the cluster and have a `distributionStatus` of `COMPLETE`.
     """
     client_request_token: str | None = ...
     """
@@ -310,9 +310,9 @@ class ActivateCertificateAuthorityInputDict(TypedDict, total=False):
     """The name of your cluster."""
     certificate_authority_id: Required[str]
     """
-    The ID of the certificate authority to activate as the cluster's
-    signing certificate authority. This certificate authority must already
-    exist on the cluster and have a `distributionStatus` of `COMPLETE`.
+    The ID of the certificate authority to activate as the cluster's signing
+    certificate authority. This certificate authority must already exist on
+    the cluster and have a `distributionStatus` of `COMPLETE`.
     """
     client_request_token: str | None
     """
@@ -711,8 +711,8 @@ class ArgoCdConfigRequest(_SerdeShape):
     """
     network_access: ArgoCdNetworkAccessConfigRequest | None = ...
     """
-    Configuration for network access to the Argo CD capability's managed
-    API server endpoint. By default, the Argo CD server is accessible via a
+    Configuration for network access to the Argo CD capability's managed API
+    server endpoint. By default, the Argo CD server is accessible via a
     public endpoint. You can optionally specify one or more VPC endpoint IDs
     to enable private connectivity from your VPCs. When VPC endpoints are
     configured, public access is blocked and the Argo CD server is only
@@ -750,8 +750,8 @@ class ArgoCdConfigRequestDict(TypedDict, total=False):
         ArgoCdNetworkAccessConfigRequest | ArgoCdNetworkAccessConfigRequestDict | None
     )
     """
-    Configuration for network access to the Argo CD capability's managed
-    API server endpoint. By default, the Argo CD server is accessible via a
+    Configuration for network access to the Argo CD capability's managed API
+    server endpoint. By default, the Argo CD server is accessible via a
     public endpoint. You can optionally specify one or more VPC endpoint IDs
     to enable private connectivity from your VPCs. When VPC endpoints are
     configured, public access is blocked and the Argo CD server is only
@@ -804,10 +804,10 @@ class ArgoCdConfigResponse(_SerdeShape):
 @dataclass(kw_only=True)
 class ArgoCdNetworkAccessConfigRequest(_SerdeShape):
     """
-    Configuration for network access to the Argo CD capability's managed
-    API server endpoint. When VPC endpoint IDs are specified, public access
-    is blocked and the Argo CD server is only accessible through the
-    specified VPC endpoints.
+    Configuration for network access to the Argo CD capability's managed API
+    server endpoint. When VPC endpoint IDs are specified, public access is
+    blocked and the Argo CD server is only accessible through the specified
+    VPC endpoints.
     """
 
     vpce_ids: list[str] | None = ...
@@ -862,11 +862,9 @@ class ArgoCdRoleMapping(_SerdeShape):
     """
     The Argo CD role to assign. Valid values are:
 
-    - `ADMIN` -- Full administrative access to Argo CD.
-
-    - `EDITOR` -- Edit access to Argo CD resources.
-
-    - `VIEWER` -- Read-only access to Argo CD resources.
+    - `ADMIN` – Full administrative access to Argo CD.
+    - `EDITOR` – Edit access to Argo CD resources.
+    - `VIEWER` – Read-only access to Argo CD resources.
     """
     identities: list[SsoIdentity]
     """
@@ -881,11 +879,9 @@ class ArgoCdRoleMappingDict(TypedDict, total=False):
     """
     The Argo CD role to assign. Valid values are:
 
-    - `ADMIN` -- Full administrative access to Argo CD.
-
-    - `EDITOR` -- Edit access to Argo CD resources.
-
-    - `VIEWER` -- Read-only access to Argo CD resources.
+    - `ADMIN` – Full administrative access to Argo CD.
+    - `EDITOR` – Edit access to Argo CD resources.
+    - `VIEWER` – Read-only access to Argo CD resources.
     """
     identities: Required[Sequence[SsoIdentity | SsoIdentityDict]]
     """
@@ -1237,19 +1233,13 @@ class Capability(_SerdeShape):
     """
     The current status of the capability. Valid values include:
 
-    - `CREATING` -- The capability is being created.
-
-    - `ACTIVE` -- The capability is running and available.
-
-    - `UPDATING` -- The capability is being updated.
-
-    - `DELETING` -- The capability is being deleted.
-
-    - `CREATE_FAILED` -- The capability creation failed.
-
-    - `UPDATE_FAILED` -- The capability update failed.
-
-    - `DELETE_FAILED` -- The capability deletion failed.
+    - `CREATING` – The capability is being created.
+    - `ACTIVE` – The capability is running and available.
+    - `UPDATING` – The capability is being updated.
+    - `DELETING` – The capability is being deleted.
+    - `CREATE_FAILED` – The capability creation failed.
+    - `UPDATE_FAILED` – The capability update failed.
+    - `DELETE_FAILED` – The capability deletion failed.
     """
     version: str | None = ...
     """The version of the capability software that is currently running."""
@@ -1266,23 +1256,17 @@ class Capability(_SerdeShape):
 
     The following basic restrictions apply to tags:
 
-    - Maximum number of tags per resource -- 50
-
+    - Maximum number of tags per resource – 50
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
-    - Maximum key length -- 128 Unicode characters in UTF-8
-
-    - Maximum value length -- 256 Unicode characters in UTF-8
-
+    - Maximum key length – 128 Unicode characters in UTF-8
+    - Maximum value length – 256 Unicode characters in UTF-8
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -1561,8 +1545,8 @@ class CertificateAuthorityScheduledEvents(_SerdeShape):
     final_auto_activation: datetime | None = ...
     """
     The Unix epoch timestamp in seconds by which Amazon EKS will
-    automatically activate this certificate authority if you haven't
-    already activated it.
+    automatically activate this certificate authority if you haven't already
+    activated it.
     """
 
 class CertificateAuthoritySigningStatus(UnknownEnumMixin, StrEnum):
@@ -1718,10 +1702,12 @@ class Cluster(_SerdeShape):
     The platform version of your Amazon EKS cluster. For more information
     about clusters deployed on the Amazon Web Services Cloud, see [Platform
     versions](https://docs.aws.amazon.com/eks/latest/userguide/platform-versions.html)
-    in the Amazon EKS User Guide . For more information about local clusters
-    deployed on an Outpost, see [Amazon EKS local cluster platform
+    in the **Amazon EKS User Guide** . For more information about local
+    clusters deployed on an Outpost, see [Amazon EKS local cluster platform
     versions](https://docs.aws.amazon.com/eks/latest/userguide/eks-outposts-platform-versions.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
     """
     tags: dict[str, str] | None = ...
     """
@@ -2246,9 +2232,10 @@ class CreateAccessEntryInput(_SerdeShape):
     the `type` field. For `STANDARD` access entries, you can use every IAM
     principal type. For nodes (`EC2`, `EC2_LINUX`, `EC2_WINDOWS`,
     `FARGATE_LINUX`, and `HYBRID_LINUX`), the only valid ARN is IAM roles.
-    You can't use the STS session principal type with access entries
-    because this is a temporary principal for each session and not a
-    permanent identity that can be assigned permissions.
+
+    You can't use the STS session principal type with access entries because
+    this is a temporary principal for each session and not a permanent
+    identity that can be assigned permissions.
 
     [IAM best
     practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-users-federation-idp)
@@ -2314,8 +2301,8 @@ class CreateAccessEntryInput(_SerdeShape):
     have the access mode of the cluster set to `API_AND_CONFIG_MAP`, it's
     unnecessary to create access entries for IAM roles used with Fargate
     profiles or managed Amazon EC2 nodes, because Amazon EKS creates entries
-    in the `aws-auth` `ConfigMap` for the roles. You can't change this
-    value once you've created the access entry.
+    in the `aws-auth` `ConfigMap` for the roles. You can't change this value
+    once you've created the access entry.
 
     If you set the value to `EC2_LINUX` or `EC2_WINDOWS`, you can't specify
     values for `kubernetesGroups`, or associate an `AccessPolicy` to the
@@ -2338,9 +2325,10 @@ class CreateAccessEntryInputDict(TypedDict, total=False):
     the `type` field. For `STANDARD` access entries, you can use every IAM
     principal type. For nodes (`EC2`, `EC2_LINUX`, `EC2_WINDOWS`,
     `FARGATE_LINUX`, and `HYBRID_LINUX`), the only valid ARN is IAM roles.
-    You can't use the STS session principal type with access entries
-    because this is a temporary principal for each session and not a
-    permanent identity that can be assigned permissions.
+
+    You can't use the STS session principal type with access entries because
+    this is a temporary principal for each session and not a permanent
+    identity that can be assigned permissions.
 
     [IAM best
     practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-users-federation-idp)
@@ -2406,8 +2394,8 @@ class CreateAccessEntryInputDict(TypedDict, total=False):
     have the access mode of the cluster set to `API_AND_CONFIG_MAP`, it's
     unnecessary to create access entries for IAM roles used with Fargate
     profiles or managed Amazon EC2 nodes, because Amazon EKS creates entries
-    in the `aws-auth` `ConfigMap` for the roles. You can't change this
-    value once you've created the access entry.
+    in the `aws-auth` `ConfigMap` for the roles. You can't change this value
+    once you've created the access entry.
 
     If you set the value to `EC2_LINUX` or `EC2_WINDOWS`, you can't specify
     values for `kubernetesGroups`, or associate an `AccessPolicy` to the
@@ -2450,8 +2438,7 @@ class CreateAddonInput(_SerdeShape):
     """
     The version of the add-on. The version must match one of the versions
     returned by
-    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html)
-    .
+    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html).
     """
     service_account_role_arn: str | None = ...
     """
@@ -2467,7 +2454,7 @@ class CreateAddonInput(_SerdeShape):
         To specify an existing IAM role, you must have an IAM OpenID Connect
         (OIDC) provider created for your cluster. For more information, see
         [Enabling IAM roles for service accounts on your
-        cluster](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html)
+    cluster](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html)
         in the *Amazon EKS User Guide*.
     """
     resolve_conflicts: str | None = ...
@@ -2475,22 +2462,19 @@ class CreateAddonInput(_SerdeShape):
     How to resolve field value conflicts for an Amazon EKS add-on. Conflicts
     are handled based on the value you choose:
 
-    - **None** -- If the self-managed version of the add-on is installed on
+    - **None** – If the self-managed version of the add-on is installed on
       your cluster, Amazon EKS doesn't change the value. Creation of the
       add-on might fail.
-
-    - **Overwrite** -- If the self-managed version of the add-on is
-      installed on your cluster and the Amazon EKS default value is
-      different than the existing value, Amazon EKS changes the value to the
-      Amazon EKS default value.
-
-    - **Preserve** -- This is similar to the NONE option. If the
-      self-managed version of the add-on is installed on your cluster Amazon
-      EKS doesn't change the add-on resource properties. Creation of the
-      add-on might fail if conflicts are detected. This option works
-      differently during the update operation. For more information, see
-      [`UpdateAddon`](https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdateAddon.html)
-      .
+    - **Overwrite** – If the self-managed version of the add-on is installed
+      on your cluster and the Amazon EKS default value is different than the
+      existing value, Amazon EKS changes the value to the Amazon EKS default
+      value.
+    - **Preserve** – This is similar to the NONE option. If the self-managed
+      version of the add-on is installed on your cluster Amazon EKS doesn't
+      change the add-on resource properties. Creation of the add-on might
+      fail if conflicts are detected. This option works differently during
+      the update operation. For more information, see
+    [`UpdateAddon`](https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdateAddon.html).
 
     If you don't currently have the self-managed version of the add-on
     installed on your cluster, the Amazon EKS add-on is installed. Amazon
@@ -2546,8 +2530,7 @@ class CreateAddonInputDict(TypedDict, total=False):
     """
     The version of the add-on. The version must match one of the versions
     returned by
-    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html)
-    .
+    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html).
     """
     service_account_role_arn: str | None
     """
@@ -2563,7 +2546,7 @@ class CreateAddonInputDict(TypedDict, total=False):
         To specify an existing IAM role, you must have an IAM OpenID Connect
         (OIDC) provider created for your cluster. For more information, see
         [Enabling IAM roles for service accounts on your
-        cluster](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html)
+    cluster](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html)
         in the *Amazon EKS User Guide*.
     """
     resolve_conflicts: str | None
@@ -2571,22 +2554,19 @@ class CreateAddonInputDict(TypedDict, total=False):
     How to resolve field value conflicts for an Amazon EKS add-on. Conflicts
     are handled based on the value you choose:
 
-    - **None** -- If the self-managed version of the add-on is installed on
+    - **None** – If the self-managed version of the add-on is installed on
       your cluster, Amazon EKS doesn't change the value. Creation of the
       add-on might fail.
-
-    - **Overwrite** -- If the self-managed version of the add-on is
-      installed on your cluster and the Amazon EKS default value is
-      different than the existing value, Amazon EKS changes the value to the
-      Amazon EKS default value.
-
-    - **Preserve** -- This is similar to the NONE option. If the
-      self-managed version of the add-on is installed on your cluster Amazon
-      EKS doesn't change the add-on resource properties. Creation of the
-      add-on might fail if conflicts are detected. This option works
-      differently during the update operation. For more information, see
-      [`UpdateAddon`](https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdateAddon.html)
-      .
+    - **Overwrite** – If the self-managed version of the add-on is installed
+      on your cluster and the Amazon EKS default value is different than the
+      existing value, Amazon EKS changes the value to the Amazon EKS default
+      value.
+    - **Preserve** – This is similar to the NONE option. If the self-managed
+      version of the add-on is installed on your cluster Amazon EKS doesn't
+      change the add-on resource properties. Creation of the add-on might
+      fail if conflicts are detected. This option works differently during
+      the update operation. For more information, see
+    [`UpdateAddon`](https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdateAddon.html).
 
     If you don't currently have the self-managed version of the add-on
     installed on your cluster, the Amazon EKS add-on is installed. Amazon
@@ -2679,12 +2659,10 @@ class CreateCapabilityInput(_SerdeShape):
     """
     The type of capability to create. Valid values are:
 
-    - `ACK` -- Amazon Web Services Controllers for Kubernetes (ACK), which
+    - `ACK` – Amazon Web Services Controllers for Kubernetes (ACK), which
       lets you manage resources directly from Kubernetes.
-
-    - `ARGOCD` -- Argo CD for GitOps-based continuous delivery.
-
-    - `KRO` -- Kube Resource Orchestrator (KRO) for composing and managing
+    - `ARGOCD` – Argo CD for GitOps-based continuous delivery.
+    - `KRO` – Kube Resource Orchestrator (KRO) for composing and managing
       custom Kubernetes resources.
     """
     role_arn: str | None = ...
@@ -2716,23 +2694,17 @@ class CreateCapabilityInput(_SerdeShape):
 
     The following basic restrictions apply to tags:
 
-    - Maximum number of tags per resource -- 50
-
+    - Maximum number of tags per resource – 50
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
-    - Maximum key length -- 128 Unicode characters in UTF-8
-
-    - Maximum value length -- 256 Unicode characters in UTF-8
-
+    - Maximum key length – 128 Unicode characters in UTF-8
+    - Maximum value length – 256 Unicode characters in UTF-8
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -2781,12 +2753,10 @@ class CreateCapabilityInputDict(TypedDict, total=False):
     """
     The type of capability to create. Valid values are:
 
-    - `ACK` -- Amazon Web Services Controllers for Kubernetes (ACK), which
+    - `ACK` – Amazon Web Services Controllers for Kubernetes (ACK), which
       lets you manage resources directly from Kubernetes.
-
-    - `ARGOCD` -- Argo CD for GitOps-based continuous delivery.
-
-    - `KRO` -- Kube Resource Orchestrator (KRO) for composing and managing
+    - `ARGOCD` – Argo CD for GitOps-based continuous delivery.
+    - `KRO` – Kube Resource Orchestrator (KRO) for composing and managing
       custom Kubernetes resources.
     """
     role_arn: Required[str]
@@ -2820,23 +2790,17 @@ class CreateCapabilityInputDict(TypedDict, total=False):
 
     The following basic restrictions apply to tags:
 
-    - Maximum number of tags per resource -- 50
-
+    - Maximum number of tags per resource – 50
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
-    - Maximum key length -- 128 Unicode characters in UTF-8
-
-    - Maximum value length -- 256 Unicode characters in UTF-8
-
+    - Maximum key length – 128 Unicode characters in UTF-8
+    - Maximum value length – 256 Unicode characters in UTF-8
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -2951,7 +2915,7 @@ class CreateClusterInput(_SerdeShape):
     API operations on your behalf. For more information, see [Amazon EKS
     Service IAM
     Role](https://docs.aws.amazon.com/eks/latest/userguide/service_IAM_role.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     resources_vpc_config: VpcConfigRequest | None = ...
     """
@@ -2974,7 +2938,9 @@ class CreateClusterInput(_SerdeShape):
     aren't exported to CloudWatch Logs . For more information, see [Amazon
     EKS Cluster control plane
     logs](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
 
     Note:
         CloudWatch Logs ingestion, archive storage, and data scanning rates
@@ -3003,8 +2969,8 @@ class CreateClusterInput(_SerdeShape):
     cluster on an Outpost, review [Local clusters for Amazon EKS on Amazon
     Web Services
     Outposts](https://docs.aws.amazon.com/eks/latest/userguide/eks-outposts-local-cluster-overview.html)
-    in the *Amazon EKS User Guide*. This object isn't available for
-    creating Amazon EKS clusters on the Amazon Web Services cloud.
+    in the *Amazon EKS User Guide*. This object isn't available for creating
+    Amazon EKS clusters on the Amazon Web Services cloud.
     """
     access_config: CreateAccessConfigRequest | None = ...
     """The access configuration for the cluster."""
@@ -3046,7 +3012,9 @@ class CreateClusterInput(_SerdeShape):
     EKS, see [Learn about Amazon Application Recovery Controller (ARC) Zonal
     Shift in Amazon
     EKS](https://docs.aws.amazon.com/eks/latest/userguide/zone-shift.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
     """
     remote_network_config: RemoteNetworkConfigRequest | None = ...
     """
@@ -3113,7 +3081,7 @@ class CreateClusterInputDict(TypedDict, total=False):
     API operations on your behalf. For more information, see [Amazon EKS
     Service IAM
     Role](https://docs.aws.amazon.com/eks/latest/userguide/service_IAM_role.html)
-    in the Amazon EKS User Guide .
+    in the **Amazon EKS User Guide** .
     """
     resources_vpc_config: Required[VpcConfigRequest | VpcConfigRequestDict]
     """
@@ -3138,7 +3106,9 @@ class CreateClusterInputDict(TypedDict, total=False):
     aren't exported to CloudWatch Logs . For more information, see [Amazon
     EKS Cluster control plane
     logs](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
 
     Note:
         CloudWatch Logs ingestion, archive storage, and data scanning rates
@@ -3167,8 +3137,8 @@ class CreateClusterInputDict(TypedDict, total=False):
     cluster on an Outpost, review [Local clusters for Amazon EKS on Amazon
     Web Services
     Outposts](https://docs.aws.amazon.com/eks/latest/userguide/eks-outposts-local-cluster-overview.html)
-    in the *Amazon EKS User Guide*. This object isn't available for
-    creating Amazon EKS clusters on the Amazon Web Services cloud.
+    in the *Amazon EKS User Guide*. This object isn't available for creating
+    Amazon EKS clusters on the Amazon Web Services cloud.
     """
     access_config: CreateAccessConfigRequest | CreateAccessConfigRequestDict | None
     """The access configuration for the cluster."""
@@ -3210,7 +3180,9 @@ class CreateClusterInputDict(TypedDict, total=False):
     EKS, see [Learn about Amazon Application Recovery Controller (ARC) Zonal
     Shift in Amazon
     EKS](https://docs.aws.amazon.com/eks/latest/userguide/zone-shift.html)
-    in the Amazon EKS User Guide .
+    in the
+
+    **Amazon EKS User Guide** .
     """
     remote_network_config: (
         RemoteNetworkConfigRequest | RemoteNetworkConfigRequestDict | None
@@ -3324,8 +3296,8 @@ class CreateEksAnywhereSubscriptionInput(_SerdeShape):
     """
     The metadata for a subscription to assist with categorization and
     organization. Each tag consists of a key and an optional value.
-    Subscription tags don't propagate to any other resources associated
-    with the subscription.
+    Subscription tags don't propagate to any other resources associated with
+    the subscription.
     """
 
 class CreateEksAnywhereSubscriptionInputDict(TypedDict, total=False):
@@ -3375,8 +3347,8 @@ class CreateEksAnywhereSubscriptionInputDict(TypedDict, total=False):
     """
     The metadata for a subscription to assist with categorization and
     organization. Each tag consists of a key and an optional value.
-    Subscription tags don't propagate to any other resources associated
-    with the subscription.
+    Subscription tags don't propagate to any other resources associated with
+    the subscription.
     """
 
 @dataclass(kw_only=True)
@@ -3524,10 +3496,9 @@ class CreateNodegroupInput(_SerdeShape):
     """
     The subnets to use for the Auto Scaling group that is created for your
     node group. If you specify `launchTemplate`, then don't specify
-    ` `[`SubnetId`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html)` `
-    in your launch template, or the node group deployment will fail. For
-    more information about using launch templates with Amazon EKS, see
-    [Customizing managed nodes with launch
+    ` SubnetId ` in your launch template, or the node group deployment will
+    fail. For more information about using launch templates with Amazon EKS,
+    see [Customizing managed nodes with launch
     templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html)
     in the *Amazon EKS User Guide*.
     """
@@ -3552,8 +3523,8 @@ class CreateNodegroupInput(_SerdeShape):
     ami_type: str | None = ...
     """
     The AMI type for your node group. If you specify `launchTemplate`, and
-    your launch template uses a custom AMI, then don't specify `amiType`,
-    or the node group deployment will fail. If your launch template uses a
+    your launch template uses a custom AMI, then don't specify `amiType`, or
+    the node group deployment will fail. If your launch template uses a
     Windows custom AMI, then add `eks:kube-proxy-windows` to your Windows
     nodes `rolearn` in the `aws-auth` `ConfigMap`. For more information
     about using launch templates with Amazon EKS, see [Customizing managed
@@ -3581,12 +3552,10 @@ class CreateNodegroupInput(_SerdeShape):
     create an IAM role for those nodes to use when they are launched. For
     more information, see [Amazon EKS node IAM
     role](https://docs.aws.amazon.com/eks/latest/userguide/create-node-role.html)
-    in the Amazon EKS User Guide . If you specify `launchTemplate`, then
-    don't specify
-    ` `[`IamInstanceProfile`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IamInstanceProfile.html)` `
-    in your launch template, or the node group deployment will fail. For
-    more information about using launch templates with Amazon EKS, see
-    [Customizing managed nodes with launch
+    in the **Amazon EKS User Guide** . If you specify `launchTemplate`, then
+    don't specify ` IamInstanceProfile ` in your launch template, or the
+    node group deployment will fail. For more information about using launch
+    templates with Amazon EKS, see [Customizing managed nodes with launch
     templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html)
     in the *Amazon EKS User Guide*.
     """
@@ -3647,8 +3616,8 @@ class CreateNodegroupInput(_SerdeShape):
     release_version: str | None = ...
     """
     The AMI version of the Amazon EKS optimized AMI to use with your node
-    group. By default, the latest available AMI version for the node
-    group's current Kubernetes version is used. For information about Linux
+    group. By default, the latest available AMI version for the node group's
+    current Kubernetes version is used. For information about Linux
     versions, see [Amazon EKS optimized Amazon Linux AMI
     versions](https://docs.aws.amazon.com/eks/latest/userguide/eks-linux-ami-versions.html)
     in the *Amazon EKS User Guide*. Amazon EKS managed node groups support
@@ -3700,10 +3669,9 @@ class CreateNodegroupInputDict(TypedDict, total=False):
     """
     The subnets to use for the Auto Scaling group that is created for your
     node group. If you specify `launchTemplate`, then don't specify
-    ` `[`SubnetId`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html)` `
-    in your launch template, or the node group deployment will fail. For
-    more information about using launch templates with Amazon EKS, see
-    [Customizing managed nodes with launch
+    ` SubnetId ` in your launch template, or the node group deployment will
+    fail. For more information about using launch templates with Amazon EKS,
+    see [Customizing managed nodes with launch
     templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html)
     in the *Amazon EKS User Guide*.
     """
@@ -3728,8 +3696,8 @@ class CreateNodegroupInputDict(TypedDict, total=False):
     ami_type: str | None
     """
     The AMI type for your node group. If you specify `launchTemplate`, and
-    your launch template uses a custom AMI, then don't specify `amiType`,
-    or the node group deployment will fail. If your launch template uses a
+    your launch template uses a custom AMI, then don't specify `amiType`, or
+    the node group deployment will fail. If your launch template uses a
     Windows custom AMI, then add `eks:kube-proxy-windows` to your Windows
     nodes `rolearn` in the `aws-auth` `ConfigMap`. For more information
     about using launch templates with Amazon EKS, see [Customizing managed
@@ -3757,12 +3725,10 @@ class CreateNodegroupInputDict(TypedDict, total=False):
     create an IAM role for those nodes to use when they are launched. For
     more information, see [Amazon EKS node IAM
     role](https://docs.aws.amazon.com/eks/latest/userguide/create-node-role.html)
-    in the Amazon EKS User Guide . If you specify `launchTemplate`, then
-    don't specify
-    ` `[`IamInstanceProfile`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IamInstanceProfile.html)` `
-    in your launch template, or the node group deployment will fail. For
-    more information about using launch templates with Amazon EKS, see
-    [Customizing managed nodes with launch
+    in the **Amazon EKS User Guide** . If you specify `launchTemplate`, then
+    don't specify ` IamInstanceProfile ` in your launch template, or the
+    node group deployment will fail. For more information about using launch
+    templates with Amazon EKS, see [Customizing managed nodes with launch
     templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html)
     in the *Amazon EKS User Guide*.
     """
@@ -3825,8 +3791,8 @@ class CreateNodegroupInputDict(TypedDict, total=False):
     release_version: str | None
     """
     The AMI version of the Amazon EKS optimized AMI to use with your node
-    group. By default, the latest available AMI version for the node
-    group's current Kubernetes version is used. For information about Linux
+    group. By default, the latest available AMI version for the node group's
+    current Kubernetes version is used. For information about Linux
     versions, see [Amazon EKS optimized Amazon Linux AMI
     versions](https://docs.aws.amazon.com/eks/latest/userguide/eks-linux-ami-versions.html)
     in the *Amazon EKS User Guide*. Amazon EKS managed node groups support
@@ -3904,23 +3870,17 @@ class CreatePodIdentityAssociationInput(_SerdeShape):
 
     The following basic restrictions apply to tags:
 
-    - Maximum number of tags per resource -- 50
-
+    - Maximum number of tags per resource – 50
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
-    - Maximum key length -- 128 Unicode characters in UTF-8
-
-    - Maximum value length -- 256 Unicode characters in UTF-8
-
+    - Maximum key length – 128 Unicode characters in UTF-8
+    - Maximum value length – 256 Unicode characters in UTF-8
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -3958,11 +3918,11 @@ class CreatePodIdentityAssociationInput(_SerdeShape):
     When you run applications on Amazon EKS, your application might need to
     access Amazon Web Services resources from a different role that exists
     in the same or different Amazon Web Services account. For example, your
-    application running in "Account A" might need to access resources, such
-    as Amazon S3 buckets in "Account B" or within "Account A" itself. You
+    application running in “Account A” might need to access resources, such
+    as Amazon S3 buckets in “Account B” or within “Account A” itself. You
     can create a association to access Amazon Web Services resources in
-    "Account B" by creating two IAM roles: a role in "Account A" and a role
-    in "Account B" (which can be the same or different account), each with
+    “Account B” by creating two IAM roles: a role in “Account A” and a role
+    in “Account B” (which can be the same or different account), each with
     the necessary trust and permission policies. After you provide these
     roles in the *IAM role* and *Target IAM role* fields, EKS will perform
     role chaining to ensure your application gets the required permissions.
@@ -3983,7 +3943,6 @@ class CreatePodIdentityAssociationInput(_SerdeShape):
 
     - **Session tags:** When using this policy, `disableSessionTags` must be
       set to `true`.
-
     - **Target role permissions:** If you specify both a `TargetRoleArn` and
       a policy, the policy restrictions apply only to the target role's
       permissions, not to the initial role used for assuming the target
@@ -4050,23 +4009,17 @@ class CreatePodIdentityAssociationInputDict(TypedDict, total=False):
 
     The following basic restrictions apply to tags:
 
-    - Maximum number of tags per resource -- 50
-
+    - Maximum number of tags per resource – 50
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
-    - Maximum key length -- 128 Unicode characters in UTF-8
-
-    - Maximum value length -- 256 Unicode characters in UTF-8
-
+    - Maximum key length – 128 Unicode characters in UTF-8
+    - Maximum value length – 256 Unicode characters in UTF-8
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -4104,11 +4057,11 @@ class CreatePodIdentityAssociationInputDict(TypedDict, total=False):
     When you run applications on Amazon EKS, your application might need to
     access Amazon Web Services resources from a different role that exists
     in the same or different Amazon Web Services account. For example, your
-    application running in "Account A" might need to access resources, such
-    as Amazon S3 buckets in "Account B" or within "Account A" itself. You
+    application running in “Account A” might need to access resources, such
+    as Amazon S3 buckets in “Account B” or within “Account A” itself. You
     can create a association to access Amazon Web Services resources in
-    "Account B" by creating two IAM roles: a role in "Account A" and a role
-    in "Account B" (which can be the same or different account), each with
+    “Account B” by creating two IAM roles: a role in “Account A” and a role
+    in “Account B” (which can be the same or different account), each with
     the necessary trust and permission policies. After you provide these
     roles in the *IAM role* and *Target IAM role* fields, EKS will perform
     role chaining to ensure your application gets the required permissions.
@@ -4129,7 +4082,6 @@ class CreatePodIdentityAssociationInputDict(TypedDict, total=False):
 
     - **Session tags:** When using this policy, `disableSessionTags` must be
       set to `true`.
-
     - **Target role permissions:** If you specify both a `TargetRoleArn` and
       a policy, the policy restrictions apply only to the target role's
       permissions, not to the initial role used for assuming the target
@@ -4217,8 +4169,7 @@ class DeleteAddonInput(_SerdeShape):
     addon_name: str | None = ...
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    .
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
     """
     preserve: bool | None = ...
     """
@@ -4235,8 +4186,7 @@ class DeleteAddonInputDict(TypedDict, total=False):
     addon_name: Required[str]
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    .
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
     """
     preserve: bool | None
     """
@@ -4609,8 +4559,7 @@ class DescribeAddonConfigurationInput(_SerdeShape):
     """
     The version of the add-on. The version must match one of the versions
     returned by
-    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html)
-    .
+    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html).
     """
 
 class DescribeAddonConfigurationInputDict(TypedDict, total=False):
@@ -4625,8 +4574,7 @@ class DescribeAddonConfigurationInputDict(TypedDict, total=False):
     """
     The version of the add-on. The version must match one of the versions
     returned by
-    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html)
-    .
+    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html).
     """
 
 @dataclass(kw_only=True)
@@ -4639,8 +4587,7 @@ class DescribeAddonConfigurationOutput(_SerdeShape):
     """
     The version of the add-on. The version must match one of the versions
     returned by
-    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html)
-    .
+    [`DescribeAddonVersions`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeAddonVersions.html).
     """
     configuration_schema: str | None = ...
     """
@@ -4670,8 +4617,7 @@ class DescribeAddonInput(_SerdeShape):
     addon_name: str | None = ...
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    .
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
     """
 
 class DescribeAddonInputDict(TypedDict, total=False):
@@ -4682,8 +4628,7 @@ class DescribeAddonInputDict(TypedDict, total=False):
     addon_name: Required[str]
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    .
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
     """
 
 @dataclass(kw_only=True)
@@ -4728,15 +4673,14 @@ class DescribeAddonVersionsInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     addon_name: str | None = ...
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    .
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
     """
     types: list[str] | None = ...
     """
@@ -4777,15 +4721,14 @@ class DescribeAddonVersionsInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     addon_name: str | None
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    .
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
     """
     types: Sequence[str] | None
     """
@@ -4820,9 +4763,9 @@ class DescribeAddonVersionsOutput(_SerdeShape):
     results. This value is `null` when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -5239,8 +5182,8 @@ class DescribeUpdateInput(_SerdeShape):
     addon_name: str | None = ...
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    . This parameter is required if the update is an add-on update.
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
+    This parameter is required if the update is an add-on update.
     """
     capability_name: str | None = ...
     """The name of the capability for which you want to describe updates."""
@@ -5260,8 +5203,8 @@ class DescribeUpdateInputDict(TypedDict, total=False):
     addon_name: str | None
     """
     The name of the add-on. The name must match one of the names returned by
-    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html)
-    . This parameter is required if the update is an add-on update.
+    [`ListAddons`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html).
+    This parameter is required if the update is an add-on update.
     """
     capability_name: str | None
     """The name of the capability for which you want to describe updates."""
@@ -5534,9 +5477,9 @@ class EncryptionConfig(_SerdeShape):
     resources: list[str] | None = ...
     """
     Warning:
-        Amazon EKS encrypts all Kubernetes API data with envelope encryption by
-        default for clusters running Kubernetes version 1.28 or higher, so this
-        field no longer affects which resources are encrypted.
+        Amazon EKS encrypts all Kubernetes API data with envelope encryption
+        by default for clusters running Kubernetes version 1.28 or higher,
+        so this field no longer affects which resources are encrypted.
 
     Specifies the resources to be encrypted. The only supported value is
     `secrets`.
@@ -5553,9 +5496,9 @@ class EncryptionConfigDict(TypedDict, total=False):
     resources: Sequence[str] | None
     """
     Warning:
-        Amazon EKS encrypts all Kubernetes API data with envelope encryption by
-        default for clusters running Kubernetes version 1.28 or higher, so this
-        field no longer affects which resources are encrypted.
+        Amazon EKS encrypts all Kubernetes API data with envelope encryption
+        by default for clusters running Kubernetes version 1.28 or higher,
+        so this field no longer affects which resources are encrypted.
 
     Specifies the resources to be encrypted. The only supported value is
     `secrets`.
@@ -5595,22 +5538,16 @@ class ErrorDetail(_SerdeShape):
 
     - **SubnetNotFound**: We couldn't find one of the subnets associated
       with the cluster.
-
-    - **SecurityGroupNotFound**: We couldn't find one of the security
-      groups associated with the cluster.
-
+    - **SecurityGroupNotFound**: We couldn't find one of the security groups
+      associated with the cluster.
     - **EniLimitReached**: You have reached the elastic network interface
       limit for your account.
-
     - **IpNotAvailable**: A subnet associated with the cluster doesn't have
       any available IP addresses.
-
     - **AccessDenied**: You don't have permissions to perform the specified
       operation.
-
     - **OperationNotPermitted**: The service role associated with the
       cluster doesn't have the required access permissions for Amazon EKS.
-
     - **VpcIdNotFound**: We couldn't find the VPC associated with the
       cluster.
     """
@@ -5952,11 +5889,9 @@ class InsightsFilter(_SerdeShape):
     - `UPGRADE_READINESS`: Amazon EKS identifies issues that could impact
       your ability to upgrade to new versions of Kubernetes. These are
       called upgrade insights.
-
     - `MISCONFIGURATION`: Amazon EKS identifies misconfiguration in your EKS
       Hybrid Nodes setup that could impair functionality of your cluster or
       workloads. These are called configuration insights.
-
     - `CA_ROTATION`: Amazon EKS identifies issues that could impact your
       ability to complete a cluster certificate authority (CA) rotation.
       These are called CA rotation insights.
@@ -5977,11 +5912,9 @@ class InsightsFilterDict(TypedDict, total=False):
     - `UPGRADE_READINESS`: Amazon EKS identifies issues that could impact
       your ability to upgrade to new versions of Kubernetes. These are
       called upgrade insights.
-
     - `MISCONFIGURATION`: Amazon EKS identifies misconfiguration in your EKS
       Hybrid Nodes setup that could impair functionality of your cluster or
       workloads. These are called configuration insights.
-
     - `CA_ROTATION`: Amazon EKS identifies issues that could impact your
       ability to complete a cluster certificate authority (CA) rotation.
       These are called CA rotation insights.
@@ -6158,72 +6091,57 @@ class Issue(_SerdeShape):
     - **AccessDenied**: Amazon EKS or one or more of your managed nodes is
       failing to authenticate or authorize with your Kubernetes cluster API
       server.
-
     - **AsgInstanceLaunchFailures**: Your Auto Scaling group is experiencing
       failures while attempting to launch instances.
-
     - **AutoScalingGroupNotFound**: We couldn't find the Auto Scaling group
       associated with the managed node group. You may be able to recreate an
       Auto Scaling group with the same settings to recover.
-
     - **ClusterUnreachable**: Amazon EKS or one or more of your managed
       nodes is unable to to communicate with your Kubernetes cluster API
       server. This can happen if there are network disruptions or if API
       servers are timing out processing requests.
-
     - **Ec2InstanceTypeDoesNotExist**: One or more of the supplied Amazon
       EC2 instance types do not exist. Amazon EKS checked for the instance
       types that you provided in this Amazon Web Services Region, and one or
       more aren't available.
-
     - **Ec2LaunchTemplateNotFound**: We couldn't find the Amazon EC2 launch
       template for your managed node group. You may be able to recreate a
       launch template with the same settings to recover.
-
     - **Ec2LaunchTemplateVersionMismatch**: The Amazon EC2 launch template
       version for your managed node group does not match the version that
       Amazon EKS created. You may be able to revert to the version that
       Amazon EKS created to recover.
-
     - **Ec2SecurityGroupDeletionFailure**: We could not delete the remote
       access security group for your managed node group. Remove any
       dependencies from the security group.
-
     - **Ec2SecurityGroupNotFound**: We couldn't find the cluster security
       group for the cluster. You must recreate your cluster.
-
     - **Ec2SubnetInvalidConfiguration**: One or more Amazon EC2 subnets
       specified for a node group do not automatically assign public IP
       addresses to instances launched into it. If you want your instances to
       be assigned a public IP address, then you need to enable the
       `auto-assign public IP address` setting for the subnet. See [Modifying
       the public `IPv4` addressing attribute for your
-      subnet](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html#subnet-public-ip)
+    subnet](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html#subnet-public-ip)
       in the *Amazon VPC User Guide*.
-
     - **IamInstanceProfileNotFound**: We couldn't find the IAM instance
       profile for your managed node group. You may be able to recreate an
       instance profile with the same settings to recover.
-
     - **IamNodeRoleNotFound**: We couldn't find the IAM role for your
       managed node group. You may be able to recreate an IAM role with the
       same settings to recover.
-
     - **InstanceLimitExceeded**: Your Amazon Web Services account is unable
       to launch any more instances of the specified instance type. You may
       be able to request an Amazon EC2 instance limit increase to recover.
-
     - **InsufficientFreeAddresses**: One or more of the subnets associated
       with your managed node group does not have enough available IP
       addresses for new nodes.
-
     - **InternalFailure**: These errors are usually caused by an Amazon EKS
       server-side issue.
-
     - **NodeCreationFailure**: Your launched instances are unable to
       register with your Amazon EKS cluster. Common causes of this failure
       are insufficient [node IAM
-      role](https://docs.aws.amazon.com/eks/latest/userguide/create-node-role.html)
+    role](https://docs.aws.amazon.com/eks/latest/userguide/create-node-role.html)
       permissions or lack of outbound internet access for the nodes.
     """
     message: str | None = ...
@@ -6359,25 +6277,23 @@ class KubernetesNetworkConfigRequest(_SerdeShape):
 
     - Within one of the following private IP address blocks: `10.0.0.0/8`,
       `172.16.0.0/12`, or `192.168.0.0/16`.
-
     - Doesn't overlap with any CIDR block assigned to the VPC that you
       selected for VPC.
-
     - Between `/24` and `/12`.
 
     Warning:
-        You can only specify a custom CIDR block when you create a cluster. You
-        can't change this value after the cluster is created.
+        You can only specify a custom CIDR block when you create a cluster.
+        You can't change this value after the cluster is created.
     """
     ip_family: str | None = ...
     """
     Specify which IP family is used to assign Kubernetes pod and service IP
     addresses. If you don't specify a value, `ipv4` is used by default. You
-    can only specify an IP family when you create a cluster and can't
-    change this value once the cluster is created. If you specify `ipv6`,
-    the VPC and subnets that you specify for cluster creation must have both
-    `IPv4` and `IPv6` CIDR blocks assigned to them. You can't specify
-    `ipv6` for clusters in China Regions.
+    can only specify an IP family when you create a cluster and can't change
+    this value once the cluster is created. If you specify `ipv6`, the VPC
+    and subnets that you specify for cluster creation must have both `IPv4`
+    and `IPv6` CIDR blocks assigned to them. You can't specify `ipv6` for
+    clusters in China Regions.
 
     You can only specify `ipv6` for `1.21` and later clusters that use
     version `1.10.1` or later of the Amazon VPC CNI add-on. If you specify
@@ -6411,25 +6327,23 @@ class KubernetesNetworkConfigRequestDict(TypedDict, total=False):
 
     - Within one of the following private IP address blocks: `10.0.0.0/8`,
       `172.16.0.0/12`, or `192.168.0.0/16`.
-
     - Doesn't overlap with any CIDR block assigned to the VPC that you
       selected for VPC.
-
     - Between `/24` and `/12`.
 
     Warning:
-        You can only specify a custom CIDR block when you create a cluster. You
-        can't change this value after the cluster is created.
+        You can only specify a custom CIDR block when you create a cluster.
+        You can't change this value after the cluster is created.
     """
     ip_family: str | None
     """
     Specify which IP family is used to assign Kubernetes pod and service IP
     addresses. If you don't specify a value, `ipv4` is used by default. You
-    can only specify an IP family when you create a cluster and can't
-    change this value once the cluster is created. If you specify `ipv6`,
-    the VPC and subnets that you specify for cluster creation must have both
-    `IPv4` and `IPv6` CIDR blocks assigned to them. You can't specify
-    `ipv6` for clusters in China Regions.
+    can only specify an IP family when you create a cluster and can't change
+    this value once the cluster is created. If you specify `ipv6`, the VPC
+    and subnets that you specify for cluster creation must have both `IPv4`
+    and `IPv6` CIDR blocks assigned to them. You can't specify `ipv6` for
+    clusters in China Regions.
 
     You can only specify `ipv6` for `1.21` and later clusters that use
     version `1.10.1` or later of the Amazon VPC CNI add-on. If you specify
@@ -6524,16 +6438,13 @@ class LaunchTemplateSpecification(_SerdeShape):
     """
     An object representing a node group launch template specification. The
     launch template can't include
-    [`SubnetId`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html)
-    ,
-    [`IamInstanceProfile`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IamInstanceProfile.html)
-    ,
-    [`RequestSpotInstances`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html)
-    ,
-    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html)
-    , or
-    [`TerminateInstances`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TerminateInstances.html)
-    , or the node group deployment or update will fail. For more information
+    [`SubnetId`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateNetworkInterface.html),
+    [`IamInstanceProfile`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IamInstanceProfile.html),
+    [`RequestSpotInstances`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html),
+    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html),
+    or
+    [`TerminateInstances`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TerminateInstances.html),
+    or the node group deployment or update will fail. For more information
     about launch templates, see
     [`CreateLaunchTemplate`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateLaunchTemplate.html)
     in the Amazon EC2 API Reference. For more information about using launch
@@ -6636,9 +6547,9 @@ class ListAccessEntriesInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListAccessEntriesInputDict(TypedDict, total=False):
@@ -6670,9 +6581,9 @@ class ListAccessEntriesInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -6690,9 +6601,9 @@ class ListAccessEntriesOutput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -6724,9 +6635,9 @@ class ListAccessPoliciesInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListAccessPoliciesInputDict(TypedDict, total=False):
@@ -6750,9 +6661,9 @@ class ListAccessPoliciesInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -6761,8 +6672,8 @@ class ListAccessPoliciesOutput(_SerdeShape):
 
     access_policies: list[AccessPolicy] | None = ...
     """
-    The list of available access policies. You can't view the contents of
-    an access policy using the API. To view the contents, see [Access policy
+    The list of available access policies. You can't view the contents of an
+    access policy using the API. To view the contents, see [Access policy
     permissions](https://docs.aws.amazon.com/eks/latest/userguide/access-policies.html#access-policy-permissions)
     in the *Amazon EKS User Guide*.
     """
@@ -6775,9 +6686,9 @@ class ListAccessPoliciesOutput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -6811,9 +6722,9 @@ class ListAddonsInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListAddonsInputDict(TypedDict, total=False):
@@ -6839,9 +6750,9 @@ class ListAddonsInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -6858,9 +6769,9 @@ class ListAddonsOutput(_SerdeShape):
     when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -6896,9 +6807,9 @@ class ListAssociatedAccessPoliciesInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListAssociatedAccessPoliciesInputDict(TypedDict, total=False):
@@ -6926,9 +6837,9 @@ class ListAssociatedAccessPoliciesInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -6948,9 +6859,9 @@ class ListAssociatedAccessPoliciesOutput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     associated_access_policies: list[AssociatedAccessPolicy] | None = ...
     """The list of access policies associated with the access entry."""
@@ -7055,9 +6966,9 @@ class ListCertificateAuthoritiesInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListCertificateAuthoritiesInputDict(TypedDict, total=False):
@@ -7080,9 +6991,9 @@ class ListCertificateAuthoritiesInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -7104,9 +7015,9 @@ class ListCertificateAuthoritiesOutput(_SerdeShape):
     there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -7138,15 +7049,15 @@ class ListClustersInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     include: list[str] | None = ...
     """
     Indicates whether external clusters are included in the returned list.
     Use '`all`' to return
-    <https://docs.aws.amazon.com/eks/latest/userguide/eks-connector.html>connected
+    [https://docs.aws.amazon.com/eks/latest/userguide/eks-connector.html](https://docs.aws.amazon.com/eks/latest/userguide/eks-connector.html)connected
     clusters, or blank to return only Amazon EKS clusters. '`all`' must be
     in lowercase otherwise an error occurs.
     """
@@ -7172,15 +7083,15 @@ class ListClustersInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     include: Sequence[str] | None
     """
     Indicates whether external clusters are included in the returned list.
     Use '`all`' to return
-    <https://docs.aws.amazon.com/eks/latest/userguide/eks-connector.html>connected
+    [https://docs.aws.amazon.com/eks/latest/userguide/eks-connector.html](https://docs.aws.amazon.com/eks/latest/userguide/eks-connector.html)connected
     clusters, or blank to return only Amazon EKS clusters. '`all`' must be
     in lowercase otherwise an error occurs.
     """
@@ -7203,9 +7114,9 @@ class ListClustersOutput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -7316,9 +7227,9 @@ class ListFargateProfilesInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListFargateProfilesInputDict(TypedDict, total=False):
@@ -7344,9 +7255,9 @@ class ListFargateProfilesInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -7367,9 +7278,9 @@ class ListFargateProfilesOutput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -7403,9 +7314,9 @@ class ListIdentityProviderConfigsInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListIdentityProviderConfigsInputDict(TypedDict, total=False):
@@ -7431,9 +7342,9 @@ class ListIdentityProviderConfigsInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -7451,9 +7362,9 @@ class ListIdentityProviderConfigsOutput(_SerdeShape):
     `null` when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -7569,9 +7480,9 @@ class ListNodegroupsInput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListNodegroupsInputDict(TypedDict, total=False):
@@ -7597,9 +7508,9 @@ class ListNodegroupsInputDict(TypedDict, total=False):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -7617,9 +7528,9 @@ class ListNodegroupsOutput(_SerdeShape):
     no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -7662,9 +7573,9 @@ class ListPodIdentityAssociationsInput(_SerdeShape):
     results that returned the `nextToken` value.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListPodIdentityAssociationsInputDict(TypedDict, total=False):
@@ -7699,9 +7610,9 @@ class ListPodIdentityAssociationsInputDict(TypedDict, total=False):
     results that returned the `nextToken` value.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -7714,16 +7625,12 @@ class ListPodIdentityAssociationsOutput(_SerdeShape):
     cluster and match any filters that you provided.
 
     Each summary is simplified by removing these fields compared to the full
-    [`PodIdentityAssociation`](https://docs.aws.amazon.com/eks/latest/APIReference/API_PodIdentityAssociation.html)
-    :
+    [`PodIdentityAssociation`](https://docs.aws.amazon.com/eks/latest/APIReference/API_PodIdentityAssociation.html):
 
     - The IAM role: `roleArn`
-
     - The timestamp that the association was created at: `createdAt`
-
     - The most recent timestamp that the association was modified at:.
       `modifiedAt`
-
     - The tags on the association: `tags`
     """
     next_token: str | None = ...
@@ -7735,9 +7642,9 @@ class ListPodIdentityAssociationsOutput(_SerdeShape):
     when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is used only
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is used
+        only to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     response_metadata: ResponseMetadata = ...
     """

@@ -9,7 +9,6 @@ from . import schemas
 
 n0 = "com.amazonaws.bedrock"
 _me = "member"
-_smi = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _uA = "updatedAt"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -28,9 +27,7 @@ _jIo = "jobIdentifier"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _jN = "jobName"
-_sT = "smithy.api#idempotencyToken"
 _jA = "jobArn"
-_sL = "smithy.api#httpLabel"
 _cTr = "creationTime"
 _lMT = "lastModifiedTime"
 _fM = "failureMessage"
@@ -40,7 +37,6 @@ _nT = "nextToken"
 _sB = "sortBy"
 _sO = "sortOrder"
 _st = "status"
-_smithya = "smithy.api#sensitive"
 _d = "description"
 _n = "name"
 _ty = "type"
@@ -266,8 +262,7 @@ _RCag = "RagConfigs"
 _EIC = "EvaluationInferenceConfig"
 _rCag = "ragConfigs"
 _ABCPS = "AmazonBedrockControlPlaneService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJw = "aws.protocols#restJson1"
 _sBAm = "smithy.api#httpBearerAuth"
 
@@ -1378,8 +1373,7 @@ AMAZON_BEDROCK_CONTROL_PLANE_SERVICE: StaticSchema = (
     n0,
     _ABCPS,
     {
-        _aw: MappingProxyType({"name": "bedrock"}),
-        _aws: MappingProxyType({"sdkId": "Bedrock", "endpointPrefix": "bedrock"}),
+        _aw: MappingProxyType({"sdkId": "Bedrock", "endpointPrefix": "bedrock"}),
         _aJw: None,
         _sBAm: None,
     },

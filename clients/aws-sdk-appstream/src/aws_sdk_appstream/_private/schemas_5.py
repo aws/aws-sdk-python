@@ -244,10 +244,9 @@ _UTFSO = "UpdateThemeForStackOutput"
 _cUTFSRo = "com.amazonaws.appstream#UpdateThemeForStackResult"
 _UTFS = "UpdateThemeForStack"
 _PAPS = "PhotonAdminProxyService"
-_a = "aws.auth#sigv4"
-_sC = "smithy.protocols#rpcv2Cbor"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
+_sC = "smithy.protocols#rpcv2Cbor"
 
 IMAGE_BUILDER_AGENT_ACCESS_CONFIG_FOR_UPDATE: StaticSchema = (
     18,
@@ -1231,10 +1230,7 @@ PHOTON_ADMIN_PROXY_SERVICE: StaticSchema = (
     n0,
     _PAPS,
     {
-        _a: MappingProxyType({"name": "appstream"}),
-        _sC: None,
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "AppStream",
                 "arnNamespace": "appstream",
@@ -1243,5 +1239,7 @@ PHOTON_ADMIN_PROXY_SERVICE: StaticSchema = (
                 "endpointPrefix": "appstream2",
             }
         ),
+        _a_: None,
+        _sC: None,
     },
 )

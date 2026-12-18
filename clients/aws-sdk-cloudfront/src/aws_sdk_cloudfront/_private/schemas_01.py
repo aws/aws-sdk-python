@@ -34,7 +34,6 @@ _LMT = "LastModifiedTime"
 _ET = "ETag"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _IM = "IfMatch"
@@ -67,6 +66,7 @@ _CBa = "CacheBehaviors"
 _Comm = "Comment"
 _CTC = "CacheTagConfig"
 _HN = "HeaderName"
+_CCIPKF = "CannotChangeImmutablePublicKeyFields"
 _CUEWIU = "CannotUpdateEntityWhileInUse"
 _Ce = "Certificate"
 _CS = "CertificateSource"
@@ -84,7 +84,6 @@ _PDI = "PrimaryDistributionId"
 _Sta = "Staging"
 _CR = "CallerReference"
 _CT = "CommentType"
-_smithya = "smithy.api#sensitive"
 _RI = "ResourceId"
 _CFA = "ConnectionFunctionAssociation"
 _CMo = "ConnectionMode"
@@ -246,7 +245,6 @@ _ARN = "ARN"
 _IPIB = "InProgressInvalidationBatches"
 _CDO = "CopyDistributionOutput"
 _cCDRo = "com.amazonaws.cloudfront#CopyDistributionResult"
-_sP = "smithy.api#httpPayload"
 _DAE = "DistributionAlreadyExists"
 _IFLECAWCB = "IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior"
 _IQ = "InconsistentQuantities"
@@ -275,6 +273,15 @@ _IWACLI = "InvalidWebACLId"
 _MB = "MissingBody"
 _CD = "CopyDistribution"
 _SOr = "S3Origin"
+
+CANNOT_CHANGE_IMMUTABLE_PUBLIC_KEY_FIELDS: StaticSchema = (
+    18,
+    n0,
+    _CCIPKF,
+    {_sm: _c, _sE: 400},
+    (_Me,),
+    ((lambda: schemas.STRING, 0),),
+)
 
 CANNOT_UPDATE_ENTITY_WHILE_IN_USE: StaticSchema = (
     18,

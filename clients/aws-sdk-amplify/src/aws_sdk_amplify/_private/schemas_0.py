@@ -4,12 +4,9 @@ from types import MappingProxyType
 
 from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
-from . import schemas
-
 
 n0 = "com.amazonaws.amplify"
 _AT = "AccessToken"
-_s = "smithy.api#sensitive"
 _AJI = "ActiveJobId"
 _EM = "ErrorMessage"
 _BRE = "BadRequestException"
@@ -56,7 +53,6 @@ _AM = "AMPLIFY_MANAGED"
 _AMNC = "AMPLIFY_MANAGED_NO_COOKIES"
 _CC = "CacheConfig"
 _t = "type"
-_smi = "smithy.api#required"
 _CRA = "ComputeRoleArn"
 _CH = "CustomHeaders"
 _C = "Condition"
@@ -166,7 +162,6 @@ _EN = "EnvironmentName"
 _SN = "StackName"
 _CBEI = "CreateBackendEnvironmentInput"
 _cCBER = "com.amazonaws.amplify#CreateBackendEnvironmentRequest"
-_sL = "smithy.api#httpLabel"
 _eN = "environmentName"
 _sN = "stackName"
 _dA = "deploymentArtifacts"
@@ -213,15 +208,6 @@ _CB = "CreateBranch"
 _FN = "FileName"
 _MDH = "MD5Hash"
 _FM = "FileMap"
-_CDI = "CreateDeploymentInput"
-_cCDR = "com.amazonaws.amplify#CreateDeploymentRequest"
-_fM = "fileMap"
-_CDO = "CreateDeploymentOutput"
-_cCDRo = "com.amazonaws.amplify#CreateDeploymentResult"
-_jI = "jobId"
-_fUU = "fileUploadUrls"
-_zUU = "zipUploadUrl"
-_CDr = "CreateDeployment"
 
 ACCESS_TOKEN: StaticSchema = (3, n0, _AT, 4)
 
@@ -899,48 +885,3 @@ FILE_NAME: StaticSchema = (3, n0, _FN, 0)
 MD5_HASH: StaticSchema = (3, n0, _MDH, 0)
 
 FILE_MAP: StaticSchema = (17, n0, _FM, 0, (_k, _v), ((FILE_NAME, 0), (MD5_HASH, 0)))
-
-CREATE_DEPLOYMENT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CDI,
-    {_sSI: _cCDR, _smit: None},
-    (_aI, _bN, _fM),
-    ((APP_ID, 9), (BRANCH_NAME, 9), (FILE_MAP, 0)),
-)
-
-CREATE_DEPLOYMENT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CDO,
-    {_sSI: _cCDRo, _smith: None},
-    (_jI, _fUU, _zUU),
-    (
-        (lambda: schemas.JOB_ID, 0),
-        (lambda: schemas.FILE_UPLOAD_URLS, 1),
-        (lambda: schemas.UPLOAD_URL, 1),
-    ),
-)
-
-CREATE_DEPLOYMENT: StaticOperationSchema = (
-    23,
-    n0,
-    _CDr,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/apps/{appId}/branches/{branchName}/deployments",
-                "code": 200,
-            }
-        )
-    },
-    CREATE_DEPLOYMENT_INPUT,
-    CREATE_DEPLOYMENT_OUTPUT,
-    (
-        BAD_REQUEST_EXCEPTION,
-        INTERNAL_FAILURE_EXCEPTION,
-        LIMIT_EXCEEDED_EXCEPTION,
-        UNAUTHORIZED_EXCEPTION,
-    ),
-)

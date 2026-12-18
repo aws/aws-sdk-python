@@ -15,106 +15,208 @@ class HTTPAuthSchemeResolver:
     ) -> list[_smithy_core_interfaces_auth_AuthOption]:
         auth_options: list[_smithy_core_interfaces_auth_AuthOption] = []
 
-        if auth_parameters.operation == "AssociateSoftwareToken":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#AssociateSoftwareToken"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ChangePassword":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ChangePassword"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "CompleteWebAuthnRegistration":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#CompleteWebAuthnRegistration"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ConfirmDevice":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ConfirmDevice"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ConfirmForgotPassword":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ConfirmForgotPassword"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ConfirmSignUp":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ConfirmSignUp"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "DeleteUser":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#DeleteUser"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "DeleteUserAttributes":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#DeleteUserAttributes"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "DeleteWebAuthnCredential":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#DeleteWebAuthnCredential"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ForgetDevice":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ForgetDevice"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ForgotPassword":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ForgotPassword"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "GetDevice":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#GetDevice"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "GetTokensFromRefreshToken":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#GetTokensFromRefreshToken"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "GetUser":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#GetUser"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "GetUserAttributeVerificationCode":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#GetUserAttributeVerificationCode"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "GetUserAuthFactors":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#GetUserAuthFactors"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "GlobalSignOut":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#GlobalSignOut"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "InitiateAuth":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#InitiateAuth"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ListDevices":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ListDevices"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ListUserSessions":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ListUserSessions"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ListWebAuthnCredentials":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ListWebAuthnCredentials"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "ResendConfirmationCode":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#ResendConfirmationCode"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "RespondToAuthChallenge":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#RespondToAuthChallenge"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "RevokeToken":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#RevokeToken"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "RevokeUserSession":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#RevokeUserSession"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "SetUserMFAPreference":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#SetUserMFAPreference"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "SetUserSettings":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#SetUserSettings"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "SignUp":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#SignUp"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "StartWebAuthnRegistration":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#StartWebAuthnRegistration"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "UpdateAuthEventFeedback":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#UpdateAuthEventFeedback"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "UpdateDeviceStatus":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#UpdateDeviceStatus"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "UpdateUserAttributes":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#UpdateUserAttributes"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "VerifySoftwareToken":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#VerifySoftwareToken"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "VerifyUserAttribute":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentityprovider#VerifyUserAttribute"
+        ):
             return auth_options
 
         if (option := _generate_sigv4_option(auth_parameters)) is not None:

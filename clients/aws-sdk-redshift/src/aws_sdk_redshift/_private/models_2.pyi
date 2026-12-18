@@ -36,7 +36,7 @@ from ..models import (
 
 @dataclass(kw_only=True)
 class RevokeClusterSecurityGroupIngressInput(_SerdeShape):
-    """"""
+    """Dataclass for RevokeClusterSecurityGroupIngressInput structure."""
 
     cluster_security_group_name: str | None = ...
     """The name of the security Group from which to revoke the ingress rule."""
@@ -187,7 +187,7 @@ class RevokeEndpointAccessOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RevokeSnapshotAccessInput(_SerdeShape):
-    """"""
+    """Dataclass for RevokeSnapshotAccessInput structure."""
 
     snapshot_identifier: str | None = ...
     """The identifier of the snapshot that the account can no longer access."""
@@ -248,7 +248,7 @@ class RevokeSnapshotAccessOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RotateEncryptionKeyInput(_SerdeShape):
-    """"""
+    """Dataclass for RotateEncryptionKeyInput structure."""
 
     cluster_identifier: str | None = ...
     """
@@ -364,7 +364,7 @@ class ScheduledAction(_SerdeShape):
     A JSON format string of the Amazon Redshift API operation with input
     parameters.
 
-    \"`{\\"ResizeCluster\\":{\\"NodeType\\":\\"ra3.4xlarge\\",\\"ClusterIdentifier\\":\\"my-test-cluster\\",\\"NumberOfNodes\\":3}}`\".
+    "`{\\"ResizeCluster\\":{\\"NodeType\\":\\"ra3.4xlarge\\",\\"ClusterIdentifier\\":\\"my-test-cluster\\",\\"NumberOfNodes\\":3}}`".
     """
     schedule: str | None = ...
     """
@@ -372,12 +372,12 @@ class ScheduledAction(_SerdeShape):
     scheduled action. Schedule invocations must be separated by at least one
     hour.
 
-    Format of at expressions is \"`at(yyyy-mm-ddThh:mm:ss)`\". For example,
-    \"`at(2016-03-04T17:27:00)`\".
+    Format of at expressions is "`at(yyyy-mm-ddThh:mm:ss)`". For example,
+    "`at(2016-03-04T17:27:00)`".
 
     Format of cron expressions is
-    \"`cron(Minutes Hours Day-of-month Month Day-of-week Year)`\". For
-    example, \"`cron(0 10 ? * MON *)`\". For more information, see [Cron
+    "`cron(Minutes Hours Day-of-month Month Day-of-week Year)`". For
+    example, "`cron(0 10 ? * MON *)`". For more information, see [Cron
     Expressions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions)
     in the *Amazon CloudWatch Events User Guide*.
     """
@@ -387,8 +387,10 @@ class ScheduledAction(_SerdeShape):
     have permission to run the Amazon Redshift API operation in the
     scheduled action. This IAM role must allow the Amazon Redshift scheduler
     (Principal scheduler.redshift.amazonaws.com) to assume permissions on
-    your behalf. For more information about the IAM role to use with the
-    Amazon Redshift scheduler, see [Using Identity-Based Policies for Amazon
+    your behalf.
+
+    For more information about the IAM role to use with the Amazon Redshift
+    scheduler, see [Using Identity-Based Policies for Amazon
     Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html)
     in the *Amazon Redshift Cluster Management Guide*.
     """
@@ -658,12 +660,10 @@ class Snapshot(_SerdeShape):
     operation used:
 
     - CreateClusterSnapshot and CopyClusterSnapshot returns status as
-      \"creating\".
-
-    - DescribeClusterSnapshots returns status as \"creating\",
-      \"available\", \"final snapshot\", or \"failed\".
-
-    - DeleteClusterSnapshot returns status as \"deleted\".
+      "creating".
+    - DescribeClusterSnapshots returns status as "creating", "available",
+      "final snapshot", or "failed".
+    - DeleteClusterSnapshot returns status as "deleted".
     """
     port: int | None = ...
     """The port that the cluster is listening on."""
@@ -686,7 +686,7 @@ class Snapshot(_SerdeShape):
     snapshot_type: str | None = ...
     """
     The snapshot type. Snapshots created using CreateClusterSnapshot and
-    CopyClusterSnapshot are of type \"manual\".
+    CopyClusterSnapshot are of type "manual".
     """
     node_type: str | None = ...
     """The node type of the nodes in the cluster."""
@@ -948,7 +948,6 @@ class SnapshotSchedule(_SerdeShape):
     tags: list[Tag] | None = ...
     """An optional set of tags describing the schedule."""
     next_invocations: list[datetime] | None = ...
-    """"""
     associated_cluster_count: int | None = ...
     """The number of clusters associated with the schedule."""
     associated_clusters: list[ClusterAssociatedToSchedule] | None = ...
@@ -1094,7 +1093,6 @@ class Subnet(_SerdeShape):
     subnet_identifier: str | None = ...
     """The identifier of the subnet."""
     subnet_availability_zone: AvailabilityZone | None = ...
-    """"""
     subnet_status: str | None = ...
     """The status of the subnet."""
 
@@ -1197,7 +1195,6 @@ class SupportedPlatform(_SerdeShape):
     """A list of supported platforms for orderable clusters."""
 
     name: str | None = ...
-    """"""
 
 @dataclass(kw_only=True)
 class SystemRolesFederationSetting(_SerdeShape):
@@ -1359,21 +1356,13 @@ class TaggedResource(_SerdeShape):
     types are:
 
     - Cluster
-
     - CIDR/IP
-
     - EC2 security group
-
     - Snapshot
-
     - Cluster security group
-
     - Subnet group
-
     - HSM connection
-
     - HSM certificate
-
     - Parameter group
 
     For more information about Amazon Redshift resource types and
@@ -1558,9 +1547,7 @@ class UsageLimit(_SerdeShape):
     Possible values are:
 
     - **log** - To log an event in a system table. The default is log.
-
     - **emit-metric** - To emit CloudWatch metrics.
-
     - **disable** - To disable the feature until the next usage period
       begins.
     """

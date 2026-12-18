@@ -88,17 +88,15 @@ class UserContextModeForRetrieval(UnknownEnumMixin, StrEnum):
     Specifies the end-user identity that a knowledge base uses to filter
     retrieval results by document access controls. Valid values:
 
-    - `API_INPUT_ONLY` -- The knowledge base uses only the user context in
+    - `API_INPUT_ONLY` – The knowledge base uses only the user context in
       the request. This is the default.
-
-    - `IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT` -- The knowledge base uses
+    - `IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT` – The knowledge base uses
       the user identity from a trusted identity-enhanced session. If you
       also include a user context in the request, it must match the session
       identity. Otherwise, the request fails with a validation error. If you
       don't make the request with an identity-enhanced session, the
       knowledge base uses the user context in the request.
-
-    - `IDENTITY_ENHANCED_SESSION` -- The knowledge base uses only the user
+    - `IDENTITY_ENHANCED_SESSION` – The knowledge base uses only the user
       identity from a trusted identity-enhanced session and ignores any user
       context in the request.
     """
@@ -489,15 +487,11 @@ class VpcConfigurationStatus(UnknownEnumMixin, StrEnum):
     """
     The lifecycle status of a VPC configuration. Valid values:
 
-    - `CREATING` -- The configuration is being created.
-
-    - `CREATED` -- The configuration is ready to use.
-
-    - `DELETING` -- The configuration is being deleted.
-
-    - `CREATE_FAILED` -- Creation failed. See `statusMessage` for the cause.
-
-    - `DELETE_FAILED` -- Deletion failed. See `statusMessage` for the cause.
+    - `CREATING` – The configuration is being created.
+    - `CREATED` – The configuration is ready to use.
+    - `DELETING` – The configuration is being deleted.
+    - `CREATE_FAILED` – Creation failed. See `statusMessage` for the cause.
+    - `DELETE_FAILED` – Deletion failed. See `statusMessage` for the cause.
     """
 
     CREATING = "CREATING"
@@ -554,9 +548,8 @@ class VpcProtocol(UnknownEnumMixin, StrEnum):
     """
     The protocol used to connect to the resource. Valid values:
 
-    - `HTTP` -- Connect over plaintext HTTP.
-
-    - `HTTPS` -- Connect over TLS.
+    - `HTTP` – Connect over plaintext HTTP.
+    - `HTTPS` – Connect over TLS.
     """
 
     HTTP = "HTTP"
@@ -569,10 +562,9 @@ class VpcResolutionMode(UnknownEnumMixin, StrEnum):
     targets. In all cases the resolved address must be reachable from inside
     the VPC. Valid values:
 
-    - `IN_VPC` (default, recommended) -- The target domain name is resolved
+    - `IN_VPC` (default, recommended) – The target domain name is resolved
       privately, using the DNS resolvers of the VPC.
-
-    - `PUBLIC` -- The target domain name is resolved against public DNS
+    - `PUBLIC` – The target domain name is resolved against public DNS
       resolvers, for the uncommon case where the name must resolve through
       public DNS but the resulting address remains reachable from the VPC.
     """
@@ -594,14 +586,14 @@ class WebCrawlerConfiguration(_SerdeShape):
     A list of one or more inclusion regular expression patterns to include
     certain URLs. If you specify an inclusion and exclusion filter/pattern
     and both match a URL, the exclusion filter takes precedence and the web
-    content of the URL isn't crawled.
+    content of the URL isn’t crawled.
     """
     exclusion_filters: list[str] | None = ...
     """
     A list of one or more exclusion regular expression patterns to exclude
     certain URLs. If you specify an inclusion and exclusion filter/pattern
     and both match a URL, the exclusion filter takes precedence and the web
-    content of the URL isn't crawled.
+    content of the URL isn’t crawled.
     """
     scope: str | None = ...
     """
@@ -609,10 +601,10 @@ class WebCrawlerConfiguration(_SerdeShape):
 
     You can choose to crawl only web pages that belong to the same host or
     primary domain. For example, only web pages that contain the seed URL
-    \"https://docs.aws.amazon.com/bedrock/latest/userguide/\" and no other
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/" and no other
     domains. You can choose to include sub domains in addition to the host
-    or primary domain. For example, web pages that contain
-    \"aws.amazon.com\" can also include sub domain \"docs.aws.amazon.com\".
+    or primary domain. For example, web pages that contain "aws.amazon.com"
+    can also include sub domain "docs.aws.amazon.com".
     """
     user_agent: str | None = ...
     """Returns the user agent suffix for your web crawler."""
@@ -636,14 +628,14 @@ class WebCrawlerConfigurationDict(TypedDict, total=False):
     A list of one or more inclusion regular expression patterns to include
     certain URLs. If you specify an inclusion and exclusion filter/pattern
     and both match a URL, the exclusion filter takes precedence and the web
-    content of the URL isn't crawled.
+    content of the URL isn’t crawled.
     """
     exclusion_filters: Sequence[str] | None
     """
     A list of one or more exclusion regular expression patterns to exclude
     certain URLs. If you specify an inclusion and exclusion filter/pattern
     and both match a URL, the exclusion filter takes precedence and the web
-    content of the URL isn't crawled.
+    content of the URL isn’t crawled.
     """
     scope: str | None
     """
@@ -651,10 +643,10 @@ class WebCrawlerConfigurationDict(TypedDict, total=False):
 
     You can choose to crawl only web pages that belong to the same host or
     primary domain. For example, only web pages that contain the seed URL
-    \"https://docs.aws.amazon.com/bedrock/latest/userguide/\" and no other
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/" and no other
     domains. You can choose to include sub domains in addition to the host
-    or primary domain. For example, web pages that contain
-    \"aws.amazon.com\" can also include sub domain \"docs.aws.amazon.com\".
+    or primary domain. For example, web pages that contain "aws.amazon.com"
+    can also include sub domain "docs.aws.amazon.com".
     """
     user_agent: str | None
     """Returns the user agent suffix for your web crawler."""

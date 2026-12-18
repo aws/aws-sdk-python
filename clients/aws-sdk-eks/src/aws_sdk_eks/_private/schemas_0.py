@@ -58,11 +58,8 @@ _ACAI = "ActivateCertificateAuthorityInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cACAR = "com.amazonaws.eks#ActivateCertificateAuthorityRequest"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _cAI = "certificateAuthorityId"
 _cRT = "clientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _CAAB = "CertificateAuthorityActivatedBy"
 _EKS = "EKS"
 _CUSTOMER = "CUSTOMER"
@@ -394,30 +391,8 @@ _Ad = "Addons"
 _AVL = "AllowedValuesList"
 _AVC = "AllowedValuesConstraint"
 _aVl = "allowedValues"
-_AMIT = "AMITypes"
-_Ax = "AL2_x86_64"
-_AxG = "AL2_x86_64_GPU"
-_AA = "AL2_ARM_64"
-_CUSTOM = "CUSTOM"
-_BA = "BOTTLEROCKET_ARM_64"
-_Bx = "BOTTLEROCKET_x86_64"
-_BAF = "BOTTLEROCKET_ARM_64_FIPS"
-_BxF = "BOTTLEROCKET_x86_64_FIPS"
-_BAN = "BOTTLEROCKET_ARM_64_NVIDIA"
-_BxN = "BOTTLEROCKET_x86_64_NVIDIA"
-_BANF = "BOTTLEROCKET_ARM_64_NVIDIA_FIPS"
-_BxNF = "BOTTLEROCKET_x86_64_NVIDIA_FIPS"
-_WCx = "WINDOWS_CORE_2019_x86_64"
-_WFx = "WINDOWS_FULL_2019_x86_64"
-_WCx_ = "WINDOWS_CORE_2022_x86_64"
-_WFx_ = "WINDOWS_FULL_2022_x86_64"
-_WCx__ = "WINDOWS_CORE_2025_x86_64"
-_WFx__ = "WINDOWS_FULL_2025_x86_64"
-_AxS = "AL2023_x86_64_STANDARD"
-_AAS = "AL2023_ARM_64_STANDARD"
-_AxN = "AL2023_x86_64_NEURON"
-_AxN_ = "AL2023_x86_64_NVIDIA"
-_AAN = "AL2023_ARM_64_NVIDIA"
+_IRS = "InsightsRefreshStatus"
+_COMPLETED = "COMPLETED"
 
 AUTHENTICATION_MODE: StaticSchema = (
     14,
@@ -1214,59 +1189,20 @@ ALLOWED_VALUES_CONSTRAINT: StaticSchema = (
     ((ALLOWED_VALUES_LIST, 0),),
 )
 
-AMI_TYPES: StaticSchema = (
+IDENTITY_PROVIDER_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _IPCd,
+    0,
+    (_ty, _n),
+    ((STRING, 1), (STRING, 1)),
+)
+
+INSIGHTS_REFRESH_STATUS: StaticSchema = (
     14,
     n0,
-    _AMIT,
+    _IRS,
     0,
-    (
-        _Ax,
-        _AxG,
-        _AA,
-        _CUSTOM,
-        _BA,
-        _Bx,
-        _BAF,
-        _BxF,
-        _BAN,
-        _BxN,
-        _BANF,
-        _BxNF,
-        _WCx,
-        _WFx,
-        _WCx_,
-        _WFx_,
-        _WCx__,
-        _WFx__,
-        _AxS,
-        _AAS,
-        _AxN,
-        _AxN_,
-        _AAN,
-    ),
-    (
-        (-1, {_sV: _Ax}),
-        (-1, {_sV: _AxG}),
-        (-1, {_sV: _AA}),
-        (-1, {_sV: _CUSTOM}),
-        (-1, {_sV: _BA}),
-        (-1, {_sV: _Bx}),
-        (-1, {_sV: _BAF}),
-        (-1, {_sV: _BxF}),
-        (-1, {_sV: _BAN}),
-        (-1, {_sV: _BxN}),
-        (-1, {_sV: _BANF}),
-        (-1, {_sV: _BxNF}),
-        (-1, {_sV: _WCx}),
-        (-1, {_sV: _WFx}),
-        (-1, {_sV: _WCx_}),
-        (-1, {_sV: _WFx_}),
-        (-1, {_sV: _WCx__}),
-        (-1, {_sV: _WFx__}),
-        (-1, {_sV: _AxS}),
-        (-1, {_sV: _AAS}),
-        (-1, {_sV: _AxN}),
-        (-1, {_sV: _AxN_}),
-        (-1, {_sV: _AAN}),
-    ),
+    (_IP, _FAILED, _COMPLETED),
+    ((-1, {_sV: _IP}), (-1, {_sV: _FAILED}), (-1, {_sV: _COMPLETED})),
 )

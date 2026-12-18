@@ -209,8 +209,8 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         groups are used as the authorization mechanism.
 
         Note:
-            You cannot authorize ingress from an Amazon EC2 security group in one
-            region to an ElastiCache cluster in another region.
+            You cannot authorize ingress from an Amazon EC2 security group in
+            one region to an ElastiCache cluster in another region.
 
         Args:
             plugins:
@@ -383,7 +383,7 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         **kwargs: _Unpack[_models.CopyServerlessCacheSnapshotInputDict],
     ) -> CopyServerlessCacheSnapshotOutput:
         """
-        Creates a copy of an existing serverless cache's snapshot. Available for
+        Creates a copy of an existing serverless cache’s snapshot. Available for
         Valkey, Redis OSS and Serverless Memcached only.
 
         Args:
@@ -429,16 +429,17 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
 
         Note:
             This operation is valid for Valkey or Redis OSS only.
+
         Warning:
             Users or groups that have permissions to use the `CopySnapshot`
-            operation can create their own Amazon S3 buckets and copy snapshots to
-            it. To control access to your snapshots, use an IAM policy to control
-            who has the ability to use the `CopySnapshot` operation. For more
-            information about using IAM to control the use of ElastiCache
+            operation can create their own Amazon S3 buckets and copy snapshots
+            to it. To control access to your snapshots, use an IAM policy to
+            control who has the ability to use the `CopySnapshot` operation. For
+            more information about using IAM to control the use of ElastiCache
             operations, see [Exporting
-            Snapshots](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html)
+        Snapshots](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html)
             and [Authentication & Access
-            Control](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.html).
+        Control](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.html).
 
         You could receive the following error messages.
 
@@ -448,14 +449,14 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
 
           **Solution:** Create an Amazon S3 bucket in the same region as your
           snapshot. For more information, see [Step 1: Create an Amazon S3
-          Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket)
+        Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket)
           in the ElastiCache User Guide.
 
         - **Error Message:** The S3 bucket %s does not exist.
 
           **Solution:** Create an Amazon S3 bucket in the same region as your
           snapshot. For more information, see [Step 1: Create an Amazon S3
-          Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket)
+        Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket)
           in the ElastiCache User Guide.
 
         - **Error Message:** The S3 bucket %s is not owned by the authenticated
@@ -463,7 +464,7 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
 
           **Solution:** Create an Amazon S3 bucket in the same region as your
           snapshot. For more information, see [Step 1: Create an Amazon S3
-          Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket)
+        Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket)
           in the ElastiCache User Guide.
 
         - **Error Message:** The authenticated user does not have sufficient
@@ -484,7 +485,7 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
 
           **Solution:** Add List and Read permissions on the bucket. For more
           information, see [Step 2: Grant ElastiCache Access to Your Amazon S3
-          Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access)
+        Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access)
           in the ElastiCache User Guide.
 
         - **Error Message:** ElastiCache has not been granted WRITE permissions
@@ -492,7 +493,7 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
 
           **Solution:** Add Upload/Delete permissions on the bucket. For more
           information, see [Step 2: Grant ElastiCache Access to Your Amazon S3
-          Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access)
+        Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access)
           in the ElastiCache User Guide.
 
         - **Error Message:** ElastiCache has not been granted READ_ACP
@@ -500,7 +501,7 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
 
           **Solution:** Add View Permissions on the bucket. For more
           information, see [Step 2: Grant ElastiCache Access to Your Amazon S3
-          Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access)
+        Bucket](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access)
           in the ElastiCache User Guide.
 
         Args:
@@ -599,11 +600,11 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         newly created CacheParameterGroup you can change the values of specific
         parameters. For more information, see:
 
-        - [ModifyCacheParameterGroup](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyCacheParameterGroup.html)
+        -
+        [ModifyCacheParameterGroup](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyCacheParameterGroup.html)
           in the ElastiCache API Reference.
-
         - [Parameters and Parameter
-          Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ParameterGroups.html)
+        Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ParameterGroups.html)
           in the ElastiCache User Guide.
 
         Args:
@@ -749,7 +750,6 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
 
         - The **GlobalReplicationGroupIdSuffix** is the name of the Global
           datastore.
-
         - The **PrimaryReplicationGroupId** represents the name of the primary
           cluster that accepts writes and will replicate updates to the
           secondary cluster.
@@ -1193,18 +1193,12 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         This operation is not valid for:
 
         - Valkey or Redis OSS (cluster mode enabled) clusters
-
         - Valkey or Redis OSS (cluster mode disabled) clusters
-
         - A cluster that is the last read replica of a replication group
-
         - A cluster that is the primary node of a replication group
-
         - A node group (shard) that has Multi-AZ mode enabled
-
         - A cluster from a Valkey or Redis OSS (cluster mode enabled)
           replication group
-
         - A cluster that is not in the `available` state
 
         Args:
@@ -1294,8 +1288,8 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         Deletes a cache security group.
 
         Note:
-            You cannot delete a cache security group if it is associated with any
-            clusters.
+            You cannot delete a cache security group if it is associated with
+            any clusters.
 
         Args:
             plugins:
@@ -1340,8 +1334,8 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         Deletes a cache subnet group.
 
         Note:
-            You cannot delete a default cache subnet group or one that is associated
-            with any clusters.
+            You cannot delete a default cache subnet group or one that is
+            associated with any clusters.
 
         Args:
             plugins:
@@ -1387,7 +1381,6 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
 
         - First, you must DisassociateGlobalReplicationGroup to remove the
           secondary clusters in the Global datastore.
-
         - Once the Global datastore contains only the primary cluster, you can
           use the `DeleteGlobalReplicationGroup` API to delete the Global
           datastore while retainining the primary cluster using
@@ -1454,10 +1447,9 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         cannot cancel or revert this operation.
 
         Note:
-            - `CreateSnapshot` permission is required to create a final snapshot.
-            Without this permission, the API call will fail with an
-            `Access Denied` exception.
-
+            - `CreateSnapshot` permission is required to create a final
+              snapshot. Without this permission, the API call will fail with an
+              `Access Denied` exception.
             - This operation is valid for Redis OSS only.
 
         Args:
@@ -1503,9 +1495,9 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         Deletes a specified existing serverless cache.
 
         Note:
-            `CreateServerlessCacheSnapshot` permission is required to create a final
-            snapshot. Without this permission, the API call will fail with an
-            `Access Denied` exception.
+            `CreateServerlessCacheSnapshot` permission is required to create a
+            final snapshot. Without this permission, the API call will fail with
+            an `Access Denied` exception.
 
         Args:
             plugins:
@@ -3501,7 +3493,7 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
     ) -> DescribeServerlessCacheSnapshotsOutput:
         """
         Returns information about serverless cache snapshots. By default, this
-        API lists all of the customer's serverless cache snapshots. It can also
+        API lists all of the customer’s serverless cache snapshots. It can also
         describe a single serverless cache snapshot, or the snapshots associated
         with a particular serverless cache. Available for Valkey, Redis OSS and
         Serverless Memcached only.
@@ -4639,10 +4631,10 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
         and Redis OSS 7 and above.
 
         - [Scaling for Valkey or Redis OSS (cluster mode
-          enabled)](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/scaling-redis-cluster-mode-enabled.html)
+        enabled)](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/scaling-redis-cluster-mode-enabled.html)
           in the ElastiCache User Guide
-
-        - [ModifyReplicationGroupShardConfiguration](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyReplicationGroupShardConfiguration.html)
+        -
+        [ModifyReplicationGroupShardConfiguration](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyReplicationGroupShardConfiguration.html)
           in the ElastiCache API Reference
 
         Note:
@@ -5306,27 +5298,25 @@ class ElastiCacheClient(AwsClient[ElastiCacheConfig]):
           ElastiCache API. Look for the following automatic failover related
           events, listed here in order of occurrance:
 
-          1.  Replication group message:
-              `Test Failover API called for node group ``<node-group-id>`{=html}
-
-          2.  Cache cluster message:
-              `Failover from primary node ``<primary-node-id>`{=html}` to replica node ``<node-id>`{=html}` completed`
-
-          3.  Replication group message:
-              `Failover from primary node ``<primary-node-id>`{=html}` to replica node ``<node-id>`{=html}` completed`
-
-          4.  Cache cluster message: `Recovering cache nodes ``<node-id>`{=html}
-
-          5.  Cache cluster message:
-              `Finished recovery for cache nodes ``<node-id>`{=html}
+          1. Replication group message:
+             `Test Failover API called for node group <node-group-id>`
+          2. Cache cluster message:
+             `Failover from primary node <primary-node-id> to replica node
+        <node-id> completed`
+          3. Replication group message:
+             `Failover from primary node <primary-node-id> to replica node
+        <node-id> completed`
+          4. Cache cluster message: `Recovering cache nodes <node-id>`
+          5. Cache cluster message:
+             `Finished recovery for cache nodes <node-id>`
 
           For more information see:
 
           - [Viewing ElastiCache
-            Events](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ECEvents.Viewing.html)
+        Events](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ECEvents.Viewing.html)
             in the *ElastiCache User Guide*
-
-          - [DescribeEvents](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_DescribeEvents.html)
+          -
+        [DescribeEvents](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_DescribeEvents.html)
             in the ElastiCache API Reference
 
         Also see, [Testing

@@ -176,9 +176,9 @@ class TagSpecification(_SerdeShape):
 
     Note:
         The `Valid Values` lists all the resource types that can be tagged.
-        However, the action you're using might not support tagging all of these
-        resource types. If you try to tag a resource type that is unsupported
-        for the action you're using, you'll get an error.
+        However, the action you're using might not support tagging all of
+        these resource types. If you try to tag a resource type that is
+        unsupported for the action you're using, you'll get an error.
     """
 
     resource_type: str | None = ...
@@ -207,10 +207,10 @@ class TargetCapacitySpecification(_SerdeShape):
     Instance `MaxTotalPrice`, or both to ensure that your fleet cost does
     not exceed your budget. If you set a maximum price per hour for the
     On-Demand Instances and Spot Instances in your request, EC2 Fleet will
-    launch instances until it reaches the maximum amount that you're
-    willing to pay. When the maximum amount you're willing to pay is
-    reached, the fleet stops launching instances even if it hasn't met the
-    target capacity. The `MaxTotalPrice` parameters are located in
+    launch instances until it reaches the maximum amount that you're willing
+    to pay. When the maximum amount you're willing to pay is reached, the
+    fleet stops launching instances even if it hasn’t met the target
+    capacity. The `MaxTotalPrice` parameters are located in
     [OnDemandOptions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptions.html)
     and
     [SpotOptions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptions).
@@ -250,9 +250,9 @@ class TargetCapacitySpecificationRequest(_SerdeShape):
     your fleet cost does not exceed your budget. If you set a maximum price
     per hour for the On-Demand Instances and Spot Instances in your request,
     EC2 Fleet will launch instances until it reaches the maximum amount that
-    you're willing to pay. When the maximum amount you're willing to pay
-    is reached, the fleet stops launching instances even if it hasn't met
-    the target capacity. The `MaxTotalPrice` parameters are located in
+    you're willing to pay. When the maximum amount you're willing to pay is
+    reached, the fleet stops launching instances even if it hasn't met the
+    target capacity. The `MaxTotalPrice` parameters are located in
     [OnDemandOptionsRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptionsRequest)
     and
     [SpotOptionsRequest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptionsRequest).
@@ -1493,10 +1493,8 @@ class TransitGatewayNatRule(_SerdeShape):
     The state of the NAT gateway rule. The possible values are:
 
     - `pending` - The transit gateway is applying a change to the rule.
-
     - `activated` - The rule is in effect because NAT gateway support is
       enabled for the attachment.
-
     - `deactivated` - The rule isn't in effect because NAT gateway support
       is disabled for the attachment.
     """
@@ -1705,13 +1703,11 @@ class TransitGatewayPeeringAttachmentOptions(_SerdeShape):
     The multipath resilience status of the transit gateway peering
     attachment. The possible values are:
 
-    - `enabled` -- Both the requester and the accepter allow multipath
+    - `enabled` – Both the requester and the accepter allow multipath
       resilience.
-
-    - `pending` -- Either the requester or the accepter allows multipath
+    - `pending` – Either the requester or the accepter allows multipath
       resilience, but not both.
-
-    - `disabled` -- Neither the requester nor the accepter allows multipath
+    - `disabled` – Neither the requester nor the accepter allows multipath
       resilience.
     """
 
@@ -2199,7 +2195,6 @@ class TransitGatewayRouteTableRoute(_SerdeShape):
     The route origin. The following are the possible values:
 
     - static
-
     - propagated
     """
     prefix_list_id: str | None = ...
@@ -2919,7 +2914,10 @@ class UpdateInterruptibleCapacityReservationAllocationInput(_SerdeShape):
     """
 
 class UpdateInterruptibleCapacityReservationAllocationInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateInterruptibleCapacityReservationAllocationInput`."""
+    """
+    Dictionary form of
+    `UpdateInterruptibleCapacityReservationAllocationInput`.
+    """
 
     capacity_reservation_id: str | None
     """
@@ -3227,8 +3225,8 @@ class UserIdGroupPair(_SerdeShape):
     """
     group_name: str | None = ...
     """
-    [Default VPC] The name of the security group. For a security group in
-    a nondefault VPC, use the security group ID.
+    [Default VPC] The name of the security group. For a security group in a
+    nondefault VPC, use the security group ID.
 
     For a referenced security group in another VPC, this value is not
     returned if the referenced security group is deleted.
@@ -3263,8 +3261,8 @@ class UserIdGroupPairDict(TypedDict, total=False):
     """
     group_name: str | None
     """
-    [Default VPC] The name of the security group. For a security group in
-    a nondefault VPC, use the security group ID.
+    [Default VPC] The name of the security group. For a security group in a
+    nondefault VPC, use the security group ID.
 
     For a referenced security group in another VPC, this value is not
     returned if the referenced security group is deleted.
@@ -3804,7 +3802,10 @@ class VerifiedAccessLogKinesisDataFirehoseDestinationOptions(_SerdeShape):
 class VerifiedAccessLogKinesisDataFirehoseDestinationOptionsDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `VerifiedAccessLogKinesisDataFirehoseDestinationOptions`."""
+    """
+    Dictionary form of
+    `VerifiedAccessLogKinesisDataFirehoseDestinationOptions`.
+    """
 
     enabled: bool | None
     """Indicates whether logging is enabled."""
@@ -4137,11 +4138,9 @@ class VirtualEdgeNetworkGatewayRoute(_SerdeShape):
     The type of target for the route, which determines where the gateway
     forwards matching traffic. Valid values:
 
-    - `blackhole` -- Drops matching traffic.
-
-    - `internet` -- Forwards matching traffic to the internet.
-
-    - `subnet` -- Forwards matching traffic to a secondary subnet.
+    - `blackhole` – Drops matching traffic.
+    - `internet` – Forwards matching traffic to the internet.
+    - `subnet` – Forwards matching traffic to a secondary subnet.
     """
     targets: list[VirtualEdgeNetworkGatewayRouteTarget] | None = ...
     """
@@ -4149,11 +4148,8 @@ class VirtualEdgeNetworkGatewayRoute(_SerdeShape):
     following:
 
     - A blackhole, which drops the traffic.
-
     - An IP address.
-
     - A secondary subnet.
-
     - The internet.
     """
     reachability_scopes: list[str] | None = ...
@@ -4204,11 +4200,9 @@ class VirtualEdgeNetworkGatewayRouteFibEntry(_SerdeShape):
     The type of target for the route, which determines where the gateway
     forwards matching traffic. Valid values:
 
-    - `blackhole` -- Drops matching traffic.
-
-    - `internet` -- Forwards matching traffic to the internet.
-
-    - `subnet` -- Forwards matching traffic to a secondary subnet.
+    - `blackhole` – Drops matching traffic.
+    - `internet` – Forwards matching traffic to the internet.
+    - `subnet` – Forwards matching traffic to a secondary subnet.
     """
     targets: list[VirtualEdgeNetworkGatewayRouteTarget] | None = ...
     """
@@ -4216,11 +4210,8 @@ class VirtualEdgeNetworkGatewayRouteFibEntry(_SerdeShape):
     following:
 
     - A blackhole, which drops the traffic.
-
     - An IP address.
-
     - A secondary subnet.
-
     - The internet.
     """
     mtu: int | None = ...
@@ -4278,11 +4269,9 @@ class VirtualEdgeNetworkGatewayRouteRequest(_SerdeShape):
     The type of target for the route, which determines where the gateway
     forwards matching traffic. Valid values:
 
-    - `blackhole` -- Drops matching traffic.
-
-    - `internet` -- Forwards matching traffic to the internet.
-
-    - `subnet` -- Forwards matching traffic to a secondary subnet.
+    - `blackhole` – Drops matching traffic.
+    - `internet` – Forwards matching traffic to the internet.
+    - `subnet` – Forwards matching traffic to a secondary subnet.
     """
     targets: list[VirtualEdgeNetworkGatewayRouteTargetRequest] | None = ...
     """
@@ -4325,11 +4314,9 @@ class VirtualEdgeNetworkGatewayRouteRequestDict(TypedDict, total=False):
     The type of target for the route, which determines where the gateway
     forwards matching traffic. Valid values:
 
-    - `blackhole` -- Drops matching traffic.
-
-    - `internet` -- Forwards matching traffic to the internet.
-
-    - `subnet` -- Forwards matching traffic to a secondary subnet.
+    - `blackhole` – Drops matching traffic.
+    - `internet` – Forwards matching traffic to the internet.
+    - `subnet` – Forwards matching traffic to a secondary subnet.
     """
     targets: (
         Sequence[
@@ -4374,11 +4361,9 @@ class VirtualEdgeNetworkGatewayRouteRibEntry(_SerdeShape):
     The type of target for the route, which determines where the gateway
     forwards matching traffic. Valid values:
 
-    - `blackhole` -- Drops matching traffic.
-
-    - `internet` -- Forwards matching traffic to the internet.
-
-    - `subnet` -- Forwards matching traffic to a secondary subnet.
+    - `blackhole` – Drops matching traffic.
+    - `internet` – Forwards matching traffic to the internet.
+    - `subnet` – Forwards matching traffic to a secondary subnet.
     """
     targets: list[VirtualEdgeNetworkGatewayRouteTarget] | None = ...
     """
@@ -4386,11 +4371,8 @@ class VirtualEdgeNetworkGatewayRouteRibEntry(_SerdeShape):
     following:
 
     - A blackhole, which drops the traffic.
-
     - An IP address.
-
     - A secondary subnet.
-
     - The internet.
     """
     announcement_target: str | None = ...
@@ -4404,8 +4386,8 @@ class VirtualEdgeNetworkGatewayRouteRibEntry(_SerdeShape):
     """
     The scope of the route announcement on the Amazon Web Services network.
     `region` announces it within the edge location's Amazon Web Services
-    Region. `continental` announces it within the edge location's
-    continent. `global` announces it worldwide.
+    Region. `continental` announces it within the edge location's continent.
+    `global` announces it worldwide.
     """
     internet_scope: str | None = ...
     """
@@ -4423,21 +4405,18 @@ class VirtualEdgeNetworkGatewayRouteRibEntry(_SerdeShape):
     """
     The origin of the route. Valid values:
 
-    - `create-virtual-edge-network-gateway-route` -- A static route.
-
-    - `route-server-peer-endpoint-1` -- A route learned from a route server
+    - `create-virtual-edge-network-gateway-route` – A static route.
+    - `route-server-peer-endpoint-1` – A route learned from a route server
       peer on route server endpoint 1.
-
-    - `route-server-peer-endpoint-2` -- A route learned from a route server
+    - `route-server-peer-endpoint-2` – A route learned from a route server
       peer on route server endpoint 2.
     """
     status: str | None = ...
     """
     The status of a route learned from a route server peer. Valid values:
 
-    - `active` -- Both route server endpoints report the same route.
-
-    - `mismatch` -- Only one route server endpoint reports the route, or the
+    - `active` – Both route server endpoints report the same route.
+    - `mismatch` – Only one route server endpoint reports the route, or the
       endpoints report different versions of it.
 
     Static routes don't have a status.
@@ -4459,60 +4438,47 @@ class VirtualEdgeNetworkGatewayRouteRibEntry(_SerdeShape):
     """
     The reason that the route is filtered out of the FIB.
 
-    - `another-route-preferred` -- BGP best-path selection prefers another
+    - `another-route-preferred` – BGP best-path selection prefers another
       route for the same prefix (higher local preference, shorter AS path,
       or lower MED).
-
-    - `bogon-or-martian` -- The route is for a bogon or martian prefix (an
+    - `bogon-or-martian` – The route is for a bogon or martian prefix (an
       address range that shouldn't appear on the public internet) and is
       announced beyond the virtual edge network. Bogon prefixes include
       0.0.0.0/0, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16,
       172.16.0.0/12, 192.0.2.0/24, 192.168.0.0/16, 198.51.100.0/24,
       203.0.113.0/24, 240.0.0.0/4, ::/0, 2001:db8::/32, and fc00::/7.
-
-    - `dampened` -- The route is suppressed because it was repeatedly
+    - `dampened` – The route is suppressed because it was repeatedly
       announced and withdrawn.
-
-    - `internal-error` -- The route is filtered because of an internal
-      error.
-
-    - `invalid-prepend-value` -- The AS path prepend value is invalid. The
+    - `internal-error` – The route is filtered because of an internal error.
+    - `invalid-prepend-value` – The AS path prepend value is invalid. The
       prepend value must be between 1 and 3.
-
-    - `invalid-scope-community-value` -- The route carries a community with
+    - `invalid-scope-community-value` – The route carries a community with
       ASN 16509 and an unsupported function or value, or a public prefix
       doesn't carry an announcement community. The supported announcement
       communities are `16509:1:1000000`, `16509:1:2100000`,
       `16509:1:2200000`, `16509:1:2300000`, `16509:1:3110000`,
       `16509:1:3210000`, and `16509:1:3310000`.
-
-    - `prefix-length-exceeded` -- The route is more specific than the
-      maximum prefix length of the route filter or the maximum prefix length
-      for its announcement target. The maximum prefix length for IPv4 is /32
-      for `local`, /28 for `aws-global-network`, and /24 for `internet`. For
+    - `prefix-length-exceeded` – The route is more specific than the maximum
+      prefix length of the route filter or the maximum prefix length for its
+      announcement target. The maximum prefix length for IPv4 is /32 for
+      `local`, /28 for `aws-global-network`, and /24 for `internet`. For
       IPv6, the maximum prefix length is /128 for `local`, /64 for
       `aws-global-network`, and /48 for `internet`.
-
-    - `prefix-limit-exceeded` -- The secondary network has reached the
+    - `prefix-limit-exceeded` – The secondary network has reached the
       maximum number of routes learned from route server peers for the
       announcement target.
-
-    - `prefix-not-allowed` -- The route is for a public prefix that isn't
+    - `prefix-not-allowed` – The route is for a public prefix that isn't
       covered by an allowed advertisement of the virtual edge network
       gateway.
-
-    - `private-prefix-requires-community` -- The route is for a private
-      prefix and isn't limited to the virtual edge network. Private
-      prefixes are 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and
-      100.64.0.0/10 for IPv4, and unique local address prefixes in fd00::/8
-      outside fd00::/16 for IPv6. A private prefix must carry the
-      `NO_EXPORT` community, the blackhole community `65535:666`, or the
-      community `16509:1:1000000`.
-
-    - `route-propagation-disabled` -- Route propagation is disabled for the
+    - `private-prefix-requires-community` – The route is for a private
+      prefix and isn't limited to the virtual edge network. Private prefixes
+      are 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and 100.64.0.0/10 for
+      IPv4, and unique local address prefixes in fd00::/8 outside fd00::/16
+      for IPv6. A private prefix must carry the `NO_EXPORT` community, the
+      blackhole community `65535:666`, or the community `16509:1:1000000`.
+    - `route-propagation-disabled` – Route propagation is disabled for the
       route table association.
-
-    - `transit-violation` -- A prefix learned from Direct Connect is
+    - `transit-violation` – A prefix learned from Direct Connect is
       re-advertised beyond the virtual edge network.
     """
 
@@ -4623,7 +4589,10 @@ class VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest(_SerdeShap
 class VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest`."""
+    """
+    Dictionary form of
+    `VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest`.
+    """
 
     route_propagation_enabled: bool | None
     """
@@ -4674,7 +4643,10 @@ class VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest(_SerdeSha
 class VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequestDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest`."""
+    """
+    Dictionary form of
+    `VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest`.
+    """
 
     max_prefix_length: int | None
     """
@@ -4860,7 +4832,10 @@ class VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest(_SerdeShape):
 class VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequestDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest`."""
+    """
+    Dictionary form of
+    `VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest`.
+    """
 
     duration: int | None
     """
@@ -5030,7 +5005,6 @@ class Volume(_SerdeShape):
     Valid values:
 
     - `enabled`: The volume reports TRIM support to the operating system.
-
     - `disabled`: The volume does not report TRIM support to the operating
       system.
     """
@@ -5109,15 +5083,14 @@ class VolumeAttachment(_SerdeShape):
     support to the operating system for this attachment. Amazon EBS sets
     this value from the volume's `TrimOnAttach` setting when the volume
     attaches, and the value doesn't change for the life of the attachment.
-    You can't set `TrimState` directly. To change it, modify
-    `TrimOnAttach`, then detach and reattach the volume. For volumes with
-    Multi-Attach enabled, each attachment has its own `TrimState`. This
-    value isn't returned for unattached volumes.
+    You can't set `TrimState` directly. To change it, modify `TrimOnAttach`,
+    then detach and reattach the volume. For volumes with Multi-Attach
+    enabled, each attachment has its own `TrimState`. This value isn't
+    returned for unattached volumes.
 
     Valid values:
 
     - `enabled`: The volume reports TRIM support to the operating system.
-
     - `disabled`: The volume does not report TRIM support to the operating
       system.
     """

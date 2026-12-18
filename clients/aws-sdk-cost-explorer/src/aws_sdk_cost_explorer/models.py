@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -527,8 +525,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "CREATE_ANOMALY_MONITOR",
     "CREATE_ANOMALY_SUBSCRIPTION",
@@ -578,28 +577,274 @@ _operation_names = (
     "UPDATE_COST_ALLOCATION_TAGS_STATUS",
     "UPDATE_COST_CATEGORY_DEFINITION",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccountScope",
+    "AnalysisDetails",
+    "AnalysisNotFoundException",
+    "AnalysisStatus",
+    "AnalysisSummary",
+    "AnalysisType",
+    "Anomaly",
+    "AnomalyDateInterval",
+    "AnomalyFeedbackType",
+    "AnomalyMonitor",
+    "AnomalyScore",
+    "AnomalySubscription",
+    "AnomalySubscriptionFrequency",
+    "ApproximationDimension",
+    "BackfillLimitExceededException",
+    "BillExpirationException",
+    "BillingViewHealthStatusException",
+    "CommitmentPurchaseAnalysisConfiguration",
+    "ComparisonMetricValue",
+    "Context",
+    "CostAllocationTag",
+    "CostAllocationTagBackfillRequest",
+    "CostAllocationTagBackfillStatus",
+    "CostAllocationTagStatus",
+    "CostAllocationTagStatusEntry",
+    "CostAllocationTagType",
+    "CostAndUsageComparison",
+    "CostCategory",
+    "CostCategoryInheritedValueDimension",
+    "CostCategoryInheritedValueDimensionName",
+    "CostCategoryProcessingStatus",
+    "CostCategoryReference",
+    "CostCategoryResourceAssociation",
+    "CostCategoryRule",
+    "CostCategoryRuleType",
+    "CostCategoryRuleVersion",
+    "CostCategorySplitChargeMethod",
+    "CostCategorySplitChargeRule",
+    "CostCategorySplitChargeRuleParameter",
+    "CostCategorySplitChargeRuleParameterType",
+    "CostCategoryStatus",
+    "CostCategoryStatusComponent",
+    "CostCategoryValues",
+    "CostComparisonDriver",
+    "CostDriver",
+    "Coverage",
+    "CoverageByTime",
+    "CoverageCost",
+    "CoverageHours",
+    "CoverageNormalizedUnits",
+    "CreateAnomalyMonitorInput",
+    "CreateAnomalyMonitorOutput",
+    "CreateAnomalySubscriptionInput",
+    "CreateAnomalySubscriptionOutput",
+    "CreateCostCategoryDefinitionInput",
+    "CreateCostCategoryDefinitionOutput",
+    "CurrentInstance",
+    "DataUnavailableException",
+    "DateInterval",
+    "DeleteAnomalyMonitorInput",
+    "DeleteAnomalyMonitorOutput",
+    "DeleteAnomalySubscriptionInput",
+    "DeleteAnomalySubscriptionOutput",
+    "DeleteCostCategoryDefinitionInput",
+    "DeleteCostCategoryDefinitionOutput",
+    "DescribeCostCategoryDefinitionInput",
+    "DescribeCostCategoryDefinitionOutput",
+    "Dimension",
+    "DimensionValues",
+    "DimensionValuesWithAttributes",
+    "DiskResourceUtilization",
+    "DynamoDBCapacityDetails",
+    "EBSResourceUtilization",
+    "EC2InstanceDetails",
+    "EC2ResourceDetails",
+    "EC2ResourceUtilization",
+    "EC2Specification",
+    "ElastiCacheInstanceDetails",
+    "ErrorCode",
+    "ESInstanceDetails",
+    "Expression",
+    "FindingReasonCode",
+    "ForecastResult",
+    "GenerationExistsException",
+    "GenerationStatus",
+    "GenerationSummary",
+    "GetAnomaliesInput",
+    "GetAnomaliesOutput",
+    "GetAnomalyMonitorsInput",
+    "GetAnomalyMonitorsOutput",
+    "GetAnomalySubscriptionsInput",
+    "GetAnomalySubscriptionsOutput",
+    "GetApproximateUsageRecordsInput",
+    "GetApproximateUsageRecordsOutput",
+    "GetCommitmentPurchaseAnalysisInput",
+    "GetCommitmentPurchaseAnalysisOutput",
+    "GetCostAndUsageComparisonsInput",
+    "GetCostAndUsageComparisonsOutput",
+    "GetCostAndUsageInput",
+    "GetCostAndUsageOutput",
+    "GetCostAndUsageWithResourcesInput",
+    "GetCostAndUsageWithResourcesOutput",
+    "GetCostCategoriesInput",
+    "GetCostCategoriesOutput",
+    "GetCostComparisonDriversInput",
+    "GetCostComparisonDriversOutput",
+    "GetCostForecastInput",
+    "GetCostForecastOutput",
+    "GetDimensionValuesInput",
+    "GetDimensionValuesOutput",
+    "GetReservationCoverageInput",
+    "GetReservationCoverageOutput",
+    "GetReservationPurchaseRecommendationInput",
+    "GetReservationPurchaseRecommendationOutput",
+    "GetReservationUtilizationInput",
+    "GetReservationUtilizationOutput",
+    "GetRightsizingRecommendationInput",
+    "GetRightsizingRecommendationOutput",
+    "GetSavingsPlanPurchaseRecommendationDetailsInput",
+    "GetSavingsPlanPurchaseRecommendationDetailsOutput",
+    "GetSavingsPlansCoverageInput",
+    "GetSavingsPlansCoverageOutput",
+    "GetSavingsPlansPurchaseRecommendationInput",
+    "GetSavingsPlansPurchaseRecommendationOutput",
+    "GetSavingsPlansUtilizationDetailsInput",
+    "GetSavingsPlansUtilizationDetailsOutput",
+    "GetSavingsPlansUtilizationInput",
+    "GetSavingsPlansUtilizationOutput",
+    "GetTagsInput",
+    "GetTagsOutput",
+    "GetUsageForecastInput",
+    "GetUsageForecastOutput",
+    "Granularity",
+    "Group",
+    "GroupDefinition",
+    "GroupDefinitionType",
+    "Impact",
+    "InstanceDetails",
+    "InvalidNextTokenException",
+    "LimitExceededException",
+    "ListCommitmentPurchaseAnalysesInput",
+    "ListCommitmentPurchaseAnalysesOutput",
+    "ListCostAllocationTagBackfillHistoryInput",
+    "ListCostAllocationTagBackfillHistoryOutput",
+    "ListCostAllocationTagsInput",
+    "ListCostAllocationTagsOutput",
+    "ListCostCategoryDefinitionsInput",
+    "ListCostCategoryDefinitionsOutput",
+    "ListCostCategoryResourceAssociationsInput",
+    "ListCostCategoryResourceAssociationsOutput",
+    "ListSavingsPlansPurchaseRecommendationGenerationInput",
+    "ListSavingsPlansPurchaseRecommendationGenerationOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LookbackPeriodInDays",
+    "MatchOption",
+    "MemoryDBInstanceDetails",
+    "Metric",
+    "MetricValue",
+    "ModifyRecommendationDetail",
+    "MonitorDimension",
+    "MonitorType",
+    "NetworkResourceUtilization",
+    "NumericOperator",
+    "OfferingClass",
+    "PaymentOption",
+    "PlatformDifference",
+    "ProductAttributeValues",
+    "ProvideAnomalyFeedbackInput",
+    "ProvideAnomalyFeedbackOutput",
+    "RDSInstanceDetails",
+    "RecommendationDetailData",
+    "RecommendationDetailHourlyMetrics",
+    "RecommendationTarget",
+    "RedshiftInstanceDetails",
+    "RequestChangedException",
+    "ReservationAggregates",
+    "ReservationCoverageGroup",
+    "ReservationPurchaseRecommendation",
+    "ReservationPurchaseRecommendationDetail",
+    "ReservationPurchaseRecommendationMetadata",
+    "ReservationPurchaseRecommendationSummary",
+    "ReservationUtilizationGroup",
+    "ReservedCapacityDetails",
+    "ResourceDetails",
+    "ResourceNotFoundException",
+    "ResourceTag",
+    "ResourceUtilization",
+    "ResultByTime",
+    "RightsizingRecommendation",
+    "RightsizingRecommendationConfiguration",
+    "RightsizingRecommendationMetadata",
+    "RightsizingRecommendationSummary",
+    "RightsizingType",
+    "RootCause",
+    "RootCauseImpact",
+    "SavingsPlans",
+    "SavingsPlansAmortizedCommitment",
+    "SavingsPlansCoverage",
+    "SavingsPlansCoverageData",
+    "SavingsPlansDataType",
+    "SavingsPlansDetails",
+    "SavingsPlansPurchaseAnalysisConfiguration",
+    "SavingsPlansPurchaseAnalysisDetails",
+    "SavingsPlansPurchaseRecommendation",
+    "SavingsPlansPurchaseRecommendationDetail",
+    "SavingsPlansPurchaseRecommendationMetadata",
+    "SavingsPlansPurchaseRecommendationSummary",
+    "SavingsPlansSavings",
+    "SavingsPlansUtilization",
+    "SavingsPlansUtilizationAggregates",
+    "SavingsPlansUtilizationByTime",
+    "SavingsPlansUtilizationDetail",
+    "ServiceQuotaExceededException",
+    "ServiceSpecification",
+    "SortDefinition",
+    "SortOrder",
+    "StartCommitmentPurchaseAnalysisInput",
+    "StartCommitmentPurchaseAnalysisOutput",
+    "StartCostAllocationTagBackfillInput",
+    "StartCostAllocationTagBackfillOutput",
+    "StartSavingsPlansPurchaseRecommendationGenerationInput",
+    "StartSavingsPlansPurchaseRecommendationGenerationOutput",
+    "Subscriber",
+    "SubscriberStatus",
+    "SubscriberType",
+    "SupportedSavingsPlansType",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TagValues",
+    "TargetInstance",
+    "TerminateRecommendationDetail",
+    "TermInYears",
+    "TooManyTagsException",
+    "TotalImpactFilter",
+    "UnknownMonitorException",
+    "UnknownSubscriptionException",
+    "UnresolvableUsageUnitException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAnomalyMonitorInput",
+    "UpdateAnomalyMonitorOutput",
+    "UpdateAnomalySubscriptionInput",
+    "UpdateAnomalySubscriptionOutput",
+    "UpdateCostAllocationTagsStatusError",
+    "UpdateCostAllocationTagsStatusInput",
+    "UpdateCostAllocationTagsStatusOutput",
+    "UpdateCostCategoryDefinitionInput",
+    "UpdateCostCategoryDefinitionOutput",
+    "UtilizationByTime",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["DELETE_ANOMALY_MONITOR"] = (
@@ -799,6 +1044,59 @@ _operation_data["UPDATE_COST_ALLOCATION_TAGS_STATUS"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["CREATE_ANOMALY_MONITOR"] = (
+    "CREATE_ANOMALY_MONITOR",
+    ("com.amazonaws.costexplorer#LimitExceededException",),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_ANOMALY_SUBSCRIPTION"] = (
+    "CREATE_ANOMALY_SUBSCRIPTION",
+    (
+        "com.amazonaws.costexplorer#LimitExceededException",
+        "com.amazonaws.costexplorer#UnknownMonitorException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_COST_CATEGORY_DEFINITION"] = (
+    "CREATE_COST_CATEGORY_DEFINITION",
+    (
+        "com.amazonaws.costexplorer#LimitExceededException",
+        "com.amazonaws.costexplorer#ServiceQuotaExceededException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DESCRIBE_COST_CATEGORY_DEFINITION"] = (
+    "DESCRIBE_COST_CATEGORY_DEFINITION",
+    (
+        "com.amazonaws.costexplorer#LimitExceededException",
+        "com.amazonaws.costexplorer#ResourceNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_ANOMALY_MONITORS"] = (
+    "GET_ANOMALY_MONITORS",
+    (
+        "com.amazonaws.costexplorer#InvalidNextTokenException",
+        "com.amazonaws.costexplorer#LimitExceededException",
+        "com.amazonaws.costexplorer#UnknownMonitorException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_ANOMALY_SUBSCRIPTIONS"] = (
+    "GET_ANOMALY_SUBSCRIPTIONS",
+    (
+        "com.amazonaws.costexplorer#InvalidNextTokenException",
+        "com.amazonaws.costexplorer#LimitExceededException",
+        "com.amazonaws.costexplorer#UnknownSubscriptionException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_COST_AND_USAGE"] = (
     "GET_COST_AND_USAGE",
     (
@@ -808,6 +1106,18 @@ _operation_data["GET_COST_AND_USAGE"] = (
         "com.amazonaws.costexplorer#InvalidNextTokenException",
         "com.amazonaws.costexplorer#LimitExceededException",
         "com.amazonaws.costexplorer#RequestChangedException",
+        "com.amazonaws.costexplorer#ResourceNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_COST_AND_USAGE_COMPARISONS"] = (
+    "GET_COST_AND_USAGE_COMPARISONS",
+    (
+        "com.amazonaws.costexplorer#BillingViewHealthStatusException",
+        "com.amazonaws.costexplorer#DataUnavailableException",
+        "com.amazonaws.costexplorer#InvalidNextTokenException",
+        "com.amazonaws.costexplorer#LimitExceededException",
         "com.amazonaws.costexplorer#ResourceNotFoundException",
     ),
     ("aws.auth#sigv4",),
@@ -836,6 +1146,18 @@ _operation_data["GET_COST_CATEGORIES"] = (
         "com.amazonaws.costexplorer#InvalidNextTokenException",
         "com.amazonaws.costexplorer#LimitExceededException",
         "com.amazonaws.costexplorer#RequestChangedException",
+        "com.amazonaws.costexplorer#ResourceNotFoundException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_COST_COMPARISON_DRIVERS"] = (
+    "GET_COST_COMPARISON_DRIVERS",
+    (
+        "com.amazonaws.costexplorer#BillingViewHealthStatusException",
+        "com.amazonaws.costexplorer#DataUnavailableException",
+        "com.amazonaws.costexplorer#InvalidNextTokenException",
+        "com.amazonaws.costexplorer#LimitExceededException",
         "com.amazonaws.costexplorer#ResourceNotFoundException",
     ),
     ("aws.auth#sigv4",),
@@ -979,89 +1301,12 @@ _operation_data["UPDATE_ANOMALY_SUBSCRIPTION"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["CREATE_ANOMALY_MONITOR"] = (
-    "CREATE_ANOMALY_MONITOR",
-    ("com.amazonaws.costexplorer#LimitExceededException",),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_ANOMALY_SUBSCRIPTION"] = (
-    "CREATE_ANOMALY_SUBSCRIPTION",
-    (
-        "com.amazonaws.costexplorer#LimitExceededException",
-        "com.amazonaws.costexplorer#UnknownMonitorException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_COST_CATEGORY_DEFINITION"] = (
-    "CREATE_COST_CATEGORY_DEFINITION",
-    (
-        "com.amazonaws.costexplorer#LimitExceededException",
-        "com.amazonaws.costexplorer#ServiceQuotaExceededException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_ANOMALY_MONITORS"] = (
-    "GET_ANOMALY_MONITORS",
-    (
-        "com.amazonaws.costexplorer#InvalidNextTokenException",
-        "com.amazonaws.costexplorer#LimitExceededException",
-        "com.amazonaws.costexplorer#UnknownMonitorException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_ANOMALY_SUBSCRIPTIONS"] = (
-    "GET_ANOMALY_SUBSCRIPTIONS",
-    (
-        "com.amazonaws.costexplorer#InvalidNextTokenException",
-        "com.amazonaws.costexplorer#LimitExceededException",
-        "com.amazonaws.costexplorer#UnknownSubscriptionException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
 _operation_data["UPDATE_COST_CATEGORY_DEFINITION"] = (
     "UPDATE_COST_CATEGORY_DEFINITION",
     (
         "com.amazonaws.costexplorer#LimitExceededException",
         "com.amazonaws.costexplorer#ResourceNotFoundException",
         "com.amazonaws.costexplorer#ServiceQuotaExceededException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DESCRIBE_COST_CATEGORY_DEFINITION"] = (
-    "DESCRIBE_COST_CATEGORY_DEFINITION",
-    (
-        "com.amazonaws.costexplorer#LimitExceededException",
-        "com.amazonaws.costexplorer#ResourceNotFoundException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_COST_AND_USAGE_COMPARISONS"] = (
-    "GET_COST_AND_USAGE_COMPARISONS",
-    (
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException",
-        "com.amazonaws.costexplorer#DataUnavailableException",
-        "com.amazonaws.costexplorer#InvalidNextTokenException",
-        "com.amazonaws.costexplorer#LimitExceededException",
-        "com.amazonaws.costexplorer#ResourceNotFoundException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_COST_COMPARISON_DRIVERS"] = (
-    "GET_COST_COMPARISON_DRIVERS",
-    (
-        "com.amazonaws.costexplorer#BillingViewHealthStatusException",
-        "com.amazonaws.costexplorer#DataUnavailableException",
-        "com.amazonaws.costexplorer#InvalidNextTokenException",
-        "com.amazonaws.costexplorer#LimitExceededException",
-        "com.amazonaws.costexplorer#ResourceNotFoundException",
     ),
     ("aws.auth#sigv4",),
 )

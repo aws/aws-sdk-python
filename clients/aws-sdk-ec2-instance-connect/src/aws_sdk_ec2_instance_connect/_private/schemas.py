@@ -8,10 +8,10 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 n0 = "com.amazonaws.ec2instanceconnect"
 _S = "String"
 _AE = "AuthException"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _AZ = "AvailabilityZone"
 _ECINFE = "EC2InstanceNotFoundException"
@@ -28,7 +28,6 @@ _SSCSSHPKI = "SendSerialConsoleSSHPublicKeyInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cSSCSSHPKR = "com.amazonaws.ec2instanceconnect#SendSerialConsoleSSHPublicKeyRequest"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
 _RI = "RequestId"
 _Su = "Success"
 _SSCSSHPKO = "SendSerialConsoleSSHPublicKeyOutput"
@@ -48,9 +47,8 @@ _SSSHPKO = "SendSSHPublicKeyOutput"
 _cSSSHPKRo = "com.amazonaws.ec2instanceconnect#SendSSHPublicKeyResponse"
 _SSSHPK = "SendSSHPublicKey"
 _AWSECICS = "AWSEC2InstanceConnectService"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 
 STRING: StaticSchema = (3, n0, _S, 0)
 
@@ -59,9 +57,9 @@ AUTH_EXCEPTION: StaticSchema = (
     n0,
     _AE,
     {
+        _aQE: MappingProxyType({"code": "Forbidden", "httpResponseCode": 403}),
         _s: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "Forbidden", "httpResponseCode": 403}),
     },
     (_M,),
     ((STRING, 0),),
@@ -74,11 +72,11 @@ EC2_INSTANCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _ECINFE,
     {
-        _s: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "EC2InstanceNotFound", "httpResponseCode": 404}
         ),
+        _s: _c,
+        _sE: 404,
     },
     (_M,),
     ((STRING, 0),),
@@ -89,11 +87,11 @@ EC2_INSTANCE_STATE_INVALID_EXCEPTION: StaticSchema = (
     n0,
     _ECISIE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EC2InstanceStateInvalid", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((STRING, 0),),
@@ -104,11 +102,11 @@ EC2_INSTANCE_TYPE_INVALID_EXCEPTION: StaticSchema = (
     n0,
     _ECITIE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EC2InstanceTypeInvalid", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((STRING, 0),),
@@ -119,11 +117,11 @@ EC2_INSTANCE_UNAVAILABLE_EXCEPTION: StaticSchema = (
     n0,
     _ECIUE,
     {
-        _s: _se,
-        _sE: 503,
         _aQE: MappingProxyType(
             {"code": "EC2InstanceUnavailable", "httpResponseCode": 503}
         ),
+        _s: _se,
+        _sE: 503,
     },
     (_M,),
     ((STRING, 0),),
@@ -134,9 +132,9 @@ INVALID_ARGS_EXCEPTION: StaticSchema = (
     n0,
     _IAE,
     {
+        _aQE: MappingProxyType({"code": "InvalidArguments", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidArguments", "httpResponseCode": 400}),
     },
     (_M,),
     ((STRING, 0),),
@@ -175,11 +173,11 @@ SERIAL_CONSOLE_ACCESS_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _SCADE,
     {
-        _s: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "SerialConsoleAccessDisabled", "httpResponseCode": 403}
         ),
+        _s: _c,
+        _sE: 403,
     },
     (_M,),
     ((STRING, 0),),
@@ -190,11 +188,11 @@ SERIAL_CONSOLE_SESSION_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _SCSLEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SerialConsoleSessionLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((STRING, 0),),
@@ -205,11 +203,11 @@ SERIAL_CONSOLE_SESSION_UNAVAILABLE_EXCEPTION: StaticSchema = (
     n0,
     _SCSUE,
     {
-        _s: _se,
-        _sE: 500,
         _aQE: MappingProxyType(
             {"code": "SerialConsoleSessionUnavailable", "httpResponseCode": 500}
         ),
+        _s: _se,
+        _sE: 500,
     },
     (_M,),
     ((STRING, 0),),
@@ -220,11 +218,11 @@ SERIAL_CONSOLE_SESSION_UNSUPPORTED_EXCEPTION: StaticSchema = (
     n0,
     _SCSUEe,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SerialConsoleSessionUnsupported", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((STRING, 0),),
@@ -235,11 +233,11 @@ SERVICE_EXCEPTION: StaticSchema = (
     n0,
     _SE,
     {
-        _s: _se,
-        _sE: 500,
         _aQE: MappingProxyType(
             {"code": "InternalServerError", "httpResponseCode": 500}
         ),
+        _s: _se,
+        _sE: 500,
     },
     (_M,),
     ((STRING, 0),),
@@ -250,9 +248,9 @@ THROTTLING_EXCEPTION: StaticSchema = (
     n0,
     _TE,
     {
+        _aQE: MappingProxyType({"code": "TooManyRequests", "httpResponseCode": 429}),
         _s: _c,
         _sE: 429,
-        _aQE: MappingProxyType({"code": "TooManyRequests", "httpResponseCode": 429}),
     },
     (_M,),
     ((STRING, 0),),
@@ -329,9 +327,7 @@ AWSEC2_INSTANCE_CONNECT_SERVICE: StaticSchema = (
     n0,
     _AWSECICS,
     {
-        _a: MappingProxyType({"name": "ec2-instance-connect"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "EC2 Instance Connect",
                 "arnNamespace": "ec2-instance-connect",
@@ -340,5 +336,6 @@ AWSEC2_INSTANCE_CONNECT_SERVICE: StaticSchema = (
                 "endpointPrefix": "ec2-instance-connect",
             }
         ),
+        _a_: None,
     },
 )

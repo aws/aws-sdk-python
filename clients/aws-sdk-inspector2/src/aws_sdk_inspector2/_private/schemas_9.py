@@ -17,6 +17,7 @@ _sV = "smithy.api#enumValue"
 _mem = "member"
 _eM = "errorMessage"
 _smi = "smithy.api#default"
+_vI = "vulnerabilityIds"
 _rIe = "resourceId"
 _ta = "tags"
 _sCA = "scanConfigurationArn"
@@ -28,7 +29,6 @@ _n = "name"
 _rea = "reason"
 _smithya = "smithy.api#http"
 _tar = "targets"
-_smithyap = "smithy.api#sensitive"
 _aCCA = "awsConfigConnectorArn"
 _aIc = "accountIds"
 _d = "description"
@@ -57,7 +57,6 @@ _conf = "configuration"
 _az = "azure"
 _g = "gcp"
 _cTl = "clientToken"
-_sTm = "smithy.api#idempotencyToken"
 _pDr = "providerDetail"
 _vSe = "vendorSeverity"
 _rV = "relatedVulnerabilities"
@@ -80,7 +79,7 @@ _oPP = "orgPackagePaths"
 _sQ = "smithy.api#httpQuery"
 _kKI = "kmsKeyId"
 _rAe = "resourceArn"
-_sLm = "smithy.api#httpLabel"
+_SVFC = "SearchVulnerabilitiesFilterCriteria"
 _SVI = "SearchVulnerabilitiesInput"
 _cSVR = "com.amazonaws.inspector2#SearchVulnerabilitiesRequest"
 _VD = "VulnerabilityDescription"
@@ -240,10 +239,17 @@ _UOEDICO = "UpdateOrgEc2DeepInspectionConfigurationOutput"
 _cUOEDICRo = "com.amazonaws.inspector2#UpdateOrgEc2DeepInspectionConfigurationResponse"
 _UOEDIC = "UpdateOrgEc2DeepInspectionConfiguration"
 _In = "Inspector2"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-_smithyapi = "smithy.api#cors"
+
+SEARCH_VULNERABILITIES_FILTER_CRITERIA: StaticSchema = (
+    18,
+    n0,
+    _SVFC,
+    0,
+    (_vI,),
+    ((lambda: schemas.VULN_ID_LIST, 1),),
+)
 
 SEARCH_VULNERABILITIES_INPUT: StaticSchema = (
     18,
@@ -251,10 +257,7 @@ SEARCH_VULNERABILITIES_INPUT: StaticSchema = (
     _SVI,
     {_sSI: _cSVR, _smit: None},
     (_fCi, _nT),
-    (
-        (lambda: schemas.SEARCH_VULNERABILITIES_FILTER_CRITERIA, 1),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
+    ((SEARCH_VULNERABILITIES_FILTER_CRITERIA, 1), (lambda: schemas.NEXT_TOKEN, 0)),
 )
 
 SEARCH_VULNERABILITIES_OUTPUT: StaticSchema = (
@@ -1257,8 +1260,7 @@ INSPECTOR2: StaticSchema = (
     n0,
     _In,
     {
-        _aw: MappingProxyType({"name": "inspector2"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Inspector2",
                 "arnNamespace": "inspector2",
@@ -1267,6 +1269,5 @@ INSPECTOR2: StaticSchema = (
             }
         ),
         _aJ: None,
-        _smithyapi: MappingProxyType({"additionalAllowedHeaders": ("*",)}),
     },
 )

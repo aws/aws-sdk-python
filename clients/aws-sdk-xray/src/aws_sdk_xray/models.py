@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -363,8 +361,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "BATCH_GET_TRACES",
     "CANCEL_TRACE_RETRIEVAL",
@@ -405,28 +404,196 @@ _operation_names = (
     "UPDATE_SAMPLING_RULE",
     "UPDATE_TRACE_SEGMENT_DESTINATION",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "Alias",
+    "AnnotationValue",
+    "AnnotationValueNumberValue",
+    "AnnotationValueBooleanValue",
+    "AnnotationValueStringValue",
+    "AnnotationValueUnknown",
+    "AnomalousService",
+    "AvailabilityZoneDetail",
+    "BackendConnectionErrors",
+    "BatchGetTracesInput",
+    "BatchGetTracesOutput",
+    "CancelTraceRetrievalInput",
+    "CancelTraceRetrievalOutput",
+    "CloudWatchLogsConfiguration",
+    "CreateGroupInput",
+    "CreateGroupOutput",
+    "CreateSamplingRuleInput",
+    "CreateSamplingRuleOutput",
+    "DeleteGroupInput",
+    "DeleteGroupOutput",
+    "DeleteResourcePolicyInput",
+    "DeleteResourcePolicyOutput",
+    "DeleteSamplingRuleInput",
+    "DeleteSamplingRuleOutput",
+    "Edge",
+    "EdgeStatistics",
+    "EncryptionConfig",
+    "EncryptionStatus",
+    "EncryptionType",
+    "ErrorRootCause",
+    "ErrorRootCauseEntity",
+    "ErrorRootCauseService",
+    "ErrorStatistics",
+    "FaultRootCause",
+    "FaultRootCauseEntity",
+    "FaultRootCauseService",
+    "FaultStatistics",
+    "ForecastStatistics",
+    "GetEncryptionConfigInput",
+    "GetEncryptionConfigOutput",
+    "GetGroupInput",
+    "GetGroupOutput",
+    "GetGroupsInput",
+    "GetGroupsOutput",
+    "GetIndexingRulesInput",
+    "GetIndexingRulesOutput",
+    "GetInsightEventsInput",
+    "GetInsightEventsOutput",
+    "GetInsightImpactGraphInput",
+    "GetInsightImpactGraphOutput",
+    "GetInsightInput",
+    "GetInsightOutput",
+    "GetInsightSummariesInput",
+    "GetInsightSummariesOutput",
+    "GetRetrievedTracesGraphInput",
+    "GetRetrievedTracesGraphOutput",
+    "GetSamplingRulesInput",
+    "GetSamplingRulesOutput",
+    "GetSamplingStatisticSummariesInput",
+    "GetSamplingStatisticSummariesOutput",
+    "GetSamplingTargetsInput",
+    "GetSamplingTargetsOutput",
+    "GetServiceGraphInput",
+    "GetServiceGraphOutput",
+    "GetTimeSeriesServiceStatisticsInput",
+    "GetTimeSeriesServiceStatisticsOutput",
+    "GetTraceGraphInput",
+    "GetTraceGraphOutput",
+    "GetTraceSegmentDestinationInput",
+    "GetTraceSegmentDestinationOutput",
+    "GetTraceSummariesInput",
+    "GetTraceSummariesOutput",
+    "GraphLink",
+    "Group",
+    "GroupSummary",
+    "HistogramEntry",
+    "Http",
+    "IndexingRule",
+    "IndexingRuleValue",
+    "IndexingRuleValueProbabilistic",
+    "IndexingRuleValueUnknown",
+    "IndexingRuleValueUpdate",
+    "IndexingRuleValueUpdateProbabilistic",
+    "IndexingRuleValueUpdateUnknown",
+    "Insight",
+    "InsightCategory",
+    "InsightEvent",
+    "InsightImpactGraphEdge",
+    "InsightImpactGraphService",
+    "InsightsConfiguration",
+    "InsightState",
+    "InsightSummary",
+    "InstanceIdDetail",
+    "InvalidPolicyRevisionIdException",
+    "InvalidRequestException",
+    "ListResourcePoliciesInput",
+    "ListResourcePoliciesOutput",
+    "ListRetrievedTracesInput",
+    "ListRetrievedTracesOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LockoutPreventionException",
+    "MalformedPolicyDocumentException",
+    "PolicyCountLimitExceededException",
+    "PolicySizeLimitExceededException",
+    "ProbabilisticRuleValue",
+    "ProbabilisticRuleValueUpdate",
+    "PutEncryptionConfigInput",
+    "PutEncryptionConfigOutput",
+    "PutResourcePolicyInput",
+    "PutResourcePolicyOutput",
+    "PutTelemetryRecordsInput",
+    "PutTelemetryRecordsOutput",
+    "PutTraceSegmentsInput",
+    "PutTraceSegmentsOutput",
+    "RequestImpactStatistics",
+    "ResourceARNDetail",
+    "ResourceNotFoundException",
+    "ResourcePolicy",
+    "ResponseTimeRootCause",
+    "ResponseTimeRootCauseEntity",
+    "ResponseTimeRootCauseService",
+    "RetrievalStatus",
+    "RetrievedService",
+    "RetrievedTrace",
+    "RootCauseException",
+    "RuleLimitExceededException",
+    "SamplingBoost",
+    "SamplingBoostStatisticsDocument",
+    "SamplingRateBoost",
+    "SamplingRule",
+    "SamplingRuleRecord",
+    "SamplingRuleUpdate",
+    "SamplingStatisticsDocument",
+    "SamplingStatisticSummary",
+    "SamplingStrategy",
+    "SamplingStrategyName",
+    "SamplingTargetDocument",
+    "Segment",
+    "Service",
+    "ServiceId",
+    "ServiceStatistics",
+    "Span",
+    "StartTraceRetrievalInput",
+    "StartTraceRetrievalOutput",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TelemetryRecord",
+    "ThrottledException",
+    "TimeRangeType",
+    "TimeSeriesServiceStatistics",
+    "TooManyTagsException",
+    "Trace",
+    "TraceFormatType",
+    "TraceSegmentDestination",
+    "TraceSegmentDestinationStatus",
+    "TraceSummary",
+    "TraceUser",
+    "UnprocessedStatistics",
+    "UnprocessedTraceSegment",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateGroupInput",
+    "UpdateGroupOutput",
+    "UpdateIndexingRuleInput",
+    "UpdateIndexingRuleOutput",
+    "UpdateSamplingRuleInput",
+    "UpdateSamplingRuleOutput",
+    "UpdateTraceSegmentDestinationInput",
+    "UpdateTraceSegmentDestinationOutput",
+    "ValueWithServiceIds",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["BATCH_GET_TRACES"] = (

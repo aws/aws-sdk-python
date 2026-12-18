@@ -11,8 +11,8 @@ n0 = "com.amazonaws.guardduty"
 _DI = "DetectorId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
 _smi = "smithy.api#output"
@@ -320,7 +320,6 @@ _OKCR = "OrganizationKubernetesConfigurationResult"
 _OEVR = "OrganizationEbsVolumesResult"
 _OSEIWFR = "OrganizationScanEc2InstanceWithFindingsResult"
 _OMPCR = "OrganizationMalwareProtectionConfigurationResult"
-_OSLCR = "OrganizationS3LogsConfigurationResult"
 _DOCO = "DescribeOrganizationConfigurationOutput"
 _cDOCRo = "com.amazonaws.guardduty#DescribeOrganizationConfigurationResponse"
 _MALR = "MemberAccountLimitReached"
@@ -911,7 +910,7 @@ DELETE_IP_SET_INPUT: StaticSchema = (
     (_DI, _ISI),
     (
         (lambda: schemas.DETECTOR_ID, 9),
-        (lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),
+        (lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),
     ),
 )
 
@@ -944,7 +943,7 @@ DELETE_MALWARE_PROTECTION_PLAN_INPUT: StaticSchema = (
     _DMPPI,
     {_sSI: _cDMPPR, _s: None},
     (_MPPI,),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),),
+    ((lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),),
 )
 
 DELETE_MALWARE_PROTECTION_PLAN_OUTPUT: StaticSchema = (
@@ -1064,7 +1063,7 @@ DELETE_THREAT_ENTITY_SET_INPUT: StaticSchema = (
     (_DI, _TESI),
     (
         (lambda: schemas.DETECTOR_ID, 9),
-        (lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),
+        (lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),
     ),
 )
 
@@ -1505,13 +1504,4 @@ ORGANIZATION_MALWARE_PROTECTION_CONFIGURATION_RESULT: StaticSchema = (
     0,
     (_SEIWF,),
     ((ORGANIZATION_SCAN_EC2_INSTANCE_WITH_FINDINGS_RESULT, {_sN: _sEIWF}),),
-)
-
-ORGANIZATION_S3_LOGS_CONFIGURATION_RESULT: StaticSchema = (
-    18,
-    n0,
-    _OSLCR,
-    0,
-    (_AE,),
-    ((lambda: schemas.BOOLEAN, {_sO: None, _sN: _aE, _sm: None}),),
 )

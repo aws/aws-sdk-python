@@ -55,6 +55,7 @@ def _check(project: str, ruff: str, pyright: str, python: str) -> tuple[bool, st
             "--project",
             project,
             *group,
+            *os.environ.get("SMITHY_RUNTIME_WITH", "").split(),
             "--with",
             f"pyright=={pyright}",
             "pyright",

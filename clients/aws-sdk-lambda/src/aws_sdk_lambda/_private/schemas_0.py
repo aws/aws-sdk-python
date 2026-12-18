@@ -274,7 +274,6 @@ _cUCPR = "com.amazonaws.lambda#UpdateCapacityProviderRequest"
 _UCPO = "UpdateCapacityProviderOutput"
 _cUCPRo = "com.amazonaws.lambda#UpdateCapacityProviderResponse"
 _UCP = "UpdateCapacityProvider"
-_CSCI = "CodeSigningConfigId"
 
 ACCELERATOR_MEMORY_GB: StaticSchema = (
     15,
@@ -368,7 +367,7 @@ ADD_LAYER_VERSION_PERMISSION_INPUT: StaticSchema = (
     (_LN, _VN, _SI, _A, _P, _OI, _RI),
     (
         (LAYER_NAME_OR_ARN, 9),
-        (LAYER_VERSION_NUMBER, {_sm: None, _s: None, _sL: None}),
+        (LAYER_VERSION_NUMBER, {_sm: None, _sL: None, _s: None}),
         (STATEMENT_ID, 1),
         (LAYER_PERMISSION_ALLOWED_ACTION, 1),
         (LAYER_PERMISSION_ALLOWED_PRINCIPAL, 1),
@@ -1287,5 +1286,3 @@ UPDATE_CAPACITY_PROVIDER: StaticOperationSchema = (
         TOO_MANY_REQUESTS_EXCEPTION,
     ),
 )
-
-CODE_SIGNING_CONFIG_ID: StaticSchema = (3, n0, _CSCI, 0)

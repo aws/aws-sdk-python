@@ -34,7 +34,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _iBVA = "imageBuildVersionArn"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _smith = "smithy.api#output"
 _rI = "requestId"
 _smithy = "smithy.api#http"
@@ -85,6 +84,7 @@ _cR = "containerRecipe"
 _dCi = "distributionConfiguration"
 _AM_ = "AWS_MARKETPLACE"
 _COMPLETED = "COMPLETED"
+_VNWB = "VersionNumberWithBuild"
 _I = "Image"
 _oV = "osVersion"
 _iRm = "imageRecipe"
@@ -273,6 +273,8 @@ WORKFLOW_TYPE: StaticSchema = (
     ((-1, {_sV: _BUILD}), (-1, {_sV: _TEST}), (-1, {_sV: _DISTRIBUTION})),
 )
 
+VERSION_NUMBER_WITH_BUILD: StaticSchema = (3, n0, _VNWB, 0)
+
 IMAGE: StaticSchema = (
     18,
     n0,
@@ -311,7 +313,7 @@ IMAGE: StaticSchema = (
         (lambda: schemas.IMAGE_BUILDER_ARN, 0),
         (lambda: schemas.IMAGE_TYPE, 0),
         (lambda: schemas.RESOURCE_NAME, 0),
-        (lambda: schemas.VERSION_NUMBER_WITH_BUILD, 0),
+        (VERSION_NUMBER_WITH_BUILD, 0),
         (lambda: schemas.PLATFORM, 0),
         (lambda: schemas.NULLABLE_BOOLEAN, 0),
         (lambda: schemas.OS_VERSION, 0),

@@ -11,8 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
-_smi = "smithy.api#sensitive"
 _sV = "smithy.api#enumValue"
 _PENDING = "PENDING"
 _P = "Pending"
@@ -277,8 +275,8 @@ INVALID_PLUGIN_NAME: StaticSchema = (
     n0,
     _IPN,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidPluginName", "httpResponseCode": 404}),
+        _s: _c,
     },
 )
 
@@ -287,10 +285,10 @@ INVOCATION_DOES_NOT_EXIST: StaticSchema = (
     n0,
     _IDNE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvocationDoesNotExist", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
 )
 
@@ -430,10 +428,10 @@ UNSUPPORTED_FEATURE_REQUIRED_EXCEPTION: StaticSchema = (
     n0,
     _UFRE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "UnsupportedFeatureRequiredException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -828,10 +826,10 @@ INVALID_INVENTORY_GROUP_EXCEPTION: StaticSchema = (
     n0,
     _IIGE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidInventoryGroup", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -842,10 +840,10 @@ INVALID_RESULT_ATTRIBUTE_EXCEPTION: StaticSchema = (
     n0,
     _IRAE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidResultAttribute", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),

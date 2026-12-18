@@ -87,13 +87,10 @@ class AddSourceIdentifierToSubscriptionInput(_SerdeShape):
 
     - If the source type is a DB instance, then a `DBInstanceIdentifier`
       must be supplied.
-
     - If the source type is a DB security group, a `DBSecurityGroupName`
       must be supplied.
-
     - If the source type is a DB parameter group, a `DBParameterGroupName`
       must be supplied.
-
     - If the source type is a DB snapshot, a `DBSnapshotIdentifier` must be
       supplied.
     """
@@ -114,13 +111,10 @@ class AddSourceIdentifierToSubscriptionInputDict(TypedDict, total=False):
 
     - If the source type is a DB instance, then a `DBInstanceIdentifier`
       must be supplied.
-
     - If the source type is a DB security group, a `DBSecurityGroupName`
       must be supplied.
-
     - If the source type is a DB parameter group, a `DBParameterGroupName`
       must be supplied.
-
     - If the source type is a DB snapshot, a `DBSnapshotIdentifier` must be
       supplied.
     """
@@ -210,10 +204,8 @@ class ApplyPendingMaintenanceActionInput(_SerdeShape):
     Valid values:
 
     - `immediate` - Apply the maintenance action immediately.
-
     - `next-maintenance` - Apply the maintenance action during the next
       maintenance window for the resource.
-
     - `undo-opt-in` - Cancel any existing `next-maintenance` opt-in
       requests.
     """
@@ -242,10 +234,8 @@ class ApplyPendingMaintenanceActionInputDict(TypedDict, total=False):
     Valid values:
 
     - `immediate` - Apply the maintenance action immediately.
-
     - `next-maintenance` - Apply the maintenance action during the next
       maintenance window for the resource.
-
     - `undo-opt-in` - Cancel any existing `next-maintenance` opt-in
       requests.
     """
@@ -364,13 +354,13 @@ class ClusterPendingModifiedValues(_SerdeShape):
     """The number of days for which automatic DB snapshots are retained."""
     storage_type: str | None = ...
     """
-    The pending change in storage type for the DB cluster.   Valid Values:
+    The pending change in storage type for the DB cluster. Valid Values:
 
-    - **`standard`**   --   ( *the default* ) Configures cost-effective
-      database storage for applications with moderate to small I/O usage.
+    - **`standard`** – ( *the default* ) Configures cost-effective database
+      storage for applications with moderate to small I/O usage.
 
-    - **`iopt1`**   --   Enables [I/O-Optimized
-      storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
+    - **`iopt1`** – Enables [I/O-Optimized
+    storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
       that's designed to meet the needs of I/O-intensive graph workloads
       that require predictable pricing with low I/O latency and consistent
       I/O throughput.
@@ -410,10 +400,8 @@ class CopyDBClusterParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must specify a valid DB cluster parameter group.
-
     - Must specify a valid DB cluster parameter group identifier, for
       example `my-db-cluster-param-group`, or a valid ARN.
-
     - The source DB cluster parameter group must be in the same Amazon
       Region as the copy. Neptune does not support cross-Region copying of
       parameter groups.
@@ -425,11 +413,8 @@ class CopyDBClusterParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Cannot be null, empty, or blank
-
     - Must contain from 1 to 255 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Example: `my-cluster-param-group1`
@@ -452,10 +437,8 @@ class CopyDBClusterParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must specify a valid DB cluster parameter group.
-
     - Must specify a valid DB cluster parameter group identifier, for
       example `my-db-cluster-param-group`, or a valid ARN.
-
     - The source DB cluster parameter group must be in the same Amazon
       Region as the copy. Neptune does not support cross-Region copying of
       parameter groups.
@@ -467,11 +450,8 @@ class CopyDBClusterParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Cannot be null, empty, or blank
-
     - Must contain from 1 to 255 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Example: `my-cluster-param-group1`
@@ -512,8 +492,7 @@ class CopyDBClusterSnapshotInput(_SerdeShape):
 
     Constraints:
 
-    - Must specify a valid system snapshot in the \"available\" state.
-
+    - Must specify a valid system snapshot in the "available" state.
     - Specify a valid DB snapshot identifier.
 
     Example: `my-cluster-snapshot1`
@@ -526,9 +505,7 @@ class CopyDBClusterSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster-snapshot2`
@@ -577,8 +554,7 @@ class CopyDBClusterSnapshotInputDict(TypedDict, total=False):
 
     Constraints:
 
-    - Must specify a valid system snapshot in the \"available\" state.
-
+    - Must specify a valid system snapshot in the "available" state.
     - Specify a valid DB snapshot identifier.
 
     Example: `my-cluster-snapshot1`
@@ -591,9 +567,7 @@ class CopyDBClusterSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster-snapshot2`
@@ -663,10 +637,8 @@ class CopyDBParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must specify a valid DB parameter group.
-
     - Must specify a valid DB parameter group identifier, for example
       `my-db-param-group`, or a valid ARN.
-
     - The source DB parameter group must be in the same Amazon Region as the
       copy. Neptune does not support cross-Region copying of parameter
       groups.
@@ -678,11 +650,8 @@ class CopyDBParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Cannot be null, empty, or blank.
-
     - Must contain from 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-db-parameter-group`
@@ -704,10 +673,8 @@ class CopyDBParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must specify a valid DB parameter group.
-
     - Must specify a valid DB parameter group identifier, for example
       `my-db-param-group`, or a valid ARN.
-
     - The source DB parameter group must be in the same Amazon Region as the
       copy. Neptune does not support cross-Region copying of parameter
       groups.
@@ -719,11 +686,8 @@ class CopyDBParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Cannot be null, empty, or blank.
-
     - Must contain from 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-db-parameter-group`
@@ -819,11 +783,8 @@ class CreateDBClusterEndpointOutput(_SerdeShape):
     in the following actions:
 
     - `CreateDBClusterEndpoint`
-
     - `DescribeDBClusterEndpoints`
-
     - `ModifyDBClusterEndpoint`
-
     - `DeleteDBClusterEndpoint`
 
     For the data structure that represents Amazon Neptune DB instance
@@ -920,9 +881,7 @@ class CreateDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster1`
@@ -988,11 +947,8 @@ class CreateDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None = ...
@@ -1036,7 +992,6 @@ class CreateDBClusterInput(_SerdeShape):
     - If `ReplicationSourceIdentifier` identifies an encrypted source, then
       Amazon Neptune will use the encryption key used to encrypt the source.
       Otherwise, Amazon Neptune will use your default encryption key.
-
     - If the `StorageEncrypted` parameter is true and
       `ReplicationSourceIdentifier` is not specified, then Amazon Neptune
       will use your default encryption key.
@@ -1093,13 +1048,12 @@ class CreateDBClusterInput(_SerdeShape):
 
     Valid Values:
 
-    - **`standard`**   --   ( *the default* ) Configures cost-effective
-      database storage for applications with moderate to small I/O usage.
-      When set to `standard`, the storage type is not returned in the
-      response.
+    - **`standard`** – ( *the default* ) Configures cost-effective database
+      storage for applications with moderate to small I/O usage. When set to
+      `standard`, the storage type is not returned in the response.
 
-    - **`iopt1`**   --   Enables [I/O-Optimized
-      storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
+    - **`iopt1`** – Enables [I/O-Optimized
+    storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
       that's designed to meet the needs of I/O-intensive graph workloads
       that require predictable pricing with low I/O latency and consistent
       I/O throughput.
@@ -1113,10 +1067,9 @@ class CreateDBClusterInput(_SerdeShape):
 
     Valid Values:
 
-    - **`IPV4`**   --   ( *the default* ) The DB cluster uses only IPv4
-      addresses for communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`IPV4`** – ( *the default* ) The DB cluster uses only IPv4 addresses
+      for communication.
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication. The DB subnet group associated with the cluster must
       support IPv6.
     """
@@ -1157,9 +1110,7 @@ class CreateDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster1`
@@ -1225,11 +1176,8 @@ class CreateDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None
@@ -1273,7 +1221,6 @@ class CreateDBClusterInputDict(TypedDict, total=False):
     - If `ReplicationSourceIdentifier` identifies an encrypted source, then
       Amazon Neptune will use the encryption key used to encrypt the source.
       Otherwise, Amazon Neptune will use your default encryption key.
-
     - If the `StorageEncrypted` parameter is true and
       `ReplicationSourceIdentifier` is not specified, then Amazon Neptune
       will use your default encryption key.
@@ -1332,13 +1279,12 @@ class CreateDBClusterInputDict(TypedDict, total=False):
 
     Valid Values:
 
-    - **`standard`**   --   ( *the default* ) Configures cost-effective
-      database storage for applications with moderate to small I/O usage.
-      When set to `standard`, the storage type is not returned in the
-      response.
+    - **`standard`** – ( *the default* ) Configures cost-effective database
+      storage for applications with moderate to small I/O usage. When set to
+      `standard`, the storage type is not returned in the response.
 
-    - **`iopt1`**   --   Enables [I/O-Optimized
-      storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
+    - **`iopt1`** – Enables [I/O-Optimized
+    storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
       that's designed to meet the needs of I/O-intensive graph workloads
       that require predictable pricing with low I/O latency and consistent
       I/O throughput.
@@ -1352,10 +1298,9 @@ class CreateDBClusterInputDict(TypedDict, total=False):
 
     Valid Values:
 
-    - **`IPV4`**   --   ( *the default* ) The DB cluster uses only IPv4
-      addresses for communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`IPV4`** – ( *the default* ) The DB cluster uses only IPv4 addresses
+      for communication.
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication. The DB subnet group associated with the cluster must
       support IPv6.
     """
@@ -1464,9 +1409,7 @@ class CreateDBClusterSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster1-snapshot1`
@@ -1496,9 +1439,7 @@ class CreateDBClusterSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster1-snapshot1`
@@ -1550,9 +1491,7 @@ class CreateDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `mydbinstance`
@@ -1634,9 +1573,7 @@ class CreateDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
     backup_retention_period: int | None = ...
@@ -1651,7 +1588,6 @@ class CreateDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must be a value from 0 to 35
-
     - Cannot be set to 0 if the DB instance is a source to Read Replicas
     """
     preferred_backup_window: str | None = ...
@@ -1674,8 +1610,8 @@ class CreateDBInstanceInput(_SerdeShape):
     """
     multi_az: bool | None = ...
     """
-    Specifies if the DB instance is a Multi-AZ deployment. You can't set
-    the AvailabilityZone parameter if the MultiAZ parameter is set to true.
+    Specifies if the DB instance is a Multi-AZ deployment. You can't set the
+    AvailabilityZone parameter if the MultiAZ parameter is set to true.
     """
     engine_version: str | None = ...
     """
@@ -1710,13 +1646,12 @@ class CreateDBInstanceInput(_SerdeShape):
     Indicates whether the DB instance is publicly accessible.
 
     When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    of the DB instance's virtual private cloud (VPC), its Domain Name System
+    (DNS) endpoint resolves to the public IP address. When you connect from
+    within the same VPC as the DB instance, the endpoint resolves to the
+    private IP address. Access to the DB instance is ultimately controlled
+    by the security group it uses. That public access isn't permitted if the
+    security group assigned to the DB cluster doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -1852,9 +1787,7 @@ class CreateDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `mydbinstance`
@@ -1936,9 +1869,7 @@ class CreateDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
     backup_retention_period: int | None
@@ -1953,7 +1884,6 @@ class CreateDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a value from 0 to 35
-
     - Cannot be set to 0 if the DB instance is a source to Read Replicas
     """
     preferred_backup_window: str | None
@@ -1976,8 +1906,8 @@ class CreateDBInstanceInputDict(TypedDict, total=False):
     """
     multi_az: bool | None
     """
-    Specifies if the DB instance is a Multi-AZ deployment. You can't set
-    the AvailabilityZone parameter if the MultiAZ parameter is set to true.
+    Specifies if the DB instance is a Multi-AZ deployment. You can't set the
+    AvailabilityZone parameter if the MultiAZ parameter is set to true.
     """
     engine_version: str | None
     """
@@ -2012,13 +1942,12 @@ class CreateDBInstanceInputDict(TypedDict, total=False):
     Indicates whether the DB instance is publicly accessible.
 
     When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    of the DB instance's virtual private cloud (VPC), its Domain Name System
+    (DNS) endpoint resolves to the public IP address. When you connect from
+    within the same VPC as the DB instance, the endpoint resolves to the
+    private IP address. Access to the DB instance is ultimately controlled
+    by the security group it uses. That public access isn't permitted if the
+    security group assigned to the DB cluster doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -2171,9 +2100,7 @@ class CreateDBParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Note:
@@ -2201,9 +2128,7 @@ class CreateDBParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Note:
@@ -2343,16 +2268,12 @@ class CreateEventSubscriptionInput(_SerdeShape):
     Constraints:
 
     - If SourceIds are supplied, SourceType must also be provided.
-
     - If the source type is a DB instance, then a `DBInstanceIdentifier`
       must be supplied.
-
     - If the source type is a DB security group, a `DBSecurityGroupName`
       must be supplied.
-
     - If the source type is a DB parameter group, a `DBParameterGroupName`
       must be supplied.
-
     - If the source type is a DB snapshot, a `DBSnapshotIdentifier` must be
       supplied.
     """
@@ -2406,16 +2327,12 @@ class CreateEventSubscriptionInputDict(TypedDict, total=False):
     Constraints:
 
     - If SourceIds are supplied, SourceType must also be provided.
-
     - If the source type is a DB instance, then a `DBInstanceIdentifier`
       must be supplied.
-
     - If the source type is a DB security group, a `DBSecurityGroupName`
       must be supplied.
-
     - If the source type is a DB parameter group, a `DBParameterGroupName`
       must be supplied.
-
     - If the source type is a DB snapshot, a `DBSnapshotIdentifier` must be
       supplied.
     """
@@ -2756,11 +2673,11 @@ class DBCluster(_SerdeShape):
 
     Valid Values:
 
-    - **`standard`**   --   ( *the default* ) Provides cost-effective
-      database storage for applications with moderate to small I/O usage.
+    - **`standard`** – ( *the default* ) Provides cost-effective database
+      storage for applications with moderate to small I/O usage.
 
-    - **`iopt1`**   --   Enables [I/O-Optimized
-      storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
+    - **`iopt1`** – Enables [I/O-Optimized
+    storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
       that's designed to meet the needs of I/O-intensive graph workloads
       that require predictable pricing with low I/O latency and consistent
       I/O throughput.
@@ -2774,10 +2691,9 @@ class DBCluster(_SerdeShape):
 
     Valid Values:
 
-    - **`IPV4`**   --   The DB cluster uses only IPv4 addresses for
+    - **`IPV4`** – The DB cluster uses only IPv4 addresses for
       communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication.
     """
 
@@ -2801,11 +2717,8 @@ class DBClusterEndpoint(_SerdeShape):
     in the following actions:
 
     - `CreateDBClusterEndpoint`
-
     - `DescribeDBClusterEndpoints`
-
     - `ModifyDBClusterEndpoint`
-
     - `DeleteDBClusterEndpoint`
 
     For the data structure that represents Amazon Neptune DB instance
@@ -3013,9 +2926,7 @@ class DBClusterRole(_SerdeShape):
 
     - `ACTIVE` - the IAM role ARN is associated with the DB cluster and can
       be used to access other Amazon services on your behalf.
-
     - `PENDING` - the IAM role ARN is being associated with the DB cluster.
-
     - `INVALID` - the IAM role ARN is associated with the DB cluster, but
       the DB cluster is unable to assume the IAM role in order to access
       other Amazon services on your behalf.
@@ -3420,13 +3331,12 @@ class DBInstance(_SerdeShape):
     Indicates whether the DB instance is publicly accessible.
 
     When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    of the DB instance's virtual private cloud (VPC), its Domain Name System
+    (DNS) endpoint resolves to the public IP address. When you connect from
+    within the same VPC as the DB instance, the endpoint resolves to the
+    private IP address. Access to the DB instance is ultimately controlled
+    by the security group it uses. That public access isn't permitted if the
+    security group assigned to the DB cluster doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -3560,7 +3470,7 @@ class DBInstanceStatusInfo(_SerdeShape):
     """Provides a list of status information for a DB instance."""
 
     status_type: str | None = ...
-    """This value is currently \"read replication.\""""
+    """This value is currently "read replication.\""""
     normal: bool | None = ...
     """
     Boolean value that is true if the instance is operating normally, or
@@ -3645,11 +3555,8 @@ class DBParameterGroupStatus(_SerdeShape):
     This data type is used as a response element in the following actions:
 
     - CreateDBInstance
-
     - DeleteDBInstance
-
     - ModifyDBInstance
-
     - RebootDBInstance
     """
 
@@ -3844,11 +3751,8 @@ class DeleteDBClusterEndpointOutput(_SerdeShape):
     in the following actions:
 
     - `CreateDBClusterEndpoint`
-
     - `DescribeDBClusterEndpoints`
-
     - `ModifyDBClusterEndpoint`
-
     - `DeleteDBClusterEndpoint`
 
     For the data structure that represents Amazon RDS DB instance endpoints,
@@ -3946,9 +3850,7 @@ class DeleteDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
 
@@ -3989,9 +3891,7 @@ class DeleteDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
 
@@ -4024,9 +3924,7 @@ class DeleteDBClusterParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must be the name of an existing DB cluster parameter group.
-
     - You can't delete a default DB cluster parameter group.
-
     - Cannot be associated with any DB clusters.
     """
 
@@ -4040,9 +3938,7 @@ class DeleteDBClusterParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be the name of an existing DB cluster parameter group.
-
     - You can't delete a default DB cluster parameter group.
-
     - Cannot be associated with any DB clusters.
     """
 
@@ -4121,9 +4017,8 @@ class DeleteDBInstanceInput(_SerdeShape):
     deleted.
 
     Note that when a DB instance is in a failure state and has a status of
-    'failed', 'incompatible-restore', or 'incompatible-network', it
-    can only be deleted when the SkipFinalSnapshot parameter is set to
-    \"true\".
+    'failed', 'incompatible-restore', or 'incompatible-network', it can only
+    be deleted when the SkipFinalSnapshot parameter is set to "true".
 
     Specify `true` when deleting a Read Replica.
 
@@ -4145,11 +4040,8 @@ class DeleteDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters or numbers.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
-
     - Cannot be specified when deleting a Read Replica.
     """
 
@@ -4173,9 +4065,8 @@ class DeleteDBInstanceInputDict(TypedDict, total=False):
     deleted.
 
     Note that when a DB instance is in a failure state and has a status of
-    'failed', 'incompatible-restore', or 'incompatible-network', it
-    can only be deleted when the SkipFinalSnapshot parameter is set to
-    \"true\".
+    'failed', 'incompatible-restore', or 'incompatible-network', it can only
+    be deleted when the SkipFinalSnapshot parameter is set to "true".
 
     Specify `true` when deleting a Read Replica.
 
@@ -4197,11 +4088,8 @@ class DeleteDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 letters or numbers.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
-
     - Cannot be specified when deleting a Read Replica.
     """
 
@@ -4235,9 +4123,7 @@ class DeleteDBParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must be the name of an existing DB parameter group
-
     - You can't delete a default DB parameter group
-
     - Cannot be associated with any DB instances
     """
 
@@ -4251,9 +4137,7 @@ class DeleteDBParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be the name of an existing DB parameter group
-
     - You can't delete a default DB parameter group
-
     - Cannot be associated with any DB instances
     """
 
@@ -4400,8 +4284,8 @@ class DescribeDBClusterEndpointsInput(_SerdeShape):
     """
     A set of name-value pairs that define which endpoints to include in the
     output. The filters are specified as name-value pairs, in the format
-    `Name=`*`endpoint_type`*`,Values=`*`endpoint_type1`*`,`*`endpoint_type2`*`,...`.
-    `Name` can be one of: `db-cluster-endpoint-type`,
+    `Name=endpoint_type,Values=endpoint_type1,endpoint_type2,...`. `Name`
+    can be one of: `db-cluster-endpoint-type`,
     `db-cluster-endpoint-custom-type`, `db-cluster-endpoint-id`,
     `db-cluster-endpoint-status`. `Values` for the
     ` db-cluster-endpoint-type` filter can be one or more of: `reader`,
@@ -4446,8 +4330,8 @@ class DescribeDBClusterEndpointsInputDict(TypedDict, total=False):
     """
     A set of name-value pairs that define which endpoints to include in the
     output. The filters are specified as name-value pairs, in the format
-    `Name=`*`endpoint_type`*`,Values=`*`endpoint_type1`*`,`*`endpoint_type2`*`,...`.
-    `Name` can be one of: `db-cluster-endpoint-type`,
+    `Name=endpoint_type,Values=endpoint_type1,endpoint_type2,...`. `Name`
+    can be one of: `db-cluster-endpoint-type`,
     `db-cluster-endpoint-custom-type`, `db-cluster-endpoint-id`,
     `db-cluster-endpoint-status`. `Values` for the
     ` db-cluster-endpoint-type` filter can be one or more of: `reader`,
@@ -4710,7 +4594,6 @@ class DescribeDBClustersInput(_SerdeShape):
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs). The results list will only include information
       about the DB clusters identified by these ARNs.
-
     - `engine` - Accepts an engine name (such as `neptune`), and restricts
       the results list to DB clusters created by that engine.
 
@@ -4758,7 +4641,6 @@ class DescribeDBClustersInputDict(TypedDict, total=False):
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs). The results list will only include information
       about the DB clusters identified by these ARNs.
-
     - `engine` - Accepts an engine name (such as `neptune`), and restricts
       the results list to DB clusters created by that engine.
 
@@ -4851,7 +4733,6 @@ class DescribeDBClusterSnapshotsInput(_SerdeShape):
 
     - If supplied, must match the identifier of an existing
       DBClusterSnapshot.
-
     - If this identifier is for an automated snapshot, the `SnapshotType`
       parameter must also be specified.
     """
@@ -4862,13 +4743,10 @@ class DescribeDBClusterSnapshotsInput(_SerdeShape):
 
     - `automated` - Return all DB cluster snapshots that have been
       automatically taken by Amazon Neptune for my Amazon account.
-
     - `manual` - Return all DB cluster snapshots that have been taken by my
       Amazon account.
-
     - `shared` - Return all manual DB cluster snapshots that have been
       shared to my Amazon account.
-
     - `public` - Return all DB cluster snapshots that have been marked as
       public.
 
@@ -4948,7 +4826,6 @@ class DescribeDBClusterSnapshotsInputDict(TypedDict, total=False):
 
     - If supplied, must match the identifier of an existing
       DBClusterSnapshot.
-
     - If this identifier is for an automated snapshot, the `SnapshotType`
       parameter must also be specified.
     """
@@ -4959,13 +4836,10 @@ class DescribeDBClusterSnapshotsInputDict(TypedDict, total=False):
 
     - `automated` - Return all DB cluster snapshots that have been
       automatically taken by Amazon Neptune for my Amazon account.
-
     - `manual` - Return all DB cluster snapshots that have been taken by my
       Amazon account.
-
     - `shared` - Return all manual DB cluster snapshots that have been
       shared to my Amazon account.
-
     - `public` - Return all DB cluster snapshots that have been marked as
       public.
 
@@ -5218,7 +5092,6 @@ class DescribeDBInstancesInput(_SerdeShape):
       Resource Names (ARNs). The results list will only include information
       about the DB instances associated with the DB clusters identified by
       these ARNs.
-
     - `engine` - Accepts an engine name (such as `neptune`), and restricts
       the results list to DB instances created by that engine.
 
@@ -5268,7 +5141,6 @@ class DescribeDBInstancesInputDict(TypedDict, total=False):
       Resource Names (ARNs). The results list will only include information
       about the DB instances associated with the DB clusters identified by
       these ARNs.
-
     - `engine` - Accepts an engine name (such as `neptune`), and restricts
       the results list to DB instances created by that engine.
 
@@ -5775,19 +5647,14 @@ class DescribeEventsInput(_SerdeShape):
     Constraints:
 
     - If SourceIdentifier is supplied, SourceType must also be provided.
-
     - If the source type is `DBInstance`, then a `DBInstanceIdentifier` must
       be supplied.
-
     - If the source type is `DBSecurityGroup`, a `DBSecurityGroupName` must
       be supplied.
-
     - If the source type is `DBParameterGroup`, a `DBParameterGroupName`
       must be supplied.
-
     - If the source type is `DBSnapshot`, a `DBSnapshotIdentifier` must be
       supplied.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     source_type: str | None = ...
@@ -5853,19 +5720,14 @@ class DescribeEventsInputDict(TypedDict, total=False):
     Constraints:
 
     - If SourceIdentifier is supplied, SourceType must also be provided.
-
     - If the source type is `DBInstance`, then a `DBInstanceIdentifier` must
       be supplied.
-
     - If the source type is `DBSecurityGroup`, a `DBSecurityGroupName` must
       be supplied.
-
     - If the source type is `DBParameterGroup`, a `DBParameterGroupName`
       must be supplied.
-
     - If the source type is `DBSnapshot`, a `DBSnapshotIdentifier` must be
       supplied.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     source_type: str | None
@@ -6228,7 +6090,6 @@ class DescribePendingMaintenanceActionsInput(_SerdeShape):
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs). The results list will only include pending
       maintenance actions for the DB clusters identified by these ARNs.
-
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       ARNs. The results list will only include pending maintenance actions
       for the DB instances identified by these ARNs.
@@ -6267,7 +6128,6 @@ class DescribePendingMaintenanceActionsInputDict(TypedDict, total=False):
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs). The results list will only include pending
       maintenance actions for the DB clusters identified by these ARNs.
-
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       ARNs. The results list will only include pending maintenance actions
       for the DB instances identified by these ARNs.
@@ -6463,8 +6323,8 @@ class DomainMembership(_SerdeShape):
     """The identifier of the Active Directory Domain."""
     status: str | None = ...
     """
-    The status of the DB instance's Active Directory Domain membership,
-    such as joined, pending-join, failed etc).
+    The status of the DB instance's Active Directory Domain membership, such
+    as joined, pending-join, failed etc).
     """
     fqdn: str | None = ...
     """The fully qualified domain name of the Active Directory Domain."""
@@ -6589,11 +6449,11 @@ class EventSubscription(_SerdeShape):
 
     Constraints:
 
-    Can be one of the following: creating | modifying | deleting | active
-    | no-permission | topic-not-exist
+    Can be one of the following: creating | modifying | deleting | active |
+    no-permission | topic-not-exist
 
-    The status \"no-permission\" indicates that Neptune no longer has
-    permission to post to the SNS topic. The status \"topic-not-exist\"
+    The status "no-permission" indicates that Neptune no longer has
+    permission to post to the SNS topic. The status "topic-not-exist"
     indicates that the topic was deleted after the subscription was created.
     """
     subscription_creation_time: str | None = ...
@@ -6691,8 +6551,8 @@ class FailoverGlobalClusterInput(_SerdeShape):
     """
     Identifier of the Neptune global database that should be failed over.
     The identifier is the unique key assigned by the user when the Neptune
-    global database was created. In other words, it's the name of the
-    global database that you want to fail over.
+    global database was created. In other words, it's the name of the global
+    database that you want to fail over.
 
     Constraints: Must match the identifier of an existing Neptune global
     database.
@@ -6728,8 +6588,8 @@ class FailoverGlobalClusterInputDict(TypedDict, total=False):
     """
     Identifier of the Neptune global database that should be failed over.
     The identifier is the unique key assigned by the user when the Neptune
-    global database was created. In other words, it's the name of the
-    global database that you want to fail over.
+    global database was created. In other words, it's the name of the global
+    database that you want to fail over.
 
     Constraints: Must match the identifier of an existing Neptune global
     database.
@@ -6793,21 +6653,18 @@ class FailoverState(_SerdeShape):
     The current status of the global cluster. Possible values are as
     follows:
 
-    - pending -- The service received a request to switch over or fail over
+    - pending  The service received a request to switch over or fail over
       the global cluster. The global cluster's primary DB cluster and the
       specified secondary DB cluster are being verified before the operation
       starts.
-
-    - failing-over -- Neptune is promoting the chosen secondary Neptune DB
+    - failing-over  Neptune is promoting the chosen secondary Neptune DB
       cluster to become the new primary DB cluster to fail over the global
       cluster.
-
-    - cancelling -- The request to switch over or fail over the global
+    - cancelling  The request to switch over or fail over the global
       cluster was cancelled and the primary Neptune DB cluster and the
       selected secondary Neptune DB cluster are returning to their previous
       states.
-
-    - switching-over -- This status covers the range of Neptune internal
+    - switching-over  This status covers the range of Neptune internal
       operations that take place during the switchover process, such as
       demoting the primary Neptune DB cluster, promoting the secondary
       Neptune DB cluster, and synchronizing replicas.
@@ -7318,11 +7175,8 @@ class ModifyDBClusterEndpointOutput(_SerdeShape):
     in the following actions:
 
     - `CreateDBClusterEndpoint`
-
     - `DescribeDBClusterEndpoints`
-
     - `ModifyDBClusterEndpoint`
-
     - `DeleteDBClusterEndpoint`
 
     For the data structure that represents Amazon RDS DB instance endpoints,
@@ -7403,9 +7257,7 @@ class ModifyDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - The first character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Example: `my-cluster2`
@@ -7465,11 +7317,8 @@ class ModifyDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None = ...
@@ -7527,9 +7376,10 @@ class ModifyDBClusterInput(_SerdeShape):
     cluster.
 
     Note:
-        When you apply a parameter group using `DBInstanceParameterGroupName`,
-        parameter changes aren't applied during the next maintenance window but
-        instead are applied immediately.
+        When you apply a parameter group using
+        `DBInstanceParameterGroupName`, parameter changes aren't applied
+        during the next maintenance window but instead are applied
+        immediately.
 
     Default: The existing name setting
 
@@ -7537,7 +7387,6 @@ class ModifyDBClusterInput(_SerdeShape):
 
     - The DB parameter group must be in the same DB parameter group family
       as the target DB cluster version.
-
     - The `DBInstanceParameterGroupName` parameter is only valid in
       combination with the `AllowMajorVersionUpgrade` parameter.
     """
@@ -7566,11 +7415,11 @@ class ModifyDBClusterInput(_SerdeShape):
 
     Valid Values:
 
-    - **`standard`**   --   ( *the default* ) Configures cost-effective
-      database storage for applications with moderate to small I/O usage.
+    - **`standard`** – ( *the default* ) Configures cost-effective database
+      storage for applications with moderate to small I/O usage.
 
-    - **`iopt1`**   --   Enables [I/O-Optimized
-      storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
+    - **`iopt1`** – Enables [I/O-Optimized
+    storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
       that's designed to meet the needs of I/O-intensive graph workloads
       that require predictable pricing with low I/O latency and consistent
       I/O throughput.
@@ -7584,10 +7433,9 @@ class ModifyDBClusterInput(_SerdeShape):
 
     Valid Values:
 
-    - **`IPV4`**   --   The DB cluster uses only IPv4 addresses for
+    - **`IPV4`** – The DB cluster uses only IPv4 addresses for
       communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication. The DB subnet group associated with the cluster must
       support IPv6.
     """
@@ -7612,9 +7460,7 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - The first character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Example: `my-cluster2`
@@ -7674,11 +7520,8 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None
@@ -7738,9 +7581,10 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     cluster.
 
     Note:
-        When you apply a parameter group using `DBInstanceParameterGroupName`,
-        parameter changes aren't applied during the next maintenance window but
-        instead are applied immediately.
+        When you apply a parameter group using
+        `DBInstanceParameterGroupName`, parameter changes aren't applied
+        during the next maintenance window but instead are applied
+        immediately.
 
     Default: The existing name setting
 
@@ -7748,7 +7592,6 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
 
     - The DB parameter group must be in the same DB parameter group family
       as the target DB cluster version.
-
     - The `DBInstanceParameterGroupName` parameter is only valid in
       combination with the `AllowMajorVersionUpgrade` parameter.
     """
@@ -7779,11 +7622,11 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
 
     Valid Values:
 
-    - **`standard`**   --   ( *the default* ) Configures cost-effective
-      database storage for applications with moderate to small I/O usage.
+    - **`standard`** – ( *the default* ) Configures cost-effective database
+      storage for applications with moderate to small I/O usage.
 
-    - **`iopt1`**   --   Enables [I/O-Optimized
-      storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
+    - **`iopt1`** – Enables [I/O-Optimized
+    storage](https://docs.aws.amazon.com/neptune/latest/userguide/storage-types.html#provisioned-iops-storage)
       that's designed to meet the needs of I/O-intensive graph workloads
       that require predictable pricing with low I/O latency and consistent
       I/O throughput.
@@ -7797,10 +7640,9 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
 
     Valid Values:
 
-    - **`IPV4`**   --   The DB cluster uses only IPv4 addresses for
+    - **`IPV4`** – The DB cluster uses only IPv4 addresses for
       communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication. The DB subnet group associated with the cluster must
       support IPv6.
     """
@@ -7851,9 +7693,7 @@ class ModifyDBClusterParameterGroupOutput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters or numbers.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Note:
@@ -7889,8 +7729,8 @@ class ModifyDBClusterSnapshotAttributeInput(_SerdeShape):
     cluster snapshot, set this list to include one or more Amazon account
     IDs, or `all` to make the manual DB cluster snapshot restorable by any
     Amazon account. Do not add the `all` value for any manual DB cluster
-    snapshots that contain private information that you don't want
-    available to all Amazon accounts.
+    snapshots that contain private information that you don't want available
+    to all Amazon accounts.
     """
     values_to_remove: list[str] | None = ...
     """
@@ -7927,8 +7767,8 @@ class ModifyDBClusterSnapshotAttributeInputDict(TypedDict, total=False):
     cluster snapshot, set this list to include one or more Amazon account
     IDs, or `all` to make the manual DB cluster snapshot restorable by any
     Amazon account. Do not add the `all` value for any manual DB cluster
-    snapshots that contain private information that you don't want
-    available to all Amazon accounts.
+    snapshots that contain private information that you don't want available
+    to all Amazon accounts.
     """
     values_to_remove: Sequence[str] | None
     """
@@ -8076,11 +7916,8 @@ class ModifyDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must be in the format hh24:mi-hh24:mi
-
     - Must be in Universal Time Coordinated (UTC)
-
     - Must not conflict with the preferred maintenance window
-
     - Must be at least 30 minutes
     """
     preferred_maintenance_window: str | None = ...
@@ -8158,9 +7995,7 @@ class ModifyDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `mydbinstance`
@@ -8217,13 +8052,12 @@ class ModifyDBInstanceInput(_SerdeShape):
     Indicates whether the DB instance is publicly accessible.
 
     When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    of the DB instance's virtual private cloud (VPC), its Domain Name System
+    (DNS) endpoint resolves to the public IP address. When you connect from
+    within the same VPC as the DB instance, the endpoint resolves to the
+    private IP address. Access to the DB instance is ultimately controlled
+    by the security group it uses. That public access isn't permitted if the
+    security group assigned to the DB cluster doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -8386,11 +8220,8 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format hh24:mi-hh24:mi
-
     - Must be in Universal Time Coordinated (UTC)
-
     - Must not conflict with the preferred maintenance window
-
     - Must be at least 30 minutes
     """
     preferred_maintenance_window: str | None
@@ -8468,9 +8299,7 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
 
     Example: `mydbinstance`
@@ -8527,13 +8356,12 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Indicates whether the DB instance is publicly accessible.
 
     When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    of the DB instance's virtual private cloud (VPC), its Domain Name System
+    (DNS) endpoint resolves to the public IP address. When you connect from
+    within the same VPC as the DB instance, the endpoint resolves to the
+    private IP address. Access to the DB instance is ultimately controlled
+    by the security group it uses. That public access isn't permitted if the
+    security group assigned to the DB cluster doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -8631,9 +8459,10 @@ class ModifyDBParameterGroupInput(_SerdeShape):
     Valid Values (for the application method): `immediate | pending-reboot`
 
     Note:
-        You can use the immediate value with dynamic parameters only. You can
-        use the pending-reboot value for both dynamic and static parameters, and
-        changes are applied when you reboot the DB instance without failover.
+        You can use the immediate value with dynamic parameters only. You
+        can use the pending-reboot value for both dynamic and static
+        parameters, and changes are applied when you reboot the DB instance
+        without failover.
     """
 
 class ModifyDBParameterGroupInputDict(TypedDict, total=False):
@@ -8657,9 +8486,10 @@ class ModifyDBParameterGroupInputDict(TypedDict, total=False):
     Valid Values (for the application method): `immediate | pending-reboot`
 
     Note:
-        You can use the immediate value with dynamic parameters only. You can
-        use the pending-reboot value for both dynamic and static parameters, and
-        changes are applied when you reboot the DB instance without failover.
+        You can use the immediate value with dynamic parameters only. You
+        can use the pending-reboot value for both dynamic and static
+        parameters, and changes are applied when you reboot the DB instance
+        without failover.
     """
 
 @dataclass(kw_only=True)
@@ -8757,8 +8587,9 @@ class ModifyEventSubscriptionInput(_SerdeShape):
     event_categories: list[str] | None = ...
     """
     A list of event categories for a SourceType that you want to subscribe
-    to. You can see a list of the categories for a given SourceType by using
-    the **DescribeEventCategories** action.
+    to. You can see a list of the categories for a given SourceType
+
+    by using the **DescribeEventCategories** action.
     """
     enabled: bool | None = ...
     """A Boolean value; set to **true** to activate the subscription."""
@@ -8787,8 +8618,9 @@ class ModifyEventSubscriptionInputDict(TypedDict, total=False):
     event_categories: Sequence[str] | None
     """
     A list of event categories for a SourceType that you want to subscribe
-    to. You can see a list of the categories for a given SourceType by using
-    the **DescribeEventCategories** action.
+    to. You can see a list of the categories for a given SourceType
+
+    by using the **DescribeEventCategories** action.
     """
     enabled: bool | None
     """A Boolean value; set to **true** to activate the subscription."""
@@ -8830,9 +8662,7 @@ class ModifyGlobalClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens
 
     Example: `my-cluster2`
@@ -8885,9 +8715,7 @@ class ModifyGlobalClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens
 
     Example: `my-cluster2`
@@ -9538,8 +9366,8 @@ class ResetDBClusterParameterGroupInput(_SerdeShape):
     """
     A value that is set to `true` to reset all parameters in the DB cluster
     parameter group to their default values, and `false` otherwise. You
-    can't use this parameter if there is a list of parameter names
-    specified for the `Parameters` parameter.
+    can't use this parameter if there is a list of parameter names specified
+    for the `Parameters` parameter.
     """
     parameters: list[Parameter] | None = ...
     """
@@ -9557,8 +9385,8 @@ class ResetDBClusterParameterGroupInputDict(TypedDict, total=False):
     """
     A value that is set to `true` to reset all parameters in the DB cluster
     parameter group to their default values, and `false` otherwise. You
-    can't use this parameter if there is a list of parameter names
-    specified for the `Parameters` parameter.
+    can't use this parameter if there is a list of parameter names specified
+    for the `Parameters` parameter.
     """
     parameters: Sequence[Parameter | ParameterDict] | None
     """
@@ -9578,9 +9406,7 @@ class ResetDBClusterParameterGroupOutput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters or numbers.
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Note:
@@ -9706,9 +9532,7 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Example: `my-snapshot-id`
@@ -9778,7 +9602,6 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     - If the DB snapshot or DB cluster snapshot in `SnapshotIdentifier` is
       encrypted, then the restored DB cluster is encrypted using the KMS key
       that was used to encrypt the DB snapshot or DB cluster snapshot.
-
     - If the DB snapshot or DB cluster snapshot in `SnapshotIdentifier` is
       not encrypted, then the restored DB cluster is not encrypted.
     """
@@ -9837,10 +9660,9 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
 
     Valid Values:
 
-    - **`IPV4`**   --   ( *the default* ) The DB cluster uses only IPv4
-      addresses for communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`IPV4`** – ( *the default* ) The DB cluster uses only IPv4 addresses
+      for communication.
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication. The DB subnet group associated with the cluster must
       support IPv6.
     """
@@ -9861,9 +9683,7 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Example: `my-snapshot-id`
@@ -9933,7 +9753,6 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     - If the DB snapshot or DB cluster snapshot in `SnapshotIdentifier` is
       encrypted, then the restored DB cluster is encrypted using the KMS key
       that was used to encrypt the DB snapshot or DB cluster snapshot.
-
     - If the DB snapshot or DB cluster snapshot in `SnapshotIdentifier` is
       not encrypted, then the restored DB cluster is not encrypted.
     """
@@ -9994,10 +9813,9 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
 
     Valid Values:
 
-    - **`IPV4`**   --   ( *the default* ) The DB cluster uses only IPv4
-      addresses for communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`IPV4`** – ( *the default* ) The DB cluster uses only IPv4 addresses
+      for communication.
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication. The DB subnet group associated with the cluster must
       support IPv6.
     """
@@ -10031,9 +9849,7 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
     restore_type: str | None = ...
@@ -10043,7 +9859,6 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
 
     - `full-copy` - The new DB cluster is restored as a full copy of the
       source DB cluster.
-
     - `copy-on-write` - The new DB cluster is restored as a clone of the
       source DB cluster.
 
@@ -10068,12 +9883,9 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must be before the latest restorable time for the DB instance
-
     - Must be specified if `UseLatestRestorableTime` parameter is not
       provided
-
     - Cannot be specified if `UseLatestRestorableTime` parameter is true
-
     - Cannot be specified if `RestoreType` parameter is `copy-on-write`
 
     Example: `2015-03-07T23:45:00Z`
@@ -10133,7 +9945,6 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     - If the DB cluster is encrypted, then the restored DB cluster is
       encrypted using the KMS key that was used to encrypt the source DB
       cluster.
-
     - If the DB cluster is not encrypted, then the restored DB cluster is
       not encrypted.
 
@@ -10190,10 +10001,9 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
 
     Valid Values:
 
-    - **`IPV4`**   --   ( *the default* ) The DB cluster uses only IPv4
-      addresses for communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`IPV4`** – ( *the default* ) The DB cluster uses only IPv4 addresses
+      for communication.
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication. The DB subnet group associated with the cluster must
       support IPv6.
     """
@@ -10208,9 +10018,7 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
     restore_type: str | None
@@ -10220,7 +10028,6 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
 
     - `full-copy` - The new DB cluster is restored as a full copy of the
       source DB cluster.
-
     - `copy-on-write` - The new DB cluster is restored as a clone of the
       source DB cluster.
 
@@ -10245,12 +10052,9 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be before the latest restorable time for the DB instance
-
     - Must be specified if `UseLatestRestorableTime` parameter is not
       provided
-
     - Cannot be specified if `UseLatestRestorableTime` parameter is true
-
     - Cannot be specified if `RestoreType` parameter is `copy-on-write`
 
     Example: `2015-03-07T23:45:00Z`
@@ -10310,7 +10114,6 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     - If the DB cluster is encrypted, then the restored DB cluster is
       encrypted using the KMS key that was used to encrypt the source DB
       cluster.
-
     - If the DB cluster is not encrypted, then the restored DB cluster is
       not encrypted.
 
@@ -10369,10 +10172,9 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
 
     Valid Values:
 
-    - **`IPV4`**   --   ( *the default* ) The DB cluster uses only IPv4
-      addresses for communication.
-
-    - **`DUAL`**   --   The DB cluster uses both IPv4 and IPv6 addresses for
+    - **`IPV4`** – ( *the default* ) The DB cluster uses only IPv4 addresses
+      for communication.
+    - **`DUAL`** – The DB cluster uses both IPv4 and IPv6 addresses for
       communication. The DB subnet group associated with the cluster must
       support IPv6.
     """
@@ -10445,7 +10247,6 @@ class ServerlessV2PlatformVersionInfo(_SerdeShape):
     following:
 
     - `enabled` - The platform version is in use.
-
     - `disabled` - The platform version is not in use.
     """
     is_default: bool | None = ...

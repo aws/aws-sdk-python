@@ -11,8 +11,8 @@ n0 = "com.amazonaws.guardduty"
 _DI = "DetectorId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
 _AI = "AdministratorId"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
@@ -538,7 +538,7 @@ GET_THREAT_ENTITY_SET_INPUT: StaticSchema = (
     (_DI, _TESI),
     (
         (lambda: schemas.DETECTOR_ID, 9),
-        (lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),
+        (lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),
     ),
 )
 

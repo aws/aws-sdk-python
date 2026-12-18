@@ -19,9 +19,7 @@ _CI = "CollectionId"
 _UIs = "UserId"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
 _FIa = "FaceIds"
-_sT = "smithy.api#idempotencyToken"
 _FNF = "FACE_NOT_FOUND"
 _sV = "smithy.api#enumValue"
 _ATADU = "ASSOCIATED_TO_A_DIFFERENT_USER"
@@ -54,6 +52,7 @@ _CTon = "ContentTypes"
 _PVA = "ProjectVersionArn"
 _Se = "Settings"
 _Ar = "Arn"
+_Pol = "Polygon"
 _ROIe = "RegionsOfInterest"
 _Ge = "Geometry"
 _CLus = "CustomLabels"
@@ -219,6 +218,15 @@ _FR = "FaceRecord"
 _FRL = "FaceRecordList"
 _FSSB = "FaceSearchSortBy"
 _INDEX = "INDEX"
+
+GEOMETRY: StaticSchema = (
+    18,
+    n0,
+    _Ge,
+    0,
+    (_BB, _Pol),
+    ((lambda: schemas.BOUNDING_BOX, 0), (lambda: schemas.POLYGON, 0)),
+)
 
 DETECT_CUSTOM_LABELS_INPUT: StaticSchema = (
     18,
@@ -833,7 +841,7 @@ TEXT_DETECTION: StaticSchema = (
         (lambda: schemas.U_INTEGER, 0),
         (lambda: schemas.U_INTEGER, 0),
         (lambda: schemas.PERCENT, 0),
-        (lambda: schemas.GEOMETRY, 0),
+        (GEOMETRY, 0),
     ),
 )
 

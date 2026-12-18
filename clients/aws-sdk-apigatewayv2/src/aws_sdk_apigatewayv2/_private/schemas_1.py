@@ -224,6 +224,10 @@ _RRSE = "RouteResponseSelectionExpression"
 _rRSE = "routeResponseSelectionExpression"
 _Ta = "Target"
 _ta = "target"
+_AOn = "AnyOf"
+_aOn = "anyOf"
+_lORRMHV = "__listOfRoutingRuleMatchHeaderValue"
+_RRMH = "RoutingRuleMatchHeaders"
 _RRC = "RoutingRuleCondition"
 _MBP = "MatchBasePaths"
 _mBP = "matchBasePaths"
@@ -334,7 +338,6 @@ _CAre = "CreateApi"
 _smithy = "smithy.api#http"
 _CAMI = "CreateApiMappingInput"
 _cCAMR = "com.amazonaws.apigatewayv2#CreateApiMappingRequest"
-_sL = "smithy.api#httpLabel"
 _CAMO = "CreateApiMappingOutput"
 _cCAMRo = "com.amazonaws.apigatewayv2#CreateApiMappingResponse"
 _CAM = "CreateApiMapping"
@@ -420,6 +423,24 @@ _CRO = "CreateRouteOutput"
 _cCRRo = "com.amazonaws.apigatewayv2#CreateRouteResult"
 _CR = "CreateRoute"
 
+LIST_OF_ROUTING_RULE_MATCH_HEADER_VALUE: StaticSchema = (
+    16,
+    n0,
+    _lORRMHV,
+    0,
+    (_m,),
+    ((lambda: schemas.ROUTING_RULE_MATCH_HEADER_VALUE, 0),),
+)
+
+ROUTING_RULE_MATCH_HEADERS: StaticSchema = (
+    18,
+    n0,
+    _RRMH,
+    0,
+    (_AOn,),
+    ((LIST_OF_ROUTING_RULE_MATCH_HEADER_VALUE, {_sO: None, _sN: _aOn, _sm: None}),),
+)
+
 ROUTING_RULE_CONDITION: StaticSchema = (
     18,
     n0,
@@ -428,11 +449,11 @@ ROUTING_RULE_CONDITION: StaticSchema = (
     (_MBP, _MH),
     (
         (lambda: schemas.ROUTING_RULE_MATCH_BASE_PATHS, {_sN: _mBP}),
-        (lambda: schemas.ROUTING_RULE_MATCH_HEADERS, {_sN: _mH}),
+        (ROUTING_RULE_MATCH_HEADERS, {_sN: _mH}),
     ),
 )
 
-__LIST_OF_ROUTING_RULE_CONDITION: StaticSchema = (
+LIST_OF_ROUTING_RULE_CONDITION: StaticSchema = (
     16,
     n0,
     _lORRC,
@@ -450,15 +471,15 @@ ROUTING_RULE: StaticSchema = (
     0,
     (_Ac, _Co, _Pr, _RRAo, _RRIo),
     (
-        (lambda: schemas.__LIST_OF_ROUTING_RULE_ACTION, {_sN: _ac}),
-        (__LIST_OF_ROUTING_RULE_CONDITION, {_sN: _c}),
+        (lambda: schemas.LIST_OF_ROUTING_RULE_ACTION, {_sN: _ac}),
+        (LIST_OF_ROUTING_RULE_CONDITION, {_sN: _c}),
         (ROUTING_RULE_PRIORITY, {_sN: _pr}),
         (lambda: schemas.ARN, {_sN: _rRA}),
         (lambda: schemas.ID, {_sN: _rRIo}),
     ),
 )
 
-__LIST_OF_ROUTING_RULE: StaticSchema = (16, n0, _lORRi, 0, (_m,), ((ROUTING_RULE, 0),))
+LIST_OF_ROUTING_RULE: StaticSchema = (16, n0, _lORRi, 0, (_m,), ((ROUTING_RULE, 0),))
 
 SECTION: StaticSchema = (
     18,
@@ -468,14 +489,14 @@ SECTION: StaticSchema = (
     (_PREPAr, _SN),
     (
         (
-            lambda: schemas.__LIST_OF__STRING_MIN20_MAX2048,
+            lambda: schemas.LIST_OF_STRING_MIN20_MAX2048,
             {_sO: None, _sN: _pREPAr, _sm: None},
         ),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _sNe, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _sNe, _sm: None}),
     ),
 )
 
-__LIST_OF_SECTION: StaticSchema = (16, n0, _lOS, 0, (_m,), ((SECTION, 0),))
+LIST_OF_SECTION: StaticSchema = (16, n0, _lOS, 0, (_m,), ((SECTION, 0),))
 
 ACCESS_LOG_SETTINGS: StaticSchema = (
     18,
@@ -505,11 +526,11 @@ ROUTE_SETTINGS: StaticSchema = (
     0,
     (_DTE, _DME, _LL, _TBL, _TRL),
     (
-        (lambda: schemas.__BOOLEAN, {_sN: _dTE}),
-        (lambda: schemas.__BOOLEAN, {_sN: _dME}),
+        (lambda: schemas.BOOLEAN, {_sN: _dTE}),
+        (lambda: schemas.BOOLEAN, {_sN: _dME}),
         (LOGGING_LEVEL, {_sN: _lL}),
-        (lambda: schemas.__INTEGER, {_sN: _tBL}),
-        (lambda: schemas.__DOUBLE, {_sN: _tRL}),
+        (lambda: schemas.INTEGER, {_sN: _tBL}),
+        (lambda: schemas.DOUBLE, {_sN: _tRL}),
     ),
 )
 
@@ -519,7 +540,7 @@ ROUTE_SETTINGS_MAP: StaticSchema = (
     _RSM,
     0,
     (_k, _v),
-    ((lambda: schemas.__STRING, 0), (ROUTE_SETTINGS, 0)),
+    ((lambda: schemas.STRING, 0), (ROUTE_SETTINGS, 0)),
 )
 
 STRING_WITH_LENGTH_BETWEEN0_AND2048: StaticSchema = (3, n0, _SWLBAtringit, 0)
@@ -530,7 +551,7 @@ STAGE_VARIABLES_MAP: StaticSchema = (
     _SVM,
     0,
     (_k, _v),
-    ((lambda: schemas.__STRING, 0), (STRING_WITH_LENGTH_BETWEEN0_AND2048, 0)),
+    ((lambda: schemas.STRING, 0), (STRING_WITH_LENGTH_BETWEEN0_AND2048, 0)),
 )
 
 STAGE: StaticSchema = (
@@ -541,15 +562,15 @@ STAGE: StaticSchema = (
     (_ALS, _AGM, _ADu, _CCI, _CD, _DRS, _DI, _D, _LDSM, _LUD, _RS, _SNt, _SV, _T),
     (
         (ACCESS_LOG_SETTINGS, {_sN: _aLS}),
-        (lambda: schemas.__BOOLEAN, {_sN: _aGM}),
-        (lambda: schemas.__BOOLEAN, {_sN: _aDu}),
+        (lambda: schemas.BOOLEAN, {_sN: _aGM}),
+        (lambda: schemas.BOOLEAN, {_sN: _aDu}),
         (lambda: schemas.ID, {_sN: _cCI}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cD}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cD}),
         (ROUTE_SETTINGS, {_sN: _dRS}),
         (lambda: schemas.ID, {_sN: _dI}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _de}),
-        (lambda: schemas.__STRING, {_sN: _lDSM}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _lUD}),
+        (lambda: schemas.STRING, {_sN: _lDSM}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lUD}),
         (ROUTE_SETTINGS_MAP, {_sN: _rS}),
         (
             lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND128,
@@ -560,7 +581,7 @@ STAGE: StaticSchema = (
     ),
 )
 
-__LIST_OF_STAGE: StaticSchema = (16, n0, _lOSi, 0, (_m,), ((STAGE, 0),))
+LIST_OF_STAGE: StaticSchema = (16, n0, _lOSi, 0, (_m,), ((STAGE, 0),))
 
 SECURITY_GROUP_ID_LIST: StaticSchema = (
     16,
@@ -568,17 +589,10 @@ SECURITY_GROUP_ID_LIST: StaticSchema = (
     _SGIL,
     0,
     (_m,),
-    ((lambda: schemas.__STRING, 0),),
+    ((lambda: schemas.STRING, 0),),
 )
 
-SUBNET_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _SIL,
-    0,
-    (_m,),
-    ((lambda: schemas.__STRING, 0),),
-)
+SUBNET_ID_LIST: StaticSchema = (16, n0, _SIL, 0, (_m,), ((lambda: schemas.STRING, 0),))
 
 VPC_LINK_STATUS: StaticSchema = (
     14,
@@ -604,7 +618,7 @@ VPC_LINK: StaticSchema = (
     0,
     (_CD, _N, _SGI, _SI, _T, _VLI, _VLS, _VLSM, _VLV),
     (
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cD}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cD}),
         (
             lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND128,
             {_sO: None, _sN: _n, _sm: None},
@@ -619,13 +633,13 @@ VPC_LINK: StaticSchema = (
     ),
 )
 
-__LIST_OF_VPC_LINK: StaticSchema = (16, n0, _lOVL, 0, (_m,), ((VPC_LINK, 0),))
+LIST_OF_VPC_LINK: StaticSchema = (16, n0, _lOVL, 0, (_m,), ((VPC_LINK, 0),))
 
-__STRING_MIN0_MAX1092: StaticSchema = (3, n0, _sMMtringinax_______, 0)
+STRING_MIN0_MAX1092: StaticSchema = (3, n0, _sMMtringinax_______, 0)
 
-__STRING_MIN1_MAX307200: StaticSchema = (3, n0, _sMMtringinax________, 0)
+STRING_MIN1_MAX307200: StaticSchema = (3, n0, _sMMtringinax________, 0)
 
-__STRING_MIN1_MAX32768: StaticSchema = (3, n0, _sMMtringinax_________, 0)
+STRING_MIN1_MAX32768: StaticSchema = (3, n0, _sMMtringinax_________, 0)
 
 ACCESS_DENIED_EXCEPTION: StaticSchema = (
     18,
@@ -633,7 +647,7 @@ ACCESS_DENIED_EXCEPTION: StaticSchema = (
     _ADE,
     {_smi: _cl, _sEm: 403},
     (_Me,),
-    ((lambda: schemas.__STRING, {_sN: _me}),),
+    ((lambda: schemas.STRING, {_sN: _me}),),
 )
 
 ACM_MANAGED: StaticSchema = (
@@ -643,8 +657,8 @@ ACM_MANAGED: StaticSchema = (
     0,
     (_CA, _DN),
     (
-        (lambda: schemas.__STRING_MIN10_MAX2048, {_sO: None, _sN: _cA, _sm: None}),
-        (lambda: schemas.__STRING_MIN3_MAX256, {_sO: None, _sN: _dN, _sm: None}),
+        (lambda: schemas.STRING_MIN10_MAX2048, {_sO: None, _sN: _cA, _sm: None}),
+        (lambda: schemas.STRING_MIN3_MAX256, {_sO: None, _sN: _dN, _sm: None}),
     ),
 )
 
@@ -654,7 +668,7 @@ BAD_REQUEST_EXCEPTION: StaticSchema = (
     _BRE,
     {_smi: _cl, _sEm: 400},
     (_Me,),
-    ((lambda: schemas.__STRING, {_sN: _me}),),
+    ((lambda: schemas.STRING, {_sN: _me}),),
 )
 
 CONFLICT_EXCEPTION: StaticSchema = (
@@ -663,7 +677,7 @@ CONFLICT_EXCEPTION: StaticSchema = (
     _CE,
     {_smi: _cl, _sEm: 409},
     (_Me,),
-    ((lambda: schemas.__STRING, {_sN: _me}),),
+    ((lambda: schemas.STRING, {_sN: _me}),),
 )
 
 CREATE_API_INPUT: StaticSchema = (
@@ -677,8 +691,8 @@ CREATE_API_INPUT: StaticSchema = (
         (lambda: schemas.CORS, {_sN: _cC}),
         (lambda: schemas.ARN, {_sN: _cAr}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _de}),
-        (lambda: schemas.__BOOLEAN, {_sN: _dSV}),
-        (lambda: schemas.__BOOLEAN, {_sN: _dEAE}),
+        (lambda: schemas.BOOLEAN, {_sN: _dSV}),
+        (lambda: schemas.BOOLEAN, {_sN: _dEAE}),
         (lambda: schemas.IP_ADDRESS_TYPE, {_sN: _iAT}),
         (
             lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND128,
@@ -718,23 +732,23 @@ CREATE_API_OUTPUT: StaticSchema = (
         _W,
     ),
     (
-        (lambda: schemas.__STRING, {_sN: _aE}),
-        (lambda: schemas.__BOOLEAN, {_sN: _aGM}),
+        (lambda: schemas.STRING, {_sN: _aE}),
+        (lambda: schemas.BOOLEAN, {_sN: _aGM}),
         (lambda: schemas.ID, {_sN: _aI}),
         (lambda: schemas.SELECTION_EXPRESSION, {_sN: _aKSE}),
         (lambda: schemas.CORS, {_sN: _cC}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cD}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cD}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _de}),
-        (lambda: schemas.__BOOLEAN, {_sN: _dSV}),
-        (lambda: schemas.__BOOLEAN, {_sN: _dEAE}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _iI}),
+        (lambda: schemas.BOOLEAN, {_sN: _dSV}),
+        (lambda: schemas.BOOLEAN, {_sN: _dEAE}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _iI}),
         (lambda: schemas.IP_ADDRESS_TYPE, {_sN: _iAT}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND128, {_sN: _n}),
         (lambda: schemas.PROTOCOL_TYPE, {_sN: _pT}),
         (lambda: schemas.SELECTION_EXPRESSION, {_sN: _rSE}),
         (lambda: schemas.TAGS, {_sN: _t}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND64, {_sN: _ve}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _w}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _w}),
     ),
 )
 
@@ -759,7 +773,7 @@ NOT_FOUND_EXCEPTION: StaticSchema = (
     _NFE,
     {_smi: _cl, _sEm: 404},
     (_Me, _RTes),
-    ((lambda: schemas.__STRING, {_sN: _me}), (lambda: schemas.__STRING, {_sN: _rTes})),
+    ((lambda: schemas.STRING, {_sN: _me}), (lambda: schemas.STRING, {_sN: _rTes})),
 )
 
 TOO_MANY_REQUESTS_EXCEPTION: StaticSchema = (
@@ -768,7 +782,7 @@ TOO_MANY_REQUESTS_EXCEPTION: StaticSchema = (
     _TMRE,
     {_smi: _cl, _sEm: 429},
     (_LT, _Me),
-    ((lambda: schemas.__STRING, {_sN: _lT}), (lambda: schemas.__STRING, {_sN: _me})),
+    ((lambda: schemas.STRING, {_sN: _lT}), (lambda: schemas.STRING, {_sN: _me})),
 )
 
 CREATE_API_MAPPING_INPUT: StaticSchema = (
@@ -780,7 +794,7 @@ CREATE_API_MAPPING_INPUT: StaticSchema = (
     (
         (lambda: schemas.ID, {_sO: None, _sN: _aI, _sm: None}),
         (lambda: schemas.SELECTION_KEY, {_sN: _aMK}),
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (
             lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND128,
             {_sO: None, _sN: _st, _sm: None},
@@ -832,13 +846,13 @@ CREATE_AUTHORIZER_INPUT: StaticSchema = (
     {_sSI: _cCARom, _smit: None},
     (_AI, _ACA, _APFV, _ARTIS, _AT, _AU, _ESR, _IS, _IVE, _JC, _N),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.ARN, {_sN: _aCA}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND64, {_sN: _aPFV}),
         (lambda: schemas.INTEGER_WITH_LENGTH_BETWEEN0_AND3600, {_sN: _aRTIS}),
         (lambda: schemas.AUTHORIZER_TYPE, {_sO: None, _sN: _aT, _sm: None}),
         (lambda: schemas.URI_WITH_LENGTH_BETWEEN1_AND2048, {_sN: _aU}),
-        (lambda: schemas.__BOOLEAN, {_sN: _eSR}),
+        (lambda: schemas.BOOLEAN, {_sN: _eSR}),
         (lambda: schemas.IDENTITY_SOURCE_LIST, {_sO: None, _sN: _iS, _sm: None}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _iVE}),
         (lambda: schemas.JWT_CONFIGURATION, {_sN: _jC}),
@@ -862,7 +876,7 @@ CREATE_AUTHORIZER_OUTPUT: StaticSchema = (
         (lambda: schemas.INTEGER_WITH_LENGTH_BETWEEN0_AND3600, {_sN: _aRTIS}),
         (lambda: schemas.AUTHORIZER_TYPE, {_sN: _aT}),
         (lambda: schemas.URI_WITH_LENGTH_BETWEEN1_AND2048, {_sN: _aU}),
-        (lambda: schemas.__BOOLEAN, {_sN: _eSR}),
+        (lambda: schemas.BOOLEAN, {_sN: _eSR}),
         (lambda: schemas.IDENTITY_SOURCE_LIST, {_sN: _iS}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _iVE}),
         (lambda: schemas.JWT_CONFIGURATION, {_sN: _jC}),
@@ -896,7 +910,7 @@ CREATE_DEPLOYMENT_INPUT: StaticSchema = (
     {_sSI: _cCDR, _smit: None},
     (_AI, _D, _SNt),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _de}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND128, {_sN: _sNt}),
     ),
@@ -909,11 +923,11 @@ CREATE_DEPLOYMENT_OUTPUT: StaticSchema = (
     {_sSI: _cCDRo, _smith: None},
     (_AD, _CD, _DI, _DS, _DSM, _D),
     (
-        (lambda: schemas.__BOOLEAN, {_sN: _aD}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cD}),
+        (lambda: schemas.BOOLEAN, {_sN: _aD}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cD}),
         (lambda: schemas.ID, {_sN: _dI}),
         (lambda: schemas.DEPLOYMENT_STATUS, {_sN: _dS}),
-        (lambda: schemas.__STRING, {_sN: _dSM}),
+        (lambda: schemas.STRING, {_sN: _dSM}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _de}),
     ),
 )
@@ -1039,7 +1053,7 @@ CREATE_INTEGRATION_INPUT: StaticSchema = (
         _TC,
     ),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND1024, {_sN: _cI}),
         (lambda: schemas.CONNECTION_TYPE, {_sN: _cT}),
         (lambda: schemas.CONTENT_HANDLING_STRATEGY, {_sN: _cHS}),
@@ -1088,7 +1102,7 @@ CREATE_INTEGRATION_OUTPUT: StaticSchema = (
         _TC,
     ),
     (
-        (lambda: schemas.__BOOLEAN, {_sN: _aGM}),
+        (lambda: schemas.BOOLEAN, {_sN: _aGM}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND1024, {_sN: _cI}),
         (lambda: schemas.CONNECTION_TYPE, {_sN: _cT}),
         (lambda: schemas.CONTENT_HANDLING_STRATEGY, {_sN: _cHS}),
@@ -1137,9 +1151,9 @@ CREATE_INTEGRATION_RESPONSE_INPUT: StaticSchema = (
     {_sSI: _cCIRR, _smit: None},
     (_AI, _CHS, _IIn, _IRK, _RP, _RTe, _TSE),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.CONTENT_HANDLING_STRATEGY, {_sN: _cHS}),
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.SELECTION_KEY, {_sO: None, _sN: _iRK, _sm: None}),
         (lambda: schemas.INTEGRATION_PARAMETERS, {_sN: _rPe}),
         (lambda: schemas.TEMPLATE_MAP, {_sN: _rTe}),
@@ -1193,7 +1207,7 @@ CREATE_MODEL_INPUT: StaticSchema = (
     {_sSI: _cCMR, _smit: None},
     (_AI, _CTo, _D, _N, _Sc),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN1_AND256, {_sN: _cTo}),
         (lambda: schemas.STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _de}),
         (
@@ -1259,10 +1273,10 @@ CREATE_PORTAL_INPUT: StaticSchema = (
     (
         (lambda: schemas.AUTHORIZATION, {_sO: None, _sN: _au, _sm: None}),
         (ENDPOINT_CONFIGURATION_REQUEST, {_sO: None, _sN: _eC, _sm: None}),
-        (lambda: schemas.__LIST_OF__STRING_MIN20_MAX2048, {_sN: _iPPA}),
-        (__STRING_MIN0_MAX1092, {_sN: _lU}),
+        (lambda: schemas.LIST_OF_STRING_MIN20_MAX2048, {_sN: _iPPA}),
+        (STRING_MIN0_MAX1092, {_sN: _lU}),
         (lambda: schemas.PORTAL_CONTENT, {_sO: None, _sN: _pC, _sm: None}),
-        (lambda: schemas.__STRING_MIN0_MAX255, {_sN: _rAMN}),
+        (lambda: schemas.STRING_MIN0_MAX255, {_sN: _rAMN}),
         (lambda: schemas.TAGS, {_sN: _t}),
     ),
 )
@@ -1276,15 +1290,15 @@ CREATE_PORTAL_OUTPUT: StaticSchema = (
     (
         (lambda: schemas.AUTHORIZATION, {_sN: _au}),
         (lambda: schemas.ENDPOINT_CONFIGURATION_RESPONSE, {_sN: _eC}),
-        (lambda: schemas.__LIST_OF__STRING_MIN20_MAX2048, {_sN: _iPPA}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _lM}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _lP}),
-        (lambda: schemas.__STRING_MIN0_MAX1024, {_sN: _lPD}),
-        (lambda: schemas.__STRING_MIN20_MAX2048, {_sN: _pA}),
+        (lambda: schemas.LIST_OF_STRING_MIN20_MAX2048, {_sN: _iPPA}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lM}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lP}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _lPD}),
+        (lambda: schemas.STRING_MIN20_MAX2048, {_sN: _pA}),
         (lambda: schemas.PORTAL_CONTENT, {_sN: _pC}),
-        (lambda: schemas.__STRING_MIN10_MAX30_PATTERN_AZ09, {_sN: _pI}),
+        (lambda: schemas.STRING_MIN10_MAX30_PATTERN_AZ09, {_sN: _pI}),
         (lambda: schemas.PUBLISH_STATUS, {_sN: _pSu}),
-        (lambda: schemas.__STRING_MIN0_MAX255, {_sN: _rAMN}),
+        (lambda: schemas.STRING_MIN0_MAX255, {_sN: _rAMN}),
         (lambda: schemas.STATUS_EXCEPTION, {_sN: _sE}),
         (lambda: schemas.TAGS, {_sN: _t}),
     ),
@@ -1307,8 +1321,8 @@ CREATE_PORTAL_PRODUCT_INPUT: StaticSchema = (
     {_sSI: _cCPPR, _smit: None},
     (_D, _DNi, _T),
     (
-        (lambda: schemas.__STRING_MIN0_MAX1024, {_sN: _de}),
-        (lambda: schemas.__STRING_MIN1_MAX255, {_sO: None, _sN: _dNi, _sm: None}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _de}),
+        (lambda: schemas.STRING_MIN1_MAX255, {_sO: None, _sN: _dNi, _sm: None}),
         (lambda: schemas.TAGS, {_sN: _t}),
     ),
 )
@@ -1320,12 +1334,12 @@ CREATE_PORTAL_PRODUCT_OUTPUT: StaticSchema = (
     {_sSI: _cCPPRo, _smith: None},
     (_D, _DNi, _DO, _LM, _PPA, _PPI, _T),
     (
-        (lambda: schemas.__STRING_MIN0_MAX1024, {_sN: _de}),
-        (lambda: schemas.__STRING_MIN1_MAX255, {_sN: _dNi}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _de}),
+        (lambda: schemas.STRING_MIN1_MAX255, {_sN: _dNi}),
         (lambda: DISPLAY_ORDER, {_sN: _dO}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _lM}),
-        (lambda: schemas.__STRING_MIN20_MAX2048, {_sN: _pPA}),
-        (lambda: schemas.__STRING_MIN10_MAX30_PATTERN_AZ09, {_sN: _pPI}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lM}),
+        (lambda: schemas.STRING_MIN20_MAX2048, {_sN: _pPA}),
+        (lambda: schemas.STRING_MIN10_MAX30_PATTERN_AZ09, {_sN: _pPI}),
         (lambda: schemas.TAGS, {_sN: _t}),
     ),
 )
@@ -1351,9 +1365,9 @@ DISPLAY_ORDER: StaticSchema = (
     0,
     (_Con, _OPA, _PPAro),
     (
-        (__LIST_OF_SECTION, {_sN: _co}),
-        (lambda: schemas.__STRING_MIN20_MAX2048, {_sN: _oPA}),
-        (lambda: schemas.__LIST_OF__STRING_MIN20_MAX2048, {_sN: _pPAro}),
+        (LIST_OF_SECTION, {_sN: _co}),
+        (lambda: schemas.STRING_MIN20_MAX2048, {_sN: _oPA}),
+        (lambda: schemas.LIST_OF_STRING_MIN20_MAX2048, {_sN: _pPAro}),
     ),
 )
 
@@ -1364,8 +1378,8 @@ DISPLAY_CONTENT: StaticSchema = (
     0,
     (_B, _Ti),
     (
-        (__STRING_MIN1_MAX32768, {_sO: None, _sN: _bo, _sm: None}),
-        (lambda: schemas.__STRING_MIN1_MAX255, {_sO: None, _sN: _ti, _sm: None}),
+        (STRING_MIN1_MAX32768, {_sO: None, _sN: _bo, _sm: None}),
+        (lambda: schemas.STRING_MIN1_MAX255, {_sO: None, _sN: _ti, _sm: None}),
     ),
 )
 
@@ -1375,10 +1389,7 @@ CREATE_PRODUCT_PAGE_INPUT: StaticSchema = (
     _CPPIr,
     {_sSI: _cCPPRom, _smit: None},
     (_DC, _PPI),
-    (
-        (DISPLAY_CONTENT, {_sO: None, _sN: _dC, _sm: None}),
-        (lambda: schemas.__STRING, 9),
-    ),
+    ((DISPLAY_CONTENT, {_sO: None, _sN: _dC, _sm: None}), (lambda: schemas.STRING, 9)),
 )
 
 CREATE_PRODUCT_PAGE_OUTPUT: StaticSchema = (
@@ -1389,9 +1400,9 @@ CREATE_PRODUCT_PAGE_OUTPUT: StaticSchema = (
     (_DC, _LM, _PPAr, _PPIr),
     (
         (DISPLAY_CONTENT, {_sN: _dC}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _lM}),
-        (lambda: schemas.__STRING_MIN20_MAX2048, {_sN: _pPAr}),
-        (lambda: schemas.__STRING_MIN10_MAX30_PATTERN_AZ09, {_sN: _pPIr}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lM}),
+        (lambda: schemas.STRING_MIN20_MAX2048, {_sN: _pPAr}),
+        (lambda: schemas.STRING_MIN10_MAX30_PATTERN_AZ09, {_sN: _pPIr}),
     ),
 )
 
@@ -1425,9 +1436,9 @@ DISPLAY_CONTENT_OVERRIDES: StaticSchema = (
     0,
     (_B, _En, _ON),
     (
-        (__STRING_MIN1_MAX32768, {_sN: _bo}),
-        (lambda: schemas.__STRING_MIN1_MAX1024, {_sN: _en}),
-        (lambda: schemas.__STRING_MIN1_MAX255, {_sN: _oN}),
+        (STRING_MIN1_MAX32768, {_sN: _bo}),
+        (lambda: schemas.STRING_MIN1_MAX1024, {_sN: _en}),
+        (lambda: schemas.STRING_MIN1_MAX255, {_sN: _oN}),
     ),
 )
 
@@ -1448,7 +1459,7 @@ CREATE_PRODUCT_REST_ENDPOINT_PAGE_INPUT: StaticSchema = (
     (_DC, _PPI, _REI, _TIS),
     (
         (ENDPOINT_DISPLAY_CONTENT, {_sN: _dC}),
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.REST_ENDPOINT_IDENTIFIER, {_sO: None, _sN: _rEI, _sm: None}),
         (lambda: schemas.TRY_IT_STATE, {_sN: _tIS}),
     ),
@@ -1462,9 +1473,9 @@ CREATE_PRODUCT_REST_ENDPOINT_PAGE_OUTPUT: StaticSchema = (
     (_DC, _LM, _PREPA, _PREPI, _REI, _St, _SEt, _TIS),
     (
         (lambda: ENDPOINT_DISPLAY_CONTENT_RESPONSE, {_sN: _dC}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _lM}),
-        (lambda: schemas.__STRING_MIN20_MAX2048, {_sN: _pREPA}),
-        (lambda: schemas.__STRING_MIN10_MAX30_PATTERN_AZ09, {_sN: _pREPI}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lM}),
+        (lambda: schemas.STRING_MIN20_MAX2048, {_sN: _pREPA}),
+        (lambda: schemas.STRING_MIN10_MAX30_PATTERN_AZ09, {_sN: _pREPI}),
         (lambda: schemas.REST_ENDPOINT_IDENTIFIER, {_sN: _rEI}),
         (lambda: schemas.STATUS, {_sN: _sta}),
         (lambda: schemas.STATUS_EXCEPTION, {_sN: _sE}),
@@ -1502,9 +1513,9 @@ ENDPOINT_DISPLAY_CONTENT_RESPONSE: StaticSchema = (
     0,
     (_B, _En, _ON),
     (
-        (__STRING_MIN1_MAX32768, {_sN: _bo}),
-        (lambda: schemas.__STRING_MIN1_MAX1024, {_sO: None, _sN: _en, _sm: None}),
-        (lambda: schemas.__STRING_MIN1_MAX255, {_sN: _oN}),
+        (STRING_MIN1_MAX32768, {_sN: _bo}),
+        (lambda: schemas.STRING_MIN1_MAX1024, {_sO: None, _sN: _en, _sm: None}),
+        (lambda: schemas.STRING_MIN1_MAX255, {_sN: _oN}),
     ),
 )
 
@@ -1515,8 +1526,8 @@ CREATE_ROUTE_INPUT: StaticSchema = (
     {_sSI: _cCRR, _smit: None},
     (_AI, _AKR, _AS, _ATu, _AIu, _MSE, _ON, _RMe, _RPe, _RK, _RRSE, _Ta),
     (
-        (lambda: schemas.__STRING, 9),
-        (lambda: schemas.__BOOLEAN, {_sN: _aKR}),
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.BOOLEAN, {_sN: _aKR}),
         (lambda: schemas.AUTHORIZATION_SCOPES, {_sN: _aS}),
         (lambda: schemas.AUTHORIZATION_TYPE, {_sN: _aTu}),
         (lambda: schemas.ID, {_sN: _aIu}),
@@ -1537,8 +1548,8 @@ CREATE_ROUTE_OUTPUT: StaticSchema = (
     {_sSI: _cCRRo, _smith: None},
     (_AGM, _AKR, _AS, _ATu, _AIu, _MSE, _ON, _RMe, _RPe, _RI, _RK, _RRSE, _Ta),
     (
-        (lambda: schemas.__BOOLEAN, {_sN: _aGM}),
-        (lambda: schemas.__BOOLEAN, {_sN: _aKR}),
+        (lambda: schemas.BOOLEAN, {_sN: _aGM}),
+        (lambda: schemas.BOOLEAN, {_sN: _aKR}),
         (lambda: schemas.AUTHORIZATION_SCOPES, {_sN: _aS}),
         (lambda: schemas.AUTHORIZATION_TYPE, {_sN: _aTu}),
         (lambda: schemas.ID, {_sN: _aIu}),

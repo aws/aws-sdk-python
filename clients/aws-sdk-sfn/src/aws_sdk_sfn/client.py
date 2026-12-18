@@ -84,11 +84,11 @@ class SFNClient(AwsClient[SFNConfig]):
     .
 
     Warning:
-        If you use the Step Functions API actions using Amazon Web Services SDK
-        integrations, make sure the API actions are in camel case and parameter
-        names are in Pascal case. For example, you might use Step Functions API
-        action `startSyncExecution` and specify its parameter as
-        `StateMachineArn`.
+        If you use the Step Functions API actions using Amazon Web Services
+        SDK integrations, make sure the API actions are in camel case and
+        parameter names are in Pascal case. For example, you might use Step
+        Functions API action `startSyncExecution` and specify its parameter
+        as `StateMachineArn`.
     """
 
     def __init__(
@@ -126,15 +126,17 @@ class SFNClient(AwsClient[SFNConfig]):
         from the activity.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
+
         Note:
-            `CreateActivity` is an idempotent API. Subsequent requests won't create
-            a duplicate resource if it was already created. `CreateActivity`'s
-            idempotency check is based on the activity `name`. If a following
-            request has different `tags` values, Step Functions will ignore these
-            differences and treat it as an idempotent request of the previous. In
-            this case, `tags` will not be updated, even if they are different.
+            `CreateActivity` is an idempotent API. Subsequent requests won’t
+            create a duplicate resource if it was already created.
+            `CreateActivity`'s idempotency check is based on the activity
+            `name`. If a following request has different `tags` values, Step
+            Functions will ignore these differences and treat it as an
+            idempotent request of the previous. In this case, `tags` will not be
+            updated, even if they are different.
 
         Args:
             plugins:
@@ -194,19 +196,20 @@ class SFNClient(AwsClient[SFNConfig]):
         definition will be encrypted with the key applied to the State Machine.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
+
         Note:
-            `CreateStateMachine` is an idempotent API. Subsequent requests won't
+            `CreateStateMachine` is an idempotent API. Subsequent requests won’t
             create a duplicate resource if it was already created.
-            `CreateStateMachine`'s idempotency check is based on the state machine
-            `name`, `definition`, `type`, `LoggingConfiguration`,
-            `TracingConfiguration`, and `EncryptionConfiguration` The check is also
-            based on the `publish` and `versionDescription` parameters. If a
-            following request has a different `roleArn` or `tags`, Step Functions
-            will ignore these differences and treat it as an idempotent request of
-            the previous. In this case, `roleArn` and `tags` will not be updated,
-            even if they are different.
+            `CreateStateMachine`'s idempotency check is based on the state
+            machine `name`, `definition`, `type`, `LoggingConfiguration`,
+            `TracingConfiguration`, and `EncryptionConfiguration` The check is
+            also based on the `publish` and `versionDescription` parameters. If
+            a following request has a different `roleArn` or `tags`, Step
+            Functions will ignore these differences and treat it as an
+            idempotent request of the previous. In this case, `roleArn` and
+            `tags` will not be updated, even if they are different.
 
         Args:
             plugins:
@@ -278,11 +281,8 @@ class SFNClient(AwsClient[SFNConfig]):
         **Related operations:**
 
         - DescribeStateMachineAlias
-
         - ListStateMachineAliases
-
         - UpdateStateMachineAlias
-
         - DeleteStateMachineAlias
 
         Args:
@@ -381,11 +381,12 @@ class SFNClient(AwsClient[SFNConfig]):
           state* with a label `mapStateLabel` in a state machine named
           `myStateMachine`.
 
-          `arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel`
+        `arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel`
 
           Note:
-            If you provide a qualified state machine ARN that refers to a
-            *Distributed Map state*, the request fails with `ValidationException`.
+              If you provide a qualified state machine ARN that refers to a
+              *Distributed Map state*, the request fails with
+              `ValidationException`.
 
         - The following unqualified state machine ARN refers to a state machine
           named `myStateMachine`.
@@ -399,9 +400,9 @@ class SFNClient(AwsClient[SFNConfig]):
         associated with a state machine.
 
         Note:
-            For `EXPRESS` state machines, the deletion happens eventually (usually
-            in less than a minute). Running executions may emit logs after
-            `DeleteStateMachine` API is called.
+            For `EXPRESS` state machines, the deletion happens eventually
+            (usually in less than a minute). Running executions may emit logs
+            after `DeleteStateMachine` API is called.
 
         Args:
             plugins:
@@ -453,11 +454,8 @@ class SFNClient(AwsClient[SFNConfig]):
         **Related operations:**
 
         - CreateStateMachineAlias
-
         - DescribeStateMachineAlias
-
         - ListStateMachineAliases
-
         - UpdateStateMachineAlias
 
         Args:
@@ -509,15 +507,16 @@ class SFNClient(AwsClient[SFNConfig]):
         Note:
             Deleting a state machine version won't terminate its in-progress
             executions.
+
         Note:
-            You can't delete a state machine version currently referenced by one or
-            more aliases. Before you delete a version, you must either delete the
-            aliases or update them to point to another state machine version.
+            You can't delete a state machine version currently referenced by one
+            or more aliases. Before you delete a version, you must either delete
+            the aliases or update them to point to another state machine
+            version.
 
         **Related operations:**
 
         - PublishStateMachineVersion
-
         - ListStateMachineVersions
 
         Args:
@@ -562,8 +561,8 @@ class SFNClient(AwsClient[SFNConfig]):
         Describes an activity.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
 
         Args:
             plugins:
@@ -617,8 +616,8 @@ class SFNClient(AwsClient[SFNConfig]):
         API action, `DescribeExecution` returns that ARN.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
 
         Executions of an `EXPRESS` state machine aren't supported by
         `DescribeExecution` unless a Map Run dispatched them.
@@ -723,33 +722,34 @@ class SFNClient(AwsClient[SFNConfig]):
           state* with a label `mapStateLabel` in a state machine named
           `myStateMachine`.
 
-          `arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel`
+        `arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel`
 
           Note:
-            If you provide a qualified state machine ARN that refers to a
-            *Distributed Map state*, the request fails with `ValidationException`.
+              If you provide a qualified state machine ARN that refers to a
+              *Distributed Map state*, the request fails with
+              `ValidationException`.
 
         - The following qualified state machine ARN refers to an alias named
           `PROD`.
 
-          `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<prod>`{=html}
+        `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine:PROD>`
 
           Note:
-            If you provide a qualified state machine ARN that refers to a version
-            ARN or an alias ARN, the request starts execution for that version or
-            alias.
+              If you provide a qualified state machine ARN that refers to a
+              version ARN or an alias ARN, the request starts execution for that
+              version or alias.
 
         - The following unqualified state machine ARN refers to a state machine
           named `myStateMachine`.
 
-          `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<mystatemachine>`{=html}
+        `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine>`
 
         This API action returns the details for a state machine version if the
         `stateMachineArn` you specify is a state machine version ARN.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
 
         Args:
             plugins:
@@ -797,11 +797,8 @@ class SFNClient(AwsClient[SFNConfig]):
         **Related operations:**
 
         - CreateStateMachineAlias
-
         - ListStateMachineAliases
-
         - UpdateStateMachineAlias
-
         - DeleteStateMachineAlias
 
         Args:
@@ -851,8 +848,8 @@ class SFNClient(AwsClient[SFNConfig]):
         Run.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
 
         This API action is not supported by `EXPRESS` state machines.
 
@@ -907,12 +904,12 @@ class SFNClient(AwsClient[SFNConfig]):
 
         Warning:
             Workers should set their client side socket timeout to at least 65
-            seconds (5 seconds higher than the maximum time the service may hold the
-            poll request).
+            seconds (5 seconds higher than the maximum time the service may hold
+            the poll request).
 
             Polling with `GetActivityTask` can cause latency in some
             implementations. See [Avoid Latency When Polling for Activity
-            Tasks](https://docs.aws.amazon.com/step-functions/latest/dg/bp-activity-pollers.html)
+        Tasks](https://docs.aws.amazon.com/step-functions/latest/dg/bp-activity-pollers.html)
             in the Step Functions Developer Guide.
 
         Args:
@@ -1080,8 +1077,8 @@ class SFNClient(AwsClient[SFNConfig]):
         error.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
 
         Args:
             plugins:
@@ -1208,8 +1205,8 @@ class SFNClient(AwsClient[SFNConfig]):
         error.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
 
         This API action is not supported by `EXPRESS` state machines. However,
         you may list `EXPRESS` children started by a map run using the
@@ -1439,11 +1436,8 @@ class SFNClient(AwsClient[SFNConfig]):
         **Related operations:**
 
         - CreateStateMachineAlias
-
         - DescribeStateMachineAlias
-
         - UpdateStateMachineAlias
-
         - DeleteStateMachineAlias
 
         Args:
@@ -1495,8 +1489,8 @@ class SFNClient(AwsClient[SFNConfig]):
         error.
 
         Note:
-            This operation is eventually consistent. The results are best effort and
-            may not reflect very recent updates and changes.
+            This operation is eventually consistent. The results are best effort
+            and may not reflect very recent updates and changes.
 
         Args:
             plugins:
@@ -1617,7 +1611,6 @@ class SFNClient(AwsClient[SFNConfig]):
         **Related operations:**
 
         - PublishStateMachineVersion
-
         - DeleteStateMachineVersion
 
         Args:
@@ -1721,14 +1714,13 @@ class SFNClient(AwsClient[SFNConfig]):
         revision. Step Functions bases `PublishStateMachineVersion`'s
         idempotency check on the `stateMachineArn`, `name`, and `revisionId`
         parameters. Requests with the same parameters return a successful
-        idempotent response. If you don't specify a `revisionId`, Step
-        Functions checks for a previously published version of the state
-        machine's current revision.
+        idempotent response. If you don't specify a `revisionId`, Step Functions
+        checks for a previously published version of the state machine's current
+        revision.
 
         **Related operations:**
 
         - DeleteStateMachineVersion
-
         - ListStateMachineVersions
 
         Args:
@@ -1776,10 +1768,9 @@ class SFNClient(AwsClient[SFNConfig]):
         [redrive](https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html)
         an execution, it continues the failed execution from the unsuccessful
         step and uses the same input. Step Functions preserves the results and
-        execution history of the successful steps, and doesn't rerun these
-        steps when you redrive an execution. Redriven executions use the same
-        state machine definition and execution ARN as the original execution
-        attempt.
+        execution history of the successful steps, and doesn't rerun these steps
+        when you redrive an execution. Redriven executions use the same state
+        machine definition and execution ARN as the original execution attempt.
 
         For workflows that include an [Inline
         Map](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-map-state.html)
@@ -1798,27 +1789,25 @@ class SFNClient(AwsClient[SFNConfig]):
         Note:
             This API action is not supported by `EXPRESS` state machines.
 
-            However, you can restart the unsuccessful executions of Express child
-            workflows in a Distributed Map by redriving its Map Run. When you
-            redrive a Map Run, the Express child workflows are rerun using the
-            StartExecution API action. For more information, see [Redriving Map
-            Runs](https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html).
+            However, you can restart the unsuccessful executions of Express
+            child workflows in a Distributed Map by redriving its Map Run. When
+            you redrive a Map Run, the Express child workflows are rerun using
+            the StartExecution API action. For more information, see [Redriving
+            Map
+        Runs](https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html).
 
         You can redrive executions if your original execution meets the
         following conditions:
 
         - The execution status isn't `SUCCEEDED`.
-
         - Your workflow execution has not exceeded the redrivable period of 14
           days. Redrivable period refers to the time during which you can
           redrive a given execution. This period starts from the day a state
           machine completes its execution.
-
         - The workflow execution has not exceeded the maximum open time of one
           year. For more information about state machine quotas, see [Quotas
           related to state machine
-          executions](https://docs.aws.amazon.com/step-functions/latest/dg/limits-overview.html#service-limits-state-machine-executions).
-
+        executions](https://docs.aws.amazon.com/step-functions/latest/dg/limits-overview.html#service-limits-state-machine-executions).
         - The execution event history count is less than 24,999. Redriven
           executions append their event history to the existing event history.
           Make sure your workflow execution contains less than 24,999 events to
@@ -1934,10 +1923,10 @@ class SFNClient(AwsClient[SFNConfig]):
         pattern.
 
         Note:
-            The `Timeout` of a task, defined in the state machine's Amazon States
-            Language definition, is its maximum allowed duration, regardless of the
-            number of SendTaskHeartbeat requests received. Use `HeartbeatSeconds` to
-            configure the timeout interval for heartbeats.
+            The `Timeout` of a task, defined in the state machine's Amazon
+            States Language definition, is its maximum allowed duration,
+            regardless of the number of SendTaskHeartbeat requests received. Use
+            `HeartbeatSeconds` to configure the timeout interval for heartbeats.
 
         Args:
             plugins:
@@ -2036,26 +2025,27 @@ class SFNClient(AwsClient[SFNConfig]):
           state* with a label `mapStateLabel` in a state machine named
           `myStateMachine`.
 
-          `arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel`
+        `arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel`
 
           Note:
-            If you provide a qualified state machine ARN that refers to a
-            *Distributed Map state*, the request fails with `ValidationException`.
+              If you provide a qualified state machine ARN that refers to a
+              *Distributed Map state*, the request fails with
+              `ValidationException`.
 
         - The following qualified state machine ARN refers to an alias named
           `PROD`.
 
-          `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<prod>`{=html}
+        `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine:PROD>`
 
           Note:
-            If you provide a qualified state machine ARN that refers to a version
-            ARN or an alias ARN, the request starts execution for that version or
-            alias.
+              If you provide a qualified state machine ARN that refers to a
+              version ARN or an alias ARN, the request starts execution for that
+              version or alias.
 
         - The following unqualified state machine ARN refers to a state machine
           named `myStateMachine`.
 
-          `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<mystatemachine>`{=html}
+        `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine>`
 
         If you start an execution with an unqualified state machine ARN, Step
         Functions uses the latest revision of the state machine for the
@@ -2069,11 +2059,11 @@ class SFNClient(AwsClient[SFNConfig]):
 
         Note:
             `StartExecution` is idempotent for `STANDARD` workflows. For a
-            `STANDARD` workflow, if you call `StartExecution` with the same name and
-            input as a running execution, the call succeeds and return the same
-            response as the original request. If the execution is closed or if the
-            input is different, it returns a `400 ExecutionAlreadyExists` error. You
-            can reuse the name 90 days after it closes.
+            `STANDARD` workflow, if you call `StartExecution` with the same name
+            and input as a running execution, the call succeeds and return the
+            same response as the original request. If the execution is closed or
+            if the input is different, it returns a `400 ExecutionAlreadyExists`
+            error. You can reuse the name 90 days after it closes.
 
             `StartExecution` isn't idempotent for `EXPRESS` workflows.
 
@@ -2123,8 +2113,9 @@ class SFNClient(AwsClient[SFNConfig]):
             `StartSyncExecution` will return a `200 OK` response, even if your
             execution fails, because the status code in the API response doesn't
             reflect function errors. Error codes are reserved for errors that
-            prevent your execution from running, such as permissions errors, limit
-            errors, or issues with your state machine code and configuration.
+            prevent your execution from running, such as permissions errors,
+            limit errors, or issues with your state machine code and
+            configuration.
 
         Args:
             plugins:
@@ -2271,34 +2262,32 @@ class SFNClient(AwsClient[SFNConfig]):
         machine. Using this API, you can test the following:
 
         - A state's [input and output
-          processing](https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html#test-state-input-output-dataflow)
+        processing](https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html#test-state-input-output-dataflow)
           data flow
-
         - An [Amazon Web Services service
-          integration](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-services.html)
+        integration](https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-services.html)
           request and response
-
         - An [HTTP
-          Task](https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html)
+        Task](https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html)
           request and response
 
         You can call this API on only one state at a time. The states that you
         can test include the following:
 
         - [All Task
-          types](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-task-state.html#task-types)
+        types](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-task-state.html#task-types)
           except
-          [Activity](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-activities.html)
-
-        - [Pass](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-pass-state.html)
-
-        - [Wait](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-wait-state.html)
-
-        - [Choice](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-choice-state.html)
-
-        - [Succeed](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-succeed-state.html)
-
-        - [Fail](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-fail-state.html)
+        [Activity](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-activities.html)
+        -
+        [Pass](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-pass-state.html)
+        -
+        [Wait](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-wait-state.html)
+        -
+        [Choice](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-choice-state.html)
+        -
+        [Succeed](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-succeed-state.html)
+        -
+        [Fail](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-fail-state.html)
 
         The `TestState` API assumes an IAM role which must contain the required
         IAM permissions for the resources your state is accessing. For
@@ -2399,8 +2388,8 @@ class SFNClient(AwsClient[SFNConfig]):
         **kwargs: _Unpack[_models.UpdateMapRunInputDict],
     ) -> UpdateMapRunOutput:
         """
-        Updates an in-progress Map Run's configuration to include changes to
-        the settings that control maximum concurrency and Map Run failure.
+        Updates an in-progress Map Run's configuration to include changes to the
+        settings that control maximum concurrency and Map Run failure.
 
         Args:
             plugins:
@@ -2464,26 +2453,27 @@ class SFNClient(AwsClient[SFNConfig]):
           state* with a label `mapStateLabel` in a state machine named
           `myStateMachine`.
 
-          `arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel`
+        `arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel`
 
           Note:
-            If you provide a qualified state machine ARN that refers to a
-            *Distributed Map state*, the request fails with `ValidationException`.
+              If you provide a qualified state machine ARN that refers to a
+              *Distributed Map state*, the request fails with
+              `ValidationException`.
 
         - The following qualified state machine ARN refers to an alias named
           `PROD`.
 
-          `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<prod>`{=html}
+        `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine:PROD>`
 
           Note:
-            If you provide a qualified state machine ARN that refers to a version
-            ARN or an alias ARN, the request starts execution for that version or
-            alias.
+              If you provide a qualified state machine ARN that refers to a
+              version ARN or an alias ARN, the request starts execution for that
+              version or alias.
 
         - The following unqualified state machine ARN refers to a state machine
           named `myStateMachine`.
 
-          `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<mystatemachine>`{=html}
+        `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine>`
 
         After you update your state machine, you can set the `publish` parameter
         to `true` in the same action to publish a new
@@ -2493,6 +2483,7 @@ class SFNClient(AwsClient[SFNConfig]):
         Note:
             Step Functions assigns monotonically increasing integers for state
             machine versions, starting at version number 1.
+
         Note:
             All `StartExecution` calls within a few seconds use the updated
             `definition` and `roleArn`. Executions started immediately after you
@@ -2547,24 +2538,23 @@ class SFNClient(AwsClient[SFNConfig]):
         `routingConfiguration` parameters to update a state machine alias.
 
         Note:
-            `UpdateStateMachineAlias` is an idempotent API. Step Functions bases the
-            idempotency check on the `stateMachineAliasArn`, `description`, and
-            `routingConfiguration` parameters. Requests with the same parameters
-            return an idempotent response.
+            `UpdateStateMachineAlias` is an idempotent API. Step Functions bases
+            the idempotency check on the `stateMachineAliasArn`, `description`,
+            and `routingConfiguration` parameters. Requests with the same
+            parameters return an idempotent response.
+
         Note:
             This operation is eventually consistent. All StartExecution requests
-            made within a few seconds use the latest alias configuration. Executions
-            started immediately after calling `UpdateStateMachineAlias` may use the
-            previous routing configuration.
+            made within a few seconds use the latest alias configuration.
+            Executions started immediately after calling
+            `UpdateStateMachineAlias` may use the previous routing
+            configuration.
 
         **Related operations:**
 
         - CreateStateMachineAlias
-
         - DescribeStateMachineAlias
-
         - ListStateMachineAliases
-
         - DeleteStateMachineAlias
 
         Args:
@@ -2620,7 +2610,6 @@ class SFNClient(AwsClient[SFNConfig]):
         - Integrate automated checks into your code review or Continuous
           Integration (CI) process to check state machine definitions before
           starting deployments.
-
         - Run validation from a Git pre-commit hook to verify the definition
           before committing to your source repository.
 
@@ -2639,11 +2628,11 @@ class SFNClient(AwsClient[SFNConfig]):
         elements.
 
         Note:
-            The **ValidateStateMachineDefinition API** might add new diagnostics in
-            the future, adjust diagnostic codes, or change the message wording. Your
-            automated processes should only rely on the value of the **result**
-            field value (OK, FAIL). Do **not** rely on the exact order, count, or
-            wording of diagnostic messages.
+            The **ValidateStateMachineDefinition API** might add new diagnostics
+            in the future, adjust diagnostic codes, or change the message
+            wording. Your automated processes should only rely on the value of
+            the **result** field value (OK, FAIL). Do **not** rely on the exact
+            order, count, or wording of diagnostic messages.
 
         Args:
             plugins:

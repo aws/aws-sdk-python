@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.organizations"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
 _AT = "ActionType"
 _sV = "smithy.api#enumValue"
 _ACCOUNT = "ACCOUNT"
@@ -199,9 +198,8 @@ _cLHFORo = "com.amazonaws.organizations#ListHandshakesForOrganizationResponse"
 _LHFA = "ListHandshakesForAccount"
 _LHFO = "ListHandshakesForOrganization"
 _AWSOV = "AWSOrganizationsV20161128"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 POLICY_IDS: StaticSchema = (16, n0, _PIo, 0, (_m,), ((lambda: schemas.POLICY_ID, 0),))
@@ -1264,9 +1262,7 @@ AWS_ORGANIZATIONS_V20161128: StaticSchema = (
     n0,
     _AWSOV,
     {
-        _a: MappingProxyType({"name": "organizations"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Organizations",
                 "arnNamespace": "organizations",
@@ -1275,6 +1271,7 @@ AWS_ORGANIZATIONS_V20161128: StaticSchema = (
                 "endpointPrefix": "organizations",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://organizations.amazonaws.com/doc/2016-11-28/"}
         ),

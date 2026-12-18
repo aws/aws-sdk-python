@@ -64,6 +64,14 @@ _CIS = "CdiInputSpecification"
 _Re = "Resolution"
 _r = "resolution"
 _CCh = "ChannelClass"
+_MCROET = "MediaConnectRouterOutputEncryptionType"
+_AUTOMATIC = "AUTOMATIC"
+_SM_ = "SECRETS_MANAGER"
+_MCRODS = "MediaConnectRouterOutputDestinationSettings"
+_ET = "EncryptionType"
+_eT = "encryptionType"
+_SA = "SecretArn"
+_sA = "secretArn"
 _lOMCRODS = "__listOfMediaConnectRouterOutputDestinationSettings"
 _MPODS = "MediaPackageOutputDestinationSettings"
 _CIh = "ChannelId"
@@ -475,13 +483,8 @@ _ga = "gateway"
 _lOR = "__listOfRoute"
 _NSet = "NetworkState"
 _IU = "IN_USE"
-_DNS = "DescribeNetworkSummary"
-_ACI = "AssociatedClusterIds"
-_aCI = "associatedClusterIds"
-_IPpo = "IpPools"
-_iPp = "ipPools"
-_Rou = "Routes"
-_ro = "routes"
+_sPAMERTG = "__stringPatternArnMedialiveEventbridgeRuleTemplateGroup"
+_sMMPAt = "__stringMin1Max2048PatternArn"
 _TSB = "TransportStreamBitrate"
 _tSB = "transportStreamBitrate"
 _TSI = "TransportStreamId"
@@ -491,13 +494,34 @@ _mVBDM = "maximumVideoBufferDelayMilliseconds"
 _TSRB = "TransportStreamReservedBitrate"
 _tSRB = "transportStreamReservedBitrate"
 
-__LIST_OF_MEDIA_CONNECT_ROUTER_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
+MEDIA_CONNECT_ROUTER_OUTPUT_ENCRYPTION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _MCROET,
+    0,
+    (_AUTOMATIC, _SM_),
+    ((-1, {_sV: _AUTOMATIC}), (-1, {_sV: _SM_})),
+)
+
+MEDIA_CONNECT_ROUTER_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MCRODS,
+    0,
+    (_ET, _SA),
+    (
+        (MEDIA_CONNECT_ROUTER_OUTPUT_ENCRYPTION_TYPE, {_sN: _eT}),
+        (lambda: schemas.STRING, {_sN: _sA}),
+    ),
+)
+
+LIST_OF_MEDIA_CONNECT_ROUTER_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
     16,
     n0,
     _lOMCRODS,
     0,
     (_m,),
-    ((lambda: schemas.MEDIA_CONNECT_ROUTER_OUTPUT_DESTINATION_SETTINGS, 0),),
+    ((MEDIA_CONNECT_ROUTER_OUTPUT_DESTINATION_SETTINGS, 0),),
 )
 
 MEDIA_PACKAGE_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
@@ -507,15 +531,15 @@ MEDIA_PACKAGE_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
     0,
     (_CIh, _CG, _CN, _CEI, _MPRN),
     (
-        (lambda: schemas.__STRING_MIN1, {_sN: _cIh}),
-        (lambda: schemas.__STRING_MIN1, {_sN: _cG}),
-        (lambda: schemas.__STRING_MIN1, {_sN: _cN}),
-        (lambda: schemas.__STRING_MIN1, {_sN: _cEI}),
-        (lambda: schemas.__STRING_MIN1, {_sN: _mPRN}),
+        (lambda: schemas.STRING_MIN1, {_sN: _cIh}),
+        (lambda: schemas.STRING_MIN1, {_sN: _cG}),
+        (lambda: schemas.STRING_MIN1, {_sN: _cN}),
+        (lambda: schemas.STRING_MIN1, {_sN: _cEI}),
+        (lambda: schemas.STRING_MIN1, {_sN: _mPRN}),
     ),
 )
 
-__LIST_OF_MEDIA_PACKAGE_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
+LIST_OF_MEDIA_PACKAGE_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
     16,
     n0,
     _lOMPODS,
@@ -531,8 +555,8 @@ MULTIPLEX_PROGRAM_CHANNEL_DESTINATION_SETTINGS: StaticSchema = (
     0,
     (_MI, _PNr),
     (
-        (lambda: schemas.__STRING_MIN1, {_sN: _mI}),
-        (lambda: schemas.__STRING_MIN1, {_sN: _pNr}),
+        (lambda: schemas.STRING_MIN1, {_sN: _mI}),
+        (lambda: schemas.STRING_MIN1, {_sN: _pNr}),
     ),
 )
 
@@ -543,15 +567,15 @@ OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
     0,
     (_PP, _SN, _Ur, _Us, _VSA),
     (
-        (lambda: schemas.__STRING, {_sN: _pP}),
-        (lambda: schemas.__STRING, {_sN: _sNt}),
-        (lambda: schemas.__STRING, {_sN: _ur}),
-        (lambda: schemas.__STRING, {_sN: _us}),
-        (lambda: schemas.__STRING, {_sN: _vSA}),
+        (lambda: schemas.STRING, {_sN: _pP}),
+        (lambda: schemas.STRING, {_sN: _sNt}),
+        (lambda: schemas.STRING, {_sN: _ur}),
+        (lambda: schemas.STRING, {_sN: _us}),
+        (lambda: schemas.STRING, {_sN: _vSA}),
     ),
 )
 
-__LIST_OF_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
+LIST_OF_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
     16,
     n0,
     _lOODS,
@@ -576,15 +600,15 @@ SRT_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
     0,
     (_EPSA, _SIt, _Ur, _CMon, _LP),
     (
-        (lambda: schemas.__STRING, {_sN: _ePSA}),
-        (lambda: schemas.__STRING, {_sN: _sIt}),
-        (lambda: schemas.__STRING, {_sN: _ur}),
+        (lambda: schemas.STRING, {_sN: _ePSA}),
+        (lambda: schemas.STRING, {_sN: _sIt}),
+        (lambda: schemas.STRING, {_sN: _ur}),
         (CONNECTION_MODE, {_sN: _cMo}),
-        (lambda: schemas.__INTEGER_MIN1_MAX65535, {_sN: _lP}),
+        (lambda: schemas.INTEGER_MIN1_MAX65535, {_sN: _lP}),
     ),
 )
 
-__LIST_OF_SRT_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
+LIST_OF_SRT_OUTPUT_DESTINATION_SETTINGS: StaticSchema = (
     16,
     n0,
     _lOSODS,
@@ -600,17 +624,17 @@ OUTPUT_DESTINATION: StaticSchema = (
     0,
     (_Id, _MPS, _MSu, _Se, _SSr, _LIN, _MCRS),
     (
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (__LIST_OF_MEDIA_PACKAGE_OUTPUT_DESTINATION_SETTINGS, {_sN: _mPS}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (LIST_OF_MEDIA_PACKAGE_OUTPUT_DESTINATION_SETTINGS, {_sN: _mPS}),
         (MULTIPLEX_PROGRAM_CHANNEL_DESTINATION_SETTINGS, {_sN: _mSu}),
-        (__LIST_OF_OUTPUT_DESTINATION_SETTINGS, {_sN: _se}),
-        (__LIST_OF_SRT_OUTPUT_DESTINATION_SETTINGS, {_sN: _sSr}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _lIN}),
-        (__LIST_OF_MEDIA_CONNECT_ROUTER_OUTPUT_DESTINATION_SETTINGS, {_sN: _mCRS}),
+        (LIST_OF_OUTPUT_DESTINATION_SETTINGS, {_sN: _se}),
+        (LIST_OF_SRT_OUTPUT_DESTINATION_SETTINGS, {_sN: _sSr}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _lIN}),
+        (LIST_OF_MEDIA_CONNECT_ROUTER_OUTPUT_DESTINATION_SETTINGS, {_sN: _mCRS}),
     ),
 )
 
-__LIST_OF_OUTPUT_DESTINATION: StaticSchema = (
+LIST_OF_OUTPUT_DESTINATION: StaticSchema = (
     16,
     n0,
     _lOOD,
@@ -621,7 +645,7 @@ __LIST_OF_OUTPUT_DESTINATION: StaticSchema = (
 
 ENRICHMENT_METHOD: StaticSchema = (14, n0, _EMn, 0, (_SEIQP,), ((-1, {_sV: _SEIQP}),))
 
-__LIST_OF_ENRICHMENT_METHOD: StaticSchema = (
+LIST_OF_ENRICHMENT_METHOD: StaticSchema = (
     16,
     n0,
     _lOEM,
@@ -637,9 +661,9 @@ DESCRIBE_INFERENCE_SETTINGS: StaticSchema = (
     0,
     (_FA, _AFIu, _EMnr),
     (
-        (lambda: schemas.__STRING, {_sN: _fA}),
-        (lambda: schemas.__LIST_OF_AUDIO_FEED_INPUT, {_sN: _aFI}),
-        (__LIST_OF_ENRICHMENT_METHOD, {_sN: _eMn}),
+        (lambda: schemas.STRING, {_sN: _fA}),
+        (lambda: schemas.LIST_OF_AUDIO_FEED_INPUT, {_sN: _aFI}),
+        (LIST_OF_ENRICHMENT_METHOD, {_sN: _eMn}),
     ),
 )
 
@@ -650,8 +674,8 @@ AUDIO_SILENCE_FAILOVER_SETTINGS: StaticSchema = (
     0,
     (_ASN, _ASTM),
     (
-        (lambda: schemas.__STRING, {_sO: None, _sN: _aSN, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN1000, {_sN: _aSTM}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _aSN, _sm: None}),
+        (lambda: schemas.INTEGER_MIN1000, {_sN: _aSTM}),
     ),
 )
 
@@ -661,7 +685,7 @@ INPUT_LOSS_FAILOVER_SETTINGS: StaticSchema = (
     _ILFS,
     0,
     (_ILTM,),
-    ((lambda: schemas.__INTEGER_MIN100, {_sN: _iLTM}),),
+    ((lambda: schemas.INTEGER_MIN100, {_sN: _iLTM}),),
 )
 
 VIDEO_BLACK_FAILOVER_SETTINGS: StaticSchema = (
@@ -671,8 +695,8 @@ VIDEO_BLACK_FAILOVER_SETTINGS: StaticSchema = (
     0,
     (_BDT, _VBTM),
     (
-        (lambda: schemas.__DOUBLE_MIN0_MAX1, {_sN: _bDT}),
-        (lambda: schemas.__INTEGER_MIN1000, {_sN: _vBTM}),
+        (lambda: schemas.DOUBLE_MIN0_MAX1, {_sN: _bDT}),
+        (lambda: schemas.INTEGER_MIN1000, {_sN: _vBTM}),
     ),
 )
 
@@ -698,7 +722,7 @@ FAILOVER_CONDITION: StaticSchema = (
     ((FAILOVER_CONDITION_SETTINGS, {_sN: _fCS}),),
 )
 
-__LIST_OF_FAILOVER_CONDITION: StaticSchema = (
+LIST_OF_FAILOVER_CONDITION: StaticSchema = (
     16,
     n0,
     _lOFC,
@@ -723,10 +747,10 @@ AUTOMATIC_INPUT_FAILOVER_SETTINGS: StaticSchema = (
     0,
     (_ECTM, _FCai, _IP, _SII),
     (
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _eCTM}),
-        (__LIST_OF_FAILOVER_CONDITION, {_sN: _fCa}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _eCTM}),
+        (LIST_OF_FAILOVER_CONDITION, {_sN: _fCa}),
         (INPUT_PREFERENCE, {_sN: _iP}),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _sII, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _sII, _sm: None}),
     ),
 )
 
@@ -773,10 +797,10 @@ HLS_INPUT_SETTINGS: StaticSchema = (
     0,
     (_Ba, _BS, _Ret, _RI, _SSc),
     (
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _ba}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _bS}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _re}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _rI}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _ba}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _bS}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _re}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _rI}),
         (HLS_SCTE35_SOURCE_TYPE, {_sN: _sSc}),
     ),
 )
@@ -787,7 +811,7 @@ MULTICAST_INPUT_SETTINGS: StaticSchema = (
     _MIS,
     0,
     (_SIA,),
-    ((lambda: schemas.__STRING, {_sN: _sIA}),),
+    ((lambda: schemas.STRING, {_sN: _sIA}),),
 )
 
 NETWORK_INPUT_SERVER_VALIDATION: StaticSchema = (
@@ -852,8 +876,8 @@ HDR10_SETTINGS: StaticSchema = (
     0,
     (_MCa, _MF),
     (
-        (lambda: schemas.__INTEGER_MIN0_MAX32768, {_sN: _mCa}),
-        (lambda: schemas.__INTEGER_MIN0_MAX32768, {_sN: _mF}),
+        (lambda: schemas.INTEGER_MIN0_MAX32768, {_sN: _mCa}),
+        (lambda: schemas.INTEGER_MIN0_MAX32768, {_sN: _mF}),
     ),
 )
 
@@ -881,7 +905,7 @@ VIDEO_SELECTOR_PID: StaticSchema = (
     _VSP,
     0,
     (_Pi,),
-    ((lambda: schemas.__INTEGER_MIN0_MAX8191, {_sN: _pi}),),
+    ((lambda: schemas.INTEGER_MIN0_MAX8191, {_sN: _pi}),),
 )
 
 VIDEO_SELECTOR_PROGRAM_ID: StaticSchema = (
@@ -890,7 +914,7 @@ VIDEO_SELECTOR_PROGRAM_ID: StaticSchema = (
     _VSPI,
     0,
     (_PIr,),
-    ((lambda: schemas.__INTEGER_MIN0_MAX65536, {_sN: _pIr}),),
+    ((lambda: schemas.INTEGER_MIN0_MAX65536, {_sN: _pIr}),),
 )
 
 VIDEO_SELECTOR_SETTINGS: StaticSchema = (
@@ -923,14 +947,14 @@ INPUT_SETTINGS: StaticSchema = (
     0,
     (_ASud, _CSap, _DFe, _DFen, _FSi, _IF, _NIS, _SPc, _SDP, _SEB, _VS),
     (
-        (lambda: schemas.__LIST_OF_AUDIO_SELECTOR, {_sN: _aSu}),
-        (lambda: schemas.__LIST_OF_CAPTION_SELECTOR, {_sN: _cSa}),
+        (lambda: schemas.LIST_OF_AUDIO_SELECTOR, {_sN: _aSu}),
+        (lambda: schemas.LIST_OF_CAPTION_SELECTOR, {_sN: _cSa}),
         (INPUT_DEBLOCK_FILTER, {_sN: _dFe}),
         (INPUT_DENOISE_FILTER, {_sN: _dFen}),
-        (lambda: schemas.__INTEGER_MIN1_MAX5, {_sN: _fSi}),
+        (lambda: schemas.INTEGER_MIN1_MAX5, {_sN: _fSi}),
         (INPUT_FILTER, {_sN: _iF}),
         (NETWORK_INPUT_SETTINGS, {_sN: _nIS}),
-        (lambda: schemas.__INTEGER_MIN32_MAX8191, {_sN: _sP}),
+        (lambda: schemas.INTEGER_MIN32_MAX8191, {_sN: _sP}),
         (SMPTE2038_DATA_PREFERENCE, {_sN: _sDP}),
         (INPUT_SOURCE_END_BEHAVIOR, {_sN: _sEB}),
         (VIDEO_SELECTOR, {_sN: _vS}),
@@ -945,14 +969,14 @@ INPUT_ATTACHMENT: StaticSchema = (
     (_AIFS, _IAN, _II, _IS, _LIN),
     (
         (AUTOMATIC_INPUT_FAILOVER_SETTINGS, {_sN: _aIFS}),
-        (lambda: schemas.__STRING, {_sN: _iAN}),
-        (lambda: schemas.__STRING, {_sN: _iI}),
+        (lambda: schemas.STRING, {_sN: _iAN}),
+        (lambda: schemas.STRING, {_sN: _iI}),
         (INPUT_SETTINGS, {_sN: _iS}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _lIN}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _lIN}),
     ),
 )
 
-__LIST_OF_INPUT_ATTACHMENT: StaticSchema = (
+LIST_OF_INPUT_ATTACHMENT: StaticSchema = (
     16,
     n0,
     _lOIA,
@@ -1040,7 +1064,7 @@ DESCRIBE_FOLLOWER_CHANNEL_SETTINGS: StaticSchema = (
     _DFCS,
     0,
     (_LCT, _PCA),
-    ((LINKED_CHANNEL_TYPE, {_sN: _lCT}), (lambda: schemas.__STRING, {_sN: _pCA})),
+    ((LINKED_CHANNEL_TYPE, {_sN: _lCT}), (lambda: schemas.STRING, {_sN: _pCA})),
 )
 
 DESCRIBE_PRIMARY_CHANNEL_SETTINGS: StaticSchema = (
@@ -1049,10 +1073,7 @@ DESCRIBE_PRIMARY_CHANNEL_SETTINGS: StaticSchema = (
     _DPCS,
     0,
     (_FCA, _LCT),
-    (
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _fCA}),
-        (LINKED_CHANNEL_TYPE, {_sN: _lCT}),
-    ),
+    ((lambda: schemas.LIST_OF_STRING, {_sN: _fCA}), (LINKED_CHANNEL_TYPE, {_sN: _lCT})),
 )
 
 DESCRIBE_LINKED_CHANNEL_SETTINGS: StaticSchema = (
@@ -1107,9 +1128,9 @@ MAINTENANCE_STATUS: StaticSchema = (
     (_MD, _MDa, _MSD, _MST),
     (
         (MAINTENANCE_DAY, {_sN: _mD}),
-        (lambda: schemas.__STRING, {_sN: _mDa}),
-        (lambda: schemas.__STRING, {_sN: _mSD}),
-        (lambda: schemas.__STRING, {_sN: _mST}),
+        (lambda: schemas.STRING, {_sN: _mDa}),
+        (lambda: schemas.STRING, {_sN: _mSD}),
+        (lambda: schemas.STRING, {_sN: _mST}),
     ),
 )
 
@@ -1152,7 +1173,7 @@ TAGS: StaticSchema = (
     _Ta,
     0,
     (_k, _va),
-    ((lambda: schemas.__STRING, 0), (lambda: schemas.__STRING, 0)),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
 VPC_OUTPUT_SETTINGS_DESCRIPTION: StaticSchema = (
@@ -1162,10 +1183,10 @@ VPC_OUTPUT_SETTINGS_DESCRIPTION: StaticSchema = (
     0,
     (_AZ, _NII, _SGI, _SIu),
     (
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _aZ}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _nII}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _sGI}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _sIu}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _aZ}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _nII}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _sGI}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _sIu}),
     ),
 )
 
@@ -1200,33 +1221,33 @@ CHANNEL_SUMMARY: StaticSchema = (
         _JXIS,
     ),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
+        (lambda: schemas.STRING, {_sN: _ar}),
         (lambda: schemas.CDI_INPUT_SPECIFICATION, {_sN: _cIS}),
         (lambda: schemas.CHANNEL_CLASS, {_sN: _cCh}),
-        (__LIST_OF_OUTPUT_DESTINATION, {_sN: _des}),
-        (lambda: schemas.__LIST_OF_CHANNEL_EGRESS_ENDPOINT, {_sN: _eE}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (__LIST_OF_INPUT_ATTACHMENT, {_sN: _iA}),
+        (LIST_OF_OUTPUT_DESTINATION, {_sN: _des}),
+        (lambda: schemas.LIST_OF_CHANNEL_EGRESS_ENDPOINT, {_sN: _eE}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (LIST_OF_INPUT_ATTACHMENT, {_sN: _iA}),
         (INPUT_SPECIFICATION, {_sN: _iSn}),
         (LOG_LEVEL, {_sN: _lL}),
         (MAINTENANCE_STATUS, {_sN: _ma}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__INTEGER, {_sN: _pRC}),
-        (lambda: schemas.__STRING, {_sN: _rA}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.INTEGER, {_sN: _pRC}),
+        (lambda: schemas.STRING, {_sN: _rA}),
         (CHANNEL_STATE, {_sN: _st}),
         (TAGS, {_sN: _ta}),
         (VPC_OUTPUT_SETTINGS_DESCRIPTION, {_sN: _vp}),
         (lambda: schemas.DESCRIBE_ANYWHERE_SETTINGS, {_sN: _aSn}),
         (lambda: schemas.CHANNEL_ENGINE_VERSION_RESPONSE, {_sN: _cEV}),
-        (lambda: schemas.__LIST_OF_CHANNEL_ENGINE_VERSION_RESPONSE, {_sN: _uCEV}),
+        (lambda: schemas.LIST_OF_CHANNEL_ENGINE_VERSION_RESPONSE, {_sN: _uCEV}),
         (DESCRIBE_LINKED_CHANNEL_SETTINGS, {_sN: _lCS}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _cSG}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _cSG}),
         (DESCRIBE_INFERENCE_SETTINGS, {_sN: _iSnf}),
         (JPEG_XS_INPUT_SPECIFICATION, {_sN: _jXIS}),
     ),
 )
 
-__LIST_OF_CHANNEL_SUMMARY: StaticSchema = (
+LIST_OF_CHANNEL_SUMMARY: StaticSchema = (
     16,
     n0,
     _lOCSi,
@@ -1235,16 +1256,16 @@ __LIST_OF_CHANNEL_SUMMARY: StaticSchema = (
     ((CHANNEL_SUMMARY, 0),),
 )
 
-__STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE_GROUP: StaticSchema = (
+STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE_GROUP: StaticSchema = (
     3,
     n0,
     _sPAMCATG,
     0,
 )
 
-__STRING_MIN0_MAX1024: StaticSchema = (3, n0, _sMMtrin, 0)
+STRING_MIN0_MAX1024: StaticSchema = (3, n0, _sMMtrin, 0)
 
-__STRING_MIN1_MAX255_PATTERN_S: StaticSchema = (3, n0, _sMMPS, 0)
+STRING_MIN1_MAX255_PATTERN_S: StaticSchema = (3, n0, _sMMPS, 0)
 
 TAG_MAP: StaticSchema = (
     17,
@@ -1252,7 +1273,7 @@ TAG_MAP: StaticSchema = (
     _TM,
     0,
     (_k, _va),
-    ((lambda: schemas.__STRING, 0), (lambda: schemas.__STRING, 0)),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
 CLOUD_WATCH_ALARM_TEMPLATE_GROUP_SUMMARY: StaticSchema = (
@@ -1263,23 +1284,23 @@ CLOUD_WATCH_ALARM_TEMPLATE_GROUP_SUMMARY: StaticSchema = (
     (_Ar, _CAr, _Des, _Id, _MA, _N, _Ta, _TC),
     (
         (
-            __STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE_GROUP,
+            STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE_GROUP,
             {_sO: None, _sN: _ar, _sm: None},
         ),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sO: None, _sN: _cA, _sm: None}),
-        (__STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sO: None, _sN: _cA, _sm: None}),
+        (STRING_MIN0_MAX1024, {_sN: _desc}),
         (
-            lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097,
+            lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097,
             {_sO: None, _sN: _id, _sm: None},
         ),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _mA}),
-        (__STRING_MIN1_MAX255_PATTERN_S, {_sO: None, _sN: _n, _sm: None}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (STRING_MIN1_MAX255_PATTERN_S, {_sO: None, _sN: _n, _sm: None}),
         (TAG_MAP, {_sN: _ta}),
-        (lambda: schemas.__INTEGER, {_sO: None, _sN: _tC, _sm: None}),
+        (lambda: schemas.INTEGER, {_sO: None, _sN: _tC, _sm: None}),
     ),
 )
 
-__LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_GROUP_SUMMARY: StaticSchema = (
+LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_GROUP_SUMMARY: StaticSchema = (
     16,
     n0,
     _lOCWATGS,
@@ -1288,7 +1309,7 @@ __LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_GROUP_SUMMARY: StaticSchema = (
     ((CLOUD_WATCH_ALARM_TEMPLATE_GROUP_SUMMARY, 0),),
 )
 
-__STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE: StaticSchema = (
+STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE: StaticSchema = (
     3,
     n0,
     _sPAMCAT,
@@ -1304,7 +1325,7 @@ CLOUD_WATCH_ALARM_TEMPLATE_COMPARISON_OPERATOR: StaticSchema = (
     ((-1, {_sV: _GTOETT}), (-1, {_sV: _GTT}), (-1, {_sV: _LTT}), (-1, {_sV: _LTOETT})),
 )
 
-__STRING_MAX64: StaticSchema = (3, n0, _sMtring, 0)
+STRING_MAX64: StaticSchema = (3, n0, _sMtring, 0)
 
 CLOUD_WATCH_ALARM_TEMPLATE_STATISTIC: StaticSchema = (
     14,
@@ -1376,36 +1397,36 @@ CLOUD_WATCH_ALARM_TEMPLATE_SUMMARY: StaticSchema = (
     ),
     (
         (
-            __STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE,
+            STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE,
             {_sO: None, _sN: _ar, _sm: None},
         ),
         (
             CLOUD_WATCH_ALARM_TEMPLATE_COMPARISON_OPERATOR,
             {_sO: None, _sN: _cOo, _sm: None},
         ),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sO: None, _sN: _cA, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _dTA}),
-        (__STRING_MIN0_MAX1024, {_sN: _desc}),
-        (lambda: schemas.__INTEGER_MIN1, {_sO: None, _sN: _eP, _sm: None}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sO: None, _sN: _cA, _sm: None}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _dTA}),
+        (STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.INTEGER_MIN1, {_sO: None, _sN: _eP, _sm: None}),
         (
-            lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097,
+            lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097,
             {_sO: None, _sN: _gI, _sm: None},
         ),
         (
-            lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097,
+            lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097,
             {_sO: None, _sN: _id, _sm: None},
         ),
-        (__STRING_MAX64, {_sO: None, _sN: _mN, _sm: None}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _mA}),
-        (__STRING_MIN1_MAX255_PATTERN_S, {_sO: None, _sN: _n, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN10_MAX86400, {_sO: None, _sN: _pe, _sm: None}),
+        (STRING_MAX64, {_sO: None, _sN: _mN, _sm: None}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (STRING_MIN1_MAX255_PATTERN_S, {_sO: None, _sN: _n, _sm: None}),
+        (lambda: schemas.INTEGER_MIN10_MAX86400, {_sO: None, _sN: _pe, _sm: None}),
         (CLOUD_WATCH_ALARM_TEMPLATE_STATISTIC, {_sO: None, _sN: _sta, _sm: None}),
         (TAG_MAP, {_sN: _ta}),
         (
             CLOUD_WATCH_ALARM_TEMPLATE_TARGET_RESOURCE_TYPE,
             {_sO: None, _sN: _tRT, _sm: None},
         ),
-        (lambda: schemas.__DOUBLE, {_sO: None, _sN: _th, _sm: None}),
+        (lambda: schemas.DOUBLE, {_sO: None, _sN: _th, _sm: None}),
         (
             CLOUD_WATCH_ALARM_TEMPLATE_TREAT_MISSING_DATA,
             {_sO: None, _sN: _tMD, _sm: None},
@@ -1413,7 +1434,7 @@ CLOUD_WATCH_ALARM_TEMPLATE_SUMMARY: StaticSchema = (
     ),
 )
 
-__LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_SUMMARY: StaticSchema = (
+LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_SUMMARY: StaticSchema = (
     16,
     n0,
     _lOCWATS,
@@ -1438,25 +1459,18 @@ CLUSTER_ALERT: StaticSchema = (
     0,
     (_ATl, _CIh, _CTl, _Id, _M, _NIo, _STe, _St),
     (
-        (lambda: schemas.__STRING, {_sN: _aTl}),
-        (lambda: schemas.__STRING, {_sN: _cIh}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cTl}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__STRING, {_sN: _me}),
-        (lambda: schemas.__STRING, {_sN: _nI}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _sTe}),
+        (lambda: schemas.STRING, {_sN: _aTl}),
+        (lambda: schemas.STRING, {_sN: _cIh}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cTl}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _me}),
+        (lambda: schemas.STRING, {_sN: _nI}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _sTe}),
         (CLUSTER_ALERT_STATE, {_sN: _st}),
     ),
 )
 
-__LIST_OF_CLUSTER_ALERT: StaticSchema = (
-    16,
-    n0,
-    _lOCAi,
-    0,
-    (_m,),
-    ((CLUSTER_ALERT, 0),),
-)
+LIST_OF_CLUSTER_ALERT: StaticSchema = (16, n0, _lOCAi, 0, (_m,), ((CLUSTER_ALERT, 0),))
 
 CMAF_INGEST_CAPTION_LANGUAGE_MAPPING: StaticSchema = (
     18,
@@ -1465,12 +1479,12 @@ CMAF_INGEST_CAPTION_LANGUAGE_MAPPING: StaticSchema = (
     0,
     (_CC, _LCa),
     (
-        (lambda: schemas.__INTEGER_MIN1_MAX4, {_sO: None, _sN: _cC, _sm: None}),
-        (lambda: schemas.__STRING_MIN3_MAX3, {_sO: None, _sN: _lCa, _sm: None}),
+        (lambda: schemas.INTEGER_MIN1_MAX4, {_sO: None, _sN: _cC, _sm: None}),
+        (lambda: schemas.STRING_MIN3_MAX3, {_sO: None, _sN: _lCa, _sm: None}),
     ),
 )
 
-__LIST_OF_CMAF_INGEST_CAPTION_LANGUAGE_MAPPING: StaticSchema = (
+LIST_OF_CMAF_INGEST_CAPTION_LANGUAGE_MAPPING: StaticSchema = (
     16,
     n0,
     _lOCICLM,
@@ -1497,11 +1511,11 @@ COLOR_CORRECTION: StaticSchema = (
     (
         (COLOR_SPACE, {_sO: None, _sN: _iCS, _sm: None}),
         (COLOR_SPACE, {_sO: None, _sN: _oCS, _sm: None}),
-        (lambda: schemas.__STRING, {_sO: None, _sN: _u, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _u, _sm: None}),
     ),
 )
 
-__LIST_OF_COLOR_CORRECTION: StaticSchema = (
+LIST_OF_COLOR_CORRECTION: StaticSchema = (
     16,
     n0,
     _lOCC,
@@ -1517,17 +1531,17 @@ DESCRIBE_CHANNEL_PLACEMENT_GROUP_SUMMARY: StaticSchema = (
     0,
     (_Ar, _Ch, _CIl, _Id, _N, _No, _St),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _ch}),
-        (lambda: schemas.__STRING, {_sN: _cIl}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _no}),
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _ch}),
+        (lambda: schemas.STRING, {_sN: _cIl}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _no}),
         (lambda: schemas.CHANNEL_PLACEMENT_GROUP_STATE, {_sN: _st}),
     ),
 )
 
-__LIST_OF_DESCRIBE_CHANNEL_PLACEMENT_GROUP_SUMMARY: StaticSchema = (
+LIST_OF_DESCRIBE_CHANNEL_PLACEMENT_GROUP_SUMMARY: StaticSchema = (
     16,
     n0,
     _lODCPGS,
@@ -1544,10 +1558,10 @@ INTERFACE_MAPPING: StaticSchema = (
     _IM,
     0,
     (_LINo, _NIe),
-    ((lambda: schemas.__STRING, {_sN: _lINo}), (lambda: schemas.__STRING, {_sN: _nIe})),
+    ((lambda: schemas.STRING, {_sN: _lINo}), (lambda: schemas.STRING, {_sN: _nIe})),
 )
 
-__LIST_OF_INTERFACE_MAPPING: StaticSchema = (
+LIST_OF_INTERFACE_MAPPING: StaticSchema = (
     16,
     n0,
     _lOIM,
@@ -1563,8 +1577,8 @@ CLUSTER_NETWORK_SETTINGS: StaticSchema = (
     0,
     (_DRe, _IMn),
     (
-        (lambda: schemas.__STRING, {_sN: _dRe}),
-        (__LIST_OF_INTERFACE_MAPPING, {_sN: _iMnter}),
+        (lambda: schemas.STRING, {_sN: _dRe}),
+        (LIST_OF_INTERFACE_MAPPING, {_sN: _iMnter}),
     ),
 )
 
@@ -1591,18 +1605,18 @@ DESCRIBE_CLUSTER_SUMMARY: StaticSchema = (
     0,
     (_Ar, _CIha, _CTlu, _Id, _IRA, _N, _NSe, _St),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _cIha}),
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _cIha}),
         (CLUSTER_TYPE, {_sN: _cTlu}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__STRING, {_sN: _iRA}),
-        (lambda: schemas.__STRING, {_sN: _n}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _iRA}),
+        (lambda: schemas.STRING, {_sN: _n}),
         (CLUSTER_NETWORK_SETTINGS, {_sN: _nS}),
         (CLUSTER_STATE, {_sN: _st}),
     ),
 )
 
-__LIST_OF_DESCRIBE_CLUSTER_SUMMARY: StaticSchema = (
+LIST_OF_DESCRIBE_CLUSTER_SUMMARY: StaticSchema = (
     16,
     n0,
     _lODCS,
@@ -1617,10 +1631,10 @@ IP_POOL: StaticSchema = (
     _IPp,
     0,
     (_Ci,),
-    ((lambda: schemas.__STRING, {_sN: _ci}),),
+    ((lambda: schemas.STRING, {_sN: _ci}),),
 )
 
-__LIST_OF_IP_POOL: StaticSchema = (16, n0, _lOIP, 0, (_m,), ((IP_POOL, 0),))
+LIST_OF_IP_POOL: StaticSchema = (16, n0, _lOIP, 0, (_m,), ((IP_POOL, 0),))
 
 ROUTE: StaticSchema = (
     18,
@@ -1628,10 +1642,10 @@ ROUTE: StaticSchema = (
     _Ro,
     0,
     (_Ci, _Ga),
-    ((lambda: schemas.__STRING, {_sN: _ci}), (lambda: schemas.__STRING, {_sN: _ga})),
+    ((lambda: schemas.STRING, {_sN: _ci}), (lambda: schemas.STRING, {_sN: _ga})),
 )
 
-__LIST_OF_ROUTE: StaticSchema = (16, n0, _lOR, 0, (_m,), ((ROUTE, 0),))
+LIST_OF_ROUTE: StaticSchema = (16, n0, _lOR, 0, (_m,), ((ROUTE, 0),))
 
 NETWORK_STATE: StaticSchema = (
     14,
@@ -1652,22 +1666,14 @@ NETWORK_STATE: StaticSchema = (
     ),
 )
 
-DESCRIBE_NETWORK_SUMMARY: StaticSchema = (
-    18,
+STRING_PATTERN_ARN_MEDIALIVE_EVENTBRIDGE_RULE_TEMPLATE_GROUP: StaticSchema = (
+    3,
     n0,
-    _DNS,
+    _sPAMERTG,
     0,
-    (_Ar, _ACI, _Id, _IPpo, _N, _Rou, _St),
-    (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _aCI}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (__LIST_OF_IP_POOL, {_sN: _iPp}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (__LIST_OF_ROUTE, {_sN: _ro}),
-        (NETWORK_STATE, {_sN: _st}),
-    ),
 )
+
+STRING_MIN1_MAX2048_PATTERN_ARN: StaticSchema = (3, n0, _sMMPAt, 0)
 
 MULTIPLEX_SETTINGS: StaticSchema = (
     18,
@@ -1676,12 +1682,12 @@ MULTIPLEX_SETTINGS: StaticSchema = (
     0,
     (_MVBDM, _TSB, _TSI, _TSRB),
     (
-        (lambda: schemas.__INTEGER_MIN800_MAX3000, {_sN: _mVBDM}),
+        (lambda: schemas.INTEGER_MIN800_MAX3000, {_sN: _mVBDM}),
         (
-            lambda: schemas.__INTEGER_MIN1000000_MAX100000000,
+            lambda: schemas.INTEGER_MIN1000000_MAX100000000,
             {_sO: None, _sN: _tSB, _sm: None},
         ),
-        (lambda: schemas.__INTEGER_MIN0_MAX65535, {_sO: None, _sN: _tSI, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN0_MAX100000000, {_sN: _tSRB}),
+        (lambda: schemas.INTEGER_MIN0_MAX65535, {_sO: None, _sN: _tSI, _sm: None}),
+        (lambda: schemas.INTEGER_MIN0_MAX100000000, {_sN: _tSRB}),
     ),
 )

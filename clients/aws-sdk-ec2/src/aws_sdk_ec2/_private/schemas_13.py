@@ -32,7 +32,6 @@ _SIu = "SubnetId"
 _sI = "subnetId"
 _OIw = "OwnerId"
 _oI = "ownerId"
-_en = "enabled"
 _C = "Code"
 _co = "code"
 _Me = "Message"
@@ -71,7 +70,6 @@ _Af = "Affinity"
 _OA = "OutpostArn"
 _CO = "CpuOptions"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _SGIe = "SecurityGroupIds"
 _IPC = "Ipv6PrefixCount"
 _IPp = "Ipv6Prefixes"
@@ -94,7 +92,6 @@ _gIr = "groupId"
 _G = "Groups"
 _IIm = "ImageId"
 _ESUS = "EnaSrdUdpSpecification"
-_ESUE = "EnaSrdUdpEnabled"
 _ESS = "EnaSrdSpecification"
 _ESE = "EnaSrdEnabled"
 _NCI = "NetworkCardIndex"
@@ -120,7 +117,6 @@ _ten = "tenancy"
 _eO = "ebsOptimized"
 _IRn = "InstanceRequirements"
 _Ty = "Type"
-_Ena = "Enabled"
 _DCB = "DestinationCidrBlock"
 _CPIo = "CoipPoolId"
 _cPI = "coipPoolId"
@@ -167,10 +163,6 @@ _SGIS = "SecurityGroupIdSet"
 _sGIS = "securityGroupIdSet"
 _kN = "keyName"
 _KI = "KernelId"
-_MCIe = "MetricCategoryIds"
-_TET = "TcpEstablishedTimeout"
-_UST = "UdpStreamTimeout"
-_UTd = "UdpTimeout"
 _IApv = "Ipv6Address"
 _IIA = "InstanceIpv6Address"
 _ACIA = "AssociateCarrierIpAddress"
@@ -205,14 +197,6 @@ _VD = "VersionDescription"
 _LTD = "LaunchTemplateData"
 _CBr = "CreatedBy"
 _cBr = "createdBy"
-_LTM = "LaunchTemplatesMonitoring"
-_MCIS = "MetricCategoryIdSet"
-_mCIS = "metricCategoryIdSet"
-_tET = "tcpEstablishedTimeout"
-_uTd = "udpTimeout"
-_uST = "udpStreamTimeout"
-_LTESUS = "LaunchTemplateEnaSrdUdpSpecification"
-_eSUE = "enaSrdUdpEnabled"
 _LTESS = "LaunchTemplateEnaSrdSpecification"
 _eSE = "enaSrdEnabled"
 _eSUS = "enaSrdUdpSpecification"
@@ -413,40 +397,6 @@ _CMPLO = "CreateManagedPrefixListOutput"
 _cCMPLRo = "com.amazonaws.ec2#CreateManagedPrefixListResult"
 _CMPL = "CreateManagedPrefixList"
 
-LAUNCH_TEMPLATES_MONITORING: StaticSchema = (
-    18,
-    n0,
-    _LTM,
-    0,
-    (_Ena, _MCIe),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _Ena, _sN: _en}),
-        (lambda: schemas.METRIC_CATEGORY_ID_LIST, {_aQN: _MCIS, _sN: _mCIS}),
-    ),
-)
-
-CONNECTION_TRACKING_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _CTSo,
-    0,
-    (_TET, _UTd, _UST),
-    (
-        (lambda: schemas.INTEGER, {_aQN: _TET, _sN: _tET}),
-        (lambda: schemas.INTEGER, {_aQN: _UTd, _sN: _uTd}),
-        (lambda: schemas.INTEGER, {_aQN: _UST, _sN: _uST}),
-    ),
-)
-
-LAUNCH_TEMPLATE_ENA_SRD_UDP_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _LTESUS,
-    0,
-    (_ESUE,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _ESUE, _sN: _eSUE}),),
-)
-
 LAUNCH_TEMPLATE_ENA_SRD_SPECIFICATION: StaticSchema = (
     18,
     n0,
@@ -455,7 +405,10 @@ LAUNCH_TEMPLATE_ENA_SRD_SPECIFICATION: StaticSchema = (
     (_ESE, _ESUS),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _ESE, _sN: _eSE}),
-        (LAUNCH_TEMPLATE_ENA_SRD_UDP_SPECIFICATION, {_aQN: _ESUS, _sN: _eSUS}),
+        (
+            lambda: schemas.LAUNCH_TEMPLATE_ENA_SRD_UDP_SPECIFICATION,
+            {_aQN: _ESUS, _sN: _eSUS},
+        ),
     ),
 )
 
@@ -571,7 +524,7 @@ LAUNCH_TEMPLATE_INSTANCE_NETWORK_INTERFACE_SPECIFICATION: StaticSchema = (
         (lambda: schemas.INTEGER, {_aQN: _IPC, _sN: _iPCp}),
         (lambda: schemas.BOOLEAN, {_aQN: _PIrim, _sN: _pIri}),
         (LAUNCH_TEMPLATE_ENA_SRD_SPECIFICATION, {_aQN: _ESS, _sN: _eSS}),
-        (CONNECTION_TRACKING_SPECIFICATION, {_aQN: _CTSo, _sN: _cTSo}),
+        (lambda: schemas.CONNECTION_TRACKING_SPECIFICATION, {_aQN: _CTSo, _sN: _cTSo}),
         (lambda: schemas.INTEGER, {_aQN: _EQC, _sN: _eQC}),
     ),
 )
@@ -779,7 +732,7 @@ RESPONSE_LAUNCH_TEMPLATE_DATA: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _IIm, _sN: _iIm}),
         (lambda: schemas.INSTANCE_TYPE, {_aQN: _IT, _sN: _iT}),
         (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN}),
-        (LAUNCH_TEMPLATES_MONITORING, {_aQN: _Mon, _sN: _monit}),
+        (lambda: schemas.LAUNCH_TEMPLATES_MONITORING, {_aQN: _Mon, _sN: _monit}),
         (LAUNCH_TEMPLATE_PLACEMENT, {_aQN: _Pl, _sN: _pla}),
         (lambda: schemas.STRING, {_aQN: _RDI, _sN: _rDI}),
         (lambda: schemas.BOOLEAN, {_aQN: _DAT, _sN: _dAT}),

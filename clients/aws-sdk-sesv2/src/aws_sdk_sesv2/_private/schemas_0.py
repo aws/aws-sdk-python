@@ -7,7 +7,6 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
 n0 = "com.amazonaws.sesv2"
 _ACEA = "AdditionalContactEmailAddress"
-_s = "smithy.api#sensitive"
 _ACEAd = "AdditionalContactEmailAddresses"
 _m = "member"
 _CL = "ContactLanguage"
@@ -50,7 +49,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cAEICR = "com.amazonaws.sesv2#AssociateEmailIdentityCertificateRequest"
 _smi = "smithy.api#input"
 _EI = "EmailIdentity"
-_smit = "smithy.api#required"
 _FA = "FromAddress"
 _AEICO = "AssociateEmailIdentityCertificateOutput"
 _cAEICRo = "com.amazonaws.sesv2#AssociateEmailIdentityCertificateResponse"
@@ -224,7 +222,6 @@ _CIa = "CampaignId"
 _JI = "JobId"
 _CEJI = "CancelExportJobInput"
 _cCEJR = "com.amazonaws.sesv2#CancelExportJobRequest"
-_sL = "smithy.api#httpLabel"
 _CEJO = "CancelExportJobOutput"
 _cCEJRo = "com.amazonaws.sesv2#CancelExportJobResponse"
 _CEJ = "CancelExportJob"
@@ -255,8 +252,8 @@ _CSNC = "CONFIGURATION_SET_NAME_CONTAINS"
 _CSFV = "ConfigurationSetFilterValue"
 _CSF = "ConfigurationSetFilter"
 _CSN = "ConfigurationSetName"
-_CSNL = "ConfigurationSetNameList"
 _CE = "ConflictException"
+_PN = "PoolName"
 
 ADDITIONAL_CONTACT_EMAIL_ADDRESS: StaticSchema = (3, n0, _ACEA, 4)
 
@@ -1052,15 +1049,6 @@ CONFIGURATION_SET_FILTER: StaticSchema = (
 
 CONFIGURATION_SET_NAME: StaticSchema = (3, n0, _CSN, 0)
 
-CONFIGURATION_SET_NAME_LIST: StaticSchema = (
-    16,
-    n0,
-    _CSNL,
-    0,
-    (_m,),
-    ((CONFIGURATION_SET_NAME, 0),),
-)
-
 CONFLICT_EXCEPTION: StaticSchema = (
     18,
     n0,
@@ -1069,3 +1057,5 @@ CONFLICT_EXCEPTION: StaticSchema = (
     (_me,),
     ((ERROR_MESSAGE, 0),),
 )
+
+POOL_NAME: StaticSchema = (3, n0, _PN, 0)

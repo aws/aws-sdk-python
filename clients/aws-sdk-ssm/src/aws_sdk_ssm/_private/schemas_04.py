@@ -11,7 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
 _APPROVED = "APPROVED"
 _sV = "smithy.api#enumValue"
 _A = "Approved"
@@ -263,16 +262,15 @@ _DASE = "DescribeAutomationStepExecutions"
 _POFK = "PatchOrchestratorFilterKey"
 _POFV = "PatchOrchestratorFilterValue"
 _POFVa = "PatchOrchestratorFilterValues"
-_POF = "PatchOrchestratorFilter"
-_POFL = "PatchOrchestratorFilterList"
+_IAEn = "InvalidAggregatorException"
 
 INVALID_FILTER: StaticSchema = (
     18,
     n0,
     _IF,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidFilter", "httpResponseCode": 441}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -283,8 +281,8 @@ INVALID_NEXT_TOKEN: StaticSchema = (
     n0,
     _INT,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidNextToken", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -446,10 +444,10 @@ ASSOCIATION_EXECUTION_DOES_NOT_EXIST: StaticSchema = (
     n0,
     _AEDNE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AssociationExecutionDoesNotExist", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -891,8 +889,8 @@ INVALID_FILTER_KEY: StaticSchema = (
     n0,
     _IFK,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidFilterKey", "httpResponseCode": 400}),
+        _s: _c,
     },
 )
 
@@ -901,8 +899,8 @@ INVALID_FILTER_VALUE: StaticSchema = (
     n0,
     _IFV,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidFilterValue", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -913,10 +911,10 @@ AUTOMATION_EXECUTION_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _AENFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AutomationExecutionNotFound", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1131,20 +1129,14 @@ PATCH_ORCHESTRATOR_FILTER_VALUES: StaticSchema = (
     ((PATCH_ORCHESTRATOR_FILTER_VALUE, 0),),
 )
 
-PATCH_ORCHESTRATOR_FILTER: StaticSchema = (
+INVALID_AGGREGATOR_EXCEPTION: StaticSchema = (
     18,
     n0,
-    _POF,
-    0,
-    (_K, _Va),
-    ((PATCH_ORCHESTRATOR_FILTER_KEY, 0), (PATCH_ORCHESTRATOR_FILTER_VALUES, 0)),
-)
-
-PATCH_ORCHESTRATOR_FILTER_LIST: StaticSchema = (
-    16,
-    n0,
-    _POFL,
-    0,
-    (_m,),
-    ((PATCH_ORCHESTRATOR_FILTER, 0),),
+    _IAEn,
+    {
+        _aQE: MappingProxyType({"code": "InvalidAggregator", "httpResponseCode": 400}),
+        _s: _c,
+    },
+    (_M,),
+    ((lambda: schemas.STRING, 0),),
 )

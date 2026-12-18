@@ -8,10 +8,10 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 n0 = "com.amazonaws.polly"
 _SEM = "ServiceErrorMessage"
 _ADE = "AccessDeniedException"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _A = "Alphabet"
 _ARN = "AmazonResourceName"
@@ -77,7 +77,6 @@ _TM = "TagMap"
 _TA = "TermsAccepted"
 _smit = "smithy.api#default"
 _RB = "RecordingBytes"
-_smith = "smithy.api#sensitive"
 _SU = "S3Url"
 _RD = "RecordingData"
 _B = "Bytes"
@@ -93,7 +92,6 @@ _smithy = "smithy.api#input"
 _N = "Name"
 _LC = "LanguageCode"
 _T = "Tags"
-_sT = "smithy.api#idempotencyToken"
 _a = "arb"
 _cC = "cmn_CN"
 _cC_ = "cmn-CN"
@@ -377,7 +375,6 @@ _smithyap = "smithy.api#http"
 _CVIu = "CustomVoiceId"
 _LNe = "LexiconName"
 _DLI = "DeleteLexiconInput"
-_sL = "smithy.api#httpLabel"
 _DLO = "DeleteLexiconOutput"
 _LNFE = "LexiconNotFoundException"
 _DL = "DeleteLexicon"
@@ -393,9 +390,9 @@ ACCESS_DENIED_EXCEPTION: StaticSchema = (
     n0,
     _ADE,
     {
+        _aQE: MappingProxyType({"code": "AccessDenied", "httpResponseCode": 403}),
         _s: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "AccessDenied", "httpResponseCode": 403}),
     },
     (_M,),
     ((SERVICE_ERROR_MESSAGE, 0),),
@@ -1046,9 +1043,9 @@ THROTTLING_EXCEPTION: StaticSchema = (
     n0,
     _TE,
     {
+        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "Throttling", "httpResponseCode": 400}),
     },
     (_me, _tR),
     ((AVAILABILITY_ERROR_MESSAGE, 0), (THROTTLING_REASON_LIST, 0)),

@@ -369,7 +369,6 @@ _ACK = "ACK"
 _URG = "URG"
 _ECE = "ECE"
 _CWR = "CWR"
-_Fl = "Flags"
 
 HOOK_KEY: StaticSchema = (
     14,
@@ -1305,5 +1304,3 @@ TCP_FLAG: StaticSchema = (
         (-1, {_sV: _CWR}),
     ),
 )
-
-FLAGS: StaticSchema = (16, n0, _Fl, 0, (_m,), ((TCP_FLAG, 0),))

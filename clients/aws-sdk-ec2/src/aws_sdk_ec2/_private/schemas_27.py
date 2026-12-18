@@ -14,8 +14,8 @@ _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
 _im = "image"
+_s = "snapshot"
 _vo = "volume"
-_vp = "vpc"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
@@ -42,6 +42,8 @@ _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
+_ena = "enabling"
+_disab = "disabling"
 _VI = "VpcId"
 _vI = "vpcId"
 _er = "error"
@@ -86,7 +88,6 @@ _TI = "TenantId"
 _tI = "tenantId"
 _PSKU = "PublicSigningKeyUrl"
 _pSKU = "publicSigningKeyUrl"
-_smith = "smithy.api#sensitive"
 _comp = "complete"
 _ST = "StartTime"
 _sTt = "startTime"
@@ -142,6 +143,12 @@ _dN = "dnsName"
 _CGIu = "CustomerGatewayId"
 _ty = "type"
 _DOh = "DhcpOptions"
+_LTI = "LaunchTemplateId"
+_LTN = "LaunchTemplateName"
+_Ve = "Version"
+_lTI = "launchTemplateId"
+_lTN = "launchTemplateName"
+_ver = "version"
 _Pla = "Platform"
 _plat = "platform"
 _rIe = "reportId"
@@ -157,7 +164,6 @@ _SPr = "S3Prefix"
 _sP = "s3Prefix"
 _ATTACHED = "ATTACHED"
 _Rout = "Routes"
-_NTe = "NetworkType"
 _rout = "routes"
 _Fi = "Filter"
 _Fil = "Filters"
@@ -168,16 +174,7 @@ _OK_ = "OK"
 _IMPAIRED = "IMPAIRED"
 _smithy = "smithy.waiters#waitable"
 _mR = "maxResults"
-_CVEIL = "ClientVpnEndpointIdList"
-_DCVEMR = "DescribeClientVpnEndpointMaxResults"
-_DCVEIe = "DescribeClientVpnEndpointsInput"
-_cDCVERom = "com.amazonaws.ec2#DescribeClientVpnEndpointsRequest"
-_CVEIl = "ClientVpnEndpointIds"
-_ANT = "AssociatedNetworkType"
 _ATN = "AssociatedTargetNetwork"
-_NIet = "NetworkId"
-_nIe = "networkId"
-_nTe = "networkType"
 _ATNS = "AssociatedTargetNetworkSet"
 _DSA = "DirectoryServiceAuthentication"
 _dIi = "directoryId"
@@ -236,11 +233,6 @@ _tIAT = "trafficIpAddressType"
 _tGCr = "transitGatewayConfiguration"
 _dPO = "devicePostureOptions"
 _ESnd = "EndpointSet"
-_DCVEOe = "DescribeClientVpnEndpointsOutput"
-_cDCVERoma = "com.amazonaws.ec2#DescribeClientVpnEndpointsResult"
-_CVEli = "ClientVpnEndpoints"
-_cVE = "clientVpnEndpoint"
-_DCVEe = "DescribeClientVpnEndpoints"
 _DCVRMR = "DescribeClientVpnRoutesMaxResults"
 _DCVRIe = "DescribeClientVpnRoutesInput"
 _cDCVRRom = "com.amazonaws.ec2#DescribeClientVpnRoutesRequest"
@@ -416,6 +408,19 @@ _DFLIRMR = "DescribeFastLaunchImagesRequestMaxResults"
 _DFLII = "DescribeFastLaunchImagesInput"
 _cDFLIR = "com.amazonaws.ec2#DescribeFastLaunchImagesRequest"
 _IIma = "ImageIds"
+_FLLTSR = "FastLaunchLaunchTemplateSpecificationResponse"
+_FLRTa = "FastLaunchResourceType"
+_SNAPSHOT = "SNAPSHOT"
+_FLSCR = "FastLaunchSnapshotConfigurationResponse"
+_TRC = "TargetResourceCount"
+_tRC = "targetResourceCount"
+_FLSC = "FastLaunchStateCode"
+_ef____ = "enabling_failed"
+_ef_____ = "enabling-failed"
+_ef______ = "enabled_failed"
+_ef_______ = "enabled-failed"
+_df________ = "disabling_failed"
+_df_________ = "disabling-failed"
 _DFLIO = "DescribeFastLaunchImagesOutput"
 _cDFLIRo = "com.amazonaws.ec2#DescribeFastLaunchImagesResult"
 _FLIa = "FastLaunchImages"
@@ -432,75 +437,13 @@ DISK_IMAGE_FORMAT: StaticSchema = (
     ((-1, {_sV: _VMDK}), (-1, {_sV: _RAW}), (-1, {_sV: _VHD})),
 )
 
-CLIENT_VPN_ENDPOINT_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _CVEIL,
-    0,
-    (_me,),
-    ((lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sN: _i}),),
-)
-
-DESCRIBE_CLIENT_VPN_ENDPOINT_MAX_RESULTS: StaticSchema = (7, n0, _DCVEMR, 0)
-
-DESCRIBE_CLIENT_VPN_ENDPOINTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DCVEIe,
-    {_sSI: _cDCVERom, _sm: None},
-    (_CVEIl, _MR, _NTex, _Fil, _DR),
-    (
-        (CLIENT_VPN_ENDPOINT_ID_LIST, {_sN: _CVEI}),
-        (DESCRIBE_CLIENT_VPN_ENDPOINT_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_CLIENT_VPN_ENDPOINTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DCVEOe,
-    {_sSI: _cDCVERoma, _smit: None},
-    (_CVEli, _NTex),
-    (
-        (lambda: ENDPOINT_SET, {_aQN: _CVEl, _sN: _cVE}),
-        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_CLIENT_VPN_ENDPOINTS: StaticOperationSchema = (
-    23,
-    n0,
-    _DCVEe,
-    0,
-    DESCRIBE_CLIENT_VPN_ENDPOINTS_INPUT,
-    DESCRIBE_CLIENT_VPN_ENDPOINTS_OUTPUT,
-    (),
-)
-
-ASSOCIATED_NETWORK_TYPE: StaticSchema = (14, n0, _ANT, 0, (_vp,), ((-1, {_sV: _vp}),))
-
-ASSOCIATED_TARGET_NETWORK: StaticSchema = (
-    18,
-    n0,
-    _ATN,
-    0,
-    (_NIet, _NTe),
-    (
-        (lambda: schemas.STRING, {_aQN: _NIet, _sN: _nIe}),
-        (ASSOCIATED_NETWORK_TYPE, {_aQN: _NTe, _sN: _nTe}),
-    ),
-)
-
 ASSOCIATED_TARGET_NETWORK_SET: StaticSchema = (
     16,
     n0,
     _ATNS,
     0,
     (_me,),
-    ((ASSOCIATED_TARGET_NETWORK, {_sN: _i}),),
+    ((lambda: schemas.ASSOCIATED_TARGET_NETWORK, {_sN: _i}),),
 )
 
 DIRECTORY_SERVICE_AUTHENTICATION: StaticSchema = (
@@ -1856,4 +1799,51 @@ DESCRIBE_FAST_LAUNCH_IMAGES: StaticOperationSchema = (
     DESCRIBE_FAST_LAUNCH_IMAGES_INPUT,
     DESCRIBE_FAST_LAUNCH_IMAGES_OUTPUT,
     (),
+)
+
+FAST_LAUNCH_LAUNCH_TEMPLATE_SPECIFICATION_RESPONSE: StaticSchema = (
+    18,
+    n0,
+    _FLLTSR,
+    0,
+    (_LTI, _LTN, _Ve),
+    (
+        (lambda: schemas.LAUNCH_TEMPLATE_ID, {_aQN: _LTI, _sN: _lTI}),
+        (lambda: schemas.STRING, {_aQN: _LTN, _sN: _lTN}),
+        (lambda: schemas.STRING, {_aQN: _Ve, _sN: _ver}),
+    ),
+)
+
+FAST_LAUNCH_RESOURCE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _FLRTa,
+    0,
+    (_SNAPSHOT,),
+    ((-1, {_sV: _s}),),
+)
+
+FAST_LAUNCH_SNAPSHOT_CONFIGURATION_RESPONSE: StaticSchema = (
+    18,
+    n0,
+    _FLSCR,
+    0,
+    (_TRC,),
+    ((lambda: schemas.INTEGER, {_aQN: _TRC, _sN: _tRC}),),
+)
+
+FAST_LAUNCH_STATE_CODE: StaticSchema = (
+    14,
+    n0,
+    _FLSC,
+    0,
+    (_ena, _ef____, _en, _ef______, _disab, _df________),
+    (
+        (-1, {_sV: _ena}),
+        (-1, {_sV: _ef_____}),
+        (-1, {_sV: _en}),
+        (-1, {_sV: _ef_______}),
+        (-1, {_sV: _disab}),
+        (-1, {_sV: _df_________}),
+    ),
 )

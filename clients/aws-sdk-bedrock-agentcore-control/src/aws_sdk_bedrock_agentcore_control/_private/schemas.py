@@ -646,9 +646,10 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "RATE_CONFIGS",
         "DIMENSION_VALUE",
         "DIMENSIONS",
+        "LIMIT_ENTRY",
+        "TARGET_DESCRIPTION",
     ),
     (
-        "LIMIT_ENTRY",
         "LIMIT_ENTRIES",
         "GATEWAY_RATE_LIMIT_ID",
         "BATCH_PUT_LIMIT_ENTRY",
@@ -865,7 +866,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "REQUIRED_PROPERTIES",
     ),
     (
-        "TARGET_DESCRIPTION",
         "SCHEMA_TYPE",
         "LISTING_MODE",
         "MCP_TOOL_SCHEMA_CONFIGURATION",
@@ -1256,9 +1256,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "LOG_GROUP_NAME_PREFIX",
         "LOG_GROUP_NAME_PREFIX_LIST",
         "LOG_GROUP_NAME",
-        "LOG_GROUP_NAMES_LIST",
     ),
     (
+        "LOG_GROUP_NAMES_LIST",
         "SERVICE_NAME",
         "SERVICE_NAMES_LIST",
         "CLOUD_WATCH_LOGS_INPUT_CONFIG",
@@ -1511,11 +1511,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DELETE_POLICY_INPUT",
         "DELETE_POLICY_OUTPUT",
         "DELETE_POLICY",
+    ),
+    (
         "GET_POLICY_INPUT",
         "GET_POLICY_OUTPUT",
         "GET_POLICY",
-    ),
-    (
         "GET_POLICY_SUMMARY_INPUT",
         "GET_POLICY_SUMMARY_OUTPUT",
         "GET_POLICY_SUMMARY",
@@ -1605,11 +1605,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "APPROVAL_CONFIGURATION",
         "REGISTRY_AUTHORIZER_TYPE",
         "REGISTRY_NAME",
+    ),
+    (
         "CREATE_REGISTRY_INPUT",
         "CREATE_REGISTRY_OUTPUT",
         "CREATE_REGISTRY",
-    ),
-    (
         "DELETE_REGISTRY_INPUT",
         "DELETE_REGISTRY_OUTPUT",
         "DELETE_REGISTRY",

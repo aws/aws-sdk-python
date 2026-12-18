@@ -55,6 +55,10 @@ _en = "enabled"
 _DRy = "DynamicRouting"
 _mo = "modifying"
 _fai = "failing"
+_C = "Code"
+_co = "code"
+_Me = "Message"
+_mes = "message"
 _TGPA = "TransitGatewayPeeringAttachment"
 _O = "Options"
 _o = "options"
@@ -123,7 +127,6 @@ _tc = "tcp"
 _Des = "Description"
 _rd = "rds"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _SGIe = "SecurityGroupIds"
 _CAe = "CertificateArn"
 _SSs = "SseSpecification"
@@ -133,6 +136,7 @@ _TP = "ToPort"
 _tP = "toPort"
 _ht = "http"
 _htt = "https"
+_up = "updating"
 _Ty = "Type"
 _DCB = "DestinationCidrBlock"
 _ty = "type"
@@ -147,23 +151,10 @@ _SCB = "SourceCidrBlock"
 _sCB = "sourceCidrBlock"
 _PRNo = "PolicyRuleNumber"
 _pRNo = "policyRuleNumber"
-_ISg = "Igmpv2Support"
-_SSSt = "StaticSourcesSupport"
-_AASAu = "AutoAcceptSharedAssociations"
-_CTGMDI = "CreateTransitGatewayMulticastDomainInput"
-_cCTGMDR = "com.amazonaws.ec2#CreateTransitGatewayMulticastDomainRequest"
-_TGMDO = "TransitGatewayMulticastDomainOptions"
-_iSg = "igmpv2Support"
-_sSS = "staticSourcesSupport"
-_aASAu = "autoAcceptSharedAssociations"
 _TGMDS = "TransitGatewayMulticastDomainState"
 _TGMD = "TransitGatewayMulticastDomain"
 _TGMDAr = "TransitGatewayMulticastDomainArn"
 _tGMDA = "transitGatewayMulticastDomainArn"
-_CTGMDO = "CreateTransitGatewayMulticastDomainOutput"
-_cCTGMDRo = "com.amazonaws.ec2#CreateTransitGatewayMulticastDomainResult"
-_tGMD = "transitGatewayMulticastDomain"
-_CTGMD = "CreateTransitGatewayMulticastDomain"
 _NFAAZIL = "NetworkFunctionAttachmentAZIdList"
 _NFAAZNL = "NetworkFunctionAttachmentAZNameList"
 _CTGNFAI = "CreateTransitGatewayNetworkFunctionAttachmentInput"
@@ -311,6 +302,8 @@ _rDIA = "rdsDbInstanceArn"
 _rDCA = "rdsDbClusterArn"
 _rDPA = "rdsDbProxyArn"
 _rEd = "rdsEndpoint"
+_VAESC = "VerifiedAccessEndpointStatusCode"
+_VAES = "VerifiedAccessEndpointStatus"
 _VAE = "VerifiedAccessEndpoint"
 _CVAEO = "CreateVerifiedAccessEndpointOutput"
 _cCVAERo = "com.amazonaws.ec2#CreateVerifiedAccessEndpointResult"
@@ -318,55 +311,6 @@ _vAE = "verifiedAccessEndpoint"
 _CVAE = "CreateVerifiedAccessEndpoint"
 _TGPS = "TransitGatewayPropagationState"
 _TGP = "TransitGatewayPropagation"
-
-CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGMDI,
-    {_sSI: _cCTGMDR, _sm: None},
-    (_TGI, _O, _TSa, _DR),
-    (
-        (lambda: schemas.TRANSIT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CTGMDO,
-    {_sSI: _cCTGMDRo, _smit: None},
-    (_TGMD,),
-    ((lambda: TRANSIT_GATEWAY_MULTICAST_DOMAIN, {_aQN: _TGMD, _sN: _tGMD}),),
-)
-
-CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN: StaticOperationSchema = (
-    23,
-    n0,
-    _CTGMD,
-    0,
-    CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_INPUT,
-    CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_OUTPUT,
-    (),
-)
-
-TRANSIT_GATEWAY_MULTICAST_DOMAIN_OPTIONS: StaticSchema = (
-    18,
-    n0,
-    _TGMDO,
-    0,
-    (_ISg, _SSSt, _AASAu),
-    (
-        (lambda: schemas.IGMPV2_SUPPORT_VALUE, {_aQN: _ISg, _sN: _iSg}),
-        (lambda: schemas.STATIC_SOURCES_SUPPORT_VALUE, {_aQN: _SSSt, _sN: _sSS}),
-        (
-            lambda: schemas.AUTO_ACCEPT_SHARED_ASSOCIATIONS_VALUE,
-            {_aQN: _AASAu, _sN: _aASAu},
-        ),
-    ),
-)
 
 TRANSIT_GATEWAY_MULTICAST_DOMAIN_STATE: StaticSchema = (
     14,
@@ -388,7 +332,7 @@ TRANSIT_GATEWAY_MULTICAST_DOMAIN: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _TGI, _sN: _tGI}),
         (lambda: schemas.STRING, {_aQN: _TGMDAr, _sN: _tGMDA}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (TRANSIT_GATEWAY_MULTICAST_DOMAIN_OPTIONS, {_aQN: _O, _sN: _o}),
+        (lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN_OPTIONS, {_aQN: _O, _sN: _o}),
         (TRANSIT_GATEWAY_MULTICAST_DOMAIN_STATE, {_aQN: _St, _sN: _st}),
         (lambda: schemas.DATE_TIME, {_aQN: _CT, _sN: _cT}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
@@ -1346,6 +1290,33 @@ VERIFIED_ACCESS_ENDPOINT_RDS_OPTIONS: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _RDPA, _sN: _rDPA}),
         (lambda: schemas.STRING, {_aQN: _REd, _sN: _rEd}),
         (VERIFIED_ACCESS_ENDPOINT_SUBNET_ID_LIST, {_aQN: _SISu, _sN: _sISu}),
+    ),
+)
+
+VERIFIED_ACCESS_ENDPOINT_STATUS_CODE: StaticSchema = (
+    14,
+    n0,
+    _VAESC,
+    0,
+    (_p, _act, _up, _de, _del),
+    (
+        (-1, {_sV: _p}),
+        (-1, {_sV: _act}),
+        (-1, {_sV: _up}),
+        (-1, {_sV: _de}),
+        (-1, {_sV: _del}),
+    ),
+)
+
+VERIFIED_ACCESS_ENDPOINT_STATUS: StaticSchema = (
+    18,
+    n0,
+    _VAES,
+    0,
+    (_C, _Me),
+    (
+        (VERIFIED_ACCESS_ENDPOINT_STATUS_CODE, {_aQN: _C, _sN: _co}),
+        (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
     ),
 )
 

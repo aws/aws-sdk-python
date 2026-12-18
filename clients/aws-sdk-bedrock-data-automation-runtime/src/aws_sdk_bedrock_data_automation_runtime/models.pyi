@@ -13,6 +13,56 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "AssetProcessingConfiguration",
+    "AutomationJobStatus",
+    "Blueprint",
+    "BlueprintStage",
+    "CustomOutputStatus",
+    "DataAutomationConfiguration",
+    "DataAutomationStage",
+    "EncryptionConfiguration",
+    "EventBridgeConfiguration",
+    "GET_DATA_AUTOMATION_STATUS",
+    "GetDataAutomationStatusInput",
+    "GetDataAutomationStatusOutput",
+    "INVOKE_DATA_AUTOMATION",
+    "INVOKE_DATA_AUTOMATION_ASYNC",
+    "InputConfiguration",
+    "InternalServerException",
+    "InvokeDataAutomationAsyncInput",
+    "InvokeDataAutomationAsyncOutput",
+    "InvokeDataAutomationInput",
+    "InvokeDataAutomationOutput",
+    "LIST_TAGS_FOR_RESOURCE",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "NotificationConfiguration",
+    "OutputConfiguration",
+    "OutputSegment",
+    "ResourceNotFoundException",
+    "SemanticModality",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "ServiceUnavailableException",
+    "SyncInputConfiguration",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "ThrottlingException",
+    "TimestampSegment",
+    "UNTAG_RESOURCE",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "ValidationException",
+    "VideoAssetProcessingConfiguration",
+    "VideoSegmentConfiguration",
+    "VideoSegmentConfigurationTimestampSegment",
+    "VideoSegmentConfigurationUnknown",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -224,7 +274,11 @@ class InvokeDataAutomationAsyncInput(_SerdeShape):
     """Invoke Data Automation Async Request"""
 
     client_token: str | None = ...
-    """Idempotency token. This field is autopopulated if not provided."""
+    """
+    Idempotency token.
+
+    This field is autopopulated if not provided.
+    """
     input_configuration: InputConfiguration | None = ...
     """Input configuration."""
     output_configuration: OutputConfiguration | None = ...
@@ -246,7 +300,11 @@ class InvokeDataAutomationAsyncInputDict(TypedDict, total=False):
     """Dictionary form of `InvokeDataAutomationAsyncInput`."""
 
     client_token: str | None
-    """Idempotency token. This field is autopopulated if not provided."""
+    """
+    Idempotency token.
+
+    This field is autopopulated if not provided.
+    """
     input_configuration: Required[InputConfiguration | InputConfigurationDict]
     """Input configuration."""
     output_configuration: Required[OutputConfiguration | OutputConfigurationDict]
@@ -477,8 +535,8 @@ class Tag(_SerdeShape):
     """Defines the context of the tag."""
     value: str
     """
-    Defines the value within the context. e.g.
-    `<key=reason, value="training">`{=html}.
+    Defines the value within the context. e.g. `<key=reason,
+    value=training>`.
     """
 
 class TagDict(TypedDict, total=False):
@@ -488,8 +546,8 @@ class TagDict(TypedDict, total=False):
     """Defines the context of the tag."""
     value: Required[str]
     """
-    Defines the value within the context. e.g.
-    `<key=reason, value="training">`{=html}.
+    Defines the value within the context. e.g. `<key=reason,
+    value=training>`.
     """
 
 @dataclass(kw_only=True)

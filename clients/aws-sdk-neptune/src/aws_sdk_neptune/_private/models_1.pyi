@@ -147,15 +147,15 @@ class Tag(_SerdeShape):
     128 Unicode characters in length and can't be prefixed with `aws:` or
     `rds:`. The string can only contain the set of Unicode letters, digits,
     white-space, '_', '.', '/', '=', '+', '-' (Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$\").
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$").
     """
     value: str | None = ...
     """
     A value is the optional value of the tag. The string value can be from 1
-    to 256 Unicode characters in length and can't be prefixed with `aws:`
-    or `rds:`. The string can only contain the set of Unicode letters,
-    digits, white-space, '_', '.', '/', '=', '+', '-' (Java
-    regex: \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$\").
+    to 256 Unicode characters in length and can't be prefixed with `aws:` or
+    `rds:`. The string can only contain the set of Unicode letters, digits,
+    white-space, '_', '.', '/', '=', '+', '-' (Java regex:
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$").
     """
 
 class TagDict(TypedDict, total=False):
@@ -167,15 +167,15 @@ class TagDict(TypedDict, total=False):
     128 Unicode characters in length and can't be prefixed with `aws:` or
     `rds:`. The string can only contain the set of Unicode letters, digits,
     white-space, '_', '.', '/', '=', '+', '-' (Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$\").
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$").
     """
     value: str | None
     """
     A value is the optional value of the tag. The string value can be from 1
-    to 256 Unicode characters in length and can't be prefixed with `aws:`
-    or `rds:`. The string can only contain the set of Unicode letters,
-    digits, white-space, '_', '.', '/', '=', '+', '-' (Java
-    regex: \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$\").
+    to 256 Unicode characters in length and can't be prefixed with `aws:` or
+    `rds:`. The string can only contain the set of Unicode letters, digits,
+    white-space, '_', '.', '/', '=', '+', '-' (Java regex:
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-]*)$").
     """
 
 @dataclass(kw_only=True)

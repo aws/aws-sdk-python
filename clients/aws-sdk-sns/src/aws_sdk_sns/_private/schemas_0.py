@@ -17,7 +17,6 @@ _tARN = "topicARN"
 _API = "AddPermissionInput"
 _s = "smithy.api#input"
 _TA = "TopicArn"
-_sm = "smithy.api#required"
 _L = "Label"
 _AWSAI = "AWSAccountId"
 _AN = "ActionName"
@@ -27,10 +26,10 @@ _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
 _S = "String"
 _AEE = "AuthorizationErrorException"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _IEE = "InternalErrorException"
 _se = "server"
@@ -39,7 +38,6 @@ _NFE = "NotFoundException"
 _AP = "AddPermission"
 _ARN = "AmazonResourceName"
 _PN = "PhoneNumber"
-_smith = "smithy.api#sensitive"
 _CIPNIOOI = "CheckIfPhoneNumberIsOptedOutInput"
 _pN = "phoneNumber"
 _b = "boolean"
@@ -205,9 +203,9 @@ AUTHORIZATION_ERROR_EXCEPTION: StaticSchema = (
     n0,
     _AEE,
     {
+        _aQE: MappingProxyType({"code": "AuthorizationError", "httpResponseCode": 403}),
         _smit: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "AuthorizationError", "httpResponseCode": 403}),
     },
     (_me,),
     ((STRING, 0),),
@@ -218,9 +216,9 @@ INTERNAL_ERROR_EXCEPTION: StaticSchema = (
     n0,
     _IEE,
     {
+        _aQE: MappingProxyType({"code": "InternalError", "httpResponseCode": 500}),
         _smit: _se,
         _sE: 500,
-        _aQE: MappingProxyType({"code": "InternalError", "httpResponseCode": 500}),
     },
     (_me,),
     ((STRING, 0),),
@@ -231,9 +229,9 @@ INVALID_PARAMETER_EXCEPTION: StaticSchema = (
     n0,
     _IPE,
     {
+        _aQE: MappingProxyType({"code": "InvalidParameter", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidParameter", "httpResponseCode": 400}),
     },
     (_me,),
     ((STRING, 0),),
@@ -244,9 +242,9 @@ NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _NFE,
     {
+        _aQE: MappingProxyType({"code": "NotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "NotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((STRING, 0),),
@@ -296,9 +294,9 @@ THROTTLED_EXCEPTION: StaticSchema = (
     n0,
     _TE,
     {
+        _aQE: MappingProxyType({"code": "Throttled", "httpResponseCode": 429}),
         _smit: _c,
         _sE: 429,
-        _aQE: MappingProxyType({"code": "Throttled", "httpResponseCode": 429}),
     },
     (_me,),
     ((STRING, 0),),
@@ -351,11 +349,11 @@ FILTER_POLICY_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _FPLEE,
     {
-        _smit: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "FilterPolicyLimitExceeded", "httpResponseCode": 403}
         ),
+        _smit: _c,
+        _sE: 403,
     },
     (_me,),
     ((STRING, 0),),
@@ -366,11 +364,11 @@ REPLAY_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _RLEE,
     {
-        _smit: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "ReplayLimitExceeded", "httpResponseCode": 403}
         ),
+        _smit: _c,
+        _sE: 403,
     },
     (_me,),
     ((STRING, 0),),
@@ -381,11 +379,11 @@ SUBSCRIPTION_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _SLEE,
     {
-        _smit: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "SubscriptionLimitExceeded", "httpResponseCode": 403}
         ),
+        _smit: _c,
+        _sE: 403,
     },
     (_me,),
     ((STRING, 0),),
@@ -528,9 +526,9 @@ OPTED_OUT_EXCEPTION: StaticSchema = (
     n0,
     _OOE,
     {
+        _aQE: MappingProxyType({"code": "OptedOut", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "OptedOut", "httpResponseCode": 400}),
     },
     (_me,),
     ((STRING, 0),),
@@ -541,9 +539,9 @@ USER_ERROR_EXCEPTION: StaticSchema = (
     n0,
     _UEE,
     {
+        _aQE: MappingProxyType({"code": "UserError", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "UserError", "httpResponseCode": 400}),
     },
     (_me,),
     ((STRING, 0),),
@@ -554,9 +552,9 @@ CONCURRENT_ACCESS_EXCEPTION: StaticSchema = (
     n0,
     _CAE,
     {
+        _aQE: MappingProxyType({"code": "ConcurrentAccess", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "ConcurrentAccess", "httpResponseCode": 400}),
     },
     (_me,),
     ((STRING, 0),),
@@ -628,9 +626,9 @@ INVALID_SECURITY_EXCEPTION: StaticSchema = (
     n0,
     _ISE,
     {
+        _aQE: MappingProxyType({"code": "InvalidSecurity", "httpResponseCode": 403}),
         _smit: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "InvalidSecurity", "httpResponseCode": 403}),
     },
     (_me,),
     ((STRING, 0),),
@@ -641,9 +639,9 @@ STALE_TAG_EXCEPTION: StaticSchema = (
     n0,
     _STE,
     {
+        _aQE: MappingProxyType({"code": "StaleTag", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "StaleTag", "httpResponseCode": 400}),
     },
     (_me,),
     ((STRING, 0),),
@@ -654,9 +652,9 @@ TAG_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _TLEE,
     {
+        _aQE: MappingProxyType({"code": "TagLimitExceeded", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TagLimitExceeded", "httpResponseCode": 400}),
     },
     (_me,),
     ((STRING, 0),),
@@ -667,9 +665,9 @@ TAG_POLICY_EXCEPTION: StaticSchema = (
     n0,
     _TPE,
     {
+        _aQE: MappingProxyType({"code": "TagPolicy", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TagPolicy", "httpResponseCode": 400}),
     },
     (_me,),
     ((STRING, 0),),
@@ -680,9 +678,9 @@ TOPIC_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _TLEEo,
     {
+        _aQE: MappingProxyType({"code": "TopicLimitExceeded", "httpResponseCode": 403}),
         _smit: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "TopicLimitExceeded", "httpResponseCode": 403}),
     },
     (_me,),
     ((STRING, 0),),
@@ -774,9 +772,9 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RNFE,
     {
+        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((STRING, 0),),
@@ -810,9 +808,9 @@ INVALID_STATE_EXCEPTION: StaticSchema = (
     n0,
     _ISEn,
     {
+        _aQE: MappingProxyType({"code": "InvalidState", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidState", "httpResponseCode": 400}),
     },
     (_me,),
     ((STRING, 0),),

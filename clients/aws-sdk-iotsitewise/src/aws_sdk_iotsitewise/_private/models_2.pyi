@@ -320,10 +320,9 @@ class PutStorageConfigurationInput(_SerdeShape):
     The storage tier that you specified for your data. The `storageType`
     parameter can be one of the following values:
 
-    - `SITEWISE_DEFAULT_STORAGE` -- IoT SiteWise saves your data into the
-      hot tier. The hot tier is a service-managed database.
-
-    - `MULTI_LAYER_STORAGE` -- IoT SiteWise saves your data in both the cold
+    - `SITEWISE_DEFAULT_STORAGE` – IoT SiteWise saves your data into the hot
+      tier. The hot tier is a service-managed database.
+    - `MULTI_LAYER_STORAGE` – IoT SiteWise saves your data in both the cold
       tier and the hot tier. The cold tier is a customer-managed Amazon S3
       bucket.
     """
@@ -338,14 +337,14 @@ class PutStorageConfigurationInput(_SerdeShape):
     aren't associated with asset properties. The `disassociatedDataStorage`
     can be one of the following values:
 
-    - `ENABLED` -- IoT SiteWise accepts time series that aren't associated
+    - `ENABLED` – IoT SiteWise accepts time series that aren't associated
       with asset properties.
 
       Warning:
-        After the `disassociatedDataStorage` is enabled, you can't disable
-        it.
+          After the `disassociatedDataStorage` is enabled, you can't disable
+          it.
 
-    - `DISABLED` -- IoT SiteWise doesn't accept time series (data streams)
+    - `DISABLED` – IoT SiteWise doesn't accept time series (data streams)
       that aren't associated with asset properties.
 
     For more information, see [Data
@@ -383,10 +382,9 @@ class PutStorageConfigurationInputDict(TypedDict, total=False):
     The storage tier that you specified for your data. The `storageType`
     parameter can be one of the following values:
 
-    - `SITEWISE_DEFAULT_STORAGE` -- IoT SiteWise saves your data into the
-      hot tier. The hot tier is a service-managed database.
-
-    - `MULTI_LAYER_STORAGE` -- IoT SiteWise saves your data in both the cold
+    - `SITEWISE_DEFAULT_STORAGE` – IoT SiteWise saves your data into the hot
+      tier. The hot tier is a service-managed database.
+    - `MULTI_LAYER_STORAGE` – IoT SiteWise saves your data in both the cold
       tier and the hot tier. The cold tier is a customer-managed Amazon S3
       bucket.
     """
@@ -401,14 +399,14 @@ class PutStorageConfigurationInputDict(TypedDict, total=False):
     aren't associated with asset properties. The `disassociatedDataStorage`
     can be one of the following values:
 
-    - `ENABLED` -- IoT SiteWise accepts time series that aren't associated
+    - `ENABLED` – IoT SiteWise accepts time series that aren't associated
       with asset properties.
 
       Warning:
-        After the `disassociatedDataStorage` is enabled, you can't disable
-        it.
+          After the `disassociatedDataStorage` is enabled, you can't disable
+          it.
 
-    - `DISABLED` -- IoT SiteWise doesn't accept time series (data streams)
+    - `DISABLED` – IoT SiteWise doesn't accept time series (data streams)
       that aren't associated with asset properties.
 
     For more information, see [Data
@@ -449,10 +447,9 @@ class PutStorageConfigurationOutput(_SerdeShape):
     The storage tier that you specified for your data. The `storageType`
     parameter can be one of the following values:
 
-    - `SITEWISE_DEFAULT_STORAGE` -- IoT SiteWise saves your data into the
-      hot tier. The hot tier is a service-managed database.
-
-    - `MULTI_LAYER_STORAGE` -- IoT SiteWise saves your data in both the cold
+    - `SITEWISE_DEFAULT_STORAGE` – IoT SiteWise saves your data into the hot
+      tier. The hot tier is a service-managed database.
+    - `MULTI_LAYER_STORAGE` – IoT SiteWise saves your data in both the cold
       tier and the hot tier. The cold tier is a customer-managed Amazon S3
       bucket.
     """
@@ -464,14 +461,14 @@ class PutStorageConfigurationOutput(_SerdeShape):
     aren't associated with asset properties. The `disassociatedDataStorage`
     can be one of the following values:
 
-    - `ENABLED` -- IoT SiteWise accepts time series that aren't associated
+    - `ENABLED` – IoT SiteWise accepts time series that aren't associated
       with asset properties.
 
       Warning:
-        After the `disassociatedDataStorage` is enabled, you can't disable
-        it.
+          After the `disassociatedDataStorage` is enabled, you can't disable
+          it.
 
-    - `DISABLED` -- IoT SiteWise doesn't accept time series (data streams)
+    - `DISABLED` – IoT SiteWise doesn't accept time series (data streams)
       that aren't associated with asset properties.
 
     For more information, see [Data
@@ -770,9 +767,9 @@ class ResponseStreamAccessDeniedException(_SerdeShape):
 @dataclass
 class ResponseStreamConflictingOperationException(_SerdeShape):
     """
-    Your request has conflicting operations. This can occur if you're
-    trying to perform more than one operation on the same resource at the
-    same time.
+    Your request has conflicting operations. This can occur if you're trying
+    to perform more than one operation on the same resource at the same
+    time.
     """
 
     value: ConflictingOperationException
@@ -867,8 +864,8 @@ class RetentionPeriod(_SerdeShape):
     The number of days that your data is kept.
 
     Note:
-        If you specified a value for this parameter, the `unlimited` parameter
-        must be `false`.
+        If you specified a value for this parameter, the `unlimited`
+        parameter must be `false`.
     """
     unlimited: bool | None = ...
     """
@@ -887,8 +884,8 @@ class RetentionPeriodDict(TypedDict, total=False):
     The number of days that your data is kept.
 
     Note:
-        If you specified a value for this parameter, the `unlimited` parameter
-        must be `false`.
+        If you specified a value for this parameter, the `unlimited`
+        parameter must be `false`.
     """
     unlimited: bool | None
     """
@@ -1299,8 +1296,8 @@ class StartSearchInput(_SerdeShape):
     """The search strategy to use. Defaults to `QUICK` when omitted."""
     search_filters: SearchFilters | None = ...
     """
-    Optional filters that restrict the search to a subset of the
-    workspace's data.
+    Optional filters that restrict the search to a subset of the workspace's
+    data.
     """
     group_id: str | None = ...
     """
@@ -1328,8 +1325,8 @@ class StartSearchInputDict(TypedDict, total=False):
     """The search strategy to use. Defaults to `QUICK` when omitted."""
     search_filters: SearchFilters | SearchFiltersDict | None
     """
-    Optional filters that restrict the search to a subset of the
-    workspace's data.
+    Optional filters that restrict the search to a subset of the workspace's
+    data.
     """
     group_id: str | None
     """
@@ -1837,7 +1834,6 @@ class TumblingWindow(_SerdeShape):
       - If you create the metric before or at 6 PM (UTC), you get the first
         aggregation result at 6 PM (UTC) on the day when you create the
         metric.
-
       - If you create the metric after 6 PM (UTC), you get the first
         aggregation result at 6 PM (UTC) the next day.
 
@@ -1849,7 +1845,6 @@ class TumblingWindow(_SerdeShape):
       - If you create the metric before or at 6 PM (UTC), you get the first
         aggregation result at 6 PM (UTC) on the day when you create the
         metric.
-
       - If you create the metric after 6 PM (UTC), you get the first
         aggregation result at 6 PM (UTC) the next day.
 
@@ -1869,7 +1864,6 @@ class TumblingWindow(_SerdeShape):
       - If you create the metric before or at 6 PM (PST), you get the first
         aggregation result at 6 PM (PST) on the day when you create the
         metric.
-
       - If you create the metric after 6 PM (PST), you get the first
         aggregation result at 6 PM (PST) the next day.
     """
@@ -1904,7 +1898,6 @@ class TumblingWindowDict(TypedDict, total=False):
       - If you create the metric before or at 6 PM (UTC), you get the first
         aggregation result at 6 PM (UTC) on the day when you create the
         metric.
-
       - If you create the metric after 6 PM (UTC), you get the first
         aggregation result at 6 PM (UTC) the next day.
 
@@ -1916,7 +1909,6 @@ class TumblingWindowDict(TypedDict, total=False):
       - If you create the metric before or at 6 PM (UTC), you get the first
         aggregation result at 6 PM (UTC) on the day when you create the
         metric.
-
       - If you create the metric after 6 PM (UTC), you get the first
         aggregation result at 6 PM (UTC) the next day.
 
@@ -1936,7 +1928,6 @@ class TumblingWindowDict(TypedDict, total=False):
       - If you create the metric before or at 6 PM (PST), you get the first
         aggregation result at 6 PM (PST) on the day when you create the
         metric.
-
       - If you create the metric after 6 PM (PST), you get the first
         aggregation result at 6 PM (PST) the next day.
     """
@@ -2166,7 +2157,7 @@ class UpdateAssetModelCompositeModelInput(_SerdeShape):
     """
     if_match: str | None = ...
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The update
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -2227,7 +2218,7 @@ class UpdateAssetModelCompositeModelInputDict(TypedDict, total=False):
     """
     if_match: str | None
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The update
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -2330,9 +2321,9 @@ class UpdateAssetModelInput(_SerdeShape):
 
     Note:
         When creating custom composite models, you need to use
-        [CreateAssetModelCompositeModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
+    [CreateAssetModelCompositeModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
         For more information, see [Creating custom composite models
-        (Components)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html)
+    (Components)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html)
         in the *IoT SiteWise User Guide*.
     """
     client_token: str | None = ...
@@ -2345,7 +2336,7 @@ class UpdateAssetModelInput(_SerdeShape):
     """
     if_match: str | None = ...
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The update
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -2428,9 +2419,9 @@ class UpdateAssetModelInputDict(TypedDict, total=False):
 
     Note:
         When creating custom composite models, you need to use
-        [CreateAssetModelCompositeModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
+    [CreateAssetModelCompositeModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
         For more information, see [Creating custom composite models
-        (Components)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html)
+    (Components)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html)
         in the *IoT SiteWise User Guide*.
     """
     client_token: str | None
@@ -2443,7 +2434,7 @@ class UpdateAssetModelInputDict(TypedDict, total=False):
     """
     if_match: str | None
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The update
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -2554,8 +2545,8 @@ class UpdateAssetPropertyInput(_SerdeShape):
     property_unit: str | None = ...
     """
     The unit of measure (such as Newtons or RPM) of the asset property. If
-    you don't specify a value for this parameter, the service uses the
-    value of the `assetModelProperty` in the asset model.
+    you don't specify a value for this parameter, the service uses the value
+    of the `assetModelProperty` in the asset model.
     """
 
 class UpdateAssetPropertyInputDict(TypedDict, total=False):
@@ -2610,8 +2601,8 @@ class UpdateAssetPropertyInputDict(TypedDict, total=False):
     property_unit: str | None
     """
     The unit of measure (such as Newtons or RPM) of the asset property. If
-    you don't specify a value for this parameter, the service uses the
-    value of the `assetModelProperty` in the asset model.
+    you don't specify a value for this parameter, the service uses the value
+    of the `assetModelProperty` in the asset model.
     """
 
 @dataclass(kw_only=True)
@@ -2719,10 +2710,9 @@ class UpdateDashboardInput(_SerdeShape):
     The new dashboard definition, as specified in a JSON literal.
 
     - IoT SiteWise Monitor (Classic) see [Create dashboards
-      (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html)
-
+    (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html)
     - IoT SiteWise Monitor (AI-aware) see [Create dashboards
-      (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html)
+    (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html)
 
     in the *IoT SiteWise User Guide*
     """
@@ -2749,10 +2739,9 @@ class UpdateDashboardInputDict(TypedDict, total=False):
     The new dashboard definition, as specified in a JSON literal.
 
     - IoT SiteWise Monitor (Classic) see [Create dashboards
-      (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html)
-
+    (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html)
     - IoT SiteWise Monitor (AI-aware) see [Create dashboards
-      (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html)
+    (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html)
 
     in the *IoT SiteWise User Guide*
     """
@@ -2910,13 +2899,9 @@ class UpdateGatewayCapabilityConfigurationOutput(_SerdeShape):
     sync status can be one of the following:
 
     - `IN_SYNC` - The gateway is running with the latest configuration.
-
     - `OUT_OF_SYNC` - The gateway hasn't received the latest configuration.
-
     - `SYNC_FAILED` - The gateway rejected the latest configuration.
-
     - `UNKNOWN` - The gateway hasn't reported its sync status.
-
     - `NOT_APPLICABLE` - The gateway doesn't support this capability. This
       is most common when integrating partner data sources, because the data
       integration is handled externally by the partner.
@@ -3036,7 +3021,6 @@ class UpdatePortalInput(_SerdeShape):
     Contains an image that is one of the following:
 
     - An image file. Choose this option to upload a new image.
-
     - The ID of an existing image. Choose this option to keep an existing
       image.
     """
@@ -3098,7 +3082,6 @@ class UpdatePortalInputDict(TypedDict, total=False):
     Contains an image that is one of the following:
 
     - An image file. Choose this option to upload a new image.
-
     - The ID of an existing image. Choose this option to keep an existing
       image.
     """
@@ -3360,9 +3343,9 @@ class VariableValue(_SerdeShape):
     hierarchy_id: str | None = ...
     """
     The ID of the hierarchy to query for the property ID. You can use the
-    hierarchy's name instead of the hierarchy's ID. If the hierarchy has
-    an external ID, you can specify `externalId:` followed by the external
-    ID. For more information, see [Using external
+    hierarchy's name instead of the hierarchy's ID. If the hierarchy has an
+    external ID, you can specify `externalId:` followed by the external ID.
+    For more information, see [Using external
     IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids)
     in the *IoT SiteWise User Guide*.
 
@@ -3391,9 +3374,9 @@ class VariableValueDict(TypedDict, total=False):
     hierarchy_id: str | None
     """
     The ID of the hierarchy to query for the property ID. You can use the
-    hierarchy's name instead of the hierarchy's ID. If the hierarchy has
-    an external ID, you can specify `externalId:` followed by the external
-    ID. For more information, see [Using external
+    hierarchy's name instead of the hierarchy's ID. If the hierarchy has an
+    external ID, you can specify `externalId:` followed by the external ID.
+    For more information, see [Using external
     IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-ids)
     in the *IoT SiteWise User Guide*.
 
@@ -3417,8 +3400,7 @@ class Variant(_SerdeShape):
     string_value: str | None = ...
     """
     Asset property data of type string (sequence of characters). The allowed
-    pattern: \"^$|[^\\u0000-\\u001F\\u007F]+\". The max length is
-    1024.
+    pattern: "^$|[^\\u0000-\\u001F\\u007F]+". The max length is 1024.
     """
     integer_value: int | None = ...
     """Asset property data of type integer (whole number)."""
@@ -3438,8 +3420,7 @@ class VariantDict(TypedDict, total=False):
     string_value: str | None
     """
     Asset property data of type string (sequence of characters). The allowed
-    pattern: \"^$|[^\\u0000-\\u001F\\u007F]+\". The max length is
-    1024.
+    pattern: "^$|[^\\u0000-\\u001F\\u007F]+". The max length is 1024.
     """
     integer_value: int | None
     """Asset property data of type integer (whole number)."""

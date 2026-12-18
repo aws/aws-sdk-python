@@ -28,9 +28,8 @@ _dS = "disabledServices"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _cRT = "clientRequestToken"
-_sT = "smithy.api#idempotencyToken"
+_DELETING = "DELETING"
 _i = "id"
 _st = "status"
 _smit = "smithy.api#output"
@@ -38,6 +37,9 @@ _up = "update"
 _nN = "nodegroupName"
 _aN = "addonName"
 _smith = "smithy.api#http"
+_CREATING = "CREATING"
+_ACTIVE = "ACTIVE"
+_UPDATING = "UPDATING"
 _aV = "addonVersion"
 _sARA = "serviceAccountRoleArn"
 _cV = "configurationValues"
@@ -99,6 +101,11 @@ _cat = "category"
 _lRTa = "lastRefreshTime"
 _lTT = "lastTransitionTime"
 _de = "description"
+_EASS = "EksAnywhereSubscriptionStatus"
+_EXPIRING = "EXPIRING"
+_EXPIRED = "EXPIRED"
+_EASSV = "EksAnywhereSubscriptionStatusValues"
+_LEASRMR = "ListEksAnywhereSubscriptionsRequestMaxResults"
 _LEASI = "ListEksAnywhereSubscriptionsInput"
 _cLEASR = "com.amazonaws.eks#ListEksAnywhereSubscriptionsRequest"
 _iSn = "includeStatus"
@@ -266,9 +273,35 @@ _UPIAO = "UpdatePodIdentityAssociationOutput"
 _cUPIARo = "com.amazonaws.eks#UpdatePodIdentityAssociationResponse"
 _UPIA = "UpdatePodIdentityAssociation"
 _AWSWF = "AWSWesleyFrontend"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+
+EKS_ANYWHERE_SUBSCRIPTION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _EASS,
+    0,
+    (_CREATING, _ACTIVE, _UPDATING, _EXPIRING, _EXPIRED, _DELETING),
+    (
+        (-1, {_sV: _CREATING}),
+        (-1, {_sV: _ACTIVE}),
+        (-1, {_sV: _UPDATING}),
+        (-1, {_sV: _EXPIRING}),
+        (-1, {_sV: _EXPIRED}),
+        (-1, {_sV: _DELETING}),
+    ),
+)
+
+EKS_ANYWHERE_SUBSCRIPTION_STATUS_VALUES: StaticSchema = (
+    16,
+    n0,
+    _EASSV,
+    0,
+    (_me,),
+    ((EKS_ANYWHERE_SUBSCRIPTION_STATUS, 0),),
+)
+
+LIST_EKS_ANYWHERE_SUBSCRIPTIONS_REQUEST_MAX_RESULTS: StaticSchema = (7, n0, _LEASRMR, 0)
 
 LIST_EKS_ANYWHERE_SUBSCRIPTIONS_INPUT: StaticSchema = (
     18,
@@ -277,12 +310,9 @@ LIST_EKS_ANYWHERE_SUBSCRIPTIONS_INPUT: StaticSchema = (
     {_sSI: _cLEASR, _sm: None},
     (_mR, _nT, _iSn),
     (
-        (
-            lambda: schemas.LIST_EKS_ANYWHERE_SUBSCRIPTIONS_REQUEST_MAX_RESULTS,
-            {_sQ: _mR},
-        ),
+        (LIST_EKS_ANYWHERE_SUBSCRIPTIONS_REQUEST_MAX_RESULTS, {_sQ: _mR}),
         (lambda: schemas.STRING, {_sQ: _nT}),
-        (lambda: schemas.EKS_ANYWHERE_SUBSCRIPTION_STATUS_VALUES, {_sQ: _iSn}),
+        (EKS_ANYWHERE_SUBSCRIPTION_STATUS_VALUES, {_sQ: _iSn}),
     ),
 )
 
@@ -1472,8 +1502,7 @@ AWS_WESLEY_FRONTEND: StaticSchema = (
     n0,
     _AWSWF,
     {
-        _aw: MappingProxyType({"name": "eks"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "EKS",
                 "arnNamespace": "eks",

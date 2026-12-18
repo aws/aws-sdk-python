@@ -28,7 +28,6 @@ _ACARI = "AssociateCrossAccountReplicaInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cACARR = "com.amazonaws.secretsmanager#AssociateCrossAccountReplicaRequest"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _CARARN = "CrossAccountReplicaARN"
 _RR = "ReplicaRestriction"
 _RRARN = "ReplicationRoleARN"
@@ -83,7 +82,6 @@ _NT = "NextToken"
 _CDT = "CreatedDateType"
 _SNT = "SecretNameType"
 _SBT = "SecretBinaryType"
-_smith = "smithy.api#sensitive"
 _SST = "SecretStringType"
 _SVIT = "SecretVersionIdType"
 _SVST = "SecretVersionStageType"
@@ -122,7 +120,6 @@ _MTT = "MedeaTypeType"
 _CSI = "CreateSecretInput"
 _cCSR = "com.amazonaws.secretsmanager#CreateSecretRequest"
 _CRT = "ClientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _De = "Description"
 _Ta = "Tags"
 _ARR = "AddReplicaRegions"
@@ -213,7 +210,6 @@ _DCAR = "DisassociateCrossAccountReplica"
 _ECT = "ExcludeCharactersType"
 _ELT = "ExcludeLowercaseType"
 _ENT = "ExcludeNumbersType"
-_EPT = "ExcludePunctuationType"
 
 KMS_KEY_ID_TYPE: StaticSchema = (3, n0, _KKIT, 0)
 
@@ -971,5 +967,3 @@ EXCLUDE_CHARACTERS_TYPE: StaticSchema = (3, n0, _ECT, 0)
 EXCLUDE_LOWERCASE_TYPE: StaticSchema = (2, n0, _ELT, {_smithy: False})
 
 EXCLUDE_NUMBERS_TYPE: StaticSchema = (2, n0, _ENT, {_smithy: False})
-
-EXCLUDE_PUNCTUATION_TYPE: StaticSchema = (2, n0, _EPT, {_smithy: False})

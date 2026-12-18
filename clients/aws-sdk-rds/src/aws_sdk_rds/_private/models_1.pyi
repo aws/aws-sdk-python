@@ -236,7 +236,6 @@ class DeleteBranchInput(_SerdeShape):
 
     - A branch name must contain from 1 to 63 alphanumeric characters or
       hyphens, and start with a letter.
-
     - A branch ARN must be the ARN of a branch in your Amazon Web Services
       account and Amazon Web Services Region.
     """
@@ -260,7 +259,6 @@ class DeleteBranchInputDict(TypedDict, total=False):
 
     - A branch name must contain from 1 to 63 alphanumeric characters or
       hyphens, and start with a letter.
-
     - A branch ARN must be the ARN of a branch in your Amazon Web Services
       account and Amazon Web Services Region.
     """
@@ -301,29 +299,21 @@ class DeleteCustomDBEngineVersionInput(_SerdeShape):
     RDS Custom for Oracle supports the following values:
 
     - `custom-oracle-ee`
-
     - `custom-oracle-ee-cdb`
-
     - `custom-oracle-se2`
-
     - `custom-oracle-se2-cdb`
 
     RDS Custom for SQL Server supports the following values:
 
     - `custom-sqlserver-ee`
-
     - `custom-sqlserver-se`
-
     - `custom-sqlserver-web`
-
     - `custom-sqlserver-dev`
 
     RDS for SQL Server supports the following values:
 
     - `sqlserver-ee` (Bring Your Own Media)
-
     - `sqlserver-se` (Bring Your Own Media)
-
     - `sqlserver-dev-ee`
     """
     engine_version: str | None = ...
@@ -344,29 +334,21 @@ class DeleteCustomDBEngineVersionInputDict(TypedDict, total=False):
     RDS Custom for Oracle supports the following values:
 
     - `custom-oracle-ee`
-
     - `custom-oracle-ee-cdb`
-
     - `custom-oracle-se2`
-
     - `custom-oracle-se2-cdb`
 
     RDS Custom for SQL Server supports the following values:
 
     - `custom-sqlserver-ee`
-
     - `custom-sqlserver-se`
-
     - `custom-sqlserver-web`
-
     - `custom-sqlserver-dev`
 
     RDS for SQL Server supports the following values:
 
     - `sqlserver-ee` (Bring Your Own Media)
-
     - `sqlserver-se` (Bring Your Own Media)
-
     - `sqlserver-dev-ee`
     """
     engine_version: str | None
@@ -502,12 +484,14 @@ class DeleteCustomDBEngineVersionOutput(_SerdeShape):
     To determine the supported features for a specific DB engine and DB
     engine version using the CLI, use the following command:
 
-    `aws rds describe-db-engine-versions --engine <engine_name> --engine-version <engine_version>`
+    `aws rds describe-db-engine-versions --engine <engine_name>
+    --engine-version <engine_version>`
 
     For example, to determine the supported features for RDS for PostgreSQL
     version 13.3 using the CLI, use the following command:
 
-    `aws rds describe-db-engine-versions --engine postgres --engine-version 13.3`
+    `aws rds describe-db-engine-versions --engine postgres --engine-version
+    13.3`
 
     The supported features are listed under `SupportedFeatureNames` in the
     output.
@@ -607,7 +591,6 @@ class DeleteDataGroupInput(_SerdeShape):
     The data group to delete. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
 
@@ -619,7 +602,6 @@ class DeleteDataGroupInputDict(TypedDict, total=False):
     The data group to delete. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
 
@@ -708,11 +690,8 @@ class DeleteDBClusterEndpointOutput(_SerdeShape):
     in the following actions:
 
     - `CreateDBClusterEndpoint`
-
     - `DescribeDBClusterEndpoints`
-
     - `ModifyDBClusterEndpoint`
-
     - `DeleteDBClusterEndpoint`
 
     For the data structure that represents Amazon RDS DB instance endpoints,
@@ -892,7 +871,7 @@ class DeleteDBClusterGroupSnapshotOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteDBClusterInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteDBClusterInput structure."""
 
     db_cluster_identifier: str | None = ...
     """
@@ -908,9 +887,9 @@ class DeleteDBClusterInput(_SerdeShape):
     Specifies whether to skip the creation of a final DB cluster snapshot
     before RDS deletes the DB cluster. If you set this value to `true`, RDS
     doesn't create a final DB cluster snapshot. If you set this value to
-    `false` or don't specify it, RDS creates a DB cluster snapshot before
-    it deletes the DB cluster. By default, this parameter is disabled, so
-    RDS creates a final DB cluster snapshot.
+    `false` or don't specify it, RDS creates a DB cluster snapshot before it
+    deletes the DB cluster. By default, this parameter is disabled, so RDS
+    creates a final DB cluster snapshot.
 
     Note:
         If `SkipFinalSnapshot` is disabled, you must specify a value for the
@@ -922,16 +901,14 @@ class DeleteDBClusterInput(_SerdeShape):
     created when `SkipFinalSnapshot` is disabled.
 
     Note:
-        If you specify this parameter and also skip the creation of a final DB
-        cluster snapshot with the `SkipFinalShapshot` parameter, the request
-        results in an error.
+        If you specify this parameter and also skip the creation of a final
+        DB cluster snapshot with the `SkipFinalShapshot` parameter, the
+        request results in an error.
 
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
     """
     delete_automated_backups: bool | None = ...
@@ -946,35 +923,30 @@ class DeleteDBClusterInput(_SerdeShape):
     """
     Specifies whether to delete all DB instances in the DB cluster together
     with the DB cluster. If you set this value to `true`, RDS deletes every
-    DB instance in the DB cluster and then deletes the DB cluster. You
-    don't need to call `DeleteDBInstance` for each DB instance first. If
-    you set this value to `false` or don't specify it, RDS deletes the DB
-    cluster only after you delete each of its DB instances.
+    DB instance in the DB cluster and then deletes the DB cluster. You don't
+    need to call `DeleteDBInstance` for each DB instance first. If you set
+    this value to `false` or don't specify it, RDS deletes the DB cluster
+    only after you delete each of its DB instances.
 
     You must have permission to call `DeleteDBInstance` on every DB instance
     in the DB cluster. If RDS can't delete a DB instance in the DB cluster,
-    the request fails and RDS doesn't delete the DB cluster or any of its
-    DB instances.
+    the request fails and RDS doesn't delete the DB cluster or any of its DB
+    instances.
 
     Constraints:
 
     - You can't specify this parameter for a DB cluster that is a member of
       an Aurora global database. Remove the DB cluster from the global
       database first.
-
     - You can't specify this parameter for an Aurora Limitless Database DB
       cluster.
-
     - Deletion protection must be turned off for the DB cluster.
-
     - No DB instance in the DB cluster can be in the `deleting` state or be
       switching over, be the blue DB instance of an active blue/green
       deployment, or have an active zero-ETL integration.
-
     - No DB instance in the DB cluster can be the source of an Aurora read
       replica DB cluster, or have a read replica that is being created or a
       cross-Region read replica that is being restored.
-
     - The DB cluster can't be in the `stopping` state.
 
     If the DB cluster doesn't contain any DB instances, RDS deletes the DB
@@ -1003,9 +975,9 @@ class DeleteDBClusterInputDict(TypedDict, total=False):
     Specifies whether to skip the creation of a final DB cluster snapshot
     before RDS deletes the DB cluster. If you set this value to `true`, RDS
     doesn't create a final DB cluster snapshot. If you set this value to
-    `false` or don't specify it, RDS creates a DB cluster snapshot before
-    it deletes the DB cluster. By default, this parameter is disabled, so
-    RDS creates a final DB cluster snapshot.
+    `false` or don't specify it, RDS creates a DB cluster snapshot before it
+    deletes the DB cluster. By default, this parameter is disabled, so RDS
+    creates a final DB cluster snapshot.
 
     Note:
         If `SkipFinalSnapshot` is disabled, you must specify a value for the
@@ -1017,16 +989,14 @@ class DeleteDBClusterInputDict(TypedDict, total=False):
     created when `SkipFinalSnapshot` is disabled.
 
     Note:
-        If you specify this parameter and also skip the creation of a final DB
-        cluster snapshot with the `SkipFinalShapshot` parameter, the request
-        results in an error.
+        If you specify this parameter and also skip the creation of a final
+        DB cluster snapshot with the `SkipFinalShapshot` parameter, the
+        request results in an error.
 
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
     """
     delete_automated_backups: bool | None
@@ -1041,35 +1011,30 @@ class DeleteDBClusterInputDict(TypedDict, total=False):
     """
     Specifies whether to delete all DB instances in the DB cluster together
     with the DB cluster. If you set this value to `true`, RDS deletes every
-    DB instance in the DB cluster and then deletes the DB cluster. You
-    don't need to call `DeleteDBInstance` for each DB instance first. If
-    you set this value to `false` or don't specify it, RDS deletes the DB
-    cluster only after you delete each of its DB instances.
+    DB instance in the DB cluster and then deletes the DB cluster. You don't
+    need to call `DeleteDBInstance` for each DB instance first. If you set
+    this value to `false` or don't specify it, RDS deletes the DB cluster
+    only after you delete each of its DB instances.
 
     You must have permission to call `DeleteDBInstance` on every DB instance
     in the DB cluster. If RDS can't delete a DB instance in the DB cluster,
-    the request fails and RDS doesn't delete the DB cluster or any of its
-    DB instances.
+    the request fails and RDS doesn't delete the DB cluster or any of its DB
+    instances.
 
     Constraints:
 
     - You can't specify this parameter for a DB cluster that is a member of
       an Aurora global database. Remove the DB cluster from the global
       database first.
-
     - You can't specify this parameter for an Aurora Limitless Database DB
       cluster.
-
     - Deletion protection must be turned off for the DB cluster.
-
     - No DB instance in the DB cluster can be in the `deleting` state or be
       switching over, be the blue DB instance of an active blue/green
       deployment, or have an active zero-ETL integration.
-
     - No DB instance in the DB cluster can be the source of an Aurora read
       replica DB cluster, or have a read replica that is being created or a
       cross-Region read replica that is being restored.
-
     - The DB cluster can't be in the `stopping` state.
 
     If the DB cluster doesn't contain any DB instances, RDS deletes the DB
@@ -1122,7 +1087,7 @@ class DeleteDBClusterOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteDBClusterParameterGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteDBClusterParameterGroupInput structure."""
 
     db_cluster_parameter_group_name: str | None = ...
     """
@@ -1131,9 +1096,7 @@ class DeleteDBClusterParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must be the name of an existing DB cluster parameter group.
-
     - You can't delete a default DB cluster parameter group.
-
     - Can't be associated with any DB clusters.
     """
 
@@ -1147,9 +1110,7 @@ class DeleteDBClusterParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be the name of an existing DB cluster parameter group.
-
     - You can't delete a default DB cluster parameter group.
-
     - Can't be associated with any DB clusters.
     """
 
@@ -1167,7 +1128,7 @@ class DeleteDBClusterParameterGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteDBClusterSnapshotInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteDBClusterSnapshotInput structure."""
 
     db_cluster_snapshot_identifier: str | None = ...
     """
@@ -1262,7 +1223,7 @@ class DeleteDBInstanceAutomatedBackupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteDBInstanceInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteDBInstanceInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -1308,18 +1269,15 @@ class DeleteDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters or numbers.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
-
     - Can't be specified when deleting a read replica.
     """
     delete_automated_backups: bool | None = ...
     """
     Specifies whether to remove automated backups immediately after the DB
-    instance is deleted. This parameter isn't case-sensitive. The default
-    is to remove automated backups immediately after the DB instance is
+    instance is deleted. This parameter isn't case-sensitive. The default is
+    to remove automated backups immediately after the DB instance is
     deleted.
     """
 
@@ -1370,18 +1328,15 @@ class DeleteDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 letters or numbers.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
-
     - Can't be specified when deleting a read replica.
     """
     delete_automated_backups: bool | None
     """
     Specifies whether to remove automated backups immediately after the DB
-    instance is deleted. This parameter isn't case-sensitive. The default
-    is to remove automated backups immediately after the DB instance is
+    instance is deleted. This parameter isn't case-sensitive. The default is
+    to remove automated backups immediately after the DB instance is
     deleted.
     """
 
@@ -1410,7 +1365,7 @@ class DeleteDBInstanceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteDBParameterGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteDBParameterGroupInput structure."""
 
     db_parameter_group_name: str | None = ...
     """
@@ -1419,9 +1374,7 @@ class DeleteDBParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must be the name of an existing DB parameter group
-
     - You can't delete a default DB parameter group
-
     - Can't be associated with any DB instances
     """
 
@@ -1435,9 +1388,7 @@ class DeleteDBParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be the name of an existing DB parameter group
-
     - You can't delete a default DB parameter group
-
     - Can't be associated with any DB instances
     """
 
@@ -1515,7 +1466,7 @@ class DeleteDBProxyOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteDBSecurityGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteDBSecurityGroupInput structure."""
 
     db_security_group_name: str | None = ...
     """
@@ -1527,12 +1478,9 @@ class DeleteDBSecurityGroupInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
-
-    - Must not be \"Default\"
+    - Must not be "Default"
     """
 
 class DeleteDBSecurityGroupInputDict(TypedDict, total=False):
@@ -1548,12 +1496,9 @@ class DeleteDBSecurityGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
-
-    - Must not be \"Default\"
+    - Must not be "Default"
     """
 
 @dataclass(kw_only=True)
@@ -1611,10 +1556,8 @@ class DeleteDBShardGroupOutput(_SerdeShape):
 
     - 0 - Creates a DB shard group without a standby DB shard group. This is
       the default value.
-
     - 1 - Creates a DB shard group with a standby DB shard group in a
       different Availability Zone (AZ).
-
     - 2 - Creates a DB shard group with two standby DB shard groups in two
       different AZs.
     """
@@ -1627,8 +1570,8 @@ class DeleteDBShardGroupOutput(_SerdeShape):
     When the DB shard group is publicly accessible, its Domain Name System
     (DNS) endpoint resolves to the private IP address from within the DB
     shard group's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB shard group's VPC. Access to the DB
-    shard group is ultimately controlled by the security group it uses. That
+    address from outside of the DB shard group's VPC. Access to the DB shard
+    group is ultimately controlled by the security group it uses. That
     public access isn't permitted if the security group assigned to the DB
     shard group doesn't permit it.
 
@@ -1663,7 +1606,7 @@ class DeleteDBShardGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteDBSnapshotInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteDBSnapshotInput structure."""
 
     db_snapshot_identifier: str | None = ...
     """
@@ -1705,7 +1648,7 @@ class DeleteDBSnapshotOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteDBSubnetGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteDBSubnetGroupInput structure."""
 
     db_subnet_group_name: str | None = ...
     """
@@ -1750,7 +1693,7 @@ class DeleteDBSubnetGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteEventSubscriptionInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteEventSubscriptionInput structure."""
 
     subscription_name: str | None = ...
     """The name of the RDS event notification subscription you want to delete."""
@@ -1900,7 +1843,7 @@ class DeleteIntegrationOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteOptionGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteOptionGroupInput structure."""
 
     option_group_name: str | None = ...
     """
@@ -1946,7 +1889,7 @@ class DeleteTenantDatabaseInput(_SerdeShape):
     """
     The user-supplied name of the tenant database that you want to remove
     from your DB instance. Amazon RDS deletes the tenant database with this
-    name. This parameter isn't case-sensitive.
+    name. This parameter isn’t case-sensitive.
     """
     skip_final_snapshot: bool | None = ...
     """
@@ -1954,9 +1897,9 @@ class DeleteTenantDatabaseInput(_SerdeShape):
     removing the tenant database from your DB instance. If you enable this
     parameter, RDS doesn't create a DB snapshot. If you don't enable this
     parameter, RDS creates a DB snapshot before it deletes the tenant
-    database. By default, RDS doesn't skip the final snapshot. If you
-    don't enable this parameter, you must specify the
-    `FinalDBSnapshotIdentifier` parameter.
+    database. By default, RDS doesn't skip the final snapshot. If you don't
+    enable this parameter, you must specify the `FinalDBSnapshotIdentifier`
+    parameter.
     """
     final_db_snapshot_identifier: str | None = ...
     """
@@ -1964,8 +1907,8 @@ class DeleteTenantDatabaseInput(_SerdeShape):
     `SkipFinalSnapshot` parameter is disabled.
 
     Note:
-        If you enable this parameter and also enable `SkipFinalShapshot`, the
-        command results in an error.
+        If you enable this parameter and also enable `SkipFinalShapshot`,
+        the command results in an error.
     """
 
 class DeleteTenantDatabaseInputDict(TypedDict, total=False):
@@ -1980,7 +1923,7 @@ class DeleteTenantDatabaseInputDict(TypedDict, total=False):
     """
     The user-supplied name of the tenant database that you want to remove
     from your DB instance. Amazon RDS deletes the tenant database with this
-    name. This parameter isn't case-sensitive.
+    name. This parameter isn’t case-sensitive.
     """
     skip_final_snapshot: bool | None
     """
@@ -1988,9 +1931,9 @@ class DeleteTenantDatabaseInputDict(TypedDict, total=False):
     removing the tenant database from your DB instance. If you enable this
     parameter, RDS doesn't create a DB snapshot. If you don't enable this
     parameter, RDS creates a DB snapshot before it deletes the tenant
-    database. By default, RDS doesn't skip the final snapshot. If you
-    don't enable this parameter, you must specify the
-    `FinalDBSnapshotIdentifier` parameter.
+    database. By default, RDS doesn't skip the final snapshot. If you don't
+    enable this parameter, you must specify the `FinalDBSnapshotIdentifier`
+    parameter.
     """
     final_db_snapshot_identifier: str | None
     """
@@ -1998,8 +1941,8 @@ class DeleteTenantDatabaseInputDict(TypedDict, total=False):
     `SkipFinalSnapshot` parameter is disabled.
 
     Note:
-        If you enable this parameter and also enable `SkipFinalShapshot`, the
-        command results in an error.
+        If you enable this parameter and also enable `SkipFinalShapshot`,
+        the command results in an error.
     """
 
 @dataclass(kw_only=True)
@@ -2064,7 +2007,7 @@ class DeregisterDBProxyTargetsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeAccountAttributesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeAccountAttributesInput structure."""
 
 class DescribeAccountAttributesInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeAccountAttributesInput`."""
@@ -2111,15 +2054,12 @@ class DescribeBlueGreenDeploymentsInput(_SerdeShape):
       identifiers for blue/green deployments. The results list only includes
       information about the blue/green deployments with the specified
       identifiers.
-
     - `blue-green-deployment-name` - Accepts user-supplied names for
       blue/green deployments. The results list only includes information
       about the blue/green deployments with the specified names.
-
     - `source` - Accepts source databases for a blue/green deployment. The
       results list only includes information about the blue/green
       deployments with the specified source databases.
-
     - `target` - Accepts target databases for a blue/green deployment. The
       results list only includes information about the blue/green
       deployments with the specified target databases.
@@ -2143,7 +2083,6 @@ class DescribeBlueGreenDeploymentsInput(_SerdeShape):
     Constraints:
 
     - Must be a minimum of 20.
-
     - Can't exceed 100.
     """
 
@@ -2170,15 +2109,12 @@ class DescribeBlueGreenDeploymentsInputDict(TypedDict, total=False):
       identifiers for blue/green deployments. The results list only includes
       information about the blue/green deployments with the specified
       identifiers.
-
     - `blue-green-deployment-name` - Accepts user-supplied names for
       blue/green deployments. The results list only includes information
       about the blue/green deployments with the specified names.
-
     - `source` - Accepts source databases for a blue/green deployment. The
       results list only includes information about the blue/green
       deployments with the specified source databases.
-
     - `target` - Accepts target databases for a blue/green deployment. The
       results list only includes information about the blue/green
       deployments with the specified target databases.
@@ -2202,7 +2138,6 @@ class DescribeBlueGreenDeploymentsInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a minimum of 20.
-
     - Can't exceed 100.
     """
 
@@ -2244,7 +2179,6 @@ class DescribeBranchesInput(_SerdeShape):
 
     - A branch name must contain from 1 to 63 alphanumeric characters or
       hyphens, and start with a letter.
-
     - A branch ARN must be the ARN of a branch in your Amazon Web Services
       account and Amazon Web Services Region.
     """
@@ -2262,14 +2196,12 @@ class DescribeBranchesInput(_SerdeShape):
 
     Supported Filters:
 
-    - `root-db-cluster-identifier` -- Accepts DB cluster names and DB
-      cluster Amazon Resource Names (ARNs). The results list only includes
-      branches of these DB clusters.
-
-    - `source-branch` -- Accepts branch names and branch ARNs. The results
+    - `root-db-cluster-identifier` – Accepts DB cluster names and DB cluster
+      Amazon Resource Names (ARNs). The results list only includes branches
+      of these DB clusters.
+    - `source-branch` – Accepts branch names and branch ARNs. The results
       list only includes branches created from these branches.
-
-    - `status` -- Accepts branch statuses. The results list only includes
+    - `status` – Accepts branch statuses. The results list only includes
       branches with these statuses. For the valid values, see `Status` in
       `Branch`.
 
@@ -2308,7 +2240,6 @@ class DescribeBranchesInputDict(TypedDict, total=False):
 
     - A branch name must contain from 1 to 63 alphanumeric characters or
       hyphens, and start with a letter.
-
     - A branch ARN must be the ARN of a branch in your Amazon Web Services
       account and Amazon Web Services Region.
     """
@@ -2326,14 +2257,12 @@ class DescribeBranchesInputDict(TypedDict, total=False):
 
     Supported Filters:
 
-    - `root-db-cluster-identifier` -- Accepts DB cluster names and DB
-      cluster Amazon Resource Names (ARNs). The results list only includes
-      branches of these DB clusters.
-
-    - `source-branch` -- Accepts branch names and branch ARNs. The results
+    - `root-db-cluster-identifier` – Accepts DB cluster names and DB cluster
+      Amazon Resource Names (ARNs). The results list only includes branches
+      of these DB clusters.
+    - `source-branch` – Accepts branch names and branch ARNs. The results
       list only includes branches created from these branches.
-
-    - `status` -- Accepts branch statuses. The results list only includes
+    - `status` – Accepts branch statuses. The results list only includes
       branches with these statuses. For the valid values, see `Status` in
       `Branch`.
 
@@ -2378,7 +2307,7 @@ class DescribeBranchesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeCertificatesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeCertificatesInput structure."""
 
     certificate_identifier: str | None = ...
     """
@@ -2483,7 +2412,6 @@ class DescribeDataGroupRestoreWindowsInput(_SerdeShape):
     The data group to return restore windows for. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
     db_cluster_automated_backups_arn: str | None = ...
@@ -2532,7 +2460,6 @@ class DescribeDataGroupRestoreWindowsInputDict(TypedDict, total=False):
     The data group to return restore windows for. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
     db_cluster_automated_backups_arn: str | None
@@ -2602,7 +2529,6 @@ class DescribeDataGroupsInput(_SerdeShape):
     returns only information about that data group. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
     db_cluster_identifier: str | None = ...
@@ -2616,24 +2542,20 @@ class DescribeDataGroupsInput(_SerdeShape):
 
     Supported Filters:
 
-    - `datagroup-id` -- Accepts data group identifiers. The results list
-      only includes information about the data groups identified by these
+    - `datagroup-id` – Accepts data group identifiers. The results list only
+      includes information about the data groups identified by these
       identifiers.
-
-    - `datagroup-name` -- Accepts data group names. The results list only
+    - `datagroup-name` – Accepts data group names. The results list only
       includes information about the data groups with these names.
-
-    - `db-cluster-id` -- Accepts DB cluster identifiers and DB cluster
-      Amazon Resource Names (ARNs). The results list only includes
-      information about the data groups in the DB clusters identified by
-      these ARNs or identifiers.
-
-    - `target-db-cluster-id` -- Accepts DB cluster identifiers and DB
-      cluster ARNs. The results list only includes information about the
-      data groups that are being moved to the DB clusters identified by
-      these ARNs or identifiers.
-
-    - `datagroup-status` -- Accepts data group statuses. The results list
+    - `db-cluster-id` – Accepts DB cluster identifiers and DB cluster Amazon
+      Resource Names (ARNs). The results list only includes information
+      about the data groups in the DB clusters identified by these ARNs or
+      identifiers.
+    - `target-db-cluster-id` – Accepts DB cluster identifiers and DB cluster
+      ARNs. The results list only includes information about the data groups
+      that are being moved to the DB clusters identified by these ARNs or
+      identifiers.
+    - `datagroup-status` – Accepts data group statuses. The results list
       only includes information about the data groups with these statuses.
     """
     max_records: int | None = ...
@@ -2663,7 +2585,6 @@ class DescribeDataGroupsInputDict(TypedDict, total=False):
     returns only information about that data group. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
     db_cluster_identifier: str | None
@@ -2677,24 +2598,20 @@ class DescribeDataGroupsInputDict(TypedDict, total=False):
 
     Supported Filters:
 
-    - `datagroup-id` -- Accepts data group identifiers. The results list
-      only includes information about the data groups identified by these
+    - `datagroup-id` – Accepts data group identifiers. The results list only
+      includes information about the data groups identified by these
       identifiers.
-
-    - `datagroup-name` -- Accepts data group names. The results list only
+    - `datagroup-name` – Accepts data group names. The results list only
       includes information about the data groups with these names.
-
-    - `db-cluster-id` -- Accepts DB cluster identifiers and DB cluster
-      Amazon Resource Names (ARNs). The results list only includes
-      information about the data groups in the DB clusters identified by
-      these ARNs or identifiers.
-
-    - `target-db-cluster-id` -- Accepts DB cluster identifiers and DB
-      cluster ARNs. The results list only includes information about the
-      data groups that are being moved to the DB clusters identified by
-      these ARNs or identifiers.
-
-    - `datagroup-status` -- Accepts data group statuses. The results list
+    - `db-cluster-id` – Accepts DB cluster identifiers and DB cluster Amazon
+      Resource Names (ARNs). The results list only includes information
+      about the data groups in the DB clusters identified by these ARNs or
+      identifiers.
+    - `target-db-cluster-id` – Accepts DB cluster identifiers and DB cluster
+      ARNs. The results list only includes information about the data groups
+      that are being moved to the DB clusters identified by these ARNs or
+      identifiers.
+    - `datagroup-status` – Accepts data group statuses. The results list
       only includes information about the data groups with these statuses.
     """
     max_records: int | None
@@ -2763,7 +2680,6 @@ class DescribeDBCapacityReservationsInput(_SerdeShape):
     Constraints:
 
     - Must be a minimum of 20.
-
     - Can't exceed 100.
     """
     filters: list[Filter] | None = ...
@@ -2776,17 +2692,13 @@ class DescribeDBCapacityReservationsInput(_SerdeShape):
       names. The response includes only the reservations that these names
       identify. Use this filter to describe several reservations by name in
       one request.
-
     - `state` - Accepts reservation states. The response includes only the
       reservations in these states.
-
     - `engine` - Accepts database engine names. The response includes only
       the reservations that reserve capacity for these engines.
-
     - `db-instance-class` - Accepts DB instance classes. The response
       includes only the reservations that reserve capacity for these DB
       instance classes.
-
     - `availability-zone` - Accepts Availability Zone names. The response
       includes only the reservations that cover these Availability Zones.
 
@@ -2795,8 +2707,8 @@ class DescribeDBCapacityReservationsInput(_SerdeShape):
     than one filter, the response includes only the reservations that match
     every filter.
 
-    Amazon RDS rejects the request when a filter name isn't in this list,
-    or when a filter specifies no values.
+    Amazon RDS rejects the request when a filter name isn't in this list, or
+    when a filter specifies no values.
 
     Note:
         The `state` filter doesn't accept `expired`. To find an expired
@@ -2831,7 +2743,6 @@ class DescribeDBCapacityReservationsInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a minimum of 20.
-
     - Can't exceed 100.
     """
     filters: Sequence[Filter | FilterDict] | None
@@ -2844,17 +2755,13 @@ class DescribeDBCapacityReservationsInputDict(TypedDict, total=False):
       names. The response includes only the reservations that these names
       identify. Use this filter to describe several reservations by name in
       one request.
-
     - `state` - Accepts reservation states. The response includes only the
       reservations in these states.
-
     - `engine` - Accepts database engine names. The response includes only
       the reservations that reserve capacity for these engines.
-
     - `db-instance-class` - Accepts DB instance classes. The response
       includes only the reservations that reserve capacity for these DB
       instance classes.
-
     - `availability-zone` - Accepts Availability Zone names. The response
       includes only the reservations that cover these Availability Zones.
 
@@ -2863,8 +2770,8 @@ class DescribeDBCapacityReservationsInputDict(TypedDict, total=False):
     than one filter, the response includes only the reservations that match
     every filter.
 
-    Amazon RDS rejects the request when a filter name isn't in this list,
-    or when a filter specifies no values.
+    Amazon RDS rejects the request when a filter name isn't in this list, or
+    when a filter specifies no values.
 
     Note:
         The `state` filter doesn't accept `expired`. To find an expired
@@ -3016,7 +2923,7 @@ class DescribeDBClusterAutomatedBackupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBClusterBacktracksInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBClusterBacktracksInput structure."""
 
     db_cluster_identifier: str | None = ...
     """
@@ -3026,9 +2933,7 @@ class DescribeDBClusterBacktracksInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster1`
@@ -3042,7 +2947,7 @@ class DescribeDBClusterBacktracksInput(_SerdeShape):
 
     - Must contain a valid universally unique identifier (UUID). For more
       information about UUIDs, see [Universally unique
-      identifier](https://en.wikipedia.org/wiki/Universally_unique_identifier).
+    identifier](https://en.wikipedia.org/wiki/Universally_unique_identifier).
 
     Example: `123e4567-e89b-12d3-a456-426655440000`
     """
@@ -3059,11 +2964,8 @@ class DescribeDBClusterBacktracksInput(_SerdeShape):
       status values:
 
       - `applying`
-
       - `completed`
-
       - `failed`
-
       - `pending`
 
       The results list includes information about only the backtracks
@@ -3099,9 +3001,7 @@ class DescribeDBClusterBacktracksInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster1`
@@ -3115,7 +3015,7 @@ class DescribeDBClusterBacktracksInputDict(TypedDict, total=False):
 
     - Must contain a valid universally unique identifier (UUID). For more
       information about UUIDs, see [Universally unique
-      identifier](https://en.wikipedia.org/wiki/Universally_unique_identifier).
+    identifier](https://en.wikipedia.org/wiki/Universally_unique_identifier).
 
     Example: `123e4567-e89b-12d3-a456-426655440000`
     """
@@ -3132,11 +3032,8 @@ class DescribeDBClusterBacktracksInputDict(TypedDict, total=False):
       status values:
 
       - `applying`
-
       - `completed`
-
       - `failed`
-
       - `pending`
 
       The results list includes information about only the backtracks
@@ -3201,8 +3098,8 @@ class DescribeDBClusterEndpointsInput(_SerdeShape):
     """
     A set of name-value pairs that define which endpoints to include in the
     output. The filters are specified as name-value pairs, in the format
-    `Name=`*`endpoint_type`*`,Values=`*`endpoint_type1`*`,`*`endpoint_type2`*`,...`.
-    `Name` can be one of: `db-cluster-endpoint-type`,
+    `Name=endpoint_type,Values=endpoint_type1,endpoint_type2,...`. `Name`
+    can be one of: `db-cluster-endpoint-type`,
     `db-cluster-endpoint-custom-type`, `db-cluster-endpoint-id`,
     `db-cluster-endpoint-status`. `Values` for the
     ` db-cluster-endpoint-type` filter can be one or more of: `reader`,
@@ -3247,8 +3144,8 @@ class DescribeDBClusterEndpointsInputDict(TypedDict, total=False):
     """
     A set of name-value pairs that define which endpoints to include in the
     output. The filters are specified as name-value pairs, in the format
-    `Name=`*`endpoint_type`*`,Values=`*`endpoint_type1`*`,`*`endpoint_type2`*`,...`.
-    `Name` can be one of: `db-cluster-endpoint-type`,
+    `Name=endpoint_type,Values=endpoint_type1,endpoint_type2,...`. `Name`
+    can be one of: `db-cluster-endpoint-type`,
     `db-cluster-endpoint-custom-type`, `db-cluster-endpoint-id`,
     `db-cluster-endpoint-status`. `Values` for the
     ` db-cluster-endpoint-type` filter can be one or more of: `reader`,
@@ -3605,9 +3502,7 @@ class DescribeDBClusterGroupSnapshotsInput(_SerdeShape):
     Valid Values:
 
     - `manual` - Snapshots that you created.
-
     - `automated` - Snapshots that Amazon RDS created as automated backups.
-
     - `awsbackup` - Snapshots that Amazon Web Services Backup created.
     """
     max_records: int | None = ...
@@ -3655,9 +3550,7 @@ class DescribeDBClusterGroupSnapshotsInputDict(TypedDict, total=False):
     Valid Values:
 
     - `manual` - Snapshots that you created.
-
     - `automated` - Snapshots that Amazon RDS created as automated backups.
-
     - `awsbackup` - Snapshots that Amazon Web Services Backup created.
     """
     max_records: int | None
@@ -3725,7 +3618,7 @@ class DescribeDBClusterGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBClusterParameterGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBClusterParameterGroupsInput structure."""
 
     db_cluster_parameter_group_name: str | None = ...
     """
@@ -3792,7 +3685,7 @@ class DescribeDBClusterParameterGroupsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeDBClusterParameterGroupsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBClusterParameterGroupsOutput structure."""
 
     marker: str | None = ...
     """
@@ -3813,7 +3706,7 @@ class DescribeDBClusterParameterGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBClusterParametersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBClusterParametersInput structure."""
 
     db_cluster_parameter_group_name: str | None = ...
     """
@@ -3832,9 +3725,7 @@ class DescribeDBClusterParametersInput(_SerdeShape):
     Valid Values:
 
     - `engine-default`
-
     - `system`
-
     - `user`
     """
     filters: list[Filter] | None = ...
@@ -3883,9 +3774,7 @@ class DescribeDBClusterParametersInputDict(TypedDict, total=False):
     Valid Values:
 
     - `engine-default`
-
     - `system`
-
     - `user`
     """
     filters: Sequence[Filter | FilterDict] | None
@@ -3940,7 +3829,7 @@ class DescribeDBClusterParametersOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBClustersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBClustersInput structure."""
 
     db_cluster_identifier: str | None = ...
     """
@@ -3962,19 +3851,15 @@ class DescribeDBClustersInput(_SerdeShape):
     - `clone-group-id` - Accepts clone group identifiers. The results list
       only includes information about the DB clusters associated with these
       clone groups.
-
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs). The results list only includes information
       about the DB clusters identified by these ARNs.
-
     - `db-cluster-resource-id` - Accepts DB cluster resource identifiers.
       The results list will only include information about the DB clusters
       identified by these DB cluster resource identifiers.
-
     - `domain` - Accepts Active Directory directory IDs. The results list
       only includes information about the DB clusters associated with these
       domains.
-
     - `engine` - Accepts engine names. The results list only includes
       information about the DB clusters for these engines.
     """
@@ -4024,19 +3909,15 @@ class DescribeDBClustersInputDict(TypedDict, total=False):
     - `clone-group-id` - Accepts clone group identifiers. The results list
       only includes information about the DB clusters associated with these
       clone groups.
-
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs). The results list only includes information
       about the DB clusters identified by these ARNs.
-
     - `db-cluster-resource-id` - Accepts DB cluster resource identifiers.
       The results list will only include information about the DB clusters
       identified by these DB cluster resource identifiers.
-
     - `domain` - Accepts Active Directory directory IDs. The results list
       only includes information about the DB clusters associated with these
       domains.
-
     - `engine` - Accepts engine names. The results list only includes
       information about the DB clusters for these engines.
     """
@@ -4065,7 +3946,7 @@ class DescribeDBClustersInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeDBClusterSnapshotAttributesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBClusterSnapshotAttributesInput structure."""
 
     db_cluster_snapshot_identifier: str | None = ...
     """
@@ -4192,7 +4073,7 @@ class DescribeDBClusterSnapshotDataGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBClusterSnapshotsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBClusterSnapshotsInput structure."""
 
     db_cluster_identifier: str | None = ...
     """
@@ -4215,7 +4096,6 @@ class DescribeDBClusterSnapshotsInput(_SerdeShape):
 
     - If supplied, must match the identifier of an existing
       DBClusterSnapshot.
-
     - If this identifier is for an automated snapshot, the `SnapshotType`
       parameter must also be specified.
     """
@@ -4226,13 +4106,10 @@ class DescribeDBClusterSnapshotsInput(_SerdeShape):
 
     - `automated` - Return all DB cluster snapshots that have been
       automatically taken by Amazon RDS for my Amazon Web Services account.
-
     - `manual` - Return all DB cluster snapshots that have been taken by my
       Amazon Web Services account.
-
     - `shared` - Return all manual DB cluster snapshots that have been
       shared to my Amazon Web Services account.
-
     - `public` - Return all DB cluster snapshots that have been marked as
       public.
 
@@ -4256,11 +4133,8 @@ class DescribeDBClusterSnapshotsInput(_SerdeShape):
 
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs).
-
     - `db-cluster-snapshot-id` - Accepts DB cluster snapshot identifiers.
-
     - `snapshot-type` - Accepts types of DB cluster snapshots.
-
     - `engine` - Accepts names of database engines.
     """
     max_records: int | None = ...
@@ -4328,7 +4202,6 @@ class DescribeDBClusterSnapshotsInputDict(TypedDict, total=False):
 
     - If supplied, must match the identifier of an existing
       DBClusterSnapshot.
-
     - If this identifier is for an automated snapshot, the `SnapshotType`
       parameter must also be specified.
     """
@@ -4339,13 +4212,10 @@ class DescribeDBClusterSnapshotsInputDict(TypedDict, total=False):
 
     - `automated` - Return all DB cluster snapshots that have been
       automatically taken by Amazon RDS for my Amazon Web Services account.
-
     - `manual` - Return all DB cluster snapshots that have been taken by my
       Amazon Web Services account.
-
     - `shared` - Return all manual DB cluster snapshots that have been
       shared to my Amazon Web Services account.
-
     - `public` - Return all DB cluster snapshots that have been marked as
       public.
 
@@ -4369,11 +4239,8 @@ class DescribeDBClusterSnapshotsInputDict(TypedDict, total=False):
 
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs).
-
     - `db-cluster-snapshot-id` - Accepts DB cluster snapshot identifiers.
-
     - `snapshot-type` - Accepts types of DB cluster snapshots.
-
     - `engine` - Accepts names of database engines.
     """
     max_records: int | None
@@ -4465,7 +4332,7 @@ class DescribeDBClustersOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBEngineVersionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBEngineVersionsInput structure."""
 
     engine: str | None = ...
     """
@@ -4474,45 +4341,25 @@ class DescribeDBEngineVersionsInput(_SerdeShape):
     Valid Values:
 
     - `aurora-mysql`
-
     - `aurora-postgresql`
-
     - `custom-oracle-ee`
-
     - `custom-oracle-ee-cdb`
-
     - `custom-oracle-se2`
-
     - `custom-oracle-se2-cdb`
-
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
-
     - `sqlserver-dev-ee`
     """
     engine_version: str | None = ...
@@ -4547,13 +4394,9 @@ class DescribeDBEngineVersionsInput(_SerdeShape):
       modes. Valid DB engine modes are the following:
 
       - `global`
-
       - `multimaster`
-
       - `parallelquery`
-
       - `provisioned`
-
       - `serverless`
 
     - `engine-version` - Accepts engine versions. The results list only
@@ -4565,7 +4408,6 @@ class DescribeDBEngineVersionsInput(_SerdeShape):
       Valid statuses are the following:
 
       - `available`
-
       - `deprecated`
     """
     max_records: int | None = ...
@@ -4629,45 +4471,25 @@ class DescribeDBEngineVersionsInputDict(TypedDict, total=False):
     Valid Values:
 
     - `aurora-mysql`
-
     - `aurora-postgresql`
-
     - `custom-oracle-ee`
-
     - `custom-oracle-ee-cdb`
-
     - `custom-oracle-se2`
-
     - `custom-oracle-se2-cdb`
-
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
-
     - `sqlserver-dev-ee`
     """
     engine_version: str | None
@@ -4702,13 +4524,9 @@ class DescribeDBEngineVersionsInputDict(TypedDict, total=False):
       modes. Valid DB engine modes are the following:
 
       - `global`
-
       - `multimaster`
-
       - `parallelquery`
-
       - `provisioned`
-
       - `serverless`
 
     - `engine-version` - Accepts engine versions. The results list only
@@ -4720,7 +4538,6 @@ class DescribeDBEngineVersionsInputDict(TypedDict, total=False):
       Valid statuses are the following:
 
       - `available`
-
       - `deprecated`
     """
     max_records: int | None
@@ -4822,10 +4639,8 @@ class DescribeDBInstanceAutomatedBackupsInput(_SerdeShape):
     - `status`
 
       - `active` - Automated backups for current instances.
-
       - `creating` - Automated backups that are waiting for the first
         automated snapshot to be available.
-
       - `retained` - Automated backups for deleted instances and after
         backup replication is stopped.
 
@@ -4886,10 +4701,8 @@ class DescribeDBInstanceAutomatedBackupsInputDict(TypedDict, total=False):
     - `status`
 
       - `active` - Automated backups for current instances.
-
       - `creating` - Automated backups that are waiting for the first
         automated snapshot to be available.
-
       - `retained` - Automated backups for deleted instances and after
         backup replication is stopped.
 
@@ -4951,7 +4764,7 @@ class DescribeDBInstanceAutomatedBackupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBInstancesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBInstancesInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -4974,19 +4787,15 @@ class DescribeDBInstancesInput(_SerdeShape):
       Resource Names (ARNs). The results list only includes information
       about the DB instances associated with the DB clusters identified by
       these ARNs.
-
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       Amazon Resource Names (ARNs). The results list only includes
       information about the DB instances identified by these ARNs.
-
     - `dbi-resource-id` - Accepts DB instance resource identifiers. The
       results list only includes information about the DB instances
       identified by these DB instance resource identifiers.
-
     - `domain` - Accepts Active Directory directory IDs. The results list
       only includes information about the DB instances associated with these
       domains.
-
     - `engine` - Accepts engine names. The results list only includes
       information about the DB instances for these engines.
     """
@@ -5033,19 +4842,15 @@ class DescribeDBInstancesInputDict(TypedDict, total=False):
       Resource Names (ARNs). The results list only includes information
       about the DB instances associated with the DB clusters identified by
       these ARNs.
-
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       Amazon Resource Names (ARNs). The results list only includes
       information about the DB instances identified by these ARNs.
-
     - `dbi-resource-id` - Accepts DB instance resource identifiers. The
       results list only includes information about the DB instances
       identified by these DB instance resource identifiers.
-
     - `domain` - Accepts Active Directory directory IDs. The results list
       only includes information about the DB instances associated with these
       domains.
-
     - `engine` - Accepts engine names. The results list only includes
       information about the DB instances for these engines.
     """
@@ -5104,7 +4909,7 @@ class DescribeDBLogFilesDetails(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBLogFilesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBLogFilesInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -5219,41 +5024,23 @@ class DescribeDBMajorEngineVersionsInput(_SerdeShape):
     Valid Values:
 
     - `aurora-mysql`
-
     - `aurora-postgresql`
-
     - `custom-sqlserver-ee`
-
     - `custom-sqlserver-se`
-
     - `custom-sqlserver-web`
-
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     major_engine_version: str | None = ...
@@ -5287,41 +5074,23 @@ class DescribeDBMajorEngineVersionsInputDict(TypedDict, total=False):
     Valid Values:
 
     - `aurora-mysql`
-
     - `aurora-postgresql`
-
     - `custom-sqlserver-ee`
-
     - `custom-sqlserver-se`
-
     - `custom-sqlserver-web`
-
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     major_engine_version: str | None
@@ -5367,7 +5136,7 @@ class DescribeDBMajorEngineVersionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBParameterGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBParameterGroupsInput structure."""
 
     db_parameter_group_name: str | None = ...
     """
@@ -5457,7 +5226,7 @@ class DescribeDBParameterGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBParametersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBParametersInput structure."""
 
     db_parameter_group_name: str | None = ...
     """
@@ -5919,27 +5688,16 @@ class DescribeDBRecommendationsInput(_SerdeShape):
     Valid values:
 
     - `en`
-
     - `en_UK`
-
     - `de`
-
     - `es`
-
     - `fr`
-
     - `id`
-
     - `it`
-
     - `ja`
-
     - `ko`
-
     - `pt_BR`
-
     - `zh_TW`
-
     - `zh_CN`
     """
     filters: list[Filter] | None = ...
@@ -5957,12 +5715,9 @@ class DescribeDBRecommendationsInput(_SerdeShape):
       Valid values:
 
       - `active` - The recommendations which are ready for you to apply.
-
       - `pending` - The applied or scheduled recommendations which are in
         progress.
-
       - `resolved` - The recommendations which are completed.
-
       - `dismissed` - The recommendations that you dismissed.
 
       The results list only includes the recommendations whose status is one
@@ -5975,11 +5730,8 @@ class DescribeDBRecommendationsInput(_SerdeShape):
       Valid values:
 
       - `high`
-
       - `medium`
-
       - `low`
-
       - `informational`
 
     - `type-id` - Accepts a list of recommendation type identifiers. The
@@ -6037,27 +5789,16 @@ class DescribeDBRecommendationsInputDict(TypedDict, total=False):
     Valid values:
 
     - `en`
-
     - `en_UK`
-
     - `de`
-
     - `es`
-
     - `fr`
-
     - `id`
-
     - `it`
-
     - `ja`
-
     - `ko`
-
     - `pt_BR`
-
     - `zh_TW`
-
     - `zh_CN`
     """
     filters: Sequence[Filter | FilterDict] | None
@@ -6075,12 +5816,9 @@ class DescribeDBRecommendationsInputDict(TypedDict, total=False):
       Valid values:
 
       - `active` - The recommendations which are ready for you to apply.
-
       - `pending` - The applied or scheduled recommendations which are in
         progress.
-
       - `resolved` - The recommendations which are completed.
-
       - `dismissed` - The recommendations that you dismissed.
 
       The results list only includes the recommendations whose status is one
@@ -6093,11 +5831,8 @@ class DescribeDBRecommendationsInputDict(TypedDict, total=False):
       Valid values:
 
       - `high`
-
       - `medium`
-
       - `low`
-
       - `informational`
 
     - `type-id` - Accepts a list of recommendation type identifiers. The
@@ -6160,7 +5895,7 @@ class DescribeDBRecommendationsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBSecurityGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBSecurityGroupsInput structure."""
 
     db_security_group_name: str | None = ...
     """The name of the DB security group to return details for."""
@@ -6324,7 +6059,7 @@ class DescribeDBShardGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBSnapshotAttributesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBSnapshotAttributesInput structure."""
 
     db_snapshot_identifier: str | None = ...
     """The identifier for the DB snapshot to describe the attributes for."""
@@ -6358,7 +6093,7 @@ class DescribeDBSnapshotAttributesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBSnapshotsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBSnapshotsInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -6377,7 +6112,6 @@ class DescribeDBSnapshotsInput(_SerdeShape):
     Constraints:
 
     - If supplied, must match the identifier of an existing DBSnapshot.
-
     - If this identifier is for an automated snapshot, the `SnapshotType`
       parameter must also be specified.
     """
@@ -6402,7 +6136,7 @@ class DescribeDBSnapshotsInput(_SerdeShape):
 
       For information about Amazon Web Services Backup, see the [*Amazon Web
       Services Backup Developer
-      Guide.*](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)
+    Guide.*](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)
 
       The `awsbackup` type does not apply to Aurora.
 
@@ -6427,13 +6161,9 @@ class DescribeDBSnapshotsInput(_SerdeShape):
 
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       Amazon Resource Names (ARNs).
-
     - `db-snapshot-id` - Accepts DB snapshot identifiers.
-
     - `dbi-resource-id` - Accepts identifiers of source DB instances.
-
     - `snapshot-type` - Accepts types of DB snapshots.
-
     - `engine` - Accepts names of database engines.
     """
     max_records: int | None = ...
@@ -6501,7 +6231,6 @@ class DescribeDBSnapshotsInputDict(TypedDict, total=False):
     Constraints:
 
     - If supplied, must match the identifier of an existing DBSnapshot.
-
     - If this identifier is for an automated snapshot, the `SnapshotType`
       parameter must also be specified.
     """
@@ -6526,7 +6255,7 @@ class DescribeDBSnapshotsInputDict(TypedDict, total=False):
 
       For information about Amazon Web Services Backup, see the [*Amazon Web
       Services Backup Developer
-      Guide.*](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)
+    Guide.*](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)
 
       The `awsbackup` type does not apply to Aurora.
 
@@ -6551,13 +6280,9 @@ class DescribeDBSnapshotsInputDict(TypedDict, total=False):
 
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       Amazon Resource Names (ARNs).
-
     - `db-snapshot-id` - Accepts DB snapshot identifiers.
-
     - `dbi-resource-id` - Accepts identifiers of source DB instances.
-
     - `snapshot-type` - Accepts types of DB snapshots.
-
     - `engine` - Accepts names of database engines.
     """
     max_records: int | None
@@ -6650,7 +6375,6 @@ class DescribeDBSnapshotTenantDatabasesInput(_SerdeShape):
 
     - If you specify this parameter, the value must match the ID of an
       existing DB snapshot.
-
     - If you specify an automatic snapshot, you must also specify
       `SnapshotType`.
     """
@@ -6659,18 +6383,14 @@ class DescribeDBSnapshotTenantDatabasesInput(_SerdeShape):
     The type of DB snapshots to be returned. You can specify one of the
     following values:
 
-    - `automated` -- All DB snapshots that have been automatically taken by
+    - `automated` – All DB snapshots that have been automatically taken by
       Amazon RDS for my Amazon Web Services account.
-
-    - `manual` -- All DB snapshots that have been taken by my Amazon Web
+    - `manual` – All DB snapshots that have been taken by my Amazon Web
       Services account.
-
-    - `shared` -- All manual DB snapshots that have been shared to my Amazon
+    - `shared` – All manual DB snapshots that have been shared to my Amazon
       Web Services account.
-
-    - `public` -- All DB snapshots that have been marked as public.
-
-    - `awsbackup` -- All DB snapshots managed by the Amazon Web Services
+    - `public` – All DB snapshots that have been marked as public.
+    - `awsbackup` – All DB snapshots managed by the Amazon Web Services
       Backup service.
     """
     filters: list[Filter] | None = ...
@@ -6682,21 +6402,16 @@ class DescribeDBSnapshotTenantDatabasesInput(_SerdeShape):
     - `tenant-db-name` - Tenant database names. The results list only
       includes information about the tenant databases that match these
       tenant DB names.
-
     - `tenant-database-resource-id` - Tenant database resource identifiers.
       The results list only includes information about the tenant databases
       contained within the DB snapshots.
-
     - `dbi-resource-id` - DB instance resource identifiers. The results list
       only includes information about snapshots containing tenant databases
       contained within the DB instances identified by these resource
       identifiers.
-
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       Amazon Resource Names (ARNs).
-
     - `db-snapshot-id` - Accepts DB snapshot identifiers.
-
     - `snapshot-type` - Accepts types of DB snapshots.
     """
     max_records: int | None = ...
@@ -6737,7 +6452,6 @@ class DescribeDBSnapshotTenantDatabasesInputDict(TypedDict, total=False):
 
     - If you specify this parameter, the value must match the ID of an
       existing DB snapshot.
-
     - If you specify an automatic snapshot, you must also specify
       `SnapshotType`.
     """
@@ -6746,18 +6460,14 @@ class DescribeDBSnapshotTenantDatabasesInputDict(TypedDict, total=False):
     The type of DB snapshots to be returned. You can specify one of the
     following values:
 
-    - `automated` -- All DB snapshots that have been automatically taken by
+    - `automated` – All DB snapshots that have been automatically taken by
       Amazon RDS for my Amazon Web Services account.
-
-    - `manual` -- All DB snapshots that have been taken by my Amazon Web
+    - `manual` – All DB snapshots that have been taken by my Amazon Web
       Services account.
-
-    - `shared` -- All manual DB snapshots that have been shared to my Amazon
+    - `shared` – All manual DB snapshots that have been shared to my Amazon
       Web Services account.
-
-    - `public` -- All DB snapshots that have been marked as public.
-
-    - `awsbackup` -- All DB snapshots managed by the Amazon Web Services
+    - `public` – All DB snapshots that have been marked as public.
+    - `awsbackup` – All DB snapshots managed by the Amazon Web Services
       Backup service.
     """
     filters: Sequence[Filter | FilterDict] | None
@@ -6769,21 +6479,16 @@ class DescribeDBSnapshotTenantDatabasesInputDict(TypedDict, total=False):
     - `tenant-db-name` - Tenant database names. The results list only
       includes information about the tenant databases that match these
       tenant DB names.
-
     - `tenant-database-resource-id` - Tenant database resource identifiers.
       The results list only includes information about the tenant databases
       contained within the DB snapshots.
-
     - `dbi-resource-id` - DB instance resource identifiers. The results list
       only includes information about snapshots containing tenant databases
       contained within the DB instances identified by these resource
       identifiers.
-
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       Amazon Resource Names (ARNs).
-
     - `db-snapshot-id` - Accepts DB snapshot identifiers.
-
     - `snapshot-type` - Accepts types of DB snapshots.
     """
     max_records: int | None
@@ -6825,7 +6530,7 @@ class DescribeDBSnapshotTenantDatabasesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDBSubnetGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDBSubnetGroupsInput structure."""
 
     db_subnet_group_name: str | None = ...
     """The name of the DB subnet group to return details for."""
@@ -6901,7 +6606,7 @@ class DescribeDBSubnetGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeEngineDefaultClusterParametersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEngineDefaultClusterParametersInput structure."""
 
     db_parameter_group_family: str | None = ...
     """
@@ -6977,7 +6682,7 @@ class DescribeEngineDefaultClusterParametersOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeEngineDefaultParametersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEngineDefaultParametersInput structure."""
 
     db_parameter_group_family: str | None = ...
     """
@@ -6986,103 +6691,54 @@ class DescribeEngineDefaultParametersInput(_SerdeShape):
     Valid Values:
 
     - `aurora-mysql5.7`
-
     - `aurora-mysql8.0`
-
     - `aurora-postgresql10`
-
     - `aurora-postgresql11`
-
     - `aurora-postgresql12`
-
     - `aurora-postgresql13`
-
     - `aurora-postgresql14`
-
     - `custom-oracle-ee-19`
-
     - `custom-oracle-ee-cdb-19`
-
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb10.2`
-
     - `mariadb10.3`
-
     - `mariadb10.4`
-
     - `mariadb10.5`
-
     - `mariadb10.6`
-
     - `mysql5.7`
-
     - `mysql8.0`
-
     - `oracle-ee-19`
-
     - `oracle-ee-cdb-19`
-
     - `oracle-ee-cdb-21`
-
     - `oracle-se2-19`
-
     - `oracle-se2-cdb-19`
-
     - `oracle-se2-cdb-21`
-
     - `postgres10`
-
     - `postgres11`
-
     - `postgres12`
-
     - `postgres13`
-
     - `postgres14`
-
     - `sqlserver-ee-11.0`
-
     - `sqlserver-ee-12.0`
-
     - `sqlserver-ee-13.0`
-
     - `sqlserver-ee-14.0`
-
     - `sqlserver-ee-15.0`
-
     - `sqlserver-ex-11.0`
-
     - `sqlserver-ex-12.0`
-
     - `sqlserver-ex-13.0`
-
     - `sqlserver-ex-14.0`
-
     - `sqlserver-ex-15.0`
-
     - `sqlserver-se-11.0`
-
     - `sqlserver-se-12.0`
-
     - `sqlserver-se-13.0`
-
     - `sqlserver-se-14.0`
-
     - `sqlserver-se-15.0`
-
     - `sqlserver-web-11.0`
-
     - `sqlserver-web-12.0`
-
     - `sqlserver-web-13.0`
-
     - `sqlserver-web-14.0`
-
     - `sqlserver-web-15.0`
     """
     filters: list[Filter] | None = ...
@@ -7121,103 +6777,54 @@ class DescribeEngineDefaultParametersInputDict(TypedDict, total=False):
     Valid Values:
 
     - `aurora-mysql5.7`
-
     - `aurora-mysql8.0`
-
     - `aurora-postgresql10`
-
     - `aurora-postgresql11`
-
     - `aurora-postgresql12`
-
     - `aurora-postgresql13`
-
     - `aurora-postgresql14`
-
     - `custom-oracle-ee-19`
-
     - `custom-oracle-ee-cdb-19`
-
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb10.2`
-
     - `mariadb10.3`
-
     - `mariadb10.4`
-
     - `mariadb10.5`
-
     - `mariadb10.6`
-
     - `mysql5.7`
-
     - `mysql8.0`
-
     - `oracle-ee-19`
-
     - `oracle-ee-cdb-19`
-
     - `oracle-ee-cdb-21`
-
     - `oracle-se2-19`
-
     - `oracle-se2-cdb-19`
-
     - `oracle-se2-cdb-21`
-
     - `postgres10`
-
     - `postgres11`
-
     - `postgres12`
-
     - `postgres13`
-
     - `postgres14`
-
     - `sqlserver-ee-11.0`
-
     - `sqlserver-ee-12.0`
-
     - `sqlserver-ee-13.0`
-
     - `sqlserver-ee-14.0`
-
     - `sqlserver-ee-15.0`
-
     - `sqlserver-ex-11.0`
-
     - `sqlserver-ex-12.0`
-
     - `sqlserver-ex-13.0`
-
     - `sqlserver-ex-14.0`
-
     - `sqlserver-ex-15.0`
-
     - `sqlserver-se-11.0`
-
     - `sqlserver-se-12.0`
-
     - `sqlserver-se-13.0`
-
     - `sqlserver-se-14.0`
-
     - `sqlserver-se-15.0`
-
     - `sqlserver-web-11.0`
-
     - `sqlserver-web-12.0`
-
     - `sqlserver-web-13.0`
-
     - `sqlserver-web-14.0`
-
     - `sqlserver-web-15.0`
     """
     filters: Sequence[Filter | FilterDict] | None
@@ -7265,7 +6872,7 @@ class DescribeEngineDefaultParametersOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeEventCategoriesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventCategoriesInput structure."""
 
     source_type: str | None = ...
     """
@@ -7273,8 +6880,7 @@ class DescribeEventCategoriesInput(_SerdeShape):
     specify `db-proxy`.
 
     Valid Values: `db-instance` | `db-cluster` | `db-parameter-group` |
-    `db-security-group` | `db-snapshot` | `db-cluster-snapshot` |
-    `db-proxy`
+    `db-security-group` | `db-snapshot` | `db-cluster-snapshot` | `db-proxy`
     """
     filters: list[Filter] | None = ...
     """This parameter isn't currently supported."""
@@ -7288,8 +6894,7 @@ class DescribeEventCategoriesInputDict(TypedDict, total=False):
     specify `db-proxy`.
 
     Valid Values: `db-instance` | `db-cluster` | `db-parameter-group` |
-    `db-security-group` | `db-snapshot` | `db-cluster-snapshot` |
-    `db-proxy`
+    `db-security-group` | `db-snapshot` | `db-cluster-snapshot` | `db-proxy`
     """
     filters: Sequence[Filter | FilterDict] | None
     """This parameter isn't currently supported."""
@@ -7310,7 +6915,7 @@ class DescribeEventCategoriesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeEventsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventsInput structure."""
 
     source_identifier: str | None = ...
     """
@@ -7320,28 +6925,20 @@ class DescribeEventsInput(_SerdeShape):
     Constraints:
 
     - If `SourceIdentifier` is supplied, `SourceType` must also be provided.
-
     - If the source type is a DB instance, a `DBInstanceIdentifier` value
       must be supplied.
-
     - If the source type is a DB cluster, a `DBClusterIdentifier` value must
       be supplied.
-
     - If the source type is a DB parameter group, a `DBParameterGroupName`
       value must be supplied.
-
     - If the source type is a DB security group, a `DBSecurityGroupName`
       value must be supplied.
-
     - If the source type is a DB snapshot, a `DBSnapshotIdentifier` value
       must be supplied.
-
     - If the source type is a DB cluster snapshot, a
       `DBClusterSnapshotIdentifier` value must be supplied.
-
     - If the source type is an RDS Proxy, a `DBProxyName` value must be
       supplied.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
     """
     source_type: str | None = ...
@@ -7407,28 +7004,20 @@ class DescribeEventsInputDict(TypedDict, total=False):
     Constraints:
 
     - If `SourceIdentifier` is supplied, `SourceType` must also be provided.
-
     - If the source type is a DB instance, a `DBInstanceIdentifier` value
       must be supplied.
-
     - If the source type is a DB cluster, a `DBClusterIdentifier` value must
       be supplied.
-
     - If the source type is a DB parameter group, a `DBParameterGroupName`
       value must be supplied.
-
     - If the source type is a DB security group, a `DBSecurityGroupName`
       value must be supplied.
-
     - If the source type is a DB snapshot, a `DBSnapshotIdentifier` value
       must be supplied.
-
     - If the source type is a DB cluster snapshot, a
       `DBClusterSnapshotIdentifier` value must be supplied.
-
     - If the source type is an RDS Proxy, a `DBProxyName` value must be
       supplied.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
     """
     source_type: str | None
@@ -7508,7 +7097,7 @@ class DescribeEventsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeEventSubscriptionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventSubscriptionsInput structure."""
 
     subscription_name: str | None = ...
     """
@@ -7617,15 +7206,10 @@ class DescribeExportTasksInput(_SerdeShape):
       statuses are the following:
 
       - `canceled`
-
       - `canceling`
-
       - `complete`
-
       - `failed`
-
       - `in_progress`
-
       - `starting`
     """
     marker: str | None = ...
@@ -7679,15 +7263,10 @@ class DescribeExportTasksInputDict(TypedDict, total=False):
       statuses are the following:
 
       - `canceled`
-
       - `canceling`
-
       - `complete`
-
       - `failed`
-
       - `in_progress`
-
       - `starting`
     """
     marker: str | None
@@ -7913,7 +7492,7 @@ class DescribeIntegrationsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeOptionGroupOptionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeOptionGroupOptionsInput structure."""
 
     engine_name: str | None = ...
     """
@@ -7922,31 +7501,18 @@ class DescribeOptionGroupOptionsInput(_SerdeShape):
     Valid Values:
 
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     major_engine_version: str | None = ...
@@ -7984,31 +7550,18 @@ class DescribeOptionGroupOptionsInputDict(TypedDict, total=False):
     Valid Values:
 
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     major_engine_version: str | None
@@ -8038,7 +7591,7 @@ class DescribeOptionGroupOptionsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeOptionGroupOptionsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeOptionGroupOptionsOutput structure."""
 
     option_group_options: list[OptionGroupOption] | None = ...
     """List of available option group options."""
@@ -8058,7 +7611,7 @@ class DescribeOptionGroupOptionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeOptionGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeOptionGroupsInput structure."""
 
     option_group_name: str | None = ...
     """
@@ -8092,31 +7645,18 @@ class DescribeOptionGroupsInput(_SerdeShape):
     Valid Values:
 
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     major_engine_version: str | None = ...
@@ -8161,31 +7701,18 @@ class DescribeOptionGroupsInputDict(TypedDict, total=False):
     Valid Values:
 
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     major_engine_version: str | None
@@ -8217,7 +7744,7 @@ class DescribeOptionGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeOrderableDBInstanceOptionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeOrderableDBInstanceOptionsInput structure."""
 
     engine: str | None = ...
     """
@@ -8226,43 +7753,24 @@ class DescribeOrderableDBInstanceOptionsInput(_SerdeShape):
     Valid Values:
 
     - `aurora-mysql`
-
     - `aurora-postgresql`
-
     - `custom-oracle-ee`
-
     - `custom-oracle-ee-cdb`
-
     - `custom-oracle-se2`
-
     - `custom-oracle-se2-cdb`
-
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     engine_version: str | None = ...
@@ -8332,43 +7840,24 @@ class DescribeOrderableDBInstanceOptionsInputDict(TypedDict, total=False):
     Valid Values:
 
     - `aurora-mysql`
-
     - `aurora-postgresql`
-
     - `custom-oracle-ee`
-
     - `custom-oracle-ee-cdb`
-
     - `custom-oracle-se2`
-
     - `custom-oracle-se2-cdb`
-
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     engine_version: str | None
@@ -8457,7 +7946,7 @@ class DescribeOrderableDBInstanceOptionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribePendingMaintenanceActionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribePendingMaintenanceActionsInput structure."""
 
     resource_identifier: str | None = ...
     """The ARN of a resource to return pending maintenance actions for."""
@@ -8471,7 +7960,6 @@ class DescribePendingMaintenanceActionsInput(_SerdeShape):
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs). The results list only includes pending
       maintenance actions for the DB clusters identified by these ARNs.
-
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       ARNs. The results list only includes pending maintenance actions for
       the DB instances identified by these ARNs.
@@ -8510,7 +7998,6 @@ class DescribePendingMaintenanceActionsInputDict(TypedDict, total=False):
     - `db-cluster-id` - Accepts DB cluster identifiers and DB cluster Amazon
       Resource Names (ARNs). The results list only includes pending
       maintenance actions for the DB clusters identified by these ARNs.
-
     - `db-instance-id` - Accepts DB instance identifiers and DB instance
       ARNs. The results list only includes pending maintenance actions for
       the DB instances identified by these ARNs.
@@ -8557,7 +8044,7 @@ class DescribePendingMaintenanceActionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeReservedDBInstancesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeReservedDBInstancesInput structure."""
 
     reserved_db_instance_id: str | None = ...
     """
@@ -8692,7 +8179,7 @@ class DescribeReservedDBInstancesInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeReservedDBInstancesOfferingsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeReservedDBInstancesOfferingsInput structure."""
 
     reserved_db_instances_offering_id: str | None = ...
     """
@@ -8857,7 +8344,7 @@ class DescribeReservedDBInstancesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeServerlessV2PlatformVersionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeServerlessV2PlatformVersionsInput structure."""
 
     serverless_v2_platform_version: str | None = ...
     """
@@ -8872,7 +8359,6 @@ class DescribeServerlessV2PlatformVersionsInput(_SerdeShape):
     Valid Values:
 
     - `aurora-mysql`
-
     - `aurora-postgresql`
     """
     filters: list[Filter] | None = ...
@@ -8921,7 +8407,6 @@ class DescribeServerlessV2PlatformVersionsInputDict(TypedDict, total=False):
     Valid Values:
 
     - `aurora-mysql`
-
     - `aurora-postgresql`
     """
     filters: Sequence[Filter | FilterDict] | None
@@ -8979,7 +8464,7 @@ class DescribeServerlessV2PlatformVersionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeSourceRegionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeSourceRegionsInput structure."""
 
     region_name: str | None = ...
     """
@@ -9083,7 +8568,7 @@ class DescribeTenantDatabasesInput(_SerdeShape):
     """
     The user-supplied tenant database name, which must match the name of an
     existing tenant database on the specified DB instance owned by your
-    Amazon Web Services account. This parameter isn't case-sensitive.
+    Amazon Web Services account. This parameter isn’t case-sensitive.
     """
     filters: list[Filter] | None = ...
     """
@@ -9094,9 +8579,7 @@ class DescribeTenantDatabasesInput(_SerdeShape):
     - `tenant-db-name` - Tenant database names. The results list only
       includes information about the tenant databases that match these
       tenant DB names.
-
     - `tenant-database-resource-id` - Tenant database resource identifiers.
-
     - `dbi-resource-id` - DB instance resource identifiers. The results list
       only includes information about the tenants contained within the DB
       instances identified by these resource identifiers.
@@ -9129,7 +8612,7 @@ class DescribeTenantDatabasesInputDict(TypedDict, total=False):
     """
     The user-supplied tenant database name, which must match the name of an
     existing tenant database on the specified DB instance owned by your
-    Amazon Web Services account. This parameter isn't case-sensitive.
+    Amazon Web Services account. This parameter isn’t case-sensitive.
     """
     filters: Sequence[Filter | FilterDict] | None
     """
@@ -9140,9 +8623,7 @@ class DescribeTenantDatabasesInputDict(TypedDict, total=False):
     - `tenant-db-name` - Tenant database names. The results list only
       includes information about the tenant databases that match these
       tenant DB names.
-
     - `tenant-database-resource-id` - Tenant database resource identifiers.
-
     - `dbi-resource-id` - DB instance resource identifiers. The results list
       only includes information about the tenants contained within the DB
       instances identified by these resource identifiers.
@@ -9188,7 +8669,7 @@ class DescribeTenantDatabasesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeValidDBInstanceModificationsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeValidDBInstanceModificationsInput structure."""
 
     db_instance_identifier: str | None = ...
     """The customer identifier or the ARN of your DB instance."""
@@ -9322,7 +8803,7 @@ class DoubleRange(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DownloadDBLogFilePortionInput(_SerdeShape):
-    """"""
+    """Dataclass for DownloadDBLogFilePortionInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -9337,7 +8818,7 @@ class DownloadDBLogFilePortionInput(_SerdeShape):
     """The name of the log file to be downloaded."""
     marker: str | None = ...
     """
-    The pagination token provided in the previous request or \"0\". If the
+    The pagination token provided in the previous request or "0". If the
     Marker parameter is specified the response includes only records beyond
     the marker until the end of the file or up to NumberOfLines.
     """
@@ -9354,19 +8835,16 @@ class DownloadDBLogFilePortionInput(_SerdeShape):
     - If neither Marker or NumberOfLines are specified, the entire log file
       is returned up to a maximum of 10000 lines, starting with the most
       recent log entries first.
-
     - If NumberOfLines is specified and Marker isn't specified, then the
       most recent lines from the end of the log file are returned.
-
-    - If Marker is specified as \"0\", then the specified number of lines
-      from the beginning of the log file are returned.
-
+    - If Marker is specified as "0", then the specified number of lines from
+      the beginning of the log file are returned.
     - You can download the log file in blocks of lines by specifying the
       size of the block using the NumberOfLines parameter, and by specifying
-      a value of \"0\" for the Marker parameter in your first request.
-      Include the Marker value returned in the response as the Marker value
-      for the next request, continuing until the AdditionalDataPending
-      response element returns false.
+      a value of "0" for the Marker parameter in your first request. Include
+      the Marker value returned in the response as the Marker value for the
+      next request, continuing until the AdditionalDataPending response
+      element returns false.
     """
 
 class DownloadDBLogFilePortionInputDict(TypedDict, total=False):
@@ -9385,7 +8863,7 @@ class DownloadDBLogFilePortionInputDict(TypedDict, total=False):
     """The name of the log file to be downloaded."""
     marker: str | None
     """
-    The pagination token provided in the previous request or \"0\". If the
+    The pagination token provided in the previous request or "0". If the
     Marker parameter is specified the response includes only records beyond
     the marker until the end of the file or up to NumberOfLines.
     """
@@ -9402,19 +8880,16 @@ class DownloadDBLogFilePortionInputDict(TypedDict, total=False):
     - If neither Marker or NumberOfLines are specified, the entire log file
       is returned up to a maximum of 10000 lines, starting with the most
       recent log entries first.
-
     - If NumberOfLines is specified and Marker isn't specified, then the
       most recent lines from the end of the log file are returned.
-
-    - If Marker is specified as \"0\", then the specified number of lines
-      from the beginning of the log file are returned.
-
+    - If Marker is specified as "0", then the specified number of lines from
+      the beginning of the log file are returned.
     - You can download the log file in blocks of lines by specifying the
       size of the block using the NumberOfLines parameter, and by specifying
-      a value of \"0\" for the Marker parameter in your first request.
-      Include the Marker value returned in the response as the Marker value
-      for the next request, continuing until the AdditionalDataPending
-      response element returns false.
+      a value of "0" for the Marker parameter in your first request. Include
+      the Marker value returned in the response as the Marker value for the
+      next request, continuing until the AdditionalDataPending response
+      element returns false.
     """
 
 @dataclass(kw_only=True)
@@ -9462,16 +8937,14 @@ class EC2SecurityGroup(_SerdeShape):
     This data type is used as a response element in the following actions:
 
     - `AuthorizeDBSecurityGroupIngress`
-
     - `DescribeDBSecurityGroups`
-
     - `RevokeDBSecurityGroupIngress`
     """
 
     status: str | None = ...
     """
     Provides the status of the EC2 security group. Status can be
-    \"authorizing\", \"authorized\", \"revoking\", and \"revoked\".
+    "authorizing", "authorized", "revoking", and "revoked".
     """
     ec2_security_group_name: str | None = ...
     """Specifies the name of the EC2 security group."""
@@ -9527,9 +9000,7 @@ class Endpoint(_SerdeShape):
     the following actions:
 
     - `CreateDBInstance`
-
     - `DescribeDBInstances`
-
     - `DeleteDBInstance`
 
     For the data structure that represents Amazon Aurora DB cluster
@@ -9633,11 +9104,11 @@ class EventSubscription(_SerdeShape):
 
     Constraints:
 
-    Can be one of the following: creating | modifying | deleting | active
-    | no-permission | topic-not-exist
+    Can be one of the following: creating | modifying | deleting | active |
+    no-permission | topic-not-exist
 
-    The status \"no-permission\" indicates that RDS no longer has permission
-    to post to the SNS topic. The status \"topic-not-exist\" indicates that
+    The status "no-permission" indicates that RDS no longer has permission
+    to post to the SNS topic. The status "topic-not-exist" indicates that
     the topic was deleted after the subscription was created.
     """
     subscription_creation_time: str | None = ...
@@ -9684,8 +9155,7 @@ class ExportTask(_SerdeShape):
     export_task_identifier: str | None = ...
     """
     A unique identifier for the snapshot or cluster export task. This ID
-    isn't an identifier for the Amazon S3 bucket where the data is
-    exported.
+    isn't an identifier for the Amazon S3 bucket where the data is exported.
     """
     source_arn: str | None = ...
     """
@@ -9699,15 +9169,12 @@ class ExportTask(_SerdeShape):
     Valid Values:
 
     - `database` - Export all the data from a specified database.
-
     - `database.table` *table-name* - Export a table of the snapshot or
       cluster. This format is valid only for RDS for MySQL, RDS for MariaDB,
       and Aurora MySQL.
-
     - `database.schema` *schema-name* - Export a database schema of the
       snapshot or cluster. This format is valid only for RDS for PostgreSQL
       and Aurora PostgreSQL.
-
     - `database.schema.table` *table-name* - Export a table of the database
       schema. This format is valid only for RDS for PostgreSQL and Aurora
       PostgreSQL.
@@ -9733,10 +9200,10 @@ class ExportTask(_SerdeShape):
     kms_key_id: str | None = ...
     """
     The key identifier of the Amazon Web Services KMS key that is used to
-    encrypt the data when it's exported to Amazon S3. The KMS key
-    identifier is its key ARN, key ID, alias ARN, or alias name. The IAM
-    role used for the export must have encryption and decryption permissions
-    to use this KMS key.
+    encrypt the data when it's exported to Amazon S3. The KMS key identifier
+    is its key ARN, key ID, alias ARN, or alias name. The IAM role used for
+    the export must have encryption and decryption permissions to use this
+    KMS key.
     """
     status: str | None = ...
     """
@@ -9744,15 +9211,10 @@ class ExportTask(_SerdeShape):
     following:
 
     - `CANCELED`
-
     - `CANCELING`
-
     - `COMPLETE`
-
     - `FAILED`
-
     - `IN_PROGRESS`
-
     - `STARTING`
     """
     percent_progress: int | None = ...
@@ -9792,7 +9254,7 @@ class ExportTaskNotFoundFault(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class FailoverDBClusterInput(_SerdeShape):
-    """"""
+    """Dataclass for FailoverDBClusterInput structure."""
 
     db_cluster_identifier: str | None = ...
     """
@@ -9987,21 +9449,18 @@ class FailoverState(_SerdeShape):
     The current status of the global cluster. Possible values are as
     follows:
 
-    - pending -- The service received a request to switch over or fail over
+    - pending – The service received a request to switch over or fail over
       the global cluster. The global cluster's primary DB cluster and the
       specified secondary DB cluster are being verified before the operation
       starts.
-
-    - failing-over -- Aurora is promoting the chosen secondary Aurora DB
+    - failing-over – Aurora is promoting the chosen secondary Aurora DB
       cluster to become the new primary DB cluster to fail over the global
       cluster.
-
-    - cancelling -- The request to switch over or fail over the global
+    - cancelling – The request to switch over or fail over the global
       cluster was cancelled and the primary Aurora DB cluster and the
       selected secondary Aurora DB cluster are returning to their previous
       states.
-
-    - switching-over -- This status covers the range of Aurora internal
+    - switching-over – This status covers the range of Aurora internal
       operations that take place during the switchover process, such as
       demoting the primary Aurora DB cluster, promoting the secondary Aurora
       DB cluster, and synchronizing replicas.
@@ -10042,19 +9501,12 @@ class Filter(_SerdeShape):
     The following actions can be filtered:
 
     - `DescribeDBCapacityReservations`
-
     - `DescribeDBClusterBacktracks`
-
     - `DescribeDBClusterEndpoints`
-
     - `DescribeDBClusters`
-
     - `DescribeDBInstances`
-
     - `DescribeDBRecommendations`
-
     - `DescribeDBShardGroups`
-
     - `DescribePendingMaintenanceActions`
     """
 
@@ -10112,10 +9564,8 @@ class GlobalCluster(_SerdeShape):
     database cluster. Possible values:
 
     - `none` - The global database cluster is not encrypted.
-
     - `sse-rds` - The global database cluster is encrypted using an Amazon
       Web Services owned KMS key.
-
     - `sse-kms` - The global database cluster is encrypted using a customer
       managed KMS key or Amazon Web Services managed KMS key.
     """

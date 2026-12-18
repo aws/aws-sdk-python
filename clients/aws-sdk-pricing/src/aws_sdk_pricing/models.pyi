@@ -13,6 +13,38 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import JsonString, UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "AttributeValue",
+    "DESCRIBE_SERVICES",
+    "DescribeServicesInput",
+    "DescribeServicesOutput",
+    "ExpiredNextTokenException",
+    "Filter",
+    "FilterType",
+    "GET_ATTRIBUTE_VALUES",
+    "GET_PRICE_LIST_FILE_URL",
+    "GET_PRODUCTS",
+    "GetAttributeValuesInput",
+    "GetAttributeValuesOutput",
+    "GetPriceListFileUrlInput",
+    "GetPriceListFileUrlOutput",
+    "GetProductsInput",
+    "GetProductsOutput",
+    "InternalErrorException",
+    "InvalidNextTokenException",
+    "InvalidParameterException",
+    "LIST_PRICE_LISTS",
+    "ListPriceListsInput",
+    "ListPriceListsOutput",
+    "NotFoundException",
+    "PriceList",
+    "ResourceNotFoundException",
+    "Service",
+    "ServiceError",
+    "ThrottlingException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -140,16 +172,12 @@ class Filter(_SerdeShape):
 
     - `TERM_MATCH`: Returns only products that match both the given filter
       field and the given value.
-
     - `EQUALS`: Returns products that have a field value exactly matching
       the provided value.
-
     - `CONTAINS`: Returns products where the field value contains the
       provided value as a substring.
-
     - `ANY_OF`: Returns products where the field value is any of the
       provided values.
-
     - `NONE_OF`: Returns products where the field value is not any of the
       provided values.
     """
@@ -187,16 +215,12 @@ class FilterDict(TypedDict, total=False):
 
     - `TERM_MATCH`: Returns only products that match both the given filter
       field and the given value.
-
     - `EQUALS`: Returns products that have a field value exactly matching
       the provided value.
-
     - `CONTAINS`: Returns products where the field value contains the
       provided value as a substring.
-
     - `ANY_OF`: Returns products where the field value is any of the
       provided values.
-
     - `NONE_OF`: Returns products where the field value is not any of the
       provided values.
     """

@@ -455,11 +455,11 @@ class S3TablesConfig(AwsConfig):
 
     request_checksum_calculation: RequestChecksumCalculation | None = None
     """
-    When to calculate checksums of request payloads: ``when_supported``
-    (the default) calculates them for every operation that supports request
-    checksums, and ``when_required`` only when the operation requires
-    one or an algorithm is set on the request, such as with
-    ``checksum_algorithm``. A checksum set on the request is sent as is.
+    When to calculate checksums of request payloads: ``when_supported`` (the
+    default) calculates them for every operation that supports request
+    checksums, and ``when_required`` only when the operation requires one or
+    an algorithm is set on the request, such as with ``checksum_algorithm``.
+    A checksum set on the request is sent as is.
     """
 
     _FIELDS: ClassVar[dict[str, FieldSpec]] = {
@@ -509,8 +509,9 @@ class S3TablesConfig(AwsConfig):
 
     def set_auth_scheme(self, scheme: AuthScheme[Any, Any, Any, Any]) -> None:
         """
-        Set an auth scheme implementation using its scheme ID. :param scheme:
-        The auth scheme to add or replace.
+        Set an auth scheme implementation using its scheme ID.
+
+        :param scheme: The auth scheme to add or replace.
         """
         auth_schemes = dict(self.auth_schemes or {})
         auth_schemes[scheme.scheme_id] = scheme

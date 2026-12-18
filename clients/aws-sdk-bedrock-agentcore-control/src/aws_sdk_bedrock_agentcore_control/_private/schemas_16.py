@@ -20,12 +20,9 @@ _d = "description"
 _mem = "member"
 _sVm = "smithy.api#enumValue"
 _smi = "smithy.api#default"
-_smit = "smithy.api#sensitive"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
 _DELETING = "DELETING"
@@ -83,7 +80,12 @@ _pEI = "policyEngineId"
 _pEA = "policyEngineArn"
 _rIe = "registryId"
 _rAeg = "registryArn"
+_CRIr = "CreateRegistryInput"
+_cCRR = "com.amazonaws.bedrockagentcorecontrol#CreateRegistryRequest"
 _aCp = "approvalConfiguration"
+_CROr = "CreateRegistryOutput"
+_cCRRo = "com.amazonaws.bedrockagentcorecontrol#CreateRegistryResponse"
+_CR = "CreateRegistry"
 _DRI = "DeleteRegistryInput"
 _cDRR = "com.amazonaws.bedrockagentcorecontrol#DeleteRegistryRequest"
 _RSe = "RegistryStatus"
@@ -217,10 +219,50 @@ _UGT = "UpdateGatewayTarget"
 _PEo = "PolicyEngine"
 _PEol = "PolicyEngines"
 _ABACC = "AmazonBedrockAgentCoreControl"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-_smithyapi = "smithy.api#cors"
+
+CREATE_REGISTRY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CRIr,
+    {_sSI: _cCRR, _smith: None},
+    (_n, _d, _aT, _aCu, _cT, _aCp),
+    (
+        (lambda: schemas.REGISTRY_NAME, 1),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.REGISTRY_AUTHORIZER_TYPE, 0),
+        (lambda: schemas.AUTHORIZER_CONFIGURATION, 0),
+        (lambda: schemas.CLIENT_TOKEN, 2),
+        (lambda: schemas.APPROVAL_CONFIGURATION, 0),
+    ),
+)
+
+CREATE_REGISTRY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CROr,
+    {_sSI: _cCRRo, _smithy: None},
+    (_rAeg,),
+    ((lambda: schemas.REGISTRY_ARN, 1),),
+)
+
+CREATE_REGISTRY: StaticOperationSchema = (
+    23,
+    n0,
+    _CR,
+    {_smithya: MappingProxyType({"code": 202, "method": "POST", "uri": "/registries"})},
+    CREATE_REGISTRY_INPUT,
+    CREATE_REGISTRY_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 DELETE_REGISTRY_INPUT: StaticSchema = (
     18,
@@ -1325,8 +1367,7 @@ AMAZON_BEDROCK_AGENT_CORE_CONTROL: StaticSchema = (
     n0,
     _ABACC,
     {
-        _aw: MappingProxyType({"name": "bedrock-agentcore"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Bedrock AgentCore Control",
                 "arnNamespace": "bedrock-agentcore",
@@ -1335,23 +1376,5 @@ AMAZON_BEDROCK_AGENT_CORE_CONTROL: StaticSchema = (
             }
         ),
         _aJ: None,
-        _smithyapi: MappingProxyType(
-            {
-                "additionalAllowedHeaders": (
-                    "*",
-                    "content-type",
-                    "x-amz-content-sha256",
-                    "x-amz-user-agent",
-                    "x-amzn-platform-id",
-                    "x-amzn-trace-id",
-                ),
-                "additionalExposedHeaders": (
-                    "x-amzn-errortype",
-                    "x-amzn-requestid",
-                    "x-amzn-trace-id",
-                ),
-                "maxAge": 86400,
-            }
-        ),
     },
 )

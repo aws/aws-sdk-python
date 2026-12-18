@@ -10,15 +10,14 @@ from . import schemas
 n0 = "com.amazonaws.ses"
 _EM = "ErrorMessage"
 _ASPE = "AccountSendingPausedException"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _HN = "HeaderName"
 _HV = "HeaderValue"
 _AHA = "AddHeaderAction"
-_sm = "smithy.api#required"
 _A = "Address"
 _AL = "AddressList"
 _me = "member"
@@ -217,11 +216,11 @@ ACCOUNT_SENDING_PAUSED_EXCEPTION: StaticSchema = (
     n0,
     _ASPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AccountSendingPausedException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_m,),
     ((ERROR_MESSAGE, 0),),
@@ -251,9 +250,9 @@ ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _AEE,
     {
+        _aQE: MappingProxyType({"code": "AlreadyExists", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "AlreadyExists", "httpResponseCode": 400}),
     },
     (_N, _m),
     ((RULE_OR_RULE_SET_NAME, 0), (ERROR_MESSAGE, 0)),
@@ -496,9 +495,9 @@ CANNOT_DELETE_EXCEPTION: StaticSchema = (
     n0,
     _CDE,
     {
+        _aQE: MappingProxyType({"code": "CannotDelete", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "CannotDelete", "httpResponseCode": 400}),
     },
     (_N, _m),
     ((RULE_OR_RULE_SET_NAME, 0), (ERROR_MESSAGE, 0)),
@@ -541,9 +540,9 @@ LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _LEE,
     {
+        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 400}),
     },
     (_m,),
     ((ERROR_MESSAGE, 0),),
@@ -554,11 +553,11 @@ RULE_SET_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _RSDNEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "RuleSetDoesNotExist", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_N, _m),
     ((RULE_OR_RULE_SET_NAME, 0), (ERROR_MESSAGE, 0)),
@@ -620,11 +619,11 @@ CONFIGURATION_SET_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _CSAEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ConfigurationSetAlreadyExists", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _m),
     ((CONFIGURATION_SET_NAME, 0), (ERROR_MESSAGE, 0)),
@@ -653,11 +652,11 @@ CONFIGURATION_SET_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _CSDNEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ConfigurationSetDoesNotExist", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _m),
     ((CONFIGURATION_SET_NAME, 0), (ERROR_MESSAGE, 0)),
@@ -670,11 +669,11 @@ CONFIGURATION_SET_SENDING_PAUSED_EXCEPTION: StaticSchema = (
     n0,
     _CSSPE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ConfigurationSetSendingPausedException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _m),
     ((CONFIGURATION_SET_NAME, 0), (ERROR_MESSAGE, 0)),
@@ -730,11 +729,11 @@ INVALID_CONFIGURATION_SET_EXCEPTION: StaticSchema = (
     n0,
     _ICSE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidConfigurationSet", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_m,),
     ((ERROR_MESSAGE, 0),),
@@ -836,11 +835,11 @@ EVENT_DESTINATION_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _EDAEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventDestinationAlreadyExists", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _EDN, _m),
     ((CONFIGURATION_SET_NAME, 0), (EVENT_DESTINATION_NAME, 0), (ERROR_MESSAGE, 0)),
@@ -862,9 +861,9 @@ RULE_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _RDNEE,
     {
+        _aQE: MappingProxyType({"code": "RuleDoesNotExist", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "RuleDoesNotExist", "httpResponseCode": 400}),
     },
     (_N, _m),
     ((RULE_OR_RULE_SET_NAME, 0), (ERROR_MESSAGE, 0)),
@@ -875,11 +874,11 @@ TRACKING_OPTIONS_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     n0,
     _TODNEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TrackingOptionsDoesNotExistException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_CSN, _m),
     ((CONFIGURATION_SET_NAME, 0), (ERROR_MESSAGE, 0)),

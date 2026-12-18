@@ -213,11 +213,17 @@ _APL = "ApiPatternList"
 _CS = "CategoryString"
 _Con = "Confidence"
 _EI = "EntityId"
+_EAVS = "EventActorValueString"
+_EAR = "EventActorReference"
+_EAI = "EventActorId"
+_EAV = "EventActorValue"
 _De = "Description"
 _LTo = "LockToken"
 _Id = "Id"
-_RGS = "RuleGroupSummary"
-_TWD = "TimeWindowDay"
+_WACLS = "WebACLSummary"
+_SOo = "SortOrder"
+_ASC = "ASC"
+_DESC = "DESC"
 
 IP_SET_FORWARDED_IP_CONFIG: StaticSchema = (
     18,
@@ -1105,10 +1111,21 @@ CONFIDENCE: StaticSchema = (
 
 ENTITY_ID: StaticSchema = (3, n0, _EI, 0)
 
-RULE_GROUP_SUMMARY: StaticSchema = (
+EVENT_ACTOR_VALUE_STRING: StaticSchema = (3, n0, _EAVS, 0)
+
+EVENT_ACTOR_REFERENCE: StaticSchema = (
     18,
     n0,
-    _RGS,
+    _EAR,
+    0,
+    (_EAI, _EAV),
+    ((ENTITY_ID, 0), (EVENT_ACTOR_VALUE_STRING, 0)),
+)
+
+WEB_ACL_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _WACLS,
     0,
     (_N, _Id, _De, _LTo, _ARN),
     (
@@ -1120,4 +1137,11 @@ RULE_GROUP_SUMMARY: StaticSchema = (
     ),
 )
 
-TIME_WINDOW_DAY: StaticSchema = (7, n0, _TWD, 0)
+SORT_ORDER: StaticSchema = (
+    14,
+    n0,
+    _SOo,
+    0,
+    (_ASC, _DESC),
+    ((-1, {_sV: _ASC}), (-1, {_sV: _DESC})),
+)

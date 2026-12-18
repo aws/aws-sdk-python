@@ -19,7 +19,6 @@ _sc = "scope"
 _sC = "selectionCriteria"
 _FAILED = "FAILED"
 _sm = "smithy.api#default"
-_smi = "smithy.api#required"
 _n = "name"
 _t = "timestamp"
 _st = "state"
@@ -42,8 +41,6 @@ _dPE = "deletionProtectionEnabled"
 _lSN = "logStreamName"
 _cA = "createdAt"
 _rA = "roleArn"
-_qL = "queryLanguage"
-_qS = "queryString"
 _lGI = "logGroupIdentifiers"
 _sEc = "scheduleExpression"
 _ti = "timezone"
@@ -56,7 +53,6 @@ _dDN = "deliveryDestinationName"
 _dNe = "destinationName"
 _iN = "integrationName"
 _fN = "filterName"
-_qDI = "queryDefinitionId"
 _rAe = "resourceArn"
 _vEI = "vpcEndpointId"
 _oF = "outputFormat"
@@ -74,8 +70,6 @@ _mT = "metricTransformations"
 _aOTL = "applyOnTransformedLogs"
 _fSC = "fieldSelectionCriteria"
 _eSFD = "emitSystemFieldDimensions"
-_lGNo = "logGroupNames"
-_par = "parameters"
 _iT = "ingestionTime"
 _lSNo = "logStreamNames"
 _dDe = "deliveryDestination"
@@ -88,8 +82,14 @@ _iSn = "integrationStatus"
 _sTc = "scheduleType"
 _lTT = "lastTriggeredTime"
 _lES = "lastExecutionStatus"
+_LSQI = "ListScheduledQueriesInput"
+_cLSQR = "com.amazonaws.cloudwatchlogs#ListScheduledQueriesRequest"
 _SQSc = "ScheduledQuerySummary"
 _SQSL = "ScheduledQuerySummaryList"
+_LSQO = "ListScheduledQueriesOutput"
+_cLSQRo = "com.amazonaws.cloudwatchlogs#ListScheduledQueriesResponse"
+_sQ = "scheduledQueries"
+_LSQ = "ListScheduledQueries"
 _LSFSTIMR = "ListSourcesForS3TableIntegrationMaxResults"
 _LSFSTII = "ListSourcesForS3TableIntegrationInput"
 _cLSFSTIR = "com.amazonaws.cloudwatchlogs#ListSourcesForS3TableIntegrationRequest"
@@ -228,13 +228,44 @@ _PMFI = "PutMetricFilterInput"
 _cPMFR = "com.amazonaws.cloudwatchlogs#PutMetricFilterRequest"
 _PMFO = "PutMetricFilterOutput"
 _PMF = "PutMetricFilter"
-_PQDI = "PutQueryDefinitionInput"
-_cPQDR = "com.amazonaws.cloudwatchlogs#PutQueryDefinitionRequest"
-_cTl = "clientToken"
-_sTm = "smithy.api#idempotencyToken"
-_PQDO = "PutQueryDefinitionOutput"
-_cPQDRo = "com.amazonaws.cloudwatchlogs#PutQueryDefinitionResponse"
-_PQD = "PutQueryDefinition"
+
+LIST_SCHEDULED_QUERIES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LSQI,
+    {_sSI: _cLSQR, _smit: None},
+    (_mR, _nT, _st, _sTc),
+    (
+        (lambda: schemas.LIST_SCHEDULED_QUERIES_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.SCHEDULED_QUERY_STATE, 0),
+        (lambda: schemas.SCHEDULE_TYPE, 0),
+    ),
+)
+
+LIST_SCHEDULED_QUERIES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LSQO,
+    {_sSI: _cLSQRo, _smith: None},
+    (_nT, _sQ),
+    ((lambda: schemas.NEXT_TOKEN, 0), (lambda: SCHEDULED_QUERY_SUMMARY_LIST, 0)),
+)
+
+LIST_SCHEDULED_QUERIES: StaticOperationSchema = (
+    23,
+    n0,
+    _LSQ,
+    0,
+    LIST_SCHEDULED_QUERIES_INPUT,
+    LIST_SCHEDULED_QUERIES_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 SCHEDULED_QUERY_SUMMARY: StaticSchema = (
     18,
@@ -1091,47 +1122,6 @@ PUT_METRIC_FILTER: StaticOperationSchema = (
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.OPERATION_ABORTED_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
-    ),
-)
-
-PUT_QUERY_DEFINITION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PQDI,
-    {_sSI: _cPQDR, _smit: None},
-    (_qL, _n, _qDI, _lGNo, _qS, _cTl, _par),
-    (
-        (lambda: schemas.QUERY_LANGUAGE, 0),
-        (lambda: schemas.QUERY_DEFINITION_NAME, 1),
-        (lambda: schemas.QUERY_ID, 0),
-        (lambda: schemas.LOG_GROUP_NAMES, 0),
-        (lambda: schemas.QUERY_DEFINITION_STRING, 1),
-        (lambda: schemas.CLIENT_TOKEN, 2),
-        (lambda: schemas.QUERY_PARAMETER_LIST, 0),
-    ),
-)
-
-PUT_QUERY_DEFINITION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PQDO,
-    {_sSI: _cPQDRo, _smith: None},
-    (_qDI,),
-    ((lambda: schemas.QUERY_ID, 0),),
-)
-
-PUT_QUERY_DEFINITION: StaticOperationSchema = (
-    23,
-    n0,
-    _PQD,
-    0,
-    PUT_QUERY_DEFINITION_INPUT,
-    PUT_QUERY_DEFINITION_OUTPUT,
-    (
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
     ),

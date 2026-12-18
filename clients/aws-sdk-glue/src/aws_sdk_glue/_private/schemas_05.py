@@ -66,7 +66,6 @@ _CTre = "CreationTime"
 _ALL = "ALL"
 _NONE = "NONE"
 _Dat = "Database"
-_ADO = "AdditionalDeltaOptions"
 _AHO = "AdditionalHudiOptions"
 _PKa = "PartitionKeys"
 _DISTINCT = "DISTINCT"
@@ -88,7 +87,6 @@ _sn = "snappy"
 _Compr = "Compression"
 _NTP = "NumberTargetPartitions"
 _For = "Format"
-_SDS = "S3DeltaSource"
 _SDT = "S3DirectTarget"
 _PCT = "ParquetCompressionType"
 _LZO = "LZO"
@@ -250,6 +248,12 @@ _vC = "vpcConfiguration"
 _cC = "compactionConfiguration"
 _rC = "retentionConfiguration"
 _oFDC = "orphanFileDeletionConfiguration"
+_CSon = "ConfigurationSource"
+_CATALOG = "CATALOG"
+_ca = "catalog"
+_TABLE = "TABLE"
+_tab = "table"
+_dH = "dpuHours"
 _BGTOO = "BatchGetTableOptimizerOutput"
 _cBGTORo = "com.amazonaws.glue#BatchGetTableOptimizerResponse"
 _TOa = "TableOptimizers"
@@ -261,21 +265,6 @@ _RST = "ResourceShareType"
 _FOREIGN = "FOREIGN"
 _FEDERATED = "FEDERATED"
 _BNo = "BooleanNullable"
-
-S3_DELTA_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _SDS,
-    0,
-    (_N, _Path, _ADO, _AO, _OS),
-    (
-        (lambda: schemas.NODE_NAME, 1),
-        (lambda: schemas.ENCLOSED_IN_STRING_PROPERTIES, 1),
-        (lambda: schemas.ADDITIONAL_OPTIONS, 0),
-        (lambda: schemas.S3_DIRECT_SOURCE_ADDITIONAL_OPTIONS, 0),
-        (lambda: schemas.GLUE_SCHEMAS, 0),
-    ),
-)
 
 S3_DIRECT_TARGET: StaticSchema = (
     18,
@@ -1199,6 +1188,17 @@ TABLE_OPTIMIZER_CONFIGURATION: StaticSchema = (
         (ORPHAN_FILE_DELETION_CONFIGURATION, 0),
     ),
 )
+
+CONFIGURATION_SOURCE: StaticSchema = (
+    14,
+    n0,
+    _CSon,
+    0,
+    (_CATALOG, _TABLE),
+    ((-1, {_sV: _ca}), (-1, {_sV: _tab})),
+)
+
+DPU_HOURS: StaticSchema = (10, n0, _dH, {_smit: 0})
 
 FEDERATION_IDENTIFIER: StaticSchema = (3, n0, _FI, 0)
 

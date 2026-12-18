@@ -116,6 +116,7 @@ _cCIR = "com.amazonaws.sagemaker#CreateImageRequest"
 _CIO = "CreateImageOutput"
 _cCIRo = "com.amazonaws.sagemaker#CreateImageResponse"
 _CIr = "CreateImage"
+_SMIVAag = "SageMakerImageVersionAliases"
 _IBI = "ImageBaseImage"
 _Hor = "Horovod"
 _JTo = "JobType"
@@ -325,7 +326,6 @@ _CIRr = "CreateInferenceRouter"
 _IS__ = "IN_SERVICE"
 _ISm = "ImageStatus"
 _ICSn = "InferenceComponentStatus"
-_IESR = "InferenceExperimentStatusReason"
 
 HYPER_PARAMETER_TRAINING_JOB_DEFINITIONS: StaticSchema = (
     16,
@@ -449,6 +449,15 @@ CREATE_IMAGE: StaticOperationSchema = (
     (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
 )
 
+SAGE_MAKER_IMAGE_VERSION_ALIASES: StaticSchema = (
+    16,
+    n0,
+    _SMIVAag,
+    0,
+    (_me,),
+    ((lambda: schemas.SAGE_MAKER_IMAGE_VERSION_ALIAS, 0),),
+)
+
 IMAGE_BASE_IMAGE: StaticSchema = (3, n0, _IBI, 0)
 
 HOROVOD: StaticSchema = (2, n0, _Hor, 0)
@@ -496,7 +505,7 @@ CREATE_IMAGE_VERSION_INPUT: StaticSchema = (
         (IMAGE_BASE_IMAGE, {_sO: None, _s: None}),
         (lambda: schemas.CLIENT_TOKEN, {_sO: None, _sT: None, _s: None}),
         (lambda: schemas.IMAGE_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.SAGE_MAKER_IMAGE_VERSION_ALIASES, 0),
+        (SAGE_MAKER_IMAGE_VERSION_ALIASES, 0),
         (VENDOR_GUIDANCE, 0),
         (JOB_TYPE, 0),
         (ML_FRAMEWORK, 0),
@@ -1390,5 +1399,3 @@ INFERENCE_COMPONENT_STATUS: StaticSchema = (
         (-1, {_sV: _Del}),
     ),
 )
-
-INFERENCE_EXPERIMENT_STATUS_REASON: StaticSchema = (3, n0, _IESR, 0)

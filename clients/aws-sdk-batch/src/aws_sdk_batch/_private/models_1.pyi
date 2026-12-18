@@ -128,12 +128,10 @@ class TaskContainerDependency(_SerdeShape):
     - `START` - This condition emulates the behavior of links and volumes
       today. It validates that a dependent container is started before
       permitting other containers to start.
-
     - `COMPLETE` - This condition validates that a dependent container runs
       to completion (exits) before permitting other containers to start.
       This can be useful for nonessential containers that run a script and
       then exit. This condition can't be set on an essential container.
-
     - `SUCCESS` - This condition is the same as `COMPLETE`, but it also
       requires that the container exits with a zero status. This condition
       can't be set on an essential container.
@@ -152,12 +150,10 @@ class TaskContainerDependencyDict(TypedDict, total=False):
     - `START` - This condition emulates the behavior of links and volumes
       today. It validates that a dependent container is started before
       permitting other containers to start.
-
     - `COMPLETE` - This condition validates that a dependent container runs
       to completion (exits) before permitting other containers to start.
       This can be useful for nonessential containers that run a script and
       then exit. This condition can't be set on an essential container.
-
     - `SUCCESS` - This condition is the same as `COMPLETE`, but it also
       requires that the container exits with a zero status. This condition
       can't be set on an essential container.
@@ -169,15 +165,15 @@ class TaskContainerDetails(_SerdeShape):
 
     command: list[str] | None = ...
     """
-    The command that's passed to the container. This parameter maps to
-    `Cmd` in the [Create a
+    The command that's passed to the container. This parameter maps to `Cmd`
+    in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `COMMAND`
     parameter to [docker
     run](https://docs.docker.com/engine/reference/run/). For more
     information, see
-    <https://docs.docker.com/engine/reference/builder/#cmd>.
+    [https://docs.docker.com/engine/reference/builder/#cmd](https://docs.docker.com/engine/reference/builder/#cmd).
     """
     depends_on: list[TaskContainerDependency] | None = ...
     """A list of containers that this container depends on."""
@@ -191,16 +187,16 @@ class TaskContainerDetails(_SerdeShape):
     to [docker run](https://docs.docker.com/engine/reference/run/).
 
     Warning:
-        We don't recommend using plaintext environment variables for sensitive
-        information, such as credential data.
+        We don't recommend using plaintext environment variables for
+        sensitive information, such as credential data.
     """
     essential: bool | None = ...
     """
     If the essential parameter of a container is marked as `true`, and that
     container fails or stops for any reason, all other containers that are
     part of the task are stopped. If the `essential` parameter of a
-    container is marked as false, its failure doesn't affect the rest of
-    the containers in a task. If this parameter is omitted, a container is
+    container is marked as false, its failure doesn't affect the rest of the
+    containers in a task. If this parameter is omitted, a container is
     assumed to be essential.
 
     All jobs must have at least one essential container. If you have an
@@ -232,8 +228,7 @@ class TaskContainerDetails(_SerdeShape):
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `IMAGE`
     parameter of the [*docker
-    run*](https://docs.docker.com/engine/reference/run/#security-configuration)
-    .
+    run*](https://docs.docker.com/engine/reference/run/#security-configuration).
     """
     linux_parameters: LinuxParameters | None = ...
     """
@@ -267,10 +262,10 @@ class TaskContainerDetails(_SerdeShape):
     *Docker documentation*.
 
     Note:
-        Amazon ECS currently supports a subset of the logging drivers available
-        to the Docker daemon (shown in the `LogConfiguration` data type).
-        Additional log drivers may be available in future releases of the Amazon
-        ECS container agent.
+        Amazon ECS currently supports a subset of the logging drivers
+        available to the Docker daemon (shown in the `LogConfiguration` data
+        type). Additional log drivers may be available in future releases of
+        the Amazon ECS container agent.
 
     This parameter requires version 1.18 of the Docker Remote API or greater
     on your container instance. To check the Docker Remote API version on
@@ -281,10 +276,10 @@ class TaskContainerDetails(_SerdeShape):
     Note:
         The Amazon ECS container agent running on a container instance must
         register the logging drivers available on that instance with the
-        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before containers
-        placed on that instance can use these log configuration options. For
-        more information, see [Amazon ECS container agent
-        configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before
+        containers placed on that instance can use these log configuration
+        options. For more information, see [Amazon ECS container agent
+    configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     mount_points: list[MountPoint] | None = ...
@@ -294,8 +289,8 @@ class TaskContainerDetails(_SerdeShape):
     This parameter maps to `Volumes` in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
-    API](https://docs.docker.com/engine/api/latest/) and the [\\--volume]()
-    option to [docker
+    API](https://docs.docker.com/engine/api/latest/) and the --volume option
+    to [docker
     run](https://docs.docker.com/engine/reference/run/#security-configuration).
 
     Windows containers can mount whole directories on the same drive as
@@ -316,8 +311,8 @@ class TaskContainerDetails(_SerdeShape):
     run](https://docs.docker.com/engine/reference/run/#security-configuration).
 
     Note:
-        This parameter is not supported for Windows containers or tasks run on
-        Fargate.
+        This parameter is not supported for Windows containers or tasks run
+        on Fargate.
     """
     readonly_root_filesystem: bool | None = ...
     """
@@ -377,30 +372,23 @@ class TaskContainerDetails(_SerdeShape):
     user: str | None = ...
     """
     The user to use inside the container. This parameter maps to User in the
-    Create a container section of the Docker Remote API and the \\--user
+    Create a container section of the Docker Remote API and the --user
     option to docker run.
 
     Note:
-        When running tasks using the `host` network mode, don't run containers
-        using the `root user (UID 0)`. We recommend using a non-root user for
-        better security.
+        When running tasks using the `host` network mode, don't run
+        containers using the `root user (UID 0)`. We recommend using a
+        non-root user for better security.
 
     You can specify the `user` using the following formats. If specifying a
     UID or GID, you must specify it as a positive integer.
 
     - `user`
-
     - `user:group`
-
     - `uid`
-
     - `uid:gid`
-
     - `user:gi`
-
     - `uid:group`
-
-    -
 
     Note:
         This parameter is not supported for Windows containers.
@@ -417,8 +405,8 @@ class TaskContainerDetails(_SerdeShape):
     killed if it doesn't exit normally on its own. The minimum value is 2
     seconds and the maximum value for Fargate is 120 seconds. If the
     parameter is not specified, the default value of 30 seconds is used. For
-    tasks that use the EC2 launch type, if the `stopTimeout` parameter
-    isn't specified, the value set for the Amazon ECS container agent
+    tasks that use the EC2 launch type, if the `stopTimeout` parameter isn't
+    specified, the value set for the Amazon ECS container agent
     configuration variable `ECS_CONTAINER_STOP_TIMEOUT` is used. If neither
     the `stopTimeout` parameter nor the `ECS_CONTAINER_STOP_TIMEOUT` agent
     configuration variable are set, then the default value of 30 seconds is
@@ -528,8 +516,8 @@ class TaskContainerProperties(_SerdeShape):
 
     command: list[str] | None = ...
     """
-    The command that's passed to the container. This parameter maps to
-    `Cmd` in the [Create a
+    The command that's passed to the container. This parameter maps to `Cmd`
+    in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `COMMAND`
@@ -551,8 +539,9 @@ class TaskContainerProperties(_SerdeShape):
     run](https://docs.docker.com/engine/reference/run/).
 
     Warning:
-        We don't recommend using plaintext environment variables for sensitive
-        information, such as credential data.
+        We don't recommend using plaintext environment variables for
+        sensitive information, such as credential data.
+
     Note:
         Environment variables cannot start with `AWS_BATCH`. This naming
         convention is reserved for variables that Batch sets.
@@ -562,8 +551,8 @@ class TaskContainerProperties(_SerdeShape):
     If the essential parameter of a container is marked as `true`, and that
     container fails or stops for any reason, all other containers that are
     part of the task are stopped. If the `essential` parameter of a
-    container is marked as false, its failure doesn't affect the rest of
-    the containers in a task. If this parameter is omitted, a container is
+    container is marked as false, its failure doesn't affect the rest of the
+    containers in a task. If this parameter is omitted, a container is
     assumed to be essential.
 
     All jobs must have at least one essential container. If you have an
@@ -595,8 +584,7 @@ class TaskContainerProperties(_SerdeShape):
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `IMAGE`
     parameter of the [*docker
-    run*](https://docs.docker.com/engine/reference/run/#security-configuration)
-    .
+    run*](https://docs.docker.com/engine/reference/run/#security-configuration).
     """
     linux_parameters: LinuxParameters | None = ...
     """
@@ -627,10 +615,10 @@ class TaskContainerProperties(_SerdeShape):
     *Docker documentation*.
 
     Note:
-        Amazon ECS currently supports a subset of the logging drivers available
-        to the Docker daemon (shown in the `LogConfiguration` data type).
-        Additional log drivers may be available in future releases of the Amazon
-        ECS container agent.
+        Amazon ECS currently supports a subset of the logging drivers
+        available to the Docker daemon (shown in the `LogConfiguration` data
+        type). Additional log drivers may be available in future releases of
+        the Amazon ECS container agent.
 
     This parameter requires version 1.18 of the Docker Remote API or greater
     on your container instance. To check the Docker Remote API version on
@@ -641,10 +629,10 @@ class TaskContainerProperties(_SerdeShape):
     Note:
         The Amazon ECS container agent running on a container instance must
         register the logging drivers available on that instance with the
-        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before containers
-        placed on that instance can use these log configuration options. For
-        more information, see [Amazon ECS container agent
-        configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before
+        containers placed on that instance can use these log configuration
+        options. For more information, see [Amazon ECS container agent
+    configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     mount_points: list[MountPoint] | None = ...
@@ -654,8 +642,8 @@ class TaskContainerProperties(_SerdeShape):
     This parameter maps to `Volumes` in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
-    API](https://docs.docker.com/engine/api/latest/) and the [\\--volume]()
-    option to [docker
+    API](https://docs.docker.com/engine/api/latest/) and the --volume option
+    to [docker
     run](https://docs.docker.com/engine/reference/run/#security-configuration).
 
     Windows containers can mount whole directories on the same drive as
@@ -679,8 +667,8 @@ class TaskContainerProperties(_SerdeShape):
     run](https://docs.docker.com/engine/reference/run/#security-configuration).
 
     Note:
-        This parameter is not supported for Windows containers or tasks run on
-        Fargate.
+        This parameter is not supported for Windows containers or tasks run
+        on Fargate.
     """
     readonly_root_filesystem: bool | None = ...
     """
@@ -740,27 +728,22 @@ class TaskContainerProperties(_SerdeShape):
     user: str | None = ...
     """
     The user to use inside the container. This parameter maps to User in the
-    Create a container section of the Docker Remote API and the \\--user
+    Create a container section of the Docker Remote API and the --user
     option to docker run.
 
     Note:
-        When running tasks using the `host` network mode, don't run containers
-        using the `root user (UID 0)`. We recommend using a non-root user for
-        better security.
+        When running tasks using the `host` network mode, don't run
+        containers using the `root user (UID 0)`. We recommend using a
+        non-root user for better security.
 
     You can specify the `user` using the following formats. If specifying a
     UID or GID, you must specify it as a positive integer.
 
     - `user`
-
     - `user:group`
-
     - `uid`
-
     - `uid:gid`
-
     - `user:gi`
-
     - `uid:group`
 
     Note:
@@ -778,8 +761,8 @@ class TaskContainerProperties(_SerdeShape):
     killed if it doesn't exit normally on its own. The minimum value is 2
     seconds and the maximum value for Fargate is 120 seconds. If the
     parameter is not specified, the default value of 30 seconds is used. For
-    tasks that use the EC2 launch type, if the `stopTimeout` parameter
-    isn't specified, the value set for the Amazon ECS container agent
+    tasks that use the EC2 launch type, if the `stopTimeout` parameter isn't
+    specified, the value set for the Amazon ECS container agent
     configuration variable `ECS_CONTAINER_STOP_TIMEOUT` is used. If neither
     the `stopTimeout` parameter nor the `ECS_CONTAINER_STOP_TIMEOUT` agent
     configuration variable are set, then the default value of 30 seconds is
@@ -791,8 +774,8 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
 
     command: Sequence[str] | None
     """
-    The command that's passed to the container. This parameter maps to
-    `Cmd` in the [Create a
+    The command that's passed to the container. This parameter maps to `Cmd`
+    in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `COMMAND`
@@ -814,8 +797,9 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     run](https://docs.docker.com/engine/reference/run/).
 
     Warning:
-        We don't recommend using plaintext environment variables for sensitive
-        information, such as credential data.
+        We don't recommend using plaintext environment variables for
+        sensitive information, such as credential data.
+
     Note:
         Environment variables cannot start with `AWS_BATCH`. This naming
         convention is reserved for variables that Batch sets.
@@ -825,8 +809,8 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     If the essential parameter of a container is marked as `true`, and that
     container fails or stops for any reason, all other containers that are
     part of the task are stopped. If the `essential` parameter of a
-    container is marked as false, its failure doesn't affect the rest of
-    the containers in a task. If this parameter is omitted, a container is
+    container is marked as false, its failure doesn't affect the rest of the
+    containers in a task. If this parameter is omitted, a container is
     assumed to be essential.
 
     All jobs must have at least one essential container. If you have an
@@ -858,8 +842,7 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     section of the [Docker Remote
     API](https://docs.docker.com/engine/api/latest/) and the `IMAGE`
     parameter of the [*docker
-    run*](https://docs.docker.com/engine/reference/run/#security-configuration)
-    .
+    run*](https://docs.docker.com/engine/reference/run/#security-configuration).
     """
     linux_parameters: LinuxParameters | LinuxParametersDict | None
     """
@@ -890,10 +873,10 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     *Docker documentation*.
 
     Note:
-        Amazon ECS currently supports a subset of the logging drivers available
-        to the Docker daemon (shown in the `LogConfiguration` data type).
-        Additional log drivers may be available in future releases of the Amazon
-        ECS container agent.
+        Amazon ECS currently supports a subset of the logging drivers
+        available to the Docker daemon (shown in the `LogConfiguration` data
+        type). Additional log drivers may be available in future releases of
+        the Amazon ECS container agent.
 
     This parameter requires version 1.18 of the Docker Remote API or greater
     on your container instance. To check the Docker Remote API version on
@@ -904,10 +887,10 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     Note:
         The Amazon ECS container agent running on a container instance must
         register the logging drivers available on that instance with the
-        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before containers
-        placed on that instance can use these log configuration options. For
-        more information, see [Amazon ECS container agent
-        configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before
+        containers placed on that instance can use these log configuration
+        options. For more information, see [Amazon ECS container agent
+    configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     mount_points: Sequence[MountPoint | MountPointDict] | None
@@ -917,8 +900,8 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     This parameter maps to `Volumes` in the [Create a
     container](https://docs.docker.com/engine/api/latest/#tag/Container/operation/ContainerCreate)
     section of the [Docker Remote
-    API](https://docs.docker.com/engine/api/latest/) and the [\\--volume]()
-    option to [docker
+    API](https://docs.docker.com/engine/api/latest/) and the --volume option
+    to [docker
     run](https://docs.docker.com/engine/reference/run/#security-configuration).
 
     Windows containers can mount whole directories on the same drive as
@@ -942,8 +925,8 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     run](https://docs.docker.com/engine/reference/run/#security-configuration).
 
     Note:
-        This parameter is not supported for Windows containers or tasks run on
-        Fargate.
+        This parameter is not supported for Windows containers or tasks run
+        on Fargate.
     """
     readonly_root_filesystem: bool | None
     """
@@ -1005,27 +988,22 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     user: str | None
     """
     The user to use inside the container. This parameter maps to User in the
-    Create a container section of the Docker Remote API and the \\--user
+    Create a container section of the Docker Remote API and the --user
     option to docker run.
 
     Note:
-        When running tasks using the `host` network mode, don't run containers
-        using the `root user (UID 0)`. We recommend using a non-root user for
-        better security.
+        When running tasks using the `host` network mode, don't run
+        containers using the `root user (UID 0)`. We recommend using a
+        non-root user for better security.
 
     You can specify the `user` using the following formats. If specifying a
     UID or GID, you must specify it as a positive integer.
 
     - `user`
-
     - `user:group`
-
     - `uid`
-
     - `uid:gid`
-
     - `user:gi`
-
     - `uid:group`
 
     Note:
@@ -1043,8 +1021,8 @@ class TaskContainerPropertiesDict(TypedDict, total=False):
     killed if it doesn't exit normally on its own. The minimum value is 2
     seconds and the maximum value for Fargate is 120 seconds. If the
     parameter is not specified, the default value of 30 seconds is used. For
-    tasks that use the EC2 launch type, if the `stopTimeout` parameter
-    isn't specified, the value set for the Amazon ECS container agent
+    tasks that use the EC2 launch type, if the `stopTimeout` parameter isn't
+    specified, the value set for the Amazon ECS container agent
     configuration variable `ECS_CONTAINER_STOP_TIMEOUT` is used. If neither
     the `stopTimeout` parameter nor the `ECS_CONTAINER_STOP_TIMEOUT` agent
     configuration variable are set, then the default value of 30 seconds is
@@ -1108,28 +1086,24 @@ class TerminateJobOutput(_SerdeShape):
 @dataclass(kw_only=True)
 class TerminateJobsErrorDetail(_SerdeShape):
     """
-    An object that contains the details of a job that couldn't be
-    terminated by a `TerminateJobs` operation.
+    An object that contains the details of a job that couldn't be terminated
+    by a `TerminateJobs` operation.
     """
 
     job: str | None = ...
     """The Batch job ID of the job that couldn't be terminated."""
     code: str | None = ...
     """
-    An error code that identifies the reason the job couldn't be
-    terminated. Valid values are:
+    An error code that identifies the reason the job couldn't be terminated.
+    Valid values are:
 
-    - `ValidationException` -- A job identifier in the request is malformed
+    - `ValidationException` – A job identifier in the request is malformed
       or isn't valid.
-
-    - `ClientException` -- The request failed because of a client error.
-
-    - `ThrottlingException` -- The request was throttled. Retry the request.
-
-    - `ServerException` -- An internal error occurred. Retry the request.
-
-    - `AccessDenied` -- The caller isn't authorized to perform the action
-      on the specified job.
+    - `ClientException` – The request failed because of a client error.
+    - `ThrottlingException` – The request was throttled. Retry the request.
+    - `ServerException` – An internal error occurred. Retry the request.
+    - `AccessDenied` – The caller isn't authorized to perform the action on
+      the specified job.
     """
     message: str | None = ...
     """A message that describes the reason the job couldn't be terminated."""
@@ -1238,17 +1212,13 @@ class TerminateServiceJobsErrorDetail(_SerdeShape):
     An error code that identifies the reason the service job couldn't be
     terminated. Valid values are:
 
-    - `ValidationException` -- A service job identifier in the request is
+    - `ValidationException` – A service job identifier in the request is
       malformed or isn't valid.
-
-    - `ClientException` -- The request failed because of a client error.
-
-    - `ThrottlingException` -- The request was throttled. Retry the request.
-
-    - `ServerException` -- An internal error occurred. Retry the request.
-
-    - `AccessDenied` -- The caller isn't authorized to perform the action
-      on the specified service job.
+    - `ClientException` – The request failed because of a client error.
+    - `ThrottlingException` – The request was throttled. Retry the request.
+    - `ServerException` – An internal error occurred. Retry the request.
+    - `AccessDenied` – The caller isn't authorized to perform the action on
+      the specified service job.
     """
     message: str | None = ...
     """
@@ -1330,15 +1300,14 @@ class Tmpfs(_SerdeShape):
     """
     The list of `tmpfs` volume mount options.
 
-    Valid values: \"`defaults`\" | \"`ro`\" | \"`rw`\" | \"`suid`\" |
-    \"`nosuid`\" | \"`dev`\" | \"`nodev`\" | \"`exec`\" | \"`noexec`\"
-    | \"`sync`\" | \"`async`\" | \"`dirsync`\" | \"`remount`\" |
-    \"`mand`\" | \"`nomand`\" | \"`atime`\" | \"`noatime`\" |
-    \"`diratime`\" | \"`nodiratime`\" | \"`bind`\" |
-    \"`rbind" | "unbindable" | "runbindable" | "private" | "rprivate" | "shared" | "rshared" | "slave" | "rslave" | "relatime`\"
-    | \"`norelatime`\" | \"`strictatime`\" | \"`nostrictatime`\" |
-    \"`mode`\" | \"`uid`\" | \"`gid`\" | \"`nr_inodes`\" |
-    \"`nr_blocks`\" | \"`mpol`\"
+    Valid values: "`defaults`" | "`ro`" | "`rw`" | "`suid`" | "`nosuid`" |
+    "`dev`" | "`nodev`" | "`exec`" | "`noexec`" | "`sync`" | "`async`" |
+    "`dirsync`" | "`remount`" | "`mand`" | "`nomand`" | "`atime`" |
+    "`noatime`" | "`diratime`" | "`nodiratime`" | "`bind`" |
+    "`rbind" | "unbindable" | "runbindable" | "private" | "rprivate" |
+    "shared" | "rshared" | "slave" | "rslave" | "relatime`"
+    | "`norelatime`" | "`strictatime`" | "`nostrictatime`" | "`mode`" |
+    "`uid`" | "`gid`" | "`nr_inodes`" | "`nr_blocks`" | "`mpol`"
     """
 
 class TmpfsDict(TypedDict, total=False):
@@ -1355,15 +1324,14 @@ class TmpfsDict(TypedDict, total=False):
     """
     The list of `tmpfs` volume mount options.
 
-    Valid values: \"`defaults`\" | \"`ro`\" | \"`rw`\" | \"`suid`\" |
-    \"`nosuid`\" | \"`dev`\" | \"`nodev`\" | \"`exec`\" | \"`noexec`\"
-    | \"`sync`\" | \"`async`\" | \"`dirsync`\" | \"`remount`\" |
-    \"`mand`\" | \"`nomand`\" | \"`atime`\" | \"`noatime`\" |
-    \"`diratime`\" | \"`nodiratime`\" | \"`bind`\" |
-    \"`rbind" | "unbindable" | "runbindable" | "private" | "rprivate" | "shared" | "rshared" | "slave" | "rslave" | "relatime`\"
-    | \"`norelatime`\" | \"`strictatime`\" | \"`nostrictatime`\" |
-    \"`mode`\" | \"`uid`\" | \"`gid`\" | \"`nr_inodes`\" |
-    \"`nr_blocks`\" | \"`mpol`\"
+    Valid values: "`defaults`" | "`ro`" | "`rw`" | "`suid`" | "`nosuid`" |
+    "`dev`" | "`nodev`" | "`exec`" | "`noexec`" | "`sync`" | "`async`" |
+    "`dirsync`" | "`remount`" | "`mand`" | "`nomand`" | "`atime`" |
+    "`noatime`" | "`diratime`" | "`nodiratime`" | "`bind`" |
+    "`rbind" | "unbindable" | "runbindable" | "private" | "rprivate" |
+    "shared" | "rshared" | "slave" | "rslave" | "relatime`"
+    | "`norelatime`" | "`strictatime`" | "`nostrictatime`" | "`mode`" |
+    "`uid`" | "`gid`" | "`nr_inodes`" | "`nr_blocks`" | "`mpol`"
     """
 
 @dataclass(kw_only=True)
@@ -1382,9 +1350,9 @@ class Ulimit(_SerdeShape):
     """The hard limit for the `ulimit` type."""
     name: str | None = ...
     """
-    The `type` of the `ulimit`. Valid values are: `core` | `cpu` | `data`
-    | `fsize` | `locks` | `memlock` | `msgqueue` | `nice` | `nofile`
-    | `nproc` | `rss` | `rtprio` | `rttime` | `sigpending` | `stack`.
+    The `type` of the `ulimit`. Valid values are: `core` | `cpu` | `data` |
+    `fsize` | `locks` | `memlock` | `msgqueue` | `nice` | `nofile` | `nproc`
+    | `rss` | `rtprio` | `rttime` | `sigpending` | `stack`.
     """
     soft_limit: int | None = ...
     """The soft limit for the `ulimit` type."""
@@ -1396,9 +1364,9 @@ class UlimitDict(TypedDict, total=False):
     """The hard limit for the `ulimit` type."""
     name: str | None
     """
-    The `type` of the `ulimit`. Valid values are: `core` | `cpu` | `data`
-    | `fsize` | `locks` | `memlock` | `msgqueue` | `nice` | `nofile`
-    | `nproc` | `rss` | `rtprio` | `rttime` | `sigpending` | `stack`.
+    The `type` of the `ulimit`. Valid values are: `core` | `cpu` | `data` |
+    `fsize` | `locks` | `memlock` | `msgqueue` | `nice` | `nofile` | `nproc`
+    | `rss` | `rtprio` | `rttime` | `sigpending` | `stack`.
     """
     soft_limit: int | None
     """The soft limit for the `ulimit` type."""
@@ -1468,10 +1436,11 @@ class UpdateComputeEnvironmentInput(_SerdeShape):
     `DISABLED` state don't scale out.
 
     Note:
-        Compute environments in a `DISABLED` state may continue to incur billing
-        charges, for example, if they have running instances due to jobs that
-        are still executing or a non-zero `minvCpus` setting. To prevent
-        additional charges, disable and delete the compute environment.
+        Compute environments in a `DISABLED` state may continue to incur
+        billing charges, for example, if they have running instances due to
+        jobs that are still executing or a non-zero `minvCpus` setting. To
+        prevent additional charges, disable and delete the compute
+        environment.
 
     When an instance is idle, the instance scales down to the `minvCpus`
     value. However, the instance size doesn't change. For example, consider
@@ -1484,9 +1453,8 @@ class UpdateComputeEnvironmentInput(_SerdeShape):
     The maximum number of vCPUs expected to be used for an unmanaged compute
     environment. Don't specify this parameter for a managed compute
     environment. This parameter is only used for fair-share scheduling to
-    reserve vCPU capacity for new share identifiers. If this parameter
-    isn't provided for a fair-share job queue, no vCPU capacity is
-    reserved.
+    reserve vCPU capacity for new share identifiers. If this parameter isn't
+    provided for a fair-share job queue, no vCPU capacity is reserved.
     """
     compute_resources: ComputeResourceUpdate | None = ...
     """
@@ -1506,13 +1474,13 @@ class UpdateComputeEnvironmentInput(_SerdeShape):
 
     Warning:
         If the compute environment has a service-linked role, it can't be
-        changed to use a regular IAM role. Likewise, if the compute environment
-        has a regular IAM role, it can't be changed to use a service-linked
-        role. To update the parameters for the compute environment that require
-        an infrastructure update to change, the **AWSServiceRoleForBatch**
-        service-linked role must be used. For more information, see [Updating
-        compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+        changed to use a regular IAM role. Likewise, if the compute
+        environment has a regular IAM role, it can't be changed to use a
+        service-linked role. To update the parameters for the compute
+        environment that require an infrastructure update to change, the
+        **AWSServiceRoleForBatch** service-linked role must be used. For
+        more information, see [Updating compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
         in the *Batch User Guide*.
 
     If your specified role has a path other than `/`, then you must either
@@ -1521,11 +1489,11 @@ class UpdateComputeEnvironmentInput(_SerdeShape):
 
     Note:
         Depending on how you created your Batch service role, its ARN might
-        contain the `service-role` path prefix. When you only specify the name
-        of the service role, Batch assumes that your ARN doesn't use the
-        `service-role` path prefix. Because of this, we recommend that you
-        specify the full ARN of your service role when you create compute
-        environments.
+        contain the `service-role` path prefix. When you only specify the
+        name of the service role, Batch assumes that your ARN doesn't use
+        the `service-role` path prefix. Because of this, we recommend that
+        you specify the full ARN of your service role when you create
+        compute environments.
     """
     update_policy: UpdatePolicy | None = ...
     """
@@ -1580,10 +1548,11 @@ class UpdateComputeEnvironmentInputDict(TypedDict, total=False):
     `DISABLED` state don't scale out.
 
     Note:
-        Compute environments in a `DISABLED` state may continue to incur billing
-        charges, for example, if they have running instances due to jobs that
-        are still executing or a non-zero `minvCpus` setting. To prevent
-        additional charges, disable and delete the compute environment.
+        Compute environments in a `DISABLED` state may continue to incur
+        billing charges, for example, if they have running instances due to
+        jobs that are still executing or a non-zero `minvCpus` setting. To
+        prevent additional charges, disable and delete the compute
+        environment.
 
     When an instance is idle, the instance scales down to the `minvCpus`
     value. However, the instance size doesn't change. For example, consider
@@ -1596,9 +1565,8 @@ class UpdateComputeEnvironmentInputDict(TypedDict, total=False):
     The maximum number of vCPUs expected to be used for an unmanaged compute
     environment. Don't specify this parameter for a managed compute
     environment. This parameter is only used for fair-share scheduling to
-    reserve vCPU capacity for new share identifiers. If this parameter
-    isn't provided for a fair-share job queue, no vCPU capacity is
-    reserved.
+    reserve vCPU capacity for new share identifiers. If this parameter isn't
+    provided for a fair-share job queue, no vCPU capacity is reserved.
     """
     compute_resources: ComputeResourceUpdate | ComputeResourceUpdateDict | None
     """
@@ -1618,13 +1586,13 @@ class UpdateComputeEnvironmentInputDict(TypedDict, total=False):
 
     Warning:
         If the compute environment has a service-linked role, it can't be
-        changed to use a regular IAM role. Likewise, if the compute environment
-        has a regular IAM role, it can't be changed to use a service-linked
-        role. To update the parameters for the compute environment that require
-        an infrastructure update to change, the **AWSServiceRoleForBatch**
-        service-linked role must be used. For more information, see [Updating
-        compute
-        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+        changed to use a regular IAM role. Likewise, if the compute
+        environment has a regular IAM role, it can't be changed to use a
+        service-linked role. To update the parameters for the compute
+        environment that require an infrastructure update to change, the
+        **AWSServiceRoleForBatch** service-linked role must be used. For
+        more information, see [Updating compute
+    environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
         in the *Batch User Guide*.
 
     If your specified role has a path other than `/`, then you must either
@@ -1633,11 +1601,11 @@ class UpdateComputeEnvironmentInputDict(TypedDict, total=False):
 
     Note:
         Depending on how you created your Batch service role, its ARN might
-        contain the `service-role` path prefix. When you only specify the name
-        of the service role, Batch assumes that your ARN doesn't use the
-        `service-role` path prefix. Because of this, we recommend that you
-        specify the full ARN of your service role when you create compute
-        environments.
+        contain the `service-role` path prefix. When you only specify the
+        name of the service role, Batch assumes that your ARN doesn't use
+        the `service-role` path prefix. Because of this, we recommend that
+        you specify the full ARN of your service role when you create
+        compute environments.
     """
     update_policy: UpdatePolicy | UpdatePolicyDict | None
     """
@@ -1798,18 +1766,18 @@ class UpdateJobQueueInput(_SerdeShape):
     """The name or the Amazon Resource Name (ARN) of the job queue."""
     state: str | None = ...
     """
-    Describes the queue's ability to accept new jobs. If the job queue
-    state is `ENABLED`, it can accept jobs. If the job queue state is
-    `DISABLED`, new jobs can't be added to the queue, but jobs already in
-    the queue can finish.
+    Describes the queue's ability to accept new jobs. If the job queue state
+    is `ENABLED`, it can accept jobs. If the job queue state is `DISABLED`,
+    new jobs can't be added to the queue, but jobs already in the queue can
+    finish.
     """
     scheduling_policy_arn: str | None = ...
     """
     Amazon Resource Name (ARN) of the fair-share scheduling policy. Once a
     job queue is created, the fair-share scheduling policy can be replaced
     but not removed. The format is
-    `aws:`*`Partition`*`:batch:`*`Region`*`:`*`Account`*`:scheduling-policy/`*`Name`*` `.
-    For example,
+    `aws:Partition:batch:Region:Account:scheduling-policy/Name `. For
+    example,
     `aws:aws:batch:us-west-2:123456789012:scheduling-policy/MySchedulingPolicy`.
     """
     priority: int | None = ...
@@ -1834,9 +1802,9 @@ class UpdateJobQueueInput(_SerdeShape):
     EC2 and Fargate compute environments can't be mixed.
 
     Note:
-        All compute environments that are associated with a job queue must share
-        the same architecture. Batch doesn't support mixing compute environment
-        architecture types in a single job queue.
+        All compute environments that are associated with a job queue must
+        share the same architecture. Batch doesn't support mixing compute
+        environment architecture types in a single job queue.
     """
     service_environment_order: list[ServiceEnvironmentOrder] | None = ...
     """
@@ -1860,18 +1828,18 @@ class UpdateJobQueueInputDict(TypedDict, total=False):
     """The name or the Amazon Resource Name (ARN) of the job queue."""
     state: str | None
     """
-    Describes the queue's ability to accept new jobs. If the job queue
-    state is `ENABLED`, it can accept jobs. If the job queue state is
-    `DISABLED`, new jobs can't be added to the queue, but jobs already in
-    the queue can finish.
+    Describes the queue's ability to accept new jobs. If the job queue state
+    is `ENABLED`, it can accept jobs. If the job queue state is `DISABLED`,
+    new jobs can't be added to the queue, but jobs already in the queue can
+    finish.
     """
     scheduling_policy_arn: str | None
     """
     Amazon Resource Name (ARN) of the fair-share scheduling policy. Once a
     job queue is created, the fair-share scheduling policy can be replaced
     but not removed. The format is
-    `aws:`*`Partition`*`:batch:`*`Region`*`:`*`Account`*`:scheduling-policy/`*`Name`*` `.
-    For example,
+    `aws:Partition:batch:Region:Account:scheduling-policy/Name `. For
+    example,
     `aws:aws:batch:us-west-2:123456789012:scheduling-policy/MySchedulingPolicy`.
     """
     priority: int | None
@@ -1898,9 +1866,9 @@ class UpdateJobQueueInputDict(TypedDict, total=False):
     EC2 and Fargate compute environments can't be mixed.
 
     Note:
-        All compute environments that are associated with a job queue must share
-        the same architecture. Batch doesn't support mixing compute environment
-        architecture types in a single job queue.
+        All compute environments that are associated with a job queue must
+        share the same architecture. Batch doesn't support mixing compute
+        environment architecture types in a single job queue.
     """
     service_environment_order: (
         Sequence[ServiceEnvironmentOrder | ServiceEnvironmentOrderDict] | None
@@ -1951,9 +1919,8 @@ class UpdateManagedInstancesProviderConfiguration(_SerdeShape):
     Specifies whether tags on the capacity provider are propagated to the
     Amazon EC2 instances it launches. Valid values:
 
-    - `CAPACITY_PROVIDER` --- Propagates tags to instances.
-
-    - `NONE` --- Does not propagate tags to instances.
+    - `CAPACITY_PROVIDER` — Propagates tags to instances.
+    - `NONE` — Does not propagate tags to instances.
     """
     infrastructure_role_arn: str | None = ...
     """
@@ -1976,9 +1943,8 @@ class UpdateManagedInstancesProviderConfigurationDict(TypedDict, total=False):
     Specifies whether tags on the capacity provider are propagated to the
     Amazon EC2 instances it launches. Valid values:
 
-    - `CAPACITY_PROVIDER` --- Propagates tags to instances.
-
-    - `NONE` --- Does not propagate tags to instances.
+    - `CAPACITY_PROVIDER` — Propagates tags to instances.
+    - `NONE` — Does not propagate tags to instances.
     """
     infrastructure_role_arn: str | None
     """
@@ -2007,10 +1973,10 @@ class UpdatePolicy(_SerdeShape):
     in the *Batch User Guide*.
 
     Warning:
-        The `updatePolicy` property applies only to Amazon EC2 managed compute
-        environments. Batch doesn't support `updatePolicy` for Fargate compute
-        environments. If you specify it for a Fargate compute environment, Batch
-        ignores it.
+        The `updatePolicy` property applies only to Amazon EC2 managed
+        compute environments. Batch doesn't support `updatePolicy` for
+        Fargate compute environments. If you specify it for a Fargate
+        compute environment, Batch ignores it.
     """
 
     terminate_jobs_on_update: bool | None = ...
@@ -2025,11 +1991,11 @@ class UpdatePolicy(_SerdeShape):
     7200.
 
     Note:
-        Increasing `jobExecutionTimeoutMinutes` during infrastructure updates
-        delays the replacement of instances with new instances that include
-        updates such as security patches, but provides more time for jobs to
-        execute. Consider the security implications of this tradeoff when
-        setting timeout values.
+        Increasing `jobExecutionTimeoutMinutes` during infrastructure
+        updates delays the replacement of instances with new instances that
+        include updates such as security patches, but provides more time for
+        jobs to execute. Consider the security implications of this tradeoff
+        when setting timeout values.
     """
 
 class UpdatePolicyDict(TypedDict, total=False):
@@ -2047,11 +2013,11 @@ class UpdatePolicyDict(TypedDict, total=False):
     7200.
 
     Note:
-        Increasing `jobExecutionTimeoutMinutes` during infrastructure updates
-        delays the replacement of instances with new instances that include
-        updates such as security patches, but provides more time for jobs to
-        execute. Consider the security implications of this tradeoff when
-        setting timeout values.
+        Increasing `jobExecutionTimeoutMinutes` during infrastructure
+        updates delays the replacement of instances with new instances that
+        include updates such as security patches, but provides more time for
+        jobs to execute. Consider the security implications of this tradeoff
+        when setting timeout values.
     """
 
 @dataclass(kw_only=True)
@@ -2075,8 +2041,8 @@ class UpdateQuotaShareInput(_SerdeShape):
     state: str | None = ...
     """
     The state of the quota share. If the quota share is `ENABLED`, it is
-    able to accept jobs. If the quota share is `DISABLED`, new jobs won't
-    be accepted but jobs already submitted can finish.
+    able to accept jobs. If the quota share is `DISABLED`, new jobs won't be
+    accepted but jobs already submitted can finish.
     """
 
 class UpdateQuotaShareInputDict(TypedDict, total=False):
@@ -2107,8 +2073,8 @@ class UpdateQuotaShareInputDict(TypedDict, total=False):
     state: str | None
     """
     The state of the quota share. If the quota share is `ENABLED`, it is
-    able to accept jobs. If the quota share is `DISABLED`, new jobs won't
-    be accepted but jobs already submitted can finish.
+    able to accept jobs. If the quota share is `DISABLED`, new jobs won't be
+    accepted but jobs already submitted can finish.
     """
 
 @dataclass(kw_only=True)
@@ -2293,8 +2259,8 @@ class Volume(_SerdeShape):
     """
     The name of the volume. It can be up to 255 characters long. It can
     contain uppercase and lowercase letters, numbers, hyphens (-), and
-    underscores (_). This name is referenced in the `sourceVolume`
-    parameter of container definition `mountPoints`.
+    underscores (_). This name is referenced in the `sourceVolume` parameter
+    of container definition `mountPoints`.
     """
     efs_volume_configuration: EFSVolumeConfiguration | None = ...
     """
@@ -2304,8 +2270,8 @@ class Volume(_SerdeShape):
     """
     s3files_volume_configuration: S3FilesVolumeConfiguration | None = ...
     """
-    This parameter is specified when you're using an S3Files file system
-    for job storage.
+    This parameter is specified when you're using an S3Files file system for
+    job storage.
     """
 
 class VolumeDict(TypedDict, total=False):
@@ -2327,8 +2293,8 @@ class VolumeDict(TypedDict, total=False):
     """
     The name of the volume. It can be up to 255 characters long. It can
     contain uppercase and lowercase letters, numbers, hyphens (-), and
-    underscores (_). This name is referenced in the `sourceVolume`
-    parameter of container definition `mountPoints`.
+    underscores (_). This name is referenced in the `sourceVolume` parameter
+    of container definition `mountPoints`.
     """
     efs_volume_configuration: EFSVolumeConfiguration | EFSVolumeConfigurationDict | None
     """
@@ -2340,6 +2306,6 @@ class VolumeDict(TypedDict, total=False):
         S3FilesVolumeConfiguration | S3FilesVolumeConfigurationDict | None
     )
     """
-    This parameter is specified when you're using an S3Files file system
-    for job storage.
+    This parameter is specified when you're using an S3Files file system for
+    job storage.
     """

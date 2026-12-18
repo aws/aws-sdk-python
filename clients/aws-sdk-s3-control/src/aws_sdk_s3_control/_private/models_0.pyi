@@ -134,11 +134,10 @@ class AccessGrantsLocationConfiguration(_SerdeShape):
     default location `s3://` because you cannot create a grant for all of
     your S3 data in the Region and must narrow the scope. For example, if
     the location scope is the default location `s3://`, the `S3SubPrefx` can
-    be a `<bucket-name>`{=html}/*, so the full grant scope path would be
-    `s3://``<bucket-name>`{=html}`/*`. Or the `S3SubPrefx` can be
-    `<bucket-name>`{=html}`/``<prefix-name>`{=html}`*`, so the full grant
-    scope path would be or
-    `s3://``<bucket-name>`{=html}`/``<prefix-name>`{=html}`*`.
+    be a `<bucket-name>`/*, so the full grant scope path would be
+    `s3://<bucket-name>/*`. Or the `S3SubPrefx` can be
+    `<bucket-name>/<prefix-name>*`, so the full grant scope path would be or
+    `s3://<bucket-name>/<prefix-name>*`.
 
     If the `S3SubPrefix` includes a prefix, append the wildcard character
     `*` after the prefix to indicate that you want to include all object key
@@ -156,11 +155,10 @@ class AccessGrantsLocationConfigurationDict(TypedDict, total=False):
     default location `s3://` because you cannot create a grant for all of
     your S3 data in the Region and must narrow the scope. For example, if
     the location scope is the default location `s3://`, the `S3SubPrefx` can
-    be a `<bucket-name>`{=html}/*, so the full grant scope path would be
-    `s3://``<bucket-name>`{=html}`/*`. Or the `S3SubPrefx` can be
-    `<bucket-name>`{=html}`/``<prefix-name>`{=html}`*`, so the full grant
-    scope path would be or
-    `s3://``<bucket-name>`{=html}`/``<prefix-name>`{=html}`*`.
+    be a `<bucket-name>`/*, so the full grant scope path would be
+    `s3://<bucket-name>/*`. Or the `S3SubPrefx` can be
+    `<bucket-name>/<prefix-name>*`, so the full grant scope path would be or
+    `s3://<bucket-name>/<prefix-name>*`.
 
     If the `S3SubPrefix` includes a prefix, append the wildcard character
     `*` after the prefix to indicate that you want to include all object key
@@ -177,9 +175,9 @@ class AccessPoint(_SerdeShape):
     """
     Indicates whether this access point allows access from the public
     internet. If `VpcConfiguration` is specified for this access point, then
-    `NetworkOrigin` is `VPC`, and the access point doesn't allow access
-    from the public internet. Otherwise, `NetworkOrigin` is `Internet`, and
-    the access point allows access from the public internet, subject to the
+    `NetworkOrigin` is `VPC`, and the access point doesn't allow access from
+    the public internet. Otherwise, `NetworkOrigin` is `Internet`, and the
+    access point allows access from the public internet, subject to the
     access point and bucket access policies.
     """
     vpc_configuration: VpcConfiguration | None = ...
@@ -188,8 +186,9 @@ class AccessPoint(_SerdeShape):
     one exists.
 
     Note:
-        This element is empty if this access point is an Amazon S3 on Outposts
-        access point that is used by other Amazon Web Services services.
+        This element is empty if this access point is an Amazon S3 on
+        Outposts access point that is used by other Amazon Web Services
+        services.
     """
     bucket: str
     """The name of the bucket associated with this access point."""
@@ -214,8 +213,8 @@ class AccountLevel(_SerdeShape):
     configuration.
 
     Note:
-        You must enable Storage Lens metrics consistently at both the account
-        level and bucket level, or your request will fail.
+        You must enable Storage Lens metrics consistently at both the
+        account level and bucket level, or your request will fail.
 
     For more information about S3 Storage Lens, see [Assessing your storage
     activity and usage with S3 Storage
@@ -556,7 +555,7 @@ class AwsLambdaTransformationDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class BadRequestException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for BadRequestException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -778,11 +777,9 @@ class CreateAccessGrantInput(_SerdeShape):
     The type of access that you are granting to your S3 data, which can be
     set to one of the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     application_arn: str | None = ...
     """
@@ -854,11 +851,9 @@ class CreateAccessGrantInputDict(TypedDict, total=False):
     The type of access that you are granting to your S3 data, which can be
     set to one of the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     application_arn: str | None
     """
@@ -930,11 +925,9 @@ class CreateAccessGrantOutput(_SerdeShape):
     The type of access that you are granting to your S3 data, which can be
     set to one of the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     application_arn: str | None = ...
     """
@@ -1086,12 +1079,12 @@ class CreateAccessGrantsLocationInput(_SerdeShape):
     """
     The S3 path to the location that you are registering. The location scope
     can be the default S3 location `s3://`, the S3 path to a bucket
-    `s3://``<bucket>`{=html}, or the S3 path to a bucket and prefix
-    `s3://``<bucket>`{=html}`/``<prefix>`{=html}. A prefix in S3 is a string
-    of characters at the beginning of an object key name used to organize
-    the objects that you store in your S3 buckets. For example, object key
-    names that start with the `engineering/` prefix or object key names that
-    start with the `marketing/campaigns/` prefix.
+    `s3://<bucket>`, or the S3 path to a bucket and prefix
+    `s3://<bucket>/<prefix>`. A prefix in S3 is a string of characters at
+    the beginning of an object key name used to organize the objects that
+    you store in your S3 buckets. For example, object key names that start
+    with the `engineering/` prefix or object key names that start with the
+    `marketing/campaigns/` prefix.
     """
     iam_role_arn: str | None = ...
     """
@@ -1116,12 +1109,12 @@ class CreateAccessGrantsLocationInputDict(TypedDict, total=False):
     """
     The S3 path to the location that you are registering. The location scope
     can be the default S3 location `s3://`, the S3 path to a bucket
-    `s3://``<bucket>`{=html}, or the S3 path to a bucket and prefix
-    `s3://``<bucket>`{=html}`/``<prefix>`{=html}. A prefix in S3 is a string
-    of characters at the beginning of an object key name used to organize
-    the objects that you store in your S3 buckets. For example, object key
-    names that start with the `engineering/` prefix or object key names that
-    start with the `marketing/campaigns/` prefix.
+    `s3://<bucket>`, or the S3 path to a bucket and prefix
+    `s3://<bucket>/<prefix>`. A prefix in S3 is a string of characters at
+    the beginning of an object key name used to organize the objects that
+    you store in your S3 buckets. For example, object key names that start
+    with the `engineering/` prefix or object key names that start with the
+    `marketing/campaigns/` prefix.
     """
     iam_role_arn: Required[str]
     """
@@ -1251,7 +1244,7 @@ class CreateAccessPointInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -1264,8 +1257,8 @@ class CreateAccessPointInput(_SerdeShape):
     point to requests from the specified virtual private cloud (VPC).
 
     Note:
-        This is required for creating an access point for Amazon S3 on Outposts
-        buckets.
+        This is required for creating an access point for Amazon S3 on
+        Outposts buckets.
     """
     public_access_block_configuration: PublicAccessBlockConfiguration | None = ...
     """
@@ -1292,7 +1285,8 @@ class CreateAccessPointInput(_SerdeShape):
     in the *Amazon S3 User Guide*.
 
     Note:
-        Scope is only supported for access points attached to directory buckets.
+        Scope is only supported for access points attached to directory
+        buckets.
     """
     tags: list[Tag] | None = ...
     """
@@ -1336,7 +1330,7 @@ class CreateAccessPointInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -1349,8 +1343,8 @@ class CreateAccessPointInputDict(TypedDict, total=False):
     point to requests from the specified virtual private cloud (VPC).
 
     Note:
-        This is required for creating an access point for Amazon S3 on Outposts
-        buckets.
+        This is required for creating an access point for Amazon S3 on
+        Outposts buckets.
     """
     public_access_block_configuration: (
         PublicAccessBlockConfiguration | PublicAccessBlockConfigurationDict | None
@@ -1379,7 +1373,8 @@ class CreateAccessPointInputDict(TypedDict, total=False):
     in the *Amazon S3 User Guide*.
 
     Note:
-        Scope is only supported for access points attached to directory buckets.
+        Scope is only supported for access points attached to directory
+        buckets.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -1608,7 +1603,7 @@ class CreateBucketOutput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -1773,7 +1768,7 @@ class CreateMultiRegionAccessPointInput(_SerdeShape):
     Amazon S3 account. You can enable the configuration options in any
     combination. For more information about when Amazon S3 considers a
     bucket or object public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
 
     This data type is not supported for Amazon S3 on Outposts.
@@ -1797,7 +1792,7 @@ class CreateMultiRegionAccessPointInputDict(TypedDict, total=False):
     Amazon S3 account. You can enable the configuration options in any
     combination. For more information about when Amazon S3 considers a
     bucket or object public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
 
     This data type is not supported for Amazon S3 on Outposts.
@@ -1887,8 +1882,8 @@ class CreateStorageLensGroupInput(_SerdeShape):
     """The Storage Lens group configuration."""
     tags: list[Tag] | None = ...
     """
-    The Amazon Web Services resource tags that you're adding to your
-    Storage Lens group. This parameter is optional.
+    The Amazon Web Services resource tags that you're adding to your Storage
+    Lens group. This parameter is optional.
     """
 
 class CreateStorageLensGroupInputDict(TypedDict, total=False):
@@ -1903,8 +1898,8 @@ class CreateStorageLensGroupInputDict(TypedDict, total=False):
     """The Storage Lens group configuration."""
     tags: Sequence[Tag | TagDict] | None
     """
-    The Amazon Web Services resource tags that you're adding to your
-    Storage Lens group. This parameter is optional.
+    The Amazon Web Services resource tags that you're adding to your Storage
+    Lens group. This parameter is optional.
     """
 
 @dataclass(kw_only=True)
@@ -2129,7 +2124,7 @@ class DeleteAccessPointInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -2155,7 +2150,7 @@ class DeleteAccessPointInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -2232,7 +2227,7 @@ class DeleteAccessPointPolicyInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -2255,7 +2250,7 @@ class DeleteAccessPointPolicyInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -2326,7 +2321,7 @@ class DeleteBucketInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2349,7 +2344,7 @@ class DeleteBucketInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2373,7 +2368,7 @@ class DeleteBucketLifecycleConfigurationInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2396,7 +2391,7 @@ class DeleteBucketLifecycleConfigurationInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2444,7 +2439,7 @@ class DeleteBucketPolicyInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2467,7 +2462,7 @@ class DeleteBucketPolicyInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2507,7 +2502,7 @@ class DeleteBucketReplicationInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2534,7 +2529,7 @@ class DeleteBucketReplicationInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2573,7 +2568,7 @@ class DeleteBucketTaggingInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -2599,7 +2594,7 @@ class DeleteBucketTaggingInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -3032,7 +3027,8 @@ class Destination(_SerdeShape):
     replicas.
 
     Note:
-        Values other than `OUTPOSTS` aren't supported by Amazon S3 on Outposts.
+        Values other than `OUTPOSTS` aren't supported by Amazon S3 on
+        Outposts.
     """
 
 class DestinationDict(TypedDict, total=False):
@@ -3089,7 +3085,8 @@ class DestinationDict(TypedDict, total=False):
     replicas.
 
     Note:
-        Values other than `OUTPOSTS` aren't supported by Amazon S3 on Outposts.
+        Values other than `OUTPOSTS` aren't supported by Amazon S3 on
+        Outposts.
     """
 
 @dataclass(kw_only=True)
@@ -3185,7 +3182,7 @@ class EncryptionConfiguration(_SerdeShape):
     a destination for replicated objects. If you're specifying a customer
     managed KMS key, we recommend using a fully qualified KMS key ARN. If
     you use a KMS key alias instead, then KMS resolves the key within the
-    requester's account. This behavior can result in data that's encrypted
+    requester’s account. This behavior can result in data that's encrypted
     with a KMS key that belongs to the requester, and not the bucket owner.
 
     Note:
@@ -3363,11 +3360,9 @@ class GetAccessGrantOutput(_SerdeShape):
     The type of permission that was granted in the access grant. Can be one
     of the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     access_grants_location_id: str | None = ...
     """
@@ -3721,7 +3716,7 @@ class GetAccessPointInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -3748,7 +3743,7 @@ class GetAccessPointInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -3768,9 +3763,9 @@ class GetAccessPointOutput(_SerdeShape):
     """
     Indicates whether this access point allows access from the public
     internet. If `VpcConfiguration` is specified for this access point, then
-    `NetworkOrigin` is `VPC`, and the access point doesn't allow access
-    from the public internet. Otherwise, `NetworkOrigin` is `Internet`, and
-    the access point allows access from the public internet, subject to the
+    `NetworkOrigin` is `VPC`, and the access point doesn't allow access from
+    the public internet. Otherwise, `NetworkOrigin` is `Internet`, and the
+    access point allows access from the public internet, subject to the
     access point and bucket access policies.
 
     This will always be true for an Amazon S3 on Outposts access point
@@ -3781,8 +3776,9 @@ class GetAccessPointOutput(_SerdeShape):
     access point.
 
     Note:
-        This element is empty if this access point is an Amazon S3 on Outposts
-        access point that is used by other Amazon Web Services services.
+        This element is empty if this access point is an Amazon S3 on
+        Outposts access point that is used by other Amazon Web Services
+        services.
     """
     public_access_block_configuration: PublicAccessBlockConfiguration | None = ...
     """
@@ -3790,7 +3786,7 @@ class GetAccessPointOutput(_SerdeShape):
     Amazon S3 account. You can enable the configuration options in any
     combination. For more information about when Amazon S3 considers a
     bucket or object public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
 
     This data type is not supported for Amazon S3 on Outposts.
@@ -3873,7 +3869,7 @@ class GetAccessPointPolicyInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -3896,7 +3892,7 @@ class GetAccessPointPolicyInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the access point
     accessed in the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/accesspoint/``<my-accesspoint-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`.
     For example, to access the access point `reports-ap` through Outpost
     `my-outpost` owned by account `123456789012` in Region `us-west-2`, use
     the URL encoding of
@@ -3950,7 +3946,7 @@ class GetAccessPointPolicyStatusForObjectLambdaOutput(_SerdeShape):
     Indicates whether this access point policy is public. For more
     information about how Amazon S3 evaluates policies to determine whether
     they are public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
     """
     response_metadata: ResponseMetadata = ...
@@ -4045,7 +4041,7 @@ class GetBucketInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4068,7 +4064,7 @@ class GetBucketInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4092,7 +4088,7 @@ class GetBucketLifecycleConfigurationInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4115,7 +4111,7 @@ class GetBucketLifecycleConfigurationInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4144,7 +4140,6 @@ class GetBucketOutput(_SerdeShape):
     bucket: str | None = ...
     """The Outposts bucket requested."""
     public_access_block_enabled: bool | None = ...
-    """"""
     creation_date: datetime | None = ...
     """The creation date of the Outposts bucket."""
     response_metadata: ResponseMetadata = ...
@@ -4171,7 +4166,7 @@ class GetBucketPolicyInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4194,7 +4189,7 @@ class GetBucketPolicyInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4232,7 +4227,7 @@ class GetBucketReplicationInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4255,7 +4250,7 @@ class GetBucketReplicationInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4297,7 +4292,7 @@ class GetBucketTaggingInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4320,7 +4315,7 @@ class GetBucketTaggingInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -4398,11 +4393,9 @@ class GetDataAccessInput(_SerdeShape):
     The type of permission granted to your S3 data, which can be set to one
     of the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     duration_seconds: int | None = ...
     """
@@ -4417,10 +4410,9 @@ class GetDataAccessInput(_SerdeShape):
     The scope of the temporary access credential that S3 Access Grants vends
     to the grantee or client application.
 
-    - `Default` -- The scope of the returned temporary access token is the
+    - `Default` – The scope of the returned temporary access token is the
       scope of the grant that is closest to the target scope.
-
-    - `Minimal` -- The scope of the returned temporary access token is the
+    - `Minimal` – The scope of the returned temporary access token is the
       same as the requested target scope as long as the requested scope is
       the same as or a subset of the grant scope.
     """
@@ -4442,12 +4434,11 @@ class GetDataAccessInput(_SerdeShape):
     The scope of S3 Access Grants instances to search for a grant matching
     the requested S3 URI path.
 
-    - `SELF` -- Searches only the instance of the Amazon Web Services
-      account ID in the request.
-
-    - `ALL` -- Searches the instance of the Amazon Web Services account ID
-      in the request and all instances shared with the caller's account
-      through Amazon Web Services Resource Access Manager (RAM).
+    - `SELF` – Searches only the instance of the Amazon Web Services account
+      ID in the request.
+    - `ALL` – Searches the instance of the Amazon Web Services account ID in
+      the request and all instances shared with the caller's account through
+      Amazon Web Services Resource Access Manager (RAM).
     """
 
 class GetDataAccessInputDict(TypedDict, total=False):
@@ -4467,11 +4458,9 @@ class GetDataAccessInputDict(TypedDict, total=False):
     The type of permission granted to your S3 data, which can be set to one
     of the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     duration_seconds: int | None
     """
@@ -4486,10 +4475,9 @@ class GetDataAccessInputDict(TypedDict, total=False):
     The scope of the temporary access credential that S3 Access Grants vends
     to the grantee or client application.
 
-    - `Default` -- The scope of the returned temporary access token is the
+    - `Default` – The scope of the returned temporary access token is the
       scope of the grant that is closest to the target scope.
-
-    - `Minimal` -- The scope of the returned temporary access token is the
+    - `Minimal` – The scope of the returned temporary access token is the
       same as the requested target scope as long as the requested scope is
       the same as or a subset of the grant scope.
     """
@@ -4511,12 +4499,11 @@ class GetDataAccessInputDict(TypedDict, total=False):
     The scope of S3 Access Grants instances to search for a grant matching
     the requested S3 URI path.
 
-    - `SELF` -- Searches only the instance of the Amazon Web Services
-      account ID in the request.
-
-    - `ALL` -- Searches the instance of the Amazon Web Services account ID
-      in the request and all instances shared with the caller's account
-      through Amazon Web Services Resource Access Manager (RAM).
+    - `SELF` – Searches only the instance of the Amazon Web Services account
+      ID in the request.
+    - `ALL` – Searches the instance of the Amazon Web Services account ID in
+      the request and all instances shared with the caller's account through
+      Amazon Web Services Resource Access Manager (RAM).
     """
 
 @dataclass(kw_only=True)
@@ -4742,7 +4729,7 @@ class GetMultiRegionAccessPointPolicyStatusOutput(_SerdeShape):
     Indicates whether this access point policy is public. For more
     information about how Amazon S3 evaluates policies to determine whether
     they are public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
     """
     response_metadata: ResponseMetadata = ...
@@ -4961,17 +4948,14 @@ class Grantee(_SerdeShape):
     of the following values:
 
     - `IAM` - An IAM user or role.
-
     - `DIRECTORY_USER` - A user from your corporate directory. The user can
       sign in through IAM Identity Center or through IAM federation with
       your external identity provider.
-
     - `DIRECTORY_GROUP` - A group from your corporate directory. Group
       grants match users who sign in through IAM Identity Center. They also
       match users who sign in through IAM federation when the IAM identity
       provider is configured for [group-based
-      access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
-
+    access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
     - `ATTRIBUTE` - A runtime claim that you map on your IAM identity
       provider, such as a department. The grant matches every user who signs
       in through IAM federation with this runtime claim and value.
@@ -4982,22 +4966,19 @@ class Grantee(_SerdeShape):
     grantee type:
 
     - `IAM` - The IAM Amazon Resource Name (ARN) of the user or role.
-
-    - `DIRECTORY_USER` - The user's name, or the ID that IAM Identity
-      Center uses for the user, for example,
+    - `DIRECTORY_USER` - The user's name, or the ID that IAM Identity Center
+      uses for the user, for example,
       `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. For IAM federation, the name
       is the subject that IAM sets from your identity provider token, for
       example, the user ID `00u1a2b3c4EXAMPLE`. For IAM Identity Center, the
       name is the user's username.
-
     - `DIRECTORY_GROUP` - The group's display name in IAM Identity Center,
       for example, `finance-analysts`, or the group's IAM Identity Center
       ID.
-
     - `ATTRIBUTE` - One runtime claim and its value, in the form
-      `aws:TransactionContext/IdentityProvider/`*`key`*`=`*`value`*` `, for
-      example, `aws:TransactionContext/IdentityProvider/department=Finance`.
-      Each attribute grant contains one key and one value.
+      `aws:TransactionContext/IdentityProvider/key=value `, for example,
+      `aws:TransactionContext/IdentityProvider/department=Finance`. Each
+      attribute grant contains one key and one value.
 
     S3 Access Grants stores the identifier exactly as you enter it. It
     compares identifiers exactly, and the comparison is case sensitive. S3
@@ -5024,17 +5005,14 @@ class GranteeDict(TypedDict, total=False):
     of the following values:
 
     - `IAM` - An IAM user or role.
-
     - `DIRECTORY_USER` - A user from your corporate directory. The user can
       sign in through IAM Identity Center or through IAM federation with
       your external identity provider.
-
     - `DIRECTORY_GROUP` - A group from your corporate directory. Group
       grants match users who sign in through IAM Identity Center. They also
       match users who sign in through IAM federation when the IAM identity
       provider is configured for [group-based
-      access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
-
+    access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
     - `ATTRIBUTE` - A runtime claim that you map on your IAM identity
       provider, such as a department. The grant matches every user who signs
       in through IAM federation with this runtime claim and value.
@@ -5045,22 +5023,19 @@ class GranteeDict(TypedDict, total=False):
     grantee type:
 
     - `IAM` - The IAM Amazon Resource Name (ARN) of the user or role.
-
-    - `DIRECTORY_USER` - The user's name, or the ID that IAM Identity
-      Center uses for the user, for example,
+    - `DIRECTORY_USER` - The user's name, or the ID that IAM Identity Center
+      uses for the user, for example,
       `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. For IAM federation, the name
       is the subject that IAM sets from your identity provider token, for
       example, the user ID `00u1a2b3c4EXAMPLE`. For IAM Identity Center, the
       name is the user's username.
-
     - `DIRECTORY_GROUP` - The group's display name in IAM Identity Center,
       for example, `finance-analysts`, or the group's IAM Identity Center
       ID.
-
     - `ATTRIBUTE` - One runtime claim and its value, in the form
-      `aws:TransactionContext/IdentityProvider/`*`key`*`=`*`value`*` `, for
-      example, `aws:TransactionContext/IdentityProvider/department=Finance`.
-      Each attribute grant contains one key and one value.
+      `aws:TransactionContext/IdentityProvider/key=value `, for example,
+      `aws:TransactionContext/IdentityProvider/department=Finance`. Each
+      attribute grant contains one key and one value.
 
     S3 Access Grants stores the identifier exactly as you enter it. It
     compares identifiers exactly, and the comparison is case sensitive. S3
@@ -5086,7 +5061,7 @@ class GranteeType(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class IdempotencyException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for IdempotencyException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -5151,7 +5126,7 @@ class IntAccessTiersDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class InternalServiceException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for InternalServiceException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -5163,7 +5138,7 @@ class InternalServiceException(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class InvalidNextTokenException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for InvalidNextTokenException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -5175,7 +5150,7 @@ class InvalidNextTokenException(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class InvalidRequestException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for InvalidRequestException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -5319,9 +5294,8 @@ class JobManifest(_SerdeShape):
 
     spec: JobManifestSpec
     """
-    Describes the format of the specified job's manifest. If the manifest
-    is in CSV format, also describes the columns contained within the
-    manifest.
+    Describes the format of the specified job's manifest. If the manifest is
+    in CSV format, also describes the columns contained within the manifest.
     """
     location: JobManifestLocation
     """
@@ -5336,9 +5310,8 @@ class JobManifestDict(TypedDict, total=False):
 
     spec: Required[JobManifestSpec | JobManifestSpecDict]
     """
-    Describes the format of the specified job's manifest. If the manifest
-    is in CSV format, also describes the columns contained within the
-    manifest.
+    Describes the format of the specified job's manifest. If the manifest is
+    in CSV format, also describes the columns contained within the manifest.
     """
     location: Required[JobManifestLocation | JobManifestLocationDict]
     """
@@ -5387,10 +5360,7 @@ class JobManifestGeneratorS3JobManifestGeneratorDict(TypedDict):
     """The S3 job ManifestGenerator's configuration details."""
 
 JobManifestGeneratorDict = Union[JobManifestGeneratorS3JobManifestGeneratorDict]
-"""
-Dictionary form of `JobManifestGenerator`, setting exactly one
-variant.
-"""
+"""Dictionary form of `JobManifestGenerator`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class JobManifestGeneratorFilter(_SerdeShape):
@@ -5516,7 +5486,7 @@ class JobManifestLocation(_SerdeShape):
         When you're using XML requests, you must replace special characters
         (such as carriage returns) in object keys with their equivalent XML
         entity codes. For more information, see [XML-related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
         in the *Amazon S3 User Guide*.
     """
     object_version_id: str | None = ...
@@ -5538,7 +5508,7 @@ class JobManifestLocationDict(TypedDict, total=False):
         When you're using XML requests, you must replace special characters
         (such as carriage returns) in object keys with their equivalent XML
         entity codes. For more information, see [XML-related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
         in the *Amazon S3 User Guide*.
     """
     object_version_id: str | None
@@ -5796,11 +5766,8 @@ class JobProgressSummary(_SerdeShape):
     """
 
     total_number_of_tasks: int | None = ...
-    """"""
     number_of_tasks_succeeded: int | None = ...
-    """"""
     number_of_tasks_failed: int | None = ...
-    """"""
     timers: JobTimers | None = ...
     """The JobTimers attribute of a job's progress summary."""
 
@@ -5828,8 +5795,7 @@ class JobReport(_SerdeShape):
     """
     An optional prefix to describe where in the specified bucket the
     job-completion report will be stored. Amazon S3 stores the
-    job-completion report at
-    `<prefix>`{=html}`/job-``<job-id>`{=html}`/report.json`.
+    job-completion report at `<prefix>/job-<job-id>/report.json`.
     """
     report_scope: str | None = ...
     """
@@ -5865,8 +5831,7 @@ class JobReportDict(TypedDict, total=False):
     """
     An optional prefix to describe where in the specified bucket the
     job-completion report will be stored. Amazon S3 stores the
-    job-completion report at
-    `<prefix>`{=html}`/job-``<job-id>`{=html}`/report.json`.
+    job-completion report at `<prefix>/job-<job-id>/report.json`.
     """
     report_scope: str | None
     """
@@ -5903,7 +5868,7 @@ class JobStatus(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class JobStatusException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for JobStatusException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """
@@ -5999,14 +5964,16 @@ class LambdaInvokeOperation(_SerdeShape):
     in the *Amazon Web Services Storage Blog*.
 
     Warning:
-        Ensure that your Lambda function code expects `InvocationSchemaVersion`
-        **2.0** and uses bucket name rather than bucket ARN. If the
-        `InvocationSchemaVersion` does not match what your Lambda function
-        expects, your function might not work as expected.
+        Ensure that your Lambda function code expects
+        `InvocationSchemaVersion` **2.0** and uses bucket name rather than
+        bucket ARN. If the `InvocationSchemaVersion` does not match what
+        your Lambda function expects, your function might not work as
+        expected.
+
     Note:
-        **Directory buckets** - To initiate Amazon Web Services Lambda function
-        to perform custom actions on objects in directory buckets, you must
-        specify `2.0`.
+        **Directory buckets** - To initiate Amazon Web Services Lambda
+        function to perform custom actions on objects in directory buckets,
+        you must specify `2.0`.
     """
     user_arguments: dict[str, str] | None = ...
     """
@@ -6039,14 +6006,16 @@ class LambdaInvokeOperationDict(TypedDict, total=False):
     in the *Amazon Web Services Storage Blog*.
 
     Warning:
-        Ensure that your Lambda function code expects `InvocationSchemaVersion`
-        **2.0** and uses bucket name rather than bucket ARN. If the
-        `InvocationSchemaVersion` does not match what your Lambda function
-        expects, your function might not work as expected.
+        Ensure that your Lambda function code expects
+        `InvocationSchemaVersion` **2.0** and uses bucket name rather than
+        bucket ARN. If the `InvocationSchemaVersion` does not match what
+        your Lambda function expects, your function might not work as
+        expected.
+
     Note:
-        **Directory buckets** - To initiate Amazon Web Services Lambda function
-        to perform custom actions on objects in directory buckets, you must
-        specify `2.0`.
+        **Directory buckets** - To initiate Amazon Web Services Lambda
+        function to perform custom actions on objects in directory buckets,
+        you must specify `2.0`.
     """
     user_arguments: Mapping[str, str] | None
     """
@@ -6137,8 +6106,8 @@ class LifecycleRule(_SerdeShape):
     """The container for the filter of lifecycle rule."""
     status: str
     """
-    If 'Enabled', the rule is currently being applied. If 'Disabled',
-    the rule is not currently being applied.
+    If 'Enabled', the rule is currently being applied. If 'Disabled', the
+    rule is not currently being applied.
     """
     transitions: list[Transition] | None = ...
     """
@@ -6189,8 +6158,8 @@ class LifecycleRuleDict(TypedDict, total=False):
     """The container for the filter of lifecycle rule."""
     status: Required[str]
     """
-    If 'Enabled', the rule is currently being applied. If 'Disabled',
-    the rule is not currently being applied.
+    If 'Enabled', the rule is currently being applied. If 'Disabled', the
+    rule is not currently being applied.
     """
     transitions: Sequence[Transition | TransitionDict] | None
     """
@@ -6289,7 +6258,7 @@ class LifecycleRuleFilter(_SerdeShape):
         When you're using XML requests, you must replace special characters
         (such as carriage returns) in object keys with their equivalent XML
         entity codes. For more information, see [XML-related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
         in the *Amazon S3 User Guide*.
     """
     tag: S3Tag | None = ...
@@ -6312,7 +6281,7 @@ class LifecycleRuleFilterDict(TypedDict, total=False):
         When you're using XML requests, you must replace special characters
         (such as carriage returns) in object keys with their equivalent XML
         entity codes. For more information, see [XML-related object key
-        constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
+    constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html#object-key-xml-related-constraints)
         in the *Amazon S3 User Guide*.
     """
     tag: S3Tag | S3TagDict | None
@@ -6356,11 +6325,9 @@ class ListAccessGrantEntry(_SerdeShape):
     The type of access granted to your S3 data, which can be set to one of
     the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     access_grants_location_id: str | None = ...
     """
@@ -6416,17 +6383,14 @@ class ListAccessGrantsInput(_SerdeShape):
     of the following values:
 
     - `IAM` - An IAM user or role.
-
     - `DIRECTORY_USER` - A user from your corporate directory. The user can
       sign in through IAM Identity Center or through IAM federation with
       your external identity provider.
-
     - `DIRECTORY_GROUP` - A group from your corporate directory. Group
       grants match users who sign in through IAM Identity Center. They also
       match users who sign in through IAM federation when the IAM identity
       provider is configured for [group-based
-      access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
-
+    access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
     - `ATTRIBUTE` - A runtime claim that you map on your IAM identity
       provider, such as a department. The grant matches every user who signs
       in through IAM federation with this runtime claim and value.
@@ -6437,22 +6401,19 @@ class ListAccessGrantsInput(_SerdeShape):
     grantee type:
 
     - `IAM` - The IAM Amazon Resource Name (ARN) of the user or role.
-
-    - `DIRECTORY_USER` - The user's name, or the ID that IAM Identity
-      Center uses for the user, for example,
+    - `DIRECTORY_USER` - The user's name, or the ID that IAM Identity Center
+      uses for the user, for example,
       `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. For IAM federation, the name
       is the subject that IAM sets from your identity provider token, for
       example, the user ID `00u1a2b3c4EXAMPLE`. For IAM Identity Center, the
       name is the user's username.
-
     - `DIRECTORY_GROUP` - The group's display name in IAM Identity Center,
       for example, `finance-analysts`, or the group's IAM Identity Center
       ID.
-
     - `ATTRIBUTE` - One runtime claim and its value, in the form
-      `aws:TransactionContext/IdentityProvider/`*`key`*`=`*`value`*` `, for
-      example, `aws:TransactionContext/IdentityProvider/department=Finance`.
-      Each attribute grant contains one key and one value.
+      `aws:TransactionContext/IdentityProvider/key=value `, for example,
+      `aws:TransactionContext/IdentityProvider/department=Finance`. Each
+      attribute grant contains one key and one value.
 
     S3 Access Grants stores the identifier exactly as you enter it. It
     compares identifiers exactly, and the comparison is case sensitive. S3
@@ -6470,19 +6431,17 @@ class ListAccessGrantsInput(_SerdeShape):
     of an email address.
 
     The filter matches the identifier stored in the grant. A grant for a
-    user's name and a grant for the same user's IAM Identity Center user
-    ID are separate grants.
+    user's name and a grant for the same user's IAM Identity Center user ID
+    are separate grants.
     """
     permission: str | None = ...
     """
     The type of permission granted to your S3 data, which can be set to one
     of the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     grant_scope: str | None = ...
     """
@@ -6525,17 +6484,14 @@ class ListAccessGrantsInputDict(TypedDict, total=False):
     of the following values:
 
     - `IAM` - An IAM user or role.
-
     - `DIRECTORY_USER` - A user from your corporate directory. The user can
       sign in through IAM Identity Center or through IAM federation with
       your external identity provider.
-
     - `DIRECTORY_GROUP` - A group from your corporate directory. Group
       grants match users who sign in through IAM Identity Center. They also
       match users who sign in through IAM federation when the IAM identity
       provider is configured for [group-based
-      access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
-
+    access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html).
     - `ATTRIBUTE` - A runtime claim that you map on your IAM identity
       provider, such as a department. The grant matches every user who signs
       in through IAM federation with this runtime claim and value.
@@ -6546,22 +6502,19 @@ class ListAccessGrantsInputDict(TypedDict, total=False):
     grantee type:
 
     - `IAM` - The IAM Amazon Resource Name (ARN) of the user or role.
-
-    - `DIRECTORY_USER` - The user's name, or the ID that IAM Identity
-      Center uses for the user, for example,
+    - `DIRECTORY_USER` - The user's name, or the ID that IAM Identity Center
+      uses for the user, for example,
       `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. For IAM federation, the name
       is the subject that IAM sets from your identity provider token, for
       example, the user ID `00u1a2b3c4EXAMPLE`. For IAM Identity Center, the
       name is the user's username.
-
     - `DIRECTORY_GROUP` - The group's display name in IAM Identity Center,
       for example, `finance-analysts`, or the group's IAM Identity Center
       ID.
-
     - `ATTRIBUTE` - One runtime claim and its value, in the form
-      `aws:TransactionContext/IdentityProvider/`*`key`*`=`*`value`*` `, for
-      example, `aws:TransactionContext/IdentityProvider/department=Finance`.
-      Each attribute grant contains one key and one value.
+      `aws:TransactionContext/IdentityProvider/key=value `, for example,
+      `aws:TransactionContext/IdentityProvider/department=Finance`. Each
+      attribute grant contains one key and one value.
 
     S3 Access Grants stores the identifier exactly as you enter it. It
     compares identifiers exactly, and the comparison is case sensitive. S3
@@ -6579,19 +6532,17 @@ class ListAccessGrantsInputDict(TypedDict, total=False):
     of an email address.
 
     The filter matches the identifier stored in the grant. A grant for a
-    user's name and a grant for the same user's IAM Identity Center user
-    ID are separate grants.
+    user's name and a grant for the same user's IAM Identity Center user ID
+    are separate grants.
     """
     permission: str | None
     """
     The type of permission granted to your S3 data, which can be set to one
     of the following values:
 
-    - `READ` -- Grant read-only access to the S3 data.
-
-    - `WRITE` -- Grant write-only access to the S3 data.
-
-    - `READWRITE` -- Grant both read and write access to the S3 data.
+    - `READ` – Grant read-only access to the S3 data.
+    - `WRITE` – Grant write-only access to the S3 data.
+    - `READWRITE` – Grant both read and write access to the S3 data.
     """
     grant_scope: str | None
     """
@@ -6730,12 +6681,12 @@ class ListAccessGrantsLocationsEntry(_SerdeShape):
     """
     The S3 path to the location that you are registering. The location scope
     can be the default S3 location `s3://`, the S3 path to a bucket
-    `s3://``<bucket>`{=html}, or the S3 path to a bucket and prefix
-    `s3://``<bucket>`{=html}`/``<prefix>`{=html}. A prefix in S3 is a string
-    of characters at the beginning of an object key name used to organize
-    the objects that you store in your S3 buckets. For example, object key
-    names that start with the `engineering/` prefix or object key names that
-    start with the `marketing/campaigns/` prefix.
+    `s3://<bucket>`, or the S3 path to a bucket and prefix
+    `s3://<bucket>/<prefix>`. A prefix in S3 is a string of characters at
+    the beginning of an object key name used to organize the objects that
+    you store in your S3 buckets. For example, object key names that start
+    with the `engineering/` prefix or object key names that start with the
+    `marketing/campaigns/` prefix.
     """
     iam_role_arn: str | None = ...
     """
@@ -6767,12 +6718,12 @@ class ListAccessGrantsLocationsInput(_SerdeShape):
     """
     The S3 path to the location that you are registering. The location scope
     can be the default S3 location `s3://`, the S3 path to a bucket
-    `s3://``<bucket>`{=html}, or the S3 path to a bucket and prefix
-    `s3://``<bucket>`{=html}`/``<prefix>`{=html}. A prefix in S3 is a string
-    of characters at the beginning of an object key name used to organize
-    the objects that you store in your S3 buckets. For example, object key
-    names that start with the `engineering/` prefix or object key names that
-    start with the `marketing/campaigns/` prefix.
+    `s3://<bucket>`, or the S3 path to a bucket and prefix
+    `s3://<bucket>/<prefix>`. A prefix in S3 is a string of characters at
+    the beginning of an object key name used to organize the objects that
+    you store in your S3 buckets. For example, object key names that start
+    with the `engineering/` prefix or object key names that start with the
+    `marketing/campaigns/` prefix.
     """
 
 class ListAccessGrantsLocationsInputDict(TypedDict, total=False):
@@ -6797,12 +6748,12 @@ class ListAccessGrantsLocationsInputDict(TypedDict, total=False):
     """
     The S3 path to the location that you are registering. The location scope
     can be the default S3 location `s3://`, the S3 path to a bucket
-    `s3://``<bucket>`{=html}, or the S3 path to a bucket and prefix
-    `s3://``<bucket>`{=html}`/``<prefix>`{=html}. A prefix in S3 is a string
-    of characters at the beginning of an object key name used to organize
-    the objects that you store in your S3 buckets. For example, object key
-    names that start with the `engineering/` prefix or object key names that
-    start with the `marketing/campaigns/` prefix.
+    `s3://<bucket>`, or the S3 path to a bucket and prefix
+    `s3://<bucket>/<prefix>`. A prefix in S3 is a string of characters at
+    the beginning of an object key name used to organize the objects that
+    you store in your S3 buckets. For example, object key names that start
+    with the `engineering/` prefix or object key names that start with the
+    `marketing/campaigns/` prefix.
     """
 
 @dataclass(kw_only=True)
@@ -7014,7 +6965,7 @@ class ListAccessPointsInput(_SerdeShape):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -7062,7 +7013,7 @@ class ListAccessPointsInputDict(TypedDict, total=False):
     For using this parameter with S3 on Outposts with the Amazon Web
     Services SDK and CLI, you must specify the ARN of the bucket accessed in
     the format
-    `arn:aws:s3-outposts:``<region>`{=html}`:``<account-id>`{=html}`:outpost/``<outpost-id>`{=html}`/bucket/``<my-bucket-name>`{=html}.
+    `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`.
     For example, to access the bucket `reports` through Outpost `my-outpost`
     owned by account `123456789012` in Region `us-west-2`, use the URL
     encoding of
@@ -7133,9 +7084,7 @@ class ListCallerAccessGrantsEntry(_SerdeShape):
     values:
 
     - `READ` - Grants read-only access to the S3 data.
-
     - `WRITE` - Grants write-only access to the S3 data.
-
     - `READWRITE` - Grants both read and write access to the S3 data.
     """
     grant_scope: str | None = ...
@@ -7203,10 +7152,9 @@ class ListCallerAccessGrantsInput(_SerdeShape):
     """
     The scope of S3 Access Grants instances to list grants from.
 
-    - `SELF` -- Lists grants from the instance of the Amazon Web Services
+    - `SELF` – Lists grants from the instance of the Amazon Web Services
       account ID in the request.
-
-    - `ALL` -- Lists grants from the instance of the Amazon Web Services
+    - `ALL` – Lists grants from the instance of the Amazon Web Services
       account ID in the request and all instances shared with the caller's
       account through Amazon Web Services Resource Access Manager (RAM).
     """
@@ -7256,10 +7204,9 @@ class ListCallerAccessGrantsInputDict(TypedDict, total=False):
     """
     The scope of S3 Access Grants instances to list grants from.
 
-    - `SELF` -- Lists grants from the instance of the Amazon Web Services
+    - `SELF` – Lists grants from the instance of the Amazon Web Services
       account ID in the request.
-
-    - `ALL` -- Lists grants from the instance of the Amazon Web Services
+    - `ALL` – Lists grants from the instance of the Amazon Web Services
       account ID in the request and all instances shared with the caller's
       account through Amazon Web Services Resource Access Manager (RAM).
     """
@@ -7421,9 +7368,7 @@ class ListRegionalBucketsInput(_SerdeShape):
     account_id: str | None = ...
     """The Amazon Web Services account ID of the Outposts bucket."""
     next_token: str | None = ...
-    """"""
     max_results: int | None = ...
-    """"""
     outpost_id: str | None = ...
     """
     The ID of the Outposts resource.
@@ -7438,9 +7383,7 @@ class ListRegionalBucketsInputDict(TypedDict, total=False):
     account_id: Required[str]
     """The Amazon Web Services account ID of the Outposts bucket."""
     next_token: str | None
-    """"""
     max_results: int | None
-    """"""
     outpost_id: str | None
     """
     The ID of the Outposts resource.
@@ -7454,7 +7397,6 @@ class ListRegionalBucketsOutput(_SerdeShape):
     """Dataclass for ListRegionalBucketsOutput structure."""
 
     regional_bucket_list: list[RegionalBucket] | None = ...
-    """"""
     next_token: str | None = ...
     """
     `NextToken` is sent when `isTruncated` is true, which means there are
@@ -7802,7 +7744,7 @@ class MultiRegionAccessPointReport(_SerdeShape):
     Amazon S3 account. You can enable the configuration options in any
     combination. For more information about when Amazon S3 considers a
     bucket or object public, see [The Meaning of
-    \"Public\"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
+    "Public"](https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html#access-control-block-public-access-policy-status)
     in the *Amazon S3 User Guide*.
 
     This data type is not supported for Amazon S3 on Outposts.
@@ -8029,7 +7971,7 @@ class NoSuchPublicAccessBlockConfiguration(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class NotFoundException(ServiceError, _SerdeShape):
-    """"""
+    """Dataclass for NotFoundException structure."""
 
     response_metadata: ErrorResponseMetadata = ...
     """

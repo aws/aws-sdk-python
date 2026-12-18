@@ -8,15 +8,12 @@ from . import schemas
 
 
 n0 = "com.amazonaws.iot"
-_sV = "smithy.api#enumValue"
-_FAILED = "FAILED"
 _s = "smithy.api#required"
 _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _cI = "certificateId"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
 _smithy = "smithy.api#http"
@@ -30,7 +27,6 @@ _pN = "policyName"
 _pol = "policies"
 _pNa = "packageName"
 _vN = "versionName"
-_SUCCEEDED = "SUCCEEDED"
 _de = "description"
 _pri = "principal"
 _sH = "smithy.api#httpHeader"
@@ -71,6 +67,7 @@ _pS = "pageSize"
 _nM = "nextMarker"
 _aO = "ascendingOrder"
 _iAO = "isAscendingOrder"
+_JSL = "JobSummaryList"
 _LJTI = "ListJobTemplatesInput"
 _cLJTR = "com.amazonaws.iot#ListJobTemplatesRequest"
 _JTS = "JobTemplateSummary"
@@ -121,7 +118,6 @@ _LOCO = "ListOutgoingCertificatesOutput"
 _cLOCRo = "com.amazonaws.iot#ListOutgoingCertificatesResponse"
 _oC = "outgoingCertificates"
 _LOC = "ListOutgoingCertificates"
-_PCMR = "PackageCatalogMaxResults"
 _LPI = "ListPackagesInput"
 _cLPR = "com.amazonaws.iot#ListPackagesRequest"
 _PSa = "PackageSummary"
@@ -208,7 +204,15 @@ _LRAO = "ListRoleAliasesOutput"
 _cLRARo = "com.amazonaws.iot#ListRoleAliasesResponse"
 _rAol = "roleAliases"
 _LRA = "ListRoleAliases"
-_SVR = "SbomValidationResult"
+
+JOB_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _JSL,
+    0,
+    (_m,),
+    ((lambda: schemas.JOB_SUMMARY, 0),),
+)
 
 LIST_JOB_TEMPLATES_INPUT: StaticSchema = (
     18,
@@ -583,8 +587,6 @@ OUTGOING_CERTIFICATES: StaticSchema = (
     ((OUTGOING_CERTIFICATE, 0),),
 )
 
-PACKAGE_CATALOG_MAX_RESULTS: StaticSchema = (7, n0, _PCMR, 0)
-
 LIST_PACKAGES_INPUT: StaticSchema = (
     18,
     n0,
@@ -592,7 +594,7 @@ LIST_PACKAGES_INPUT: StaticSchema = (
     {_sSI: _cLPR, _smi: None},
     (_mR, _nT),
     (
-        (PACKAGE_CATALOG_MAX_RESULTS, {_sQ: _mR}),
+        (lambda: schemas.PACKAGE_CATALOG_MAX_RESULTS, {_sQ: _mR}),
         (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
     ),
 )
@@ -645,7 +647,7 @@ LIST_PACKAGE_VERSIONS_INPUT: StaticSchema = (
     (
         (lambda: schemas.PACKAGE_NAME, 9),
         (lambda: schemas.PACKAGE_VERSION_STATUS, {_sQ: _sta}),
-        (PACKAGE_CATALOG_MAX_RESULTS, {_sQ: _mR}),
+        (lambda: schemas.PACKAGE_CATALOG_MAX_RESULTS, {_sQ: _mR}),
         (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
     ),
 )
@@ -1213,13 +1215,4 @@ ROLE_ALIASES: StaticSchema = (
     0,
     (_m,),
     ((lambda: schemas.ROLE_ALIAS, 0),),
-)
-
-SBOM_VALIDATION_RESULT: StaticSchema = (
-    14,
-    n0,
-    _SVR,
-    0,
-    (_FAILED, _SUCCEEDED),
-    ((-1, {_sV: _FAILED}), (-1, {_sV: _SUCCEEDED})),
 )

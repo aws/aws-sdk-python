@@ -106,9 +106,7 @@ class ResourceInUseException(ServiceError, _SerdeShape):
     The operation conflicts with the resource's availability. For example:
 
     - You attempted to recreate an existing table.
-
     - You tried to delete a table currently in the `CREATING` state.
-
     - You tried to update a resource that was already being updated.
 
     When appropriate, wait for the ongoing update to complete and attempt
@@ -553,8 +551,8 @@ class ScanInput(_SerdeShape):
 
     Note:
         If you use the `ProjectionExpression` parameter, then the value for
-        `Select` can only be `SPECIFIC_ATTRIBUTES`. Any other value for `Select`
-        will return an error.
+        `Select` can only be `SPECIFIC_ATTRIBUTES`. Any other value for
+        `Select` will return an error.
     """
     scan_filter: dict[str, Condition] | None = ...
     """
@@ -657,9 +655,9 @@ class ScanInput(_SerdeShape):
     satisfy the `FilterExpression` criteria are not returned.
 
     Note:
-        A `FilterExpression` is applied after the items have already been read;
-        the process of filtering does not consume any additional read capacity
-        units.
+        A `FilterExpression` is applied after the items have already been
+        read; the process of filtering does not consume any additional read
+        capacity units.
 
     For more information, see [Filter
     Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html#Scan.FilterExpression)
@@ -672,10 +670,8 @@ class ScanInput(_SerdeShape):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -718,7 +714,8 @@ class ScanInput(_SerdeShape):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -736,7 +733,6 @@ class ScanInput(_SerdeShape):
     - If `ConsistentRead` is `false`, then the data returned from `Scan`
       might not contain the results from other recently completed write
       operations (`PutItem`, `UpdateItem`, or `DeleteItem`).
-
     - If `ConsistentRead` is `true`, then all of the write operations that
       completed before the `Scan` began are guaranteed to be contained in
       the `Scan` response.
@@ -836,8 +832,8 @@ class ScanInputDict(TypedDict, total=False):
 
     Note:
         If you use the `ProjectionExpression` parameter, then the value for
-        `Select` can only be `SPECIFIC_ATTRIBUTES`. Any other value for `Select`
-        will return an error.
+        `Select` can only be `SPECIFIC_ATTRIBUTES`. Any other value for
+        `Select` will return an error.
     """
     scan_filter: Mapping[str, Condition | ConditionDict] | None
     """
@@ -940,9 +936,9 @@ class ScanInputDict(TypedDict, total=False):
     satisfy the `FilterExpression` criteria are not returned.
 
     Note:
-        A `FilterExpression` is applied after the items have already been read;
-        the process of filtering does not consume any additional read capacity
-        units.
+        A `FilterExpression` is applied after the items have already been
+        read; the process of filtering does not consume any additional read
+        capacity units.
 
     For more information, see [Filter
     Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html#Scan.FilterExpression)
@@ -955,10 +951,8 @@ class ScanInputDict(TypedDict, total=False):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -1003,7 +997,8 @@ class ScanInputDict(TypedDict, total=False):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -1021,7 +1016,6 @@ class ScanInputDict(TypedDict, total=False):
     - If `ConsistentRead` is `false`, then the data returned from `Scan`
       might not contain the results from other recently completed write
       operations (`PutItem`, `UpdateItem`, or `DeleteItem`).
-
     - If `ConsistentRead` is `true`, then all of the write operations that
       completed before the `Scan` began are guaranteed to be contained in
       the `Scan` response.
@@ -1071,8 +1065,8 @@ class ScanOutput(_SerdeShape):
     the previous result set. Use this value to start a new operation,
     excluding this value in the new request.
 
-    If `LastEvaluatedKey` is empty, then the \"last page\" of results has
-    been processed and there is no more data to be retrieved.
+    If `LastEvaluatedKey` is empty, then the "last page" of results has been
+    processed and there is no more data to be retrieved.
 
     If `LastEvaluatedKey` is not empty, it does not necessarily mean that
     there is more data in the result set. The only way to know when you have
@@ -1124,9 +1118,8 @@ class SearchSchemaElement(_SerdeShape):
     The role of the attribute in the search schema. Valid values:
 
     - `HASH` - A partition key that partitions the vector index for
-      independent scaling. When specified, you must provide this
-      attribute's value in the `SearchConditionExpression`.
-
+      independent scaling. When specified, you must provide this attribute's
+      value in the `SearchConditionExpression`.
     - `INLINE_FILTER` - An attribute projected into the vector index for
       filtering at the storage layer during search. Inline filters are
       optional in the `SearchConditionExpression`.
@@ -1142,9 +1135,8 @@ class SearchSchemaElementDict(TypedDict, total=False):
     The role of the attribute in the search schema. Valid values:
 
     - `HASH` - A partition key that partitions the vector index for
-      independent scaling. When specified, you must provide this
-      attribute's value in the `SearchConditionExpression`.
-
+      independent scaling. When specified, you must provide this attribute's
+      value in the `SearchConditionExpression`.
     - `INLINE_FILTER` - An attribute projected into the vector index for
       filtering at the storage layer during search. Inline filters are
       optional in the `SearchConditionExpression`.
@@ -1362,7 +1354,6 @@ class SourceTableDetails(_SerdeShape):
 
     - `PROVISIONED` - Sets the read/write capacity mode to `PROVISIONED`. We
       recommend using `PROVISIONED` for predictable workloads.
-
     - `PAY_PER_REQUEST` - Sets the read/write capacity mode to
       `PAY_PER_REQUEST`. We recommend using `PAY_PER_REQUEST` for
       unpredictable workloads.
@@ -1416,7 +1407,6 @@ class SSEDescription(_SerdeShape):
     supported values are:
 
     - `ENABLED` - Server-side encryption is enabled.
-
     - `UPDATING` - Server-side encryption is being updated.
     """
     sse_type: str | None = ...
@@ -1623,13 +1613,10 @@ class StreamSpecification(_SerdeShape):
 
     - `KEYS_ONLY` - Only the key attributes of the modified item are written
       to the stream.
-
     - `NEW_IMAGE` - The entire item, as it appears after it was modified, is
       written to the stream.
-
     - `OLD_IMAGE` - The entire item, as it appeared before it was modified,
       is written to the stream.
-
     - `NEW_AND_OLD_IMAGES` - Both the new and the old item images of the
       item are written to the stream.
     """
@@ -1650,13 +1637,10 @@ class StreamSpecificationDict(TypedDict, total=False):
 
     - `KEYS_ONLY` - Only the key attributes of the modified item are written
       to the stream.
-
     - `NEW_IMAGE` - The entire item, as it appears after it was modified, is
       written to the stream.
-
     - `OLD_IMAGE` - The entire item, as it appeared before it was modified,
       is written to the stream.
-
     - `NEW_AND_OLD_IMAGES` - Both the new and the old item images of the
       item are written to the stream.
     """
@@ -1690,11 +1674,8 @@ class TableAutoScalingDescription(_SerdeShape):
     The current state of the table:
 
     - `CREATING` - The table is being created.
-
     - `UPDATING` - The table is being updated.
-
     - `DELETING` - The table is being deleted.
-
     - `ACTIVE` - The table is ready for use.
     """
     replicas: list[ReplicaAutoScalingDescription] | None = ...
@@ -1738,7 +1719,7 @@ class TableCreationParameters(_SerdeShape):
     """
     Represents the provisioned throughput settings for the specified global
     secondary index. You must use `ProvisionedThroughput` or
-    `OnDemandThroughput` based on your table's capacity mode.
+    `OnDemandThroughput` based on your table’s capacity mode.
 
     For current minimum and maximum provisioned throughput values, see
     [Service, Account, and Table
@@ -1787,7 +1768,7 @@ class TableCreationParametersDict(TypedDict, total=False):
     """
     Represents the provisioned throughput settings for the specified global
     secondary index. You must use `ProvisionedThroughput` or
-    `OnDemandThroughput` based on your table's capacity mode.
+    `OnDemandThroughput` based on your table’s capacity mode.
 
     For current minimum and maximum provisioned throughput values, see
     [Service, Account, and Table
@@ -1827,7 +1808,6 @@ class TableDescription(_SerdeShape):
     Each `AttributeDefinition` object in this array is composed of:
 
     - `AttributeName` - The name of the attribute.
-
     - `AttributeType` - The data type for the attribute.
     """
     table_name: str | None = ...
@@ -1842,19 +1822,18 @@ class TableDescription(_SerdeShape):
     - `KeyType` - The role of the attribute:
 
       - `HASH` - partition key
-
       - `RANGE` - sort key
 
       Note:
-        The partition key of an item is also known as its *hash attribute*.
-        The term \"hash attribute\" derives from DynamoDB's usage of an
-        internal hash function to evenly distribute data items across
-        partitions, based on their partition key values.
+          The partition key of an item is also known as its *hash
+          attribute*. The term "hash attribute" derives from DynamoDB's
+          usage of an internal hash function to evenly distribute data items
+          across partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The
-        term \"range attribute\" derives from the way DynamoDB stores items
-        with the same partition key physically close together, in sorted order
-        by the sort key value.
+          The sort key of an item is also known as its *range attribute*.
+          The term "range attribute" derives from the way DynamoDB stores
+          items with the same partition key physically close together, in
+          sorted order by the sort key value.
 
     For more information about primary keys, see [Primary
     Key](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DataModel.html#DataModelPrimaryKey)
@@ -1865,22 +1844,16 @@ class TableDescription(_SerdeShape):
     The current state of the table:
 
     - `CREATING` - The table is being created.
-
     - `UPDATING` - The table/index configuration is being updated. The
       table/index remains available for data operations when `UPDATING`.
-
     - `DELETING` - The table is being deleted.
-
     - `ACTIVE` - The table is ready for use.
-
     - `INACCESSIBLE_ENCRYPTION_CREDENTIALS` - The KMS key used to encrypt
       the table in inaccessible. Table operations may fail due to failure to
       use the KMS key. DynamoDB will initiate the table archival process
       when a table's KMS key remains inaccessible for more than seven days.
-
     - `ARCHIVING` - The table is being archived. Operations are not allowed
       until archival is complete.
-
     - `ARCHIVED` - The table has been archived. See the ArchivalReason for
       more information.
     """
@@ -1939,11 +1912,9 @@ class TableDescription(_SerdeShape):
 
         - `KEYS_ONLY` - Only the index and primary keys are projected into
           the index.
-
         - `INCLUDE` - Only the specified table attributes are projected into
           the index. The list of projected attributes is in
           `NonKeyAttributes`.
-
         - `ALL` - All of the table attributes are projected into the index.
 
       - `NonKeyAttributes` - A list of one or more non-key attribute names
@@ -1981,9 +1952,9 @@ class TableDescription(_SerdeShape):
 
       You can delete an index that is being created during the `Backfilling`
       phase when `IndexStatus` is set to CREATING and `Backfilling` is true.
-      You can't delete the index that is being created when `IndexStatus`
-      is set to CREATING and `Backfilling` is false. (This attribute does
-      not appear for indexes that were created during a `CreateTable`
+      You can't delete the index that is being created when `IndexStatus` is
+      set to CREATING and `Backfilling` is false. (This attribute does not
+      appear for indexes that were created during a `CreateTable`
       operation.)
 
     - `IndexName` - The name of the global secondary index.
@@ -1995,11 +1966,8 @@ class TableDescription(_SerdeShape):
     - `IndexStatus` - The current status of the global secondary index:
 
       - `CREATING` - The index is being created.
-
       - `UPDATING` - The index is being updated.
-
       - `DELETING` - The index is being deleted.
-
       - `ACTIVE` - The index is ready for use.
 
     - `ItemCount` - The number of items in the global secondary index.
@@ -2020,11 +1988,9 @@ class TableDescription(_SerdeShape):
 
         - `KEYS_ONLY` - Only the index and primary keys are projected into
           the index.
-
         - `INCLUDE` - In addition to the attributes described in
           `KEYS_ONLY`, the secondary index will include other non-key
           attributes that you specify.
-
         - `ALL` - All of the table attributes are projected into the index.
 
       - `NonKeyAttributes` - A list of one or more non-key attribute names
@@ -2056,9 +2022,7 @@ class TableDescription(_SerdeShape):
     is guaranteed to be unique:
 
     - Amazon Web Services customer ID
-
     - Table name
-
     - `StreamLabel`
     """
     latest_stream_arn: str | None = ...
@@ -2091,10 +2055,8 @@ class TableDescription(_SerdeShape):
 
     - `ENABLED`: Indicates that the settings synchronization mode for the
       global table is enabled.
-
     - `DISABLED`: Indicates that the settings synchronization mode for the
       global table is disabled.
-
     - `ENABLED_WITH_OVERRIDES`: This mode is set by default for a same
       account global table. Indicates that certain global table settings can
       be overridden.
@@ -2135,7 +2097,6 @@ class TableDescription(_SerdeShape):
 
     - `EVENTUAL`: Indicates that the global table is configured for
       multi-Region eventual consistency (MREC).
-
     - `STRONG`: Indicates that the global table is configured for
       multi-Region strong consistency (MRSC).
 
@@ -2150,34 +2111,24 @@ class TableDescription(_SerdeShape):
     The vector indexes, if any, on the table. Each element is composed of:
 
     - `IndexName` - The name of the vector index.
-
     - `IndexStatus` - The current status of the vector index: `CREATING`,
       `ACTIVE`, or `DELETING`.
-
     - `Backfilling` - Specifies whether the index is currently backfilling.
       During backfill, `SearchVectors` operations might return incomplete
       results.
-
     - `VectorAttribute` - The attribute that contains vector embeddings.
-
     - `Dimensions` - The number of dimensions in each vector.
-
     - `DistanceFunction` - The distance function used to calculate
       similarity (`COSINE`, `EUCLIDEAN`, or `DOT_PRODUCT`).
-
     - `SearchSchema` - The partition key and inline filter attributes for
       the vector index.
-
     - `Projection` - Specifies attributes that are copied (projected) from
       the table into the vector index.
-
     - `IndexArn` - The Amazon Resource Name (ARN) that uniquely identifies
       the index.
-
     - `IndexSizeBytes` - The total size of the vector index, in bytes.
       Amazon DynamoDB updates this value approximately every six hours.
       Recent changes might not be reflected in this value.
-
     - `ItemCount` - The number of items indexed in the vector index. Amazon
       DynamoDB updates this value approximately every six hours. Recent
       changes might not be reflected in this value.
@@ -2366,32 +2317,28 @@ class ThrottlingReason(_SerdeShape):
 
       - `ProvisionedThroughputExceeded`: The request rate is exceeding the
         [provisioned throughput
-        capacity](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html)
+    capacity](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html)
         (read or write capacity units) configured for a table or a global
         secondary index (GSI) in provisioned capacity mode.
-
       - `AccountLimitExceeded`: The request rate has caused a table or
         global secondary index (GSI) in on-demand mode to exceed the
         [per-table account-level service
-        quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html#default-limits-throughput)
+    quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html#default-limits-throughput)
         for read/write throughput in the current Amazon Web Services Region.
-
       - `KeyRangeThroughputExceeded`: The request rate directed at a
         specific partition key value has exceeded the [internal
         partition-level throughput
-        limits](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html),
+    limits](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html),
         indicating uneven access patterns across the table's or GSI's key
         space.
-
       - `MaxOnDemandThroughputExceeded`: The request rate has exceeded the
         [configured maximum throughput
-        limits](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode-max-throughput.html)
+    limits](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode-max-throughput.html)
         set for a table or index in on-demand capacity mode.
 
     Examples of complete throttling reasons:
 
     - TableReadProvisionedThroughputExceeded
-
     - IndexWriteAccountLimitExceeded
 
     This helps identify exactly what resource is being throttled, what type
@@ -2543,22 +2490,16 @@ class TransactionCanceledException(ServiceError, _SerdeShape):
     circumstances:
 
     - A condition in one of the condition expressions is not met.
-
     - A table in the `TransactWriteItems` request is in a different account
       or region.
-
     - More than one action in the `TransactWriteItems` operation targets the
       same item.
-
     - There is insufficient provisioned capacity for the transaction to be
       completed.
-
     - An item size becomes too large (larger than 400 KB), or a local
       secondary index (LSI) becomes too large, or a similar validation error
       occurs because of changes made by the transaction.
-
     - There is a user error, such as an invalid data format.
-
     - There is an ongoing `TransactWriteItems` operation that conflicts with
       a concurrent `TransactWriteItems` request. In this case the
       `TransactWriteItems` operation fails with a
@@ -2571,48 +2512,42 @@ class TransactionCanceledException(ServiceError, _SerdeShape):
       concurrent `PutItem`, `UpdateItem`, `DeleteItem` or
       `TransactWriteItems` request. In this case the `TransactGetItems`
       operation fails with a `TransactionCanceledException`.
-
     - A table in the `TransactGetItems` request is in a different account or
       region.
-
     - There is insufficient provisioned capacity for the transaction to be
       completed.
-
     - There is a user error, such as an invalid data format.
 
     Note:
         DynamoDB lists the cancellation reasons on the `CancellationReasons`
-        property. Transaction cancellation reasons are ordered in the order of
-        requested items, if an item has no error it will have `None` code and
-        `Null` message. The `None` code is returned as the literal string
-        `"None"`, not a null or absent value; the message field is omitted
-        entirely for an item that has no error. This is important to note when
-        using an SDK that surfaces the code as an optional or nullable type.
+        property. Transaction cancellation reasons are ordered in the order
+        of requested items, if an item has no error it will have `None` code
+        and `Null` message. The `None` code is returned as the literal
+        string `"None"`, not a null or absent value; the message field is
+        omitted entirely for an item that has no error. This is important to
+        note when using an SDK that surfaces the code as an optional or
+        nullable type.
 
     Cancellation reason codes and possible error messages:
 
     - No Errors:
 
       - Code: `None`
-
       - Message: `null`
 
     - Conditional Check Failed:
 
       - Code: `ConditionalCheckFailed`
-
       - Message: The conditional request failed.
 
     - Item Collection Size Limit Exceeded:
 
       - Code: `ItemCollectionSizeLimitExceeded`
-
       - Message: Collection size exceeded.
 
     - Transaction Conflict:
 
       - Code: `TransactionConflict`
-
       - Message: Transaction is ongoing for the item.
 
     - Provisioned Throughput Exceeded:
@@ -2626,8 +2561,8 @@ class TransactionCanceledException(ServiceError, _SerdeShape):
           UpdateTable API.
 
           Note:
-        This Message is received when provisioned throughput is exceeded
-        is on a provisioned DynamoDB table.
+              This Message is received when provisioned throughput is
+              exceeded is on a provisioned DynamoDB table.
 
         - The level of configured provisioned throughput for one or more
           global secondary indexes of the table was exceeded. Consider
@@ -2635,8 +2570,8 @@ class TransactionCanceledException(ServiceError, _SerdeShape):
           global secondary indexes with the UpdateTable API.
 
           Note:
-        This message is returned when provisioned throughput is exceeded
-        is on a provisioned GSI.
+              This message is returned when provisioned throughput is
+              exceeded is on a provisioned GSI.
 
     - Throttling Error:
 
@@ -2648,19 +2583,20 @@ class TransactionCanceledException(ServiceError, _SerdeShape):
           DynamoDB is automatically scaling your table or index so please
           try again shortly. If exceptions persist, check if you have a hot
           key:
-          https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html.
+    https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html.
 
           Note:
-        This message is returned when writes get throttled on an On-Demand
-        table as DynamoDB is automatically scaling the table.
+              This message is returned when writes get throttled on an
+              On-Demand table as DynamoDB is automatically scaling the
+              table.
 
         - Throughput exceeds the current capacity for one or more global
           secondary indexes. DynamoDB is automatically scaling your index so
           please try again shortly.
 
           Note:
-        This message is returned when writes get throttled on an On-Demand
-        GSI as DynamoDB is automatically scaling the GSI.
+              This message is returned when writes get throttled on an
+              On-Demand GSI as DynamoDB is automatically scaling the GSI.
 
     - Validation Error:
 
@@ -2669,27 +2605,18 @@ class TransactionCanceledException(ServiceError, _SerdeShape):
       - Messages:
 
         - One or more parameter values were invalid.
-
         - The update expression attempted to update the secondary index key
           beyond allowed size limits.
-
         - The update expression attempted to update the secondary index key
           to unsupported type.
-
         - An operand in the update expression has an incorrect data type.
-
         - Item size to update has exceeded the maximum allowed size.
-
         - Number overflow. Attempting to store a number with magnitude
           larger than supported range.
-
         - Type mismatch for attribute to update.
-
         - Nesting Levels have exceeded supported limits.
-
         - The document path provided in the update expression is invalid for
           update.
-
         - The provided expression refers to an attribute that does not exist
           in the item.
     """
@@ -2728,22 +2655,19 @@ class TransactionInProgressException(ServiceError, _SerdeShape):
 
     Note:
         This is a general recommendation for handling the
-        `TransactionInProgressException`. These settings help ensure that the
-        client retries will trigger completion of the ongoing
+        `TransactionInProgressException`. These settings help ensure that
+        the client retries will trigger completion of the ongoing
         `TransactWriteItems` request.
 
     - Set `clientExecutionTimeout` to a value that allows at least one retry
       to be processed after 5 seconds have elapsed since the first attempt
       for the `TransactWriteItems` operation.
-
     - Set `socketTimeout` to a value a little lower than the
       `requestTimeout` setting.
-
     - `requestTimeout` should be set based on the time taken for the
       individual retries of a single HTTP request for your use case, but
       setting it to 1 second or higher should work well to reduce chances of
       retries and `TransactionInProgressException` errors.
-
     - Use exponential backoff when retrying and tune backoff if needed.
 
     Assuming [default retry
@@ -2753,18 +2677,12 @@ class TransactionInProgressException(ServiceError, _SerdeShape):
     Example timeline:
 
     - 0-1000 first attempt
-
     - 1000-1500 first sleep/delay (default retry policy uses 500 ms as base
       delay for 4xx errors)
-
     - 1500-2500 second attempt
-
     - 2500-3500 second sleep/delay (500 * 2, exponential backoff)
-
     - 3500-4500 third attempt
-
     - 4500-6500 third sleep/delay (500 * 2^2)
-
     - 6500-7500 fourth attempt (this can trigger inline recovery since 5
       seconds have elapsed since the first attempt reached TC)
     """
@@ -3279,12 +3197,11 @@ class UpdateGlobalTableSettingsInput(_SerdeShape):
     - `PROVISIONED` - We recommend using `PROVISIONED` for predictable
       workloads. `PROVISIONED` sets the billing mode to [Provisioned
       capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
-
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
     - `PAY_PER_REQUEST` - We recommend using `PAY_PER_REQUEST` for
       unpredictable workloads. `PAY_PER_REQUEST` sets the billing mode to
       [On-demand capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
     """
     global_table_provisioned_write_capacity_units: int | None = ...
     """
@@ -3325,12 +3242,11 @@ class UpdateGlobalTableSettingsInputDict(TypedDict, total=False):
     - `PROVISIONED` - We recommend using `PROVISIONED` for predictable
       workloads. `PROVISIONED` sets the billing mode to [Provisioned
       capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
-
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
     - `PAY_PER_REQUEST` - We recommend using `PAY_PER_REQUEST` for
       unpredictable workloads. `PAY_PER_REQUEST` sets the billing mode to
       [On-demand capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
     """
     global_table_provisioned_write_capacity_units: int | None
     """
@@ -3428,16 +3344,12 @@ class UpdateItemInput(_SerdeShape):
     - `NONE` - If `ReturnValues` is not specified, or if its value is
       `NONE`, then nothing is returned. (This setting is the default for
       `ReturnValues`.)
-
     - `ALL_OLD` - Returns all of the attributes of the item, as they
       appeared before the UpdateItem operation.
-
     - `UPDATED_OLD` - Returns only the updated attributes, as they appeared
       before the UpdateItem operation.
-
     - `ALL_NEW` - Returns all of the attributes of the item, as they appear
       after the UpdateItem operation.
-
     - `UPDATED_NEW` - Returns only the updated attributes, as they appear
       after the UpdateItem operation.
 
@@ -3491,7 +3403,6 @@ class UpdateItemInput(_SerdeShape):
         operand; otherwise, it evaluates to path. You can use this function
         to avoid overwriting an attribute that may already be present in the
         item.
-
       - `list_append (operand, operand)` - evaluates to a list with a new
         element added to it. You can append the new element to the start or
         the end of the list by reversing the order of the operands.
@@ -3510,19 +3421,19 @@ class UpdateItemInput(_SerdeShape):
         from the existing attribute.
 
         Note:
-        If you use `ADD` to increment or decrement a number value for an
-        item that doesn't exist before the update, DynamoDB uses `0` as the
-        initial value.
+            If you use `ADD` to increment or decrement a number value for an
+            item that doesn't exist before the update, DynamoDB uses `0` as
+            the initial value.
 
-        Similarly, if you use `ADD` for an existing item to increment or
-        decrement an attribute value that doesn't exist before the update,
-        DynamoDB uses `0` as the initial value. For example, suppose that
-        the item you want to update doesn't have an attribute named
-        `itemcount`, but you decide to `ADD` the number `3` to this
-        attribute anyway. DynamoDB will create the `itemcount` attribute,
-        set its initial value to `0`, and finally add `3` to it. The result
-        will be a new `itemcount` attribute in the item, with a value of
-        `3`.
+            Similarly, if you use `ADD` for an existing item to increment or
+            decrement an attribute value that doesn't exist before the
+            update, DynamoDB uses `0` as the initial value. For example,
+            suppose that the item you want to update doesn't have an
+            attribute named `itemcount`, but you decide to `ADD` the number
+            `3` to this attribute anyway. DynamoDB will create the
+            `itemcount` attribute, set its initial value to `0`, and finally
+            add `3` to it. The result will be a new `itemcount` attribute in
+            the item, with a value of `3`.
 
       - If the existing data type is a set and if `Value` is also a set,
         then `Value` is added to the existing set. For example, if the
@@ -3536,7 +3447,7 @@ class UpdateItemInput(_SerdeShape):
         a set of strings.
 
       Warning:
-        The `ADD` action only supports Number and set data types.
+          The `ADD` action only supports Number and set data types.
 
     - `DELETE` - Deletes an element from a set.
 
@@ -3546,7 +3457,7 @@ class UpdateItemInput(_SerdeShape):
       value is `[b]`. Specifying an empty set is an error.
 
       Warning:
-        The `DELETE` action only supports set data types.
+          The `DELETE` action only supports set data types.
 
     You can have many actions in a single expression, such as the following:
     `SET a=:value1, b=:value2 DELETE :value3, :value4, :value5`
@@ -3563,7 +3474,8 @@ class UpdateItemInput(_SerdeShape):
     An expression can contain any of the following:
 
     - Functions:
-      `attribute_exists | attribute_not_exists | attribute_type | contains | begins_with | size`
+      `attribute_exists | attribute_not_exists | attribute_type | contains |
+    begins_with | size`
 
       These function names are case-sensitive.
 
@@ -3582,10 +3494,8 @@ class UpdateItemInput(_SerdeShape):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -3629,7 +3539,8 @@ class UpdateItemInput(_SerdeShape):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -3699,16 +3610,12 @@ class UpdateItemInputDict(TypedDict, total=False):
     - `NONE` - If `ReturnValues` is not specified, or if its value is
       `NONE`, then nothing is returned. (This setting is the default for
       `ReturnValues`.)
-
     - `ALL_OLD` - Returns all of the attributes of the item, as they
       appeared before the UpdateItem operation.
-
     - `UPDATED_OLD` - Returns only the updated attributes, as they appeared
       before the UpdateItem operation.
-
     - `ALL_NEW` - Returns all of the attributes of the item, as they appear
       after the UpdateItem operation.
-
     - `UPDATED_NEW` - Returns only the updated attributes, as they appear
       after the UpdateItem operation.
 
@@ -3762,7 +3669,6 @@ class UpdateItemInputDict(TypedDict, total=False):
         operand; otherwise, it evaluates to path. You can use this function
         to avoid overwriting an attribute that may already be present in the
         item.
-
       - `list_append (operand, operand)` - evaluates to a list with a new
         element added to it. You can append the new element to the start or
         the end of the list by reversing the order of the operands.
@@ -3781,19 +3687,19 @@ class UpdateItemInputDict(TypedDict, total=False):
         from the existing attribute.
 
         Note:
-        If you use `ADD` to increment or decrement a number value for an
-        item that doesn't exist before the update, DynamoDB uses `0` as the
-        initial value.
+            If you use `ADD` to increment or decrement a number value for an
+            item that doesn't exist before the update, DynamoDB uses `0` as
+            the initial value.
 
-        Similarly, if you use `ADD` for an existing item to increment or
-        decrement an attribute value that doesn't exist before the update,
-        DynamoDB uses `0` as the initial value. For example, suppose that
-        the item you want to update doesn't have an attribute named
-        `itemcount`, but you decide to `ADD` the number `3` to this
-        attribute anyway. DynamoDB will create the `itemcount` attribute,
-        set its initial value to `0`, and finally add `3` to it. The result
-        will be a new `itemcount` attribute in the item, with a value of
-        `3`.
+            Similarly, if you use `ADD` for an existing item to increment or
+            decrement an attribute value that doesn't exist before the
+            update, DynamoDB uses `0` as the initial value. For example,
+            suppose that the item you want to update doesn't have an
+            attribute named `itemcount`, but you decide to `ADD` the number
+            `3` to this attribute anyway. DynamoDB will create the
+            `itemcount` attribute, set its initial value to `0`, and finally
+            add `3` to it. The result will be a new `itemcount` attribute in
+            the item, with a value of `3`.
 
       - If the existing data type is a set and if `Value` is also a set,
         then `Value` is added to the existing set. For example, if the
@@ -3807,7 +3713,7 @@ class UpdateItemInputDict(TypedDict, total=False):
         a set of strings.
 
       Warning:
-        The `ADD` action only supports Number and set data types.
+          The `ADD` action only supports Number and set data types.
 
     - `DELETE` - Deletes an element from a set.
 
@@ -3817,7 +3723,7 @@ class UpdateItemInputDict(TypedDict, total=False):
       value is `[b]`. Specifying an empty set is an error.
 
       Warning:
-        The `DELETE` action only supports set data types.
+          The `DELETE` action only supports set data types.
 
     You can have many actions in a single expression, such as the following:
     `SET a=:value1, b=:value2 DELETE :value3, :value4, :value5`
@@ -3834,7 +3740,8 @@ class UpdateItemInputDict(TypedDict, total=False):
     An expression can contain any of the following:
 
     - Functions:
-      `attribute_exists | attribute_not_exists | attribute_type | contains | begins_with | size`
+      `attribute_exists | attribute_not_exists | attribute_type | contains |
+    begins_with | size`
 
       These function names are case-sensitive.
 
@@ -3853,10 +3760,8 @@ class UpdateItemInputDict(TypedDict, total=False):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -3902,7 +3807,8 @@ class UpdateItemInputDict(TypedDict, total=False):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -4141,13 +4047,12 @@ class UpdateTableInput(_SerdeShape):
     - `PAY_PER_REQUEST` - We recommend using `PAY_PER_REQUEST` for most
       DynamoDB workloads. `PAY_PER_REQUEST` sets the billing mode to
       [On-demand capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
-
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
     - `PROVISIONED` - We recommend using `PROVISIONED` for steady workloads
       with predictable growth where capacity requirements can be reliably
       forecasted. `PROVISIONED` sets the billing mode to [Provisioned
       capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
     """
     provisioned_throughput: ProvisionedThroughput | None = ...
     """
@@ -4160,10 +4065,8 @@ class UpdateTableInput(_SerdeShape):
     index in the array, you can request one action:
 
     - `Create` - add a new global secondary index to the table.
-
     - `Update` - modify the provisioned throughput settings of an existing
       global secondary index.
-
     - `Delete` - remove a global secondary index from the table.
 
     You can create or delete only one global secondary index per
@@ -4178,9 +4081,9 @@ class UpdateTableInput(_SerdeShape):
     Represents the DynamoDB Streams configuration for the table.
 
     Note:
-        You receive a `ValidationException` if you try to enable a stream on a
-        table that already has a stream, or if you try to disable a stream on a
-        table that doesn't have a stream.
+        You receive a `ValidationException` if you try to enable a stream on
+        a table that already has a stream, or if you try to disable a stream
+        on a table that doesn't have a stream.
     """
     sse_specification: SSESpecification | None = ...
     """The new server-side encryption settings for the specified table."""
@@ -4213,7 +4116,6 @@ class UpdateTableInput(_SerdeShape):
     - `EVENTUAL`: Configures a new global table for multi-Region eventual
       consistency (MREC). This is the default consistency mode for global
       tables.
-
     - `STRONG`: Configures a new global table for multi-Region strong
       consistency (MRSC).
 
@@ -4232,7 +4134,6 @@ class UpdateTableInput(_SerdeShape):
     you can request one action:
 
     - `Create` - add a new witness to the global table.
-
     - `Delete` - remove a witness from the global table.
 
     You can create or delete only one witness per `UpdateTable` operation.
@@ -4260,7 +4161,6 @@ class UpdateTableInput(_SerdeShape):
 
     - `ENABLED`: Defines settings replication on a regional table to be used
       as a source table for creating Multi-Account Global Table.
-
     - `DISABLED`: Remove settings replication on a regional table. Settings
       replication needs to be defined to ENABLED again in order to create a
       Multi-Account Global Table using this table.
@@ -4316,13 +4216,12 @@ class UpdateTableInputDict(TypedDict, total=False):
     - `PAY_PER_REQUEST` - We recommend using `PAY_PER_REQUEST` for most
       DynamoDB workloads. `PAY_PER_REQUEST` sets the billing mode to
       [On-demand capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
-
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
     - `PROVISIONED` - We recommend using `PROVISIONED` for steady workloads
       with predictable growth where capacity requirements can be reliably
       forecasted. `PROVISIONED` sets the billing mode to [Provisioned
       capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
     """
     provisioned_throughput: ProvisionedThroughput | ProvisionedThroughputDict | None
     """
@@ -4337,10 +4236,8 @@ class UpdateTableInputDict(TypedDict, total=False):
     index in the array, you can request one action:
 
     - `Create` - add a new global secondary index to the table.
-
     - `Update` - modify the provisioned throughput settings of an existing
       global secondary index.
-
     - `Delete` - remove a global secondary index from the table.
 
     You can create or delete only one global secondary index per
@@ -4355,9 +4252,9 @@ class UpdateTableInputDict(TypedDict, total=False):
     Represents the DynamoDB Streams configuration for the table.
 
     Note:
-        You receive a `ValidationException` if you try to enable a stream on a
-        table that already has a stream, or if you try to disable a stream on a
-        table that doesn't have a stream.
+        You receive a `ValidationException` if you try to enable a stream on
+        a table that already has a stream, or if you try to disable a stream
+        on a table that doesn't have a stream.
     """
     sse_specification: SSESpecification | SSESpecificationDict | None
     """The new server-side encryption settings for the specified table."""
@@ -4392,7 +4289,6 @@ class UpdateTableInputDict(TypedDict, total=False):
     - `EVENTUAL`: Configures a new global table for multi-Region eventual
       consistency (MREC). This is the default consistency mode for global
       tables.
-
     - `STRONG`: Configures a new global table for multi-Region strong
       consistency (MRSC).
 
@@ -4414,7 +4310,6 @@ class UpdateTableInputDict(TypedDict, total=False):
     you can request one action:
 
     - `Create` - add a new witness to the global table.
-
     - `Delete` - remove a witness from the global table.
 
     You can create or delete only one witness per `UpdateTable` operation.
@@ -4442,7 +4337,6 @@ class UpdateTableInputDict(TypedDict, total=False):
 
     - `ENABLED`: Defines settings replication on a regional table to be used
       as a source table for creating Multi-Account Global Table.
-
     - `DISABLED`: Remove settings replication on a regional table. Settings
       replication needs to be defined to ENABLED again in order to create a
       Multi-Account Global Table using this table.
@@ -4734,9 +4628,7 @@ class VectorIndexDescription(_SerdeShape):
     The current state of the vector index:
 
     - `CREATING` - The index is being created.
-
     - `ACTIVE` - The index is ready for use.
-
     - `DELETING` - The index is being deleted.
     """
     backfilling: bool | None = ...

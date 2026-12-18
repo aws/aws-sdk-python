@@ -9,8 +9,8 @@ from . import schemas
 
 n0 = "com.amazonaws.apigateway"
 _sV = "smithy.api#enumValue"
-_m = "member"
 _s = "smithy.api#default"
+_m = "member"
 _v = "value"
 _i = "id"
 _n = "name"
@@ -40,7 +40,6 @@ _smit = "smithy.api#input"
 _cAK = "com.amazonaws.apigateway#ApiKey"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
-_sL = "smithy.api#httpLabel"
 _cA = "com.amazonaws.apigateway#Authorizer"
 _dN = "domainName"
 _dNI = "domainNameId"
@@ -283,8 +282,7 @@ _cUVLR = "com.amazonaws.apigateway#UpdateVpcLinkRequest"
 _UVLO = "UpdateVpcLinkOutput"
 _UVL = "UpdateVpcLink"
 _BCS = "BackplaneControlService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 UNTAG_RESOURCE_INPUT: StaticSchema = (
@@ -1632,8 +1630,7 @@ BACKPLANE_CONTROL_SERVICE: StaticSchema = (
     n0,
     _BCS,
     {
-        _aw: MappingProxyType({"name": "apigateway"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "API Gateway",
                 "arnNamespace": "apigateway",

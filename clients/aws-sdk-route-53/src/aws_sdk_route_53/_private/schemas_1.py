@@ -8,10 +8,8 @@ from . import schemas
 
 
 n0 = "com.amazonaws.route53"
-_ENABLING = "ENABLING"
 _sV = "smithy.api#enumValue"
 _ENABLED = "ENABLED"
-_DISABLING = "DISABLING"
 _DISABLED = "DISABLED"
 _T = "Type"
 _s = "smithy.api#required"
@@ -20,7 +18,6 @@ _RI = "ResourceId"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _HZI = "HostedZoneId"
-_sL = "smithy.api#httpLabel"
 _N = "Name"
 _CI = "ChangeInfo"
 _I = "Id"
@@ -65,6 +62,7 @@ _GL = "GeoLocation"
 _GPL = "GeoProximityLocation"
 _HCI = "HealthCheckId"
 _RRe = "ResourceRecords"
+_RRSI = "ResourceRecordSetIdentifier"
 _TPII = "TrafficPolicyInstanceId"
 _TTL = "TTL"
 _RRT = "RRType"
@@ -215,7 +213,6 @@ _HCSC = "HealthCheckSourceConfig"
 _VI = "VpcId"
 _CHCSI = "CreateHealthCheckSourceInput"
 _cCHCSR = "com.amazonaws.route53#CreateHealthCheckSourceRequest"
-_sT = "smithy.api#idempotencyToken"
 _Tag = "Tags"
 _HCSS = "HealthCheckSourceStatus"
 _CP = "CREATE_PENDING"
@@ -260,13 +257,14 @@ _RSA = "RetentionStartsAt"
 _FR = "FailureReason"
 _HZFR = "HostedZoneFailureReasons"
 _AR = "AcceleratedRecovery"
-_FS = "FeatureStatus"
 _HZ = "HostedZone"
 _CHZO = "CreateHostedZoneOutput"
 _cCHZRo = "com.amazonaws.route53#CreateHostedZoneResponse"
 _CHZ = "CreateHostedZone"
 _IV = "IncompatibleVersion"
 _PM = "PageMarker"
+
+RESOURCE_RECORD_SET_IDENTIFIER: StaticSchema = (3, n0, _RRSI, 0)
 
 TTL: StaticSchema = (8, n0, _TTL, 0)
 
@@ -343,7 +341,7 @@ RESOURCE_RECORD_SET: StaticSchema = (
     (
         (lambda: schemas.DNS_NAME, 1),
         (RR_TYPE, 1),
-        (lambda: schemas.RESOURCE_RECORD_SET_IDENTIFIER, 0),
+        (RESOURCE_RECORD_SET_IDENTIFIER, 0),
         (RESOURCE_RECORD_SET_WEIGHT, 0),
         (lambda: schemas.RESOURCE_RECORD_SET_REGION, 0),
         (lambda: schemas.GEO_LOCATION, 0),
@@ -1169,20 +1167,6 @@ HOSTED_ZONE_FAILURE_REASONS: StaticSchema = (
     0,
     (_AR,),
     ((FAILURE_REASON, 0),),
-)
-
-FEATURE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _FS,
-    0,
-    (_ENABLED, _DISABLED, _ENABLING, _DISABLING),
-    (
-        (-1, {_sV: _ENABLED}),
-        (-1, {_sV: _DISABLED}),
-        (-1, {_sV: _ENABLING}),
-        (-1, {_sV: _DISABLING}),
-    ),
 )
 
 INCOMPATIBLE_VERSION: StaticSchema = (

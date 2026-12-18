@@ -107,14 +107,15 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
 
     Note:
         As an alternative to using the API directly, you can use one of the
-        Amazon Web Services SDKs, which consist of libraries and sample code for
-        various programming languages and platforms (Java, Ruby, .NET, iOS,
-        Android, and more). The SDKs provide a convenient way to create
-        programmatic access to Organizations. For example, the SDKs take care of
-        cryptographically signing requests, managing errors, and retrying
-        requests automatically. For more information about the Amazon Web
-        Services SDKs, including how to download and install them, see [Tools
-        for Amazon Web Services](http://aws.amazon.com/tools/).
+        Amazon Web Services SDKs, which consist of libraries and sample code
+        for various programming languages and platforms (Java, Ruby, .NET,
+        iOS, Android, and more). The SDKs provide a convenient way to create
+        programmatic access to Organizations. For example, the SDKs take
+        care of cryptographically signing requests, managing errors, and
+        retrying requests automatically. For more information about the
+        Amazon Web Services SDKs, including how to download and install
+        them, see [Tools for Amazon Web
+        Services](http://aws.amazon.com/tools/).
 
     We recommend that you use the Amazon Web Services SDKs to make
     programmatic API calls to Organizations. However, you also can use the
@@ -262,7 +263,6 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         **Only the management account can accept the following handshakes**:
 
         - Enable all features final confirmation (`APPROVE_ALL_FEATURES`)
-
         - Billing transfer (`TRANSFER_RESPONSIBILITY`)
 
         For more information, see [Enabling all
@@ -274,7 +274,6 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         **Only a member account can accept the following handshakes**:
 
         - Invitation to join (`INVITE`)
-
         - Approve all features request (`ENABLE_ALL_FEATURES`)
 
         For more information, see [Responding to
@@ -292,8 +291,8 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         15 minutes. To get a new passcode, call ResendOneTimePasscode.
 
         When a handshake is accepted, Organizations logs membership events in
-        CloudTrail, available only in the management account's event history.
-        If the account was standalone and joined a new organization, an
+        CloudTrail, available only in the management account's event history. If
+        the account was standalone and joined a new organization, an
         `AccountJoinedOrganization` event is logged with `joinedMethod:INVITED`
         and `joinedTime` fields. If the account departed one organization and
         joined another, both an `AccountDepartedOrganization` event with
@@ -353,35 +352,36 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         of policy. Refer to the *Organizations User Guide* for information about
         each policy type:
 
-        - [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
-
-        - [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
-
-        - [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
-
-        - [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
-
-        - [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
-
-        - [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
-
-        - [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
-
-        - [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
-
-        - [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
-
-        - [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
-
-        - [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
-
-        - [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
-
-        - [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
-
-        - [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
-
-        - [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
+        -
+        [SERVICE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html)
+        -
+        [RESOURCE_CONTROL_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)
+        -
+        [DECLARATIVE_POLICY_EC2](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html)
+        -
+        [BACKUP_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html)
+        -
+        [TAG_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)
+        -
+        [CHATBOT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html)
+        -
+        [AISERVICES_OPT_OUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html)
+        -
+        [SECURITYHUB_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html)
+        -
+        [UPGRADE_ROLLOUT_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html)
+        -
+        [INSPECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html)
+        -
+        [BEDROCK_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html)
+        -
+        [S3_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html)
+        -
+        [NETWORK_SECURITY_DIRECTOR_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html)
+        -
+        [GUARDDUTY_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html)
+        -
+        [SECURITYHUB_CSPM_POLICY](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html)
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -428,9 +428,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         Cancels a Handshake.
 
         Only the account that sent a handshake can call this operation. The
-        recipient of the handshake can't cancel it, but can use
-        DeclineHandshake to decline. After a handshake is canceled, the
-        recipient can no longer respond to the handshake.
+        recipient of the handshake can't cancel it, but can use DeclineHandshake
+        to decline. After a handshake is canceled, the recipient can no longer
+        respond to the handshake.
 
         You can view canceled handshakes in API responses for 30 days before
         they are deleted.
@@ -476,8 +476,8 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         """
         Closes an Amazon Web Services member account within an organization. You
         can close an account when [all features are
-        enabled](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html)
-        . You can't close the management account with this API. This is an
+        enabled](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html).
+        You can't close the management account with this API. This is an
         asynchronous request that Amazon Web Services performs in the
         background. Because `CloseAccount` operates asynchronously, it can
         return a successful completion message even though account closure might
@@ -495,38 +495,36 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         - Check the CloudTrail log for the `CloseAccountResult` event that gets
           published after the account closes successfully. For information on
           using CloudTrail with Organizations, see [Logging and monitoring in
-          Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_incident-response.html#orgs_cloudtrail-integration)
+        Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_incident-response.html#orgs_cloudtrail-integration)
           in the *Organizations User Guide*.
 
         Note:
             - Resources remaining within the account after closing will be
-            automatically deleted after 90 days. During this 90-day period, the
-            resources won't be available unless you contact Amazon Web Services
-            Support to reopen the account. After 90 days, you can't reopen an
-            account. You might still receive a [bill after account
-            closure](https://repost.aws/knowledge-center/closed-account-bill).
-
-            - Within a rolling 30 day period you can close the higher of either 250
-            or 20% of the member accounts in your organization, up to a maximum of
-            1,000. This quota is not bound by a calendar month, but starts when
-            you close an account. After you reach this limit, you can't close
-            additional accounts. For more information, see [Closing a member
-            account in your
-            organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_close.html)
-            and [Quotas for
-            Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html)
-            in the *Organizations User Guide*.
-
+              automatically deleted after 90 days. During this 90-day period,
+              the resources won't be available unless you contact Amazon Web
+              Services Support to reopen the account. After 90 days, you can't
+              reopen an account. You might still receive a [bill after account
+              closure](https://repost.aws/knowledge-center/closed-account-bill).
+            - Within a rolling 30 day period you can close the higher of either
+              250 or 20% of the member accounts in your organization, up to a
+              maximum of 1,000. This quota is not bound by a calendar month, but
+              starts when you close an account. After you reach this limit, you
+              can't close additional accounts. For more information, see
+              [Closing a member account in your
+        organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_close.html)
+              and [Quotas for
+        Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html)
+              in the *Organizations User Guide*.
             - To reinstate a closed account, contact Amazon Web Services Support
-            within the 90-day grace period while the account is in SUSPENDED
-            status.
-
-            - If the Amazon Web Services account you attempt to close is linked to
-            an Amazon Web Services GovCloud (US) account, the `CloseAccount`
-            request will close both accounts. To learn important pre-closure
-            details, see [Closing an Amazon Web Services GovCloud (US)
-            account](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/Closing-govcloud-account.html)
-            in the *Amazon Web Services GovCloud User Guide*.
+              within the 90-day grace period while the account is in SUSPENDED
+              status.
+            - If the Amazon Web Services account you attempt to close is linked
+              to an Amazon Web Services GovCloud (US) account, the
+              `CloseAccount` request will close both accounts. To learn
+              important pre-closure details, see [Closing an Amazon Web Services
+              GovCloud (US)
+        account](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/Closing-govcloud-account.html)
+              in the *Amazon Web Services GovCloud User Guide*.
 
         After the permanent termination of the account after the 90-day waiting
         period, Organizations logs a membership event in CloudTrail. The event
@@ -585,11 +583,10 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         - Use the `Id` value of the `CreateAccountStatus` response element from
           this operation to provide as a parameter to the
           DescribeCreateAccountStatus operation.
-
         - Check the CloudTrail log for the `CreateAccountResult` event. For
           information on using CloudTrail with Organizations, see [Logging and
           monitoring in
-          Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_incident-response.html#orgs_cloudtrail-integration)
+        Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_incident-response.html#orgs_cloudtrail-integration)
           in the *Organizations User Guide*.
 
         Additionally, the `AccountJoinedOrganization` event is logged in
@@ -624,41 +621,40 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         in the *Organizations User Guide*.
 
         Warning:
-            - When you create an account in an organization using the Organizations
-            console, API, or CLI commands, the information required for the
-            account to operate as a standalone account, such as a payment method
-            is *not* automatically collected. If you must remove an account from
-            your organization later, you can do so only after you provide the
-            missing information. For more information, see [Considerations before
-            removing an account from an
-            organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
-            in the *Organizations User Guide*.
-
-            - If you get an exception that indicates that you exceeded your account
-            limits for the organization, contact [Amazon Web Services
-            Support](https://console.aws.amazon.com/support/home#/).
-
+            - When you create an account in an organization using the
+              Organizations console, API, or CLI commands, the information
+              required for the account to operate as a standalone account, such
+              as a payment method is *not* automatically collected. If you must
+              remove an account from your organization later, you can do so only
+              after you provide the missing information. For more information,
+              see [Considerations before removing an account from an
+        organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
+              in the *Organizations User Guide*.
+            - If you get an exception that indicates that you exceeded your
+              account limits for the organization, contact [Amazon Web Services
+              Support](https://console.aws.amazon.com/support/home#/).
             - If you get an exception that indicates that the operation failed
-            because your organization is still initializing, wait one hour and
-            then try again. If the error persists, contact [Amazon Web Services
-            Support](https://console.aws.amazon.com/support/home#/).
-
+              because your organization is still initializing, wait one hour and
+              then try again. If the error persists, contact [Amazon Web
+              Services Support](https://console.aws.amazon.com/support/home#/).
             - It isn't recommended to use `CreateAccount` to create multiple
-            temporary accounts, and using the `CreateAccount` API to close
-            accounts is subject to a 30-day usage quota. For information on the
-            requirements and process for closing an account, see [Closing a member
-            account in your
-            organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_close.html)
-            in the *Organizations User Guide*.
+              temporary accounts, and using the `CreateAccount` API to close
+              accounts is subject to a 30-day usage quota. For information on
+              the requirements and process for closing an account, see [Closing
+              a member account in your
+        organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_close.html)
+              in the *Organizations User Guide*.
+
         Note:
             When you create a member account with this operation, you can choose
             whether to create the account with the **IAM User and Role Access to
-            Billing Information** switch enabled. If you enable it, IAM users and
-            roles that have appropriate permissions can view billing information for
-            the account. If you disable it, only the account root user can access
-            billing information. For information about how to disable this switch
-            for an account, see [Granting access to your billing information and
-            tools](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html#grantaccess).
+            Billing Information** switch enabled. If you enable it, IAM users
+            and roles that have appropriate permissions can view billing
+            information for the account. If you disable it, only the account
+            root user can access billing information. For information about how
+            to disable this switch for an account, see [Granting access to your
+            billing information and
+        tools](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html#grantaccess).
 
         Args:
             plugins:
@@ -705,15 +701,12 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         - You're authorized to create accounts in the Amazon Web Services
           GovCloud (US) Region. For more information on the Amazon Web Services
           GovCloud (US) Region, see the [*Amazon Web Services GovCloud User
-          Guide*.](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/welcome.html)
-
+        Guide*.](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/welcome.html)
         - You already have an account in the Amazon Web Services GovCloud (US)
           Region that is paired with a management account of an organization in
           the commercial Region.
-
         - You call this action from the management account of your organization
           in the commercial Region.
-
         - You have the `organizations:CreateGovCloudAccount` permission.
 
         Organizations automatically creates the required service-linked role
@@ -730,7 +723,7 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         - Create an Amazon S3 bucket for CloudTrail log storage.
 
           For more information, see [Verifying CloudTrail Is
-          Enabled](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/verifying-cloudtrail.html)
+        Enabled](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/verifying-cloudtrail.html)
           in the *Amazon Web Services GovCloud User Guide*.
 
         If the request includes tags, then the requester must have the
@@ -759,11 +752,10 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
 
         - Use the `Id` response element from this operation to provide as a
           parameter to the DescribeCreateAccountStatus operation.
-
         - Check the CloudTrail log for the `CreateAccountResult` event. For
           information on using CloudTrail with Organizations, see [Logging and
           monitoring in
-          Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_incident-response.html)
+        Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_incident-response.html)
           in the *Organizations User Guide*.
 
         Additionally, the `AccountJoinedOrganization` event is logged in
@@ -797,42 +789,42 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         in the *Organizations User Guide*.
 
         Warning:
-            - When you create an account in an organization using the Organizations
-            console, API, or CLI commands, the information required for the
-            account to operate as a standalone account is *not* automatically
-            collected. This includes a payment method and signing the end user
-            license agreement (EULA). If you must remove an account from your
-            organization later, you can do so only after you provide the missing
-            information. For more information, see [Considerations before removing
-            an account from an
-            organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
-            in the *Organizations User Guide*.
-
-            - If you get an exception that indicates that you exceeded your account
-            limits for the organization, contact [Amazon Web Services
-            Support](https://console.aws.amazon.com/support/home#/).
-
+            - When you create an account in an organization using the
+              Organizations console, API, or CLI commands, the information
+              required for the account to operate as a standalone account is
+              *not* automatically collected. This includes a payment method and
+              signing the end user license agreement (EULA). If you must remove
+              an account from your organization later, you can do so only after
+              you provide the missing information. For more information, see
+              [Considerations before removing an account from an
+        organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
+              in the *Organizations User Guide*.
+            - If you get an exception that indicates that you exceeded your
+              account limits for the organization, contact [Amazon Web Services
+              Support](https://console.aws.amazon.com/support/home#/).
             - If you get an exception that indicates that the operation failed
-            because your organization is still initializing, wait one hour and
-            then try again. If the error persists, contact [Amazon Web Services
-            Support](https://console.aws.amazon.com/support/home#/).
+              because your organization is still initializing, wait one hour and
+              then try again. If the error persists, contact [Amazon Web
+              Services Support](https://console.aws.amazon.com/support/home#/).
+            - Using `CreateGovCloudAccount` to create multiple temporary
+              accounts isn't recommended. You can only close an account from the
+              Amazon Web Services Billing and Cost Management console, and you
+              must be signed in as the root user. For information on the
+              requirements and process for closing an account, see [Closing a
+              member account in your
+        organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_close.html)
+              in the *Organizations User Guide*.
 
-            - Using `CreateGovCloudAccount` to create multiple temporary accounts
-            isn't recommended. You can only close an account from the Amazon Web
-            Services Billing and Cost Management console, and you must be signed
-            in as the root user. For information on the requirements and process
-            for closing an account, see [Closing a member account in your
-            organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_close.html)
-            in the *Organizations User Guide*.
         Note:
             When you create a member account with this operation, you can choose
             whether to create the account with the **IAM User and Role Access to
-            Billing Information** switch enabled. If you enable it, IAM users and
-            roles that have appropriate permissions can view billing information for
-            the account. If you disable it, only the account root user can access
-            billing information. For information about how to disable this switch
-            for an account, see [Granting access to your billing information and
-            tools](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/grantaccess.html).
+            Billing Information** switch enabled. If you enable it, IAM users
+            and roles that have appropriate permissions can view billing
+            information for the account. If you disable it, only the account
+            root user can access billing information. For information about how
+            to disable this switch for an account, see [Granting access to your
+            billing information and
+        tools](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/grantaccess.html).
 
         Args:
             plugins:
@@ -1279,10 +1271,11 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         administrator for the specified Amazon Web Services service.
 
         Warning:
-            Deregistering a delegated administrator can have unintended impacts on
-            the functionality of the enabled Amazon Web Services service. See the
-            documentation for the enabled service before you deregister a delegated
-            administrator so that you understand any potential impacts.
+            Deregistering a delegated administrator can have unintended impacts
+            on the functionality of the enabled Amazon Web Services service. See
+            the documentation for the enabled service before you deregister a
+            delegated administrator so that you understand any potential
+            impacts.
 
         You can run this action only for Amazon Web Services services that
         support this feature. For a current list of services that support it,
@@ -1535,9 +1528,10 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         You can call this operation from any account in a organization.
 
         Note:
-            Even if a policy type is shown as available in the organization, you can
-            disable it separately at the root level with DisablePolicyType. Use
-            ListRoots to see the status of policy types for a specified root.
+            Even if a policy type is shown as available in the organization, you
+            can disable it separately at the root level with DisablePolicyType.
+            Use ListRoots to see the status of policy types for a specified
+            root.
 
         Args:
             plugins:
@@ -1761,8 +1755,8 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
 
         Warning:
             If the policy being detached is a service control policy (SCP), the
-            changes to permissions for Identity and Access Management (IAM) users
-            and roles in affected accounts are immediate.
+            changes to permissions for Identity and Access Management (IAM)
+            users and roles in affected accounts are immediate.
 
         Every root, OU, and account must have at least one SCP attached. If you
         want to replace the default `FullAWSAccess` policy with an SCP that
@@ -1771,10 +1765,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         authorization strategy of an \"[allow
         list](https://docs.aws.amazon.com/organizations/latest/userguide/SCP_strategies.html#orgs_policies_allowlist)\".
         If you instead attach a second SCP and leave the `FullAWSAccess` SCP
-        still attached, and specify `"Effect": "Deny"` in the second SCP to
-        override the `"Effect": "Allow"` in the `FullAWSAccess` policy (or any
-        other attached SCP), you're using the authorization strategy of a
-        \"[deny
+        still attached, and specify `\"Effect\": \"Deny\"` in the second SCP to
+        override the `\"Effect\": \"Allow\"` in the `FullAWSAccess` policy (or any
+        other attached SCP), you're using the authorization strategy of a \"[deny
         list](https://docs.aws.amazon.com/organizations/latest/userguide/SCP_strategies.html#orgs_policies_denylist)\".
 
         You can only call this operation from the management account or a member
@@ -1831,51 +1824,50 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         until the service completes its clean-up from Organizations.
 
         Warning:
-            We ***strongly recommend*** that you don't use this command to disable
-            integration between Organizations and the specified Amazon Web Services
-            service. Instead, use the console or commands that are provided by the
-            specified service. This lets the trusted service perform any required
-            initialization when enabling trusted access, such as creating any
-            required resources and any required clean up of resources when disabling
-            trusted access.
+            We ***strongly recommend*** that you don't use this command to
+            disable integration between Organizations and the specified Amazon
+            Web Services service. Instead, use the console or commands that are
+            provided by the specified service. This lets the trusted service
+            perform any required initialization when enabling trusted access,
+            such as creating any required resources and any required clean up of
+            resources when disabling trusted access.
 
             For information about how to disable trusted service access to your
             organization using the trusted service, see the **Learn more** link
             under the **Supports Trusted Access** column at [Amazon Web Services
             services that you can use with
-            Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services_list.html).
+        Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services_list.html).
             on this page.
 
             If you disable access by using this command, it causes the following
             actions to occur:
 
-            - The service can no longer create a service-linked role in the accounts
-            in your organization. This means that the service can't perform
-            operations on your behalf on any new accounts in your organization.
-            The service can still perform operations in older accounts until the
-            service completes its clean-up from Organizations.
-
-            - The service can no longer perform tasks in the member accounts in the
-            organization, unless those operations are explicitly permitted by the
-            IAM policies that are attached to your roles. This includes any data
-            aggregation from the member accounts to the management account, or to
-            a delegated administrator account, where relevant.
-
-            - Some services detect this and clean up any remaining data or resources
-            related to the integration, while other services stop accessing the
-            organization but leave any historical data and configuration in place
-            to support a possible re-enabling of the integration.
+            - The service can no longer create a service-linked role in the
+              accounts in your organization. This means that the service can't
+              perform operations on your behalf on any new accounts in your
+              organization. The service can still perform operations in older
+              accounts until the service completes its clean-up from
+              Organizations.
+            - The service can no longer perform tasks in the member accounts in
+              the organization, unless those operations are explicitly permitted
+              by the IAM policies that are attached to your roles. This includes
+              any data aggregation from the member accounts to the management
+              account, or to a delegated administrator account, where relevant.
+            - Some services detect this and clean up any remaining data or
+              resources related to the integration, while other services stop
+              accessing the organization but leave any historical data and
+              configuration in place to support a possible re-enabling of the
+              integration.
 
             Using the other service's console or commands to disable the
-            integration ensures that the other service is aware that it can clean up
-            any resources that are required only for the integration. How the
-            service cleans up its resources in the organization's accounts depends
-            on that service. For more information, see the documentation for the
-            other Amazon Web Services service.
+            integration ensures that the other service is aware that it can
+            clean up any resources that are required only for the integration.
+            How the service cleans up its resources in the organization's
+            accounts depends on that service. For more information, see the
+            documentation for the other Amazon Web Services service.
 
         After you perform the `DisableAWSServiceAccess` operation, the specified
-        service can no longer perform operations in your organization's
-        accounts
+        service can no longer perform operations in your organization's accounts
 
         For more information about integrating other services with
         Organizations, including the list of services that work with
@@ -1995,11 +1987,11 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
 
         Warning:
             This operation is required only for organizations that were created
-            explicitly with only the consolidated billing features enabled. Calling
-            this operation sends a handshake to every invited account in the
-            organization. The feature set change can be finalized and the additional
-            features enabled only after all administrators in the invited accounts
-            approve the change by accepting the handshake.
+            explicitly with only the consolidated billing features enabled.
+            Calling this operation sends a handshake to every invited account in
+            the organization. The feature set change can be finalized and the
+            additional features enabled only after all administrators in the
+            invited accounts approve the change by accepting the handshake.
 
         After you enable all features, you can separately enable or disable
         individual policy types in a root using EnablePolicyType and
@@ -2008,7 +2000,7 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
 
         After all invited member accounts accept the handshake, you finalize the
         feature set change by accepting the handshake that contains
-        `"Action": "ENABLE_ALL_FEATURES"`. This completes the change.
+        `\"Action\": \"ENABLE_ALL_FEATURES\"`. This completes the change.
 
         After you enable all features in your organization, the management
         account in the organization can apply policies on all member accounts.
@@ -2069,13 +2061,14 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         integration of an Amazon Web Services service with Organizations.
 
         Warning:
-            We recommend that you enable integration between Organizations and the
-            specified Amazon Web Services service by using the console or commands
-            that are provided by the specified service. Doing so ensures that the
-            service is aware that it can create the resources that are required for
-            the integration. How the service creates those resources in the
-            organization's accounts depends on that service. For more information,
-            see the documentation for the other Amazon Web Services service.
+            We recommend that you enable integration between Organizations and
+            the specified Amazon Web Services service by using the console or
+            commands that are provided by the specified service. Doing so
+            ensures that the service is aware that it can create the resources
+            that are required for the integration. How the service creates those
+            resources in the organization's accounts depends on that service.
+            For more information, see the documentation for the other Amazon Web
+            Services service.
 
         For more information about enabling services to integrate with
         Organizations, see [Using Organizations with other Amazon Web Services
@@ -2188,9 +2181,10 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
 
         Warning:
             If you receive an exception that indicates that you exceeded your
-            account limits for the organization or that the operation failed because
-            your organization is still initializing, wait one hour and then try
-            again. If the error persists after an hour, contact [Amazon Web Services
+            account limits for the organization or that the operation failed
+            because your organization is still initializing, wait one hour and
+            then try again. If the error persists after an hour, contact [Amazon
+            Web Services
             Support](https://console.aws.amazon.com/support/home#/).
 
         If the request includes tags, then the requester must have the
@@ -2299,52 +2293,53 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         only in the management account's event history.
 
         Warning:
-            - The management account in an organization with all features enabled
-            can set service control policies (SCPs) that can restrict what
-            administrators of member accounts can do. This includes preventing
-            them from successfully calling `LeaveOrganization` and leaving the
-            organization.
+            - The management account in an organization with all features
+              enabled can set service control policies (SCPs) that can restrict
+              what administrators of member accounts can do. This includes
+              preventing them from successfully calling `LeaveOrganization` and
+              leaving the organization.
 
-            - You can leave an organization as a member account only if the account
-            is configured with the information required to operate as a standalone
-            account. When you create an account in an organization using the
-            Organizations console, API, or CLI commands, the information required
-            of standalone accounts is *not* automatically collected. For each
-            account that you want to make standalone, you must perform the
-            following steps. If any of the steps are already completed for this
-            account, that step doesn't appear.
+            - You can leave an organization as a member account only if the
+              account is configured with the information required to operate as
+              a standalone account. When you create an account in an
+              organization using the Organizations console, API, or CLI
+              commands, the information required of standalone accounts is *not*
+              automatically collected. For each account that you want to make
+              standalone, you must perform the following steps. If any of the
+              steps are already completed for this account, that step doesn't
+              appear.
 
-            - Choose a support plan
+              - Choose a support plan
+              - Provide and verify the required contact information
+              - Provide a current payment method
 
-            - Provide and verify the required contact information
-
-            - Provide a current payment method
-
-            Amazon Web Services uses the payment method to charge for any billable
-            (not free tier) Amazon Web Services activity that occurs while the
-            account isn't attached to an organization. For more information, see
-            [Considerations before removing an account from an
-            organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
-            in the *Organizations User Guide*.
+              Amazon Web Services uses the payment method to charge for any
+              billable (not free tier) Amazon Web Services activity that occurs
+              while the account isn't attached to an organization. For more
+              information, see [Considerations before removing an account from
+              an
+        organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
+              in the *Organizations User Guide*.
 
             - The account that you want to leave must not be a delegated
-            administrator account for any Amazon Web Services service enabled for
-            your organization. If the account is a delegated administrator, you
-            must first change the delegated administrator account to another
-            account that is remaining in the organization.
+              administrator account for any Amazon Web Services service enabled
+              for your organization. If the account is a delegated
+              administrator, you must first change the delegated administrator
+              account to another account that is remaining in the organization.
 
-            - After the account leaves the organization, all tags that were attached
-            to the account object in the organization are deleted. Amazon Web
-            Services accounts outside of an organization do not support tags.
+            - After the account leaves the organization, all tags that were
+              attached to the account object in the organization are deleted.
+              Amazon Web Services accounts outside of an organization do not
+              support tags.
 
-            - A newly created account has a waiting period before it can be removed
-            from its organization. You must wait until at least four days after
-            the account was created. Invited accounts aren't subject to this
-            waiting period.
+            - A newly created account has a waiting period before it can be
+              removed from its organization. You must wait until at least four
+              days after the account was created. Invited accounts aren't
+              subject to this waiting period.
 
-            - If you are using an organization principal to call `LeaveOrganization`
-            across multiple accounts, you can only do this up to 5 accounts per
-            second in a single organization.
+            - If you are using an organization principal to call
+              `LeaveOrganization` across multiple accounts, you can only do this
+              up to 5 accounts per second in a single organization.
 
         Args:
             plugins:
@@ -2393,9 +2388,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -2511,9 +2506,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -2868,9 +2863,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -2982,9 +2977,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -3455,9 +3450,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         Args:
             plugins:
@@ -3572,9 +3567,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         Args:
             plugins:
@@ -3687,9 +3682,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         Args:
             plugins:
@@ -3740,9 +3735,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -3860,9 +3855,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         Args:
             plugins:
@@ -3914,9 +3909,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -4030,9 +4025,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -4145,9 +4140,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -4258,20 +4253,20 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
 
         Note:
-            Policy types can be enabled and disabled in roots. This is distinct from
-            whether they're available in the organization. When you enable all
-            features, you make policy types available for use in that organization.
-            Individual policy types can then be enabled and disabled in a root. To
-            see the availability of a policy type in an organization, use
-            DescribeOrganization.
+            Policy types can be enabled and disabled in roots. This is distinct
+            from whether they're available in the organization. When you enable
+            all features, you make policy types available for use in that
+            organization. Individual policy types can then be enabled and
+            disabled in a root. To see the availability of a policy type in an
+            organization, use DescribeOrganization.
 
         Args:
             plugins:
@@ -4377,11 +4372,8 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         You can attach tags to the following resources in Organizations.
 
         - Amazon Web Services account
-
         - Organization root
-
         - Organizational unit (OU)
-
         - Policy (any type)
 
         You can only call this operation from the management account or a member
@@ -4496,9 +4488,9 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
             When calling List* operations, always check the `NextToken` response
             parameter value, even if you receive an empty result set. These
             operations can occasionally return an empty set of results even when
-            more results are available. Continue making requests until `NextToken`
-            returns null. A null `NextToken` value indicates that you have retrieved
-            all available results.
+            more results are available. Continue making requests until
+            `NextToken` returns null. A null `NextToken` value indicates that
+            you have retrieved all available results.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.
@@ -4764,24 +4756,24 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         account's event history.
 
         Warning:
-            - You can remove an account from your organization only if the account
-            is configured with the information required to operate as a standalone
-            account. When you create an account in an organization using the
-            Organizations console, API, or CLI commands, the information required
-            of standalone accounts is *not* automatically collected. For more
-            information, see [Considerations before removing an account from an
-            organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
-            in the *Organizations User Guide*.
-
+            - You can remove an account from your organization only if the
+              account is configured with the information required to operate as
+              a standalone account. When you create an account in an
+              organization using the Organizations console, API, or CLI
+              commands, the information required of standalone accounts is *not*
+              automatically collected. For more information, see [Considerations
+              before removing an account from an
+        organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html)
+              in the *Organizations User Guide*.
             - The account that you want to leave must not be a delegated
-            administrator account for any Amazon Web Services service enabled for
-            your organization. If the account is a delegated administrator, you
-            must first change the delegated administrator account to another
-            account that is remaining in the organization.
-
-            - After the account leaves the organization, all tags that were attached
-            to the account object in the organization are deleted. Amazon Web
-            Services accounts outside of an organization do not support tags.
+              administrator account for any Amazon Web Services service enabled
+              for your organization. If the account is a delegated
+              administrator, you must first change the delegated administrator
+              account to another account that is remaining in the organization.
+            - After the account leaves the organization, all tags that were
+              attached to the account object in the organization are deleted.
+              Amazon Web Services accounts outside of an organization do not
+              support tags.
 
         Args:
             plugins:
@@ -4881,11 +4873,8 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         Organizations.
 
         - Amazon Web Services account
-
         - Organization root
-
         - Organizational unit (OU)
-
         - Policy (any type)
 
         You can only call this operation from the management account or a member
@@ -4987,11 +4976,8 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
         You can attach tags to the following resources in Organizations.
 
         - Amazon Web Services account
-
         - Organization root
-
         - Organizational unit (OU)
-
         - Policy (any type)
 
         You can only call this operation from the management account or a member
@@ -5083,8 +5069,8 @@ class OrganizationsClient(AwsClient[OrganizationsConfig]):
     ) -> UpdatePolicyOutput:
         """
         Updates an existing policy with a new name, description, or content. If
-        you don't supply any parameter, that value remains unchanged. You
-        can't change a policy's type.
+        you don't supply any parameter, that value remains unchanged. You can't
+        change a policy's type.
 
         You can only call this operation from the management account or a member
         account that is a delegated administrator.

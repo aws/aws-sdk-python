@@ -265,16 +265,14 @@ class VolumeStatusDetails(_SerdeShape):
 
     - `io-enabled` - Indicates the volume I/O status. For more information,
       see [Amazon EBS volume status
-      checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
-
+    checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
     - `io-performance` - Indicates the volume performance status. For more
       information, see [Amazon EBS volume status
-      checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
-
+    checks](https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-checks.html).
     - `initialization-state` - Indicates the status of the volume
       initialization process. For more information, see [Initialize Amazon
       EBS
-      volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html).
+    volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html).
     """
     status: str | None = ...
     """The intended status of the volume status."""
@@ -399,8 +397,8 @@ class Vpc(_SerdeShape):
     Information about the firewall associations for the VPC. Automated
     Internet Firewall, a feature of Amazon Virtual Private Cloud (Amazon
     VPC), inspects traffic between the VPC and its internet gateway or
-    egress-only internet gateway. This list is empty if the VPC doesn't
-    have a firewall.
+    egress-only internet gateway. This list is empty if the VPC doesn't have
+    a firewall.
     """
     vpc_id: str | None = ...
     """The ID of the VPC."""
@@ -429,7 +427,7 @@ class VpcAttributeName(UnknownEnumMixin, StrEnum):
 class VpcBlockPublicAccessExclusion(_SerdeShape):
     """
     A VPC BPA exclusion is a mode that can be applied to a single VPC or
-    subnet that exempts it from the account's BPA mode and will allow
+    subnet that exempts it from the account’s BPA mode and will allow
     bidirectional or egress-only access. You can create BPA exclusions for
     VPCs and subnets even when BPA is not enabled on the account to ensure
     that there is no traffic disruption to the exclusions when VPC BPA is
@@ -447,7 +445,6 @@ class VpcBlockPublicAccessExclusion(_SerdeShape):
 
     - `allow-bidirectional`: Allow all internet traffic to and from the
       excluded VPCs and subnets.
-
     - `allow-egress`: Allow outbound internet traffic from the excluded VPCs
       and subnets. Block inbound internet traffic to the excluded VPCs and
       subnets. Only applies when VPC Block Public Access is set to
@@ -513,11 +510,9 @@ class VpcBlockPublicAccessOptions(_SerdeShape):
 
     - `off`: VPC BPA is not enabled and traffic is allowed to and from
       internet gateways and egress-only internet gateways in this Region.
-
     - `block-bidirectional`: Block all traffic to and from internet gateways
       and egress-only internet gateways in this Region (except for excluded
       VPCs and subnets).
-
     - `block-ingress`: Block all internet traffic to the VPCs in this Region
       (except for VPCs or subnets which are excluded). Only traffic to and
       from NAT gateways and egress-only internet gateways is allowed because
@@ -532,7 +527,6 @@ class VpcBlockPublicAccessOptions(_SerdeShape):
     The entity that manages the state of VPC BPA. Possible values include:
 
     - `account` - The state is managed by the account.
-
     - `declarative-policy` - The state is managed by a declarative policy
       and can't be modified by the account.
     """
@@ -1073,13 +1067,11 @@ class VpcPeeringConnection(_SerdeShape):
     The multipath resilience status of the VPC peering connection. The
     possible values are:
 
-    - `enabled` -- Both the requester and the accepter allow multipath
+    - `enabled` – Both the requester and the accepter allow multipath
       resilience.
-
-    - `pending` -- Either the requester or the accepter allows multipath
+    - `pending` – Either the requester or the accepter allows multipath
       resilience, but not both.
-
-    - `disabled` -- Neither the requester nor the accepter allows multipath
+    - `disabled` – Neither the requester nor the accepter allows multipath
       resilience.
     """
 
@@ -1203,8 +1195,8 @@ class VpnAdditionalKeyExchangeRequest(_SerdeShape):
     required round use a different key exchange method. The permitted
     methods must allow a distinct method to be selected for each of them.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     requirement: str | None = ...
     """
@@ -1246,8 +1238,8 @@ class VpnAdditionalKeyExchangeRequestDict(TypedDict, total=False):
     required round use a different key exchange method. The permitted
     methods must allow a distinct method to be selected for each of them.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     requirement: str | None
     """
@@ -1657,17 +1649,11 @@ class VpnTunnelOptionsSpecification(_SerdeShape):
     following CIDR blocks are reserved and cannot be used:
 
     - `169.254.0.0/30`
-
     - `169.254.1.0/30`
-
     - `169.254.2.0/30`
-
     - `169.254.3.0/30`
-
     - `169.254.4.0/30`
-
     - `169.254.5.0/30`
-
     - `169.254.169.252/30`
     """
     tunnel_inside_ipv6_cidr: str | None = ...
@@ -1791,16 +1777,16 @@ class VpnTunnelOptionsSpecification(_SerdeShape):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 1 IKE negotiations.
 
-    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` |
-    `20` | `21` | `22` | `23` | `24` | `35`
+    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` | `20` |
+    `21` | `22` | `23` | `24` | `35`
     """
     phase2_dh_group_numbers: list[Phase2DHGroupNumbersRequestListValue] | None = ...
     """
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 2 IKE negotiations.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     ike_versions: list[IKEVersionsRequestListValue] | None = ...
     """
@@ -1857,17 +1843,11 @@ class VpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     following CIDR blocks are reserved and cannot be used:
 
     - `169.254.0.0/30`
-
     - `169.254.1.0/30`
-
     - `169.254.2.0/30`
-
     - `169.254.3.0/30`
-
     - `169.254.4.0/30`
-
     - `169.254.5.0/30`
-
     - `169.254.169.252/30`
     """
     tunnel_inside_ipv6_cidr: str | None
@@ -2013,8 +1993,8 @@ class VpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 1 IKE negotiations.
 
-    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` |
-    `20` | `21` | `22` | `23` | `24` | `35`
+    Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` | `20` |
+    `21` | `22` | `23` | `24` | `35`
     """
     phase2_dh_group_numbers: (
         Sequence[
@@ -2027,8 +2007,8 @@ class VpnTunnelOptionsSpecificationDict(TypedDict, total=False):
     One or more Diffie-Hellman group numbers that are permitted for the VPN
     tunnel for phase 2 IKE negotiations.
 
-    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19`
-    | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+    Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20`
+    | `21` | `22` | `23` | `24` | `35` | `36` | `37`
     """
     ike_versions: (
         Sequence[IKEVersionsRequestListValue | IKEVersionsRequestListValueDict] | None

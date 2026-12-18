@@ -9,12 +9,12 @@ from . import schemas
 
 n0 = "com.amazonaws.iot"
 _sV = "smithy.api#enumValue"
+_FAILED = "FAILED"
 _s = "smithy.api#required"
 _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
 _smithy = "smithy.api#http"
@@ -31,6 +31,7 @@ _pN = "policyName"
 _ve = "version"
 _pNa = "packageName"
 _vN = "versionName"
+_SUCCEEDED = "SUCCEEDED"
 _tar = "targets"
 _de = "description"
 _targ = "target"
@@ -68,6 +69,7 @@ _iAO = "isAscendingOrder"
 _nPF = "namePrefixFilter"
 _prin = "principals"
 _th = "things"
+_SVR = "SbomValidationResult"
 _LSVRI = "ListSbomValidationResultsInput"
 _cLSVRR = "com.amazonaws.iot#ListSbomValidationResultsRequest"
 _vR = "validationResult"
@@ -214,6 +216,15 @@ _cLTRDRo = "com.amazonaws.iot#ListTopicRuleDestinationsResponse"
 _dSes = "destinationSummaries"
 _LTRD = "ListTopicRuleDestinations"
 
+SBOM_VALIDATION_RESULT: StaticSchema = (
+    14,
+    n0,
+    _SVR,
+    0,
+    (_FAILED, _SUCCEEDED),
+    ((-1, {_sV: _FAILED}), (-1, {_sV: _SUCCEEDED})),
+)
+
 LIST_SBOM_VALIDATION_RESULTS_INPUT: StaticSchema = (
     18,
     n0,
@@ -223,7 +234,7 @@ LIST_SBOM_VALIDATION_RESULTS_INPUT: StaticSchema = (
     (
         (lambda: schemas.PACKAGE_NAME, 9),
         (lambda: schemas.VERSION_NAME, 9),
-        (lambda: schemas.SBOM_VALIDATION_RESULT, {_sQ: _vR}),
+        (SBOM_VALIDATION_RESULT, {_sQ: _vR}),
         (lambda: schemas.PACKAGE_CATALOG_MAX_RESULTS, {_sQ: _mR}),
         (lambda: schemas.NEXT_TOKEN, {_sQ: _nT}),
     ),
@@ -280,7 +291,7 @@ SBOM_VALIDATION_RESULT_SUMMARY: StaticSchema = (
     (_fN, _vR, _eC, _eMr),
     (
         (lambda: schemas.FILE_NAME, 0),
-        (lambda: schemas.SBOM_VALIDATION_RESULT, 0),
+        (SBOM_VALIDATION_RESULT, 0),
         (SBOM_VALIDATION_ERROR_CODE, 0),
         (SBOM_VALIDATION_ERROR_MESSAGE, 0),
     ),

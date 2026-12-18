@@ -9,13 +9,11 @@ from . import schemas
 
 n0 = "com.amazonaws.iot"
 _sV = "smithy.api#enumValue"
-_s = "smithy.api#required"
 _a = "action"
 _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
@@ -240,8 +238,7 @@ _vali = "valid"
 _vEa = "validationErrors"
 _VSPB = "ValidateSecurityProfileBehaviors"
 _AWSIS = "AWSIotService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 UPDATE_DOMAIN_CONFIGURATION_INPUT: StaticSchema = (
@@ -1260,8 +1257,7 @@ AWS_IOT_SERVICE: StaticSchema = (
     n0,
     _AWSIS,
     {
-        _aw: MappingProxyType({"name": "iot"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "IoT",
                 "arnNamespace": "iot",

@@ -248,9 +248,9 @@ class UpdateEventDataStoreInput(_SerdeShape):
 
     Note:
         Only the management account for the organization can convert an
-        organization event data store to a non-organization event data store, or
-        convert a non-organization event data store to an organization event
-        data store.
+        organization event data store to a non-organization event data
+        store, or convert a non-organization event data store to an
+        organization event data store.
     """
     retention_period: int | None = ...
     """
@@ -266,11 +266,11 @@ class UpdateEventDataStoreInput(_SerdeShape):
     remove events when the `eventTime` is older than 90 days.
 
     Note:
-        If you decrease the retention period of an event data store, CloudTrail
-        will remove any events with an `eventTime` older than the new retention
-        period. For example, if the previous retention period was 365 days and
-        you decrease it to 100 days, CloudTrail will remove events with an
-        `eventTime` older than 100 days.
+        If you decrease the retention period of an event data store,
+        CloudTrail will remove any events with an `eventTime` older than the
+        new retention period. For example, if the previous retention period
+        was 365 days and you decrease it to 100 days, CloudTrail will remove
+        events with an `eventTime` older than 100 days.
     """
     termination_protection_enabled: bool | None = ...
     """
@@ -285,13 +285,14 @@ class UpdateEventDataStoreInput(_SerdeShape):
     unique identifier.
 
     Warning:
-        Disabling or deleting the KMS key, or removing CloudTrail permissions on
-        the key, prevents CloudTrail from logging events to the event data
-        store, and prevents users from querying the data in the event data store
-        that was encrypted with the key. After you associate an event data store
-        with a KMS key, the KMS key cannot be removed or changed. Before you
-        disable or delete a KMS key that you are using with an event data store,
-        delete or back up your event data store.
+        Disabling or deleting the KMS key, or removing CloudTrail
+        permissions on the key, prevents CloudTrail from logging events to
+        the event data store, and prevents users from querying the data in
+        the event data store that was encrypted with the key. After you
+        associate an event data store with a KMS key, the KMS key cannot be
+        removed or changed. Before you disable or delete a KMS key that you
+        are using with an event data store, delete or back up your event
+        data store.
 
     CloudTrail also supports KMS multi-Region keys. For more information
     about multi-Region keys, see [Using multi-Region
@@ -301,22 +302,20 @@ class UpdateEventDataStoreInput(_SerdeShape):
     Examples:
 
     - `alias/MyAliasName`
-
     - `arn:aws:kms:us-east-2:123456789012:alias/MyAliasName`
-
-    - `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    -
+    `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
     - `12345678-1234-1234-1234-123456789012`
     """
     billing_mode: str | None = ...
     """
     Note:
-        You can't change the billing mode from `EXTENDABLE_RETENTION_PRICING`
-        to `FIXED_RETENTION_PRICING`. If `BillingMode` is set to
-        `EXTENDABLE_RETENTION_PRICING` and you want to use
-        `FIXED_RETENTION_PRICING` instead, you'll need to stop ingestion on the
-        event data store and create a new event data store that uses
-        `FIXED_RETENTION_PRICING`.
+        You can't change the billing mode from
+        `EXTENDABLE_RETENTION_PRICING` to `FIXED_RETENTION_PRICING`. If
+        `BillingMode` is set to `EXTENDABLE_RETENTION_PRICING` and you want
+        to use `FIXED_RETENTION_PRICING` instead, you'll need to stop
+        ingestion on the event data store and create a new event data store
+        that uses `FIXED_RETENTION_PRICING`.
 
     The billing mode for the event data store determines the cost for
     ingesting events and the default and maximum retention period for the
@@ -328,7 +327,6 @@ class UpdateEventDataStoreInput(_SerdeShape):
       recommended if you want a flexible retention period of up to 3653 days
       (about 10 years). The default retention period for this billing mode
       is 366 days.
-
     - `FIXED_RETENTION_PRICING` - This billing mode is recommended if you
       expect to ingest more than 25 TB of event data per month and need a
       retention period of up to 2557 days (about 7 years). The default
@@ -370,9 +368,9 @@ class UpdateEventDataStoreInputDict(TypedDict, total=False):
 
     Note:
         Only the management account for the organization can convert an
-        organization event data store to a non-organization event data store, or
-        convert a non-organization event data store to an organization event
-        data store.
+        organization event data store to a non-organization event data
+        store, or convert a non-organization event data store to an
+        organization event data store.
     """
     retention_period: int | None
     """
@@ -388,11 +386,11 @@ class UpdateEventDataStoreInputDict(TypedDict, total=False):
     remove events when the `eventTime` is older than 90 days.
 
     Note:
-        If you decrease the retention period of an event data store, CloudTrail
-        will remove any events with an `eventTime` older than the new retention
-        period. For example, if the previous retention period was 365 days and
-        you decrease it to 100 days, CloudTrail will remove events with an
-        `eventTime` older than 100 days.
+        If you decrease the retention period of an event data store,
+        CloudTrail will remove any events with an `eventTime` older than the
+        new retention period. For example, if the previous retention period
+        was 365 days and you decrease it to 100 days, CloudTrail will remove
+        events with an `eventTime` older than 100 days.
     """
     termination_protection_enabled: bool | None
     """
@@ -407,13 +405,14 @@ class UpdateEventDataStoreInputDict(TypedDict, total=False):
     unique identifier.
 
     Warning:
-        Disabling or deleting the KMS key, or removing CloudTrail permissions on
-        the key, prevents CloudTrail from logging events to the event data
-        store, and prevents users from querying the data in the event data store
-        that was encrypted with the key. After you associate an event data store
-        with a KMS key, the KMS key cannot be removed or changed. Before you
-        disable or delete a KMS key that you are using with an event data store,
-        delete or back up your event data store.
+        Disabling or deleting the KMS key, or removing CloudTrail
+        permissions on the key, prevents CloudTrail from logging events to
+        the event data store, and prevents users from querying the data in
+        the event data store that was encrypted with the key. After you
+        associate an event data store with a KMS key, the KMS key cannot be
+        removed or changed. Before you disable or delete a KMS key that you
+        are using with an event data store, delete or back up your event
+        data store.
 
     CloudTrail also supports KMS multi-Region keys. For more information
     about multi-Region keys, see [Using multi-Region
@@ -423,22 +422,20 @@ class UpdateEventDataStoreInputDict(TypedDict, total=False):
     Examples:
 
     - `alias/MyAliasName`
-
     - `arn:aws:kms:us-east-2:123456789012:alias/MyAliasName`
-
-    - `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    -
+    `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
     - `12345678-1234-1234-1234-123456789012`
     """
     billing_mode: str | None
     """
     Note:
-        You can't change the billing mode from `EXTENDABLE_RETENTION_PRICING`
-        to `FIXED_RETENTION_PRICING`. If `BillingMode` is set to
-        `EXTENDABLE_RETENTION_PRICING` and you want to use
-        `FIXED_RETENTION_PRICING` instead, you'll need to stop ingestion on the
-        event data store and create a new event data store that uses
-        `FIXED_RETENTION_PRICING`.
+        You can't change the billing mode from
+        `EXTENDABLE_RETENTION_PRICING` to `FIXED_RETENTION_PRICING`. If
+        `BillingMode` is set to `EXTENDABLE_RETENTION_PRICING` and you want
+        to use `FIXED_RETENTION_PRICING` instead, you'll need to stop
+        ingestion on the event data store and create a new event data store
+        that uses `FIXED_RETENTION_PRICING`.
 
     The billing mode for the event data store determines the cost for
     ingesting events and the default and maximum retention period for the
@@ -450,7 +447,6 @@ class UpdateEventDataStoreInputDict(TypedDict, total=False):
       recommended if you want a flexible retention period of up to 3653 days
       (about 10 years). The default retention period for this billing mode
       is 366 days.
-
     - `FIXED_RETENTION_PRICING` - This billing mode is recommended if you
       expect to ingest more than 25 TB of event data per month and need a
       retention period of up to 2557 days (about 7 years). The default
@@ -541,14 +537,10 @@ class UpdateTrailInput(_SerdeShape):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
 
     If `Name` is a trail ARN, it must be in the following format.
@@ -599,14 +591,14 @@ class UpdateTrailInput(_SerdeShape):
 
     Note:
         When you disable log file integrity validation, the chain of digest
-        files is broken after one hour. CloudTrail does not create digest files
-        for log files that were delivered during a period in which log file
-        integrity validation was disabled. For example, if you enable log file
-        integrity validation at noon on January 1, disable it at noon on January
-        2, and re-enable it at noon on January 10, digest files will not be
-        created for the log files delivered from noon on January 2 to noon on
-        January 10. The same applies whenever you stop CloudTrail logging or
-        delete a trail.
+        files is broken after one hour. CloudTrail does not create digest
+        files for log files that were delivered during a period in which log
+        file integrity validation was disabled. For example, if you enable
+        log file integrity validation at noon on January 1, disable it at
+        noon on January 2, and re-enable it at noon on January 10, digest
+        files will not be created for the log files delivered from noon on
+        January 2 to noon on January 10. The same applies whenever you stop
+        CloudTrail logging or delete a trail.
     """
     cloud_watch_logs_log_group_arn: str | None = ...
     """
@@ -625,8 +617,8 @@ class UpdateTrailInput(_SerdeShape):
     """
     Specifies the KMS key ID to use to encrypt the logs and digest files
     delivered by CloudTrail. The value can be an alias name prefixed by
-    \"alias/\", a fully specified ARN to an alias, a fully specified ARN to
-    a key, or a globally unique identifier.
+    "alias/", a fully specified ARN to an alias, a fully specified ARN to a
+    key, or a globally unique identifier.
 
     CloudTrail also supports KMS multi-Region keys. For more information
     about multi-Region keys, see [Using multi-Region
@@ -636,11 +628,9 @@ class UpdateTrailInput(_SerdeShape):
     Examples:
 
     - alias/MyAliasName
-
     - arn:aws:kms:us-east-2:123456789012:alias/MyAliasName
-
-    - arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012
-
+    -
+    arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012
     - 12345678-1234-1234-1234-123456789012
     """
     is_organization_trail: bool | None = ...
@@ -679,14 +669,10 @@ class UpdateTrailInputDict(TypedDict, total=False):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
 
     If `Name` is a trail ARN, it must be in the following format.
@@ -737,14 +723,14 @@ class UpdateTrailInputDict(TypedDict, total=False):
 
     Note:
         When you disable log file integrity validation, the chain of digest
-        files is broken after one hour. CloudTrail does not create digest files
-        for log files that were delivered during a period in which log file
-        integrity validation was disabled. For example, if you enable log file
-        integrity validation at noon on January 1, disable it at noon on January
-        2, and re-enable it at noon on January 10, digest files will not be
-        created for the log files delivered from noon on January 2 to noon on
-        January 10. The same applies whenever you stop CloudTrail logging or
-        delete a trail.
+        files is broken after one hour. CloudTrail does not create digest
+        files for log files that were delivered during a period in which log
+        file integrity validation was disabled. For example, if you enable
+        log file integrity validation at noon on January 1, disable it at
+        noon on January 2, and re-enable it at noon on January 10, digest
+        files will not be created for the log files delivered from noon on
+        January 2 to noon on January 10. The same applies whenever you stop
+        CloudTrail logging or delete a trail.
     """
     cloud_watch_logs_log_group_arn: str | None
     """
@@ -763,8 +749,8 @@ class UpdateTrailInputDict(TypedDict, total=False):
     """
     Specifies the KMS key ID to use to encrypt the logs and digest files
     delivered by CloudTrail. The value can be an alias name prefixed by
-    \"alias/\", a fully specified ARN to an alias, a fully specified ARN to
-    a key, or a globally unique identifier.
+    "alias/", a fully specified ARN to an alias, a fully specified ARN to a
+    key, or a globally unique identifier.
 
     CloudTrail also supports KMS multi-Region keys. For more information
     about multi-Region keys, see [Using multi-Region
@@ -774,11 +760,9 @@ class UpdateTrailInputDict(TypedDict, total=False):
     Examples:
 
     - alias/MyAliasName
-
     - arn:aws:kms:us-east-2:123456789012:alias/MyAliasName
-
-    - arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012
-
+    -
+    arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012
     - 12345678-1234-1234-1234-123456789012
     """
     is_organization_trail: bool | None

@@ -13,6 +13,7 @@ _m = "member"
 _CL = "ContactLanguage"
 _sV = "smithy.api#enumValue"
 _MT = "MailType"
+_S = "Status"
 _UCD = "UseCaseDescription"
 _WURL = "WebsiteURL"
 _AA = "ArchiveArn"
@@ -29,8 +30,9 @@ _v = "value"
 _SD = "StartDate"
 _ED = "EndDate"
 _smithya = "smithy.api#default"
-_sL = "smithy.api#httpLabel"
+_De = "Description"
 _CSN = "ConfigurationSetName"
+_LUT = "LastUpdatedTimestamp"
 _MDS = "MaxDeliverySeconds"
 _PN = "PoolName"
 _SPDM = "SharedPoolDeliveryMode"
@@ -54,6 +56,7 @@ _CTr = "CreatedTimestamp"
 _RA = "ResourceArn"
 _Ip = "Ip"
 _sQ = "smithy.api#httpQuery"
+_Ty = "Type"
 _VA = "ValidationAttributes"
 _VAd = "VdmAttributes"
 _PAE = "ProductionAccessEnabled"
@@ -63,6 +66,8 @@ _Rea = "Reason"
 _LUTa = "LastUpdateTime"
 _F = "Filter"
 _STATUS = "STATUS"
+_Rec = "Recommendation"
+_Im = "Impact"
 _RL = "RecommendationsList"
 _REFK = "ReputationEntityFilterKey"
 _ET_ = "ENTITY_TYPE"
@@ -210,14 +215,24 @@ _PDIPSAO = "PutDedicatedIpPoolScalingAttributesOutput"
 _cPDIPSARo = "com.amazonaws.sesv2#PutDedicatedIpPoolScalingAttributesResponse"
 _PDIPSA = "PutDedicatedIpPoolScalingAttributes"
 
-RECOMMENDATIONS_LIST: StaticSchema = (
-    16,
+RECOMMENDATION: StaticSchema = (
+    18,
     n0,
-    _RL,
+    _Rec,
     0,
-    (_m,),
-    ((lambda: schemas.RECOMMENDATION, 0),),
+    (_RA, _Ty, _De, _S, _CTr, _LUT, _Im),
+    (
+        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
+        (lambda: schemas.RECOMMENDATION_TYPE, 0),
+        (lambda: schemas.RECOMMENDATION_DESCRIPTION, 0),
+        (lambda: schemas.RECOMMENDATION_STATUS, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.RECOMMENDATION_IMPACT, 0),
+    ),
 )
+
+RECOMMENDATIONS_LIST: StaticSchema = (16, n0, _RL, 0, (_m,), ((RECOMMENDATION, 0),))
 
 REPUTATION_ENTITY_FILTER_KEY: StaticSchema = (
     14,

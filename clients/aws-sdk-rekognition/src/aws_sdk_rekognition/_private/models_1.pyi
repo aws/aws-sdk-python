@@ -174,8 +174,8 @@ class ProtectiveEquipmentPerson(_SerdeShape):
 
     body_parts: list[ProtectiveEquipmentBodyPart] | None = ...
     """
-    An array of body parts detected on a person's body (including body
-    parts without PPE).
+    An array of body parts detected on a person's body (including body parts
+    without PPE).
     """
     bounding_box: BoundingBox | None = ...
     """A bounding box around the detected person."""
@@ -443,8 +443,9 @@ class RecognizeCelebritiesOutput(_SerdeShape):
     """
     Note:
         Support for estimating image orientation using the the
-        OrientationCorrection field has ceased as of August 2021. Any returned
-        values for this field included in an API response will always be NULL.
+        OrientationCorrection field has ceased as of August 2021. Any
+        returned values for this field included in an API response will
+        always be NULL.
 
     The orientation of the input image (counterclockwise direction). If your
     application displays the image, you can use this value to correct the
@@ -454,12 +455,13 @@ class RecognizeCelebritiesOutput(_SerdeShape):
 
     Note:
         If the input image is in .jpeg format, it might contain exchangeable
-        image (Exif) metadata that includes the image's orientation. If so, and
-        the Exif metadata for the input image populates the orientation field,
-        the value of `OrientationCorrection` is null. The `CelebrityFaces` and
-        `UnrecognizedFaces` bounding box coordinates represent face locations
-        after Exif metadata is used to correct the image orientation. Images in
-        .png format don't contain Exif metadata.
+        image (Exif) metadata that includes the image's orientation. If so,
+        and the Exif metadata for the input image populates the orientation
+        field, the value of `OrientationCorrection` is null. The
+        `CelebrityFaces` and `UnrecognizedFaces` bounding box coordinates
+        represent face locations after Exif metadata is used to correct the
+        image orientation. Images in .png format don't contain Exif
+        metadata.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -662,9 +664,7 @@ class SearchedFaceDetails(_SerdeShape):
     operations don't have a `FaceAttributes` input parameter:
 
     - GetCelebrityRecognition
-
     - GetPersonTracking
-
     - GetFaceSearch
 
     The Amazon Rekognition Image DetectFaces and IndexFaces operations can
@@ -710,15 +710,15 @@ class SearchFacesByImageInput(_SerdeShape):
     quality_filter: str | None = ...
     """
     A filter that specifies a quality bar for how much filtering is done to
-    identify faces. Filtered faces aren't searched for in the collection.
-    If you specify `AUTO`, Amazon Rekognition chooses the quality bar. If
-    you specify `LOW`, `MEDIUM`, or `HIGH`, filtering removes all faces that
-    don't meet the chosen quality bar. The quality bar is based on a variety
+    identify faces. Filtered faces aren't searched for in the collection. If
+    you specify `AUTO`, Amazon Rekognition chooses the quality bar. If you
+    specify `LOW`, `MEDIUM`, or `HIGH`, filtering removes all faces that
+    don’t meet the chosen quality bar. The quality bar is based on a variety
     of common use cases. Low-quality detections can occur for a number of
     reasons. Some examples are an object that's misidentified as a face, a
-    face that's too blurry, or a face with a pose that's too extreme to
-    use. If you specify `NONE`, no filtering is performed. The default value
-    is `NONE`.
+    face that's too blurry, or a face with a pose that's too extreme to use.
+    If you specify `NONE`, no filtering is performed. The default value is
+    `NONE`.
 
     To use quality filtering, the collection you are using must be
     associated with version 3 of the face model or higher.
@@ -753,15 +753,15 @@ class SearchFacesByImageInputDict(TypedDict, total=False):
     quality_filter: str | None
     """
     A filter that specifies a quality bar for how much filtering is done to
-    identify faces. Filtered faces aren't searched for in the collection.
-    If you specify `AUTO`, Amazon Rekognition chooses the quality bar. If
-    you specify `LOW`, `MEDIUM`, or `HIGH`, filtering removes all faces that
-    don't meet the chosen quality bar. The quality bar is based on a variety
+    identify faces. Filtered faces aren't searched for in the collection. If
+    you specify `AUTO`, Amazon Rekognition chooses the quality bar. If you
+    specify `LOW`, `MEDIUM`, or `HIGH`, filtering removes all faces that
+    don’t meet the chosen quality bar. The quality bar is based on a variety
     of common use cases. Low-quality detections can occur for a number of
     reasons. Some examples are an object that's misidentified as a face, a
-    face that's too blurry, or a face with a pose that's too extreme to
-    use. If you specify `NONE`, no filtering is performed. The default value
-    is `NONE`.
+    face that's too blurry, or a face with a pose that's too extreme to use.
+    If you specify `NONE`, no filtering is performed. The default value is
+    `NONE`.
 
     To use quality filtering, the collection you are using must be
     associated with version 3 of the face model or higher.
@@ -1005,7 +1005,7 @@ class SearchUsersInput(_SerdeShape):
     collection_id: str | None = ...
     """
     The ID of an existing collection containing the UserID, used with a
-    UserId or FaceId. If a FaceId is provided, UserId isn't required to be
+    UserId or FaceId. If a FaceId is provided, UserId isn’t required to be
     present in the Collection.
     """
     user_id: str | None = ...
@@ -1026,7 +1026,7 @@ class SearchUsersInputDict(TypedDict, total=False):
     collection_id: Required[str]
     """
     The ID of an existing collection containing the UserID, used with a
-    UserId or FaceId. If a FaceId is provided, UserId isn't required to be
+    UserId or FaceId. If a FaceId is provided, UserId isn’t required to be
     present in the Collection.
     """
     user_id: str | None
@@ -1183,8 +1183,8 @@ class SessionMetadata(_SerdeShape):
     session.
 
     Note:
-        This value is self-reported by the client that streamed the session, and
-        Amazon Rekognition doesn't verify it. Don't rely on it for
+        This value is self-reported by the client that streamed the session,
+        and Amazon Rekognition doesn't verify it. Don't rely on it for
         authentication, authorization, or any other security decision.
     """
 
@@ -1256,10 +1256,10 @@ class StartCelebrityRecognitionInput(_SerdeShape):
     """
     job_tag: str | None = ...
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 class StartCelebrityRecognitionInputDict(TypedDict, total=False):
@@ -1287,10 +1287,10 @@ class StartCelebrityRecognitionInputDict(TypedDict, total=False):
     """
     job_tag: str | None
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 @dataclass(kw_only=True)
@@ -1347,10 +1347,10 @@ class StartContentModerationInput(_SerdeShape):
     """
     job_tag: str | None = ...
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 class StartContentModerationInputDict(TypedDict, total=False):
@@ -1389,10 +1389,10 @@ class StartContentModerationInputDict(TypedDict, total=False):
     """
     job_tag: str | None
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 @dataclass(kw_only=True)
@@ -1447,10 +1447,10 @@ class StartFaceDetectionInput(_SerdeShape):
     """
     job_tag: str | None = ...
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 class StartFaceDetectionInputDict(TypedDict, total=False):
@@ -1487,10 +1487,10 @@ class StartFaceDetectionInputDict(TypedDict, total=False):
     """
     job_tag: str | None
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 @dataclass(kw_only=True)
@@ -1528,9 +1528,9 @@ class StartFaceSearchInput(_SerdeShape):
     """
     face_match_threshold: float | None = ...
     """
-    The minimum confidence in the person match to return. For example,
-    don't return any matches where confidence in matches is less than 70%.
-    The default value is 80%.
+    The minimum confidence in the person match to return. For example, don't
+    return any matches where confidence in matches is less than 70%. The
+    default value is 80%.
     """
     collection_id: str | None = ...
     """ID of the collection that contains the faces you want to search for."""
@@ -1544,10 +1544,10 @@ class StartFaceSearchInput(_SerdeShape):
     """
     job_tag: str | None = ...
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 class StartFaceSearchInputDict(TypedDict, total=False):
@@ -1567,9 +1567,9 @@ class StartFaceSearchInputDict(TypedDict, total=False):
     """
     face_match_threshold: float | None
     """
-    The minimum confidence in the person match to return. For example,
-    don't return any matches where confidence in matches is less than 70%.
-    The default value is 80%.
+    The minimum confidence in the person match to return. For example, don't
+    return any matches where confidence in matches is less than 70%. The
+    default value is 80%.
     """
     collection_id: Required[str]
     """ID of the collection that contains the faces you want to search for."""
@@ -1583,10 +1583,10 @@ class StartFaceSearchInputDict(TypedDict, total=False):
     """
     job_tag: str | None
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 @dataclass(kw_only=True)
@@ -1644,10 +1644,10 @@ class StartLabelDetectionInput(_SerdeShape):
     """
     job_tag: str | None = ...
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
     features: list[str] | None = ...
     """
@@ -1698,10 +1698,10 @@ class StartLabelDetectionInputDict(TypedDict, total=False):
     """
     job_tag: str | None
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
     features: Sequence[str] | None
     """
@@ -1832,10 +1832,10 @@ class StartPersonTrackingInput(_SerdeShape):
     """
     job_tag: str | None = ...
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 class StartPersonTrackingInputDict(TypedDict, total=False):
@@ -1862,10 +1862,10 @@ class StartPersonTrackingInputDict(TypedDict, total=False):
     """
     job_tag: str | None
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
 
 @dataclass(kw_only=True)
@@ -1995,10 +1995,10 @@ class StartSegmentDetectionInput(_SerdeShape):
     """
     job_tag: str | None = ...
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
     filters: StartSegmentDetectionFilters | None = ...
     """Filters for technical cue or shot detection."""
@@ -2034,10 +2034,10 @@ class StartSegmentDetectionInputDict(TypedDict, total=False):
     """
     job_tag: str | None
     """
-    An identifier you specify that's returned in the completion
-    notification that's published to your Amazon Simple Notification
-    Service topic. For example, you can use `JobTag` to group related jobs
-    and identify them in the completion notification.
+    An identifier you specify that's returned in the completion notification
+    that's published to your Amazon Simple Notification Service topic. For
+    example, you can use `JobTag` to group related jobs and identify them in
+    the completion notification.
     """
     filters: StartSegmentDetectionFilters | StartSegmentDetectionFiltersDict | None
     """Filters for technical cue or shot detection."""
@@ -2943,17 +2943,12 @@ class UnindexedFace(_SerdeShape):
 
     - EXTREME_POSE - The face is at a pose that can't be detected. For
       example, the head is turned too far away from the camera.
-
     - EXCEEDS_MAX_FACES - The number of faces detected is already higher
       than that specified by the `MaxFaces` input parameter for
       `IndexFaces`.
-
     - LOW_BRIGHTNESS - The image is too dark.
-
     - LOW_SHARPNESS - The image is too blurry.
-
     - LOW_CONFIDENCE - The face was detected with a low confidence.
-
     - SMALL_BOUNDING_BOX - The bounding box around the face is too small.
     """
     face_detail: FaceDetail | None = ...
@@ -2986,9 +2981,7 @@ class UnsearchedFace(_SerdeShape):
     operations don't have a `FaceAttributes` input parameter:
 
     - GetCelebrityRecognition
-
     - GetPersonTracking
-
     - GetFaceSearch
 
     The Amazon Rekognition Image DetectFaces and IndexFaces operations can

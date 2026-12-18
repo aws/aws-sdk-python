@@ -16,10 +16,10 @@ _m = "member"
 _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _AI = "AccountId"
 _cPIIM = "com.amazonaws.redshift#PartnerIntegrationInputMessage"
@@ -408,11 +408,11 @@ INVALID_CLUSTER_PARAMETER_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _ICPGSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidClusterParameterGroupState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -513,11 +513,11 @@ INVALID_CLUSTER_SUBNET_STATE_FAULT: StaticSchema = (
     n0,
     _ICSSFn,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidClusterSubnetStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -633,11 +633,11 @@ INVALID_SUBSCRIPTION_STATE_FAULT: StaticSchema = (
     n0,
     _ISSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidSubscriptionStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -648,11 +648,11 @@ SUBSCRIPTION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SNFFu,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "SubscriptionNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -692,11 +692,11 @@ INVALID_HSM_CLIENT_CERTIFICATE_STATE_FAULT: StaticSchema = (
     n0,
     _IHCCSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidHsmClientCertificateStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -731,11 +731,11 @@ INVALID_HSM_CONFIGURATION_STATE_FAULT: StaticSchema = (
     n0,
     _IHCSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidHsmConfigurationStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -974,11 +974,11 @@ INVALID_SNAPSHOT_COPY_GRANT_STATE_FAULT: StaticSchema = (
     n0,
     _ISCGSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidSnapshotCopyGrantStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1013,11 +1013,11 @@ INVALID_CLUSTER_SNAPSHOT_SCHEDULE_STATE_FAULT: StaticSchema = (
     n0,
     _ICSSSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidClusterSnapshotScheduleState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1073,9 +1073,9 @@ USAGE_LIMIT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _ULNFF,
     {
+        _aQE: MappingProxyType({"code": "UsageLimitNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "UsageLimitNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

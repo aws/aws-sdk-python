@@ -15,10 +15,10 @@ _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _SN = "SubscriptionName"
 _me = "member"
@@ -286,11 +286,11 @@ EVENT_SUBSCRIPTION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _ESQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "EventSubscriptionQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -301,9 +301,9 @@ SNS_INVALID_TOPIC_FAULT: StaticSchema = (
     n0,
     _SNSITF,
     {
+        _aQE: MappingProxyType({"code": "SNSInvalidTopic", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SNSInvalidTopic", "httpResponseCode": 400}),
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -314,9 +314,9 @@ SNS_NO_AUTHORIZATION_FAULT: StaticSchema = (
     n0,
     _SNSNAF,
     {
+        _aQE: MappingProxyType({"code": "SNSNoAuthorization", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SNSNoAuthorization", "httpResponseCode": 400}),
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -327,11 +327,11 @@ SNS_TOPIC_ARN_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SNSTANFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "SNSTopicArnNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -342,11 +342,11 @@ SUBSCRIPTION_ALREADY_EXIST_FAULT: StaticSchema = (
     n0,
     _SAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SubscriptionAlreadyExist", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -357,11 +357,11 @@ SUBSCRIPTION_CATEGORY_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SCNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "SubscriptionCategoryNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -486,11 +486,11 @@ GLOBAL_CLUSTER_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _GCAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "GlobalClusterAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -501,11 +501,11 @@ GLOBAL_CLUSTER_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _GCQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "GlobalClusterQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -554,11 +554,11 @@ DB_CLUSTER_ENDPOINT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCENFF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterEndpointNotFoundFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -612,11 +612,11 @@ INVALID_DB_CLUSTER_ENDPOINT_STATE_FAULT: StaticSchema = (
     n0,
     _IDBCESF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBClusterEndpointStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -656,11 +656,11 @@ INVALID_DB_PARAMETER_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBPGSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBParameterGroupState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -702,11 +702,11 @@ DB_SNAPSHOT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBSAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBSnapshotAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -809,11 +809,11 @@ INVALID_DB_SUBNET_STATE_FAULT: StaticSchema = (
     n0,
     _IDBSSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBSubnetStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -855,11 +855,11 @@ INVALID_EVENT_SUBSCRIPTION_STATE_FAULT: StaticSchema = (
     n0,
     _IESSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidEventSubscriptionState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

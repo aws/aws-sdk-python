@@ -38,10 +38,8 @@ _AFI = "AssociateFacesInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cAFR = "com.amazonaws.rekognition#AssociateFacesRequest"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
 _FIa = "FaceIds"
 _UMT = "UserMatchThreshold"
-_sT = "smithy.api#idempotencyToken"
 _UFAR = "UnsuccessfulFaceAssociationReason"
 _FNF = "FACE_NOT_FOUND"
 _sV = "smithy.api#enumValue"
@@ -102,7 +100,6 @@ _He = "Height"
 _Le = "Left"
 _T = "Top"
 _LIB = "LivenessImageBlob"
-_smith = "smithy.api#sensitive"
 _AI = "AuditImage"
 _By = "Bytes"
 _AIu = "AuditImages"
@@ -231,7 +228,6 @@ _Ve = "Versions"
 _Mi = "Minimum"
 _Max = "Maximum"
 _CP = "ChallengePreference"
-_CPh = "ChallengePreferences"
 _PA = "ProjectArn"
 _KKI = "KmsKeyId"
 _TK = "TagKey"
@@ -1021,15 +1017,6 @@ CHALLENGE_PREFERENCE: StaticSchema = (
     0,
     (_Ty, _Ve),
     ((CHALLENGE_TYPE, 1), (VERSIONS, 0)),
-)
-
-CHALLENGE_PREFERENCES: StaticSchema = (
-    16,
-    n0,
-    _CPh,
-    0,
-    (_m,),
-    ((CHALLENGE_PREFERENCE, 0),),
 )
 
 PROJECT_ARN: StaticSchema = (3, n0, _PA, 0)

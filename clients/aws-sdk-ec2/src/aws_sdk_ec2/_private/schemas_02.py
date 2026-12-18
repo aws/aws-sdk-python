@@ -310,7 +310,6 @@ _IPADC = "IpamPoolAllocationDisallowedCidrs"
 _AIPCI = "AllocateIpamPoolCidrInput"
 _cAIPCR = "com.amazonaws.ec2#AllocateIpamPoolCidrRequest"
 _NL = "NetmaskLength"
-_sT = "smithy.api#idempotencyToken"
 _PNC = "PreviewNextCidr"
 _ACl = "AllowedCidrs"
 _ACll = "AllowedCidr"
@@ -462,11 +461,10 @@ _cAARoma = "com.amazonaws.ec2#AssociateAddressResult"
 _AAss = "AssociateAddress"
 _IIL = "InstanceIdList"
 _CTKVRP = "CustomTagKeyValueRequestPair"
-_CKVPRS = "CustomKeyValuePairRequestSet"
+_RGI = "RouteGatewayId"
 _GIr = "GroupId"
 _GISL = "GroupIdStringList"
 _gIr = "groupId"
-_smith = "smithy.api#sensitive"
 _UIGP = "UserIdGroupPair"
 _UIs = "UserId"
 _uI = "userId"
@@ -483,7 +481,6 @@ _FIl = "FleetId"
 _PV = "PlatformValues"
 _IAT = "IpAddressType"
 _du = "dualstack"
-_ABV = "AttributeBooleanValue"
 
 INSTANCE_HEALTH_STATUS: StaticSchema = (
     14,
@@ -1382,7 +1379,7 @@ APPLY_SECURITY_GROUPS_TO_CLIENT_VPN_TARGET_NETWORK_INPUT: StaticSchema = (
     (
         (lambda: schemas.CLIENT_VPN_ENDPOINT_ID, {_sO: None, _smi: None}),
         (VPC_ID, {_sO: None, _smi: None}),
-        (CLIENT_VPN_SECURITY_GROUP_ID_SET, {_sN: _SGI, _sO: None, _smi: None}),
+        (CLIENT_VPN_SECURITY_GROUP_ID_SET, {_sO: None, _sN: _SGI, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -1435,7 +1432,7 @@ ASSIGN_IPV6_ADDRESSES_INPUT: StaticSchema = (
     (
         (lambda: schemas.INTEGER, 0),
         (IP_PREFIX_LIST, {_sN: _IPpv}),
-        (NETWORK_INTERFACE_ID, {_aQN: _NII, _sN: _nII, _sO: None, _smi: None}),
+        (NETWORK_INTERFACE_ID, {_aQN: _NII, _sO: None, _sN: _nII, _smi: None}),
         (IPV6_ADDRESS_LIST, {_aQN: _IAp, _sN: _iA}),
         (lambda: schemas.INTEGER, {_aQN: _IAC, _sN: _iAC}),
     ),
@@ -1482,7 +1479,7 @@ ASSIGN_PRIVATE_IP_ADDRESSES_INPUT: StaticSchema = (
     (
         (IP_PREFIX_LIST, {_sN: _IPpvre}),
         (lambda: schemas.INTEGER, 0),
-        (NETWORK_INTERFACE_ID, {_aQN: _NII, _sN: _nII, _sO: None, _smi: None}),
+        (NETWORK_INTERFACE_ID, {_aQN: _NII, _sO: None, _sN: _nII, _smi: None}),
         (PRIVATE_IP_ADDRESS_STRING_LIST, {_aQN: _PIAr, _sN: _pIAr}),
         (lambda: schemas.INTEGER, {_aQN: _SPIAC, _sN: _sPIAC}),
         (lambda: schemas.BOOLEAN, {_aQN: _ARl, _sN: _aRl}),
@@ -1682,14 +1679,7 @@ CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR: StaticSchema = (
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
-CUSTOM_KEY_VALUE_PAIR_REQUEST_SET: StaticSchema = (
-    16,
-    n0,
-    _CKVPRS,
-    0,
-    (_me,),
-    ((CUSTOM_TAG_KEY_VALUE_REQUEST_PAIR, {_sN: _i}),),
-)
+ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
 
 GROUP_ID_STRING_LIST: StaticSchema = (
     16,
@@ -1745,13 +1735,4 @@ IP_ADDRESS_TYPE: StaticSchema = (
     0,
     (_ipv, _du, _ipv_),
     ((-1, {_sV: _ipv}), (-1, {_sV: _du}), (-1, {_sV: _ipv_})),
-)
-
-ATTRIBUTE_BOOLEAN_VALUE: StaticSchema = (
-    18,
-    n0,
-    _ABV,
-    0,
-    (_Va,),
-    ((lambda: schemas.BOOLEAN, {_aQN: _Va, _sN: _va}),),
 )

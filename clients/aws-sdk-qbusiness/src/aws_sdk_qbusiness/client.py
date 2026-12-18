@@ -119,8 +119,7 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
     Amazon Q Business and get answers that are presented in a conversational
     manner. For an introduction to the service, see the [*Amazon Q Business
     User
-    Guide*](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/what-is.html)
-    .
+    Guide*](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/what-is.html).
 
     For an overview of the Amazon Q Business APIs, see [Overview of Amazon Q
     Business API
@@ -135,13 +134,11 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
     Amazon Q Business API:
 
     - *[Setting up for Amazon Q
-      Business](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/setting-up.html)*
-
+    Business](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/setting-up.html)*
     - *[Amazon Q Business CLI
-      Reference](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/qbusiness/index.html)*
-
+    Reference](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/qbusiness/index.html)*
     - *[Amazon Web Services General
-      Reference](https://docs.aws.amazon.com/general/latest/gr/amazonq.html)*
+    Reference](https://docs.aws.amazon.com/general/latest/gr/amazonq.html)*
     """
 
     def __init__(
@@ -268,9 +265,7 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
 
         - ingest your structured and unstructured documents and documents stored
           in an Amazon S3 bucket into an Amazon Q Business index.
-
         - add custom attributes to documents in an Amazon Q Business index.
-
         - attach an access control list to the documents added to an Amazon Q
           Business index.
 
@@ -493,24 +488,25 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
         Creates an Amazon Q Business application.
 
         Note:
-            There are new tiers for Amazon Q Business. Not all features in Amazon Q
-            Business Pro are also available in Amazon Q Business Lite. For
-            information on what's included in Amazon Q Business Lite and what's
-            included in Amazon Q Business Pro, see [Amazon Q Business
-            tiers](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/tiers.html#user-sub-tiers).
-            You must use the Amazon Q Business console to assign subscription tiers
-            to users.
+            There are new tiers for Amazon Q Business. Not all features in
+            Amazon Q Business Pro are also available in Amazon Q Business Lite.
+            For information on what's included in Amazon Q Business Lite and
+            what's included in Amazon Q Business Pro, see [Amazon Q Business
+        tiers](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/tiers.html#user-sub-tiers).
+            You must use the Amazon Q Business console to assign subscription
+            tiers to users.
 
-            An Amazon Q Apps service linked role will be created if it's absent in
-            the Amazon Web Services account when `QAppsConfiguration` is enabled in
-            the request. For more information, see [Using service-linked roles for Q
-            Apps](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html).
+            An Amazon Q Apps service linked role will be created if it's absent
+            in the Amazon Web Services account when `QAppsConfiguration` is
+            enabled in the request. For more information, see [Using
+            service-linked roles for Q
+        Apps](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html).
 
-            When you create an application, Amazon Q Business may securely transmit
-            data for processing from your selected Amazon Web Services region, but
-            within your geography. For more information, see [Cross region inference
-            in Amazon Q
-            Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html).
+            When you create an application, Amazon Q Business may securely
+            transmit data for processing from your selected Amazon Web Services
+            region, but within your geography. For more information, see [Cross
+            region inference in Amazon Q
+        Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html).
 
         Args:
             plugins:
@@ -834,9 +830,9 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
         Business pricing](https://aws.amazon.com/q/business/pricing/).
 
         Note:
-            For an example IAM role policy for assigning subscriptions, see [Set up
-            required
-            permissions](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/setting-up.html#permissions)
+            For an example IAM role policy for assigning subscriptions, see [Set
+            up required
+        permissions](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/setting-up.html#permissions)
             in the Amazon Q Business User Guide.
 
         Args:
@@ -1271,9 +1267,9 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
 
         If you want to delete, update, or replace users or sub groups of a
         group, you need to use the `PutGroup` operation. For example, if a user
-        in the group \"Engineering\" leaves the engineering team and another
-        user takes their place, you provide an updated list of users or sub
-        groups that belong to the \"Engineering\" group when calling `PutGroup`.
+        in the group \"Engineering\" leaves the engineering team and another user
+        takes their place, you provide an updated list of users or sub groups
+        that belong to the \"Engineering\" group when calling `PutGroup`.
 
         Args:
             plugins:
@@ -2069,8 +2065,8 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
         """
         Retrieves the current permission policy for a Amazon Q Business
         application. The policy is returned as a JSON-formatted string and
-        defines the IAM actions that are allowed or denied for the
-        application's resources.
+        defines the IAM actions that are allowed or denied for the application's
+        resources.
 
         Args:
             plugins:
@@ -2239,10 +2235,10 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
         Lists Amazon Q Business applications.
 
         Note:
-            Amazon Q Business applications may securely transmit data for processing
-            across Amazon Web Services Regions within your geography. For more
-            information, see [Cross region inference in Amazon Q
-            Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html).
+            Amazon Q Business applications may securely transmit data for
+            processing across Amazon Web Services Regions within your geography.
+            For more information, see [Cross region inference in Amazon Q
+        Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html).
 
         Args:
             plugins:
@@ -3595,7 +3591,7 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
         **kwargs: _Unpack[_models.ListPluginTypeActionsInputDict],
     ) -> ListPluginTypeActionsOutput:
         """
-        Lists configured Amazon Q Business actions for any plugin type---both
+        Lists configured Amazon Q Business actions for any plugin type—both
         built-in and custom.
 
         Args:
@@ -4201,8 +4197,8 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
         **kwargs: _Unpack[_models.PutGroupInputDict],
     ) -> PutGroupOutput:
         """
-        Create, or updates, a mapping of users---who have access to a
-        document---to groups.
+        Create, or updates, a mapping of users—who have access to a document—to
+        groups.
 
         You can also map sub groups to groups. For example, the group \"Company
         Intellectual Property Teams\" includes sub groups \"Research\" and
@@ -4545,15 +4541,17 @@ class QBusinessClient(AwsClient[QBusinessConfig]):
         Updates an existing Amazon Q Business application.
 
         Note:
-            Amazon Q Business applications may securely transmit data for processing
-            across Amazon Web Services Regions within your geography. For more
-            information, see [Cross region inference in Amazon Q
-            Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html).
+            Amazon Q Business applications may securely transmit data for
+            processing across Amazon Web Services Regions within your geography.
+            For more information, see [Cross region inference in Amazon Q
+        Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/cross-region-inference.html).
+
         Note:
-            An Amazon Q Apps service-linked role will be created if it's absent in
-            the Amazon Web Services account when `QAppsConfiguration` is enabled in
-            the request. For more information, see [Using service-linked roles for Q
-            Apps](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html).
+            An Amazon Q Apps service-linked role will be created if it's absent
+            in the Amazon Web Services account when `QAppsConfiguration` is
+            enabled in the request. For more information, see [Using
+            service-linked roles for Q
+        Apps](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/using-service-linked-roles-qapps.html).
 
         Args:
             plugins:

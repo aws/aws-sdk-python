@@ -299,9 +299,8 @@ class GetConnectionGroupByRoutingEndpointOutput(_SerdeShape):
     The connection group for your distribution tenants. When you first
     create a distribution tenant and you don't specify a connection group,
     CloudFront will automatically create a default connection group for you.
-    When you create a new distribution tenant and don't specify a
-    connection group, the default one will be associated with your
-    distribution tenant.
+    When you create a new distribution tenant and don't specify a connection
+    group, the default one will be associated with your distribution tenant.
     """
     e_tag: str | None = ...
     """The current version of the connection group."""
@@ -2548,19 +2547,18 @@ class ListCachePoliciesInput(_SerdeShape):
     A filter to return only the specified kinds of cache policies. Valid
     values are:
 
-    - `managed` -- Returns only the managed policies created by Amazon Web
+    - `managed` – Returns only the managed policies created by Amazon Web
       Services.
-
-    - `custom` -- Returns only the custom policies created in your Amazon
-      Web Services account.
+    - `custom` – Returns only the custom policies created in your Amazon Web
+      Services account.
     """
     marker: str | None = ...
     """
     Use this field when paginating results to indicate where to begin in
     your list of cache policies. The response includes cache policies in the
     list that occur after the marker. To get the next page of the list, set
-    this field's value to the value of `NextMarker` from the current
-    page's response.
+    this field's value to the value of `NextMarker` from the current page's
+    response.
     """
     max_items: int | None = ...
     """The maximum number of cache policies that you want in the response."""
@@ -2573,19 +2571,18 @@ class ListCachePoliciesInputDict(TypedDict, total=False):
     A filter to return only the specified kinds of cache policies. Valid
     values are:
 
-    - `managed` -- Returns only the managed policies created by Amazon Web
+    - `managed` – Returns only the managed policies created by Amazon Web
       Services.
-
-    - `custom` -- Returns only the custom policies created in your Amazon
-      Web Services account.
+    - `custom` – Returns only the custom policies created in your Amazon Web
+      Services account.
     """
     marker: str | None
     """
     Use this field when paginating results to indicate where to begin in
     your list of cache policies. The response includes cache policies in the
     list that occur after the marker. To get the next page of the list, set
-    this field's value to the value of `NextMarker` from the current
-    page's response.
+    this field's value to the value of `NextMarker` from the current page's
+    response.
     """
     max_items: int | None
     """The maximum number of cache policies that you want in the response."""
@@ -3178,8 +3175,8 @@ class ListDistributionsByOwnedResourceInput(_SerdeShape):
     Use this field when paginating results to indicate where to begin in
     your list of distributions. The response includes distributions in the
     list that occur after the marker. To get the next page of the list, set
-    this field's value to the value of `NextMarker` from the current
-    page's response.
+    this field's value to the value of `NextMarker` from the current page's
+    response.
     """
     max_items: int | None = ...
     """The maximum number of distributions to return."""
@@ -3197,8 +3194,8 @@ class ListDistributionsByOwnedResourceInputDict(TypedDict, total=False):
     Use this field when paginating results to indicate where to begin in
     your list of distributions. The response includes distributions in the
     list that occur after the marker. To get the next page of the list, set
-    this field's value to the value of `NextMarker` from the current
-    page's response.
+    this field's value to the value of `NextMarker` from the current page's
+    response.
     """
     max_items: int | None
     """The maximum number of distributions to return."""
@@ -3226,8 +3223,8 @@ class ListDistributionsByRealtimeLogConfigInput(_SerdeShape):
     Use this field when paginating results to indicate where to begin in
     your list of distributions. The response includes distributions in the
     list that occur after the marker. To get the next page of the list, set
-    this field's value to the value of `NextMarker` from the current
-    page's response.
+    this field's value to the value of `NextMarker` from the current page's
+    response.
     """
     max_items: int | None = ...
     """The maximum number of distributions that you want in the response."""
@@ -3250,8 +3247,8 @@ class ListDistributionsByRealtimeLogConfigInputDict(TypedDict, total=False):
     Use this field when paginating results to indicate where to begin in
     your list of distributions. The response includes distributions in the
     list that occur after the marker. To get the next page of the list, set
-    this field's value to the value of `NextMarker` from the current
-    page's response.
+    this field's value to the value of `NextMarker` from the current page's
+    response.
     """
     max_items: int | None
     """The maximum number of distributions that you want in the response."""
@@ -3452,7 +3449,7 @@ class ListDistributionsByWebACLIdInput(_SerdeShape):
     web_acl_id: str | None = ...
     """
     The ID of the WAF web ACL that you want to list the associated
-    distributions. If you specify \"null\" for the ID, the request returns a
+    distributions. If you specify "null" for the ID, the request returns a
     list of the distributions that aren't associated with a web ACL.
 
     For WAFV2, this is the ARN of the web ACL, such as
@@ -3482,7 +3479,7 @@ class ListDistributionsByWebACLIdInputDict(TypedDict, total=False):
     web_acl_id: Required[str]
     """
     The ID of the WAF web ACL that you want to list the associated
-    distributions. If you specify \"null\" for the ID, the request returns a
+    distributions. If you specify "null" for the ID, the request returns a
     list of the distributions that aren't associated with a web ACL.
 
     For WAFV2, this is the ARN of the web ACL, such as
@@ -3873,8 +3870,8 @@ class ListInvalidationsForDistributionTenantInput(_SerdeShape):
     decreasing order from most recent to oldest, the most recent results are
     on the first page, the second page will contain earlier results, and so
     on. To get the next page of results, set `Marker` to the value of the
-    `NextMarker` from the current page's response. This value is the same
-    as the ID of the last invalidation batch on that page.
+    `NextMarker` from the current page's response. This value is the same as
+    the ID of the last invalidation batch on that page.
     """
     max_items: int | None = ...
     """
@@ -3894,8 +3891,8 @@ class ListInvalidationsForDistributionTenantInputDict(TypedDict, total=False):
     decreasing order from most recent to oldest, the most recent results are
     on the first page, the second page will contain earlier results, and so
     on. To get the next page of results, set `Marker` to the value of the
-    `NextMarker` from the current page's response. This value is the same
-    as the ID of the last invalidation batch on that page.
+    `NextMarker` from the current page's response. This value is the same as
+    the ID of the last invalidation batch on that page.
     """
     max_items: int | None
     """
@@ -3936,8 +3933,8 @@ class ListInvalidationsInput(_SerdeShape):
     decreasing order from most recent to oldest, the most recent results are
     on the first page, the second page will contain earlier results, and so
     on. To get the next page of results, set `Marker` to the value of the
-    `NextMarker` from the current page's response. This value is the same
-    as the ID of the last invalidation batch on that page.
+    `NextMarker` from the current page's response. This value is the same as
+    the ID of the last invalidation batch on that page.
     """
     max_items: int | None = ...
     """
@@ -3957,8 +3954,8 @@ class ListInvalidationsInputDict(TypedDict, total=False):
     decreasing order from most recent to oldest, the most recent results are
     on the first page, the second page will contain earlier results, and so
     on. To get the next page of results, set `Marker` to the value of the
-    `NextMarker` from the current page's response. This value is the same
-    as the ID of the last invalidation batch on that page.
+    `NextMarker` from the current page's response. This value is the same as
+    the ID of the last invalidation batch on that page.
     """
     max_items: int | None
     """
@@ -4116,11 +4113,10 @@ class ListOriginRequestPoliciesInput(_SerdeShape):
     A filter to return only the specified kinds of origin request policies.
     Valid values are:
 
-    - `managed` -- Returns only the managed policies created by Amazon Web
+    - `managed` – Returns only the managed policies created by Amazon Web
       Services.
-
-    - `custom` -- Returns only the custom policies created in your Amazon
-      Web Services account.
+    - `custom` – Returns only the custom policies created in your Amazon Web
+      Services account.
     """
     marker: str | None = ...
     """
@@ -4144,11 +4140,10 @@ class ListOriginRequestPoliciesInputDict(TypedDict, total=False):
     A filter to return only the specified kinds of origin request policies.
     Valid values are:
 
-    - `managed` -- Returns only the managed policies created by Amazon Web
+    - `managed` – Returns only the managed policies created by Amazon Web
       Services.
-
-    - `custom` -- Returns only the custom policies created in your Amazon
-      Web Services account.
+    - `custom` – Returns only the custom policies created in your Amazon Web
+      Services account.
     """
     marker: str | None
     """
@@ -4187,8 +4182,8 @@ class ListPublicKeysInput(_SerdeShape):
     Use this when paginating results to indicate where to begin in your list
     of public keys. The results include public keys in the list that occur
     after the marker. To get the next page of results, set the `Marker` to
-    the value of the `NextMarker` from the current page's response (which
-    is also the ID of the last public key on that page).
+    the value of the `NextMarker` from the current page's response (which is
+    also the ID of the last public key on that page).
     """
     max_items: int | None = ...
     """The maximum number of public keys you want in the response body."""
@@ -4201,8 +4196,8 @@ class ListPublicKeysInputDict(TypedDict, total=False):
     Use this when paginating results to indicate where to begin in your list
     of public keys. The results include public keys in the list that occur
     after the marker. To get the next page of results, set the `Marker` to
-    the value of the `NextMarker` from the current page's response (which
-    is also the ID of the last public key on that page).
+    the value of the `NextMarker` from the current page's response (which is
+    also the ID of the last public key on that page).
     """
     max_items: int | None
     """The maximum number of public keys you want in the response body."""
@@ -4282,10 +4277,9 @@ class ListResponseHeadersPoliciesInput(_SerdeShape):
     A filter to get only the specified kind of response headers policies.
     Valid values are:
 
-    - `managed` -- Gets only the managed policies created by Amazon Web
+    - `managed` – Gets only the managed policies created by Amazon Web
       Services.
-
-    - `custom` -- Gets only the custom policies created in your Amazon Web
+    - `custom` – Gets only the custom policies created in your Amazon Web
       Services account.
     """
     marker: str | None = ...
@@ -4310,10 +4304,9 @@ class ListResponseHeadersPoliciesInputDict(TypedDict, total=False):
     A filter to get only the specified kind of response headers policies.
     Valid values are:
 
-    - `managed` -- Gets only the managed policies created by Amazon Web
+    - `managed` – Gets only the managed policies created by Amazon Web
       Services.
-
-    - `custom` -- Gets only the custom policies created in your Amazon Web
+    - `custom` – Gets only the custom policies created in your Amazon Web
       Services account.
     """
     marker: str | None
@@ -4492,15 +4485,15 @@ class LoggingConfig(_SerdeShape):
     distribution.
 
     Note:
-        If you already enabled standard logging (legacy) and you want to enable
-        standard logging (v2) to send your access logs to Amazon S3, we
-        recommend that you specify a *different* Amazon S3 bucket or use a
-        *separate path* in the same bucket (for example, use a log prefix or
-        partitioning). This helps you keep track of which log files are
-        associated with which logging subscription and prevents log files from
-        overwriting each other. For more information, see [Standard logging
-        (access
-        logs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html)
+        If you already enabled standard logging (legacy) and you want to
+        enable standard logging (v2) to send your access logs to Amazon S3,
+        we recommend that you specify a *different* Amazon S3 bucket or use
+        a *separate path* in the same bucket (for example, use a log prefix
+        or partitioning). This helps you keep track of which log files are
+        associated with which logging subscription and prevents log files
+        from overwriting each other. For more information, see [Standard
+        logging (access
+    logs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html)
         in the *Amazon CloudFront Developer Guide*.
     """
 
@@ -4586,7 +4579,7 @@ class ManagedCertificateDetails(_SerdeShape):
     Note:
         Your distribution tenant will be updated with the latest certificate
         status. When calling the
-        [UpdateDistributionTenant](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistributionTenant.html)
+    [UpdateDistributionTenant](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistributionTenant.html)
         operation, use the latest value for the `ETag`.
     """
     validation_token_host: str | None = ...
@@ -4597,7 +4590,6 @@ class ManagedCertificateDetails(_SerdeShape):
     - For `cloudfront`, CloudFront will automatically serve the validation
       token. Choose this mode if you can point the domain's DNS to
       CloudFront immediately.
-
     - For `self-hosted`, you serve the validation token from your existing
       infrastructure. Choose this mode when you need to maintain current
       traffic flow while your certificate is being issued. You can place the
@@ -4606,9 +4598,9 @@ class ManagedCertificateDetails(_SerdeShape):
       your DNS to point to CloudFront.
 
     Note:
-        This setting only affects the initial certificate request. Once the DNS
-        points to CloudFront, all future certificate renewals are automatically
-        handled through CloudFront.
+        This setting only affects the initial certificate request. Once the
+        DNS points to CloudFront, all future certificate renewals are
+        automatically handled through CloudFront.
     """
     validation_token_details: list[ValidationTokenDetail] | None = ...
     """
@@ -4631,7 +4623,6 @@ class ManagedCertificateRequest(_SerdeShape):
     - For `cloudfront`, CloudFront will automatically serve the validation
       token. Choose this mode if you can point the domain's DNS to
       CloudFront immediately.
-
     - For `self-hosted`, you serve the validation token from your existing
       infrastructure. Choose this mode when you need to maintain current
       traffic flow while your certificate is being issued. You can place the
@@ -4664,7 +4655,6 @@ class ManagedCertificateRequestDict(TypedDict, total=False):
     - For `cloudfront`, CloudFront will automatically serve the validation
       token. Choose this mode if you can point the domain's DNS to
       CloudFront immediately.
-
     - For `self-hosted`, you serve the validation token from your existing
       infrastructure. Choose this mode when you need to maintain current
       traffic flow while your certificate is being issued. You can place the
@@ -4986,13 +4976,9 @@ class Origin(_SerdeShape):
       including:
 
       - An Amazon S3 bucket that is configured with static website hosting
-
       - An Elastic Load Balancing load balancer
-
       - An Elemental MediaPackage endpoint
-
       - An Elemental MediaStore container
-
       - Any other HTTP server, running on an Amazon EC2 instance or any
         other kind of host
 
@@ -5056,8 +5042,8 @@ class Origin(_SerdeShape):
     connection_attempts: int | None = ...
     """
     The number of times that CloudFront attempts to connect to the origin.
-    The minimum number is 1, the maximum is 3, and the default (if you
-    don't specify otherwise) is 3.
+    The minimum number is 1, the maximum is 3, and the default (if you don't
+    specify otherwise) is 3.
 
     For a custom origin (including an Amazon S3 bucket that's configured
     with static website hosting), this value also specifies the number of
@@ -5088,8 +5074,7 @@ class Origin(_SerdeShape):
 
     The value for `ResponseCompletionTimeout` must be equal to or greater
     than the value for `OriginReadTimeout`. If you don't set a value for
-    `ResponseCompletionTimeout`, CloudFront doesn't enforce a maximum
-    value.
+    `ResponseCompletionTimeout`, CloudFront doesn't enforce a maximum value.
 
     For more information, see [Response completion
     timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#response-completion-timeout)
@@ -5169,8 +5154,8 @@ class OriginDict(TypedDict, total=False):
     connection_attempts: int | None
     """
     The number of times that CloudFront attempts to connect to the origin.
-    The minimum number is 1, the maximum is 3, and the default (if you
-    don't specify otherwise) is 3.
+    The minimum number is 1, the maximum is 3, and the default (if you don't
+    specify otherwise) is 3.
 
     For a custom origin (including an Amazon S3 bucket that's configured
     with static website hosting), this value also specifies the number of
@@ -5201,8 +5186,7 @@ class OriginDict(TypedDict, total=False):
 
     The value for `ResponseCompletionTimeout` must be equal to or greater
     than the value for `OriginReadTimeout`. If you don't set a value for
-    `ResponseCompletionTimeout`, CloudFront doesn't enforce a maximum
-    value.
+    `ResponseCompletionTimeout`, CloudFront doesn't enforce a maximum value.
 
     For more information, see [Response completion
     timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#response-completion-timeout)
@@ -5274,31 +5258,28 @@ class OriginAccessControlConfig(_SerdeShape):
 
     This field can have one of the following values:
 
-    - `always` -- CloudFront signs all origin requests, overwriting the
+    - `always` – CloudFront signs all origin requests, overwriting the
       `Authorization` header from the viewer request if one exists.
-
-    - `never` -- CloudFront doesn't sign any origin requests. This value
+    - `never` – CloudFront doesn't sign any origin requests. This value
       turns off origin access control for all origins in all distributions
       that use this origin access control.
-
-    - `no-override` -- If the viewer request doesn't contain the
+    - `no-override` – If the viewer request doesn't contain the
       `Authorization` header, then CloudFront signs the origin request. If
       the viewer request contains the `Authorization` header, then
       CloudFront doesn't sign the origin request and instead passes along
       the `Authorization` header from the viewer request. **WARNING: To pass
       along the `Authorization` header from the viewer request, you *must*
       add the `Authorization` header to a [cache
-      policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
+    policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
       for all cache behaviors that use origins associated with this origin
       access control.**
-
-    - `always-amz-auth` -- CloudFront signs all origin requests with Amazon
+    - `always-amz-auth` – CloudFront signs all origin requests with Amazon
       authentication headers. If the viewer request contains the
       `Authorization` header, then CloudFront also forwards that header to
       the origin. This value is only valid with Lambda-Web origins.
       **WARNING: To forward the `Authorization` header from the viewer
       request, you *must* add the `Authorization` header to a [cache
-      policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
+    policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
       for all cache behaviors that use origins associated with this origin
       access control.**
     """
@@ -5331,31 +5312,28 @@ class OriginAccessControlConfigDict(TypedDict, total=False):
 
     This field can have one of the following values:
 
-    - `always` -- CloudFront signs all origin requests, overwriting the
+    - `always` – CloudFront signs all origin requests, overwriting the
       `Authorization` header from the viewer request if one exists.
-
-    - `never` -- CloudFront doesn't sign any origin requests. This value
+    - `never` – CloudFront doesn't sign any origin requests. This value
       turns off origin access control for all origins in all distributions
       that use this origin access control.
-
-    - `no-override` -- If the viewer request doesn't contain the
+    - `no-override` – If the viewer request doesn't contain the
       `Authorization` header, then CloudFront signs the origin request. If
       the viewer request contains the `Authorization` header, then
       CloudFront doesn't sign the origin request and instead passes along
       the `Authorization` header from the viewer request. **WARNING: To pass
       along the `Authorization` header from the viewer request, you *must*
       add the `Authorization` header to a [cache
-      policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
+    policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
       for all cache behaviors that use origins associated with this origin
       access control.**
-
-    - `always-amz-auth` -- CloudFront signs all origin requests with Amazon
+    - `always-amz-auth` – CloudFront signs all origin requests with Amazon
       authentication headers. If the viewer request contains the
       `Authorization` header, then CloudFront also forwards that header to
       the origin. This value is only valid with Lambda-Web origins.
       **WARNING: To forward the `Authorization` header from the viewer
       request, you *must* add the `Authorization` header to a [cache
-      policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
+    policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
       for all cache behaviors that use origins associated with this origin
       access control.**
     """

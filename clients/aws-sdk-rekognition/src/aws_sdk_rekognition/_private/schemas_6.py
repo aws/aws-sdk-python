@@ -21,9 +21,7 @@ _CI = "CollectionId"
 _UIs = "UserId"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
 _UMT = "UserMatchThreshold"
-_sT = "smithy.api#idempotencyToken"
 _sV = "smithy.api#enumValue"
 _R = "Reasons"
 _smit = "smithy.api#output"
@@ -206,9 +204,8 @@ _USPO = "UpdateStreamProcessorOutput"
 _cUSPRo = "com.amazonaws.rekognition#UpdateStreamProcessorResponse"
 _USP = "UpdateStreamProcessor"
 _RS = "RekognitionService"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 
 NOTIFICATION_CHANNEL: StaticSchema = (
     18,
@@ -1173,9 +1170,7 @@ REKOGNITION_SERVICE: StaticSchema = (
     n0,
     _RS,
     {
-        _aw: MappingProxyType({"name": "rekognition"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Rekognition",
                 "arnNamespace": "rekognition",
@@ -1184,5 +1179,6 @@ REKOGNITION_SERVICE: StaticSchema = (
                 "endpointPrefix": "rekognition",
             }
         ),
+        _a_: None,
     },
 )

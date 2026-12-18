@@ -232,12 +232,12 @@ class RootVolumeConfiguration(_SerdeShape):
     this is the number of IOPS provisioned for the volume. For `gp2`
     volumes, this sets the baseline IOPS performance. It also controls the
     rate at which the volume accumulates I/O credits for bursting. Supported
-    values: `gp3`, 3,000--80,000; `io1`, 100--64,000; `io2`, 100--256,000.
+    values: `gp3`, 3,000–80,000; `io1`, 100–64,000; `io2`, 100–256,000.
     """
     throughput: int | None = ...
     """
     The throughput to provision, in MiB/s. Valid only for `gp3` volumes.
-    Valid range: 125--2,000 MiB/s.
+    Valid range: 125–2,000 MiB/s.
     """
     encrypted: bool | None = ...
     """
@@ -270,12 +270,12 @@ class RootVolumeConfigurationDict(TypedDict, total=False):
     this is the number of IOPS provisioned for the volume. For `gp2`
     volumes, this sets the baseline IOPS performance. It also controls the
     rate at which the volume accumulates I/O credits for bursting. Supported
-    values: `gp3`, 3,000--80,000; `io1`, 100--64,000; `io2`, 100--256,000.
+    values: `gp3`, 3,000–80,000; `io1`, 100–64,000; `io2`, 100–256,000.
     """
     throughput: int | None
     """
     The throughput to provision, in MiB/s. Valid only for `gp3` volumes.
-    Valid range: 125--2,000 MiB/s.
+    Valid range: 125–2,000 MiB/s.
     """
     encrypted: bool | None
     """
@@ -1684,7 +1684,6 @@ class StaticQueryParameterConflictResolution(UnknownEnumMixin, StrEnum):
 
     - `CLIENT_OVERRIDE` - The client-supplied value overrides the configured
       static value for that parameter name. This is the default.
-
     - `STATIC_OVERRIDE` - The configured static value is retained,
       overriding the client-supplied value for that parameter name.
     """
@@ -1904,10 +1903,10 @@ class StringValidationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class StripeConfigurationInput(_SerdeShape):
     """
-    Stripe configuration: a restricted API key for the merchant's own
-    Stripe account. You create the restricted key in the Stripe Dashboard.
-    The key must be a restricted key (`rk_live_` or `rk_test_`); a secret
-    key (`sk_`) or a publishable key (`pk_`) is rejected.
+    Stripe configuration: a restricted API key for the merchant's own Stripe
+    account. You create the restricted key in the Stripe Dashboard. The key
+    must be a restricted key (`rk_live_` or `rk_test_`); a secret key
+    (`sk_`) or a publishable key (`pk_`) is rejected.
     """
 
     restricted_key: str | None = ...
@@ -1924,7 +1923,6 @@ class StripeConfigurationInput(_SerdeShape):
 
     - `MANAGED` - AgentCore stores the restricted key that you provide in
       `restrictedKey`.
-
     - `EXTERNAL` - The restricted key is in your own Amazon Web Services
       Secrets Manager secret, referenced by `restrictedKeyConfig`.
     """
@@ -1959,7 +1957,6 @@ class StripeConfigurationInputDict(TypedDict, total=False):
 
     - `MANAGED` - AgentCore stores the restricted key that you provide in
       `restrictedKey`.
-
     - `EXTERNAL` - The restricted key is in your own Amazon Web Services
       Secrets Manager secret, referenced by `restrictedKeyConfig`.
     """
@@ -2001,7 +1998,6 @@ class StripeConfigurationOutput(_SerdeShape):
     Where the restricted key is stored.
 
     - `MANAGED` - AgentCore stores the restricted key.
-
     - `EXTERNAL` - The restricted key is in your own Amazon Web Services
       Secrets Manager secret.
     """
@@ -2009,7 +2005,7 @@ class StripeConfigurationOutput(_SerdeShape):
     """
     The Stripe account the restricted key belongs to. Reserved, and not
     populated yet: resolving it needs a Stripe GET /v1/account call the
-    service does not make. Treat it as server-written and immutable --- no
+    service does not make. Treat it as server-written and immutable — no
     request member sets it, and an update carries the stored value forward
     untouched. The check that a rotated key still belongs to the same Stripe
     account is NOT implemented, so do not rely on this field as a control.
@@ -2019,7 +2015,7 @@ class StripeConfigurationOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class StripePrivyConfigurationInput(_SerdeShape):
-    """Stripe Privy configuration --- credentials provided by Stripe and Privy."""
+    """Stripe Privy configuration — credentials provided by Stripe and Privy."""
 
     app_id: str
     """The app ID provided by Privy."""
@@ -2331,7 +2327,6 @@ class SvidCredentialProvider(_SerdeShape):
     Valid values:
 
     - `RS256` - RSA with SHA-256
-
     - `ES384` - ECDSA using the P-384 curve with SHA-384
     """
 
@@ -2352,7 +2347,6 @@ class SvidCredentialProviderDict(TypedDict, total=False):
     Valid values:
 
     - `RS256` - RSA with SHA-256
-
     - `ES384` - ECDSA using the P-384 curve with SHA-384
     """
 
@@ -2921,7 +2915,6 @@ one of the following:
 
 - `s3FilesConfiguration` - Mounts an Amazon Simple Storage Service
   (Amazon S3) Files access point.
-
 - `efsConfiguration` - Mounts an Amazon Elastic File System (Amazon EFS)
   access point.
 """
@@ -3089,10 +3082,7 @@ TriggerConditionInputDict = Union[
     | TriggerConditionInputTokenBasedTriggerDict
     | TriggerConditionInputTimeBasedTriggerDict
 ]
-"""
-Dictionary form of `TriggerConditionInput`, setting exactly one
-variant.
-"""
+"""Dictionary form of `TriggerConditionInput`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class UnauthorizedException(ServiceError, _SerdeShape):
@@ -3158,8 +3148,8 @@ class UpdateAgentInsightStoreInput(_SerdeShape):
     enablement_status: str | None = ...
     """
     Specifies whether the Agent Insight Store accepts new Agent Insights. If
-    you don't specify this parameter, the store's current enablement
-    setting remains unchanged.
+    you don't specify this parameter, the store's current enablement setting
+    remains unchanged.
     """
     encryption_configuration: AgentInsightStoreEncryptionConfiguration | None = ...
     """
@@ -3187,8 +3177,8 @@ class UpdateAgentInsightStoreInputDict(TypedDict, total=False):
     enablement_status: str | None
     """
     Specifies whether the Agent Insight Store accepts new Agent Insights. If
-    you don't specify this parameter, the store's current enablement
-    setting remains unchanged.
+    you don't specify this parameter, the store's current enablement setting
+    remains unchanged.
     """
     encryption_configuration: (
         AgentInsightStoreEncryptionConfiguration
@@ -3404,8 +3394,8 @@ class UpdateAgentRuntimeInput(_SerdeShape):
     workload_identity_template_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of a workload identity template to
-    replace the runtime's current template. You can change the template
-    only on a runtime that was created with one; a runtime created without a
+    replace the runtime's current template. You can change the template only
+    on a runtime that was created with one; a runtime created without a
     template can't have one added. Omit this field to keep the runtime's
     current template. The new template must be in your own account or owned
     by your organization, and you need the
@@ -3508,8 +3498,8 @@ class UpdateAgentRuntimeInputDict(TypedDict, total=False):
     workload_identity_template_arn: str | None
     """
     The Amazon Resource Name (ARN) of a workload identity template to
-    replace the runtime's current template. You can change the template
-    only on a runtime that was created with one; a runtime created without a
+    replace the runtime's current template. You can change the template only
+    on a runtime that was created with one; a runtime created without a
     template can't have one added. Omit this field to keep the runtime's
     current template. The new template must be in your own account or owned
     by your organization, and you need the
@@ -4664,7 +4654,6 @@ class UpdateGatewayInput(_SerdeShape):
 
     - If the value is `DEBUG`, granular exception messages are returned to
       help a user debug the gateway.
-
     - If the value is omitted, a generic error message is returned to the
       end user.
     """
@@ -4744,7 +4733,6 @@ class UpdateGatewayInputDict(TypedDict, total=False):
 
     - If the value is `DEBUG`, granular exception messages are returned to
       help a user debug the gateway.
-
     - If the value is omitted, a generic error message is returned to the
       end user.
     """
@@ -4819,7 +4807,6 @@ class UpdateGatewayOutput(_SerdeShape):
 
     - If the value is `DEBUG`, granular exception messages are returned to
       help a user debug the gateway.
-
     - If the value is omitted, a generic error message is returned to the
       end user.
     """
@@ -5461,8 +5448,8 @@ class UpdateMemoryInput(_SerdeShape):
     namespace_keys: list[NamespaceKeyEntry] | None = ...
     """
     The namespace variable key definitions with validation rules for this
-    memory. This value fully replaces the existing set --- any key you omit
-    is removed. Any referenced `namespaceKey` omission will throw
+    memory. This value fully replaces the existing set — any key you omit is
+    removed. Any referenced `namespaceKey` omission will throw
     ValidationException.
     """
     stream_delivery_resources: StreamDeliveryResources | None = ...
@@ -5503,8 +5490,8 @@ class UpdateMemoryInputDict(TypedDict, total=False):
     namespace_keys: Sequence[NamespaceKeyEntry | NamespaceKeyEntryDict] | None
     """
     The namespace variable key definitions with validation rules for this
-    memory. This value fully replaces the existing set --- any key you omit
-    is removed. Any referenced `namespaceKey` omission will throw
+    memory. This value fully replaces the existing set — any key you omit is
+    removed. Any referenced `namespaceKey` omission will throw
     ValidationException.
     """
     stream_delivery_resources: (
@@ -6015,7 +6002,6 @@ class UpdatePolicyEngineInput(_SerdeShape):
 
     - To register the provider or change its configuration, set the
       `providerConfiguration` field of the entry.
-
     - To remove the provider from the policy engine, send an empty object as
       the entry. You can't remove a provider while a policy in the policy
       engine depends on it.
@@ -6048,7 +6034,6 @@ class UpdatePolicyEngineInputDict(TypedDict, total=False):
 
     - To register the provider or change its configuration, set the
       `providerConfiguration` field of the entry.
-
     - To remove the provider from the policy engine, send an empty object as
       the entry. You can't remove a provider while a policy in the policy
       engine depends on it.
@@ -6163,8 +6148,8 @@ class UpdatePolicyInput(_SerdeShape):
     description: UpdatedDescription | None = ...
     """
     The new human-readable description for the policy. This optional field
-    allows updating the policy's documentation while keeping the same
-    policy logic.
+    allows updating the policy's documentation while keeping the same policy
+    logic.
     """
     definition: PolicyDefinition | None = ...
     """
@@ -6208,8 +6193,8 @@ class UpdatePolicyInputDict(TypedDict, total=False):
     description: UpdatedDescription | UpdatedDescriptionDict | None
     """
     The new human-readable description for the policy. This optional field
-    allows updating the policy's documentation while keeping the same
-    policy logic.
+    allows updating the policy's documentation while keeping the same policy
+    logic.
     """
     definition: PolicyDefinition | PolicyDefinitionDict | None
     """
@@ -6353,7 +6338,6 @@ class UpdateRegistryOutput(_SerdeShape):
     authorization method for the Search and Invoke APIs used by consumers.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
     """
     authorizer_configuration: AuthorizerConfiguration | None = ...
@@ -6776,7 +6760,10 @@ class UserPreferenceOverrideConsolidationConfigurationInput(_SerdeShape):
     """The model ID to use for user preference consolidation."""
 
 class UserPreferenceOverrideConsolidationConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `UserPreferenceOverrideConsolidationConfigurationInput`."""
+    """
+    Dictionary form of
+    `UserPreferenceOverrideConsolidationConfigurationInput`.
+    """
 
     append_to_prompt: Required[str]
     """The text to append to the prompt for user preference consolidation."""
@@ -7139,7 +7126,6 @@ class WafConfiguration(_SerdeShape):
 
     - `FAIL_CLOSE` - The gateway blocks requests when Amazon Web Services
       WAF cannot be evaluated.
-
     - `FAIL_OPEN` - The gateway allows requests when Amazon Web Services WAF
       cannot be evaluated.
     """
@@ -7155,7 +7141,6 @@ class WafConfigurationDict(TypedDict, total=False):
 
     - `FAIL_CLOSE` - The gateway blocks requests when Amazon Web Services
       WAF cannot be evaluated.
-
     - `FAIL_OPEN` - The gateway allows requests when Amazon Web Services WAF
       cannot be evaluated.
     """

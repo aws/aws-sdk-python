@@ -37,7 +37,6 @@ _Na = "Name"
 _ACTIVE = "ACTIVE"
 _Ar = "Arn"
 _Ur = "Url"
-_En = "Environment"
 _AIS = "AdditionalInferenceSpecifications"
 _Ve = "Version"
 _MPA = "ModelPackageArn"
@@ -60,13 +59,11 @@ _SCt = "StoppingCondition"
 _PVA = "PipelineVersionAlias"
 _AApp = "ApplicationArn"
 _ADpp = "ApprovalDescription"
-_ASpp = "AppSpecification"
 _TN = "TrialName"
 _CB = "CreatedBy"
 _OCu = "OutputConfig"
 _NII = "NetworkInterfaceId"
 _Suc = "Succeeded"
-_AMLJA = "AutoMLJobArn"
 _SCe = "SecurityConfig"
 _AUv = "AvailableUpgrade"
 _Cod = "Code"
@@ -87,15 +84,12 @@ _Rea = "Reason"
 _Er = "Error"
 _OCn = "OnCreate"
 _SUCCEEDED = "SUCCEEDED"
-_DF__ = "DELETE_FAILED"
-_DFel = "DeleteFailed"
 _MPN = "ModelPackageName"
 _MPe = "MetadataProperties"
 _NCe = "NetworkConfig"
 _MSo = "ModelSource"
 _VSa = "ValidationSpecification"
 _ENn = "EndpointName"
-_PJN = "ProcessingJobName"
 _MJDN = "MonitoringJobDefinitionName"
 _JDN = "JobDefinitionName"
 _JR = "JobResources"
@@ -107,6 +101,10 @@ _ENxp = "ExperimentName"
 _SPU = "SamplePayloadUrl"
 _Dom = "Domain"
 _Tas = "Task"
+_MCN = "ModelCardName"
+_MCV = "ModelCardVersion"
+_MCEJN = "ModelCardExportJobName"
+_MCEJA = "ModelCardExportJobArn"
 _MEAS = "ModelExplainabilityAppSpecification"
 _MEBC = "ModelExplainabilityBaselineConfig"
 _MEJI = "ModelExplainabilityJobInput"
@@ -162,24 +160,22 @@ _PNi = "PipelineName"
 _PDN = "PipelineDisplayName"
 _PVAi = "PipelineVersionAliases"
 _PAi = "PipelineArn"
-_ECxp = "ExperimentConfig"
-_PIroce = "ProcessingInputs"
-_POC = "ProcessingOutputConfig"
-_PRr = "ProcessingResources"
 _PJA = "ProcessingJobArn"
-_TJA = "TrainingJobArn"
-_CAFO = "CrossAccountFilterOption"
-_SA__ = "SAME_ACCOUNT"
-_SAam = "SameAccount"
-_CA_ = "CROSS_ACCOUNT"
-_CAro = "CrossAccount"
 _LMB = "LastModifiedBy"
 _smithy = "smithy.waiters#waitable"
 _EXECUTING = "EXECUTING"
 _Exe = "Executing"
 _IDnc = "IncludedData"
+_DMCEJI = "DescribeModelCardExportJobInput"
+_cDMCEJR = "com.amazonaws.sagemaker#DescribeModelCardExportJobRequest"
 _MCEA = "ModelCardExportArtifacts"
 _SEA = "S3ExportArtifacts"
+_DMCEJO = "DescribeModelCardExportJobOutput"
+_cDMCEJRo = "com.amazonaws.sagemaker#DescribeModelCardExportJobResponse"
+_CAreate = "CreatedAt"
+_LMA = "LastModifiedAt"
+_EAxp = "ExportArtifacts"
+_DMCEJ = "DescribeModelCardExportJob"
 _DMEJDIe = "DescribeModelExplainabilityJobDefinitionInput"
 _cDMEJDRo = "com.amazonaws.sagemaker#DescribeModelExplainabilityJobDefinitionRequest"
 _DMEJDOe = "DescribeModelExplainabilityJobDefinitionOutput"
@@ -279,23 +275,44 @@ _cDPERo = "com.amazonaws.sagemaker#DescribePipelineExecutionResponse"
 _PEDN = "PipelineExecutionDisplayName"
 _MLCfl = "MLflowConfig"
 _DPE = "DescribePipelineExecution"
-_DPJIe = "DescribeProcessingJobInput"
-_cDPJRo = "com.amazonaws.sagemaker#DescribeProcessingJobRequest"
-_EMx = "ExitMessage"
-_PJS = "ProcessingJobStatus"
-_DPJOe = "DescribeProcessingJobOutput"
-_cDPJRom = "com.amazonaws.sagemaker#DescribeProcessingJobResponse"
-_PET = "ProcessingEndTime"
-_PST = "ProcessingStartTime"
-_DPJe = "DescribeProcessingJob"
 
-CROSS_ACCOUNT_FILTER_OPTION: StaticSchema = (
-    14,
+DESCRIBE_MODEL_CARD_EXPORT_JOB_INPUT: StaticSchema = (
+    18,
     n0,
-    _CAFO,
+    _DMCEJI,
+    {_sSI: _cDMCEJR, _sm: None},
+    (_MCEJA,),
+    ((lambda: schemas.MODEL_CARD_EXPORT_JOB_ARN, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_MODEL_CARD_EXPORT_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMCEJO,
+    {_sSI: _cDMCEJRo, _smi: None},
+    (_MCEJN, _MCEJA, _S, _MCN, _MCV, _OCu, _CAreate, _LMA, _FR, _EAxp),
+    (
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_CARD_EXPORT_JOB_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_CARD_EXPORT_JOB_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.INTEGER, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_CARD_EXPORT_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.FAILURE_REASON, 0),
+        (lambda: MODEL_CARD_EXPORT_ARTIFACTS, 0),
+    ),
+)
+
+DESCRIBE_MODEL_CARD_EXPORT_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _DMCEJ,
     0,
-    (_SA__, _CA_),
-    ((-1, {_sV: _SAam}), (-1, {_sV: _CAro})),
+    DESCRIBE_MODEL_CARD_EXPORT_JOB_INPUT,
+    DESCRIBE_MODEL_CARD_EXPORT_JOB_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
 )
 
 MODEL_CARD_EXPORT_ARTIFACTS: StaticSchema = (
@@ -508,7 +525,7 @@ DESCRIBE_MODEL_PACKAGE_GROUP_OUTPUT: StaticSchema = (
         (lambda: schemas.ENTITY_DESCRIPTION, 0),
         (lambda: schemas.CREATION_TIME, {_sO: None, _s: None}),
         (lambda: schemas.USER_CONTEXT, {_sO: None, _s: None}),
-        (lambda: MODEL_PACKAGE_GROUP_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_PACKAGE_GROUP_STATUS, {_sO: None, _s: None}),
         (lambda: schemas.MANAGED_CONFIGURATION, 0),
     ),
 )
@@ -521,22 +538,6 @@ DESCRIBE_MODEL_PACKAGE_GROUP: StaticOperationSchema = (
     DESCRIBE_MODEL_PACKAGE_GROUP_INPUT,
     DESCRIBE_MODEL_PACKAGE_GROUP_OUTPUT,
     (),
-)
-
-MODEL_PACKAGE_GROUP_STATUS: StaticSchema = (
-    14,
-    n0,
-    _MPGS,
-    0,
-    (_PENDING, _IP, _COMPLETED, _FAILED, _DELETING, _DF__),
-    (
-        (-1, {_sV: _Pe}),
-        (-1, {_sV: _IPn}),
-        (-1, {_sV: _Co}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _Del}),
-        (-1, {_sV: _DFel}),
-    ),
 )
 
 DESCRIBE_MODEL_QUALITY_JOB_DEFINITION_INPUT: StaticSchema = (
@@ -1297,145 +1298,4 @@ SELECTIVE_EXECUTION_CONFIG: StaticSchema = (
         (lambda: schemas.PIPELINE_EXECUTION_ARN, 0),
         (SELECTED_STEP_LIST, {_sO: None, _s: None}),
     ),
-)
-
-DESCRIBE_PROCESSING_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DPJIe,
-    {_sSI: _cDPJRo, _sm: None},
-    (_PJN,),
-    ((lambda: schemas.PROCESSING_JOB_NAME, {_sO: None, _s: None}),),
-)
-
-DESCRIBE_PROCESSING_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DPJOe,
-    {_sSI: _cDPJRom, _smi: None},
-    (
-        _PIroce,
-        _POC,
-        _PJN,
-        _PRr,
-        _SCt,
-        _ASpp,
-        _En,
-        _NCe,
-        _RA,
-        _ECxp,
-        _PJA,
-        _PJS,
-        _EMx,
-        _FR,
-        _PET,
-        _PST,
-        _LMT,
-        _CT,
-        _MSA,
-        _AMLJA,
-        _TJA,
-    ),
-    (
-        (lambda: schemas.PROCESSING_INPUTS, 0),
-        (lambda: schemas.PROCESSING_OUTPUT_CONFIG, 0),
-        (lambda: schemas.PROCESSING_JOB_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.PROCESSING_RESOURCES, {_sO: None, _s: None}),
-        (lambda: schemas.PROCESSING_STOPPING_CONDITION, 0),
-        (lambda: schemas.APP_SPECIFICATION, {_sO: None, _s: None}),
-        (lambda: schemas.PROCESSING_ENVIRONMENT_MAP, 0),
-        (lambda: schemas.NETWORK_CONFIG, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.EXPERIMENT_CONFIG, 0),
-        (lambda: schemas.PROCESSING_JOB_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.PROCESSING_JOB_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.EXIT_MESSAGE, 0),
-        (lambda: schemas.FAILURE_REASON, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.MONITORING_SCHEDULE_ARN, 0),
-        (lambda: schemas.AUTO_ML_JOB_ARN, 0),
-        (lambda: schemas.TRAINING_JOB_ARN, 0),
-    ),
-)
-
-DESCRIBE_PROCESSING_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _DPJe,
-    {
-        _smithy: MappingProxyType(
-            {
-                "ProcessingJobCompletedOrStopped": MappingProxyType(
-                    {
-                        "acceptors": (
-                            MappingProxyType(
-                                {
-                                    "state": "success",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "ProcessingJobStatus",
-                                                    "expected": "Completed",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "success",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "ProcessingJobStatus",
-                                                    "expected": "Stopped",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "failure",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "ProcessingJobStatus",
-                                                    "expected": "Failed",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "failure",
-                                    "matcher": MappingProxyType(
-                                        {"errorType": "ValidationException"}
-                                    ),
-                                }
-                            ),
-                        ),
-                        "minDelay": 60,
-                        "maxDelay": 3600,
-                    }
-                )
-            }
-        )
-    },
-    DESCRIBE_PROCESSING_JOB_INPUT,
-    DESCRIBE_PROCESSING_JOB_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
 )

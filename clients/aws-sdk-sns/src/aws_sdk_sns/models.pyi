@@ -13,6 +13,185 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ADD_PERMISSION",
+    "AddPermissionInput",
+    "AddPermissionOutput",
+    "AuthorizationErrorException",
+    "BatchEntryIdsNotDistinctException",
+    "BatchRequestTooLongException",
+    "BatchResultErrorEntry",
+    "CHECK_IF_PHONE_NUMBER_IS_OPTED_OUT",
+    "CONFIRM_SUBSCRIPTION",
+    "CREATE_PLATFORM_APPLICATION",
+    "CREATE_PLATFORM_ENDPOINT",
+    "CREATE_SMS_SANDBOX_PHONE_NUMBER",
+    "CREATE_TOPIC",
+    "CheckIfPhoneNumberIsOptedOutInput",
+    "CheckIfPhoneNumberIsOptedOutOutput",
+    "ConcurrentAccessException",
+    "ConfirmSubscriptionInput",
+    "ConfirmSubscriptionOutput",
+    "CreatePlatformApplicationInput",
+    "CreatePlatformApplicationOutput",
+    "CreatePlatformEndpointInput",
+    "CreatePlatformEndpointOutput",
+    "CreateSMSSandboxPhoneNumberInput",
+    "CreateSMSSandboxPhoneNumberOutput",
+    "CreateTopicInput",
+    "CreateTopicOutput",
+    "DELETE_ENDPOINT",
+    "DELETE_PLATFORM_APPLICATION",
+    "DELETE_SMS_SANDBOX_PHONE_NUMBER",
+    "DELETE_TOPIC",
+    "DeleteEndpointInput",
+    "DeleteEndpointOutput",
+    "DeletePlatformApplicationInput",
+    "DeletePlatformApplicationOutput",
+    "DeleteSMSSandboxPhoneNumberInput",
+    "DeleteSMSSandboxPhoneNumberOutput",
+    "DeleteTopicInput",
+    "DeleteTopicOutput",
+    "EmptyBatchRequestException",
+    "Endpoint",
+    "EndpointDisabledException",
+    "FilterPolicyLimitExceededException",
+    "GET_DATA_PROTECTION_POLICY",
+    "GET_ENDPOINT_ATTRIBUTES",
+    "GET_PLATFORM_APPLICATION_ATTRIBUTES",
+    "GET_SMS_ATTRIBUTES",
+    "GET_SMS_SANDBOX_ACCOUNT_STATUS",
+    "GET_SUBSCRIPTION_ATTRIBUTES",
+    "GET_TOPIC_ATTRIBUTES",
+    "GetDataProtectionPolicyInput",
+    "GetDataProtectionPolicyOutput",
+    "GetEndpointAttributesInput",
+    "GetEndpointAttributesOutput",
+    "GetPlatformApplicationAttributesInput",
+    "GetPlatformApplicationAttributesOutput",
+    "GetSMSAttributesInput",
+    "GetSMSAttributesOutput",
+    "GetSMSSandboxAccountStatusInput",
+    "GetSMSSandboxAccountStatusOutput",
+    "GetSubscriptionAttributesInput",
+    "GetSubscriptionAttributesOutput",
+    "GetTopicAttributesInput",
+    "GetTopicAttributesOutput",
+    "InternalErrorException",
+    "InvalidBatchEntryIdException",
+    "InvalidParameterException",
+    "InvalidParameterValueException",
+    "InvalidSecurityException",
+    "InvalidStateException",
+    "KMSAccessDeniedException",
+    "KMSDisabledException",
+    "KMSInvalidStateException",
+    "KMSNotFoundException",
+    "KMSOptInRequired",
+    "KMSThrottlingException",
+    "LIST_ENDPOINTS_BY_PLATFORM_APPLICATION",
+    "LIST_ORIGINATION_NUMBERS",
+    "LIST_PHONE_NUMBERS_OPTED_OUT",
+    "LIST_PLATFORM_APPLICATIONS",
+    "LIST_SMS_SANDBOX_PHONE_NUMBERS",
+    "LIST_SUBSCRIPTIONS",
+    "LIST_SUBSCRIPTIONS_BY_TOPIC",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LIST_TOPICS",
+    "LanguageCodeString",
+    "ListEndpointsByPlatformApplicationInput",
+    "ListEndpointsByPlatformApplicationOutput",
+    "ListOriginationNumbersInput",
+    "ListOriginationNumbersOutput",
+    "ListPhoneNumbersOptedOutInput",
+    "ListPhoneNumbersOptedOutOutput",
+    "ListPlatformApplicationsInput",
+    "ListPlatformApplicationsOutput",
+    "ListSMSSandboxPhoneNumbersInput",
+    "ListSMSSandboxPhoneNumbersOutput",
+    "ListSubscriptionsByTopicInput",
+    "ListSubscriptionsByTopicOutput",
+    "ListSubscriptionsInput",
+    "ListSubscriptionsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListTopicsInput",
+    "ListTopicsOutput",
+    "MessageAttributeValue",
+    "NotFoundException",
+    "NumberCapability",
+    "OPT_IN_PHONE_NUMBER",
+    "OptInPhoneNumberInput",
+    "OptInPhoneNumberOutput",
+    "OptedOutException",
+    "PUBLISH",
+    "PUBLISH_BATCH",
+    "PUT_DATA_PROTECTION_POLICY",
+    "PhoneNumberInformation",
+    "PlatformApplication",
+    "PlatformApplicationDisabledException",
+    "PublishBatchInput",
+    "PublishBatchOutput",
+    "PublishBatchRequestEntry",
+    "PublishBatchResultEntry",
+    "PublishInput",
+    "PublishOutput",
+    "PutDataProtectionPolicyInput",
+    "PutDataProtectionPolicyOutput",
+    "REMOVE_PERMISSION",
+    "RemovePermissionInput",
+    "RemovePermissionOutput",
+    "ReplayLimitExceededException",
+    "ResourceNotFoundException",
+    "RouteType",
+    "SET_ENDPOINT_ATTRIBUTES",
+    "SET_PLATFORM_APPLICATION_ATTRIBUTES",
+    "SET_SMS_ATTRIBUTES",
+    "SET_SUBSCRIPTION_ATTRIBUTES",
+    "SET_TOPIC_ATTRIBUTES",
+    "SMSSandboxPhoneNumber",
+    "SMSSandboxPhoneNumberVerificationStatus",
+    "SUBSCRIBE",
+    "ServiceError",
+    "SetEndpointAttributesInput",
+    "SetEndpointAttributesOutput",
+    "SetPlatformApplicationAttributesInput",
+    "SetPlatformApplicationAttributesOutput",
+    "SetSMSAttributesInput",
+    "SetSMSAttributesOutput",
+    "SetSubscriptionAttributesInput",
+    "SetSubscriptionAttributesOutput",
+    "SetTopicAttributesInput",
+    "SetTopicAttributesOutput",
+    "StaleTagException",
+    "SubscribeInput",
+    "SubscribeOutput",
+    "Subscription",
+    "SubscriptionLimitExceededException",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagLimitExceededException",
+    "TagPolicyException",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "ThrottledException",
+    "TooManyEntriesInBatchRequestException",
+    "Topic",
+    "TopicLimitExceededException",
+    "UNSUBSCRIBE",
+    "UNTAG_RESOURCE",
+    "UnsubscribeInput",
+    "UnsubscribeOutput",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UserErrorException",
+    "VERIFY_SMS_SANDBOX_PHONE_NUMBER",
+    "ValidationException",
+    "VerificationException",
+    "VerifySMSSandboxPhoneNumberInput",
+    "VerifySMSSandboxPhoneNumberOutput",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -159,10 +338,9 @@ class CheckIfPhoneNumberIsOptedOutOutput(_SerdeShape):
     """
     Indicates whether the phone number is opted out:
 
-    - `true` -- The phone number is opted out, meaning you cannot publish
-      SMS messages to it.
-
-    - `false` -- The phone number is opted in, meaning you can publish SMS
+    - `true` – The phone number is opted out, meaning you cannot publish SMS
+      messages to it.
+    - `false` – The phone number is opted in, meaning you can publish SMS
       messages to it.
     """
     response_metadata: ResponseMetadata = ...
@@ -254,8 +432,7 @@ class CreatePlatformApplicationInput(_SerdeShape):
     attributes: dict[str, str] | None = ...
     """
     For a list of attributes, see
-    [`SetPlatformApplicationAttributes`](https://docs.aws.amazon.com/sns/latest/api/API_SetPlatformApplicationAttributes.html)
-    .
+    [`SetPlatformApplicationAttributes`](https://docs.aws.amazon.com/sns/latest/api/API_SetPlatformApplicationAttributes.html).
     """
 
 class CreatePlatformApplicationInputDict(TypedDict, total=False):
@@ -276,8 +453,7 @@ class CreatePlatformApplicationInputDict(TypedDict, total=False):
     attributes: Required[Mapping[str, str]]
     """
     For a list of attributes, see
-    [`SetPlatformApplicationAttributes`](https://docs.aws.amazon.com/sns/latest/api/API_SetPlatformApplicationAttributes.html)
-    .
+    [`SetPlatformApplicationAttributes`](https://docs.aws.amazon.com/sns/latest/api/API_SetPlatformApplicationAttributes.html).
     """
 
 @dataclass(kw_only=True)
@@ -320,8 +496,7 @@ class CreatePlatformEndpointInput(_SerdeShape):
     attributes: dict[str, str] | None = ...
     """
     For a list of attributes, see
-    [`SetEndpointAttributes`](https://docs.aws.amazon.com/sns/latest/api/API_SetEndpointAttributes.html)
-    .
+    [`SetEndpointAttributes`](https://docs.aws.amazon.com/sns/latest/api/API_SetEndpointAttributes.html).
     """
 
 class CreatePlatformEndpointInputDict(TypedDict, total=False):
@@ -349,8 +524,7 @@ class CreatePlatformEndpointInputDict(TypedDict, total=False):
     attributes: Mapping[str, str] | None
     """
     For a list of attributes, see
-    [`SetEndpointAttributes`](https://docs.aws.amazon.com/sns/latest/api/API_SetEndpointAttributes.html)
-    .
+    [`SetEndpointAttributes`](https://docs.aws.amazon.com/sns/latest/api/API_SetEndpointAttributes.html).
     """
 
 @dataclass(kw_only=True)
@@ -426,17 +600,17 @@ class CreateTopicInput(_SerdeShape):
     The following lists names, descriptions, and values of the special
     request parameters that the `CreateTopic` action uses:
 
-    - `DeliveryPolicy` -- The policy that defines how Amazon SNS retries
+    - `DeliveryPolicy` – The policy that defines how Amazon SNS retries
       failed deliveries to HTTP/S endpoints.
 
-    - `DisplayName` -- The display name to use for a topic with SMS,
-      `email`, and `email-json` subscriptions. For `email` and `email-json`
+    - `DisplayName` – The display name to use for a topic with SMS, `email`,
+      and `email-json` subscriptions. For `email` and `email-json`
       subscriptions, the display name is used as the sender name for regular
       notification messages. Subscription confirmation and unsubscribe
-      confirmation emails always use \"Amazon Web Services Notifications\"
-      as the sender name.
+      confirmation emails always use "Amazon Web Services Notifications" as
+      the sender name.
 
-    - `MaximumMessageSize` -- The maximum size, in bytes, of a message that
+    - `MaximumMessageSize` – The maximum size, in bytes, of a message that
       can be published to the topic. Valid values are `1024` to `1048576` (1
       MiB). The default is `262144` (256 KiB).
 
@@ -444,10 +618,10 @@ class CreateTopicInput(_SerdeShape):
       fewer subscriptions, and each subscription must be an Amazon SQS,
       Amazon Data Firehose, or Lambda subscription.
 
-    - `Policy` -- The policy that defines who can access your topic. By
+    - `Policy` – The policy that defines who can access your topic. By
       default, only the topic owner can publish or subscribe to the topic.
 
-    - `TracingConfig` -- Tracing mode of an Amazon SNS topic. By default
+    - `TracingConfig` – Tracing mode of an Amazon SNS topic. By default
       `TracingConfig` is set to `PassThrough`, and the topic passes through
       the tracing header it receives from an Amazon SNS publisher to its
       subscriptions. If set to `Active`, Amazon SNS will vend X-Ray segment
@@ -456,118 +630,109 @@ class CreateTopicInput(_SerdeShape):
 
     - HTTP
 
-      - `HTTPSuccessFeedbackRoleArn` -- Indicates successful message
-        delivery status for an Amazon SNS topic that is subscribed to an
+      - `HTTPSuccessFeedbackRoleArn` – Indicates successful message delivery
+        status for an Amazon SNS topic that is subscribed to an HTTP
+        endpoint.
+      - `HTTPSuccessFeedbackSampleRate` – Indicates percentage of successful
+        messages to sample for an Amazon SNS topic that is subscribed to an
         HTTP endpoint.
-
-      - `HTTPSuccessFeedbackSampleRate` -- Indicates percentage of
-        successful messages to sample for an Amazon SNS topic that is
-        subscribed to an HTTP endpoint.
-
-      - `HTTPFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `HTTPFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an HTTP
         endpoint.
 
     - Amazon Data Firehose
 
-      - `FirehoseSuccessFeedbackRoleArn` -- Indicates successful message
+      - `FirehoseSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         Amazon Data Firehose endpoint.
-
-      - `FirehoseSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `FirehoseSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an Amazon Data Firehose endpoint.
-
-      - `FirehoseFailureFeedbackRoleArn` -- Indicates failed message
-        delivery status for an Amazon SNS topic that is subscribed to an
-        Amazon Data Firehose endpoint.
+      - `FirehoseFailureFeedbackRoleArn` – Indicates failed message delivery
+        status for an Amazon SNS topic that is subscribed to an Amazon Data
+        Firehose endpoint.
 
     - Lambda
 
-      - `LambdaSuccessFeedbackRoleArn` -- Indicates successful message
+      - `LambdaSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         Lambda endpoint.
-
-      - `LambdaSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `LambdaSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an Lambda endpoint.
-
-      - `LambdaFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `LambdaFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an Lambda
         endpoint.
 
     - Platform application endpoint
 
-      - `ApplicationSuccessFeedbackRoleArn` -- Indicates successful message
+      - `ApplicationSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to a
         platform application endpoint.
-
-      - `ApplicationSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `ApplicationSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an platform application endpoint.
-
-      - `ApplicationFailureFeedbackRoleArn` -- Indicates failed message
+      - `ApplicationFailureFeedbackRoleArn` – Indicates failed message
         delivery status for an Amazon SNS topic that is subscribed to an
         platform application endpoint.
 
       Note:
-        In addition to being able to configure topic attributes for message
-        delivery status of notification messages sent to Amazon SNS
-        application endpoints, you can also configure application attributes
-        for the delivery status of push notification messages sent to push
-        notification services.
+          In addition to being able to configure topic attributes for
+          message delivery status of notification messages sent to Amazon
+          SNS application endpoints, you can also configure application
+          attributes for the delivery status of push notification messages
+          sent to push notification services.
 
-        For example, For more information, see [Using Amazon SNS Application
-        Attributes for Message Delivery
-        Status](https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html).
+          For example, For more information, see [Using Amazon SNS
+          Application Attributes for Message Delivery
+    Status](https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html).
 
     - Amazon SQS
 
-      - `SQSSuccessFeedbackRoleArn` -- Indicates successful message delivery
+      - `SQSSuccessFeedbackRoleArn` – Indicates successful message delivery
         status for an Amazon SNS topic that is subscribed to an Amazon SQS
         endpoint.
-
-      - `SQSSuccessFeedbackSampleRate` -- Indicates percentage of successful
+      - `SQSSuccessFeedbackSampleRate` – Indicates percentage of successful
         messages to sample for an Amazon SNS topic that is subscribed to an
         Amazon SQS endpoint.
-
-      - `SQSFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `SQSFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an Amazon SQS
         endpoint.
 
     Note:
-        The `<endpoint>`{=html}SuccessFeedbackRoleArn and
-        `<endpoint>`{=html}FailureFeedbackRoleArn attributes are used to give
+        The `<ENDPOINT>`SuccessFeedbackRoleArn and
+        `<ENDPOINT>`FailureFeedbackRoleArn attributes are used to give
         Amazon SNS write access to use CloudWatch Logs on your behalf. The
-        `<endpoint>`{=html}SuccessFeedbackSampleRate attribute is for specifying
-        the sample rate percentage (0-100) of successfully delivered messages.
-        After you configure the `<endpoint>`{=html}FailureFeedbackRoleArn
-        attribute, then all failed message deliveries generate CloudWatch Logs.
+        `<ENDPOINT>`SuccessFeedbackSampleRate attribute is for specifying
+        the sample rate percentage (0-100) of successfully delivered
+        messages. After you configure the `<ENDPOINT>`FailureFeedbackRoleArn
+        attribute, then all failed message deliveries generate CloudWatch
+        Logs.
 
     The following attribute applies only to [server-side
     encryption](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- The ID of an Amazon Web Services managed customer
+    - `KmsMasterKeyId` – The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SNS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
+    Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
       For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
 
     The following attributes apply only to [FIFO
     topics](https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html):
 
-    - `ArchivePolicy` -- The policy that sets the retention period for
+    - `ArchivePolicy` – The policy that sets the retention period for
       messages stored in the message archive of an Amazon SNS FIFO topic.
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication for
+    - `ContentBasedDeduplication` – Enables content-based deduplication for
       FIFO topics.
 
       - By default, `ContentBasedDeduplication` is set to `false`. If you
         create a FIFO topic and this attribute is `false`, you must specify
         a value for the `MessageDeduplicationId` parameter for the
-        [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
+    [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
         action.
 
       - When you set `ContentBasedDeduplication` to `true`, Amazon SNS uses
@@ -577,18 +742,15 @@ class CreateTopicInput(_SerdeShape):
         (Optional) To override the generated value, you can specify a value
         for the `MessageDeduplicationId` parameter for the `Publish` action.
 
-    <!-- -->
-
-    - `FifoThroughputScope` -- Enables higher throughput for your FIFO topic
+    - `FifoThroughputScope` – Enables higher throughput for your FIFO topic
       by adjusting the scope of deduplication. This attribute has two
       possible values:
 
-      - `Topic` -- The scope of message deduplication is across the entire
+      - `Topic` – The scope of message deduplication is across the entire
         topic. This is the default value and maintains existing behavior,
         with a maximum throughput of 3000 messages per second or 20MB per
         second, whichever comes first.
-
-      - `MessageGroup` -- The scope of deduplication is within each
+      - `MessageGroup` – The scope of deduplication is within each
         individual message group, which enables higher throughput per topic
         subject to regional quotas. For more information on quotas or to
         request an increase, see [Amazon SNS service
@@ -609,7 +771,7 @@ class CreateTopicInput(_SerdeShape):
         Amazon SNS message data protection is no longer available to new
         customers. For more information and guidance on alternatives, see
         [Amazon SNS message data protection availability
-        change](https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html).
+    change](https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html).
 
     The body of the policy document you want to use for this topic.
 
@@ -641,17 +803,17 @@ class CreateTopicInputDict(TypedDict, total=False):
     The following lists names, descriptions, and values of the special
     request parameters that the `CreateTopic` action uses:
 
-    - `DeliveryPolicy` -- The policy that defines how Amazon SNS retries
+    - `DeliveryPolicy` – The policy that defines how Amazon SNS retries
       failed deliveries to HTTP/S endpoints.
 
-    - `DisplayName` -- The display name to use for a topic with SMS,
-      `email`, and `email-json` subscriptions. For `email` and `email-json`
+    - `DisplayName` – The display name to use for a topic with SMS, `email`,
+      and `email-json` subscriptions. For `email` and `email-json`
       subscriptions, the display name is used as the sender name for regular
       notification messages. Subscription confirmation and unsubscribe
-      confirmation emails always use \"Amazon Web Services Notifications\"
-      as the sender name.
+      confirmation emails always use "Amazon Web Services Notifications" as
+      the sender name.
 
-    - `MaximumMessageSize` -- The maximum size, in bytes, of a message that
+    - `MaximumMessageSize` – The maximum size, in bytes, of a message that
       can be published to the topic. Valid values are `1024` to `1048576` (1
       MiB). The default is `262144` (256 KiB).
 
@@ -659,10 +821,10 @@ class CreateTopicInputDict(TypedDict, total=False):
       fewer subscriptions, and each subscription must be an Amazon SQS,
       Amazon Data Firehose, or Lambda subscription.
 
-    - `Policy` -- The policy that defines who can access your topic. By
+    - `Policy` – The policy that defines who can access your topic. By
       default, only the topic owner can publish or subscribe to the topic.
 
-    - `TracingConfig` -- Tracing mode of an Amazon SNS topic. By default
+    - `TracingConfig` – Tracing mode of an Amazon SNS topic. By default
       `TracingConfig` is set to `PassThrough`, and the topic passes through
       the tracing header it receives from an Amazon SNS publisher to its
       subscriptions. If set to `Active`, Amazon SNS will vend X-Ray segment
@@ -671,118 +833,109 @@ class CreateTopicInputDict(TypedDict, total=False):
 
     - HTTP
 
-      - `HTTPSuccessFeedbackRoleArn` -- Indicates successful message
-        delivery status for an Amazon SNS topic that is subscribed to an
+      - `HTTPSuccessFeedbackRoleArn` – Indicates successful message delivery
+        status for an Amazon SNS topic that is subscribed to an HTTP
+        endpoint.
+      - `HTTPSuccessFeedbackSampleRate` – Indicates percentage of successful
+        messages to sample for an Amazon SNS topic that is subscribed to an
         HTTP endpoint.
-
-      - `HTTPSuccessFeedbackSampleRate` -- Indicates percentage of
-        successful messages to sample for an Amazon SNS topic that is
-        subscribed to an HTTP endpoint.
-
-      - `HTTPFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `HTTPFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an HTTP
         endpoint.
 
     - Amazon Data Firehose
 
-      - `FirehoseSuccessFeedbackRoleArn` -- Indicates successful message
+      - `FirehoseSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         Amazon Data Firehose endpoint.
-
-      - `FirehoseSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `FirehoseSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an Amazon Data Firehose endpoint.
-
-      - `FirehoseFailureFeedbackRoleArn` -- Indicates failed message
-        delivery status for an Amazon SNS topic that is subscribed to an
-        Amazon Data Firehose endpoint.
+      - `FirehoseFailureFeedbackRoleArn` – Indicates failed message delivery
+        status for an Amazon SNS topic that is subscribed to an Amazon Data
+        Firehose endpoint.
 
     - Lambda
 
-      - `LambdaSuccessFeedbackRoleArn` -- Indicates successful message
+      - `LambdaSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         Lambda endpoint.
-
-      - `LambdaSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `LambdaSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an Lambda endpoint.
-
-      - `LambdaFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `LambdaFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an Lambda
         endpoint.
 
     - Platform application endpoint
 
-      - `ApplicationSuccessFeedbackRoleArn` -- Indicates successful message
+      - `ApplicationSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to a
         platform application endpoint.
-
-      - `ApplicationSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `ApplicationSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an platform application endpoint.
-
-      - `ApplicationFailureFeedbackRoleArn` -- Indicates failed message
+      - `ApplicationFailureFeedbackRoleArn` – Indicates failed message
         delivery status for an Amazon SNS topic that is subscribed to an
         platform application endpoint.
 
       Note:
-        In addition to being able to configure topic attributes for message
-        delivery status of notification messages sent to Amazon SNS
-        application endpoints, you can also configure application attributes
-        for the delivery status of push notification messages sent to push
-        notification services.
+          In addition to being able to configure topic attributes for
+          message delivery status of notification messages sent to Amazon
+          SNS application endpoints, you can also configure application
+          attributes for the delivery status of push notification messages
+          sent to push notification services.
 
-        For example, For more information, see [Using Amazon SNS Application
-        Attributes for Message Delivery
-        Status](https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html).
+          For example, For more information, see [Using Amazon SNS
+          Application Attributes for Message Delivery
+    Status](https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html).
 
     - Amazon SQS
 
-      - `SQSSuccessFeedbackRoleArn` -- Indicates successful message delivery
+      - `SQSSuccessFeedbackRoleArn` – Indicates successful message delivery
         status for an Amazon SNS topic that is subscribed to an Amazon SQS
         endpoint.
-
-      - `SQSSuccessFeedbackSampleRate` -- Indicates percentage of successful
+      - `SQSSuccessFeedbackSampleRate` – Indicates percentage of successful
         messages to sample for an Amazon SNS topic that is subscribed to an
         Amazon SQS endpoint.
-
-      - `SQSFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `SQSFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an Amazon SQS
         endpoint.
 
     Note:
-        The `<endpoint>`{=html}SuccessFeedbackRoleArn and
-        `<endpoint>`{=html}FailureFeedbackRoleArn attributes are used to give
+        The `<ENDPOINT>`SuccessFeedbackRoleArn and
+        `<ENDPOINT>`FailureFeedbackRoleArn attributes are used to give
         Amazon SNS write access to use CloudWatch Logs on your behalf. The
-        `<endpoint>`{=html}SuccessFeedbackSampleRate attribute is for specifying
-        the sample rate percentage (0-100) of successfully delivered messages.
-        After you configure the `<endpoint>`{=html}FailureFeedbackRoleArn
-        attribute, then all failed message deliveries generate CloudWatch Logs.
+        `<ENDPOINT>`SuccessFeedbackSampleRate attribute is for specifying
+        the sample rate percentage (0-100) of successfully delivered
+        messages. After you configure the `<ENDPOINT>`FailureFeedbackRoleArn
+        attribute, then all failed message deliveries generate CloudWatch
+        Logs.
 
     The following attribute applies only to [server-side
     encryption](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- The ID of an Amazon Web Services managed customer
+    - `KmsMasterKeyId` – The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SNS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
+    Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
       For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
 
     The following attributes apply only to [FIFO
     topics](https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html):
 
-    - `ArchivePolicy` -- The policy that sets the retention period for
+    - `ArchivePolicy` – The policy that sets the retention period for
       messages stored in the message archive of an Amazon SNS FIFO topic.
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication for
+    - `ContentBasedDeduplication` – Enables content-based deduplication for
       FIFO topics.
 
       - By default, `ContentBasedDeduplication` is set to `false`. If you
         create a FIFO topic and this attribute is `false`, you must specify
         a value for the `MessageDeduplicationId` parameter for the
-        [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
+    [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
         action.
 
       - When you set `ContentBasedDeduplication` to `true`, Amazon SNS uses
@@ -792,18 +945,15 @@ class CreateTopicInputDict(TypedDict, total=False):
         (Optional) To override the generated value, you can specify a value
         for the `MessageDeduplicationId` parameter for the `Publish` action.
 
-    <!-- -->
-
-    - `FifoThroughputScope` -- Enables higher throughput for your FIFO topic
+    - `FifoThroughputScope` – Enables higher throughput for your FIFO topic
       by adjusting the scope of deduplication. This attribute has two
       possible values:
 
-      - `Topic` -- The scope of message deduplication is across the entire
+      - `Topic` – The scope of message deduplication is across the entire
         topic. This is the default value and maintains existing behavior,
         with a maximum throughput of 3000 messages per second or 20MB per
         second, whichever comes first.
-
-      - `MessageGroup` -- The scope of deduplication is within each
+      - `MessageGroup` – The scope of deduplication is within each
         individual message group, which enables higher throughput per topic
         subject to regional quotas. For more information on quotas or to
         request an increase, see [Amazon SNS service
@@ -824,7 +974,7 @@ class CreateTopicInputDict(TypedDict, total=False):
         Amazon SNS message data protection is no longer available to new
         customers. For more information and guidance on alternatives, see
         [Amazon SNS message data protection availability
-        change](https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html).
+    change](https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html).
 
     The body of the policy document you want to use for this topic.
 
@@ -1058,22 +1208,22 @@ class GetEndpointAttributesOutput(_SerdeShape):
     """
     Attributes include the following:
 
-    - `CustomUserData` -- arbitrary user data to associate with the
-      endpoint. Amazon SNS does not use this data. The data must be in UTF-8
-      format and less than 2KB.
+    - `CustomUserData` – arbitrary user data to associate with the endpoint.
+      Amazon SNS does not use this data. The data must be in UTF-8 format
+      and less than 2KB.
 
-    - `Enabled` -- flag that enables/disables delivery to the endpoint.
+    - `Enabled` – flag that enables/disables delivery to the endpoint.
       Amazon SNS will set this to false when a notification service
       indicates to Amazon SNS that the endpoint is invalid. Users can set it
       back to true, typically after updating Token.
 
-    - `Token` -- device token, also referred to as a registration id, for an
+    - `Token` – device token, also referred to as a registration id, for an
       app and mobile device. This is returned from the notification service
       when an app and mobile device are registered with the notification
       service.
 
       Note:
-        The device token for the iOS platform is returned in lowercase.
+          The device token for the iOS platform is returned in lowercase.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1104,33 +1254,32 @@ class GetPlatformApplicationAttributesOutput(_SerdeShape):
     """
     Attributes include the following:
 
-    - `AppleCertificateExpiryDate` -- The expiry date of the SSL certificate
+    - `AppleCertificateExpiryDate` – The expiry date of the SSL certificate
       used to configure certificate-based authentication.
 
-    - `ApplePlatformTeamID` -- The Apple developer account ID used to
+    - `ApplePlatformTeamID` – The Apple developer account ID used to
       configure token-based authentication.
 
-    - `ApplePlatformBundleID` -- The app identifier used to configure
+    - `ApplePlatformBundleID` – The app identifier used to configure
       token-based authentication.
 
-    - `AuthenticationMethod` -- Returns the credential type used when
-      sending push notifications from application to APNS/APNS_Sandbox, or
+    - `AuthenticationMethod` – Returns the credential type used when sending
+      push notifications from application to APNS/APNS_Sandbox, or
       application to GCM.
 
-      - APNS -- Returns the token or certificate.
+      - APNS – Returns the token or certificate.
+      - GCM – Returns the token or key.
 
-      - GCM -- Returns the token or key.
-
-    - `EventEndpointCreated` -- Topic ARN to which EndpointCreated event
+    - `EventEndpointCreated` – Topic ARN to which EndpointCreated event
       notifications should be sent.
 
-    - `EventEndpointDeleted` -- Topic ARN to which EndpointDeleted event
+    - `EventEndpointDeleted` – Topic ARN to which EndpointDeleted event
       notifications should be sent.
 
-    - `EventEndpointUpdated` -- Topic ARN to which EndpointUpdate event
+    - `EventEndpointUpdated` – Topic ARN to which EndpointUpdate event
       notifications should be sent.
 
-    - `EventDeliveryFailure` -- Topic ARN to which DeliveryFailure event
+    - `EventDeliveryFailure` – Topic ARN to which DeliveryFailure event
       notifications should be sent upon Direct Publish delivery failure
       (permanent) to one of the application's endpoints.
     """
@@ -1231,65 +1380,63 @@ class GetSubscriptionAttributesOutput(_SerdeShape):
     A map of the subscription's attributes. Attributes in this map include
     the following:
 
-    - `ConfirmationWasAuthenticated` -- `true` if the subscription
+    - `ConfirmationWasAuthenticated` – `true` if the subscription
       confirmation request was authenticated.
 
-    - `DeliveryPolicy` -- The JSON serialization of the subscription's
+    - `DeliveryPolicy` – The JSON serialization of the subscription's
       delivery policy.
 
-    - `EffectiveDeliveryPolicy` -- The JSON serialization of the effective
+    - `EffectiveDeliveryPolicy` – The JSON serialization of the effective
       delivery policy that takes into account the topic delivery policy and
       account system defaults.
 
-    - `FilterPolicy` -- The filter policy JSON that is assigned to the
+    - `FilterPolicy` – The filter policy JSON that is assigned to the
       subscription. For more information, see [Amazon SNS Message
-      Filtering](https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html)
+    Filtering](https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html)
       in the *Amazon SNS Developer Guide*.
 
-    - `FilterPolicyScope` -- This attribute lets you choose the filtering
+    - `FilterPolicyScope` – This attribute lets you choose the filtering
       scope by using one of the following string value types:
 
-      - `MessageAttributes` (default) -- The filter is applied on the
-        message attributes.
+      - `MessageAttributes` (default) – The filter is applied on the message
+        attributes.
+      - `MessageBody` – The filter is applied on the message body.
 
-      - `MessageBody` -- The filter is applied on the message body.
-
-    - `Owner` -- The Amazon Web Services account ID of the subscription's
+    - `Owner` – The Amazon Web Services account ID of the subscription's
       owner.
 
-    - `PendingConfirmation` -- `true` if the subscription hasn't been
+    - `PendingConfirmation` – `true` if the subscription hasn't been
       confirmed. To confirm a pending subscription, call the
       `ConfirmSubscription` action with a confirmation token.
 
-    - `RawMessageDelivery` -- `true` if raw message delivery is enabled for
+    - `RawMessageDelivery` – `true` if raw message delivery is enabled for
       the subscription. Raw messages are free of JSON formatting and can be
       sent to HTTP/S and Amazon SQS endpoints.
 
-    - `RedrivePolicy` -- When specified, sends undeliverable messages to the
+    - `RedrivePolicy` – When specified, sends undeliverable messages to the
       specified Amazon SQS dead-letter queue. Messages that can't be
       delivered due to client errors (for example, when the subscribed
       endpoint is unreachable) or server errors (for example, when the
       service that powers the subscribed endpoint becomes unavailable) are
       held in the dead-letter queue for further analysis or reprocessing.
 
-    - `SubscriptionArn` -- The subscription's ARN.
+    - `SubscriptionArn` – The subscription's ARN.
 
-    - `TopicArn` -- The topic ARN that the subscription is associated with.
+    - `TopicArn` – The topic ARN that the subscription is associated with.
 
     The following attribute applies only to Amazon Data Firehose delivery
     stream subscriptions:
 
-    - `SubscriptionRoleArn` -- The ARN of the IAM role that has the
+    - `SubscriptionRoleArn` – The ARN of the IAM role that has the
       following:
 
       - Permission to write to the Firehose delivery stream
-
       - Amazon SNS listed as a trusted entity
 
       Specifying a valid ARN for this attribute is required for Firehose
       delivery stream subscriptions. For more information, see [Fanout to
       Firehose delivery
-      streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
+    streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
       in the *Amazon SNS Developer Guide*.
     """
     response_metadata: ResponseMetadata = ...
@@ -1322,29 +1469,29 @@ class GetTopicAttributesOutput(_SerdeShape):
     A map of the topic's attributes. Attributes in this map include the
     following:
 
-    - `DeliveryPolicy` -- The JSON serialization of the topic's delivery
+    - `DeliveryPolicy` – The JSON serialization of the topic's delivery
       policy.
 
-    - `DisplayName` -- The human-readable name used in the `From` field for
+    - `DisplayName` – The human-readable name used in the `From` field for
       notifications to `email` and `email-json` endpoints. For subscription
       confirmation and unsubscribe confirmation emails, the sender name is
-      always \"Amazon Web Services Notifications\" regardless of this
+      always "Amazon Web Services Notifications" regardless of this
       attribute.
 
-    - `EffectiveDeliveryPolicy` -- The JSON serialization of the effective
+    - `EffectiveDeliveryPolicy` – The JSON serialization of the effective
       delivery policy, taking system defaults into account.
 
-    - `MaximumMessageSize` -- The maximum size, in bytes, of a message that
+    - `MaximumMessageSize` – The maximum size, in bytes, of a message that
       can be published to the topic. Amazon SNS returns this attribute only
       if you explicitly set it. If Amazon SNS doesn't return it, the topic
       uses the default of `262144` (256 KiB).
 
-    - `Owner` -- The Amazon Web Services account ID of the topic's owner.
+    - `Owner` – The Amazon Web Services account ID of the topic's owner.
 
-    - `Policy` -- The JSON serialization of the topic's access control
+    - `Policy` – The JSON serialization of the topic's access control
       policy.
 
-    - `SignatureVersion` -- The signature version corresponds to the hashing
+    - `SignatureVersion` – The signature version corresponds to the hashing
       algorithm used while creating the signature of the notifications,
       subscription confirmations, or unsubscribe confirmation messages sent
       by Amazon SNS.
@@ -1356,22 +1503,22 @@ class GetTopicAttributesOutput(_SerdeShape):
         Base64-encoded **SHA256withRSA** signature.
 
         Note:
-        If the API response does not include the `SignatureVersion`
-        attribute, it means that the `SignatureVersion` for the topic has
-        value **1**.
+            If the API response does not include the `SignatureVersion`
+            attribute, it means that the `SignatureVersion` for the topic
+            has value **1**.
 
-    - `SubscriptionsConfirmed` -- The number of confirmed subscriptions for
+    - `SubscriptionsConfirmed` – The number of confirmed subscriptions for
       the topic.
 
-    - `SubscriptionsDeleted` -- The number of deleted subscriptions for the
+    - `SubscriptionsDeleted` – The number of deleted subscriptions for the
       topic.
 
-    - `SubscriptionsPending` -- The number of subscriptions pending
+    - `SubscriptionsPending` – The number of subscriptions pending
       confirmation for the topic.
 
-    - `TopicArn` -- The topic's ARN.
+    - `TopicArn` – The topic's ARN.
 
-    - `TracingConfig` -- Tracing mode of an Amazon SNS topic. By default
+    - `TracingConfig` – Tracing mode of an Amazon SNS topic. By default
       `TracingConfig` is set to `PassThrough`, and the topic passes through
       the tracing header it receives from an Amazon SNS publisher to its
       subscriptions. If set to `Active`, Amazon SNS will vend X-Ray segment
@@ -1384,29 +1531,29 @@ class GetTopicAttributesOutput(_SerdeShape):
     - `KmsMasterKeyId` - The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SNS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
+    Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
       For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
 
     The following attributes apply only to [FIFO
     topics](https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html):
 
-    - `ArchivePolicy` -- The policy that sets the retention period for
+    - `ArchivePolicy` – The policy that sets the retention period for
       messages stored in the message archive of an Amazon SNS FIFO topic.
 
-    - `BeginningArchiveTime` -- The earliest starting point at which a
-      message in the topic's archive can be replayed from. This point in
+    - `BeginningArchiveTime` – The earliest starting point at which a
+      message in the topic’s archive can be replayed from. This point in
       time is based on the configured message retention period set by the
-      topic's message archiving policy.
+      topic’s message archiving policy.
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication for
+    - `ContentBasedDeduplication` – Enables content-based deduplication for
       FIFO topics.
 
       - By default, `ContentBasedDeduplication` is set to `false`. If you
         create a FIFO topic and this attribute is `false`, you must specify
         a value for the `MessageDeduplicationId` parameter for the
-        [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
+    [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
         action.
 
       - When you set `ContentBasedDeduplication` to `true`, Amazon SNS uses
@@ -1416,7 +1563,7 @@ class GetTopicAttributesOutput(_SerdeShape):
         (Optional) To override the generated value, you can specify a value
         for the `MessageDeduplicationId` parameter for the `Publish` action.
 
-    - `FifoTopic` -- When this is set to `true`, a FIFO topic is created.
+    - `FifoTopic` – When this is set to `true`, a FIFO topic is created.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1486,8 +1633,8 @@ class InvalidParameterValueException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidSecurityException(ServiceError, _SerdeShape):
     """
-    The credential signature isn't valid. You must use an HTTPS endpoint
-    and sign your request using Signature Version 4.
+    The credential signature isn't valid. You must use an HTTPS endpoint and
+    sign your request using Signature Version 4.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -2193,8 +2340,9 @@ class PublishBatchRequestEntry(_SerdeShape):
     Note:
         The `Ids` of a batch request must be unique within a request.
 
-        This identifier can have up to 80 characters. The following characters
-        are accepted: alphanumeric characters, hyphens(-), and underscores (_).
+        This identifier can have up to 80 characters. The following
+        characters are accepted: alphanumeric characters, hyphens(-), and
+        underscores (_).
     """
     message: str
     """The body of the message."""
@@ -2209,8 +2357,7 @@ class PublishBatchRequestEntry(_SerdeShape):
     `Message` parameter must:
 
     - be a syntactically valid JSON object; and
-
-    - contain at least a top-level JSON key of \"default\" with a value that
+    - contain at least a top-level JSON key of "default" with a value that
       is a string.
 
     You can define other top-level keys that define the message you want to
@@ -2230,7 +2377,7 @@ class PublishBatchRequestEntry(_SerdeShape):
     - This parameter applies only to FIFO (first-in-first-out) topics. The
       `MessageDeduplicationId` can contain up to 128 alphanumeric characters
       `(a-z, A-Z, 0-9)` and punctuation
-      `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+      ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     - Every message must have a unique `MessageDeduplicationId`, which is a
       token used for deduplication of sent messages within the 5 minute
@@ -2249,16 +2396,13 @@ class PublishBatchRequestEntry(_SerdeShape):
     - Every message must have a unique `MessageDeduplicationId`.
 
       - You may provide a `MessageDeduplicationId` explicitly.
-
       - If you aren't able to provide a `MessageDeduplicationId` and you
         enable `ContentBasedDeduplication` for your topic, Amazon SNS uses a
         SHA-256 hash to generate the `MessageDeduplicationId` using the body
         of the message (but not the attributes of the message).
-
       - If you don't provide a `MessageDeduplicationId` and the topic
         doesn't have `ContentBasedDeduplication` set, the action fails with
         an error.
-
       - If the topic has a `ContentBasedDeduplication` set, your
         `MessageDeduplicationId` overrides the generated one.
 
@@ -2273,15 +2417,16 @@ class PublishBatchRequestEntry(_SerdeShape):
       interval, and only one copy of the message is delivered.
 
     Note:
-        The `MessageDeduplicationId` is available to the consumer of the message
-        (this can be useful for troubleshooting delivery issues).
+        The `MessageDeduplicationId` is available to the consumer of the
+        message (this can be useful for troubleshooting delivery issues).
 
-        If a message is sent successfully but the acknowledgement is lost and
-        the message is resent with the same `MessageDeduplicationId` after the
-        deduplication interval, Amazon SNS can't detect duplicate messages.
+        If a message is sent successfully but the acknowledgement is lost
+        and the message is resent with the same `MessageDeduplicationId`
+        after the deduplication interval, Amazon SNS can't detect duplicate
+        messages.
 
-        Amazon SNS continues to keep track of the message deduplication ID even
-        after the message is received and deleted.
+        Amazon SNS continues to keep track of the message deduplication ID
+        even after the message is received and deleted.
     """
     message_group_id: str | None = ...
     """
@@ -2304,7 +2449,7 @@ class PublishBatchRequestEntry(_SerdeShape):
     The length of `MessageGroupId` is 128 characters.
 
     `MessageGroupId` can contain alphanumeric characters `(a-z, A-Z, 0-9)`
-    and punctuation `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+    and punctuation ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
     """
 
 class PublishBatchRequestEntryDict(TypedDict, total=False):
@@ -2317,8 +2462,9 @@ class PublishBatchRequestEntryDict(TypedDict, total=False):
     Note:
         The `Ids` of a batch request must be unique within a request.
 
-        This identifier can have up to 80 characters. The following characters
-        are accepted: alphanumeric characters, hyphens(-), and underscores (_).
+        This identifier can have up to 80 characters. The following
+        characters are accepted: alphanumeric characters, hyphens(-), and
+        underscores (_).
     """
     message: Required[str]
     """The body of the message."""
@@ -2333,8 +2479,7 @@ class PublishBatchRequestEntryDict(TypedDict, total=False):
     `Message` parameter must:
 
     - be a syntactically valid JSON object; and
-
-    - contain at least a top-level JSON key of \"default\" with a value that
+    - contain at least a top-level JSON key of "default" with a value that
       is a string.
 
     You can define other top-level keys that define the message you want to
@@ -2356,7 +2501,7 @@ class PublishBatchRequestEntryDict(TypedDict, total=False):
     - This parameter applies only to FIFO (first-in-first-out) topics. The
       `MessageDeduplicationId` can contain up to 128 alphanumeric characters
       `(a-z, A-Z, 0-9)` and punctuation
-      `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+      ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     - Every message must have a unique `MessageDeduplicationId`, which is a
       token used for deduplication of sent messages within the 5 minute
@@ -2375,16 +2520,13 @@ class PublishBatchRequestEntryDict(TypedDict, total=False):
     - Every message must have a unique `MessageDeduplicationId`.
 
       - You may provide a `MessageDeduplicationId` explicitly.
-
       - If you aren't able to provide a `MessageDeduplicationId` and you
         enable `ContentBasedDeduplication` for your topic, Amazon SNS uses a
         SHA-256 hash to generate the `MessageDeduplicationId` using the body
         of the message (but not the attributes of the message).
-
       - If you don't provide a `MessageDeduplicationId` and the topic
         doesn't have `ContentBasedDeduplication` set, the action fails with
         an error.
-
       - If the topic has a `ContentBasedDeduplication` set, your
         `MessageDeduplicationId` overrides the generated one.
 
@@ -2399,15 +2541,16 @@ class PublishBatchRequestEntryDict(TypedDict, total=False):
       interval, and only one copy of the message is delivered.
 
     Note:
-        The `MessageDeduplicationId` is available to the consumer of the message
-        (this can be useful for troubleshooting delivery issues).
+        The `MessageDeduplicationId` is available to the consumer of the
+        message (this can be useful for troubleshooting delivery issues).
 
-        If a message is sent successfully but the acknowledgement is lost and
-        the message is resent with the same `MessageDeduplicationId` after the
-        deduplication interval, Amazon SNS can't detect duplicate messages.
+        If a message is sent successfully but the acknowledgement is lost
+        and the message is resent with the same `MessageDeduplicationId`
+        after the deduplication interval, Amazon SNS can't detect duplicate
+        messages.
 
-        Amazon SNS continues to keep track of the message deduplication ID even
-        after the message is received and deleted.
+        Amazon SNS continues to keep track of the message deduplication ID
+        even after the message is received and deleted.
     """
     message_group_id: str | None
     """
@@ -2430,7 +2573,7 @@ class PublishBatchRequestEntryDict(TypedDict, total=False):
     The length of `MessageGroupId` is 128 characters.
 
     `MessageGroupId` can contain alphanumeric characters `(a-z, A-Z, 0-9)`
-    and punctuation `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+    and punctuation ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
     """
 
 @dataclass(kw_only=True)
@@ -2502,7 +2645,7 @@ class PublishInput(_SerdeShape):
       `InvalidParameter` error if the limit is exceeded.
 
       For more information, see [Large message
-      payloads](https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html)
+    payloads](https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html)
       in the *Amazon SNS Developer Guide.*
 
     - For SMS, each message can contain up to 140 characters. This character
@@ -2522,33 +2665,24 @@ class PublishInput(_SerdeShape):
 
     - Keys in the JSON object that correspond to supported transport
       protocols must have simple JSON string values.
-
     - The values will be parsed (unescaped) before they are used in outgoing
       messages.
-
     - Outbound notifications are JSON encoded (meaning that the characters
       will be reescaped for sending).
-
-    - Values have a minimum length of 0 (the empty string, \"\", is
-      allowed).
-
+    - Values have a minimum length of 0 (the empty string, "", is allowed).
     - Values have a maximum length bounded by the overall message size (so,
       including multiple protocols may limit message sizes).
-
     - Non-string values will cause the key to be ignored.
-
     - Keys that do not correspond to supported transport protocols are
       ignored.
-
     - Duplicate keys are not allowed.
-
     - Failure to parse or validate any key or value in the message will
       cause the `Publish` call to return an error (no partial delivery).
     """
     subject: str | None = ...
     """
-    Optional parameter to be used as the \"Subject\" line when the message
-    is delivered to email endpoints. This field will also be included, if
+    Optional parameter to be used as the "Subject" line when the message is
+    delivered to email endpoints. This field will also be included, if
     present, in the standard JSON messages delivered to other endpoints.
 
     Constraints: Subjects must be UTF-8 text with no line breaks or control
@@ -2563,12 +2697,11 @@ class PublishInput(_SerdeShape):
     `Message` parameter must:
 
     - be a syntactically valid JSON object; and
-
-    - contain at least a top-level JSON key of \"default\" with a value that
+    - contain at least a top-level JSON key of "default" with a value that
       is a string.
 
     You can define other top-level keys that define the message you want to
-    send to a specific transport protocol (e.g., \"http\").
+    send to a specific transport protocol (e.g., "http").
 
     Valid value: `json`
     """
@@ -2579,7 +2712,7 @@ class PublishInput(_SerdeShape):
     - This parameter applies only to FIFO (first-in-first-out) topics. The
       `MessageDeduplicationId` can contain up to 128 alphanumeric characters
       `(a-z, A-Z, 0-9)` and punctuation
-      `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+      ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     - Every message must have a unique `MessageDeduplicationId`, which is a
       token used for deduplication of sent messages within the 5 minute
@@ -2598,16 +2731,13 @@ class PublishInput(_SerdeShape):
     - Every message must have a unique `MessageDeduplicationId`:
 
       - You may provide a `MessageDeduplicationId` explicitly.
-
       - If you aren't able to provide a `MessageDeduplicationId` and you
         enable `ContentBasedDeduplication` for your topic, Amazon SNS uses a
         SHA-256 hash to generate the `MessageDeduplicationId` using the body
         of the message (but not the attributes of the message).
-
       - If you don't provide a `MessageDeduplicationId` and the topic
         doesn't have `ContentBasedDeduplication` set, the action fails with
         an error.
-
       - If the topic has a `ContentBasedDeduplication` set, your
         `MessageDeduplicationId` overrides the generated one.
 
@@ -2625,7 +2755,7 @@ class PublishInput(_SerdeShape):
     """
     The `MessageGroupId` can contain up to 128 alphanumeric characters
     `(a-z, A-Z, 0-9)` and punctuation
-    `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+    ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     For FIFO topics: The `MessageGroupId` is a tag that specifies that a
     message belongs to a specific message group. Messages that belong to the
@@ -2687,7 +2817,7 @@ class PublishInputDict(TypedDict, total=False):
       `InvalidParameter` error if the limit is exceeded.
 
       For more information, see [Large message
-      payloads](https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html)
+    payloads](https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html)
       in the *Amazon SNS Developer Guide.*
 
     - For SMS, each message can contain up to 140 characters. This character
@@ -2707,33 +2837,24 @@ class PublishInputDict(TypedDict, total=False):
 
     - Keys in the JSON object that correspond to supported transport
       protocols must have simple JSON string values.
-
     - The values will be parsed (unescaped) before they are used in outgoing
       messages.
-
     - Outbound notifications are JSON encoded (meaning that the characters
       will be reescaped for sending).
-
-    - Values have a minimum length of 0 (the empty string, \"\", is
-      allowed).
-
+    - Values have a minimum length of 0 (the empty string, "", is allowed).
     - Values have a maximum length bounded by the overall message size (so,
       including multiple protocols may limit message sizes).
-
     - Non-string values will cause the key to be ignored.
-
     - Keys that do not correspond to supported transport protocols are
       ignored.
-
     - Duplicate keys are not allowed.
-
     - Failure to parse or validate any key or value in the message will
       cause the `Publish` call to return an error (no partial delivery).
     """
     subject: str | None
     """
-    Optional parameter to be used as the \"Subject\" line when the message
-    is delivered to email endpoints. This field will also be included, if
+    Optional parameter to be used as the "Subject" line when the message is
+    delivered to email endpoints. This field will also be included, if
     present, in the standard JSON messages delivered to other endpoints.
 
     Constraints: Subjects must be UTF-8 text with no line breaks or control
@@ -2748,12 +2869,11 @@ class PublishInputDict(TypedDict, total=False):
     `Message` parameter must:
 
     - be a syntactically valid JSON object; and
-
-    - contain at least a top-level JSON key of \"default\" with a value that
+    - contain at least a top-level JSON key of "default" with a value that
       is a string.
 
     You can define other top-level keys that define the message you want to
-    send to a specific transport protocol (e.g., \"http\").
+    send to a specific transport protocol (e.g., "http").
 
     Valid value: `json`
     """
@@ -2766,7 +2886,7 @@ class PublishInputDict(TypedDict, total=False):
     - This parameter applies only to FIFO (first-in-first-out) topics. The
       `MessageDeduplicationId` can contain up to 128 alphanumeric characters
       `(a-z, A-Z, 0-9)` and punctuation
-      `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+      ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     - Every message must have a unique `MessageDeduplicationId`, which is a
       token used for deduplication of sent messages within the 5 minute
@@ -2785,16 +2905,13 @@ class PublishInputDict(TypedDict, total=False):
     - Every message must have a unique `MessageDeduplicationId`:
 
       - You may provide a `MessageDeduplicationId` explicitly.
-
       - If you aren't able to provide a `MessageDeduplicationId` and you
         enable `ContentBasedDeduplication` for your topic, Amazon SNS uses a
         SHA-256 hash to generate the `MessageDeduplicationId` using the body
         of the message (but not the attributes of the message).
-
       - If you don't provide a `MessageDeduplicationId` and the topic
         doesn't have `ContentBasedDeduplication` set, the action fails with
         an error.
-
       - If the topic has a `ContentBasedDeduplication` set, your
         `MessageDeduplicationId` overrides the generated one.
 
@@ -2812,7 +2929,7 @@ class PublishInputDict(TypedDict, total=False):
     """
     The `MessageGroupId` can contain up to 128 alphanumeric characters
     `(a-z, A-Z, 0-9)` and punctuation
-    `` (!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~) ``.
+    ``(!"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~)``.
 
     For FIFO topics: The `MessageGroupId` is a tag that specifies that a
     message belongs to a specific message group. Messages that belong to the
@@ -2956,7 +3073,7 @@ class ReplayLimitExceededException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class ResourceNotFoundException(ServiceError, _SerdeShape):
     """
-    Can't perform the action on the specified resource. Make sure that the
+    Can’t perform the action on the specified resource. Make sure that the
     resource exists.
     """
 
@@ -2990,16 +3107,14 @@ class SetEndpointAttributesInput(_SerdeShape):
     A map of the endpoint attributes. Attributes in this map include the
     following:
 
-    - `CustomUserData` -- arbitrary user data to associate with the
-      endpoint. Amazon SNS does not use this data. The data must be in UTF-8
-      format and less than 2KB.
-
-    - `Enabled` -- flag that enables/disables delivery to the endpoint.
+    - `CustomUserData` – arbitrary user data to associate with the endpoint.
+      Amazon SNS does not use this data. The data must be in UTF-8 format
+      and less than 2KB.
+    - `Enabled` – flag that enables/disables delivery to the endpoint.
       Amazon SNS will set this to false when a notification service
       indicates to Amazon SNS that the endpoint is invalid. Users can set it
       back to true, typically after updating Token.
-
-    - `Token` -- device token, also referred to as a registration id, for an
+    - `Token` – device token, also referred to as a registration id, for an
       app and mobile device. This is returned from the notification service
       when an app and mobile device are registered with the notification
       service.
@@ -3015,16 +3130,14 @@ class SetEndpointAttributesInputDict(TypedDict, total=False):
     A map of the endpoint attributes. Attributes in this map include the
     following:
 
-    - `CustomUserData` -- arbitrary user data to associate with the
-      endpoint. Amazon SNS does not use this data. The data must be in UTF-8
-      format and less than 2KB.
-
-    - `Enabled` -- flag that enables/disables delivery to the endpoint.
+    - `CustomUserData` – arbitrary user data to associate with the endpoint.
+      Amazon SNS does not use this data. The data must be in UTF-8 format
+      and less than 2KB.
+    - `Enabled` – flag that enables/disables delivery to the endpoint.
       Amazon SNS will set this to false when a notification service
       indicates to Amazon SNS that the endpoint is invalid. Users can set it
       back to true, typically after updating Token.
-
-    - `Token` -- device token, also referred to as a registration id, for an
+    - `Token` – device token, also referred to as a registration id, for an
       app and mobile device. This is returned from the notification service
       when an app and mobile device are registered with the notification
       service.
@@ -3053,20 +3166,16 @@ class SetPlatformApplicationAttributesInput(_SerdeShape):
     A map of the platform application attributes. Attributes in this map
     include the following:
 
-    - `PlatformCredential` -- The credential received from the notification
+    - `PlatformCredential` – The credential received from the notification
       service.
 
       - For ADM, `PlatformCredential`is client secret.
-
       - For Apple Services using certificate credentials,
         `PlatformCredential` is private key.
-
       - For Apple Services using token credentials, `PlatformCredential` is
         signing key.
-
       - For GCM (Firebase Cloud Messaging) using key credentials, there is
         no `PlatformPrincipal`. The `PlatformCredential` is `API key`.
-
       - For GCM (Firebase Cloud Messaging) using token credentials, there is
         no `PlatformPrincipal`. The `PlatformCredential` is a JSON formatted
         private key file. When using the Amazon Web Services CLI, the file
@@ -3074,52 +3183,38 @@ class SetPlatformApplicationAttributesInput(_SerdeShape):
         format the file correctly, Amazon SNS recommends using the following
         command: `` SERVICE_JSON=`jq @json <<< cat service.json` ``.
 
-    <!-- -->
-
-    - `PlatformPrincipal` -- The principal received from the notification
+    - `PlatformPrincipal` – The principal received from the notification
       service.
 
       - For ADM, `PlatformPrincipal`is client id.
-
       - For Apple Services using certificate credentials,
         `PlatformPrincipal` is SSL certificate.
-
       - For Apple Services using token credentials, `PlatformPrincipal` is
         signing key ID.
-
       - For GCM (Firebase Cloud Messaging), there is no `PlatformPrincipal`.
 
-    <!-- -->
-
-    - `EventEndpointCreated` -- Topic ARN to which `EndpointCreated` event
+    - `EventEndpointCreated` – Topic ARN to which `EndpointCreated` event
       notifications are sent.
-
-    - `EventEndpointDeleted` -- Topic ARN to which `EndpointDeleted` event
+    - `EventEndpointDeleted` – Topic ARN to which `EndpointDeleted` event
       notifications are sent.
-
-    - `EventEndpointUpdated` -- Topic ARN to which `EndpointUpdate` event
+    - `EventEndpointUpdated` – Topic ARN to which `EndpointUpdate` event
       notifications are sent.
-
-    - `EventDeliveryFailure` -- Topic ARN to which `DeliveryFailure` event
+    - `EventDeliveryFailure` – Topic ARN to which `DeliveryFailure` event
       notifications are sent upon Direct Publish delivery failure
       (permanent) to one of the application's endpoints.
-
-    - `SuccessFeedbackRoleArn` -- IAM role ARN used to give Amazon SNS write
+    - `SuccessFeedbackRoleArn` – IAM role ARN used to give Amazon SNS write
       access to use CloudWatch Logs on your behalf.
-
-    - `FailureFeedbackRoleArn` -- IAM role ARN used to give Amazon SNS write
+    - `FailureFeedbackRoleArn` – IAM role ARN used to give Amazon SNS write
       access to use CloudWatch Logs on your behalf.
-
-    - `SuccessFeedbackSampleRate` -- Sample rate percentage (0-100) of
+    - `SuccessFeedbackSampleRate` – Sample rate percentage (0-100) of
       successfully delivered messages.
 
     The following attributes only apply to `APNs` token-based
     authentication:
 
-    - `ApplePlatformTeamID` -- The identifier that's assigned to your Apple
+    - `ApplePlatformTeamID` – The identifier that's assigned to your Apple
       developer account team.
-
-    - `ApplePlatformBundleID` -- The bundle identifier that's assigned to
+    - `ApplePlatformBundleID` – The bundle identifier that's assigned to
       your iOS app.
     """
 
@@ -3133,20 +3228,16 @@ class SetPlatformApplicationAttributesInputDict(TypedDict, total=False):
     A map of the platform application attributes. Attributes in this map
     include the following:
 
-    - `PlatformCredential` -- The credential received from the notification
+    - `PlatformCredential` – The credential received from the notification
       service.
 
       - For ADM, `PlatformCredential`is client secret.
-
       - For Apple Services using certificate credentials,
         `PlatformCredential` is private key.
-
       - For Apple Services using token credentials, `PlatformCredential` is
         signing key.
-
       - For GCM (Firebase Cloud Messaging) using key credentials, there is
         no `PlatformPrincipal`. The `PlatformCredential` is `API key`.
-
       - For GCM (Firebase Cloud Messaging) using token credentials, there is
         no `PlatformPrincipal`. The `PlatformCredential` is a JSON formatted
         private key file. When using the Amazon Web Services CLI, the file
@@ -3154,52 +3245,38 @@ class SetPlatformApplicationAttributesInputDict(TypedDict, total=False):
         format the file correctly, Amazon SNS recommends using the following
         command: `` SERVICE_JSON=`jq @json <<< cat service.json` ``.
 
-    <!-- -->
-
-    - `PlatformPrincipal` -- The principal received from the notification
+    - `PlatformPrincipal` – The principal received from the notification
       service.
 
       - For ADM, `PlatformPrincipal`is client id.
-
       - For Apple Services using certificate credentials,
         `PlatformPrincipal` is SSL certificate.
-
       - For Apple Services using token credentials, `PlatformPrincipal` is
         signing key ID.
-
       - For GCM (Firebase Cloud Messaging), there is no `PlatformPrincipal`.
 
-    <!-- -->
-
-    - `EventEndpointCreated` -- Topic ARN to which `EndpointCreated` event
+    - `EventEndpointCreated` – Topic ARN to which `EndpointCreated` event
       notifications are sent.
-
-    - `EventEndpointDeleted` -- Topic ARN to which `EndpointDeleted` event
+    - `EventEndpointDeleted` – Topic ARN to which `EndpointDeleted` event
       notifications are sent.
-
-    - `EventEndpointUpdated` -- Topic ARN to which `EndpointUpdate` event
+    - `EventEndpointUpdated` – Topic ARN to which `EndpointUpdate` event
       notifications are sent.
-
-    - `EventDeliveryFailure` -- Topic ARN to which `DeliveryFailure` event
+    - `EventDeliveryFailure` – Topic ARN to which `DeliveryFailure` event
       notifications are sent upon Direct Publish delivery failure
       (permanent) to one of the application's endpoints.
-
-    - `SuccessFeedbackRoleArn` -- IAM role ARN used to give Amazon SNS write
+    - `SuccessFeedbackRoleArn` – IAM role ARN used to give Amazon SNS write
       access to use CloudWatch Logs on your behalf.
-
-    - `FailureFeedbackRoleArn` -- IAM role ARN used to give Amazon SNS write
+    - `FailureFeedbackRoleArn` – IAM role ARN used to give Amazon SNS write
       access to use CloudWatch Logs on your behalf.
-
-    - `SuccessFeedbackSampleRate` -- Sample rate percentage (0-100) of
+    - `SuccessFeedbackSampleRate` – Sample rate percentage (0-100) of
       successfully delivered messages.
 
     The following attributes only apply to `APNs` token-based
     authentication:
 
-    - `ApplePlatformTeamID` -- The identifier that's assigned to your Apple
+    - `ApplePlatformTeamID` – The identifier that's assigned to your Apple
       developer account team.
-
-    - `ApplePlatformBundleID` -- The bundle identifier that's assigned to
+    - `ApplePlatformBundleID` – The bundle identifier that's assigned to
       your iOS app.
     """
 
@@ -3224,15 +3301,15 @@ class SetSMSAttributesInput(_SerdeShape):
     The default settings for sending SMS messages from your Amazon Web
     Services account. You can set values for the following attribute names:
 
-    `MonthlySpendLimit` -- The maximum amount in USD that you are willing to
+    `MonthlySpendLimit` – The maximum amount in USD that you are willing to
     spend each month to send SMS messages. When Amazon SNS determines that
     sending an SMS message would incur a cost that exceeds this limit, it
     stops sending SMS messages within minutes.
 
     Warning:
-        Amazon SNS stops sending SMS messages within minutes of the limit being
-        crossed. During that interval, if you continue to send SMS messages, you
-        will incur costs that exceed your limit.
+        Amazon SNS stops sending SMS messages within minutes of the limit
+        being crossed. During that interval, if you continue to send SMS
+        messages, you will incur costs that exceed your limit.
 
     By default, the spend limit is set to the maximum allowed by Amazon SNS.
     If you want to raise the limit, submit an [SNS Limit Increase
@@ -3241,56 +3318,48 @@ class SetSMSAttributesInput(_SerdeShape):
     **Use Case Description** field, explain that you are requesting an SMS
     monthly spend limit increase.
 
-    `DeliveryStatusIAMRole` -- The ARN of the IAM role that allows Amazon
-    SNS to write logs about SMS deliveries in CloudWatch Logs. For each SMS
+    `DeliveryStatusIAMRole` – The ARN of the IAM role that allows Amazon SNS
+    to write logs about SMS deliveries in CloudWatch Logs. For each SMS
     message that you send, Amazon SNS writes a log that includes the message
     price, the success or failure status, the reason for failure (if the
     message failed), the message dwell time, and other information.
 
-    `DeliveryStatusSuccessSamplingRate` -- The percentage of successful SMS
+    `DeliveryStatusSuccessSamplingRate` – The percentage of successful SMS
     deliveries for which Amazon SNS will write logs in CloudWatch Logs. The
     value can be an integer from 0 - 100. For example, to write logs only
     for failed deliveries, set this value to `0`. To write logs for 10% of
     your successful deliveries, set it to `10`.
 
-    `DefaultSenderID` -- A string, such as your business brand, that is
+    `DefaultSenderID` – A string, such as your business brand, that is
     displayed as the sender on the receiving device. Support for sender IDs
     varies by country. The sender ID can be 1 - 11 alphanumeric characters,
     and it must contain at least one letter.
 
-    `DefaultSMSType` -- The type of SMS message that you will send by
+    `DefaultSMSType` – The type of SMS message that you will send by
     default. You can assign the following values:
 
-    - `Promotional` -- (Default) Noncritical messages, such as marketing
+    - `Promotional` – (Default) Noncritical messages, such as marketing
       messages. Amazon SNS optimizes the message delivery to incur the
       lowest cost.
-
-    - `Transactional` -- Critical messages that support customer
+    - `Transactional` – Critical messages that support customer
       transactions, such as one-time passcodes for multi-factor
       authentication. Amazon SNS optimizes the message delivery to achieve
       the highest reliability.
 
-    `UsageReportS3Bucket` -- The name of the Amazon S3 bucket to receive
+    `UsageReportS3Bucket` – The name of the Amazon S3 bucket to receive
     daily SMS usage reports from Amazon SNS. Each day, Amazon SNS will
     deliver a usage report as a CSV file to the bucket. The report includes
     the following information for each SMS message that was successfully
     delivered by your Amazon Web Services account:
 
     - Time that the message was published (in UTC)
-
     - Message ID
-
     - Destination phone number
-
     - Message type
-
     - Delivery status
-
     - Message price (in USD)
-
     - Part number (a message is split into multiple parts if it is too long
       for a single message)
-
     - Total number of parts
 
     To receive the report, the bucket must have a policy that allows the
@@ -3310,15 +3379,15 @@ class SetSMSAttributesInputDict(TypedDict, total=False):
     The default settings for sending SMS messages from your Amazon Web
     Services account. You can set values for the following attribute names:
 
-    `MonthlySpendLimit` -- The maximum amount in USD that you are willing to
+    `MonthlySpendLimit` – The maximum amount in USD that you are willing to
     spend each month to send SMS messages. When Amazon SNS determines that
     sending an SMS message would incur a cost that exceeds this limit, it
     stops sending SMS messages within minutes.
 
     Warning:
-        Amazon SNS stops sending SMS messages within minutes of the limit being
-        crossed. During that interval, if you continue to send SMS messages, you
-        will incur costs that exceed your limit.
+        Amazon SNS stops sending SMS messages within minutes of the limit
+        being crossed. During that interval, if you continue to send SMS
+        messages, you will incur costs that exceed your limit.
 
     By default, the spend limit is set to the maximum allowed by Amazon SNS.
     If you want to raise the limit, submit an [SNS Limit Increase
@@ -3327,56 +3396,48 @@ class SetSMSAttributesInputDict(TypedDict, total=False):
     **Use Case Description** field, explain that you are requesting an SMS
     monthly spend limit increase.
 
-    `DeliveryStatusIAMRole` -- The ARN of the IAM role that allows Amazon
-    SNS to write logs about SMS deliveries in CloudWatch Logs. For each SMS
+    `DeliveryStatusIAMRole` – The ARN of the IAM role that allows Amazon SNS
+    to write logs about SMS deliveries in CloudWatch Logs. For each SMS
     message that you send, Amazon SNS writes a log that includes the message
     price, the success or failure status, the reason for failure (if the
     message failed), the message dwell time, and other information.
 
-    `DeliveryStatusSuccessSamplingRate` -- The percentage of successful SMS
+    `DeliveryStatusSuccessSamplingRate` – The percentage of successful SMS
     deliveries for which Amazon SNS will write logs in CloudWatch Logs. The
     value can be an integer from 0 - 100. For example, to write logs only
     for failed deliveries, set this value to `0`. To write logs for 10% of
     your successful deliveries, set it to `10`.
 
-    `DefaultSenderID` -- A string, such as your business brand, that is
+    `DefaultSenderID` – A string, such as your business brand, that is
     displayed as the sender on the receiving device. Support for sender IDs
     varies by country. The sender ID can be 1 - 11 alphanumeric characters,
     and it must contain at least one letter.
 
-    `DefaultSMSType` -- The type of SMS message that you will send by
+    `DefaultSMSType` – The type of SMS message that you will send by
     default. You can assign the following values:
 
-    - `Promotional` -- (Default) Noncritical messages, such as marketing
+    - `Promotional` – (Default) Noncritical messages, such as marketing
       messages. Amazon SNS optimizes the message delivery to incur the
       lowest cost.
-
-    - `Transactional` -- Critical messages that support customer
+    - `Transactional` – Critical messages that support customer
       transactions, such as one-time passcodes for multi-factor
       authentication. Amazon SNS optimizes the message delivery to achieve
       the highest reliability.
 
-    `UsageReportS3Bucket` -- The name of the Amazon S3 bucket to receive
+    `UsageReportS3Bucket` – The name of the Amazon S3 bucket to receive
     daily SMS usage reports from Amazon SNS. Each day, Amazon SNS will
     deliver a usage report as a CSV file to the bucket. The report includes
     the following information for each SMS message that was successfully
     delivered by your Amazon Web Services account:
 
     - Time that the message was published (in UTC)
-
     - Message ID
-
     - Destination phone number
-
     - Message type
-
     - Delivery status
-
     - Message price (in USD)
-
     - Part number (a message is split into multiple parts if it is too long
       for a single message)
-
     - Total number of parts
 
     To receive the report, the bucket must have a policy that allows the
@@ -3413,27 +3474,26 @@ class SetSubscriptionAttributesInput(_SerdeShape):
     The following lists the names, descriptions, and values of the special
     request parameters that this action uses:
 
-    - `DeliveryPolicy` -- The policy that defines how Amazon SNS retries
+    - `DeliveryPolicy` – The policy that defines how Amazon SNS retries
       failed deliveries to HTTP/S endpoints.
 
-    - `FilterPolicy` -- The simple JSON object that lets your subscriber
+    - `FilterPolicy` – The simple JSON object that lets your subscriber
       receive only a subset of messages, rather than receiving every message
       published to the topic.
 
-    - `FilterPolicyScope` -- This attribute lets you choose the filtering
+    - `FilterPolicyScope` – This attribute lets you choose the filtering
       scope by using one of the following string value types:
 
-      - `MessageAttributes` (default) -- The filter is applied on the
-        message attributes.
+      - `MessageAttributes` (default) – The filter is applied on the message
+        attributes.
+      - `MessageBody` – The filter is applied on the message body.
 
-      - `MessageBody` -- The filter is applied on the message body.
-
-    - `RawMessageDelivery` -- When set to `true`, enables raw message
+    - `RawMessageDelivery` – When set to `true`, enables raw message
       delivery to Amazon SQS or HTTP/S endpoints. This eliminates the need
       for the endpoints to process JSON formatting, which is otherwise
       created for Amazon SNS metadata.
 
-    - `RedrivePolicy` -- When specified, sends undeliverable messages to the
+    - `RedrivePolicy` – When specified, sends undeliverable messages to the
       specified Amazon SQS dead-letter queue. Messages that can't be
       delivered due to client errors (for example, when the subscribed
       endpoint is unreachable) or server errors (for example, when the
@@ -3443,17 +3503,16 @@ class SetSubscriptionAttributesInput(_SerdeShape):
     The following attribute applies only to Amazon Data Firehose delivery
     stream subscriptions:
 
-    - `SubscriptionRoleArn` -- The ARN of the IAM role that has the
+    - `SubscriptionRoleArn` – The ARN of the IAM role that has the
       following:
 
       - Permission to write to the Firehose delivery stream
-
       - Amazon SNS listed as a trusted entity
 
       Specifying a valid ARN for this attribute is required for Firehose
       delivery stream subscriptions. For more information, see [Fanout to
       Firehose delivery
-      streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
+    streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
       in the *Amazon SNS Developer Guide*.
     """
     attribute_value: str | None = ...
@@ -3471,27 +3530,26 @@ class SetSubscriptionAttributesInputDict(TypedDict, total=False):
     The following lists the names, descriptions, and values of the special
     request parameters that this action uses:
 
-    - `DeliveryPolicy` -- The policy that defines how Amazon SNS retries
+    - `DeliveryPolicy` – The policy that defines how Amazon SNS retries
       failed deliveries to HTTP/S endpoints.
 
-    - `FilterPolicy` -- The simple JSON object that lets your subscriber
+    - `FilterPolicy` – The simple JSON object that lets your subscriber
       receive only a subset of messages, rather than receiving every message
       published to the topic.
 
-    - `FilterPolicyScope` -- This attribute lets you choose the filtering
+    - `FilterPolicyScope` – This attribute lets you choose the filtering
       scope by using one of the following string value types:
 
-      - `MessageAttributes` (default) -- The filter is applied on the
-        message attributes.
+      - `MessageAttributes` (default) – The filter is applied on the message
+        attributes.
+      - `MessageBody` – The filter is applied on the message body.
 
-      - `MessageBody` -- The filter is applied on the message body.
-
-    - `RawMessageDelivery` -- When set to `true`, enables raw message
+    - `RawMessageDelivery` – When set to `true`, enables raw message
       delivery to Amazon SQS or HTTP/S endpoints. This eliminates the need
       for the endpoints to process JSON formatting, which is otherwise
       created for Amazon SNS metadata.
 
-    - `RedrivePolicy` -- When specified, sends undeliverable messages to the
+    - `RedrivePolicy` – When specified, sends undeliverable messages to the
       specified Amazon SQS dead-letter queue. Messages that can't be
       delivered due to client errors (for example, when the subscribed
       endpoint is unreachable) or server errors (for example, when the
@@ -3501,17 +3559,16 @@ class SetSubscriptionAttributesInputDict(TypedDict, total=False):
     The following attribute applies only to Amazon Data Firehose delivery
     stream subscriptions:
 
-    - `SubscriptionRoleArn` -- The ARN of the IAM role that has the
+    - `SubscriptionRoleArn` – The ARN of the IAM role that has the
       following:
 
       - Permission to write to the Firehose delivery stream
-
       - Amazon SNS listed as a trusted entity
 
       Specifying a valid ARN for this attribute is required for Firehose
       delivery stream subscriptions. For more information, see [Fanout to
       Firehose delivery
-      streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
+    streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
       in the *Amazon SNS Developer Guide*.
     """
     attribute_value: str | None
@@ -3542,17 +3599,17 @@ class SetTopicAttributesInput(_SerdeShape):
     The following lists the names, descriptions, and values of the special
     request parameters that the `SetTopicAttributes` action uses:
 
-    - `DeliveryPolicy` -- The policy that defines how Amazon SNS retries
+    - `DeliveryPolicy` – The policy that defines how Amazon SNS retries
       failed deliveries to HTTP/S endpoints.
 
-    - `DisplayName` -- The display name to use for a topic with SMS,
-      `email`, and `email-json` subscriptions. For `email` and `email-json`
+    - `DisplayName` – The display name to use for a topic with SMS, `email`,
+      and `email-json` subscriptions. For `email` and `email-json`
       subscriptions, the display name is used as the sender name for regular
       notification messages. Subscription confirmation and unsubscribe
-      confirmation emails always use \"Amazon Web Services Notifications\"
-      as the sender name.
+      confirmation emails always use "Amazon Web Services Notifications" as
+      the sender name.
 
-    - `MaximumMessageSize` -- The maximum size, in bytes, of a message that
+    - `MaximumMessageSize` – The maximum size, in bytes, of a message that
       can be published to the topic. Valid values are `1024` to `1048576` (1
       MiB). The default is `262144` (256 KiB).
 
@@ -3564,13 +3621,13 @@ class SetTopicAttributesInput(_SerdeShape):
       doesn't meet these requirements when you set a value above 256 KiB,
       Amazon SNS returns an `InvalidParameter` error. For more information,
       see [Large message
-      payloads](https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html)
+    payloads](https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html)
       in the *Amazon SNS Developer Guide.*
 
-    - `Policy` -- The policy that defines who can access your topic. By
+    - `Policy` – The policy that defines who can access your topic. By
       default, only the topic owner can publish or subscribe to the topic.
 
-    - `TracingConfig` -- Tracing mode of an Amazon SNS topic. By default
+    - `TracingConfig` – Tracing mode of an Amazon SNS topic. By default
       `TracingConfig` is set to `PassThrough`, and the topic passes through
       the tracing header it receives from an Amazon SNS publisher to its
       subscriptions. If set to `Active`, Amazon SNS will vend X-Ray segment
@@ -3579,106 +3636,96 @@ class SetTopicAttributesInput(_SerdeShape):
 
     - HTTP
 
-      - `HTTPSuccessFeedbackRoleArn` -- Indicates successful message
-        delivery status for an Amazon SNS topic that is subscribed to an
+      - `HTTPSuccessFeedbackRoleArn` – Indicates successful message delivery
+        status for an Amazon SNS topic that is subscribed to an HTTP
+        endpoint.
+      - `HTTPSuccessFeedbackSampleRate` – Indicates percentage of successful
+        messages to sample for an Amazon SNS topic that is subscribed to an
         HTTP endpoint.
-
-      - `HTTPSuccessFeedbackSampleRate` -- Indicates percentage of
-        successful messages to sample for an Amazon SNS topic that is
-        subscribed to an HTTP endpoint.
-
-      - `HTTPFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `HTTPFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an HTTP
         endpoint.
 
     - Amazon Data Firehose
 
-      - `FirehoseSuccessFeedbackRoleArn` -- Indicates successful message
+      - `FirehoseSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         Amazon Data Firehose endpoint.
-
-      - `FirehoseSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `FirehoseSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an Amazon Data Firehose endpoint.
-
-      - `FirehoseFailureFeedbackRoleArn` -- Indicates failed message
-        delivery status for an Amazon SNS topic that is subscribed to an
-        Amazon Data Firehose endpoint.
+      - `FirehoseFailureFeedbackRoleArn` – Indicates failed message delivery
+        status for an Amazon SNS topic that is subscribed to an Amazon Data
+        Firehose endpoint.
 
     - Lambda
 
-      - `LambdaSuccessFeedbackRoleArn` -- Indicates successful message
+      - `LambdaSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         Lambda endpoint.
-
-      - `LambdaSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `LambdaSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an Lambda endpoint.
-
-      - `LambdaFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `LambdaFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an Lambda
         endpoint.
 
     - Platform application endpoint
 
-      - `ApplicationSuccessFeedbackRoleArn` -- Indicates successful message
+      - `ApplicationSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         platform application endpoint.
-
-      - `ApplicationSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `ApplicationSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an platform application endpoint.
-
-      - `ApplicationFailureFeedbackRoleArn` -- Indicates failed message
+      - `ApplicationFailureFeedbackRoleArn` – Indicates failed message
         delivery status for an Amazon SNS topic that is subscribed to an
         platform application endpoint.
 
       Note:
-        In addition to being able to configure topic attributes for message
-        delivery status of notification messages sent to Amazon SNS
-        application endpoints, you can also configure application attributes
-        for the delivery status of push notification messages sent to push
-        notification services.
+          In addition to being able to configure topic attributes for
+          message delivery status of notification messages sent to Amazon
+          SNS application endpoints, you can also configure application
+          attributes for the delivery status of push notification messages
+          sent to push notification services.
 
-        For example, For more information, see [Using Amazon SNS Application
-        Attributes for Message Delivery
-        Status](https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html).
+          For example, For more information, see [Using Amazon SNS
+          Application Attributes for Message Delivery
+    Status](https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html).
 
     - Amazon SQS
 
-      - `SQSSuccessFeedbackRoleArn` -- Indicates successful message delivery
+      - `SQSSuccessFeedbackRoleArn` – Indicates successful message delivery
         status for an Amazon SNS topic that is subscribed to an Amazon SQS
         endpoint.
-
-      - `SQSSuccessFeedbackSampleRate` -- Indicates percentage of successful
+      - `SQSSuccessFeedbackSampleRate` – Indicates percentage of successful
         messages to sample for an Amazon SNS topic that is subscribed to an
         Amazon SQS endpoint.
-
-      - `SQSFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `SQSFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an Amazon SQS
         endpoint.
 
     Note:
-        The `<endpoint>`{=html}SuccessFeedbackRoleArn and
-        `<endpoint>`{=html}FailureFeedbackRoleArn attributes are used to give
+        The `<ENDPOINT>`SuccessFeedbackRoleArn and
+        `<ENDPOINT>`FailureFeedbackRoleArn attributes are used to give
         Amazon SNS write access to use CloudWatch Logs on your behalf. The
-        `<endpoint>`{=html}SuccessFeedbackSampleRate attribute is for specifying
-        the sample rate percentage (0-100) of successfully delivered messages.
-        After you configure the `<endpoint>`{=html}FailureFeedbackRoleArn
-        attribute, then all failed message deliveries generate CloudWatch Logs.
+        `<ENDPOINT>`SuccessFeedbackSampleRate attribute is for specifying
+        the sample rate percentage (0-100) of successfully delivered
+        messages. After you configure the `<ENDPOINT>`FailureFeedbackRoleArn
+        attribute, then all failed message deliveries generate CloudWatch
+        Logs.
 
     The following attribute applies only to
     [server-side-encryption](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- The ID of an Amazon Web Services managed customer
+    - `KmsMasterKeyId` – The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SNS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
+    Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
       For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
-
-    - `SignatureVersion` -- The signature version corresponds to the hashing
+    - `SignatureVersion` – The signature version corresponds to the hashing
       algorithm used while creating the signature of the notifications,
       subscription confirmations, or unsubscribe confirmation messages sent
       by Amazon SNS. By default, `SignatureVersion` is set to `1`.
@@ -3686,16 +3733,16 @@ class SetTopicAttributesInput(_SerdeShape):
     The following attribute applies only to [FIFO
     topics](https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html):
 
-    - `ArchivePolicy` -- The policy that sets the retention period for
+    - `ArchivePolicy` – The policy that sets the retention period for
       messages stored in the message archive of an Amazon SNS FIFO topic.
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication for
+    - `ContentBasedDeduplication` – Enables content-based deduplication for
       FIFO topics.
 
       - By default, `ContentBasedDeduplication` is set to `false`. If you
         create a FIFO topic and this attribute is `false`, you must specify
         a value for the `MessageDeduplicationId` parameter for the
-        [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
+    [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
         action.
 
       - When you set `ContentBasedDeduplication` to `true`, Amazon SNS uses
@@ -3705,18 +3752,15 @@ class SetTopicAttributesInput(_SerdeShape):
         (Optional) To override the generated value, you can specify a value
         for the `MessageDeduplicationId` parameter for the `Publish` action.
 
-    <!-- -->
-
-    - `FifoThroughputScope` -- Enables higher throughput for your FIFO topic
+    - `FifoThroughputScope` – Enables higher throughput for your FIFO topic
       by adjusting the scope of deduplication. This attribute has two
       possible values:
 
-      - `Topic` -- The scope of message deduplication is across the entire
+      - `Topic` – The scope of message deduplication is across the entire
         topic. This is the default value and maintains existing behavior,
         with a maximum throughput of 3000 messages per second or 20MB per
         second, whichever comes first.
-
-      - `MessageGroup` -- The scope of deduplication is within each
+      - `MessageGroup` – The scope of deduplication is within each
         individual message group, which enables higher throughput per topic
         subject to regional quotas. For more information on quotas or to
         request an increase, see [Amazon SNS service
@@ -3738,17 +3782,17 @@ class SetTopicAttributesInputDict(TypedDict, total=False):
     The following lists the names, descriptions, and values of the special
     request parameters that the `SetTopicAttributes` action uses:
 
-    - `DeliveryPolicy` -- The policy that defines how Amazon SNS retries
+    - `DeliveryPolicy` – The policy that defines how Amazon SNS retries
       failed deliveries to HTTP/S endpoints.
 
-    - `DisplayName` -- The display name to use for a topic with SMS,
-      `email`, and `email-json` subscriptions. For `email` and `email-json`
+    - `DisplayName` – The display name to use for a topic with SMS, `email`,
+      and `email-json` subscriptions. For `email` and `email-json`
       subscriptions, the display name is used as the sender name for regular
       notification messages. Subscription confirmation and unsubscribe
-      confirmation emails always use \"Amazon Web Services Notifications\"
-      as the sender name.
+      confirmation emails always use "Amazon Web Services Notifications" as
+      the sender name.
 
-    - `MaximumMessageSize` -- The maximum size, in bytes, of a message that
+    - `MaximumMessageSize` – The maximum size, in bytes, of a message that
       can be published to the topic. Valid values are `1024` to `1048576` (1
       MiB). The default is `262144` (256 KiB).
 
@@ -3760,13 +3804,13 @@ class SetTopicAttributesInputDict(TypedDict, total=False):
       doesn't meet these requirements when you set a value above 256 KiB,
       Amazon SNS returns an `InvalidParameter` error. For more information,
       see [Large message
-      payloads](https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html)
+    payloads](https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html)
       in the *Amazon SNS Developer Guide.*
 
-    - `Policy` -- The policy that defines who can access your topic. By
+    - `Policy` – The policy that defines who can access your topic. By
       default, only the topic owner can publish or subscribe to the topic.
 
-    - `TracingConfig` -- Tracing mode of an Amazon SNS topic. By default
+    - `TracingConfig` – Tracing mode of an Amazon SNS topic. By default
       `TracingConfig` is set to `PassThrough`, and the topic passes through
       the tracing header it receives from an Amazon SNS publisher to its
       subscriptions. If set to `Active`, Amazon SNS will vend X-Ray segment
@@ -3775,106 +3819,96 @@ class SetTopicAttributesInputDict(TypedDict, total=False):
 
     - HTTP
 
-      - `HTTPSuccessFeedbackRoleArn` -- Indicates successful message
-        delivery status for an Amazon SNS topic that is subscribed to an
+      - `HTTPSuccessFeedbackRoleArn` – Indicates successful message delivery
+        status for an Amazon SNS topic that is subscribed to an HTTP
+        endpoint.
+      - `HTTPSuccessFeedbackSampleRate` – Indicates percentage of successful
+        messages to sample for an Amazon SNS topic that is subscribed to an
         HTTP endpoint.
-
-      - `HTTPSuccessFeedbackSampleRate` -- Indicates percentage of
-        successful messages to sample for an Amazon SNS topic that is
-        subscribed to an HTTP endpoint.
-
-      - `HTTPFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `HTTPFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an HTTP
         endpoint.
 
     - Amazon Data Firehose
 
-      - `FirehoseSuccessFeedbackRoleArn` -- Indicates successful message
+      - `FirehoseSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         Amazon Data Firehose endpoint.
-
-      - `FirehoseSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `FirehoseSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an Amazon Data Firehose endpoint.
-
-      - `FirehoseFailureFeedbackRoleArn` -- Indicates failed message
-        delivery status for an Amazon SNS topic that is subscribed to an
-        Amazon Data Firehose endpoint.
+      - `FirehoseFailureFeedbackRoleArn` – Indicates failed message delivery
+        status for an Amazon SNS topic that is subscribed to an Amazon Data
+        Firehose endpoint.
 
     - Lambda
 
-      - `LambdaSuccessFeedbackRoleArn` -- Indicates successful message
+      - `LambdaSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         Lambda endpoint.
-
-      - `LambdaSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `LambdaSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an Lambda endpoint.
-
-      - `LambdaFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `LambdaFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an Lambda
         endpoint.
 
     - Platform application endpoint
 
-      - `ApplicationSuccessFeedbackRoleArn` -- Indicates successful message
+      - `ApplicationSuccessFeedbackRoleArn` – Indicates successful message
         delivery status for an Amazon SNS topic that is subscribed to an
         platform application endpoint.
-
-      - `ApplicationSuccessFeedbackSampleRate` -- Indicates percentage of
+      - `ApplicationSuccessFeedbackSampleRate` – Indicates percentage of
         successful messages to sample for an Amazon SNS topic that is
         subscribed to an platform application endpoint.
-
-      - `ApplicationFailureFeedbackRoleArn` -- Indicates failed message
+      - `ApplicationFailureFeedbackRoleArn` – Indicates failed message
         delivery status for an Amazon SNS topic that is subscribed to an
         platform application endpoint.
 
       Note:
-        In addition to being able to configure topic attributes for message
-        delivery status of notification messages sent to Amazon SNS
-        application endpoints, you can also configure application attributes
-        for the delivery status of push notification messages sent to push
-        notification services.
+          In addition to being able to configure topic attributes for
+          message delivery status of notification messages sent to Amazon
+          SNS application endpoints, you can also configure application
+          attributes for the delivery status of push notification messages
+          sent to push notification services.
 
-        For example, For more information, see [Using Amazon SNS Application
-        Attributes for Message Delivery
-        Status](https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html).
+          For example, For more information, see [Using Amazon SNS
+          Application Attributes for Message Delivery
+    Status](https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html).
 
     - Amazon SQS
 
-      - `SQSSuccessFeedbackRoleArn` -- Indicates successful message delivery
+      - `SQSSuccessFeedbackRoleArn` – Indicates successful message delivery
         status for an Amazon SNS topic that is subscribed to an Amazon SQS
         endpoint.
-
-      - `SQSSuccessFeedbackSampleRate` -- Indicates percentage of successful
+      - `SQSSuccessFeedbackSampleRate` – Indicates percentage of successful
         messages to sample for an Amazon SNS topic that is subscribed to an
         Amazon SQS endpoint.
-
-      - `SQSFailureFeedbackRoleArn` -- Indicates failed message delivery
+      - `SQSFailureFeedbackRoleArn` – Indicates failed message delivery
         status for an Amazon SNS topic that is subscribed to an Amazon SQS
         endpoint.
 
     Note:
-        The `<endpoint>`{=html}SuccessFeedbackRoleArn and
-        `<endpoint>`{=html}FailureFeedbackRoleArn attributes are used to give
+        The `<ENDPOINT>`SuccessFeedbackRoleArn and
+        `<ENDPOINT>`FailureFeedbackRoleArn attributes are used to give
         Amazon SNS write access to use CloudWatch Logs on your behalf. The
-        `<endpoint>`{=html}SuccessFeedbackSampleRate attribute is for specifying
-        the sample rate percentage (0-100) of successfully delivered messages.
-        After you configure the `<endpoint>`{=html}FailureFeedbackRoleArn
-        attribute, then all failed message deliveries generate CloudWatch Logs.
+        `<ENDPOINT>`SuccessFeedbackSampleRate attribute is for specifying
+        the sample rate percentage (0-100) of successfully delivered
+        messages. After you configure the `<ENDPOINT>`FailureFeedbackRoleArn
+        attribute, then all failed message deliveries generate CloudWatch
+        Logs.
 
     The following attribute applies only to
     [server-side-encryption](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html):
 
-    - `KmsMasterKeyId` -- The ID of an Amazon Web Services managed customer
+    - `KmsMasterKeyId` – The ID of an Amazon Web Services managed customer
       master key (CMK) for Amazon SNS or a custom CMK. For more information,
       see [Key
-      Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
+    Terms](https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html#sse-key-terms).
       For more examples, see
-      [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
+    [KeyId](https://docs.aws.amazon.com/kms/latest/APIReference/API_DescribeKey.html#API_DescribeKey_RequestParameters)
       in the *Key Management Service API Reference*.
-
-    - `SignatureVersion` -- The signature version corresponds to the hashing
+    - `SignatureVersion` – The signature version corresponds to the hashing
       algorithm used while creating the signature of the notifications,
       subscription confirmations, or unsubscribe confirmation messages sent
       by Amazon SNS. By default, `SignatureVersion` is set to `1`.
@@ -3882,16 +3916,16 @@ class SetTopicAttributesInputDict(TypedDict, total=False):
     The following attribute applies only to [FIFO
     topics](https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html):
 
-    - `ArchivePolicy` -- The policy that sets the retention period for
+    - `ArchivePolicy` – The policy that sets the retention period for
       messages stored in the message archive of an Amazon SNS FIFO topic.
 
-    - `ContentBasedDeduplication` -- Enables content-based deduplication for
+    - `ContentBasedDeduplication` – Enables content-based deduplication for
       FIFO topics.
 
       - By default, `ContentBasedDeduplication` is set to `false`. If you
         create a FIFO topic and this attribute is `false`, you must specify
         a value for the `MessageDeduplicationId` parameter for the
-        [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
+    [Publish](https://docs.aws.amazon.com/sns/latest/api/API_Publish.html)
         action.
 
       - When you set `ContentBasedDeduplication` to `true`, Amazon SNS uses
@@ -3901,18 +3935,15 @@ class SetTopicAttributesInputDict(TypedDict, total=False):
         (Optional) To override the generated value, you can specify a value
         for the `MessageDeduplicationId` parameter for the `Publish` action.
 
-    <!-- -->
-
-    - `FifoThroughputScope` -- Enables higher throughput for your FIFO topic
+    - `FifoThroughputScope` – Enables higher throughput for your FIFO topic
       by adjusting the scope of deduplication. This attribute has two
       possible values:
 
-      - `Topic` -- The scope of message deduplication is across the entire
+      - `Topic` – The scope of message deduplication is across the entire
         topic. This is the default value and maintains existing behavior,
         with a maximum throughput of 3000 messages per second or 20MB per
         second, whichever comes first.
-
-      - `MessageGroup` -- The scope of deduplication is within each
+      - `MessageGroup` – The scope of deduplication is within each
         individual message group, which enables higher throughput per topic
         subject to regional quotas. For more information on quotas or to
         request an increase, see [Amazon SNS service
@@ -3992,24 +4023,16 @@ class SubscribeInput(_SerdeShape):
     """
     The protocol that you want to use. Supported protocols include:
 
-    - `http` -- delivery of JSON-encoded message via HTTP POST
-
-    - `https` -- delivery of JSON-encoded message via HTTPS POST
-
-    - `email` -- delivery of message via SMTP
-
-    - `email-json` -- delivery of JSON-encoded message via SMTP
-
-    - `sms` -- delivery of message via SMS
-
-    - `sqs` -- delivery of JSON-encoded message to an Amazon SQS queue
-
-    - `application` -- delivery of JSON-encoded message to an EndpointArn
-      for a mobile app and device
-
-    - `lambda` -- delivery of JSON-encoded message to an Lambda function
-
-    - `firehose` -- delivery of JSON-encoded message to an Amazon Data
+    - `http` – delivery of JSON-encoded message via HTTP POST
+    - `https` – delivery of JSON-encoded message via HTTPS POST
+    - `email` – delivery of message via SMTP
+    - `email-json` – delivery of JSON-encoded message via SMTP
+    - `sms` – delivery of message via SMS
+    - `sqs` – delivery of JSON-encoded message to an Amazon SQS queue
+    - `application` – delivery of JSON-encoded message to an EndpointArn for
+      a mobile app and device
+    - `lambda` – delivery of JSON-encoded message to an Lambda function
+    - `firehose` – delivery of JSON-encoded message to an Amazon Data
       Firehose delivery stream.
     """
     endpoint: str | None = ...
@@ -4019,26 +4042,18 @@ class SubscribeInput(_SerdeShape):
 
     - For the `http` protocol, the (public) endpoint is a URL beginning with
       `http://`.
-
     - For the `https` protocol, the (public) endpoint is a URL beginning
       with `https://`.
-
     - For the `email` protocol, the endpoint is an email address.
-
     - For the `email-json` protocol, the endpoint is an email address.
-
     - For the `sms` protocol, the endpoint is a phone number of an
       SMS-enabled device.
-
     - For the `sqs` protocol, the endpoint is the ARN of an Amazon SQS
       queue.
-
     - For the `application` protocol, the endpoint is the EndpointArn of a
       mobile app and device.
-
     - For the `lambda` protocol, the endpoint is the ARN of an Lambda
       function.
-
     - For the `firehose` protocol, the endpoint is the ARN of an Amazon Data
       Firehose delivery stream.
     """
@@ -4049,27 +4064,26 @@ class SubscribeInput(_SerdeShape):
     The following lists the names, descriptions, and values of the special
     request parameters that the `Subscribe` action uses:
 
-    - `DeliveryPolicy` -- The policy that defines how Amazon SNS retries
+    - `DeliveryPolicy` – The policy that defines how Amazon SNS retries
       failed deliveries to HTTP/S endpoints.
 
-    - `FilterPolicy` -- The simple JSON object that lets your subscriber
+    - `FilterPolicy` – The simple JSON object that lets your subscriber
       receive only a subset of messages, rather than receiving every message
       published to the topic.
 
-    - `FilterPolicyScope` -- This attribute lets you choose the filtering
+    - `FilterPolicyScope` – This attribute lets you choose the filtering
       scope by using one of the following string value types:
 
-      - `MessageAttributes` (default) -- The filter is applied on the
-        message attributes.
+      - `MessageAttributes` (default) – The filter is applied on the message
+        attributes.
+      - `MessageBody` – The filter is applied on the message body.
 
-      - `MessageBody` -- The filter is applied on the message body.
-
-    - `RawMessageDelivery` -- When set to `true`, enables raw message
+    - `RawMessageDelivery` – When set to `true`, enables raw message
       delivery to Amazon SQS or HTTP/S endpoints. This eliminates the need
       for the endpoints to process JSON formatting, which is otherwise
       created for Amazon SNS metadata.
 
-    - `RedrivePolicy` -- When specified, sends undeliverable messages to the
+    - `RedrivePolicy` – When specified, sends undeliverable messages to the
       specified Amazon SQS dead-letter queue. Messages that can't be
       delivered due to client errors (for example, when the subscribed
       endpoint is unreachable) or server errors (for example, when the
@@ -4079,40 +4093,36 @@ class SubscribeInput(_SerdeShape):
     The following attribute applies only to Amazon Data Firehose delivery
     stream subscriptions:
 
-    - `SubscriptionRoleArn` -- The ARN of the IAM role that has the
+    - `SubscriptionRoleArn` – The ARN of the IAM role that has the
       following:
 
       - Permission to write to the Firehose delivery stream
-
       - Amazon SNS listed as a trusted entity
 
       Specifying a valid ARN for this attribute is required for Firehose
       delivery stream subscriptions. For more information, see [Fanout to
       Firehose delivery
-      streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
+    streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
       in the *Amazon SNS Developer Guide*.
 
     The following attributes apply only to [FIFO
     topics](https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html):
 
-    - `ReplayPolicy` -- Adds or updates an inline policy document for a
+    - `ReplayPolicy` – Adds or updates an inline policy document for a
       subscription to replay messages stored in the specified Amazon SNS
       topic.
 
-    - `ReplayStatus` -- Retrieves the status of the subscription message
+    - `ReplayStatus` – Retrieves the status of the subscription message
       replay, which can be one of the following:
 
-      - `Completed` -- The replay has successfully redelivered all messages,
+      - `Completed` – The replay has successfully redelivered all messages,
         and is now delivering newly published messages. If an ending point
         was specified in the `ReplayPolicy` then the subscription will no
         longer receive newly published messages.
-
-      - `In progress` -- The replay is currently replaying the selected
+      - `In progress` – The replay is currently replaying the selected
         messages.
-
-      - `Failed` -- The replay was unable to complete.
-
-      - `Pending` -- The default state while the replay initiates.
+      - `Failed` – The replay was unable to complete.
+      - `Pending` – The default state while the replay initiates.
     """
     return_subscription_arn: bool | None = ...
     """
@@ -4138,24 +4148,16 @@ class SubscribeInputDict(TypedDict, total=False):
     """
     The protocol that you want to use. Supported protocols include:
 
-    - `http` -- delivery of JSON-encoded message via HTTP POST
-
-    - `https` -- delivery of JSON-encoded message via HTTPS POST
-
-    - `email` -- delivery of message via SMTP
-
-    - `email-json` -- delivery of JSON-encoded message via SMTP
-
-    - `sms` -- delivery of message via SMS
-
-    - `sqs` -- delivery of JSON-encoded message to an Amazon SQS queue
-
-    - `application` -- delivery of JSON-encoded message to an EndpointArn
-      for a mobile app and device
-
-    - `lambda` -- delivery of JSON-encoded message to an Lambda function
-
-    - `firehose` -- delivery of JSON-encoded message to an Amazon Data
+    - `http` – delivery of JSON-encoded message via HTTP POST
+    - `https` – delivery of JSON-encoded message via HTTPS POST
+    - `email` – delivery of message via SMTP
+    - `email-json` – delivery of JSON-encoded message via SMTP
+    - `sms` – delivery of message via SMS
+    - `sqs` – delivery of JSON-encoded message to an Amazon SQS queue
+    - `application` – delivery of JSON-encoded message to an EndpointArn for
+      a mobile app and device
+    - `lambda` – delivery of JSON-encoded message to an Lambda function
+    - `firehose` – delivery of JSON-encoded message to an Amazon Data
       Firehose delivery stream.
     """
     endpoint: str | None
@@ -4165,26 +4167,18 @@ class SubscribeInputDict(TypedDict, total=False):
 
     - For the `http` protocol, the (public) endpoint is a URL beginning with
       `http://`.
-
     - For the `https` protocol, the (public) endpoint is a URL beginning
       with `https://`.
-
     - For the `email` protocol, the endpoint is an email address.
-
     - For the `email-json` protocol, the endpoint is an email address.
-
     - For the `sms` protocol, the endpoint is a phone number of an
       SMS-enabled device.
-
     - For the `sqs` protocol, the endpoint is the ARN of an Amazon SQS
       queue.
-
     - For the `application` protocol, the endpoint is the EndpointArn of a
       mobile app and device.
-
     - For the `lambda` protocol, the endpoint is the ARN of an Lambda
       function.
-
     - For the `firehose` protocol, the endpoint is the ARN of an Amazon Data
       Firehose delivery stream.
     """
@@ -4195,27 +4189,26 @@ class SubscribeInputDict(TypedDict, total=False):
     The following lists the names, descriptions, and values of the special
     request parameters that the `Subscribe` action uses:
 
-    - `DeliveryPolicy` -- The policy that defines how Amazon SNS retries
+    - `DeliveryPolicy` – The policy that defines how Amazon SNS retries
       failed deliveries to HTTP/S endpoints.
 
-    - `FilterPolicy` -- The simple JSON object that lets your subscriber
+    - `FilterPolicy` – The simple JSON object that lets your subscriber
       receive only a subset of messages, rather than receiving every message
       published to the topic.
 
-    - `FilterPolicyScope` -- This attribute lets you choose the filtering
+    - `FilterPolicyScope` – This attribute lets you choose the filtering
       scope by using one of the following string value types:
 
-      - `MessageAttributes` (default) -- The filter is applied on the
-        message attributes.
+      - `MessageAttributes` (default) – The filter is applied on the message
+        attributes.
+      - `MessageBody` – The filter is applied on the message body.
 
-      - `MessageBody` -- The filter is applied on the message body.
-
-    - `RawMessageDelivery` -- When set to `true`, enables raw message
+    - `RawMessageDelivery` – When set to `true`, enables raw message
       delivery to Amazon SQS or HTTP/S endpoints. This eliminates the need
       for the endpoints to process JSON formatting, which is otherwise
       created for Amazon SNS metadata.
 
-    - `RedrivePolicy` -- When specified, sends undeliverable messages to the
+    - `RedrivePolicy` – When specified, sends undeliverable messages to the
       specified Amazon SQS dead-letter queue. Messages that can't be
       delivered due to client errors (for example, when the subscribed
       endpoint is unreachable) or server errors (for example, when the
@@ -4225,40 +4218,36 @@ class SubscribeInputDict(TypedDict, total=False):
     The following attribute applies only to Amazon Data Firehose delivery
     stream subscriptions:
 
-    - `SubscriptionRoleArn` -- The ARN of the IAM role that has the
+    - `SubscriptionRoleArn` – The ARN of the IAM role that has the
       following:
 
       - Permission to write to the Firehose delivery stream
-
       - Amazon SNS listed as a trusted entity
 
       Specifying a valid ARN for this attribute is required for Firehose
       delivery stream subscriptions. For more information, see [Fanout to
       Firehose delivery
-      streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
+    streams](https://docs.aws.amazon.com/sns/latest/dg/sns-firehose-as-subscriber.html)
       in the *Amazon SNS Developer Guide*.
 
     The following attributes apply only to [FIFO
     topics](https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.html):
 
-    - `ReplayPolicy` -- Adds or updates an inline policy document for a
+    - `ReplayPolicy` – Adds or updates an inline policy document for a
       subscription to replay messages stored in the specified Amazon SNS
       topic.
 
-    - `ReplayStatus` -- Retrieves the status of the subscription message
+    - `ReplayStatus` – Retrieves the status of the subscription message
       replay, which can be one of the following:
 
-      - `Completed` -- The replay has successfully redelivered all messages,
+      - `Completed` – The replay has successfully redelivered all messages,
         and is now delivering newly published messages. If an ending point
         was specified in the `ReplayPolicy` then the subscription will no
         longer receive newly published messages.
-
-      - `In progress` -- The replay is currently replaying the selected
+      - `In progress` – The replay is currently replaying the selected
         messages.
-
-      - `Failed` -- The replay was unable to complete.
-
-      - `Pending` -- The default state while the replay initiates.
+      - `Failed` – The replay was unable to complete.
+      - `Pending` – The default state while the replay initiates.
     """
     return_subscription_arn: bool | None
     """
@@ -4281,10 +4270,10 @@ class SubscribeOutput(_SerdeShape):
 
     subscription_arn: str | None = ...
     """
-    The ARN of the subscription if it is confirmed, or the string \"pending
-    confirmation\" if the subscription requires confirmation. However, if
-    the API request parameter `ReturnSubscriptionArn` is true, then the
-    value is always the subscription ARN, even if the subscription requires
+    The ARN of the subscription if it is confirmed, or the string "pending
+    confirmation" if the subscription requires confirmation. However, if the
+    API request parameter `ReturnSubscriptionArn` is true, then the value is
+    always the subscription ARN, even if the subscription requires
     confirmation.
     """
     response_metadata: ResponseMetadata = ...
@@ -4357,8 +4346,8 @@ class TagLimitExceededException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class TagPolicyException(ServiceError, _SerdeShape):
     """
-    The request doesn't comply with the IAM tag policy. Correct your
-    request and then retry it.
+    The request doesn't comply with the IAM tag policy. Correct your request
+    and then retry it.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -4434,8 +4423,8 @@ class TooManyEntriesInBatchRequestException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class Topic(_SerdeShape):
     """
-    A wrapper type for the topic's Amazon Resource Name (ARN). To retrieve
-    a topic's attributes, use `GetTopicAttributes`.
+    A wrapper type for the topic's Amazon Resource Name (ARN). To retrieve a
+    topic's attributes, use `GetTopicAttributes`.
     """
 
     topic_arn: str | None = ...

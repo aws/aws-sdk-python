@@ -8,14 +8,12 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 n0 = "com.amazonaws.sts"
 _aKIT = "accessKeyIdType"
 _aKST = "accessKeySecretType"
-_s = "smithy.api#sensitive"
 _aT = "accountType"
 _aTr = "arnType"
 _aAT = "assertionAudienceType"
 _aRIT = "assumedRoleIdType"
 _ARU = "AssumedRoleUser"
 _ARI = "AssumedRoleId"
-_sm = "smithy.api#required"
 _A = "Arn"
 _rDST = "roleDurationSecondsType"
 _eIT = "externalIdType"
@@ -76,10 +74,10 @@ _STU = "SessionTokenUtilization"
 _STS = "SessionTokenSize"
 _eITM = "expiredIdentityTokenMessage"
 _ETE = "ExpiredTokenException"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _ICAM = "InvalidContextAssertionMessage"
 _ICAE = "InvalidContextAssertionException"
@@ -336,11 +334,11 @@ EXPIRED_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _ETE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ExpiredTokenException", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXPIRED_IDENTITY_TOKEN_MESSAGE, 0),),
@@ -353,11 +351,11 @@ INVALID_CONTEXT_ASSERTION_EXCEPTION: StaticSchema = (
     n0,
     _ICAE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidContextAssertion", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((INVALID_CONTEXT_ASSERTION_MESSAGE, 0),),
@@ -370,11 +368,11 @@ MALFORMED_POLICY_DOCUMENT_EXCEPTION: StaticSchema = (
     n0,
     _MPDE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "MalformedPolicyDocument", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((MALFORMED_POLICY_DOCUMENT_MESSAGE, 0),),
@@ -387,11 +385,11 @@ PACKED_POLICY_TOO_LARGE_EXCEPTION: StaticSchema = (
     n0,
     _PPTLE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "PackedPolicyTooLarge", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((PACKED_POLICY_TOO_LARGE_MESSAGE, 0),),
@@ -404,11 +402,11 @@ REGION_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _RDE,
     {
-        _smith: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "RegionDisabledException", "httpResponseCode": 403}
         ),
+        _smith: _c,
+        _sE: 403,
     },
     (_me,),
     ((REGION_DISABLED_MESSAGE, 0),),
@@ -542,9 +540,9 @@ IDP_REJECTED_CLAIM_EXCEPTION: StaticSchema = (
     n0,
     _IDPRCE,
     {
+        _aQE: MappingProxyType({"code": "IDPRejectedClaim", "httpResponseCode": 403}),
         _smith: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "IDPRejectedClaim", "httpResponseCode": 403}),
     },
     (_me,),
     ((IDP_REJECTED_CLAIM_MESSAGE, 0),),
@@ -557,11 +555,11 @@ INVALID_IDENTITY_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _IITE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidIdentityToken", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((INVALID_IDENTITY_TOKEN_MESSAGE, 0),),
@@ -636,11 +634,11 @@ IDP_COMMUNICATION_ERROR_EXCEPTION: StaticSchema = (
     n0,
     _IDPCEE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IDPCommunicationError", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((IDP_COMMUNICATION_ERROR_MESSAGE, 0),),
@@ -729,11 +727,11 @@ INVALID_AUTHORIZATION_MESSAGE_EXCEPTION: StaticSchema = (
     n0,
     _IAME,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidAuthorizationMessageException", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((INVALID_AUTHORIZATION_MESSAGE, 0),),

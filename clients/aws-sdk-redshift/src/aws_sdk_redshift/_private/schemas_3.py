@@ -21,10 +21,10 @@ _NT = "NodeType"
 _ST = "StartTime"
 _St = "State"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _CI = "ClusterIdentifier"
 _ATp = "ApplicationType"
@@ -330,11 +330,11 @@ HSM_CONFIGURATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _HCAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "HsmConfigurationAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -345,11 +345,11 @@ HSM_CONFIGURATION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _HCQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "HsmConfigurationQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -474,11 +474,11 @@ INTEGRATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _IAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IntegrationAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -489,11 +489,11 @@ INTEGRATION_CONFLICT_OPERATION_FAULT: StaticSchema = (
     n0,
     _ICOF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IntegrationConflictOperationFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -504,11 +504,11 @@ INTEGRATION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _IQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IntegrationQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -519,11 +519,11 @@ INTEGRATION_SOURCE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _ISNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "IntegrationSourceNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -534,11 +534,11 @@ INTEGRATION_TARGET_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _ITNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "IntegrationTargetNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -608,11 +608,11 @@ QEV2_IDC_APPLICATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _QIAAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "Qev2IdcApplicationAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -800,11 +800,11 @@ REDSHIFT_IDC_APPLICATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _RIAAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "RedshiftIdcApplicationAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -815,11 +815,11 @@ REDSHIFT_IDC_APPLICATION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _RIAQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "RedshiftIdcApplicationQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -952,11 +952,11 @@ INVALID_SCHEDULED_ACTION_FAULT: StaticSchema = (
     n0,
     _ISAF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidScheduledAction", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -967,9 +967,9 @@ INVALID_SCHEDULE_FAULT: StaticSchema = (
     n0,
     _ISF,
     {
+        _aQE: MappingProxyType({"code": "InvalidSchedule", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidSchedule", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -980,11 +980,11 @@ SCHEDULED_ACTION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _SAAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ScheduledActionAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -995,11 +995,11 @@ SCHEDULED_ACTION_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _SAQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ScheduledActionQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1010,11 +1010,11 @@ SCHEDULED_ACTION_TYPE_UNSUPPORTED_FAULT: StaticSchema = (
     n0,
     _SATUF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ScheduledActionTypeUnsupported", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1077,11 +1077,11 @@ SNAPSHOT_COPY_GRANT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _SCGAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotCopyGrantAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1092,11 +1092,11 @@ SNAPSHOT_COPY_GRANT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _SCGQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotCopyGrantQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1175,11 +1175,11 @@ SCHEDULE_DEFINITION_TYPE_UNSUPPORTED_FAULT: StaticSchema = (
     n0,
     _SDTUF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ScheduleDefinitionTypeUnsupported", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1190,11 +1190,11 @@ SNAPSHOT_SCHEDULE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _SSAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotScheduleAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1205,11 +1205,11 @@ SNAPSHOT_SCHEDULE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _SSQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotScheduleQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1338,9 +1338,9 @@ INVALID_USAGE_LIMIT_FAULT: StaticSchema = (
     n0,
     _IULF,
     {
+        _aQE: MappingProxyType({"code": "InvalidUsageLimit", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidUsageLimit", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1351,11 +1351,11 @@ USAGE_LIMIT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _ULAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UsageLimitAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1455,11 +1455,11 @@ INTEGRATION_CONFLICT_STATE_FAULT: StaticSchema = (
     n0,
     _ICSFn,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IntegrationConflictStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1470,11 +1470,11 @@ INTEGRATION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _INFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "IntegrationNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1485,11 +1485,11 @@ QEV2_IDC_APPLICATION_NOT_EXISTS_FAULT: StaticSchema = (
     n0,
     _QIANEF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "Qev2IdcApplicationNotExists", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

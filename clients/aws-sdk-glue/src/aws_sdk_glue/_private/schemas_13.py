@@ -6,7 +6,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.glue"
-_sm = "smithy.api#sensitive"
 _SC = "SecurityConfiguration"
 _CN = "CrawlerName"
 _m = "member"

@@ -13,6 +13,168 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessPointAlreadyExists",
+    "AccessPointDescription",
+    "AccessPointLimitExceeded",
+    "AccessPointNotFound",
+    "AvailabilityZonesMismatch",
+    "BackupPolicy",
+    "BadRequest",
+    "CREATE_ACCESS_POINT",
+    "CREATE_FILE_SYSTEM",
+    "CREATE_MOUNT_SESSION",
+    "CREATE_MOUNT_TARGET",
+    "CREATE_REPLICATION_CONFIGURATION",
+    "CREATE_TAGS",
+    "ConflictException",
+    "CreateAccessPointInput",
+    "CreateAccessPointOutput",
+    "CreateFileSystemInput",
+    "CreateFileSystemOutput",
+    "CreateMountSessionInput",
+    "CreateMountSessionOutput",
+    "CreateMountTargetInput",
+    "CreateMountTargetOutput",
+    "CreateReplicationConfigurationInput",
+    "CreateReplicationConfigurationOutput",
+    "CreateTagsInput",
+    "CreateTagsOutput",
+    "CreationInfo",
+    "DELETE_ACCESS_POINT",
+    "DELETE_FILE_SYSTEM",
+    "DELETE_FILE_SYSTEM_POLICY",
+    "DELETE_MOUNT_TARGET",
+    "DELETE_REPLICATION_CONFIGURATION",
+    "DELETE_TAGS",
+    "DESCRIBE_ACCESS_POINTS",
+    "DESCRIBE_ACCOUNT_PREFERENCES",
+    "DESCRIBE_BACKUP_POLICY",
+    "DESCRIBE_FILE_SYSTEMS",
+    "DESCRIBE_FILE_SYSTEM_POLICY",
+    "DESCRIBE_LIFECYCLE_CONFIGURATION",
+    "DESCRIBE_MOUNT_TARGETS",
+    "DESCRIBE_MOUNT_TARGET_SECURITY_GROUPS",
+    "DESCRIBE_REPLICATION_CONFIGURATIONS",
+    "DESCRIBE_TAGS",
+    "DeleteAccessPointInput",
+    "DeleteAccessPointOutput",
+    "DeleteFileSystemInput",
+    "DeleteFileSystemOutput",
+    "DeleteFileSystemPolicyInput",
+    "DeleteFileSystemPolicyOutput",
+    "DeleteMountTargetInput",
+    "DeleteMountTargetOutput",
+    "DeleteReplicationConfigurationInput",
+    "DeleteReplicationConfigurationOutput",
+    "DeleteTagsInput",
+    "DeleteTagsOutput",
+    "DeletionMode",
+    "DependencyTimeout",
+    "DescribeAccessPointsInput",
+    "DescribeAccessPointsOutput",
+    "DescribeAccountPreferencesInput",
+    "DescribeAccountPreferencesOutput",
+    "DescribeBackupPolicyInput",
+    "DescribeBackupPolicyOutput",
+    "DescribeFileSystemPolicyInput",
+    "DescribeFileSystemPolicyOutput",
+    "DescribeFileSystemsInput",
+    "DescribeFileSystemsOutput",
+    "DescribeLifecycleConfigurationInput",
+    "DescribeLifecycleConfigurationOutput",
+    "DescribeMountTargetSecurityGroupsInput",
+    "DescribeMountTargetSecurityGroupsOutput",
+    "DescribeMountTargetsInput",
+    "DescribeMountTargetsOutput",
+    "DescribeReplicationConfigurationsInput",
+    "DescribeReplicationConfigurationsOutput",
+    "DescribeTagsInput",
+    "DescribeTagsOutput",
+    "Destination",
+    "DestinationToCreate",
+    "FileSystemAlreadyExists",
+    "FileSystemDescription",
+    "FileSystemInUse",
+    "FileSystemLimitExceeded",
+    "FileSystemNotFound",
+    "FileSystemProtectionDescription",
+    "FileSystemSize",
+    "IncorrectFileSystemLifeCycleState",
+    "IncorrectMountTargetState",
+    "InsufficientThroughputCapacity",
+    "InternalServerError",
+    "InvalidPolicyException",
+    "IpAddressInUse",
+    "IpAddressType",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LifeCycleState",
+    "LifecyclePolicy",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "MODIFY_MOUNT_TARGET_SECURITY_GROUPS",
+    "ModifyMountTargetSecurityGroupsInput",
+    "ModifyMountTargetSecurityGroupsOutput",
+    "MountSessionEndpoint",
+    "MountTargetConflict",
+    "MountTargetDescription",
+    "MountTargetNotFound",
+    "NetworkInterfaceLimitExceeded",
+    "NetworkOrigin",
+    "NoFreeAddressesInSubnet",
+    "PUT_ACCOUNT_PREFERENCES",
+    "PUT_BACKUP_POLICY",
+    "PUT_FILE_SYSTEM_POLICY",
+    "PUT_LIFECYCLE_CONFIGURATION",
+    "PerformanceMode",
+    "PolicyNotFound",
+    "PosixUser",
+    "PutAccountPreferencesInput",
+    "PutAccountPreferencesOutput",
+    "PutBackupPolicyInput",
+    "PutBackupPolicyOutput",
+    "PutFileSystemPolicyInput",
+    "PutFileSystemPolicyOutput",
+    "PutLifecycleConfigurationInput",
+    "PutLifecycleConfigurationOutput",
+    "ReplicationAlreadyExists",
+    "ReplicationConfigurationDescription",
+    "ReplicationNotFound",
+    "ReplicationOverwriteProtection",
+    "ReplicationStatus",
+    "Resource",
+    "ResourceIdPreference",
+    "ResourceIdType",
+    "RootDirectory",
+    "SecurityGroupLimitExceeded",
+    "SecurityGroupNotFound",
+    "ServiceError",
+    "Status",
+    "SubnetNotFound",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "ThrottlingException",
+    "ThroughputLimitExceeded",
+    "ThroughputMode",
+    "TooManyRequests",
+    "TransitionToArchiveRules",
+    "TransitionToIARules",
+    "TransitionToPrimaryStorageClassRules",
+    "UNTAG_RESOURCE",
+    "UPDATE_FILE_SYSTEM",
+    "UPDATE_FILE_SYSTEM_PROTECTION",
+    "UnsupportedAvailabilityZone",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateFileSystemInput",
+    "UpdateFileSystemOutput",
+    "UpdateFileSystemProtectionInput",
+    "UpdateFileSystemProtectionOutput",
+    "ValidationException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -96,7 +258,7 @@ class AccessPointLimitExceeded(ServiceError, _SerdeShape):
     Returned if the Amazon Web Services account has already created the
     maximum number of access points allowed per file system. For more
     informaton, see
-    <https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region>.
+    [https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region](https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region).
     """
 
     error_code: str
@@ -170,15 +332,12 @@ class BackupPolicy(_SerdeShape):
     """
     Describes the status of the file system's backup policy.
 
-    - **`ENABLED`** -- EFS is automatically backing up the file system.
-
-    - **`ENABLING`** -- EFS is turning on automatic backups for the file
+    - **`ENABLED`** – EFS is automatically backing up the file system.
+    - **`ENABLING`** – EFS is turning on automatic backups for the file
       system.
-
-    - **`DISABLED`** -- Automatic back ups are turned off for the file
+    - **`DISABLED`** – Automatic back ups are turned off for the file
       system.
-
-    - **`DISABLING`** -- EFS is turning off automatic backups for the file
+    - **`DISABLING`** – EFS is turning off automatic backups for the file
       system.
     """
 
@@ -189,15 +348,12 @@ class BackupPolicyDict(TypedDict, total=False):
     """
     Describes the status of the file system's backup policy.
 
-    - **`ENABLED`** -- EFS is automatically backing up the file system.
-
-    - **`ENABLING`** -- EFS is turning on automatic backups for the file
+    - **`ENABLED`** – EFS is automatically backing up the file system.
+    - **`ENABLING`** – EFS is turning on automatic backups for the file
       system.
-
-    - **`DISABLED`** -- Automatic back ups are turned off for the file
+    - **`DISABLED`** – Automatic back ups are turned off for the file
       system.
-
-    - **`DISABLING`** -- EFS is turning off automatic backups for the file
+    - **`DISABLING`** – EFS is turning off automatic backups for the file
       system.
     """
 
@@ -274,9 +430,9 @@ class CreateAccessPointInput(_SerdeShape):
     Specifies the directory on the EFS file system that the access point
     exposes as the root directory of your file system to NFS clients using
     the access point. The clients using the access point can only access the
-    root directory and below. If the `RootDirectory` > `Path` specified
-    does not exist, Amazon EFS creates it and applies the `CreationInfo`
-    settings when a client connects to an access point. When specifying a
+    root directory and below. If the `RootDirectory` > `Path` specified does
+    not exist, Amazon EFS creates it and applies the `CreationInfo` settings
+    when a client connects to an access point. When specifying a
     `RootDirectory`, you must provide the `Path`, and the `CreationInfo`.
 
     Amazon EFS creates a root directory only if you have provided the
@@ -316,9 +472,9 @@ class CreateAccessPointInputDict(TypedDict, total=False):
     Specifies the directory on the EFS file system that the access point
     exposes as the root directory of your file system to NFS clients using
     the access point. The clients using the access point can only access the
-    root directory and below. If the `RootDirectory` > `Path` specified
-    does not exist, Amazon EFS creates it and applies the `CreationInfo`
-    settings when a client connects to an access point. When specifying a
+    root directory and below. If the `RootDirectory` > `Path` specified does
+    not exist, Amazon EFS creates it and applies the `CreationInfo` settings
+    when a client connects to an access point. When specifying a
     `RootDirectory`, you must provide the `Path`, and the `CreationInfo`.
 
     Amazon EFS creates a root directory only if you have provided the
@@ -422,19 +578,16 @@ class CreateFileSystemInput(_SerdeShape):
 
     - Key ID - A unique identifier of the key, for example
       `1234abcd-12ab-34cd-56ef-1234567890ab`.
-
     - ARN - An Amazon Resource Name (ARN) for the key, for example
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
     - Key alias - A previously created display name for a key, for example
       `alias/projectKey1`.
-
     - Key alias ARN - An ARN for a key alias, for example
       `arn:aws:kms:us-west-2:444455556666:alias/projectKey1`.
 
     Warning:
-        EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS keys
-        with Amazon EFS file systems.
+        EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS
+        keys with Amazon EFS file systems.
     """
     throughput_mode: str | None = ...
     """
@@ -442,8 +595,8 @@ class CreateFileSystemInput(_SerdeShape):
     `bursting`, `provisioned`, or `elastic`. If you set `ThroughputMode` to
     `provisioned`, you must also set a value for
     `ProvisionedThroughputInMibps`. After you create the file system, you
-    can decrease your file system's Provisioned throughput or change
-    between the throughput modes, with certain time restrictions. For more
+    can decrease your file system's Provisioned throughput or change between
+    the throughput modes, with certain time restrictions. For more
     information, see [Specifying throughput with provisioned
     mode](https://docs.aws.amazon.com/efs/latest/ug/performance.html#provisioned-throughput)
     in the *Amazon EFS User Guide*.
@@ -487,8 +640,8 @@ class CreateFileSystemInput(_SerdeShape):
     the default is `true`.
 
     Note:
-        Backup is not available in all Amazon Web Services Regions where Amazon
-        EFS is available.
+        Backup is not available in all Amazon Web Services Regions where
+        Amazon EFS is available.
     """
     tags: list[Tag] | None = ...
     """
@@ -545,19 +698,16 @@ class CreateFileSystemInputDict(TypedDict, total=False):
 
     - Key ID - A unique identifier of the key, for example
       `1234abcd-12ab-34cd-56ef-1234567890ab`.
-
     - ARN - An Amazon Resource Name (ARN) for the key, for example
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
     - Key alias - A previously created display name for a key, for example
       `alias/projectKey1`.
-
     - Key alias ARN - An ARN for a key alias, for example
       `arn:aws:kms:us-west-2:444455556666:alias/projectKey1`.
 
     Warning:
-        EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS keys
-        with Amazon EFS file systems.
+        EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS
+        keys with Amazon EFS file systems.
     """
     throughput_mode: str | None
     """
@@ -565,8 +715,8 @@ class CreateFileSystemInputDict(TypedDict, total=False):
     `bursting`, `provisioned`, or `elastic`. If you set `ThroughputMode` to
     `provisioned`, you must also set a value for
     `ProvisionedThroughputInMibps`. After you create the file system, you
-    can decrease your file system's Provisioned throughput or change
-    between the throughput modes, with certain time restrictions. For more
+    can decrease your file system's Provisioned throughput or change between
+    the throughput modes, with certain time restrictions. For more
     information, see [Specifying throughput with provisioned
     mode](https://docs.aws.amazon.com/efs/latest/ug/performance.html#provisioned-throughput)
     in the *Amazon EFS User Guide*.
@@ -610,8 +760,8 @@ class CreateFileSystemInputDict(TypedDict, total=False):
     the default is `true`.
 
     Note:
-        Backup is not available in all Amazon Web Services Regions where Amazon
-        EFS is available.
+        Backup is not available in all Amazon Web Services Regions where
+        Amazon EFS is available.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -636,7 +786,8 @@ class CreateFileSystemOutput(_SerdeShape):
     file_system_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) for the EFS file system, in the format
-    `arn:aws:elasticfilesystem:`*`region`*`:`*`account-id`*`:file-system/`*`file-system-id`*` `.
+    `arn:aws:elasticfilesystem:region:account-id:file-system/file-system-id
+    `.
     Example with sample data:
     `arn:aws:elasticfilesystem:us-west-2:1111333322228888:file-system/fs-01234567`
     """
@@ -740,8 +891,8 @@ class CreateMountSessionInput(_SerdeShape):
     be in the same Amazon Web Services Region as the file system. This
     preference is best effort: if Amazon EFS can't provide an endpoint in
     the preferred Availability Zone, it returns endpoints in another
-    Availability Zone instead of failing the request. If you don't specify
-    a value, Amazon EFS returns endpoints without an Availability Zone
+    Availability Zone instead of failing the request. If you don't specify a
+    value, Amazon EFS returns endpoints without an Availability Zone
     preference.
     """
     network_origin: str | None = ...
@@ -763,8 +914,8 @@ class CreateMountSessionInputDict(TypedDict, total=False):
     be in the same Amazon Web Services Region as the file system. This
     preference is best effort: if Amazon EFS can't provide an endpoint in
     the preferred Availability Zone, it returns endpoints in another
-    Availability Zone instead of failing the request. If you don't specify
-    a value, Amazon EFS returns endpoints without an Availability Zone
+    Availability Zone instead of failing the request. If you don't specify a
+    value, Amazon EFS returns endpoints without an Availability Zone
     preference.
     """
     network_origin: str | None
@@ -804,7 +955,7 @@ class CreateMountSessionOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateMountTargetInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateMountTargetInput structure."""
 
     file_system_id: str | None = ...
     """The ID of the file system for which to create the mount target."""
@@ -834,16 +985,16 @@ class CreateMountTargetInput(_SerdeShape):
     The IP address type for the mount target. The possible values are
     `IPV4_ONLY` (only IPv4 addresses), `IPV6_ONLY` (only IPv6 addresses),
     and `DUAL_STACK` (dual-stack, both IPv4 and IPv6 addresses). If you
-    don't specify an `IpAddressType`, then `IPV4_ONLY` is used.
+    don’t specify an `IpAddressType`, then `IPV4_ONLY` is used.
 
     Note:
-        The `IPAddressType` must match the IP type of the subnet. Additionally,
-        the `IPAddressType` parameter overrides the value set as the default IP
-        address for the subnet in the VPC. For example, if the `IPAddressType`
-        is `IPV4_ONLY` and `AssignIpv6AddressOnCreation` is `true`, then IPv4 is
-        used for the mount target. For more information, see [Modify the IP
-        addressing attributes of your
-        subnet](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html).
+        The `IPAddressType` must match the IP type of the subnet.
+        Additionally, the `IPAddressType` parameter overrides the value set
+        as the default IP address for the subnet in the VPC. For example, if
+        the `IPAddressType` is `IPV4_ONLY` and `AssignIpv6AddressOnCreation`
+        is `true`, then IPv4 is used for the mount target. For more
+        information, see [Modify the IP addressing attributes of your
+    subnet](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html).
     """
     security_groups: list[str] | None = ...
     """
@@ -887,16 +1038,16 @@ class CreateMountTargetInputDict(TypedDict, total=False):
     The IP address type for the mount target. The possible values are
     `IPV4_ONLY` (only IPv4 addresses), `IPV6_ONLY` (only IPv6 addresses),
     and `DUAL_STACK` (dual-stack, both IPv4 and IPv6 addresses). If you
-    don't specify an `IpAddressType`, then `IPV4_ONLY` is used.
+    don’t specify an `IpAddressType`, then `IPV4_ONLY` is used.
 
     Note:
-        The `IPAddressType` must match the IP type of the subnet. Additionally,
-        the `IPAddressType` parameter overrides the value set as the default IP
-        address for the subnet in the VPC. For example, if the `IPAddressType`
-        is `IPV4_ONLY` and `AssignIpv6AddressOnCreation` is `true`, then IPv4 is
-        used for the mount target. For more information, see [Modify the IP
-        addressing attributes of your
-        subnet](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html).
+        The `IPAddressType` must match the IP type of the subnet.
+        Additionally, the `IPAddressType` parameter overrides the value set
+        as the default IP address for the subnet in the VPC. For example, if
+        the `IPAddressType` is `IPV4_ONLY` and `AssignIpv6AddressOnCreation`
+        is `true`, then IPv4 is used for the mount target. For more
+        information, see [Modify the IP addressing attributes of your
+    subnet](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html).
     """
     security_groups: Sequence[str] | None
     """
@@ -1040,7 +1191,7 @@ class CreateReplicationConfigurationOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateTagsInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateTagsInput structure."""
 
     file_system_id: str | None = ...
     """
@@ -1090,9 +1241,9 @@ class CreationInfo(_SerdeShape):
     the access point will fail.
 
     Warning:
-        If you do not provide `CreationInfo` and the specified `RootDirectory`
-        does not exist, attempts to mount the file system using the access point
-        will fail.
+        If you do not provide `CreationInfo` and the specified
+        `RootDirectory` does not exist, attempts to mount the file system
+        using the access point will fail.
     """
 
     owner_uid: int
@@ -1157,7 +1308,7 @@ class DeleteAccessPointOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteFileSystemInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteFileSystemInput structure."""
 
     file_system_id: str | None = ...
     """The ID of the file system you want to delete."""
@@ -1213,7 +1364,7 @@ class DeleteFileSystemPolicyOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteMountTargetInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteMountTargetInput structure."""
 
     mount_target_id: str | None = ...
     """The ID of the mount target to delete (String)."""
@@ -1255,10 +1406,11 @@ class DeleteReplicationConfigurationInput(_SerdeShape):
     performed).
 
     Note:
-        Only use the `LOCAL_CONFIGURATION_ONLY` mode in the case that Amazon EFS
-        is unable to delete the replication configuration in both the source and
-        destination account or Region. Deleting the local configuration leaves
-        the configuration in the other account or Region unrecoverable.
+        Only use the `LOCAL_CONFIGURATION_ONLY` mode in the case that Amazon
+        EFS is unable to delete the replication configuration in both the
+        source and destination account or Region. Deleting the local
+        configuration leaves the configuration in the other account or
+        Region unrecoverable.
 
         Additionally, do not use this mode for same-account, same-region
         replication as doing so results in a BadRequest exception error.
@@ -1282,10 +1434,11 @@ class DeleteReplicationConfigurationInputDict(TypedDict, total=False):
     performed).
 
     Note:
-        Only use the `LOCAL_CONFIGURATION_ONLY` mode in the case that Amazon EFS
-        is unable to delete the replication configuration in both the source and
-        destination account or Region. Deleting the local configuration leaves
-        the configuration in the other account or Region unrecoverable.
+        Only use the `LOCAL_CONFIGURATION_ONLY` mode in the case that Amazon
+        EFS is unable to delete the replication configuration in both the
+        source and destination account or Region. Deleting the local
+        configuration leaves the configuration in the other account or
+        Region unrecoverable.
 
         Additionally, do not use this mode for same-account, same-region
         replication as doing so results in a BadRequest exception error.
@@ -1305,7 +1458,7 @@ class DeleteReplicationConfigurationOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteTagsInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteTagsInput structure."""
 
     file_system_id: str | None = ...
     """The ID of the file system whose tags you want to delete (String)."""
@@ -1554,7 +1707,7 @@ class DescribeFileSystemPolicyOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeFileSystemsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeFileSystemsInput structure."""
 
     max_items: int | None = ...
     """
@@ -1669,7 +1822,7 @@ class DescribeLifecycleConfigurationOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeMountTargetSecurityGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeMountTargetSecurityGroupsInput structure."""
 
     mount_target_id: str | None = ...
     """The ID of the mount target whose security groups you want to retrieve."""
@@ -1696,7 +1849,7 @@ class DescribeMountTargetSecurityGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeMountTargetsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeMountTargetsInput structure."""
 
     max_items: int | None = ...
     """
@@ -1771,7 +1924,7 @@ class DescribeMountTargetsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeMountTargetsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeMountTargetsOutput structure."""
 
     marker: str | None = ...
     """
@@ -1861,7 +2014,7 @@ class DescribeReplicationConfigurationsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeTagsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeTagsInput structure."""
 
     max_items: int | None = ...
     """
@@ -1900,7 +2053,7 @@ class DescribeTagsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeTagsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeTagsOutput structure."""
 
     marker: str | None = ...
     """
@@ -1985,19 +2138,19 @@ class DestinationToCreate(_SerdeShape):
       to create the file system in. To use an Key Management Service key
       other than the default KMS key, then specify it. For more information,
       see [Configuring replication to new Amazon EFS file
-      system](https://docs.aws.amazon.com/efs/latest/ug/create-replication.html)
+    system](https://docs.aws.amazon.com/efs/latest/ug/create-replication.html)
       in the *Amazon EFS User Guide*.
 
       Note:
-        After the file system is created, you cannot change the KMS key or the
-        performance mode.
+          After the file system is created, you cannot change the KMS key or
+          the performance mode.
 
-    - If you want to replicate to an existing file system that's in the
-      same account as the source file system, then you need to provide the
-      ID or Amazon Resource Name (ARN) of the file system to which to
-      replicate. The file system's replication overwrite protection must be
-      disabled. For more information, see [Replicating to an existing file
-      system](https://docs.aws.amazon.com/efs/latest/ug/efs-replication#replicate-existing-destination)
+    - If you want to replicate to an existing file system that's in the same
+      account as the source file system, then you need to provide the ID or
+      Amazon Resource Name (ARN) of the file system to which to replicate.
+      The file system's replication overwrite protection must be disabled.
+      For more information, see [Replicating to an existing file
+    system](https://docs.aws.amazon.com/efs/latest/ug/efs-replication#replicate-existing-destination)
       in the *Amazon EFS User Guide*.
 
     - If you are replicating the file system to a file system that's in a
@@ -2007,7 +2160,7 @@ class DestinationToCreate(_SerdeShape):
       destination account. The file system's replication overwrite
       protection must be disabled. For more information, see [Replicating
       across Amazon Web Services
-      accounts](https://docs.aws.amazon.com/efs/latest/ug/cross-account-replication.html)
+    accounts](https://docs.aws.amazon.com/efs/latest/ug/cross-account-replication.html)
       in the *Amazon EFS User Guide*.
     """
 
@@ -2036,13 +2189,10 @@ class DestinationToCreate(_SerdeShape):
 
     - Key ID - The unique identifier of the key, for example
       `1234abcd-12ab-34cd-56ef-1234567890ab`.
-
     - ARN - The ARN for the key, for example
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
     - Key alias - A previously created display name for a key, for example
       `alias/projectKey1`.
-
     - Key alias ARN - The ARN for a key alias, for example
       `arn:aws:kms:us-west-2:444455556666:alias/projectKey1`.
     """
@@ -2055,11 +2205,12 @@ class DestinationToCreate(_SerdeShape):
 
     Note:
         When you initially configure replication to an existing file system,
-        Amazon EFS writes data to or removes existing data from the destination
-        file system to match data in the source file system. If you don't want
-        to change data in the destination file system, then you should replicate
-        to a new file system instead. For more information, see
-        <https://docs.aws.amazon.com/efs/latest/ug/create-replication.html>.
+        Amazon EFS writes data to or removes existing data from the
+        destination file system to match data in the source file system. If
+        you don't want to change data in the destination file system, then
+        you should replicate to a new file system instead. For more
+        information, see
+    [https://docs.aws.amazon.com/efs/latest/ug/create-replication.html](https://docs.aws.amazon.com/efs/latest/ug/create-replication.html).
     """
     role_arn: str | None = ...
     """
@@ -2096,13 +2247,10 @@ class DestinationToCreateDict(TypedDict, total=False):
 
     - Key ID - The unique identifier of the key, for example
       `1234abcd-12ab-34cd-56ef-1234567890ab`.
-
     - ARN - The ARN for the key, for example
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
     - Key alias - A previously created display name for a key, for example
       `alias/projectKey1`.
-
     - Key alias ARN - The ARN for a key alias, for example
       `arn:aws:kms:us-west-2:444455556666:alias/projectKey1`.
     """
@@ -2115,11 +2263,12 @@ class DestinationToCreateDict(TypedDict, total=False):
 
     Note:
         When you initially configure replication to an existing file system,
-        Amazon EFS writes data to or removes existing data from the destination
-        file system to match data in the source file system. If you don't want
-        to change data in the destination file system, then you should replicate
-        to a new file system instead. For more information, see
-        <https://docs.aws.amazon.com/efs/latest/ug/create-replication.html>.
+        Amazon EFS writes data to or removes existing data from the
+        destination file system to match data in the source file system. If
+        you don't want to change data in the destination file system, then
+        you should replicate to a new file system instead. For more
+        information, see
+    [https://docs.aws.amazon.com/efs/latest/ug/create-replication.html](https://docs.aws.amazon.com/efs/latest/ug/create-replication.html).
     """
     role_arn: str | None
     """
@@ -2163,7 +2312,8 @@ class FileSystemDescription(_SerdeShape):
     file_system_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) for the EFS file system, in the format
-    `arn:aws:elasticfilesystem:`*`region`*`:`*`account-id`*`:file-system/`*`file-system-id`*` `.
+    `arn:aws:elasticfilesystem:region:account-id:file-system/file-system-id
+    `.
     Example with sample data:
     `arn:aws:elasticfilesystem:us-west-2:1111333322228888:file-system/fs-01234567`
     """
@@ -2312,15 +2462,13 @@ class FileSystemProtectionDescription(_SerdeShape):
     """
     The status of the file system's replication overwrite protection.
 
-    - `ENABLED` -- The file system cannot be used as the destination file
+    - `ENABLED` – The file system cannot be used as the destination file
       system in a replication configuration. The file system is writeable.
       Replication overwrite protection is `ENABLED` by default.
-
-    - `DISABLED` -- The file system can be used as the destination file
+    - `DISABLED` – The file system can be used as the destination file
       system in a replication configuration. The file system is read-only
       and can only be modified by EFS replication.
-
-    - `REPLICATING` -- The file system is being used as the destination file
+    - `REPLICATING` – The file system is being used as the destination file
       system in a replication configuration. The file system is read-only
       and is modified only by EFS replication.
 
@@ -2371,7 +2519,7 @@ class FileSystemSize(_SerdeShape):
 
 @dataclass(kw_only=True)
 class IncorrectFileSystemLifeCycleState(ServiceError, _SerdeShape):
-    """Returned if the file system's lifecycle state is not \"available\"."""
+    """Returned if the file system's lifecycle state is not "available"."""
 
     error_code: str
     """
@@ -2509,11 +2657,12 @@ class LifecyclePolicy(_SerdeShape):
 
     Note:
         When using the `put-lifecycle-configuration` CLI command or the
-        `PutLifecycleConfiguration` API action, Amazon EFS requires that each
-        `LifecyclePolicy` object have only a single transition. This means that
-        in a request body, `LifecyclePolicies` must be structured as an array of
-        `LifecyclePolicy` objects, one object for each transition. For more
-        information, see the request examples in PutLifecycleConfiguration.
+        `PutLifecycleConfiguration` API action, Amazon EFS requires that
+        each `LifecyclePolicy` object have only a single transition. This
+        means that in a request body, `LifecyclePolicies` must be structured
+        as an array of `LifecyclePolicy` objects, one object for each
+        transition. For more information, see the request examples in
+        PutLifecycleConfiguration.
     """
 
     transition_to_ia: str | None = ...
@@ -2634,7 +2783,7 @@ class ListTagsForResourceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyMountTargetSecurityGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyMountTargetSecurityGroupsInput structure."""
 
     mount_target_id: str | None = ...
     """The ID of the mount target whose security groups you want to modify."""
@@ -2916,10 +3065,10 @@ class PutAccountPreferencesInput(_SerdeShape):
     `LONG_ID` (17 characters), or `SHORT_ID` (8 characters).
 
     Note:
-        Starting in October, 2021, you will receive an error when setting the
-        account preference to `SHORT_ID`. Contact Amazon Web Services support if
-        you receive an error and must use short IDs for file system and mount
-        target resources.
+        Starting in October, 2021, you will receive an error when setting
+        the account preference to `SHORT_ID`. Contact Amazon Web Services
+        support if you receive an error and must use short IDs for file
+        system and mount target resources.
     """
 
 class PutAccountPreferencesInputDict(TypedDict, total=False):
@@ -2932,10 +3081,10 @@ class PutAccountPreferencesInputDict(TypedDict, total=False):
     `LONG_ID` (17 characters), or `SHORT_ID` (8 characters).
 
     Note:
-        Starting in October, 2021, you will receive an error when setting the
-        account preference to `SHORT_ID`. Contact Amazon Web Services support if
-        you receive an error and must use short IDs for file system and mount
-        target resources.
+        Starting in October, 2021, you will receive an error when setting
+        the account preference to `SHORT_ID`. Contact Amazon Web Services
+        support if you receive an error and must use short IDs for file
+        system and mount target resources.
     """
 
 @dataclass(kw_only=True)
@@ -3079,33 +3228,35 @@ class PutLifecycleConfigurationInput(_SerdeShape):
     `LifecycleConfiguration` object. A `LifecycleConfiguration` object
     informs lifecycle management of the following:
 
-    - **`TransitionToIA`** -- When to move files in the file system from
+    - **`TransitionToIA`** – When to move files in the file system from
       primary storage (Standard storage class) into the Infrequent Access
       (IA) storage.
 
-    - **`TransitionToArchive`** -- When to move files in the file system
-      from their current storage class (either IA or Standard storage) into
-      the Archive storage.
+    - **`TransitionToArchive`** – When to move files in the file system from
+      their current storage class (either IA or Standard storage) into the
+      Archive storage.
 
       File systems cannot transition into Archive storage before
       transitioning into IA storage. Therefore, TransitionToArchive must
       either not be set or must be later than TransitionToIA.
 
       Note:
-        The Archive storage class is available only for file systems that use
-        the Elastic throughput mode and the General Purpose performance mode.
+          The Archive storage class is available only for file systems that
+          use the Elastic throughput mode and the General Purpose
+          performance mode.
 
-    - **`TransitionToPrimaryStorageClass`** -- Whether to move files in the
+    - **`TransitionToPrimaryStorageClass`** – Whether to move files in the
       file system back to primary storage (Standard storage class) after
       they are accessed in IA or Archive storage.
 
     Note:
         When using the `put-lifecycle-configuration` CLI command or the
-        `PutLifecycleConfiguration` API action, Amazon EFS requires that each
-        `LifecyclePolicy` object have only a single transition. This means that
-        in a request body, `LifecyclePolicies` must be structured as an array of
-        `LifecyclePolicy` objects, one object for each storage transition. See
-        the example requests in the following section for more information.
+        `PutLifecycleConfiguration` API action, Amazon EFS requires that
+        each `LifecyclePolicy` object have only a single transition. This
+        means that in a request body, `LifecyclePolicies` must be structured
+        as an array of `LifecyclePolicy` objects, one object for each
+        storage transition. See the example requests in the following
+        section for more information.
     """
 
 class PutLifecycleConfigurationInputDict(TypedDict, total=False):
@@ -3122,33 +3273,35 @@ class PutLifecycleConfigurationInputDict(TypedDict, total=False):
     `LifecycleConfiguration` object. A `LifecycleConfiguration` object
     informs lifecycle management of the following:
 
-    - **`TransitionToIA`** -- When to move files in the file system from
+    - **`TransitionToIA`** – When to move files in the file system from
       primary storage (Standard storage class) into the Infrequent Access
       (IA) storage.
 
-    - **`TransitionToArchive`** -- When to move files in the file system
-      from their current storage class (either IA or Standard storage) into
-      the Archive storage.
+    - **`TransitionToArchive`** – When to move files in the file system from
+      their current storage class (either IA or Standard storage) into the
+      Archive storage.
 
       File systems cannot transition into Archive storage before
       transitioning into IA storage. Therefore, TransitionToArchive must
       either not be set or must be later than TransitionToIA.
 
       Note:
-        The Archive storage class is available only for file systems that use
-        the Elastic throughput mode and the General Purpose performance mode.
+          The Archive storage class is available only for file systems that
+          use the Elastic throughput mode and the General Purpose
+          performance mode.
 
-    - **`TransitionToPrimaryStorageClass`** -- Whether to move files in the
+    - **`TransitionToPrimaryStorageClass`** – Whether to move files in the
       file system back to primary storage (Standard storage class) after
       they are accessed in IA or Archive storage.
 
     Note:
         When using the `put-lifecycle-configuration` CLI command or the
-        `PutLifecycleConfiguration` API action, Amazon EFS requires that each
-        `LifecyclePolicy` object have only a single transition. This means that
-        in a request body, `LifecyclePolicies` must be structured as an array of
-        `LifecyclePolicy` objects, one object for each storage transition. See
-        the example requests in the following section for more information.
+        `PutLifecycleConfiguration` API action, Amazon EFS requires that
+        each `LifecyclePolicy` object have only a single transition. This
+        means that in a request body, `LifecyclePolicies` must be structured
+        as an array of `LifecyclePolicy` objects, one object for each
+        storage transition. See the example requests in the following
+        section for more information.
     """
 
 @dataclass(kw_only=True)
@@ -3314,9 +3467,9 @@ class RootDirectory(_SerdeShape):
     properties.
 
     Warning:
-        If you do not provide `CreationInfo` and the specified `RootDirectory`
-        > `Path` does not exist, attempts to mount the file system using the
-        access point will fail.
+        If you do not provide `CreationInfo` and the specified
+        `RootDirectory` > `Path` does not exist, attempts to mount the file
+        system using the access point will fail.
     """
 
 class RootDirectoryDict(TypedDict, total=False):
@@ -3339,9 +3492,9 @@ class RootDirectoryDict(TypedDict, total=False):
     properties.
 
     Warning:
-        If you do not provide `CreationInfo` and the specified `RootDirectory`
-        > `Path` does not exist, attempts to mount the file system using the
-        access point will fail.
+        If you do not provide `CreationInfo` and the specified
+        `RootDirectory` > `Path` does not exist, attempts to mount the file
+        system using the access point will fail.
     """
 
 @dataclass(kw_only=True)
@@ -3520,7 +3673,7 @@ class ThroughputMode(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class TooManyRequests(ServiceError, _SerdeShape):
     """
-    Returned if you don't wait at least 24 hours before either changing the
+    Returned if you don’t wait at least 24 hours before either changing the
     throughput mode, or decreasing the Provisioned Throughput value.
     """
 
@@ -3681,7 +3834,8 @@ class UpdateFileSystemOutput(_SerdeShape):
     file_system_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) for the EFS file system, in the format
-    `arn:aws:elasticfilesystem:`*`region`*`:`*`account-id`*`:file-system/`*`file-system-id`*` `.
+    `arn:aws:elasticfilesystem:region:account-id:file-system/file-system-id
+    `.
     Example with sample data:
     `arn:aws:elasticfilesystem:us-west-2:1111333322228888:file-system/fs-01234567`
     """
@@ -3779,15 +3933,13 @@ class UpdateFileSystemProtectionInput(_SerdeShape):
     """
     The status of the file system's replication overwrite protection.
 
-    - `ENABLED` -- The file system cannot be used as the destination file
+    - `ENABLED` – The file system cannot be used as the destination file
       system in a replication configuration. The file system is writeable.
       Replication overwrite protection is `ENABLED` by default.
-
-    - `DISABLED` -- The file system can be used as the destination file
+    - `DISABLED` – The file system can be used as the destination file
       system in a replication configuration. The file system is read-only
       and can only be modified by EFS replication.
-
-    - `REPLICATING` -- The file system is being used as the destination file
+    - `REPLICATING` – The file system is being used as the destination file
       system in a replication configuration. The file system is read-only
       and is only modified only by EFS replication.
 
@@ -3805,15 +3957,13 @@ class UpdateFileSystemProtectionInputDict(TypedDict, total=False):
     """
     The status of the file system's replication overwrite protection.
 
-    - `ENABLED` -- The file system cannot be used as the destination file
+    - `ENABLED` – The file system cannot be used as the destination file
       system in a replication configuration. The file system is writeable.
       Replication overwrite protection is `ENABLED` by default.
-
-    - `DISABLED` -- The file system can be used as the destination file
+    - `DISABLED` – The file system can be used as the destination file
       system in a replication configuration. The file system is read-only
       and can only be modified by EFS replication.
-
-    - `REPLICATING` -- The file system is being used as the destination file
+    - `REPLICATING` – The file system is being used as the destination file
       system in a replication configuration. The file system is read-only
       and is only modified only by EFS replication.
 
@@ -3830,15 +3980,13 @@ class UpdateFileSystemProtectionOutput(_SerdeShape):
     """
     The status of the file system's replication overwrite protection.
 
-    - `ENABLED` -- The file system cannot be used as the destination file
+    - `ENABLED` – The file system cannot be used as the destination file
       system in a replication configuration. The file system is writeable.
       Replication overwrite protection is `ENABLED` by default.
-
-    - `DISABLED` -- The file system can be used as the destination file
+    - `DISABLED` – The file system can be used as the destination file
       system in a replication configuration. The file system is read-only
       and can only be modified by EFS replication.
-
-    - `REPLICATING` -- The file system is being used as the destination file
+    - `REPLICATING` – The file system is being used as the destination file
       system in a replication configuration. The file system is read-only
       and is modified only by EFS replication.
 

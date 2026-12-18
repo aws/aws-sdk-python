@@ -9,7 +9,6 @@ from . import schemas
 
 n0 = "com.amazonaws.bedrockagentruntime"
 _sV = "smithy.api#enumValue"
-_sm = "smithy.api#sensitive"
 _t = "type"
 _me = "member"
 _iI = "invocationId"
@@ -43,7 +42,6 @@ _fM = "foundationModel"
 _uri = "uri"
 _sL = "s3Location"
 _smithya = "smithy.api#input"
-_sLm = "smithy.api#httpLabel"
 _smithyap = "smithy.api#http"
 _cEKA = "customerEncryptionKeyArn"
 _mRa = "maxResults"
@@ -219,8 +217,7 @@ _SSessi = "SessionState"
 _kBCn = "knowledgeBaseConfigurations"
 _Col = "Collaborators"
 _ABARTS = "AmazonBedrockAgentRunTimeService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 S3_URI: StaticSchema = (3, n0, _SU, 0)
@@ -1113,8 +1110,7 @@ AMAZON_BEDROCK_AGENT_RUN_TIME_SERVICE: StaticSchema = (
     n0,
     _ABARTS,
     {
-        _aw: MappingProxyType({"name": "bedrock"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Bedrock Agent Runtime",
                 "arnNamespace": "bedrock",

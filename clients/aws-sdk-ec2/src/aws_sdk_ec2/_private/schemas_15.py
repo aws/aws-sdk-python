@@ -11,8 +11,6 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
-_tg_ = "transit_gateway"
-_ve = "vpc_endpoint"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -37,6 +35,7 @@ _st = "state"
 _fa = "failed"
 _SIu = "SubnetId"
 _sI = "subnetId"
+_As = "Associations"
 _OIw = "OwnerId"
 _oI = "ownerId"
 _e = "enable"
@@ -89,11 +88,9 @@ _cNA = "coreNetworkArn"
 _LGI = "LocalGatewayId"
 _lGI = "localGatewayId"
 _ROo = "RouteOrigin"
-_nG = "natGateway"
 _NI = "NetworkInterface"
 _RTo = "RouteTable"
 _rTo = "routeTable"
-_la = "lambda"
 _Des = "Description"
 _PIAr = "PrivateIpAddress"
 _pIAr = "privateIpAddress"
@@ -109,7 +106,6 @@ _ho = "host"
 _OA = "OutpostArn"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _IPp = "Ipv6Prefixes"
 _IPpv = "Ipv6Prefix"
 _IAp = "Ipv6Addresses"
@@ -178,8 +174,6 @@ _Prim = "Primary"
 _prim = "primary"
 _ITnte = "InterfaceType"
 _iApv = "ipv6Address"
-_IPIs = "IsPrimaryIpv6"
-_iPIs = "isPrimaryIpv6"
 _iPpvr = "ipv6Prefix"
 _GS = "GroupSet"
 _gS = "groupSet"
@@ -200,31 +194,15 @@ _pAe = "peerAddress"
 _AVAILABLE = "AVAILABLE"
 _DELETING = "DELETING"
 _DELETED = "DELETED"
-_efa = "efa"
-_eo = "efa_only"
-_eo_ = "efa-only"
-_br = "branch"
-_tru = "trunk"
+_ASsso = "AssociationSet"
+_aSss = "associationSet"
 _PDNu = "PublicDnsName"
 _pDNu = "publicDnsName"
 _IOIn = "InstanceOwnerId"
 _iOIn = "instanceOwnerId"
 _CTC = "ConnectionTrackingConfiguration"
-_NIT = "NetworkInterfaceType"
-_inter = "interface"
-_lb = "load_balancer"
-_nlb = "network_load_balancer"
-_qu = "quicksight"
-_gam = "global_accelerator_managed"
-_agm = "api_gateway_managed"
-_glb = "gateway_load_balancer"
-_glbe = "gateway_load_balancer_endpoint"
-_irm = "iot_rules_managed"
-_accm = "aws_codestar_connections_managed"
-_NIIA = "NetworkInterfaceIpv6Address"
 _PIDN = "PublicIpv6DnsName"
 _pIDN = "publicIpv6DnsName"
-_NIIAL = "NetworkInterfaceIpv6AddressesList"
 _IPSpvre = "Ipv6PrefixSpecification"
 _IPLpvre = "Ipv6PrefixesList"
 _NIPIA = "NetworkInterfacePrivateIpAddress"
@@ -449,77 +427,15 @@ _RSou = "RouteState"
 _fil = "filtered"
 _oNA = "odbNetworkArn"
 _iFg = "igwFirewall"
+_RL = "RouteList"
+_PVro = "PropagatingVgws"
+_PVS = "PropagatingVgwSet"
+_pVS = "propagatingVgwSet"
+_Rout = "Routes"
+_RSout = "RouteSet"
+_rSou = "routeSet"
 _CRTO = "CreateRouteTableOutput"
 _cCRTRo = "com.amazonaws.ec2#CreateRouteTableResult"
-
-NETWORK_INTERFACE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _NIT,
-    0,
-    (
-        _inter,
-        _nG,
-        _efa,
-        _eo,
-        _tru,
-        _lb,
-        _nlb,
-        _ve,
-        _br,
-        _tg_,
-        _la,
-        _qu,
-        _gam,
-        _agm,
-        _glb,
-        _glbe,
-        _irm,
-        _accm,
-    ),
-    (
-        (-1, {_sV: _inter}),
-        (-1, {_sV: _nG}),
-        (-1, {_sV: _efa}),
-        (-1, {_sV: _eo_}),
-        (-1, {_sV: _tru}),
-        (-1, {_sV: _lb}),
-        (-1, {_sV: _nlb}),
-        (-1, {_sV: _ve}),
-        (-1, {_sV: _br}),
-        (-1, {_sV: _tg_}),
-        (-1, {_sV: _la}),
-        (-1, {_sV: _qu}),
-        (-1, {_sV: _gam}),
-        (-1, {_sV: _agm}),
-        (-1, {_sV: _glb}),
-        (-1, {_sV: _glbe}),
-        (-1, {_sV: _irm}),
-        (-1, {_sV: _accm}),
-    ),
-)
-
-NETWORK_INTERFACE_IPV6_ADDRESS: StaticSchema = (
-    18,
-    n0,
-    _NIIA,
-    0,
-    (_IApv, _PIDN, _IPIs),
-    (
-        (lambda: schemas.STRING, {_aQN: _IApv, _sN: _iApv}),
-        (lambda: schemas.STRING, {_aQN: _PIDN, _sN: _pIDN}),
-        (lambda: schemas.BOOLEAN, {_aQN: _IPIs, _sN: _iPIs}),
-    ),
-)
-
-NETWORK_INTERFACE_IPV6_ADDRESSES_LIST: StaticSchema = (
-    16,
-    n0,
-    _NIIAL,
-    0,
-    (_me,),
-    ((NETWORK_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
-)
 
 IPV6_PREFIX_SPECIFICATION: StaticSchema = (
     18,
@@ -622,8 +538,11 @@ NETWORK_INTERFACE: StaticSchema = (
         (lambda: schemas.CONNECTION_TRACKING_CONFIGURATION, {_aQN: _CTC, _sN: _cTC}),
         (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
         (lambda: schemas.GROUP_IDENTIFIER_LIST, {_aQN: _GS, _sN: _gS}),
-        (NETWORK_INTERFACE_TYPE, {_aQN: _ITnte, _sN: _iTnt}),
-        (NETWORK_INTERFACE_IPV6_ADDRESSES_LIST, {_aQN: _IAS, _sN: _iAS}),
+        (lambda: schemas.NETWORK_INTERFACE_TYPE, {_aQN: _ITnte, _sN: _iTnt}),
+        (
+            lambda: schemas.NETWORK_INTERFACE_IPV6_ADDRESSES_LIST,
+            {_aQN: _IAS, _sN: _iAS},
+        ),
         (lambda: schemas.STRING, {_aQN: _MAa, _sN: _mAa}),
         (lambda: schemas.STRING, {_aQN: _NII, _sN: _nII}),
         (lambda: schemas.STRING, {_aQN: _OA, _sN: _oAu}),
@@ -955,14 +874,14 @@ CREATE_RESERVED_INSTANCES_LISTING_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.RESERVATION_ID,
-            {_aQN: _RIIes, _sN: _rII, _sO: None, _smi: None},
+            {_aQN: _RIIes, _sO: None, _sN: _rII, _smi: None},
         ),
-        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC, _sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, {_aQN: _IC, _sO: None, _sN: _iC, _smi: None}),
         (
             PRICE_SCHEDULE_SPECIFICATION_LIST,
-            {_aQN: _PSric, _sN: _pSri, _sO: None, _smi: None},
+            {_aQN: _PSric, _sO: None, _sN: _pSri, _smi: None},
         ),
-        (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _CTl, _sO: None, _sN: _cTl, _smi: None}),
     ),
 )
 
@@ -1060,7 +979,7 @@ CREATE_ROUTE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.ROUTE_TABLE_ID,
-            {_aQN: _RTIo, _sN: _rTIo, _sO: None, _smi: None},
+            {_aQN: _RTIo, _sO: None, _sN: _rTIo, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _DCB, _sN: _dCB}),
         (lambda: schemas.ROUTE_GATEWAY_ID, {_aQN: _GI, _sN: _gI}),
@@ -1413,7 +1332,7 @@ CREATE_ROUTE_TABLE_INPUT: StaticSchema = (
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
         (lambda: schemas.STRING, 2),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
     ),
 )
 
@@ -1424,7 +1343,7 @@ CREATE_ROUTE_TABLE_OUTPUT: StaticSchema = (
     {_sSI: _cCRTRo, _smit: None},
     (_RTo, _CTl),
     (
-        (lambda: schemas.ROUTE_TABLE, {_aQN: _RTo, _sN: _rTo}),
+        (lambda: ROUTE_TABLE, {_aQN: _RTo, _sN: _rTo}),
         (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
     ),
 )
@@ -1559,5 +1478,24 @@ ROUTE: StaticSchema = (
         (ODB_NETWORK_ARN, {_aQN: _ONA, _sN: _oNA}),
         (lambda: schemas.STRING, {_aQN: _IA, _sN: _iApd}),
         (IGW_FIREWALL, {_aQN: _IFg, _sN: _iFg}),
+    ),
+)
+
+ROUTE_LIST: StaticSchema = (16, n0, _RL, 0, (_me,), ((ROUTE, {_sN: _i}),))
+
+ROUTE_TABLE: StaticSchema = (
+    18,
+    n0,
+    _RTo,
+    0,
+    (_As, _PVro, _RTIo, _Rout, _Tag, _VI, _OIw),
+    (
+        (ROUTE_TABLE_ASSOCIATION_LIST, {_aQN: _ASsso, _sN: _aSss}),
+        (PROPAGATING_VGW_LIST, {_aQN: _PVS, _sN: _pVS}),
+        (lambda: schemas.STRING, {_aQN: _RTIo, _sN: _rTIo}),
+        (ROUTE_LIST, {_aQN: _RSout, _sN: _rSou}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
     ),
 )

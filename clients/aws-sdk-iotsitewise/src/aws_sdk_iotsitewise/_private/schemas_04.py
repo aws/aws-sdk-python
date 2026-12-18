@@ -10,10 +10,8 @@ from . import schemas
 n0 = "com.amazonaws.iotsitewise"
 _m = "message"
 _i = "id"
-_sm = "smithy.api#required"
 _a = "arn"
 _sV = "smithy.api#enumValue"
-_me = "member"
 _aDI = "actionDefinitionId"
 _aI = "assetId"
 _cMI = "computationModelId"
@@ -42,7 +40,6 @@ _er = "error"
 _ve = "version"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
 _sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
@@ -79,16 +76,10 @@ _cMS = "computationModelStatus"
 _dIa = "dashboardId"
 _dSat = "datasetStatus"
 _gI = "gatewayId"
-_smithyap = "smithy.api#sensitive"
 _tN = "taskName"
 _eV = "environmentVariables"
 _pIo = "portalId"
 _pS = "portalStatus"
-_Mo = "Mount"
-_rPe = "relativePath"
-_so = "source"
-_sTto = "storageType"
-_ML = "MountList"
 _PTr = "ProcessingType"
 _GCP = "GENERIC_COMPUTE_PROCESSING"
 _HAP = "HARDWARE_ACCELERATED_PROCESSING"
@@ -261,22 +252,6 @@ _aCMS = "assetCompositeModelSummaries"
 _DAescr = "DescribeAsset"
 _smithyw = "smithy.waiters#waitable"
 
-MOUNT: StaticSchema = (
-    18,
-    n0,
-    _Mo,
-    0,
-    (_n, _rPe, _so, _sTto),
-    (
-        (lambda: schemas.RESOURCE_NAME, 1),
-        (lambda: schemas.MOUNT_RELATIVE_PATH, 1),
-        (lambda: schemas.MOUNT_SOURCE, 1),
-        (lambda: schemas.MOUNT_STORAGE_TYPE, 1),
-    ),
-)
-
-MOUNT_LIST: StaticSchema = (16, n0, _ML, 0, (_me,), ((MOUNT, 0),))
-
 PROCESSING_TYPE: StaticSchema = (
     14,
     n0,
@@ -344,7 +319,7 @@ CONTAINER_TASK_CONFIGURATION: StaticSchema = (
         (lambda: schemas.COMMAND_LIST, 0),
         (TIMEOUT_SECONDS, 0),
         (lambda: schemas.ENVIRONMENT_VARIABLES_MAP, 0),
-        (MOUNT_LIST, 0),
+        (lambda: schemas.MOUNT_LIST, 0),
     ),
 )
 
@@ -1393,6 +1368,9 @@ DESCRIBE_ASSET: StaticOperationSchema = (
     _DAescr,
     {
         _smithy: MappingProxyType({"hostPrefix": "api."}),
+        _smithya: MappingProxyType(
+            {"method": "GET", "uri": "/assets/{assetId}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "AssetActive": MappingProxyType(
@@ -1450,9 +1428,6 @@ DESCRIBE_ASSET: StaticOperationSchema = (
                     }
                 ),
             }
-        ),
-        _smithya: MappingProxyType(
-            {"method": "GET", "uri": "/assets/{assetId}", "code": 200}
         ),
     },
     DESCRIBE_ASSET_INPUT,

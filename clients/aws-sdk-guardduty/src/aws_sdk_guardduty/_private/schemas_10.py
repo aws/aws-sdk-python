@@ -11,8 +11,8 @@ n0 = "com.amazonaws.guardduty"
 _DI = "DetectorId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
 _smi = "smithy.api#output"
@@ -297,8 +297,7 @@ _UTESOp = "UpdateTrustedEntitySetOutput"
 _cUTESRoma = "com.amazonaws.guardduty#UpdateTrustedEntitySetResponse"
 _UTESp = "UpdateTrustedEntitySet"
 _GDAPIS = "GuardDutyAPIService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 LIST_PUBLISHING_DESTINATIONS_INPUT: StaticSchema = (
@@ -751,7 +750,7 @@ TAG_RESOURCE_INPUT: StaticSchema = (
     {_sSI: _cTRR, _s: None},
     (_RAe, _Tag),
     (
-        (GUARD_DUTY_ARN, {_sO: None, _sm: None, _sL: None}),
+        (GUARD_DUTY_ARN, {_sO: None, _sL: None, _sm: None}),
         (lambda: schemas.TAG_MAP, {_sN: _tag, _sm: None}),
     ),
 )
@@ -1061,7 +1060,7 @@ UPDATE_IP_SET_INPUT: StaticSchema = (
     (_DI, _ISI, _N, _Loc, _Activ, _EBO),
     (
         (lambda: schemas.DETECTOR_ID, 9),
-        (lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),
+        (lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),
         (lambda: schemas.NAME, {_sN: _n}),
         (lambda: schemas.LOCATION, {_sN: _loc}),
         (lambda: schemas.BOOLEAN, {_sN: _acti}),
@@ -1486,7 +1485,7 @@ UPDATE_THREAT_ENTITY_SET_INPUT: StaticSchema = (
     (_DI, _TESI, _N, _Loc, _EBO, _Activ),
     (
         (lambda: schemas.DETECTOR_ID, 9),
-        (lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),
+        (lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),
         (lambda: schemas.NAME, {_sN: _n}),
         (lambda: schemas.LOCATION, {_sN: _loc}),
         (lambda: schemas.EXPECTED_BUCKET_OWNER, {_sN: _eBO}),
@@ -1616,8 +1615,7 @@ GUARD_DUTY_API_SERVICE: StaticSchema = (
     n0,
     _GDAPIS,
     {
-        _aw: MappingProxyType({"name": "guardduty"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "GuardDuty",
                 "arnNamespace": "guardduty",

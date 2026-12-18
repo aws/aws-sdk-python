@@ -31,7 +31,6 @@ _LGI = "LocalGatewayId"
 _lGI = "localGatewayId"
 _PLI = "PrefixListId"
 _Des = "Description"
-_IPI = "IpamPoolId"
 _desc = "description"
 _PIo = "PoolId"
 _pIo = "poolId"
@@ -84,15 +83,7 @@ _nT = "nextToken"
 _smithy = "smithy.waiters#waitable"
 _PIoo = "PoolIds"
 _IMR = "IncludeManagedResources"
-_DIPIesc = "DescribeIpamPoolsInput"
-_cDIPRomamaz = "com.amazonaws.ec2#DescribeIpamPoolsRequest"
-_IPIpam = "IpamPoolIds"
 _IPSpamo = "IpamPoolSet"
-_DIPOesc = "DescribeIpamPoolsOutput"
-_cDIPRomamazo = "com.amazonaws.ec2#DescribeIpamPoolsResult"
-_IPpamoo = "IpamPools"
-_iPSpam = "ipamPoolSet"
-_DIPesc = "DescribeIpamPools"
 _DIPLRIe = "DescribeIpamPrefixListResolversInput"
 _cDIPLRRom = "com.amazonaws.ec2#DescribeIpamPrefixListResolversRequest"
 _IPLRIp = "IpamPrefixListResolverIds"
@@ -331,49 +322,14 @@ _DMPLe = "DescribeManagedPrefixLists"
 _DMCMR = "DescribeMetricCategoriesMaxResults"
 _DMCIe = "DescribeMetricCategoriesInput"
 _cDMCRom = "com.amazonaws.ec2#DescribeMetricCategoriesRequest"
+_MCL = "MetricCategoryList"
 _DMCOe = "DescribeMetricCategoriesOutput"
 _cDMCRoma = "com.amazonaws.ec2#DescribeMetricCategoriesResult"
 _MCet = "MetricCategories"
 _MCS = "MetricCategorySet"
 _mCS = "metricCategorySet"
 _DMCe = "DescribeMetricCategories"
-
-DESCRIBE_IPAM_POOLS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DIPIesc,
-    {_sSI: _cDIPRomamaz, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _IPIpam),
-    (
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
-        (lambda: schemas.IPAM_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.VALUE_STRING_LIST, {_sN: _IPI}),
-    ),
-)
-
-DESCRIBE_IPAM_POOLS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DIPOesc,
-    {_sSI: _cDIPRomamazo, _smit: None},
-    (_NTex, _IPpamoo),
-    (
-        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
-        (lambda: IPAM_POOL_SET, {_aQN: _IPSpamo, _sN: _iPSpam}),
-    ),
-)
-
-DESCRIBE_IPAM_POOLS: StaticOperationSchema = (
-    23,
-    n0,
-    _DIPesc,
-    0,
-    DESCRIBE_IPAM_POOLS_INPUT,
-    DESCRIBE_IPAM_POOLS_OUTPUT,
-    (),
-)
+_DMAMR = "DescribeMovingAddressesMaxResults"
 
 IPAM_POOL_SET: StaticSchema = (
     16,
@@ -1600,7 +1556,7 @@ DESCRIBE_METRIC_CATEGORIES_OUTPUT: StaticSchema = (
     {_sSI: _cDMCRoma, _smit: None},
     (_MCet, _NTex),
     (
-        (lambda: schemas.METRIC_CATEGORY_LIST, {_aQN: _MCS, _sN: _mCS}),
+        (lambda: METRIC_CATEGORY_LIST, {_aQN: _MCS, _sN: _mCS}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -1614,3 +1570,14 @@ DESCRIBE_METRIC_CATEGORIES: StaticOperationSchema = (
     DESCRIBE_METRIC_CATEGORIES_OUTPUT,
     (),
 )
+
+METRIC_CATEGORY_LIST: StaticSchema = (
+    16,
+    n0,
+    _MCL,
+    0,
+    (_me,),
+    ((lambda: schemas.METRIC_CATEGORY, {_sN: _i}),),
+)
+
+DESCRIBE_MOVING_ADDRESSES_MAX_RESULTS: StaticSchema = (7, n0, _DMAMR, 0)

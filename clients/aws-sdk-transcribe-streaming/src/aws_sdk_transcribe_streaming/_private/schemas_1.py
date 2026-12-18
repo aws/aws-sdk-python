@@ -92,7 +92,6 @@ _Al = "Alternatives"
 _MRL = "MedicalResultList"
 _MSAE = "MedicalScribeAudioEvent"
 _P = "Pronouns"
-_smithyap = "smithy.api#sensitive"
 _HH___ = "HE_HIM"
 _SH = "SHE_HER"
 _TT__ = "THEY_THEM"
@@ -153,7 +152,6 @@ _xatsr = "x-amzn-transcribe-sample-rate"
 _xatme = "x-amzn-transcribe-media-encoding"
 _xatvn = "x-amzn-transcribe-vocabulary-name"
 _xatsi = "x-amzn-transcribe-session-id"
-_sPm = "smithy.api#httpPayload"
 _xatvfn = "x-amzn-transcribe-vocabulary-filter-name"
 _xatvfm = "x-amzn-transcribe-vocabulary-filter-method"
 _LMN = "LanguageModelName"
@@ -214,8 +212,7 @@ _SSTO = "StartStreamTranscriptionOutput"
 _cSSTRo = "com.amazonaws.transcribestreaming#StartStreamTranscriptionResponse"
 _SST = "StartStreamTranscription"
 _Tra = "Transcribe"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 MEDIA_ENCODING: StaticSchema = (
@@ -1002,8 +999,7 @@ TRANSCRIBE: StaticSchema = (
     n0,
     _Tra,
     {
-        _a: MappingProxyType({"name": "transcribe"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Transcribe Streaming",
                 "arnNamespace": "transcribe",

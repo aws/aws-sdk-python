@@ -11,6 +11,75 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 
+__all__ = [
+    "ACCEPT_PRIMARY_EMAIL_UPDATE",
+    "AcceptPrimaryEmailUpdateInput",
+    "AcceptPrimaryEmailUpdateOutput",
+    "AccessDeniedException",
+    "AlternateContact",
+    "ConflictException",
+    "ContactInformation",
+    "DELETE_ALTERNATE_CONTACT",
+    "DISABLE_REGION",
+    "DeleteAlternateContactInput",
+    "DeleteAlternateContactOutput",
+    "DisableRegionInput",
+    "DisableRegionOutput",
+    "ENABLE_REGION",
+    "EnableRegionInput",
+    "EnableRegionOutput",
+    "GET_ACCOUNT_INFORMATION",
+    "GET_ALTERNATE_CONTACT",
+    "GET_CONTACT_INFORMATION",
+    "GET_GOV_CLOUD_ACCOUNT_INFORMATION",
+    "GET_PRIMARY_EMAIL",
+    "GET_PRIMARY_EMAIL_UPDATE_STATUS",
+    "GET_REGION_OPT_STATUS",
+    "GetAccountInformationInput",
+    "GetAccountInformationOutput",
+    "GetAlternateContactInput",
+    "GetAlternateContactOutput",
+    "GetContactInformationInput",
+    "GetContactInformationOutput",
+    "GetGovCloudAccountInformationInput",
+    "GetGovCloudAccountInformationOutput",
+    "GetPrimaryEmailInput",
+    "GetPrimaryEmailOutput",
+    "GetPrimaryEmailUpdateStatusInput",
+    "GetPrimaryEmailUpdateStatusOutput",
+    "GetRegionOptStatusInput",
+    "GetRegionOptStatusOutput",
+    "InternalServerException",
+    "LIST_REGIONS",
+    "ListRegionsInput",
+    "ListRegionsOutput",
+    "PUT_ACCOUNT_NAME",
+    "PUT_ALTERNATE_CONTACT",
+    "PUT_CONTACT_INFORMATION",
+    "PutAccountNameInput",
+    "PutAccountNameOutput",
+    "PutAlternateContactInput",
+    "PutAlternateContactOutput",
+    "PutContactInformationInput",
+    "PutContactInformationOutput",
+    "Region",
+    "ResourceNotFoundException",
+    "ResourceUnavailableException",
+    "SEND_PHONE_NUMBER_VERIFICATION",
+    "START_PRIMARY_EMAIL_UPDATE",
+    "SendPhoneNumberVerificationInput",
+    "SendPhoneNumberVerificationOutput",
+    "ServiceError",
+    "StartPrimaryEmailUpdateInput",
+    "StartPrimaryEmailUpdateOutput",
+    "TooManyRequestsException",
+    "VERIFY_PHONE_NUMBER",
+    "ValidationException",
+    "ValidationExceptionField",
+    "VerifyPhoneNumberInput",
+    "VerifyPhoneNumberOutput",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -160,7 +229,7 @@ class ConflictException(ServiceError, _SerdeShape):
     The request could not be processed because of a conflict in the current
     status of the resource. For example, this happens if you try to enable a
     Region that is currently being disabled (in a status of DISABLING) or if
-    you try to change an account's root user email to an email address which
+    you try to change an account’s root user email to an email address which
     is already in use.
     """
 
@@ -295,9 +364,9 @@ class DeleteAlternateContactInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -332,9 +401,9 @@ class DeleteAlternateContactInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -378,9 +447,9 @@ class DisableRegionInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -420,9 +489,9 @@ class DisableRegionInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -475,9 +544,9 @@ class EnableRegionInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -518,9 +587,9 @@ class EnableRegionInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -576,9 +645,9 @@ class GetAccountInformationInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -611,9 +680,9 @@ class GetAccountInformationInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -696,9 +765,9 @@ class GetAlternateContactInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -733,9 +802,9 @@ class GetAlternateContactInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -784,9 +853,9 @@ class GetContactInformationInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -817,9 +886,9 @@ class GetContactInformationInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -842,14 +911,11 @@ class GetContactInformationOutput(_SerdeShape):
     information associated with an Amazon Web Services account. Valid
     values:
 
-    - `PENDING` -- A one-time passcode has been sent and is waiting to be
+    - `PENDING` – A one-time passcode has been sent and is waiting to be
       submitted.
-
-    - `VERIFIED` -- The phone number has been verified.
-
-    - `UNVERIFIED` -- The phone number has not been verified.
-
-    - `NOT_SUPPORTED` -- Phone number verification isn't available for this
+    - `VERIFIED` – The phone number has been verified.
+    - `UNVERIFIED` – The phone number has not been verified.
+    - `NOT_SUPPORTED` – Phone number verification isn't available for this
       account.
     """
     response_metadata: ResponseMetadata = ...
@@ -886,9 +952,9 @@ class GetGovCloudAccountInformationInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -921,9 +987,9 @@ class GetGovCloudAccountInformationInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -1117,9 +1183,9 @@ class GetRegionOptStatusInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -1156,9 +1222,9 @@ class GetRegionOptStatusInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -1235,9 +1301,9 @@ class ListRegionsInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -1246,9 +1312,9 @@ class ListRegionsInput(_SerdeShape):
     """
     max_results: int | None = ...
     """
-    The total number of items to return in the command's output. If the
+    The total number of items to return in the command’s output. If the
     total number of items available is more than the value specified, a
-    `NextToken` is provided in the command's output. To resume pagination,
+    `NextToken` is provided in the command’s output. To resume pagination,
     provide the `NextToken` value in the `starting-token` argument of a
     subsequent command. Do not use the `NextToken` response element directly
     outside of the Amazon Web Services CLI. For usage examples, see
@@ -1294,9 +1360,9 @@ class ListRegionsInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -1305,9 +1371,9 @@ class ListRegionsInputDict(TypedDict, total=False):
     """
     max_results: int | None
     """
-    The total number of items to return in the command's output. If the
+    The total number of items to return in the command’s output. If the
     total number of items available is more than the value specified, a
-    `NextToken` is provided in the command's output. To resume pagination,
+    `NextToken` is provided in the command’s output. To resume pagination,
     provide the `NextToken` value in the `starting-token` argument of a
     subsequent command. Do not use the `NextToken` response element directly
     outside of the Amazon Web Services CLI. For usage examples, see
@@ -1381,9 +1447,9 @@ class PutAccountNameInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -1418,9 +1484,9 @@ class PutAccountNameInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -1476,9 +1542,9 @@ class PutAlternateContactInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -1521,9 +1587,9 @@ class PutAlternateContactInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -1572,9 +1638,9 @@ class PutContactInformationInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -1610,9 +1676,9 @@ class PutContactInformationInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`. It must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`. It must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, don't specify this parameter. Instead, call the operation
@@ -1713,9 +1779,9 @@ class SendPhoneNumberVerificationInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -1748,9 +1814,9 @@ class SendPhoneNumberVerificationInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -1767,14 +1833,11 @@ class SendPhoneNumberVerificationOutput(_SerdeShape):
     The verification status of the phone number in the primary contact
     information after the one-time passcode is sent. Valid values:
 
-    - `PENDING` -- A one-time passcode has been sent and is waiting to be
+    - `PENDING` – A one-time passcode has been sent and is waiting to be
       submitted.
-
-    - `VERIFIED` -- The phone number has been verified.
-
-    - `UNVERIFIED` -- The phone number has not been verified.
-
-    - `NOT_SUPPORTED` -- Phone number verification isn't available for this
+    - `VERIFIED` – The phone number has been verified.
+    - `UNVERIFIED` – The phone number has not been verified.
+    - `NOT_SUPPORTED` – Phone number verification isn't available for this
       account.
     """
     response_metadata: ResponseMetadata = ...
@@ -1938,9 +2001,9 @@ class VerifyPhoneNumberInput(_SerdeShape):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -1978,9 +2041,9 @@ class VerifyPhoneNumberInputDict(TypedDict, total=False):
     account assigned.
 
     Note:
-        The management account can't specify its own `AccountId`; it must call
-        the operation in standalone context by not including the `AccountId`
-        parameter.
+        The management account can't specify its own `AccountId`; it must
+        call the operation in standalone context by not including the
+        `AccountId` parameter.
 
     To call this operation on an account that is not a member of an
     organization, then don't specify this parameter, and call the operation
@@ -2003,14 +2066,11 @@ class VerifyPhoneNumberOutput(_SerdeShape):
     information after the submitted one-time passcode is evaluated. Valid
     values:
 
-    - `PENDING` -- A one-time passcode has been sent and is waiting to be
+    - `PENDING` – A one-time passcode has been sent and is waiting to be
       submitted.
-
-    - `VERIFIED` -- The phone number has been verified.
-
-    - `UNVERIFIED` -- The phone number has not been verified.
-
-    - `NOT_SUPPORTED` -- Phone number verification isn't available for this
+    - `VERIFIED` – The phone number has been verified.
+    - `UNVERIFIED` – The phone number has not been verified.
+    - `NOT_SUPPORTED` – Phone number verification isn't available for this
       account.
     """
     response_metadata: ResponseMetadata = ...

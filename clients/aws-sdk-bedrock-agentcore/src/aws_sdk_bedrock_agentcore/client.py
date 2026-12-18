@@ -392,9 +392,9 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         If the payment provider accepts the capture but hasn't settled it yet,
         for example a PayPal capture with the status `PENDING`, the capture is
         returned with the status `CAPTURE_PENDING`. A pending capture isn't
-        counted in the payment intent's `capturedAmount`, and the payment
-        intent status doesn't change. Don't retry with a new `clientToken`,
-        because the capture already exists with the payment provider. Later
+        counted in the payment intent's `capturedAmount`, and the payment intent
+        status doesn't change. Don't retry with a new `clientToken`, because the
+        capture already exists with the payment provider. Later
         `CapturePaymentIntent` calls refresh pending captures, and
         `GetPaymentIntent` lists them.
 
@@ -660,8 +660,8 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
     ) -> CreatePaymentIntentOutput:
         """
         Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create
-        and manage payment intents, which represent a buyer's intention to pay
-        a merchant. `CreatePaymentIntent` creates a payment intent that records
+        and manage payment intents, which represent a buyer's intention to pay a
+        merchant. `CreatePaymentIntent` creates a payment intent that records
         the checkout details, such as the line items, the total amount, and the
         return URL, and the payment connector that processes the payment.
 
@@ -1366,11 +1366,12 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `GetBrowserSession`:
 
-        - [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
-
-        - [ListBrowserSessions](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListBrowserSessions.html)
-
-        - [StopBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html)
+        -
+        [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
+        -
+        [ListBrowserSessions](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListBrowserSessions.html)
+        -
+        [StopBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html)
 
         Args:
             plugins:
@@ -1422,11 +1423,12 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `GetCodeInterpreterSession`:
 
-        - [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
-
-        - [ListCodeInterpreterSessions](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListCodeInterpreterSessions.html)
-
-        - [StopCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopCodeInterpreterSession.html)
+        -
+        [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
+        -
+        [ListCodeInterpreterSessions](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListCodeInterpreterSessions.html)
+        -
+        [StopCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopCodeInterpreterSession.html)
 
         Args:
             plugins:
@@ -2295,7 +2297,7 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         Bedrock AgentCore. This operation provides direct OS-level control over
         browser sessions, enabling mouse actions, keyboard input, and
         screenshots that the WebSocket-based Chrome DevTools Protocol (CDP)
-        cannot handle --- such as interacting with print dialogs, context menus,
+        cannot handle — such as interacting with print dialogs, context menus,
         and JavaScript alerts.
 
         You send a request with exactly one action in the `BrowserAction` union,
@@ -2303,11 +2305,12 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `InvokeBrowser`:
 
-        - [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
-
-        - [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
-
-        - [StopBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html)
+        -
+        [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
+        -
+        [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
+        -
+        [StopBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html)
 
         Args:
             plugins:
@@ -2366,9 +2369,10 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `InvokeCodeInterpreter`:
 
-        - [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
-
-        - [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
+        -
+        [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
+        -
+        [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
 
         Args:
             plugins:
@@ -2948,9 +2952,10 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `ListBrowserSessions`:
 
-        - [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
-
-        - [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
+        -
+        [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
+        -
+        [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
 
         Args:
             plugins:
@@ -3006,9 +3011,10 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `ListCodeInterpreterSessions`:
 
-        - [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
-
-        - [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
+        -
+        [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
+        -
+        [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
 
         Args:
             plugins:
@@ -4107,9 +4113,10 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `SaveBrowserSessionProfile`:
 
-        - [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
-
-        - [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
+        -
+        [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
+        -
+        [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
 
         Args:
             plugins:
@@ -4252,15 +4259,16 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `StartBrowserSession`:
 
-        - [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
-
-        - [UpdateBrowserStream](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_UpdateBrowserStream.html)
-
-        - [SaveBrowserSessionProfile](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_SaveBrowserSessionProfile.html)
-
-        - [StopBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html)
-
-        - [InvokeBrowser](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeBrowser.html)
+        -
+        [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
+        -
+        [UpdateBrowserStream](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_UpdateBrowserStream.html)
+        -
+        [SaveBrowserSessionProfile](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_SaveBrowserSessionProfile.html)
+        -
+        [StopBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html)
+        -
+        [InvokeBrowser](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeBrowser.html)
 
         Args:
             plugins:
@@ -4313,11 +4321,12 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `StartCodeInterpreterSession`:
 
-        - [InvokeCodeInterpreter](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeCodeInterpreter.html)
-
-        - [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
-
-        - [StopCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopCodeInterpreterSession.html)
+        -
+        [InvokeCodeInterpreter](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeCodeInterpreter.html)
+        -
+        [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
+        -
+        [StopCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopCodeInterpreterSession.html)
 
         Args:
             plugins:
@@ -4362,9 +4371,9 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
         Starts a dataset generation, which creates examples for an existing
         dataset from your agent's traces. The dataset must be `ACTIVE`. Each
         generation produces one scenario type, set by `scenarioType`. When the
-        generation finishes, AgentCore adds the examples to the dataset's
-        draft. Examples that duplicate each other, or that duplicate examples
-        already in the draft, are left out.
+        generation finishes, AgentCore adds the examples to the dataset's draft.
+        Examples that duplicate each other, or that duplicate examples already
+        in the draft, are left out.
 
         A dataset can have only one generation in progress at a time. While it
         runs, requests that change the dataset's draft or publish a version are
@@ -4563,9 +4572,10 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `StopBrowserSession`:
 
-        - [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
-
-        - [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
+        -
+        [StartBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html)
+        -
+        [GetBrowserSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html)
 
         Args:
             plugins:
@@ -4618,9 +4628,10 @@ class BedrockAgentCoreClient(AwsClient[BedrockAgentCoreConfig]):
 
         The following operations are related to `StopCodeInterpreterSession`:
 
-        - [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
-
-        - [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
+        -
+        [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)
+        -
+        [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
 
         Args:
             plugins:

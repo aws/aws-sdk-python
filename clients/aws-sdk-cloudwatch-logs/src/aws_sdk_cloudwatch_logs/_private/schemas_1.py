@@ -15,7 +15,6 @@ _pN = "policyName"
 _pT = "policyType"
 _sm = "smithy.api#default"
 _k = "key"
-_smi = "smithy.api#required"
 _v = "value"
 _oIE = "overwriteIfExists"
 _e = "entries"
@@ -247,13 +246,15 @@ _DAP = "DeleteAccountPolicy"
 _Suc = "Success"
 _SQI = "ScheduledQueryIdentifier"
 _VEI = "VpcEndpointId"
+_PD = "PolicyDocument"
+_ILA = "IncludeLinkedAccounts"
+_Str = "String"
 _R = "Running"
 _Com = "Complete"
 _Fa = "Failed"
 _Tim = "Timeout"
 _ESx = "ExecutionStatus"
 _IQ = "InvalidQuery"
-_Fi = "Field"
 _ILSN = "InputLogStreamNames"
 _STc = "ScheduleType"
 _CM = "CUSTOMER_MANAGED"
@@ -1003,6 +1004,12 @@ SCHEDULED_QUERY_IDENTIFIER: StaticSchema = (3, n0, _SQI, 0)
 
 VPC_ENDPOINT_ID: StaticSchema = (3, n0, _VEI, 0)
 
+POLICY_DOCUMENT: StaticSchema = (3, n0, _PD, 0)
+
+INCLUDE_LINKED_ACCOUNTS: StaticSchema = (2, n0, _ILA, 0)
+
+STRING: StaticSchema = (3, n0, _Str, 0)
+
 EXECUTION_STATUS: StaticSchema = (
     14,
     n0,
@@ -1017,8 +1024,6 @@ EXECUTION_STATUS: StaticSchema = (
         (-1, {_sV: _Tim}),
     ),
 )
-
-FIELD: StaticSchema = (3, n0, _Fi, 0)
 
 INPUT_LOG_STREAM_NAMES: StaticSchema = (
     16,

@@ -2,8 +2,6 @@
 
 from smithy_core._schema_compact import StaticSchema
 
-from . import schemas
-
 
 n0 = "com.amazonaws.wafv2"
 _A = "Action"
@@ -398,11 +396,8 @@ _FIPP = "ForwardedIPPosition"
 _FIRST = "FIRST"
 _LAST = "LAST"
 _ANY = "ANY"
-_ARN = "ARN"
-_De = "Description"
-_LTo = "LockToken"
-_Id = "Id"
-_WACLS = "WebACLSummary"
+_TWD = "TimeWindowDay"
+_PSo = "PolicyString"
 
 ACTION: StaticSchema = (3, n0, _A, 0)
 
@@ -1366,17 +1361,6 @@ FORWARDED_IP_POSITION: StaticSchema = (
     ((-1, {_sV: _FIRST}), (-1, {_sV: _LAST}), (-1, {_sV: _ANY})),
 )
 
-WEB_ACL_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _WACLS,
-    0,
-    (_N, _Id, _De, _LTo, _ARN),
-    (
-        (lambda: schemas.ENTITY_NAME, 0),
-        (lambda: schemas.ENTITY_ID, 0),
-        (lambda: schemas.ENTITY_DESCRIPTION, 0),
-        (lambda: schemas.LOCK_TOKEN, 0),
-        (RESOURCE_ARN, 0),
-    ),
-)
+TIME_WINDOW_DAY: StaticSchema = (7, n0, _TWD, 0)
+
+POLICY_STRING: StaticSchema = (3, n0, _PSo, 0)

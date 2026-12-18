@@ -14,7 +14,6 @@ _s = "smithy.api#required"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _HZI = "HostedZoneId"
-_sL = "smithy.api#httpLabel"
 _CI = "ChangeInfo"
 _I = "Id"
 _S = "Status"
@@ -745,6 +744,9 @@ GET_CHANGE: StaticOperationSchema = (
     n0,
     _GC,
     {
+        _smith: MappingProxyType(
+            {"method": "GET", "uri": "/2013-04-01/change/{Id}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "ResourceRecordSetsChanged": MappingProxyType(
@@ -771,9 +773,6 @@ GET_CHANGE: StaticOperationSchema = (
                     }
                 )
             }
-        ),
-        _smith: MappingProxyType(
-            {"method": "GET", "uri": "/2013-04-01/change/{Id}", "code": 200}
         ),
     },
     GET_CHANGE_INPUT,
@@ -1110,6 +1109,13 @@ GET_HEALTH_CHECK_SOURCE: StaticOperationSchema = (
     n0,
     _GHCS,
     {
+        _smith: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2013-04-01/healthchecksource/{HealthCheckSourceId}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "HealthCheckSourceCreated": MappingProxyType(
@@ -1206,13 +1212,6 @@ GET_HEALTH_CHECK_SOURCE: StaticOperationSchema = (
                         "minDelay": 15,
                     }
                 ),
-            }
-        ),
-        _smith: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2013-04-01/healthchecksource/{HealthCheckSourceId}",
-                "code": 200,
             }
         ),
     },

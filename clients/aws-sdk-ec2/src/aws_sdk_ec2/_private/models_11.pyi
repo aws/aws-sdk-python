@@ -565,15 +565,13 @@ class ResourceTypeOption(_SerdeShape):
 
     - For `state-name`:
 
-      - Valid values: `pending` | `running` | `shutting-down` |
-        `terminated` | `stopping` | `stopped`
-
+      - Valid values: `pending` | `running` | `shutting-down` | `terminated`
+        | `stopping` | `stopped`
       - Default: All states
 
     - For `version-depth`:
 
       - Valid values: Integers between `1` and `10000`
-
       - Default: `10`
     """
 
@@ -599,15 +597,13 @@ class ResourceTypeOptionDict(TypedDict, total=False):
 
     - For `state-name`:
 
-      - Valid values: `pending` | `running` | `shutting-down` |
-        `terminated` | `stopping` | `stopped`
-
+      - Valid values: `pending` | `running` | `shutting-down` | `terminated`
+        | `stopping` | `stopped`
       - Default: All states
 
     - For `version-depth`:
 
       - Valid values: Integers between `1` and `10000`
-
       - Default: `10`
     """
 
@@ -675,11 +671,9 @@ class ResponseLaunchTemplateData(_SerdeShape):
     values are:
 
     - If an AMI ID was specified in the request, then this is the AMI ID.
-
     - If a Systems Manager parameter was specified in the request, and
       `ResolveAlias` was configured as `true`, then this is the AMI ID that
       the parameter is mapped to in the Parameter Store.
-
     - If a Systems Manager parameter was specified in the request, and
       `ResolveAlias` was configured as `false`, then this is the parameter
       value.
@@ -1383,12 +1377,12 @@ class RevokeSecurityGroupIngressInput(_SerdeShape):
     """
     source_security_group_name: str | None = ...
     """
-    [Default VPC] The name of the source security group. You can't
-    specify this parameter in combination with the following parameters: the
-    CIDR IP address range, the start of the port range, the IP protocol, and
-    the end of the port range. The source security group must be in the same
-    VPC. To revoke a specific rule for an IP protocol and port range, use a
-    set of IP permissions instead.
+    [Default VPC] The name of the source security group. You can't specify
+    this parameter in combination with the following parameters: the CIDR IP
+    address range, the start of the port range, the IP protocol, and the end
+    of the port range. The source security group must be in the same VPC. To
+    revoke a specific rule for an IP protocol and port range, use a set of
+    IP permissions instead.
     """
     source_security_group_owner_id: str | None = ...
     """Not supported."""
@@ -1442,12 +1436,12 @@ class RevokeSecurityGroupIngressInputDict(TypedDict, total=False):
     """
     source_security_group_name: str | None
     """
-    [Default VPC] The name of the source security group. You can't
-    specify this parameter in combination with the following parameters: the
-    CIDR IP address range, the start of the port range, the IP protocol, and
-    the end of the port range. The source security group must be in the same
-    VPC. To revoke a specific rule for an IP protocol and port range, use a
-    set of IP permissions instead.
+    [Default VPC] The name of the source security group. You can't specify
+    this parameter in combination with the following parameters: the CIDR IP
+    address range, the start of the port range, the IP protocol, and the end
+    of the port range. The source security group must be in the same VPC. To
+    revoke a specific rule for an IP protocol and port range, use a set of
+    IP permissions instead.
     """
     source_security_group_owner_id: str | None
     """Not supported."""
@@ -1541,21 +1535,17 @@ class Route(_SerdeShape):
 
     - `CreateRouteTable` - The route was automatically created when the
       route table was created.
-
     - `CreateRoute` - The route was manually added to the route table.
-
     - `EnableVgwRoutePropagation` - The route was propagated by route
       propagation.
-
     - `Advertisement` - The route was created dynamically by Amazon VPC
       Route Server.
     """
     state: str | None = ...
     """
-    The state of the route. The `blackhole` state indicates that the
-    route's target isn't available (for example, the specified gateway
-    isn't attached to the VPC, or the specified NAT instance has been
-    terminated).
+    The state of the route. The `blackhole` state indicates that the route's
+    target isn't available (for example, the specified gateway isn't
+    attached to the VPC, or the specified NAT instance has been terminated).
     """
     vpc_peering_connection_id: str | None = ...
     """The ID of a VPC peering connection."""
@@ -1599,9 +1589,7 @@ class RouteServer(_SerdeShape):
     Route server supports the follow route table types:
 
     - VPC route tables not associated with subnets
-
     - Subnet route tables
-
     - Internet gateway route tables
 
     Route server does not support route tables associated with virtual
@@ -1616,7 +1604,7 @@ class RouteServer(_SerdeShape):
     """
     The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
     appliance. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
+    private ASN in the 64512–65534 (16-bit ASN) or 4200000000–4294967294
     (32-bit ASN) range.
     """
     state: str | None = ...
@@ -1692,7 +1680,7 @@ class RouteServerBgpOptions(_SerdeShape):
     """
     The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
     appliance. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
+    private ASN in the 64512–65534 (16-bit ASN) or 4200000000–4294967294
     (32-bit ASN) range.
     """
     peer_liveness_detection: str | None = ...
@@ -1705,7 +1693,6 @@ class RouteServerBgpOptions(_SerdeShape):
       ([RFC4271](https://www.rfc-editor.org/rfc/rfc4271#page-21)) that is
       stable but may take longer to fail-over in cases of network impact or
       router failure.
-
     - `bfd`: An additional Bidirectional Forwarding Detection (BFD) protocol
       ([RFC5880](https://www.rfc-editor.org/rfc/rfc5880)) that enables fast
       failover by using more sensitive liveness detection.
@@ -1721,7 +1708,7 @@ class RouteServerBgpOptionsRequest(_SerdeShape):
     """
     The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
     appliance. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
+    private ASN in the 64512–65534 (16-bit ASN) or 4200000000–4294967294
     (32-bit ASN) range.
     """
     peer_liveness_detection: str | None = ...
@@ -1732,7 +1719,6 @@ class RouteServerBgpOptionsRequest(_SerdeShape):
       ([RFC4271](https://www.rfc-editor.org/rfc/rfc4271#page-21)) that is
       stable but may take longer to fail-over in cases of network impact or
       router failure.
-
     - `bfd`: An additional Bidirectional Forwarding Detection (BFD) protocol
       ([RFC5880](https://www.rfc-editor.org/rfc/rfc5880)) that enables fast
       failover by using more sensitive liveness detection.
@@ -1747,7 +1733,7 @@ class RouteServerBgpOptionsRequestDict(TypedDict, total=False):
     """
     The Border Gateway Protocol (BGP) Autonomous System Number (ASN) for the
     appliance. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
+    private ASN in the 64512–65534 (16-bit ASN) or 4200000000–4294967294
     (32-bit ASN) range.
     """
     peer_liveness_detection: str | None
@@ -1758,7 +1744,6 @@ class RouteServerBgpOptionsRequestDict(TypedDict, total=False):
       ([RFC4271](https://www.rfc-editor.org/rfc/rfc4271#page-21)) that is
       stable but may take longer to fail-over in cases of network impact or
       router failure.
-
     - `bfd`: An additional Bidirectional Forwarding Detection (BFD) protocol
       ([RFC5880](https://www.rfc-editor.org/rfc/rfc5880)) that enables fast
       failover by using more sensitive liveness detection.
@@ -1831,9 +1816,7 @@ class RouteServerPeer(_SerdeShape):
     must meet these requirements:
 
     - Have an elastic network interface in the VPC
-
     - Support BGP (Border Gateway Protocol)
-
     - Can initiate BGP sessions
     """
 
@@ -2127,8 +2110,8 @@ class RunInstancesInput(_SerdeShape):
     The IPv6 addresses from the range of the subnet to associate with the
     primary network interface. You cannot specify this option and the option
     to assign a number of IPv6 addresses in the same request. You cannot
-    specify this option if you've specified a minimum number of instances
-    to launch.
+    specify this option if you've specified a minimum number of instances to
+    launch.
 
     You cannot specify this option and the network interfaces option in the
     same request.
@@ -2138,9 +2121,9 @@ class RunInstancesInput(_SerdeShape):
     The ID of the kernel.
 
     Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see
-        [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see
+    [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
         in the *Amazon EC2 User Guide*.
     """
     key_name: str | None = ...
@@ -2151,8 +2134,8 @@ class RunInstancesInput(_SerdeShape):
 
     Warning:
         If you do not specify a key pair, you can't connect to the instance
-        unless you choose an AMI that is configured to allow users another way
-        to log in.
+        unless you choose an AMI that is configured to allow users another
+        way to log in.
     """
     max_count: int | None = ...
     """
@@ -2189,9 +2172,9 @@ class RunInstancesInput(_SerdeShape):
     to the Amazon Web Services Resource Center and search for the kernel ID.
 
     Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see
-        [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see
+    [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
         in the *Amazon EC2 User Guide*.
     """
     security_group_ids: list[str] | None = ...
@@ -2247,11 +2230,8 @@ class RunInstancesInput(_SerdeShape):
     You can specify tags for the following resources only:
 
     - Instances
-
     - Volumes
-
     - Spot Instance requests
-
     - Network interfaces
 
     To tag a resource after it has been created, see
@@ -2345,7 +2325,7 @@ class RunInstancesInput(_SerdeShape):
     """
     enable_primary_ipv6: bool | None = ...
     """
-    If you're launching an instance into a dual-stack or IPv6-only subnet,
+    If you’re launching an instance into a dual-stack or IPv6-only subnet,
     you can enable assigning a primary IPv6 address. A primary IPv6 address
     is an IPv6 GUA address associated with an ENI that you have enabled to
     use a primary IPv6 address. Use this option if an instance relies on its
@@ -2472,8 +2452,8 @@ class RunInstancesInputDict(TypedDict, total=False):
     The IPv6 addresses from the range of the subnet to associate with the
     primary network interface. You cannot specify this option and the option
     to assign a number of IPv6 addresses in the same request. You cannot
-    specify this option if you've specified a minimum number of instances
-    to launch.
+    specify this option if you've specified a minimum number of instances to
+    launch.
 
     You cannot specify this option and the network interfaces option in the
     same request.
@@ -2483,9 +2463,9 @@ class RunInstancesInputDict(TypedDict, total=False):
     The ID of the kernel.
 
     Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see
-        [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see
+    [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
         in the *Amazon EC2 User Guide*.
     """
     key_name: str | None
@@ -2496,8 +2476,8 @@ class RunInstancesInputDict(TypedDict, total=False):
 
     Warning:
         If you do not specify a key pair, you can't connect to the instance
-        unless you choose an AMI that is configured to allow users another way
-        to log in.
+        unless you choose an AMI that is configured to allow users another
+        way to log in.
     """
     max_count: int | None
     """
@@ -2534,9 +2514,9 @@ class RunInstancesInputDict(TypedDict, total=False):
     to the Amazon Web Services Resource Center and search for the kernel ID.
 
     Warning:
-        We recommend that you use PV-GRUB instead of kernels and RAM disks. For
-        more information, see
-        [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
+        We recommend that you use PV-GRUB instead of kernels and RAM disks.
+        For more information, see
+    [PV-GRUB](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/UserProvidedkernels.html)
         in the *Amazon EC2 User Guide*.
     """
     security_group_ids: Sequence[str] | None
@@ -2596,11 +2576,8 @@ class RunInstancesInputDict(TypedDict, total=False):
     You can specify tags for the following resources only:
 
     - Instances
-
     - Volumes
-
     - Spot Instance requests
-
     - Network interfaces
 
     To tag a resource after it has been created, see
@@ -2712,7 +2689,7 @@ class RunInstancesInputDict(TypedDict, total=False):
     """
     enable_primary_ipv6: bool | None
     """
-    If you're launching an instance into a dual-stack or IPv6-only subnet,
+    If you’re launching an instance into a dual-stack or IPv6-only subnet,
     you can enable assigning a primary IPv6 address. A primary IPv6 address
     is an IPv6 GUA address associated with an ENI that you have enabled to
     use a primary IPv6 address. Use this option if an instance relies on its
@@ -3097,13 +3074,9 @@ class ScanResultCondition(_SerdeShape):
     which correspond to CVSS score ranges:
 
     - `informational` - CVSS score of 0.
-
     - `low` - CVSS score of 0.1 to 3.9.
-
     - `medium` - CVSS score of 4.0 to 6.9.
-
     - `high` - CVSS score of 7.0 to 8.9.
-
     - `critical` - CVSS score of 9.0 to 10.0.
 
     For more information, see [Software package vulnerability
@@ -3217,13 +3190,9 @@ class ScanResultConditionRequest(_SerdeShape):
     which correspond to CVSS score ranges:
 
     - `informational` - CVSS score of 0.
-
     - `low` - CVSS score of 0.1 to 3.9.
-
     - `medium` - CVSS score of 4.0 to 6.9.
-
     - `high` - CVSS score of 7.0 to 8.9.
-
     - `critical` - CVSS score of 9.0 to 10.0.
 
     For more information, see [Software package vulnerability
@@ -3324,13 +3293,9 @@ class ScanResultConditionRequestDict(TypedDict, total=False):
     which correspond to CVSS score ranges:
 
     - `informational` - CVSS score of 0.
-
     - `low` - CVSS score of 0.1 to 3.9.
-
     - `medium` - CVSS score of 4.0 to 6.9.
-
     - `high` - CVSS score of 7.0 to 8.9.
-
     - `critical` - CVSS score of 9.0 to 10.0.
 
     For more information, see [Software package vulnerability
@@ -3434,13 +3399,9 @@ class ScanResults(_SerdeShape):
     which correspond to CVSS score ranges:
 
     - `informational` - CVSS score of 0.
-
     - `low` - CVSS score of 0.1 to 3.9.
-
     - `medium` - CVSS score of 4.0 to 6.9.
-
     - `high` - CVSS score of 7.0 to 8.9.
-
     - `critical` - CVSS score of 9.0 to 10.0.
 
     For more information, see [Software package vulnerability
@@ -3622,8 +3583,8 @@ class ScheduledInstanceRecurrenceRequest(_SerdeShape):
     occurrence_unit: str | None = ...
     """
     The unit for `OccurrenceDays` (`DayOfWeek` or `DayOfMonth`). This value
-    is required for a monthly schedule. You can't specify `DayOfWeek` with
-    a weekly schedule. You can't specify this value with a daily schedule.
+    is required for a monthly schedule. You can't specify `DayOfWeek` with a
+    weekly schedule. You can't specify this value with a daily schedule.
     """
 
 class ScheduledInstanceRecurrenceRequestDict(TypedDict, total=False):
@@ -3652,8 +3613,8 @@ class ScheduledInstanceRecurrenceRequestDict(TypedDict, total=False):
     occurrence_unit: str | None
     """
     The unit for `OccurrenceDays` (`DayOfWeek` or `DayOfMonth`). This value
-    is required for a monthly schedule. You can't specify `DayOfWeek` with
-    a weekly schedule. You can't specify this value with a daily schedule.
+    is required for a monthly schedule. You can't specify `DayOfWeek` with a
+    weekly schedule. You can't specify this value with a daily schedule.
     """
 
 @dataclass(kw_only=True)
@@ -3737,8 +3698,8 @@ class ScheduledInstancesEbs(_SerdeShape):
     """
     The size of the volume, in GiB.
 
-    Default: If you're creating the volume from a snapshot and don't
-    specify a volume size, the default is the snapshot size.
+    Default: If you're creating the volume from a snapshot and don't specify
+    a volume size, the default is the snapshot size.
     """
     volume_type: str | None = ...
     """
@@ -3768,8 +3729,8 @@ class ScheduledInstancesEbsDict(TypedDict, total=False):
     """
     The size of the volume, in GiB.
 
-    Default: If you're creating the volume from a snapshot and don't
-    specify a volume size, the default is the snapshot size.
+    Default: If you're creating the volume from a snapshot and don't specify
+    a volume size, the default is the snapshot size.
     """
     volume_type: str | None
     """
@@ -4082,23 +4043,17 @@ class SearchLocalGatewayRoutesInput(_SerdeShape):
     One or more filters.
 
     - `prefix-list-id` - The ID of the prefix list.
-
     - `route-search.exact-match` - The exact match of the specified filter.
-
     - `route-search.longest-prefix-match` - The longest prefix that matches
       the route.
-
     - `route-search.subnet-of-match` - The routes with a subnet that match
       the specified CIDR filter.
-
     - `route-search.supernet-of-match` - The routes with a CIDR that
       encompass the CIDR filter. For example, if you have 10.0.1.0/29 and
       10.0.1.0/31 routes in your route table and you specify
       `supernet-of-match` as 10.0.1.0/30, then the result returns
       10.0.1.0/29.
-
     - `state` - The state of the route.
-
     - `type` - The route type.
     """
     max_results: int | None = ...
@@ -4127,23 +4082,17 @@ class SearchLocalGatewayRoutesInputDict(TypedDict, total=False):
     One or more filters.
 
     - `prefix-list-id` - The ID of the prefix list.
-
     - `route-search.exact-match` - The exact match of the specified filter.
-
     - `route-search.longest-prefix-match` - The longest prefix that matches
       the route.
-
     - `route-search.subnet-of-match` - The routes with a subnet that match
       the specified CIDR filter.
-
     - `route-search.supernet-of-match` - The routes with a CIDR that
       encompass the CIDR filter. For example, if you have 10.0.1.0/29 and
       10.0.1.0/31 routes in your route table and you specify
       `supernet-of-match` as 10.0.1.0/30, then the result returns
       10.0.1.0/29.
-
     - `state` - The state of the route.
-
     - `type` - The route type.
     """
     max_results: int | None
@@ -4193,24 +4142,16 @@ class SearchTransitGatewayMulticastGroupsInput(_SerdeShape):
 
     - `group-ip-address` - The IP address of the transit gateway multicast
       group.
-
     - `is-group-member` - The resource is a group member. Valid values are
       `true` | `false`.
-
     - `is-group-source` - The resource is a group source. Valid values are
       `true` | `false`.
-
     - `member-type` - The member type. Valid values are `igmp` | `static`.
-
     - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The type of resource. Valid values are `vpc` |
-      `vpn` | `direct-connect-gateway` | `tgw-peering`.
-
+    - `resource-type` - The type of resource. Valid values are `vpc` | `vpn`
+      | `direct-connect-gateway` | `tgw-peering`.
     - `source-type` - The source type. Valid values are `igmp` | `static`.
-
     - `subnet-id` - The ID of the subnet.
-
     - `transit-gateway-attachment-id` - The id of the transit gateway
       attachment.
     """
@@ -4241,24 +4182,16 @@ class SearchTransitGatewayMulticastGroupsInputDict(TypedDict, total=False):
 
     - `group-ip-address` - The IP address of the transit gateway multicast
       group.
-
     - `is-group-member` - The resource is a group member. Valid values are
       `true` | `false`.
-
     - `is-group-source` - The resource is a group source. Valid values are
       `true` | `false`.
-
     - `member-type` - The member type. Valid values are `igmp` | `static`.
-
     - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The type of resource. Valid values are `vpc` |
-      `vpn` | `direct-connect-gateway` | `tgw-peering`.
-
+    - `resource-type` - The type of resource. Valid values are `vpc` | `vpn`
+      | `direct-connect-gateway` | `tgw-peering`.
     - `source-type` - The source type. Valid values are `igmp` | `static`.
-
     - `subnet-id` - The ID of the subnet.
-
     - `transit-gateway-attachment-id` - The id of the transit gateway
       attachment.
     """
@@ -4309,31 +4242,22 @@ class SearchTransitGatewayRoutesInput(_SerdeShape):
 
     - `attachment.transit-gateway-attachment-id`- The id of the transit
       gateway attachment.
-
     - `attachment.resource-id` - The resource id of the transit gateway
       attachment.
-
     - `attachment.resource-type` - The attachment resource type. Valid
       values are `vpc` | `vpn` | `direct-connect-gateway` | `peering` |
       `connect`.
-
     - `prefix-list-id` - The ID of the prefix list.
-
     - `route-search.exact-match` - The exact match of the specified filter.
-
     - `route-search.longest-prefix-match` - The longest prefix that matches
       the route.
-
     - `route-search.subnet-of-match` - The routes with a subnet that match
       the specified CIDR filter.
-
     - `route-search.supernet-of-match` - The routes with a CIDR that
       encompass the CIDR filter. For example, if you have 10.0.1.0/29 and
       10.0.1.0/31 routes in your route table and you specify
       supernet-of-match as 10.0.1.0/30, then the result returns 10.0.1.0/29.
-
     - `state` - The state of the route (`active` | `blackhole`).
-
     - `type` - The type of route (`propagated` | `static`).
     """
     max_results: int | None = ...
@@ -4362,31 +4286,22 @@ class SearchTransitGatewayRoutesInputDict(TypedDict, total=False):
 
     - `attachment.transit-gateway-attachment-id`- The id of the transit
       gateway attachment.
-
     - `attachment.resource-id` - The resource id of the transit gateway
       attachment.
-
     - `attachment.resource-type` - The attachment resource type. Valid
       values are `vpc` | `vpn` | `direct-connect-gateway` | `peering` |
       `connect`.
-
     - `prefix-list-id` - The ID of the prefix list.
-
     - `route-search.exact-match` - The exact match of the specified filter.
-
     - `route-search.longest-prefix-match` - The longest prefix that matches
       the route.
-
     - `route-search.subnet-of-match` - The routes with a subnet that match
       the specified CIDR filter.
-
     - `route-search.supernet-of-match` - The routes with a CIDR that
       encompass the CIDR filter. For example, if you have 10.0.1.0/29 and
       10.0.1.0/31 routes in your route table and you specify
       supernet-of-match as 10.0.1.0/30, then the result returns 10.0.1.0/29.
-
     - `state` - The state of the route (`active` | `blackhole`).
-
     - `type` - The type of route (`propagated` | `static`).
     """
     max_results: int | None
@@ -4544,7 +4459,10 @@ class SecondaryInterfacePrivateIpAddressSpecificationRequest(_SerdeShape):
 class SecondaryInterfacePrivateIpAddressSpecificationRequestDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `SecondaryInterfacePrivateIpAddressSpecificationRequest`."""
+    """
+    Dictionary form of
+    `SecondaryInterfacePrivateIpAddressSpecificationRequest`.
+    """
 
     private_ip_address: str | None
     """The private IPv4 address."""
@@ -5234,24 +5152,21 @@ class SecurityGroupRuleRequest(_SerdeShape):
     rule type:
 
     - CidrIpv4
-
     - CidrIpv6
-
     - PrefixListId
-
     - ReferencedGroupId
 
     Note:
         Amazon Web Services
-        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4 and
-        IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the CIDR
-        block, Amazon Web Services canonicalizes the CIDR block to
+        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4
+        and IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the
+        CIDR block, Amazon Web Services canonicalizes the CIDR block to
         100.68.0.0/18. Any subsequent DescribeSecurityGroups and
-        DescribeSecurityGroupRules calls will return the canonicalized form of
-        the CIDR block. Additionally, if you attempt to add another rule with
-        the non-canonical form of the CIDR (such as 100.68.0.18/18) and there is
-        already a rule for the canonicalized form of the CIDR block (such as
-        100.68.0.0/18), the API throws an duplicate rule error.
+        DescribeSecurityGroupRules calls will return the canonicalized form
+        of the CIDR block. Additionally, if you attempt to add another rule
+        with the non-canonical form of the CIDR (such as 100.68.0.18/18) and
+        there is already a rule for the canonicalized form of the CIDR block
+        (such as 100.68.0.0/18), the API throws an duplicate rule error.
 
     When you modify a rule, you cannot change the rule type. For example, if
     the rule uses an IPv4 address range, you must use `CidrIpv4` to specify
@@ -5752,7 +5667,6 @@ class Snapshot(_SerdeShape):
 
     - `standard` - The snapshot copy was created with a standard snapshot
       copy operation.
-
     - `time-based` - The snapshot copy was created with a time-based
       snapshot copy operation.
     """
@@ -5772,9 +5686,10 @@ class Snapshot(_SerdeShape):
     The full size of the snapshot, in bytes.
 
     Warning:
-        This is **not** the incremental size of the snapshot. This is the full
-        snapshot size and represents the size of all the blocks that were
-        written to the source volume at the time the snapshot was created.
+        This is **not** the incremental size of the snapshot. This is the
+        full snapshot size and represents the size of all the blocks that
+        were written to the source volume at the time the snapshot was
+        created.
     """
     associated_kms_keys: list[AssociatedKmsKey] | None = ...
     """The additional KMS keys that are associated with the snapshot."""
@@ -6154,8 +6069,8 @@ class SpotFleetLaunchSpecification(_SerdeShape):
     """
     Describes the launch specification for one or more Spot Instances. If
     you include On-Demand capacity in your fleet request or want to specify
-    an EFA network device, you can't use `SpotFleetLaunchSpecification`;
-    you must use
+    an EFA network device, you can't use `SpotFleetLaunchSpecification`; you
+    must use
     [LaunchTemplateConfig](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_LaunchTemplateConfig.html).
     """
 
@@ -6196,9 +6111,9 @@ class SpotFleetLaunchSpecification(_SerdeShape):
     The network interfaces.
 
     Note:
-        `SpotFleetLaunchSpecification` does not support Elastic Fabric Adapter
-        (EFA). You must use
-        [LaunchTemplateConfig](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_LaunchTemplateConfig.html)
+        `SpotFleetLaunchSpecification` does not support Elastic Fabric
+        Adapter (EFA). You must use
+    [LaunchTemplateConfig](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_LaunchTemplateConfig.html)
         instead.
     """
     placement: SpotPlacement | None = ...
@@ -6218,14 +6133,14 @@ class SpotFleetLaunchSpecification(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     subnet_id: str | None = ...
     """
     The IDs of the subnets in which to launch the instances. To specify
     multiple subnets, separate them using commas; for example,
-    \"subnet-1234abcdeexample1, subnet-0987cdef6example2\".
+    "subnet-1234abcdeexample1, subnet-0987cdef6example2".
 
     If you specify a network interface, you must specify any subnets as part
     of the network interface instead of using this parameter.
@@ -6248,11 +6163,11 @@ class SpotFleetLaunchSpecification(_SerdeShape):
 
     Note:
         When specifying weights, the price used in the `lowestPrice` and
-        `priceCapacityOptimized` allocation strategies is per *unit* hour (where
-        the instance price is divided by the specified weight). However, if all
-        the specified weights are above the requested `TargetCapacity`,
-        resulting in only 1 instance being launched, the price used is per
-        *instance* hour.
+        `priceCapacityOptimized` allocation strategies is per *unit* hour
+        (where the instance price is divided by the specified weight).
+        However, if all the specified weights are above the requested
+        `TargetCapacity`, resulting in only 1 instance being launched, the
+        price used is per *instance* hour.
     """
     tag_specifications: list[SpotFleetTagSpecification] | None = ...
     """The tags to apply during creation."""
@@ -6322,9 +6237,9 @@ class SpotFleetLaunchSpecificationDict(TypedDict, total=False):
     The network interfaces.
 
     Note:
-        `SpotFleetLaunchSpecification` does not support Elastic Fabric Adapter
-        (EFA). You must use
-        [LaunchTemplateConfig](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_LaunchTemplateConfig.html)
+        `SpotFleetLaunchSpecification` does not support Elastic Fabric
+        Adapter (EFA). You must use
+    [LaunchTemplateConfig](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_LaunchTemplateConfig.html)
         instead.
     """
     placement: SpotPlacement | SpotPlacementDict | None
@@ -6344,14 +6259,14 @@ class SpotFleetLaunchSpecificationDict(TypedDict, total=False):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     subnet_id: str | None
     """
     The IDs of the subnets in which to launch the instances. To specify
     multiple subnets, separate them using commas; for example,
-    \"subnet-1234abcdeexample1, subnet-0987cdef6example2\".
+    "subnet-1234abcdeexample1, subnet-0987cdef6example2".
 
     If you specify a network interface, you must specify any subnets as part
     of the network interface instead of using this parameter.
@@ -6374,11 +6289,11 @@ class SpotFleetLaunchSpecificationDict(TypedDict, total=False):
 
     Note:
         When specifying weights, the price used in the `lowestPrice` and
-        `priceCapacityOptimized` allocation strategies is per *unit* hour (where
-        the instance price is divided by the specified weight). However, if all
-        the specified weights are above the requested `TargetCapacity`,
-        resulting in only 1 instance being launched, the price used is per
-        *instance* hour.
+        `priceCapacityOptimized` allocation strategies is per *unit* hour
+        (where the instance price is divided by the specified weight).
+        However, if all the specified weights are above the requested
+        `TargetCapacity`, resulting in only 1 instance being launched, the
+        price used is per *instance* hour.
     """
     tag_specifications: (
         Sequence[SpotFleetTagSpecification | SpotFleetTagSpecificationDict] | None
@@ -6494,8 +6409,9 @@ class SpotFleetRequestConfigData(_SerdeShape):
     lowestPrice (not recommended)
 
     :   Warning:
-        We don't recommend the `lowestPrice` allocation strategy because it
-        has the highest risk of interruption for your Spot Instances.
+            We don't recommend the `lowestPrice` allocation strategy because
+            it has the highest risk of interruption for your Spot Instances.
+
         Spot Fleet requests instances from the lowest priced Spot Instance
         pool that has available capacity. If the lowest priced pool doesn't
         have available capacity, the Spot Instances come from the next
@@ -6570,8 +6486,8 @@ class SpotFleetRequestConfigData(_SerdeShape):
 
     Note:
         If an AMI specified in a launch specification is deregistered or
-        disabled, no new instances can be launched from the AMI. For fleets of
-        type `maintain`, the target capacity will not be maintained.
+        disabled, no new instances can be launched from the AMI. For fleets
+        of type `maintain`, the target capacity will not be maintained.
     """
     launch_template_configs: list[LaunchTemplateConfig] | None = ...
     """
@@ -6588,8 +6504,8 @@ class SpotFleetRequestConfigData(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     target_capacity: int | None = ...
     """
@@ -6615,19 +6531,19 @@ class SpotFleetRequestConfigData(_SerdeShape):
     fleet cost does not exceed your budget. If you set a maximum price per
     hour for the On-Demand Instances and Spot Instances in your request,
     Spot Fleet will launch instances until it reaches the maximum amount
-    you're willing to pay. When the maximum amount you're willing to pay
-    is reached, the fleet stops launching instances even if it hasn't met
-    the target capacity.
+    you're willing to pay. When the maximum amount you're willing to pay is
+    reached, the fleet stops launching instances even if it hasn’t met the
+    target capacity.
 
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `onDemandMaxTotalPrice`
-        does not account for surplus credits, and, if you use surplus credits,
-        your final cost might be higher than what you specified for
-        `onDemandMaxTotalPrice`. For more information, see [Surplus credits can
-        incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `onDemandMaxTotalPrice` does not account for surplus credits, and,
+        if you use surplus credits, your final cost might be higher than
+        what you specified for `onDemandMaxTotalPrice`. For more
+        information, see [Surplus credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
     spot_max_total_price: str | None = ...
@@ -6638,19 +6554,19 @@ class SpotFleetRequestConfigData(_SerdeShape):
     your fleet cost does not exceed your budget. If you set a maximum price
     per hour for the On-Demand Instances and Spot Instances in your request,
     Spot Fleet will launch instances until it reaches the maximum amount
-    you're willing to pay. When the maximum amount you're willing to pay
-    is reached, the fleet stops launching instances even if it hasn't met
-    the target capacity.
+    you're willing to pay. When the maximum amount you're willing to pay is
+    reached, the fleet stops launching instances even if it hasn’t met the
+    target capacity.
 
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `spotMaxTotalPrice` does
-        not account for surplus credits, and, if you use surplus credits, your
-        final cost might be higher than what you specified for
-        `spotMaxTotalPrice`. For more information, see [Surplus credits can
-        incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `spotMaxTotalPrice` does not account for surplus credits, and, if
+        you use surplus credits, your final cost might be higher than what
+        you specified for `spotMaxTotalPrice`. For more information, see
+        [Surplus credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
     terminate_instances_with_expiration: bool | None = ...
@@ -6735,9 +6651,9 @@ class SpotFleetRequestConfigData(_SerdeShape):
     in the [launch
     template](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html#create-launch-template)
     (valid only if you use `LaunchTemplateConfigs`) or in the
-    ` `[`SpotFleetTagSpecification`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotFleetTagSpecification.html)` `
-    (valid only if you use `LaunchSpecifications`). For information about
-    tagging after launch, see [Tag your
+    ` SpotFleetTagSpecification ` (valid only if you use
+    `LaunchSpecifications`). For information about tagging after launch, see
+    [Tag your
     resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html#tag-resources).
     """
 
@@ -6787,8 +6703,9 @@ class SpotFleetRequestConfigDataDict(TypedDict, total=False):
     lowestPrice (not recommended)
 
     :   Warning:
-        We don't recommend the `lowestPrice` allocation strategy because it
-        has the highest risk of interruption for your Spot Instances.
+            We don't recommend the `lowestPrice` allocation strategy because
+            it has the highest risk of interruption for your Spot Instances.
+
         Spot Fleet requests instances from the lowest priced Spot Instance
         pool that has available capacity. If the lowest priced pool doesn't
         have available capacity, the Spot Instances come from the next
@@ -6867,8 +6784,8 @@ class SpotFleetRequestConfigDataDict(TypedDict, total=False):
 
     Note:
         If an AMI specified in a launch specification is deregistered or
-        disabled, no new instances can be launched from the AMI. For fleets of
-        type `maintain`, the target capacity will not be maintained.
+        disabled, no new instances can be launched from the AMI. For fleets
+        of type `maintain`, the target capacity will not be maintained.
     """
     launch_template_configs: (
         Sequence[LaunchTemplateConfig | LaunchTemplateConfigDict] | None
@@ -6887,8 +6804,8 @@ class SpotFleetRequestConfigDataDict(TypedDict, total=False):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     target_capacity: int | None
     """
@@ -6914,19 +6831,19 @@ class SpotFleetRequestConfigDataDict(TypedDict, total=False):
     fleet cost does not exceed your budget. If you set a maximum price per
     hour for the On-Demand Instances and Spot Instances in your request,
     Spot Fleet will launch instances until it reaches the maximum amount
-    you're willing to pay. When the maximum amount you're willing to pay
-    is reached, the fleet stops launching instances even if it hasn't met
-    the target capacity.
+    you're willing to pay. When the maximum amount you're willing to pay is
+    reached, the fleet stops launching instances even if it hasn’t met the
+    target capacity.
 
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `onDemandMaxTotalPrice`
-        does not account for surplus credits, and, if you use surplus credits,
-        your final cost might be higher than what you specified for
-        `onDemandMaxTotalPrice`. For more information, see [Surplus credits can
-        incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `onDemandMaxTotalPrice` does not account for surplus credits, and,
+        if you use surplus credits, your final cost might be higher than
+        what you specified for `onDemandMaxTotalPrice`. For more
+        information, see [Surplus credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
     spot_max_total_price: str | None
@@ -6937,19 +6854,19 @@ class SpotFleetRequestConfigDataDict(TypedDict, total=False):
     your fleet cost does not exceed your budget. If you set a maximum price
     per hour for the On-Demand Instances and Spot Instances in your request,
     Spot Fleet will launch instances until it reaches the maximum amount
-    you're willing to pay. When the maximum amount you're willing to pay
-    is reached, the fleet stops launching instances even if it hasn't met
-    the target capacity.
+    you're willing to pay. When the maximum amount you're willing to pay is
+    reached, the fleet stops launching instances even if it hasn’t met the
+    target capacity.
 
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `spotMaxTotalPrice` does
-        not account for surplus credits, and, if you use surplus credits, your
-        final cost might be higher than what you specified for
-        `spotMaxTotalPrice`. For more information, see [Surplus credits can
-        incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `spotMaxTotalPrice` does not account for surplus credits, and, if
+        you use surplus credits, your final cost might be higher than what
+        you specified for `spotMaxTotalPrice`. For more information, see
+        [Surplus credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
     terminate_instances_with_expiration: bool | None
@@ -7034,9 +6951,9 @@ class SpotFleetRequestConfigDataDict(TypedDict, total=False):
     in the [launch
     template](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html#create-launch-template)
     (valid only if you use `LaunchTemplateConfigs`) or in the
-    ` `[`SpotFleetTagSpecification`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotFleetTagSpecification.html)` `
-    (valid only if you use `LaunchSpecifications`). For information about
-    tagging after launch, see [Tag your
+    ` SpotFleetTagSpecification ` (valid only if you use
+    `LaunchSpecifications`). For information about tagging after launch, see
+    [Tag your
     resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html#tag-resources).
     """
 
@@ -7048,8 +6965,7 @@ class SpotFleetTagSpecification(_SerdeShape):
     """
     The type of resource. Currently, the only resource type that is
     supported is `instance`. To tag the Spot Fleet request on creation, use
-    the `TagSpecifications` parameter in
-    ` `[`SpotFleetRequestConfigData`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotFleetRequestConfigData.html)` `.
+    the `TagSpecifications` parameter in ` SpotFleetRequestConfigData `.
     """
     tags: list[Tag] | None = ...
     """The tags."""
@@ -7061,8 +6977,7 @@ class SpotFleetTagSpecificationDict(TypedDict, total=False):
     """
     The type of resource. Currently, the only resource type that is
     supported is `instance`. To tag the Spot Fleet request on creation, use
-    the `TagSpecifications` parameter in
-    ` `[`SpotFleetRequestConfigData`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotFleetRequestConfigData.html)` `.
+    the `TagSpecifications` parameter in ` SpotFleetRequestConfigData `.
     """
     tags: Sequence[Tag | TagDict] | None
     """The tags."""
@@ -7131,8 +7046,8 @@ class SpotInstanceRequest(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     state: str | None = ...
     """
@@ -7162,7 +7077,6 @@ class SpotInstanceRequest(_SerdeShape):
     - For a persistent request, the request remains active until the
       `validUntil` date and time is reached. Otherwise, the request remains
       active until you cancel it.
-
     - For a one-time request, the request remains active until all instances
       launch, the request is canceled, or the `validUntil` date and time is
       reached. By default, the request is valid for 7 days from the date the
@@ -7244,14 +7158,15 @@ class SpotMarketOptions(_SerdeShape):
 
     max_price: str | None = ...
     """
-    The maximum hourly price that you're willing to pay for a Spot
-    Instance. We do not recommend using this parameter because it can lead
-    to increased interruptions. If you do not specify this parameter, you
-    will pay the current Spot price.
+    The maximum hourly price that you're willing to pay for a Spot Instance.
+    We do not recommend using this parameter because it can lead to
+    increased interruptions. If you do not specify this parameter, you will
+    pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your Spot Instances will be interrupted
-        more frequently than if you do not specify this parameter.
+        If you specify a maximum price, your Spot Instances will be
+        interrupted more frequently than if you do not specify this
+        parameter.
 
         If you specify a maximum price, it must be more than USD $0.001.
         Specifying a value below USD $0.001 will result in an
@@ -7275,7 +7190,6 @@ class SpotMarketOptions(_SerdeShape):
     - For a persistent request, the request remains active until the
       `ValidUntil` date and time is reached. Otherwise, the request remains
       active until you cancel it.
-
     - For a one-time request, `ValidUntil` is not supported. The request
       remains active until all instances launch or you cancel the request.
     """
@@ -7284,14 +7198,14 @@ class SpotMarketOptions(_SerdeShape):
     The behavior when a Spot Instance is interrupted.
 
     If `Configured` (for
-    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html)
-    ) is set to `true`, the `InstanceInterruptionBehavior` parameter is
+    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html))
+    is set to `true`, the `InstanceInterruptionBehavior` parameter is
     automatically set to `hibernate`. If you set it to `stop` or
     `terminate`, you'll get an error.
 
     If `Configured` (for
-    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html)
-    ) is set to `false` or `null`, the `InstanceInterruptionBehavior`
+    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html))
+    is set to `false` or `null`, the `InstanceInterruptionBehavior`
     parameter is automatically set to `terminate`. You can also set it to
     `stop` or `hibernate`.
 
@@ -7305,14 +7219,15 @@ class SpotMarketOptionsDict(TypedDict, total=False):
 
     max_price: str | None
     """
-    The maximum hourly price that you're willing to pay for a Spot
-    Instance. We do not recommend using this parameter because it can lead
-    to increased interruptions. If you do not specify this parameter, you
-    will pay the current Spot price.
+    The maximum hourly price that you're willing to pay for a Spot Instance.
+    We do not recommend using this parameter because it can lead to
+    increased interruptions. If you do not specify this parameter, you will
+    pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your Spot Instances will be interrupted
-        more frequently than if you do not specify this parameter.
+        If you specify a maximum price, your Spot Instances will be
+        interrupted more frequently than if you do not specify this
+        parameter.
 
         If you specify a maximum price, it must be more than USD $0.001.
         Specifying a value below USD $0.001 will result in an
@@ -7336,7 +7251,6 @@ class SpotMarketOptionsDict(TypedDict, total=False):
     - For a persistent request, the request remains active until the
       `ValidUntil` date and time is reached. Otherwise, the request remains
       active until you cancel it.
-
     - For a one-time request, `ValidUntil` is not supported. The request
       remains active until all instances launch or you cancel the request.
     """
@@ -7345,14 +7259,14 @@ class SpotMarketOptionsDict(TypedDict, total=False):
     The behavior when a Spot Instance is interrupted.
 
     If `Configured` (for
-    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html)
-    ) is set to `true`, the `InstanceInterruptionBehavior` parameter is
+    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html))
+    is set to `true`, the `InstanceInterruptionBehavior` parameter is
     automatically set to `hibernate`. If you set it to `stop` or
     `terminate`, you'll get an error.
 
     If `Configured` (for
-    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html)
-    ) is set to `false` or `null`, the `InstanceInterruptionBehavior`
+    [`HibernationOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_HibernationOptionsRequest.html))
+    is set to `false` or `null`, the `InstanceInterruptionBehavior`
     parameter is automatically set to `terminate`. You can also set it to
     `stop` or `hibernate`.
 
@@ -7408,8 +7322,10 @@ class SpotOptions(_SerdeShape):
     lowest-price (not recommended)
 
     :   Warning:
-        We don't recommend the `lowest-price` allocation strategy because
-        it has the highest risk of interruption for your Spot Instances.
+            We don't recommend the `lowest-price` allocation strategy
+            because it has the highest risk of interruption for your Spot
+            Instances.
+
         EC2 Fleet requests instances from the lowest priced Spot Instance
         pool that has available capacity. If the lowest priced pool doesn't
         have available capacity, the Spot Instances come from the next
@@ -7486,16 +7402,19 @@ class SpotOptions(_SerdeShape):
     pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your Spot Instances will be interrupted
-        more frequently than if you do not specify this parameter.
+        If you specify a maximum price, your Spot Instances will be
+        interrupted more frequently than if you do not specify this
+        parameter.
+
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `maxTotalPrice` does not
-        account for surplus credits, and, if you use surplus credits, your final
-        cost might be higher than what you specified for `maxTotalPrice`. For
-        more information, see [Surplus credits can incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `maxTotalPrice` does not account for surplus credits, and, if you
+        use surplus credits, your final cost might be higher than what you
+        specified for `maxTotalPrice`. For more information, see [Surplus
+        credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -7546,8 +7465,10 @@ class SpotOptionsRequest(_SerdeShape):
     lowest-price (not recommended)
 
     :   Warning:
-        We don't recommend the `lowest-price` allocation strategy because
-        it has the highest risk of interruption for your Spot Instances.
+            We don't recommend the `lowest-price` allocation strategy
+            because it has the highest risk of interruption for your Spot
+            Instances.
+
         EC2 Fleet requests instances from the lowest priced Spot Instance
         pool that has available capacity. If the lowest priced pool doesn't
         have available capacity, the Spot Instances come from the next
@@ -7623,16 +7544,19 @@ class SpotOptionsRequest(_SerdeShape):
     pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your Spot Instances will be interrupted
-        more frequently than if you do not specify this parameter.
+        If you specify a maximum price, your Spot Instances will be
+        interrupted more frequently than if you do not specify this
+        parameter.
+
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `MaxTotalPrice` does not
-        account for surplus credits, and, if you use surplus credits, your final
-        cost might be higher than what you specified for `MaxTotalPrice`. For
-        more information, see [Surplus credits can incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `MaxTotalPrice` does not account for surplus credits, and, if you
+        use surplus credits, your final cost might be higher than what you
+        specified for `MaxTotalPrice`. For more information, see [Surplus
+        credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -7682,8 +7606,10 @@ class SpotOptionsRequestDict(TypedDict, total=False):
     lowest-price (not recommended)
 
     :   Warning:
-        We don't recommend the `lowest-price` allocation strategy because
-        it has the highest risk of interruption for your Spot Instances.
+            We don't recommend the `lowest-price` allocation strategy
+            because it has the highest risk of interruption for your Spot
+            Instances.
+
         EC2 Fleet requests instances from the lowest priced Spot Instance
         pool that has available capacity. If the lowest priced pool doesn't
         have available capacity, the Spot Instances come from the next
@@ -7763,16 +7689,19 @@ class SpotOptionsRequestDict(TypedDict, total=False):
     pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your Spot Instances will be interrupted
-        more frequently than if you do not specify this parameter.
+        If you specify a maximum price, your Spot Instances will be
+        interrupted more frequently than if you do not specify this
+        parameter.
+
     Note:
-        If your fleet includes T instances that are configured as `unlimited`,
-        and if their average CPU usage exceeds the baseline utilization, you
-        will incur a charge for surplus credits. The `MaxTotalPrice` does not
-        account for surplus credits, and, if you use surplus credits, your final
-        cost might be higher than what you specified for `MaxTotalPrice`. For
-        more information, see [Surplus credits can incur
-        charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+        If your fleet includes T instances that are configured as
+        `unlimited`, and if their average CPU usage exceeds the baseline
+        utilization, you will incur a charge for surplus credits. The
+        `MaxTotalPrice` does not account for surplus credits, and, if you
+        use surplus credits, your final cost might be higher than what you
+        specified for `MaxTotalPrice`. For more information, see [Surplus
+        credits can incur
+    charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
         in the *Amazon EC2 User Guide*.
     """
 
@@ -7784,8 +7713,8 @@ class SpotPlacement(_SerdeShape):
     """
     The Availability Zone. For example, `us-east-2a`.
 
-    [Spot Fleet only] To specify multiple Availability Zones, separate
-    them using commas; for example, \"`us-east-2a`, `us-east-2b`\".
+    [Spot Fleet only] To specify multiple Availability Zones, separate them
+    using commas; for example, "`us-east-2a`, `us-east-2b`".
 
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
     the request, but not both.
@@ -7802,8 +7731,8 @@ class SpotPlacement(_SerdeShape):
     """
     The ID of the Availability Zone. For example, `use2-az1`.
 
-    [Spot Fleet only] To specify multiple Availability Zones, separate
-    them using commas; for example, \"`use2-az1`, `use2-bz1`\".
+    [Spot Fleet only] To specify multiple Availability Zones, separate them
+    using commas; for example, "`use2-az1`, `use2-bz1`".
 
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
     the request, but not both.
@@ -7816,8 +7745,8 @@ class SpotPlacementDict(TypedDict, total=False):
     """
     The Availability Zone. For example, `us-east-2a`.
 
-    [Spot Fleet only] To specify multiple Availability Zones, separate
-    them using commas; for example, \"`us-east-2a`, `us-east-2b`\".
+    [Spot Fleet only] To specify multiple Availability Zones, separate them
+    using commas; for example, "`us-east-2a`, `us-east-2b`".
 
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
     the request, but not both.
@@ -7834,8 +7763,8 @@ class SpotPlacementDict(TypedDict, total=False):
     """
     The ID of the Availability Zone. For example, `use2-az1`.
 
-    [Spot Fleet only] To specify multiple Availability Zones, separate
-    them using commas; for example, \"`use2-az1`, `use2-bz1`\".
+    [Spot Fleet only] To specify multiple Availability Zones, separate them
+    using commas; for example, "`use2-az1`, `use2-bz1`".
 
     Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in
     the request, but not both.
@@ -7871,8 +7800,8 @@ class SpotPrice(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
 
     availability_zone: str | None = ...
@@ -7891,8 +7820,8 @@ class SpotPrice(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     timestamp: datetime | None = ...
     """
@@ -8044,9 +7973,7 @@ class StartDeclarativePoliciesReportInput(_SerdeShape):
     Format:
 
     - For root: `r-ab12`
-
     - For OU: `ou-ab12-cdef1234`
-
     - For account: `123456789012`
     """
     tag_specifications: list[TagSpecification] | None = ...
@@ -8076,9 +8003,7 @@ class StartDeclarativePoliciesReportInputDict(TypedDict, total=False):
     Format:
 
     - For root: `r-ab12`
-
     - For OU: `ou-ab12-cdef1234`
-
     - For account: `123456789012`
     """
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
@@ -8361,41 +8286,30 @@ class StateReason(_SerdeShape):
 
     - `Server.InsufficientInstanceCapacity`: There was insufficient capacity
       available to satisfy the launch request.
-
     - `Server.InternalError`: An internal error caused the instance to
       terminate during launch.
-
     - `Server.ScheduledStop`: The instance was stopped due to a scheduled
       retirement.
-
     - `Server.SpotInstanceShutdown`: The instance was stopped because the
       number of Spot requests with a maximum price equal to or higher than
       the Spot price exceeded available capacity or because of an increase
       in the Spot price.
-
     - `Server.SpotInstanceTermination`: The instance was terminated because
       the number of Spot requests with a maximum price equal to or higher
       than the Spot price exceeded available capacity or because of an
       increase in the Spot price.
-
     - `Client.InstanceInitiatedShutdown`: The instance was shut down from
       the operating system of the instance.
-
     - `Client.InstanceTerminated`: The instance was terminated or rebooted
       during AMI creation.
-
     - `Client.InternalError`: A client error caused the instance to
       terminate during launch.
-
     - `Client.InvalidSnapshot.NotFound`: The specified snapshot was not
       found.
-
     - `Client.UserInitiatedHibernate`: Hibernation was initiated on the
       instance.
-
     - `Client.UserInitiatedShutdown`: The instance was shut down using the
       Amazon EC2 API.
-
     - `Client.VolumeLimitExceeded`: The limit on the number of EBS volumes
       or total storage was exceeded. Decrease usage or request an increase
       in your account limits.
@@ -8445,8 +8359,8 @@ class StopInstancesInput(_SerdeShape):
 
     Warning:
         Bypassing the graceful OS shutdown might result in data loss or
-        corruption (for example, memory contents not flushed to disk or loss of
-        in-flight IOs) or skipped shutdown scripts.
+        corruption (for example, memory contents not flushed to disk or loss
+        of in-flight IOs) or skipped shutdown scripts.
 
     Default: `false`
     """
@@ -8496,8 +8410,8 @@ class StopInstancesInputDict(TypedDict, total=False):
 
     Warning:
         Bypassing the graceful OS shutdown might result in data loss or
-        corruption (for example, memory contents not flushed to disk or loss of
-        in-flight IOs) or skipped shutdown scripts.
+        corruption (for example, memory contents not flushed to disk or loss
+        of in-flight IOs) or skipped shutdown scripts.
 
     Default: `false`
     """
@@ -8654,8 +8568,7 @@ class Subnet(_SerdeShape):
     (EVS). Possible values are `Elastic VMware Service` or no value. For
     more information about Amazon EVS, see [*Amazon Elastic VMware Service
     API
-    Reference*](https://docs.aws.amazon.com/evs/latest/APIReference/Welcome.html)
-    .
+    Reference*](https://docs.aws.amazon.com/evs/latest/APIReference/Welcome.html).
     """
     network_firewall_connectivity_type: str | None = ...
     """
@@ -8665,24 +8578,20 @@ class Subnet(_SerdeShape):
 
     - `az-unsupported`: The firewall doesn't support the subnet's
       Availability Zone, so it doesn't inspect traffic for the subnet.
-
     - `bidirectional`: Provides bidirectional internet connectivity to every
       network interface that has a public IP association. Any network
       interface without a public IP cannot communicate with the internet
       unless a NAT device is explicitly inserted in the path. All inbound
       and outbound traffic is inspected against your firewall rules.
-
     - `exclude`: The firewall doesn't inspect traffic for the subnet. The
       subnet bypasses the firewall, and its traffic passes directly through
       the internet gateway.
-
     - `flexible`: Sets the connectivity for each network interface in the
       subnet based on whether it is associated with a public IP address. A
       network interface with a public IP address gets bidirectional internet
       connectivity. A network interface without a public IP address gets
       outbound-only connectivity. All traffic is inspected against your
       firewall rules.
-
     - `outbound-only`: Provides egress-only connectivity for all network
       interfaces in the subnet. All outbound traffic and inbound responses
       are inspected against your firewall rules. Unsolicited inbound
@@ -8696,7 +8605,6 @@ class Subnet(_SerdeShape):
 
     - `failed`: The underlying infrastructure to support the subnet failed
       to provision as expected.
-
     - `failed-insufficient-capacity`: The underlying infrastructure to
       support the subnet failed to provision due to a shortage of EC2
       instance capacity.

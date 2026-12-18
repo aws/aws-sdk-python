@@ -380,10 +380,9 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
         effective dates of a cost category that's defined in the account.
 
         You have the option to use `EffectiveOn` to return a cost category
-        that's active on a specific date. If there's no `EffectiveOn`
-        specified, you see a Cost Category that's effective on the current
-        date. If cost category is still effective, `EffectiveEnd` is omitted in
-        the response.
+        that's active on a specific date. If there's no `EffectiveOn` specified,
+        you see a Cost Category that's effective on the current date. If cost
+        category is still effective, `EffectiveEnd` is omitted in the response.
 
         Args:
             plugins:
@@ -425,8 +424,8 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
     ) -> GetAnomaliesOutput:
         """
         Retrieves all of the cost anomalies detected on your account during the
-        time period that's specified by the `DateInterval` object. Anomalies
-        are available for up to 90 days.
+        time period that's specified by the `DateInterval` object. Anomalies are
+        available for up to 90 days.
 
         Args:
             plugins:
@@ -1016,7 +1015,7 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
             This is an opt-in only feature. You can enable this feature from the
             Cost Explorer Settings page. For information about how to access the
             Settings page, see [Controlling Access for Cost
-            Explorer](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-access.html)
+        Explorer](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-access.html)
             in the *Billing and Cost Management User Guide*.
 
         Args:
@@ -1061,8 +1060,8 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
         Retrieves an array of cost category names and values incurred cost.
 
         Note:
-            If some cost category names and values are not associated with any cost,
-            they will not be returned by this API.
+            If some cost category names and values are not associated with any
+            cost, they will not be returned by this API.
 
         Args:
             plugins:
@@ -1314,27 +1313,16 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
         usage by the following dimensions:
 
         - AZ
-
         - CACHE_ENGINE
-
         - DATABASE_ENGINE
-
         - DEPLOYMENT_OPTION
-
         - INSTANCE_TYPE
-
         - INSTANCE_TYPE_FAMILY
-
         - LINKED_ACCOUNT
-
         - PLATFORM
-
         - REGION
-
         - SERVICE
-
         - TAG
-
         - TENANCY
 
         The dimensions that you can use depend on the service in the `SERVICE`
@@ -1738,18 +1726,15 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
         """
         Retrieves the Savings Plans covered for your account. This enables you
         to see how much of your cost is covered by a Savings Plan. An
-        organization's management account can see the coverage of the associated
+        organization’s management account can see the coverage of the associated
         member accounts. The filter supports dimensions and cost categories,
         combined with one level of `And` or `Not`. For details, see `Filter`.
         For any time period, you can filter data for Savings Plans usage with
         the following dimensions:
 
         - `LINKED_ACCOUNT`
-
         - `REGION`
-
         - `SERVICE`
-
         - `INSTANCE_TYPE_FAMILY`
 
         To determine valid values for a dimension, use the `GetDimensionValues`
@@ -2496,7 +2481,7 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
         effective dates of all cost categories defined in the account. You have
         the option to use `EffectiveOn` and `SupportedResourceTypes` to return a
         list of cost categories that were active on a specific date. If there is
-        no `EffectiveOn` specified, you'll see cost categories that are
+        no `EffectiveOn` specified, you’ll see cost categories that are
         effective on the current date. If cost category is still effective,
         `EffectiveEnd` is omitted in the response. `ListCostCategoryDefinitions`
         supports pagination. The request can have a `MaxResults` range up to
@@ -2616,13 +2601,13 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
         account. You have the option to use `CostCategoryArn` to get the
         association for a specific cost category. For benefit level sharing, the
         resource ARN is
-        `arn:aws:billing::``<accountid>`{=html}`:benefitlevelsharing/``<ri|sp>`{=html}`/``<benefitid>`{=html}`/``<prioritized|restricted>`{=html}
+        `arn:aws:billing::<accountId>:benefitlevelsharing/<ri|sp>/<benefitId>/<prioritized|restricted>`
         or
-        `arn:aws:billing::``<payeraccountid>`{=html}`:benefitlevelsharing/credit/``<creditid>`{=html}.
-        For a Reserved Instance, `<accountid>`{=html} is the management account.
-        For a Savings Plan, it's the account that owns the Savings Plan. For
-        benefit group sharing, the resource ARN is
-        `arn:aws:billing::``<payeraccountid>`{=html}`:benefitgroupsharing/``<risp|credit>`{=html}`/``<payeraccountid>`{=html}.
+        `arn:aws:billing::<payerAccountId>:benefitlevelsharing/credit/<creditId>`.
+        For a Reserved Instance, `<accountId>` is the management account. For a
+        Savings Plan, it's the account that owns the Savings Plan. For benefit
+        group sharing, the resource ARN is
+        `arn:aws:billing::<payerAccountId>:benefitgroupsharing/<risp|credit>/<payerAccountId>`.
         `ListCostCategoryResourceAssociations` supports pagination. The request
         can have a `MaxResults` range up to 100.
 
@@ -2754,7 +2739,8 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
                 invocations.
 
         Returns:
-            An instance of `ListSavingsPlansPurchaseRecommendationGenerationOutput`.
+            An instance of
+            `ListSavingsPlansPurchaseRecommendationGenerationOutput`.
         """
 
     def list_savings_plans_purchase_recommendation_generation(
@@ -3057,7 +3043,8 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
 
         Note:
             `StartSavingsPlansPurchaseRecommendationGeneration` has no request
-            syntax because no input parameters are needed to support this operation.
+            syntax because no input parameters are needed to support this
+            operation.
 
         Args:
             plugins:
@@ -3067,7 +3054,8 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
                 invocations.
 
         Returns:
-            An instance of `StartSavingsPlansPurchaseRecommendationGenerationOutput`.
+            An instance of
+            `StartSavingsPlansPurchaseRecommendationGenerationOutput`.
         """
 
     def start_savings_plans_purchase_recommendation_generation(
@@ -3245,7 +3233,7 @@ class CostExplorerClient(AwsClient[CostExplorerConfig]):
         Note:
             The JSON below describes the generic construct for each type. See
             [Request
-            Parameters](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_UpdateAnomalySubscription.html#API_UpdateAnomalySubscription_RequestParameters)
+        Parameters](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_UpdateAnomalySubscription.html#API_UpdateAnomalySubscription_RequestParameters)
             for possible values as they apply to `AnomalySubscription`.
 
         Args:

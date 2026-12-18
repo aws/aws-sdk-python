@@ -8,11 +8,9 @@ from . import schemas
 
 
 n0 = "com.amazonaws.transfer"
-_SPKB = "SshPublicKeyBody"
 _m = "member"
 _R = "Role"
 _HD = "HomeDirectory"
-_sm = "smithy.api#required"
 _D = "Description"
 _sV = "smithy.api#enumValue"
 _PI = "ProfileId"
@@ -25,9 +23,9 @@ _smit = "smithy.api#output"
 _A = "Arn"
 _MR = "MaxResults"
 _NT = "NextToken"
-_smith = "smithy.api#sensitive"
 _AIs = "As2Id"
 _Ce = "Certificate"
+_CIe = "CertificateIds"
 _Ty = "Type"
 _CIo = "ConnectorId"
 _SIec = "SecretId"
@@ -61,6 +59,7 @@ _SSOt = "S3StorageOptions"
 _SLD = "StructuredLogDestinations"
 _WI = "WorkflowId"
 _WDo = "WorkflowDetails"
+_SPKB = "SshPublicKeyBody"
 _UN = "UserName"
 _Vp = "Vpc"
 _ICC = "IdentityCenterConfig"
@@ -79,6 +78,7 @@ _SMe = "ServiceMetadata"
 _IFLn = "InitialFileLocation"
 _HKF = "HostKeyFingerprint"
 _STto = "StorageType"
+_DPe = "DescribedProfile"
 _Fi = "Fips"
 _SPP = "SecurityPolicyProtocol"
 _SPPe = "SecurityPolicyProtocols"
@@ -226,16 +226,24 @@ _LFTRO = "ListFileTransferResultsOutput"
 _cLFTRRo = "com.amazonaws.transfer#ListFileTransferResultsResponse"
 _FTR = "FileTransferResults"
 _LFTR = "ListFileTransferResults"
-_LHKI = "ListHostKeysInput"
-_cLHKR = "com.amazonaws.transfer#ListHostKeysRequest"
-_LHKO = "ListHostKeysOutput"
-_cLHKRo = "com.amazonaws.transfer#ListHostKeysResponse"
-_HKo = "HostKeys"
-_LHKis = "ListHostKeys"
-
-DATE_IMPORTED: StaticSchema = (4, n0, _DIa, 0)
 
 HOST_KEY_FINGERPRINT: StaticSchema = (3, n0, _HKF, 0)
+
+DESCRIBED_PROFILE: StaticSchema = (
+    18,
+    n0,
+    _DPe,
+    0,
+    (_A, _PI, _PT, _AIs, _CIe, _Ta),
+    (
+        (lambda: schemas.ARN, 1),
+        (lambda: schemas.PROFILE_ID, 0),
+        (lambda: schemas.PROFILE_TYPE, 0),
+        (lambda: schemas.AS2_ID, 0),
+        (lambda: schemas.CERTIFICATE_IDS, 0),
+        (lambda: schemas.TAGS, 0),
+    ),
+)
 
 FIPS: StaticSchema = (2, n0, _Fi, 0)
 
@@ -378,7 +386,7 @@ SSH_PUBLIC_KEY: StaticSchema = (
     0,
     (_DIa, _SPKB, _SPKI),
     (
-        (DATE_IMPORTED, 1),
+        (lambda: schemas.DATE_IMPORTED, 1),
         (lambda: schemas.SSH_PUBLIC_KEY_BODY, 1),
         (lambda: schemas.SSH_PUBLIC_KEY_ID, 1),
     ),
@@ -587,7 +595,7 @@ DESCRIBE_PROFILE_OUTPUT: StaticSchema = (
     _DPOe,
     {_sSI: _cDPRom, _smit: None},
     (_Prof,),
-    ((lambda: schemas.DESCRIBED_PROFILE, 1),),
+    ((DESCRIBED_PROFILE, 1),),
 )
 
 DESCRIBE_PROFILE: StaticOperationSchema = (
@@ -1067,7 +1075,7 @@ LISTED_HOST_KEY: StaticSchema = (
         (HOST_KEY_FINGERPRINT, 0),
         (lambda: schemas.HOST_KEY_DESCRIPTION, 0),
         (lambda: schemas.HOST_KEY_TYPE, 0),
-        (DATE_IMPORTED, 0),
+        (lambda: schemas.DATE_IMPORTED, 0),
         (lambda: schemas.HOST_KEY_STORAGE_TYPE, 0),
         (lambda: schemas.SECRET_ID, 0),
     ),
@@ -1242,48 +1250,6 @@ LIST_FILE_TRANSFER_RESULTS: StaticOperationSchema = (
     LIST_FILE_TRANSFER_RESULTS_OUTPUT,
     (
         lambda: schemas.INTERNAL_SERVICE_ERROR,
-        lambda: schemas.INVALID_REQUEST_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
-    ),
-)
-
-LIST_HOST_KEYS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LHKI,
-    {_sSI: _cLHKR, _smi: None},
-    (_MR, _NT, _SI),
-    (
-        (lambda: schemas.MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.SERVER_ID, 1),
-    ),
-)
-
-LIST_HOST_KEYS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LHKO,
-    {_sSI: _cLHKRo, _smit: None},
-    (_NT, _SI, _HKo),
-    (
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.SERVER_ID, 1),
-        (LISTED_HOST_KEYS, 1),
-    ),
-)
-
-LIST_HOST_KEYS: StaticOperationSchema = (
-    23,
-    n0,
-    _LHKis,
-    0,
-    LIST_HOST_KEYS_INPUT,
-    LIST_HOST_KEYS_OUTPUT,
-    (
-        lambda: schemas.INTERNAL_SERVICE_ERROR,
-        lambda: schemas.INVALID_NEXT_TOKEN_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,

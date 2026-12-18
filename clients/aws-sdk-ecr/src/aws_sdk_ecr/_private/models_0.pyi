@@ -378,8 +378,8 @@ class CreatePullThroughCacheRuleInput(_SerdeShape):
     registry.
 
     Warning:
-        There is always an assumed `/` applied to the end of the prefix. If you
-        specify `ecr-public` as the prefix, Amazon ECR treats that as
+        There is always an assumed `/` applied to the end of the prefix. If
+        you specify `ecr-public` as the prefix, Amazon ECR treats that as
         `ecr-public/`.
     """
     upstream_registry_url: str | None = ...
@@ -388,28 +388,19 @@ class CreatePullThroughCacheRuleInput(_SerdeShape):
     for the pull through cache rule. The following is the syntax to use for
     each supported upstream registry.
 
-    - Amazon ECR (`ecr`) --
-      `<accountid>`{=html}`.dkr.ecr.``<region>`{=html}`.amazonaws.com`
-
-    - Amazon ECR Public (`ecr-public`) -- `public.ecr.aws`
-
-    - Amazon ECR Public Premium (`ecr-public-premium`) --
+    - Amazon ECR (`ecr`) – `<accountId>.dkr.ecr.<region>.amazonaws.com`
+    - Amazon ECR Public (`ecr-public`) – `public.ecr.aws`
+    - Amazon ECR Public Premium (`ecr-public-premium`) –
       `ecr-premium.aws.com`, the registry endpoint for Amazon ECR Public
       Premium images
-
-    - Docker Hub (`docker-hub`) -- `registry-1.docker.io`
-
-    - GitHub Container Registry (`github-container-registry`) -- `ghcr.io`
-
-    - GitLab Container Registry (`gitlab-container-registry`) --
+    - Docker Hub (`docker-hub`) – `registry-1.docker.io`
+    - GitHub Container Registry (`github-container-registry`) – `ghcr.io`
+    - GitLab Container Registry (`gitlab-container-registry`) –
       `registry.gitlab.com`
-
-    - Kubernetes (`k8s`) -- `registry.k8s.io`
-
-    - Microsoft Azure Container Registry (`azure-container-registry`) --
-      `<custom>`{=html}`.azurecr.io`
-
-    - Quay (`quay`) -- `quay.io`
+    - Kubernetes (`k8s`) – `registry.k8s.io`
+    - Microsoft Azure Container Registry (`azure-container-registry`) –
+      `<custom>.azurecr.io`
+    - Quay (`quay`) – `quay.io`
     """
     registry_id: str | None = ...
     """
@@ -460,8 +451,8 @@ class CreatePullThroughCacheRuleInputDict(TypedDict, total=False):
     registry.
 
     Warning:
-        There is always an assumed `/` applied to the end of the prefix. If you
-        specify `ecr-public` as the prefix, Amazon ECR treats that as
+        There is always an assumed `/` applied to the end of the prefix. If
+        you specify `ecr-public` as the prefix, Amazon ECR treats that as
         `ecr-public/`.
     """
     upstream_registry_url: Required[str]
@@ -470,28 +461,19 @@ class CreatePullThroughCacheRuleInputDict(TypedDict, total=False):
     for the pull through cache rule. The following is the syntax to use for
     each supported upstream registry.
 
-    - Amazon ECR (`ecr`) --
-      `<accountid>`{=html}`.dkr.ecr.``<region>`{=html}`.amazonaws.com`
-
-    - Amazon ECR Public (`ecr-public`) -- `public.ecr.aws`
-
-    - Amazon ECR Public Premium (`ecr-public-premium`) --
+    - Amazon ECR (`ecr`) – `<accountId>.dkr.ecr.<region>.amazonaws.com`
+    - Amazon ECR Public (`ecr-public`) – `public.ecr.aws`
+    - Amazon ECR Public Premium (`ecr-public-premium`) –
       `ecr-premium.aws.com`, the registry endpoint for Amazon ECR Public
       Premium images
-
-    - Docker Hub (`docker-hub`) -- `registry-1.docker.io`
-
-    - GitHub Container Registry (`github-container-registry`) -- `ghcr.io`
-
-    - GitLab Container Registry (`gitlab-container-registry`) --
+    - Docker Hub (`docker-hub`) – `registry-1.docker.io`
+    - GitHub Container Registry (`github-container-registry`) – `ghcr.io`
+    - GitLab Container Registry (`gitlab-container-registry`) –
       `registry.gitlab.com`
-
-    - Kubernetes (`k8s`) -- `registry.k8s.io`
-
-    - Microsoft Azure Container Registry (`azure-container-registry`) --
-      `<custom>`{=html}`.azurecr.io`
-
-    - Quay (`quay`) -- `quay.io`
+    - Kubernetes (`k8s`) – `registry.k8s.io`
+    - Microsoft Azure Container Registry (`azure-container-registry`) –
+      `<custom>.azurecr.io`
+    - Quay (`quay`) – `quay.io`
     """
     registry_id: str | None
     """
@@ -593,15 +575,15 @@ class CreateRepositoryCreationTemplateInput(_SerdeShape):
     apply to all repositories beginning with `prod/`. Similarly, a prefix of
     `prod/team` would apply to all repositories beginning with `prod/team/`.
 
-    To apply a template to all repositories in your registry that don't
-    have an associated creation template, you can use `ROOT` as the prefix.
+    To apply a template to all repositories in your registry that don't have
+    an associated creation template, you can use `ROOT` as the prefix.
 
     Warning:
-        There is always an assumed `/` applied to the end of the prefix. If you
-        specify `ecr-public` as the prefix, Amazon ECR treats that as
+        There is always an assumed `/` applied to the end of the prefix. If
+        you specify `ecr-public` as the prefix, Amazon ECR treats that as
         `ecr-public/`. When using a pull through cache rule, the repository
-        prefix you specify during rule creation is what you should specify as
-        your repository creation template prefix as well.
+        prefix you specify during rule creation is what you should specify
+        as your repository creation template prefix as well.
     """
     description: str | None = ...
     """A description for the repository creation template."""
@@ -668,15 +650,15 @@ class CreateRepositoryCreationTemplateInputDict(TypedDict, total=False):
     apply to all repositories beginning with `prod/`. Similarly, a prefix of
     `prod/team` would apply to all repositories beginning with `prod/team/`.
 
-    To apply a template to all repositories in your registry that don't
-    have an associated creation template, you can use `ROOT` as the prefix.
+    To apply a template to all repositories in your registry that don't have
+    an associated creation template, you can use `ROOT` as the prefix.
 
     Warning:
-        There is always an assumed `/` applied to the end of the prefix. If you
-        specify `ecr-public` as the prefix, Amazon ECR treats that as
+        There is always an assumed `/` applied to the end of the prefix. If
+        you specify `ecr-public` as the prefix, Amazon ECR treats that as
         `ecr-public/`. When using a pull through cache rule, the repository
-        prefix you specify during rule creation is what you should specify as
-        your repository creation template prefix as well.
+        prefix you specify during rule creation is what you should specify
+        as your repository creation template prefix as well.
     """
     description: str | None
     """A description for the repository creation template."""
@@ -801,9 +783,9 @@ class CreateRepositoryInput(_SerdeShape):
     image_scanning_configuration: ImageScanningConfiguration | None = ...
     """
     Warning:
-        The `imageScanningConfiguration` parameter is being deprecated, in favor
-        of specifying the image scanning configuration at the registry level.
-        For more information, see `PutRegistryScanningConfiguration`.
+        The `imageScanningConfiguration` parameter is being deprecated, in
+        favor of specifying the image scanning configuration at the registry
+        level. For more information, see `PutRegistryScanningConfiguration`.
 
     The image scanning configuration for the repository. This determines
     whether images are scanned for known vulnerabilities after being pushed
@@ -864,9 +846,9 @@ class CreateRepositoryInputDict(TypedDict, total=False):
     )
     """
     Warning:
-        The `imageScanningConfiguration` parameter is being deprecated, in favor
-        of specifying the image scanning configuration at the registry level.
-        For more information, see `PutRegistryScanningConfiguration`.
+        The `imageScanningConfiguration` parameter is being deprecated, in
+        favor of specifying the image scanning configuration at the registry
+        level. For more information, see `PutRegistryScanningConfiguration`.
 
     The image scanning configuration for the repository. This determines
     whether images are scanned for known vulnerabilities after being pushed
@@ -1803,9 +1785,9 @@ class DescribeReplicationBackfillResultsInput(_SerdeShape):
     to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class DescribeReplicationBackfillResultsInputDict(TypedDict, total=False):
@@ -1847,9 +1829,9 @@ class DescribeReplicationBackfillResultsInputDict(TypedDict, total=False):
     to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -1933,9 +1915,9 @@ class DescribeRepositoriesInput(_SerdeShape):
     `repositoryNames`.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None = ...
     """
@@ -1976,9 +1958,9 @@ class DescribeRepositoriesInputDict(TypedDict, total=False):
     `repositoryNames`.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None
     """
@@ -2035,9 +2017,9 @@ class DescribeRepositoryCreationTemplatesInput(_SerdeShape):
     to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None = ...
     """
@@ -2072,9 +2054,9 @@ class DescribeRepositoryCreationTemplatesInputDict(TypedDict, total=False):
     to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None
     """
@@ -2255,7 +2237,10 @@ class EncryptionConfigurationForRepositoryCreationTemplate(_SerdeShape):
     """
 
 class EncryptionConfigurationForRepositoryCreationTemplateDict(TypedDict, total=False):
-    """Dictionary form of `EncryptionConfigurationForRepositoryCreationTemplate`."""
+    """
+    Dictionary form of
+    `EncryptionConfigurationForRepositoryCreationTemplate`.
+    """
 
     encryption_type: Required[str]
     """
@@ -2444,8 +2429,9 @@ class GetAuthorizationTokenOutput(_SerdeShape):
     `registryIds` values in the request.
 
     Note:
-        The size of the authorization token returned by Amazon ECR is not fixed.
-        We recommend that you don't make assumptions about the maximum size.
+        The size of the authorization token returned by Amazon ECR is not
+        fixed. We recommend that you don't make assumptions about the
+        maximum size.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2567,26 +2553,26 @@ class GetLifecyclePolicyPreviewInput(_SerdeShape):
     """The list of imageIDs to be included."""
     next_token: str | None = ...
     """
-    The `nextToken` value returned from a previous paginated 
+    The `nextToken` value returned from a previous paginated
     `GetLifecyclePolicyPreviewRequest` request where `maxResults` was used
-    and the  results exceeded the value of that parameter. Pagination
-    continues from the end of the  previous results that returned the
-    `nextToken` value. This value is  `null` when there are no more results
+    and the results exceeded the value of that parameter. Pagination
+    continues from the end of the previous results that returned the
+    `nextToken` value. This value is `null` when there are no more results
     to return. This option cannot be used when you specify images with
     `imageIds`.
     """
     max_results: int | None = ...
     """
     The maximum number of repository results returned by
-    `GetLifecyclePolicyPreviewRequest` in  paginated output. When this
-    parameter is used, `GetLifecyclePolicyPreviewRequest` only returns 
-    `maxResults` results in a single page along with a `nextToken`  response
+    `GetLifecyclePolicyPreviewRequest` in paginated output. When this
+    parameter is used, `GetLifecyclePolicyPreviewRequest` only returns
+    `maxResults` results in a single page along with a `nextToken` response
     element. The remaining results of the initial request can be seen by
-    sending  another `GetLifecyclePolicyPreviewRequest` request with the
-    returned `nextToken`  value. This value can be between 1 and 100. If
-    this  parameter is not used, then `GetLifecyclePolicyPreviewRequest`
-    returns up to 100 results and a `nextToken` value, if  applicable. This
-    option cannot be used when you specify images with `imageIds`.
+    sending another `GetLifecyclePolicyPreviewRequest` request with the
+    returned `nextToken` value. This value can be between 1 and 100. If this
+    parameter is not used, then `GetLifecyclePolicyPreviewRequest` returns
+    up to 100 results and a `nextToken` value, if applicable. This option
+    cannot be used when you specify images with `imageIds`.
     """
     filter: LifecyclePolicyPreviewFilter | None = ...
     """
@@ -2609,26 +2595,26 @@ class GetLifecyclePolicyPreviewInputDict(TypedDict, total=False):
     """The list of imageIDs to be included."""
     next_token: str | None
     """
-    The `nextToken` value returned from a previous paginated 
+    The `nextToken` value returned from a previous paginated
     `GetLifecyclePolicyPreviewRequest` request where `maxResults` was used
-    and the  results exceeded the value of that parameter. Pagination
-    continues from the end of the  previous results that returned the
-    `nextToken` value. This value is  `null` when there are no more results
+    and the results exceeded the value of that parameter. Pagination
+    continues from the end of the previous results that returned the
+    `nextToken` value. This value is `null` when there are no more results
     to return. This option cannot be used when you specify images with
     `imageIds`.
     """
     max_results: int | None
     """
     The maximum number of repository results returned by
-    `GetLifecyclePolicyPreviewRequest` in  paginated output. When this
-    parameter is used, `GetLifecyclePolicyPreviewRequest` only returns 
-    `maxResults` results in a single page along with a `nextToken`  response
+    `GetLifecyclePolicyPreviewRequest` in paginated output. When this
+    parameter is used, `GetLifecyclePolicyPreviewRequest` only returns
+    `maxResults` results in a single page along with a `nextToken` response
     element. The remaining results of the initial request can be seen by
-    sending  another `GetLifecyclePolicyPreviewRequest` request with the
-    returned `nextToken`  value. This value can be between 1 and 100. If
-    this  parameter is not used, then `GetLifecyclePolicyPreviewRequest`
-    returns up to 100 results and a `nextToken` value, if  applicable. This
-    option cannot be used when you specify images with `imageIds`.
+    sending another `GetLifecyclePolicyPreviewRequest` request with the
+    returned `nextToken` value. This value can be between 1 and 100. If this
+    parameter is not used, then `GetLifecyclePolicyPreviewRequest` returns
+    up to 100 results and a `nextToken` value, if applicable. This option
+    cannot be used when you specify images with `imageIds`.
     """
     filter: LifecyclePolicyPreviewFilter | LifecyclePolicyPreviewFilterDict | None
     """
@@ -2858,10 +2844,10 @@ class ImageDetail(_SerdeShape):
 
     Note:
         Starting with Docker version 1.9, the Docker client compresses image
-        layers before pushing them to a V2 Docker registry. The output of the
-        `docker images` command shows the uncompressed image size. Therefore,
-        Docker might return a larger image than the image shown in the Amazon
-        Web Services Management Console.
+        layers before pushing them to a V2 Docker registry. The output of
+        the `docker images` command shows the uncompressed image size.
+        Therefore, Docker might return a larger image than the image shown
+        in the Amazon Web Services Management Console.
     """
     image_pushed_at: datetime | None = ...
     """
@@ -2882,13 +2868,13 @@ class ImageDetail(_SerdeShape):
     Amazon ECR recorded the last image pull.
 
     Note:
-        Amazon ECR refreshes the last image pull timestamp at least once every
-        24 hours. For example, if you pull an image once a day then the
-        `lastRecordedPullTime` timestamp will indicate the exact time that the
-        image was last pulled. However, if you pull an image once an hour,
-        because Amazon ECR refreshes the `lastRecordedPullTime` timestamp at
-        least once every 24 hours, the result may not be the exact time that the
-        image was last pulled.
+        Amazon ECR refreshes the last image pull timestamp at least once
+        every 24 hours. For example, if you pull an image once a day then
+        the `lastRecordedPullTime` timestamp will indicate the exact time
+        that the image was last pulled. However, if you pull an image once
+        an hour, because Amazon ECR refreshes the `lastRecordedPullTime`
+        timestamp at least once every 24 hours, the result may not be the
+        exact time that the image was last pulled.
     """
     subject_manifest_digest: str | None = ...
     """The digest of the subject manifest for images that are referrers."""
@@ -3119,9 +3105,7 @@ class ImageSigningStatus(_SerdeShape):
     The image's signing status. Possible values are:
 
     - `IN_PROGRESS` - Signing is currently in progress.
-
     - `COMPLETE` - The signature was successfully generated.
-
     - `FAILED` - Signing failed. See `failureCode` and `failureReason` for
       details.
     """
@@ -3616,9 +3600,9 @@ class ListImageReferrersInput(_SerdeShape):
     is `null` when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None = ...
     """
@@ -3663,9 +3647,9 @@ class ListImageReferrersInputDict(TypedDict, total=False):
     is `null` when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None
     """
@@ -3746,9 +3730,9 @@ class ListImagesInput(_SerdeShape):
     there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None = ...
     """
@@ -3784,9 +3768,9 @@ class ListImagesInputDict(TypedDict, total=False):
     there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
     max_results: int | None
     """
@@ -3848,9 +3832,9 @@ class ListPullTimeUpdateExclusionsInput(_SerdeShape):
     value. This value is `null` when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListPullTimeUpdateExclusionsInputDict(TypedDict, total=False):
@@ -3877,9 +3861,9 @@ class ListPullTimeUpdateExclusionsInputDict(TypedDict, total=False):
     value. This value is `null` when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -3938,9 +3922,9 @@ class ListReplicationBackfillsInput(_SerdeShape):
     This value is `null` when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class ListReplicationBackfillsInputDict(TypedDict, total=False):
@@ -3973,9 +3957,9 @@ class ListReplicationBackfillsInputDict(TypedDict, total=False):
     This value is `null` when there are no more results to return.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -4417,7 +4401,7 @@ class PutLifecyclePolicyInput(_SerdeShape):
     registry_id: str | None = ...
     """
     The Amazon Web Services account ID associated with the registry that
-    contains the repository. If you do  not specify a registry, the default
+    contains the repository. If you do not specify a registry, the default
     registry is assumed.
     """
     repository_name: str | None = ...
@@ -4431,7 +4415,7 @@ class PutLifecyclePolicyInputDict(TypedDict, total=False):
     registry_id: str | None
     """
     The Amazon Web Services account ID associated with the registry that
-    contains the repository. If you do  not specify a registry, the default
+    contains the repository. If you do not specify a registry, the default
     registry is assumed.
     """
     repository_name: Required[str]
@@ -5496,9 +5480,7 @@ class SigningRepositoryFilter(_SerdeShape):
     Examples:
 
     - `myapp/*` - Matches all repositories starting with `myapp/`
-
     - `*/production` - Matches all repositories ending with `/production`
-
     - `*prod*` - Matches all repositories containing `prod`
     """
     filter_type: str
@@ -5518,9 +5500,7 @@ class SigningRepositoryFilterDict(TypedDict, total=False):
     Examples:
 
     - `myapp/*` - Matches all repositories starting with `myapp/`
-
     - `*/production` - Matches all repositories ending with `/production`
-
     - `*prod*` - Matches all repositories containing `prod`
     """
     filter_type: Required[str]

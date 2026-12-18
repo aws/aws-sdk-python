@@ -21,10 +21,10 @@ _ST = "StartTime"
 _NC = "NodeCount"
 _St = "State"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _AWRA = "AccountWithRestoreAccess"
 _AI = "AccountId"
@@ -293,9 +293,8 @@ _cUPSIM = "com.amazonaws.redshift#UpdatePartnerStatusInputMessage"
 _UPSO = "UpdatePartnerStatusOutput"
 _UPS = "UpdatePartnerStatus"
 _RSV = "RedshiftServiceVersion20121201"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 MODIFY_EVENT_SUBSCRIPTION_INPUT: StaticSchema = (
@@ -616,11 +615,11 @@ SNAPSHOT_COPY_DISABLED_FAULT: StaticSchema = (
     n0,
     _SCDF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotCopyDisabledFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -674,11 +673,11 @@ SNAPSHOT_SCHEDULE_UPDATE_IN_PROGRESS_FAULT: StaticSchema = (
     n0,
     _SSUIPF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotScheduleUpdateInProgress", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -802,11 +801,11 @@ RESERVED_NODE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _RNQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ReservedNodeQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1471,9 +1470,7 @@ REDSHIFT_SERVICE_VERSION20121201: StaticSchema = (
     n0,
     _RSV,
     {
-        _aw: MappingProxyType({"name": "redshift"}),
-        _aQ: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Redshift",
                 "arnNamespace": "redshift",
@@ -1482,6 +1479,7 @@ REDSHIFT_SERVICE_VERSION20121201: StaticSchema = (
                 "endpointPrefix": "redshift",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType(
             {"uri": "http://redshift.amazonaws.com/doc/2012-12-01/"}
         ),
