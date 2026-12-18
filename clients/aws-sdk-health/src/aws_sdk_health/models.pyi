@@ -13,6 +13,143 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccountEntity",
+    "AccountEntityAggregate",
+    "AccountTag",
+    "AccountTagType",
+    "AffectedAccountFilter",
+    "AffectedEntity",
+    "CONFIGURE_TAGS",
+    "CONFIGURE_TAGS_FOR_ORGANIZATION",
+    "ConcurrentModificationException",
+    "ConfigureTagsForOrganizationInput",
+    "ConfigureTagsForOrganizationOutput",
+    "ConfigureTagsInput",
+    "ConfigureTagsOutput",
+    "ConfigureTagsTagKey",
+    "DESCRIBE_AFFECTED_ACCOUNTS_FOR_ORGANIZATION",
+    "DESCRIBE_AFFECTED_ENTITIES",
+    "DESCRIBE_AFFECTED_ENTITIES_FOR_ORGANIZATION",
+    "DESCRIBE_ENTITY_AGGREGATES",
+    "DESCRIBE_ENTITY_AGGREGATES_FOR_ORGANIZATION",
+    "DESCRIBE_EVENTS",
+    "DESCRIBE_EVENTS_FOR_ORGANIZATION",
+    "DESCRIBE_EVENT_AGGREGATES",
+    "DESCRIBE_EVENT_DETAILS",
+    "DESCRIBE_EVENT_DETAILS_FOR_ORGANIZATION",
+    "DESCRIBE_EVENT_TYPES",
+    "DESCRIBE_HEALTH_SERVICE_STATUS_FOR_ORGANIZATION",
+    "DESCRIBE_SERVICE_LIFECYCLE",
+    "DESCRIBE_TAGS",
+    "DESCRIBE_TAGS_FOR_ORGANIZATION",
+    "DESCRIBE_TAGS_ONBOARDING_STATUS",
+    "DESCRIBE_TAGS_ONBOARDING_STATUS_FOR_ORGANIZATION",
+    "DESCRIBE_TAG_KEYS",
+    "DESCRIBE_TAG_KEYS_FOR_ORGANIZATION",
+    "DISABLE_HEALTH_SERVICE_ACCESS_FOR_ORGANIZATION",
+    "DISABLE_TAGS",
+    "DISABLE_TAGS_FOR_ORGANIZATION",
+    "DateTimeRange",
+    "DescribeAffectedAccountsForOrganizationInput",
+    "DescribeAffectedAccountsForOrganizationOutput",
+    "DescribeAffectedEntitiesForOrganizationInput",
+    "DescribeAffectedEntitiesForOrganizationOutput",
+    "DescribeAffectedEntitiesInput",
+    "DescribeAffectedEntitiesOutput",
+    "DescribeEntityAggregatesForOrganizationInput",
+    "DescribeEntityAggregatesForOrganizationOutput",
+    "DescribeEntityAggregatesInput",
+    "DescribeEntityAggregatesOutput",
+    "DescribeEventAggregatesInput",
+    "DescribeEventAggregatesOutput",
+    "DescribeEventDetailsForOrganizationInput",
+    "DescribeEventDetailsForOrganizationOutput",
+    "DescribeEventDetailsInput",
+    "DescribeEventDetailsOutput",
+    "DescribeEventTypesInput",
+    "DescribeEventTypesOutput",
+    "DescribeEventsForOrganizationInput",
+    "DescribeEventsForOrganizationOutput",
+    "DescribeEventsInput",
+    "DescribeEventsOutput",
+    "DescribeHealthServiceStatusForOrganizationInput",
+    "DescribeHealthServiceStatusForOrganizationOutput",
+    "DescribeServiceLifecycleInput",
+    "DescribeServiceLifecycleOutput",
+    "DescribeTagKeysForOrganizationInput",
+    "DescribeTagKeysForOrganizationOutput",
+    "DescribeTagKeysInput",
+    "DescribeTagKeysOutput",
+    "DescribeTagsForOrganizationFilter",
+    "DescribeTagsForOrganizationInput",
+    "DescribeTagsForOrganizationOutput",
+    "DescribeTagsInput",
+    "DescribeTagsOnboardingStatusForOrganizationInput",
+    "DescribeTagsOnboardingStatusForOrganizationOutput",
+    "DescribeTagsOnboardingStatusInput",
+    "DescribeTagsOnboardingStatusOutput",
+    "DescribeTagsOutput",
+    "DisableHealthServiceAccessForOrganizationInput",
+    "DisableHealthServiceAccessForOrganizationOutput",
+    "DisableTagsForOrganizationInput",
+    "DisableTagsForOrganizationOutput",
+    "DisableTagsInput",
+    "DisableTagsOutput",
+    "ENABLE_HEALTH_SERVICE_ACCESS_FOR_ORGANIZATION",
+    "ENABLE_TAGS",
+    "ENABLE_TAGS_FOR_ORGANIZATION",
+    "EnableHealthServiceAccessForOrganizationInput",
+    "EnableHealthServiceAccessForOrganizationOutput",
+    "EnableTagsForOrganizationInput",
+    "EnableTagsForOrganizationOutput",
+    "EnableTagsInput",
+    "EnableTagsOutput",
+    "EntityAccountFilter",
+    "EntityAggregate",
+    "EntityAggregateFilter",
+    "EntityFilter",
+    "EntityStatusCode",
+    "Event",
+    "EventAccountFilter",
+    "EventActionability",
+    "EventAggregate",
+    "EventAggregateField",
+    "EventDescription",
+    "EventDetails",
+    "EventDetailsErrorItem",
+    "EventFilter",
+    "EventPersona",
+    "EventScopeCode",
+    "EventStatusCode",
+    "EventType",
+    "EventTypeActionability",
+    "EventTypeCategory",
+    "EventTypeFilter",
+    "EventTypePersona",
+    "InvalidPaginationToken",
+    "LifecycleEvent",
+    "OrganizationAffectedEntitiesErrorItem",
+    "OrganizationEntityAggregate",
+    "OrganizationEntityAggregateFilter",
+    "OrganizationEvent",
+    "OrganizationEventDetails",
+    "OrganizationEventDetailsErrorItem",
+    "OrganizationEventFilter",
+    "OrganizationTag",
+    "OrganizationTagKey",
+    "OrganizationTagType",
+    "ResourceTagKey",
+    "ServiceError",
+    "ServiceLifecycle",
+    "ServiceLifecycleFilter",
+    "TagKeyForOrganization",
+    "TagKeyStatus",
+    "TagsOnboardingStatus",
+    "TagsOnboardingStatusForOrganization",
+    "UnsupportedLocale",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -83,7 +220,8 @@ class AffectedAccountFilter(_SerdeShape):
     event_arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -107,7 +245,8 @@ class AffectedAccountFilterDict(TypedDict, total=False):
     event_arn: str | None
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -132,14 +271,14 @@ class AffectedEntity(_SerdeShape):
     entity_arn: str | None = ...
     """
     The unique identifier for the entity. Format:
-    `arn:aws:health:`*`entity-region`*`:`*`aws-account`*`:entity/`*`entity-id`*` `.
-    Example:
+    `arn:aws:health:entity-region:aws-account:entity/entity-id `. Example:
     `arn:aws:health:us-east-1:111222333444:entity/AVh5GGT7ul1arKr1sE1K`
     """
     event_arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -308,7 +447,8 @@ class DescribeAffectedAccountsForOrganizationInput(_SerdeShape):
     event_arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -337,7 +477,8 @@ class DescribeAffectedAccountsForOrganizationInputDict(TypedDict, total=False):
     event_arn: Required[str]
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -378,14 +519,12 @@ class DescribeAffectedAccountsForOrganizationOutput(_SerdeShape):
 
     - If the `eventScopeCode` value is `PUBLIC`, then the `affectedAccounts`
       value is always empty.
-
     - If the `eventScopeCode` value is `ACCOUNT_SPECIFIC`, then the
       `affectedAccounts` value lists the affected Amazon Web Services
       accounts in your organization. For example, if an event affects a
       service such as Amazon Elastic Compute Cloud and you have Amazon Web
       Services accounts that use that service, those account IDs appear in
       the response.
-
     - If the `eventScopeCode` value is `NONE`, then the `eventArn` that you
       specified in the request is invalid or doesn't exist.
     """
@@ -582,7 +721,8 @@ class DescribeEntityAggregatesForOrganizationInput(_SerdeShape):
     event_arns: list[str] | None = ...
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     aws_account_ids: list[str] | None = ...
     """
@@ -598,7 +738,8 @@ class DescribeEntityAggregatesForOrganizationInputDict(TypedDict, total=False):
     event_arns: Required[Sequence[str]]
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     aws_account_ids: Sequence[str] | None
     """
@@ -634,7 +775,8 @@ class DescribeEntityAggregatesInput(_SerdeShape):
     event_arns: list[str] | None = ...
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     filter: EntityAggregateFilter | None = ...
     """Values to narrow the results returned."""
@@ -645,7 +787,8 @@ class DescribeEntityAggregatesInputDict(TypedDict, total=False):
     event_arns: Sequence[str] | None
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     filter: EntityAggregateFilter | EntityAggregateFilterDict | None
     """Values to narrow the results returned."""
@@ -789,7 +932,8 @@ class DescribeEventDetailsInput(_SerdeShape):
     event_arns: list[str] | None = ...
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     locale: str | None = ...
     """
@@ -803,7 +947,8 @@ class DescribeEventDetailsInputDict(TypedDict, total=False):
     event_arns: Required[Sequence[str]]
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     locale: str | None
     """
@@ -994,8 +1139,8 @@ class DescribeEventTypesInput(_SerdeShape):
     inclusive.
 
     Note:
-        If you don't specify the `maxResults` parameter, this operation returns
-        a maximum of 30 items by default.
+        If you don't specify the `maxResults` parameter, this operation
+        returns a maximum of 30 items by default.
     """
 
 class DescribeEventTypesInputDict(TypedDict, total=False):
@@ -1022,8 +1167,8 @@ class DescribeEventTypesInputDict(TypedDict, total=False):
     inclusive.
 
     Note:
-        If you don't specify the `maxResults` parameter, this operation returns
-        a maximum of 30 items by default.
+        If you don't specify the `maxResults` parameter, this operation
+        returns a maximum of 30 items by default.
     """
 
 @dataclass(kw_only=True)
@@ -1035,7 +1180,7 @@ class DescribeEventTypesOutput(_SerdeShape):
     A list of event types that match the filter criteria. Event types have a
     category (`issue`, `accountNotification`, or `scheduledChange`), a
     service (for example, `EC2`, `RDS`, `DATAPIPELINE`, `BILLING`), and a
-    code (in the format `AWS_`*`SERVICE`*`_`*`DESCRIPTION`*` `; for example,
+    code (in the format `AWS_SERVICE_DESCRIPTION `; for example,
     `AWS_EC2_SYSTEM_MAINTENANCE_EVENT`).
     """
     next_token: str | None = ...
@@ -1494,7 +1639,8 @@ class EntityAccountFilter(_SerdeShape):
     event_arn: str
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -1527,7 +1673,8 @@ class EntityAccountFilterDict(TypedDict, total=False):
     event_arn: Required[str]
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -1566,7 +1713,8 @@ class EntityAggregate(_SerdeShape):
     event_arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -1619,7 +1767,8 @@ class EntityFilter(_SerdeShape):
     event_arns: list[str]
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     entity_arns: list[str] | None = ...
     """A list of entity ARNs (unique identifiers)."""
@@ -1642,7 +1791,8 @@ class EntityFilterDict(TypedDict, total=False):
     event_arns: Required[Sequence[str]]
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     entity_arns: Sequence[str] | None
     """A list of entity ARNs (unique identifiers)."""
@@ -1677,7 +1827,6 @@ class Event(_SerdeShape):
       Amazon Web Services account. For example, if there is an issue with an
       Amazon Web Services Region, Health provides information about the
       event, even if you don't use services or resources in that Region.
-
     - *Account-specific* events are specific to either your Amazon Web
       Services account or an account in your organization. For example, if
       there's an issue with Amazon Elastic Compute Cloud in a Region that
@@ -1692,7 +1841,8 @@ class Event(_SerdeShape):
     arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -1707,7 +1857,7 @@ class Event(_SerdeShape):
     event_type_code: str | None = ...
     """
     The unique identifier for the event type. The format is
-    `AWS_`*`SERVICE`*`_`*`DESCRIPTION`*` `; for example,
+    `AWS_SERVICE_DESCRIPTION `; for example,
     `AWS_EC2_SYSTEM_MAINTENANCE_EVENT`.
     """
     event_type_category: str | None = ...
@@ -1741,14 +1891,12 @@ class Event(_SerdeShape):
 
     - If the `eventScopeCode` value is `PUBLIC`, then the `affectedAccounts`
       value is always empty.
-
     - If the `eventScopeCode` value is `ACCOUNT_SPECIFIC`, then the
       `affectedAccounts` value lists the affected Amazon Web Services
       accounts in your organization. For example, if an event affects a
       service such as Amazon Elastic Compute Cloud and you have Amazon Web
       Services accounts that use that service, those account IDs appear in
       the response.
-
     - If the `eventScopeCode` value is `NONE`, then the `eventArn` that you
       specified in the request is invalid or doesn't exist.
     """
@@ -1784,7 +1932,8 @@ class EventAccountFilter(_SerdeShape):
     event_arn: str
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -1803,7 +1952,8 @@ class EventAccountFilterDict(TypedDict, total=False):
     event_arn: Required[str]
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -1879,7 +2029,8 @@ class EventDetailsErrorItem(_SerdeShape):
     event_arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -1911,7 +2062,8 @@ class EventFilter(_SerdeShape):
     event_arns: list[str] | None = ...
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     event_type_codes: list[str] | None = ...
     """
@@ -1973,7 +2125,8 @@ class EventFilterDict(TypedDict, total=False):
     event_arns: Sequence[str] | None
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     event_type_codes: Sequence[str] | None
     """
@@ -2065,7 +2218,7 @@ class EventType(_SerdeShape):
     code: str | None = ...
     """
     The unique identifier for the event type. The format is
-    `AWS_`*`SERVICE`*`_`*`DESCRIPTION`*` `; for example,
+    `AWS_SERVICE_DESCRIPTION `; for example,
     `AWS_EC2_SYSTEM_MAINTENANCE_EVENT`.
     """
     category: str | None = ...
@@ -2214,7 +2367,8 @@ class OrganizationAffectedEntitiesErrorItem(_SerdeShape):
     event_arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -2245,7 +2399,8 @@ class OrganizationEntityAggregate(_SerdeShape):
     event_arn: str | None = ...
     """
     A list of event ARNs (unique identifiers). For example:
-    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
+    `"arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456",
+    "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"`
     """
     count: int | None = ...
     """
@@ -2303,7 +2458,8 @@ class OrganizationEvent(_SerdeShape):
     arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -2334,14 +2490,12 @@ class OrganizationEvent(_SerdeShape):
 
     - If the `eventScopeCode` value is `PUBLIC`, then the `affectedAccounts`
       value is always empty.
-
     - If the `eventScopeCode` value is `ACCOUNT_SPECIFIC`, then the
       `affectedAccounts` value lists the affected Amazon Web Services
       accounts in your organization. For example, if an event affects a
       service such as Amazon Elastic Compute Cloud and you have Amazon Web
       Services accounts that use that service, those account IDs appear in
       the response.
-
     - If the `eventScopeCode` value is `NONE`, then the `eventArn` that you
       specified in the request is invalid or doesn't exist.
     """
@@ -2404,7 +2558,6 @@ class OrganizationEventDetails(_SerdeShape):
       Amazon Web Services account. For example, if there is an issue with an
       Amazon Web Services Region, Health provides information about the
       event, even if you don't use services or resources in that Region.
-
     - *Account-specific* events are specific to either your Amazon Web
       Services account or an account in your organization. For example, if
       there's an issue with Amazon Elastic Compute Cloud in a Region that
@@ -2442,7 +2595,8 @@ class OrganizationEventDetailsErrorItem(_SerdeShape):
     event_arn: str | None = ...
     """
     The unique identifier for the event. The event ARN has the
-    `arn:aws:health:`*`event-region`*`::event/`*`SERVICE`*`/`*`EVENT_TYPE_CODE`*`/`*`EVENT_TYPE_PLUS_ID`*` `
+    `arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+    `
     format.
 
     For example, an event ARN might look like the following:
@@ -2462,11 +2616,9 @@ class OrganizationEventDetailsErrorItem(_SerdeShape):
     - We couldn't find a public event that matches your request. To find an
       event that is account specific, you must enter an Amazon Web Services
       account ID in the request.
-
     - We couldn't find an account specific event for the specified Amazon
       Web Services account. To find an event that is public, you must enter
       a null value for the Amazon Web Services account ID in the request.
-
     - Your Amazon Web Services account doesn't include the Amazon Web
       Services Support plan required to use the Health API. You must have
       either a Amazon Web Services Business Support+, Amazon Web Services

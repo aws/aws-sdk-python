@@ -407,9 +407,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "VOLUME_FROM_LIST",
         "CONTAINER_DEFINITION",
         "CONTAINER_DEFINITIONS",
+        "EPHEMERAL_STORAGE",
     ),
     (
-        "EPHEMERAL_STORAGE",
         "INFERENCE_ACCELERATOR",
         "INFERENCE_ACCELERATORS",
         "IPC_MODE",

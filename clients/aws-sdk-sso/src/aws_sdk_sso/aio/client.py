@@ -39,22 +39,24 @@ class AsyncSSOClient(AsyncAwsClient[AsyncSSOConfig]):
     into the application.
 
     Note:
-        Although AWS Single Sign-On was renamed, the `sso` and `identitystore`
-        API namespaces will continue to retain their original name for backward
-        compatibility purposes. For more information, see [IAM Identity Center
-        rename](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html#renamed).
+        Although AWS Single Sign-On was renamed, the `sso` and
+        `identitystore` API namespaces will continue to retain their
+        original name for backward compatibility purposes. For more
+        information, see [IAM Identity Center
+    rename](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html#renamed).
 
     This reference guide describes the IAM Identity Center Portal operations
     that you can call programatically and includes detailed information on
     data types and errors.
 
     Note:
-        AWS provides SDKs that consist of libraries and sample code for various
-        programming languages and platforms, such as Java, Ruby, .Net, iOS, or
-        Android. The SDKs provide a convenient way to create programmatic access
-        to IAM Identity Center and other AWS services. For more information
-        about the AWS SDKs, including how to download and install them, see
-        [Tools for Amazon Web Services](http://aws.amazon.com/tools/).
+        AWS provides SDKs that consist of libraries and sample code for
+        various programming languages and platforms, such as Java, Ruby,
+        .Net, iOS, or Android. The SDKs provide a convenient way to create
+        programmatic access to IAM Identity Center and other AWS services.
+        For more information about the AWS SDKs, including how to download
+        and install them, see [Tools for Amazon Web
+        Services](http://aws.amazon.com/tools/).
     """
 
     def __init__(
@@ -339,17 +341,18 @@ class AsyncSSOClient(AsyncAwsClient[AsyncSSOConfig]):
         corresponding server-side IAM Identity Center sign in session.
 
         Note:
-            If a user uses IAM Identity Center to access the AWS CLI, the user's IAM
-            Identity Center sign in session is used to obtain an IAM session, as
-            specified in the corresponding IAM Identity Center permission set. More
-            specifically, IAM Identity Center assumes an IAM role in the target
-            account on behalf of the user, and the corresponding temporary AWS
-            credentials are returned to the client.
+            If a user uses IAM Identity Center to access the AWS CLI, the user’s
+            IAM Identity Center sign in session is used to obtain an IAM
+            session, as specified in the corresponding IAM Identity Center
+            permission set. More specifically, IAM Identity Center assumes an
+            IAM role in the target account on behalf of the user, and the
+            corresponding temporary AWS credentials are returned to the client.
 
-            After user logout, any existing IAM role sessions that were created by
-            using IAM Identity Center permission sets continue based on the duration
-            configured in the permission set. For more information, see [User
-            authentications](https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.html)
+            After user logout, any existing IAM role sessions that were created
+            by using IAM Identity Center permission sets continue based on the
+            duration configured in the permission set. For more information, see
+            [User
+        authentications](https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.html)
             in the *IAM Identity Center User Guide*.
 
         Args:

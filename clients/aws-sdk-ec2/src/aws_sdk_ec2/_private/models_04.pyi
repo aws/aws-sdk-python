@@ -209,9 +209,7 @@ class DescribeFastLaunchImagesInput(_SerdeShape):
     Use the following filters to streamline results.
 
     - `resource-type` - The resource type for pre-provisioning.
-
     - `owner-id` - The owner ID for the pre-provisioning resource.
-
     - `state` - The current state of fast launching for the Windows AMI.
     """
     max_results: int | None = ...
@@ -244,9 +242,7 @@ class DescribeFastLaunchImagesInputDict(TypedDict, total=False):
     Use the following filters to streamline results.
 
     - `resource-type` - The resource type for pre-provisioning.
-
     - `owner-id` - The owner ID for the pre-provisioning resource.
-
     - `state` - The current state of fast launching for the Windows AMI.
     """
     max_results: int | None
@@ -346,18 +342,13 @@ class DescribeFastSnapshotRestoresInput(_SerdeShape):
 
     - `availability-zone`: The Availability Zone of the snapshot. For
       example, `us-east-2a`.
-
     - `availability-zone-id`: The ID of the Availability Zone of the
       snapshot. For example, `use2-az1`.
-
     - `owner-id`: The ID of the Amazon Web Services account that enabled
       fast snapshot restore on the snapshot.
-
     - `snapshot-id`: The ID of the snapshot.
-
     - `state`: The state of fast snapshot restores for the snapshot
-      (`enabling` | `optimizing` | `enabled` | `disabling` |
-      `disabled`).
+      (`enabling` | `optimizing` | `enabled` | `disabling` | `disabled`).
     """
     max_results: int | None = ...
     """
@@ -388,18 +379,13 @@ class DescribeFastSnapshotRestoresInputDict(TypedDict, total=False):
 
     - `availability-zone`: The Availability Zone of the snapshot. For
       example, `us-east-2a`.
-
     - `availability-zone-id`: The ID of the Availability Zone of the
       snapshot. For example, `use2-az1`.
-
     - `owner-id`: The ID of the Amazon Web Services account that enabled
       fast snapshot restore on the snapshot.
-
     - `snapshot-id`: The ID of the snapshot.
-
     - `state`: The state of fast snapshot restores for the snapshot
-      (`enabling` | `optimizing` | `enabled` | `disabling` |
-      `disabled`).
+      (`enabling` | `optimizing` | `enabled` | `disabling` | `disabled`).
     """
     max_results: int | None
     """
@@ -458,7 +444,6 @@ class DescribeFastSnapshotRestoreSuccessItem(_SerdeShape):
 
     - `Client.UserInitiated` - The state successfully transitioned to
       `enabling` or `disabling`.
-
     - `Client.UserInitiated - Lifecycle state transition` - The state
       successfully transitioned to `optimizing`, `enabled`, or `disabled`.
     """
@@ -738,18 +723,14 @@ class DescribeFleetsInput(_SerdeShape):
 
     - `activity-status` - The progress of the EC2 Fleet ( `error` |
       `pending-fulfillment` | `pending-termination` | `fulfilled`).
-
     - `excess-capacity-termination-policy` - Indicates whether to terminate
       running instances if the target capacity is decreased below the
       current EC2 Fleet size (`true` | `false`).
-
     - `fleet-state` - The state of the EC2 Fleet (`submitted` | `active` |
       `deleted` | `failed` | `deleted-running` | `deleted-terminating` |
       `modifying`).
-
     - `replace-unhealthy-instances` - Indicates whether EC2 Fleet should
       replace unhealthy instances (`true` | `false`).
-
     - `type` - The type of request (`instant` | `request` | `maintain`).
     """
 
@@ -789,18 +770,14 @@ class DescribeFleetsInputDict(TypedDict, total=False):
 
     - `activity-status` - The progress of the EC2 Fleet ( `error` |
       `pending-fulfillment` | `pending-termination` | `fulfilled`).
-
     - `excess-capacity-termination-policy` - Indicates whether to terminate
       running instances if the target capacity is decreased below the
       current EC2 Fleet size (`true` | `false`).
-
     - `fleet-state` - The state of the EC2 Fleet (`submitted` | `active` |
       `deleted` | `failed` | `deleted-running` | `deleted-terminating` |
       `modifying`).
-
     - `replace-unhealthy-instances` - Indicates whether EC2 Fleet should
       replace unhealthy instances (`true` | `false`).
-
     - `type` - The type of request (`instant` | `request` | `maintain`).
     """
 
@@ -865,24 +842,17 @@ class DescribeFlowLogsInput(_SerdeShape):
 
     - `deliver-log-status` - The status of the logs delivery (`SUCCESS` |
       `FAILED`).
-
     - `log-destination-type` - The type of destination for the flow log data
       (`cloud-watch-logs` | `s3` | `kinesis-data-firehose`).
-
     - `flow-log-id` - The ID of the flow log.
-
     - `log-group-name` - The name of the log group.
-
     - `resource-id` - The ID of the VPC, subnet, or network interface.
-
     - `traffic-type` - The type of traffic (`ACCEPT` | `REJECT` | `ALL`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -922,24 +892,17 @@ class DescribeFlowLogsInputDict(TypedDict, total=False):
 
     - `deliver-log-status` - The status of the logs delivery (`SUCCESS` |
       `FAILED`).
-
     - `log-destination-type` - The type of destination for the flow log data
       (`cloud-watch-logs` | `s3` | `kinesis-data-firehose`).
-
     - `flow-log-id` - The ID of the flow log.
-
     - `log-group-name` - The name of the log group.
-
     - `resource-id` - The ID of the VPC, subnet, or network interface.
-
     - `traffic-type` - The type of traffic (`ACCEPT` | `REJECT` | `ALL`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -1051,33 +1014,23 @@ class DescribeFpgaImagesInput(_SerdeShape):
     The filters.
 
     - `create-time` - The creation time of the AFI.
-
     - `fpga-image-id` - The FPGA image identifier (AFI ID).
-
     - `fpga-image-global-id` - The global FPGA image identifier (AGFI ID).
-
     - `name` - The name of the AFI.
-
     - `owner-id` - The Amazon Web Services account ID of the AFI owner.
-
     - `product-code` - The product code.
-
     - `shell-version` - The version of the Amazon Web Services Shell that
       was used to create the bitstream.
-
-    - `state` - The state of the AFI (`pending` | `failed` | `available`
-      | `unavailable`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `state` - The state of the AFI (`pending` | `failed` | `available` |
+      `unavailable`).
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `update-time` - The time of the most recent update.
     """
     next_token: str | None = ...
@@ -1108,33 +1061,23 @@ class DescribeFpgaImagesInputDict(TypedDict, total=False):
     The filters.
 
     - `create-time` - The creation time of the AFI.
-
     - `fpga-image-id` - The FPGA image identifier (AFI ID).
-
     - `fpga-image-global-id` - The global FPGA image identifier (AGFI ID).
-
     - `name` - The name of the AFI.
-
     - `owner-id` - The Amazon Web Services account ID of the AFI owner.
-
     - `product-code` - The product code.
-
     - `shell-version` - The version of the Amazon Web Services Shell that
       was used to create the bitstream.
-
-    - `state` - The state of the AFI (`pending` | `failed` | `available`
-      | `unavailable`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `state` - The state of the AFI (`pending` | `failed` | `available` |
+      `unavailable`).
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `update-time` - The time of the most recent update.
     """
     next_token: str | None
@@ -1171,7 +1114,6 @@ class DescribeHostReservationOfferingsInput(_SerdeShape):
 
     - `instance-family` - The instance family of the offering (for example,
       `m4`).
-
     - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront`
       | `AllUpfront`).
     """
@@ -1212,7 +1154,6 @@ class DescribeHostReservationOfferingsInputDict(TypedDict, total=False):
 
     - `instance-family` - The instance family of the offering (for example,
       `m4`).
-
     - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront`
       | `AllUpfront`).
     """
@@ -1272,19 +1213,15 @@ class DescribeHostReservationsInput(_SerdeShape):
     The filters.
 
     - `instance-family` - The instance family (for example, `m4`).
-
     - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront`
       | `AllUpfront`).
-
     - `state` - The state of the reservation (`payment-pending` |
       `payment-failed` | `active` | `retired`).
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -1309,19 +1246,15 @@ class DescribeHostReservationsInputDict(TypedDict, total=False):
     The filters.
 
     - `instance-family` - The instance family (for example, `m4`).
-
     - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront`
       | `AllUpfront`).
-
     - `state` - The state of the reservation (`payment-pending` |
       `payment-failed` | `active` | `retired`).
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -1384,22 +1317,16 @@ class DescribeHostsInput(_SerdeShape):
 
     - `auto-placement` - Whether auto-placement is enabled or disabled (`on`
       | `off`).
-
     - `availability-zone` - The Availability Zone of the host.
-
     - `client-token` - The idempotency token that you provided when you
       allocated the host.
-
     - `host-reservation-id` - The ID of the reservation assigned to this
       host.
-
     - `instance-type` - The instance type size that the Dedicated Host is
       configured to support.
-
     - `state` - The allocation state of the Dedicated Host (`available` |
       `under-assessment` | `permanent-failure` | `released` |
       `released-permanent-failure`).
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -1431,22 +1358,16 @@ class DescribeHostsInputDict(TypedDict, total=False):
 
     - `auto-placement` - Whether auto-placement is enabled or disabled (`on`
       | `off`).
-
     - `availability-zone` - The Availability Zone of the host.
-
     - `client-token` - The idempotency token that you provided when you
       allocated the host.
-
     - `host-reservation-id` - The ID of the reservation assigned to this
       host.
-
     - `instance-type` - The instance type size that the Dedicated Host is
       configured to support.
-
     - `state` - The allocation state of the Dedicated Host (`available` |
       `under-assessment` | `permanent-failure` | `released` |
       `released-permanent-failure`).
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -1482,9 +1403,8 @@ class DescribeIamInstanceProfileAssociationsInput(_SerdeShape):
     The filters.
 
     - `instance-id` - The ID of the instance.
-
-    - `state` - The state of the association (`associating` | `associated`
-      | `disassociating`).
+    - `state` - The state of the association (`associating` | `associated` |
+      `disassociating`).
     """
     max_results: int | None = ...
     """
@@ -1509,9 +1429,8 @@ class DescribeIamInstanceProfileAssociationsInputDict(TypedDict, total=False):
     The filters.
 
     - `instance-id` - The ID of the instance.
-
-    - `state` - The state of the association (`associating` | `associated`
-      | `disassociating`).
+    - `state` - The state of the association (`associating` | `associated` |
+      `disassociating`).
     """
     max_results: int | None
     """
@@ -1551,16 +1470,16 @@ class DescribeIdentityIdFormatInput(_SerdeShape):
 
     resource: str | None = ...
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `instance` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `reservation` |
-    `route-table` | `route-table-association` | `security-group` |
-    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
-    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
-    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` | `instance` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `reservation` | `route-table` | `route-table-association` |
+    `security-group` | `snapshot` | `subnet` |
+    `subnet-cidr-block-association` | `volume` | `vpc` |
+    `vpc-cidr-block-association` | `vpc-endpoint` | `vpc-peering-connection`
+    | `vpn-connection` | `vpn-gateway`
     """
     principal_arn: str | None = ...
     """
@@ -1573,16 +1492,16 @@ class DescribeIdentityIdFormatInputDict(TypedDict, total=False):
 
     resource: str | None
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `instance` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `reservation` |
-    `route-table` | `route-table-association` | `security-group` |
-    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
-    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
-    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` | `instance` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `reservation` | `route-table` | `route-table-association` |
+    `security-group` | `snapshot` | `subnet` |
+    `subnet-cidr-block-association` | `volume` | `vpc` |
+    `vpc-cidr-block-association` | `vpc-endpoint` | `vpc-peering-connection`
+    | `vpn-connection` | `vpn-gateway`
     """
     principal_arn: str | None
     """
@@ -1610,16 +1529,16 @@ class DescribeIdFormatInput(_SerdeShape):
 
     resource: str | None = ...
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `instance` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `reservation` |
-    `route-table` | `route-table-association` | `security-group` |
-    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
-    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
-    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` | `instance` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `reservation` | `route-table` | `route-table-association` |
+    `security-group` | `snapshot` | `subnet` |
+    `subnet-cidr-block-association` | `volume` | `vpc` |
+    `vpc-cidr-block-association` | `vpc-endpoint` | `vpc-peering-connection`
+    | `vpn-connection` | `vpn-gateway`
     """
 
 class DescribeIdFormatInputDict(TypedDict, total=False):
@@ -1627,16 +1546,16 @@ class DescribeIdFormatInputDict(TypedDict, total=False):
 
     resource: str | None
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `instance` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `reservation` |
-    `route-table` | `route-table-association` | `security-group` |
-    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
-    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
-    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` | `instance` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `reservation` | `route-table` | `route-table-association` |
+    `security-group` | `snapshot` | `subnet` |
+    `subnet-cidr-block-association` | `volume` | `vpc` |
+    `vpc-cidr-block-association` | `vpc-endpoint` | `vpc-peering-connection`
+    | `vpn-connection` | `vpn-gateway`
     """
 
 @dataclass(kw_only=True)
@@ -1893,14 +1812,12 @@ class DescribeImagesInput(_SerdeShape):
 
     - If you specify an Amazon Web Services account ID that is not your own,
       only AMIs shared with that specific Amazon Web Services account ID are
-      returned. However, AMIs that are shared with the account's
+      returned. However, AMIs that are shared with the account’s
       organization or organizational unit (OU) are not returned.
-
     - If you specify `self` or your own Amazon Web Services account ID, AMIs
       shared with your account are returned. In addition, AMIs that are
       shared with the organization or OU of which you are member are also
       returned.
-
     - If you specify `all`, all public AMIs are returned.
     """
     image_ids: list[str] | None = ...
@@ -1956,8 +1873,8 @@ class DescribeImagesInput(_SerdeShape):
     """
     The filters.
 
-    - `architecture` - The image architecture (`i386` | `x86_64` | `arm64`
-      | `x86_64_mac` | `arm64_mac`).
+    - `architecture` - The image architecture (`i386` | `x86_64` | `arm64` |
+      `x86_64_mac` | `arm64_mac`).
 
     - `block-device-mapping.delete-on-termination` - A Boolean value that
       indicates whether the Amazon EBS volume is deleted on instance
@@ -1973,13 +1890,13 @@ class DescribeImagesInput(_SerdeShape):
       volume, in GiB.
 
     - `block-device-mapping.volume-type` - The volume type of the Amazon EBS
-      volume (`io1` | `io2` | `io2a` | `gp2` | `gp3` | `gp3a` |
-      `sc1 `| `st1` | `standard`).
+      volume (`io1` | `io2` | `io2a` | `gp2` | `gp3` | `gp3a` | `sc1 `|
+      `st1` | `standard`).
 
     - `block-device-mapping.encrypted` - A Boolean that indicates whether
       the Amazon EBS volume is encrypted.
 
-    - `boot-mode` -- The boot mode of the image (`legacy-bios` | `uefi` |
+    - `boot-mode` – The boot mode of the image (`legacy-bios` | `uefi` |
       `uefi-preferred`).
 
     - `creation-date` - The time when the image was created, in the ISO 8601
@@ -2005,9 +1922,8 @@ class DescribeImagesInput(_SerdeShape):
 
     - `image-watermark.source-image-creation-time` - The creation date of
       the source AMI, in the ISO 8601 format in the UTC time zone
-      (` `*`YYYY`*`-`*`MM`*`-`*`DD`*`T`*`HH`*`:`*`MM`*`:`*`SS`*`.`*`ssssss`*`+`*`HH`*`:`*`MM`*` `).
-      You can use a wildcard (`*`), for example, `2021-09-29T*`, which
-      matches an entire day.
+      (` YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM `). You can use a wildcard (`*`),
+      for example, `2021-09-29T*`, which matches an entire day.
 
     - `image-watermark.source-image-id` - The ID of the AMI to which the
       watermark was originally attached.
@@ -2017,10 +1933,9 @@ class DescribeImagesInput(_SerdeShape):
 
     - `image-watermark.watermark-creation-time` - The date and time the
       watermark was attached to the AMI, in the ISO 8601 format in the UTC
-      time zone
-      (` `*`YYYY`*`-`*`MM`*`-`*`DD`*`T`*`HH`*`:`*`MM`*`:`*`SS`*`.`*`ssssss`*`+`*`HH`*`:`*`MM`*` `).
-      You can use a wildcard (`*`), for example, `2021-09-29T*`, which
-      matches an entire day.
+      time zone (` YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM `). You can use a
+      wildcard (`*`), for example, `2021-09-29T*`, which matches an entire
+      day.
 
     - `image-watermark.watermark-key` - The watermark identifier, in
       `accountId:watermarkName` format (for example,
@@ -2028,15 +1943,15 @@ class DescribeImagesInput(_SerdeShape):
 
     - `image-type` - The image type (`machine` | `kernel` | `ramdisk`).
 
-    - `instance-type-specification.supported-instance-type` -- The instance
+    - `instance-type-specification.supported-instance-type` – The instance
       types that are compatible with the AMI, as specified by the AMI owner.
       Values can be individual instance types (for example, `t3.micro`) or
       wildcard patterns that match multiple instance types (for example,
       `t3.*`).
 
-    - `instance-type-specification.unsupported-instance-type` -- The
-      instance types that are not compatible with the AMI, as specified by
-      the AMI owner. Values can be individual instance types (for example,
+    - `instance-type-specification.unsupported-instance-type` – The instance
+      types that are not compatible with the AMI, as specified by the AMI
+      owner. Values can be individual instance types (for example,
       `t3.micro`) or wildcard patterns that match multiple instance types
       (for example, `t3.*`).
 
@@ -2102,13 +2017,9 @@ class DescribeImagesInput(_SerdeShape):
       severity levels:
 
       - `informational` - CVSS score of 0.
-
       - `low` - CVSS score of 0.1 to 3.9.
-
       - `medium` - CVSS score of 4.0 to 6.9.
-
       - `high` - CVSS score of 7.0 to 8.9.
-
       - `critical` - CVSS score of 9.0 to 10.0.
 
     - `scan-result.informational-fix-available-since` - The earliest date
@@ -2134,10 +2045,9 @@ class DescribeImagesInput(_SerdeShape):
     - `source-instance-id` - The ID of the instance that the AMI was created
       from if the AMI was created using CreateImage. This filter is
       applicable only if the AMI was created using
-      [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html).
+    [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html).
 
-    - `state` - The state of the image (`available` | `pending` |
-      `failed`).
+    - `state` - The state of the image (`available` | `pending` | `failed`).
 
     - `state-reason-code` - The reason code for the state change.
 
@@ -2146,11 +2056,11 @@ class DescribeImagesInput(_SerdeShape):
     - `sriov-net-support` - A value of `simple` indicates that enhanced
       networking with the Intel 82599 VF interface is enabled.
 
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
 
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
@@ -2171,14 +2081,12 @@ class DescribeImagesInputDict(TypedDict, total=False):
 
     - If you specify an Amazon Web Services account ID that is not your own,
       only AMIs shared with that specific Amazon Web Services account ID are
-      returned. However, AMIs that are shared with the account's
+      returned. However, AMIs that are shared with the account’s
       organization or organizational unit (OU) are not returned.
-
     - If you specify `self` or your own Amazon Web Services account ID, AMIs
       shared with your account are returned. In addition, AMIs that are
       shared with the organization or OU of which you are member are also
       returned.
-
     - If you specify `all`, all public AMIs are returned.
     """
     image_ids: Sequence[str] | None
@@ -2234,8 +2142,8 @@ class DescribeImagesInputDict(TypedDict, total=False):
     """
     The filters.
 
-    - `architecture` - The image architecture (`i386` | `x86_64` | `arm64`
-      | `x86_64_mac` | `arm64_mac`).
+    - `architecture` - The image architecture (`i386` | `x86_64` | `arm64` |
+      `x86_64_mac` | `arm64_mac`).
 
     - `block-device-mapping.delete-on-termination` - A Boolean value that
       indicates whether the Amazon EBS volume is deleted on instance
@@ -2251,13 +2159,13 @@ class DescribeImagesInputDict(TypedDict, total=False):
       volume, in GiB.
 
     - `block-device-mapping.volume-type` - The volume type of the Amazon EBS
-      volume (`io1` | `io2` | `io2a` | `gp2` | `gp3` | `gp3a` |
-      `sc1 `| `st1` | `standard`).
+      volume (`io1` | `io2` | `io2a` | `gp2` | `gp3` | `gp3a` | `sc1 `|
+      `st1` | `standard`).
 
     - `block-device-mapping.encrypted` - A Boolean that indicates whether
       the Amazon EBS volume is encrypted.
 
-    - `boot-mode` -- The boot mode of the image (`legacy-bios` | `uefi` |
+    - `boot-mode` – The boot mode of the image (`legacy-bios` | `uefi` |
       `uefi-preferred`).
 
     - `creation-date` - The time when the image was created, in the ISO 8601
@@ -2283,9 +2191,8 @@ class DescribeImagesInputDict(TypedDict, total=False):
 
     - `image-watermark.source-image-creation-time` - The creation date of
       the source AMI, in the ISO 8601 format in the UTC time zone
-      (` `*`YYYY`*`-`*`MM`*`-`*`DD`*`T`*`HH`*`:`*`MM`*`:`*`SS`*`.`*`ssssss`*`+`*`HH`*`:`*`MM`*` `).
-      You can use a wildcard (`*`), for example, `2021-09-29T*`, which
-      matches an entire day.
+      (` YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM `). You can use a wildcard (`*`),
+      for example, `2021-09-29T*`, which matches an entire day.
 
     - `image-watermark.source-image-id` - The ID of the AMI to which the
       watermark was originally attached.
@@ -2295,10 +2202,9 @@ class DescribeImagesInputDict(TypedDict, total=False):
 
     - `image-watermark.watermark-creation-time` - The date and time the
       watermark was attached to the AMI, in the ISO 8601 format in the UTC
-      time zone
-      (` `*`YYYY`*`-`*`MM`*`-`*`DD`*`T`*`HH`*`:`*`MM`*`:`*`SS`*`.`*`ssssss`*`+`*`HH`*`:`*`MM`*` `).
-      You can use a wildcard (`*`), for example, `2021-09-29T*`, which
-      matches an entire day.
+      time zone (` YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM `). You can use a
+      wildcard (`*`), for example, `2021-09-29T*`, which matches an entire
+      day.
 
     - `image-watermark.watermark-key` - The watermark identifier, in
       `accountId:watermarkName` format (for example,
@@ -2306,15 +2212,15 @@ class DescribeImagesInputDict(TypedDict, total=False):
 
     - `image-type` - The image type (`machine` | `kernel` | `ramdisk`).
 
-    - `instance-type-specification.supported-instance-type` -- The instance
+    - `instance-type-specification.supported-instance-type` – The instance
       types that are compatible with the AMI, as specified by the AMI owner.
       Values can be individual instance types (for example, `t3.micro`) or
       wildcard patterns that match multiple instance types (for example,
       `t3.*`).
 
-    - `instance-type-specification.unsupported-instance-type` -- The
-      instance types that are not compatible with the AMI, as specified by
-      the AMI owner. Values can be individual instance types (for example,
+    - `instance-type-specification.unsupported-instance-type` – The instance
+      types that are not compatible with the AMI, as specified by the AMI
+      owner. Values can be individual instance types (for example,
       `t3.micro`) or wildcard patterns that match multiple instance types
       (for example, `t3.*`).
 
@@ -2380,13 +2286,9 @@ class DescribeImagesInputDict(TypedDict, total=False):
       severity levels:
 
       - `informational` - CVSS score of 0.
-
       - `low` - CVSS score of 0.1 to 3.9.
-
       - `medium` - CVSS score of 4.0 to 6.9.
-
       - `high` - CVSS score of 7.0 to 8.9.
-
       - `critical` - CVSS score of 9.0 to 10.0.
 
     - `scan-result.informational-fix-available-since` - The earliest date
@@ -2412,10 +2314,9 @@ class DescribeImagesInputDict(TypedDict, total=False):
     - `source-instance-id` - The ID of the instance that the AMI was created
       from if the AMI was created using CreateImage. This filter is
       applicable only if the AMI was created using
-      [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html).
+    [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html).
 
-    - `state` - The state of the image (`available` | `pending` |
-      `failed`).
+    - `state` - The state of the image (`available` | `pending` | `failed`).
 
     - `state-reason-code` - The reason code for the state change.
 
@@ -2424,11 +2325,11 @@ class DescribeImagesInputDict(TypedDict, total=False):
     - `sriov-net-support` - A value of `simple` indicates that enhanced
       networking with the Intel 82599 VF interface is enabled.
 
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
 
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
@@ -2478,12 +2379,10 @@ class DescribeImageUsageReportEntriesInput(_SerdeShape):
     The filters.
 
     - `account-id` - A 12-digit Amazon Web Services account ID.
-
     - `creation-time` - The time when the report was created, in the ISO
       8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
       example, `2025-11-29T11:04:43.305Z`. You can use a wildcard (`*`), for
       example, `2025-11-29T*`, which matches an entire day.
-
     - `resource-type` - The resource type (`ec2:Instance` |
       `ec2:LaunchTemplate` | `imagebuilder:ImageRecipe` |
       `imagebuilder:ContainerRecipe`).
@@ -2523,12 +2422,10 @@ class DescribeImageUsageReportEntriesInputDict(TypedDict, total=False):
     The filters.
 
     - `account-id` - A 12-digit Amazon Web Services account ID.
-
     - `creation-time` - The time when the report was created, in the ISO
       8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
       example, `2025-11-29T11:04:43.305Z`. You can use a wildcard (`*`), for
       example, `2025-11-29T*`, which matches an entire day.
-
     - `resource-type` - The resource type (`ec2:Instance` |
       `ec2:LaunchTemplate` | `imagebuilder:ImageRecipe` |
       `imagebuilder:ContainerRecipe`).
@@ -2591,16 +2488,12 @@ class DescribeImageUsageReportsInput(_SerdeShape):
       8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
       example, `2025-11-29T11:04:43.305Z`. You can use a wildcard (`*`), for
       example, `2025-11-29T*`, which matches an entire day.
-
-    - `state` - The state of the report (`available` | `pending` |
-      `error`).
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `state` - The state of the report (`available` | `pending` | `error`).
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -2643,16 +2536,12 @@ class DescribeImageUsageReportsInputDict(TypedDict, total=False):
       8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
       example, `2025-11-29T11:04:43.305Z`. You can use a wildcard (`*`), for
       example, `2025-11-29T*`, which matches an entire day.
-
-    - `state` - The state of the report (`available` | `pending` |
-      `error`).
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `state` - The state of the report (`available` | `pending` | `error`).
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -2955,28 +2844,22 @@ class DescribeInstanceConnectEndpointsInput(_SerdeShape):
 
     - `instance-connect-endpoint-id` - The ID of the EC2 Instance Connect
       Endpoint.
-
     - `state` - The state of the EC2 Instance Connect Endpoint
       (`create-in-progress` | `create-complete` | `create-failed` |
       `delete-in-progress` | `delete-complete` | `delete-failed`).
-
     - `subnet-id` - The ID of the subnet in which the EC2 Instance Connect
       Endpoint was created.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `tag-value` - The value of a tag assigned to the resource. Use this
       filter to find all resources that have a tag with a specific value,
       regardless of tag key.
-
     - `vpc-id` - The ID of the VPC in which the EC2 Instance Connect
       Endpoint was created.
     """
@@ -3011,28 +2894,22 @@ class DescribeInstanceConnectEndpointsInputDict(TypedDict, total=False):
 
     - `instance-connect-endpoint-id` - The ID of the EC2 Instance Connect
       Endpoint.
-
     - `state` - The state of the EC2 Instance Connect Endpoint
       (`create-in-progress` | `create-complete` | `create-failed` |
       `delete-in-progress` | `delete-complete` | `delete-failed`).
-
     - `subnet-id` - The ID of the subnet in which the EC2 Instance Connect
       Endpoint was created.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `tag-value` - The value of a tag assigned to the resource. Use this
       filter to find all resources that have a tag with a specific value,
       regardless of tag key.
-
     - `vpc-id` - The ID of the VPC in which the EC2 Instance Connect
       Endpoint was created.
     """
@@ -3220,32 +3097,24 @@ class DescribeInstanceEventWindowsInput(_SerdeShape):
 
     - `dedicated-host-id` - The event windows associated with the specified
       Dedicated Host ID.
-
     - `event-window-name` - The event windows associated with the specified
       names.
-
     - `instance-id` - The event windows associated with the specified
       instance ID.
-
     - `instance-tag` - The event windows associated with the specified tag
       and value.
-
     - `instance-tag-key` - The event windows associated with the specified
       tag key, regardless of the value.
-
     - `instance-tag-value` - The event windows associated with the specified
       tag value, regardless of the key.
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the event window. Use the tag key in the filter name and the tag value
-      as the filter value. For example, to find all resources that have a
-      tag with the key `Owner` and the value `CMX`, specify `tag:Owner` for
-      the filter name and `CMX` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the event
+      window. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `CMX`, specify `tag:Owner` for the
+      filter name and `CMX` for the filter value.
     - `tag-key` - The key of a tag assigned to the event window. Use this
       filter to find all event windows that have a tag with a specific key,
       regardless of the tag value.
-
     - `tag-value` - The value of a tag assigned to the event window. Use
       this filter to find all event windows that have a tag with a specific
       value, regardless of the tag key.
@@ -3278,32 +3147,24 @@ class DescribeInstanceEventWindowsInputDict(TypedDict, total=False):
 
     - `dedicated-host-id` - The event windows associated with the specified
       Dedicated Host ID.
-
     - `event-window-name` - The event windows associated with the specified
       names.
-
     - `instance-id` - The event windows associated with the specified
       instance ID.
-
     - `instance-tag` - The event windows associated with the specified tag
       and value.
-
     - `instance-tag-key` - The event windows associated with the specified
       tag key, regardless of the value.
-
     - `instance-tag-value` - The event windows associated with the specified
       tag value, regardless of the key.
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the event window. Use the tag key in the filter name and the tag value
-      as the filter value. For example, to find all resources that have a
-      tag with the key `Owner` and the value `CMX`, specify `tag:Owner` for
-      the filter name and `CMX` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the event
+      window. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `CMX`, specify `tag:Owner` for the
+      filter name and `CMX` for the filter value.
     - `tag-key` - The key of a tag assigned to the event window. Use this
       filter to find all event windows that have a tag with a specific key,
       regardless of the tag value.
-
     - `tag-value` - The value of a tag assigned to the event window. Use
       this filter to find all event windows that have a tag with a specific
       value, regardless of the tag key.
@@ -3348,43 +3209,32 @@ class DescribeInstanceImageMetadataInput(_SerdeShape):
     - `availability-zone` - The name of the Availability Zone (for example,
       `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`) of the
       instance.
-
     - `instance-id` - The ID of the instance.
-
     - `image-allowed` - A Boolean that indicates whether the image meets the
       criteria specified for Allowed AMIs.
-
     - `instance-state-name` - The state of the instance (`pending` |
-      `running` | `shutting-down` | `terminated` | `stopping` |
-      `stopped`).
-
+      `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
     - `instance-type` - The type of instance (for example, `t3.micro`).
-
     - `launch-time` - The time when the instance was launched, in the ISO
       8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
       example, `2023-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for
       example, `2023-09-29T*`, which matches an entire day.
-
     - `owner-alias` - The owner alias (`amazon` | `aws-marketplace` |
       `aws-backup-vault`). The valid aliases are defined in an
       Amazon-maintained list. This is not the Amazon Web Services account
       alias that can be set using the IAM console. We recommend that you use
       the `Owner` request parameter instead of this filter.
-
     - `owner-id` - The Amazon Web Services account ID of the owner. We
       recommend that you use the `Owner` request parameter instead of this
       filter.
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `zone-id` - The ID of the Availability Zone (for example, `usw2-az2`)
       or Local Zone (for example, `usw2-lax1-az1`) of the instance.
     """
@@ -3427,43 +3277,32 @@ class DescribeInstanceImageMetadataInputDict(TypedDict, total=False):
     - `availability-zone` - The name of the Availability Zone (for example,
       `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`) of the
       instance.
-
     - `instance-id` - The ID of the instance.
-
     - `image-allowed` - A Boolean that indicates whether the image meets the
       criteria specified for Allowed AMIs.
-
     - `instance-state-name` - The state of the instance (`pending` |
-      `running` | `shutting-down` | `terminated` | `stopping` |
-      `stopped`).
-
+      `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
     - `instance-type` - The type of instance (for example, `t3.micro`).
-
     - `launch-time` - The time when the instance was launched, in the ISO
       8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
       example, `2023-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for
       example, `2023-09-29T*`, which matches an entire day.
-
     - `owner-alias` - The owner alias (`amazon` | `aws-marketplace` |
       `aws-backup-vault`). The valid aliases are defined in an
       Amazon-maintained list. This is not the Amazon Web Services account
       alias that can be set using the IAM console. We recommend that you use
       the `Owner` request parameter instead of this filter.
-
     - `owner-id` - The Amazon Web Services account ID of the owner. We
       recommend that you use the `Owner` request parameter instead of this
       filter.
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `zone-id` - The ID of the Availability Zone (for example, `usw2-az2`)
       or Local Zone (for example, `usw2-lax1-az1`) of the instance.
     """
@@ -3545,425 +3384,292 @@ class DescribeInstancesInput(_SerdeShape):
 
     - `affinity` - The affinity setting for an instance running on a
       Dedicated Host (`default` | `host`).
-
     - `architecture` - The instance architecture (`i386` | `x86_64` |
       `arm64`).
-
     - `availability-zone` - The Availability Zone of the instance.
-
     - `availability-zone-id` - The ID of the Availability Zone of the
       instance.
-
     - `block-device-mapping.attach-time` - The attach time for an EBS volume
       mapped to the instance, for example, `2022-09-15T17:15:20.000Z`.
-
     - `block-device-mapping.delete-on-termination` - A Boolean that
       indicates whether the EBS volume is deleted on instance termination.
-
     - `block-device-mapping.device-name` - The device name specified in the
       block device mapping (for example, `/dev/sdh` or `xvdh`).
-
     - `block-device-mapping.status` - The status for the EBS volume
       (`attaching` | `attached` | `detaching` | `detached`).
-
     - `block-device-mapping.volume-id` - The volume ID of the EBS volume.
-
     - `boot-mode` - The boot mode that was specified by the AMI
       (`legacy-bios` | `uefi` | `uefi-preferred`).
-
     - `capacity-reservation-id` - The ID of the Capacity Reservation into
       which the instance was launched.
-
     - `capacity-reservation-specification.capacity-reservation-preference` -
       The instance's Capacity Reservation preference (`open` | `none`).
-
-    - `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id` -
-      The ID of the targeted Capacity Reservation.
-
-    - `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn` -
-      The ARN of the targeted Capacity Reservation group.
-
+    -
+    `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id`
+    - The ID of the targeted Capacity Reservation.
+    -
+    `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn`
+    - The ARN of the targeted Capacity Reservation group.
     - `client-token` - The idempotency token you provided when you launched
       the instance.
-
     - `current-instance-boot-mode` - The boot mode that is used to launch
       the instance at launch or start (`legacy-bios` | `uefi`).
-
     - `dns-name` - The public DNS name of the instance.
-
     - `ebs-optimized` - A Boolean that indicates whether the instance is
       optimized for Amazon EBS I/O.
-
     - `ena-support` - A Boolean that indicates whether the instance is
       enabled for enhanced networking with ENA.
-
     - `enclave-options.enabled` - A Boolean that indicates whether the
       instance is enabled for Amazon Web Services Nitro Enclaves.
-
     - `hibernation-options.configured` - A Boolean that indicates whether
       the instance is enabled for hibernation. A value of `true` means that
       the instance is enabled for hibernation.
-
     - `host-id` - The ID of the Dedicated Host on which the instance is
       running, if applicable.
-
     - `hypervisor` - The hypervisor type of the instance (`ovm` | `xen`).
       The value `xen` is used for both Xen and Nitro hypervisors.
-
     - `iam-instance-profile.arn` - The instance profile associated with the
       instance. Specified as an ARN.
-
     - `iam-instance-profile.id` - The instance profile associated with the
       instance. Specified as an ID.
-
     - `image-id` - The ID of the image used to launch the instance.
-
     - `instance-id` - The ID of the instance.
-
     - `instance-lifecycle` - Indicates whether this is a Spot Instance, a
       Scheduled Instance, or a Capacity Block (`spot` | `scheduled` |
       `capacity-block`).
-
     - `instance-state-code` - The state of the instance, as a 16-bit
       unsigned integer. The high byte is used for internal purposes and
       should be ignored. The low byte is set based on the state represented.
       The valid values are: 0 (pending), 16 (running), 32 (shutting-down),
       48 (terminated), 64 (stopping), and 80 (stopped).
-
     - `instance-state-name` - The state of the instance (`pending` |
-      `running` | `shutting-down` | `terminated` | `stopping` |
-      `stopped`).
-
+      `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
     - `instance-type` - The type of instance (for example, `t2.micro`).
-
     - `instance.group-id` - The ID of the security group for the instance.
-
     - `instance.group-name` - The name of the security group for the
       instance.
-
     - `ip-address` - The public IPv4 address of the instance.
-
     - `ipv6-address` - The IPv6 address of the instance.
-
     - `kernel-id` - The kernel ID.
-
     - `key-name` - The name of the key pair used when the instance was
       launched.
-
     - `launch-index` - When launching multiple instances, this is the index
       for the instance in the launch group (for example, 0, 1, 2, and so
       on).
-
     - `launch-time` - The time when the instance was launched, in the ISO
       8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
       example, `2021-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for
       example, `2021-09-29T*`, which matches an entire day.
-
     - `maintenance-options.auto-recovery` - The current automatic recovery
       behavior of the instance (`disabled` | `default`).
-
     - `metadata-options.http-endpoint` - The status of access to the HTTP
       metadata endpoint on your instance (`enabled` | `disabled`)
-
     - `metadata-options.http-protocol-ipv4` - Indicates whether the IPv4
       endpoint is enabled (`disabled` | `enabled`).
-
     - `metadata-options.http-protocol-ipv6` - Indicates whether the IPv6
       endpoint is enabled (`disabled` | `enabled`).
-
     - `metadata-options.http-put-response-hop-limit` - The HTTP metadata
       request put response hop limit (integer, possible values `1` to `64`)
-
     - `metadata-options.http-tokens` - The metadata request authorization
       state (`optional` | `required`)
-
     - `metadata-options.instance-metadata-tags` - The status of access to
       instance tags from the instance metadata (`enabled` | `disabled`)
-
     - `metadata-options.state` - The state of the metadata option changes
       (`pending` | `applied`).
-
     - `monitoring-state` - Indicates whether detailed monitoring is enabled
       (`disabled` | `enabled`).
-
     - `network-interface.addresses.association.allocation-id` - The
       allocation ID.
-
     - `network-interface.addresses.association.association-id` - The
       association ID.
-
     - `network-interface.addresses.association.carrier-ip` - The carrier IP
       address.
-
     - `network-interface.addresses.association.customer-owned-ip` - The
       customer-owned IP address.
-
     - `network-interface.addresses.association.ip-owner-id` - The owner ID
       of the private IPv4 address associated with the network interface.
-
     - `network-interface.addresses.association.public-dns-name` - The public
       DNS name.
-
     - `network-interface.addresses.association.public-ip` - The ID of the
       association of an Elastic IP address (IPv4) with a network interface.
-
     - `network-interface.addresses.primary` - Specifies whether the IPv4
       address of the network interface is the primary private IPv4 address.
-
     - `network-interface.addresses.private-dns-name` - The private DNS name.
-
     - `network-interface.addresses.private-ip-address` - The private IPv4
       address associated with the network interface.
-
     - `network-interface.association.allocation-id` - The allocation ID
       returned when you allocated the Elastic IP address (IPv4) for your
       network interface.
-
     - `network-interface.association.association-id` - The association ID
       returned when the network interface was associated with an IPv4
       address.
-
     - `network-interface.association.carrier-ip` - The customer-owned IP
       address.
-
     - `network-interface.association.customer-owned-ip` - The customer-owned
       IP address.
-
     - `network-interface.association.ip-owner-id` - The owner of the Elastic
       IP address (IPv4) associated with the network interface.
-
     - `network-interface.association.public-dns-name` - The public DNS name.
-
     - `network-interface.association.public-ip` - The address of the Elastic
       IP address (IPv4) bound to the network interface.
-
     - `network-interface.attachment.attach-time` - The time that the network
       interface was attached to an instance.
-
     - `network-interface.attachment.attachment-id` - The ID of the interface
       attachment.
-
     - `network-interface.attachment.delete-on-termination` - Specifies
       whether the attachment is deleted when an instance is terminated.
-
     - `network-interface.attachment.device-index` - The device index to
       which the network interface is attached.
-
     - `network-interface.attachment.instance-id` - The ID of the instance to
       which the network interface is attached.
-
     - `network-interface.attachment.instance-owner-id` - The owner ID of the
       instance to which the network interface is attached.
-
     - `network-interface.attachment.network-card-index` - The index of the
       network card.
-
     - `network-interface.attachment.status` - The status of the attachment
       (`attaching` | `attached` | `detaching` | `detached`).
-
     - `network-interface.availability-zone` - The Availability Zone for the
       network interface.
-
     - `network-interface.deny-all-igw-traffic` - A Boolean that indicates
       whether a network interface with an IPv6 address is unreachable from
       the public internet.
-
     - `network-interface.description` - The description of the network
       interface.
-
     - `network-interface.group-id` - The ID of a security group associated
       with the network interface.
-
     - `network-interface.group-name` - The name of a security group
       associated with the network interface.
-
     - `network-interface.ipv4-prefixes.ipv4-prefix` - The IPv4 prefixes that
       are assigned to the network interface.
-
     - `network-interface.ipv6-address` - The IPv6 address associated with
       the network interface.
-
     - `network-interface.ipv6-addresses.ipv6-address` - The IPv6 address
       associated with the network interface.
-
     - `network-interface.ipv6-addresses.is-primary-ipv6` - A Boolean that
       indicates whether this is the primary IPv6 address.
-
     - `network-interface.ipv6-native` - A Boolean that indicates whether
       this is an IPv6 only network interface.
-
     - `network-interface.ipv6-prefixes.ipv6-prefix` - The IPv6 prefix
       assigned to the network interface.
-
     - `network-interface.mac-address` - The MAC address of the network
       interface.
-
     - `network-interface.network-interface-id` - The ID of the network
       interface.
-
     - `network-interface.operator.managed` - A Boolean that indicates
       whether the instance has a managed network interface.
-
     - `network-interface.operator.principal` - The principal that manages
       the network interface. Only valid for instances with managed network
       interfaces, where `managed` is `true`.
-
     - `network-interface.outpost-arn` - The ARN of the Outpost.
-
     - `network-interface.owner-id` - The ID of the owner of the network
       interface.
-
     - `network-interface.private-dns-name` - The private DNS name of the
       network interface.
-
     - `network-interface.private-ip-address` - The private IPv4 address.
-
     - `network-interface.public-dns-name` - The public DNS name.
-
     - `network-interface.requester-id` - The requester ID for the network
       interface.
-
     - `network-interface.requester-managed` - Indicates whether the network
       interface is being managed by Amazon Web Services.
-
     - `network-interface.status` - The status of the network interface
       (`available`) | `in-use`).
-
     - `network-interface.source-dest-check` - Whether the network interface
       performs source/destination checking. A value of `true` means that
       checking is enabled, and `false` means that checking is disabled. The
       value must be `false` for the network interface to perform network
       address translation (NAT) in your VPC.
-
     - `network-interface.subnet-id` - The ID of the subnet for the network
       interface.
-
     - `network-interface.tag-key` - The key of a tag assigned to the network
       interface.
-
     - `network-interface.tag-value` - The value of a tag assigned to the
       network interface.
-
     - `network-interface.vpc-id` - The ID of the VPC for the network
       interface.
-
     - `network-performance-options.bandwidth-weighting` - Where the
       performance boost is applied, if applicable. Valid values: `default`,
       `vpc-1`, `ebs-1`.
-
     - `operator.managed` - A Boolean that indicates whether this is a
       managed instance.
-
     - `operator.principal` - The principal that manages the instance. Only
       valid for managed instances, where `managed` is `true`.
-
     - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
-
     - `owner-id` - The Amazon Web Services account ID of the instance owner.
-
     - `placement-group-name` - The name of the placement group for the
       instance.
-
     - `placement-partition-number` - The partition in which the instance is
       located.
-
     - `platform` - The platform. To list only Windows instances, use
       `windows`.
-
-    - `platform-details` - The platform (`Linux/UNIX` |
-      `Red Hat BYOL Linux` | ` Red Hat Enterprise Linux` |
-      `Red Hat Enterprise Linux with HA` |
+    - `platform-details` - The platform (`Linux/UNIX` | `Red Hat BYOL Linux`
+      | ` Red Hat Enterprise Linux` | `Red Hat Enterprise Linux with HA` |
       `Red Hat Enterprise Linux with High Availability` |
       `Red Hat Enterprise Linux with SQL Server Standard and HA` |
       `Red Hat Enterprise Linux with SQL Server Enterprise and HA` |
       `Red Hat Enterprise Linux with SQL Server Standard` |
       `Red Hat Enterprise Linux with SQL Server Web` |
       `Red Hat Enterprise Linux with SQL Server Enterprise` |
-      `SQL Server Enterprise` | `SQL Server Standard` | `SQL Server Web`
-      | `SUSE Linux` | `Ubuntu Pro` | `Windows` | `Windows BYOL` |
+      `SQL Server Enterprise` | `SQL Server Standard` | `SQL Server Web` |
+      `SUSE Linux` | `Ubuntu Pro` | `Windows` | `Windows BYOL` |
       `Windows with SQL Server Enterprise` |
       `Windows with SQL Server Standard` | `Windows with SQL Server Web`).
-
     - `private-dns-name` - The private IPv4 DNS name of the instance.
-
     - `private-dns-name-options.enable-resource-name-dns-a-record` - A
       Boolean that indicates whether to respond to DNS queries for instance
       hostnames with DNS A records.
-
     - `private-dns-name-options.enable-resource-name-dns-aaaa-record` - A
       Boolean that indicates whether to respond to DNS queries for instance
       hostnames with DNS AAAA records.
-
     - `private-dns-name-options.hostname-type` - The type of hostname
       (`ip-name` | `resource-name`).
-
     - `private-ip-address` - The private IPv4 address of the instance. This
       can only be used to filter by the primary IP address of the network
       interface attached to the instance. To filter by additional IP
       addresses assigned to the network interface, use the filter
       `network-interface.addresses.private-ip-address`.
-
     - `product-code` - The product code associated with the AMI used to
       launch the instance.
-
     - `product-code.type` - The type of product code (`devpay` |
       `marketplace`).
-
     - `ramdisk-id` - The RAM disk ID.
-
     - `reason` - The reason for the current state of the instance (for
-      example, shows \"User Initiated [date]\" when you stop or terminate
-      the instance). Similar to the state-reason-code filter.
-
+      example, shows "User Initiated [date]" when you stop or terminate the
+      instance). Similar to the state-reason-code filter.
     - `requester-id` - The ID of the entity that launched the instance on
       your behalf (for example, Amazon Web Services Management Console, Auto
       Scaling, and so on).
-
-    - `reservation-id` - The ID of the instance's reservation. A
-      reservation ID is created any time you launch an instance. A
-      reservation ID has a one-to-one relationship with an instance launch
-      request, but can be associated with more than one instance if you
-      launch multiple instances using the same launch request. For example,
-      if you launch one instance, you get one reservation ID. If you launch
-      ten instances using the same launch request, you also get one
-      reservation ID.
-
+    - `reservation-id` - The ID of the instance's reservation. A reservation
+      ID is created any time you launch an instance. A reservation ID has a
+      one-to-one relationship with an instance launch request, but can be
+      associated with more than one instance if you launch multiple
+      instances using the same launch request. For example, if you launch
+      one instance, you get one reservation ID. If you launch ten instances
+      using the same launch request, you also get one reservation ID.
     - `root-device-name` - The device name of the root device volume (for
       example, `/dev/sda1`).
-
     - `root-device-type` - The type of the root device volume (`ebs` |
       `instance-store`).
-
     - `source-dest-check` - Indicates whether the instance performs
       source/destination checking. A value of `true` means that checking is
       enabled, and `false` means that checking is disabled. The value must
       be `false` for the instance to perform network address translation
       (NAT) in your VPC.
-
     - `spot-instance-request-id` - The ID of the Spot Instance request.
-
     - `state-reason-code` - The reason code for the state change.
-
     - `state-reason-message` - A message that describes the state change.
-
     - `subnet-id` - The ID of the subnet for the instance.
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources that have a tag with a specific key, regardless
       of the tag value.
-
     - `tenancy` - The tenancy of an instance (`dedicated` | `default` |
       `host`).
-
     - `tpm-support` - Indicates if the instance is configured for NitroTPM
       support (`v2.0`).
-
     - `usage-operation` - The usage operation value for the instance
       (`RunInstances` | `RunInstances:00g0` | `RunInstances:0010` |
       `RunInstances:1010` | `RunInstances:1014` | `RunInstances:1110` |
@@ -3972,13 +3678,10 @@ class DescribeInstancesInput(_SerdeShape):
       `RunInstances:000g` | `RunInstances:0g00` | `RunInstances:0002` |
       `RunInstances:0800` | `RunInstances:0102` | `RunInstances:0006` |
       `RunInstances:0202`).
-
     - `usage-operation-update-time` - The time that the usage operation was
       last updated, for example, `2022-09-15T17:15:20.000Z`.
-
     - `virtualization-type` - The virtualization type of the instance
       (`paravirtual` | `hvm`).
-
     - `vpc-id` - The ID of the VPC that the instance is running in.
     """
     next_token: str | None = ...
@@ -4026,425 +3729,292 @@ class DescribeInstancesInputDict(TypedDict, total=False):
 
     - `affinity` - The affinity setting for an instance running on a
       Dedicated Host (`default` | `host`).
-
     - `architecture` - The instance architecture (`i386` | `x86_64` |
       `arm64`).
-
     - `availability-zone` - The Availability Zone of the instance.
-
     - `availability-zone-id` - The ID of the Availability Zone of the
       instance.
-
     - `block-device-mapping.attach-time` - The attach time for an EBS volume
       mapped to the instance, for example, `2022-09-15T17:15:20.000Z`.
-
     - `block-device-mapping.delete-on-termination` - A Boolean that
       indicates whether the EBS volume is deleted on instance termination.
-
     - `block-device-mapping.device-name` - The device name specified in the
       block device mapping (for example, `/dev/sdh` or `xvdh`).
-
     - `block-device-mapping.status` - The status for the EBS volume
       (`attaching` | `attached` | `detaching` | `detached`).
-
     - `block-device-mapping.volume-id` - The volume ID of the EBS volume.
-
     - `boot-mode` - The boot mode that was specified by the AMI
       (`legacy-bios` | `uefi` | `uefi-preferred`).
-
     - `capacity-reservation-id` - The ID of the Capacity Reservation into
       which the instance was launched.
-
     - `capacity-reservation-specification.capacity-reservation-preference` -
       The instance's Capacity Reservation preference (`open` | `none`).
-
-    - `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id` -
-      The ID of the targeted Capacity Reservation.
-
-    - `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn` -
-      The ARN of the targeted Capacity Reservation group.
-
+    -
+    `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id`
+    - The ID of the targeted Capacity Reservation.
+    -
+    `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn`
+    - The ARN of the targeted Capacity Reservation group.
     - `client-token` - The idempotency token you provided when you launched
       the instance.
-
     - `current-instance-boot-mode` - The boot mode that is used to launch
       the instance at launch or start (`legacy-bios` | `uefi`).
-
     - `dns-name` - The public DNS name of the instance.
-
     - `ebs-optimized` - A Boolean that indicates whether the instance is
       optimized for Amazon EBS I/O.
-
     - `ena-support` - A Boolean that indicates whether the instance is
       enabled for enhanced networking with ENA.
-
     - `enclave-options.enabled` - A Boolean that indicates whether the
       instance is enabled for Amazon Web Services Nitro Enclaves.
-
     - `hibernation-options.configured` - A Boolean that indicates whether
       the instance is enabled for hibernation. A value of `true` means that
       the instance is enabled for hibernation.
-
     - `host-id` - The ID of the Dedicated Host on which the instance is
       running, if applicable.
-
     - `hypervisor` - The hypervisor type of the instance (`ovm` | `xen`).
       The value `xen` is used for both Xen and Nitro hypervisors.
-
     - `iam-instance-profile.arn` - The instance profile associated with the
       instance. Specified as an ARN.
-
     - `iam-instance-profile.id` - The instance profile associated with the
       instance. Specified as an ID.
-
     - `image-id` - The ID of the image used to launch the instance.
-
     - `instance-id` - The ID of the instance.
-
     - `instance-lifecycle` - Indicates whether this is a Spot Instance, a
       Scheduled Instance, or a Capacity Block (`spot` | `scheduled` |
       `capacity-block`).
-
     - `instance-state-code` - The state of the instance, as a 16-bit
       unsigned integer. The high byte is used for internal purposes and
       should be ignored. The low byte is set based on the state represented.
       The valid values are: 0 (pending), 16 (running), 32 (shutting-down),
       48 (terminated), 64 (stopping), and 80 (stopped).
-
     - `instance-state-name` - The state of the instance (`pending` |
-      `running` | `shutting-down` | `terminated` | `stopping` |
-      `stopped`).
-
+      `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
     - `instance-type` - The type of instance (for example, `t2.micro`).
-
     - `instance.group-id` - The ID of the security group for the instance.
-
     - `instance.group-name` - The name of the security group for the
       instance.
-
     - `ip-address` - The public IPv4 address of the instance.
-
     - `ipv6-address` - The IPv6 address of the instance.
-
     - `kernel-id` - The kernel ID.
-
     - `key-name` - The name of the key pair used when the instance was
       launched.
-
     - `launch-index` - When launching multiple instances, this is the index
       for the instance in the launch group (for example, 0, 1, 2, and so
       on).
-
     - `launch-time` - The time when the instance was launched, in the ISO
       8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
       example, `2021-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for
       example, `2021-09-29T*`, which matches an entire day.
-
     - `maintenance-options.auto-recovery` - The current automatic recovery
       behavior of the instance (`disabled` | `default`).
-
     - `metadata-options.http-endpoint` - The status of access to the HTTP
       metadata endpoint on your instance (`enabled` | `disabled`)
-
     - `metadata-options.http-protocol-ipv4` - Indicates whether the IPv4
       endpoint is enabled (`disabled` | `enabled`).
-
     - `metadata-options.http-protocol-ipv6` - Indicates whether the IPv6
       endpoint is enabled (`disabled` | `enabled`).
-
     - `metadata-options.http-put-response-hop-limit` - The HTTP metadata
       request put response hop limit (integer, possible values `1` to `64`)
-
     - `metadata-options.http-tokens` - The metadata request authorization
       state (`optional` | `required`)
-
     - `metadata-options.instance-metadata-tags` - The status of access to
       instance tags from the instance metadata (`enabled` | `disabled`)
-
     - `metadata-options.state` - The state of the metadata option changes
       (`pending` | `applied`).
-
     - `monitoring-state` - Indicates whether detailed monitoring is enabled
       (`disabled` | `enabled`).
-
     - `network-interface.addresses.association.allocation-id` - The
       allocation ID.
-
     - `network-interface.addresses.association.association-id` - The
       association ID.
-
     - `network-interface.addresses.association.carrier-ip` - The carrier IP
       address.
-
     - `network-interface.addresses.association.customer-owned-ip` - The
       customer-owned IP address.
-
     - `network-interface.addresses.association.ip-owner-id` - The owner ID
       of the private IPv4 address associated with the network interface.
-
     - `network-interface.addresses.association.public-dns-name` - The public
       DNS name.
-
     - `network-interface.addresses.association.public-ip` - The ID of the
       association of an Elastic IP address (IPv4) with a network interface.
-
     - `network-interface.addresses.primary` - Specifies whether the IPv4
       address of the network interface is the primary private IPv4 address.
-
     - `network-interface.addresses.private-dns-name` - The private DNS name.
-
     - `network-interface.addresses.private-ip-address` - The private IPv4
       address associated with the network interface.
-
     - `network-interface.association.allocation-id` - The allocation ID
       returned when you allocated the Elastic IP address (IPv4) for your
       network interface.
-
     - `network-interface.association.association-id` - The association ID
       returned when the network interface was associated with an IPv4
       address.
-
     - `network-interface.association.carrier-ip` - The customer-owned IP
       address.
-
     - `network-interface.association.customer-owned-ip` - The customer-owned
       IP address.
-
     - `network-interface.association.ip-owner-id` - The owner of the Elastic
       IP address (IPv4) associated with the network interface.
-
     - `network-interface.association.public-dns-name` - The public DNS name.
-
     - `network-interface.association.public-ip` - The address of the Elastic
       IP address (IPv4) bound to the network interface.
-
     - `network-interface.attachment.attach-time` - The time that the network
       interface was attached to an instance.
-
     - `network-interface.attachment.attachment-id` - The ID of the interface
       attachment.
-
     - `network-interface.attachment.delete-on-termination` - Specifies
       whether the attachment is deleted when an instance is terminated.
-
     - `network-interface.attachment.device-index` - The device index to
       which the network interface is attached.
-
     - `network-interface.attachment.instance-id` - The ID of the instance to
       which the network interface is attached.
-
     - `network-interface.attachment.instance-owner-id` - The owner ID of the
       instance to which the network interface is attached.
-
     - `network-interface.attachment.network-card-index` - The index of the
       network card.
-
     - `network-interface.attachment.status` - The status of the attachment
       (`attaching` | `attached` | `detaching` | `detached`).
-
     - `network-interface.availability-zone` - The Availability Zone for the
       network interface.
-
     - `network-interface.deny-all-igw-traffic` - A Boolean that indicates
       whether a network interface with an IPv6 address is unreachable from
       the public internet.
-
     - `network-interface.description` - The description of the network
       interface.
-
     - `network-interface.group-id` - The ID of a security group associated
       with the network interface.
-
     - `network-interface.group-name` - The name of a security group
       associated with the network interface.
-
     - `network-interface.ipv4-prefixes.ipv4-prefix` - The IPv4 prefixes that
       are assigned to the network interface.
-
     - `network-interface.ipv6-address` - The IPv6 address associated with
       the network interface.
-
     - `network-interface.ipv6-addresses.ipv6-address` - The IPv6 address
       associated with the network interface.
-
     - `network-interface.ipv6-addresses.is-primary-ipv6` - A Boolean that
       indicates whether this is the primary IPv6 address.
-
     - `network-interface.ipv6-native` - A Boolean that indicates whether
       this is an IPv6 only network interface.
-
     - `network-interface.ipv6-prefixes.ipv6-prefix` - The IPv6 prefix
       assigned to the network interface.
-
     - `network-interface.mac-address` - The MAC address of the network
       interface.
-
     - `network-interface.network-interface-id` - The ID of the network
       interface.
-
     - `network-interface.operator.managed` - A Boolean that indicates
       whether the instance has a managed network interface.
-
     - `network-interface.operator.principal` - The principal that manages
       the network interface. Only valid for instances with managed network
       interfaces, where `managed` is `true`.
-
     - `network-interface.outpost-arn` - The ARN of the Outpost.
-
     - `network-interface.owner-id` - The ID of the owner of the network
       interface.
-
     - `network-interface.private-dns-name` - The private DNS name of the
       network interface.
-
     - `network-interface.private-ip-address` - The private IPv4 address.
-
     - `network-interface.public-dns-name` - The public DNS name.
-
     - `network-interface.requester-id` - The requester ID for the network
       interface.
-
     - `network-interface.requester-managed` - Indicates whether the network
       interface is being managed by Amazon Web Services.
-
     - `network-interface.status` - The status of the network interface
       (`available`) | `in-use`).
-
     - `network-interface.source-dest-check` - Whether the network interface
       performs source/destination checking. A value of `true` means that
       checking is enabled, and `false` means that checking is disabled. The
       value must be `false` for the network interface to perform network
       address translation (NAT) in your VPC.
-
     - `network-interface.subnet-id` - The ID of the subnet for the network
       interface.
-
     - `network-interface.tag-key` - The key of a tag assigned to the network
       interface.
-
     - `network-interface.tag-value` - The value of a tag assigned to the
       network interface.
-
     - `network-interface.vpc-id` - The ID of the VPC for the network
       interface.
-
     - `network-performance-options.bandwidth-weighting` - Where the
       performance boost is applied, if applicable. Valid values: `default`,
       `vpc-1`, `ebs-1`.
-
     - `operator.managed` - A Boolean that indicates whether this is a
       managed instance.
-
     - `operator.principal` - The principal that manages the instance. Only
       valid for managed instances, where `managed` is `true`.
-
     - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
-
     - `owner-id` - The Amazon Web Services account ID of the instance owner.
-
     - `placement-group-name` - The name of the placement group for the
       instance.
-
     - `placement-partition-number` - The partition in which the instance is
       located.
-
     - `platform` - The platform. To list only Windows instances, use
       `windows`.
-
-    - `platform-details` - The platform (`Linux/UNIX` |
-      `Red Hat BYOL Linux` | ` Red Hat Enterprise Linux` |
-      `Red Hat Enterprise Linux with HA` |
+    - `platform-details` - The platform (`Linux/UNIX` | `Red Hat BYOL Linux`
+      | ` Red Hat Enterprise Linux` | `Red Hat Enterprise Linux with HA` |
       `Red Hat Enterprise Linux with High Availability` |
       `Red Hat Enterprise Linux with SQL Server Standard and HA` |
       `Red Hat Enterprise Linux with SQL Server Enterprise and HA` |
       `Red Hat Enterprise Linux with SQL Server Standard` |
       `Red Hat Enterprise Linux with SQL Server Web` |
       `Red Hat Enterprise Linux with SQL Server Enterprise` |
-      `SQL Server Enterprise` | `SQL Server Standard` | `SQL Server Web`
-      | `SUSE Linux` | `Ubuntu Pro` | `Windows` | `Windows BYOL` |
+      `SQL Server Enterprise` | `SQL Server Standard` | `SQL Server Web` |
+      `SUSE Linux` | `Ubuntu Pro` | `Windows` | `Windows BYOL` |
       `Windows with SQL Server Enterprise` |
       `Windows with SQL Server Standard` | `Windows with SQL Server Web`).
-
     - `private-dns-name` - The private IPv4 DNS name of the instance.
-
     - `private-dns-name-options.enable-resource-name-dns-a-record` - A
       Boolean that indicates whether to respond to DNS queries for instance
       hostnames with DNS A records.
-
     - `private-dns-name-options.enable-resource-name-dns-aaaa-record` - A
       Boolean that indicates whether to respond to DNS queries for instance
       hostnames with DNS AAAA records.
-
     - `private-dns-name-options.hostname-type` - The type of hostname
       (`ip-name` | `resource-name`).
-
     - `private-ip-address` - The private IPv4 address of the instance. This
       can only be used to filter by the primary IP address of the network
       interface attached to the instance. To filter by additional IP
       addresses assigned to the network interface, use the filter
       `network-interface.addresses.private-ip-address`.
-
     - `product-code` - The product code associated with the AMI used to
       launch the instance.
-
     - `product-code.type` - The type of product code (`devpay` |
       `marketplace`).
-
     - `ramdisk-id` - The RAM disk ID.
-
     - `reason` - The reason for the current state of the instance (for
-      example, shows \"User Initiated [date]\" when you stop or terminate
-      the instance). Similar to the state-reason-code filter.
-
+      example, shows "User Initiated [date]" when you stop or terminate the
+      instance). Similar to the state-reason-code filter.
     - `requester-id` - The ID of the entity that launched the instance on
       your behalf (for example, Amazon Web Services Management Console, Auto
       Scaling, and so on).
-
-    - `reservation-id` - The ID of the instance's reservation. A
-      reservation ID is created any time you launch an instance. A
-      reservation ID has a one-to-one relationship with an instance launch
-      request, but can be associated with more than one instance if you
-      launch multiple instances using the same launch request. For example,
-      if you launch one instance, you get one reservation ID. If you launch
-      ten instances using the same launch request, you also get one
-      reservation ID.
-
+    - `reservation-id` - The ID of the instance's reservation. A reservation
+      ID is created any time you launch an instance. A reservation ID has a
+      one-to-one relationship with an instance launch request, but can be
+      associated with more than one instance if you launch multiple
+      instances using the same launch request. For example, if you launch
+      one instance, you get one reservation ID. If you launch ten instances
+      using the same launch request, you also get one reservation ID.
     - `root-device-name` - The device name of the root device volume (for
       example, `/dev/sda1`).
-
     - `root-device-type` - The type of the root device volume (`ebs` |
       `instance-store`).
-
     - `source-dest-check` - Indicates whether the instance performs
       source/destination checking. A value of `true` means that checking is
       enabled, and `false` means that checking is disabled. The value must
       be `false` for the instance to perform network address translation
       (NAT) in your VPC.
-
     - `spot-instance-request-id` - The ID of the Spot Instance request.
-
     - `state-reason-code` - The reason code for the state change.
-
     - `state-reason-message` - A message that describes the state change.
-
     - `subnet-id` - The ID of the subnet for the instance.
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources that have a tag with a specific key, regardless
       of the tag value.
-
     - `tenancy` - The tenancy of an instance (`dedicated` | `default` |
       `host`).
-
     - `tpm-support` - Indicates if the instance is configured for NitroTPM
       support (`v2.0`).
-
     - `usage-operation` - The usage operation value for the instance
       (`RunInstances` | `RunInstances:00g0` | `RunInstances:0010` |
       `RunInstances:1010` | `RunInstances:1014` | `RunInstances:1110` |
@@ -4453,13 +4023,10 @@ class DescribeInstancesInputDict(TypedDict, total=False):
       `RunInstances:000g` | `RunInstances:0g00` | `RunInstances:0002` |
       `RunInstances:0800` | `RunInstances:0102` | `RunInstances:0006` |
       `RunInstances:0202`).
-
     - `usage-operation-update-time` - The time that the usage operation was
       last updated, for example, `2022-09-15T17:15:20.000Z`.
-
     - `virtualization-type` - The virtualization type of the instance
       (`paravirtual` | `hvm`).
-
     - `vpc-id` - The ID of the VPC that the instance is running in.
     """
     next_token: str | None
@@ -4539,17 +4106,13 @@ class DescribeInstanceSqlHaHistoryStatesInput(_SerdeShape):
     """
     One or more filters to apply to the results. Supported filters include:
 
-    - `tag:``<key>`{=html} - The tag key and value pair assigned to the
-      instance. For example, to find all instances tagged with
-      `Owner:TeamA`, specify `tag:Owner` for the filter name and `TeamA` for
-      the filter value.
-
+    - `tag:<key>` - The tag key and value pair assigned to the instance. For
+      example, to find all instances tagged with `Owner:TeamA`, specify
+      `tag:Owner` for the filter name and `TeamA` for the filter value.
     - `tag-key` - The tag key assigned to the instance.
-
     - `haStatus` - The SQL Server High Availability status of the SQL Server
       High Availability instance (`processing` | `active` | `standby` |
       `invalid`).
-
     - `sqlServerLicenseUsage` - The license type for the SQL Server license
       (`full` | `waived`).
     """
@@ -4602,17 +4165,13 @@ class DescribeInstanceSqlHaHistoryStatesInputDict(TypedDict, total=False):
     """
     One or more filters to apply to the results. Supported filters include:
 
-    - `tag:``<key>`{=html} - The tag key and value pair assigned to the
-      instance. For example, to find all instances tagged with
-      `Owner:TeamA`, specify `tag:Owner` for the filter name and `TeamA` for
-      the filter value.
-
+    - `tag:<key>` - The tag key and value pair assigned to the instance. For
+      example, to find all instances tagged with `Owner:TeamA`, specify
+      `tag:Owner` for the filter name and `TeamA` for the filter value.
     - `tag-key` - The tag key assigned to the instance.
-
     - `haStatus` - The SQL Server High Availability status of the SQL Server
       High Availability instance (`processing` | `active` | `standby` |
       `invalid`).
-
     - `sqlServerLicenseUsage` - The license type for the SQL Server license
       (`full` | `waived`).
     """
@@ -4668,17 +4227,13 @@ class DescribeInstanceSqlHaStatesInput(_SerdeShape):
     """
     One or more filters to apply to the results. Supported filters include:
 
-    - `tag:``<key>`{=html} - The tag key and value pair assigned to the
-      instance. For example, to find all instances tagged with
-      `Owner:TeamA`, specify `tag:Owner` for the filter name and `TeamA` for
-      the filter value.
-
+    - `tag:<key>` - The tag key and value pair assigned to the instance. For
+      example, to find all instances tagged with `Owner:TeamA`, specify
+      `tag:Owner` for the filter name and `TeamA` for the filter value.
     - `tag-key` - The tag key assigned to the instance.
-
     - `haStatus` - The SQL Server High Availability status of the SQL Server
       High Availability instance (`processing` | `active` | `standby` |
       `invalid`).
-
     - `sqlServerLicenseUsage` - The license type for the SQL Server license
       (`full` | `waived`).
     """
@@ -4711,17 +4266,13 @@ class DescribeInstanceSqlHaStatesInputDict(TypedDict, total=False):
     """
     One or more filters to apply to the results. Supported filters include:
 
-    - `tag:``<key>`{=html} - The tag key and value pair assigned to the
-      instance. For example, to find all instances tagged with
-      `Owner:TeamA`, specify `tag:Owner` for the filter name and `TeamA` for
-      the filter value.
-
+    - `tag:<key>` - The tag key and value pair assigned to the instance. For
+      example, to find all instances tagged with `Owner:TeamA`, specify
+      `tag:Owner` for the filter name and `TeamA` for the filter value.
     - `tag-key` - The tag key assigned to the instance.
-
     - `haStatus` - The SQL Server High Availability status of the SQL Server
       High Availability instance (`processing` | `active` | `standby` |
       `invalid`).
-
     - `sqlServerLicenseUsage` - The license type for the SQL Server license
       (`full` | `waived`).
     """
@@ -4798,76 +4349,53 @@ class DescribeInstanceStatusInput(_SerdeShape):
     The filters.
 
     - `availability-zone` - The Availability Zone of the instance.
-
     - `availability-zone-id` - The ID of the Availability Zone of the
       instance.
-
     - `event.code` - The code for the scheduled event (`instance-reboot` |
       `system-reboot` | `system-maintenance` | `instance-retirement` |
       `instance-stop`).
-
     - `event.description` - A description of the event.
-
     - `event.instance-event-id` - The ID of the event whose date and time
       you are modifying.
-
     - `event.not-after` - The latest end time for the scheduled event (for
       example, `2014-09-15T17:15:20.000Z`).
-
     - `event.not-before` - The earliest start time for the scheduled event
       (for example, `2014-09-15T17:15:20.000Z`).
-
     - `event.not-before-deadline` - The deadline for starting the event (for
       example, `2014-09-15T17:15:20.000Z`).
-
     - `instance-state-code` - The code for the instance state, as a 16-bit
       unsigned integer. The high byte is used for internal purposes and
       should be ignored. The low byte is set based on the state represented.
       The valid values are 0 (pending), 16 (running), 32 (shutting-down), 48
       (terminated), 64 (stopping), and 80 (stopped).
-
     - `instance-state-name` - The state of the instance (`pending` |
-      `running` | `shutting-down` | `terminated` | `stopping` |
-      `stopped`).
-
+      `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
     - `instance-status.reachability` - Filters on instance status where the
       name is `reachability` (`passed` | `failed` | `initializing` |
       `insufficient-data`).
-
     - `instance-status.status` - The status of the instance (`ok` |
-      `impaired` | `initializing` | `insufficient-data` |
-      `not-applicable`).
-
+      `impaired` | `initializing` | `insufficient-data` | `not-applicable`).
     - `operator.managed` - A Boolean that indicates whether this is a
       managed instance.
-
     - `operator.principal` - The principal that manages the instance. Only
       valid for managed instances, where `managed` is `true`.
-
     - `system-status.reachability` - Filters on system status where the name
       is `reachability` (`passed` | `failed` | `initializing` |
       `insufficient-data`).
-
     - `system-status.status` - The system status of the instance (`ok` |
-      `impaired` | `initializing` | `insufficient-data` |
-      `not-applicable`).
-
+      `impaired` | `initializing` | `insufficient-data` | `not-applicable`).
     - `attached-ebs-status.status` - The status of the attached EBS volume
       for the instance (`ok` | `impaired` | `initializing` |
       `insufficient-data` | `not-applicable`).
-
     - `application-status.status` - The application status of the instance
       (`ok` | `impaired` | `initializing` | `insufficient-data` |
       `not-applicable`).
-
     - `performance-status.status` - The performance status of the instance
       (`ok` | `impaired` | `initializing` | `insufficient-data` |
       `not-applicable`).
-
     - `performance-status.impaired-since` - The date and time when the
       performance status became impaired (for example,
       `2014-09-15T17:15:20.000Z`).
-
     - `performance-status.remediation` - The recommended action to remediate
       the impaired instance, if one is available (for example, `reboot`).
     """
@@ -4924,76 +4452,53 @@ class DescribeInstanceStatusInputDict(TypedDict, total=False):
     The filters.
 
     - `availability-zone` - The Availability Zone of the instance.
-
     - `availability-zone-id` - The ID of the Availability Zone of the
       instance.
-
     - `event.code` - The code for the scheduled event (`instance-reboot` |
       `system-reboot` | `system-maintenance` | `instance-retirement` |
       `instance-stop`).
-
     - `event.description` - A description of the event.
-
     - `event.instance-event-id` - The ID of the event whose date and time
       you are modifying.
-
     - `event.not-after` - The latest end time for the scheduled event (for
       example, `2014-09-15T17:15:20.000Z`).
-
     - `event.not-before` - The earliest start time for the scheduled event
       (for example, `2014-09-15T17:15:20.000Z`).
-
     - `event.not-before-deadline` - The deadline for starting the event (for
       example, `2014-09-15T17:15:20.000Z`).
-
     - `instance-state-code` - The code for the instance state, as a 16-bit
       unsigned integer. The high byte is used for internal purposes and
       should be ignored. The low byte is set based on the state represented.
       The valid values are 0 (pending), 16 (running), 32 (shutting-down), 48
       (terminated), 64 (stopping), and 80 (stopped).
-
     - `instance-state-name` - The state of the instance (`pending` |
-      `running` | `shutting-down` | `terminated` | `stopping` |
-      `stopped`).
-
+      `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
     - `instance-status.reachability` - Filters on instance status where the
       name is `reachability` (`passed` | `failed` | `initializing` |
       `insufficient-data`).
-
     - `instance-status.status` - The status of the instance (`ok` |
-      `impaired` | `initializing` | `insufficient-data` |
-      `not-applicable`).
-
+      `impaired` | `initializing` | `insufficient-data` | `not-applicable`).
     - `operator.managed` - A Boolean that indicates whether this is a
       managed instance.
-
     - `operator.principal` - The principal that manages the instance. Only
       valid for managed instances, where `managed` is `true`.
-
     - `system-status.reachability` - Filters on system status where the name
       is `reachability` (`passed` | `failed` | `initializing` |
       `insufficient-data`).
-
     - `system-status.status` - The system status of the instance (`ok` |
-      `impaired` | `initializing` | `insufficient-data` |
-      `not-applicable`).
-
+      `impaired` | `initializing` | `insufficient-data` | `not-applicable`).
     - `attached-ebs-status.status` - The status of the attached EBS volume
       for the instance (`ok` | `impaired` | `initializing` |
       `insufficient-data` | `not-applicable`).
-
     - `application-status.status` - The application status of the instance
       (`ok` | `impaired` | `initializing` | `insufficient-data` |
       `not-applicable`).
-
     - `performance-status.status` - The performance status of the instance
       (`ok` | `impaired` | `initializing` | `insufficient-data` |
       `not-applicable`).
-
     - `performance-status.impaired-since` - The date and time when the
       performance status became impaired (for example,
       `2014-09-15T17:15:20.000Z`).
-
     - `performance-status.remediation` - The recommended action to remediate
       the impaired instance, if one is available (for example, `reboot`).
     """
@@ -5073,12 +4578,10 @@ class DescribeInstanceTopologyInput(_SerdeShape):
     - `availability-zone` - The name of the Availability Zone (for example,
       `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`) that the
       instance is in.
-
     - `instance-type` - The instance type (for example, `p4d.24xlarge`) or
       instance family (for example, `p4d*`). You can use the `*` wildcard to
       match zero or more characters, or the `?` wildcard to match zero or
       one character.
-
     - `zone-id` - The ID of the Availability Zone (for example, `usw2-az2`)
       or Local Zone (for example, `usw2-lax1-az1`) that the instance is in.
     """
@@ -5131,12 +4634,10 @@ class DescribeInstanceTopologyInputDict(TypedDict, total=False):
     - `availability-zone` - The name of the Availability Zone (for example,
       `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`) that the
       instance is in.
-
     - `instance-type` - The instance type (for example, `p4d.24xlarge`) or
       instance family (for example, `p4d*`). You can use the `*` wildcard to
       match zero or more characters, or the `?` wildcard to match zero or
       one character.
-
     - `zone-id` - The ID of the Availability Zone (for example, `usw2-az2`)
       or Local Zone (for example, `usw2-lax1-az1`) that the instance is in.
     """
@@ -5178,13 +4679,10 @@ class DescribeInstanceTypeOfferingsInput(_SerdeShape):
     - `availability-zone` - The Availability Zone. When you specify a
       location filter, it must be an Availability Zone for the current
       Region.
-
     - `availability-zone-id` - The AZ ID. When you specify a location
       filter, it must be an AZ ID for the current Region.
-
     - `outpost` - The Outpost ARN. When you specify a location filter, it
       must be an Outpost ARN for the current Region.
-
     - `region` - The current Region. If you specify a location filter, it
       must match the current Region.
     """
@@ -5194,11 +4692,10 @@ class DescribeInstanceTypeOfferingsInput(_SerdeShape):
 
     - `instance-type` - The instance type. For a list of possible values,
       see
-      [Instance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Instance.html).
-
+    [Instance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Instance.html).
     - `location` - The location. For a list of possible identifiers, see
       [Regions and
-      Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html).
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html).
     """
     max_results: int | None = ...
     """
@@ -5230,13 +4727,10 @@ class DescribeInstanceTypeOfferingsInputDict(TypedDict, total=False):
     - `availability-zone` - The Availability Zone. When you specify a
       location filter, it must be an Availability Zone for the current
       Region.
-
     - `availability-zone-id` - The AZ ID. When you specify a location
       filter, it must be an AZ ID for the current Region.
-
     - `outpost` - The Outpost ARN. When you specify a location filter, it
       must be an Outpost ARN for the current Region.
-
     - `region` - The current Region. If you specify a location filter, it
       must match the current Region.
     """
@@ -5246,11 +4740,10 @@ class DescribeInstanceTypeOfferingsInputDict(TypedDict, total=False):
 
     - `instance-type` - The instance type. For a list of possible values,
       see
-      [Instance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Instance.html).
-
+    [Instance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Instance.html).
     - `location` - The location. For a list of possible identifiers, see
       [Regions and
-      Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html).
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html).
     """
     max_results: int | None
     """
@@ -5303,178 +4796,122 @@ class DescribeInstanceTypesInput(_SerdeShape):
 
     - `auto-recovery-supported` - Indicates whether Amazon CloudWatch action
       based recovery is supported (`true` | `false`).
-
     - `bare-metal` - Indicates whether it is a bare metal instance type
       (`true` | `false`).
-
     - `burstable-performance-supported` - Indicates whether the instance
       type is a burstable performance T instance type (`true` | `false`).
-
     - `current-generation` - Indicates whether this instance type is the
       latest generation instance type of an instance family (`true` |
       `false`).
-
     - `dedicated-hosts-supported` - Indicates whether the instance type
       supports Dedicated Hosts. (`true` | `false`)
-
     - `ebs-info.attachment-limit-type` - The type of Amazon EBS volume
       attachment limit (`shared` | `dedicated`).
-
     - `ebs-info.maximum-ebs-attachments` - The maximum number of Amazon EBS
       volumes that can be attached to the instance type.
-
     - `ebs-info.ebs-optimized-info.baseline-bandwidth-in-mbps` - The
       baseline bandwidth performance for an EBS-optimized instance type, in
       Mbps.
-
     - `ebs-info.ebs-optimized-info.baseline-iops` - The baseline
       input/output storage operations per second for an EBS-optimized
       instance type.
-
     - `ebs-info.ebs-optimized-info.baseline-throughput-in-mbps` - The
       baseline throughput performance for an EBS-optimized instance type, in
       MB/s.
-
     - `ebs-info.ebs-optimized-info.maximum-bandwidth-in-mbps` - The maximum
       bandwidth performance for an EBS-optimized instance type, in Mbps.
-
     - `ebs-info.ebs-optimized-info.maximum-iops` - The maximum input/output
       storage operations per second for an EBS-optimized instance type.
-
     - `ebs-info.ebs-optimized-info.maximum-throughput-in-mbps` - The maximum
       throughput performance for an EBS-optimized instance type, in MB/s.
-
     - `ebs-info.ebs-optimized-support` - Indicates whether the instance type
       is EBS-optimized (`supported` | `unsupported` | `default`).
-
     - `ebs-info.encryption-support` - Indicates whether EBS encryption is
       supported (`supported` | `unsupported`).
-
     - `ebs-info.nvme-support` - Indicates whether non-volatile memory
       express (NVMe) is supported for EBS volumes (`required` | `supported`
       | `unsupported`).
-
     - `free-tier-eligible` - A Boolean that indicates whether this instance
       type can be used under the Amazon Web Services Free Tier (`true` |
       `false`).
-
     - `hibernation-supported` - Indicates whether On-Demand hibernation is
       supported (`true` | `false`).
-
     - `hypervisor` - The hypervisor (`nitro` | `xen`).
-
     - `instance-storage-info.disk.count` - The number of local disks.
-
     - `instance-storage-info.disk.size-in-gb` - The storage size of each
       instance storage disk, in GB.
-
     - `instance-storage-info.disk.type` - The storage technology for the
       local instance storage disks (`hdd` | `ssd`).
-
     - `instance-storage-info.encryption-support` - Indicates whether data is
       encrypted at rest (`required` | `supported` | `unsupported`).
-
     - `instance-storage-info.nvme-support` - Indicates whether non-volatile
       memory express (NVMe) is supported for instance store (`required` |
       `supported` | `unsupported`).
-
     - `instance-storage-info.total-size-in-gb` - The total amount of storage
       available from all local instance storage, in GB.
-
     - `instance-storage-supported` - Indicates whether the instance type has
       local instance storage (`true` | `false`).
-
-    - `instance-type` - The instance type (for example `c5.2xlarge` or
-      c5*).
-
+    - `instance-type` - The instance type (for example `c5.2xlarge` or c5*).
     - `memory-info.size-in-mib` - The memory size.
-
     - `network-info.bandwidth-weightings` - For instances that support
       bandwidth weighting to boost performance (`default`, `vpc-1`,
       `ebs-1`).
-
     - `network-info.efa-info.maximum-efa-interfaces` - The maximum number of
       Elastic Fabric Adapters (EFAs) per instance.
-
     - `network-info.efa-supported` - Indicates whether the instance type
       supports Elastic Fabric Adapter (EFA) (`true` | `false`).
-
     - `network-info.ena-support` - Indicates whether Elastic Network Adapter
       (ENA) is supported or required (`required` | `supported` |
       `unsupported`).
-
     - `network-info.flexible-ena-queues-support` - Indicates whether an
       instance supports flexible ENA queues (`supported` | `unsupported`).
-
     - `network-info.encryption-in-transit-supported` - Indicates whether the
       instance type automatically encrypts in-transit traffic between
       instances (`true` | `false`).
-
     - `network-info.ipv4-addresses-per-interface` - The maximum number of
       private IPv4 addresses per network interface.
-
     - `network-info.ipv6-addresses-per-interface` - The maximum number of
       private IPv6 addresses per network interface.
-
     - `network-info.ipv6-supported` - Indicates whether the instance type
       supports IPv6 (`true` | `false`).
-
     - `network-info.maximum-network-cards` - The maximum number of network
       cards per instance.
-
     - `network-info.maximum-network-interfaces` - The maximum number of
       network interfaces per instance.
-
     - `network-info.network-performance` - The network performance (for
-      example, \"25 Gigabit\").
-
+      example, "25 Gigabit").
     - `nitro-enclaves-support` - Indicates whether Nitro Enclaves is
       supported (`supported` | `unsupported`).
-
     - `nitro-tpm-support` - Indicates whether NitroTPM is supported
       (`supported` | `unsupported`).
-
     - `nitro-tpm-info.supported-versions` - The supported NitroTPM version
       (`2.0`).
-
     - `processor-info.supported-architecture` - The CPU architecture
       (`arm64` | `i386` | `x86_64`).
-
     - `processor-info.sustained-clock-speed-in-ghz` - The CPU clock speed,
       in GHz.
-
     - `processor-info.supported-features` - The supported CPU features
       (`amd-sev-snp`).
-
     - `reboot-migration-support` - Indicates whether enabling reboot
       migration is supported (`supported` | `unsupported`).
-
     - `supported-boot-mode` - The boot mode (`legacy-bios` | `uefi`).
-
     - `supported-root-device-type` - The root device type (`ebs` |
       `instance-store`).
-
     - `supported-usage-class` - The usage class (`on-demand` | `spot` |
       `capacity-block`).
-
     - `supported-virtualization-type` - The virtualization type (`hvm` |
       `paravirtual`).
-
     - `vcpu-info.default-cores` - The default number of cores for the
       instance type.
-
     - `vcpu-info.default-threads-per-core` - The default number of threads
       per core for the instance type.
-
     - `vcpu-info.default-vcpus` - The default number of vCPUs for the
       instance type.
-
     - `vcpu-info.valid-cores` - The number of cores that can be configured
       for the instance type.
-
     - `vcpu-info.valid-threads-per-core` - The number of threads per core
-      that can be configured for the instance type. For example, \"1\" or
-      \"1,2\".
+      that can be configured for the instance type. For example, "1" or
+      "1,2".
     """
     max_results: int | None = ...
     """
@@ -5513,178 +4950,122 @@ class DescribeInstanceTypesInputDict(TypedDict, total=False):
 
     - `auto-recovery-supported` - Indicates whether Amazon CloudWatch action
       based recovery is supported (`true` | `false`).
-
     - `bare-metal` - Indicates whether it is a bare metal instance type
       (`true` | `false`).
-
     - `burstable-performance-supported` - Indicates whether the instance
       type is a burstable performance T instance type (`true` | `false`).
-
     - `current-generation` - Indicates whether this instance type is the
       latest generation instance type of an instance family (`true` |
       `false`).
-
     - `dedicated-hosts-supported` - Indicates whether the instance type
       supports Dedicated Hosts. (`true` | `false`)
-
     - `ebs-info.attachment-limit-type` - The type of Amazon EBS volume
       attachment limit (`shared` | `dedicated`).
-
     - `ebs-info.maximum-ebs-attachments` - The maximum number of Amazon EBS
       volumes that can be attached to the instance type.
-
     - `ebs-info.ebs-optimized-info.baseline-bandwidth-in-mbps` - The
       baseline bandwidth performance for an EBS-optimized instance type, in
       Mbps.
-
     - `ebs-info.ebs-optimized-info.baseline-iops` - The baseline
       input/output storage operations per second for an EBS-optimized
       instance type.
-
     - `ebs-info.ebs-optimized-info.baseline-throughput-in-mbps` - The
       baseline throughput performance for an EBS-optimized instance type, in
       MB/s.
-
     - `ebs-info.ebs-optimized-info.maximum-bandwidth-in-mbps` - The maximum
       bandwidth performance for an EBS-optimized instance type, in Mbps.
-
     - `ebs-info.ebs-optimized-info.maximum-iops` - The maximum input/output
       storage operations per second for an EBS-optimized instance type.
-
     - `ebs-info.ebs-optimized-info.maximum-throughput-in-mbps` - The maximum
       throughput performance for an EBS-optimized instance type, in MB/s.
-
     - `ebs-info.ebs-optimized-support` - Indicates whether the instance type
       is EBS-optimized (`supported` | `unsupported` | `default`).
-
     - `ebs-info.encryption-support` - Indicates whether EBS encryption is
       supported (`supported` | `unsupported`).
-
     - `ebs-info.nvme-support` - Indicates whether non-volatile memory
       express (NVMe) is supported for EBS volumes (`required` | `supported`
       | `unsupported`).
-
     - `free-tier-eligible` - A Boolean that indicates whether this instance
       type can be used under the Amazon Web Services Free Tier (`true` |
       `false`).
-
     - `hibernation-supported` - Indicates whether On-Demand hibernation is
       supported (`true` | `false`).
-
     - `hypervisor` - The hypervisor (`nitro` | `xen`).
-
     - `instance-storage-info.disk.count` - The number of local disks.
-
     - `instance-storage-info.disk.size-in-gb` - The storage size of each
       instance storage disk, in GB.
-
     - `instance-storage-info.disk.type` - The storage technology for the
       local instance storage disks (`hdd` | `ssd`).
-
     - `instance-storage-info.encryption-support` - Indicates whether data is
       encrypted at rest (`required` | `supported` | `unsupported`).
-
     - `instance-storage-info.nvme-support` - Indicates whether non-volatile
       memory express (NVMe) is supported for instance store (`required` |
       `supported` | `unsupported`).
-
     - `instance-storage-info.total-size-in-gb` - The total amount of storage
       available from all local instance storage, in GB.
-
     - `instance-storage-supported` - Indicates whether the instance type has
       local instance storage (`true` | `false`).
-
-    - `instance-type` - The instance type (for example `c5.2xlarge` or
-      c5*).
-
+    - `instance-type` - The instance type (for example `c5.2xlarge` or c5*).
     - `memory-info.size-in-mib` - The memory size.
-
     - `network-info.bandwidth-weightings` - For instances that support
       bandwidth weighting to boost performance (`default`, `vpc-1`,
       `ebs-1`).
-
     - `network-info.efa-info.maximum-efa-interfaces` - The maximum number of
       Elastic Fabric Adapters (EFAs) per instance.
-
     - `network-info.efa-supported` - Indicates whether the instance type
       supports Elastic Fabric Adapter (EFA) (`true` | `false`).
-
     - `network-info.ena-support` - Indicates whether Elastic Network Adapter
       (ENA) is supported or required (`required` | `supported` |
       `unsupported`).
-
     - `network-info.flexible-ena-queues-support` - Indicates whether an
       instance supports flexible ENA queues (`supported` | `unsupported`).
-
     - `network-info.encryption-in-transit-supported` - Indicates whether the
       instance type automatically encrypts in-transit traffic between
       instances (`true` | `false`).
-
     - `network-info.ipv4-addresses-per-interface` - The maximum number of
       private IPv4 addresses per network interface.
-
     - `network-info.ipv6-addresses-per-interface` - The maximum number of
       private IPv6 addresses per network interface.
-
     - `network-info.ipv6-supported` - Indicates whether the instance type
       supports IPv6 (`true` | `false`).
-
     - `network-info.maximum-network-cards` - The maximum number of network
       cards per instance.
-
     - `network-info.maximum-network-interfaces` - The maximum number of
       network interfaces per instance.
-
     - `network-info.network-performance` - The network performance (for
-      example, \"25 Gigabit\").
-
+      example, "25 Gigabit").
     - `nitro-enclaves-support` - Indicates whether Nitro Enclaves is
       supported (`supported` | `unsupported`).
-
     - `nitro-tpm-support` - Indicates whether NitroTPM is supported
       (`supported` | `unsupported`).
-
     - `nitro-tpm-info.supported-versions` - The supported NitroTPM version
       (`2.0`).
-
     - `processor-info.supported-architecture` - The CPU architecture
       (`arm64` | `i386` | `x86_64`).
-
     - `processor-info.sustained-clock-speed-in-ghz` - The CPU clock speed,
       in GHz.
-
     - `processor-info.supported-features` - The supported CPU features
       (`amd-sev-snp`).
-
     - `reboot-migration-support` - Indicates whether enabling reboot
       migration is supported (`supported` | `unsupported`).
-
     - `supported-boot-mode` - The boot mode (`legacy-bios` | `uefi`).
-
     - `supported-root-device-type` - The root device type (`ebs` |
       `instance-store`).
-
     - `supported-usage-class` - The usage class (`on-demand` | `spot` |
       `capacity-block`).
-
     - `supported-virtualization-type` - The virtualization type (`hvm` |
       `paravirtual`).
-
     - `vcpu-info.default-cores` - The default number of cores for the
       instance type.
-
     - `vcpu-info.default-threads-per-core` - The default number of threads
       per core for the instance type.
-
     - `vcpu-info.default-vcpus` - The default number of vCPUs for the
       instance type.
-
     - `vcpu-info.valid-cores` - The number of cores that can be configured
       for the instance type.
-
     - `vcpu-info.valid-threads-per-core` - The number of threads per core
-      that can be configured for the instance type. For example, \"1\" or
-      \"1,2\".
+      that can be configured for the instance type. For example, "1" or
+      "1,2".
     """
     max_results: int | None
     """
@@ -5759,20 +5140,15 @@ class DescribeInternetGatewaysInput(_SerdeShape):
 
     - `attachment.state` - The current state of the attachment between the
       gateway and the VPC (`available`). Present only if a VPC is attached.
-
     - `attachment.vpc-id` - The ID of an attached VPC.
-
     - `internet-gateway-id` - The ID of the Internet gateway.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       internet gateway.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -5812,20 +5188,15 @@ class DescribeInternetGatewaysInputDict(TypedDict, total=False):
 
     - `attachment.state` - The current state of the attachment between the
       gateway and the VPC (`available`). Present only if a VPC is attached.
-
     - `attachment.vpc-id` - The ID of an attached VPC.
-
     - `internet-gateway-id` - The ID of the Internet gateway.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       internet gateway.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -5931,21 +5302,13 @@ class DescribeIpamExternalResourceVerificationTokensInput(_SerdeShape):
     Available filters:
 
     - `ipam-arn`
-
     - `ipam-external-resource-verification-token-arn`
-
     - `ipam-external-resource-verification-token-id`
-
     - `ipam-id`
-
     - `ipam-region`
-
     - `state`
-
     - `status`
-
     - `token-name`
-
     - `token-value`
     """
     next_token: str | None = ...
@@ -5956,7 +5319,10 @@ class DescribeIpamExternalResourceVerificationTokensInput(_SerdeShape):
     """Verification token IDs."""
 
 class DescribeIpamExternalResourceVerificationTokensInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeIpamExternalResourceVerificationTokensInput`."""
+    """
+    Dictionary form of
+    `DescribeIpamExternalResourceVerificationTokensInput`.
+    """
 
     dry_run: bool | None
     """
@@ -5974,21 +5340,13 @@ class DescribeIpamExternalResourceVerificationTokensInputDict(TypedDict, total=F
     Available filters:
 
     - `ipam-arn`
-
     - `ipam-external-resource-verification-token-arn`
-
     - `ipam-external-resource-verification-token-id`
-
     - `ipam-id`
-
     - `ipam-region`
-
     - `state`
-
     - `status`
-
     - `token-name`
-
     - `token-value`
     """
     next_token: str | None
@@ -6779,12 +6137,11 @@ class DescribeIpv6PoolsInput(_SerdeShape):
     """
     One or more filters.
 
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -6814,12 +6171,11 @@ class DescribeIpv6PoolsInputDict(TypedDict, total=False):
     """
     One or more filters.
 
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -6874,20 +6230,16 @@ class DescribeKeyPairsInput(_SerdeShape):
     The filters.
 
     - `key-pair-id` - The ID of the key pair.
-
     - `fingerprint` - The fingerprint of the key pair.
-
     - `key-name` - The name of the key pair.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     """
 
 class DescribeKeyPairsInputDict(TypedDict, total=False):
@@ -6919,20 +6271,16 @@ class DescribeKeyPairsInputDict(TypedDict, total=False):
     The filters.
 
     - `key-pair-id` - The ID of the key pair.
-
     - `fingerprint` - The fingerprint of the key pair.
-
     - `key-name` - The name of the key pair.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     """
 
 @dataclass(kw_only=True)
@@ -6969,15 +6317,12 @@ class DescribeLaunchTemplatesInput(_SerdeShape):
     One or more filters.
 
     - `create-time` - The time the launch template was created.
-
     - `launch-template-name` - The name of the launch template.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -7017,15 +6362,12 @@ class DescribeLaunchTemplatesInputDict(TypedDict, total=False):
     One or more filters.
 
     - `create-time` - The time the launch template was created.
-
     - `launch-template-name` - The name of the launch template.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -7130,37 +6472,24 @@ class DescribeLaunchTemplateVersionsInput(_SerdeShape):
     One or more filters.
 
     - `create-time` - The time the launch template version was created.
-
     - `ebs-optimized` - A boolean that indicates whether the instance is
       optimized for Amazon EBS I/O.
-
     - `http-endpoint` - Indicates whether the HTTP metadata endpoint on your
       instances is enabled (`enabled` | `disabled`).
-
     - `http-protocol-ipv4` - Indicates whether the IPv4 endpoint for the
       instance metadata service is enabled (`enabled` | `disabled`).
-
     - `host-resource-group-arn` - The ARN of the host resource group in
       which to launch the instances.
-
     - `http-tokens` - The state of token usage for your instance metadata
       requests (`optional` | `required`).
-
     - `iam-instance-profile` - The ARN of the IAM instance profile.
-
     - `image-id` - The ID of the AMI.
-
     - `instance-type` - The instance type.
-
     - `is-default-version` - A boolean that indicates whether the launch
       template version is the default version.
-
     - `kernel-id` - The kernel ID.
-
     - `license-configuration-arn` - The ARN of the license configuration.
-
     - `network-card-index` - The index of the network card.
-
     - `ram-disk-id` - The RAM disk ID.
     """
     resolve_alias: bool | None = ...
@@ -7250,37 +6579,24 @@ class DescribeLaunchTemplateVersionsInputDict(TypedDict, total=False):
     One or more filters.
 
     - `create-time` - The time the launch template version was created.
-
     - `ebs-optimized` - A boolean that indicates whether the instance is
       optimized for Amazon EBS I/O.
-
     - `http-endpoint` - Indicates whether the HTTP metadata endpoint on your
       instances is enabled (`enabled` | `disabled`).
-
     - `http-protocol-ipv4` - Indicates whether the IPv4 endpoint for the
       instance metadata service is enabled (`enabled` | `disabled`).
-
     - `host-resource-group-arn` - The ARN of the host resource group in
       which to launch the instances.
-
     - `http-tokens` - The state of token usage for your instance metadata
       requests (`optional` | `required`).
-
     - `iam-instance-profile` - The ARN of the IAM instance profile.
-
     - `image-id` - The ID of the AMI.
-
     - `instance-type` - The instance type.
-
     - `is-default-version` - A boolean that indicates whether the launch
       template version is the default version.
-
     - `kernel-id` - The kernel ID.
-
     - `license-configuration-arn` - The ARN of the license configuration.
-
     - `network-card-index` - The index of the network card.
-
     - `ram-disk-id` - The RAM disk ID.
     """
     resolve_alias: bool | None
@@ -7336,18 +6652,13 @@ class DescribeLocalGatewayRouteTablesInput(_SerdeShape):
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `local-gateway-route-table-arn` - The Amazon Resource Name (ARN) of
       the local gateway route table.
-
     - `local-gateway-route-table-id` - The ID of a local gateway route
       table.
-
     - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway route table.
-
     - `state` - The state of the local gateway route table.
     """
     max_results: int | None = ...
@@ -7376,18 +6687,13 @@ class DescribeLocalGatewayRouteTablesInputDict(TypedDict, total=False):
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `local-gateway-route-table-arn` - The Amazon Resource Name (ARN) of
       the local gateway route table.
-
     - `local-gateway-route-table-id` - The ID of a local gateway route
       table.
-
     - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway route table.
-
     - `state` - The state of the local gateway route table.
     """
     max_results: int | None
@@ -7442,22 +6748,16 @@ class DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInput(_Serd
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `local-gateway-route-table-arn` - The Amazon Resource Name (ARN) of
       the local gateway route table for the virtual interface group.
-
     - `local-gateway-route-table-id` - The ID of the local gateway route
       table.
-
     - `local-gateway-route-table-virtual-interface-group-association-id` -
       The ID of the association.
-
     - `local-gateway-route-table-virtual-interface-group-id` - The ID of the
       virtual interface group.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway virtual interface group association.
-
     - `state` - The state of the association.
     """
     max_results: int | None = ...
@@ -7479,7 +6779,10 @@ class DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInput(_Serd
 class DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInput`."""
+    """
+    Dictionary form of
+    `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInput`.
+    """
 
     local_gateway_route_table_virtual_interface_group_association_ids: (
         Sequence[str] | None
@@ -7490,22 +6793,16 @@ class DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInputDict(
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `local-gateway-route-table-arn` - The Amazon Resource Name (ARN) of
       the local gateway route table for the virtual interface group.
-
     - `local-gateway-route-table-id` - The ID of the local gateway route
       table.
-
     - `local-gateway-route-table-virtual-interface-group-association-id` -
       The ID of the association.
-
     - `local-gateway-route-table-virtual-interface-group-id` - The ID of the
       virtual interface group.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway virtual interface group association.
-
     - `state` - The state of the association.
     """
     max_results: int | None
@@ -7565,21 +6862,15 @@ class DescribeLocalGatewayRouteTableVpcAssociationsInput(_SerdeShape):
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `local-gateway-route-table-arn` - The Amazon Resource Name (ARN) of
       the local gateway route table for the association.
-
     - `local-gateway-route-table-id` - The ID of the local gateway route
       table.
-
     - `local-gateway-route-table-vpc-association-id` - The ID of the
       association.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway route table for the association.
-
     - `state` - The state of the association.
-
     - `vpc-id` - The ID of the VPC.
     """
     max_results: int | None = ...
@@ -7608,21 +6899,15 @@ class DescribeLocalGatewayRouteTableVpcAssociationsInputDict(TypedDict, total=Fa
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `local-gateway-route-table-arn` - The Amazon Resource Name (ARN) of
       the local gateway route table for the association.
-
     - `local-gateway-route-table-id` - The ID of the local gateway route
       table.
-
     - `local-gateway-route-table-vpc-association-id` - The ID of the
       association.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway route table for the association.
-
     - `state` - The state of the association.
-
     - `vpc-id` - The ID of the VPC.
     """
     max_results: int | None
@@ -7676,12 +6961,9 @@ class DescribeLocalGatewaysInput(_SerdeShape):
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway.
-
     - `state` - The state of the association.
     """
     max_results: int | None = ...
@@ -7710,12 +6992,9 @@ class DescribeLocalGatewaysInputDict(TypedDict, total=False):
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway.
-
     - `state` - The state of the association.
     """
     max_results: int | None
@@ -7764,13 +7043,10 @@ class DescribeLocalGatewayVirtualInterfaceGroupsInput(_SerdeShape):
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `local-gateway-virtual-interface-group-id` - The ID of the virtual
       interface group.
-
     - `local-gateway-virtual-interface-id` - The ID of the virtual
       interface.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway virtual interface group.
     """
@@ -7800,13 +7076,10 @@ class DescribeLocalGatewayVirtualInterfaceGroupsInputDict(TypedDict, total=False
     One or more filters.
 
     - `local-gateway-id` - The ID of a local gateway.
-
     - `local-gateway-virtual-interface-group-id` - The ID of the virtual
       interface group.
-
     - `local-gateway-virtual-interface-id` - The ID of the virtual
       interface.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway virtual interface group.
     """
@@ -7861,22 +7134,15 @@ class DescribeLocalGatewayVirtualInterfacesInput(_SerdeShape):
     One or more filters.
 
     - `local-address` - The local address.
-
     - `local-bgp-asn` - The Border Gateway Protocol (BGP) Autonomous System
       Number (ASN) of the local gateway.
-
     - `local-gateway-id` - The ID of the local gateway.
-
     - `local-gateway-virtual-interface-id` - The ID of the virtual
       interface.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway virtual interface.
-
     - `peer-address` - The peer address.
-
     - `peer-bgp-asn` - The peer BGP ASN.
-
     - `vlan` - The ID of the VLAN.
     """
     max_results: int | None = ...
@@ -7905,22 +7171,15 @@ class DescribeLocalGatewayVirtualInterfacesInputDict(TypedDict, total=False):
     One or more filters.
 
     - `local-address` - The local address.
-
     - `local-bgp-asn` - The Border Gateway Protocol (BGP) Autonomous System
       Number (ASN) of the local gateway.
-
     - `local-gateway-id` - The ID of the local gateway.
-
     - `local-gateway-virtual-interface-id` - The ID of the virtual
       interface.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       local gateway virtual interface.
-
     - `peer-address` - The peer address.
-
     - `peer-bgp-asn` - The peer BGP ASN.
-
     - `vlan` - The ID of the VLAN.
     """
     max_results: int | None
@@ -8052,7 +7311,6 @@ class DescribeMacHostsInput(_SerdeShape):
 
     - `availability-zone` - The Availability Zone of the EC2 Mac Dedicated
       Host.
-
     - `instance-type` - The instance type size that the EC2 Mac Dedicated
       Host is configured to support.
     """
@@ -8077,7 +7335,6 @@ class DescribeMacHostsInputDict(TypedDict, total=False):
 
     - `availability-zone` - The Availability Zone of the EC2 Mac Dedicated
       Host.
-
     - `instance-type` - The instance type size that the EC2 Mac Dedicated
       Host is configured to support.
     """
@@ -8125,15 +7382,11 @@ class DescribeMacModificationTasksInput(_SerdeShape):
     Specifies one or more filters for the request:
 
     - `instance-id` - The ID of the instance for which the task was created.
-
     - `task-state` - The state of the task (`successful` | `failed` |
       `in-progress` | `pending`).
-
     - `mac-system-integrity-protection-configuration.sip-status` - The
       overall SIP state requested in the task (`enabled` | `disabled`).
-
     - `start-time` - The date and time the task was created.
-
     - `task-type` - The type of task (`sip-modification` |
       `volume-ownership-delegation`).
     """
@@ -8164,15 +7417,11 @@ class DescribeMacModificationTasksInputDict(TypedDict, total=False):
     Specifies one or more filters for the request:
 
     - `instance-id` - The ID of the instance for which the task was created.
-
     - `task-state` - The state of the task (`successful` | `failed` |
       `in-progress` | `pending`).
-
     - `mac-system-integrity-protection-configuration.sip-status` - The
       overall SIP state requested in the task (`enabled` | `disabled`).
-
     - `start-time` - The date and time the task was created.
-
     - `task-type` - The type of task (`sip-modification` |
       `volume-ownership-delegation`).
     """
@@ -8223,9 +7472,7 @@ class DescribeManagedPrefixListsInput(_SerdeShape):
     One or more filters.
 
     - `owner-id` - The ID of the prefix list owner.
-
     - `prefix-list-id` - The ID of the prefix list.
-
     - `prefix-list-name` - The name of the prefix list.
     """
     max_results: int | None = ...
@@ -8254,9 +7501,7 @@ class DescribeManagedPrefixListsInputDict(TypedDict, total=False):
     One or more filters.
 
     - `owner-id` - The ID of the prefix list owner.
-
     - `prefix-list-id` - The ID of the prefix list.
-
     - `prefix-list-name` - The name of the prefix list.
     """
     max_results: int | None
@@ -8481,22 +7726,17 @@ class DescribeNatGatewaysInput(_SerdeShape):
     The filters.
 
     - `nat-gateway-id` - The ID of the NAT gateway.
-
     - `state` - The state of the NAT gateway (`pending` | `failed` |
       `available` | `deleting` | `deleted`).
-
     - `subnet-id` - The ID of the subnet in which the NAT gateway resides.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC in which the NAT gateway resides.
     """
     max_results: int | None = ...
@@ -8529,22 +7769,17 @@ class DescribeNatGatewaysInputDict(TypedDict, total=False):
     The filters.
 
     - `nat-gateway-id` - The ID of the NAT gateway.
-
     - `state` - The state of the NAT gateway (`pending` | `failed` |
       `available` | `deleting` | `deleted`).
-
     - `subnet-id` - The ID of the subnet in which the NAT gateway resides.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC in which the NAT gateway resides.
     """
     max_results: int | None
@@ -8612,57 +7847,39 @@ class DescribeNetworkAclsInput(_SerdeShape):
 
     - `association.association-id` - The ID of an association ID for the
       ACL.
-
     - `association.network-acl-id` - The ID of the network ACL involved in
       the association.
-
     - `association.subnet-id` - The ID of the subnet involved in the
       association.
-
     - `default` - Indicates whether the ACL is the default network ACL for
       the VPC.
-
     - `entry.cidr` - The IPv4 CIDR range specified in the entry.
-
     - `entry.icmp.code` - The ICMP code specified in the entry, if any.
-
     - `entry.icmp.type` - The ICMP type specified in the entry, if any.
-
     - `entry.ipv6-cidr` - The IPv6 CIDR range specified in the entry.
-
     - `entry.port-range.from` - The start of the port range specified in the
       entry.
-
     - `entry.port-range.to` - The end of the port range specified in the
       entry.
-
     - `entry.protocol` - The protocol specified in the entry (`tcp` | `udp`
       | `icmp` or a protocol number).
-
-    - `entry.rule-action` - Allows or denies the matching traffic (`allow`
-      | `deny`).
-
+    - `entry.rule-action` - Allows or denies the matching traffic (`allow` |
+      `deny`).
     - `entry.egress` - A Boolean that indicates the type of rule. Specify
       `true` for egress rules, or `false` for ingress rules.
-
     - `entry.rule-number` - The number of an entry (in other words, rule) in
       the set of ACL entries.
-
     - `network-acl-id` - The ID of the network ACL.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       network ACL.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC for the network ACL.
     """
 
@@ -8696,57 +7913,39 @@ class DescribeNetworkAclsInputDict(TypedDict, total=False):
 
     - `association.association-id` - The ID of an association ID for the
       ACL.
-
     - `association.network-acl-id` - The ID of the network ACL involved in
       the association.
-
     - `association.subnet-id` - The ID of the subnet involved in the
       association.
-
     - `default` - Indicates whether the ACL is the default network ACL for
       the VPC.
-
     - `entry.cidr` - The IPv4 CIDR range specified in the entry.
-
     - `entry.icmp.code` - The ICMP code specified in the entry, if any.
-
     - `entry.icmp.type` - The ICMP type specified in the entry, if any.
-
     - `entry.ipv6-cidr` - The IPv6 CIDR range specified in the entry.
-
     - `entry.port-range.from` - The start of the port range specified in the
       entry.
-
     - `entry.port-range.to` - The end of the port range specified in the
       entry.
-
     - `entry.protocol` - The protocol specified in the entry (`tcp` | `udp`
       | `icmp` or a protocol number).
-
-    - `entry.rule-action` - Allows or denies the matching traffic (`allow`
-      | `deny`).
-
+    - `entry.rule-action` - Allows or denies the matching traffic (`allow` |
+      `deny`).
     - `entry.egress` - A Boolean that indicates the type of rule. Specify
       `true` for egress rules, or `false` for ingress rules.
-
     - `entry.rule-number` - The number of an entry (in other words, rule) in
       the set of ACL entries.
-
     - `network-acl-id` - The ID of the network ACL.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       network ACL.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC for the network ACL.
     """
 
@@ -8791,13 +7990,10 @@ class DescribeNetworkingFlexCostAllocationPoliciesInput(_SerdeShape):
     The filters.
 
     - `fca-policy-id` - The ID of the policy.
-
     - `managed-by` - The entity that manages the policy (`account` |
       `declarative-policy`).
-
     - `network-resource-type` - The type of network resource that the policy
       applies to (`natgw` | `ec2` | `pcx`).
-
     - `showback-enabled` - Indicates whether showback reporting is enabled
       for the policy (`true` | `false`).
     """
@@ -8829,13 +8025,10 @@ class DescribeNetworkingFlexCostAllocationPoliciesInputDict(TypedDict, total=Fal
     The filters.
 
     - `fca-policy-id` - The ID of the policy.
-
     - `managed-by` - The entity that manages the policy (`account` |
       `declarative-policy`).
-
     - `network-resource-type` - The type of network resource that the policy
       applies to (`natgw` | `ec2` | `pcx`).
-
     - `showback-enabled` - Indicates whether showback reporting is enabled
       for the policy (`true` | `false`).
     """
@@ -8895,10 +8088,8 @@ class DescribeNetworkingFlexCostAllocationPolicyAssociationsInput(_SerdeShape):
     The filters.
 
     - `fca-policy-id` - The ID of the policy.
-
     - `managed-by` - The entity that manages the association (`account` |
       `declarative-policy`).
-
     - `resource-id` - The ID of the associated network resource.
     """
     next_token: str | None = ...
@@ -8914,7 +8105,10 @@ class DescribeNetworkingFlexCostAllocationPolicyAssociationsInput(_SerdeShape):
 class DescribeNetworkingFlexCostAllocationPolicyAssociationsInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `DescribeNetworkingFlexCostAllocationPolicyAssociationsInput`."""
+    """
+    Dictionary form of
+    `DescribeNetworkingFlexCostAllocationPolicyAssociationsInput`.
+    """
 
     fca_policy_association_ids: Sequence[str] | None
     """The IDs of the policy associations to describe."""
@@ -8931,10 +8125,8 @@ class DescribeNetworkingFlexCostAllocationPolicyAssociationsInputDict(
     The filters.
 
     - `fca-policy-id` - The ID of the policy.
-
     - `managed-by` - The entity that manages the association (`account` |
       `declarative-policy`).
-
     - `resource-id` - The ID of the associated network resource.
     """
     next_token: str | None
@@ -9153,7 +8345,6 @@ class DescribeNetworkInsightsAnalysesInput(_SerdeShape):
 
     - path-found - A Boolean value that indicates whether a feasible path is
       found.
-
     - status - The status of the analysis (running | succeeded | failed).
     """
     max_results: int | None = ...
@@ -9192,7 +8383,6 @@ class DescribeNetworkInsightsAnalysesInputDict(TypedDict, total=False):
 
     - path-found - A Boolean value that indicates whether a feasible path is
       found.
-
     - status - The status of the analysis (running | succeeded | failed).
     """
     max_results: int | None
@@ -9241,33 +8431,23 @@ class DescribeNetworkInsightsPathsInput(_SerdeShape):
     The filters. The following are the possible values:
 
     - destination - The ID of the resource.
-
     - filter-at-source.source-address - The source IPv4 address at the
       source.
-
     - filter-at-source.source-port-range - The source port range at the
       source.
-
     - filter-at-source.destination-address - The destination IPv4 address at
       the source.
-
     - filter-at-source.destination-port-range - The destination port range
       at the source.
-
     - filter-at-destination.source-address - The source IPv4 address at the
       destination.
-
     - filter-at-destination.source-port-range - The source port range at the
       destination.
-
     - filter-at-destination.destination-address - The destination IPv4
       address at the destination.
-
     - filter-at-destination.destination-port-range - The destination port
       range at the destination.
-
     - protocol - The protocol.
-
     - source - The ID of the resource.
     """
     max_results: int | None = ...
@@ -9296,33 +8476,23 @@ class DescribeNetworkInsightsPathsInputDict(TypedDict, total=False):
     The filters. The following are the possible values:
 
     - destination - The ID of the resource.
-
     - filter-at-source.source-address - The source IPv4 address at the
       source.
-
     - filter-at-source.source-port-range - The source port range at the
       source.
-
     - filter-at-source.destination-address - The destination IPv4 address at
       the source.
-
     - filter-at-source.destination-port-range - The destination port range
       at the source.
-
     - filter-at-destination.source-address - The source IPv4 address at the
       destination.
-
     - filter-at-destination.source-port-range - The source port range at the
       destination.
-
     - filter-at-destination.destination-address - The destination IPv4
       address at the destination.
-
     - filter-at-destination.destination-port-range - The destination port
       range at the destination.
-
     - protocol - The protocol.
-
     - source - The ID of the resource.
     """
     max_results: int | None
@@ -9431,16 +8601,12 @@ class DescribeNetworkInterfacePermissionsInput(_SerdeShape):
 
     - `network-interface-permission.network-interface-permission-id` - The
       ID of the permission.
-
     - `network-interface-permission.network-interface-id` - The ID of the
       network interface.
-
     - `network-interface-permission.aws-account-id` - The Amazon Web
       Services account ID.
-
     - `network-interface-permission.aws-service` - The Amazon Web Services
       service.
-
     - `network-interface-permission.permission` - The type of permission
       (`INSTANCE-ATTACH` | `EIP-ASSOCIATE`).
     """
@@ -9469,16 +8635,12 @@ class DescribeNetworkInterfacePermissionsInputDict(TypedDict, total=False):
 
     - `network-interface-permission.network-interface-permission-id` - The
       ID of the permission.
-
     - `network-interface-permission.network-interface-id` - The ID of the
       network interface.
-
     - `network-interface-permission.aws-account-id` - The Amazon Web
       Services account ID.
-
     - `network-interface-permission.aws-service` - The Amazon Web Services
       service.
-
     - `network-interface-permission.permission` - The type of permission
       (`INSTANCE-ATTACH` | `EIP-ASSOCIATE`).
     """
@@ -9558,124 +8720,87 @@ class DescribeNetworkInterfacesInput(_SerdeShape):
 
     - `association.allocation-id` - The allocation ID returned when you
       allocated the Elastic IP address (IPv4) for your network interface.
-
     - `association.association-id` - The association ID returned when the
       network interface was associated with an IPv4 address.
-
     - `addresses.association.owner-id` - The owner ID of the addresses
       associated with the network interface.
-
     - `addresses.association.public-ip` - The association ID returned when
       the network interface was associated with the Elastic IP address
       (IPv4).
-
     - `addresses.primary` - Whether the private IPv4 address is the primary
       IP address associated with the network interface.
-
     - `addresses.private-ip-address` - The private IPv4 addresses associated
       with the network interface.
-
     - `association.ip-owner-id` - The owner of the Elastic IP address (IPv4)
       associated with the network interface.
-
     - `association.public-ip` - The address of the Elastic IP address (IPv4)
       bound to the network interface.
-
     - `association.public-dns-name` - The public DNS name for the network
       interface (IPv4).
-
     - `attachment.attach-time` - The time that the network interface was
       attached to an instance.
-
     - `attachment.attachment-id` - The ID of the interface attachment.
-
     - `attachment.delete-on-termination` - Indicates whether the attachment
       is deleted when an instance is terminated.
-
     - `attachment.device-index` - The device index to which the network
       interface is attached.
-
     - `attachment.instance-id` - The ID of the instance to which the network
       interface is attached.
-
     - `attachment.instance-owner-id` - The owner ID of the instance to which
       the network interface is attached.
-
     - `attachment.status` - The status of the attachment (`attaching` |
       `attached` | `detaching` | `detached`).
-
     - `availability-zone` - The Availability Zone of the network interface.
-
     - `availability-zone-id` - The ID of the Availability Zone of the
       network interface.
-
     - `description` - The description of the network interface.
-
     - `group-id` - The ID of a security group associated with the network
       interface.
-
     - `ipv6-addresses.ipv6-address` - An IPv6 address associated with the
       network interface.
-
     - `interface-type` - The type of network interface
-      (`api_gateway_managed` | `aws_codestar_connections_managed` |
-      `branch` | `ec2_instance_connect_endpoint` | `efa` | `efa-only` |
-      `efs` | `evs` | `gateway_load_balancer` |
-      `gateway_load_balancer_endpoint` | `global_accelerator_managed` |
-      `interface` | `iot_rules_managed` | `lambda` | `load_balancer` |
-      `nat_gateway` | `network_load_balancer` | `quicksight` |
-      `transit_gateway` | `trunk` | `vpc_endpoint`).
-
+      (`api_gateway_managed` | `aws_codestar_connections_managed` | `branch`
+      | `ec2_instance_connect_endpoint` | `efa` | `efa-only` | `efs` | `evs`
+      | `gateway_load_balancer` | `gateway_load_balancer_endpoint` |
+      `global_accelerator_managed` | `interface` | `iot_rules_managed` |
+      `lambda` | `load_balancer` | `nat_gateway` | `network_load_balancer` |
+      `quicksight` | `transit_gateway` | `trunk` | `vpc_endpoint`).
     - `mac-address` - The MAC address of the network interface.
-
     - `network-interface-id` - The ID of the network interface.
-
     - `operator.managed` - A Boolean that indicates whether this is a
       managed network interface.
-
     - `operator.principal` - The principal that manages the network
       interface. Only valid for managed network interfaces, where `managed`
       is `true`.
-
     - `owner-id` - The Amazon Web Services account ID of the network
       interface owner.
-
     - `private-dns-name` - The private DNS name of the network interface
       (IPv4).
-
     - `private-ip-address` - The private IPv4 address or addresses of the
       network interface.
-
     - `requester-id` - The alias or Amazon Web Services account ID of the
       principal or service that created the network interface.
-
     - `requester-managed` - Indicates whether the network interface is being
       managed by an Amazon Web Services service (for example, Amazon Web
       Services Management Console, Auto Scaling, and so on).
-
     - `source-dest-check` - Indicates whether the network interface performs
       source/destination checking. A value of `true` means checking is
       enabled, and `false` means checking is disabled. The value must be
       `false` for the network interface to perform network address
       translation (NAT) in your VPC.
-
     - `status` - The status of the network interface. If the network
       interface is not attached to an instance, the status is `available`;
       if a network interface is attached to an instance the status is
       `in-use`.
-
     - `subnet-id` - The ID of the subnet for the network interface.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC for the network interface.
     """
 
@@ -9721,124 +8846,87 @@ class DescribeNetworkInterfacesInputDict(TypedDict, total=False):
 
     - `association.allocation-id` - The allocation ID returned when you
       allocated the Elastic IP address (IPv4) for your network interface.
-
     - `association.association-id` - The association ID returned when the
       network interface was associated with an IPv4 address.
-
     - `addresses.association.owner-id` - The owner ID of the addresses
       associated with the network interface.
-
     - `addresses.association.public-ip` - The association ID returned when
       the network interface was associated with the Elastic IP address
       (IPv4).
-
     - `addresses.primary` - Whether the private IPv4 address is the primary
       IP address associated with the network interface.
-
     - `addresses.private-ip-address` - The private IPv4 addresses associated
       with the network interface.
-
     - `association.ip-owner-id` - The owner of the Elastic IP address (IPv4)
       associated with the network interface.
-
     - `association.public-ip` - The address of the Elastic IP address (IPv4)
       bound to the network interface.
-
     - `association.public-dns-name` - The public DNS name for the network
       interface (IPv4).
-
     - `attachment.attach-time` - The time that the network interface was
       attached to an instance.
-
     - `attachment.attachment-id` - The ID of the interface attachment.
-
     - `attachment.delete-on-termination` - Indicates whether the attachment
       is deleted when an instance is terminated.
-
     - `attachment.device-index` - The device index to which the network
       interface is attached.
-
     - `attachment.instance-id` - The ID of the instance to which the network
       interface is attached.
-
     - `attachment.instance-owner-id` - The owner ID of the instance to which
       the network interface is attached.
-
     - `attachment.status` - The status of the attachment (`attaching` |
       `attached` | `detaching` | `detached`).
-
     - `availability-zone` - The Availability Zone of the network interface.
-
     - `availability-zone-id` - The ID of the Availability Zone of the
       network interface.
-
     - `description` - The description of the network interface.
-
     - `group-id` - The ID of a security group associated with the network
       interface.
-
     - `ipv6-addresses.ipv6-address` - An IPv6 address associated with the
       network interface.
-
     - `interface-type` - The type of network interface
-      (`api_gateway_managed` | `aws_codestar_connections_managed` |
-      `branch` | `ec2_instance_connect_endpoint` | `efa` | `efa-only` |
-      `efs` | `evs` | `gateway_load_balancer` |
-      `gateway_load_balancer_endpoint` | `global_accelerator_managed` |
-      `interface` | `iot_rules_managed` | `lambda` | `load_balancer` |
-      `nat_gateway` | `network_load_balancer` | `quicksight` |
-      `transit_gateway` | `trunk` | `vpc_endpoint`).
-
+      (`api_gateway_managed` | `aws_codestar_connections_managed` | `branch`
+      | `ec2_instance_connect_endpoint` | `efa` | `efa-only` | `efs` | `evs`
+      | `gateway_load_balancer` | `gateway_load_balancer_endpoint` |
+      `global_accelerator_managed` | `interface` | `iot_rules_managed` |
+      `lambda` | `load_balancer` | `nat_gateway` | `network_load_balancer` |
+      `quicksight` | `transit_gateway` | `trunk` | `vpc_endpoint`).
     - `mac-address` - The MAC address of the network interface.
-
     - `network-interface-id` - The ID of the network interface.
-
     - `operator.managed` - A Boolean that indicates whether this is a
       managed network interface.
-
     - `operator.principal` - The principal that manages the network
       interface. Only valid for managed network interfaces, where `managed`
       is `true`.
-
     - `owner-id` - The Amazon Web Services account ID of the network
       interface owner.
-
     - `private-dns-name` - The private DNS name of the network interface
       (IPv4).
-
     - `private-ip-address` - The private IPv4 address or addresses of the
       network interface.
-
     - `requester-id` - The alias or Amazon Web Services account ID of the
       principal or service that created the network interface.
-
     - `requester-managed` - Indicates whether the network interface is being
       managed by an Amazon Web Services service (for example, Amazon Web
       Services Management Console, Auto Scaling, and so on).
-
     - `source-dest-check` - Indicates whether the network interface performs
       source/destination checking. A value of `true` means checking is
       enabled, and `false` means checking is disabled. The value must be
       `false` for the network interface to perform network address
       translation (NAT) in your VPC.
-
     - `status` - The status of the network interface. If the network
       interface is not attached to an instance, the status is `available`;
       if a network interface is attached to an instance the status is
       `in-use`.
-
     - `subnet-id` - The ID of the subnet for the network interface.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC for the network interface.
     """
 
@@ -9874,27 +8962,17 @@ class DescribeOutpostLagsInput(_SerdeShape):
 
     - `service-link-virtual-interface-id` - The ID of the service link
       virtual interface.
-
     - `service-link-virtual-interface-arn` - The ARN of the service link
       virtual interface.
-
     - `outpost-id` - The Outpost ID.
-
     - `outpost-arn` - The Outpost ARN.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       service link virtual interface.
-
     - `vlan` - The ID of the address pool.
-
     - `local-address` - The local address.
-
     - `peer-address` - The peer address.
-
     - `peer-bgp-asn` - The peer BGP ASN.
-
     - `outpost-lag-id` - The Outpost LAG ID.
-
     - `configuration-state` - The configuration state of the service link
       virtual interface.
     """
@@ -9926,27 +9004,17 @@ class DescribeOutpostLagsInputDict(TypedDict, total=False):
 
     - `service-link-virtual-interface-id` - The ID of the service link
       virtual interface.
-
     - `service-link-virtual-interface-arn` - The ARN of the service link
       virtual interface.
-
     - `outpost-id` - The Outpost ID.
-
     - `outpost-arn` - The Outpost ARN.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       service link virtual interface.
-
     - `vlan` - The ID of the address pool.
-
     - `local-address` - The local address.
-
     - `peer-address` - The peer address.
-
     - `peer-bgp-asn` - The peer BGP ASN.
-
     - `outpost-lag-id` - The Outpost LAG ID.
-
     - `configuration-state` - The configuration state of the service link
       virtual interface.
     """
@@ -10006,7 +9074,6 @@ class DescribePlacementGroupsInput(_SerdeShape):
 
     - You can specify a name only if the placement group is owned by your
       account.
-
     - If a placement group is *shared* with your account, specifying the
       name results in an error. You must use the `GroupId` parameter
       instead.
@@ -10016,24 +9083,18 @@ class DescribePlacementGroupsInput(_SerdeShape):
     The filters.
 
     - `group-name` - The name of the placement group.
-
     - `group-arn` - The Amazon Resource Name (ARN) of the placement group.
-
     - `spread-level` - The spread level for the placement group (`host` |
       `rack`).
-
-    - `state` - The state of the placement group (`pending` | `available`
-      | `deleting` | `deleted`).
-
-    - `strategy` - The strategy of the placement group (`cluster` |
-      `spread` | `partition` | `precision-time`).
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `state` - The state of the placement group (`pending` | `available` |
+      `deleting` | `deleted`).
+    - `strategy` - The strategy of the placement group (`cluster` | `spread`
+      | `partition` | `precision-time`).
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources that have a tag with a specific key, regardless
       of the tag value.
@@ -10059,7 +9120,6 @@ class DescribePlacementGroupsInputDict(TypedDict, total=False):
 
     - You can specify a name only if the placement group is owned by your
       account.
-
     - If a placement group is *shared* with your account, specifying the
       name results in an error. You must use the `GroupId` parameter
       instead.
@@ -10069,24 +9129,18 @@ class DescribePlacementGroupsInputDict(TypedDict, total=False):
     The filters.
 
     - `group-name` - The name of the placement group.
-
     - `group-arn` - The Amazon Resource Name (ARN) of the placement group.
-
     - `spread-level` - The spread level for the placement group (`host` |
       `rack`).
-
-    - `state` - The state of the placement group (`pending` | `available`
-      | `deleting` | `deleted`).
-
-    - `strategy` - The strategy of the placement group (`cluster` |
-      `spread` | `partition` | `precision-time`).
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `state` - The state of the placement group (`pending` | `available` |
+      `deleting` | `deleted`).
+    - `strategy` - The strategy of the placement group (`cluster` | `spread`
+      | `partition` | `precision-time`).
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources that have a tag with a specific key, regardless
       of the tag value.
@@ -10122,7 +9176,6 @@ class DescribePrefixListsInput(_SerdeShape):
     One or more filters.
 
     - `prefix-list-id`: The ID of a prefix list.
-
     - `prefix-list-name`: The name of a prefix list.
     """
     max_results: int | None = ...
@@ -10151,7 +9204,6 @@ class DescribePrefixListsInputDict(TypedDict, total=False):
     One or more filters.
 
     - `prefix-list-id`: The ID of a prefix list.
-
     - `prefix-list-name`: The name of a prefix list.
     """
     max_results: int | None
@@ -10197,16 +9249,16 @@ class DescribePrincipalIdFormatInput(_SerdeShape):
     """
     resources: list[str] | None = ...
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `instance` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `reservation` |
-    `route-table` | `route-table-association` | `security-group` |
-    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
-    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
-    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` | `instance` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `reservation` | `route-table` | `route-table-association` |
+    `security-group` | `snapshot` | `subnet` |
+    `subnet-cidr-block-association` | `volume` | `vpc` |
+    `vpc-cidr-block-association` | `vpc-endpoint` | `vpc-peering-connection`
+    | `vpn-connection` | `vpn-gateway`
     """
     max_results: int | None = ...
     """
@@ -10229,16 +9281,16 @@ class DescribePrincipalIdFormatInputDict(TypedDict, total=False):
     """
     resources: Sequence[str] | None
     """
-    The type of resource: `bundle` | `conversion-task` |
-    `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-    `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-    `import-task` | `instance` | `internet-gateway` | `network-acl` |
-    `network-acl-association` | `network-interface` |
-    `network-interface-attachment` | `prefix-list` | `reservation` |
-    `route-table` | `route-table-association` | `security-group` |
-    `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
-    `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
-    `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+    The type of resource: `bundle` | `conversion-task` | `customer-gateway`
+    | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+    `export-task` | `flow-log` | `image` | `import-task` | `instance` |
+    `internet-gateway` | `network-acl` | `network-acl-association` |
+    `network-interface` | `network-interface-attachment` | `prefix-list` |
+    `reservation` | `route-table` | `route-table-association` |
+    `security-group` | `snapshot` | `subnet` |
+    `subnet-cidr-block-association` | `volume` | `vpc` |
+    `vpc-cidr-block-association` | `vpc-endpoint` | `vpc-peering-connection`
+    | `vpn-connection` | `vpn-gateway`
     """
     max_results: int | None
     """
@@ -10286,12 +9338,11 @@ class DescribePublicIpv4PoolsInput(_SerdeShape):
     """
     One or more filters.
 
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -10314,12 +9365,11 @@ class DescribePublicIpv4PoolsInputDict(TypedDict, total=False):
     """
     One or more filters.
 
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -10371,10 +9421,8 @@ class DescribeRegionsInput(_SerdeShape):
 
     - `endpoint` - The endpoint of the Region (for example,
       `ec2.us-east-1.amazonaws.com`).
-
     - `opt-in-status` - The opt-in status of the Region
       (`opt-in-not-required` | `opted-in` | `not-opted-in`).
-
     - `region-name` - The name of the Region (for example, `us-east-1`).
     """
 
@@ -10404,10 +9452,8 @@ class DescribeRegionsInputDict(TypedDict, total=False):
 
     - `endpoint` - The endpoint of the Region (for example,
       `ec2.us-east-1.amazonaws.com`).
-
     - `opt-in-status` - The opt-in status of the Region
       (`opt-in-not-required` | `opted-in` | `not-opted-in`).
-
     - `region-name` - The name of the Region (for example, `us-east-1`).
     """
 
@@ -10535,25 +9581,18 @@ class DescribeReservedInstancesInput(_SerdeShape):
 
     - `availability-zone` - The Availability Zone where the Reserved
       Instance can be used.
-
     - `availability-zone-id` - The ID of the Availability Zone where the
       Reserved Instance can be used.
-
     - `duration` - The duration of the Reserved Instance (one year or three
       years), in seconds (`31536000` | `94608000`).
-
     - `end` - The time when the Reserved Instance expires (for example,
       2015-08-07T11:54:42.000Z).
-
     - `fixed-price` - The purchase price of the Reserved Instance (for
       example, 9800.0).
-
     - `instance-type` - The instance type that is covered by the
       reservation.
-
     - `scope` - The scope of the Reserved Instance (`Region` or
       `Availability Zone`).
-
     - `product-description` - The Reserved Instance product platform
       description (`Linux/UNIX` | `Linux with SQL Server Standard` |
       `Linux with SQL Server Web` | `Linux with SQL Server Enterprise` |
@@ -10561,25 +9600,19 @@ class DescribeReservedInstancesInput(_SerdeShape):
       `Red Hat Enterprise Linux with HA` | `Windows` |
       `Windows with SQL Server Standard` | `Windows with SQL Server Web` |
       `Windows with SQL Server Enterprise`).
-
     - `reserved-instances-id` - The ID of the Reserved Instance.
-
     - `start` - The time at which the Reserved Instance purchase request was
       placed (for example, 2014-08-07T11:54:42.000Z).
-
     - `state` - The state of the Reserved Instance (`payment-pending` |
       `active` | `payment-failed` | `retired`).
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `usage-price` - The usage price of the Reserved Instance, per hour
       (for example, 0.84).
     """
@@ -10615,25 +9648,18 @@ class DescribeReservedInstancesInputDict(TypedDict, total=False):
 
     - `availability-zone` - The Availability Zone where the Reserved
       Instance can be used.
-
     - `availability-zone-id` - The ID of the Availability Zone where the
       Reserved Instance can be used.
-
     - `duration` - The duration of the Reserved Instance (one year or three
       years), in seconds (`31536000` | `94608000`).
-
     - `end` - The time when the Reserved Instance expires (for example,
       2015-08-07T11:54:42.000Z).
-
     - `fixed-price` - The purchase price of the Reserved Instance (for
       example, 9800.0).
-
     - `instance-type` - The instance type that is covered by the
       reservation.
-
     - `scope` - The scope of the Reserved Instance (`Region` or
       `Availability Zone`).
-
     - `product-description` - The Reserved Instance product platform
       description (`Linux/UNIX` | `Linux with SQL Server Standard` |
       `Linux with SQL Server Web` | `Linux with SQL Server Enterprise` |
@@ -10641,25 +9667,19 @@ class DescribeReservedInstancesInputDict(TypedDict, total=False):
       `Red Hat Enterprise Linux with HA` | `Windows` |
       `Windows with SQL Server Standard` | `Windows with SQL Server Web` |
       `Windows with SQL Server Enterprise`).
-
     - `reserved-instances-id` - The ID of the Reserved Instance.
-
     - `start` - The time at which the Reserved Instance purchase request was
       placed (for example, 2014-08-07T11:54:42.000Z).
-
     - `state` - The state of the Reserved Instance (`payment-pending` |
       `active` | `payment-failed` | `retired`).
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `usage-price` - The usage price of the Reserved Instance, per hour
       (for example, 0.84).
     """
@@ -10683,13 +9703,10 @@ class DescribeReservedInstancesListingsInput(_SerdeShape):
     One or more filters.
 
     - `reserved-instances-id` - The ID of the Reserved Instances.
-
     - `reserved-instances-listing-id` - The ID of the Reserved Instances
       listing.
-
     - `status` - The status of the Reserved Instance listing (`pending` |
       `active` | `cancelled` | `closed`).
-
     - `status-message` - The reason for the status.
     """
 
@@ -10705,13 +9722,10 @@ class DescribeReservedInstancesListingsInputDict(TypedDict, total=False):
     One or more filters.
 
     - `reserved-instances-id` - The ID of the Reserved Instances.
-
     - `reserved-instances-listing-id` - The ID of the Reserved Instances
       listing.
-
     - `status` - The status of the Reserved Instance listing (`pending` |
       `active` | `cancelled` | `closed`).
-
     - `status-message` - The reason for the status.
     """
 
@@ -10742,37 +9756,25 @@ class DescribeReservedInstancesModificationsInput(_SerdeShape):
     One or more filters.
 
     - `client-token` - The idempotency token for the modification request.
-
     - `create-date` - The time when the modification request was created.
-
     - `effective-date` - The time when the modification becomes effective.
-
     - `modification-result.reserved-instances-id` - The ID for the Reserved
       Instances created as part of the modification request. This ID is only
       available when the status of the modification is `fulfilled`.
-
     - `modification-result.target-configuration.availability-zone` - The
       Availability Zone for the new Reserved Instances.
-
     - `modification-result.target-configuration.availability-zone-id` - The
       ID of the Availability Zone for the new Reserved Instances.
-
     - `modification-result.target-configuration.instance-count ` - The
       number of new Reserved Instances.
-
     - `modification-result.target-configuration.instance-type` - The
       instance type of the new Reserved Instances.
-
     - `reserved-instances-id` - The ID of the Reserved Instances modified.
-
     - `reserved-instances-modification-id` - The ID of the modification
       request.
-
     - `status` - The status of the Reserved Instances modification request
       (`processing` | `fulfilled` | `failed`).
-
     - `status-message` - The reason for the status.
-
     - `update-date` - The time when the modification request was last
       updated.
     """
@@ -10789,37 +9791,25 @@ class DescribeReservedInstancesModificationsInputDict(TypedDict, total=False):
     One or more filters.
 
     - `client-token` - The idempotency token for the modification request.
-
     - `create-date` - The time when the modification request was created.
-
     - `effective-date` - The time when the modification becomes effective.
-
     - `modification-result.reserved-instances-id` - The ID for the Reserved
       Instances created as part of the modification request. This ID is only
       available when the status of the modification is `fulfilled`.
-
     - `modification-result.target-configuration.availability-zone` - The
       Availability Zone for the new Reserved Instances.
-
     - `modification-result.target-configuration.availability-zone-id` - The
       ID of the Availability Zone for the new Reserved Instances.
-
     - `modification-result.target-configuration.instance-count ` - The
       number of new Reserved Instances.
-
     - `modification-result.target-configuration.instance-type` - The
       instance type of the new Reserved Instances.
-
     - `reserved-instances-id` - The ID of the Reserved Instances modified.
-
     - `reserved-instances-modification-id` - The ID of the modification
       request.
-
     - `status` - The status of the Reserved Instances modification request
       (`processing` | `fulfilled` | `failed`).
-
     - `status-message` - The reason for the status.
-
     - `update-date` - The time when the modification request was last
       updated.
     """
@@ -10915,24 +9905,18 @@ class DescribeReservedInstancesOfferingsInput(_SerdeShape):
 
     - `availability-zone` - The Availability Zone where the Reserved
       Instance can be used.
-
     - `availability-zone-id` - The ID of the Availability Zone where the
       Reserved Instance can be used.
-
     - `duration` - The duration of the Reserved Instance (for example, one
       year or three years), in seconds (`31536000` | `94608000`).
-
     - `fixed-price` - The purchase price of the Reserved Instance (for
       example, 9800.0).
-
     - `instance-type` - The instance type that is covered by the
       reservation.
-
     - `marketplace` - Set to `true` to show only Reserved Instance
       Marketplace offerings. When this filter is not used, which is the
       default behavior, all offerings from both Amazon Web Services and the
       Reserved Instance Marketplace are listed.
-
     - `product-description` - The Reserved Instance product platform
       description (`Linux/UNIX` | `Linux with SQL Server Standard` |
       `Linux with SQL Server Web` | `Linux with SQL Server Enterprise` |
@@ -10940,12 +9924,9 @@ class DescribeReservedInstancesOfferingsInput(_SerdeShape):
       `Red Hat Enterprise Linux with HA` | `Windows` |
       `Windows with SQL Server Standard` | `Windows with SQL Server Web` |
       `Windows with SQL Server Enterprise`).
-
     - `reserved-instances-offering-id` - The Reserved Instances offering ID.
-
     - `scope` - The scope of the Reserved Instance (`Availability Zone` or
       `Region`).
-
     - `usage-price` - The usage price of the Reserved Instance, per hour
       (for example, 0.84).
     """
@@ -11049,24 +10030,18 @@ class DescribeReservedInstancesOfferingsInputDict(TypedDict, total=False):
 
     - `availability-zone` - The Availability Zone where the Reserved
       Instance can be used.
-
     - `availability-zone-id` - The ID of the Availability Zone where the
       Reserved Instance can be used.
-
     - `duration` - The duration of the Reserved Instance (for example, one
       year or three years), in seconds (`31536000` | `94608000`).
-
     - `fixed-price` - The purchase price of the Reserved Instance (for
       example, 9800.0).
-
     - `instance-type` - The instance type that is covered by the
       reservation.
-
     - `marketplace` - Set to `true` to show only Reserved Instance
       Marketplace offerings. When this filter is not used, which is the
       default behavior, all offerings from both Amazon Web Services and the
       Reserved Instance Marketplace are listed.
-
     - `product-description` - The Reserved Instance product platform
       description (`Linux/UNIX` | `Linux with SQL Server Standard` |
       `Linux with SQL Server Web` | `Linux with SQL Server Enterprise` |
@@ -11074,12 +10049,9 @@ class DescribeReservedInstancesOfferingsInputDict(TypedDict, total=False):
       `Red Hat Enterprise Linux with HA` | `Windows` |
       `Windows with SQL Server Standard` | `Windows with SQL Server Web` |
       `Windows with SQL Server Enterprise`).
-
     - `reserved-instances-offering-id` - The Reserved Instances offering ID.
-
     - `scope` - The scope of the Reserved Instance (`Availability Zone` or
       `Region`).
-
     - `usage-price` - The usage price of the Reserved Instance, per hour
       (for example, 0.84).
     """
@@ -11350,73 +10322,52 @@ class DescribeRouteTablesInput(_SerdeShape):
 
     - `association.gateway-id` - The ID of the gateway involved in the
       association.
-
     - `association.route-table-association-id` - The ID of an association ID
       for the route table.
-
     - `association.route-table-id` - The ID of the route table involved in
       the association.
-
     - `association.subnet-id` - The ID of the subnet involved in the
       association.
-
     - `association.main` - Indicates whether the route table is the main
       route table for the VPC (`true` | `false`). Route tables that do not
       have an association ID are not returned in the response.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       route table.
-
     - `route-table-id` - The ID of the route table.
-
     - `route.destination-cidr-block` - The IPv4 CIDR range specified in a
       route in the table.
-
     - `route.destination-ipv6-cidr-block` - The IPv6 CIDR range specified in
       a route in the route table.
-
     - `route.destination-prefix-list-id` - The ID (prefix) of the Amazon Web
       Services service specified in a route in the table.
-
     - `route.egress-only-internet-gateway-id` - The ID of an egress-only
       Internet gateway specified in a route in the route table.
-
     - `route.gateway-id` - The ID of a gateway specified in a route in the
       table.
-
     - `route.instance-id` - The ID of an instance specified in a route in
       the table.
-
     - `route.nat-gateway-id` - The ID of a NAT gateway.
-
     - `route.transit-gateway-id` - The ID of a transit gateway.
-
     - `route.origin` - Describes how the route was created.
       `CreateRouteTable` indicates that the route was automatically created
       when the route table was created; `CreateRoute` indicates that the
       route was manually added to the route table;
       `EnableVgwRoutePropagation` indicates that the route was propagated by
       route propagation.
-
     - `route.state` - The state of a route in the route table (`active` |
       `blackhole`). The blackhole state indicates that the route's target
-      isn't available (for example, the specified gateway isn't attached
-      to the VPC, the specified NAT instance has been terminated, and so
-      on).
-
+      isn't available (for example, the specified gateway isn't attached to
+      the VPC, the specified NAT instance has been terminated, and so on).
     - `route.vpc-peering-connection-id` - The ID of a VPC peering connection
       specified in a route in the table.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC for the route table.
     """
 
@@ -11450,73 +10401,52 @@ class DescribeRouteTablesInputDict(TypedDict, total=False):
 
     - `association.gateway-id` - The ID of the gateway involved in the
       association.
-
     - `association.route-table-association-id` - The ID of an association ID
       for the route table.
-
     - `association.route-table-id` - The ID of the route table involved in
       the association.
-
     - `association.subnet-id` - The ID of the subnet involved in the
       association.
-
     - `association.main` - Indicates whether the route table is the main
       route table for the VPC (`true` | `false`). Route tables that do not
       have an association ID are not returned in the response.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       route table.
-
     - `route-table-id` - The ID of the route table.
-
     - `route.destination-cidr-block` - The IPv4 CIDR range specified in a
       route in the table.
-
     - `route.destination-ipv6-cidr-block` - The IPv6 CIDR range specified in
       a route in the route table.
-
     - `route.destination-prefix-list-id` - The ID (prefix) of the Amazon Web
       Services service specified in a route in the table.
-
     - `route.egress-only-internet-gateway-id` - The ID of an egress-only
       Internet gateway specified in a route in the route table.
-
     - `route.gateway-id` - The ID of a gateway specified in a route in the
       table.
-
     - `route.instance-id` - The ID of an instance specified in a route in
       the table.
-
     - `route.nat-gateway-id` - The ID of a NAT gateway.
-
     - `route.transit-gateway-id` - The ID of a transit gateway.
-
     - `route.origin` - Describes how the route was created.
       `CreateRouteTable` indicates that the route was automatically created
       when the route table was created; `CreateRoute` indicates that the
       route was manually added to the route table;
       `EnableVgwRoutePropagation` indicates that the route was propagated by
       route propagation.
-
     - `route.state` - The state of a route in the route table (`active` |
       `blackhole`). The blackhole state indicates that the route's target
-      isn't available (for example, the specified gateway isn't attached
-      to the VPC, the specified NAT instance has been terminated, and so
-      on).
-
+      isn't available (for example, the specified gateway isn't attached to
+      the VPC, the specified NAT instance has been terminated, and so on).
     - `route.vpc-peering-connection-id` - The ID of a VPC peering connection
       specified in a route in the table.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC for the route table.
     """
 
@@ -11556,9 +10486,7 @@ class DescribeScheduledInstanceAvailabilityInput(_SerdeShape):
 
     - `availability-zone` - The Availability Zone (for example,
       `us-west-2a`).
-
     - `instance-type` - The instance type (for example, `c4.large`).
-
     - `platform` - The platform (`Linux/UNIX` or `Windows`).
     """
     first_slot_start_time_range: SlotDateTimeRangeRequest | None = ...
@@ -11603,9 +10531,7 @@ class DescribeScheduledInstanceAvailabilityInputDict(TypedDict, total=False):
 
     - `availability-zone` - The Availability Zone (for example,
       `us-west-2a`).
-
     - `instance-type` - The instance type (for example, `c4.large`).
-
     - `platform` - The platform (`Linux/UNIX` or `Windows`).
     """
     first_slot_start_time_range: (
@@ -11678,9 +10604,7 @@ class DescribeScheduledInstancesInput(_SerdeShape):
 
     - `availability-zone` - The Availability Zone (for example,
       `us-west-2a`).
-
     - `instance-type` - The instance type (for example, `c4.large`).
-
     - `platform` - The platform (`Linux/UNIX` or `Windows`).
     """
     max_results: int | None = ...
@@ -11713,9 +10637,7 @@ class DescribeScheduledInstancesInputDict(TypedDict, total=False):
 
     - `availability-zone` - The Availability Zone (for example,
       `us-west-2a`).
-
     - `instance-type` - The instance type (for example, `c4.large`).
-
     - `platform` - The platform (`Linux/UNIX` or `Windows`).
     """
     max_results: int | None
@@ -11768,59 +10690,42 @@ class DescribeSecondaryInterfacesInput(_SerdeShape):
     """
     The filters. The following are the possible values:
 
-    - `attachment.attachment-id` -- The ID of the secondary interface
+    - `attachment.attachment-id` – The ID of the secondary interface
       attachment.
-
-    - `attachment.ena-queue-count` -- The number of ENA queues for the
+    - `attachment.ena-queue-count` – The number of ENA queues for the
       secondary interface.
-
-    - `attachment.instance-id` -- The ID of the instance to which the
+    - `attachment.instance-id` – The ID of the instance to which the
       secondary interface is attached.
-
-    - `attachment.instance-owner-id` -- The ID of the Amazon Web Services
+    - `attachment.instance-owner-id` – The ID of the Amazon Web Services
       account that owns the instance to which the secondary interface is
       attached.
-
-    - `attachment.status` -- The attachment status (`attaching` |
-      `attached` | `detaching` | `detached`).
-
-    - `ipv6-addresses.ipv6-address` -- An IPv6 address associated with the
+    - `attachment.status` – The attachment status (`attaching` | `attached`
+      | `detaching` | `detached`).
+    - `ipv6-addresses.ipv6-address` – An IPv6 address associated with the
       secondary interface.
-
-    - `private-ipv4-addresses.private-ip-address` -- The private IPv4
-      address associated with the secondary interface.
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `private-ipv4-addresses.private-ip-address` – The private IPv4 address
+      associated with the secondary interface.
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary interface.
-
-    - `secondary-interface-arn` -- The ARN of the secondary interface.
-
-    - `secondary-interface-id` -- The ID of the secondary interface.
-
-    - `secondary-interface-type` -- The type of secondary interface
+    - `secondary-interface-arn` – The ARN of the secondary interface.
+    - `secondary-interface-id` – The ID of the secondary interface.
+    - `secondary-interface-type` – The type of secondary interface
       (`secondary`).
-
-    - `secondary-network-id` -- The ID of the secondary network.
-
-    - `secondary-network-type` -- The type of the secondary network (`rdma`
-      | `virtual-edge`).
-
-    - `secondary-subnet-id` -- The ID of the secondary subnet.
-
-    - `status` -- The status of the secondary interface (`available` |
+    - `secondary-network-id` – The ID of the secondary network.
+    - `secondary-network-type` – The type of the secondary network (`rdma` |
+      `virtual-edge`).
+    - `secondary-subnet-id` – The ID of the secondary subnet.
+    - `status` – The status of the secondary interface (`available` |
       `in-use`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
-
-    - `vlan-mode` -- The VLAN mode of the secondary interface (`access`).
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    - `vlan-mode` – The VLAN mode of the secondary interface (`access`).
     """
     max_results: int | None = ...
     """
@@ -11847,59 +10752,42 @@ class DescribeSecondaryInterfacesInputDict(TypedDict, total=False):
     """
     The filters. The following are the possible values:
 
-    - `attachment.attachment-id` -- The ID of the secondary interface
+    - `attachment.attachment-id` – The ID of the secondary interface
       attachment.
-
-    - `attachment.ena-queue-count` -- The number of ENA queues for the
+    - `attachment.ena-queue-count` – The number of ENA queues for the
       secondary interface.
-
-    - `attachment.instance-id` -- The ID of the instance to which the
+    - `attachment.instance-id` – The ID of the instance to which the
       secondary interface is attached.
-
-    - `attachment.instance-owner-id` -- The ID of the Amazon Web Services
+    - `attachment.instance-owner-id` – The ID of the Amazon Web Services
       account that owns the instance to which the secondary interface is
       attached.
-
-    - `attachment.status` -- The attachment status (`attaching` |
-      `attached` | `detaching` | `detached`).
-
-    - `ipv6-addresses.ipv6-address` -- An IPv6 address associated with the
+    - `attachment.status` – The attachment status (`attaching` | `attached`
+      | `detaching` | `detached`).
+    - `ipv6-addresses.ipv6-address` – An IPv6 address associated with the
       secondary interface.
-
-    - `private-ipv4-addresses.private-ip-address` -- The private IPv4
-      address associated with the secondary interface.
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `private-ipv4-addresses.private-ip-address` – The private IPv4 address
+      associated with the secondary interface.
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary interface.
-
-    - `secondary-interface-arn` -- The ARN of the secondary interface.
-
-    - `secondary-interface-id` -- The ID of the secondary interface.
-
-    - `secondary-interface-type` -- The type of secondary interface
+    - `secondary-interface-arn` – The ARN of the secondary interface.
+    - `secondary-interface-id` – The ID of the secondary interface.
+    - `secondary-interface-type` – The type of secondary interface
       (`secondary`).
-
-    - `secondary-network-id` -- The ID of the secondary network.
-
-    - `secondary-network-type` -- The type of the secondary network (`rdma`
-      | `virtual-edge`).
-
-    - `secondary-subnet-id` -- The ID of the secondary subnet.
-
-    - `status` -- The status of the secondary interface (`available` |
+    - `secondary-network-id` – The ID of the secondary network.
+    - `secondary-network-type` – The type of the secondary network (`rdma` |
+      `virtual-edge`).
+    - `secondary-subnet-id` – The ID of the secondary subnet.
+    - `status` – The status of the secondary interface (`available` |
       `in-use`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
-
-    - `vlan-mode` -- The VLAN mode of the secondary interface (`access`).
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    - `vlan-mode` – The VLAN mode of the secondary interface (`access`).
     """
     max_results: int | None
     """
@@ -11946,31 +10834,24 @@ class DescribeSecondaryNetworkAclAssociationsInput(_SerdeShape):
     """
     The filters. The following are the possible values:
 
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       association.
-
-    - `secondary-network-acl-association-arn` -- The ARN of the association.
-
-    - `secondary-network-acl-association-id` -- The ID of the association.
-
-    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
-
-    - `secondary-subnet-id` -- The ID of the secondary subnet.
-
-    - `state` -- The state of the association (`create-in-progress` |
+    - `secondary-network-acl-association-arn` – The ARN of the association.
+    - `secondary-network-acl-association-id` – The ID of the association.
+    - `secondary-network-acl-id` – The ID of the secondary network ACL.
+    - `secondary-subnet-id` – The ID of the secondary subnet.
+    - `state` – The state of the association (`create-in-progress` |
       `create-complete` | `create-failed` | `update-in-progress` |
       `update-complete` | `update-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
     """
     max_results: int | None = ...
     """
@@ -11997,31 +10878,24 @@ class DescribeSecondaryNetworkAclAssociationsInputDict(TypedDict, total=False):
     """
     The filters. The following are the possible values:
 
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       association.
-
-    - `secondary-network-acl-association-arn` -- The ARN of the association.
-
-    - `secondary-network-acl-association-id` -- The ID of the association.
-
-    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
-
-    - `secondary-subnet-id` -- The ID of the secondary subnet.
-
-    - `state` -- The state of the association (`create-in-progress` |
+    - `secondary-network-acl-association-arn` – The ARN of the association.
+    - `secondary-network-acl-association-id` – The ID of the association.
+    - `secondary-network-acl-id` – The ID of the secondary network ACL.
+    - `secondary-subnet-id` – The ID of the secondary subnet.
+    - `state` – The state of the association (`create-in-progress` |
       `create-complete` | `create-failed` | `update-in-progress` |
       `update-complete` | `update-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
     """
     max_results: int | None
     """
@@ -12070,27 +10944,18 @@ class DescribeSecondaryNetworkAclEntriesInput(_SerdeShape):
     """
     The filters. The following are the possible values:
 
-    - `action` -- The action for the entry (`allow` | `deny`).
-
-    - `direction` -- The direction of traffic for the entry (`ingress` |
+    - `action` – The action for the entry (`allow` | `deny`).
+    - `direction` – The direction of traffic for the entry (`ingress` |
       `egress`).
-
-    - `ipv4-cidr-block` -- The IPv4 CIDR block of the entry.
-
-    - `ipv6-cidr-block` -- The IPv6 CIDR block of the entry.
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `ipv4-cidr-block` – The IPv4 CIDR block of the entry.
+    - `ipv6-cidr-block` – The IPv6 CIDR block of the entry.
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary network ACL.
-
-    - `port-range.from` -- The first port in the port range of the entry.
-
-    - `port-range.to` -- The last port in the port range of the entry.
-
-    - `protocol` -- The protocol number of the entry.
-
-    - `rule-number` -- The rule number of the entry.
-
-    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
+    - `port-range.from` – The first port in the port range of the entry.
+    - `port-range.to` – The last port in the port range of the entry.
+    - `protocol` – The protocol number of the entry.
+    - `rule-number` – The rule number of the entry.
+    - `secondary-network-acl-id` – The ID of the secondary network ACL.
     """
     max_results: int | None = ...
     """
@@ -12115,27 +10980,18 @@ class DescribeSecondaryNetworkAclEntriesInputDict(TypedDict, total=False):
     """
     The filters. The following are the possible values:
 
-    - `action` -- The action for the entry (`allow` | `deny`).
-
-    - `direction` -- The direction of traffic for the entry (`ingress` |
+    - `action` – The action for the entry (`allow` | `deny`).
+    - `direction` – The direction of traffic for the entry (`ingress` |
       `egress`).
-
-    - `ipv4-cidr-block` -- The IPv4 CIDR block of the entry.
-
-    - `ipv6-cidr-block` -- The IPv6 CIDR block of the entry.
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `ipv4-cidr-block` – The IPv4 CIDR block of the entry.
+    - `ipv6-cidr-block` – The IPv6 CIDR block of the entry.
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary network ACL.
-
-    - `port-range.from` -- The first port in the port range of the entry.
-
-    - `port-range.to` -- The last port in the port range of the entry.
-
-    - `protocol` -- The protocol number of the entry.
-
-    - `rule-number` -- The rule number of the entry.
-
-    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
+    - `port-range.from` – The first port in the port range of the entry.
+    - `port-range.to` – The last port in the port range of the entry.
+    - `protocol` – The protocol number of the entry.
+    - `rule-number` – The rule number of the entry.
+    - `secondary-network-acl-id` – The ID of the secondary network ACL.
     """
     max_results: int | None
     """
@@ -12180,32 +11036,25 @@ class DescribeSecondaryNetworkAclsInput(_SerdeShape):
     """
     The filters. The following are the possible values:
 
-    - `address-type` -- The address family of the secondary network ACL
+    - `address-type` – The address family of the secondary network ACL
       (`ipv4` | `ipv6`).
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary network ACL.
-
-    - `secondary-network-acl-arn` -- The ARN of the secondary network ACL.
-
-    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
-
-    - `secondary-network-id` -- The ID of the secondary network.
-
-    - `state` -- The state of the secondary network ACL
-      (`create-in-progress` | `create-complete` | `create-failed` |
-      `update-in-progress` | `update-complete` | `update-failed` |
-      `delete-in-progress` | `delete-complete` | `delete-failed`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
+    - `secondary-network-acl-arn` – The ARN of the secondary network ACL.
+    - `secondary-network-acl-id` – The ID of the secondary network ACL.
+    - `secondary-network-id` – The ID of the secondary network.
+    - `state` – The state of the secondary network ACL (`create-in-progress`
+      | `create-complete` | `create-failed` | `update-in-progress` |
+      `update-complete` | `update-failed` | `delete-in-progress` |
+      `delete-complete` | `delete-failed`).
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
     """
     max_results: int | None = ...
     """
@@ -12232,32 +11081,25 @@ class DescribeSecondaryNetworkAclsInputDict(TypedDict, total=False):
     """
     The filters. The following are the possible values:
 
-    - `address-type` -- The address family of the secondary network ACL
+    - `address-type` – The address family of the secondary network ACL
       (`ipv4` | `ipv6`).
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary network ACL.
-
-    - `secondary-network-acl-arn` -- The ARN of the secondary network ACL.
-
-    - `secondary-network-acl-id` -- The ID of the secondary network ACL.
-
-    - `secondary-network-id` -- The ID of the secondary network.
-
-    - `state` -- The state of the secondary network ACL
-      (`create-in-progress` | `create-complete` | `create-failed` |
-      `update-in-progress` | `update-complete` | `update-failed` |
-      `delete-in-progress` | `delete-complete` | `delete-failed`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
+    - `secondary-network-acl-arn` – The ARN of the secondary network ACL.
+    - `secondary-network-acl-id` – The ID of the secondary network ACL.
+    - `secondary-network-id` – The ID of the secondary network.
+    - `state` – The state of the secondary network ACL (`create-in-progress`
+      | `create-complete` | `create-failed` | `update-in-progress` |
+      `update-complete` | `update-failed` | `delete-in-progress` |
+      `delete-complete` | `delete-failed`).
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
     """
     max_results: int | None
     """
@@ -12304,48 +11146,34 @@ class DescribeSecondaryNetworksInput(_SerdeShape):
     """
     The filters. The following are the possible values:
 
-    - `availability-zone` -- The Availability Zone of the secondary network.
-
-    - `availability-zone-id` -- The ID of the Availability Zone of the
+    - `availability-zone` – The Availability Zone of the secondary network.
+    - `availability-zone-id` – The ID of the Availability Zone of the
       secondary network.
-
-    - `default-native-vlan` -- The default native VLAN ID of the secondary
+    - `default-native-vlan` – The default native VLAN ID of the secondary
       network.
-
-    - `ipv4-cidr-block-association.association-id` -- The association ID for
+    - `ipv4-cidr-block-association.association-id` – The association ID for
       an IPv4 CIDR block associated with the secondary network.
-
-    - `ipv4-cidr-block-association.cidr-block` -- An IPv4 CIDR block
+    - `ipv4-cidr-block-association.cidr-block` – An IPv4 CIDR block
       associated with the secondary network.
-
-    - `ipv4-cidr-block-association.state` -- The state of an IPv4 CIDR block
+    - `ipv4-cidr-block-association.state` – The state of an IPv4 CIDR block
       associated with the secondary network.
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary network.
-
-    - `secondary-network-id` -- The ID of the secondary network.
-
-    - `secondary-network-arn` -- The ARN of the secondary network.
-
-    - `state` -- The state of the secondary network (`create-in-progress` |
+    - `secondary-network-id` – The ID of the secondary network.
+    - `secondary-network-arn` – The ARN of the secondary network.
+    - `state` – The state of the secondary network (`create-in-progress` |
       `create-complete` | `create-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
-
-    - `type` -- The type of the secondary network (`rdma` |
-      `virtual-edge`).
-
-    - `vlan-mode` -- The VLAN mode of the secondary network (`access`).
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    - `type` – The type of the secondary network (`rdma` | `virtual-edge`).
+    - `vlan-mode` – The VLAN mode of the secondary network (`access`).
     """
     max_results: int | None = ...
     """
@@ -12372,48 +11200,34 @@ class DescribeSecondaryNetworksInputDict(TypedDict, total=False):
     """
     The filters. The following are the possible values:
 
-    - `availability-zone` -- The Availability Zone of the secondary network.
-
-    - `availability-zone-id` -- The ID of the Availability Zone of the
+    - `availability-zone` – The Availability Zone of the secondary network.
+    - `availability-zone-id` – The ID of the Availability Zone of the
       secondary network.
-
-    - `default-native-vlan` -- The default native VLAN ID of the secondary
+    - `default-native-vlan` – The default native VLAN ID of the secondary
       network.
-
-    - `ipv4-cidr-block-association.association-id` -- The association ID for
+    - `ipv4-cidr-block-association.association-id` – The association ID for
       an IPv4 CIDR block associated with the secondary network.
-
-    - `ipv4-cidr-block-association.cidr-block` -- An IPv4 CIDR block
+    - `ipv4-cidr-block-association.cidr-block` – An IPv4 CIDR block
       associated with the secondary network.
-
-    - `ipv4-cidr-block-association.state` -- The state of an IPv4 CIDR block
+    - `ipv4-cidr-block-association.state` – The state of an IPv4 CIDR block
       associated with the secondary network.
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary network.
-
-    - `secondary-network-id` -- The ID of the secondary network.
-
-    - `secondary-network-arn` -- The ARN of the secondary network.
-
-    - `state` -- The state of the secondary network (`create-in-progress` |
+    - `secondary-network-id` – The ID of the secondary network.
+    - `secondary-network-arn` – The ARN of the secondary network.
+    - `state` – The state of the secondary network (`create-in-progress` |
       `create-complete` | `create-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
-
-    - `type` -- The type of the secondary network (`rdma` |
-      `virtual-edge`).
-
-    - `vlan-mode` -- The VLAN mode of the secondary network (`access`).
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
+    - `type` – The type of the secondary network (`rdma` | `virtual-edge`).
+    - `vlan-mode` – The VLAN mode of the secondary network (`access`).
     """
     max_results: int | None
     """
@@ -12460,49 +11274,36 @@ class DescribeSecondarySubnetsInput(_SerdeShape):
     """
     The filters. The following are the possible values:
 
-    - `ipv4-cidr-block-association.association-id` -- The association ID for
+    - `ipv4-cidr-block-association.association-id` – The association ID for
       an IPv4 CIDR block associated with the secondary subnet.
-
-    - `ipv4-cidr-block-association.cidr-block` -- An IPv4 CIDR block
+    - `ipv4-cidr-block-association.cidr-block` – An IPv4 CIDR block
       associated with the secondary subnet.
-
-    - `ipv4-cidr-block-association.state` -- The state of an IPv4 CIDR block
+    - `ipv4-cidr-block-association.state` – The state of an IPv4 CIDR block
       associated with the secondary subnet.
-
-    - `ipv6-cidr-block-association.association-id` -- The association ID for
+    - `ipv6-cidr-block-association.association-id` – The association ID for
       an IPv6 CIDR block associated with the secondary subnet.
-
-    - `ipv6-cidr-block-association.ipv6-cidr-block` -- An IPv6 CIDR block
+    - `ipv6-cidr-block-association.ipv6-cidr-block` – An IPv6 CIDR block
       associated with the secondary subnet.
-
-    - `ipv6-cidr-block-association.state` -- The state of an IPv6 CIDR block
+    - `ipv6-cidr-block-association.state` – The state of an IPv6 CIDR block
       associated with the secondary subnet.
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary subnet.
-
-    - `secondary-network-id` -- The ID of the secondary network.
-
-    - `secondary-network-type` -- The type of the secondary network (`rdma`
-      | `virtual-edge`).
-
-    - `secondary-subnet-id` -- The ID of the secondary subnet.
-
-    - `secondary-subnet-arn` -- The ARN of the secondary subnet.
-
-    - `state` -- The state of the secondary subnet (`create-in-progress` |
+    - `secondary-network-id` – The ID of the secondary network.
+    - `secondary-network-type` – The type of the secondary network (`rdma` |
+      `virtual-edge`).
+    - `secondary-subnet-id` – The ID of the secondary subnet.
+    - `secondary-subnet-arn` – The ARN of the secondary subnet.
+    - `state` – The state of the secondary subnet (`create-in-progress` |
       `create-complete` | `create-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
     """
     max_results: int | None = ...
     """
@@ -12529,49 +11330,36 @@ class DescribeSecondarySubnetsInputDict(TypedDict, total=False):
     """
     The filters. The following are the possible values:
 
-    - `ipv4-cidr-block-association.association-id` -- The association ID for
+    - `ipv4-cidr-block-association.association-id` – The association ID for
       an IPv4 CIDR block associated with the secondary subnet.
-
-    - `ipv4-cidr-block-association.cidr-block` -- An IPv4 CIDR block
+    - `ipv4-cidr-block-association.cidr-block` – An IPv4 CIDR block
       associated with the secondary subnet.
-
-    - `ipv4-cidr-block-association.state` -- The state of an IPv4 CIDR block
+    - `ipv4-cidr-block-association.state` – The state of an IPv4 CIDR block
       associated with the secondary subnet.
-
-    - `ipv6-cidr-block-association.association-id` -- The association ID for
+    - `ipv6-cidr-block-association.association-id` – The association ID for
       an IPv6 CIDR block associated with the secondary subnet.
-
-    - `ipv6-cidr-block-association.ipv6-cidr-block` -- An IPv6 CIDR block
+    - `ipv6-cidr-block-association.ipv6-cidr-block` – An IPv6 CIDR block
       associated with the secondary subnet.
-
-    - `ipv6-cidr-block-association.state` -- The state of an IPv6 CIDR block
+    - `ipv6-cidr-block-association.state` – The state of an IPv6 CIDR block
       associated with the secondary subnet.
-
-    - `owner-id` -- The ID of the Amazon Web Services account that owns the
+    - `owner-id` – The ID of the Amazon Web Services account that owns the
       secondary subnet.
-
-    - `secondary-network-id` -- The ID of the secondary network.
-
-    - `secondary-network-type` -- The type of the secondary network (`rdma`
-      | `virtual-edge`).
-
-    - `secondary-subnet-id` -- The ID of the secondary subnet.
-
-    - `secondary-subnet-arn` -- The ARN of the secondary subnet.
-
-    - `state` -- The state of the secondary subnet (`create-in-progress` |
+    - `secondary-network-id` – The ID of the secondary network.
+    - `secondary-network-type` – The type of the secondary network (`rdma` |
+      `virtual-edge`).
+    - `secondary-subnet-id` – The ID of the secondary subnet.
+    - `secondary-subnet-arn` – The ARN of the secondary subnet.
+    - `state` – The state of the secondary subnet (`create-in-progress` |
       `create-complete` | `create-failed` | `delete-in-progress` |
       `delete-complete` | `delete-failed`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
-    - `tag-key` -- The key of a tag assigned to the resource. Use this
-      filter to find all resources assigned a tag with a specific key,
-      regardless of the tag value.
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
+    - `tag-key` – The key of a tag assigned to the resource. Use this filter
+      to find all resources assigned a tag with a specific key, regardless
+      of the tag value.
     """
     max_results: int | None
     """
@@ -12653,14 +11441,12 @@ class DescribeSecurityGroupRulesInput(_SerdeShape):
     One or more filters.
 
     - `group-id` - The ID of the security group.
-
     - `security-group-rule-id` - The ID of the security group rule.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     """
     security_group_rule_ids: list[str] | None = ...
     """The IDs of the security group rules."""
@@ -12693,14 +11479,12 @@ class DescribeSecurityGroupRulesInputDict(TypedDict, total=False):
     One or more filters.
 
     - `group-id` - The ID of the security group.
-
     - `security-group-rule-id` - The ID of the security group rule.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     """
     security_group_rule_ids: Sequence[str] | None
     """The IDs of the security group rules."""
@@ -12789,80 +11573,56 @@ class DescribeSecurityGroupsInput(_SerdeShape):
     single rule - match all filters.
 
     - `description` - The description of the security group.
-
     - `egress.ip-permission.cidr` - An IPv4 CIDR block for an outbound
       security group rule.
-
     - `egress.ip-permission.from-port` - For an outbound rule, the start of
       port range for the TCP and UDP protocols, or an ICMP type number.
-
     - `egress.ip-permission.group-id` - The ID of a security group that has
       been referenced in an outbound security group rule.
-
     - `egress.ip-permission.group-name` - The name of a security group that
       is referenced in an outbound security group rule.
-
     - `egress.ip-permission.ipv6-cidr` - An IPv6 CIDR block for an outbound
       security group rule.
-
     - `egress.ip-permission.prefix-list-id` - The ID of a prefix list to
       which a security group rule allows outbound access.
-
     - `egress.ip-permission.protocol` - The IP protocol for an outbound
-      security group rule (`tcp` | `udp` | `icmp`, a protocol number, or
-      -1 for all protocols).
-
+      security group rule (`tcp` | `udp` | `icmp`, a protocol number, or -1
+      for all protocols).
     - `egress.ip-permission.to-port` - For an outbound rule, the end of port
       range for the TCP and UDP protocols, or an ICMP code.
-
     - `egress.ip-permission.user-id` - The ID of an Amazon Web Services
       account that has been referenced in an outbound security group rule.
-
     - `group-id` - The ID of the security group.
-
     - `group-name` - The name of the security group.
-
     - `ip-permission.cidr` - An IPv4 CIDR block for an inbound security
       group rule.
-
     - `ip-permission.from-port` - For an inbound rule, the start of port
       range for the TCP and UDP protocols, or an ICMP type number.
-
     - `ip-permission.group-id` - The ID of a security group that has been
       referenced in an inbound security group rule.
-
     - `ip-permission.group-name` - The name of a security group that is
       referenced in an inbound security group rule.
-
     - `ip-permission.ipv6-cidr` - An IPv6 CIDR block for an inbound security
       group rule.
-
     - `ip-permission.prefix-list-id` - The ID of a prefix list from which a
       security group rule allows inbound access.
-
     - `ip-permission.protocol` - The IP protocol for an inbound security
       group rule (`tcp` | `udp` | `icmp`, a protocol number, or -1 for all
       protocols).
-
     - `ip-permission.to-port` - For an inbound rule, the end of port range
       for the TCP and UDP protocols, or an ICMP code.
-
     - `ip-permission.user-id` - The ID of an Amazon Web Services account
       that has been referenced in an inbound security group rule.
-
     - `owner-id` - The Amazon Web Services account ID of the owner of the
       security group.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC specified when the security group was
       created.
     """
@@ -12911,80 +11671,56 @@ class DescribeSecurityGroupsInputDict(TypedDict, total=False):
     single rule - match all filters.
 
     - `description` - The description of the security group.
-
     - `egress.ip-permission.cidr` - An IPv4 CIDR block for an outbound
       security group rule.
-
     - `egress.ip-permission.from-port` - For an outbound rule, the start of
       port range for the TCP and UDP protocols, or an ICMP type number.
-
     - `egress.ip-permission.group-id` - The ID of a security group that has
       been referenced in an outbound security group rule.
-
     - `egress.ip-permission.group-name` - The name of a security group that
       is referenced in an outbound security group rule.
-
     - `egress.ip-permission.ipv6-cidr` - An IPv6 CIDR block for an outbound
       security group rule.
-
     - `egress.ip-permission.prefix-list-id` - The ID of a prefix list to
       which a security group rule allows outbound access.
-
     - `egress.ip-permission.protocol` - The IP protocol for an outbound
-      security group rule (`tcp` | `udp` | `icmp`, a protocol number, or
-      -1 for all protocols).
-
+      security group rule (`tcp` | `udp` | `icmp`, a protocol number, or -1
+      for all protocols).
     - `egress.ip-permission.to-port` - For an outbound rule, the end of port
       range for the TCP and UDP protocols, or an ICMP code.
-
     - `egress.ip-permission.user-id` - The ID of an Amazon Web Services
       account that has been referenced in an outbound security group rule.
-
     - `group-id` - The ID of the security group.
-
     - `group-name` - The name of the security group.
-
     - `ip-permission.cidr` - An IPv4 CIDR block for an inbound security
       group rule.
-
     - `ip-permission.from-port` - For an inbound rule, the start of port
       range for the TCP and UDP protocols, or an ICMP type number.
-
     - `ip-permission.group-id` - The ID of a security group that has been
       referenced in an inbound security group rule.
-
     - `ip-permission.group-name` - The name of a security group that is
       referenced in an inbound security group rule.
-
     - `ip-permission.ipv6-cidr` - An IPv6 CIDR block for an inbound security
       group rule.
-
     - `ip-permission.prefix-list-id` - The ID of a prefix list from which a
       security group rule allows inbound access.
-
     - `ip-permission.protocol` - The IP protocol for an inbound security
       group rule (`tcp` | `udp` | `icmp`, a protocol number, or -1 for all
       protocols).
-
     - `ip-permission.to-port` - For an inbound rule, the end of port range
       for the TCP and UDP protocols, or an ICMP code.
-
     - `ip-permission.user-id` - The ID of an Amazon Web Services account
       that has been referenced in an inbound security group rule.
-
     - `owner-id` - The Amazon Web Services account ID of the owner of the
       security group.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC specified when the security group was
       created.
     """
@@ -13017,13 +11753,9 @@ class DescribeSecurityGroupVpcAssociationsInput(_SerdeShape):
     Security group VPC association filters.
 
     - `group-id`: The security group ID.
-
     - `group-owner-id`: The group owner ID.
-
     - `state`: The state of the association.
-
     - `vpc-id`: The ID of the associated VPC.
-
     - `vpc-owner-id`: The account ID of the VPC owner.
     """
     next_token: str | None = ...
@@ -13054,13 +11786,9 @@ class DescribeSecurityGroupVpcAssociationsInputDict(TypedDict, total=False):
     Security group VPC association filters.
 
     - `group-id`: The security group ID.
-
     - `group-owner-id`: The group owner ID.
-
     - `state`: The state of the association.
-
     - `vpc-id`: The ID of the associated VPC.
-
     - `vpc-owner-id`: The account ID of the VPC owner.
     """
     next_token: str | None
@@ -13114,19 +11842,13 @@ class DescribeServiceLinkVirtualInterfacesInput(_SerdeShape):
     are supported:
 
     - `outpost-lag-id` - The ID of the Outpost LAG.
-
     - `outpost-arn` - The Outpost ARN.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       service link virtual interface.
-
     - `state` - The state of the Outpost LAG.
-
     - `vlan` - The ID of the address pool.
-
     - `service-link-virtual-interface-id` - The ID of the service link
       virtual interface.
-
     - `local-gateway-virtual-interface-id` - The ID of the local gateway
       virtual interface.
     """
@@ -13157,19 +11879,13 @@ class DescribeServiceLinkVirtualInterfacesInputDict(TypedDict, total=False):
     are supported:
 
     - `outpost-lag-id` - The ID of the Outpost LAG.
-
     - `outpost-arn` - The Outpost ARN.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       service link virtual interface.
-
     - `state` - The state of the Outpost LAG.
-
     - `vlan` - The ID of the address pool.
-
     - `service-link-virtual-interface-id` - The ID of the service link
       virtual interface.
-
     - `local-gateway-virtual-interface-id` - The ID of the local gateway
       virtual interface.
     """
@@ -13306,46 +12022,33 @@ class DescribeSnapshotsInput(_SerdeShape):
     The filters.
 
     - `description` - A description of the snapshot.
-
     - `encrypted` - Indicates whether the snapshot is encrypted (`true` |
       `false`)
-
     - `owner-alias` - The owner alias, from an Amazon-maintained list
       (`amazon`). This is not the user-configured Amazon Web Services
       account alias set using the IAM console. We recommend that you use the
       related parameter instead of this filter.
-
     - `owner-id` - The Amazon Web Services account ID of the owner. We
       recommend that you use the related parameter instead of this filter.
-
     - `progress` - The progress of the snapshot, as a percentage (for
       example, 80%).
-
     - `snapshot-id` - The snapshot ID.
-
     - `start-time` - The time stamp when the snapshot was initiated.
-
     - `status` - The status of the snapshot (`pending` | `completed` |
       `error`).
-
     - `storage-tier` - The storage tier of the snapshot (`archive` |
       `standard`).
-
     - `transfer-type` - The type of operation used to create the snapshot
       (`time-based` | `standard`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `volume-id` - The ID of the volume the snapshot is for.
-
     - `volume-size` - The size of the volume, in GiB.
     """
 
@@ -13394,46 +12097,33 @@ class DescribeSnapshotsInputDict(TypedDict, total=False):
     The filters.
 
     - `description` - A description of the snapshot.
-
     - `encrypted` - Indicates whether the snapshot is encrypted (`true` |
       `false`)
-
     - `owner-alias` - The owner alias, from an Amazon-maintained list
       (`amazon`). This is not the user-configured Amazon Web Services
       account alias set using the IAM console. We recommend that you use the
       related parameter instead of this filter.
-
     - `owner-id` - The Amazon Web Services account ID of the owner. We
       recommend that you use the related parameter instead of this filter.
-
     - `progress` - The progress of the snapshot, as a percentage (for
       example, 80%).
-
     - `snapshot-id` - The snapshot ID.
-
     - `start-time` - The time stamp when the snapshot was initiated.
-
     - `status` - The status of the snapshot (`pending` | `completed` |
       `error`).
-
     - `storage-tier` - The storage tier of the snapshot (`archive` |
       `standard`).
-
     - `transfer-type` - The type of operation used to create the snapshot
       (`time-based` | `standard`).
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `volume-id` - The ID of the volume the snapshot is for.
-
     - `volume-size` - The size of the volume, in GiB.
     """
 
@@ -13465,9 +12155,7 @@ class DescribeSnapshotTierStatusInput(_SerdeShape):
     The filters.
 
     - `snapshot-id` - The snapshot ID.
-
     - `volume-id` - The ID of the volume the snapshot is for.
-
     - `last-tiering-operation` - The state of the last archive or restore
       action. (`archival-in-progress` | `archival-completed` |
       `archival-failed` | `permanent-restore-in-progress` |
@@ -13503,9 +12191,7 @@ class DescribeSnapshotTierStatusInputDict(TypedDict, total=False):
     The filters.
 
     - `snapshot-id` - The snapshot ID.
-
     - `volume-id` - The ID of the volume the snapshot is for.
-
     - `last-tiering-operation` - The state of the last archive or restore
       action. (`archival-in-progress` | `archival-completed` |
       `archival-failed` | `permanent-restore-in-progress` |
@@ -13864,121 +12550,82 @@ class DescribeSpotInstanceRequestsInput(_SerdeShape):
     The filters.
 
     - `availability-zone-group` - The Availability Zone group.
-
     - `create-time` - The time stamp when the Spot Instance request was
       created.
-
     - `fault-code` - The fault code related to the request.
-
     - `fault-message` - The fault message related to the request.
-
     - `instance-id` - The ID of the instance that fulfilled the request.
-
     - `launch-group` - The Spot Instance launch group.
-
     - `launch.block-device-mapping.delete-on-termination` - Indicates
       whether the EBS volume is deleted on instance termination.
-
     - `launch.block-device-mapping.device-name` - The device name for the
       volume in the block device mapping (for example, `/dev/sdh` or
       `xvdh`).
-
     - `launch.block-device-mapping.snapshot-id` - The ID of the snapshot for
       the EBS volume.
-
     - `launch.block-device-mapping.volume-size` - The size of the EBS
       volume, in GiB.
-
     - `launch.block-device-mapping.volume-type` - The type of EBS volume:
       `gp2` or `gp3` for General Purpose SSD, `gp3a` for General Purpose
       Adaptive SSD, `io1` or `io2` for Provisioned IOPS SSD, `io2a` for
       Provisioned IOPS Adaptive SSD, `st1` for Throughput Optimized HDD,
       `sc1` for Cold HDD, or `standard` for Magnetic.
-
     - `launch.group-id` - The ID of the security group for the instance.
-
     - `launch.group-name` - The name of the security group for the instance.
-
     - `launch.image-id` - The ID of the AMI.
-
     - `launch.instance-type` - The type of instance (for example,
       `m3.medium`).
-
     - `launch.kernel-id` - The kernel ID.
-
     - `launch.key-name` - The name of the key pair the instance launched
       with.
-
     - `launch.monitoring-enabled` - Whether detailed monitoring is enabled
       for the Spot Instance.
-
     - `launch.ramdisk-id` - The RAM disk ID.
-
     - `launched-availability-zone` - The Availability Zone in which the
       request is launched.
-
     - `launched-availability-zone-id` - The ID of the Availability Zone in
       which the request is launched.
-
     - `network-interface.addresses.primary` - Indicates whether the IP
       address is the primary private IP address.
-
     - `network-interface.delete-on-termination` - Indicates whether the
       network interface is deleted when the instance is terminated.
-
     - `network-interface.description` - A description of the network
       interface.
-
     - `network-interface.device-index` - The index of the device for the
       network interface attachment on the instance.
-
     - `network-interface.group-id` - The ID of the security group associated
       with the network interface.
-
     - `network-interface.network-interface-id` - The ID of the network
       interface.
-
     - `network-interface.private-ip-address` - The primary private IP
       address of the network interface.
-
     - `network-interface.subnet-id` - The ID of the subnet for the instance.
-
     - `product-description` - The product description associated with the
       instance (`Linux/UNIX` | `Windows`).
-
     - `spot-instance-request-id` - The Spot Instance request ID.
-
     - `spot-price` - The maximum hourly price for any Spot Instance launched
       to fulfill the request.
-
-    - `state` - The state of the Spot Instance request (`open` | `active`
-      | `closed` | `cancelled` | `failed`). Spot request status
-      information can help you track your Amazon EC2 Spot Instance requests.
-      For more information, see [Spot request
-      status](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html)
+    - `state` - The state of the Spot Instance request (`open` | `active` |
+      `closed` | `cancelled` | `failed`). Spot request status information
+      can help you track your Amazon EC2 Spot Instance requests. For more
+      information, see [Spot request
+    status](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html)
       in the *Amazon EC2 User Guide*.
-
     - `status-code` - The short code describing the most recent evaluation
       of your Spot Instance request.
-
     - `status-message` - The message explaining the status of the Spot
       Instance request.
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `type` - The type of Spot Instance request (`one-time` |
       `persistent`).
-
     - `valid-from` - The start date of the request.
-
     - `valid-until` - The end date of the request.
     """
 
@@ -14011,121 +12658,82 @@ class DescribeSpotInstanceRequestsInputDict(TypedDict, total=False):
     The filters.
 
     - `availability-zone-group` - The Availability Zone group.
-
     - `create-time` - The time stamp when the Spot Instance request was
       created.
-
     - `fault-code` - The fault code related to the request.
-
     - `fault-message` - The fault message related to the request.
-
     - `instance-id` - The ID of the instance that fulfilled the request.
-
     - `launch-group` - The Spot Instance launch group.
-
     - `launch.block-device-mapping.delete-on-termination` - Indicates
       whether the EBS volume is deleted on instance termination.
-
     - `launch.block-device-mapping.device-name` - The device name for the
       volume in the block device mapping (for example, `/dev/sdh` or
       `xvdh`).
-
     - `launch.block-device-mapping.snapshot-id` - The ID of the snapshot for
       the EBS volume.
-
     - `launch.block-device-mapping.volume-size` - The size of the EBS
       volume, in GiB.
-
     - `launch.block-device-mapping.volume-type` - The type of EBS volume:
       `gp2` or `gp3` for General Purpose SSD, `gp3a` for General Purpose
       Adaptive SSD, `io1` or `io2` for Provisioned IOPS SSD, `io2a` for
       Provisioned IOPS Adaptive SSD, `st1` for Throughput Optimized HDD,
       `sc1` for Cold HDD, or `standard` for Magnetic.
-
     - `launch.group-id` - The ID of the security group for the instance.
-
     - `launch.group-name` - The name of the security group for the instance.
-
     - `launch.image-id` - The ID of the AMI.
-
     - `launch.instance-type` - The type of instance (for example,
       `m3.medium`).
-
     - `launch.kernel-id` - The kernel ID.
-
     - `launch.key-name` - The name of the key pair the instance launched
       with.
-
     - `launch.monitoring-enabled` - Whether detailed monitoring is enabled
       for the Spot Instance.
-
     - `launch.ramdisk-id` - The RAM disk ID.
-
     - `launched-availability-zone` - The Availability Zone in which the
       request is launched.
-
     - `launched-availability-zone-id` - The ID of the Availability Zone in
       which the request is launched.
-
     - `network-interface.addresses.primary` - Indicates whether the IP
       address is the primary private IP address.
-
     - `network-interface.delete-on-termination` - Indicates whether the
       network interface is deleted when the instance is terminated.
-
     - `network-interface.description` - A description of the network
       interface.
-
     - `network-interface.device-index` - The index of the device for the
       network interface attachment on the instance.
-
     - `network-interface.group-id` - The ID of the security group associated
       with the network interface.
-
     - `network-interface.network-interface-id` - The ID of the network
       interface.
-
     - `network-interface.private-ip-address` - The primary private IP
       address of the network interface.
-
     - `network-interface.subnet-id` - The ID of the subnet for the instance.
-
     - `product-description` - The product description associated with the
       instance (`Linux/UNIX` | `Windows`).
-
     - `spot-instance-request-id` - The Spot Instance request ID.
-
     - `spot-price` - The maximum hourly price for any Spot Instance launched
       to fulfill the request.
-
-    - `state` - The state of the Spot Instance request (`open` | `active`
-      | `closed` | `cancelled` | `failed`). Spot request status
-      information can help you track your Amazon EC2 Spot Instance requests.
-      For more information, see [Spot request
-      status](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html)
+    - `state` - The state of the Spot Instance request (`open` | `active` |
+      `closed` | `cancelled` | `failed`). Spot request status information
+      can help you track your Amazon EC2 Spot Instance requests. For more
+      information, see [Spot request
+    status](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html)
       in the *Amazon EC2 User Guide*.
-
     - `status-code` - The short code describing the most recent evaluation
       of your Spot Instance request.
-
     - `status-message` - The message explaining the status of the Spot
       Instance request.
-
-    - `tag:``<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag:<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `type` - The type of Spot Instance request (`one-time` |
       `persistent`).
-
     - `valid-from` - The start date of the request.
-
     - `valid-until` - The end date of the request.
     """
 
@@ -14188,21 +12796,15 @@ class DescribeSpotPriceHistoryInput(_SerdeShape):
 
     - `availability-zone` - The Availability Zone for which prices should be
       returned.
-
     - `availability-zone-id` - The ID of the Availability Zone for which
       prices should be returned.
-
     - `instance-type` - The type of instance (for example, `m3.medium`).
-
     - `product-description` - The product description for the Spot price
-      (`Linux/UNIX` | `Red Hat Enterprise Linux` | `SUSE Linux` |
-      `Windows` | `Linux/UNIX (Amazon VPC)` |
-      `Red Hat Enterprise Linux (Amazon VPC)` | `SUSE Linux (Amazon VPC)`
-      | `Windows (Amazon VPC)`).
-
+      (`Linux/UNIX` | `Red Hat Enterprise Linux` | `SUSE Linux` | `Windows`
+      | `Linux/UNIX (Amazon VPC)` | `Red Hat Enterprise Linux (Amazon VPC)`
+      | `SUSE Linux (Amazon VPC)` | `Windows (Amazon VPC)`).
     - `spot-price` - The Spot price. The value must match exactly (or use
       wildcards; greater than or less than comparison is not supported).
-
     - `timestamp` - The time stamp of the Spot price history, in UTC format
       (for example, *ddd MMM dd HH*:*mm*:*ss* UTC *YYYY*). You can use
       wildcards (`*` and `?`). Greater than or less than comparison is not
@@ -14267,21 +12869,15 @@ class DescribeSpotPriceHistoryInputDict(TypedDict, total=False):
 
     - `availability-zone` - The Availability Zone for which prices should be
       returned.
-
     - `availability-zone-id` - The ID of the Availability Zone for which
       prices should be returned.
-
     - `instance-type` - The type of instance (for example, `m3.medium`).
-
     - `product-description` - The product description for the Spot price
-      (`Linux/UNIX` | `Red Hat Enterprise Linux` | `SUSE Linux` |
-      `Windows` | `Linux/UNIX (Amazon VPC)` |
-      `Red Hat Enterprise Linux (Amazon VPC)` | `SUSE Linux (Amazon VPC)`
-      | `Windows (Amazon VPC)`).
-
+      (`Linux/UNIX` | `Red Hat Enterprise Linux` | `SUSE Linux` | `Windows`
+      | `Linux/UNIX (Amazon VPC)` | `Red Hat Enterprise Linux (Amazon VPC)`
+      | `SUSE Linux (Amazon VPC)` | `Windows (Amazon VPC)`).
     - `spot-price` - The Spot price. The value must match exactly (or use
       wildcards; greater than or less than comparison is not supported).
-
     - `timestamp` - The time stamp of the Spot price history, in UTC format
       (for example, *ddd MMM dd HH*:*mm*:*ss* UTC *YYYY*). You can use
       wildcards (`*` and `?`). Greater than or less than comparison is not
@@ -14419,14 +13015,13 @@ class DescribeStoreImageTasksInput(_SerdeShape):
 
     - `task-state` - Returns tasks in a certain state (`InProgress` |
       `Completed` | `Failed`)
-
     - `bucket` - Returns task information for tasks that targeted a specific
       bucket. For the filter value, specify the bucket name.
 
     Note:
-        When you specify the `ImageIds` parameter, any filters that you specify
-        are ignored. To use the filters, you must remove the `ImageIds`
-        parameter.
+        When you specify the `ImageIds` parameter, any filters that you
+        specify are ignored. To use the filters, you must remove the
+        `ImageIds` parameter.
     """
     next_token: str | None = ...
     """
@@ -14465,14 +13060,13 @@ class DescribeStoreImageTasksInputDict(TypedDict, total=False):
 
     - `task-state` - Returns tasks in a certain state (`InProgress` |
       `Completed` | `Failed`)
-
     - `bucket` - Returns task information for tasks that targeted a specific
       bucket. For the filter value, specify the bucket name.
 
     Note:
-        When you specify the `ImageIds` parameter, any filters that you specify
-        are ignored. To use the filters, you must remove the `ImageIds`
-        parameter.
+        When you specify the `ImageIds` parameter, any filters that you
+        specify are ignored. To use the filters, you must remove the
+        `ImageIds` parameter.
     """
     next_token: str | None
     """
@@ -14519,89 +13113,66 @@ class DescribeSubnetsInput(_SerdeShape):
 
     - `availability-zone` - The Availability Zone for the subnet. You can
       also use `availabilityZone` as the filter name.
-
     - `availability-zone-id` - The ID of the Availability Zone for the
       subnet. You can also use `availabilityZoneId` as the filter name.
-
     - `available-ip-address-count` - The number of IPv4 addresses in the
       subnet that are available.
-
     - `cidr-block` - The IPv4 CIDR block of the subnet. The CIDR block you
       specify must exactly match the subnet's CIDR block for information to
       be returned for the subnet. You can also use `cidr` or `cidrBlock` as
       the filter names.
-
     - `customer-owned-ipv4-pool` - The customer-owned IPv4 address pool
       associated with the subnet.
-
     - `default-for-az` - Indicates whether this is the default subnet for
       the Availability Zone (`true` | `false`). You can also use
       `defaultForAz` as the filter name.
-
     - `enable-dns64` - Indicates whether DNS queries made to the
       Amazon-provided DNS Resolver in this subnet should return synthetic
       IPv6 addresses for IPv4-only destinations.
-
     - `enable-lni-at-device-index` - Indicates the device position for local
       network interfaces in this subnet. For example, `1` indicates local
       network interfaces in this subnet are the secondary network interface
       (eth1).
-
     - `ipv6-cidr-block-association.ipv6-cidr-block` - An IPv6 CIDR block
       associated with the subnet.
-
     - `ipv6-cidr-block-association.association-id` - An association ID for
       an IPv6 CIDR block associated with the subnet.
-
     - `ipv6-cidr-block-association.state` - The state of an IPv6 CIDR block
       associated with the subnet.
-
     - `ipv6-native` - Indicates whether this is an IPv6 only subnet (`true`
       | `false`).
-
     - `map-customer-owned-ip-on-launch` - Indicates whether a network
       interface created in this subnet (including a network interface
       created by RunInstances) receives a customer-owned IPv4 address.
-
     - `map-public-ip-on-launch` - Indicates whether instances launched in
       this subnet receive a public IPv4 address.
-
     - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       subnet.
-
     - `private-dns-name-options-on-launch.hostname-type` - The type of
       hostname to assign to instances in the subnet at launch. For IPv4-only
       and dual-stack (IPv4 and IPv6) subnets, an instance DNS name can be
       based on the instance IPv4 address (ip-name) or the instance ID
       (resource-name). For IPv6 only subnets, an instance DNS name must be
       based on the instance ID (resource-name).
-
-    - `private-dns-name-options-on-launch.enable-resource-name-dns-a-record` -
-      Indicates whether to respond to DNS queries for instance hostnames
+    - `private-dns-name-options-on-launch.enable-resource-name-dns-a-record`
+    - Indicates whether to respond to DNS queries for instance hostnames
       with DNS A records.
-
-    - `private-dns-name-options-on-launch.enable-resource-name-dns-aaaa-record` -
-      Indicates whether to respond to DNS queries for instance hostnames
+    -
+    `private-dns-name-options-on-launch.enable-resource-name-dns-aaaa-record`
+    - Indicates whether to respond to DNS queries for instance hostnames
       with DNS AAAA records.
-
     - `state` - The state of the subnet (`pending` | `available`).
-
     - `subnet-arn` - The Amazon Resource Name (ARN) of the subnet.
-
     - `subnet-id` - The ID of the subnet.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC for the subnet.
     """
     subnet_ids: list[str] | None = ...
@@ -14639,89 +13210,66 @@ class DescribeSubnetsInputDict(TypedDict, total=False):
 
     - `availability-zone` - The Availability Zone for the subnet. You can
       also use `availabilityZone` as the filter name.
-
     - `availability-zone-id` - The ID of the Availability Zone for the
       subnet. You can also use `availabilityZoneId` as the filter name.
-
     - `available-ip-address-count` - The number of IPv4 addresses in the
       subnet that are available.
-
     - `cidr-block` - The IPv4 CIDR block of the subnet. The CIDR block you
       specify must exactly match the subnet's CIDR block for information to
       be returned for the subnet. You can also use `cidr` or `cidrBlock` as
       the filter names.
-
     - `customer-owned-ipv4-pool` - The customer-owned IPv4 address pool
       associated with the subnet.
-
     - `default-for-az` - Indicates whether this is the default subnet for
       the Availability Zone (`true` | `false`). You can also use
       `defaultForAz` as the filter name.
-
     - `enable-dns64` - Indicates whether DNS queries made to the
       Amazon-provided DNS Resolver in this subnet should return synthetic
       IPv6 addresses for IPv4-only destinations.
-
     - `enable-lni-at-device-index` - Indicates the device position for local
       network interfaces in this subnet. For example, `1` indicates local
       network interfaces in this subnet are the secondary network interface
       (eth1).
-
     - `ipv6-cidr-block-association.ipv6-cidr-block` - An IPv6 CIDR block
       associated with the subnet.
-
     - `ipv6-cidr-block-association.association-id` - An association ID for
       an IPv6 CIDR block associated with the subnet.
-
     - `ipv6-cidr-block-association.state` - The state of an IPv6 CIDR block
       associated with the subnet.
-
     - `ipv6-native` - Indicates whether this is an IPv6 only subnet (`true`
       | `false`).
-
     - `map-customer-owned-ip-on-launch` - Indicates whether a network
       interface created in this subnet (including a network interface
       created by RunInstances) receives a customer-owned IPv4 address.
-
     - `map-public-ip-on-launch` - Indicates whether instances launched in
       this subnet receive a public IPv4 address.
-
     - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       subnet.
-
     - `private-dns-name-options-on-launch.hostname-type` - The type of
       hostname to assign to instances in the subnet at launch. For IPv4-only
       and dual-stack (IPv4 and IPv6) subnets, an instance DNS name can be
       based on the instance IPv4 address (ip-name) or the instance ID
       (resource-name). For IPv6 only subnets, an instance DNS name must be
       based on the instance ID (resource-name).
-
-    - `private-dns-name-options-on-launch.enable-resource-name-dns-a-record` -
-      Indicates whether to respond to DNS queries for instance hostnames
+    - `private-dns-name-options-on-launch.enable-resource-name-dns-a-record`
+    - Indicates whether to respond to DNS queries for instance hostnames
       with DNS A records.
-
-    - `private-dns-name-options-on-launch.enable-resource-name-dns-aaaa-record` -
-      Indicates whether to respond to DNS queries for instance hostnames
+    -
+    `private-dns-name-options-on-launch.enable-resource-name-dns-aaaa-record`
+    - Indicates whether to respond to DNS queries for instance hostnames
       with DNS AAAA records.
-
     - `state` - The state of the subnet (`pending` | `available`).
-
     - `subnet-arn` - The Amazon Resource Name (ARN) of the subnet.
-
     - `subnet-id` - The ID of the subnet.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC for the subnet.
     """
     subnet_ids: Sequence[str] | None
@@ -14785,17 +13333,13 @@ class DescribeTagsInput(_SerdeShape):
     The filters.
 
     - `key` - The tag key.
-
     - `resource-id` - The ID of the resource.
-
     - `resource-type` - The resource type. For a list of possible values,
       see
-      [TagSpecification](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TagSpecification.html).
-
-    - `tag`:`<key>`{=html} - The key/value combination of the tag. For
-      example, specify \"tag:Owner\" for the filter name and \"TeamA\" for
-      the filter value to find resources with the tag \"Owner=TeamA\".
-
+    [TagSpecification](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TagSpecification.html).
+    - `tag`:`<key>` - The key/value combination of the tag. For example,
+      specify "tag:Owner" for the filter name and "TeamA" for the filter
+      value to find resources with the tag "Owner=TeamA".
     - `value` - The tag value.
     """
     max_results: int | None = ...
@@ -14826,17 +13370,13 @@ class DescribeTagsInputDict(TypedDict, total=False):
     The filters.
 
     - `key` - The tag key.
-
     - `resource-id` - The ID of the resource.
-
     - `resource-type` - The resource type. For a list of possible values,
       see
-      [TagSpecification](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TagSpecification.html).
-
-    - `tag`:`<key>`{=html} - The key/value combination of the tag. For
-      example, specify \"tag:Owner\" for the filter name and \"TeamA\" for
-      the filter value to find resources with the tag \"Owner=TeamA\".
-
+    [TagSpecification](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_TagSpecification.html).
+    - `tag`:`<key>` - The key/value combination of the tag. For example,
+      specify "tag:Owner" for the filter name and "TeamA" for the filter
+      value to find resources with the tag "Owner=TeamA".
     - `value` - The tag value.
     """
     max_results: int | None
@@ -14891,27 +13431,19 @@ class DescribeTrafficMirrorFilterRulesInput(_SerdeShape):
     Traffic mirror filters.
 
     - `traffic-mirror-filter-rule-id`: The ID of the Traffic Mirror rule.
-
     - `traffic-mirror-filter-id`: The ID of the filter that this rule is
       associated with.
-
     - `rule-number`: The number of the Traffic Mirror rule.
-
     - `rule-action`: The action taken on the filtered traffic. Possible
       actions are `accept` and `reject`.
-
     - `traffic-direction`: The traffic direction. Possible directions are
       `ingress` and `egress`.
-
     - `protocol`: The protocol, for example UDP, assigned to the Traffic
       Mirror rule.
-
     - `source-cidr-block`: The source CIDR block assigned to the Traffic
       Mirror rule.
-
     - `destination-cidr-block`: The destination CIDR block assigned to the
       Traffic Mirror rule.
-
     - `description`: The description of the Traffic Mirror rule.
     """
     max_results: int | None = ...
@@ -14942,27 +13474,19 @@ class DescribeTrafficMirrorFilterRulesInputDict(TypedDict, total=False):
     Traffic mirror filters.
 
     - `traffic-mirror-filter-rule-id`: The ID of the Traffic Mirror rule.
-
     - `traffic-mirror-filter-id`: The ID of the filter that this rule is
       associated with.
-
     - `rule-number`: The number of the Traffic Mirror rule.
-
     - `rule-action`: The action taken on the filtered traffic. Possible
       actions are `accept` and `reject`.
-
     - `traffic-direction`: The traffic direction. Possible directions are
       `ingress` and `egress`.
-
     - `protocol`: The protocol, for example UDP, assigned to the Traffic
       Mirror rule.
-
     - `source-cidr-block`: The source CIDR block assigned to the Traffic
       Mirror rule.
-
     - `destination-cidr-block`: The destination CIDR block assigned to the
       Traffic Mirror rule.
-
     - `description`: The description of the Traffic Mirror rule.
     """
     max_results: int | None
@@ -15011,7 +13535,6 @@ class DescribeTrafficMirrorFiltersInput(_SerdeShape):
     One or more filters. The possible values are:
 
     - `description`: The Traffic Mirror filter description.
-
     - `traffic-mirror-filter-id`: The ID of the Traffic Mirror filter.
     """
     max_results: int | None = ...
@@ -15040,7 +13563,6 @@ class DescribeTrafficMirrorFiltersInputDict(TypedDict, total=False):
     One or more filters. The possible values are:
 
     - `description`: The Traffic Mirror filter description.
-
     - `traffic-mirror-filter-id`: The ID of the Traffic Mirror filter.
     """
     max_results: int | None
@@ -15089,23 +13611,15 @@ class DescribeTrafficMirrorSessionsInput(_SerdeShape):
     One or more filters. The possible values are:
 
     - `description`: The Traffic Mirror session description.
-
     - `network-interface-id`: The ID of the Traffic Mirror session network
       interface.
-
     - `owner-id`: The ID of the account that owns the Traffic Mirror
       session.
-
     - `packet-length`: The assigned number of packets to mirror.
-
     - `session-number`: The assigned session number.
-
     - `traffic-mirror-filter-id`: The ID of the Traffic Mirror filter.
-
     - `traffic-mirror-session-id`: The ID of the Traffic Mirror session.
-
     - `traffic-mirror-target-id`: The ID of the Traffic Mirror target.
-
     - `virtual-network-id`: The virtual network ID of the Traffic Mirror
       session.
     """
@@ -15135,23 +13649,15 @@ class DescribeTrafficMirrorSessionsInputDict(TypedDict, total=False):
     One or more filters. The possible values are:
 
     - `description`: The Traffic Mirror session description.
-
     - `network-interface-id`: The ID of the Traffic Mirror session network
       interface.
-
     - `owner-id`: The ID of the account that owns the Traffic Mirror
       session.
-
     - `packet-length`: The assigned number of packets to mirror.
-
     - `session-number`: The assigned session number.
-
     - `traffic-mirror-filter-id`: The ID of the Traffic Mirror filter.
-
     - `traffic-mirror-session-id`: The ID of the Traffic Mirror session.
-
     - `traffic-mirror-target-id`: The ID of the Traffic Mirror target.
-
     - `virtual-network-id`: The virtual network ID of the Traffic Mirror
       session.
     """
@@ -15205,16 +13711,12 @@ class DescribeTrafficMirrorTargetsInput(_SerdeShape):
     One or more filters. The possible values are:
 
     - `description`: The Traffic Mirror target description.
-
     - `network-interface-id`: The ID of the Traffic Mirror session network
       interface.
-
     - `network-load-balancer-arn`: The Amazon Resource Name (ARN) of the
       Network Load Balancer that is associated with the session.
-
     - `owner-id`: The ID of the account that owns the Traffic Mirror
       session.
-
     - `traffic-mirror-target-id`: The ID of the Traffic Mirror target.
     """
     max_results: int | None = ...
@@ -15243,16 +13745,12 @@ class DescribeTrafficMirrorTargetsInputDict(TypedDict, total=False):
     One or more filters. The possible values are:
 
     - `description`: The Traffic Mirror target description.
-
     - `network-interface-id`: The ID of the Traffic Mirror session network
       interface.
-
     - `network-load-balancer-arn`: The Amazon Resource Name (ARN) of the
       Network Load Balancer that is associated with the session.
-
     - `owner-id`: The ID of the account that owns the Traffic Mirror
       session.
-
     - `traffic-mirror-target-id`: The ID of the Traffic Mirror target.
     """
     max_results: int | None
@@ -15295,27 +13793,19 @@ class DescribeTransitGatewayAttachmentsInput(_SerdeShape):
 
     - `association.state` - The state of the association (`associating` |
       `associated` | `disassociating`).
-
     - `association.transit-gateway-route-table-id` - The ID of the route
       table for the transit gateway.
-
     - `resource-id` - The ID of the resource.
-
     - `resource-owner-id` - The ID of the Amazon Web Services account that
       owns the resource.
-
-    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
-      | `direct-connect-gateway` | `peering` | `connect`.
-
+    - `resource-type` - The resource type. Valid values are `vpc` | `vpn` |
+      `direct-connect-gateway` | `peering` | `connect`.
     - `state` - The state of the attachment. Valid values are `available` |
-      `deleted` | `deleting` | `failed` | `failing` |
-      `initiatingRequest` | `modifying` | `pendingAcceptance` | `pending`
-      | `rollingBack` | `rejected` | `rejecting`.
-
+      `deleted` | `deleting` | `failed` | `failing` | `initiatingRequest` |
+      `modifying` | `pendingAcceptance` | `pending` | `rollingBack` |
+      `rejected` | `rejecting`.
     - `transit-gateway-attachment-id` - The ID of the attachment.
-
     - `transit-gateway-id` - The ID of the transit gateway.
-
     - `transit-gateway-owner-id` - The ID of the Amazon Web Services account
       that owns the transit gateway.
     """
@@ -15346,27 +13836,19 @@ class DescribeTransitGatewayAttachmentsInputDict(TypedDict, total=False):
 
     - `association.state` - The state of the association (`associating` |
       `associated` | `disassociating`).
-
     - `association.transit-gateway-route-table-id` - The ID of the route
       table for the transit gateway.
-
     - `resource-id` - The ID of the resource.
-
     - `resource-owner-id` - The ID of the Amazon Web Services account that
       owns the resource.
-
-    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
-      | `direct-connect-gateway` | `peering` | `connect`.
-
+    - `resource-type` - The resource type. Valid values are `vpc` | `vpn` |
+      `direct-connect-gateway` | `peering` | `connect`.
     - `state` - The state of the attachment. Valid values are `available` |
-      `deleted` | `deleting` | `failed` | `failing` |
-      `initiatingRequest` | `modifying` | `pendingAcceptance` | `pending`
-      | `rollingBack` | `rejected` | `rejecting`.
-
+      `deleted` | `deleting` | `failed` | `failing` | `initiatingRequest` |
+      `modifying` | `pendingAcceptance` | `pending` | `rollingBack` |
+      `rejected` | `rejecting`.
     - `transit-gateway-attachment-id` - The ID of the attachment.
-
     - `transit-gateway-id` - The ID of the transit gateway.
-
     - `transit-gateway-owner-id` - The ID of the Amazon Web Services account
       that owns the transit gateway.
     """
@@ -15417,9 +13899,7 @@ class DescribeTransitGatewayConnectPeersInput(_SerdeShape):
 
     - `state` - The state of the Connect peer (`pending` | `available` |
       `deleting` | `deleted`).
-
     - `transit-gateway-attachment-id` - The ID of the attachment.
-
     - `transit-gateway-connect-peer-id` - The ID of the Connect peer.
     """
     max_results: int | None = ...
@@ -15449,9 +13929,7 @@ class DescribeTransitGatewayConnectPeersInputDict(TypedDict, total=False):
 
     - `state` - The state of the Connect peer (`pending` | `available` |
       `deleting` | `deleted`).
-
     - `transit-gateway-attachment-id` - The ID of the attachment.
-
     - `transit-gateway-connect-peer-id` - The ID of the Connect peer.
     """
     max_results: int | None
@@ -15500,16 +13978,12 @@ class DescribeTransitGatewayConnectsInput(_SerdeShape):
     One or more filters. The possible values are:
 
     - `options.protocol` - The tunnel protocol (`gre`).
-
     - `state` - The state of the attachment (`initiating` |
-      `initiatingRequest` | `pendingAcceptance` | `rollingBack` |
-      `pending` | `available` | `modifying` | `deleting` | `deleted` |
-      `failed` | `rejected` | `rejecting` | `failing`).
-
+      `initiatingRequest` | `pendingAcceptance` | `rollingBack` | `pending`
+      | `available` | `modifying` | `deleting` | `deleted` | `failed` |
+      `rejected` | `rejecting` | `failing`).
     - `transit-gateway-attachment-id` - The ID of the Connect attachment.
-
     - `transit-gateway-id` - The ID of the transit gateway.
-
     - `transport-transit-gateway-attachment-id` - The ID of the transit
       gateway attachment from which the Connect attachment was created.
     """
@@ -15539,16 +14013,12 @@ class DescribeTransitGatewayConnectsInputDict(TypedDict, total=False):
     One or more filters. The possible values are:
 
     - `options.protocol` - The tunnel protocol (`gre`).
-
     - `state` - The state of the attachment (`initiating` |
-      `initiatingRequest` | `pendingAcceptance` | `rollingBack` |
-      `pending` | `available` | `modifying` | `deleting` | `deleted` |
-      `failed` | `rejected` | `rejecting` | `failing`).
-
+      `initiatingRequest` | `pendingAcceptance` | `rollingBack` | `pending`
+      | `available` | `modifying` | `deleting` | `deleted` | `failed` |
+      `rejected` | `rejecting` | `failing`).
     - `transit-gateway-attachment-id` - The ID of the Connect attachment.
-
     - `transit-gateway-id` - The ID of the transit gateway.
-
     - `transport-transit-gateway-attachment-id` - The ID of the transit
       gateway attachment from which the Connect attachment was created.
     """

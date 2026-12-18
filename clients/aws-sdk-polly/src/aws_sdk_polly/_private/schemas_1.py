@@ -25,7 +25,6 @@ _me = "message"
 _smi = "smithy.api#required"
 _CTo = "ContentType"
 _smit = "smithy.api#default"
-_smith = "smithy.api#sensitive"
 _mem = "member"
 _smithy = "smithy.api#input"
 _N = "Name"
@@ -44,7 +43,6 @@ _SQEE = "ServiceQuotaExceededException"
 _TE = "ThrottlingException"
 _VE = "ValidationException"
 _smithyap = "smithy.api#http"
-_sL = "smithy.api#httpLabel"
 _IALC = "IncludeAdditionalLanguageCodes"
 _NT = "NextToken"
 _DVIe = "DescribeVoicesInput"
@@ -191,10 +189,9 @@ _TKa = "TagKeys"
 _URO = "UntagResourceOutput"
 _UR = "UntagResource"
 _Pv = "Parrot_v1"
-_aws = "aws.auth#sigv4"
-_awsa = "aws.api#service"
-_sN = "smithy.api#xmlNamespace"
+_aws = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+_sN = "smithy.api#xmlNamespace"
 
 INCLUDE_ADDITIONAL_LANGUAGE_CODES: StaticSchema = (2, n0, _IALC, {_smit: False})
 
@@ -526,6 +523,9 @@ GET_VOICE: StaticOperationSchema = (
     n0,
     _GV,
     {
+        _smithyap: MappingProxyType(
+            {"method": "GET", "uri": "/v1/voices/{VoiceId}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "VoiceActive": MappingProxyType(
@@ -569,9 +569,6 @@ GET_VOICE: StaticOperationSchema = (
                     }
                 )
             }
-        ),
-        _smithyap: MappingProxyType(
-            {"method": "GET", "uri": "/v1/voices/{VoiceId}", "code": 200}
         ),
     },
     GET_VOICE_INPUT,
@@ -1163,8 +1160,7 @@ PARROT_V1: StaticSchema = (
     n0,
     _Pv,
     {
-        _aws: MappingProxyType({"name": "polly"}),
-        _awsa: MappingProxyType(
+        _aws: MappingProxyType(
             {
                 "sdkId": "Polly",
                 "arnNamespace": "polly",
@@ -1173,7 +1169,7 @@ PARROT_V1: StaticSchema = (
                 "endpointPrefix": "polly",
             }
         ),
-        _sN: MappingProxyType({"uri": "http://polly.amazonaws.com/doc/v1"}),
         _aJ: MappingProxyType({"http": ("http/1.1", "h2"), "eventStreamHttp": ("h2",)}),
+        _sN: MappingProxyType({"uri": "http://polly.amazonaws.com/doc/v1"}),
     },
 )

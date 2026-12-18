@@ -93,7 +93,6 @@ _no = "none"
 _iSp = "ipSource"
 _gIr = "groupId"
 _IIm = "ImageId"
-_smith = "smithy.api#sensitive"
 _GN = "GroupName"
 _gN = "groupName"
 _ST = "StartTime"
@@ -592,7 +591,7 @@ GET_FLOW_LOGS_INTEGRATION_TEMPLATE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VPC_FLOW_LOG_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (INTEGRATE_SERVICES, {_sN: _ISntegr, _sO: None, _smi: None}),
+        (INTEGRATE_SERVICES, {_sO: None, _sN: _ISntegr, _smi: None}),
     ),
 )
 
@@ -988,7 +987,7 @@ GET_INSTANCE_TPM_EK_PUB_INPUT: StaticSchema = (
     {_sSI: _cGITEPR, _sm: None},
     (_II, _KT, _KF, _DR),
     (
-        (lambda: schemas.INSTANCE_ID, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_sO: None, _sN: _II, _smi: None}),
         (EK_PUB_KEY_TYPE, {_sO: None, _smi: None}),
         (EK_PUB_KEY_FORMAT, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1029,8 +1028,8 @@ GET_INSTANCE_TYPES_FROM_INSTANCE_REQUIREMENTS_INPUT: StaticSchema = (
     (_DR, _ATrc, _VTir, _IRn, _MR, _NTex, _Con),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.ARCHITECTURE_TYPE_SET, {_sN: _ATr, _sO: None, _smi: None}),
-        (lambda: schemas.VIRTUALIZATION_TYPE_SET, {_sN: _VTi, _sO: None, _smi: None}),
+        (lambda: schemas.ARCHITECTURE_TYPE_SET, {_sO: None, _sN: _ATr, _smi: None}),
+        (lambda: schemas.VIRTUALIZATION_TYPE_SET, {_sO: None, _sN: _VTi, _smi: None}),
         (lambda: schemas.INSTANCE_REQUIREMENTS_REQUEST, {_sO: None, _smi: None}),
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
@@ -1088,7 +1087,7 @@ GET_INSTANCE_UEFI_DATA_INPUT: StaticSchema = (
     {_sSI: _cGIUDR, _sm: None},
     (_II, _DR),
     (
-        (lambda: schemas.INSTANCE_ID, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_sO: None, _sN: _II, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )

@@ -7,10 +7,8 @@ from . import schemas
 
 n0 = "com.amazonaws.organizations"
 _HI = "HandshakeId"
-_s = "smithy.api#sensitive"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _I = "Id"
 _Ty = "Type"

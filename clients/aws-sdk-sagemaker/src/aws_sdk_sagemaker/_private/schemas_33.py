@@ -30,7 +30,6 @@ _ASCENDING = "ASCENDING"
 _As = "Ascending"
 _DESCENDING = "DESCENDING"
 _Des = "Descending"
-_MAS = "ModelApprovalStatus"
 _MPGN = "ModelPackageGroupName"
 _ENn = "EndpointName"
 _NCa = "NameContains"
@@ -40,6 +39,7 @@ _MRa = "MaxResults"
 _NTe = "NextToken"
 _Dom = "Domain"
 _Tas = "Task"
+_JNo = "JobName"
 _JC = "JobCategory"
 _MVl = "MlflowVersion"
 _TSN = "TrackingServerName"
@@ -72,6 +72,7 @@ _EAnd = "EndedAt"
 _RCea = "ReasonCode"
 _TSra = "TracesSampled"
 _VERSION = "VERSION"
+_STte = "StepType"
 _JCSo = "JobConfigSchemas"
 _JRCC = "JobReferenceCodeContains"
 _JSobum = "JobSummaries"
@@ -89,6 +90,12 @@ _LMTB = "LastModifiedTimeBefore"
 _Filte = "Filters"
 _Ite = "Items"
 _JDS = "JobDefinitionSummaries"
+_LIRJSI = "ListInferenceRecommendationsJobStepsInput"
+_cLIRJSR = "com.amazonaws.sagemaker#ListInferenceRecommendationsJobStepsRequest"
+_LIRJSO = "ListInferenceRecommendationsJobStepsOutput"
+_cLIRJSRo = "com.amazonaws.sagemaker#ListInferenceRecommendationsJobStepsResponse"
+_Ste = "Steps"
+_LIRJS = "ListInferenceRecommendationsJobSteps"
 _LIRI = "ListInferenceRoutersInput"
 _LIRO = "ListInferenceRoutersOutput"
 _IRnfere = "InferenceRouters"
@@ -237,10 +244,43 @@ _Ver = "Versioned"
 _UNVERSIONED = "UNVERSIONED"
 _Unv = "Unversioned"
 _MPSB = "ModelPackageSortBy"
-_LMPI = "ListModelPackagesInput"
-_MPSL = "ModelPackageSummaryList"
-_LMPO = "ListModelPackagesOutput"
-_LMP = "ListModelPackages"
+
+LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LIRJSI,
+    {_sSI: _cLIRJSR, _sm: None},
+    (_JNo, _S, _STte, _MRa, _NTe),
+    (
+        (lambda: schemas.RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.RECOMMENDATION_JOB_STATUS, 0),
+        (lambda: schemas.RECOMMENDATION_STEP_TYPE, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LIRJSO,
+    {_sSI: _cLIRJSRo, _smi: None},
+    (_Ste, _NTe),
+    (
+        (lambda: schemas.INFERENCE_RECOMMENDATIONS_JOB_STEPS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS: StaticOperationSchema = (
+    23,
+    n0,
+    _LIRJS,
+    0,
+    LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_INPUT,
+    LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
 
 LIST_INFERENCE_ROUTERS_INPUT: StaticSchema = (
     18,
@@ -1312,46 +1352,4 @@ MODEL_PACKAGE_SORT_BY: StaticSchema = (
     0,
     (_NAME, _CT__),
     ((-1, {_sV: _Na}), (-1, {_sV: _CT})),
-)
-
-LIST_MODEL_PACKAGES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LMPI,
-    {_sm: None},
-    (_CTA, _CTB, _MRa, _NCa, _MAS, _MPGN, _MPTo, _NTe, _SBo, _SOo),
-    (
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-        (lambda: schemas.NAME_CONTAINS, 0),
-        (lambda: schemas.MODEL_APPROVAL_STATUS, 0),
-        (lambda: schemas.ARN_OR_NAME, 0),
-        (MODEL_PACKAGE_TYPE, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (MODEL_PACKAGE_SORT_BY, 0),
-        (lambda: schemas.SORT_ORDER, 0),
-    ),
-)
-
-LIST_MODEL_PACKAGES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LMPO,
-    {_smi: None},
-    (_MPSL, _NTe),
-    (
-        (lambda: schemas.MODEL_PACKAGE_SUMMARY_LIST, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_MODEL_PACKAGES: StaticOperationSchema = (
-    23,
-    n0,
-    _LMP,
-    0,
-    LIST_MODEL_PACKAGES_INPUT,
-    LIST_MODEL_PACKAGES_OUTPUT,
-    (),
 )

@@ -87,7 +87,6 @@ _PV = "PutVectors"
 _QVNT = "QueryVectorsNextToken"
 _QTS = "QueryTextString"
 _QT = "QueryText"
-_smithyap = "smithy.api#sensitive"
 _te = "text"
 _QTL = "QueryTextList"
 _TKo = "TopK"
@@ -112,7 +111,6 @@ _QV = "QueryVectors"
 _RARN = "ResourceARN"
 _LTFRI = "ListTagsForResourceInput"
 _rA = "resourceArn"
-_sL = "smithy.api#httpLabel"
 _LTFRO = "ListTagsForResourceOutput"
 _LTFR = "ListTagsForResource"
 _LVBMR = "ListVectorBucketsMaxResults"
@@ -143,8 +141,7 @@ _sQ = "smithy.api#httpQuery"
 _URO = "UntagResourceOutput"
 _UR = "UntagResource"
 _SV = "S3Vectors"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 GET_VECTOR_BUCKET_POLICY_INPUT: StaticSchema = (
@@ -962,8 +959,7 @@ S3_VECTORS: StaticSchema = (
     n0,
     _SV,
     {
-        _aw: MappingProxyType({"name": "s3vectors"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "S3Vectors",
                 "arnNamespace": "s3vectors",

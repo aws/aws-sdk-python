@@ -193,7 +193,6 @@ class SESv2Client(AwsClient[SESv2Config]):
         - If the email identity is a domain, you must specify a `FromAddress`
           that belongs to that domain or one of its subdomains. The certificate
           applies to messages sent from that address.
-
         - If the email identity is an email address, `FromAddress` is optional.
           If you specify it, it must exactly match the email identity.
 
@@ -740,8 +739,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         identity (an email address or a domain).
 
         Note:
-            This API is for the identity owner only. If you have not verified the
-            identity, this API will return an error.
+            This API is for the identity owner only. If you have not verified
+            the identity, this API will return an error.
 
         Sending authorization is a feature that enables an identity owner to
         authorize other senders to use its identities. For information about
@@ -1404,8 +1403,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         even if a policy with the specified name does not exist.
 
         Note:
-            This API is for the identity owner only. If you have not verified the
-            identity, this API will return an error.
+            This API is for the identity owner only. If you have not verified
+            the identity, this API will return an error.
 
         Sending authorization is a feature that enables an identity owner to
         authorize other senders to use its identities. For information about
@@ -1822,8 +1821,8 @@ class SESv2Client(AwsClient[SESv2Config]):
     ) -> GetConfigurationSetOutput:
         """
         Get information about an existing configuration set, including the
-        dedicated IP pool that it's associated with, whether or not it's
-        enabled for sending email, and more.
+        dedicated IP pool that it's associated with, whether or not it's enabled
+        for sending email, and more.
 
         *Configuration sets* are groups of rules that you can apply to the
         emails you send. You apply a configuration set to an email by including
@@ -2472,9 +2471,9 @@ class SESv2Client(AwsClient[SESv2Config]):
         **kwargs: _Unpack[_models.GetEmailIdentityInputDict],
     ) -> GetEmailIdentityOutput:
         """
-        Provides information about a specific identity, including the
-        identity's verification status, sending authorization policies, its
-        DKIM authentication status, and its custom Mail-From settings.
+        Provides information about a specific identity, including the identity's
+        verification status, sending authorization policies, its DKIM
+        authentication status, and its custom Mail-From settings.
 
         Args:
             plugins:
@@ -2522,8 +2521,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         policies at a time.
 
         Note:
-            This API is for the identity owner only. If you have not verified the
-            identity, this API will return an error.
+            This API is for the identity owner only. If you have not verified
+            the identity, this API will return an error.
 
         Sending authorization is a feature that enables an identity owner to
         authorize other senders to use its identities. For information about
@@ -3687,8 +3686,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         Returns a list of all of the email identities that are associated with
         your Amazon Web Services account. An identity can be either an email
         address or a domain. This operation returns identities that are verified
-        as well as those that aren't. This operation returns identities that
-        are associated with Amazon SES and Amazon Pinpoint.
+        as well as those that aren't. This operation returns identities that are
+        associated with Amazon SES and Amazon Pinpoint.
 
         Args:
             plugins:
@@ -4772,9 +4771,9 @@ class SESv2Client(AwsClient[SESv2Config]):
     ) -> ListTagsForResourceOutput:
         """
         Retrieve a list of the tags (keys and values) that are associated with a
-        specified resource. A *tag* is a label that you optionally define and
-        associate with a resource. Each tag consists of a required *tag key* and
-        an optional associated *tag value*. A tag key is a general label that
+        specified resource. A *tag* is a label that you optionally define and
+        associate with a resource. Each tag consists of a required *tag key* and
+        an optional associated *tag value*. A tag key is a general label that
         acts as a category for more specific tag values. A tag value acts as a
         descriptor within a tag key.
 
@@ -5663,11 +5662,11 @@ class SESv2Client(AwsClient[SESv2Config]):
         Move a dedicated IP address to an existing dedicated IP pool.
 
         Note:
-            The dedicated IP address that you specify must already exist, and must
-            be associated with your Amazon Web Services account.
+            The dedicated IP address that you specify must already exist, and
+            must be associated with your Amazon Web Services account.
 
-            The dedicated IP pool you specify must already exist. You can create a
-            new pool by using the `CreateDedicatedIpPool` operation.
+            The dedicated IP pool you specify must already exist. You can create
+            a new pool by using the `CreateDedicatedIpPool` operation.
 
         Args:
             plugins:
@@ -5756,6 +5755,7 @@ class SESv2Client(AwsClient[SESv2Config]):
         **kwargs: _Unpack[_models.PutDedicatedIpWarmupAttributesInputDict],
     ) -> PutDedicatedIpWarmupAttributesOutput:
         """
+        Invokes the PutDedicatedIpWarmupAttributes operation.
 
         Args:
             plugins:
@@ -5947,15 +5947,10 @@ class SESv2Client(AwsClient[SESv2Config]):
 
         - Update the signing attributes for an identity that uses Bring Your Own
           DKIM (BYODKIM).
-
         - Update the key length that should be used for Easy DKIM.
-
         - Change from using no DKIM authentication to using Easy DKIM.
-
         - Change from using no DKIM authentication to using BYODKIM.
-
         - Change from using Easy DKIM to using BYODKIM.
-
         - Change from using BYODKIM to using Easy DKIM.
 
         Args:
@@ -6290,19 +6285,17 @@ class SESv2Client(AwsClient[SESv2Config]):
         Sends an email message. You can use the Amazon SES API v2 to send the
         following types of messages:
 
-        - **Simple** -- A standard email message. When you create this type of
+        - **Simple** – A standard email message. When you create this type of
           message, you specify the sender, the recipient, and the message body,
           and Amazon SES assembles the message for you.
-
-        - **Raw** -- A raw, MIME-formatted email message. When you send this
-          type of email, you have to specify all of the message headers, as well
-          as the message body. You can use this message type to send messages
-          that contain attachments. The message that you specify has to be a
-          valid MIME message.
-
-        - **Templated** -- A message that contains personalization tags. When
-          you send this type of email, Amazon SES API v2 automatically replaces
-          the tags with values that you specify.
+        - **Raw** – A raw, MIME-formatted email message. When you send this type
+          of email, you have to specify all of the message headers, as well as
+          the message body. You can use this message type to send messages that
+          contain attachments. The message that you specify has to be a valid
+          MIME message.
+        - **Templated** – A message that contains personalization tags. When you
+          send this type of email, Amazon SES API v2 automatically replaces the
+          tags with values that you specify.
 
         Args:
             plugins:
@@ -6343,13 +6336,13 @@ class SESv2Client(AwsClient[SESv2Config]):
         **kwargs: _Unpack[_models.TagResourceInputDict],
     ) -> TagResourceOutput:
         """
-        Add one or more tags (keys and values) to a specified resource. A
-        *tag* is a label that you optionally define and associate with a
-        resource. Tags can help you categorize and manage resources in different
-        ways, such as by purpose, owner, environment, or other criteria. A
-        resource can have as many as 50 tags.
+        Add one or more tags (keys and values) to a specified resource. A *tag*
+        is a label that you optionally define and associate with a resource.
+        Tags can help you categorize and manage resources in different ways,
+        such as by purpose, owner, environment, or other criteria. A resource
+        can have as many as 50 tags.
 
-        Each tag consists of a required *tag key* and an associated *tag value*,
+        Each tag consists of a required *tag key* and an associated *tag value*,
         both of which you define. A tag key is a general label that acts as a
         category for more specific tag values. A tag value acts as a descriptor
         within a tag key.
@@ -6721,8 +6714,8 @@ class SESv2Client(AwsClient[SESv2Config]):
         even if a policy with the specified name does not exist.
 
         Note:
-            This API is for the identity owner only. If you have not verified the
-            identity, this API will return an error.
+            This API is for the identity owner only. If you have not verified
+            the identity, this API will return an error.
 
         Sending authorization is a feature that enables an identity owner to
         authorize other senders to use its identities. For information about

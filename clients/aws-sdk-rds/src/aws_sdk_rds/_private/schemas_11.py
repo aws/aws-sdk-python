@@ -15,10 +15,10 @@ _sm = "smithy.api#input"
 _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _AS = "AllocatedStorage"
@@ -276,9 +276,8 @@ _SRRO = "SwitchoverReadReplicaOutput"
 _cSRRR = "com.amazonaws.rds#SwitchoverReadReplicaResult"
 _SRRw = "SwitchoverReadReplica"
 _ARDS = "AmazonRDSv19"
-_aws = "aws.auth#sigv4"
+_aws = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_awsa = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 RESTORE_DB_CLUSTER_GROUP_TO_POINT_IN_TIME_INPUT: StaticSchema = (
@@ -825,11 +824,11 @@ POINT_IN_TIME_RESTORE_NOT_ENABLED_FAULT: StaticSchema = (
     n0,
     _PITRNEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "PointInTimeRestoreNotEnabled", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1289,11 +1288,11 @@ EXPORT_TASK_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _ETAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ExportTaskAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1304,11 +1303,11 @@ IAM_ROLE_MISSING_PERMISSIONS_FAULT: StaticSchema = (
     n0,
     _IRMPF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IamRoleMissingPermissions", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1319,9 +1318,9 @@ IAM_ROLE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _IRNFF,
     {
+        _aQE: MappingProxyType({"code": "IamRoleNotFound", "httpResponseCode": 404}),
         _smith: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "IamRoleNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1332,9 +1331,9 @@ INVALID_EXPORT_ONLY_FAULT: StaticSchema = (
     n0,
     _IEOF,
     {
+        _aQE: MappingProxyType({"code": "InvalidExportOnly", "httpResponseCode": 400}),
         _smith: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidExportOnly", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1345,11 +1344,11 @@ INVALID_EXPORT_SOURCE_STATE_FAULT: StaticSchema = (
     n0,
     _IESSFn,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidExportSourceState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1688,9 +1687,7 @@ AMAZON_RD_SV19: StaticSchema = (
     n0,
     _ARDS,
     {
-        _aws: MappingProxyType({"name": "rds"}),
-        _aQ: None,
-        _awsa: MappingProxyType(
+        _aws: MappingProxyType(
             {
                 "sdkId": "RDS",
                 "arnNamespace": "rds",
@@ -1699,6 +1696,7 @@ AMAZON_RD_SV19: StaticSchema = (
                 "endpointPrefix": "rds",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType({"uri": "http://rds.amazonaws.com/doc/2014-10-31/"}),
     },
 )

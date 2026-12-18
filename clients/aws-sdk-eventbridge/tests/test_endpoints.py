@@ -16,7 +16,6 @@ from smithy_test.aio import check_client_case_async
 
 from aws_sdk_eventbridge.aio.client import AsyncEventBridgeClient
 from aws_sdk_eventbridge.aio.config import AsyncEventBridgeConfig
-from aws_sdk_eventbridge.models import PutEventsRequestEntry
 
 
 # Endpoint tests from the endpointTests trait of com.amazonaws.eventbridge#AWSEvents.
@@ -484,14 +483,14 @@ CLIENT_CASES = [
         {"region": "us-east-1"},
         AsyncEventBridgeClient.put_events,
         {
-            "entries": [
-                PutEventsRequestEntry(
-                    detail_type="detailType",
-                    detail='{ "test": ["test"] }',
-                    event_bus_name="my-sdk-app",
-                )
-            ],
             "endpoint_id": "abc123.456def",
+            "entries": [
+                {
+                    "detail_type": "detailType",
+                    "detail": '{ "test": ["test"] }',
+                    "event_bus_name": "my-sdk-app",
+                }
+            ],
         },
         {
             "endpoint": {

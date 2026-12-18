@@ -904,35 +904,28 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     **Learn more**
 
     - To learn about using the Query API, see [Using the API for Amazon
-      EC2](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-low-level-api.html).
-
+    EC2](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-low-level-api.html).
     - To learn about the permissions required to call an Amazon EC2 API
       action, see [Actions, resources, and condition keys for Amazon
-      EC2](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonec2.html).
-
+    EC2](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonec2.html).
     - To get the list of API actions by service and resource, see [Actions
       by
-      service](https://docs.aws.amazon.com/ec2/latest/devguide/OperationList-query.html).
-
+    service](https://docs.aws.amazon.com/ec2/latest/devguide/OperationList-query.html).
     - To get the alphabetical list of API actions, see .
-
     - To get descriptions of the API error codes, see [Error codes for the
       Amazon EC2
-      API](https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html).
+    API](https://docs.aws.amazon.com/ec2/latest/devguide/errors-overview.html).
 
     Alternatively, use one of the following methods to access the Amazon EC2
     API, instead of using the Query API directly:
 
     - [Amazon Web Services CLI Command Reference - ec2
       commands](https://docs.aws.amazon.com/cli/latest/reference/ec2/)
-
     - [CloudFormation - Amazon EC2 resource type
-      reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_EC2.html)
-
+    reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_EC2.html)
     - [Amazon Web Services Tools for PowerShell Cmdlet Reference - Amazon
       EC2
-      cmdlets](https://docs.aws.amazon.com/powershell/v5/reference/items/EC2_cmdlets.html)
-
+    cmdlets](https://docs.aws.amazon.com/powershell/v5/reference/items/EC2_cmdlets.html)
     - [Amazon Web Services SDKs](https://builder.aws.com/build/tools)
     """
 
@@ -1159,7 +1152,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `AcceptTransitGatewayMulticastDomainAssociationsOutput`.
+            An instance of
+            `AcceptTransitGatewayMulticastDomainAssociationsOutput`.
         """
 
     async def accept_transit_gateway_multicast_domain_associations(
@@ -1503,17 +1497,14 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         pools:
 
         - Amazon's pool of IPv4 addresses
-
         - Public IPv4 address range that you own and bring to your Amazon Web
           Services account using [Bring Your Own IP Addresses
-          (BYOIP)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html)
-
+        (BYOIP)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html)
         - An IPv4 IPAM pool with an Amazon-provided or BYOIP public IPv4 address
           range
-
         - IPv4 addresses from your on-premises network made available for use
           with an Outpost using a [customer-owned IP address
-          pool](https://docs.aws.amazon.com/outposts/latest/userguide/routing.html#ip-addressing)
+        pool](https://docs.aws.amazon.com/outposts/latest/userguide/routing.html#ip-addressing)
           (CoIP pool)
 
         For more information, see [Elastic IP
@@ -1622,8 +1613,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon VPC IPAM User Guide*.
 
         Note:
-            This action creates an allocation with strong consistency. The returned
-            CIDR will not overlap with any other allocations from the same pool.
+            This action creates an allocation with strong consistency. The
+            returned CIDR will not overlap with any other allocations from the
+            same pool.
 
         Args:
             plugins:
@@ -1773,9 +1765,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         You can specify specific secondary IP addresses, or you can specify the
         number of secondary IP addresses to be automatically assigned from the
-        subnet's CIDR block range. The number of secondary IP addresses that
-        you can assign to an instance varies by instance type. For more
-        information about Elastic IP addresses, see [Elastic IP
+        subnet's CIDR block range. The number of secondary IP addresses that you
+        can assign to an instance varies by instance type. For more information
+        about Elastic IP addresses, see [Elastic IP
         Addresses](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)
         in the *Amazon EC2 User Guide*.
 
@@ -1903,11 +1895,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         different network border group.
 
         Warning:
-            This is an idempotent operation. If you perform the operation more than
-            once, Amazon EC2 doesn't return an error, and you may be charged for
-            each time the Elastic IP address is remapped to the same instance. For
-            more information, see the *Elastic IP Addresses* section of [Amazon EC2
-            Pricing](http://aws.amazon.com/ec2/pricing/).
+            This is an idempotent operation. If you perform the operation more
+            than once, Amazon EC2 doesn't return an error, and you may be
+            charged for each time the Elastic IP address is remapped to the same
+            instance. For more information, see the *Elastic IP Addresses*
+            section of [Amazon EC2 Pricing](http://aws.amazon.com/ec2/pricing/).
 
         Args:
             plugins:
@@ -1958,20 +1950,15 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         - You must specify either `TargetTagAssociations` or `InstanceIds`, but
           not both. Specifying both results in an `InvalidParameterCombination`
           error.
-
         - You must own the application status check. The check must already
           exist in your account.
-
         - You must not leave tag keys blank.
-
         - You can create a maximum of 50 tag associations for each application
           status check.
-
         - You can use `DisassociateApplicationStatusCheck` to remove
           associations.
-
         - You can associate
-          [tags](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html)
+        [tags](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html)
           so that the application status check automatically monitors all
           current and future instances that have the specified tags.
 
@@ -2123,11 +2110,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         the specified VPC, or associates no DHCP options with the VPC.
 
         After you associate the options with the VPC, any existing instances and
-        all new instances that you launch in that VPC use the options. You
-        don't need to restart or relaunch the instances. They automatically
-        pick up the changes within a few hours, depending on how frequently the
-        instance renews its DHCP lease. You can explicitly renew the lease using
-        the operating system on the instance.
+        all new instances that you launch in that VPC use the options. You don't
+        need to restart or relaunch the instances. They automatically pick up
+        the changes within a few hours, depending on how frequently the instance
+        renews its DHCP lease. You can explicitly renew the lease using the
+        operating system on the instance.
 
         For more information, see [DHCP option
         sets](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_DHCP_Options.html)
@@ -2486,15 +2473,16 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon VPC User Guide*.
 
         Warning:
-            When you associate an EIP or secondary EIPs with a public NAT gateway,
-            the network border group of the EIPs must match the network border group
-            of the Availability Zone (AZ) that the public NAT gateway is in. If
-            it's not the same, the EIP will fail to associate. You can see the
-            network border group for the subnet's AZ by viewing the details of the
-            subnet. Similarly, you can view the network border group of an EIP by
-            viewing the details of the EIP address. For more information about
-            network border groups and EIPs, see [Allocate an Elastic IP
-            address](https://docs.aws.amazon.com/vpc/latest/userguide/WorkWithEIPs.html)
+            When you associate an EIP or secondary EIPs with a public NAT
+            gateway, the network border group of the EIPs must match the network
+            border group of the Availability Zone (AZ) that the public NAT
+            gateway is in. If it's not the same, the EIP will fail to associate.
+            You can see the network border group for the subnet's AZ by viewing
+            the details of the subnet. Similarly, you can view the network
+            border group of an EIP by viewing the details of the EIP address.
+            For more information about network border groups and EIPs, see
+            [Allocate an Elastic IP
+        address](https://docs.aws.amazon.com/vpc/latest/userguide/WorkWithEIPs.html)
             in the *Amazon VPC User Guide*.
 
         Args:
@@ -2545,9 +2533,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         The following limits apply:
 
         - A request can associate up to 20 resources.
-
         - A policy can have up to 100 active associations.
-
         - A network resource can have only one active association, across all
           policies. If a resource is already associated, the response includes
           it in the failures with the code `ResourceAlreadyAssociated`.
@@ -2699,16 +2685,12 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         instances in the specified VPC.
 
         Note:
-            - The VPC you want to associate the security group with must be in the
-            same Region.
-
-            - You can associate the security group with another VPC if your account
-            owns the VPC or if the VPC was shared with you.
-
+            - The VPC you want to associate the security group with must be in
+              the same Region.
+            - You can associate the security group with another VPC if your
+              account owns the VPC or if the VPC was shared with you.
             - You must own the security group.
-
             - You cannot use this feature with default security groups.
-
             - You cannot use this feature with the default VPC.
 
         Args:
@@ -3043,8 +3025,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         or more of the VPC security groups. You cannot link an EC2-Classic
         instance to more than one VPC at a time. You can only link an instance
         that's in the `running` state. An instance is automatically unlinked
-        from a VPC when it's stopped - you can link it to the VPC again when
-        you restart it.
+        from a VPC when it's stopped - you can link it to the VPC again when you
+        restart it.
 
         After you've linked an instance, you cannot change the VPC security
         groups that are associated with it. To change the security groups, you
@@ -3281,10 +3263,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Note:
             The maximum number of Amazon EBS volumes that you can attach to an
             instance depends on the instance type. If you exceed the volume
-            attachment limit for an instance type, the attachment request fails with
-            the `AttachmentLimitExceeded` error. For more information, see [Instance
-            volume
-            limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html).
+            attachment limit for an instance type, the attachment request fails
+            with the `AttachmentLimitExceeded` error. For more information, see
+            [Instance volume
+        limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html).
 
         After you attach an EBS volume, you must make it available for use. For
         more information, see [Make an EBS volume available for
@@ -3293,12 +3275,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         If a volume has an Amazon Web Services Marketplace product code:
 
         - The volume can be attached only to a stopped instance.
-
         - Amazon Web Services Marketplace product codes are copied from the
           volume to the instance.
-
         - You must be subscribed to the product.
-
         - The instance type and operating system of the instance must support
           the product. For example, you can't detach a volume from a Windows
           instance and attach it to a Linux instance.
@@ -3622,10 +3601,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             BundleInstance is no longer supported. To create an AMI, use
-            [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html)
-            instead. For more information about creating an Amazon EBS-backed AMI,
-            see [Create an Amazon EBS-backed
-            AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html)
+        [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html)
+            instead. For more information about creating an Amazon EBS-backed
+            AMI, see [Create an Amazon EBS-backed
+        AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html)
             in the *Amazon EC2 User Guide*.
 
         Args:
@@ -3672,7 +3651,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             CancelBundleTask is no longer supported because
-            [BundleInstance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_BundleInstance.html),
+        [BundleInstance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_BundleInstance.html),
             the operation it cancels, is no longer supported.
 
         Args:
@@ -3721,29 +3700,25 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         You can cancel a Capacity Reservation that is in the following states:
 
         - `assessing`
-
-        - `scheduled` --- requires a cancellation quote. Use
+        - `scheduled` — requires a cancellation quote. Use
           `CreateCapacityReservationCancellationQuote` to generate a quote, then
           pass the quote ID with `ApplyCancellationCharges` set to
           `commitment-wind-down`. The cancellation charge depends on how close
           the reservation is to its start date.
-
         - `active` and there is no commitment duration or the commitment
           duration has elapsed.
-
-        - `active` during the commitment duration --- requires a cancellation
+        - `active` during the commitment duration — requires a cancellation
           quote. Use `CreateCapacityReservationCancellationQuote` to generate a
           quote, then pass the quote ID with `ApplyCancellationCharges` set to
           `commitment-wind-down`. The Capacity Reservation transitions to
           `cancelling` while charges are applied.
-
-        - `delayed` --- the commitment duration is waived, so no cancellation
+        - `delayed` — the commitment duration is waived, so no cancellation
           charge applies.
 
         Note:
-            You can't modify or cancel a Capacity Block. For more information, see
-            [Capacity Blocks for
-            ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html).
+            You can't modify or cancel a Capacity Block. For more information,
+            see [Capacity Blocks for
+        ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html).
 
         Instances running in the reserved capacity continue running until you
         stop them. Stopped instances that target the Capacity Reservation can no
@@ -3796,11 +3771,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Capacity Reservation Fleet, the following happens:
 
         - The Capacity Reservation Fleet's status changes to `cancelled`.
-
         - The individual Capacity Reservations in the Fleet are cancelled.
           Instances running in the Capacity Reservations at the time of
           cancelling the Fleet continue to run in shared capacity.
-
         - The Fleet stops creating new Capacity Reservations.
 
         Args:
@@ -4137,12 +4110,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Warning:
             **Terminating an instance is permanent and irreversible.**
 
-            After you terminate an instance, you can no longer connect to it, and it
-            can't be recovered. All attached Amazon EBS volumes that are configured
-            to be deleted on termination are also permanently deleted and can't be
-            recovered. All data stored on instance store volumes is permanently
-            lost. For more information, see [How instance termination
-            works](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-termination-works.html).
+            After you terminate an instance, you can no longer connect to it,
+            and it can't be recovered. All attached Amazon EBS volumes that are
+            configured to be deleted on termination are also permanently deleted
+            and can't be recovered. All data stored on instance store volumes is
+            permanently lost. For more information, see [How instance
+            termination
+        works](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-termination-works.html).
 
             Before you terminate an instance, ensure that you have backed up all
             data that you need to retain after the termination to persistent
@@ -4241,8 +4215,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         """
         Determines whether a product code is associated with an instance. This
         action can only be used by the owner of the product code. It is useful
-        when a product code owner must verify whether another user's instance
-        is eligible for support.
+        when a product code owner must verify whether another user's instance is
+        eligible for support.
 
         Args:
             plugins:
@@ -4331,13 +4305,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         **CopyImage supports the following source to destination copies:**
 
         - Region to Region
-
         - Region to Outpost
-
         - Parent Region to Local Zone
-
         - Local Zone to parent Region
-
         - Between Local Zones with the same parent Region (only supported for
           certain Local Zones)
 
@@ -4345,31 +4315,22 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         copies:**
 
         - Local Zone to non-parent Regions
-
         - Between Local Zones with different parent Regions
-
         - Local Zone to Outpost
-
         - Outpost to Local Zone
-
         - Outpost to Region
-
         - Between Outposts
-
         - Within same Outpost
-
         - Cross-partition copies (use
-          [CreateStoreImageTask](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateStoreImageTask.html)
+        [CreateStoreImageTask](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateStoreImageTask.html)
           instead)
 
         **Destination specification**
 
         - Region to Region: The destination Region is the Region in which you
           initiate the copy operation.
-
         - Region to Outpost: Specify the destination using the
           `DestinationOutpostArn` parameter (the ARN of the Outpost)
-
         - Region to Local Zone, and Local Zone to Local Zone copies: Specify the
           destination using the `DestinationAvailabilityZone` parameter (the
           name of the destination Local Zone) or `DestinationAvailabilityZoneId`
@@ -4381,7 +4342,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
           encrypted by default using the default encryption key for the Region
           or the key that you specify. Outposts do not support unencrypted
           snapshots.
-
         - Region to Local Zone, and Local Zone to Local Zone: Not all Local
           Zones require encrypted snapshots. In Local Zones that require
           encrypted snapshots, backing snapshots are automatically encrypted
@@ -4441,11 +4401,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         - If the source snapshot is in a Region, you can copy it within that
           Region, to another Region, to an Outpost associated with that Region,
           or to a Local Zone in that Region.
-
         - If the source snapshot is in a Local Zone, you can copy it within that
           Local Zone, to another Local Zone in the same zone group, or to the
           parent Region of the Local Zone.
-
         - If the source snapshot is on an Outpost, you can't copy it.
 
         When copying snapshots to a Region, the encryption outcome for the
@@ -4560,26 +4518,20 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - You can create a maximum of 50 application status checks for each
           account.
-
         - You must associate the check with instances or tags using
           `AssociateApplicationStatusCheck` before health checks start.
-
         - You must set the `Timeout` value to less than the `Interval` value.
-
         - You must start the `Path` with a forward slash (`/`). Default: `/`.
-
         - You can specify `Aggregation` as `included` or `excluded`. If you do
           not specify a value, it defaults to `included`, which means the check
           contributes to the instance-level application status.
-
         - You can use the following default values: `Interval` is 60 seconds,
           `Timeout` is 6 seconds, `FailureThreshold` is 2, `SuccessThreshold` is
           2, `StatusCodeMatcher` is `200`, `InitializationGracePeriodSeconds` is
           300 seconds.
-
         - You can tag the application status check during creation. For more
           information, see [Tag your Amazon EC2
-          resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html).
+        resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html).
 
         Args:
             plugins:
@@ -4687,12 +4639,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
           at a later time, try in a different Availability Zone, or request a
           smaller Capacity Reservation. If your workload is flexible across
           instance types and sizes, try with different instance attributes.
-
         - The requested quantity exceeds your On-Demand Instance quota. In this
           case, increase your On-Demand Instance quota for the requested
           instance type and try again. For more information, see [Amazon EC2
           Service
-          Quotas](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html)
+        Quotas](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html)
           in the *Amazon EC2 User Guide*.
 
         Args:
@@ -5146,14 +5097,14 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Provides information to Amazon Web Services about your customer gateway
         device. The customer gateway device is the appliance at your end of the
         VPN connection. You must provide the IP address of the customer gateway
-        device's external interface. The IP address must be static and can be
+        device’s external interface. The IP address must be static and can be
         behind a device performing network address translation (NAT).
 
         For devices that use Border Gateway Protocol (BGP), you can also provide
-        the device's BGP Autonomous System Number (ASN). You can use an
-        existing ASN assigned to your network. If you don't have an ASN
-        already, you can use a private ASN. For more information, see [Customer
-        gateway options for your Site-to-Site VPN
+        the device's BGP Autonomous System Number (ASN). You can use an existing
+        ASN assigned to your network. If you don't have an ASN already, you can
+        use a private ASN. For more information, see [Customer gateway options
+        for your Site-to-Site VPN
         connection](https://docs.aws.amazon.com/vpn/latest/s2svpn/cgw-options.html)
         in the *Amazon Web Services Site-to-Site VPN User Guide*.
 
@@ -5353,10 +5304,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon VPC User Guide*.
 
         - `domain-name` - If you're using AmazonProvidedDNS in `us-east-1`,
-          specify `ec2.internal`. If you're using AmazonProvidedDNS in any
-          other Region, specify `region.compute.internal`. Otherwise, specify a
-          custom domain name. This value is used to complete unqualified DNS
-          hostnames.
+          specify `ec2.internal`. If you're using AmazonProvidedDNS in any other
+          Region, specify `region.compute.internal`. Otherwise, specify a custom
+          domain name. This value is used to complete unqualified DNS hostnames.
 
           Some Linux operating systems accept multiple domain names separated by
           spaces. However, Windows and other Linux operating systems treat the
@@ -5650,10 +5600,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - If the source instance is in a Region, you must create the snapshots
           in the same Region as the instance.
-
         - If the source instance is in a Local Zone, you can create the
           snapshots in the same Local Zone or in its parent Region.
-
         - If the source instance is on an Outpost that supports local snapshots,
           you can create the snapshots on the same Outpost or in the parent
           Region of that Outpost. In this case, you must use the
@@ -5823,8 +5771,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
             Event windows are *not* applicable for:
 
             - Expedited scheduled events and network maintenance events.
-
-            - Unscheduled maintenance such as AutoRecovery and unplanned reboots.
+            - Unscheduled maintenance such as AutoRecovery and unplanned
+              reboots.
 
         For more information, see [Define event windows for scheduled
         events](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/event-windows.html)
@@ -5981,7 +5929,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `CreateInterruptibleCapacityReservationAllocationOutput`.
+            An instance of
+            `CreateInterruptibleCapacityReservationAllocationOutput`.
         """
 
     async def create_interruptible_capacity_reservation_allocation(
@@ -6272,11 +6221,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Creates an IPAM prefix list resolver.
 
         An IPAM prefix list resolver is a component that manages the
-        synchronization between IPAM's CIDR selection rules and
-        customer-managed prefix lists. It automates connectivity configurations
-        by selecting CIDRs from IPAM's database based on your business logic
-        and synchronizing them with prefix lists used in resources such as VPC
-        route tables and security groups.
+        synchronization between IPAM's CIDR selection rules and customer-managed
+        prefix lists. It automates connectivity configurations by selecting
+        CIDRs from IPAM's database based on your business logic and
+        synchronizing them with prefix lists used in resources such as VPC route
+        tables and security groups.
 
         For more information about IPAM prefix list resolver, see [Automate
         prefix list updates with
@@ -6694,7 +6643,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         must specify one of the following targets:
 
         - `LocalGatewayVirtualInterfaceGroupId`
-
         - `NetworkInterfaceId`
 
         Args:
@@ -6791,7 +6739,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput`.
+            An instance of
+        `CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput`.
         """
 
     async def create_local_gateway_route_table_virtual_interface_group_association(
@@ -6974,16 +6923,16 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         settings.
 
         Note:
-            If you implement a custom configuration, [connect to the instance and
-            verify the
-            settings](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/mac-sip-settings.html#mac-sip-check-settings)
+            If you implement a custom configuration, [connect to the instance
+            and verify the
+        settings](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/mac-sip-settings.html#mac-sip-check-settings)
             to ensure that your requirements are properly implemented and
             functioning as intended.
 
-            SIP configurations might change with macOS updates. We recommend that
-            you review custom SIP settings after any macOS version upgrade to ensure
-            continued compatibility and proper functionality of your security
-            configurations.
+            SIP configurations might change with macOS updates. We recommend
+            that you review custom SIP settings after any macOS version upgrade
+            to ensure continued compatibility and proper functionality of your
+            security configurations.
 
         To enable or disable all SIP settings, use the
         **MacSystemIntegrityProtectionStatus** parameter only. For example, to
@@ -7002,8 +6951,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         following:
 
         - `MacSystemIntegrityProtectionStatus=enabled`
-
-        - `MacSystemIntegrityProtectionConfigurationRequest "NvramProtections=disabled"`
+        - `MacSystemIntegrityProtectionConfigurationRequest
+        \"NvramProtections=disabled\"`
 
         Args:
             plugins:
@@ -7013,7 +6962,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `CreateMacSystemIntegrityProtectionModificationTaskOutput`.
+            An instance of
+            `CreateMacSystemIntegrityProtectionModificationTaskOutput`.
         """
 
     async def create_mac_system_integrity_protection_modification_task(
@@ -7159,15 +7109,16 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon VPC User Guide*.
 
         Warning:
-            When you create a public NAT gateway and assign it an EIP or secondary
-            EIPs, the network border group of the EIPs must match the network border
-            group of the Availability Zone (AZ) that the public NAT gateway is in.
-            If it's not the same, the NAT gateway will fail to launch. You can see
-            the network border group for the subnet's AZ by viewing the details of
-            the subnet. Similarly, you can view the network border group of an EIP
-            by viewing the details of the EIP address. For more information about
-            network border groups and EIPs, see [Allocate an Elastic IP
-            address](https://docs.aws.amazon.com/vpc/latest/userguide/WorkWithEIPs.html)
+            When you create a public NAT gateway and assign it an EIP or
+            secondary EIPs, the network border group of the EIPs must match the
+            network border group of the Availability Zone (AZ) that the public
+            NAT gateway is in. If it's not the same, the NAT gateway will fail
+            to launch. You can see the network border group for the subnet's AZ
+            by viewing the details of the subnet. Similarly, you can view the
+            network border group of an EIP by viewing the details of the EIP
+            address. For more information about network border groups and EIPs,
+            see [Allocate an Elastic IP
+        address](https://docs.aws.amazon.com/vpc/latest/userguide/WorkWithEIPs.html)
             in the *Amazon VPC User Guide*.
 
         Args:
@@ -7267,11 +7218,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         We recommend that you leave room between the rule numbers (for example,
         100, 110, 120, ...), and not number them one right after the other (for
-        example, 101, 102, 103, ...). This makes it easier to add a rule
-        between existing ones without having to renumber the rules.
+        example, 101, 102, 103, ...). This makes it easier to add a rule between
+        existing ones without having to renumber the rules.
 
-        After you add an entry, you can't modify it; you must either replace
-        it, or create an entry and delete the old one.
+        After you add an entry, you can't modify it; you must either replace it,
+        or create an entry and delete the old one.
 
         For more information about network ACLs, see [Network
         ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html)
@@ -7674,11 +7625,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> CreateReplaceRootVolumeTaskOutput:
         """
         Replaces the EBS-backed root volume for a `running` instance with a new
-        volume that is restored to the original root volume's launch state,
-        that is restored to a specific snapshot taken from the original root
-        volume, that is restored from an AMI that has the same key
-        characteristics as that of the instance, or that is replaced by a
-        specified volume.
+        volume that is restored to the original root volume's launch state, that
+        is restored to a specific snapshot taken from the original root volume,
+        that is restored from an AMI that has the same key characteristics as
+        that of the instance, or that is replaced by a specified volume.
 
         For more information, see [Replace a root
         volume](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/replace-root.html)
@@ -7730,8 +7680,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Reserved Instances, you can use the DescribeReservedInstances operation.
 
         Note:
-            Only Standard Reserved Instances can be sold in the Reserved Instance
-            Marketplace. Convertible Reserved Instances cannot be sold.
+            Only Standard Reserved Instances can be sold in the Reserved
+            Instance Marketplace. Convertible Reserved Instances cannot be sold.
 
         The Reserved Instance Marketplace matches sellers who want to resell
         Standard Reserved Instance capacity that they no longer need with buyers
@@ -7855,7 +7805,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         `192.0.2.3`, and the route table includes the following two IPv4 routes:
 
         - `192.0.2.0/24` (goes to some target A)
-
         - `192.0.2.0/28` (goes to some target B)
 
         Both routes apply to the traffic destined for `192.0.2.3`. However, the
@@ -7919,9 +7868,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Route server supports the follow route table types:
 
         - VPC route tables not associated with subnets
-
         - Subnet route tables
-
         - Internet gateway route tables
 
         Route server does not support route tables associated with virtual
@@ -8032,9 +7979,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         must meet these requirements:
 
         - Have an elastic network interface in the VPC
-
         - Support BGP (Border Gateway Protocol)
-
         - Can initiate BGP sessions
 
         For more information see [Dynamic routing in your VPC with VPC Route
@@ -8447,10 +8392,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - If the source volume is in a Region, you must create the snapshot in
           the same Region as the volume.
-
         - If the source volume is in a Local Zone, you can create the snapshot
           in the same Local Zone or in its parent Amazon Web Services Region.
-
         - If the source volume is on an Outpost, you can create the snapshot on
           the same Outpost or in its parent Amazon Web Services Region.
 
@@ -8532,11 +8475,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - If the source instance is in a Region, you must create the snapshots
           in the same Region as the instance.
-
         - If the source instance is in a Local Zone, you can create the
           snapshots in the same Local Zone or in its parent Amazon Web Services
           Region.
-
         - If the source instance is on an Outpost, you can create the snapshots
           on the same Outpost or in its parent Amazon Web Services Region.
 
@@ -8691,8 +8632,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         reserves both the first four and the last IPv4 address in each subnet's
         CIDR block. They're not available for your use.
 
-        If you've associated an IPv6 CIDR block with your VPC, you can
-        associate an IPv6 CIDR block with a subnet when you create it.
+        If you've associated an IPv6 CIDR block with your VPC, you can associate
+        an IPv6 CIDR block with a subnet when you create it.
 
         If you add more than one subnet to a VPC, they're set up in a star
         topology with a logical router in the middle.
@@ -9378,7 +9319,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `CreateTransitGatewayNetworkFunctionAttachmentOutput`.
+            An instance of
+            `CreateTransitGatewayNetworkFunctionAttachmentOutput`.
         """
 
     async def create_transit_gateway_network_function_attachment(
@@ -9824,8 +9766,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Web Services Verified Access endpoints who's associated applications
         have similar security requirements. Each instance within a Verified
         Access group shares an Verified Access policy. For example, you can
-        group all Verified Access instances associated with \"sales\"
-        applications together and use one common Verified Access policy.
+        group all Verified Access instances associated with \"sales\" applications
+        together and use one common Verified Access policy.
 
         Args:
             plugins:
@@ -10019,7 +9961,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - `IpamPoolId` and exactly one of `Ipv4CidrBlock` or `Ipv6CidrBlock`, to
           allow a CIDR block from an IPAM pool.
-
         - Exactly one of `Ipv4NetmaskLength` or `Ipv6NetmaskLength`, without
           `IpamPoolId` or a CIDR block, to have Amazon allocate a CIDR block of
           that size for you.
@@ -10032,7 +9973,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput`.
+            An instance of
+            `CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput`.
         """
 
     async def create_virtual_edge_network_gateway_allowed_advertisement(
@@ -10178,7 +10120,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput`.
+            An instance of
+            `CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput`.
         """
 
     async def create_virtual_edge_network_gateway_route_table_association(
@@ -10393,7 +10336,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         """
         Create a VPC Block Public Access (BPA) exclusion. A VPC BPA exclusion is
         a mode that can be applied to a single VPC or subnet that exempts it
-        from the account's BPA mode and will allow bidirectional or egress-only
+        from the account’s BPA mode and will allow bidirectional or egress-only
         access. You can create BPA exclusions for VPCs and subnets even when BPA
         is not enabled on the account to ensure that there is no traffic
         disruption to the exclusions when VPC BPA is turned on. To learn more
@@ -10596,11 +10539,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         following for your service:
 
         - A [Network Load
-          Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/).
+        Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/).
           Service consumers connect to your service using an interface endpoint.
-
         - A [Gateway Load
-          Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/).
+        Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/).
           Service consumers connect to your service using a Gateway Load
           Balancer endpoint.
 
@@ -10661,7 +10603,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Note:
             Limitations and rules apply to a VPC peering connection. For more
             information, see the [VPC peering
-            limitations](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html#vpc-peering-limitations)
+        limitations](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html#vpc-peering-limitations)
             in the *VPC Peering Guide*.
 
         The owner of the accepter VPC must accept the peering request to
@@ -10767,8 +10709,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Warning:
             We strongly recommend that you use HTTPS when calling this operation
-            because the response contains sensitive cryptographic information for
-            configuring your customer gateway device.
+            because the response contains sensitive cryptographic information
+            for configuring your customer gateway device.
 
         If you decide to shut down your VPN connection for any reason and later
         create a new VPN connection, you must reconfigure your customer gateway
@@ -10920,7 +10862,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Deletes an application status check. The following rules apply:
 
         - Deleting a check automatically removes all of its associations.
-
         - Use `DescribeApplicationStatusChecks` to view existing checks before
           deleting.
 
@@ -11013,10 +10954,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Deletes a carrier gateway.
 
         Warning:
-            If you do not delete the route that contains the carrier gateway as the
-            Target, the route is a blackhole route. For information about how to
-            delete a route, see
-            [DeleteRoute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteRoute.html).
+            If you do not delete the route that contains the carrier gateway as
+            the Target, the route is a blackhole route. For information about
+            how to delete a route, see
+        [DeleteRoute](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteRoute.html).
 
         Args:
             plugins:
@@ -11424,12 +11365,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Warning:
             **Terminating an instance is permanent and irreversible.**
 
-            After you terminate an instance, you can no longer connect to it, and it
-            can't be recovered. All attached Amazon EBS volumes that are configured
-            to be deleted on termination are also permanently deleted and can't be
-            recovered. All data stored on instance store volumes is permanently
-            lost. For more information, see [How instance termination
-            works](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-termination-works.html).
+            After you terminate an instance, you can no longer connect to it,
+            and it can't be recovered. All attached Amazon EBS volumes that are
+            configured to be deleted on termination are also permanently deleted
+            and can't be recovered. All data stored on instance store volumes is
+            permanently lost. For more information, see [How instance
+            termination
+        works](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-termination-works.html).
 
             Before you terminate an instance, ensure that you have backed up all
             data that you need to retain after the termination to persistent
@@ -11438,13 +11380,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         **Restrictions**
 
         - You can delete up to 25 fleets of type `instant` in a single request.
-
         - You can delete up to 100 fleets of type `maintain` or `request` in a
           single request.
-
         - You can delete up to 125 fleets in a single request, provided you do
           not exceed the quota for each fleet type, as specified above.
-
         - If you exceed the specified number of fleets to delete, no fleets are
           deleted.
 
@@ -11946,11 +11885,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Delete an IPAM pool.
 
         Note:
-            You cannot delete an IPAM pool if there are allocations in it or CIDRs
-            provisioned to it. To release allocations, see
-            [ReleaseIpamPoolAllocation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ReleaseIpamPoolAllocation.html).
+            You cannot delete an IPAM pool if there are allocations in it or
+            CIDRs provisioned to it. To release allocations, see
+        [ReleaseIpamPoolAllocation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ReleaseIpamPoolAllocation.html).
             To deprovision pool CIDRs, see
-            [DeprovisionIpamPoolCidr](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeprovisionIpamPoolCidr.html).
+        [DeprovisionIpamPoolCidr](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeprovisionIpamPoolCidr.html).
 
         For more information, see [Delete a
         pool](https://docs.aws.amazon.com/vpc/latest/ipam/delete-pool-ipam.html)
@@ -12461,7 +12400,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput`.
+            An instance of
+        `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput`.
         """
 
     async def delete_local_gateway_route_table_virtual_interface_group_association(
@@ -13343,9 +13283,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Route server supports the follow route table types:
 
         - VPC route tables not associated with subnets
-
         - Subnet route tables
-
         - Internet gateway route tables
 
         Route server does not support route tables associated with virtual
@@ -13452,9 +13390,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         must meet these requirements:
 
         - Have an elastic network interface in the VPC
-
         - Support BGP (Border Gateway Protocol)
-
         - Can initiate BGP sessions
 
         Args:
@@ -14539,7 +14475,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DeleteTransitGatewayNetworkFunctionAttachmentOutput`.
+            An instance of
+            `DeleteTransitGatewayNetworkFunctionAttachmentOutput`.
         """
 
     async def delete_transit_gateway_network_function_attachment(
@@ -15166,7 +15103,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput`.
+            An instance of
+            `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput`.
         """
 
     async def delete_virtual_edge_network_gateway_allowed_advertisement(
@@ -15310,7 +15248,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput`.
+            An instance of
+            `DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput`.
         """
 
     async def delete_virtual_edge_network_gateway_route_table_association(
@@ -15490,7 +15429,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         """
         Delete a VPC Block Public Access (BPA) exclusion. A VPC BPA exclusion is
         a mode that can be applied to a single VPC or subnet that exempts it
-        from the account's BPA mode and will allow bidirectional or egress-only
+        from the account’s BPA mode and will allow bidirectional or egress-only
         access. You can create BPA exclusions for VPCs and subnets even when BPA
         is not enabled on the account to ensure that there is no traffic
         disruption to the exclusions when VPC BPA is turned on. To learn more
@@ -15731,10 +15670,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         """
         Deletes a VPC peering connection. Either the owner of the requester VPC
         or the owner of the accepter VPC can delete the VPC peering connection
-        if it's in the `active` state. The owner of the requester VPC can
-        delete a VPC peering connection in the `pending-acceptance` state. You
-        cannot delete a VPC peering connection that's in the `failed` or
-        `rejected` state.
+        if it's in the `active` state. The owner of the requester VPC can delete
+        a VPC peering connection in the `pending-acceptance` state. You cannot
+        delete a VPC peering connection that's in the `failed` or `rejected`
+        state.
 
         Args:
             plugins:
@@ -15919,9 +15858,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> DeleteVpnGatewayOutput:
         """
         Deletes the specified virtual private gateway. You must first detach the
-        virtual private gateway from the VPC. Note that you don't need to
-        delete the virtual private gateway if you plan to delete and recreate
-        the VPN connection between your VPC and your network.
+        virtual private gateway from the VPC. Note that you don't need to delete
+        the virtual private gateway if you plan to delete and recreate the VPN
+        connection between your VPC and your network.
 
         Args:
             plugins:
@@ -16159,17 +16098,15 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         When deregistering an EBS-backed AMI, you can optionally delete its
         associated snapshots at the same time. However, if a snapshot is
-        associated with multiple AMIs, it won't be deleted even if specified
-        for deletion, although the AMI will still be deregistered.
+        associated with multiple AMIs, it won't be deleted even if specified for
+        deletion, although the AMI will still be deregistered.
 
         Deregistering an AMI does not delete the following:
 
         - Instances already launched from the AMI. You'll continue to incur
           usage costs for the instances until you terminate them.
-
         - For EBS-backed AMIs: Snapshots that are associated with multiple AMIs.
           You'll continue to incur snapshot storage costs.
-
         - For instance store-backed AMIs: The files uploaded to Amazon S3 during
           AMI creation. You'll continue to incur S3 storage costs.
 
@@ -16231,7 +16168,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DeregisterInstanceEventNotificationAttributesOutput`.
+            An instance of
+            `DeregisterInstanceEventNotificationAttributesOutput`.
         """
 
     async def deregister_instance_event_notification_attributes(
@@ -16278,7 +16216,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DeregisterTransitGatewayMulticastGroupMembersOutput`.
+            An instance of
+            `DeregisterTransitGatewayMulticastGroupMembersOutput`.
         """
 
     async def deregister_transit_gateway_multicast_group_members(
@@ -16325,7 +16264,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DeregisterTransitGatewayMulticastGroupSourcesOutput`.
+            An instance of
+            `DeregisterTransitGatewayMulticastGroupSourcesOutput`.
         """
 
     async def deregister_transit_gateway_multicast_group_sources(
@@ -16363,28 +16303,23 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         are the supported account attributes:
 
         - `default-vpc`: The ID of the default VPC for your account, or `none`.
-
         - `max-instances`: This attribute is no longer supported. The returned
           value does not reflect your actual vCPU limit for running On-Demand
           Instances. For more information, see [On-Demand Instance
-          Limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html#ec2-on-demand-instances-limits)
+        Limits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html#ec2-on-demand-instances-limits)
           in the *Amazon Elastic Compute Cloud User Guide*.
-
         - `max-elastic-ips`: The maximum number of Elastic IP addresses that you
           can allocate.
-
         - `supported-platforms`: This attribute is deprecated.
-
         - `vpc-max-elastic-ips`: The maximum number of Elastic IP addresses that
           you can allocate.
-
         - `vpc-max-security-groups-per-interface`: The maximum number of
           security groups that you can assign to a network interface.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -16764,13 +16699,12 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         The following resource types support longer IDs: `bundle` |
         `conversion-task` | `customer-gateway` | `dhcp-options` |
         `elastic-ip-allocation` | `elastic-ip-association` | `export-task` |
-        `flow-log` | `image` | `import-task` | `instance` |
-        `internet-gateway` | `network-acl` | `network-acl-association` |
-        `network-interface` | `network-interface-attachment` | `prefix-list`
-        | `reservation` | `route-table` | `route-table-association` |
-        `security-group` | `snapshot` | `subnet` |
-        `subnet-cidr-block-association` | `volume` | `vpc` |
-        `vpc-cidr-block-association` | `vpc-endpoint` |
+        `flow-log` | `image` | `import-task` | `instance` | `internet-gateway` |
+        `network-acl` | `network-acl-association` | `network-interface` |
+        `network-interface-attachment` | `prefix-list` | `reservation` |
+        `route-table` | `route-table-association` | `security-group` |
+        `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
+        `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
         `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`.
 
         Args:
@@ -16818,10 +16752,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - The instance-level status is derived from all application status
           checks with the aggregation setting set to `included`.
-
         - Use `DescribeApplicationStatusChecks` to view the configuration of
           individual checks.
-
         - Use `EnableApplicationStatusCheckSuppression` to temporarily suppress
           health check results from affecting the instance-level status.
 
@@ -16872,8 +16804,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         parameters.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary.
+            The order of the elements in the response, including those within
+            nested structures, might vary.
 
         Args:
             plugins:
@@ -16924,7 +16856,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - If you do not specify any application status check IDs, all checks in
           your account are returned.
-
         - Use `DescribeApplicationStatus` to see the actual health status of
           instances.
 
@@ -16979,9 +16910,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon EC2 User Guide*.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -17035,7 +16966,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeAwsNetworkPerformanceMetricSubscriptionsOutput`.
+            An instance of
+            `DescribeAwsNetworkPerformanceMetricSubscriptionsOutput`.
         """
 
     async def describe_aws_network_performance_metric_subscriptions(
@@ -17152,13 +17084,14 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             Completed bundle tasks are listed for only a limited time. If your
-            bundle task is no longer in the list, you can still register an AMI from
-            it. Just use `RegisterImage` with the Amazon S3 bucket name and image
-            manifest name you provided to the bundle task.
+            bundle task is no longer in the list, you can still register an AMI
+            from it. Just use `RegisterImage` with the Amazon S3 bucket name and
+            image manifest name you provided to the bundle task.
+
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -18208,7 +18141,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeCapacityReservationCancellationQuotesOutput`.
+            An instance of
+            `DescribeCapacityReservationCancellationQuotesOutput`.
         """
 
     async def describe_capacity_reservation_cancellation_quotes(
@@ -18608,13 +18542,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             The Amazon EC2 API follows an eventual consistency model due to the
-            distributed nature of the system supporting it. As a result, when you
-            call the DescribeCapacityReservationTopology API command immediately
-            after launching instances, the response might return a `null` value for
-            `capacityBlockId` because the data might not have fully propagated
-            across all subsystems. For more information, see [Eventual consistency
-            in the Amazon EC2
-            API](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html)
+            distributed nature of the system supporting it. As a result, when
+            you call the DescribeCapacityReservationTopology API command
+            immediately after launching instances, the response might return a
+            `null` value for `capacityBlockId` because the data might not have
+            fully propagated across all subsystems. For more information, see
+            [Eventual consistency in the Amazon EC2
+        API](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html)
             in the *Amazon EC2 Developer Guide*.
 
         For more information, see [Amazon EC2
@@ -20864,8 +20798,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             Currently, `DescribeFleetInstances` does not support fleets of type
-            `instant`. Instead, use `DescribeFleets`, specifying the `instant` fleet
-            ID in the request.
+            `instant`. Instead, use `DescribeFleets`, specifying the `instant`
+            fleet ID in the request.
 
         For more information, see [Describe your EC2
         Fleet](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-ec2-fleet.html#monitor-ec2-fleet)
@@ -20913,8 +20847,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Describes the specified EC2 Fleet or all of your EC2 Fleets.
 
         Warning:
-            If a fleet is of type `instant`, you must specify the fleet ID in the
-            request, otherwise the fleet does not appear in the response.
+            If a fleet is of type `instant`, you must specify the fleet ID in
+            the request, otherwise the fleet does not appear in the response.
 
         For more information, see [Describe your EC2
         Fleet](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-ec2-fleet.html#monitor-ec2-fleet)
@@ -21745,13 +21679,12 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         The following resource types support longer IDs: `bundle` |
         `conversion-task` | `customer-gateway` | `dhcp-options` |
         `elastic-ip-allocation` | `elastic-ip-association` | `export-task` |
-        `flow-log` | `image` | `import-task` | `instance` |
-        `internet-gateway` | `network-acl` | `network-acl-association` |
-        `network-interface` | `network-interface-attachment` | `prefix-list`
-        | `reservation` | `route-table` | `route-table-association` |
-        `security-group` | `snapshot` | `subnet` |
-        `subnet-cidr-block-association` | `volume` | `vpc` |
-        `vpc-cidr-block-association` | `vpc-endpoint` |
+        `flow-log` | `image` | `import-task` | `instance` | `internet-gateway` |
+        `network-acl` | `network-acl-association` | `network-interface` |
+        `network-interface-attachment` | `prefix-list` | `reservation` |
+        `route-table` | `route-table-association` | `security-group` |
+        `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
+        `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
         `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`.
 
         These settings apply to the principal specified in the request. They do
@@ -21805,13 +21738,12 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         The following resource types support longer IDs: `bundle` |
         `conversion-task` | `customer-gateway` | `dhcp-options` |
         `elastic-ip-allocation` | `elastic-ip-association` | `export-task` |
-        `flow-log` | `image` | `import-task` | `instance` |
-        `internet-gateway` | `network-acl` | `network-acl-association` |
-        `network-interface` | `network-interface-attachment` | `prefix-list`
-        | `reservation` | `route-table` | `route-table-association` |
-        `security-group` | `snapshot` | `subnet` |
-        `subnet-cidr-block-association` | `volume` | `vpc` |
-        `vpc-cidr-block-association` | `vpc-endpoint` |
+        `flow-log` | `image` | `import-task` | `instance` | `internet-gateway` |
+        `network-acl` | `network-acl-association` | `network-interface` |
+        `network-interface-attachment` | `prefix-list` | `reservation` |
+        `route-table` | `route-table-association` | `security-group` |
+        `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
+        `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
         `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`.
 
         These settings apply to the IAM user who makes the request; they do not
@@ -21866,9 +21798,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         only one attribute at a time.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -22055,10 +21987,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Warning:
             We strongly recommend using only paginated requests. Unpaginated
             requests are susceptible to throttling and timeouts.
+
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -23409,9 +23342,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Availability Zone, the call works normally.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -23560,10 +23493,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Warning:
             We strongly recommend using only paginated requests. Unpaginated
             requests are susceptible to throttling and timeouts.
+
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -24053,34 +23987,30 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         - **Status checks** - Amazon EC2 performs status checks on running EC2
           instances to identify hardware and software issues. For more
           information, see [Status checks for your
-          instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html)
+        instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html)
           and [Troubleshoot instances with failed status
-          checks](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstances.html)
+        checks](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstances.html)
           in the *Amazon EC2 User Guide*.
-
         - **Application status checks** - Amazon EC2 reports application-level
           health status for instances, indicating whether applications running
           on the instance are functioning properly.
-
         - **Performance status checks** - Amazon EC2 monitors for hardware
           issues that affect the performance of accelerated computing instances
           without making the instance unreachable. Performance status checks run
           only on supported accelerated instance types. For more information,
           see [Status checks for your
-          instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html)
+        instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html)
           in the *Amazon EC2 User Guide*.
-
         - **Scheduled events** - Amazon EC2 can schedule events (such as reboot,
           stop, or terminate) for your instances related to hardware issues,
           software updates, or system maintenance. For more information, see
           [Scheduled events for your
-          instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html)
+        instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html)
           in the *Amazon EC2 User Guide*.
-
         - **Instance state** - You can manage your instances from the moment you
           launch them through their termination. For more information, see
           [Instance
-          lifecycle](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)
+        lifecycle](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)
           in the *Amazon EC2 User Guide*.
 
         The Amazon EC2 API follows an eventual consistency model. This means
@@ -24092,9 +24022,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon EC2 Developer Guide*.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -24363,13 +24293,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             The Amazon EC2 API follows an eventual consistency model due to the
-            distributed nature of the system supporting it. As a result, when you
-            call the DescribeInstanceTopology API command immediately after
+            distributed nature of the system supporting it. As a result, when
+            you call the DescribeInstanceTopology API command immediately after
             launching instances, the response might return a `null` value for
             `capacityBlockId` because the data might not have fully propagated
-            across all subsystems. For more information, see [Eventual consistency
-            in the Amazon EC2
-            API](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html)
+            across all subsystems. For more information, see [Eventual
+            consistency in the Amazon EC2
+        API](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html)
             in the *Amazon EC2 Developer Guide*.
 
         For more information, see [Amazon EC2
@@ -24960,7 +24890,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeIpamExternalResourceVerificationTokensOutput`.
+            An instance of
+            `DescribeIpamExternalResourceVerificationTokensOutput`.
         """
 
     async def describe_ipam_external_resource_verification_tokens(
@@ -25102,10 +25033,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         to narrow the results.
 
         Note:
-            This action returns only allocations directly owned by you. To view all
-            allocations in a pool you own or that has been shared with you,
+            This action returns only allocations directly owned by you. To view
+            all allocations in a pool you own or that has been shared with you,
             including allocations owned by other accounts, use
-            [GetIpamPoolAllocations](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetIpamPoolAllocations.html).
+        [GetIpamPoolAllocations](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetIpamPoolAllocations.html).
 
         Args:
             plugins:
@@ -26568,7 +26499,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput`.
+            An instance of
+        `DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput`.
         """
 
     async def describe_local_gateway_route_table_virtual_interface_group_associations(
@@ -26694,7 +26626,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeLocalGatewayRouteTableVpcAssociationsOutput`.
+            An instance of
+            `DescribeLocalGatewayRouteTableVpcAssociationsOutput`.
         """
 
     async def describe_local_gateway_route_table_vpc_associations(
@@ -28255,7 +28188,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeNetworkingFlexCostAllocationPolicyAssociationsOutput`.
+            An instance of
+            `DescribeNetworkingFlexCostAllocationPolicyAssociationsOutput`.
         """
 
     async def describe_networking_flex_cost_allocation_policy_associations(
@@ -29237,8 +29171,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Note:
             To describe a specific placement group that is *shared* with your
             account, you must specify the ID of the placement group using the
-            `GroupId` parameter. Specifying the name of a *shared* placement group
-            using the `GroupNames` parameter will result in an error.
+            `GroupId` parameter. Specifying the name of a *shared* placement
+            group using the `GroupNames` parameter will result in an error.
 
         For more information, see [Placement
         groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html)
@@ -29402,13 +29336,12 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         The following resource types support longer IDs: `bundle` |
         `conversion-task` | `customer-gateway` | `dhcp-options` |
         `elastic-ip-allocation` | `elastic-ip-association` | `export-task` |
-        `flow-log` | `image` | `import-task` | `instance` |
-        `internet-gateway` | `network-acl` | `network-acl-association` |
-        `network-interface` | `network-interface-attachment` | `prefix-list`
-        | `reservation` | `route-table` | `route-table-association` |
-        `security-group` | `snapshot` | `subnet` |
-        `subnet-cidr-block-association` | `volume` | `vpc` |
-        `vpc-cidr-block-association` | `vpc-endpoint` |
+        `flow-log` | `image` | `import-task` | `instance` | `internet-gateway` |
+        `network-acl` | `network-acl-association` | `network-interface` |
+        `network-interface-attachment` | `prefix-list` | `reservation` |
+        `route-table` | `route-table-association` | `security-group` |
+        `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` |
+        `vpc` | `vpc-cidr-block-association` | `vpc-endpoint` |
         `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`.
 
         Args:
@@ -29640,9 +29573,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon Web Services Account Management Reference Guide*.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -29808,9 +29741,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon EC2 User Guide*.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -29868,19 +29801,19 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         As a buyer, you specify the configuration of the Reserved Instance to
         purchase, and the Marketplace matches what you're searching for with
-        what's available. The Marketplace first sells the lowest priced
-        Reserved Instances to you, and continues to sell available Reserved
-        Instance listings to you until your demand is met. You are charged based
-        on the total price of all of the listings that you purchase.
+        what's available. The Marketplace first sells the lowest priced Reserved
+        Instances to you, and continues to sell available Reserved Instance
+        listings to you until your demand is met. You are charged based on the
+        total price of all of the listings that you purchase.
 
         For more information, see [Sell in the Reserved Instance
         Marketplace](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html)
         in the *Amazon EC2 User Guide*.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -29934,9 +29867,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon EC2 User Guide*.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -30068,9 +30001,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon EC2 User Guide*.
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -30316,9 +30249,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         must meet these requirements:
 
         - Have an elastic network interface in the VPC
-
         - Support BGP (Border Gateway Protocol)
-
         - Can initiate BGP sessions
 
         For more information see [Dynamic routing in your VPC with VPC Route
@@ -30446,9 +30377,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Route server supports the follow route table types:
 
         - VPC route tables not associated with subnets
-
         - Subnet route tables
-
         - Internet gateway route tables
 
         Route server does not support route tables associated with virtual
@@ -32895,10 +32824,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         - *public*: The owner of the snapshot granted create volume permissions
           for the snapshot to the `all` group. All Amazon Web Services accounts
           have create volume permissions for these snapshots.
-
         - *explicit*: The owner of the snapshot granted create volume
           permissions to a specific Amazon Web Services account.
-
         - *implicit*: An Amazon Web Services account has implicit create volume
           permissions for all snapshots it owns.
 
@@ -33918,8 +33845,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> DescribeStoreImageTasksOutput:
         """
         Describes the progress of the AMI store tasks. You can describe the
-        store tasks for specified AMIs. If you don't specify the AMIs, you get
-        a paginated list of store tasks from the last 31 days.
+        store tasks for specified AMIs. If you don't specify the AMIs, you get a
+        paginated list of store tasks from the last 31 days.
 
         For each AMI task, the response indicates if the task is `InProgress`,
         `Completed`, or `Failed`. For tasks `InProgress`, the response shows the
@@ -34306,10 +34233,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Warning:
             We strongly recommend using only paginated requests. Unpaginated
             requests are susceptible to throttling and timeouts.
+
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -35319,7 +35247,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeTransitGatewayNetworkFunctionAttachmentsOutput`.
+            An instance of
+            `DescribeTransitGatewayNetworkFunctionAttachmentsOutput`.
         """
 
     async def describe_transit_gateway_network_function_attachments(
@@ -35601,7 +35530,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeTransitGatewayRouteTableAnnouncementsOutput`.
+            An instance of
+            `DescribeTransitGatewayRouteTableAnnouncementsOutput`.
         """
 
     async def describe_transit_gateway_route_table_announcements(
@@ -36415,7 +36345,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeVerifiedAccessInstanceLoggingConfigurationsOutput`.
+            An instance of
+            `DescribeVerifiedAccessInstanceLoggingConfigurationsOutput`.
         """
 
     async def describe_verified_access_instance_logging_configurations(
@@ -36773,7 +36704,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput`.
+            An instance of
+            `DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput`.
         """
 
     async def describe_virtual_edge_network_gateway_allowed_advertisements(
@@ -37021,7 +36953,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput`.
+            An instance of
+            `DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput`.
         """
 
     async def describe_virtual_edge_network_gateway_route_table_associations(
@@ -37314,7 +37247,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput`.
+            An instance of
+            `DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput`.
         """
 
     async def describe_virtual_edge_network_gateway_route_table_fib(
@@ -37447,7 +37381,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput`.
+            An instance of
+            `DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput`.
         """
 
     async def describe_virtual_edge_network_gateway_route_table_rib(
@@ -38446,10 +38381,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Warning:
             We strongly recommend using only paginated requests. Unpaginated
             requests are susceptible to throttling and timeouts.
+
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -38928,9 +38864,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         I/O.)
 
         Note:
-            The order of the elements in the response, including those within nested
-            structures, might vary. Applications should not assume the elements
-            appear in a particular order.
+            The order of the elements in the response, including those within
+            nested structures, might vary. Applications should not assume the
+            elements appear in a particular order.
 
         Args:
             plugins:
@@ -39085,7 +39021,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         """
         Describe VPC Block Public Access (BPA) exclusions. A VPC BPA exclusion
         is a mode that can be applied to a single VPC or subnet that exempts it
-        from the account's BPA mode and will allow bidirectional or egress-only
+        from the account’s BPA mode and will allow bidirectional or egress-only
         access. You can create BPA exclusions for VPCs and subnets even when BPA
         is not enabled on the account to ensure that there is no traffic
         disruption to the exclusions when VPC BPA is turned on. To learn more
@@ -41173,8 +41109,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         detached from an instance, the product code is no longer associated with
         the instance.
 
-        You can't detach or force detach volumes that are attached to Amazon
-        Web Services-managed resources. Attempting to do this results in the
+        You can't detach or force detach volumes that are attached to Amazon Web
+        Services-managed resources. Attempting to do this results in the
         `UnsupportedOperationException` exception.
 
         For more information, see [Detach an Amazon EBS
@@ -41323,8 +41259,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             The Allowed AMIs feature does not restrict the AMIs owned by your
-            account. Regardless of the criteria you set, the AMIs created by your
-            account will always be discoverable and usable by users in your account.
+            account. Regardless of the criteria you set, the AMIs created by
+            your account will always be discoverable and usable by users in your
+            account.
 
         For more information, see [Control the discovery and use of AMIs in
         Amazon EC2 with Allowed
@@ -41430,7 +41367,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DisableAwsNetworkPerformanceMetricSubscriptionOutput`.
+            An instance of
+            `DisableAwsNetworkPerformanceMetricSubscriptionOutput`.
         """
 
     async def disable_aws_network_performance_metric_subscription(
@@ -41681,8 +41619,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         fast launch again.
 
         Note:
-            You can only change these settings for Windows AMIs that you own or that
-            have been shared with you.
+            You can only change these settings for Windows AMIs that you own or
+            that have been shared with you.
 
         Args:
             plugins:
@@ -41928,7 +41866,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         If you chose to include a 24-hour cooldown period when you enabled
         deregistration protection for the AMI, then, when you disable
-        deregistration protection, you won't immediately be able to deregister
+        deregistration protection, you won’t immediately be able to deregister
         the AMI.
 
         For more information, see [Protect an Amazon EC2 AMI from
@@ -42140,9 +42078,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Route server supports the follow route table types:
 
         - VPC route tables not associated with subnets
-
         - Subnet route tables
-
         - Internet gateway route tables
 
         Route server does not support route tables associated with virtual
@@ -42247,12 +42183,12 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         snapshots in that Region.
 
         Warning:
-            Enabling block public access for snapshots in *block-all-sharing* mode
-            does not change the permissions for snapshots that are already publicly
-            shared. Instead, it prevents these snapshots from be publicly visible
-            and publicly accessible. Therefore, the attributes for these snapshots
-            still indicate that they are publicly shared, even though they are not
-            publicly available.
+            Enabling block public access for snapshots in *block-all-sharing*
+            mode does not change the permissions for snapshots that are already
+            publicly shared. Instead, it prevents these snapshots from be
+            publicly visible and publicly accessible. Therefore, the attributes
+            for these snapshots still indicate that they are publicly shared,
+            even though they are not publicly available.
 
             If you disable block public access , these snapshots will become
             publicly available again.
@@ -42498,9 +42434,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         conditions are met:
 
         - Network interface has a `publicDualStackDnsName` publicDnsName
-
         - Public IPv4 address is the primary public IPv4 address
-
         - Network interface only has one remaining public IPv4 address
 
         Args:
@@ -42551,10 +42485,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         - You must specify either `TargetTagAssociations` or `InstanceIds`, but
           not both. Specifying both results in an `InvalidParameterCombination`
           error.
-
         - The application status check must already exist and belong to your
           account.
-
         - Tag keys must not be blank.
 
         Args:
@@ -42652,11 +42584,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         following happens:
 
         - The route that was automatically added for the VPC is deleted
-
         - All active client connections are terminated
-
         - New client connections are disallowed
-
         - The Client VPN endpoint's status changes to `pending-associate`
 
         Args:
@@ -43050,7 +42979,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `DisassociateNetworkingFlexCostAllocationPolicyOutput`.
+            An instance of
+            `DisassociateNetworkingFlexCostAllocationPolicyOutput`.
         """
 
     async def disassociate_networking_flex_cost_allocation_policy(
@@ -43185,9 +43115,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         """
         Disassociates a security group from a VPC. You cannot disassociate the
         security group if any Elastic network interfaces in the associated VPC
-        are still associated with the security group. Note that the
-        disassociation is asynchronous and you can check the status of the
-        request with
+        are still associated with the security group.
+
+        Note that the disassociation is asynchronous and you can check the
+        status of the request with
         [DescribeSecurityGroupVpcAssociations](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeSecurityGroupVpcAssociations.html).
 
         Args:
@@ -43558,14 +43489,15 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
           The purpose of `audit-mode` is to indicate which AMIs will be affected
           when Allowed AMIs is `enabled`. In `audit-mode`, each AMI displays
-          either `"ImageAllowed": true` or `"ImageAllowed": false` to indicate
+          either `\"ImageAllowed\": true` or `\"ImageAllowed\": false` to indicate
           whether the AMI will be discoverable and available to users in the
           account when Allowed AMIs is enabled.
 
         Note:
             The Allowed AMIs feature does not restrict the AMIs owned by your
-            account. Regardless of the criteria you set, the AMIs created by your
-            account will always be discoverable and usable by users in your account.
+            account. Regardless of the criteria you set, the AMIs created by
+            your account will always be discoverable and usable by users in your
+            account.
 
         For more information, see [Control the discovery and use of AMIs in
         Amazon EC2 with Allowed
@@ -43617,10 +43549,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         instance-level application status. The following rules apply:
 
         - You can specify a maximum of 100 instance IDs for each request.
-
         - Use `DisableApplicationStatusCheckSuppression` to resume normal health
           check reporting.
-
         - If you do not specify `DurationSeconds`, suppression continues
           indefinitely until you call
           `DisableApplicationStatusCheckSuppression`.
@@ -43679,7 +43609,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `EnableAwsNetworkPerformanceMetricSubscriptionOutput`.
+            An instance of
+            `EnableAwsNetworkPerformanceMetricSubscriptionOutput`.
         """
 
     async def enable_aws_network_performance_metric_subscription(
@@ -43939,8 +43870,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         depending on your settings for launch frequency.
 
         Note:
-            You can only change these settings for Windows AMIs that you own or that
-            have been shared with you.
+            You can only change these settings for Windows AMIs that you own or
+            that have been shared with you.
 
         Args:
             plugins:
@@ -44465,7 +44396,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `EnableReachabilityAnalyzerOrganizationSharingOutput`.
+            An instance of
+            `EnableReachabilityAnalyzerOrganizationSharingOutput`.
         """
 
     async def enable_reachability_analyzer_organization_sharing(
@@ -44604,15 +44536,16 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         remain publicly shared, depending on the **State** that you specify.
 
         Warning:
-            Enabling block public access for snapshots in *block all sharing* mode
-            does not change the permissions for snapshots that are already publicly
-            shared. Instead, it prevents these snapshots from be publicly visible
-            and publicly accessible. Therefore, the attributes for these snapshots
-            still indicate that they are publicly shared, even though they are not
-            publicly available.
+            Enabling block public access for snapshots in *block all sharing*
+            mode does not change the permissions for snapshots that are already
+            publicly shared. Instead, it prevents these snapshots from be
+            publicly visible and publicly accessible. Therefore, the attributes
+            for these snapshots still indicate that they are publicly shared,
+            even though they are not publicly available.
 
-            If you later disable block public access or change the mode to *block
-            new sharing*, these snapshots will become publicly available again.
+            If you later disable block public access or change the mode to
+            *block new sharing*, these snapshots will become publicly available
+            again.
 
         For more information, see [Block public access for
         snapshots](https://docs.aws.amazon.com/ebs/latest/userguide/block-public-access-snapshots.html)
@@ -44907,7 +44840,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `ExportClientVpnClientCertificateRevocationListOutput`.
+            An instance of
+            `ExportClientVpnClientCertificateRevocationListOutput`.
         """
 
     async def export_client_vpn_client_certificate_revocation_list(
@@ -45095,7 +45029,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `ExportVerifiedAccessInstanceClientConfigurationOutput`.
+            An instance of
+            `ExportVerifiedAccessInstanceClientConfigurationOutput`.
         """
 
     async def export_verified_access_instance_client_configuration(
@@ -45146,7 +45081,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
           Zone. The following attached volumes are not failed over:
 
           - Volumes that are not Multi-AZ volumes.
-
           - Multi-AZ volumes whose standby replica is in the instance's
             Availability Zone.
 
@@ -45244,8 +45178,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             The Allowed AMIs feature does not restrict the AMIs owned by your
-            account. Regardless of the criteria you set, the AMIs created by your
-            account will always be discoverable and usable by users in your account.
+            account. Regardless of the criteria you set, the AMIs created by
+            your account will always be discoverable and usable by users in your
+            account.
 
         For more information, see [Control the discovery and use of AMIs in
         Amazon EC2 with Allowed
@@ -46560,19 +46495,16 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         do the following:
 
         - Create a table in Athena that maps fields to a custom log format
-
         - Create a Lambda function that updates the table with new partitions on
           a daily, weekly, or monthly basis
-
         - Create a table partitioned between two timestamps in the past
-
         - Create a set of named queries in Athena that you can use to get
           started quickly
 
         Note:
-            `GetFlowLogsIntegrationTemplate` does not support integration between
-            Amazon Web Services Transit Gateway Flow Logs or Amazon Web Services
-            Cloud WAN Flow Logs and Amazon Athena.
+            `GetFlowLogsIntegrationTemplate` does not support integration
+            between Amazon Web Services Transit Gateway Flow Logs or Amazon Web
+            Services Cloud WAN Flow Logs and Amazon Athena.
 
         Args:
             plugins:
@@ -46981,7 +46913,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> GetInstanceMetadataDefaultsOutput:
         """
         Gets the default instance metadata service (IMDS) settings that are set
-        at the account level in the specified Amazon Web Services  Region.
+        at the account level in the specified Amazon Web Services Region.
 
         For more information, see [Order of precedence for instance metadata
         options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html#instance-metadata-options-order-of-precedence)
@@ -47909,11 +47841,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             If you use this action after
-            [AllocateIpamPoolCidr](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AllocateIpamPoolCidr.html)
+        [AllocateIpamPoolCidr](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AllocateIpamPoolCidr.html)
             or
-            [ReleaseIpamPoolAllocation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ReleaseIpamPoolAllocation.html),
+        [ReleaseIpamPoolAllocation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ReleaseIpamPoolAllocation.html),
             note that all EC2 API actions follow an [eventual
-            consistency](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html)
+        consistency](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html)
             model.
 
         Args:
@@ -48374,7 +48306,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Production environment:
 
         - vpc-prod-web (10.1.0.0/16) - tagged env=prod
-
         - vpc-prod-db (10.2.0.0/16) - tagged env=prod
 
         Resolver rule: Include all VPCs tagged env=prod
@@ -49143,7 +49074,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `GetNetworkingFlexCostAllocationPolicyVersionsOutput`.
+            An instance of
+            `GetNetworkingFlexCostAllocationPolicyVersionsOutput`.
         """
 
     async def get_networking_flex_cost_allocation_policy_versions(
@@ -49191,7 +49123,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `GetNetworkInsightsAccessScopeAnalysisFindingsOutput`.
+            An instance of
+            `GetNetworkInsightsAccessScopeAnalysisFindingsOutput`.
         """
 
     async def get_network_insights_access_scope_analysis_findings(
@@ -49598,9 +49531,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Route server supports the follow route table types:
 
         - VPC route tables not associated with subnets
-
         - Subnet route tables
-
         - Internet gateway route tables
 
         Route server does not support route tables associated with virtual
@@ -49668,9 +49599,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Route server supports the follow route table types:
 
         - VPC route tables not associated with subnets
-
         - Subnet route tables
-
         - Internet gateway route tables
 
         Route server does not support route tables associated with virtual
@@ -51412,7 +51341,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `ImportClientVpnClientCertificateRevocationListOutput`.
+            An instance of
+            `ImportClientVpnClientCertificateRevocationListOutput`.
         """
 
     async def import_client_vpn_client_certificate_revocation_list(
@@ -51448,22 +51378,22 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> ImportImageOutput:
         """
         Note:
-            To import your virtual machines (VMs) with a console-based experience,
-            you can use the *Import virtual machine images to Amazon Web Services*
-            template in the [Migration Hub Orchestrator
-            console](https://console.aws.amazon.com/migrationhub/orchestrator). For
-            more information, see the [*Migration Hub Orchestrator User
-            Guide*](https://docs.aws.amazon.com/migrationhub-orchestrator/latest/userguide/import-vm-images.html)
-            .
+            To import your virtual machines (VMs) with a console-based
+            experience, you can use the *Import virtual machine images to Amazon
+            Web Services* template in the [Migration Hub Orchestrator
+            console](https://console.aws.amazon.com/migrationhub/orchestrator).
+            For more information, see the [*Migration Hub Orchestrator User
+        Guide*](https://docs.aws.amazon.com/migrationhub-orchestrator/latest/userguide/import-vm-images.html).
 
         Import single or multi-volume disk images or EBS snapshots into an
         Amazon Machine Image (AMI).
 
         Warning:
-            Amazon Web Services VM Import/Export strongly recommends specifying a
-            value for either the `--license-type` or `--usage-operation` parameter
-            when you create a new VM Import task. This ensures your operating system
-            is licensed appropriately and your billing is optimized.
+            Amazon Web Services VM Import/Export strongly recommends specifying
+            a value for either the `--license-type` or `--usage-operation`
+            parameter when you create a new VM Import task. This ensures your
+            operating system is licensed appropriately and your billing is
+            optimized.
 
         For more information, see [Importing a VM as an image using VM
         Import/Export](https://docs.aws.amazon.com/vm-import/latest/userguide/vmimport-image-import.html)
@@ -51510,10 +51440,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         """
         Note:
             We recommend that you use the
-            [`ImportImage`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportImage.html)
-            API instead. For more information, see [Importing a VM as an image using
-            VM
-            Import/Export](https://docs.aws.amazon.com/vm-import/latest/userguide/vmimport-image-import.html)
+        [`ImportImage`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ImportImage.html)
+            API instead. For more information, see [Importing a VM as an image
+            using VM
+        Import/Export](https://docs.aws.amazon.com/vm-import/latest/userguide/vmimport-image-import.html)
             in the *VM Import/Export User Guide*.
 
         Creates an import instance task using metadata from the specified disk
@@ -51662,9 +51592,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> ImportVolumeOutput:
         """
         Note:
-            This API action supports only single-volume VMs. To import multi-volume
-            VMs, use ImportImage instead. To import a disk to a snapshot, use
-            ImportSnapshot instead.
+            This API action supports only single-volume VMs. To import
+            multi-volume VMs, use ImportImage instead. To import a disk to a
+            snapshot, use ImportSnapshot instead.
 
         Creates an import volume task using metadata from the specified disk
         image.
@@ -51989,11 +51919,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - If the snapshot is locked in governance mode, you can modify the lock
           mode and the lock duration or lock expiration date.
-
         - If the snapshot is locked in compliance mode and it is in the
           cooling-off period, you can modify the lock mode and the lock duration
           or lock expiration date.
-
         - If the snapshot is locked in compliance mode and the cooling-off
           period has lapsed, you can only increase the lock duration or extend
           the lock expiration date.
@@ -52139,7 +52067,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         following rules apply:
 
         - The application status check must exist and belong to your account.
-
         - Changes take effect on the next health check interval.
 
         Args:
@@ -52237,17 +52164,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Reservation:
 
         - `assessing` or `scheduled` state - You can modify the tags only.
-
         - `pending` state - You can't modify the Capacity Reservation in any
           way.
-
         - `active` state but still within the commitment duration - You can't
           decrease the instance count or set an end date that is within the
           commitment duration. All other modifications are allowed.
-
         - `active` state with no commitment duration or elapsed commitment
           duration - All modifications are allowed.
-
         - `expired`, `cancelled`, `unsupported`, or `failed` state - You can't
           modify the Capacity Reservation in any way.
 
@@ -52727,14 +52650,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         This request can only be used to modify longer ID settings for resource
         types that are within the opt-in period. Resources currently in their
-        opt-in period include: `bundle` | `conversion-task` |
-        `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-        `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-        `import-task` | `internet-gateway` | `network-acl` |
-        `network-acl-association` | `network-interface` |
-        `network-interface-attachment` | `prefix-list` | `route-table` |
-        `route-table-association` | `security-group` | `subnet` |
-        `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
+        opt-in period include: `bundle` | `conversion-task` | `customer-gateway`
+        | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+        `export-task` | `flow-log` | `image` | `import-task` |
+        `internet-gateway` | `network-acl` | `network-acl-association` |
+        `network-interface` | `network-interface-attachment` | `prefix-list` |
+        `route-table` | `route-table-association` | `security-group` | `subnet`
+        | `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
         | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
         `vpn-gateway`.
 
@@ -52794,14 +52716,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         This request can only be used to modify longer ID settings for resource
         types that are within the opt-in period. Resources currently in their
-        opt-in period include: `bundle` | `conversion-task` |
-        `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
-        `elastic-ip-association` | `export-task` | `flow-log` | `image` |
-        `import-task` | `internet-gateway` | `network-acl` |
-        `network-acl-association` | `network-interface` |
-        `network-interface-attachment` | `prefix-list` | `route-table` |
-        `route-table-association` | `security-group` | `subnet` |
-        `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
+        opt-in period include: `bundle` | `conversion-task` | `customer-gateway`
+        | `dhcp-options` | `elastic-ip-allocation` | `elastic-ip-association` |
+        `export-task` | `flow-log` | `image` | `import-task` |
+        `internet-gateway` | `network-acl` | `network-acl-association` |
+        `network-interface` | `network-interface-attachment` | `prefix-list` |
+        `route-table` | `route-table-association` | `security-group` | `subnet`
+        | `subnet-cidr-block-association` | `vpc` | `vpc-cidr-block-association`
         | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` |
         `vpn-gateway`.
 
@@ -53073,7 +52994,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Note:
             Some instance type options do not support this capability. For more
             information, see [Supported CPU
-            options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cpu-options-supported-instances-values.html)
+        options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cpu-options-supported-instances-values.html)
             in the *Amazon EC2 User Guide*.
 
         Args:
@@ -53318,15 +53239,15 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> ModifyInstanceMetadataDefaultsOutput:
         """
         Modifies the default instance metadata service (IMDS) settings at the
-        account level in the specified Amazon Web Services  Region.
+        account level in the specified Amazon Web Services Region.
 
         Note:
             To remove a parameter's account-level default setting, specify
             `no-preference`. If an account-level setting is cleared with
-            `no-preference`, then the instance launch considers the other instance
-            metadata settings. For more information, see [Order of precedence for
-            instance metadata
-            options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html#instance-metadata-options-order-of-precedence)
+            `no-preference`, then the instance launch considers the other
+            instance metadata settings. For more information, see [Order of
+            precedence for instance metadata
+        options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html#instance-metadata-options-order-of-precedence)
             in the *Amazon EC2 User Guide*.
 
         Args:
@@ -53372,9 +53293,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Modify the instance metadata parameters on a running or stopped
         instance. When you modify the parameters on a stopped instance, they are
         applied when the instance is started. When you modify the parameters on
-        a running instance, the API responds with a state of "pending". After
+        a running instance, the API responds with a state of “pending”. After
         the parameter modifications are successfully applied to the instance,
-        the state of the modifications changes from "pending" to "applied" in
+        the state of the modifications changes from “pending” to “applied” in
         subsequent describe-instances API calls. For more information, see
         [Instance metadata and user
         data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html)
@@ -53469,18 +53390,15 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         the following:
 
         - Modify the affinity between an instance and a [Dedicated
-          Host](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html).
+        Host](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html).
           When affinity is set to `host` and the instance is not associated with
           a specific Dedicated Host, the next time the instance is started, it
           is automatically associated with the host on which it lands. If the
           instance is restarted or rebooted, this relationship persists.
-
         - Change the Dedicated Host with which an instance is associated.
-
         - Change the instance tenancy of an instance.
-
         - Move an instance to or from a [placement
-          group](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html).
+        group](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html).
 
         At least one attribute for affinity, host ID, tenancy, or placement
         group name must be specified in the request. Affinity and tenancy can be
@@ -54468,9 +54386,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Route server supports the follow route table types:
 
         - VPC route tables not associated with subnets
-
         - Subnet route tables
-
         - Internet gateway route tables
 
         Route server does not support route tables associated with virtual
@@ -54748,7 +54664,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         - To modify a subnet on an Outpost rack, set both
           `MapCustomerOwnedIpOnLaunch` and `CustomerOwnedIpv4Pool`. These two
           parameters act as a single attribute.
-
         - To modify a subnet on an Outpost server, set either
           `EnableLniAtDeviceIndex` or `DisableLniAtDeviceIndex`.
 
@@ -54756,10 +54671,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         following:
 
         - [Outpost
-          servers](https://docs.aws.amazon.com/outposts/latest/userguide/how-servers-work.html)
-
+        servers](https://docs.aws.amazon.com/outposts/latest/userguide/how-servers-work.html)
         - [Outpost
-          racks](https://docs.aws.amazon.com/outposts/latest/userguide/how-racks-work.html)
+        racks](https://docs.aws.amazon.com/outposts/latest/userguide/how-racks-work.html)
 
         Args:
             plugins:
@@ -54991,9 +54905,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         attachment. Use this operation to do the following:
 
         - Enable or disable NAT gateway support for the attachment.
-
         - Specify whether the transit gateway installs routes for the NAT CIDRs.
-
         - Replace the NAT gateway rules for the attachment.
 
         Only the owner of the transit gateway can modify the NAT configuration.
@@ -55013,7 +54925,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `ModifyTransitGatewayAttachmentNatConfigurationOutput`.
+            An instance of
+            `ModifyTransitGatewayAttachmentNatConfigurationOutput`.
         """
 
     async def modify_transit_gateway_attachment_nat_configuration(
@@ -55115,7 +55028,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `ModifyTransitGatewayNetworkFunctionAttachmentOutput`.
+            An instance of
+            `ModifyTransitGatewayNetworkFunctionAttachmentOutput`.
         """
 
     async def modify_transit_gateway_network_function_attachment(
@@ -55569,7 +55483,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `ModifyVerifiedAccessInstanceLoggingConfigurationOutput`.
+            An instance of
+            `ModifyVerifiedAccessInstanceLoggingConfigurationOutput`.
         """
 
     async def modify_verified_access_instance_logging_configuration(
@@ -55814,7 +55729,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         """
         Modify VPC Block Public Access (BPA) exclusions. A VPC BPA exclusion is
         a mode that can be applied to a single VPC or subnet that exempts it
-        from the account's BPA mode and will allow bidirectional or egress-only
+        from the account’s BPA mode and will allow bidirectional or egress-only
         access. You can create BPA exclusions for VPCs and subnets even when BPA
         is not enabled on the account to ensure that there is no traffic
         disruption to the exclusions when VPC BPA is turned on.
@@ -56371,11 +56286,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         following migration options are available:
 
         - An existing virtual private gateway to a new virtual private gateway
-
         - An existing virtual private gateway to a transit gateway
-
         - An existing transit gateway to a new transit gateway
-
         - An existing transit gateway to a virtual private gateway
 
         Before you perform the migration to the new gateway, you must configure
@@ -56405,8 +56317,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         If you deleted VPN static routes, you must add the static routes to the
         transit gateway route table.
 
-        After you perform this operation, the VPN endpoint's IP addresses on
-        the Amazon Web Services side and the tunnel options remain intact. Your
+        After you perform this operation, the VPN endpoint's IP addresses on the
+        Amazon Web Services side and the tunnel options remain intact. Your
         Amazon Web Services Site-to-Site VPN connection will be temporarily
         unavailable for a brief period while we provision the new endpoints.
 
@@ -56740,15 +56652,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Amazon Web Services account, and share the following:
 
         - Instance type
-
         - Platform
-
         - Availability Zone
-
         - Tenancy
-
         - Placement group
-
         - Capacity Reservation end time - `At specific time` or `Manually`.
 
         Args:
@@ -57311,8 +57218,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         You can use `RegisterImage` to create an Amazon EBS-backed Linux AMI
         from a snapshot of a root device volume. You specify the snapshot using
-        a block device mapping. You can't set the encryption state of the
-        volume using the block device mapping. If the snapshot is encrypted, or
+        a block device mapping. You can't set the encryption state of the volume
+        using the block device mapping. If the snapshot is encrypted, or
         encryption by default is enabled, the root volume of an instance
         launched from the AMI is encrypted.
 
@@ -57333,13 +57240,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         information](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-billing-info.html)
         in the *Amazon EC2 User Guide*. When creating an AMI from a snapshot,
         the `RegisterImage` operation derives the correct billing information
-        from the snapshot's metadata, but this requires the appropriate
-        metadata to be present. To verify if the correct billing information was
-        applied, check the `PlatformDetails` field on the new AMI. If the field
-        is empty or doesn't match the expected operating system code (for
-        example, Windows, RedHat, SUSE, or SQL), the AMI creation was
-        unsuccessful, and you should discard the AMI and instead create the AMI
-        from an instance. For more information, see [Create an AMI from an
+        from the snapshot's metadata, but this requires the appropriate metadata
+        to be present. To verify if the correct billing information was applied,
+        check the `PlatformDetails` field on the new AMI. If the field is empty
+        or doesn't match the expected operating system code (for example,
+        Windows, RedHat, SUSE, or SQL), the AMI creation was unsuccessful, and
+        you should discard the AMI and instead create the AMI from an instance.
+        For more information, see [Create an AMI from an
         instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#how-to-create-ebs-ami)
         in the *Amazon EC2 User Guide*.
 
@@ -57657,7 +57564,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `RejectTransitGatewayMulticastDomainAssociationsOutput`.
+            An instance of
+            `RejectTransitGatewayMulticastDomainAssociationsOutput`.
         """
 
     async def reject_transit_gateway_multicast_domain_associations(
@@ -57931,8 +57839,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Alternatively, you can disassociate an Elastic IP address without
         releasing it.
 
-        [Nondefault VPC] You must disassociate the Elastic IP address before
-        you can release it. Otherwise, Amazon EC2 returns an error
+        [Nondefault VPC] You must disassociate the Elastic IP address before you
+        can release it. Otherwise, Amazon EC2 returns an error
         (`InvalidIPAddress.InUse`).
 
         After releasing an Elastic IP address, it is released to the IP address
@@ -58051,7 +57959,7 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             All EC2 API actions follow an [eventual
-            consistency](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html)
+        consistency](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html)
             model.
 
         Args:
@@ -58095,9 +58003,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> ReplaceIamInstanceProfileAssociationOutput:
         """
         Replaces an IAM instance profile for the specified running instance. You
-        can use this action to change the IAM instance profile that's
-        associated with an instance without having to disassociate the existing
-        IAM instance profile first.
+        can use this action to change the IAM instance profile that's associated
+        with an instance without having to disassociate the existing IAM
+        instance profile first.
 
         Use DescribeIamInstanceProfileAssociations to get the association ID.
 
@@ -58151,8 +58059,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         Note:
             The Allowed AMIs feature does not restrict the AMIs owned by your
-            account. Regardless of the criteria you set, the AMIs created by your
-            account will always be discoverable and usable by users in your account.
+            account. Regardless of the criteria you set, the AMIs created by
+            your account will always be discoverable and usable by users in your
+            account.
 
         For more information, see [Control the discovery and use of AMIs in
         Amazon EC2 with Allowed
@@ -58214,12 +58123,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         You can specify supported instance types, unsupported instance types, or
         both. The evaluation logic is as follows:
 
-        - No specification set -- all instance types are allowed.
-
-        - Only `UnsupportedInstanceTypes` set -- All instance types are allowed
+        - No specification set – all instance types are allowed.
+        - Only `UnsupportedInstanceTypes` set – All instance types are allowed
           except those that match the unsupported list.
-
-        - `SupportedInstanceTypes` set -- The instance type must match the
+        - `SupportedInstanceTypes` set – The instance type must match the
           supported list and must not match the unsupported list.
 
         Instance type entries support wildcard patterns using `*` (for example,
@@ -58631,10 +58538,10 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon EC2 User Guide*.
 
         Warning:
-            We strongly discourage using the RequestSpotFleet API because it is a
-            legacy API with no planned investment. For options for requesting Spot
-            Instances, see [Which is the best Spot request method to
-            use?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html#which-spot-request-method-to-use)
+            We strongly discourage using the RequestSpotFleet API because it is
+            a legacy API with no planned investment. For options for requesting
+            Spot Instances, see [Which is the best Spot request method to
+        use?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html#which-spot-request-method-to-use)
             in the *Amazon EC2 User Guide*.
 
         Args:
@@ -58684,10 +58591,11 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         in the *Amazon EC2 User Guide*.
 
         Warning:
-            We strongly discourage using the RequestSpotInstances API because it is
-            a legacy API with no planned investment. For options for requesting Spot
-            Instances, see [Which is the best Spot request method to
-            use?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html#which-spot-request-method-to-use)
+            We strongly discourage using the RequestSpotInstances API because it
+            is a legacy API with no planned investment. For options for
+            requesting Spot Instances, see [Which is the best Spot request
+            method to
+        use?](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html#which-spot-request-method-to-use)
             in the *Amazon EC2 User Guide*.
 
         Args:
@@ -59375,13 +59283,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         You can specify rules using either rule IDs or security group rule
         properties. If you use rule properties, the values that you specify (for
-        example, ports) must match the existing rule's values exactly. Each
-        rule has a protocol, from and to ports, and destination (CIDR range,
-        security group, or prefix list). For the TCP and UDP protocols, you must
-        also specify the destination port or range of ports. For the ICMP
-        protocol, you must also specify the ICMP type and code. If the security
-        group rule has a description, you do not need to specify the description
-        to revoke the rule.
+        example, ports) must match the existing rule's values exactly. Each rule
+        has a protocol, from and to ports, and destination (CIDR range, security
+        group, or prefix list). For the TCP and UDP protocols, you must also
+        specify the destination port or range of ports. For the ICMP protocol,
+        you must also specify the ICMP type and code. If the security group rule
+        has a description, you do not need to specify the description to revoke
+        the rule.
 
         For a default VPC, if the values you specify do not match the existing
         rule's values, no error is returned, and the output describes the
@@ -59437,8 +59345,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         You can specify rules using either rule IDs or security group rule
         properties. If you use rule properties, the values that you specify (for
-        example, ports) must match the existing rule's values exactly. Each
-        rule has a protocol, from and to ports, and source (CIDR range, security
+        example, ports) must match the existing rule's values exactly. Each rule
+        has a protocol, from and to ports, and source (CIDR range, security
         group, or prefix list). For the TCP and UDP protocols, you must also
         specify the destination port or range of ports. For the ICMP protocol,
         you must also specify the ICMP type and code. If the security group rule
@@ -59504,22 +59412,18 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         You can specify a number of options, or leave the default options. The
         following rules apply:
 
-        - If you don't specify a subnet ID, we choose a default subnet from
-          your default VPC for you. If you don't have a default VPC, you must
-          specify a subnet ID in the request.
-
+        - If you don't specify a subnet ID, we choose a default subnet from your
+          default VPC for you. If you don't have a default VPC, you must specify
+          a subnet ID in the request.
         - All instances have a network interface with a primary private IPv4
           address. If you don't specify this address, we choose one from the
           IPv4 range of your subnet.
-
         - Not all instance types support IPv6 addresses. For more information,
           see [Instance
-          types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html).
-
+        types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html).
         - If you don't specify a security group ID, we use the default security
           group for the VPC. For more information, see [Security
-          groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html).
-
+        groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html).
         - If any of the AMIs have a product code attached for which the user has
           not subscribed, the request fails.
 
@@ -60062,14 +59966,12 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - The `StartDeclarativePoliciesReport` API can only be called by the
           management account or delegated administrators for the organization.
-
         - An S3 bucket must be available before generating the report (you can
           create a new one or use an existing one), it must be in the same
           Region where the report generation request is made, and it must have
           an appropriate bucket policy. For a sample S3 policy, see *Sample
           Amazon S3 policy* under
-          [Examples](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_StartDeclarativePoliciesReport.html#API_StartDeclarativePoliciesReport_Examples).
-
+        [Examples](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_StartDeclarativePoliciesReport.html#API_StartDeclarativePoliciesReport_Examples).
         - Trusted access must be enabled for the service for which the
           declarative policy will enforce a baseline configuration. If you use
           the Amazon Web Services Organizations console, this is done
@@ -60078,9 +59980,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
           `ec2.amazonaws.com`. For more information on how to enable trusted
           access with the Amazon Web Services CLI and Amazon Web Services SDKs,
           see [Using Organizations with other Amazon Web Services
-          services](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html)
+        services](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html)
           in the *Amazon Web Services Organizations User Guide*.
-
         - Only one report per organization can be generated at a time.
           Attempting to generate a report while another is in progress will
           result in an error.
@@ -60303,7 +60204,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `StartVpcEndpointServicePrivateDnsVerificationOutput`.
+            An instance of
+            `StartVpcEndpointServicePrivateDnsVerificationOutput`.
         """
 
     async def start_vpc_endpoint_service_private_dns_verification(
@@ -60476,12 +60378,13 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         Warning:
             **Terminating an instance is permanent and irreversible.**
 
-            After you terminate an instance, you can no longer connect to it, and it
-            can't be recovered. All attached Amazon EBS volumes that are configured
-            to be deleted on termination are also permanently deleted and can't be
-            recovered. All data stored on instance store volumes is permanently
-            lost. For more information, see [How instance termination
-            works](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-termination-works.html).
+            After you terminate an instance, you can no longer connect to it,
+            and it can't be recovered. All attached Amazon EBS volumes that are
+            configured to be deleted on termination are also permanently deleted
+            and can't be recovered. All data stored on instance store volumes is
+            permanently lost. For more information, see [How instance
+            termination
+        works](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-termination-works.html).
 
             Before you terminate an instance, ensure that you have backed up all
             data that you need to retain after the termination to persistent
@@ -60497,7 +60400,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
 
         - The specified instances that are in the same Availability Zone as the
           protected instance are not terminated.
-
         - The specified instances that are in different Availability Zones,
           where no other specified instances are protected, are successfully
           terminated.
@@ -60505,11 +60407,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         For example, say you have the following instances:
 
         - Instance A: `us-east-1a`; Not protected
-
         - Instance B: `us-east-1a`; Not protected
-
         - Instance C: `us-east-1b`; Protected
-
         - Instance D: `us-east-1b`; not protected
 
         If you attempt to terminate all of these instances in the same request,
@@ -60518,7 +60417,6 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
         - Instance A and Instance B are successfully terminated because none of
           the specified instances in `us-east-1a` are enabled for termination
           protection.
-
         - Instance C and Instance D fail to terminate because at least one of
           the specified instances in `us-east-1b` (Instance C) is enabled for
           termination protection.
@@ -60741,9 +60639,9 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
     ) -> UnlockSnapshotOutput:
         """
         Unlocks a snapshot that is locked in governance mode or that is locked
-        in compliance mode but still in the cooling-off period. You can't
-        unlock a snapshot that is locked in compliance mode after the
-        cooling-off period has expired.
+        in compliance mode but still in the cooling-off period. You can't unlock
+        a snapshot that is locked in compliance mode after the cooling-off
+        period has expired.
 
         Args:
             plugins:
@@ -60936,7 +60834,8 @@ class AsyncEC2Client(AsyncAwsClient[AsyncEC2Config]):
                 invocations.
 
         Returns:
-            An instance of `UpdateInterruptibleCapacityReservationAllocationOutput`.
+            An instance of
+            `UpdateInterruptibleCapacityReservationAllocationOutput`.
         """
 
     async def update_interruptible_capacity_reservation_allocation(

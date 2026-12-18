@@ -13,6 +13,273 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AlgorithmSpec",
+    "AliasListEntry",
+    "AlreadyExistsException",
+    "CANCEL_KEY_DELETION",
+    "CONNECT_CUSTOM_KEY_STORE",
+    "CREATE_ALIAS",
+    "CREATE_CUSTOM_KEY_STORE",
+    "CREATE_GRANT",
+    "CREATE_KEY",
+    "CancelKeyDeletionInput",
+    "CancelKeyDeletionOutput",
+    "CloudHsmClusterInUseException",
+    "CloudHsmClusterInvalidConfigurationException",
+    "CloudHsmClusterNotActiveException",
+    "CloudHsmClusterNotFoundException",
+    "CloudHsmClusterNotRelatedException",
+    "ConflictException",
+    "ConnectCustomKeyStoreInput",
+    "ConnectCustomKeyStoreOutput",
+    "ConnectionErrorCodeType",
+    "ConnectionStateType",
+    "CreateAliasInput",
+    "CreateAliasOutput",
+    "CreateCustomKeyStoreInput",
+    "CreateCustomKeyStoreOutput",
+    "CreateGrantInput",
+    "CreateGrantOutput",
+    "CreateKeyInput",
+    "CreateKeyOutput",
+    "CustomKeyStoreHasCMKsException",
+    "CustomKeyStoreInvalidStateException",
+    "CustomKeyStoreNameInUseException",
+    "CustomKeyStoreNotFoundException",
+    "CustomKeyStoreType",
+    "CustomKeyStoresListEntry",
+    "CustomerMasterKeySpec",
+    "DECAPSULATE",
+    "DECRYPT",
+    "DELETE_ALIAS",
+    "DELETE_CUSTOM_KEY_STORE",
+    "DELETE_IMPORTED_KEY_MATERIAL",
+    "DERIVE_SHARED_SECRET",
+    "DESCRIBE_CUSTOM_KEY_STORES",
+    "DESCRIBE_KEY",
+    "DISABLE_KEY",
+    "DISABLE_KEY_ROTATION",
+    "DISCONNECT_CUSTOM_KEY_STORE",
+    "DataKeyPairSpec",
+    "DataKeySpec",
+    "DecapsulateInput",
+    "DecapsulateOutput",
+    "DecryptInput",
+    "DecryptOutput",
+    "DeleteAliasInput",
+    "DeleteAliasOutput",
+    "DeleteCustomKeyStoreInput",
+    "DeleteCustomKeyStoreOutput",
+    "DeleteImportedKeyMaterialInput",
+    "DeleteImportedKeyMaterialOutput",
+    "DependencyTimeoutException",
+    "DeriveSharedSecretInput",
+    "DeriveSharedSecretOutput",
+    "DescribeCustomKeyStoresInput",
+    "DescribeCustomKeyStoresOutput",
+    "DescribeKeyInput",
+    "DescribeKeyOutput",
+    "DisableKeyInput",
+    "DisableKeyOutput",
+    "DisableKeyRotationInput",
+    "DisableKeyRotationOutput",
+    "DisabledException",
+    "DisconnectCustomKeyStoreInput",
+    "DisconnectCustomKeyStoreOutput",
+    "DryRunModifierType",
+    "DryRunOperationException",
+    "ENABLE_KEY",
+    "ENABLE_KEY_ROTATION",
+    "ENCAPSULATE",
+    "ENCRYPT",
+    "EnableKeyInput",
+    "EnableKeyOutput",
+    "EnableKeyRotationInput",
+    "EnableKeyRotationOutput",
+    "EncapsulateInput",
+    "EncapsulateOutput",
+    "EncapsulationAlgorithmSpec",
+    "EncryptInput",
+    "EncryptOutput",
+    "EncryptionAlgorithmSpec",
+    "ExpirationModelType",
+    "ExpiredImportTokenException",
+    "GENERATE_DATA_KEY",
+    "GENERATE_DATA_KEY_PAIR",
+    "GENERATE_DATA_KEY_PAIR_WITHOUT_PLAINTEXT",
+    "GENERATE_DATA_KEY_WITHOUT_PLAINTEXT",
+    "GENERATE_MAC",
+    "GENERATE_RANDOM",
+    "GET_KEY_LAST_USAGE",
+    "GET_KEY_POLICY",
+    "GET_KEY_ROTATION_STATUS",
+    "GET_PARAMETERS_FOR_IMPORT",
+    "GET_PUBLIC_KEY",
+    "GenerateDataKeyInput",
+    "GenerateDataKeyOutput",
+    "GenerateDataKeyPairInput",
+    "GenerateDataKeyPairOutput",
+    "GenerateDataKeyPairWithoutPlaintextInput",
+    "GenerateDataKeyPairWithoutPlaintextOutput",
+    "GenerateDataKeyWithoutPlaintextInput",
+    "GenerateDataKeyWithoutPlaintextOutput",
+    "GenerateMacInput",
+    "GenerateMacOutput",
+    "GenerateRandomInput",
+    "GenerateRandomOutput",
+    "GetKeyLastUsageInput",
+    "GetKeyLastUsageOutput",
+    "GetKeyPolicyInput",
+    "GetKeyPolicyOutput",
+    "GetKeyRotationStatusInput",
+    "GetKeyRotationStatusOutput",
+    "GetParametersForImportInput",
+    "GetParametersForImportOutput",
+    "GetPublicKeyInput",
+    "GetPublicKeyOutput",
+    "GrantConstraints",
+    "GrantListEntry",
+    "GrantOperation",
+    "IMPORT_KEY_MATERIAL",
+    "ImportKeyMaterialInput",
+    "ImportKeyMaterialOutput",
+    "ImportState",
+    "ImportType",
+    "IncludeKeyMaterial",
+    "IncorrectKeyException",
+    "IncorrectKeyMaterialException",
+    "IncorrectTrustAnchorException",
+    "InvalidAliasNameException",
+    "InvalidArnException",
+    "InvalidCiphertextException",
+    "InvalidGrantIdException",
+    "InvalidGrantTokenException",
+    "InvalidImportTokenException",
+    "InvalidKeyUsageException",
+    "InvalidMarkerException",
+    "KMSInternalException",
+    "KMSInvalidMacException",
+    "KMSInvalidSignatureException",
+    "KMSInvalidStateException",
+    "KeyAgreementAlgorithmSpec",
+    "KeyEncryptionMechanism",
+    "KeyLastUsageData",
+    "KeyLastUsageTrackingOperation",
+    "KeyListEntry",
+    "KeyManagerType",
+    "KeyMaterialState",
+    "KeyMetadata",
+    "KeySpec",
+    "KeyState",
+    "KeyUnavailableException",
+    "KeyUsageType",
+    "LIST_ALIASES",
+    "LIST_GRANTS",
+    "LIST_KEYS",
+    "LIST_KEY_POLICIES",
+    "LIST_KEY_ROTATIONS",
+    "LIST_RESOURCE_TAGS",
+    "LIST_RETIRABLE_GRANTS",
+    "LimitExceededException",
+    "ListAliasesInput",
+    "ListAliasesOutput",
+    "ListGrantsInput",
+    "ListGrantsOutput",
+    "ListKeyPoliciesInput",
+    "ListKeyPoliciesOutput",
+    "ListKeyRotationsInput",
+    "ListKeyRotationsOutput",
+    "ListKeysInput",
+    "ListKeysOutput",
+    "ListResourceTagsInput",
+    "ListResourceTagsOutput",
+    "ListRetirableGrantsInput",
+    "ListRetirableGrantsOutput",
+    "MacAlgorithmSpec",
+    "MalformedPolicyDocumentException",
+    "MessageType",
+    "MultiRegionConfiguration",
+    "MultiRegionKey",
+    "MultiRegionKeyType",
+    "NotFoundException",
+    "OriginType",
+    "PUT_KEY_POLICY",
+    "PutKeyPolicyInput",
+    "PutKeyPolicyOutput",
+    "REPLICATE_KEY",
+    "RETIRE_GRANT",
+    "REVOKE_GRANT",
+    "RE_ENCRYPT",
+    "ROTATE_KEY_ON_DEMAND",
+    "ReEncryptInput",
+    "ReEncryptOutput",
+    "RecipientInfo",
+    "ReplicateKeyInput",
+    "ReplicateKeyOutput",
+    "ResourceOwnerType",
+    "RetireGrantInput",
+    "RetireGrantOutput",
+    "RevokeGrantInput",
+    "RevokeGrantOutput",
+    "RotateKeyOnDemandInput",
+    "RotateKeyOnDemandOutput",
+    "RotationType",
+    "RotationsListEntry",
+    "SCHEDULE_KEY_DELETION",
+    "SIGN",
+    "ScheduleKeyDeletionInput",
+    "ScheduleKeyDeletionOutput",
+    "ServiceError",
+    "SignInput",
+    "SignOutput",
+    "SigningAlgorithmSpec",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagException",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "UNTAG_RESOURCE",
+    "UPDATE_ALIAS",
+    "UPDATE_CUSTOM_KEY_STORE",
+    "UPDATE_KEY_DESCRIPTION",
+    "UPDATE_PRIMARY_REGION",
+    "UnsupportedOperationException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAliasInput",
+    "UpdateAliasOutput",
+    "UpdateCustomKeyStoreInput",
+    "UpdateCustomKeyStoreOutput",
+    "UpdateKeyDescriptionInput",
+    "UpdateKeyDescriptionOutput",
+    "UpdatePrimaryRegionInput",
+    "UpdatePrimaryRegionOutput",
+    "VERIFY",
+    "VERIFY_MAC",
+    "VerifyInput",
+    "VerifyMacInput",
+    "VerifyMacOutput",
+    "VerifyOutput",
+    "WrappingKeySpec",
+    "XksKeyAlreadyInUseException",
+    "XksKeyConfigurationType",
+    "XksKeyInvalidConfigurationException",
+    "XksKeyNotFoundException",
+    "XksProxyAuthenticationCredentialType",
+    "XksProxyConfigurationType",
+    "XksProxyConnectivityType",
+    "XksProxyIncorrectAuthenticationCredentialException",
+    "XksProxyInvalidConfigurationException",
+    "XksProxyInvalidResponseException",
+    "XksProxyUriEndpointInUseException",
+    "XksProxyUriInUseException",
+    "XksProxyUriUnreachableException",
+    "XksProxyVpcEndpointServiceInUseException",
+    "XksProxyVpcEndpointServiceInvalidConfigurationException",
+    "XksProxyVpcEndpointServiceNotFoundException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -87,9 +354,8 @@ class CancelKeyDeletionInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -107,9 +373,8 @@ class CancelKeyDeletionInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -167,20 +432,20 @@ class CloudHsmClusterInvalidConfigurationException(ServiceError, _SerdeShape):
       least two different Availability Zones in the Region.
 
     - The [security group for the
-      cluster](https://docs.aws.amazon.com/cloudhsm/latest/userguide/configure-sg.html)
-      (cloudhsm-cluster-*`<cluster-id>`{=html}*-sg) must include inbound
-      rules and outbound rules that allow TCP traffic on ports 2223-2225.
-      The **Source** in the inbound rules and the **Destination** in the
+    cluster](https://docs.aws.amazon.com/cloudhsm/latest/userguide/configure-sg.html)
+      (cloudhsm-cluster-*`<cluster-id>`*-sg) must include inbound rules and
+      outbound rules that allow TCP traffic on ports 2223-2225. The
+      **Source** in the inbound rules and the **Destination** in the
       outbound rules must match the security group ID. These rules are set
       by default when you create the CloudHSM cluster. Do not delete or
       change them. To get information about a particular security group, use
       the
-      [DescribeSecurityGroups](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeSecurityGroups.html)
+    [DescribeSecurityGroups](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeSecurityGroups.html)
       operation.
 
     - The CloudHSM cluster must contain at least as many HSMs as the
       operation requires. To add HSMs, use the CloudHSM
-      [CreateHsm](https://docs.aws.amazon.com/cloudhsm/latest/APIReference/API_CreateHsm.html)
+    [CreateHsm](https://docs.aws.amazon.com/cloudhsm/latest/APIReference/API_CreateHsm.html)
       operation.
 
       For the CreateCustomKeyStore, UpdateCustomKeyStore, and CreateKey
@@ -197,7 +462,7 @@ class CloudHsmClusterInvalidConfigurationException(ServiceError, _SerdeShape):
     in the *CloudHSM User Guide*. For information about cluster security
     groups, see [Configure a Default Security
     Group](https://docs.aws.amazon.com/cloudhsm/latest/userguide/configure-sg.html)
-    in the CloudHSM User Guide .
+    in the **CloudHSM User Guide** .
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -357,8 +622,9 @@ class CreateAliasInput(_SerdeShape):
     by a name, such as `alias/ExampleAlias`.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     The `AliasName` value must be string of 1-256 characters. It can contain
     only alphanumeric characters, forward slashes (/), underscores (_), and
@@ -377,16 +643,15 @@ class CreateAliasInput(_SerdeShape):
 
     For help finding the key ID and ARN, see [Find the key ID and key
     ARN](https://docs.aws.amazon.com/kms/latest/developerguide/find-cmk-id-arn.html)
-    in the Key Management Service Developer Guide .
+    in the **Key Management Service Developer Guide** .
 
     Specify the key ID or key ARN of the KMS key.
 
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -401,8 +666,9 @@ class CreateAliasInputDict(TypedDict, total=False):
     by a name, such as `alias/ExampleAlias`.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     The `AliasName` value must be string of 1-256 characters. It can contain
     only alphanumeric characters, forward slashes (/), underscores (_), and
@@ -421,16 +687,15 @@ class CreateAliasInputDict(TypedDict, total=False):
 
     For help finding the key ID and ARN, see [Find the key ID and key
     ARN](https://docs.aws.amazon.com/kms/latest/developerguide/find-cmk-id-arn.html)
-    in the Key Management Service Developer Guide .
+    in the **Key Management Service Developer Guide** .
 
     Specify the key ID or key ARN of the KMS key.
 
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -459,8 +724,9 @@ class CreateCustomKeyStoreInput(_SerdeShape):
     required for all custom key stores.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
     """
     cloud_hsm_cluster_id: str | None = ...
     """
@@ -539,12 +805,10 @@ class CreateCustomKeyStoreInput(_SerdeShape):
 
     - The combined `XksProxyUriEndpoint` and `XksProxyUriPath` values must
       be unique in the Amazon Web Services account and Region.
-
     - An external key store with `PUBLIC_ENDPOINT` connectivity cannot use
       the same `XksProxyUriEndpoint` value as an external key store with
       `VPC_ENDPOINT_SERVICE` connectivity in this Amazon Web Services
       Region.
-
     - Each external key store with `VPC_ENDPOINT_SERVICE` connectivity must
       have its own private DNS name. The `XksProxyUriEndpoint` value for
       external key stores with `VPC_ENDPOINT_SERVICE` connectivity (private
@@ -561,7 +825,7 @@ class CreateCustomKeyStoreInput(_SerdeShape):
     The value must start with `/` and must end with `/kms/xks/v1` where `v1`
     represents the version of the KMS external key store proxy API. This
     path can include an optional prefix between the required elements such
-    as `/`*`prefix`*`/kms/xks/v1`.
+    as `/prefix/kms/xks/v1`.
 
     **Uniqueness requirements:**
 
@@ -654,8 +918,9 @@ class CreateCustomKeyStoreInputDict(TypedDict, total=False):
     required for all custom key stores.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
     """
     cloud_hsm_cluster_id: str | None
     """
@@ -734,12 +999,10 @@ class CreateCustomKeyStoreInputDict(TypedDict, total=False):
 
     - The combined `XksProxyUriEndpoint` and `XksProxyUriPath` values must
       be unique in the Amazon Web Services account and Region.
-
     - An external key store with `PUBLIC_ENDPOINT` connectivity cannot use
       the same `XksProxyUriEndpoint` value as an external key store with
       `VPC_ENDPOINT_SERVICE` connectivity in this Amazon Web Services
       Region.
-
     - Each external key store with `VPC_ENDPOINT_SERVICE` connectivity must
       have its own private DNS name. The `XksProxyUriEndpoint` value for
       external key stores with `VPC_ENDPOINT_SERVICE` connectivity (private
@@ -756,7 +1019,7 @@ class CreateCustomKeyStoreInputDict(TypedDict, total=False):
     The value must start with `/` and must end with `/kms/xks/v1` where `v1`
     represents the version of the KMS external key store proxy API. This
     path can include an optional prefix between the required elements such
-    as `/`*`prefix`*`/kms/xks/v1`.
+    as `/prefix/kms/xks/v1`.
 
     **Uniqueness requirements:**
 
@@ -870,9 +1133,8 @@ class CreateGrantInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -886,7 +1148,7 @@ class CreateGrantInput(_SerdeShape):
     Services accounts, IAM users, IAM roles, federated users, and assumed
     role users. For help with the ARN syntax for a principal, see [IAM
     ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
 
     You must specify either `GranteePrincipal` or `GranteeServicePrincipal`,
     but not both.
@@ -902,7 +1164,7 @@ class CreateGrantInput(_SerdeShape):
     Services accounts, IAM users, IAM roles, federated users, and assumed
     role users. For help with the ARN syntax for a principal, see [IAM
     ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
 
     The grant determines the retiring principal. Other principals might have
     permission to retire the grant or revoke the grant. For details, see
@@ -931,44 +1193,45 @@ class CreateGrantInput(_SerdeShape):
     Specifies a grant constraint.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     KMS supports the following grant constraints.
 
-    - `EncryptionContextEquals` and `EncryptionContextSubset` --- These
+    - `EncryptionContextEquals` and `EncryptionContextSubset` — These
       encryption context grant constraints allow the permissions in the
       grant only when the encryption context in the request matches
       (`EncryptionContextEquals`) or includes (`EncryptionContextSubset`)
       the encryption context specified in the constraint.
 
       Encryption context grant constraints are supported only on [grant
-      operations](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#terms-grant-operations)
+    operations](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#terms-grant-operations)
       that include an `EncryptionContext` parameter, such as cryptographic
       operations on symmetric encryption KMS keys. You cannot use an
       encryption context grant constraint for cryptographic operations with
-      asymmetric KMS keys or HMAC KMS keys. Operations with these keys
-      don't support an encryption context. Grants with encryption context
-      grant constraints can include the DescribeKey and RetireGrant
-      operations, but the constraint doesn't apply to these operations. If
-      a grant with an encryption context grant constraint includes the
-      `CreateGrant` operation, the constraint requires that any grants
-      created with the `CreateGrant` permission have an equally strict or
-      stricter encryption context constraint.
+      asymmetric KMS keys or HMAC KMS keys. Operations with these keys don't
+      support an encryption context. Grants with encryption context grant
+      constraints can include the DescribeKey and RetireGrant operations,
+      but the constraint doesn't apply to these operations. If a grant with
+      an encryption context grant constraint includes the `CreateGrant`
+      operation, the constraint requires that any grants created with the
+      `CreateGrant` permission have an equally strict or stricter encryption
+      context constraint.
 
       Each constraint value can include up to 8 encryption context pairs.
       The encryption context value in each constraint cannot exceed 384
       characters. For more information about encryption context, see
       [Encryption
-      context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
-      in the Key Management Service Developer Guide .
+    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
+      in the **Key Management Service Developer Guide** .
 
-    - `SourceArn` --- This grant constraint allows the permissions in the
+    - `SourceArn` — This grant constraint allows the permissions in the
       grant only when the request is made on behalf of a specific Amazon Web
       Services resource, identified by its [Amazon Resource Name
-      (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
+    (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
       This is effectively the same as having the
-      [aws:SourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn)
+    [aws:SourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn)
       global condition key in the grant. The SourceArn constraint is
       supported on grants for all types of KMS keys and can also be applied
       to the DescribeKey operation when specified in the request. However,
@@ -996,8 +1259,9 @@ class CreateGrantInput(_SerdeShape):
     creation of duplicate grants when retrying this request.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     When this value is absent, all `CreateGrant` requests result in a new
     grant with a unique `GrantId` even if all the supplied parameters are
@@ -1057,9 +1321,8 @@ class CreateGrantInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -1073,7 +1336,7 @@ class CreateGrantInputDict(TypedDict, total=False):
     Services accounts, IAM users, IAM roles, federated users, and assumed
     role users. For help with the ARN syntax for a principal, see [IAM
     ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
 
     You must specify either `GranteePrincipal` or `GranteeServicePrincipal`,
     but not both.
@@ -1089,7 +1352,7 @@ class CreateGrantInputDict(TypedDict, total=False):
     Services accounts, IAM users, IAM roles, federated users, and assumed
     role users. For help with the ARN syntax for a principal, see [IAM
     ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
 
     The grant determines the retiring principal. Other principals might have
     permission to retire the grant or revoke the grant. For details, see
@@ -1118,44 +1381,45 @@ class CreateGrantInputDict(TypedDict, total=False):
     Specifies a grant constraint.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     KMS supports the following grant constraints.
 
-    - `EncryptionContextEquals` and `EncryptionContextSubset` --- These
+    - `EncryptionContextEquals` and `EncryptionContextSubset` — These
       encryption context grant constraints allow the permissions in the
       grant only when the encryption context in the request matches
       (`EncryptionContextEquals`) or includes (`EncryptionContextSubset`)
       the encryption context specified in the constraint.
 
       Encryption context grant constraints are supported only on [grant
-      operations](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#terms-grant-operations)
+    operations](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#terms-grant-operations)
       that include an `EncryptionContext` parameter, such as cryptographic
       operations on symmetric encryption KMS keys. You cannot use an
       encryption context grant constraint for cryptographic operations with
-      asymmetric KMS keys or HMAC KMS keys. Operations with these keys
-      don't support an encryption context. Grants with encryption context
-      grant constraints can include the DescribeKey and RetireGrant
-      operations, but the constraint doesn't apply to these operations. If
-      a grant with an encryption context grant constraint includes the
-      `CreateGrant` operation, the constraint requires that any grants
-      created with the `CreateGrant` permission have an equally strict or
-      stricter encryption context constraint.
+      asymmetric KMS keys or HMAC KMS keys. Operations with these keys don't
+      support an encryption context. Grants with encryption context grant
+      constraints can include the DescribeKey and RetireGrant operations,
+      but the constraint doesn't apply to these operations. If a grant with
+      an encryption context grant constraint includes the `CreateGrant`
+      operation, the constraint requires that any grants created with the
+      `CreateGrant` permission have an equally strict or stricter encryption
+      context constraint.
 
       Each constraint value can include up to 8 encryption context pairs.
       The encryption context value in each constraint cannot exceed 384
       characters. For more information about encryption context, see
       [Encryption
-      context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
-      in the Key Management Service Developer Guide .
+    context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
+      in the **Key Management Service Developer Guide** .
 
-    - `SourceArn` --- This grant constraint allows the permissions in the
+    - `SourceArn` — This grant constraint allows the permissions in the
       grant only when the request is made on behalf of a specific Amazon Web
       Services resource, identified by its [Amazon Resource Name
-      (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
+    (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
       This is effectively the same as having the
-      [aws:SourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn)
+    [aws:SourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn)
       global condition key in the grant. The SourceArn constraint is
       supported on grants for all types of KMS keys and can also be applied
       to the DescribeKey operation when specified in the request. However,
@@ -1183,8 +1447,9 @@ class CreateGrantInputDict(TypedDict, total=False):
     creation of duplicate grants when retrying this request.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     When this value is absent, all `CreateGrant` requests result in a new
     grant with a unique `GrantId` even if all the supplied parameters are
@@ -1274,30 +1539,30 @@ class CreateKeyInput(_SerdeShape):
     - The key policy must allow the calling principal to make a subsequent
       `PutKeyPolicy` request on the KMS key. This reduces the risk that the
       KMS key becomes unmanageable. For more information, see [Default key
-      policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
       in the *Key Management Service Developer Guide*. (To omit this
       condition, set `BypassPolicyLockoutSafetyCheck` to true.)
-
     - Each statement in the key policy must contain one or more principals.
       The principals in the key policy must exist and be visible to KMS.
       When you create a new Amazon Web Services principal, you might need to
       enforce a delay before including the new principal in a key policy
       because the new principal might not be immediately visible to KMS. For
       more information, see [Changes that I make are not always immediately
-      visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
+    visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
       in the *Amazon Web Services Identity and Access Management User
       Guide*.
 
     Note:
-        If either of the required `Resource` or `Action` elements are missing
-        from a key policy statement, the policy statement has no effect. When a
-        key policy statement is missing one of these elements, the KMS console
-        correctly reports an error, but the `CreateKey` and `PutKeyPolicy` API
-        requests succeed, even though the policy statement is ineffective.
+        If either of the required `Resource` or `Action` elements are
+        missing from a key policy statement, the policy statement has no
+        effect. When a key policy statement is missing one of these
+        elements, the KMS console correctly reports an error, but the
+        `CreateKey` and `PutKeyPolicy` API requests succeed, even though the
+        policy statement is ineffective.
 
-        For more information on required key policy elements, see [Elements in a
-        key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html#key-policy-elements)
+        For more information on required key policy elements, see [Elements
+        in a key
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html#key-policy-elements)
         in the *Key Management Service Developer Guide*.
 
     If you do not provide a key policy, KMS attaches a default key policy to
@@ -1312,7 +1577,7 @@ class CreateKeyInput(_SerdeShape):
     For help writing and formatting a JSON policy document, see the [IAM
     JSON Policy
     Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
     """
     description: str | None = ...
     """
@@ -1321,8 +1586,9 @@ class CreateKeyInput(_SerdeShape):
     empty string (no description).
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     To set or change the description after the key is created, use
     UpdateKeyDescription.
@@ -1346,23 +1612,16 @@ class CreateKeyInput(_SerdeShape):
 
     - For symmetric encryption KMS keys, omit the parameter or specify
       `ENCRYPT_DECRYPT`.
-
     - For HMAC KMS keys (symmetric), specify `GENERATE_VERIFY_MAC`.
-
     - For asymmetric KMS keys with RSA key pairs, specify `ENCRYPT_DECRYPT`
       or `SIGN_VERIFY`.
-
     - For asymmetric KMS keys with NIST-standard elliptic curve key pairs,
       specify `SIGN_VERIFY` or `KEY_AGREEMENT`.
-
     - For asymmetric KMS keys with `ECC_SECG_P256K1` key pairs, specify
       `SIGN_VERIFY`.
-
     - For asymmetric KMS keys with ML-DSA key pairs, specify `SIGN_VERIFY`.
-
     - For asymmetric KMS keys with ML-KEM key pairs, specify
       `ENCAPSULATE_DECAPSULATE`.
-
     - For asymmetric KMS keys with SM2 key pairs (China Regions only),
       specify `ENCRYPT_DECRYPT`, `SIGN_VERIFY`, or `KEY_AGREEMENT`.
     """
@@ -1383,7 +1642,7 @@ class CreateKeyInput(_SerdeShape):
     creates a 128-bit symmetric key that uses SM4 encryption. For a detailed
     description of all supported key specs, see [Key spec
     reference](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html)
-    in the Key Management Service Developer Guide .
+    in the **Key Management Service Developer Guide** .
 
     The `KeySpec` determines whether the KMS key contains a symmetric key or
     an asymmetric key pair. It also determines the algorithms that the KMS
@@ -1396,13 +1655,13 @@ class CreateKeyInput(_SerdeShape):
     [kms:KeyAgreementAlgorithm](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-key-agreement-algorithm),
     or
     [kms:SigningAlgorithm](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-signing-algorithm)
-    in the Key Management Service Developer Guide .
+    in the **Key Management Service Developer Guide** .
 
     Warning:
         [Amazon Web Services services that are integrated with
-        KMS](http://aws.amazon.com/kms/features/#AWS_Service_Integration) use
-        symmetric encryption KMS keys to protect your data. These services do
-        not support asymmetric KMS keys or HMAC KMS keys.
+        KMS](http://aws.amazon.com/kms/features/#AWS_Service_Integration)
+        use symmetric encryption KMS keys to protect your data. These
+        services do not support asymmetric KMS keys or HMAC KMS keys.
 
     KMS supports the following key specs for KMS keys:
 
@@ -1413,20 +1672,15 @@ class CreateKeyInput(_SerdeShape):
     - HMAC keys (symmetric)
 
       - `HMAC_224`
-
       - `HMAC_256`
-
       - `HMAC_384`
-
       - `HMAC_512`
 
     - Asymmetric RSA key pairs (encryption and decryption -or- signing and
       verification)
 
       - `RSA_2048`
-
       - `RSA_3072`
-
       - `RSA_4096`
 
     - Asymmetric NIST-standard elliptic curve key pairs (signing and
@@ -1442,10 +1696,10 @@ class CreateKeyInput(_SerdeShape):
 
         - **Note:** For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512
           signing algorithm requires
-          [`MessageType:RAW`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType)
-          , while ED25519_PH_SHA_512 requires
-          [`MessageType:DIGEST`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType)
-          . These message types cannot be used interchangeably.
+    [`MessageType:RAW`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType),
+          while ED25519_PH_SHA_512 requires
+    [`MessageType:DIGEST`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType).
+          These message types cannot be used interchangeably.
 
     - Other asymmetric elliptic curve key pairs (signing and verification)
 
@@ -1454,17 +1708,13 @@ class CreateKeyInput(_SerdeShape):
     - Asymmetric ML-DSA key pairs (signing and verification)
 
       - `ML_DSA_44`
-
       - `ML_DSA_65`
-
       - `ML_DSA_87`
 
     - Asymmetric ML-KEM key pairs (establishing shared secrets)
 
       - `ML_KEM_512`
-
       - `ML_KEM_768`
-
       - `ML_KEM_1024`
 
       The ML-KEM key specs are not available in China Regions.
@@ -1522,15 +1772,16 @@ class CreateKeyInput(_SerdeShape):
     """
     bypass_policy_lockout_safety_check: bool | None = ...
     """
-    Skips (\"bypasses\") the key policy lockout safety check. The default
+    Skips ("bypasses") the key policy lockout safety check. The default
     value is false.
 
     Warning:
-        Setting this value to true increases the risk that the KMS key becomes
-        unmanageable. Do not set this value to true indiscriminately.
+        Setting this value to true increases the risk that the KMS key
+        becomes unmanageable. Do not set this value to true
+        indiscriminately.
 
         For more information, see [Default key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
         in the *Key Management Service Developer Guide*.
 
     Use this parameter only when you intend to prevent the principal that is
@@ -1545,13 +1796,15 @@ class CreateKeyInput(_SerdeShape):
     TagResource operation.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
+
     Note:
-        Tagging or untagging a KMS key can allow or deny permission to the KMS
-        key. For details, see [ABAC for
-        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-        the *Key Management Service Developer Guide*.
+        Tagging or untagging a KMS key can allow or deny permission to the
+        KMS key. For details, see [ABAC for
+    KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+        in the *Key Management Service Developer Guide*.
 
     To use this parameter, you must have
     [kms:TagResource](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
@@ -1645,30 +1898,30 @@ class CreateKeyInputDict(TypedDict, total=False):
     - The key policy must allow the calling principal to make a subsequent
       `PutKeyPolicy` request on the KMS key. This reduces the risk that the
       KMS key becomes unmanageable. For more information, see [Default key
-      policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
       in the *Key Management Service Developer Guide*. (To omit this
       condition, set `BypassPolicyLockoutSafetyCheck` to true.)
-
     - Each statement in the key policy must contain one or more principals.
       The principals in the key policy must exist and be visible to KMS.
       When you create a new Amazon Web Services principal, you might need to
       enforce a delay before including the new principal in a key policy
       because the new principal might not be immediately visible to KMS. For
       more information, see [Changes that I make are not always immediately
-      visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
+    visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
       in the *Amazon Web Services Identity and Access Management User
       Guide*.
 
     Note:
-        If either of the required `Resource` or `Action` elements are missing
-        from a key policy statement, the policy statement has no effect. When a
-        key policy statement is missing one of these elements, the KMS console
-        correctly reports an error, but the `CreateKey` and `PutKeyPolicy` API
-        requests succeed, even though the policy statement is ineffective.
+        If either of the required `Resource` or `Action` elements are
+        missing from a key policy statement, the policy statement has no
+        effect. When a key policy statement is missing one of these
+        elements, the KMS console correctly reports an error, but the
+        `CreateKey` and `PutKeyPolicy` API requests succeed, even though the
+        policy statement is ineffective.
 
-        For more information on required key policy elements, see [Elements in a
-        key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html#key-policy-elements)
+        For more information on required key policy elements, see [Elements
+        in a key
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html#key-policy-elements)
         in the *Key Management Service Developer Guide*.
 
     If you do not provide a key policy, KMS attaches a default key policy to
@@ -1683,7 +1936,7 @@ class CreateKeyInputDict(TypedDict, total=False):
     For help writing and formatting a JSON policy document, see the [IAM
     JSON Policy
     Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
     """
     description: str | None
     """
@@ -1692,8 +1945,9 @@ class CreateKeyInputDict(TypedDict, total=False):
     empty string (no description).
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     To set or change the description after the key is created, use
     UpdateKeyDescription.
@@ -1717,23 +1971,16 @@ class CreateKeyInputDict(TypedDict, total=False):
 
     - For symmetric encryption KMS keys, omit the parameter or specify
       `ENCRYPT_DECRYPT`.
-
     - For HMAC KMS keys (symmetric), specify `GENERATE_VERIFY_MAC`.
-
     - For asymmetric KMS keys with RSA key pairs, specify `ENCRYPT_DECRYPT`
       or `SIGN_VERIFY`.
-
     - For asymmetric KMS keys with NIST-standard elliptic curve key pairs,
       specify `SIGN_VERIFY` or `KEY_AGREEMENT`.
-
     - For asymmetric KMS keys with `ECC_SECG_P256K1` key pairs, specify
       `SIGN_VERIFY`.
-
     - For asymmetric KMS keys with ML-DSA key pairs, specify `SIGN_VERIFY`.
-
     - For asymmetric KMS keys with ML-KEM key pairs, specify
       `ENCAPSULATE_DECAPSULATE`.
-
     - For asymmetric KMS keys with SM2 key pairs (China Regions only),
       specify `ENCRYPT_DECRYPT`, `SIGN_VERIFY`, or `KEY_AGREEMENT`.
     """
@@ -1754,7 +2001,7 @@ class CreateKeyInputDict(TypedDict, total=False):
     creates a 128-bit symmetric key that uses SM4 encryption. For a detailed
     description of all supported key specs, see [Key spec
     reference](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html)
-    in the Key Management Service Developer Guide .
+    in the **Key Management Service Developer Guide** .
 
     The `KeySpec` determines whether the KMS key contains a symmetric key or
     an asymmetric key pair. It also determines the algorithms that the KMS
@@ -1767,13 +2014,13 @@ class CreateKeyInputDict(TypedDict, total=False):
     [kms:KeyAgreementAlgorithm](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-key-agreement-algorithm),
     or
     [kms:SigningAlgorithm](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-signing-algorithm)
-    in the Key Management Service Developer Guide .
+    in the **Key Management Service Developer Guide** .
 
     Warning:
         [Amazon Web Services services that are integrated with
-        KMS](http://aws.amazon.com/kms/features/#AWS_Service_Integration) use
-        symmetric encryption KMS keys to protect your data. These services do
-        not support asymmetric KMS keys or HMAC KMS keys.
+        KMS](http://aws.amazon.com/kms/features/#AWS_Service_Integration)
+        use symmetric encryption KMS keys to protect your data. These
+        services do not support asymmetric KMS keys or HMAC KMS keys.
 
     KMS supports the following key specs for KMS keys:
 
@@ -1784,20 +2031,15 @@ class CreateKeyInputDict(TypedDict, total=False):
     - HMAC keys (symmetric)
 
       - `HMAC_224`
-
       - `HMAC_256`
-
       - `HMAC_384`
-
       - `HMAC_512`
 
     - Asymmetric RSA key pairs (encryption and decryption -or- signing and
       verification)
 
       - `RSA_2048`
-
       - `RSA_3072`
-
       - `RSA_4096`
 
     - Asymmetric NIST-standard elliptic curve key pairs (signing and
@@ -1813,10 +2055,10 @@ class CreateKeyInputDict(TypedDict, total=False):
 
         - **Note:** For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512
           signing algorithm requires
-          [`MessageType:RAW`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType)
-          , while ED25519_PH_SHA_512 requires
-          [`MessageType:DIGEST`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType)
-          . These message types cannot be used interchangeably.
+    [`MessageType:RAW`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType),
+          while ED25519_PH_SHA_512 requires
+    [`MessageType:DIGEST`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType).
+          These message types cannot be used interchangeably.
 
     - Other asymmetric elliptic curve key pairs (signing and verification)
 
@@ -1825,17 +2067,13 @@ class CreateKeyInputDict(TypedDict, total=False):
     - Asymmetric ML-DSA key pairs (signing and verification)
 
       - `ML_DSA_44`
-
       - `ML_DSA_65`
-
       - `ML_DSA_87`
 
     - Asymmetric ML-KEM key pairs (establishing shared secrets)
 
       - `ML_KEM_512`
-
       - `ML_KEM_768`
-
       - `ML_KEM_1024`
 
       The ML-KEM key specs are not available in China Regions.
@@ -1893,15 +2131,16 @@ class CreateKeyInputDict(TypedDict, total=False):
     """
     bypass_policy_lockout_safety_check: bool | None
     """
-    Skips (\"bypasses\") the key policy lockout safety check. The default
+    Skips ("bypasses") the key policy lockout safety check. The default
     value is false.
 
     Warning:
-        Setting this value to true increases the risk that the KMS key becomes
-        unmanageable. Do not set this value to true indiscriminately.
+        Setting this value to true increases the risk that the KMS key
+        becomes unmanageable. Do not set this value to true
+        indiscriminately.
 
         For more information, see [Default key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
         in the *Key Management Service Developer Guide*.
 
     Use this parameter only when you intend to prevent the principal that is
@@ -1916,13 +2155,15 @@ class CreateKeyInputDict(TypedDict, total=False):
     TagResource operation.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
+
     Note:
-        Tagging or untagging a KMS key can allow or deny permission to the KMS
-        key. For details, see [ABAC for
-        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-        the *Key Management Service Developer Guide*.
+        Tagging or untagging a KMS key can allow or deny permission to the
+        KMS key. For details, see [ABAC for
+    KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+        in the *Key Management Service Developer Guide*.
 
     To use this parameter, you must have
     [kms:TagResource](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
@@ -2064,22 +2305,18 @@ class CustomKeyStoreInvalidStateException(ServiceError, _SerdeShape):
       operation is valid for all other `ConnectionState` values. To
       reconnect a custom key store in a `FAILED` state, disconnect it
       (DisconnectCustomKeyStore), then connect it (`ConnectCustomKeyStore`).
-
     - You requested the CreateKey operation in a custom key store that is
       not connected. This operations is valid only when the custom key store
       `ConnectionState` is `CONNECTED`.
-
     - You requested the DisconnectCustomKeyStore operation on a custom key
       store with a `ConnectionState` of `DISCONNECTING` or `DISCONNECTED`.
       This operation is valid for all other `ConnectionState` values.
-
     - You requested the UpdateCustomKeyStore or DeleteCustomKeyStore
       operation on a custom key store that is not disconnected.
       `UpdateCustomKeyStore` can be called on a custom key store in the
       `CONNECTED` state only to update `NewCustomKeyStoreName`. For all
       other properties, the custom key store `ConnectionState` must be
       `DISCONNECTED`.
-
     - You requested the GenerateRandom operation in an CloudHSM key store
       that is not connected. This operation is valid only when the CloudHSM
       key store `ConnectionState` is `CONNECTED`.
@@ -2193,55 +2430,48 @@ class CustomKeyStoresListEntry(_SerdeShape):
 
     **All custom key stores:**
 
-    - `INTERNAL_ERROR` --- KMS could not complete the request due to an
+    - `INTERNAL_ERROR` — KMS could not complete the request due to an
       internal error. Retry the request. For `ConnectCustomKeyStore`
       requests, disconnect the custom key store before trying to connect
       again.
-
-    - `NETWORK_ERRORS` --- Network errors are preventing KMS from connecting
+    - `NETWORK_ERRORS` — Network errors are preventing KMS from connecting
       the custom key store to its backing key store.
 
     **CloudHSM key stores:**
 
-    - `CLUSTER_NOT_FOUND` --- KMS cannot find the CloudHSM cluster with the
+    - `CLUSTER_NOT_FOUND` — KMS cannot find the CloudHSM cluster with the
       specified cluster ID.
-
-    - `INSUFFICIENT_CLOUDHSM_HSMS` --- The associated CloudHSM cluster does
+    - `INSUFFICIENT_CLOUDHSM_HSMS` — The associated CloudHSM cluster does
       not contain any active HSMs. To connect a custom key store to its
       CloudHSM cluster, the cluster must contain at least one active HSM.
-
-    - `INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET` --- At least one private
-      subnet associated with the CloudHSM cluster doesn't have any
-      available IP addresses. A CloudHSM key store connection requires one
-      free IP address in each of the associated private subnets, although
-      two are preferable. For details, see [How to Fix a Connection
-      Failure](https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html#fix-keystore-failed)
+    - `INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET` — At least one private subnet
+      associated with the CloudHSM cluster doesn't have any available IP
+      addresses. A CloudHSM key store connection requires one free IP
+      address in each of the associated private subnets, although two are
+      preferable. For details, see [How to Fix a Connection
+    Failure](https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html#fix-keystore-failed)
       in the *Key Management Service Developer Guide*.
-
-    - `INVALID_CREDENTIALS` --- The `KeyStorePassword` for the custom key
+    - `INVALID_CREDENTIALS` — The `KeyStorePassword` for the custom key
       store doesn't match the current password of the `kmsuser` crypto user
       in the CloudHSM cluster. Before you can connect your custom key store
       to its CloudHSM cluster, you must change the `kmsuser` account
       password and update the `KeyStorePassword` value for the custom key
       store.
-
-    - `SUBNET_NOT_FOUND` --- A subnet in the CloudHSM cluster configuration
+    - `SUBNET_NOT_FOUND` — A subnet in the CloudHSM cluster configuration
       was deleted. If KMS cannot find all of the subnets in the cluster
       configuration, attempts to connect the custom key store to the
       CloudHSM cluster fail. To fix this error, create a cluster from a
       recent backup and associate it with your custom key store. (This
       process creates a new cluster configuration with a VPC and private
       subnets.) For details, see [How to Fix a Connection
-      Failure](https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html#fix-keystore-failed)
+    Failure](https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html#fix-keystore-failed)
       in the *Key Management Service Developer Guide*.
-
-    - `USER_LOCKED_OUT` --- The `kmsuser` CU account is locked out of the
+    - `USER_LOCKED_OUT` — The `kmsuser` CU account is locked out of the
       associated CloudHSM cluster due to too many failed password attempts.
       Before you can connect your custom key store to its CloudHSM cluster,
       you must change the `kmsuser` account password and update the key
       store password value for the custom key store.
-
-    - `USER_LOGGED_IN` --- The `kmsuser` CU account is logged into the
+    - `USER_LOGGED_IN` — The `kmsuser` CU account is logged into the
       associated CloudHSM cluster. This prevents KMS from rotating the
       `kmsuser` account password and logging into the cluster. Before you
       can connect your custom key store to its CloudHSM cluster, you must
@@ -2249,10 +2479,9 @@ class CustomKeyStoresListEntry(_SerdeShape):
       password to log into the cluster, you must also and update the key
       store password value for the custom key store. For help, see [How to
       Log Out and
-      Reconnect](https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html#login-kmsuser-2)
+    Reconnect](https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html#login-kmsuser-2)
       in the *Key Management Service Developer Guide*.
-
-    - `USER_NOT_FOUND` --- KMS cannot find a `kmsuser` CU account in the
+    - `USER_NOT_FOUND` — KMS cannot find a `kmsuser` CU account in the
       associated CloudHSM cluster. Before you can connect your custom key
       store to its CloudHSM cluster, you must create a `kmsuser` CU account
       in the cluster, and then update the key store password value for the
@@ -2260,34 +2489,34 @@ class CustomKeyStoresListEntry(_SerdeShape):
 
     **External key stores:**
 
-    - `INVALID_CREDENTIALS` --- One or both of the
+    - `INVALID_CREDENTIALS` — One or both of the
       `XksProxyAuthenticationCredential` values is not valid on the
       specified external key store proxy.
 
-    - `XKS_PROXY_ACCESS_DENIED` --- KMS requests are denied access to the
+    - `XKS_PROXY_ACCESS_DENIED` — KMS requests are denied access to the
       external key store proxy. If the external key store proxy has
       authorization rules, verify that they permit KMS to communicate with
       the proxy on your behalf.
 
-    - `XKS_PROXY_INVALID_CONFIGURATION` --- A configuration error is
+    - `XKS_PROXY_INVALID_CONFIGURATION` — A configuration error is
       preventing the external key store from connecting to its proxy. Verify
       the value of the `XksProxyUriPath`.
 
-    - `XKS_PROXY_INVALID_RESPONSE` --- KMS cannot interpret the response
-      from the external key store proxy. If you see this connection error
-      code repeatedly, notify your external key store proxy vendor.
+    - `XKS_PROXY_INVALID_RESPONSE` — KMS cannot interpret the response from
+      the external key store proxy. If you see this connection error code
+      repeatedly, notify your external key store proxy vendor.
 
-    - `XKS_PROXY_INVALID_TLS_CONFIGURATION` --- KMS cannot connect to the
+    - `XKS_PROXY_INVALID_TLS_CONFIGURATION` — KMS cannot connect to the
       external key store proxy because the TLS configuration is invalid.
       Verify that the XKS proxy supports TLS 1.2 or 1.3. Also, verify that
       the TLS certificate is not expired, and that it matches the hostname
       in the `XksProxyUriEndpoint` value, and that it is signed by a
       certificate authority included in the [Trusted Certificate
-      Authorities](https://github.com/aws/aws-kms-xksproxy-api-spec/blob/main/TrustedCertificateAuthorities)
+    Authorities](https://github.com/aws/aws-kms-xksproxy-api-spec/blob/main/TrustedCertificateAuthorities)
       list.
 
-    - `XKS_PROXY_NOT_REACHABLE` --- KMS can't communicate with your
-      external key store proxy. Verify that the `XksProxyUriEndpoint` and
+    - `XKS_PROXY_NOT_REACHABLE` — KMS can't communicate with your external
+      key store proxy. Verify that the `XksProxyUriEndpoint` and
       `XksProxyUriPath` are correct. Use the tools for your external key
       store proxy to verify that the proxy is active and available on its
       network. Also, verify that your external key manager instances are
@@ -2295,47 +2524,41 @@ class CustomKeyStoresListEntry(_SerdeShape):
       error code if the proxy reports that all external key manager
       instances are unavailable.
 
-    - `XKS_PROXY_TIMED_OUT` --- KMS can connect to the external key store
+    - `XKS_PROXY_TIMED_OUT` — KMS can connect to the external key store
       proxy, but the proxy does not respond to KMS in the time allotted. If
       you see this connection error code repeatedly, notify your external
       key store proxy vendor.
 
-    - `XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION` --- The Amazon VPC
-      endpoint service configuration doesn't conform to the requirements
-      for an KMS external key store.
+    - `XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION` — The Amazon VPC
+      endpoint service configuration doesn't conform to the requirements for
+      an KMS external key store.
 
       - The VPC endpoint service must be an endpoint service for interface
         endpoints in the caller's Amazon Web Services account.
-
       - It must have a network load balancer (NLB) connected to at least two
         subnets, each in a different Availability Zone.
-
       - The `Allow principals` list must include the KMS service principal
-        for the Region, `cks.kms.``<region>`{=html}`.amazonaws.com`, such as
+        for the Region, `cks.kms.<region>.amazonaws.com`, such as
         `cks.kms.us-east-1.amazonaws.com`.
-
       - It must *not* require
-        [acceptance](https://docs.aws.amazon.com/vpc/latest/privatelink/create-endpoint-service.html)
+    [acceptance](https://docs.aws.amazon.com/vpc/latest/privatelink/create-endpoint-service.html)
         of connection requests.
-
       - It must have a private DNS name. The private DNS name for an
         external key store with `VPC_ENDPOINT_SERVICE` connectivity must be
         unique in its Amazon Web Services Region.
-
       - The domain of the private DNS name must have a [verification
-        status](https://docs.aws.amazon.com/vpc/latest/privatelink/verify-domains.html)
+    status](https://docs.aws.amazon.com/vpc/latest/privatelink/verify-domains.html)
         of `verified`.
-
       - The [TLS
-        certificate](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/create-tls-listener.html)
+    certificate](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/create-tls-listener.html)
         specifies the private DNS hostname at which the endpoint is
         reachable.
 
-    - `XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND` --- KMS can't find the VPC
-      endpoint service that it uses to communicate with the external key
-      store proxy. Verify that the `XksProxyVpcEndpointServiceName` is
-      correct and the KMS service principal has service consumer permissions
-      on the Amazon VPC endpoint service.
+    - `XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND` — KMS can't find the VPC endpoint
+      service that it uses to communicate with the external key store proxy.
+      Verify that the `XksProxyVpcEndpointServiceName` is correct and the
+      KMS service principal has service consumer permissions on the Amazon
+      VPC endpoint service.
     """
     creation_date: datetime | None = ...
     """The date and time when the custom key store was created."""
@@ -2397,12 +2620,9 @@ class DecapsulateInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -2458,12 +2678,9 @@ class DecapsulateInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -2595,12 +2812,9 @@ class DecryptInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -2734,12 +2948,9 @@ class DecryptInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -2933,9 +3144,8 @@ class DeleteImportedKeyMaterialInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -2945,7 +3155,8 @@ class DeleteImportedKeyMaterialInput(_SerdeShape):
     Identifies the imported key material you are deleting.
 
     Warning:
-        If no KeyMaterialId is specified, KMS deletes the current key material.
+        If no KeyMaterialId is specified, KMS deletes the current key
+        material.
 
     To get the list of key material IDs associated with a KMS key, use
     ListKeyRotations.
@@ -2964,9 +3175,8 @@ class DeleteImportedKeyMaterialInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -2976,7 +3186,8 @@ class DeleteImportedKeyMaterialInputDict(TypedDict, total=False):
     Identifies the imported key material you are deleting.
 
     Warning:
-        If no KeyMaterialId is specified, KMS deletes the current key material.
+        If no KeyMaterialId is specified, KMS deletes the current key
+        material.
 
     To get the list of key material IDs associated with a KMS key, use
     ListKeyRotations.
@@ -3036,12 +3247,9 @@ class DeriveSharedSecretInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -3066,14 +3274,13 @@ class DeriveSharedSecretInput(_SerdeShape):
 
     Note:
         If you use [Amazon Web Services CLI version
-        1](https://docs.aws.amazon.com/cli/v1/userguide/cli-chap-welcome.html),
-        you must provide the DER-encoded X.509 public key in a file. Otherwise,
-        the Amazon Web Services CLI Base64-encodes the public key a second time,
-        resulting in a `ValidationException`.
+    1](https://docs.aws.amazon.com/cli/v1/userguide/cli-chap-welcome.html),
+        you must provide the DER-encoded X.509 public key in a file.
+        Otherwise, the Amazon Web Services CLI Base64-encodes the public key
+        a second time, resulting in a `ValidationException`.
 
     You can specify the public key as binary data in a file using fileb
-    (`fileb://``<path-to-file>`{=html}) or in-line using a Base64 encoded
-    string.
+    (`fileb://<path-to-file>`) or in-line using a Base64 encoded string.
     """
     grant_tokens: list[str] | None = ...
     """
@@ -3150,12 +3357,9 @@ class DeriveSharedSecretInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -3180,14 +3384,13 @@ class DeriveSharedSecretInputDict(TypedDict, total=False):
 
     Note:
         If you use [Amazon Web Services CLI version
-        1](https://docs.aws.amazon.com/cli/v1/userguide/cli-chap-welcome.html),
-        you must provide the DER-encoded X.509 public key in a file. Otherwise,
-        the Amazon Web Services CLI Base64-encodes the public key a second time,
-        resulting in a `ValidationException`.
+    1](https://docs.aws.amazon.com/cli/v1/userguide/cli-chap-welcome.html),
+        you must provide the DER-encoded X.509 public key in a file.
+        Otherwise, the Amazon Web Services CLI Base64-encodes the public key
+        a second time, resulting in a `ValidationException`.
 
     You can specify the public key as binary data in a file using fileb
-    (`fileb://``<path-to-file>`{=html}) or in-line using a Base64 encoded
-    string.
+    (`fileb://<path-to-file>`) or in-line using a Base64 encoded string.
     """
     grant_tokens: Sequence[str] | None
     """
@@ -3417,12 +3620,9 @@ class DescribeKeyInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -3462,12 +3662,9 @@ class DescribeKeyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -3525,9 +3722,8 @@ class DisableKeyInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -3545,9 +3741,8 @@ class DisableKeyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -3586,9 +3781,8 @@ class DisableKeyRotationInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -3614,9 +3808,8 @@ class DisableKeyRotationInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -3693,9 +3886,8 @@ class EnableKeyInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -3713,9 +3905,8 @@ class EnableKeyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -3758,9 +3949,8 @@ class EnableKeyRotationInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -3804,9 +3994,8 @@ class EnableKeyRotationInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -3858,12 +4047,9 @@ class EncapsulateInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -3914,12 +4100,9 @@ class EncapsulateInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -4010,12 +4193,9 @@ class EncryptInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -4033,8 +4213,9 @@ class EncryptInput(_SerdeShape):
     encryption context.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -4099,12 +4280,9 @@ class EncryptInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -4122,8 +4300,9 @@ class EncryptInputDict(TypedDict, total=False):
     encryption context.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -4243,12 +4422,9 @@ class GenerateDataKeyInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -4260,8 +4436,9 @@ class GenerateDataKeyInput(_SerdeShape):
     data key.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -4361,12 +4538,9 @@ class GenerateDataKeyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -4378,8 +4552,9 @@ class GenerateDataKeyInputDict(TypedDict, total=False):
     data key.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -4524,8 +4699,9 @@ class GenerateDataKeyPairInput(_SerdeShape):
     private key in the data key pair.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -4554,12 +4730,9 @@ class GenerateDataKeyPairInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -4643,8 +4816,9 @@ class GenerateDataKeyPairInputDict(TypedDict, total=False):
     private key in the data key pair.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -4673,12 +4847,9 @@ class GenerateDataKeyPairInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -4820,8 +4991,9 @@ class GenerateDataKeyPairWithoutPlaintextInput(_SerdeShape):
     private key in the data key pair.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -4850,12 +5022,9 @@ class GenerateDataKeyPairWithoutPlaintextInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -4903,8 +5072,9 @@ class GenerateDataKeyPairWithoutPlaintextInputDict(TypedDict, total=False):
     private key in the data key pair.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -4933,12 +5103,9 @@ class GenerateDataKeyPairWithoutPlaintextInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -5030,12 +5197,9 @@ class GenerateDataKeyWithoutPlaintextInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -5047,8 +5211,9 @@ class GenerateDataKeyWithoutPlaintextInput(_SerdeShape):
     data key.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -5113,12 +5278,9 @@ class GenerateDataKeyWithoutPlaintextInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -5130,8 +5292,9 @@ class GenerateDataKeyWithoutPlaintextInputDict(TypedDict, total=False):
     data key.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     An *encryption context* is a collection of non-secret key-value pairs
     that represent additional authenticated data. When you use an encryption
@@ -5465,9 +5628,8 @@ class GetKeyLastUsageInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -5486,9 +5648,8 @@ class GetKeyLastUsageInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -5534,9 +5695,8 @@ class GetKeyPolicyInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -5563,9 +5723,8 @@ class GetKeyPolicyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -5621,9 +5780,8 @@ class GetKeyRotationStatusInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -5642,9 +5800,8 @@ class GetKeyRotationStatusInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -5701,9 +5858,8 @@ class GetParametersForImportInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -5725,25 +5881,25 @@ class GetParametersForImportInput(_SerdeShape):
     material that you are importing. To import an RSA private key, you must
     use an RSA_AES wrapping algorithm.
 
-    - **RSA_AES_KEY_WRAP_SHA_256** --- Supported for wrapping RSA and ECC
-      key material.
-
-    - **RSA_AES_KEY_WRAP_SHA_1** --- Supported for wrapping RSA and ECC key
+    - **RSA_AES_KEY_WRAP_SHA_256** — Supported for wrapping RSA and ECC key
       material.
 
-    - **RSAES_OAEP_SHA_256** --- Supported for all types of key material,
+    - **RSA_AES_KEY_WRAP_SHA_1** — Supported for wrapping RSA and ECC key
+      material.
+
+    - **RSAES_OAEP_SHA_256** — Supported for all types of key material,
       except RSA key material (private key).
 
       You cannot use the RSAES_OAEP_SHA_256 wrapping algorithm with the
       RSA_2048 wrapping key spec to wrap ECC_NIST_P521 key material.
 
-    - **RSAES_OAEP_SHA_1** --- Supported for all types of key material,
-      except RSA key material (private key).
+    - **RSAES_OAEP_SHA_1** — Supported for all types of key material, except
+      RSA key material (private key).
 
       You cannot use the RSAES_OAEP_SHA_1 wrapping algorithm with the
       RSA_2048 wrapping key spec to wrap ECC_NIST_P521 key material.
 
-    - **RSAES_PKCS1_V1_5** (Deprecated) --- As of October 10, 2023, KMS does
+    - **RSAES_PKCS1_V1_5** (Deprecated) — As of October 10, 2023, KMS does
       not support the RSAES_PKCS1_V1_5 wrapping algorithm.
     """
     wrapping_key_spec: str | None = ...
@@ -5775,9 +5931,8 @@ class GetParametersForImportInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -5799,25 +5954,25 @@ class GetParametersForImportInputDict(TypedDict, total=False):
     material that you are importing. To import an RSA private key, you must
     use an RSA_AES wrapping algorithm.
 
-    - **RSA_AES_KEY_WRAP_SHA_256** --- Supported for wrapping RSA and ECC
-      key material.
-
-    - **RSA_AES_KEY_WRAP_SHA_1** --- Supported for wrapping RSA and ECC key
+    - **RSA_AES_KEY_WRAP_SHA_256** — Supported for wrapping RSA and ECC key
       material.
 
-    - **RSAES_OAEP_SHA_256** --- Supported for all types of key material,
+    - **RSA_AES_KEY_WRAP_SHA_1** — Supported for wrapping RSA and ECC key
+      material.
+
+    - **RSAES_OAEP_SHA_256** — Supported for all types of key material,
       except RSA key material (private key).
 
       You cannot use the RSAES_OAEP_SHA_256 wrapping algorithm with the
       RSA_2048 wrapping key spec to wrap ECC_NIST_P521 key material.
 
-    - **RSAES_OAEP_SHA_1** --- Supported for all types of key material,
-      except RSA key material (private key).
+    - **RSAES_OAEP_SHA_1** — Supported for all types of key material, except
+      RSA key material (private key).
 
       You cannot use the RSAES_OAEP_SHA_1 wrapping algorithm with the
       RSA_2048 wrapping key spec to wrap ECC_NIST_P521 key material.
 
-    - **RSAES_PKCS1_V1_5** (Deprecated) --- As of October 10, 2023, KMS does
+    - **RSAES_PKCS1_V1_5** (Deprecated) — As of October 10, 2023, KMS does
       not support the RSAES_PKCS1_V1_5 wrapping algorithm.
     """
     wrapping_key_spec: Required[str]
@@ -5882,12 +6037,9 @@ class GetPublicKeyInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -5921,12 +6073,9 @@ class GetPublicKeyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -6032,7 +6181,7 @@ class GrantConstraints(_SerdeShape):
 
     KMS supports the following grant constraints:
 
-    - `EncryptionContextEquals` and `EncryptionContextSubset` --- These
+    - `EncryptionContextEquals` and `EncryptionContextSubset` — These
       encryption context constraints apply only to cryptographic operations
       that support an encryption context, that is, all cryptographic
       operations with a symmetric KMS key. Encryption context grant
@@ -6042,28 +6191,30 @@ class GrantConstraints(_SerdeShape):
       RetireGrant.
 
       Warning:
-        In a cryptographic operation, the encryption context in the decryption
-        operation must be an exact, case-sensitive match for the keys and
-        values in the encryption context of the encryption operation. Only the
-        order of the pairs can vary.
+          In a cryptographic operation, the encryption context in the
+          decryption operation must be an exact, case-sensitive match for
+          the keys and values in the encryption context of the encryption
+          operation. Only the order of the pairs can vary.
 
-        However, in a grant constraint, the key in each key-value pair is not
-        case sensitive, but the value is case sensitive.
+          However, in a grant constraint, the key in each key-value pair is
+          not case sensitive, but the value is case sensitive.
 
-        To avoid confusion, do not use multiple encryption context pairs that
-        differ only by case. To require a fully case-sensitive encryption
-        context, use the `kms:EncryptionContext:` and
-        `kms:EncryptionContextKeys` conditions in an IAM or key policy. For
-        details, see
-        [kms:EncryptionContext:context-key](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-encryption-context)
-        in the Key Management Service Developer Guide .
+          To avoid confusion, do not use multiple encryption context pairs
+          that differ only by case. To require a fully case-sensitive
+          encryption context, use the `kms:EncryptionContext:` and
+          `kms:EncryptionContextKeys` conditions in an IAM or key policy.
+          For details, see
+    [kms:EncryptionContext:context-key](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-encryption-context)
+          in the
 
-    - `SourceArn` --- This grant constraint allows the permissions in the
+          **Key Management Service Developer Guide** .
+
+    - `SourceArn` — This grant constraint allows the permissions in the
       grant only when the request is made on behalf of a specific Amazon Web
       Services resource, identified by its [Amazon Resource Name
-      (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
+    (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
       This is effectively the same as having the
-      [aws:SourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn)
+    [aws:SourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn)
       global condition key in the grant. The SourceArn constraint is
       supported on grants for all types of KMS keys and can also be applied
       to the DescribeKey operation when specified in the request. However,
@@ -6232,9 +6383,8 @@ class ImportKeyMaterialInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -6320,9 +6470,7 @@ class ImportKeyMaterialInput(_SerdeShape):
     key material ID, KMS:
 
     - Computes the identifier for the key material
-
     - Matches the computed identifier against the specified key material ID
-
     - Verifies that the key material ID is already associated with the KMS
       key
 
@@ -6354,9 +6502,8 @@ class ImportKeyMaterialInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -6442,9 +6589,7 @@ class ImportKeyMaterialInputDict(TypedDict, total=False):
     key material ID, KMS:
 
     - Computes the identifier for the key material
-
     - Matches the computed identifier against the specified key material ID
-
     - Verifies that the key material ID is already associated with the KMS
       key
 
@@ -6637,7 +6782,6 @@ class InvalidKeyUsageException(ServiceError, _SerdeShape):
 
     - The `KeyUsage` value of the KMS key is incompatible with the API
       operation.
-
     - The encryption algorithm or signing algorithm specified for the
       operation is incompatible with the type of key material in the KMS key
       `(KeySpec`).
@@ -6911,10 +7055,8 @@ class KeyMetadata(_SerdeShape):
 
     - `MultiRegionKeyType` indicates whether the KMS key is a `PRIMARY` or
       `REPLICA` key.
-
     - `PrimaryKey` displays the key ARN and Region of the primary key. This
       field displays the current KMS key if it is the primary key.
-
     - `ReplicaKeys` displays the key ARNs and Regions of all replica keys.
       This field includes the current KMS key if it is a replica key.
     """
@@ -7080,8 +7222,8 @@ class KMSInvalidStateException(ServiceError, _SerdeShape):
       To find the key state, use the DescribeKey operation. For more
       information about which key states are compatible with each KMS
       operation, see [Key states of KMS
-      keys](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html)
-      in the Key Management Service Developer Guide .
+    keys](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html)
+      in the **Key Management Service Developer Guide** .
 
     - For cryptographic operations on KMS keys in custom key stores, this
       exception represents a general failure with many possible causes. To
@@ -7131,9 +7273,8 @@ class ListAliasesInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7170,9 +7311,8 @@ class ListAliasesInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7249,9 +7389,8 @@ class ListGrantsInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7308,9 +7447,8 @@ class ListGrantsInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7377,9 +7515,8 @@ class ListKeyPoliciesInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7414,9 +7551,8 @@ class ListKeyPoliciesInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7489,9 +7625,8 @@ class ListKeyRotationsInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7535,9 +7670,8 @@ class ListKeyRotationsInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7635,9 +7769,9 @@ class ListKeysInput(_SerdeShape):
 
     :   Lists the KMS keys in the Region that other Amazon Web Services
         accounts currently share with your Amazon Web Services account
-        through RAM. This list doesn't include KMS keys that your Amazon
-        Web Services account owns. For each of these KMS keys, the key ARN
-        in the response contains the account ID of the Amazon Web Services
+        through RAM. This list doesn't include KMS keys that your Amazon Web
+        Services account owns. For each of these KMS keys, the key ARN in
+        the response contains the account ID of the Amazon Web Services
         account that owns the KMS key.
 
     If you omit this parameter, `ListKeys` lists only the KMS keys in your
@@ -7694,9 +7828,9 @@ class ListKeysInputDict(TypedDict, total=False):
 
     :   Lists the KMS keys in the Region that other Amazon Web Services
         accounts currently share with your Amazon Web Services account
-        through RAM. This list doesn't include KMS keys that your Amazon
-        Web Services account owns. For each of these KMS keys, the key ARN
-        in the response contains the account ID of the Amazon Web Services
+        through RAM. This list doesn't include KMS keys that your Amazon Web
+        Services account owns. For each of these KMS keys, the key ARN in
+        the response contains the account ID of the Amazon Web Services
         account that owns the KMS key.
 
     If you omit this parameter, `ListKeys` lists only the KMS keys in your
@@ -7762,9 +7896,8 @@ class ListResourceTagsInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7800,9 +7933,8 @@ class ListResourceTagsInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -7835,10 +7967,10 @@ class ListResourceTagsOutput(_SerdeShape):
     A list of tags. Each tag consists of a tag key and a tag value.
 
     Note:
-        Tagging or untagging a KMS key can allow or deny permission to the KMS
-        key. For details, see [ABAC for
-        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-        the *Key Management Service Developer Guide*.
+        Tagging or untagging a KMS key can allow or deny permission to the
+        KMS key. For details, see [ABAC for
+    KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+        in the *Key Management Service Developer Guide*.
     """
     next_marker: str | None = ...
     """
@@ -7892,7 +8024,7 @@ class ListRetirableGrantsInput(_SerdeShape):
     Services accounts, IAM users, IAM roles, federated users, and assumed
     role users. For help with the ARN syntax for a principal, see [IAM
     ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
 
     You must specify either `RetiringPrincipal` or
     `RetiringServicePrincipal`, but not both.
@@ -7935,7 +8067,7 @@ class ListRetirableGrantsInputDict(TypedDict, total=False):
     Services accounts, IAM users, IAM roles, federated users, and assumed
     role users. For help with the ARN syntax for a principal, see [IAM
     ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
 
     You must specify either `RetiringPrincipal` or
     `RetiringServicePrincipal`, but not both.
@@ -8074,9 +8206,8 @@ class PutKeyPolicyInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -8100,40 +8231,38 @@ class PutKeyPolicyInput(_SerdeShape):
     - The key policy must allow the calling principal to make a subsequent
       `PutKeyPolicy` request on the KMS key. This reduces the risk that the
       KMS key becomes unmanageable. For more information, see [Default key
-      policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
       in the *Key Management Service Developer Guide*. (To omit this
       condition, set `BypassPolicyLockoutSafetyCheck` to true.)
-
     - Each statement in the key policy must contain one or more principals.
       The principals in the key policy must exist and be visible to KMS.
       When you create a new Amazon Web Services principal, you might need to
       enforce a delay before including the new principal in a key policy
       because the new principal might not be immediately visible to KMS. For
       more information, see [Changes that I make are not always immediately
-      visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
+    visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
       in the *Amazon Web Services Identity and Access Management User
       Guide*.
 
     Note:
-        If either of the required `Resource` or `Action` elements are missing
-        from a key policy statement, the policy statement has no effect. When a
-        key policy statement is missing one of these elements, the KMS console
-        correctly reports an error, but the `PutKeyPolicy` API request succeeds,
-        even though the policy statement is ineffective.
+        If either of the required `Resource` or `Action` elements are
+        missing from a key policy statement, the policy statement has no
+        effect. When a key policy statement is missing one of these
+        elements, the KMS console correctly reports an error, but the
+        `PutKeyPolicy` API request succeeds, even though the policy
+        statement is ineffective.
 
-        For more information on required key policy elements, see [Elements in a
-        key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html#key-policy-elements)
+        For more information on required key policy elements, see [Elements
+        in a key
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html#key-policy-elements)
         in the *Key Management Service Developer Guide*.
 
     A key policy document can include only the following characters:
 
     - Printable ASCII characters from the space character (`\\u0020`) through
       the end of the ASCII character range.
-
     - Printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`).
-
     - The tab (`\\u0009`), line feed (`\\u000A`), and carriage return
       (`\\u000D`) special characters
 
@@ -8146,19 +8275,20 @@ class PutKeyPolicyInput(_SerdeShape):
     in the *Key Management Service Developer Guide*.For help writing and
     formatting a JSON policy document, see the [IAM JSON Policy
     Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
     """
     bypass_policy_lockout_safety_check: bool | None = ...
     """
-    Skips (\"bypasses\") the key policy lockout safety check. The default
+    Skips ("bypasses") the key policy lockout safety check. The default
     value is false.
 
     Warning:
-        Setting this value to true increases the risk that the KMS key becomes
-        unmanageable. Do not set this value to true indiscriminately.
+        Setting this value to true increases the risk that the KMS key
+        becomes unmanageable. Do not set this value to true
+        indiscriminately.
 
         For more information, see [Default key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
         in the *Key Management Service Developer Guide*.
 
     Use this parameter only when you intend to prevent the principal that is
@@ -8185,9 +8315,8 @@ class PutKeyPolicyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -8211,40 +8340,38 @@ class PutKeyPolicyInputDict(TypedDict, total=False):
     - The key policy must allow the calling principal to make a subsequent
       `PutKeyPolicy` request on the KMS key. This reduces the risk that the
       KMS key becomes unmanageable. For more information, see [Default key
-      policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
       in the *Key Management Service Developer Guide*. (To omit this
       condition, set `BypassPolicyLockoutSafetyCheck` to true.)
-
     - Each statement in the key policy must contain one or more principals.
       The principals in the key policy must exist and be visible to KMS.
       When you create a new Amazon Web Services principal, you might need to
       enforce a delay before including the new principal in a key policy
       because the new principal might not be immediately visible to KMS. For
       more information, see [Changes that I make are not always immediately
-      visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
+    visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
       in the *Amazon Web Services Identity and Access Management User
       Guide*.
 
     Note:
-        If either of the required `Resource` or `Action` elements are missing
-        from a key policy statement, the policy statement has no effect. When a
-        key policy statement is missing one of these elements, the KMS console
-        correctly reports an error, but the `PutKeyPolicy` API request succeeds,
-        even though the policy statement is ineffective.
+        If either of the required `Resource` or `Action` elements are
+        missing from a key policy statement, the policy statement has no
+        effect. When a key policy statement is missing one of these
+        elements, the KMS console correctly reports an error, but the
+        `PutKeyPolicy` API request succeeds, even though the policy
+        statement is ineffective.
 
-        For more information on required key policy elements, see [Elements in a
-        key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html#key-policy-elements)
+        For more information on required key policy elements, see [Elements
+        in a key
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html#key-policy-elements)
         in the *Key Management Service Developer Guide*.
 
     A key policy document can include only the following characters:
 
     - Printable ASCII characters from the space character (`\\u0020`) through
       the end of the ASCII character range.
-
     - Printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`).
-
     - The tab (`\\u0009`), line feed (`\\u000A`), and carriage return
       (`\\u000D`) special characters
 
@@ -8257,19 +8384,20 @@ class PutKeyPolicyInputDict(TypedDict, total=False):
     in the *Key Management Service Developer Guide*.For help writing and
     formatting a JSON policy document, see the [IAM JSON Policy
     Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
     """
     bypass_policy_lockout_safety_check: bool | None
     """
-    Skips (\"bypasses\") the key policy lockout safety check. The default
+    Skips ("bypasses") the key policy lockout safety check. The default
     value is false.
 
     Warning:
-        Setting this value to true increases the risk that the KMS key becomes
-        unmanageable. Do not set this value to true indiscriminately.
+        Setting this value to true increases the risk that the KMS key
+        becomes unmanageable. Do not set this value to true
+        indiscriminately.
 
         For more information, see [Default key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
         in the *Key Management Service Developer Guide*.
 
     Use this parameter only when you intend to prevent the principal that is
@@ -8390,12 +8518,9 @@ class ReEncryptInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -8416,12 +8541,9 @@ class ReEncryptInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -8432,8 +8554,9 @@ class ReEncryptInput(_SerdeShape):
     Specifies that encryption context to use when the reencrypting the data.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     A destination encryption context is valid only when the destination KMS
     key is a symmetric encryption KMS key. The standard ciphertext format
@@ -8560,12 +8683,9 @@ class ReEncryptInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -8586,12 +8706,9 @@ class ReEncryptInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -8602,8 +8719,9 @@ class ReEncryptInputDict(TypedDict, total=False):
     Specifies that encryption context to use when the reencrypting the data.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     A destination encryption context is valid only when the destination KMS
     key is a symmetric encryption KMS key. The standard ciphertext format
@@ -8740,9 +8858,8 @@ class ReplicateKeyInput(_SerdeShape):
     For example:
 
     - Key ID: `mrk-1234abcd12ab34cd56ef1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -8788,17 +8905,16 @@ class ReplicateKeyInput(_SerdeShape):
     - The key policy must allow the calling principal to make a subsequent
       `PutKeyPolicy` request on the KMS key. This reduces the risk that the
       KMS key becomes unmanageable. For more information, see [Default key
-      policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
       in the *Key Management Service Developer Guide*. (To omit this
       condition, set `BypassPolicyLockoutSafetyCheck` to true.)
-
     - Each statement in the key policy must contain one or more principals.
       The principals in the key policy must exist and be visible to KMS.
       When you create a new Amazon Web Services principal, you might need to
       enforce a delay before including the new principal in a key policy
       because the new principal might not be immediately visible to KMS. For
       more information, see [Changes that I make are not always immediately
-      visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
+    visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
       in the *Amazon Web Services Identity and Access Management User
       Guide*.
 
@@ -8806,10 +8922,8 @@ class ReplicateKeyInput(_SerdeShape):
 
     - Printable ASCII characters from the space character (`\\u0020`) through
       the end of the ASCII character range.
-
     - Printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`).
-
     - The tab (`\\u0009`), line feed (`\\u000A`), and carriage return
       (`\\u000D`) special characters
 
@@ -8818,19 +8932,20 @@ class ReplicateKeyInput(_SerdeShape):
     in the *Key Management Service Developer Guide*. For help writing and
     formatting a JSON policy document, see the [IAM JSON Policy
     Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
     """
     bypass_policy_lockout_safety_check: bool | None = ...
     """
-    Skips (\"bypasses\") the key policy lockout safety check. The default
+    Skips ("bypasses") the key policy lockout safety check. The default
     value is false.
 
     Warning:
-        Setting this value to true increases the risk that the KMS key becomes
-        unmanageable. Do not set this value to true indiscriminately.
+        Setting this value to true increases the risk that the KMS key
+        becomes unmanageable. Do not set this value to true
+        indiscriminately.
 
         For more information, see [Default key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
         in the *Key Management Service Developer Guide*.
 
     Use this parameter only when you intend to prevent the principal that is
@@ -8844,8 +8959,9 @@ class ReplicateKeyInput(_SerdeShape):
     description).
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     The description is not a shared property of multi-Region keys. You can
     specify the same description or a different description for each key in
@@ -8859,13 +8975,15 @@ class ReplicateKeyInput(_SerdeShape):
     TagResource operation.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
+
     Note:
-        Tagging or untagging a KMS key can allow or deny permission to the KMS
-        key. For details, see [ABAC for
-        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-        the *Key Management Service Developer Guide*.
+        Tagging or untagging a KMS key can allow or deny permission to the
+        KMS key. For details, see [ABAC for
+    KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+        in the *Key Management Service Developer Guide*.
 
     To use this parameter, you must have
     [kms:TagResource](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
@@ -8903,9 +9021,8 @@ class ReplicateKeyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `mrk-1234abcd12ab34cd56ef1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -8951,17 +9068,16 @@ class ReplicateKeyInputDict(TypedDict, total=False):
     - The key policy must allow the calling principal to make a subsequent
       `PutKeyPolicy` request on the KMS key. This reduces the risk that the
       KMS key becomes unmanageable. For more information, see [Default key
-      policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
       in the *Key Management Service Developer Guide*. (To omit this
       condition, set `BypassPolicyLockoutSafetyCheck` to true.)
-
     - Each statement in the key policy must contain one or more principals.
       The principals in the key policy must exist and be visible to KMS.
       When you create a new Amazon Web Services principal, you might need to
       enforce a delay before including the new principal in a key policy
       because the new principal might not be immediately visible to KMS. For
       more information, see [Changes that I make are not always immediately
-      visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
+    visible](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency)
       in the *Amazon Web Services Identity and Access Management User
       Guide*.
 
@@ -8969,10 +9085,8 @@ class ReplicateKeyInputDict(TypedDict, total=False):
 
     - Printable ASCII characters from the space character (`\\u0020`) through
       the end of the ASCII character range.
-
     - Printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`).
-
     - The tab (`\\u0009`), line feed (`\\u000A`), and carriage return
       (`\\u000D`) special characters
 
@@ -8981,19 +9095,20 @@ class ReplicateKeyInputDict(TypedDict, total=False):
     in the *Key Management Service Developer Guide*. For help writing and
     formatting a JSON policy document, see the [IAM JSON Policy
     Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
-    in the Identity and Access Management User Guide .
+    in the **Identity and Access Management User Guide** .
     """
     bypass_policy_lockout_safety_check: bool | None
     """
-    Skips (\"bypasses\") the key policy lockout safety check. The default
+    Skips ("bypasses") the key policy lockout safety check. The default
     value is false.
 
     Warning:
-        Setting this value to true increases the risk that the KMS key becomes
-        unmanageable. Do not set this value to true indiscriminately.
+        Setting this value to true increases the risk that the KMS key
+        becomes unmanageable. Do not set this value to true
+        indiscriminately.
 
         For more information, see [Default key
-        policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
+    policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#prevent-unmanageable-key)
         in the *Key Management Service Developer Guide*.
 
     Use this parameter only when you intend to prevent the principal that is
@@ -9007,8 +9122,9 @@ class ReplicateKeyInputDict(TypedDict, total=False):
     description).
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     The description is not a shared property of multi-Region keys. You can
     specify the same description or a different description for each key in
@@ -9022,13 +9138,15 @@ class ReplicateKeyInputDict(TypedDict, total=False):
     TagResource operation.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
+
     Note:
-        Tagging or untagging a KMS key can allow or deny permission to the KMS
-        key. For details, see [ABAC for
-        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-        the *Key Management Service Developer Guide*.
+        Tagging or untagging a KMS key can allow or deny permission to the
+        KMS key. For details, see [ABAC for
+    KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+        in the *Key Management Service Developer Guide*.
 
     To use this parameter, you must have
     [kms:TagResource](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
@@ -9202,9 +9320,8 @@ class RevokeGrantInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -9237,9 +9354,8 @@ class RevokeGrantInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -9294,9 +9410,8 @@ class RotateKeyOnDemandInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -9325,9 +9440,8 @@ class RotateKeyOnDemandInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -9442,9 +9556,8 @@ class ScheduleKeyDeletionInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -9478,9 +9591,8 @@ class ScheduleKeyDeletionInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -9517,8 +9629,8 @@ class ScheduleKeyDeletionOutput(_SerdeShape):
     The date and time after which KMS deletes the KMS key.
 
     If the KMS key is a multi-Region primary key with replica keys, this
-    field does not appear. The deletion date for the primary key isn't
-    known until its last replica key is deleted.
+    field does not appear. The deletion date for the primary key isn't known
+    until its last replica key is deleted.
     """
     key_state: str | None = ...
     """
@@ -9579,12 +9691,9 @@ class SignInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -9614,21 +9723,20 @@ class SignInput(_SerdeShape):
 
     Warning:
         Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-        `Message` parameter is a message digest. If you use the `DIGEST` value
-        with an unhashed message, the security of the signing operation can be
-        compromised.
+        `Message` parameter is a message digest. If you use the `DIGEST`
+        value with an unhashed message, the security of the signing
+        operation can be compromised.
 
     When using ECC_NIST_EDWARDS25519 KMS keys:
 
     - ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`
-
     - ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`
 
     Warning:
         When you specify the ED25519_PH_SHA_512 signing algorithm with
-        `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described
-        in [Step 1 of Section 7.8.1 in FIPS
-        186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
+        `MessageType:DIGEST`, KMS still performs the SHA-512 prehash
+        described in [Step 1 of Section 7.8.1 in FIPS
+    186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
         This means the input is hashed twice: once by you and once by KMS.
 
     When the value of `MessageType` is `DIGEST`, the length of the `Message`
@@ -9648,19 +9756,15 @@ class SignInput(_SerdeShape):
 
     - Signing algorithms that end in SHA_256 use the SHA_256 hashing
       algorithm.
-
     - Signing algorithms that end in SHA_384 use the SHA_384 hashing
       algorithm.
-
     - Signing algorithms that end in SHA_512 use the SHA_512 hashing
       algorithm.
-
     - Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing
       algorithm.
-
     - SM2DSA uses the SM3 hashing algorithm. For details, see [Offline
       verification with SM2 key
-      pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification).
+    pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification).
     """
     grant_tokens: list[str] | None = ...
     """
@@ -9710,12 +9814,9 @@ class SignInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -9745,21 +9846,20 @@ class SignInputDict(TypedDict, total=False):
 
     Warning:
         Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-        `Message` parameter is a message digest. If you use the `DIGEST` value
-        with an unhashed message, the security of the signing operation can be
-        compromised.
+        `Message` parameter is a message digest. If you use the `DIGEST`
+        value with an unhashed message, the security of the signing
+        operation can be compromised.
 
     When using ECC_NIST_EDWARDS25519 KMS keys:
 
     - ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`
-
     - ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`
 
     Warning:
         When you specify the ED25519_PH_SHA_512 signing algorithm with
-        `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described
-        in [Step 1 of Section 7.8.1 in FIPS
-        186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
+        `MessageType:DIGEST`, KMS still performs the SHA-512 prehash
+        described in [Step 1 of Section 7.8.1 in FIPS
+    186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
         This means the input is hashed twice: once by you and once by KMS.
 
     When the value of `MessageType` is `DIGEST`, the length of the `Message`
@@ -9779,19 +9879,15 @@ class SignInputDict(TypedDict, total=False):
 
     - Signing algorithms that end in SHA_256 use the SHA_256 hashing
       algorithm.
-
     - Signing algorithms that end in SHA_384 use the SHA_384 hashing
       algorithm.
-
     - Signing algorithms that end in SHA_512 use the SHA_512 hashing
       algorithm.
-
     - Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing
       algorithm.
-
     - SM2DSA uses the SM3 hashing algorithm. For details, see [Offline
       verification with SM2 key
-      pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification).
+    pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification).
     """
     grant_tokens: Sequence[str] | None
     """
@@ -9840,10 +9936,9 @@ class SignOutput(_SerdeShape):
     - When used with the supported RSA signing algorithms, the encoding of
       this value is defined by [PKCS #1 in RFC
       8017](https://tools.ietf.org/html/rfc8017).
-
     - When used with the `ECDSA_SHA_256`, `ECDSA_SHA_384`, or
       `ECDSA_SHA_512` signing algorithms, this value is a DER-encoded object
-      as defined by ANSI X9.62--2005 and [RFC 3279 Section
+      as defined by ANSI X9.62–2005 and [RFC 3279 Section
       2.2.3](https://tools.ietf.org/html/rfc3279#section-2.2.3). This is the
       most commonly used signature format and is appropriate for most uses.
 
@@ -9868,8 +9963,9 @@ class Tag(_SerdeShape):
     strings.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     For information about the rules that apply to tag keys and tag values,
     see [User-Defined Tag
@@ -9915,9 +10011,8 @@ class TagResourceInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -9928,8 +10023,9 @@ class TagResourceInput(_SerdeShape):
     tag value can be an empty (null) string.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     You cannot have more than one tag on a KMS key with the same tag key. If
     you specify an existing tag key with a different tag value, KMS replaces
@@ -9948,9 +10044,8 @@ class TagResourceInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -9961,8 +10056,9 @@ class TagResourceInputDict(TypedDict, total=False):
     tag value can be an empty (null) string.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     You cannot have more than one tag on a KMS key with the same tag key. If
     you specify an existing tag key with a different tag value, KMS replaces
@@ -10009,9 +10105,8 @@ class UntagResourceInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -10031,9 +10126,8 @@ class UntagResourceInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -10064,8 +10158,9 @@ class UpdateAliasInput(_SerdeShape):
     You cannot use `UpdateAlias` to change the alias name.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
     """
     target_key_id: str | None = ...
     """
@@ -10085,9 +10180,8 @@ class UpdateAliasInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -10106,8 +10200,9 @@ class UpdateAliasInputDict(TypedDict, total=False):
     You cannot use `UpdateAlias` to change the alias name.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
     """
     target_key_id: Required[str]
     """
@@ -10127,9 +10222,8 @@ class UpdateAliasInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -10167,8 +10261,9 @@ class UpdateCustomKeyStoreInput(_SerdeShape):
     Services account.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     To change this value, the custom key store can be connected or
     disconnected.
@@ -10234,7 +10329,7 @@ class UpdateCustomKeyStoreInput(_SerdeShape):
     The value must start with `/` and must end with `/kms/xks/v1`, where
     `v1` represents the version of the KMS external key store proxy API. You
     can include an optional prefix between the required elements such as
-    `/`*`example`*`/kms/xks/v1`.
+    `/example/kms/xks/v1`.
 
     The combined `XksProxyUriEndpoint` and `XksProxyUriPath` values must be
     unique in the Amazon Web Services account and Region.
@@ -10315,8 +10410,9 @@ class UpdateCustomKeyStoreInputDict(TypedDict, total=False):
     Services account.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
 
     To change this value, the custom key store can be connected or
     disconnected.
@@ -10382,7 +10478,7 @@ class UpdateCustomKeyStoreInputDict(TypedDict, total=False):
     The value must start with `/` and must end with `/kms/xks/v1`, where
     `v1` represents the version of the KMS external key store proxy API. You
     can include an optional prefix between the required elements such as
-    `/`*`example`*`/kms/xks/v1`.
+    `/example/kms/xks/v1`.
 
     The combined `XksProxyUriEndpoint` and `XksProxyUriPath` values must be
     unique in the Amazon Web Services account and Region.
@@ -10474,9 +10570,8 @@ class UpdateKeyDescriptionInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -10486,8 +10581,9 @@ class UpdateKeyDescriptionInput(_SerdeShape):
     New description for the KMS key.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
     """
 
 class UpdateKeyDescriptionInputDict(TypedDict, total=False):
@@ -10502,9 +10598,8 @@ class UpdateKeyDescriptionInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -10514,8 +10609,9 @@ class UpdateKeyDescriptionInputDict(TypedDict, total=False):
     New description for the KMS key.
 
     Warning:
-        Do not include confidential or sensitive information in this field. This
-        field may be displayed in plaintext in CloudTrail logs and other output.
+        Do not include confidential or sensitive information in this field.
+        This field may be displayed in plaintext in CloudTrail logs and
+        other output.
     """
 
 @dataclass(kw_only=True)
@@ -10544,9 +10640,8 @@ class UpdatePrimaryRegionInput(_SerdeShape):
     For example:
 
     - Key ID: `mrk-1234abcd12ab34cd56ef1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -10574,9 +10669,8 @@ class UpdatePrimaryRegionInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `mrk-1234abcd12ab34cd56ef1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab`
+    `arn:aws:kms:us-east-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
     DescribeKey.
@@ -10622,12 +10716,9 @@ class VerifyInput(_SerdeShape):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -10659,21 +10750,20 @@ class VerifyInput(_SerdeShape):
 
     Warning:
         Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-        `Message` parameter is a message digest. If you use the `DIGEST` value
-        with an unhashed message, the security of the signing operation can be
-        compromised.
+        `Message` parameter is a message digest. If you use the `DIGEST`
+        value with an unhashed message, the security of the signing
+        operation can be compromised.
 
     When using ECC_NIST_EDWARDS25519 KMS keys:
 
     - ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`
-
     - ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`
 
     Warning:
         When you specify the ED25519_PH_SHA_512 signing algorithm with
-        `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described
-        in [Step 1 of Section 7.8.1 in FIPS
-        186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
+        `MessageType:DIGEST`, KMS still performs the SHA-512 prehash
+        described in [Step 1 of Section 7.8.1 in FIPS
+    186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
         This means the input is hashed twice: once by you and once by KMS.
 
     When the value of `MessageType` is `DIGEST`, the length of the `Message`
@@ -10693,19 +10783,15 @@ class VerifyInput(_SerdeShape):
 
     - Signing algorithms that end in SHA_256 use the SHA_256 hashing
       algorithm.
-
     - Signing algorithms that end in SHA_384 use the SHA_384 hashing
       algorithm.
-
     - Signing algorithms that end in SHA_512 use the SHA_512 hashing
       algorithm.
-
     - Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing
       algorithm.
-
     - SM2DSA uses the SM3 hashing algorithm. For details, see [Offline
       verification with SM2 key
-      pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification).
+    pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification).
     """
     signature: bytes | None = ...
     """The signature that the `Sign` operation generated."""
@@ -10753,12 +10839,9 @@ class VerifyInputDict(TypedDict, total=False):
     For example:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`
 
     To get the key ID and key ARN for a KMS key, use ListKeys or
@@ -10790,21 +10873,20 @@ class VerifyInputDict(TypedDict, total=False):
 
     Warning:
         Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-        `Message` parameter is a message digest. If you use the `DIGEST` value
-        with an unhashed message, the security of the signing operation can be
-        compromised.
+        `Message` parameter is a message digest. If you use the `DIGEST`
+        value with an unhashed message, the security of the signing
+        operation can be compromised.
 
     When using ECC_NIST_EDWARDS25519 KMS keys:
 
     - ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`
-
     - ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`
 
     Warning:
         When you specify the ED25519_PH_SHA_512 signing algorithm with
-        `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described
-        in [Step 1 of Section 7.8.1 in FIPS
-        186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
+        `MessageType:DIGEST`, KMS still performs the SHA-512 prehash
+        described in [Step 1 of Section 7.8.1 in FIPS
+    186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
         This means the input is hashed twice: once by you and once by KMS.
 
     When the value of `MessageType` is `DIGEST`, the length of the `Message`
@@ -10824,19 +10906,15 @@ class VerifyInputDict(TypedDict, total=False):
 
     - Signing algorithms that end in SHA_256 use the SHA_256 hashing
       algorithm.
-
     - Signing algorithms that end in SHA_384 use the SHA_384 hashing
       algorithm.
-
     - Signing algorithms that end in SHA_512 use the SHA_512 hashing
       algorithm.
-
     - Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing
       algorithm.
-
     - SM2DSA uses the SM3 hashing algorithm. For details, see [Offline
       verification with SM2 key
-      pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification).
+    pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification).
     """
     signature: Required[bytes]
     """The signature that the `Sign` operation generated."""
@@ -11051,8 +11129,8 @@ class XksKeyAlreadyInUseException(ServiceError, _SerdeShape):
 class XksKeyConfigurationType(_SerdeShape):
     """
     Information about the [external
-    key](https://docs.aws.amazon.com/kms/latest/developerguide/keystore-external.html#concept-external-key)
-    that is associated with a KMS key in an external key store.
+    key](https://docs.aws.amazon.com/kms/latest/developerguide/keystore-external.html#concept-external-key)that
+    is associated with a KMS key in an external key store.
 
     This element appears in a CreateKey or DescribeKey response only for a
     KMS key in an external key store.

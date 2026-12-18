@@ -91,7 +91,6 @@ _CTl = "ClientToken"
 _cTl = "clientToken"
 _HI = "HostIds"
 _HIS = "HostIdSet"
-_sT = "smithy.api#idempotencyToken"
 _IPAI = "IpamPoolAllocationId"
 _IIn = "InstanceIds"
 _sU = "smithy.api#Unit"
@@ -104,7 +103,6 @@ _ASss = "AssociationState"
 _aSs = "associationState"
 _IIm = "ImageId"
 _WK = "WatermarkKey"
-_smith = "smithy.api#sensitive"
 _CC = "CurrencyCode"
 _cC = "currencyCode"
 _RIIes = "ReservedInstancesId"
@@ -525,7 +523,7 @@ PURCHASE_SCHEDULED_INSTANCES_INPUT: StaticSchema = (
     (
         (lambda: schemas.STRING, 2),
         (lambda: schemas.BOOLEAN, 0),
-        (PURCHASE_REQUEST_SET, {_sN: _PRu, _sO: None, _smi: None}),
+        (PURCHASE_REQUEST_SET, {_sO: None, _sN: _PRu, _smi: None}),
     ),
 )
 
@@ -564,7 +562,7 @@ REBOOT_INSTANCES_INPUT: StaticSchema = (
     {_sSI: _cRIR, _sm: None},
     (_IIn, _DR),
     (
-        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sN: _II, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID_STRING_LIST, {_sO: None, _sN: _II, _smi: None}),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
     ),
 )
@@ -628,7 +626,7 @@ REGISTER_IMAGE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.IMAGE_NAME_REQUEST,
-            {_aQN: _N, _sN: _nam, _sO: None, _smi: None},
+            {_aQN: _N, _sO: None, _sN: _nam, _smi: None},
         ),
         (lambda: schemas.IMAGE_DESCRIPTION_REQUEST, {_aQN: _Des, _sN: _desc}),
         (lambda: schemas.ARCHITECTURE_VALUES, {_aQN: _Arc, _sN: _arch}),
@@ -1019,7 +1017,7 @@ REJECT_VPC_ENDPOINT_CONNECTIONS_INPUT: StaticSchema = (
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VPC_ENDPOINT_SERVICE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sN: _VEI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sO: None, _sN: _VEI, _smi: None}),
         (lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID_LIST, {_sN: _TGAI}),
     ),
 )
@@ -1053,7 +1051,7 @@ REJECT_VPC_PEERING_CONNECTION_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.VPC_PEERING_CONNECTION_ID,
-            {_aQN: _VPCI, _sN: _vPCI, _sO: None, _smi: None},
+            {_aQN: _VPCI, _sO: None, _sN: _vPCI, _smi: None},
         ),
     ),
 )
@@ -1112,7 +1110,7 @@ RELEASE_HOSTS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.REQUEST_HOST_ID_LIST,
-            {_aQN: _HIo, _sN: _hI, _sO: None, _smi: None},
+            {_aQN: _HIo, _sO: None, _sN: _hI, _smi: None},
         ),
     ),
 )
@@ -1422,10 +1420,10 @@ REPLACE_NETWORK_ACL_ASSOCIATION_INPUT: StaticSchema = (
     (_DR, _AIs, _NAI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (NETWORK_ACL_ASSOCIATION_ID, {_aQN: _AIs, _sN: _aIs, _sO: None, _smi: None}),
+        (NETWORK_ACL_ASSOCIATION_ID, {_aQN: _AIs, _sO: None, _sN: _aIs, _smi: None}),
         (
             lambda: schemas.NETWORK_ACL_ID,
-            {_aQN: _NAI, _sN: _nAI, _sO: None, _smi: None},
+            {_aQN: _NAI, _sO: None, _sN: _nAI, _smi: None},
         ),
     ),
 )
@@ -1459,12 +1457,12 @@ REPLACE_NETWORK_ACL_ENTRY_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_ACL_ID,
-            {_aQN: _NAI, _sN: _nAI, _sO: None, _smi: None},
+            {_aQN: _NAI, _sO: None, _sN: _nAI, _smi: None},
         ),
-        (lambda: schemas.INTEGER, {_aQN: _RN, _sN: _rN, _sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_aQN: _P, _sN: _pro, _sO: None, _smi: None}),
-        (lambda: schemas.RULE_ACTION, {_aQN: _RA, _sN: _rA, _sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_aQN: _Eg, _sN: _egr, _sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, {_aQN: _RN, _sO: None, _sN: _rN, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _P, _sO: None, _sN: _pro, _smi: None}),
+        (lambda: schemas.RULE_ACTION, {_aQN: _RA, _sO: None, _sN: _rA, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _Eg, _sO: None, _sN: _egr, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _CB, _sN: _cB}),
         (lambda: schemas.STRING, {_aQN: _ICB, _sN: _iCB}),
         (lambda: schemas.ICMP_TYPE_CODE, {_sN: _Ic}),
@@ -1526,7 +1524,7 @@ REPLACE_ROUTE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.ROUTE_TABLE_ID,
-            {_aQN: _RTIo, _sN: _rTIo, _sO: None, _smi: None},
+            {_aQN: _RTIo, _sO: None, _sN: _rTIo, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _DCB, _sN: _dCB}),
         (lambda: schemas.ROUTE_GATEWAY_ID, {_aQN: _GI, _sN: _gI}),
@@ -1561,11 +1559,11 @@ REPLACE_ROUTE_TABLE_ASSOCIATION_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.ROUTE_TABLE_ASSOCIATION_ID,
-            {_aQN: _AIs, _sN: _aIs, _sO: None, _smi: None},
+            {_aQN: _AIs, _sO: None, _sN: _aIs, _smi: None},
         ),
         (
             lambda: schemas.ROUTE_TABLE_ID,
-            {_aQN: _RTIo, _sN: _rTIo, _sO: None, _smi: None},
+            {_aQN: _RTIo, _sO: None, _sN: _rTIo, _smi: None},
         ),
     ),
 )

@@ -70,8 +70,8 @@ logger = logging.getLogger(__name__)
 class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
     """
     Note:
-        Amazon Managed Service for Apache Flink was previously known as Amazon
-        Kinesis Data Analytics for Apache Flink.
+        Amazon Managed Service for Apache Flink was previously known as
+        Amazon Kinesis Data Analytics for Apache Flink.
 
     Amazon Managed Service for Apache Flink is a fully managed service that
     you can use to process and analyze streaming data using Java, Python,
@@ -369,7 +369,6 @@ class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
         Apache Flink applications:
 
         - VPC configurations are not supported for SQL applications.
-
         - When a VPC is added to a Managed Service for Apache Flink application,
           the application can no longer be accessed from the Internet directly.
           To enable Internet access to the application, add an Internet gateway
@@ -473,10 +472,10 @@ class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
         this parameter, the returned URL is valid for twelve hours.
 
         Note:
-            The URL that you get from a call to CreateApplicationPresignedUrl must
-            be used within 3 minutes to be valid. If you first try to use the URL
-            after the 3-minute limit expires, the service returns an HTTP 403
-            Forbidden error.
+            The URL that you get from a call to CreateApplicationPresignedUrl
+            must be used within 3 minutes to be valid. If you first try to use
+            the URL after the 3-minute limit expires, the service returns an
+            HTTP 403 Forbidden error.
 
         Args:
             plugins:
@@ -715,7 +714,8 @@ class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
                 invocations.
 
         Returns:
-            An instance of `DeleteApplicationInputProcessingConfigurationOutput`.
+            An instance of
+            `DeleteApplicationInputProcessingConfigurationOutput`.
         """
 
     def delete_application_input_processing_configuration(
@@ -1034,7 +1034,8 @@ class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
         ListApplicationOperations operation.
 
         Note:
-            This operation is supported only for Managed Service for Apache Flink.
+            This operation is supported only for Managed Service for Apache
+            Flink.
 
         Args:
             plugins:
@@ -1123,7 +1124,8 @@ class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
         the ListApplicationVersions operation.
 
         Note:
-            This operation is supported only for Managed Service for Apache Flink.
+            This operation is supported only for Managed Service for Apache
+            Flink.
 
         Args:
             plugins:
@@ -1417,7 +1419,8 @@ class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
         DescribeApplicationOperation operation.
 
         Note:
-            This operation is supported only for Managed Service for Apache Flink.
+            This operation is supported only for Managed Service for Apache
+            Flink.
 
         Args:
             plugins:
@@ -1748,7 +1751,8 @@ class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
         invoke the DescribeApplicationVersion operation.
 
         Note:
-            This operation is supported only for Managed Service for Apache Flink.
+            This operation is supported only for Managed Service for Apache
+            Flink.
 
         Args:
             plugins:
@@ -2435,7 +2439,8 @@ class KinesisAnalyticsV2Client(AwsClient[KinesisAnalyticsV2Config]):
         Maintenance](https://docs.aws.amazon.com/kinesisanalytics/latest/java/maintenance.html).
 
         Note:
-            This operation is supported only for Managed Service for Apache Flink.
+            This operation is supported only for Managed Service for Apache
+            Flink.
 
         Args:
             plugins:

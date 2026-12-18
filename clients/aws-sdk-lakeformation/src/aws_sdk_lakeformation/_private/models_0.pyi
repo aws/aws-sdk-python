@@ -130,7 +130,7 @@ class AddObjectInput(_SerdeShape):
     each partition key associated with the table.
 
     The supported data types are integer, long, date(yyyy-MM-dd),
-    timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss\"), string and
+    timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss"), string and
     decimal.
     """
 
@@ -152,7 +152,7 @@ class AddObjectInputDict(TypedDict, total=False):
     each partition key associated with the table.
 
     The supported data types are integer, long, date(yyyy-MM-dd),
-    timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss\"), string and
+    timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss"), string and
     decimal.
     """
 
@@ -406,9 +406,9 @@ class AuditContext(_SerdeShape):
 
     additional_audit_context: str | None = ...
     """
-    The filter engine can populate the 'AdditionalAuditContext'
-    information with the request ID for you to track. This information will
-    be displayed in CloudTrail log in your account.
+    The filter engine can populate the 'AdditionalAuditContext' information
+    with the request ID for you to track. This information will be displayed
+    in CloudTrail log in your account.
     """
 
 class AuditContextDict(TypedDict, total=False):
@@ -416,9 +416,9 @@ class AuditContextDict(TypedDict, total=False):
 
     additional_audit_context: str | None
     """
-    The filter engine can populate the 'AdditionalAuditContext'
-    information with the request ID for you to track. This information will
-    be displayed in CloudTrail log in your account.
+    The filter engine can populate the 'AdditionalAuditContext' information
+    with the request ID for you to track. This information will be displayed
+    in CloudTrail log in your account.
     """
 
 @dataclass(kw_only=True)
@@ -620,8 +620,8 @@ class CellFilter(_SerdeShape):
 @dataclass(kw_only=True)
 class Column(_SerdeShape):
     """
-    A column in a table that a row-level security policy's filter
-    expression can reference.
+    A column in a table that a row-level security policy's filter expression
+    can reference.
     """
 
     name: str
@@ -858,7 +858,10 @@ class CreateLakeFormationIdentityCenterConfigurationInput(_SerdeShape):
     """
 
 class CreateLakeFormationIdentityCenterConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateLakeFormationIdentityCenterConfigurationInput`."""
+    """
+    Dictionary form of
+    `CreateLakeFormationIdentityCenterConfigurationInput`.
+    """
 
     catalog_id: str | None
     """
@@ -1148,7 +1151,7 @@ class DataCellsFilter(_SerdeShape):
     """
     A list of column names and/or nested column attributes. When specifying
     nested attributes, use a qualified dot (.) delimited format such as
-    \"address\".\"zip\". Nested attributes within this list may not exceed a
+    "address"."zip". Nested attributes within this list may not exceed a
     depth of 5.
     """
     column_wildcard: ColumnWildcard | None = ...
@@ -1177,7 +1180,7 @@ class DataCellsFilterDict(TypedDict, total=False):
     """
     A list of column names and/or nested column attributes. When specifying
     nested attributes, use a qualified dot (.) delimited format such as
-    \"address\".\"zip\". Nested attributes within this list may not exceed a
+    "address"."zip". Nested attributes within this list may not exceed a
     depth of 5.
     """
     column_wildcard: ColumnWildcard | ColumnWildcardDict | None
@@ -1269,9 +1272,9 @@ class DataLakeSettings(_SerdeShape):
 
     A null value indicates access control by Lake Formation permissions. A
     value that assigns ALL to IAM_ALLOWED_PRINCIPALS indicates access
-    control by IAM permissions. This is referred to as the setting \"Use
-    only IAM access control,\" and is for backward compatibility with the
-    Glue permission model implemented by IAM permissions.
+    control by IAM permissions. This is referred to as the setting "Use only
+    IAM access control," and is for backward compatibility with the Glue
+    permission model implemented by IAM permissions.
 
     The only permitted values are an empty array or an array that contains a
     single JSON object that grants ALL to IAM_ALLOWED_PRINCIPALS.
@@ -1287,9 +1290,9 @@ class DataLakeSettings(_SerdeShape):
 
     A null value indicates access control by Lake Formation permissions. A
     value that assigns ALL to IAM_ALLOWED_PRINCIPALS indicates access
-    control by IAM permissions. This is referred to as the setting \"Use
-    only IAM access control,\" and is for backward compatibility with the
-    Glue permission model implemented by IAM permissions.
+    control by IAM permissions. This is referred to as the setting "Use only
+    IAM access control," and is for backward compatibility with the Glue
+    permission model implemented by IAM permissions.
 
     The only permitted values are an empty array or an array that contains a
     single JSON object that grants ALL to IAM_ALLOWED_PRINCIPALS.
@@ -1304,13 +1307,12 @@ class DataLakeSettings(_SerdeShape):
     lake. The following key-value pairs are supported:
 
     - `CROSS_ACCOUNT_VERSION` - Accepted values are 1, 2, 3, 4, and 5.
-
     - `SET_SOURCE_IDENTITY` - Accepted values are `TRUE` and `FALSE`. When
       set to `TRUE`, Lake Formation includes the IAM role identifier that
       was used to query in the S3 data event CloudTrail logs for
       `s3:GetObject` calls. For more information, see [Tracking query engine
       IAM roles in S3 data
-      events](https://docs.aws.amazon.com/lake-formation/latest/dg/cloudtrail-logging.html#source-identity-cloudtrail).
+    events](https://docs.aws.amazon.com/lake-formation/latest/dg/cloudtrail-logging.html#source-identity-cloudtrail).
     """
     trusted_resource_owners: list[str] | None = ...
     """
@@ -1351,7 +1353,7 @@ class DataLakeSettings(_SerdeShape):
     Lake Formation relies on a privileged process secured by Amazon EMR or
     the third party integrator to tag the user's role while assuming it.
     Lake Formation will publish the acceptable key-value pair, for example
-    key = \"LakeFormationTrustedCaller\" and value = \"TRUE\" and the third
+    key = "LakeFormationTrustedCaller" and value = "TRUE" and the third
     party integrator must properly tag the temporary security credentials
     that will be used to call Lake Formation's administrative APIs.
     """
@@ -1387,9 +1389,9 @@ class DataLakeSettingsDict(TypedDict, total=False):
 
     A null value indicates access control by Lake Formation permissions. A
     value that assigns ALL to IAM_ALLOWED_PRINCIPALS indicates access
-    control by IAM permissions. This is referred to as the setting \"Use
-    only IAM access control,\" and is for backward compatibility with the
-    Glue permission model implemented by IAM permissions.
+    control by IAM permissions. This is referred to as the setting "Use only
+    IAM access control," and is for backward compatibility with the Glue
+    permission model implemented by IAM permissions.
 
     The only permitted values are an empty array or an array that contains a
     single JSON object that grants ALL to IAM_ALLOWED_PRINCIPALS.
@@ -1407,9 +1409,9 @@ class DataLakeSettingsDict(TypedDict, total=False):
 
     A null value indicates access control by Lake Formation permissions. A
     value that assigns ALL to IAM_ALLOWED_PRINCIPALS indicates access
-    control by IAM permissions. This is referred to as the setting \"Use
-    only IAM access control,\" and is for backward compatibility with the
-    Glue permission model implemented by IAM permissions.
+    control by IAM permissions. This is referred to as the setting "Use only
+    IAM access control," and is for backward compatibility with the Glue
+    permission model implemented by IAM permissions.
 
     The only permitted values are an empty array or an array that contains a
     single JSON object that grants ALL to IAM_ALLOWED_PRINCIPALS.
@@ -1424,13 +1426,12 @@ class DataLakeSettingsDict(TypedDict, total=False):
     lake. The following key-value pairs are supported:
 
     - `CROSS_ACCOUNT_VERSION` - Accepted values are 1, 2, 3, 4, and 5.
-
     - `SET_SOURCE_IDENTITY` - Accepted values are `TRUE` and `FALSE`. When
       set to `TRUE`, Lake Formation includes the IAM role identifier that
       was used to query in the S3 data event CloudTrail logs for
       `s3:GetObject` calls. For more information, see [Tracking query engine
       IAM roles in S3 data
-      events](https://docs.aws.amazon.com/lake-formation/latest/dg/cloudtrail-logging.html#source-identity-cloudtrail).
+    events](https://docs.aws.amazon.com/lake-formation/latest/dg/cloudtrail-logging.html#source-identity-cloudtrail).
     """
     trusted_resource_owners: Sequence[str] | None
     """
@@ -1473,7 +1474,7 @@ class DataLakeSettingsDict(TypedDict, total=False):
     Lake Formation relies on a privileged process secured by Amazon EMR or
     the third party integrator to tag the user's role while assuming it.
     Lake Formation will publish the acceptable key-value pair, for example
-    key = \"LakeFormationTrustedCaller\" and value = \"TRUE\" and the third
+    key = "LakeFormationTrustedCaller" and value = "TRUE" and the third
     party integrator must properly tag the temporary security credentials
     that will be used to call Lake Formation's administrative APIs.
     """
@@ -1571,7 +1572,10 @@ class DeleteLakeFormationIdentityCenterConfigurationInput(_SerdeShape):
     """
 
 class DeleteLakeFormationIdentityCenterConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteLakeFormationIdentityCenterConfigurationInput`."""
+    """
+    Dictionary form of
+    `DeleteLakeFormationIdentityCenterConfigurationInput`.
+    """
 
     catalog_id: str | None
     """
@@ -1873,7 +1877,10 @@ class DescribeLakeFormationIdentityCenterConfigurationInput(_SerdeShape):
     """
 
 class DescribeLakeFormationIdentityCenterConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeLakeFormationIdentityCenterConfigurationInput`."""
+    """
+    Dictionary form of
+    `DescribeLakeFormationIdentityCenterConfigurationInput`.
+    """
 
     catalog_id: str | None
     """
@@ -2406,7 +2413,8 @@ class GetGlueFunctionSessionContextInput(_SerdeShape):
     """
     The ARNs of one or more user-defined functions to include in the session
     context, each in the format
-    `arn:aws:glue:`*`region`*`:`*`account-id`*`:userDefinedFunction/`*`database-name`*`/`*`function-name`*` `.
+    `arn:aws:glue:region:account-id:userDefinedFunction/database-name/function-name
+    `.
     """
     duration_seconds: int | None = ...
     """
@@ -2421,7 +2429,8 @@ class GetGlueFunctionSessionContextInputDict(TypedDict, total=False):
     """
     The ARNs of one or more user-defined functions to include in the session
     context, each in the format
-    `arn:aws:glue:`*`region`*`:`*`account-id`*`:userDefinedFunction/`*`database-name`*`/`*`function-name`*` `.
+    `arn:aws:glue:region:account-id:userDefinedFunction/database-name/function-name
+    `.
     """
     duration_seconds: int | None
     """
@@ -2562,13 +2571,10 @@ class GetQueryStateOutput(_SerdeShape):
     The state of a query previously submitted. The possible states are:
 
     - PENDING: the query is pending.
-
     - WORKUNITS_AVAILABLE: some work units are ready for retrieval and
       execution.
-
     - FINISHED: the query planning finished successfully, and all work units
       are ready for retrieval and execution.
-
     - ERROR: an error occurred with the query, such as an invalid query ID
       or a backend error.
     """
@@ -2702,7 +2708,7 @@ class GetTableObjectsInput(_SerdeShape):
 
     catalog_id: str | None = ...
     """
-    The catalog containing the governed table. Defaults to the caller's
+    The catalog containing the governed table. Defaults to the caller’s
     account.
     """
     database_name: str | None = ...
@@ -2728,11 +2734,9 @@ class GetTableObjectsInput(_SerdeShape):
     defined in the governed table.
 
     - The comparison operators supported are: =, >, <, >=, <=
-
     - The logical operators supported are: AND
-
     - The data types supported are integer, long, date(yyyy-MM-dd),
-      timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss\"), string and
+      timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss"), string and
       decimal.
     """
     max_results: int | None = ...
@@ -2748,7 +2752,7 @@ class GetTableObjectsInputDict(TypedDict, total=False):
 
     catalog_id: str | None
     """
-    The catalog containing the governed table. Defaults to the caller's
+    The catalog containing the governed table. Defaults to the caller’s
     account.
     """
     database_name: Required[str]
@@ -2774,11 +2778,9 @@ class GetTableObjectsInputDict(TypedDict, total=False):
     defined in the governed table.
 
     - The comparison operators supported are: =, >, <, >=, <=
-
     - The logical operators supported are: AND
-
     - The data types supported are integer, long, date(yyyy-MM-dd),
-      timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss\"), string and
+      timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss"), string and
       decimal.
     """
     max_results: int | None
@@ -2824,7 +2826,6 @@ class GetTemporaryDataLocationCredentialsInput(_SerdeShape):
     permission on the associated table. Credential scope can be either:
 
     - READ - Provides read-only access to the data location.
-
     - READ_WRITE - Provides both read and write access to the data location.
     """
 
@@ -2846,7 +2847,6 @@ class GetTemporaryDataLocationCredentialsInputDict(TypedDict, total=False):
     permission on the associated table. Credential scope can be either:
 
     - READ - Provides read-only access to the data location.
-
     - READ_WRITE - Provides both read and write access to the data location.
     """
 
@@ -2877,7 +2877,6 @@ class GetTemporaryDataLocationCredentialsOutput(_SerdeShape):
     permission on the associated table. Credential scope can be either:
 
     - READ - Provides read-only access to the data location.
-
     - READ_WRITE - Provides both read and write access to the data location.
     """
     response_metadata: ResponseMetadata = ...
@@ -2896,7 +2895,8 @@ class GetTemporaryGlueFunctionCredentialsInput(_SerdeShape):
     """
     The ARN of the user-defined function whose artifacts you want to
     download, in the format
-    `arn:aws:glue:`*`region`*`:`*`account-id`*`:userDefinedFunction/`*`database-name`*`/`*`function-name`*` `.
+    `arn:aws:glue:region:account-id:userDefinedFunction/database-name/function-name
+    `.
     """
     audit_context: AuditContext | None = ...
     """
@@ -2911,7 +2911,8 @@ class GetTemporaryGlueFunctionCredentialsInputDict(TypedDict, total=False):
     """
     The ARN of the user-defined function whose artifacts you want to
     download, in the format
-    `arn:aws:glue:`*`region`*`:`*`account-id`*`:userDefinedFunction/`*`database-name`*`/`*`function-name`*` `.
+    `arn:aws:glue:region:account-id:userDefinedFunction/database-name/function-name
+    `.
     """
     audit_context: AuditContext | AuditContextDict | None
     """
@@ -3363,9 +3364,7 @@ class IdpSettings(_SerdeShape):
     `DataLakePrincipalIdentifier` must contain one of the following:
 
     - An Amazon Web Services account ID - Identifies a single account.
-
     - An organization ARN - Identifies the accounts in an organization.
-
     - An organizational unit (OU) ARN - Identifies the accounts in an OU.
 
     For new organization or OU entries, specify your own organization or one
@@ -3386,7 +3385,6 @@ class IdpSettings(_SerdeShape):
     - `true` (default) - Lake Formation combines applicable permissions for
       the session's IAM role with permissions applicable to the propagated
       identity.
-
     - `false` - Lake Formation excludes the IAM role permissions and
       continues to evaluate permissions applicable to the propagated
       identity.
@@ -3416,9 +3414,7 @@ class IdpSettingsDict(TypedDict, total=False):
     `DataLakePrincipalIdentifier` must contain one of the following:
 
     - An Amazon Web Services account ID - Identifies a single account.
-
     - An organization ARN - Identifies the accounts in an organization.
-
     - An organizational unit (OU) ARN - Identifies the accounts in an OU.
 
     For new organization or OU entries, specify your own organization or one
@@ -3439,7 +3435,6 @@ class IdpSettingsDict(TypedDict, total=False):
     - `true` (default) - Lake Formation combines applicable permissions for
       the session's IAM role with permissions applicable to the propagated
       identity.
-
     - `false` - Lake Formation excludes the IAM role permissions and
       continues to evaluate permissions applicable to the propagated
       identity.
@@ -4225,8 +4220,7 @@ class ListTransactionsInput(_SerdeShape):
     status_filter: str | None = ...
     """
     A filter indicating the status of transactions to return. Options are
-    ALL | COMPLETED | COMMITTED | ABORTED | ACTIVE. The default is
-    `ALL`.
+    ALL | COMPLETED | COMMITTED | ABORTED | ACTIVE. The default is `ALL`.
     """
     max_results: int | None = ...
     """The maximum number of transactions to return in a single call."""
@@ -4247,8 +4241,7 @@ class ListTransactionsInputDict(TypedDict, total=False):
     status_filter: str | None
     """
     A filter indicating the status of transactions to return. Options are
-    ALL | COMPLETED | COMMITTED | ABORTED | ACTIVE. The default is
-    `ALL`.
+    ALL | COMPLETED | COMMITTED | ABORTED | ACTIVE. The default is `ALL`.
     """
     max_results: int | None
     """The maximum number of transactions to return in a single call."""
@@ -4830,16 +4823,12 @@ class Resource(_SerdeShape):
     on. The function's `GovernanceMode` must be `LAKE_FORMATION`. You can
     grant the following permissions:
 
-    - `EXECUTE` -- Use the function in a job, and get credentials to
-      download its artifacts.
-
-    - `DESCRIBE` -- View the function's definition.
-
-    - `ALTER` -- Update the function.
-
-    - `DROP` -- Delete the function.
-
-    - `ALL` -- All of the preceding permissions.
+    - `EXECUTE` – Use the function in a job, and get credentials to download
+      its artifacts.
+    - `DESCRIBE` – View the function's definition.
+    - `ALTER` – Update the function.
+    - `DROP` – Delete the function.
+    - `ALL` – All of the preceding permissions.
     """
 
 class ResourceDict(TypedDict, total=False):
@@ -4909,16 +4898,12 @@ class ResourceDict(TypedDict, total=False):
     on. The function's `GovernanceMode` must be `LAKE_FORMATION`. You can
     grant the following permissions:
 
-    - `EXECUTE` -- Use the function in a job, and get credentials to
-      download its artifacts.
-
-    - `DESCRIBE` -- View the function's definition.
-
-    - `ALTER` -- Update the function.
-
-    - `DROP` -- Delete the function.
-
-    - `ALL` -- All of the preceding permissions.
+    - `EXECUTE` – Use the function in a job, and get credentials to download
+      its artifacts.
+    - `DESCRIBE` – View the function's definition.
+    - `ALTER` – Update the function.
+    - `DROP` – Delete the function.
+    - `ALL` – All of the preceding permissions.
     """
 
 @dataclass(kw_only=True)
@@ -4952,10 +4937,8 @@ class ResourceInfo(_SerdeShape):
 
     - VERIFIED - Registered role has sufficient permissions to access
       registered Amazon S3 location.
-
     - NOT_VERIFIED - Registered role does not have sufficient permissions to
       access registered Amazon S3 location.
-
     - VERIFICATION_FAILED - Unable to verify if the registered role can
       access the registered Amazon S3 location.
     """
@@ -5357,8 +5340,8 @@ class SelectActionDetails(_SerdeShape):
     """
     row_filter: RowFilter | None = ...
     """
-    The row filter that applies to the principal's access. Present only
-    when access is limited to some rows.
+    The row filter that applies to the principal's access. Present only when
+    access is limited to some rows.
     """
     cell_filters: list[CellFilter] | None = ...
     """
@@ -5520,7 +5503,7 @@ class StorageOptimizer(_SerdeShape):
     empty.
 
     When an acceleration result has a disabled status, the message describes
-    an error or simply indicates \"disabled by the user\".
+    an error or simply indicates "disabled by the user".
     """
     warnings: str | None = ...
     """A message that contains information about any warnings (if present)."""
@@ -5887,7 +5870,10 @@ class UpdateLakeFormationIdentityCenterConfigurationInput(_SerdeShape):
     """
 
 class UpdateLakeFormationIdentityCenterConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `UpdateLakeFormationIdentityCenterConfigurationInput`."""
+    """
+    Dictionary form of
+    `UpdateLakeFormationIdentityCenterConfigurationInput`.
+    """
 
     catalog_id: str | None
     """
@@ -6125,7 +6111,7 @@ class UpdateTableObjectsInput(_SerdeShape):
     catalog_id: str | None = ...
     """
     The catalog containing the governed table to update. Defaults to the
-    caller's account ID.
+    caller’s account ID.
     """
     database_name: str | None = ...
     """The database containing the governed table to update."""
@@ -6145,7 +6131,7 @@ class UpdateTableObjectsInputDict(TypedDict, total=False):
     catalog_id: str | None
     """
     The catalog containing the governed table to update. Defaults to the
-    caller's account ID.
+    caller’s account ID.
     """
     database_name: Required[str]
     """The database containing the governed table to update."""

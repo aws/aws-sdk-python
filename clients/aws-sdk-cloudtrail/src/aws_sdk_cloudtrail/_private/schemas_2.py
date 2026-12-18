@@ -9,12 +9,11 @@ from . import schemas
 
 n0 = "com.amazonaws.cloudtrail"
 _EM = "ErrorMessage"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
-_sm = "smithy.api#required"
 _m = "member"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
@@ -291,9 +290,9 @@ GENERATE_RESPONSE_EXCEPTION: StaticSchema = (
     n0,
     _GRE,
     {
+        _aQE: MappingProxyType({"code": "GenerateResponse", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "GenerateResponse", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -784,9 +783,9 @@ IMPORT_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _INFE,
     {
+        _aQE: MappingProxyType({"code": "ImportNotFound", "httpResponseCode": 404}),
         _s: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ImportNotFound", "httpResponseCode": 404}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -870,9 +869,9 @@ INSIGHT_NOT_ENABLED_EXCEPTION: StaticSchema = (
     n0,
     _INEE,
     {
+        _aQE: MappingProxyType({"code": "InsightNotEnabled", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InsightNotEnabled", "httpResponseCode": 400}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),

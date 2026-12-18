@@ -60,19 +60,14 @@ class RegionalStackInstancesDeployment(_SerdeShape):
 
     - `NOT_APPLICABLE`: The operation does not deploy stack instances, such
       as a drift detection operation.
-
     - `NOT_STARTED`: Stack instances deployment has not started. The
       operation is still provisioning roles, has not begun, or failed before
       this stage was reached.
-
     - `IN_PROGRESS`: At least one stack instance has started deploying.
-
     - `SUCCEEDED`: Deployment finished and succeeded for all stack instances
       that were not skipped.
-
     - `PARTIAL_SUCCESS`: Deployment finished with a mix of succeeded,
       failed, and canceled stack instances.
-
     - `FAILED`: Deployment finished and every stack instance that was not
       skipped failed or was canceled.
     """
@@ -226,25 +221,18 @@ class RegisterTypeInput(_SerdeShape):
     We suggest that extension names adhere to the following patterns:
 
     - For resource types, `company_or_organization::service::type`.
-
     - For modules, `company_or_organization::service::type::MODULE`.
-
     - For Hooks, `MyCompany::Testing::MyTestHook`.
 
     Note:
-        The following organization namespaces are reserved and can't be used in
-        your extension names:
+        The following organization namespaces are reserved and can't be used
+        in your extension names:
 
         - `Alexa`
-
         - `AMZN`
-
         - `Amazon`
-
         - `AWS`
-
         - `Custom`
-
         - `Dev`
     """
     schema_handler_package: str | None = ...
@@ -258,12 +246,12 @@ class RegisterTypeInput(_SerdeShape):
     in the *CloudFormation Command Line Interface (CLI) User Guide*.
 
     Note:
-        The user registering the extension must be able to access the package in
-        the S3 bucket. That's, the user needs to have
-        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-        permissions for the schema handler package. For more information, see
-        [Actions, Resources, and Condition Keys for Amazon
-        S3](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazons3.html)
+        The user registering the extension must be able to access the
+        package in the S3 bucket. That's, the user needs to have
+    [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        permissions for the schema handler package. For more information,
+        see [Actions, Resources, and Condition Keys for Amazon
+    S3](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazons3.html)
         in the *Identity and Access Management User Guide*.
     """
     logging_config: LoggingConfig | None = ...
@@ -281,7 +269,9 @@ class RegisterTypeInput(_SerdeShape):
     in the *Identity and Access Management User Guide*.
 
     If your extension calls Amazon Web Services APIs in any of its handlers,
-    you must create an *[IAM execution
+    you must create an
+
+    *[IAM execution
     role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)*
     that includes the necessary permissions to call those Amazon Web
     Services APIs, and provision that execution role in your account. When
@@ -311,25 +301,18 @@ class RegisterTypeInputDict(TypedDict, total=False):
     We suggest that extension names adhere to the following patterns:
 
     - For resource types, `company_or_organization::service::type`.
-
     - For modules, `company_or_organization::service::type::MODULE`.
-
     - For Hooks, `MyCompany::Testing::MyTestHook`.
 
     Note:
-        The following organization namespaces are reserved and can't be used in
-        your extension names:
+        The following organization namespaces are reserved and can't be used
+        in your extension names:
 
         - `Alexa`
-
         - `AMZN`
-
         - `Amazon`
-
         - `AWS`
-
         - `Custom`
-
         - `Dev`
     """
     schema_handler_package: str | None
@@ -343,12 +326,12 @@ class RegisterTypeInputDict(TypedDict, total=False):
     in the *CloudFormation Command Line Interface (CLI) User Guide*.
 
     Note:
-        The user registering the extension must be able to access the package in
-        the S3 bucket. That's, the user needs to have
-        [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
-        permissions for the schema handler package. For more information, see
-        [Actions, Resources, and Condition Keys for Amazon
-        S3](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazons3.html)
+        The user registering the extension must be able to access the
+        package in the S3 bucket. That's, the user needs to have
+    [GetObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html)
+        permissions for the schema handler package. For more information,
+        see [Actions, Resources, and Condition Keys for Amazon
+    S3](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazons3.html)
         in the *Identity and Access Management User Guide*.
     """
     logging_config: LoggingConfig | LoggingConfigDict | None
@@ -366,7 +349,9 @@ class RegisterTypeInputDict(TypedDict, total=False):
     in the *Identity and Access Management User Guide*.
 
     If your extension calls Amazon Web Services APIs in any of its handlers,
-    you must create an *[IAM execution
+    you must create an
+
+    *[IAM execution
     role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)*
     that includes the necessary permissions to call those Amazon Web
     Services APIs, and provision that execution role in your account. When
@@ -511,15 +496,10 @@ class ResourceChange(_SerdeShape):
     set is executed.
 
     - `Delete` The resource will be deleted.
-
     - `Retain` The resource will be retained.
-
     - `Snapshot` The resource will have a snapshot taken.
-
     - `ReplaceAndDelete` The resource will be replaced and then deleted.
-
     - `ReplaceAndRetain` The resource will be replaced and then retained.
-
     - `ReplaceAndSnapshot` The resource will be replaced and then have a
       snapshot taken.
     """
@@ -566,18 +546,12 @@ class ResourceChange(_SerdeShape):
     """
     The drift status of the resource. Valid values:
 
-    - `IN_SYNC` -- The resource matches its template definition.
-
-    - `MODIFIED` -- Resource properties were modified outside
-      CloudFormation.
-
-    - `DELETED` -- The resource was deleted outside CloudFormation.
-
-    - `NOT_CHECKED` -- CloudFormation doesn't currently return this value.
-
-    - `UNKNOWN` -- Drift status could not be determined.
-
-    - `UNSUPPORTED` -- Resource type does not support actual state
+    - `IN_SYNC` – The resource matches its template definition.
+    - `MODIFIED` – Resource properties were modified outside CloudFormation.
+    - `DELETED` – The resource was deleted outside CloudFormation.
+    - `NOT_CHECKED` – CloudFormation doesn’t currently return this value.
+    - `UNKNOWN` – Drift status could not be determined.
+    - `UNSUPPORTED` – Resource type does not support actual state
       comparison.
 
     Only present for drift-aware change sets.
@@ -641,11 +615,11 @@ class ResourceChangeDetail(_SerdeShape):
     For `Dynamic` evaluations, can't determine the target value because it
     depends on the result of an intrinsic function, such as a `Ref` or
     `Fn::GetAtt` intrinsic function, when the stack is updated. For example,
-    if your template includes a reference to a resource that's
-    conditionally recreated, the value of the reference (the physical ID of
-    the resource) might change, depending on if the resource is recreated.
-    If the resource is recreated, it will have a new physical ID, so all
-    references to that resource will also be updated.
+    if your template includes a reference to a resource that's conditionally
+    recreated, the value of the reference (the physical ID of the resource)
+    might change, depending on if the resource is recreated. If the resource
+    is recreated, it will have a new physical ID, so all references to that
+    resource will also be updated.
     """
     change_source: str | None = ...
     """
@@ -655,25 +629,20 @@ class ResourceChangeDetail(_SerdeShape):
     - `ResourceReference` entities are `Ref` intrinsic functions that refer
       to resources in the template, such as
       `{ "Ref" : "MyEC2InstanceResource" }`.
-
     - `ParameterReference` entities are `Ref` intrinsic functions that get
       template parameter values, such as
       `{ "Ref" : "MyPasswordParameter" }`.
-
     - `ResourceAttribute` entities are `Fn::GetAtt` intrinsic functions that
       get resource attribute values, such as
       `{ "Fn::GetAtt" : [ "MyEC2InstanceResource", "PublicDnsName" ] }`.
-
     - `DirectModification` entities are changes that are made directly to
       the template.
-
     - `Automatic` entities are `AWS::CloudFormation::Stack` resource types,
       which are also known as nested stacks. If you made no changes to the
       `AWS::CloudFormation::Stack` resource, CloudFormation sets the
       `ChangeSource` to `Automatic` because the nested stack's template
       might have changed. Changes to a nested stack's template aren't
       visible to CloudFormation until you run an update on the parent stack.
-
     - `NoModification` entities are changes made to the template that
       matches the actual state of the resource.
     """
@@ -806,13 +775,11 @@ class ResourceDriftIgnoredAttribute(_SerdeShape):
     Reason why drift was ignored for the attribute, can have 3 possible
     values:
 
-    - `WRITE_ONLY_PROPERTY` -- Property is not included in read response for
-      the resource's live state.
-
-    - `MANAGED_BY_AWS` -- Property is managed by an Amazon Web Services
+    - `WRITE_ONLY_PROPERTY` – Property is not included in read response for
+      the resource’s live state.
+    - `MANAGED_BY_AWS` – Property is managed by an Amazon Web Services
       service and is expected to be dynamically modified.
-
-    - `SENSITIVE_PROPERTY` -- Property has a sensitive value, such as an
+    - `SENSITIVE_PROPERTY` – Property has a sensitive value, such as an
       Amazon Web Services Secrets Manager value.
     """
 
@@ -912,10 +879,8 @@ class ResourceScanLimitExceededException(ServiceError, _SerdeShape):
     The limit on resource scans has been exceeded. Reasons include:
 
     - Exceeded the daily quota for resource scans.
-
     - A resource scan recently failed. You must wait 10 minutes before
       starting a new resource scan.
-
     - The last resource scan failed after exceeding 100,000 resources. When
       this happens, you must wait 24 hours before starting a new resource
       scan.
@@ -1067,10 +1032,9 @@ class ResourceTargetDefinition(_SerdeShape):
     """
     Indicates the source of the before value. Valid values:
 
-    - `ACTUAL_STATE` -- The before value represents current actual state.
-
-    - `PREVIOUS_DEPLOYMENT_STATE` -- The before value represents the
-      previous CloudFormation deployment state.
+    - `ACTUAL_STATE` – The before value represents current actual state.
+    - `PREVIOUS_DEPLOYMENT_STATE` – The before value represents the previous
+      CloudFormation deployment state.
 
     Only present for drift-aware change sets.
     """
@@ -1078,7 +1042,7 @@ class ResourceTargetDefinition(_SerdeShape):
     """
     Indicates the source of the after value. Valid value:
 
-    - `TEMPLATE` -- The after value comes from the new template.
+    - `TEMPLATE` – The after value comes from the new template.
 
     Only present for drift-aware change sets.
     """
@@ -1092,11 +1056,8 @@ class ResourceTargetDefinition(_SerdeShape):
     The type of change to be made to the property if the change is executed.
 
     - `Add` The item will be added.
-
     - `Remove` The item will be removed.
-
     - `Modify` The item will be modified.
-
     - `SyncWithActual` The drift status of this item will be reset but the
       item will not be modified.
     """
@@ -1162,20 +1123,15 @@ class RoleProvisioning(_SerdeShape):
     - `NOT_APPLICABLE`: The operation does not provision roles. This
       includes self-managed operations and service-managed operations whose
       configuration does not require role provisioning.
-
     - `NOT_STARTED`: Role provisioning has not started. The operation has
       not begun resolving target accounts, or it failed or stopped before
       the total number of target accounts was resolved.
-
     - `IN_PROGRESS`: Role provisioning is actively processing target
       accounts.
-
     - `SUCCEEDED`: Role provisioning finished and succeeded for all target
       accounts.
-
     - `PARTIAL_SUCCESS`: Role provisioning finished, but succeeded for only
       a subset of target accounts; one or more accounts failed.
-
     - `FAILED`: Role provisioning finished and failed for all target
       accounts.
     """
@@ -1220,13 +1176,11 @@ class RollbackConfiguration(_SerdeShape):
 
     - To use the rollback triggers previously specified for this stack, if
       any, don't specify this parameter.
-
     - To specify new or updated rollback triggers, you must specify *all*
       the triggers that you want used for this stack, even triggers you've
       specified before (for example, when creating the stack or during a
       previous stack update). Any triggers that you don't include in the
       updated list of triggers are no longer applied to the stack.
-
     - To remove all currently specified triggers, specify an empty list for
       this parameter.
 
@@ -1270,13 +1224,11 @@ class RollbackConfigurationDict(TypedDict, total=False):
 
     - To use the rollback triggers previously specified for this stack, if
       any, don't specify this parameter.
-
     - To specify new or updated rollback triggers, you must specify *all*
       the triggers that you want used for this stack, even triggers you've
       specified before (for example, when creating the stack or during a
       previous stack update). Any triggers that you don't include in the
       updated list of triggers are no longer applied to the stack.
-
     - To remove all currently specified triggers, specify an empty list for
       this parameter.
 
@@ -1556,9 +1508,9 @@ class SetAliasInput(_SerdeShape):
     match an existing stack name or another active alias.
 
     Note:
-        An alias name can contain only alphanumeric characters (case-sensitive)
-        and hyphens. It must start with an alphabetic character and can't be
-        longer than 128 characters.
+        An alias name can contain only alphanumeric characters
+        (case-sensitive) and hyphens. It must start with an alphabetic
+        character and can't be longer than 128 characters.
     """
 
 class SetAliasInputDict(TypedDict, total=False):
@@ -1575,9 +1527,9 @@ class SetAliasInputDict(TypedDict, total=False):
     match an existing stack name or another active alias.
 
     Note:
-        An alias name can contain only alphanumeric characters (case-sensitive)
-        and hyphens. It must start with an alphabetic character and can't be
-        longer than 128 characters.
+        An alias name can contain only alphanumeric characters
+        (case-sensitive) and hyphens. It must start with an alphabetic
+        character and can't be longer than 128 characters.
     """
 
 @dataclass(kw_only=True)
@@ -1950,7 +1902,6 @@ class Stack(_SerdeShape):
     Boolean to enable or disable rollback on stack creation failures:
 
     - `true`: disable rollback.
-
     - `false`: enable rollback.
     """
     deployment_config: DeploymentConfig | None = ...
@@ -1971,8 +1922,8 @@ class Stack(_SerdeShape):
     """A list of output structures."""
     role_arn: str | None = ...
     """
-    The Amazon Resource Name (ARN) of an IAM role that's associated with
-    the stack. During a stack operation, CloudFormation uses this role's
+    The Amazon Resource Name (ARN) of an IAM role that's associated with the
+    stack. During a stack operation, CloudFormation uses this role's
     credentials to make calls on your behalf.
     """
     tags: list[Tag] | None = ...
@@ -2010,8 +1961,8 @@ class Stack(_SerdeShape):
     """
     drift_information: StackDriftInformation | None = ...
     """
-    Information about whether a stack's actual configuration differs, or
-    has *drifted*, from its expected configuration, as defined in the stack
+    Information about whether a stack's actual configuration differs, or has
+    *drifted*, from its expected configuration, as defined in the stack
     template and any values specified as template parameters. For more
     information, see [Detect unmanaged configuration changes to stacks and
     resources with drift
@@ -2031,7 +1982,6 @@ class Stack(_SerdeShape):
 
     - `STANDARD` - Use the standard behavior. Specifying this value is the
       same as not specifying this parameter.
-
     - `FORCE_DELETE_STACK` - Delete the stack if it's stuck in a
       `DELETE_FAILED` state due to resource deletion failure.
     """
@@ -2099,13 +2049,10 @@ class StackDriftInformation(_SerdeShape):
     - `DRIFTED`: The stack differs from its expected template configuration.
       A stack is considered to have drifted if one or more of its resources
       have drifted.
-
-    - `NOT_CHECKED`: CloudFormation hasn't checked if the stack differs
-      from its expected template configuration.
-
+    - `NOT_CHECKED`: CloudFormation hasn't checked if the stack differs from
+      its expected template configuration.
     - `IN_SYNC`: The stack's actual configuration matches its expected
       template configuration.
-
     - `UNKNOWN`: CloudFormation could not run drift detection for a resource
       in the stack.
     """
@@ -2133,13 +2080,10 @@ class StackDriftInformationSummary(_SerdeShape):
     - `DRIFTED`: The stack differs from its expected template configuration.
       A stack is considered to have drifted if one or more of its resources
       have drifted.
-
-    - `NOT_CHECKED`: CloudFormation hasn't checked if the stack differs
-      from its expected template configuration.
-
+    - `NOT_CHECKED`: CloudFormation hasn't checked if the stack differs from
+      its expected template configuration.
     - `IN_SYNC`: The stack's actual configuration matches its expected
       template configuration.
-
     - `UNKNOWN`: CloudFormation could not run drift detection for a resource
       in the stack.
     """
@@ -2226,7 +2170,6 @@ class StackEvent(_SerdeShape):
     followings ways.
 
     - `FAIL` Stops provisioning resources.
-
     - `WARN` Allows provisioning to continue with a warning message.
     """
     detailed_status: str | None = ...
@@ -2237,10 +2180,8 @@ class StackEvent(_SerdeShape):
     - `CONFIGURATION_COMPLETE` - all of the resources in the stack have
       reached that event. For more information, see [Understand
       CloudFormation stack creation
-      events](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-resource-configuration-complete.html)
+    events](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-resource-configuration-complete.html)
       in the *CloudFormation User Guide*.
-
-    <!-- -->
 
     - `VALIDATION_FAILED` - template validation failed because of invalid
       properties in the template. The `ResourceStatusReason` field shows
@@ -2250,14 +2191,13 @@ class StackEvent(_SerdeShape):
 @dataclass(kw_only=True)
 class StackInstance(_SerdeShape):
     """
-    A CloudFormation stack, in a specific account and Region, that's part
-    of a StackSet operation. A stack instance is a reference to an attempted
-    or actual stack in a given account within a given Region. A stack
-    instance can exist without a stack---for example, if the stack couldn't
-    be created for some reason. A stack instance is associated with only one
-    StackSet. Each stack instance contains the ID of its associated
-    StackSet, in addition to the ID of the actual stack and the stack
-    status.
+    A CloudFormation stack, in a specific account and Region, that's part of
+    a StackSet operation. A stack instance is a reference to an attempted or
+    actual stack in a given account within a given Region. A stack instance
+    can exist without a stack—for example, if the stack couldn't be created
+    for some reason. A stack instance is associated with only one StackSet.
+    Each stack instance contains the ID of its associated StackSet, in
+    addition to the ID of the actual stack and the stack status.
     """
 
     stack_set_id: str | None = ...
@@ -2303,7 +2243,6 @@ class StackInstance(_SerdeShape):
 
       - The associated stack failed during a `CreateStackSet` or
         `UpdateStackSet` operation.
-
       - The stack was part of a `CreateStackSet` or `UpdateStackSet`
         operation that failed or was stopped before the stack was created or
         updated.
@@ -2319,8 +2258,8 @@ class StackInstance(_SerdeShape):
     """
     organizational_unit_id: str | None = ...
     """
-    [Service-managed permissions] The organization root ID or
-    organizational unit (OU) IDs that you specified for
+    [Service-managed permissions] The organization root ID or organizational
+    unit (OU) IDs that you specified for
     [DeploymentTargets](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeploymentTargets.html).
     """
     drift_status: str | None = ...
@@ -2333,13 +2272,10 @@ class StackInstance(_SerdeShape):
       configuration of the StackSet it belongs to. A stack instance is
       considered to have drifted if one or more of the resources in the
       associated stack have drifted.
-
     - `NOT_CHECKED`: CloudFormation hasn't checked if the stack instance
       differs from its expected StackSet configuration.
-
     - `IN_SYNC`: The stack instance's actual configuration matches its
       expected StackSset configuration.
-
     - `UNKNOWN`: This value is reserved for future use.
     """
     last_drift_check_timestamp: datetime | None = ...
@@ -2364,35 +2300,28 @@ class StackInstanceComprehensiveStatus(_SerdeShape):
       been canceled. This is either because a user has stopped the StackSet
       operation, or because the failure tolerance of the StackSet operation
       has been exceeded.
-
     - `FAILED`: The operation in the specified account and Region failed. If
       the StackSet operation fails in enough accounts within a Region, the
       failure tolerance for the StackSet operation as a whole might be
       exceeded.
-
     - `FAILED_IMPORT`: The import of the stack instance in the specified
       account and Region failed and left the stack in an unstable state.
       Once the issues causing the failure are fixed, the import operation
       can be retried. If enough StackSet operations fail in enough accounts
       within a Region, the failure tolerance for the StackSet operation as a
       whole might be exceeded.
-
     - `INOPERABLE`: A `DeleteStackInstances` operation has failed and left
       the stack in an unstable state. Stacks in this state are excluded from
       further `UpdateStackSet` operations. You might need to perform a
       `DeleteStackInstances` operation, with `RetainStacks` set to `true`,
       to delete the stack instance, and then delete the stack manually.
-
     - `PENDING`: The operation in the specified account and Region has yet
       to start.
-
     - `RUNNING`: The operation in the specified account and Region is
       currently in progress.
-
     - `SKIPPED_SUSPENDED_ACCOUNT`: The operation in the specified account
       and Region has been skipped because the account was suspended at the
       time of the operation.
-
     - `SUCCEEDED`: The operation in the specified account and Region
       completed successfully.
     """
@@ -2486,13 +2415,10 @@ class StackInstanceResourceDriftsSummary(_SerdeShape):
 
     - `DELETED`: The resource differs from its expected template
       configuration in that the resource has been deleted.
-
     - `MODIFIED`: One or more resource properties differ from their expected
       template values.
-
     - `IN_SYNC`: The resource's actual configuration matches its expected
       template configuration.
-
     - `NOT_CHECKED`: CloudFormation doesn't currently return this value.
     """
     timestamp: datetime | None = ...
@@ -2517,19 +2443,14 @@ class StackInstancesDeployment(_SerdeShape):
 
     - `NOT_APPLICABLE`: The operation does not deploy stack instances, such
       as a drift detection operation.
-
     - `NOT_STARTED`: Stack instances deployment has not started. The
       operation is still provisioning roles, has not begun, or failed before
       this stage was reached.
-
     - `IN_PROGRESS`: At least one stack instance has started deploying.
-
     - `SUCCEEDED`: Deployment finished and succeeded for all stack instances
       that were not skipped.
-
     - `PARTIAL_SUCCESS`: Deployment finished with a mix of succeeded,
       failed, and canceled stack instances.
-
     - `FAILED`: Deployment finished and every stack instance that was not
       skipped failed or was canceled.
     """
@@ -2608,7 +2529,6 @@ class StackInstanceSummary(_SerdeShape):
 
       - The associated stack failed during a `CreateStackSet` or
         `UpdateStackSet` operation.
-
       - The stack was part of a `CreateStackSet` or `UpdateStackSet`
         operation that failed or was stopped before the stack was created or
         updated.
@@ -2624,8 +2544,8 @@ class StackInstanceSummary(_SerdeShape):
     """The detailed status of the stack instance."""
     organizational_unit_id: str | None = ...
     """
-    [Service-managed permissions] The organization root ID or
-    organizational unit (OU) IDs that you specified for
+    [Service-managed permissions] The organization root ID or organizational
+    unit (OU) IDs that you specified for
     [DeploymentTargets](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeploymentTargets.html).
     """
     drift_status: str | None = ...
@@ -2638,13 +2558,10 @@ class StackInstanceSummary(_SerdeShape):
       configuration of the StackSet it belongs to. A stack instance is
       considered to have drifted if one or more of the resources in the
       associated stack have drifted.
-
     - `NOT_CHECKED`: CloudFormation hasn't checked if the stack instance
       differs from its expected StackSet configuration.
-
     - `IN_SYNC`: The stack instance's actual configuration matches its
       expected StackSet configuration.
-
     - `UNKNOWN`: This value is reserved for future use.
     """
     last_drift_check_timestamp: datetime | None = ...
@@ -2689,7 +2606,6 @@ class StackRefactorAction(_SerdeShape):
     following are potential `Entity` types:
 
     - `Stack`
-
     - `Resource`
     """
     physical_resource_id: str | None = ...
@@ -2711,7 +2627,6 @@ class StackRefactorAction(_SerdeShape):
     The detection type is one of the following:
 
     - Auto: CloudFormation figured out the mapping on its own.
-
     - Manual: The customer provided the mapping in the `ResourceMapping`
       parameter.
     """
@@ -2906,9 +2821,9 @@ class StackResourceDrift(_SerdeShape):
     resources with drift
     detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html).
 
-    Resources that don't currently support drift detection can't be
-    checked. For a list of resources that support drift detection, see
-    [Resource type support for imports and drift
+    Resources that don't currently support drift detection can't be checked.
+    For a list of resources that support drift detection, see [Resource type
+    support for imports and drift
     detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html).
 
     Use DetectStackResourceDrift to detect drift on individual resources, or
@@ -2967,16 +2882,12 @@ class StackResourceDrift(_SerdeShape):
 
     - `DELETED`: The resource differs from its expected template
       configuration because the resource has been deleted.
-
     - `MODIFIED`: One or more resource properties differ from their expected
       values (as defined in the stack template and any values specified as
       template parameters).
-
     - `IN_SYNC`: The resource's actual configuration matches its expected
       template configuration.
-
     - `NOT_CHECKED`: CloudFormation does not currently return this value.
-
     - `UNKNOWN`: CloudFormation could not run drift detection for the
       resource. See the `DriftStatusReason` for details.
     """
@@ -3017,7 +2928,7 @@ class StackResourceDriftInformation(_SerdeShape):
       Any resources that do not currently support drift detection have a
       status of `NOT_CHECKED`. For more information, see [Resource type
       support for imports and drift
-      detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html).
+    detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html).
 
     - `IN_SYNC`: The resource's actual configuration matches its expected
       configuration.
@@ -3031,9 +2942,8 @@ class StackResourceDriftInformation(_SerdeShape):
 @dataclass(kw_only=True)
 class StackResourceDriftInformationSummary(_SerdeShape):
     """
-    Summarizes information about whether the resource's actual
-    configuration differs, or has *drifted*, from its expected
-    configuration.
+    Summarizes information about whether the resource's actual configuration
+    differs, or has *drifted*, from its expected configuration.
     """
 
     stack_resource_drift_status: str | None = ...
@@ -3052,14 +2962,14 @@ class StackResourceDriftInformationSummary(_SerdeShape):
       Any resources that don't currently support drift detection have a
       status of `NOT_CHECKED`. For more information, see [Resource type
       support for imports and drift
-      detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html).
+    detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html).
       If you performed a ContinueUpdateRollback operation on a stack,
       resources skipped using `ResourcesToSkip` or `ForceRollback` also have
       a status of `NOT_CHECKED`. To detect whether a skipped resource
       actually differs from the template, run DetectStackResourceDrift. For
       more information about skipping resources during rollback operations,
       see [Continue rolling back an
-      update](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html)
+    update](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html)
       in the *CloudFormation User Guide*.
 
     - `IN_SYNC`: The resource's actual configuration matches its expected
@@ -3151,7 +3061,7 @@ class StackSet(_SerdeShape):
     """
     The capabilities that are allowed in the StackSet. Some StackSet
     templates might include resources that can affect permissions in your
-    Amazon Web Services account---for example, by creating new Identity and
+    Amazon Web Services account—for example, by creating new Identity and
     Access Management (IAM) users. For more information, see [Acknowledging
     IAM resources in CloudFormation
     templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
@@ -3204,17 +3114,16 @@ class StackSet(_SerdeShape):
     - With `self-managed` permissions, you must create the administrator and
       execution roles required to deploy to target accounts. For more
       information, see [Grant self-managed
-      permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-self-managed.html).
-
+    permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-self-managed.html).
     - With `service-managed` permissions, StackSets automatically creates
       the IAM roles required to deploy to accounts managed by Organizations.
       For more information, see [Activate trusted access for StackSets with
-      Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
+    Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
     """
     organizational_unit_ids: list[str] | None = ...
     """
-    [Service-managed permissions] The organization root ID or
-    organizational unit (OU) IDs that you specified for
+    [Service-managed permissions] The organization root ID or organizational
+    unit (OU) IDs that you specified for
     [DeploymentTargets](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeploymentTargets.html).
     """
     managed_execution: ManagedExecution | None = ...
@@ -3277,9 +3186,7 @@ class StackSetDriftDetectionDetails(_SerdeShape):
       StackSet differs from the expected template and parameter
       configuration. A stack instance is considered to have drifted if one
       or more of the resources in the associated stack have drifted.
-
     - `NOT_CHECKED`: CloudFormation hasn't checked the StackSet for drift.
-
     - `IN_SYNC`: All of the stack instances belonging to the StackSet stack
       match the expected template and parameter configuration.
     """
@@ -3289,16 +3196,12 @@ class StackSetDriftDetectionDetails(_SerdeShape):
 
     - `COMPLETED`: The drift detection operation completed without failing
       on any stack instances.
-
     - `FAILED`: The drift detection operation exceeded the specified failure
       tolerance.
-
     - `PARTIAL_SUCCESS`: The drift detection operation completed without
       exceeding the failure tolerance for the operation.
-
     - `IN_PROGRESS`: The drift detection operation is currently being
       performed.
-
     - `STOPPED`: The user has canceled the drift detection operation.
     """
     last_drift_check_timestamp: datetime | None = ...
@@ -3314,11 +3217,8 @@ class StackSetDriftDetectionDetails(_SerdeShape):
     The total number of stack instances is equal to the total of:
 
     - Stack instances that match the StackSet configuration.
-
     - Stack instances that have drifted from the StackSet configuration.
-
     - Stack instances where the drift detection operation has failed.
-
     - Stack instances currently being checked for drift.
     """
     drifted_stack_instances_count: int | None = ...
@@ -3410,20 +3310,15 @@ class StackSetOperation(_SerdeShape):
       the status of the operation in the Region is set to `FAILED`. This in
       turn sets the status of the operation as a whole to `FAILED`, and
       CloudFormation cancels the operation in any remaining Regions.
-
-    - `QUEUED`: [Service-managed permissions] For automatic deployments
-      that require a sequence of operations, the operation is queued to be
+    - `QUEUED`: [Service-managed permissions] For automatic deployments that
+      require a sequence of operations, the operation is queued to be
       performed. For more information, see the [StackSets status
-      codes](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stackset-status-codes)
+    codes](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stackset-status-codes)
       in the *CloudFormation User Guide*.
-
     - `RUNNING`: The operation is currently being performed.
-
     - `STOPPED`: The user has canceled the operation.
-
     - `STOPPING`: The operation is in the process of stopping, at user
       request.
-
     - `SUCCEEDED`: The operation completed creating or updating all the
       specified stacks without exceeding the failure tolerance for the
       operation.
@@ -3519,8 +3414,8 @@ class StackSetOperationPreferences(_SerdeShape):
     options](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stackset-ops-options).
 
     Note:
-        `StackSetOperationPreferences` don't apply to `AutoDeployment`, even if
-        it's enabled.
+        `StackSetOperationPreferences` don't apply to `AutoDeployment`, even
+        if it's enabled.
     """
 
     region_concurrency_type: str | None = ...
@@ -3534,8 +3429,8 @@ class StackSetOperationPreferences(_SerdeShape):
     """
     The number of accounts per Region this operation can fail in before
     CloudFormation stops the operation in that Region. If the operation is
-    stopped in a Region, CloudFormation doesn't attempt the operation in
-    any subsequent Regions.
+    stopped in a Region, CloudFormation doesn't attempt the operation in any
+    subsequent Regions.
 
     You can specify either `FailureToleranceCount` or
     `FailureTolerancePercentage`, but not both.
@@ -3629,8 +3524,8 @@ class StackSetOperationPreferencesDict(TypedDict, total=False):
     """
     The number of accounts per Region this operation can fail in before
     CloudFormation stops the operation in that Region. If the operation is
-    stopped in a Region, CloudFormation doesn't attempt the operation in
-    any subsequent Regions.
+    stopped in a Region, CloudFormation doesn't attempt the operation in any
+    subsequent Regions.
 
     You can specify either `FailureToleranceCount` or
     `FailureTolerancePercentage`, but not both.
@@ -3765,8 +3660,8 @@ class StackSetOperationResultSummary(_SerdeShape):
     """
     organizational_unit_id: str | None = ...
     """
-    [Service-managed permissions] The organization root ID or
-    organizational unit (OU) IDs that you specified for
+    [Service-managed permissions] The organization root ID or organizational
+    unit (OU) IDs that you specified for
     [DeploymentTargets](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeploymentTargets.html).
     """
 
@@ -3832,20 +3727,15 @@ class StackSetOperationSummary(_SerdeShape):
       the status of the operation in the Region is set to `FAILED`. This in
       turn sets the status of the operation as a whole to `FAILED`, and
       CloudFormation cancels the operation in any remaining Regions.
-
-    - `QUEUED`: [Service-managed permissions] For automatic deployments
-      that require a sequence of operations, the operation is queued to be
+    - `QUEUED`: [Service-managed permissions] For automatic deployments that
+      require a sequence of operations, the operation is queued to be
       performed. For more information, see the [StackSet status
-      codes](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stackset-status-codes)
+    codes](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html#stackset-status-codes)
       in the *CloudFormation User Guide*.
-
     - `RUNNING`: The operation is currently being performed.
-
     - `STOPPED`: The user has canceled the operation.
-
     - `STOPPING`: The operation is in the process of stopping, at user
       request.
-
     - `SUCCEEDED`: The operation completed creating or updating all the
       specified stacks without exceeding the failure tolerance for the
       operation.
@@ -3904,9 +3794,9 @@ class StackSetSummary(_SerdeShape):
     """The status of the StackSet."""
     auto_deployment: AutoDeployment | None = ...
     """
-    [Service-managed permissions] Describes whether StackSets
-    automatically deploys to Organizations accounts that are added to a
-    target organizational unit (OU).
+    [Service-managed permissions] Describes whether StackSets automatically
+    deploys to Organizations accounts that are added to a target
+    organizational unit (OU).
     """
     permission_model: str | None = ...
     """
@@ -3916,12 +3806,11 @@ class StackSetSummary(_SerdeShape):
     - With `self-managed` permissions, you must create the administrator and
       execution roles required to deploy to target accounts. For more
       information, see [Grant self-managed
-      permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-self-managed.html).
-
+    permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-self-managed.html).
     - With `service-managed` permissions, StackSets automatically creates
       the IAM roles required to deploy to accounts managed by Organizations.
       For more information, see [Activate trusted access for StackSets with
-      Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
+    Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
     """
     drift_status: str | None = ...
     """
@@ -3932,12 +3821,9 @@ class StackSetSummary(_SerdeShape):
       StackSet differs from the expected template and parameter
       configuration. A stack instance is considered to have drifted if one
       or more of the resources in the associated stack have drifted.
-
     - `NOT_CHECKED`: CloudFormation hasn't checked the StackSet for drift.
-
     - `IN_SYNC`: All the stack instances belonging to the StackSet match the
       expected template and parameter configuration.
-
     - `UNKNOWN`: This value is reserved for future use.
     """
     last_drift_check_timestamp: datetime | None = ...
@@ -4112,7 +3998,8 @@ class StartResourceScanOutput(_SerdeShape):
     The Amazon Resource Name (ARN) of the resource scan. The format is
     `arn:${Partition}:cloudformation:${Region}:${Account}:resourceScan/${Id}`.
     An example is
-    `arn:aws:cloudformation:`*`us-east-1`*`:`*`123456789012`*`:resourceScan/`*`f5b490f7-7ed4-428a-aa06-31ff25db0772`*` `.
+    `arn:aws:cloudformation:us-east-1:123456789012:resourceScan/f5b490f7-7ed4-428a-aa06-31ff25db0772
+    `.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -4151,7 +4038,7 @@ class StopStackSetOperationInput(_SerdeShape):
       Your Amazon Web Services account must be registered as a delegated
       administrator in the management account. For more information, see
       [Register a delegated
-      administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
+    administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
       in the *CloudFormation User Guide*.
     """
 
@@ -4183,7 +4070,7 @@ class StopStackSetOperationInputDict(TypedDict, total=False):
       Your Amazon Web Services account must be registered as a delegated
       administrator in the management account. For more information, see
       [Register a delegated
-      administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
+    administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
       in the *CloudFormation User Guide*.
     """
 
@@ -4243,7 +4130,6 @@ class TemplateConfiguration(_SerdeShape):
     Supported values are:
 
     - `DELETE` - delete all resources when the stack is deleted.
-
     - `RETAIN` - retain all resources when the stack is deleted.
 
     For more information, see [DeletionPolicy
@@ -4257,7 +4143,6 @@ class TemplateConfiguration(_SerdeShape):
 
     - `DELETE` - delete all resources when the resource is replaced during
       an update operation.
-
     - `RETAIN` - retain all resources when the resource is replaced during
       an update operation.
 
@@ -4275,7 +4160,6 @@ class TemplateConfigurationDict(TypedDict, total=False):
     Supported values are:
 
     - `DELETE` - delete all resources when the stack is deleted.
-
     - `RETAIN` - retain all resources when the stack is deleted.
 
     For more information, see [DeletionPolicy
@@ -4289,7 +4173,6 @@ class TemplateConfigurationDict(TypedDict, total=False):
 
     - `DELETE` - delete all resources when the resource is replaced during
       an update operation.
-
     - `RETAIN` - retain all resources when the resource is replaced during
       an update operation.
 
@@ -4344,7 +4227,8 @@ class TemplateSummary(_SerdeShape):
     The Amazon Resource Name (ARN) of the generated template. The format is
     `arn:${Partition}:cloudformation:${Region}:${Account}:generatedtemplate/${Id}`.
     For example,
-    `arn:aws:cloudformation:`*`us-east-1`*`:`*`123456789012`*`:generatedtemplate/`*`2e8465c1-9a80-43ea-a3a3-4f2d692fe6dc`*` `.
+    `arn:aws:cloudformation:us-east-1:123456789012:generatedtemplate/2e8465c1-9a80-43ea-a3a3-4f2d692fe6dc
+    `.
     """
     generated_template_name: str | None = ...
     """The name of the generated template."""
@@ -4353,19 +4237,12 @@ class TemplateSummary(_SerdeShape):
     The status of the template generation. Supported values are:
 
     - `CreatePending` - the creation of the template is pending.
-
     - `CreateInProgress` - the creation of the template is in progress.
-
     - `DeletePending` - the deletion of the template is pending.
-
     - `DeleteInProgress` - the deletion of the template is in progress.
-
     - `UpdatePending` - the update of the template is pending.
-
     - `UpdateInProgress` - the update of the template is in progress.
-
     - `Failed` - the template operation failed.
-
     - `Complete` - the template operation is complete.
     """
     status_reason: str | None = ...
@@ -4450,7 +4327,6 @@ class TestTypeInput(_SerdeShape):
     permissions:
 
     - `GetObject`
-
     - `PutObject`
 
     For more information, see [Actions, Resources, and Condition Keys for
@@ -4504,7 +4380,6 @@ class TestTypeInputDict(TypedDict, total=False):
     permissions:
 
     - `GetObject`
-
     - `PutObject`
 
     For more information, see [Actions, Resources, and Condition Keys for
@@ -4689,7 +4564,6 @@ class TypeFilters(_SerdeShape):
         includes:
 
         - Private extensions registered in the account.
-
         - Public extensions from publishers other than Amazon, whether
           activated or not.
 
@@ -4735,7 +4609,6 @@ class TypeFiltersDict(TypedDict, total=False):
         includes:
 
         - Private extensions registered in the account.
-
         - Public extensions from publishers other than Amazon, whether
           activated or not.
 
@@ -4825,11 +4698,10 @@ class TypeSummary(_SerdeShape):
 
     - Private extensions you have registered in your account. For more
       information, see
-      [RegisterType](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RegisterType.html).
-
+    [RegisterType](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RegisterType.html).
     - Public extensions you have activated in your account with auto-update
       specified. For more information, see
-      [ActivateType](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ActivateType.html).
+    [ActivateType](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ActivateType.html).
 
     For all other extension types, CloudFormation returns `null`.
     """
@@ -4838,8 +4710,7 @@ class TypeSummary(_SerdeShape):
     publisher_id: str | None = ...
     """
     The ID of the extension publisher, if the extension is published by a
-    third party. Extensions published by Amazon don't return a publisher
-    ID.
+    third party. Extensions published by Amazon don't return a publisher ID.
     """
     original_type_name: str | None = ...
     """
@@ -5021,7 +4892,8 @@ class UpdateGeneratedTemplateOutput(_SerdeShape):
     The Amazon Resource Name (ARN) of the generated template. The format is
     `arn:${Partition}:cloudformation:${Region}:${Account}:generatedtemplate/${Id}`.
     For example,
-    `arn:aws:cloudformation:`*`us-east-1`*`:`*`123456789012`*`:generatedtemplate/`*`2e8465c1-9a80-43ea-a3a3-4f2d692fe6dc`*` `.
+    `arn:aws:cloudformation:us-east-1:123456789012:generatedtemplate/2e8465c1-9a80-43ea-a3a3-4f2d692fe6dc
+    `.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -5079,9 +4951,9 @@ class UpdateStackInput(_SerdeShape):
     `StackPolicyDuringUpdateURL` parameter, but not both.
 
     If you want to update protected resources, specify a temporary
-    overriding stack policy during this update. If you don't specify a
-    stack policy, the current policy that is associated with the stack will
-    be used.
+    overriding stack policy during this update. If you don't specify a stack
+    policy, the current policy that is associated with the stack will be
+    used.
     """
     stack_policy_during_update_url: str | None = ...
     """
@@ -5095,9 +4967,9 @@ class UpdateStackInput(_SerdeShape):
     `StackPolicyDuringUpdateURL` parameter, but not both.
 
     If you want to update protected resources, specify a temporary
-    overriding stack policy during this update. If you don't specify a
-    stack policy, the current policy that is associated with the stack will
-    be used.
+    overriding stack policy during this update. If you don't specify a stack
+    policy, the current policy that is associated with the stack will be
+    used.
     """
     parameters: list[Parameter] | None = ...
     """
@@ -5123,10 +4995,8 @@ class UpdateStackInput(_SerdeShape):
       `CAPABILITY_IAM` or `CAPABILITY_NAMED_IAM` capability.
 
       - If you have IAM resources, you can specify either capability.
-
       - If you have IAM resources with custom names, you *must* specify
         `CAPABILITY_NAMED_IAM`.
-
       - If you don't specify either of these capabilities, CloudFormation
         returns an `InsufficientCapabilities` error.
 
@@ -5134,25 +5004,26 @@ class UpdateStackInput(_SerdeShape):
       review all permissions associated with them and edit their permissions
       if necessary.
 
-      - [AWS::IAM::AccessKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html)
-
-      - [AWS::IAM::Group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html)
-
-      - [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html)
-
-      - [AWS::IAM::ManagedPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-managedpolicy.html)
-
-      - [AWS::IAM::Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html)
-
-      - [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html)
-
-      - [AWS::IAM::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html)
-
-      - [AWS::IAM::UserToGroupAddition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html)
+      -
+    [AWS::IAM::AccessKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html)
+      -
+    [AWS::IAM::Group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html)
+      -
+    [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html)
+      -
+    [AWS::IAM::ManagedPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-managedpolicy.html)
+      -
+    [AWS::IAM::Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html)
+      -
+    [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html)
+      -
+    [AWS::IAM::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html)
+      -
+    [AWS::IAM::UserToGroupAddition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html)
 
       For more information, see [Acknowledging IAM resources in
       CloudFormation
-      templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
+    templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
 
     - `CAPABILITY_AUTO_EXPAND`
 
@@ -5166,9 +5037,9 @@ class UpdateStackInput(_SerdeShape):
       directly from the processed template, without first reviewing the
       resulting changes in a change set, you must acknowledge this
       capability. This includes the
-      [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
+    [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
       and
-      [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
+    [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
       transforms, which are macros hosted by CloudFormation.
 
       If you want to update a stack from a stack template that contains
@@ -5176,17 +5047,17 @@ class UpdateStackInput(_SerdeShape):
       the template using this capability.
 
       Warning:
-        You should only update stacks directly from a stack template that
-        contains macros if you know what processing the macro performs.
+          You should only update stacks directly from a stack template that
+          contains macros if you know what processing the macro performs.
 
-        Each macro relies on an underlying Lambda service function for
-        processing stack templates. Be aware that the Lambda function owner
-        can update the function operation without CloudFormation being
-        notified.
+          Each macro relies on an underlying Lambda service function for
+          processing stack templates. Be aware that the Lambda function
+          owner can update the function operation without CloudFormation
+          being notified.
 
       For more information, see [Perform custom processing on CloudFormation
       templates with template
-      macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
+    macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
 
     Note:
         Only one of the `Capabilities` and `ResourceType` parameters can be
@@ -5367,9 +5238,9 @@ class UpdateStackInputDict(TypedDict, total=False):
     `StackPolicyDuringUpdateURL` parameter, but not both.
 
     If you want to update protected resources, specify a temporary
-    overriding stack policy during this update. If you don't specify a
-    stack policy, the current policy that is associated with the stack will
-    be used.
+    overriding stack policy during this update. If you don't specify a stack
+    policy, the current policy that is associated with the stack will be
+    used.
     """
     stack_policy_during_update_url: str | None
     """
@@ -5383,9 +5254,9 @@ class UpdateStackInputDict(TypedDict, total=False):
     `StackPolicyDuringUpdateURL` parameter, but not both.
 
     If you want to update protected resources, specify a temporary
-    overriding stack policy during this update. If you don't specify a
-    stack policy, the current policy that is associated with the stack will
-    be used.
+    overriding stack policy during this update. If you don't specify a stack
+    policy, the current policy that is associated with the stack will be
+    used.
     """
     parameters: Sequence[Parameter | ParameterDict] | None
     """
@@ -5411,10 +5282,8 @@ class UpdateStackInputDict(TypedDict, total=False):
       `CAPABILITY_IAM` or `CAPABILITY_NAMED_IAM` capability.
 
       - If you have IAM resources, you can specify either capability.
-
       - If you have IAM resources with custom names, you *must* specify
         `CAPABILITY_NAMED_IAM`.
-
       - If you don't specify either of these capabilities, CloudFormation
         returns an `InsufficientCapabilities` error.
 
@@ -5422,25 +5291,26 @@ class UpdateStackInputDict(TypedDict, total=False):
       review all permissions associated with them and edit their permissions
       if necessary.
 
-      - [AWS::IAM::AccessKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html)
-
-      - [AWS::IAM::Group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html)
-
-      - [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html)
-
-      - [AWS::IAM::ManagedPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-managedpolicy.html)
-
-      - [AWS::IAM::Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html)
-
-      - [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html)
-
-      - [AWS::IAM::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html)
-
-      - [AWS::IAM::UserToGroupAddition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html)
+      -
+    [AWS::IAM::AccessKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html)
+      -
+    [AWS::IAM::Group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html)
+      -
+    [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html)
+      -
+    [AWS::IAM::ManagedPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-managedpolicy.html)
+      -
+    [AWS::IAM::Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html)
+      -
+    [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html)
+      -
+    [AWS::IAM::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html)
+      -
+    [AWS::IAM::UserToGroupAddition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html)
 
       For more information, see [Acknowledging IAM resources in
       CloudFormation
-      templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
+    templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
 
     - `CAPABILITY_AUTO_EXPAND`
 
@@ -5454,9 +5324,9 @@ class UpdateStackInputDict(TypedDict, total=False):
       directly from the processed template, without first reviewing the
       resulting changes in a change set, you must acknowledge this
       capability. This includes the
-      [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
+    [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
       and
-      [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
+    [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
       transforms, which are macros hosted by CloudFormation.
 
       If you want to update a stack from a stack template that contains
@@ -5464,17 +5334,17 @@ class UpdateStackInputDict(TypedDict, total=False):
       the template using this capability.
 
       Warning:
-        You should only update stacks directly from a stack template that
-        contains macros if you know what processing the macro performs.
+          You should only update stacks directly from a stack template that
+          contains macros if you know what processing the macro performs.
 
-        Each macro relies on an underlying Lambda service function for
-        processing stack templates. Be aware that the Lambda function owner
-        can update the function operation without CloudFormation being
-        notified.
+          Each macro relies on an underlying Lambda service function for
+          processing stack templates. Be aware that the Lambda function
+          owner can update the function operation without CloudFormation
+          being notified.
 
       For more information, see [Perform custom processing on CloudFormation
       templates with template
-      macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
+    macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
 
     Note:
         Only one of the `Capabilities` and `ResourceType` parameters can be
@@ -5656,15 +5526,12 @@ class UpdateStackInstancesInput(_SerdeShape):
 
     - To override the current value for a parameter, include the parameter
       and specify its value.
-
     - To leave an overridden parameter set to its present value, include the
-      parameter and specify `UsePreviousValue` as `true`. (You can't
-      specify both a value and set `UsePreviousValue` to `true`.)
-
+      parameter and specify `UsePreviousValue` as `true`. (You can't specify
+      both a value and set `UsePreviousValue` to `true`.)
     - To set an overridden parameter back to the value specified in the
       StackSet, specify a parameter list but don't include the parameter in
       the list.
-
     - To leave all parameters set to their present values, don't specify
       this property at all.
 
@@ -5715,7 +5582,7 @@ class UpdateStackInstancesInput(_SerdeShape):
       Your Amazon Web Services account must be registered as a delegated
       administrator in the management account. For more information, see
       [Register a delegated
-      administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
+    administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
       in the *CloudFormation User Guide*.
     """
 
@@ -5766,15 +5633,12 @@ class UpdateStackInstancesInputDict(TypedDict, total=False):
 
     - To override the current value for a parameter, include the parameter
       and specify its value.
-
     - To leave an overridden parameter set to its present value, include the
-      parameter and specify `UsePreviousValue` as `true`. (You can't
-      specify both a value and set `UsePreviousValue` to `true`.)
-
+      parameter and specify `UsePreviousValue` as `true`. (You can't specify
+      both a value and set `UsePreviousValue` to `true`.)
     - To set an overridden parameter back to the value specified in the
       StackSet, specify a parameter list but don't include the parameter in
       the list.
-
     - To leave all parameters set to their present values, don't specify
       this property at all.
 
@@ -5827,7 +5691,7 @@ class UpdateStackInstancesInputDict(TypedDict, total=False):
       Your Amazon Web Services account must be registered as a delegated
       administrator in the management account. For more information, see
       [Register a delegated
-      administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
+    administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
       in the *CloudFormation User Guide*.
     """
 
@@ -5878,7 +5742,7 @@ class UpdateStackSetInput(_SerdeShape):
     1 byte and a maximum length of 51,200 bytes.
 
     Conditional: You must specify only one of the following parameters:
-    `TemplateBody` or `TemplateURL`---or set `UsePreviousTemplate` to true.
+    `TemplateBody` or `TemplateURL`—or set `UsePreviousTemplate` to true.
     """
     template_url: str | None = ...
     """
@@ -5888,7 +5752,7 @@ class UpdateStackSetInput(_SerdeShape):
     start with `https://`. S3 static website URLs are not supported.
 
     Conditional: You must specify only one of the following parameters:
-    `TemplateBody` or `TemplateURL`---or set `UsePreviousTemplate` to true.
+    `TemplateBody` or `TemplateURL`—or set `UsePreviousTemplate` to true.
     """
     use_previous_template: bool | None = ...
     """
@@ -5896,7 +5760,7 @@ class UpdateStackSetInput(_SerdeShape):
     you're updating.
 
     Conditional: You must specify only one of the following parameters:
-    `TemplateBody` or `TemplateURL`---or set `UsePreviousTemplate` to true.
+    `TemplateBody` or `TemplateURL`—or set `UsePreviousTemplate` to true.
     """
     parameters: list[Parameter] | None = ...
     """A list of input parameters for the StackSet template."""
@@ -5917,10 +5781,8 @@ class UpdateStackSetInput(_SerdeShape):
       `CAPABILITY_IAM` or `CAPABILITY_NAMED_IAM` capability.
 
       - If you have IAM resources, you can specify either capability.
-
       - If you have IAM resources with custom names, you *must* specify
         `CAPABILITY_NAMED_IAM`.
-
       - If you don't specify either of these capabilities, CloudFormation
         returns an `InsufficientCapabilities` error.
 
@@ -5928,23 +5790,24 @@ class UpdateStackSetInput(_SerdeShape):
       review all permissions associated with them and edit their permissions
       if necessary.
 
-      - [AWS::IAM::AccessKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html)
-
-      - [AWS::IAM::Group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html)
-
-      - [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html)
-
-      - [AWS::IAM::Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html)
-
-      - [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html)
-
-      - [AWS::IAM::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html)
-
-      - [AWS::IAM::UserToGroupAddition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html)
+      -
+    [AWS::IAM::AccessKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html)
+      -
+    [AWS::IAM::Group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html)
+      -
+    [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html)
+      -
+    [AWS::IAM::Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html)
+      -
+    [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html)
+      -
+    [AWS::IAM::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html)
+      -
+    [AWS::IAM::UserToGroupAddition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html)
 
       For more information, see [Acknowledging IAM resources in
       CloudFormation
-      templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
+    templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
 
     - `CAPABILITY_AUTO_EXPAND`
 
@@ -5954,24 +5817,25 @@ class UpdateStackSetInput(_SerdeShape):
       change set. To update the StackSet directly, you must acknowledge this
       capability. For more information, see [Perform custom processing on
       CloudFormation templates with template
-      macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
+    macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
 
       Warning:
-        With service-managed permissions, CloudFormation can process macros,
-        nested stacks, and transforms in your StackSet template only when you
-        provide a custom execution role template. (Macros include the
-        [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
-        and
-        [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
-        transforms, which are macros hosted by CloudFormation.) The default
-        service-managed execution role can't provision them: if you reference
-        a macro in your template, the StackSet operation fails even when you
-        specify this capability.
+          With service-managed permissions, CloudFormation can process
+          macros, nested stacks, and transforms in your StackSet template
+          only when you provide a custom execution role template. (Macros
+          include the
+    [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
+          and
+    [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
+          transforms, which are macros hosted by CloudFormation.) The
+          default service-managed execution role can't provision them: if
+          you reference a macro in your template, the StackSet operation
+          fails even when you specify this capability.
 
-        To use macros, nested stacks, or transforms with service-managed
-        permissions, specify a custom execution role template in
-        `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and specify
-        both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
+          To use macros, nested stacks, or transforms with service-managed
+          permissions, specify a custom execution role template in
+          `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and
+          specify both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
     """
     tags: list[Tag] | None = ...
     """
@@ -5983,16 +5847,14 @@ class UpdateStackSetInput(_SerdeShape):
     If you specify tags for this parameter, those tags replace any list of
     tags that are currently associated with this StackSet. This means:
 
-    - If you don't specify this parameter, CloudFormation doesn't modify
-      the stack's tags.
-
+    - If you don't specify this parameter, CloudFormation doesn't modify the
+      stack's tags.
     - If you specify *any* tags using this parameter, you must specify *all*
-      the tags that you want associated with this StackSet, even tags
-      you've specified before (for example, when creating the StackSet or
-      during a previous update of the StackSet.). Any tags that you don't
-      include in the updated list of tags are removed from the StackSet, and
-      therefore from the stacks and resources as well.
-
+      the tags that you want associated with this StackSet, even tags you've
+      specified before (for example, when creating the StackSet or during a
+      previous update of the StackSet.). Any tags that you don't include in
+      the updated list of tags are removed from the StackSet, and therefore
+      from the stacks and resources as well.
     - If you specify an empty value, CloudFormation removes all currently
       associated tags.
 
@@ -6029,8 +5891,8 @@ class UpdateStackSetInput(_SerdeShape):
     The name of the IAM execution role that CloudFormation uses for StackSet
     operations in your target accounts.
 
-    [Self-managed permissions] The name of the IAM execution role to use
-    to update the stack set. If you do not specify an execution role,
+    [Self-managed permissions] The name of the IAM execution role to use to
+    update the stack set. If you do not specify an execution role,
     CloudFormation uses the `AWSCloudFormationStackSetExecutionRole` role
     for the StackSet operation. Specify an IAM role only if you are using
     customized execution roles to control which stack resources users and
@@ -6045,9 +5907,9 @@ class UpdateStackSetInput(_SerdeShape):
     [Service-managed permissions] Set this name when you use custom
     execution roles. The role that your custom execution role template
     provisions in your target accounts must have this same name, and the
-    name must begin with `stacksets-exec-custom-`. You don't need to
-    specify this parameter if an execution role name is already configured
-    for the StackSet and you aren't changing it.
+    name must begin with `stacksets-exec-custom-`. You don't need to specify
+    this parameter if an execution role name is already configured for the
+    StackSet and you aren't changing it.
     """
     deployment_targets: DeploymentTargets | None = ...
     """
@@ -6075,19 +5937,18 @@ class UpdateStackSetInput(_SerdeShape):
     - With `self-managed` permissions, you must create the administrator and
       execution roles required to deploy to target accounts. For more
       information, see [Grant self-managed
-      permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-self-managed.html).
-
+    permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-self-managed.html).
     - With `service-managed` permissions, StackSets automatically creates
       the IAM roles required to deploy to accounts managed by Organizations.
       For more information, see [Activate trusted access for StackSets with
-      Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
+    Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
     """
     auto_deployment: AutoDeployment | None = ...
     """
-    [Service-managed permissions] Describes whether StackSets
-    automatically deploys to Organizations accounts that are added to a
-    target organization or organizational unit (OU). For more information,
-    see [Enable or disable automatic deployments for StackSets in
+    [Service-managed permissions] Describes whether StackSets automatically
+    deploys to Organizations accounts that are added to a target
+    organization or organizational unit (OU). For more information, see
+    [Enable or disable automatic deployments for StackSets in
     Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.html)
     in the *CloudFormation User Guide*.
 
@@ -6117,8 +5978,8 @@ class UpdateStackSetInput(_SerdeShape):
     stack instances. If you specify accounts, you must also specify the
     Amazon Web Services Regions in which to update StackSet instances.
 
-    To update *all* the stack instances associated with this StackSet,
-    don't specify the `Accounts` or `Regions` properties.
+    To update *all* the stack instances associated with this StackSet, don't
+    specify the `Accounts` or `Regions` properties.
 
     If the StackSet update includes changes to the template (that is, if the
     `TemplateBody` or `TemplateURL` properties are specified), or the
@@ -6165,7 +6026,7 @@ class UpdateStackSetInput(_SerdeShape):
       Your Amazon Web Services account must be registered as a delegated
       administrator in the management account. For more information, see
       [Register a delegated
-      administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
+    administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
       in the *CloudFormation User Guide*.
     """
     managed_execution: ManagedExecution | None = ...
@@ -6223,7 +6084,7 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     1 byte and a maximum length of 51,200 bytes.
 
     Conditional: You must specify only one of the following parameters:
-    `TemplateBody` or `TemplateURL`---or set `UsePreviousTemplate` to true.
+    `TemplateBody` or `TemplateURL`—or set `UsePreviousTemplate` to true.
     """
     template_url: str | None
     """
@@ -6233,7 +6094,7 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     start with `https://`. S3 static website URLs are not supported.
 
     Conditional: You must specify only one of the following parameters:
-    `TemplateBody` or `TemplateURL`---or set `UsePreviousTemplate` to true.
+    `TemplateBody` or `TemplateURL`—or set `UsePreviousTemplate` to true.
     """
     use_previous_template: bool | None
     """
@@ -6241,7 +6102,7 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     you're updating.
 
     Conditional: You must specify only one of the following parameters:
-    `TemplateBody` or `TemplateURL`---or set `UsePreviousTemplate` to true.
+    `TemplateBody` or `TemplateURL`—or set `UsePreviousTemplate` to true.
     """
     parameters: Sequence[Parameter | ParameterDict] | None
     """A list of input parameters for the StackSet template."""
@@ -6262,10 +6123,8 @@ class UpdateStackSetInputDict(TypedDict, total=False):
       `CAPABILITY_IAM` or `CAPABILITY_NAMED_IAM` capability.
 
       - If you have IAM resources, you can specify either capability.
-
       - If you have IAM resources with custom names, you *must* specify
         `CAPABILITY_NAMED_IAM`.
-
       - If you don't specify either of these capabilities, CloudFormation
         returns an `InsufficientCapabilities` error.
 
@@ -6273,23 +6132,24 @@ class UpdateStackSetInputDict(TypedDict, total=False):
       review all permissions associated with them and edit their permissions
       if necessary.
 
-      - [AWS::IAM::AccessKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html)
-
-      - [AWS::IAM::Group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html)
-
-      - [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html)
-
-      - [AWS::IAM::Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html)
-
-      - [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html)
-
-      - [AWS::IAM::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html)
-
-      - [AWS::IAM::UserToGroupAddition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html)
+      -
+    [AWS::IAM::AccessKey](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html)
+      -
+    [AWS::IAM::Group](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html)
+      -
+    [AWS::IAM::InstanceProfile](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html)
+      -
+    [AWS::IAM::Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html)
+      -
+    [AWS::IAM::Role](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html)
+      -
+    [AWS::IAM::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html)
+      -
+    [AWS::IAM::UserToGroupAddition](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html)
 
       For more information, see [Acknowledging IAM resources in
       CloudFormation
-      templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
+    templates](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities).
 
     - `CAPABILITY_AUTO_EXPAND`
 
@@ -6299,24 +6159,25 @@ class UpdateStackSetInputDict(TypedDict, total=False):
       change set. To update the StackSet directly, you must acknowledge this
       capability. For more information, see [Perform custom processing on
       CloudFormation templates with template
-      macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
+    macros](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html).
 
       Warning:
-        With service-managed permissions, CloudFormation can process macros,
-        nested stacks, and transforms in your StackSet template only when you
-        provide a custom execution role template. (Macros include the
-        [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
-        and
-        [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
-        transforms, which are macros hosted by CloudFormation.) The default
-        service-managed execution role can't provision them: if you reference
-        a macro in your template, the StackSet operation fails even when you
-        specify this capability.
+          With service-managed permissions, CloudFormation can process
+          macros, nested stacks, and transforms in your StackSet template
+          only when you provide a custom execution role template. (Macros
+          include the
+    [AWS::Include](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html)
+          and
+    [AWS::Serverless](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html)
+          transforms, which are macros hosted by CloudFormation.) The
+          default service-managed execution role can't provision them: if
+          you reference a macro in your template, the StackSet operation
+          fails even when you specify this capability.
 
-        To use macros, nested stacks, or transforms with service-managed
-        permissions, specify a custom execution role template in
-        `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and specify
-        both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
+          To use macros, nested stacks, or transforms with service-managed
+          permissions, specify a custom execution role template in
+          `ExecutionRoleTemplateBody` or `ExecutionRoleTemplateUrl`, and
+          specify both `CAPABILITY_NAMED_IAM` and `CAPABILITY_AUTO_EXPAND`.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -6328,16 +6189,14 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     If you specify tags for this parameter, those tags replace any list of
     tags that are currently associated with this StackSet. This means:
 
-    - If you don't specify this parameter, CloudFormation doesn't modify
-      the stack's tags.
-
+    - If you don't specify this parameter, CloudFormation doesn't modify the
+      stack's tags.
     - If you specify *any* tags using this parameter, you must specify *all*
-      the tags that you want associated with this StackSet, even tags
-      you've specified before (for example, when creating the StackSet or
-      during a previous update of the StackSet.). Any tags that you don't
-      include in the updated list of tags are removed from the StackSet, and
-      therefore from the stacks and resources as well.
-
+      the tags that you want associated with this StackSet, even tags you've
+      specified before (for example, when creating the StackSet or during a
+      previous update of the StackSet.). Any tags that you don't include in
+      the updated list of tags are removed from the StackSet, and therefore
+      from the stacks and resources as well.
     - If you specify an empty value, CloudFormation removes all currently
       associated tags.
 
@@ -6376,8 +6235,8 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     The name of the IAM execution role that CloudFormation uses for StackSet
     operations in your target accounts.
 
-    [Self-managed permissions] The name of the IAM execution role to use
-    to update the stack set. If you do not specify an execution role,
+    [Self-managed permissions] The name of the IAM execution role to use to
+    update the stack set. If you do not specify an execution role,
     CloudFormation uses the `AWSCloudFormationStackSetExecutionRole` role
     for the StackSet operation. Specify an IAM role only if you are using
     customized execution roles to control which stack resources users and
@@ -6392,9 +6251,9 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     [Service-managed permissions] Set this name when you use custom
     execution roles. The role that your custom execution role template
     provisions in your target accounts must have this same name, and the
-    name must begin with `stacksets-exec-custom-`. You don't need to
-    specify this parameter if an execution role name is already configured
-    for the StackSet and you aren't changing it.
+    name must begin with `stacksets-exec-custom-`. You don't need to specify
+    this parameter if an execution role name is already configured for the
+    StackSet and you aren't changing it.
     """
     deployment_targets: DeploymentTargets | DeploymentTargetsDict | None
     """
@@ -6422,19 +6281,18 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     - With `self-managed` permissions, you must create the administrator and
       execution roles required to deploy to target accounts. For more
       information, see [Grant self-managed
-      permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-self-managed.html).
-
+    permissions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs-self-managed.html).
     - With `service-managed` permissions, StackSets automatically creates
       the IAM roles required to deploy to accounts managed by Organizations.
       For more information, see [Activate trusted access for StackSets with
-      Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
+    Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-activate-trusted-access.html).
     """
     auto_deployment: AutoDeployment | AutoDeploymentDict | None
     """
-    [Service-managed permissions] Describes whether StackSets
-    automatically deploys to Organizations accounts that are added to a
-    target organization or organizational unit (OU). For more information,
-    see [Enable or disable automatic deployments for StackSets in
+    [Service-managed permissions] Describes whether StackSets automatically
+    deploys to Organizations accounts that are added to a target
+    organization or organizational unit (OU). For more information, see
+    [Enable or disable automatic deployments for StackSets in
     Organizations](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.html)
     in the *CloudFormation User Guide*.
 
@@ -6464,8 +6322,8 @@ class UpdateStackSetInputDict(TypedDict, total=False):
     stack instances. If you specify accounts, you must also specify the
     Amazon Web Services Regions in which to update StackSet instances.
 
-    To update *all* the stack instances associated with this StackSet,
-    don't specify the `Accounts` or `Regions` properties.
+    To update *all* the stack instances associated with this StackSet, don't
+    specify the `Accounts` or `Regions` properties.
 
     If the StackSet update includes changes to the template (that is, if the
     `TemplateBody` or `TemplateURL` properties are specified), or the
@@ -6512,7 +6370,7 @@ class UpdateStackSetInputDict(TypedDict, total=False):
       Your Amazon Web Services account must be registered as a delegated
       administrator in the management account. For more information, see
       [Register a delegated
-      administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
+    administrator](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-delegated-admin.html)
       in the *CloudFormation User Guide*.
     """
     managed_execution: ManagedExecution | ManagedExecutionDict | None
@@ -6734,20 +6592,18 @@ class WarningDetail(_SerdeShape):
       properties into parameters. The parameter names have a suffix `OneOf`
       and the parameter descriptions indicate that the corresponding
       property can be replaced with other exclusive properties.
-
     - `UNSUPPORTED_PROPERTIES` - Unsupported properties are present in the
       resource. One example of unsupported properties would be a required
       write-only property that is an array, because a parameter cannot be an
       array. Another example is an optional write-only property.
-
     - `MUTUALLY_EXCLUSIVE_TYPES` - One or more required write-only
       properties are found in the resource, and the type of that property
       can be any of several types.
 
     Note:
         Currently the resource and property reference documentation does not
-        indicate if a property uses a type of `oneOf` or `anyOf`. You need to
-        look at the resource provider schema.
+        indicate if a property uses a type of `oneOf` or `anyOf`. You need
+        to look at the resource provider schema.
     """
     properties: list[WarningProperty] | None = ...
     """The properties of the resource that are impacted by this warning."""

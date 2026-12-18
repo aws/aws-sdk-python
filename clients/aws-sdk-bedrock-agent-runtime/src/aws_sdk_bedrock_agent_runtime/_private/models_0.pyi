@@ -243,21 +243,20 @@ class AgentActionGroup(_SerdeShape):
       of the following values.
 
       Warning:
-        Computer use is a new Anthropic Claude model capability (in beta)
-        available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2
-        only. When operating computer use functionality, we recommend taking
-        additional security precautions, such as executing computer actions in
-        virtual environments with restricted data access and limited internet
-        connectivity. For more information, see [Configure an Amazon Bedrock
-        Agent to complete tasks with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agent-computer-use.html).
+          Computer use is a new Anthropic Claude model capability (in beta)
+          available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet
+          v2 only. When operating computer use functionality, we recommend
+          taking additional security precautions, such as executing computer
+          actions in virtual environments with restricted data access and
+          limited internet connectivity. For more information, see
+          [Configure an Amazon Bedrock Agent to complete tasks with computer
+          use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agent-computer-use.html).
 
       - `ANTHROPIC.Computer` - Gives the agent permission to use the mouse
         and keyboard and take screenshots.
-
       - `ANTHROPIC.TextEditor` - Gives the agent permission to view, create
         and edit files.
-
       - `ANTHROPIC.Bash` - Gives the agent permission to run commands in a
         bash shell.
     """
@@ -286,10 +285,10 @@ class AgentActionGroup(_SerdeShape):
 
     Warning:
         Computer use is a new Anthropic Claude model capability (in beta)
-        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more
-        information, see [Configure an Amazon Bedrock Agent to complete tasks
-        with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agent-computer-use.html).
+        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For
+        more information, see [Configure an Amazon Bedrock Agent to complete
+        tasks with computer use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agent-computer-use.html).
     """
 
 class AgentActionGroupDict(TypedDict, total=False):
@@ -315,21 +314,20 @@ class AgentActionGroupDict(TypedDict, total=False):
       of the following values.
 
       Warning:
-        Computer use is a new Anthropic Claude model capability (in beta)
-        available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2
-        only. When operating computer use functionality, we recommend taking
-        additional security precautions, such as executing computer actions in
-        virtual environments with restricted data access and limited internet
-        connectivity. For more information, see [Configure an Amazon Bedrock
-        Agent to complete tasks with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agent-computer-use.html).
+          Computer use is a new Anthropic Claude model capability (in beta)
+          available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet
+          v2 only. When operating computer use functionality, we recommend
+          taking additional security precautions, such as executing computer
+          actions in virtual environments with restricted data access and
+          limited internet connectivity. For more information, see
+          [Configure an Amazon Bedrock Agent to complete tasks with computer
+          use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agent-computer-use.html).
 
       - `ANTHROPIC.Computer` - Gives the agent permission to use the mouse
         and keyboard and take screenshots.
-
       - `ANTHROPIC.TextEditor` - Gives the agent permission to view, create
         and edit files.
-
       - `ANTHROPIC.Bash` - Gives the agent permission to run commands in a
         bash shell.
     """
@@ -358,10 +356,10 @@ class AgentActionGroupDict(TypedDict, total=False):
 
     Warning:
         Computer use is a new Anthropic Claude model capability (in beta)
-        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more
-        information, see [Configure an Amazon Bedrock Agent to complete tasks
-        with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agent-computer-use.html).
+        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For
+        more information, see [Configure an Amazon Bedrock Agent to complete
+        tasks with computer use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agent-computer-use.html).
     """
 
 class AgentCollaboration(UnknownEnumMixin, StrEnum):
@@ -718,11 +716,10 @@ class AgenticRetrieveMemoryConfiguration(_SerdeShape):
     given short-term memory session, and applies only when sessionBinding is
     set. Valid values:
 
-    - `DEFAULT` (default) -- Specifies that the question and the
+    - `DEFAULT` (default) – Specifies that the question and the
       agent-generated answer are persisted to the session as a single event.
       This value requires generateResponse to be true.
-
-    - `NONE` -- Specifies that the session is left unchanged.
+    - `NONE` – Specifies that the session is left unchanged.
     """
 
 class AgenticRetrieveMemoryConfigurationDict(TypedDict, total=False):
@@ -763,11 +760,10 @@ class AgenticRetrieveMemoryConfigurationDict(TypedDict, total=False):
     given short-term memory session, and applies only when sessionBinding is
     set. Valid values:
 
-    - `DEFAULT` (default) -- Specifies that the question and the
+    - `DEFAULT` (default) – Specifies that the question and the
       agent-generated answer are persisted to the session as a single event.
       This value requires generateResponse to be true.
-
-    - `NONE` -- Specifies that the session is left unchanged.
+    - `NONE` – Specifies that the session is left unchanged.
     """
 
 @dataclass(kw_only=True)
@@ -1032,8 +1028,8 @@ AgenticRetrieveMemoryMetadataValueDict = Union[
     | AgenticRetrieveMemoryMetadataValueDateTimeValueDict
 ]
 """
-Dictionary form of `AgenticRetrieveMemoryMetadataValue`, setting
-exactly one variant.
+Dictionary form of `AgenticRetrieveMemoryMetadataValue`, setting exactly
+one variant.
 """
 
 class AgenticRetrieveMemoryPersistenceMode(UnknownEnumMixin, StrEnum):
@@ -1673,7 +1669,7 @@ class ApiInvocationInput(_SerdeShape):
     This data type is used in the following API operations:
 
     - In the `returnControl` field of the [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
     """
 
     action_group: str
@@ -1707,7 +1703,7 @@ class ApiParameter(_SerdeShape):
     This data type is used in the following API operations:
 
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
     """
 
     name: str | None = ...
@@ -1726,7 +1722,7 @@ class ApiRequestBody(_SerdeShape):
     This data type is used in the following API operations:
 
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
     """
 
     content: dict[str, PropertyParameters] | None = ...
@@ -1744,7 +1740,7 @@ class ApiResult(_SerdeShape):
     This data type is used in the following API operations:
 
     - In the `returnControlInvocationResults` of the [InvokeAgent
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_RequestSyntax)
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_RequestSyntax)
     """
 
     action_group: str
@@ -1897,8 +1893,8 @@ class AudioSegment(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
-      -- in the `audio` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_ResponseSyntax)
+      – in the `audio` field
     """
 
     s3_uri: str
@@ -2205,12 +2201,11 @@ class Citation(_SerdeShape):
     This data type is used in the following API operations:
 
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
-      -- in the `citations` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+      – in the `citations` field
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `citations` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `citations` field
     """
 
     generated_response_part: GeneratedResponsePart | None = ...
@@ -2412,8 +2407,8 @@ class ConditionResultEvent(_SerdeShape):
     evaluates its conditions.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     node_name: str
@@ -2479,7 +2474,7 @@ class ContentBody(_SerdeShape):
     This data type is used in the following API operations:
 
     - In the `returnControlInvocationResults` field of the [InvokeAgent
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_RequestSyntax)
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_RequestSyntax)
     """
 
     body: str | None = ...
@@ -2534,14 +2529,14 @@ class CreateInvocationInput(_SerdeShape):
     """A unique identifier for the invocation in UUID format."""
     description: str | None = ...
     """
-    A description for the interactions in the invocation. For example,
-    \"User asking about weather in Seattle\".
+    A description for the interactions in the invocation. For example, "User
+    asking about weather in Seattle".
     """
     session_identifier: str | None = ...
     """
     The unique identifier for the associated session for the invocation. You
-    can specify either the session's `sessionId` or its Amazon Resource
-    Name (ARN).
+    can specify either the session's `sessionId` or its Amazon Resource Name
+    (ARN).
     """
 
 class CreateInvocationInputDict(TypedDict, total=False):
@@ -2551,14 +2546,14 @@ class CreateInvocationInputDict(TypedDict, total=False):
     """A unique identifier for the invocation in UUID format."""
     description: str | None
     """
-    A description for the interactions in the invocation. For example,
-    \"User asking about weather in Seattle\".
+    A description for the interactions in the invocation. For example, "User
+    asking about weather in Seattle".
     """
     session_identifier: Required[str]
     """
     The unique identifier for the associated session for the invocation. You
-    can specify either the session's `sessionId` or its Amazon Resource
-    Name (ARN).
+    can specify either the session's `sessionId` or its Amazon Resource Name
+    (ARN).
     """
 
 @dataclass(kw_only=True)
@@ -2801,9 +2796,8 @@ class DocumentAclCondition(_SerdeShape):
     condition_operator: str | None = ...
     """
     The logical operator for combining users and groups within this
-    condition. Valid values: `AND` -- Both a user match and a group match
-    are required. `OR` -- Either a user match or a group match is
-    sufficient.
+    condition. Valid values: `AND` – Both a user match and a group match are
+    required. `OR` – Either a user match or a group match is sufficient.
     """
     users: list[DocumentAclUser] | None = ...
     """The list of user entries in this condition."""
@@ -2837,8 +2831,8 @@ class DocumentAclMembership(_SerdeShape):
 
     member_relation: str | None = ...
     """
-    The logical relation between conditions. Valid values: `AND` -- All
-    conditions must match. `OR` -- At least one condition must match.
+    The logical relation between conditions. Valid values: `AND` – All
+    conditions must match. `OR` – At least one condition must match.
     """
     conditions: list[DocumentAclCondition] | None = ...
     """The list of conditions that determine membership."""
@@ -2846,8 +2840,8 @@ class DocumentAclMembership(_SerdeShape):
 class DocumentAclMembershipType(UnknownEnumMixin, StrEnum):
     """
     The scope type for a document access control list (ACL) membership
-    condition. Valid values: `KNOWLEDGE_BASE` -- The entry applies at the
-    knowledge base level. `DATA_SOURCE` -- The entry applies at the data
+    condition. Valid values: `KNOWLEDGE_BASE` – The entry applies at the
+    knowledge base level. `DATA_SOURCE` – The entry applies at the data
     source level.
     """
 
@@ -3125,7 +3119,7 @@ class FilterAttribute(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
     """
 
     key: str
@@ -3194,8 +3188,8 @@ FlowExecutionContent = Union[FlowExecutionContentDocument | FlowExecutionContent
 Contains the content of an flow execution input or output field.
 
 Note:
-    Flow executions is in preview release for Amazon Bedrock and is subject
-    to change.
+    Flow executions is in preview release for Amazon Bedrock and is
+    subject to change.
 """
 
 class _FlowExecutionContentDeserializer:
@@ -3208,8 +3202,8 @@ class FlowExecutionError(_SerdeShape):
     execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     node_name: str | None = ...
@@ -3336,8 +3330,8 @@ input and output events; flow input and output events; condition node
 result events, or failure events.
 
 Note:
-    Flow executions is in preview release for Amazon Bedrock and is subject
-    to change.
+    Flow executions is in preview release for Amazon Bedrock and is
+    subject to change.
 """
 
 class _FlowExecutionEventDeserializer:
@@ -3354,8 +3348,8 @@ class FlowExecutionInputEvent(_SerdeShape):
     of a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     node_name: str
@@ -3372,8 +3366,8 @@ class FlowExecutionOutputEvent(_SerdeShape):
     flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     node_name: str
@@ -3397,8 +3391,8 @@ class FlowExecutionSummary(_SerdeShape):
     status, timestamps, and identifiers.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     execution_arn: str
@@ -3434,8 +3428,8 @@ class FlowFailureEvent(_SerdeShape):
     during a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     timestamp: datetime
@@ -3514,8 +3508,8 @@ class FlowInputField(_SerdeShape):
     Represents an input field provided to a flow during a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     name: str
@@ -3626,8 +3620,8 @@ class FlowOutputField(_SerdeShape):
     Represents an output field produced by a flow during a flow execution.
 
     Note:
-        Flow executions is in preview release for Amazon Bedrock and is subject
-        to change.
+        Flow executions is in preview release for Amazon Bedrock and is
+        subject to change.
     """
 
     name: str
@@ -4179,7 +4173,7 @@ class FunctionInvocationInput(_SerdeShape):
     This data type is used in the following API operations:
 
     - In the `returnControl` field of the [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
     """
 
     action_group: str
@@ -4203,7 +4197,7 @@ class FunctionParameter(_SerdeShape):
     This data type is used in the following API operations:
 
     - In the `returnControl` field of the [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
     """
 
     name: str | None = ...
@@ -4222,7 +4216,7 @@ class FunctionResult(_SerdeShape):
     This data type is used in the following API operations:
 
     - In the `returnControlInvocationResults` of the [InvokeAgent
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_RequestSyntax)
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_RequestSyntax)
     """
 
     action_group: str
@@ -4346,12 +4340,11 @@ class GeneratedResponsePart(_SerdeShape):
     This data type is used in the following API operations:
 
     - [InvokeAgent
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
-      -- in the `generatedResponsePart` field
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+      – in the `generatedResponsePart` field
     - [RetrieveAndGenerate
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
-      -- in the `generatedResponsePart` field
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_ResponseSyntax)
+      – in the `generatedResponsePart` field
     """
 
     text_response_part: TextResponsePart | None = ...
@@ -4417,7 +4410,7 @@ class GenerationConfiguration(_SerdeShape):
     This data type is used in the following API operations:
 
     - [RetrieveAndGenerate
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax)
     """
 
     prompt_template: PromptTemplate | None = ...
@@ -4833,8 +4826,8 @@ class GetInvocationStepInput(_SerdeShape):
     session_identifier: str | None = ...
     """
     The unique identifier for the invocation step's associated session. You
-    can specify either the session's `sessionId` or its Amazon Resource
-    Name (ARN).
+    can specify either the session's `sessionId` or its Amazon Resource Name
+    (ARN).
     """
 
 class GetInvocationStepInputDict(TypedDict, total=False):
@@ -4850,8 +4843,8 @@ class GetInvocationStepInputDict(TypedDict, total=False):
     session_identifier: Required[str]
     """
     The unique identifier for the invocation step's associated session. You
-    can specify either the session's `sessionId` or its Amazon Resource
-    Name (ARN).
+    can specify either the session's `sessionId` or its Amazon Resource Name
+    (ARN).
     """
 
 @dataclass(kw_only=True)
@@ -5701,8 +5694,8 @@ class InlineSessionState(_SerdeShape):
     developer](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html).
 
     Note:
-        If you include this field in the `sessionState` field, the `inputText`
-        field will be ignored.
+        If you include this field in the `sessionState` field, the
+        `inputText` field will be ignored.
     """
     invocation_id: str | None = ...
     """
@@ -5740,8 +5733,8 @@ class InlineSessionStateDict(TypedDict, total=False):
     developer](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html).
 
     Note:
-        If you include this field in the `sessionState` field, the `inputText`
-        field will be ignored.
+        If you include this field in the `sessionState` field, the
+        `inputText` field will be ignored.
     """
     invocation_id: str | None
     """
@@ -5787,8 +5780,8 @@ class InputImage(_SerdeShape):
     This data type is used in the following API operations:
 
     - [Retrieve
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
-      -- in the `image` field
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_Retrieve.html#API_agent-runtime_Retrieve_RequestSyntax)
+      – in the `image` field
     """
 
     format: str
@@ -5938,7 +5931,7 @@ predicts should be called.
 This data type is used in the following API operations:
 
 - In the `returnControl` field of the [InvokeAgent
-  response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
+response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InvokeAgent.html#API_agent-runtime_InvokeAgent_ResponseSyntax)
 """
 
 class _InvocationInputMemberDeserializer:

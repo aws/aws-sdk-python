@@ -4,9 +4,6 @@ PYTHON_VERSION := 3.12
 # Colocated smithy-python checkout that provides the codegen jars.
 SMITHY_PYTHON ?= ../smithy-python
 
-# Clients per gradle build in `make clients`; lower it if the build runs out of heap.
-BATCH_SIZE ?= 25
-
 .PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json pypi-existence publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
@@ -18,7 +15,17 @@ BATCH_SIZE ?= 25
 PROJECTS := $(patsubst %/pyproject.toml,%,$(wildcard clients/*/pyproject.toml packages/*/pyproject.toml))
 RUFF_VERSION := 0.15.22
 PYRIGHT_VERSION := 1.1.406
-UV_RUN = uv run --python $(PYTHON_VERSION) --project
+# A smithy-python checkout, such as one at the pinned commit, whose runtime packages
+# the checks and tests use instead of the published ones, for clients generated
+# against unreleased runtime changes.
+# CAUTION: installed non-editable, since declared-deps can't map an editable
+# install's imports to its distribution.
+SMITHY_RUNTIME ?=
+SMITHY_RUNTIME_PACKAGES := aws-sdk-signers smithy-aws-checksums smithy-aws-core smithy-aws-event-stream \
+	smithy-cbor smithy-core smithy-http smithy-json smithy-test smithy-xml
+SMITHY_RUNTIME_PATHS = $(if $(SMITHY_RUNTIME),$(addprefix $(abspath $(SMITHY_RUNTIME))/packages/,$(SMITHY_RUNTIME_PACKAGES)))
+SMITHY_RUNTIME_WITH = $(addprefix --with ,$(SMITHY_RUNTIME_PATHS))
+UV_RUN = uv run --python $(PYTHON_VERSION) $(SMITHY_RUNTIME_WITH) --project
 
 # The verifications import, build and inspect every client and package together,
 # so they share one venv holding all of them editable, plus the pinned tools.
@@ -35,7 +42,7 @@ INTEGRATION_SKIP := clients/aws-sdk-qbusiness clients/aws-sdk-lex-runtime-v2
 static-analysis:
 	$(MAKE) meta-package-check
 	$(MAKE) wwr
-	uv run --no-project --python $(PYTHON_VERSION) python scripts/project-checks/project_checks.py \
+	SMITHY_RUNTIME_WITH="$(SMITHY_RUNTIME_WITH)" uv run --no-project --python $(PYTHON_VERSION) python scripts/project-checks/project_checks.py \
 		$(RUFF_VERSION) $(PYRIGHT_VERSION) $(PYTHON_VERSION) $(PROJECTS)
 	$(MAKE) aio-check
 	$(MAKE) check-imports
@@ -94,11 +101,11 @@ test-integration-record: ## Runs the integration tests against live services wit
 
 FORCE:
 
-# Regenerate every client from codegen/aws-models with codegen built from the
+# Regenerate the clients of codegen/aws-models with the Python generator at the
 # smithy-python commit in codegen/smithy-python.toml. Each client is cleared first,
 # keeping only the paths in gen_client.py's KEEP, then scripts/client-overlays is applied.
 clients:
-	SMITHY_PYTHON=$(abspath $(SMITHY_PYTHON)) uv run python codegen/gen_client.py --all --pinned --batch-size $(BATCH_SIZE)
+	SMITHY_PYTHON=$(abspath $(SMITHY_PYTHON)) uv run python codegen/gen_client.py --all --pinned --python
 
 # Only for a smithy-python pointer move: writes a changelog fragment from
 # CODEGEN_SYNC_CHANGELOG.md for every generated client.
@@ -198,7 +205,7 @@ $(VERIFY_STAMP): $(addsuffix /pyproject.toml,$(PROJECTS))
 	uv venv --allow-existing --quiet --python $(PYTHON_VERSION) $(VERIFY_VENV)
 	uv pip install --quiet --python $(VERIFY_VENV)/bin/python --all-extras \
 		packaging==25.0 ruff==$(RUFF_VERSION) pyright==$(PYRIGHT_VERSION) \
-		$(foreach p,$(PROJECTS),-e $(p) -r $(p)/pyproject.toml)
+		$(foreach p,$(PROJECTS),-e $(p) -r $(p)/pyproject.toml) $(SMITHY_RUNTIME_PATHS)
 	touch $@
 
 api-snapshot: $(VERIFY_STAMP) ## Records the public API surface and dual-mode mirrors of each package and asserts no git diff.

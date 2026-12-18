@@ -29,7 +29,6 @@ _SC = "ServiceCode"
 _NT = "NextToken"
 _MR = "MaxResults"
 _Se = "Service"
-_smit = "smithy.api#required"
 _AN = "AttributeNames"
 _SL = "ServiceList"
 _DSO = "DescribeServicesOutput"
@@ -95,9 +94,8 @@ _LPLO = "ListPriceListsOutput"
 _cLPLRo = "com.amazonaws.pricing#ListPriceListsResponse"
 _LPL = "ListPriceLists"
 _AWSPLS = "AWSPriceListService"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 
 ERROR_MESSAGE: StaticSchema = (3, n0, _eM, 0)
 
@@ -476,9 +474,7 @@ AWS_PRICE_LIST_SERVICE: StaticSchema = (
     n0,
     _AWSPLS,
     {
-        _aw: MappingProxyType({"name": "pricing"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Pricing",
                 "arnNamespace": "pricing",
@@ -487,5 +483,6 @@ AWS_PRICE_LIST_SERVICE: StaticSchema = (
                 "endpointPrefix": "api.pricing",
             }
         ),
+        _a_: None,
     },
 )

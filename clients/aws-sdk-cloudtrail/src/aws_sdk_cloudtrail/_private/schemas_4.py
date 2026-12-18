@@ -8,12 +8,11 @@ from . import schemas
 
 
 n0 = "com.amazonaws.cloudtrail"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
-_sm = "smithy.api#required"
 _TL = "TagsList"
 _m = "member"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -80,6 +79,7 @@ _NT = "NextToken"
 _RPe = "ResourcePolicy"
 _DARP = "DelegatedAdminResourcePolicy"
 _MR = "MaxResults"
+_IISE = "InvalidInsightSelectorsException"
 _PISI = "PutInsightSelectorsInput"
 _cPISR = "com.amazonaws.cloudtrail#PutInsightSelectorsRequest"
 _PISO = "PutInsightSelectorsOutput"
@@ -193,10 +193,24 @@ _UTO = "UpdateTrailOutput"
 _cUTRo = "com.amazonaws.cloudtrail#UpdateTrailResponse"
 _UTp = "UpdateTrail"
 _C_ = "CloudTrail_20131101"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
+
+INVALID_INSIGHT_SELECTORS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _IISE,
+    {
+        _aQE: MappingProxyType(
+            {"code": "InvalidInsightSelectors", "httpResponseCode": 400}
+        ),
+        _s: _c,
+        _sE: 400,
+    },
+    (_M,),
+    ((lambda: schemas.ERROR_MESSAGE, 0),),
+)
 
 PUT_INSIGHT_SELECTORS_INPUT: StaticSchema = (
     18,
@@ -239,7 +253,7 @@ PUT_INSIGHT_SELECTORS: StaticOperationSchema = (
         lambda: schemas.INSUFFICIENT_ENCRYPTION_POLICY_EXCEPTION,
         lambda: schemas.INSUFFICIENT_S3_BUCKET_POLICY_EXCEPTION,
         lambda: schemas.INVALID_HOME_REGION_EXCEPTION,
-        lambda: schemas.INVALID_INSIGHT_SELECTORS_EXCEPTION,
+        INVALID_INSIGHT_SELECTORS_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_COMBINATION_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.INVALID_TRAIL_NAME_EXCEPTION,
@@ -299,11 +313,11 @@ RESOURCE_POLICY_NOT_VALID_EXCEPTION: StaticSchema = (
     n0,
     _RPNVE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ResourcePolicyNotValid", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -314,11 +328,11 @@ DELEGATED_ADMIN_ACCOUNT_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _DAALEE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DelegatedAdminAccountLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -621,11 +635,11 @@ INVALID_IMPORT_SOURCE_EXCEPTION: StaticSchema = (
     n0,
     _IISEn,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidImportSource", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -725,11 +739,11 @@ MAX_CONCURRENT_QUERIES_EXCEPTION: StaticSchema = (
     n0,
     _MCQE,
     {
-        _s: _c,
-        _sE: 429,
         _aQE: MappingProxyType(
             {"code": "MaxConcurrentQueries", "httpResponseCode": 429}
         ),
+        _s: _c,
+        _sE: 429,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1058,7 +1072,7 @@ UPDATE_EVENT_DATA_STORE: StaticOperationSchema = (
         lambda: schemas.INSUFFICIENT_DEPENDENCY_SERVICE_ACCESS_PERMISSION_EXCEPTION,
         lambda: schemas.INSUFFICIENT_ENCRYPTION_POLICY_EXCEPTION,
         lambda: schemas.INVALID_EVENT_SELECTORS_EXCEPTION,
-        lambda: schemas.INVALID_INSIGHT_SELECTORS_EXCEPTION,
+        INVALID_INSIGHT_SELECTORS_EXCEPTION,
         lambda: schemas.INVALID_KMS_KEY_ID_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.KMS_EXCEPTION,
@@ -1183,9 +1197,7 @@ CLOUD_TRAIL_20131101: StaticSchema = (
     n0,
     _C_,
     {
-        _a: MappingProxyType({"name": "cloudtrail"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "CloudTrail",
                 "arnNamespace": "cloudtrail",
@@ -1194,6 +1206,7 @@ CLOUD_TRAIL_20131101: StaticSchema = (
                 "endpointPrefix": "cloudtrail",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://cloudtrail.amazonaws.com/doc/2013-11-01/"}
         ),

@@ -549,9 +549,7 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         - The job must have been created with the `targetSelection` field set to
           \"CONTINUOUS\".
-
         - The job status must currently be \"IN_PROGRESS\".
-
         - The total number of targets associated with a job must not exceed 100.
 
         Requires permission to access the
@@ -695,12 +693,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> AttachSecurityProfileOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Associates a Device Defender security profile with a thing group or this
         account. Each thing group or account can have up to five security
@@ -951,12 +950,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> CancelDetectMitigationActionsTaskOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Cancels a Device Defender ML Detect mitigation action.
 
@@ -1340,13 +1340,14 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         Note:
             The CSR must include a public key that is either an RSA key with a
-            length of at least 2048 bits or an ECC key from NIST P-256, NIST P-384,
-            or NIST P-521 curves. For supported certificates, consult [Certificate
-            signing algorithms supported by
-            IoT](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html#x509-cert-algorithms).
+            length of at least 2048 bits or an ECC key from NIST P-256, NIST
+            P-384, or NIST P-521 curves. For supported certificates, consult
+            [Certificate signing algorithms supported by
+        IoT](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html#x509-cert-algorithms).
+
         Note:
-            Reusing the same certificate signing request (CSR) results in a distinct
-            certificate.
+            Reusing the same certificate signing request (CSR) results in a
+            distinct certificate.
 
         You can create multiple certificates in a batch by creating a directory,
         copying multiple `.csr` files into that directory, and then specifying
@@ -1357,7 +1358,9 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         On Linux and OS X, the command is:
 
-        `$ ls my-csr-directory/ | xargs -I {} aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/{}`
+        `$ ls my-csr-directory/ | xargs -I {} aws iot
+        create-certificate-from-csr --certificate-signing-request
+        file://my-csr-directory/{}`
 
         This command lists all of the CSRs in my-csr-directory and pipes each
         CSR file name to the `aws iot create-certificate-from-csr` Amazon Web
@@ -1366,17 +1369,22 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         You can also run the `aws iot create-certificate-from-csr` part of the
         command in parallel to speed up the certificate creation process:
 
-        `$ ls my-csr-directory/ | xargs -P 10 -I {} aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/{} `
+        `$ ls my-csr-directory/ | xargs -P 10 -I {} aws iot
+        create-certificate-from-csr --certificate-signing-request
+        file://my-csr-directory/{} `
 
         On Windows PowerShell, the command to create certificates for all CSRs
         in my-csr-directory is:
 
-        `> ls -Name my-csr-directory | %{aws iot create-certificate-from-csr --certificate-signing-request file://my-csr-directory/$_} `
+        `> ls -Name my-csr-directory | %{aws iot create-certificate-from-csr
+        --certificate-signing-request file://my-csr-directory/$_} `
 
         On a Windows command prompt, the command to create certificates for all
         CSRs in my-csr-directory is:
 
-        `> forfiles /p my-csr-directory /c "cmd /c aws iot create-certificate-from-csr --certificate-signing-request file://@path" `
+        `> forfiles /p my-csr-directory /c \"cmd /c aws iot
+        create-certificate-from-csr --certificate-signing-request file://@path\"
+        `
 
         Args:
             plugins:
@@ -1433,11 +1441,11 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         Warning:
             After you create a certificate provider, the behavior of
             [`CreateCertificateFromCsr` API for fleet
-            provisioning](https://docs.aws.amazon.com/iot/latest/developerguide/fleet-provision-api.html#create-cert-csr)
-            will change and all API calls to `CreateCertificateFromCsr` will invoke
-            the certificate provider to create the certificates. It can take up to a
-            few minutes for this behavior to change after a certificate provider is
-            created.
+        provisioning](https://docs.aws.amazon.com/iot/latest/developerguide/fleet-provision-api.html#create-cert-csr)
+            will change and all API calls to `CreateCertificateFromCsr` will
+            invoke the certificate provider to create the certificates. It can
+            take up to a few minutes for this behavior to change after a
+            certificate provider is created.
 
         Args:
             plugins:
@@ -1521,12 +1529,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> CreateCustomMetricOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Use this API to define a Custom Metric published by your devices to
         Device Defender.
@@ -1575,12 +1584,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> CreateDimensionOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Create a dimension that you can use to limit the scope of a metric used
         in a security profile for IoT Device Defender. For example, using a
@@ -2157,10 +2167,9 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         DeletePolicyVersion to delete an existing version before you create a
         new one.
 
-        Optionally, you can set the new version as the policy's default
-        version. The default version is the operative version (that is, the
-        version that is in effect for the certificates to which the policy is
-        attached).
+        Optionally, you can set the new version as the policy's default version.
+        The default version is the operative version (that is, the version that
+        is in effect for the certificates to which the policy is attached).
 
         Requires permission to access the
         [CreatePolicyVersion](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -2353,12 +2362,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         Warning:
             The value of
-            [`credentialDurationSeconds`](https://docs.aws.amazon.com/iot/latest/apireference/API_CreateRoleAlias.html#iot-CreateRoleAlias-request-credentialDurationSeconds)
-            must be less than or equal to the maximum session duration of the IAM
-            role that the role alias references. For more information, see
+        [`credentialDurationSeconds`](https://docs.aws.amazon.com/iot/latest/apireference/API_CreateRoleAlias.html#iot-CreateRoleAlias-request-credentialDurationSeconds)
+            must be less than or equal to the maximum session duration of the
+            IAM role that the role alias references. For more information, see
             [Modifying a role maximum session duration (Amazon Web Services
-            API)](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-managingrole-editing-api.html#roles-modify_max-session-duration-api)
-            from the Amazon Web Services Identity and Access Management User Guide.
+        API)](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-managingrole-editing-api.html#roles-modify_max-session-duration-api)
+            from the Amazon Web Services Identity and Access Management User
+            Guide.
 
         Args:
             plugins:
@@ -2447,12 +2457,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> CreateSecurityProfileOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Creates a Device Defender security profile.
 
@@ -2554,7 +2565,7 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         Note:
             This is a control plane operation. See
-            [Authorization](https://docs.aws.amazon.com/iot/latest/developerguide/iot-authorization.html)
+        [Authorization](https://docs.aws.amazon.com/iot/latest/developerguide/iot-authorization.html)
             for information about authorizing control plane actions.
 
         Requires permission to access the
@@ -2604,11 +2615,11 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         Note:
             This is a control plane operation. See
-            [Authorization](https://docs.aws.amazon.com/iot/latest/developerguide/iot-authorization.html)
+        [Authorization](https://docs.aws.amazon.com/iot/latest/developerguide/iot-authorization.html)
             for information about authorizing control plane actions.
 
-            If the `ThingGroup` that you create has the exact same attributes as an
-            existing `ThingGroup`, you will get a 200 success response.
+            If the `ThingGroup` that you create has the exact same attributes as
+            an existing `ThingGroup`, you will get a 200 success response.
 
         Requires permission to access the
         [CreateThingGroup](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -3172,8 +3183,8 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         Delete a command execution.
 
         Note:
-            Only command executions that enter a terminal state can be deleted from
-            your account.
+            Only command executions that enter a terminal state can be deleted
+            from your account.
 
         Args:
             plugins:
@@ -3215,12 +3226,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DeleteCustomMetricOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Deletes a Device Defender detect custom metric.
 
@@ -3229,10 +3241,11 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         action.
 
         Note:
-            Before you can delete a custom metric, you must first remove the custom
-            metric from all security profiles it's a part of. The security profile
-            associated with the custom metric can be found using the
-            [ListSecurityProfiles](https://docs.aws.amazon.com/iot/latest/apireference/API_ListSecurityProfiles.html)
+            Before you can delete a custom metric, you must first remove the
+            custom metric from all security profiles it's a part of. The
+            security profile associated with the custom metric can be found
+            using the
+        [ListSecurityProfiles](https://docs.aws.amazon.com/iot/latest/apireference/API_ListSecurityProfiles.html)
             API with `metricName` set to your custom metric name.
 
         Args:
@@ -3275,12 +3288,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DeleteDimensionOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Removes the specified dimension from your Amazon Web Services accounts.
 
@@ -3420,8 +3434,8 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DeleteFleetMetricOutput:
         """
         Deletes the specified fleet metric. Returns successfully with no error
-        if the deletion is successful or you specify a fleet metric that
-        doesn't exist.
+        if the deletion is successful or you specify a fleet metric that doesn't
+        exist.
 
         Requires permission to access the
         [DeleteFleetMetric](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -3470,12 +3484,12 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         Deleting a job may take time, depending on the number of job executions
         created for the job and various other factors. While the job is being
-        deleted, the status of the job will be shown as
-        \"DELETION_IN_PROGRESS\". Attempting to delete or cancel a job whose
-        status is already \"DELETION_IN_PROGRESS\" will result in an error.
+        deleted, the status of the job will be shown as \"DELETION_IN_PROGRESS\".
+        Attempting to delete or cancel a job whose status is already
+        \"DELETION_IN_PROGRESS\" will result in an error.
 
-        Only 10 jobs may have status \"DELETION_IN_PROGRESS\" at the same time,
-        or a LimitExceededException will occur.
+        Only 10 jobs may have status \"DELETION_IN_PROGRESS\" at the same time, or
+        a LimitExceededException will occur.
 
         Requires permission to access the
         [DeleteJob](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -3806,9 +3820,9 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         deleted with it.
 
         Note:
-            Because of the distributed nature of Amazon Web Services, it can take up
-            to five minutes after a policy is detached before it's ready to be
-            deleted.
+            Because of the distributed nature of Amazon Web Services, it can
+            take up to five minutes after a policy is detached before it's ready
+            to be deleted.
 
         Requires permission to access the
         [DeletePolicy](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -4135,12 +4149,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DeleteSecurityProfileOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Deletes a Device Defender security profile.
 
@@ -4208,8 +4223,8 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
     ) -> DeleteStreamOutput:
         return await self._invoke(
-            self._select_input(_models.DELETE_STREAM, args, kwargs),
-            _models.DELETE_STREAM,
+            self._select_input(_models.DELETE_STREAM_2, args, kwargs),
+            _models.DELETE_STREAM_2,
             [],
             plugins,
         )
@@ -5018,12 +5033,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DescribeCustomMetricOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Gets information about a Device Defender detect custom metric.
 
@@ -5118,12 +5134,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DescribeDetectMitigationActionsTaskOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Gets information about a Device Defender ML Detect mitigation action.
 
@@ -5173,12 +5190,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DescribeDimensionOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Provides details about a dimension that is defined in your Amazon Web
         Services accounts.
@@ -5322,8 +5340,8 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         account making the call.
 
         Note:
-            The first time `DescribeEndpoint` is called, an endpoint is created. All
-            subsequent calls to `DescribeEndpoint` return the same endpoint.
+            The first time `DescribeEndpoint` is called, an endpoint is created.
+            All subsequent calls to `DescribeEndpoint` return the same endpoint.
 
         Requires permission to access the
         [DescribeEndpoint](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -5913,12 +5931,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DescribeSecurityProfileOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Gets information about a Device Defender security profile.
 
@@ -6194,9 +6213,9 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         Detaches a policy from the specified target.
 
         Note:
-            Because of the distributed nature of Amazon Web Services, it can take up
-            to five minutes after a policy is detached before it's ready to be
-            deleted.
+            Because of the distributed nature of Amazon Web Services, it can
+            take up to five minutes after a policy is detached before it's ready
+            to be deleted.
 
         Requires permission to access the
         [DetachPolicy](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -6292,12 +6311,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> DetachSecurityProfileOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Disassociates a Device Defender security profile from a thing group or
         from this account.
@@ -6538,15 +6558,16 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> GetBehaviorModelTrainingSummariesOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
-        Returns a Device Defender's ML Detect Security Profile training
-        model's status.
+        Returns a Device Defender's ML Detect Security Profile training model's
+        status.
 
         Requires permission to access the
         [GetBehaviorModelTrainingSummaries](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -7360,9 +7381,9 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         Gets a registration code used to register a CA certificate with IoT.
 
         IoT will create a registration code as part of this API call if the
-        registration code doesn't exist or has been deleted. If you already
-        have a registration code, this API call will return the same
-        registration code.
+        registration code doesn't exist or has been deleted. If you already have
+        a registration code, this API call will return the same registration
+        code.
 
         Requires permission to access the
         [GetRegistrationCode](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions)
@@ -7640,12 +7661,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListActiveViolationsOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Lists the active violations for a given Device Defender security
         profile.
@@ -9042,18 +9064,18 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         Warning:
             - You must provide only the `startedTimeFilter` or the
-            `completedTimeFilter` information. If you provide both time filters,
-            the API will generate an error. You can use this information to
-            retrieve a list of command executions within a specific timeframe.
+              `completedTimeFilter` information. If you provide both time
+              filters, the API will generate an error. You can use this
+              information to retrieve a list of command executions within a
+              specific timeframe.
+            - You must provide only the `commandArn` or the `thingArn`
+              information depending on whether you want to list executions for a
+              specific command or an IoT thing. If you provide both fields, the
+              API will generate an error.
 
-            - You must provide only the `commandArn` or the `thingArn` information
-            depending on whether you want to list executions for a specific
-            command or an IoT thing. If you provide both fields, the API will
-            generate an error.
-
-            For more information about considerations for using this API, see [List
-            command executions in your account
-            (CLI)](https://docs.aws.amazon.com/iot/latest/developerguide/iot-remote-command-execution-start-monitor.html#iot-remote-command-execution-list-cli).
+            For more information about considerations for using this API, see
+            [List command executions in your account
+        (CLI)](https://docs.aws.amazon.com/iot/latest/developerguide/iot-remote-command-execution-start-monitor.html#iot-remote-command-execution-list-cli).
 
         Args:
             plugins:
@@ -9265,12 +9287,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListCustomMetricsOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Lists your Device Defender detect custom metrics.
 
@@ -9380,12 +9403,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListDetectMitigationActionsExecutionsOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Lists mitigation actions executions for a Device Defender ML Detect
         Security Profile.
@@ -9510,12 +9534,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListDetectMitigationActionsTasksOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         List of Device Defender ML Detect mitigation actions tasks.
 
@@ -9638,12 +9663,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListDimensionsOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         List the set of dimensions that are defined for your Amazon Web Services
         accounts.
@@ -12138,31 +12164,24 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         be returned from calling this API:
 
         - DEVICE_CERTIFICATE
-
         - CA_CERTIFICATE
-
         - IOT_POLICY
-
         - COGNITO_IDENTITY_POOL
-
         - CLIENT_ID
-
         - ACCOUNT_SETTINGS
-
         - ROLE_ALIAS
-
         - IAM_ROLE
-
         - ISSUER_CERTIFICATE
 
         Note:
             This API is similar to DescribeAuditFinding's
-            [RelatedResources](https://docs.aws.amazon.com/iot/latest/apireference/API_DescribeAuditFinding.html)
-            but provides pagination and is not limited to 10 resources. When calling
-            [DescribeAuditFinding](https://docs.aws.amazon.com/iot/latest/apireference/API_DescribeAuditFinding.html)
-            for the intermediate CA revoked for active device certificates check,
-            RelatedResources will not be populated. You must use this API,
-            ListRelatedResourcesForAuditFinding, to list the certificates.
+        [RelatedResources](https://docs.aws.amazon.com/iot/latest/apireference/API_DescribeAuditFinding.html)
+            but provides pagination and is not limited to 10 resources. When
+            calling
+        [DescribeAuditFinding](https://docs.aws.amazon.com/iot/latest/apireference/API_DescribeAuditFinding.html)
+            for the intermediate CA revoked for active device certificates
+            check, RelatedResources will not be populated. You must use this
+            API, ListRelatedResourcesForAuditFinding, to list the certificates.
 
         Args:
             plugins:
@@ -12612,12 +12631,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListSecurityProfilesOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Lists the Device Defender security profiles you've created. You can
         filter security profiles by dimension or custom metric.
@@ -12738,12 +12758,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListSecurityProfilesForTargetOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Lists the Device Defender security profiles attached to a target (thing
         group).
@@ -13188,12 +13209,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListTargetsForSecurityProfileOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Lists the targets (thing groups) associated with a given Device Defender
         security profile.
@@ -13985,10 +14007,10 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
         action.
 
         Note:
-            You will not be charged for calling this API if an `Access denied` error
-            is returned. You will also not be charged if no attributes or pagination
-            token was provided in request and no pagination token and no results
-            were returned.
+            You will not be charged for calling this API if an `Access denied`
+            error is returned. You will also not be charged if no attributes or
+            pagination token was provided in request and no pagination token and
+            no results were returned.
 
         Args:
             plugins:
@@ -14753,12 +14775,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ListViolationEventsOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Lists the Device Defender security profile violations discovered during
         the given time period. You can use filters to limit the results to those
@@ -14874,12 +14897,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> PutVerificationStateOnViolationOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Set a verification state and provide a description of that verification
         state on a violation (detect alarm).
@@ -15660,12 +15684,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> StartDetectMitigationActionsTaskOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Starts a Device Defender ML Detect mitigation actions task.
 
@@ -16031,7 +16056,6 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         - If the transfer is accepted: The certificate is encrypted by the
           target account's customer managed key configuration.
-
         - If the transfer is rejected or cancelled: The certificate is protected
           by the source account's customer managed key configuration.
 
@@ -16489,12 +16513,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> UpdateCustomMetricOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Updates a Device Defender detect custom metric.
 
@@ -16542,12 +16567,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> UpdateDimensionOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Updates the definition for a dimension. You cannot change the type of a
         dimension after it is created (you can delete it and recreate it).
@@ -17166,12 +17192,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
 
         Warning:
             The value of
-            [`credentialDurationSeconds`](https://docs.aws.amazon.com/iot/latest/apireference/API_UpdateRoleAlias.html#iot-UpdateRoleAlias-request-credentialDurationSeconds)
-            must be less than or equal to the maximum session duration of the IAM
-            role that the role alias references. For more information, see
+        [`credentialDurationSeconds`](https://docs.aws.amazon.com/iot/latest/apireference/API_UpdateRoleAlias.html#iot-UpdateRoleAlias-request-credentialDurationSeconds)
+            must be less than or equal to the maximum session duration of the
+            IAM role that the role alias references. For more information, see
             [Modifying a role maximum session duration (Amazon Web Services
-            API)](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-managingrole-editing-api.html#roles-modify_max-session-duration-api)
-            from the Amazon Web Services Identity and Access Management User Guide.
+        API)](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-managingrole-editing-api.html#roles-modify_max-session-duration-api)
+            from the Amazon Web Services Identity and Access Management User
+            Guide.
 
         Args:
             plugins:
@@ -17261,12 +17288,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> UpdateSecurityProfileOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Updates a Device Defender security profile.
 
@@ -17585,12 +17613,13 @@ class AsyncIoTClient(AsyncAwsClient[AsyncIoTConfig]):
     ) -> ValidateSecurityProfileBehaviorsOutput:
         """
         Note:
-            The IoT Device Defender detect feature will no longer be available to
-            new customers starting August 31, 2026. If you would like to use the
-            detect feature, sign up prior to August 31, 2026. To learn about
+            The IoT Device Defender detect feature will no longer be available
+            to new customers starting August 31, 2026. If you would like to use
+            the detect feature, sign up prior to August 31, 2026. To learn about
             alternatives to IoT Device Defender detect, see IoT Device Defender
-            detect feature availability change in the IoT Device Defender Developer
-            Guide. There is no change to IoT Device Defender audit availability.
+            detect feature availability change in the IoT Device Defender
+            Developer Guide. There is no change to IoT Device Defender audit
+            availability.
 
         Validates a Device Defender security profile behaviors specification.
 

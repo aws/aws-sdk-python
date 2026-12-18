@@ -746,9 +746,9 @@ class AsyncS3VectorsClient(AsyncAwsClient[AsyncS3VectorsConfig]):
         you organize, track costs for, and control access to resources.
 
         Note:
-            For a list of S3 resources that support tagging, see [Managing tags for
-            Amazon S3
-            resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
+            For a list of S3 resources that support tagging, see [Managing tags
+            for Amazon S3
+        resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
 
         Permissions
 
@@ -926,7 +926,6 @@ class AsyncS3VectorsClient(AsyncAwsClient[AsyncS3VectorsConfig]):
             - With only `s3vectors:ListVectors` permission, you can list vector
               keys when `returnData` and `returnMetadata` are both set to false
               or not specified..
-
             - If you set `returnData` or `returnMetadata` to true, you must have
               both `s3vectors:ListVectors` and `s3vectors:GetVectors`
               permissions. The request fails with a `403 Forbidden` error if you
@@ -1123,7 +1122,7 @@ class AsyncS3VectorsClient(AsyncAwsClient[AsyncS3VectorsConfig]):
             Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors
             API, you must add this bucket policy. For more information, see
             [Server access logging for vector
-            buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html)
+        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html)
             in the *Amazon Simple Storage Service User Guide*.
 
         Args:
@@ -1223,15 +1222,16 @@ class AsyncS3VectorsClient(AsyncAwsClient[AsyncS3VectorsConfig]):
         in the *Amazon S3 User Guide*.
 
         Note:
-            When inserting vector data into your vector index, you must provide the
-            vector data as `float32` (32-bit floating point) values. If you pass
-            higher-precision values to an Amazon Web Services SDK, S3 Vectors
-            converts the values to 32-bit floating point before storing them, and
-            `GetVectors`, `ListVectors`, and `QueryVectors` operations return the
-            float32 values. Different Amazon Web Services SDKs may have different
-            default numeric types, so ensure your vectors are properly formatted as
-            `float32` values regardless of which SDK you're using. For example, in
-            Python, use `numpy.float32` or explicitly cast your values.
+            When inserting vector data into your vector index, you must provide
+            the vector data as `float32` (32-bit floating point) values. If you
+            pass higher-precision values to an Amazon Web Services SDK, S3
+            Vectors converts the values to 32-bit floating point before storing
+            them, and `GetVectors`, `ListVectors`, and `QueryVectors` operations
+            return the float32 values. Different Amazon Web Services SDKs may
+            have different default numeric types, so ensure your vectors are
+            properly formatted as `float32` values regardless of which SDK
+            you're using. For example, in Python, use `numpy.float32` or
+            explicitly cast your values.
 
         Permissions
 
@@ -1306,7 +1306,6 @@ class AsyncS3VectorsClient(AsyncAwsClient[AsyncS3VectorsConfig]):
               only when you don't set `queryTexts`, don't set any metadata
               filters, and don't request metadata (by keeping the
               `returnMetadata` parameter set to `false` or not specified).
-
             - To use `queryTexts`, a metadata filter, or `returnMetadata` set to
               `true` with this operation, you must have both the
               `s3vectors:QueryVectors` and `s3vectors:GetVectors` permissions.
@@ -1419,9 +1418,9 @@ class AsyncS3VectorsClient(AsyncAwsClient[AsyncS3VectorsConfig]):
         access to your resources. You can add up to 50 tags for each resource.
 
         Note:
-            For a list of S3 resources that support tagging, see [Managing tags for
-            Amazon S3
-            resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
+            For a list of S3 resources that support tagging, see [Managing tags
+            for Amazon S3
+        resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
 
         Permissions
 
@@ -1471,9 +1470,9 @@ class AsyncS3VectorsClient(AsyncAwsClient[AsyncS3VectorsConfig]):
         resource. You can pass one or more tag keys.
 
         Note:
-            For a list of S3 resources that support tagging, see [Managing tags for
-            Amazon S3
-            resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
+            For a list of S3 resources that support tagging, see [Managing tags
+            for Amazon S3
+        resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
 
         Permissions
 

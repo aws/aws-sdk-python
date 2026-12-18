@@ -55,7 +55,6 @@ _CT = "ConfigurationToken"
 _sQ = "smithy.api#httpQuery"
 _ct = "configuration_token"
 _SB = "SensitiveBlob"
-_smithy = "smithy.api#sensitive"
 _In = "Integer"
 _smithya = "smithy.api#default"
 _GLCO = "GetLatestConfigurationOutput"
@@ -68,13 +67,11 @@ _NPIIS_ = "Next-Poll-Interval-In-Seconds"
 _CTo = "ContentType"
 _CT_ = "Content-Type"
 _C = "Configuration"
-_sP = "smithy.api#httpPayload"
 _VL = "VersionLabel"
 _VL_ = "Version-Label"
 _GLC = "GetLatestConfiguration"
 _ACD = "AppConfigData"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 ID: StaticSchema = (3, n0, _I, 0)
@@ -243,8 +240,7 @@ APP_CONFIG_DATA: StaticSchema = (
     n0,
     _ACD,
     {
-        _a: MappingProxyType({"name": "appconfig"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "AppConfigData",
                 "arnNamespace": "appconfigdata",

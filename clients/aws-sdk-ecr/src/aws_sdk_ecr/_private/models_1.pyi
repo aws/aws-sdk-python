@@ -226,8 +226,8 @@ class UpdateRepositoryCreationTemplateInput(_SerdeShape):
     beginning with `prod/`. This includes a repository named `prod/team1` as
     well as a repository named `prod/repository1`.
 
-    To apply a template to all repositories in your registry that don't
-    have an associated creation template, you can use `ROOT` as the prefix.
+    To apply a template to all repositories in your registry that don't have
+    an associated creation template, you can use `ROOT` as the prefix.
     """
     description: str | None = ...
     """A description for the repository creation template."""
@@ -299,8 +299,8 @@ class UpdateRepositoryCreationTemplateInputDict(TypedDict, total=False):
     beginning with `prod/`. This includes a repository named `prod/team1` as
     well as a repository named `prod/repository1`.
 
-    To apply a template to all repositories in your registry that don't
-    have an associated creation template, you can use `ROOT` as the prefix.
+    To apply a template to all repositories in your registry that don't have
+    an associated creation template, you can use `ROOT` as the prefix.
     """
     description: str | None
     """A description for the repository creation template."""

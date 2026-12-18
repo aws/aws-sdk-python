@@ -11,16 +11,15 @@ n0 = "com.amazonaws.kms"
 _sV = "smithy.api#enumValue"
 _CD = "CreationDate"
 _m = "member"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _KI = "KeyId"
-_smit = "smithy.api#required"
 _smith = "smithy.api#output"
 _CKSI = "CustomKeyStoreId"
 _sU = "smithy.api#Unit"
@@ -490,11 +489,11 @@ EXPIRED_IMPORT_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _EITE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ExpiredImportTokenException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -1135,11 +1134,11 @@ INCORRECT_KEY_MATERIAL_EXCEPTION: StaticSchema = (
     n0,
     _IKME,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IncorrectKeyMaterialException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -1150,11 +1149,11 @@ INVALID_IMPORT_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _IITE,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidImportTokenException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),

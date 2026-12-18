@@ -271,13 +271,11 @@ class AddPermissionInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -359,13 +357,11 @@ class AddPermissionInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -1170,10 +1166,9 @@ class CodeArtifactUserDeletedException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class CodeArtifactUserFailedException(ServiceError, _SerdeShape):
     """
-    The Lambda function couldn't be invoked because provisioning of its
-    code artifact user failed. Update the function's code package or check
-    the Lambda function's `State` and `StateReasonCode` for additional
-    context.
+    The Lambda function couldn't be invoked because provisioning of its code
+    artifact user failed. Update the function's code package or check the
+    Lambda function's `State` and `StateReasonCode` for additional context.
     """
 
     type: str | None = ...
@@ -1478,10 +1473,8 @@ class CreateAliasInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -1510,10 +1503,8 @@ class CreateAliasInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -1725,20 +1716,14 @@ class CreateEventSourceMappingInput(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of the event source.
 
-    - **Amazon Kinesis** -- The ARN of the data stream or a stream consumer.
-
-    - **Amazon DynamoDB Streams** -- The ARN of the stream.
-
-    - **Amazon Simple Queue Service** -- The ARN of the queue.
-
-    - **Amazon Managed Streaming for Apache Kafka** -- The ARN of the
-      cluster or the ARN of the VPC connection (for [cross-account event
-      source
-      mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).
-
-    - **Amazon MQ** -- The ARN of the broker.
-
-    - **Amazon DocumentDB** -- The ARN of the DocumentDB change stream.
+    - **Amazon Kinesis** – The ARN of the data stream or a stream consumer.
+    - **Amazon DynamoDB Streams** – The ARN of the stream.
+    - **Amazon Simple Queue Service** – The ARN of the queue.
+    - **Amazon Managed Streaming for Apache Kafka** – The ARN of the cluster
+      or the ARN of the VPC connection (for [cross-account event source
+    mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).
+    - **Amazon MQ** – The ARN of the broker.
+    - **Amazon DocumentDB** – The ARN of the DocumentDB change stream.
     """
     function_name: str | None = ...
     """
@@ -1746,15 +1731,12 @@ class CreateEventSourceMappingInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `MyFunction`.
-
-    - **Function ARN** --
+    - **Function name** – `MyFunction`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
-    - **Version or Alias ARN** --
+    - **Version or Alias ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction:PROD`.
-
-    - **Partial ARN** -- `123456789012:function:MyFunction`.
+    - **Partial ARN** – `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it's limited to 64 characters in length.
@@ -1773,21 +1755,15 @@ class CreateEventSourceMappingInput(_SerdeShape):
     records in the batch to the function in a single call, up to the payload
     limit for synchronous invocation (6 MB).
 
-    - **Amazon Kinesis** -- Default 100. Max 10,000.
-
-    - **Amazon DynamoDB Streams** -- Default 100. Max 10,000.
-
-    - **Amazon Simple Queue Service** -- Default 10. For standard queues the
+    - **Amazon Kinesis** – Default 100. Max 10,000.
+    - **Amazon DynamoDB Streams** – Default 100. Max 10,000.
+    - **Amazon Simple Queue Service** – Default 10. For standard queues the
       max is 10,000. For FIFO queues the max is 10.
-
-    - **Amazon Managed Streaming for Apache Kafka** -- Default 100. Max
+    - **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
       10,000.
-
-    - **Self-managed Apache Kafka** -- Default 100. Max 10,000.
-
-    - **Amazon MQ (ActiveMQ and RabbitMQ)** -- Default 100. Max 10,000.
-
-    - **DocumentDB** -- Default 100. Max 10,000.
+    - **Self-managed Apache Kafka** – Default 100. Max 10,000.
+    - **Amazon MQ (ActiveMQ and RabbitMQ)** – Default 100. Max 10,000.
+    - **DocumentDB** – Default 100. Max 10,000.
     """
     filter_criteria: FilterCriteria | None = ...
     """
@@ -1955,20 +1931,14 @@ class CreateEventSourceMappingInputDict(TypedDict, total=False):
     """
     The Amazon Resource Name (ARN) of the event source.
 
-    - **Amazon Kinesis** -- The ARN of the data stream or a stream consumer.
-
-    - **Amazon DynamoDB Streams** -- The ARN of the stream.
-
-    - **Amazon Simple Queue Service** -- The ARN of the queue.
-
-    - **Amazon Managed Streaming for Apache Kafka** -- The ARN of the
-      cluster or the ARN of the VPC connection (for [cross-account event
-      source
-      mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).
-
-    - **Amazon MQ** -- The ARN of the broker.
-
-    - **Amazon DocumentDB** -- The ARN of the DocumentDB change stream.
+    - **Amazon Kinesis** – The ARN of the data stream or a stream consumer.
+    - **Amazon DynamoDB Streams** – The ARN of the stream.
+    - **Amazon Simple Queue Service** – The ARN of the queue.
+    - **Amazon Managed Streaming for Apache Kafka** – The ARN of the cluster
+      or the ARN of the VPC connection (for [cross-account event source
+    mappings](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#msk-multi-vpc)).
+    - **Amazon MQ** – The ARN of the broker.
+    - **Amazon DocumentDB** – The ARN of the DocumentDB change stream.
     """
     function_name: Required[str]
     """
@@ -1976,15 +1946,12 @@ class CreateEventSourceMappingInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `MyFunction`.
-
-    - **Function ARN** --
+    - **Function name** – `MyFunction`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
-    - **Version or Alias ARN** --
+    - **Version or Alias ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction:PROD`.
-
-    - **Partial ARN** -- `123456789012:function:MyFunction`.
+    - **Partial ARN** – `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it's limited to 64 characters in length.
@@ -2003,21 +1970,15 @@ class CreateEventSourceMappingInputDict(TypedDict, total=False):
     records in the batch to the function in a single call, up to the payload
     limit for synchronous invocation (6 MB).
 
-    - **Amazon Kinesis** -- Default 100. Max 10,000.
-
-    - **Amazon DynamoDB Streams** -- Default 100. Max 10,000.
-
-    - **Amazon Simple Queue Service** -- Default 10. For standard queues the
+    - **Amazon Kinesis** – Default 100. Max 10,000.
+    - **Amazon DynamoDB Streams** – Default 100. Max 10,000.
+    - **Amazon Simple Queue Service** – Default 10. For standard queues the
       max is 10,000. For FIFO queues the max is 10.
-
-    - **Amazon Managed Streaming for Apache Kafka** -- Default 100. Max
+    - **Amazon Managed Streaming for Apache Kafka** – Default 100. Max
       10,000.
-
-    - **Self-managed Apache Kafka** -- Default 100. Max 10,000.
-
-    - **Amazon MQ (ActiveMQ and RabbitMQ)** -- Default 100. Max 10,000.
-
-    - **DocumentDB** -- Default 100. Max 10,000.
+    - **Self-managed Apache Kafka** – Default 100. Max 10,000.
+    - **Amazon MQ (ActiveMQ and RabbitMQ)** – Default 100. Max 10,000.
+    - **DocumentDB** – Default 100. Max 10,000.
     """
     filter_criteria: FilterCriteria | FilterCriteriaDict | None
     """
@@ -2343,9 +2304,9 @@ class CreateEventSourceMappingOutput(_SerdeShape):
     infinite, Lambda never discards old records.
 
     Note:
-        The minimum valid value for maximum record age is 60s. Although values
-        less than 60 and greater than -1 fall within the parameter's absolute
-        range, they are not allowed
+        The minimum valid value for maximum record age is 60s. Although
+        values less than 60 and greater than -1 fall within the parameter's
+        absolute range, they are not allowed
     """
     bisect_batch_on_function_error: bool | None = ...
     """
@@ -2416,12 +2377,10 @@ class CreateFunctionInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -2514,22 +2473,19 @@ class CreateFunctionInput(_SerdeShape):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -2631,12 +2587,10 @@ class CreateFunctionInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -2729,22 +2683,19 @@ class CreateFunctionInputDict(TypedDict, total=False):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -2901,22 +2852,19 @@ class CreateFunctionOutput(_SerdeShape):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -3014,8 +2962,8 @@ class CreateFunctionOutput(_SerdeShape):
     """The SHA256 hash of the function configuration."""
     durable_config: DurableConfig | None = ...
     """
-    The function's durable execution configuration settings, if the
-    function is configured for durability.
+    The function's durable execution configuration settings, if the function
+    is configured for durability.
     """
     runtime_config: FunctionRuntimeConfig | None = ...
     """
@@ -3043,12 +2991,10 @@ class CreateFunctionUrlConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -3073,11 +3019,10 @@ class CreateFunctionUrlConfigInput(_SerdeShape):
     """
     Use one of the following options:
 
-    - `BUFFERED` -- This is the default option. Lambda invokes your function
+    - `BUFFERED` – This is the default option. Lambda invokes your function
       using the `Invoke` API operation. Invocation results are available
       when the payload is complete. The maximum payload size is 6 MB.
-
-    - `RESPONSE_STREAM` -- Your function streams payload results as they
+    - `RESPONSE_STREAM` – Your function streams payload results as they
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.
@@ -3092,12 +3037,10 @@ class CreateFunctionUrlConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -3122,11 +3065,10 @@ class CreateFunctionUrlConfigInputDict(TypedDict, total=False):
     """
     Use one of the following options:
 
-    - `BUFFERED` -- This is the default option. Lambda invokes your function
+    - `BUFFERED` – This is the default option. Lambda invokes your function
       using the `Invoke` API operation. Invocation results are available
       when the payload is complete. The maximum payload size is 6 MB.
-
-    - `RESPONSE_STREAM` -- Your function streams payload results as they
+    - `RESPONSE_STREAM` – Your function streams payload results as they
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.
@@ -3163,11 +3105,10 @@ class CreateFunctionUrlConfigOutput(_SerdeShape):
     """
     Use one of the following options:
 
-    - `BUFFERED` -- This is the default option. Lambda invokes your function
+    - `BUFFERED` – This is the default option. Lambda invokes your function
       using the `Invoke` API operation. Invocation results are available
       when the payload is complete. The maximum payload size is 6 MB.
-
-    - `RESPONSE_STREAM` -- Your function streams payload results as they
+    - `RESPONSE_STREAM` – Your function streams payload results as they
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.
@@ -3291,10 +3232,8 @@ class DeleteAliasInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -3313,10 +3252,8 @@ class DeleteAliasInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -3583,9 +3520,9 @@ class DeleteEventSourceMappingOutput(_SerdeShape):
     infinite, Lambda never discards old records.
 
     Note:
-        The minimum valid value for maximum record age is 60s. Although values
-        less than 60 and greater than -1 fall within the parameter's absolute
-        range, they are not allowed
+        The minimum valid value for maximum record age is 60s. Although
+        values less than 60 and greater than -1 fall within the parameter's
+        absolute range, they are not allowed
     """
     bisect_batch_on_function_error: bool | None = ...
     """
@@ -3657,10 +3594,8 @@ class DeleteFunctionCodeSigningConfigInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -3677,10 +3612,8 @@ class DeleteFunctionCodeSigningConfigInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -3709,12 +3642,10 @@ class DeleteFunctionConcurrencyInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -3729,12 +3660,10 @@ class DeleteFunctionConcurrencyInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -3764,10 +3693,8 @@ class DeleteFunctionEventInvokeConfigInput(_SerdeShape):
 
     - **Function name** - `my-function` (name-only), `my-function:v1` (with
       alias).
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
@@ -3788,10 +3715,8 @@ class DeleteFunctionEventInvokeConfigInputDict(TypedDict, total=False):
 
     - **Function name** - `my-function` (name-only), `my-function:v1` (with
       alias).
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
@@ -3823,13 +3748,11 @@ class DeleteFunctionInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:1` (with
+    - **Function name** – `my-function` (name-only), `my-function:1` (with
       version).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -3850,13 +3773,11 @@ class DeleteFunctionInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:1` (with
+    - **Function name** – `my-function` (name-only), `my-function:1` (with
       version).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -3892,12 +3813,10 @@ class DeleteFunctionUrlConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -3914,12 +3833,10 @@ class DeleteFunctionUrlConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -4028,12 +3945,10 @@ class DeleteProvisionedConcurrencyConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -4050,12 +3965,10 @@ class DeleteProvisionedConcurrencyConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -4202,8 +4115,8 @@ class DurableConfig(_SerdeShape):
     functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html),
     including execution timeout, retention period for execution history, and
     an optional ARN of the Key Management Service (KMS) customer managed key
-    that is used to encrypt your durable execution's payload data,
-    including input, output, and error payloads.
+    that is used to encrypt your durable execution's payload data, including
+    input, output, and error payloads.
     """
 
     kms_key_arn: str | None = ...
@@ -4330,8 +4243,8 @@ class EFSIOException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class EFSMountConnectivityException(ServiceError, _SerdeShape):
     """
-    The Lambda function couldn't make a network connection to the
-    configured file system.
+    The Lambda function couldn't make a network connection to the configured
+    file system.
     """
 
     type: str | None = ...
@@ -4821,9 +4734,9 @@ class EventSourceMappingConfiguration(_SerdeShape):
     infinite, Lambda never discards old records.
 
     Note:
-        The minimum valid value for maximum record age is 60s. Although values
-        less than 60 and greater than -1 fall within the parameter's absolute
-        range, they are not allowed
+        The minimum valid value for maximum record age is 60s. Although
+        values less than 60 and greater than -1 fall within the parameter's
+        absolute range, they are not allowed
     """
     bisect_batch_on_function_error: bool | None = ...
     """
@@ -4926,11 +4839,9 @@ class EventSourceMappingMetricsConfig(_SerdeShape):
 
     - `EventCount` to receive metrics related to the number of events
       processed by your event source mapping.
-
     - `ErrorCount` (Amazon MSK and self-managed Apache Kafka) to receive
       metrics related to the number of errors in your event source mapping
       processing.
-
     - `KafkaMetrics` (Amazon MSK and self-managed Apache Kafka) to receive
       metrics related to the Kafka consumers from your event source mapping.
 
@@ -4948,11 +4859,9 @@ class EventSourceMappingMetricsConfigDict(TypedDict, total=False):
 
     - `EventCount` to receive metrics related to the number of events
       processed by your event source mapping.
-
     - `ErrorCount` (Amazon MSK and self-managed Apache Kafka) to receive
       metrics related to the number of errors in your event source mapping
       processing.
-
     - `KafkaMetrics` (Amazon MSK and self-managed Apache Kafka) to receive
       metrics related to the Kafka consumers from your event source mapping.
 
@@ -5281,10 +5190,9 @@ class FunctionCode(_SerdeShape):
     """
     Specifies how the deployment package is stored. Valid values:
 
-    - `COPY` (default) -- Uploads a copy of your deployment package to
+    - `COPY` (default) – Uploads a copy of your deployment package to
       Lambda.
-
-    - `REFERENCE` -- Lambda references the deployment package from the
+    - `REFERENCE` – Lambda references the deployment package from the
       specified Amazon S3 bucket.
     """
     image_uri: str | None = ...
@@ -5326,10 +5234,9 @@ class FunctionCodeDict(TypedDict, total=False):
     """
     Specifies how the deployment package is stored. Valid values:
 
-    - `COPY` (default) -- Uploads a copy of your deployment package to
+    - `COPY` (default) – Uploads a copy of your deployment package to
       Lambda.
-
-    - `REFERENCE` -- Lambda references the deployment package from the
+    - `REFERENCE` – Lambda references the deployment package from the
       specified Amazon S3 bucket.
     """
     image_uri: str | None
@@ -5457,22 +5364,19 @@ class FunctionConfiguration(_SerdeShape):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -5570,8 +5474,8 @@ class FunctionConfiguration(_SerdeShape):
     """The SHA256 hash of the function configuration."""
     durable_config: DurableConfig | None = ...
     """
-    The function's durable execution configuration settings, if the
-    function is configured for durability.
+    The function's durable execution configuration settings, if the function
+    is configured for durability.
     """
     runtime_config: FunctionRuntimeConfig | None = ...
     """
@@ -5605,13 +5509,9 @@ class FunctionEventInvokeConfig(_SerdeShape):
     **Destinations**
 
     - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-
     - **Queue** - The ARN of a standard SQS queue.
-
     - **Bucket** - The ARN of an Amazon S3 bucket.
-
     - **Topic** - The ARN of a standard SNS topic.
-
     - **Event Bus** - The ARN of an Amazon EventBridge event bus.
 
     Note:
@@ -5729,11 +5629,10 @@ class FunctionUrlConfig(_SerdeShape):
     """
     Use one of the following options:
 
-    - `BUFFERED` -- This is the default option. Lambda invokes your function
+    - `BUFFERED` – This is the default option. Lambda invokes your function
       using the `Invoke` API operation. Invocation results are available
       when the payload is complete. The maximum payload size is 6 MB.
-
-    - `RESPONSE_STREAM` -- Your function streams payload results as they
+    - `RESPONSE_STREAM` – Your function streams payload results as they
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.
@@ -5812,10 +5711,8 @@ class GetAliasInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -5834,10 +5731,8 @@ class GetAliasInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -6100,24 +5995,17 @@ class GetDurableExecutionOutput(_SerdeShape):
     """
     The durable execution has one of the following statuses:
 
-    - `RUNNING` -- The execution is running or waiting for pending
-      operations to complete.
-
-    - `PAUSING` -- The execution is waiting for an in-progress invocation to
+    - `RUNNING` – The execution is running or waiting for pending operations
+      to complete.
+    - `PAUSING` – The execution is waiting for an in-progress invocation to
       reach its next checkpoint before it pauses.
-
-    - `PAUSED` -- The execution is paused, and Lambda doesn't invoke your
+    - `PAUSED` – The execution is paused, and Lambda doesn't invoke your
       function.
-
-    - `SUCCEEDED` -- The execution completed successfully.
-
-    - `FAILED` -- The execution completed with an error.
-
-    - `TIMED_OUT` -- The execution exceeded its execution timeout.
-
-    - `STOPPED` -- A `StopDurableExecution` request stopped the execution.
-
-    - `DELETING` -- A `DeleteDurableExecution` request is deleting the
+    - `SUCCEEDED` – The execution completed successfully.
+    - `FAILED` – The execution completed with an error.
+    - `TIMED_OUT` – The execution exceeded its execution timeout.
+    - `STOPPED` – A `StopDurableExecution` request stopped the execution.
+    - `DELETING` – A `DeleteDurableExecution` request is deleting the
       execution and its data.
     """
     end_timestamp: datetime | None = ...
@@ -6409,9 +6297,9 @@ class GetEventSourceMappingOutput(_SerdeShape):
     infinite, Lambda never discards old records.
 
     Note:
-        The minimum valid value for maximum record age is 60s. Although values
-        less than 60 and greater than -1 fall within the parameter's absolute
-        range, they are not allowed
+        The minimum valid value for maximum record age is 60s. Although
+        values less than 60 and greater than -1 fall within the parameter's
+        absolute range, they are not allowed
     """
     bisect_batch_on_function_error: bool | None = ...
     """
@@ -6483,10 +6371,8 @@ class GetFunctionCodeSigningConfigInput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -6503,10 +6389,8 @@ class GetFunctionCodeSigningConfigInputDict(TypedDict, total=False):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -6526,10 +6410,8 @@ class GetFunctionCodeSigningConfigOutput(_SerdeShape):
     **Name formats**
 
     - **Function name** - `MyFunction`.
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.
-
     - **Partial ARN** - `123456789012:function:MyFunction`.
 
     The length constraint applies only to the full ARN. If you specify only
@@ -6553,12 +6435,10 @@ class GetFunctionConcurrencyInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -6573,12 +6453,10 @@ class GetFunctionConcurrencyInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -6611,13 +6489,11 @@ class GetFunctionConfigurationInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -6638,13 +6514,11 @@ class GetFunctionConfigurationInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -6720,22 +6594,19 @@ class GetFunctionConfigurationOutput(_SerdeShape):
     used to encrypt the following resources:
 
     - The function's [environment
-      variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
-
+    variables](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-encryption).
     - The function's [Lambda
-      SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
+    SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart-security.html)
       snapshots.
-
     - When used with `SourceKMSKeyArn`, the unzipped version of the .zip
       deployment package that's used for function invocations. For more
       information, see [Specifying a customer managed key for
-      Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
-
+    Lambda](https://docs.aws.amazon.com/lambda/latest/dg/encrypt-zip-package.html#enable-zip-custom-encryption).
     - The optimized version of the container image that's used for function
-      invocations. Note that this is not the same key that's used to
-      protect your container image in the Amazon Elastic Container Registry
-      (Amazon ECR). For more information, see [Function
-      lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
+      invocations. Note that this is not the same key that's used to protect
+      your container image in the Amazon Elastic Container Registry (Amazon
+      ECR). For more information, see [Function
+    lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html#images-lifecycle).
 
     If you don't provide a customer managed key, Lambda uses an [Amazon Web
     Services owned
@@ -6833,8 +6704,8 @@ class GetFunctionConfigurationOutput(_SerdeShape):
     """The SHA256 hash of the function configuration."""
     durable_config: DurableConfig | None = ...
     """
-    The function's durable execution configuration settings, if the
-    function is configured for durability.
+    The function's durable execution configuration settings, if the function
+    is configured for durability.
     """
     runtime_config: FunctionRuntimeConfig | None = ...
     """
@@ -6864,10 +6735,8 @@ class GetFunctionEventInvokeConfigInput(_SerdeShape):
 
     - **Function name** - `my-function` (name-only), `my-function:v1` (with
       alias).
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
@@ -6888,10 +6757,8 @@ class GetFunctionEventInvokeConfigInputDict(TypedDict, total=False):
 
     - **Function name** - `my-function` (name-only), `my-function:v1` (with
       alias).
-
     - **Function ARN** -
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
     - **Partial ARN** - `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
@@ -6924,13 +6791,9 @@ class GetFunctionEventInvokeConfigOutput(_SerdeShape):
     **Destinations**
 
     - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-
     - **Queue** - The ARN of a standard SQS queue.
-
     - **Bucket** - The ARN of an Amazon S3 bucket.
-
     - **Topic** - The ARN of a standard SNS topic.
-
     - **Event Bus** - The ARN of an Amazon EventBridge event bus.
 
     Note:
@@ -6955,13 +6818,11 @@ class GetFunctionInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -6982,13 +6843,11 @@ class GetFunctionInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -7126,12 +6985,10 @@ class GetFunctionUrlConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -7148,12 +7005,10 @@ class GetFunctionUrlConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -7197,11 +7052,10 @@ class GetFunctionUrlConfigOutput(_SerdeShape):
     """
     Use one of the following options:
 
-    - `BUFFERED` -- This is the default option. Lambda invokes your function
+    - `BUFFERED` – This is the default option. Lambda invokes your function
       using the `Invoke` API operation. Invocation results are available
       when the payload is complete. The maximum payload size is 6 MB.
-
-    - `RESPONSE_STREAM` -- Your function streams payload results as they
+    - `RESPONSE_STREAM` – Your function streams payload results as they
       become available. Lambda invokes your function using the
       `InvokeWithResponseStream` API operation. The maximum response payload
       size is 200 MB.
@@ -7455,13 +7309,11 @@ class GetPolicyInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -7479,13 +7331,11 @@ class GetPolicyInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -7520,12 +7370,10 @@ class GetProvisionedConcurrencyConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -7542,12 +7390,10 @@ class GetProvisionedConcurrencyConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -7643,12 +7489,10 @@ class GetRuntimeManagementConfigInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -7669,12 +7513,10 @@ class GetRuntimeManagementConfigInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -7834,8 +7676,8 @@ class InvalidParameterValueException(ServiceError, _SerdeShape):
 class InvalidRequestContentException(ServiceError, _SerdeShape):
     """
     The request body could not be parsed as JSON, or a request header is
-    invalid. For example, the 'x-amzn-RequestId' header is not a valid
-    UUID string.
+    invalid. For example, the 'x-amzn-RequestId' header is not a valid UUID
+    string.
     """
 
     type: str | None = ...
@@ -7940,12 +7782,10 @@ class InvokeAsyncInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -7966,12 +7806,10 @@ class InvokeAsyncInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -7991,12 +7829,10 @@ class AsyncInvokeAsyncInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -8031,13 +7867,11 @@ class InvokeInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -8047,16 +7881,14 @@ class InvokeInput(_SerdeShape):
     """
     Choose from the following options.
 
-    - `RequestResponse` (default) -- Invoke the function synchronously. Keep
+    - `RequestResponse` (default) – Invoke the function synchronously. Keep
       the connection open until the function returns a response or times
       out. The API response includes the function response and additional
       data.
-
-    - `Event` -- Invoke the function asynchronously. Send events that fail
+    - `Event` – Invoke the function asynchronously. Send events that fail
       multiple times to the function's dead-letter queue (if one is
       configured). The API response only includes a status code.
-
-    - `DryRun` -- Validate parameter values and verify that the user or role
+    - `DryRun` – Validate parameter values and verify that the user or role
       has permission to invoke the function.
     """
     log_type: str | None = ...
@@ -8112,13 +7944,11 @@ class InvokeInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function` (name-only), `my-function:v1` (with
+    - **Function name** – `my-function` (name-only), `my-function:v1` (with
       alias).
-
-    - **Function ARN** --
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     You can append a version number or alias to any of the formats. The
     length constraint applies only to the full ARN. If you specify only the
@@ -8128,16 +7958,14 @@ class InvokeInputDict(TypedDict, total=False):
     """
     Choose from the following options.
 
-    - `RequestResponse` (default) -- Invoke the function synchronously. Keep
+    - `RequestResponse` (default) – Invoke the function synchronously. Keep
       the connection open until the function returns a response or times
       out. The API response includes the function response and additional
       data.
-
-    - `Event` -- Invoke the function asynchronously. Send events that fail
+    - `Event` – Invoke the function asynchronously. Send events that fail
       multiple times to the function's dead-letter queue (if one is
       configured). The API response only includes a status code.
-
-    - `DryRun` -- Validate parameter values and verify that the user or role
+    - `DryRun` – Validate parameter values and verify that the user or role
       has permission to invoke the function.
     """
     log_type: str | None
@@ -8255,12 +8083,10 @@ class InvokeWithResponseStreamInput(_SerdeShape):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -8293,12 +8119,11 @@ class InvokeWithResponseStreamInput(_SerdeShape):
     """
     Use one of the following options:
 
-    - `RequestResponse` (default) -- Invoke the function synchronously. Keep
+    - `RequestResponse` (default) – Invoke the function synchronously. Keep
       the connection open until the function returns a response or times
       out. The API operation response includes the function response and
       additional data.
-
-    - `DryRun` -- Validate parameter values and verify that the IAM user or
+    - `DryRun` – Validate parameter values and verify that the IAM user or
       role has permission to invoke the function.
     """
 
@@ -8311,12 +8136,10 @@ class InvokeWithResponseStreamInputDict(TypedDict, total=False):
 
     **Name formats**
 
-    - **Function name** -- `my-function`.
-
-    - **Function ARN** --
+    - **Function name** – `my-function`.
+    - **Function ARN** –
       `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-
-    - **Partial ARN** -- `123456789012:function:my-function`.
+    - **Partial ARN** – `123456789012:function:my-function`.
 
     The length constraint applies only to the full ARN. If you specify only
     the function name, it is limited to 64 characters in length.
@@ -8349,12 +8172,11 @@ class InvokeWithResponseStreamInputDict(TypedDict, total=False):
     """
     Use one of the following options:
 
-    - `RequestResponse` (default) -- Invoke the function synchronously. Keep
+    - `RequestResponse` (default) – Invoke the function synchronously. Keep
       the connection open until the function returns a response or times
       out. The API operation response includes the function response and
       additional data.
-
-    - `DryRun` -- Validate parameter values and verify that the IAM user or
+    - `DryRun` – Validate parameter values and verify that the IAM user or
       role has permission to invoke the function.
     """
 
@@ -8447,23 +8269,20 @@ class KafkaSchemaRegistryAccessConfig(_SerdeShape):
     """
     The type of authentication Lambda uses to access your schema registry.
 
-    - `BASIC_AUTH` -- The Secrets Manager ARN of your secret key used for
+    - `BASIC_AUTH` – The Secrets Manager ARN of your secret key used for
       basic authentication with your Confluent schema registry.
-
-    - `CLIENT_CERTIFICATE_TLS_AUTH` -- The Secrets Manager ARN of your
-      secret key containing the certificate chain (X.509 PEM), private key
-      (PKCS#8 PEM), and private key password (optional) used for mutual TLS
+    - `CLIENT_CERTIFICATE_TLS_AUTH` – The Secrets Manager ARN of your secret
+      key containing the certificate chain (X.509 PEM), private key (PKCS#8
+      PEM), and private key password (optional) used for mutual TLS
       authentication with your Confluent schema registry.
-
-    - `SERVER_ROOT_CA_CERTIFICATE` -- The Secrets Manager ARN of your secret
+    - `SERVER_ROOT_CA_CERTIFICATE` – The Secrets Manager ARN of your secret
       key containing the root CA certificate (X.509 PEM) used for TLS
       encryption with your Confluent schema registry.
-
-    - `OAUTHBEARER_AUTH` -- The Secrets Manager ARN of your secret key
+    - `OAUTHBEARER_AUTH` – The Secrets Manager ARN of your secret key
       containing the OAuth 2.0 credentials that Lambda uses to acquire an
       access token for your Confluent schema registry. For the contents of
       the secret, see [Configuring the OAuth
-      secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+    secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
     """
     uri: str | None = ...
     """
@@ -8478,23 +8297,20 @@ class KafkaSchemaRegistryAccessConfigDict(TypedDict, total=False):
     """
     The type of authentication Lambda uses to access your schema registry.
 
-    - `BASIC_AUTH` -- The Secrets Manager ARN of your secret key used for
+    - `BASIC_AUTH` – The Secrets Manager ARN of your secret key used for
       basic authentication with your Confluent schema registry.
-
-    - `CLIENT_CERTIFICATE_TLS_AUTH` -- The Secrets Manager ARN of your
-      secret key containing the certificate chain (X.509 PEM), private key
-      (PKCS#8 PEM), and private key password (optional) used for mutual TLS
+    - `CLIENT_CERTIFICATE_TLS_AUTH` – The Secrets Manager ARN of your secret
+      key containing the certificate chain (X.509 PEM), private key (PKCS#8
+      PEM), and private key password (optional) used for mutual TLS
       authentication with your Confluent schema registry.
-
-    - `SERVER_ROOT_CA_CERTIFICATE` -- The Secrets Manager ARN of your secret
+    - `SERVER_ROOT_CA_CERTIFICATE` – The Secrets Manager ARN of your secret
       key containing the root CA certificate (X.509 PEM) used for TLS
       encryption with your Confluent schema registry.
-
-    - `OAUTHBEARER_AUTH` -- The Secrets Manager ARN of your secret key
+    - `OAUTHBEARER_AUTH` – The Secrets Manager ARN of your secret key
       containing the OAuth 2.0 credentials that Lambda uses to acquire an
       access token for your Confluent schema registry. For the contents of
       the secret, see [Configuring the OAuth
-      secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+    secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
     """
     uri: str | None
     """
@@ -8518,7 +8334,6 @@ class KafkaSchemaRegistryConfig(_SerdeShape):
     type of schema registry you're using.
 
     - For Glue schema registries, use the ARN of the registry.
-
     - For Confluent schema registries, use the URL of the registry.
     """
     event_record_format: str | None = ...
@@ -8528,7 +8343,6 @@ class KafkaSchemaRegistryConfig(_SerdeShape):
 
     - Choose `JSON` to have Lambda deliver the record to your function as a
       standard JSON object.
-
     - Choose `SOURCE` to have Lambda deliver the record to your function in
       its original source format. Lambda removes all schema metadata, such
       as the schema ID, before sending the record to your function.
@@ -8554,7 +8368,6 @@ class KafkaSchemaRegistryConfigDict(TypedDict, total=False):
     type of schema registry you're using.
 
     - For Glue schema registries, use the ARN of the registry.
-
     - For Confluent schema registries, use the URL of the registry.
     """
     event_record_format: str | None
@@ -8564,7 +8377,6 @@ class KafkaSchemaRegistryConfigDict(TypedDict, total=False):
 
     - Choose `JSON` to have Lambda deliver the record to your function as a
       standard JSON object.
-
     - Choose `SOURCE` to have Lambda deliver the record to your function in
       its original source format. Lambda removes all schema metadata, such
       as the schema ID, before sending the record to your function.
@@ -8618,8 +8430,8 @@ class KafkaSchemaValidationConfigDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class KMSAccessDeniedException(ServiceError, _SerdeShape):
     """
-    Lambda couldn't decrypt the environment variables because KMS access
-    was denied. Check the Lambda function's KMS permissions.
+    Lambda couldn't decrypt the environment variables because KMS access was
+    denied. Check the Lambda function's KMS permissions.
     """
 
     type: str | None = ...

@@ -10,7 +10,6 @@ _APA = "AccessPointArn"
 _APMMKS = "AccessPointMetadataMapKeyString"
 _APMMVS = "AccessPointMetadataMapValueString"
 _APMM = "AccessPointMetadataMap"
-_s = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _APN = "AccessPointName"
@@ -60,8 +59,6 @@ _BVN = "BackupVaultName"
 _RC = "RequesterComment"
 _ABVMATI = "AssociateBackupVaultMpaApprovalTeamInput"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _MATA = "MpaApprovalTeamArn"
 _ABVMATO = "AssociateBackupVaultMpaApprovalTeamOutput"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -267,8 +264,8 @@ _MTCSA = "MoveToColdStorageAt"
 _DA = "DeleteAt"
 _IRSE = "InvalidResourceStateException"
 _CEo = "ConflictException"
-_sE = "smithy.api#httpError"
 _aQE = "aws.protocols#awsQueryError"
+_sE = "smithy.api#httpError"
 _sM = "stringMap"
 _FDr = "FrameworkDescription"
 _FN = "FrameworkName"
@@ -1218,9 +1215,9 @@ CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _CEo,
     {
+        _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
         _sm: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
     },
     (_C, _M, _T, _Co),
     ((STRING, 0), (STRING, 0), (STRING, 0), (STRING, 0)),

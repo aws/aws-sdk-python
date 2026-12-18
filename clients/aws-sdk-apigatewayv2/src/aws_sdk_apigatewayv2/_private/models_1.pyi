@@ -187,15 +187,15 @@ class UpdateAuthorizerInput(_SerdeShape):
     The authorizer's Uniform Resource Identifier (URI). For REQUEST
     authorizers, this must be a well-formed Lambda function URI, for
     example,
-    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{=html}{account_id}`</replaceable>`{=html}:function:`<replaceable>`{=html}{lambda_function_name}`</replaceable>`{=html}/invocations.
+    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{account_id}`</replaceable>`:function:`<replaceable>`{lambda_function_name}`</replaceable>`/invocations.
     In general, the URI has this form:
-    arn:aws:apigateway:`<replaceable>`{=html}{region}`</replaceable>`{=html}:lambda:path/`<replaceable>`{=html}{service_api}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}`</replaceable>`{=html}{region} is the
-    same as the region hosting the Lambda function, path indicates that the
-    remaining substring in the URI should be treated as the path to the
-    resource, including the initial /. For Lambda functions, this is usually
-    of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported
-    only for REQUEST authorizers.
+    arn:aws:apigateway:`<replaceable>`{region}`</replaceable>`:lambda:path/`<replaceable>`{service_api}`</replaceable>`
+    , where `<replaceable>``</replaceable>`{region} is the same as the
+    region hosting the Lambda function, path indicates that the remaining
+    substring in the URI should be treated as the path to the resource,
+    including the initial /. For Lambda functions, this is usually of the
+    form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for
+    REQUEST authorizers.
     """
     enable_simple_responses: bool | None = ...
     """
@@ -217,8 +217,8 @@ class UpdateAuthorizerInput(_SerdeShape):
     Name query string parameter are defined as identity sources, this value
     is route.request.header.Auth, route.request.querystring.Name for
     WebSocket APIs. For HTTP APIs, use selection expressions prefixed with
-    $, for example, $request.header.Auth, $request.querystring.Name.
-    These parameters are used to perform runtime validation for Lambda-based
+    $, for example, $request.header.Auth, $request.querystring.Name. These
+    parameters are used to perform runtime validation for Lambda-based
     authorizers by verifying all of the identity-related request parameters
     are present in the request, not null, and non-empty. Only when this is
     true does the authorizer invoke the authorizer Lambda function.
@@ -283,15 +283,15 @@ class UpdateAuthorizerInputDict(TypedDict, total=False):
     The authorizer's Uniform Resource Identifier (URI). For REQUEST
     authorizers, this must be a well-formed Lambda function URI, for
     example,
-    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{=html}{account_id}`</replaceable>`{=html}:function:`<replaceable>`{=html}{lambda_function_name}`</replaceable>`{=html}/invocations.
+    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{account_id}`</replaceable>`:function:`<replaceable>`{lambda_function_name}`</replaceable>`/invocations.
     In general, the URI has this form:
-    arn:aws:apigateway:`<replaceable>`{=html}{region}`</replaceable>`{=html}:lambda:path/`<replaceable>`{=html}{service_api}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}`</replaceable>`{=html}{region} is the
-    same as the region hosting the Lambda function, path indicates that the
-    remaining substring in the URI should be treated as the path to the
-    resource, including the initial /. For Lambda functions, this is usually
-    of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported
-    only for REQUEST authorizers.
+    arn:aws:apigateway:`<replaceable>`{region}`</replaceable>`:lambda:path/`<replaceable>`{service_api}`</replaceable>`
+    , where `<replaceable>``</replaceable>`{region} is the same as the
+    region hosting the Lambda function, path indicates that the remaining
+    substring in the URI should be treated as the path to the resource,
+    including the initial /. For Lambda functions, this is usually of the
+    form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for
+    REQUEST authorizers.
     """
     enable_simple_responses: bool | None
     """
@@ -313,8 +313,8 @@ class UpdateAuthorizerInputDict(TypedDict, total=False):
     Name query string parameter are defined as identity sources, this value
     is route.request.header.Auth, route.request.querystring.Name for
     WebSocket APIs. For HTTP APIs, use selection expressions prefixed with
-    $, for example, $request.header.Auth, $request.querystring.Name.
-    These parameters are used to perform runtime validation for Lambda-based
+    $, for example, $request.header.Auth, $request.querystring.Name. These
+    parameters are used to perform runtime validation for Lambda-based
     authorizers by verifying all of the identity-related request parameters
     are present in the request, not null, and non-empty. Only when this is
     true does the authorizer invoke the authorizer Lambda function.
@@ -379,15 +379,15 @@ class UpdateAuthorizerOutput(_SerdeShape):
     The authorizer's Uniform Resource Identifier (URI). For REQUEST
     authorizers, this must be a well-formed Lambda function URI, for
     example,
-    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{=html}{account_id}`</replaceable>`{=html}:function:`<replaceable>`{=html}{lambda_function_name}`</replaceable>`{=html}/invocations.
+    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{account_id}`</replaceable>`:function:`<replaceable>`{lambda_function_name}`</replaceable>`/invocations.
     In general, the URI has this form:
-    arn:aws:apigateway:`<replaceable>`{=html}{region}`</replaceable>`{=html}:lambda:path/`<replaceable>`{=html}{service_api}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}`</replaceable>`{=html}{region} is the
-    same as the region hosting the Lambda function, path indicates that the
-    remaining substring in the URI should be treated as the path to the
-    resource, including the initial /. For Lambda functions, this is usually
-    of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported
-    only for REQUEST authorizers.
+    arn:aws:apigateway:`<replaceable>`{region}`</replaceable>`:lambda:path/`<replaceable>`{service_api}`</replaceable>`
+    , where `<replaceable>``</replaceable>`{region} is the same as the
+    region hosting the Lambda function, path indicates that the remaining
+    substring in the URI should be treated as the path to the resource,
+    including the initial /. For Lambda functions, this is usually of the
+    form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for
+    REQUEST authorizers.
     """
     enable_simple_responses: bool | None = ...
     """
@@ -408,8 +408,8 @@ class UpdateAuthorizerOutput(_SerdeShape):
     Name query string parameter are defined as identity sources, this value
     is route.request.header.Auth, route.request.querystring.Name for
     WebSocket APIs. For HTTP APIs, use selection expressions prefixed with
-    $, for example, $request.header.Auth, $request.querystring.Name.
-    These parameters are used to perform runtime validation for Lambda-based
+    $, for example, $request.header.Auth, $request.querystring.Name. These
+    parameters are used to perform runtime validation for Lambda-based
     authorizers by verifying all of the identity-related request parameters
     are present in the request, not null, and non-empty. Only when this is
     true does the authorizer invoke the authorizer Lambda function.
@@ -620,7 +620,7 @@ class UpdateIntegrationInput(_SerdeShape):
     integrations, use an HTTP_PROXY integration.
 
     MOCK: for integrating the route or method request with API Gateway as a
-    \"loopback\" endpoint without invoking any backend. Supported only for
+    "loopback" endpoint without invoking any backend. Supported only for
     WebSocket APIs.
     """
     integration_uri: str | None = ...
@@ -673,10 +673,9 @@ class UpdateIntegrationInput(_SerdeShape):
     request parameter value or static value that must be enclosed within
     single quotes and pre-encoded as required by the backend. The method
     request parameter value must match the pattern of
-    method.request.`<replaceable>`{=html}{location}`</replaceable>`{=html}.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{location}`</replaceable>`{=html} is
-    querystring, path, or header; and
-    `<replaceable>`{=html}{name}`</replaceable>`{=html} must be a valid and
+    method.request.`<replaceable>`{location}`</replaceable>`.`<replaceable>`{name}`</replaceable>`
+    , where `<replaceable>`{location}`</replaceable>` is querystring, path,
+    or header; and `<replaceable>`{name}`</replaceable>` must be a valid and
     unique method request parameter name.
 
     For HTTP API integrations with a specified integrationSubtype, request
@@ -690,11 +689,11 @@ class UpdateIntegrationInput(_SerdeShape):
     For HTTP API integrations, without a specified integrationSubtype
     request parameters are a key-value map specifying how to transform HTTP
     requests before sending them to the backend. The key should follow the
-    pattern <action>:<header|querystring|path>.<location> where
-    action can be append, overwrite or remove. For values, you can provide
-    static values, or map request data, stage variables, or context
-    variables that are evaluated at runtime. To learn more, see
-    [Transforming API requests and
+    pattern <action>:<header|querystring|path>.<location> where action can
+    be append, overwrite or remove. For values, you can provide static
+    values, or map request data, stage variables, or context variables that
+    are evaluated at runtime. To learn more, see [Transforming API requests
+    and
     responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html).
     """
     request_templates: dict[str, str] | None = ...
@@ -811,7 +810,7 @@ class UpdateIntegrationInputDict(TypedDict, total=False):
     integrations, use an HTTP_PROXY integration.
 
     MOCK: for integrating the route or method request with API Gateway as a
-    \"loopback\" endpoint without invoking any backend. Supported only for
+    "loopback" endpoint without invoking any backend. Supported only for
     WebSocket APIs.
     """
     integration_uri: str | None
@@ -864,10 +863,9 @@ class UpdateIntegrationInputDict(TypedDict, total=False):
     request parameter value or static value that must be enclosed within
     single quotes and pre-encoded as required by the backend. The method
     request parameter value must match the pattern of
-    method.request.`<replaceable>`{=html}{location}`</replaceable>`{=html}.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{location}`</replaceable>`{=html} is
-    querystring, path, or header; and
-    `<replaceable>`{=html}{name}`</replaceable>`{=html} must be a valid and
+    method.request.`<replaceable>`{location}`</replaceable>`.`<replaceable>`{name}`</replaceable>`
+    , where `<replaceable>`{location}`</replaceable>` is querystring, path,
+    or header; and `<replaceable>`{name}`</replaceable>` must be a valid and
     unique method request parameter name.
 
     For HTTP API integrations with a specified integrationSubtype, request
@@ -881,11 +879,11 @@ class UpdateIntegrationInputDict(TypedDict, total=False):
     For HTTP API integrations, without a specified integrationSubtype
     request parameters are a key-value map specifying how to transform HTTP
     requests before sending them to the backend. The key should follow the
-    pattern <action>:<header|querystring|path>.<location> where
-    action can be append, overwrite or remove. For values, you can provide
-    static values, or map request data, stage variables, or context
-    variables that are evaluated at runtime. To learn more, see
-    [Transforming API requests and
+    pattern <action>:<header|querystring|path>.<location> where action can
+    be append, overwrite or remove. For values, you can provide static
+    values, or map request data, stage variables, or context variables that
+    are evaluated at runtime. To learn more, see [Transforming API requests
+    and
     responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html).
     """
     request_templates: Mapping[str, str] | None
@@ -1013,7 +1011,7 @@ class UpdateIntegrationOutput(_SerdeShape):
     referred to as HTTP proxy integration.
 
     MOCK: for integrating the route or method request with API Gateway as a
-    \"loopback\" endpoint without invoking any backend. Supported only for
+    "loopback" endpoint without invoking any backend. Supported only for
     WebSocket APIs.
     """
     integration_uri: str | None = ...
@@ -1066,10 +1064,9 @@ class UpdateIntegrationOutput(_SerdeShape):
     request parameter value or static value that must be enclosed within
     single quotes and pre-encoded as required by the backend. The method
     request parameter value must match the pattern of
-    method.request.`<replaceable>`{=html}{location}`</replaceable>`{=html}.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{location}`</replaceable>`{=html} is
-    querystring, path, or header; and
-    `<replaceable>`{=html}{name}`</replaceable>`{=html} must be a valid and
+    method.request.`<replaceable>`{location}`</replaceable>`.`<replaceable>`{name}`</replaceable>`
+    , where `<replaceable>`{location}`</replaceable>` is querystring, path,
+    or header; and `<replaceable>`{name}`</replaceable>` must be a valid and
     unique method request parameter name.
 
     For HTTP API integrations with a specified integrationSubtype, request
@@ -1083,11 +1080,11 @@ class UpdateIntegrationOutput(_SerdeShape):
     For HTTP API integrations, without a specified integrationSubtype
     request parameters are a key-value map specifying how to transform HTTP
     requests before sending them to backend integrations. The key should
-    follow the pattern
-    <action>:<header|querystring|path>.<location>. The action can be
-    append, overwrite or remove. For values, you can provide static values,
-    or map request data, stage variables, or context variables that are
-    evaluated at runtime. To learn more, see [Transforming API requests and
+    follow the pattern <action>:<header|querystring|path>.<location>. The
+    action can be append, overwrite or remove. For values, you can provide
+    static values, or map request data, stage variables, or context
+    variables that are evaluated at runtime. To learn more, see
+    [Transforming API requests and
     responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html).
     """
     request_templates: dict[str, str] | None = ...
@@ -1172,16 +1169,15 @@ class UpdateIntegrationResponseInput(_SerdeShape):
     value, a static value enclosed within a pair of single quotes, or a JSON
     expression from the integration response body. The mapping key must
     match the pattern of
-    method.response.header.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where name is a valid and unique header name. The mapped non-static
-    value must match the pattern of
-    integration.response.header.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    or
-    integration.response.body.`<replaceable>`{=html}{JSON-expression}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{name}`</replaceable>`{=html} is a valid
-    and unique response header name and
-    `<replaceable>`{=html}{JSON-expression}`</replaceable>`{=html} is a
-    valid JSON expression without the $ prefix.
+    method.response.header.`<replaceable>`{name}`</replaceable>` , where
+    name is a valid and unique header name. The mapped non-static value must
+    match the pattern of
+    integration.response.header.`<replaceable>`{name}`</replaceable>` or
+    integration.response.body.`<replaceable>`{JSON-expression}`</replaceable>`
+    , where `<replaceable>`{name}`</replaceable>` is a valid and unique
+    response header name and
+    `<replaceable>`{JSON-expression}`</replaceable>` is a valid JSON
+    expression without the $ prefix.
     """
     response_templates: dict[str, str] | None = ...
     """
@@ -1231,16 +1227,15 @@ class UpdateIntegrationResponseInputDict(TypedDict, total=False):
     value, a static value enclosed within a pair of single quotes, or a JSON
     expression from the integration response body. The mapping key must
     match the pattern of
-    method.response.header.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where name is a valid and unique header name. The mapped non-static
-    value must match the pattern of
-    integration.response.header.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    or
-    integration.response.body.`<replaceable>`{=html}{JSON-expression}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{name}`</replaceable>`{=html} is a valid
-    and unique response header name and
-    `<replaceable>`{=html}{JSON-expression}`</replaceable>`{=html} is a
-    valid JSON expression without the $ prefix.
+    method.response.header.`<replaceable>`{name}`</replaceable>` , where
+    name is a valid and unique header name. The mapped non-static value must
+    match the pattern of
+    integration.response.header.`<replaceable>`{name}`</replaceable>` or
+    integration.response.body.`<replaceable>`{JSON-expression}`</replaceable>`
+    , where `<replaceable>`{name}`</replaceable>` is a valid and unique
+    response header name and
+    `<replaceable>`{JSON-expression}`</replaceable>` is a valid JSON
+    expression without the $ prefix.
     """
     response_templates: Mapping[str, str] | None
     """
@@ -1317,7 +1312,7 @@ class UpdateModelInput(_SerdeShape):
     api_id: str | None = ...
     """The API identifier."""
     content_type: str | None = ...
-    """The content-type for the model, for example, \"application/json\"."""
+    """The content-type for the model, for example, "application/json"."""
     description: str | None = ...
     """The description of the model."""
     model_id: str | None = ...
@@ -1336,7 +1331,7 @@ class UpdateModelInputDict(TypedDict, total=False):
     api_id: Required[str]
     """The API identifier."""
     content_type: str | None
-    """The content-type for the model, for example, \"application/json\"."""
+    """The content-type for the model, for example, "application/json"."""
     description: str | None
     """The description of the model."""
     model_id: Required[str]
@@ -1354,7 +1349,7 @@ class UpdateModelOutput(_SerdeShape):
     """Dataclass for UpdateModelOutput structure."""
 
     content_type: str | None = ...
-    """The content-type for the model, for example, \"application/json\"."""
+    """The content-type for the model, for example, "application/json"."""
     description: str | None = ...
     """The description of the model."""
     model_id: str | None = ...

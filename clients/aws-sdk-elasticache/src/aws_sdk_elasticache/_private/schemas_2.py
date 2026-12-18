@@ -17,10 +17,10 @@ _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
 _Ta = "Tags"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _St = "Status"
 _D = "Description"
@@ -237,11 +237,11 @@ CACHE_SUBNET_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _CSGAEFa,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CacheSubnetGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -252,11 +252,11 @@ CACHE_SUBNET_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _CSGQEFa,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CacheSubnetGroupQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -267,11 +267,11 @@ CACHE_SUBNET_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _CSQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CacheSubnetQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -390,9 +390,9 @@ INVALID_SUBNET: StaticSchema = (
     n0,
     _ISn,
     {
+        _aQE: MappingProxyType({"code": "InvalidSubnet", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidSubnet", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -403,11 +403,11 @@ SUBNET_NOT_ALLOWED_FAULT: StaticSchema = (
     n0,
     _SNAF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SubnetNotAllowedFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -523,14 +523,14 @@ GLOBAL_REPLICATION_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _GRGAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "GlobalReplicationGroupAlreadyExistsFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -689,11 +689,11 @@ REPLICATION_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _RGAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ReplicationGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -796,11 +796,11 @@ SERVERLESS_CACHE_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _SCAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ServerlessCacheAlreadyExistsFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -811,14 +811,14 @@ SERVERLESS_CACHE_QUOTA_FOR_CUSTOMER_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _SCQFCEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "ServerlessCacheQuotaForCustomerExceededFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1022,9 +1022,9 @@ DUPLICATE_USER_NAME_FAULT: StaticSchema = (
     n0,
     _DUNF,
     {
+        _aQE: MappingProxyType({"code": "DuplicateUserName", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "DuplicateUserName", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1035,9 +1035,9 @@ USER_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _UAEF,
     {
+        _aQE: MappingProxyType({"code": "UserAlreadyExists", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "UserAlreadyExists", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1048,9 +1048,9 @@ USER_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _UQEF,
     {
+        _aQE: MappingProxyType({"code": "UserQuotaExceeded", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "UserQuotaExceeded", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1144,11 +1144,11 @@ DEFAULT_USER_REQUIRED: StaticSchema = (
     n0,
     _DUR,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DefaultUserRequired", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1159,11 +1159,11 @@ USER_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _UGAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UserGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1174,11 +1174,11 @@ USER_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _UGQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UserGroupQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1316,9 +1316,9 @@ NO_OPERATION_FAULT: StaticSchema = (
     n0,
     _NOF,
     {
+        _aQE: MappingProxyType({"code": "NoOperationFault", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "NoOperationFault", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

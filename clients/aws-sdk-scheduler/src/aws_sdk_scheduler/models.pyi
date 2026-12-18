@@ -11,6 +11,73 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 
+__all__ = [
+    "AwsVpcConfiguration",
+    "CREATE_SCHEDULE",
+    "CREATE_SCHEDULE_GROUP",
+    "CapacityProviderStrategyItem",
+    "ConflictException",
+    "CreateScheduleGroupInput",
+    "CreateScheduleGroupOutput",
+    "CreateScheduleInput",
+    "CreateScheduleOutput",
+    "DELETE_SCHEDULE",
+    "DELETE_SCHEDULE_GROUP",
+    "DeadLetterConfig",
+    "DeleteScheduleGroupInput",
+    "DeleteScheduleGroupOutput",
+    "DeleteScheduleInput",
+    "DeleteScheduleOutput",
+    "EcsParameters",
+    "EventBridgeParameters",
+    "EventBridgePutEventsV2Parameters",
+    "EventBridgePutRawEventsParameters",
+    "FlexibleTimeWindow",
+    "GET_SCHEDULE",
+    "GET_SCHEDULE_GROUP",
+    "GetScheduleGroupInput",
+    "GetScheduleGroupOutput",
+    "GetScheduleInput",
+    "GetScheduleOutput",
+    "InternalServerException",
+    "KinesisParameters",
+    "LIST_SCHEDULES",
+    "LIST_SCHEDULE_GROUPS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "ListScheduleGroupsInput",
+    "ListScheduleGroupsOutput",
+    "ListSchedulesInput",
+    "ListSchedulesOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "NetworkConfiguration",
+    "PlacementConstraint",
+    "PlacementStrategy",
+    "ResourceNotFoundException",
+    "RetryPolicy",
+    "SageMakerPipelineParameter",
+    "SageMakerPipelineParameters",
+    "ScheduleGroupSummary",
+    "ScheduleSummary",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "SqsParameters",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "Target",
+    "TargetSummary",
+    "ThrottlingException",
+    "UNTAG_RESOURCE",
+    "UPDATE_SCHEDULE",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateScheduleInput",
+    "UpdateScheduleOutput",
+    "ValidationException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -47,8 +114,8 @@ class AwsVpcConfiguration(_SerdeShape):
     """
     assign_public_ip: str | None = ...
     """
-    Specifies whether the task's elastic network interface receives a
-    public IP address. You can specify `ENABLED` only when `LaunchType` in
+    Specifies whether the task's elastic network interface receives a public
+    IP address. You can specify `ENABLED` only when `LaunchType` in
     `EcsParameters` is set to `FARGATE`.
     """
 
@@ -69,8 +136,8 @@ class AwsVpcConfigurationDict(TypedDict, total=False):
     """
     assign_public_ip: str | None
     """
-    Specifies whether the task's elastic network interface receives a
-    public IP address. You can specify `ENABLED` only when `LaunchType` in
+    Specifies whether the task's elastic network interface receives a public
+    IP address. You can specify `ENABLED` only when `LaunchType` in
     `EcsParameters` is set to `FARGATE`.
     """
 
@@ -193,9 +260,7 @@ class CreateScheduleInput(_SerdeShape):
     formats are supported.
 
     - `at` expression - `at(yyyy-mm-ddThh:mm:ss)`
-
     - `rate` expression - `rate(value unit)`
-
     - `cron` expression - `cron(fields)`
 
     You can use `at` expressions to create one-time schedules that invoke a
@@ -281,9 +346,7 @@ class CreateScheduleInputDict(TypedDict, total=False):
     formats are supported.
 
     - `at` expression - `at(yyyy-mm-ddThh:mm:ss)`
-
     - `rate` expression - `rate(value unit)`
-
     - `cron` expression - `cron(fields)`
 
     You can use `at` expressions to create one-time schedules that invoke a
@@ -717,7 +780,7 @@ class EventBridgePutRawEventsParameters(_SerdeShape):
     metadata: dict[str, str] | None = ...
     """
     Optional metadata key-value pairs you define. Keys must be 1-128
-    characters and must not contain \"/\".
+    characters and must not contain "/".
     """
 
 class EventBridgePutRawEventsParametersDict(TypedDict, total=False):
@@ -726,7 +789,7 @@ class EventBridgePutRawEventsParametersDict(TypedDict, total=False):
     metadata: Mapping[str, str] | None
     """
     Optional metadata key-value pairs you define. Keys must be 1-128
-    characters and must not contain \"/\".
+    characters and must not contain "/".
     """
 
 @dataclass(kw_only=True)
@@ -831,9 +894,7 @@ class GetScheduleOutput(_SerdeShape):
     formats are supported.
 
     - `at` expression - `at(yyyy-mm-ddThh:mm:ss)`
-
     - `rate` expression - `rate(value unit)`
-
     - `cron` expression - `cron(fields)`
 
     You can use `at` expressions to create one-time schedules that invoke a
@@ -1699,9 +1760,7 @@ class UpdateScheduleInput(_SerdeShape):
     formats are supported.
 
     - `at` expression - `at(yyyy-mm-ddThh:mm:ss)`
-
     - `rate` expression - `rate(value unit)`
-
     - `cron` expression - `cron(fields)`
 
     You can use `at` expressions to create one-time schedules that invoke a
@@ -1792,9 +1851,7 @@ class UpdateScheduleInputDict(TypedDict, total=False):
     formats are supported.
 
     - `at` expression - `at(yyyy-mm-ddThh:mm:ss)`
-
     - `rate` expression - `rate(value unit)`
-
     - `cron` expression - `cron(fields)`
 
     You can use `at` expressions to create one-time schedules that invoke a

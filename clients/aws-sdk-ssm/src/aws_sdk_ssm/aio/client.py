@@ -198,27 +198,29 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
     - For information about each of the tools that comprise Systems Manager,
       see [Using Systems Manager
-      tools](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-tools.html)
+    tools](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-tools.html)
       in the *Amazon Web Services Systems Manager User Guide*.
 
     - For details about predefined runbooks for Automation, a tool in Amazon
-      Web Services Systems Manager, see the *[Systems Manager Automation
-      Runbook
-      Reference](https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-runbook-reference.html)*
+      Web Services Systems Manager, see the
+
+      *[Systems Manager Automation Runbook
+    Reference](https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-runbook-reference.html)*
       .
 
     - For information about AppConfig, a tool in Systems Manager, see the
       *[AppConfig User
-      Guide](https://docs.aws.amazon.com/appconfig/latest/userguide/)* and
-      the *[AppConfig API
-      Reference](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/)*
+      Guide](https://docs.aws.amazon.com/appconfig/latest/userguide/)*
+
+      and the *[AppConfig API
+    Reference](https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/)*
       .
 
     - For information about Incident Manager, a tool in Systems Manager, see
       the *[Systems Manager Incident Manager User
-      Guide](https://docs.aws.amazon.com/incident-manager/latest/userguide/)*
+    Guide](https://docs.aws.amazon.com/incident-manager/latest/userguide/)*
       and the *[Systems Manager Incident Manager API
-      Reference](https://docs.aws.amazon.com/incident-manager/latest/APIReference/)*
+    Reference](https://docs.aws.amazon.com/incident-manager/latest/APIReference/)*
       .
     """
 
@@ -258,15 +260,10 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         helps you track each node's owner and stack level. For example:
 
         - `Key=Owner,Value=DbAdmin`
-
         - `Key=Owner,Value=SysAdmin`
-
         - `Key=Owner,Value=Dev`
-
         - `Key=Stack,Value=Production`
-
         - `Key=Stack,Value=Pre-Production`
-
         - `Key=Stack,Value=Test`
 
         Most resources can have a maximum of 50 tags. Automations can have a
@@ -468,9 +465,9 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         in the *Amazon Web Services Systems Manager User Guide*.
 
         Note:
-            Amazon Elastic Compute Cloud (Amazon EC2) instances, edge devices, and
-            on-premises servers and VMs that are configured for Systems Manager are
-            all called *managed nodes*.
+            Amazon Elastic Compute Cloud (Amazon EC2) instances, edge devices,
+            and on-premises servers and VMs that are configured for Systems
+            Manager are all called *managed nodes*.
 
         Args:
             plugins:
@@ -711,13 +708,13 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Creates a new maintenance window.
 
         Note:
-            The value you specify for `Duration` determines the specific end time
-            for the maintenance window based on the time it begins. No maintenance
-            window tasks are permitted to start after the resulting endtime minus
-            the number of hours you specify for `Cutoff`. For example, if the
-            maintenance window starts at 3 PM, the duration is three hours, and the
-            value you specify for `Cutoff` is one hour, no maintenance window tasks
-            can start after 5 PM.
+            The value you specify for `Duration` determines the specific end
+            time for the maintenance window based on the time it begins. No
+            maintenance window tasks are permitted to start after the resulting
+            endtime minus the number of hours you specify for `Cutoff`. For
+            example, if the maintenance window starts at 3 PM, the duration is
+            three hours, and the value you specify for `Cutoff` is one hour, no
+            maintenance window tasks can start after 5 PM.
 
         Args:
             plugins:
@@ -858,8 +855,8 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Creates a patch baseline.
 
         Note:
-            For information about valid key-value pairs in `PatchFilters` for each
-            supported operating system type, see PatchFilter.
+            For information about valid key-value pairs in `PatchFilters` for
+            each supported operating system type, see PatchFilter.
 
         Args:
             plugins:
@@ -931,9 +928,9 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
         Note:
             By default, data isn't encrypted in Amazon S3. We strongly recommend
-            that you enable encryption in Amazon S3 to ensure secure data storage.
-            We also recommend that you secure access to the Amazon S3 bucket by
-            creating a restrictive bucket policy.
+            that you enable encryption in Amazon S3 to ensure secure data
+            storage. We also recommend that you secure access to the Amazon S3
+            bucket by creating a restrictive bucket policy.
 
         Args:
             plugins:
@@ -1247,26 +1244,24 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
             Note the following important information about this operation.
 
             - Deleting an OpsItem is irreversible. You can't restore a deleted
-            OpsItem.
-
-            - This operation uses an *eventual consistency model*, which means the
-            system can take a few minutes to complete this operation. If you
-            delete an OpsItem and immediately call, for example, GetOpsItem, the
-            deleted OpsItem might still appear in the response.
-
-            - This operation is idempotent. The system doesn't throw an exception
-            if you repeatedly call this operation for the same OpsItem. If the
-            first call is successful, all additional calls return the same
-            successful response as the first call.
-
+              OpsItem.
+            - This operation uses an *eventual consistency model*, which means
+              the system can take a few minutes to complete this operation. If
+              you delete an OpsItem and immediately call, for example,
+              GetOpsItem, the deleted OpsItem might still appear in the
+              response.
+            - This operation is idempotent. The system doesn't throw an
+              exception if you repeatedly call this operation for the same
+              OpsItem. If the first call is successful, all additional calls
+              return the same successful response as the first call.
             - This operation doesn't support cross-account calls. A delegated
-            administrator or management account can't delete OpsItems in other
-            accounts, even if OpsCenter has been set up for cross-account
-            administration. For more information about cross-account
-            administration, see [Setting up OpsCenter to centrally manage OpsItems
-            across
-            accounts](https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter-setting-up-cross-account.html)
-            in the *Systems Manager User Guide*.
+              administrator or management account can't delete OpsItems in other
+              accounts, even if OpsCenter has been set up for cross-account
+              administration. For more information about cross-account
+              administration, see [Setting up OpsCenter to centrally manage
+              OpsItems across
+        accounts](https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter-setting-up-cross-account.html)
+              in the *Systems Manager User Guide*.
 
         Args:
             plugins:
@@ -1352,11 +1347,11 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         at least 30 seconds to create a parameter with the same name.
 
         Note:
-            This operation is authorized against the `ssm:DeleteParameter` action.
-            Denying that action alone doesn't restrict DeleteParameters, which is
-            authorized against its own action. For more information, see
-            [Restricting access to specific parameters and
-            paths](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html)
+            This operation is authorized against the `ssm:DeleteParameter`
+            action. Denying that action alone doesn't restrict DeleteParameters,
+            which is authorized against its own action. For more information,
+            see [Restricting access to specific parameters and
+        paths](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html)
             in the *Amazon Web Services Systems Manager User Guide*.
 
         Args:
@@ -1402,12 +1397,12 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         least 30 seconds to create a parameter with the same name.
 
         Warning:
-            This operation is authorized against the `ssm:DeleteParameters` action,
-            not against `ssm:DeleteParameter`. Denying `ssm:DeleteParameter` for a
-            parameter doesn't prevent a principal from deleting that parameter with
-            this operation. For more information, see [Restricting access to
-            specific parameters and
-            paths](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html)
+            This operation is authorized against the `ssm:DeleteParameters`
+            action, not against `ssm:DeleteParameter`. Denying
+            `ssm:DeleteParameter` for a parameter doesn't prevent a principal
+            from deleting that parameter with this operation. For more
+            information, see [Restricting access to specific parameters and
+        paths](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html)
             in the *Amazon Web Services Systems Manager User Guide*.
 
         Args:
@@ -1544,18 +1539,16 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         - `OpsItemGroup` - The resource policy for `OpsItemGroup` enables Amazon
           Web Services accounts to view and interact with OpsCenter operational
           work items (OpsItems).
-
         - `Parameter` - The resource policy is used to share a parameter with
           other accounts using Resource Access Manager (RAM). For more
           information about cross-account sharing of parameters, see [Working
           with shared
-          parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html)
+        parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html)
           in the *Amazon Web Services Systems Manager User Guide*.
-
-        - `Document` -- Shares the document using Resource Access Manager (RAM).
+        - `Document` – Shares the document using Resource Access Manager (RAM).
           For more information about sharing documents, see [Sharing Systems
           Manager
-          documents](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-ssm-sharing.html)
+        documents](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-ssm-sharing.html)
           in the *Amazon Web Services Systems Manager User Guide*.
 
         Args:
@@ -2452,8 +2445,8 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Lists all patches eligible to be included in a patch baseline.
 
         Note:
-            Currently, `DescribeAvailablePatches` supports only the Amazon Linux 1,
-            Amazon Linux 2, and Windows Server operating systems.
+            Currently, `DescribeAvailablePatches` supports only the Amazon Linux
+            1, Amazon Linux 2, and Windows Server operating systems.
 
         Args:
             plugins:
@@ -2602,8 +2595,7 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Describes the permissions for a Amazon Web Services Systems Manager
         document (SSM document). If you created the document, you are the owner.
         If a document is shared, it can either be shared privately (by
-        specifying a user's Amazon Web Services account ID) or publicly
-        (*All*).
+        specifying a user's Amazon Web Services account ID) or publicly (*All*).
 
         Args:
             plugins:
@@ -3003,10 +2995,10 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         isn't valid or a node that you don't own, you receive an error.
 
         Note:
-            The `IamRole` field returned for this API operation is the role assigned
-            to an Amazon EC2 instance configured with a Systems Manager Quick Setup
-            host management configuration or the role assigned to an on-premises
-            managed node.
+            The `IamRole` field returned for this API operation is the role
+            assigned to an Amazon EC2 instance configured with a Systems Manager
+            Quick Setup host management configuration or the role assigned to an
+            on-premises managed node.
 
         Args:
             plugins:
@@ -3810,7 +3802,8 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
                 invocations.
 
         Returns:
-            An instance of `DescribeMaintenanceWindowExecutionTaskInvocationsOutput`.
+            An instance of
+            `DescribeMaintenanceWindowExecutionTaskInvocationsOutput`.
         """
 
     async def describe_maintenance_window_execution_task_invocations(
@@ -4503,10 +4496,10 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
         Note:
             For maintenance window tasks without a specified target, you can't
-            supply values for `--max-errors` and `--max-concurrency`. Instead, the
-            system inserts a placeholder value of `1`, which may be reported in the
-            response to this command. These values don't affect the running of your
-            task and can be ignored.
+            supply values for `--max-errors` and `--max-concurrency`. Instead,
+            the system inserts a placeholder value of `1`, which may be reported
+            in the response to this command. These values don't affect the
+            running of your task and can be ignored.
 
         Args:
             plugins:
@@ -4751,9 +4744,9 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
         Warning:
             If you change the KMS key alias for the KMS key used to encrypt a
-            parameter, then you must also update the key alias the parameter uses to
-            reference KMS. Otherwise, `DescribeParameters` retrieves whatever the
-            original key alias was referencing.
+            parameter, then you must also update the key alias the parameter
+            uses to reference KMS. Otherwise, `DescribeParameters` retrieves
+            whatever the original key alias was referencing.
 
         Args:
             plugins:
@@ -5170,8 +5163,8 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
         WINDOWS
 
-        :   Valid properties: `PRODUCT` | `PRODUCT_FAMILY` | `CLASSIFICATION`
-            | `MSRC_SEVERITY`
+        :   Valid properties: `PRODUCT` | `PRODUCT_FAMILY` | `CLASSIFICATION` |
+            `MSRC_SEVERITY`
 
         Args:
             plugins:
@@ -5829,14 +5822,15 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Manager document (SSM document).
 
         Note:
-            If you run the command locally, such as with the Command Line Interface
-            (CLI), the system attempts to use your local Amazon Web Services
-            credentials and the operation fails. To avoid this, you can run the
-            command in the Amazon Web Services Systems Manager console. Use Run
-            Command, a tool in Amazon Web Services Systems Manager, with an SSM
-            document that enables you to target a managed node with a script or
-            command. For example, run the command using the `AWS-RunShellScript`
-            document or the `AWS-RunPowerShellScript` document.
+            If you run the command locally, such as with the Command Line
+            Interface (CLI), the system attempts to use your local Amazon Web
+            Services credentials and the operation fails. To avoid this, you can
+            run the command in the Amazon Web Services Systems Manager console.
+            Use Run Command, a tool in Amazon Web Services Systems Manager, with
+            an SSM document that enables you to target a managed node with a
+            script or command. For example, run the command using the
+            `AWS-RunShellScript` document or the `AWS-RunPowerShellScript`
+            document.
 
         Args:
             plugins:
@@ -6358,10 +6352,10 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
         Note:
             For maintenance window tasks without a specified target, you can't
-            supply values for `--max-errors` and `--max-concurrency`. Instead, the
-            system inserts a placeholder value of `1`, which may be reported in the
-            response to this command. These values don't affect the running of your
-            task and can be ignored.
+            supply values for `--max-errors` and `--max-concurrency`. Instead,
+            the system inserts a placeholder value of `1`, which may be reported
+            in the response to this command. These values don't affect the
+            running of your task and can be ignored.
 
         To retrieve a list of tasks in a maintenance window, instead use the
         DescribeMaintenanceWindowTasks command.
@@ -6618,31 +6612,34 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Note:
             To get information about more than one parameter at a time, use the
             GetParameters operation.
+
         Note:
             This operation is authorized against the `ssm:GetParameter` action.
             Denying that action alone doesn't restrict GetParameters,
-            GetParameterHistory, or GetParametersByPath, each of which is authorized
-            against its own action. For more information, see [How Parameter Store
-            authorizes parameter
-            retrieval](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-retrieval-authorization.html)
+            GetParameterHistory, or GetParametersByPath, each of which is
+            authorized against its own action. For more information, see [How
+            Parameter Store authorizes parameter
+        retrieval](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-retrieval-authorization.html)
             in the *Amazon Web Services Systems Manager User Guide*.
+
         Note:
-            Parameter Store throughput defines the number of API transactions per
-            second (TPS) that Systems Manager can process. This applies to
-            `GetParameter`, `GetParameters`, and `PutParameter` API calls for your
-            Amazon Web Services account and Amazon Web Services Region. By default,
-            Parameter Store is configured with a standard throughput quota suitable
-            for low- to moderate-volume workloads. Applications that retrieve
-            configuration data infrequently or operate at smaller scale can use this
-            default setting without additional cost.
+            Parameter Store throughput defines the number of API transactions
+            per second (TPS) that Systems Manager can process. This applies to
+            `GetParameter`, `GetParameters`, and `PutParameter` API calls for
+            your Amazon Web Services account and Amazon Web Services Region. By
+            default, Parameter Store is configured with a standard throughput
+            quota suitable for low- to moderate-volume workloads. Applications
+            that retrieve configuration data infrequently or operate at smaller
+            scale can use this default setting without additional cost.
 
             For higher-volume workloads, you can enable higher throughput. This
-            increases the maximum number of supported transactions per second for
-            your account and Region. Increased throughput supports applications and
-            workloads that need concurrent access to multiple parameters. If you
-            experience `ThrottlingException: Rate exceeded` errors, enable higher
-            throughput. For more information, see [Changing Parameter Store
-            throughput](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-throughput.html).
+            increases the maximum number of supported transactions per second
+            for your account and Region. Increased throughput supports
+            applications and workloads that need concurrent access to multiple
+            parameters. If you experience `ThrottlingException: Rate exceeded`
+            errors, enable higher throughput. For more information, see
+            [Changing Parameter Store
+        throughput](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-throughput.html).
 
         Args:
             plugins:
@@ -6693,19 +6690,20 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
         Warning:
             If you change the KMS key alias for the KMS key used to encrypt a
-            parameter, then you must also update the key alias the parameter uses to
-            reference KMS. Otherwise, `GetParameterHistory` retrieves whatever the
-            original key alias was referencing.
+            parameter, then you must also update the key alias the parameter
+            uses to reference KMS. Otherwise, `GetParameterHistory` retrieves
+            whatever the original key alias was referencing.
+
         Warning:
             This operation is authorized against the `ssm:GetParameterHistory`
             action, not against `ssm:GetParameter`. Because parameter history
             includes every version of a parameter, including the current one, a
             principal who is denied `ssm:GetParameter`, `ssm:GetParameters`, and
             `ssm:GetParametersByPath` but allowed `ssm:GetParameterHistory` can
-            still read the current value. To restrict access to a parameter value,
-            deny every action that can return it. For more information, see [How
-            Parameter Store authorizes parameter
-            retrieval](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-retrieval-authorization.html)
+            still read the current value. To restrict access to a parameter
+            value, deny every action that can return it. For more information,
+            see [How Parameter Store authorizes parameter
+        retrieval](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-retrieval-authorization.html)
             in the *Amazon Web Services Systems Manager User Guide*.
 
         Args:
@@ -6814,14 +6812,15 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Note:
             To get information about a single parameter, you can use the
             GetParameter operation instead.
+
         Warning:
-            This operation is authorized against the `ssm:GetParameters` action, not
-            against `ssm:GetParameter`. Denying `ssm:GetParameter` for a parameter
-            doesn't prevent a principal from retrieving that parameter with this
-            operation. To restrict access to a parameter value, deny every action
-            that can return it. For more information, see [How Parameter Store
-            authorizes parameter
-            retrieval](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-retrieval-authorization.html)
+            This operation is authorized against the `ssm:GetParameters` action,
+            not against `ssm:GetParameter`. Denying `ssm:GetParameter` for a
+            parameter doesn't prevent a principal from retrieving that parameter
+            with this operation. To restrict access to a parameter value, deny
+            every action that can return it. For more information, see [How
+            Parameter Store authorizes parameter
+        retrieval](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-retrieval-authorization.html)
             in the *Amazon Web Services Systems Manager User Guide*.
 
         Parameter names can't contain spaces. The service removes any spaces
@@ -6830,22 +6829,23 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         fails with a `ValidationException` error.
 
         Note:
-            Parameter Store throughput defines the number of API transactions per
-            second (TPS) that Systems Manager can process. This applies to
-            `GetParameter`, `GetParameters`, and `PutParameter` API calls for your
-            Amazon Web Services account and Amazon Web Services Region. By default,
-            Parameter Store is configured with a standard throughput quota suitable
-            for low- to moderate-volume workloads. Applications that retrieve
-            configuration data infrequently or operate at smaller scale can use this
-            default setting without additional cost.
+            Parameter Store throughput defines the number of API transactions
+            per second (TPS) that Systems Manager can process. This applies to
+            `GetParameter`, `GetParameters`, and `PutParameter` API calls for
+            your Amazon Web Services account and Amazon Web Services Region. By
+            default, Parameter Store is configured with a standard throughput
+            quota suitable for low- to moderate-volume workloads. Applications
+            that retrieve configuration data infrequently or operate at smaller
+            scale can use this default setting without additional cost.
 
             For higher-volume workloads, you can enable higher throughput. This
-            increases the maximum number of supported transactions per second for
-            your account and Region. Increased throughput supports applications and
-            workloads that need concurrent access to multiple parameters. If you
-            experience `ThrottlingException: Rate exceeded` errors, enable higher
-            throughput. For more information, see [Changing Parameter Store
-            throughput](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-throughput.html).
+            increases the maximum number of supported transactions per second
+            for your account and Region. Increased throughput supports
+            applications and workloads that need concurrent access to multiple
+            parameters. If you experience `ThrottlingException: Rate exceeded`
+            errors, enable higher throughput. For more information, see
+            [Changing Parameter Store
+        throughput](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-throughput.html).
 
         Args:
             plugins:
@@ -6894,16 +6894,16 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
             This operation is authorized against the `ssm:GetParametersByPath`
             action for the path that you specify in the request. It isn't
             authorized against the individual parameters that it returns, and it
-            isn't authorized against `ssm:GetParameter`. A principal who is allowed
-            to call this operation for the path `/a` with `Recursive` set to `true`
-            receives every parameter under that path, including `/a/b`, even if a
-            policy explicitly denies access to `/a/b`.
+            isn't authorized against `ssm:GetParameter`. A principal who is
+            allowed to call this operation for the path `/a` with `Recursive`
+            set to `true` receives every parameter under that path, including
+            `/a/b`, even if a policy explicitly denies access to `/a/b`.
 
-            To prevent a parameter from being returned by this operation, deny the
-            `ssm:GetParametersByPath` action on every ancestor path that could
-            include the parameter in its results. For more information, see
-            [Restricting access to specific parameters and
-            paths](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html)
+            To prevent a parameter from being returned by this operation, deny
+            the `ssm:GetParametersByPath` action on every ancestor path that
+            could include the parameter in its results. For more information,
+            see [Restricting access to specific parameters and
+        paths](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html)
             in the *Amazon Web Services Systems Manager User Guide*.
 
         Request results are returned on a best-effort basis. If you specify
@@ -7283,29 +7283,21 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Parameter labels have the following requirements and restrictions.
 
         - A version of a parameter can have a maximum of 10 labels.
-
         - You can't attach the same label to different versions of the same
           parameter. For example, if version 1 has the label Production, then
           you can't attach Production to version 2.
-
         - You can move a label from one version of a parameter to another.
-
         - You can't create a label when you create a new parameter. You must
           attach a label to a specific version of a parameter.
-
         - If you no longer want to use a parameter label, then you can either
           delete it or move it to a different version of a parameter.
-
         - A label can have a maximum of 100 characters.
-
         - Labels can contain letters (case sensitive), numbers, periods (.),
           hyphens (-), or underscores (_).
-
         - Labels can't begin with a number, \"`aws`\" or \"`ssm`\" (not case
           sensitive). If a label fails to meet these requirements, then the
           label isn't associated with a parameter and the system displays it in
           the list of InvalidLabels.
-
         - Parameter names can't contain spaces. The service removes any spaces
           specified for the beginning or end of a parameter name. If the
           specified name for a parameter contains spaces between characters, the
@@ -8119,11 +8111,11 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
     ) -> ListDocumentMetadataHistoryOutput:
         """
         Warning:
-            Amazon Web Services Systems Manager Change Manager is no longer open to
-            new customers. Existing customers can continue to use the service as
-            normal. For more information, see [Amazon Web Services Systems Manager
-            Change Manager availability
-            change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
+            Amazon Web Services Systems Manager Change Manager is no longer open
+            to new customers. Existing customers can continue to use the service
+            as normal. For more information, see [Amazon Web Services Systems
+            Manager Change Manager availability
+        change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
 
         Information about approval reviews for a version of a change template in
         Change Manager.
@@ -9303,13 +9295,13 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
           item was applied to the managed node.
 
           Warning:
-            For State Manager associations, this represents the time when
-            compliance status was captured by the Systems Manager service during
-            its internal compliance aggregation workflow, not necessarily when the
-            association was executed on the managed node. State Manager updates
-            compliance information for all associations on an instance whenever
-            any association executes, which may result in multiple associations
-            showing the same execution time.
+              For State Manager associations, this represents the time when
+              compliance status was captured by the Systems Manager service
+              during its internal compliance aggregation workflow, not
+              necessarily when the association was executed on the managed node.
+              State Manager updates compliance information for all associations
+              on an instance whenever any association executes, which may result
+              in multiple associations showing the same execution time.
 
         - Id: The patch, association, or custom compliance ID.
 
@@ -9425,22 +9417,23 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         Create or update a parameter in Parameter Store.
 
         Note:
-            Parameter Store throughput defines the number of API transactions per
-            second (TPS) that Systems Manager can process. This applies to
-            `GetParameter`, `GetParameters`, and `PutParameter` API calls for your
-            Amazon Web Services account and Amazon Web Services Region. By default,
-            Parameter Store is configured with a standard throughput quota suitable
-            for low- to moderate-volume workloads. Applications that retrieve
-            configuration data infrequently or operate at smaller scale can use this
-            default setting without additional cost.
+            Parameter Store throughput defines the number of API transactions
+            per second (TPS) that Systems Manager can process. This applies to
+            `GetParameter`, `GetParameters`, and `PutParameter` API calls for
+            your Amazon Web Services account and Amazon Web Services Region. By
+            default, Parameter Store is configured with a standard throughput
+            quota suitable for low- to moderate-volume workloads. Applications
+            that retrieve configuration data infrequently or operate at smaller
+            scale can use this default setting without additional cost.
 
             For higher-volume workloads, you can enable higher throughput. This
-            increases the maximum number of supported transactions per second for
-            your account and Region. Increased throughput supports applications and
-            workloads that need concurrent access to multiple parameters. If you
-            experience `ThrottlingException: Rate exceeded` errors, enable higher
-            throughput. For more information, see [Changing Parameter Store
-            throughput](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-throughput.html).
+            increases the maximum number of supported transactions per second
+            for your account and Region. Increased throughput supports
+            applications and workloads that need concurrent access to multiple
+            parameters. If you experience `ThrottlingException: Rate exceeded`
+            errors, enable higher throughput. For more information, see
+            [Changing Parameter Store
+        throughput](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-throughput.html).
 
         Args:
             plugins:
@@ -9495,10 +9488,10 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
           To share a parameter, it must be in the advanced parameter tier. For
           information about parameter tiers, see [Managing parameter
-          tiers](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html).
+        tiers](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html).
           For information about changing an existing standard parameter to an
           advanced parameter, see [Changing a standard parameter to an advanced
-          parameter](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html#parameter-store-advanced-parameters-enabling).
+        parameter](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html#parameter-store-advanced-parameters-enabling).
 
           To share a `SecureString` parameter, it must be encrypted with a
           customer managed key, and you must share the key separately through
@@ -9506,43 +9499,43 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
           shared. Parameters encrypted with the default Amazon Web Services
           managed key can be updated to use a customer managed key instead. For
           KMS key definitions, see [KMS
-          concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html)
+        concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html)
           in the *Key Management Service Developer Guide*.
 
           Warning:
-            While you can share a parameter using the Systems Manager
-            `PutResourcePolicy` operation, we recommend using Resource Access
-            Manager (RAM) instead. This is because using `PutResourcePolicy`
-            requires the extra step of promoting the parameter to a standard RAM
-            Resource Share using the RAM
-            [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html)
-            API operation. Otherwise, the parameter won't be returned by the
-            Systems Manager
-            [DescribeParameters](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_DescribeParameters.html)
-            API operation using the `--shared` option.
+              While you can share a parameter using the Systems Manager
+              `PutResourcePolicy` operation, we recommend using Resource Access
+              Manager (RAM) instead. This is because using `PutResourcePolicy`
+              requires the extra step of promoting the parameter to a standard
+              RAM Resource Share using the RAM
+        [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html)
+              API operation. Otherwise, the parameter won't be returned by the
+              Systems Manager
+        [DescribeParameters](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_DescribeParameters.html)
+              API operation using the `--shared` option.
 
-            For more information, see [Sharing a
-            parameter](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html#share)
-            in the *Amazon Web Services Systems Manager User Guide*
+              For more information, see [Sharing a
+        parameter](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html#share)
+              in the *Amazon Web Services Systems Manager User Guide*
 
-        - `Document` -- Shares the document using Resource Access Manager (RAM).
+        - `Document` – Shares the document using Resource Access Manager (RAM).
           For more information about sharing documents, see [Sharing Systems
           Manager
-          documents](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-ssm-sharing.html)
+        documents](https://docs.aws.amazon.com/systems-manager/latest/userguide/documents-ssm-sharing.html)
           in the *Amazon Web Services Systems Manager User Guide*.
 
         Warning:
             While you can share a document using the Systems Manager
             `PutResourcePolicy` operation, we recommend using Resource Access
-            Manager (RAM) instead. Using `PutResourcePolicy` requires an extra step.
-            You must promote the document to a standard RAM Resource Share using the
-            RAM
-            [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html)
+            Manager (RAM) instead. Using `PutResourcePolicy` requires an extra
+            step. You must promote the document to a standard RAM Resource Share
+            using the RAM
+        [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html)
             API operation. Otherwise, the Systems Manager
-            [ListDocuments](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_ListDocuments.html)
+        [ListDocuments](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_ListDocuments.html)
             API operation won't return the document when filtering for shared
             documents. The Amazon Web Services Config
-            [PutRemediationConfigurations](https://docs.aws.amazon.com/config/latest/APIReference/API_PutRemediationConfigurations.html)
+        [PutRemediationConfigurations](https://docs.aws.amazon.com/config/latest/APIReference/API_PutRemediationConfigurations.html)
             API operation also can't use the document.
 
         Args:
@@ -9597,7 +9590,6 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
           permissions for the
           `/ssm/managed-instance/default-ec2-instance-management-role` service
           setting.
-
         - You need the `iam:GetRole` and `iam:PassRole` permissions for the role
           used for Default Host Management Configuration.
 
@@ -9875,9 +9867,9 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         service or a feature of a service. For example, if an Amazon Web
         Services service charges money to the account based on feature or
         service usage, then the Amazon Web Services service team might create a
-        default setting of \"false\". This means the user can't use this
-        feature unless they change the setting to \"true\" and intentionally opt
-        in for a paid feature.
+        default setting of \"false\". This means the user can't use this feature
+        unless they change the setting to \"true\" and intentionally opt in for a
+        paid feature.
 
         Services map a `SettingId` object to a setting value. Amazon Web
         Services services teams define the default value for a `SettingId`. You
@@ -9933,9 +9925,9 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         sessions.
 
         Note:
-            This command is primarily for use by client machines to automatically
-            reconnect during intermittent network issues. It isn't intended for any
-            other use.
+            This command is primarily for use by client machines to
+            automatically reconnect during intermittent network issues. It isn't
+            intended for any other use.
 
         Args:
             plugins:
@@ -10188,11 +10180,11 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
     ) -> StartChangeRequestExecutionOutput:
         """
         Warning:
-            Amazon Web Services Systems Manager Change Manager is no longer open to
-            new customers. Existing customers can continue to use the service as
-            normal. For more information, see [Amazon Web Services Systems Manager
-            Change Manager availability
-            change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
+            Amazon Web Services Systems Manager Change Manager is no longer open
+            to new customers. Existing customers can continue to use the service
+            as normal. For more information, see [Amazon Web Services Systems
+            Manager Change Manager availability
+        change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
 
         Creates a change request for Change Manager. The Automation runbooks
         specified in the change request run only after all required approvals
@@ -10286,16 +10278,16 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         open a WebSocket connection for sending input and receiving outputs.
 
         Note:
-            Amazon Web Services CLI usage: `start-session` is an interactive command
-            that requires the Session Manager plugin to be installed on the client
-            machine making the call. For information, see [Install the Session
-            Manager plugin for the Amazon Web Services
-            CLI](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html)
+            Amazon Web Services CLI usage: `start-session` is an interactive
+            command that requires the Session Manager plugin to be installed on
+            the client machine making the call. For information, see [Install
+            the Session Manager plugin for the Amazon Web Services
+        CLI](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html)
             in the *Amazon Web Services Systems Manager User Guide*.
 
-            Amazon Web Services Tools for PowerShell usage: Start-SSMSession isn't
-            currently supported by Amazon Web Services Tools for PowerShell on
-            Windows local machines.
+            Amazon Web Services Tools for PowerShell usage: Start-SSMSession
+            isn't currently supported by Amazon Web Services Tools for
+            PowerShell on Windows local machines.
 
         Args:
             plugins:
@@ -10483,12 +10475,15 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         granted permission to call the DescribeAssociation API operation. If you
         don't have permission to call `DescribeAssociation`, then you receive
         the following error:
-        `An error occurred (AccessDeniedException) when calling the UpdateAssociation operation: User: ``<user_arn>`{=html}` isn't authorized to perform: ssm:DescribeAssociation on resource: ``<resource_arn>`{=html}
+        `An error occurred (AccessDeniedException) when calling the
+        UpdateAssociation operation: User: <user_arn> isn't authorized to
+        perform: ssm:DescribeAssociation on resource: <resource_arn>`
 
         Warning:
-            When you update an association, the association immediately runs against
-            the specified targets. You can add the `ApplyOnlyAtCronInterval`
-            parameter to run the association during the next schedule run.
+            When you update an association, the association immediately runs
+            against the specified targets. You can add the
+            `ApplyOnlyAtCronInterval` parameter to run the association during
+            the next schedule run.
 
         Args:
             plugins:
@@ -10665,8 +10660,8 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
         Note:
             If you change a document version for a State Manager association,
-            Systems Manager immediately runs the association unless you previously
-            specifed the `apply-only-at-cron-interval` parameter.
+            Systems Manager immediately runs the association unless you
+            previously specifed the `apply-only-at-cron-interval` parameter.
 
         Args:
             plugins:
@@ -10709,11 +10704,11 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
     ) -> UpdateDocumentMetadataOutput:
         """
         Warning:
-            Amazon Web Services Systems Manager Change Manager is no longer open to
-            new customers. Existing customers can continue to use the service as
-            normal. For more information, see [Amazon Web Services Systems Manager
-            Change Manager availability
-            change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
+            Amazon Web Services Systems Manager Change Manager is no longer open
+            to new customers. Existing customers can continue to use the service
+            as normal. For more information, see [Amazon Web Services Systems
+            Manager Change Manager availability
+        change](https://docs.aws.amazon.com/systems-manager/latest/userguide/change-manager-availability-change.html).
 
         Updates information related to approval reviews for a specific version
         of a change template in Change Manager.
@@ -10762,13 +10757,13 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         modified.
 
         Note:
-            The value you specify for `Duration` determines the specific end time
-            for the maintenance window based on the time it begins. No maintenance
-            window tasks are permitted to start after the resulting endtime minus
-            the number of hours you specify for `Cutoff`. For example, if the
-            maintenance window starts at 3 PM, the duration is three hours, and the
-            value you specify for `Cutoff` is one hour, no maintenance window tasks
-            can start after 5 PM.
+            The value you specify for `Duration` determines the specific end
+            time for the maintenance window based on the time it begins. No
+            maintenance window tasks are permitted to start after the resulting
+            endtime minus the number of hours you specify for `Cutoff`. For
+            example, if the maintenance window starts at 3 PM, the duration is
+            three hours, and the value you specify for `Cutoff` is one hour, no
+            maintenance window tasks can start after 5 PM.
 
         Args:
             plugins:
@@ -10814,15 +10809,10 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         the following:
 
         - Name
-
         - Description
-
         - Owner
-
         - IDs for an ID target
-
         - Tags for a Tag target
-
         - From any supported tag type to another. The three supported tag types
           are ID target, Tag target, and resource group. For more information,
           see Target.
@@ -10875,24 +10865,19 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
 
         - `TaskARN`. For example, you can change a `RUN_COMMAND` task from
           `AWS-RunPowerShellScript` to `AWS-RunShellScript`.
-
         - `ServiceRoleArn`
-
         - `TaskInvocationParameters`
-
         - `Priority`
-
         - `MaxConcurrency`
-
         - `MaxErrors`
 
         Note:
             One or more targets must be specified for maintenance window Run
             Command-type tasks. Depending on the task, targets are optional for
             other maintenance window task types (Automation, Lambda, and Step
-            Functions). For more information about running tasks that don't specify
-            targets, see [Registering maintenance window tasks without
-            targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
+            Functions). For more information about running tasks that don't
+            specify targets, see [Registering maintenance window tasks without
+        targets](https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows-targetless-tasks.html)
             in the *Amazon Web Services Systems Manager User Guide*.
 
         If the value for a parameter in `UpdateMaintenanceWindowTask` is null,
@@ -10902,13 +10887,14 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         specified are set to null.
 
         Warning:
-            When you update a maintenance window task that has options specified in
-            `TaskInvocationParameters`, you must provide again all the
-            `TaskInvocationParameters` values that you want to retain. The values
-            you don't specify again are removed. For example, suppose that when you
-            registered a Run Command task, you specified `TaskInvocationParameters`
-            values for `Comment`, `NotificationConfig`, and `OutputS3BucketName`. If
-            you update the maintenance window task and specify only a different
+            When you update a maintenance window task that has options specified
+            in `TaskInvocationParameters`, you must provide again all the
+            `TaskInvocationParameters` values that you want to retain. The
+            values you don't specify again are removed. For example, suppose
+            that when you registered a Run Command task, you specified
+            `TaskInvocationParameters` values for `Comment`,
+            `NotificationConfig`, and `OutputS3BucketName`. If you update the
+            maintenance window task and specify only a different
             `OutputS3BucketName` value, the values for `Comment` and
             `NotificationConfig` are removed.
 
@@ -11096,8 +11082,8 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         are left unchanged.
 
         Note:
-            For information about valid key-value pairs in `PatchFilters` for each
-            supported operating system type, see PatchFilter.
+            For information about valid key-value pairs in `PatchFilters` for
+            each supported operating system type, see PatchFilter.
 
         Args:
             plugins:
@@ -11140,17 +11126,17 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
     ) -> UpdateResourceDataSyncOutput:
         """
         Update a resource data sync. After you create a resource data sync for a
-        Region, you can't change the account options for that sync. For
-        example, if you create a sync in the us-east-2 (Ohio) Region and you
-        choose the `Include only the current account` option, you can't edit
-        that sync later and choose the
+        Region, you can't change the account options for that sync. For example,
+        if you create a sync in the us-east-2 (Ohio) Region and you choose the
+        `Include only the current account` option, you can't edit that sync
+        later and choose the
         `Include all accounts from my Organizations configuration` option.
         Instead, you must delete the first resource data sync, and create a new
         one.
 
         Note:
-            This API operation only supports a resource data sync that was created
-            with a SyncFromSource `SyncType`.
+            This API operation only supports a resource data sync that was
+            created with a SyncFromSource `SyncType`.
 
         Args:
             plugins:
@@ -11197,9 +11183,9 @@ class AsyncSSMClient(AsyncAwsClient[AsyncSSMConfig]):
         service or a feature of a service. For example, if an Amazon Web
         Services service charges money to the account based on feature or
         service usage, then the Amazon Web Services service team might create a
-        default setting of \"false\". This means the user can't use this
-        feature unless they change the setting to \"true\" and intentionally opt
-        in for a paid feature.
+        default setting of \"false\". This means the user can't use this feature
+        unless they change the setting to \"true\" and intentionally opt in for a
+        paid feature.
 
         Services map a `SettingId` object to a setting value. Amazon Web
         Services services teams define the default value for a `SettingId`. You

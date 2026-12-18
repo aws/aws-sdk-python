@@ -18,7 +18,6 @@ _lUT = "lastUpdatedTime"
 _FAILED = "FAILED"
 _sm = "smithy.api#default"
 _k = "key"
-_smi = "smithy.api#required"
 _v = "value"
 _n = "name"
 _t = "timestamp"
@@ -41,13 +40,13 @@ _smith = "smithy.api#output"
 _dS = "dataSource"
 _i = "identifier"
 _cT = "creationTime"
-_S_ = "S3"
+_id = "id"
+_de = "delivery"
 _lSN = "logStreamName"
 _lTN = "lookupTableName"
 _tB = "tableBody"
 _qI = "queryId"
 _lTA = "lookupTableArn"
-_dI = "destinationIdentifier"
 _qL = "queryLanguage"
 _qS = "queryString"
 _lGI = "logGroupIdentifiers"
@@ -69,16 +68,21 @@ _sta = "status"
 _nT = "nextToken"
 _li = "limit"
 _aPc = "accessPolicy"
-_eM = "errorMessage"
 _mR = "maxResults"
 _sBi = "sizeBytes"
 _bS = "bytesScanned"
+_Fi = "Field"
 _iT = "ingestionTime"
 _sTt = "startTime"
 _eTn = "endTime"
 _sFH = "startFromHead"
 _un = "unmask"
 _ev = "events"
+_GDI = "GetDeliveryInput"
+_cGDR = "com.amazonaws.cloudwatchlogs#GetDeliveryRequest"
+_GDO = "GetDeliveryOutput"
+_cGDRo = "com.amazonaws.cloudwatchlogs#GetDeliveryResponse"
+_GD = "GetDelivery"
 _GDDI = "GetDeliveryDestinationInput"
 _cGDDR = "com.amazonaws.cloudwatchlogs#GetDeliveryDestinationRequest"
 _GDDO = "GetDeliveryDestinationOutput"
@@ -236,11 +240,6 @@ _GSQHMR = "GetScheduledQueryHistoryMaxResults"
 _GSQHI = "GetScheduledQueryHistoryInput"
 _cGSQHR = "com.amazonaws.cloudwatchlogs#GetScheduledQueryHistoryRequest"
 _eS = "executionStatuses"
-_SQDT = "ScheduledQueryDestinationType"
-_LT_ = "LOOKUP_TABLE"
-_SQDc = "ScheduledQueryDestination"
-_dTe = "destinationType"
-_pIr = "processedIdentifier"
 _GSQHO = "GetScheduledQueryHistoryOutput"
 _cGSQHRo = "com.amazonaws.cloudwatchlogs#GetScheduledQueryHistoryResponse"
 _tH = "triggerHistory"
@@ -251,6 +250,42 @@ _lF = "logFields"
 _GLF = "GetLogFields"
 
 INTEGRATION_NAME: StaticSchema = (3, n0, _IN, 0)
+
+FIELD: StaticSchema = (3, n0, _Fi, 0)
+
+GET_DELIVERY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GDI,
+    {_sSI: _cGDR, _smit: None},
+    (_id,),
+    ((lambda: schemas.DELIVERY_ID, 1),),
+)
+
+GET_DELIVERY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GDO,
+    {_sSI: _cGDRo, _smith: None},
+    (_de,),
+    ((lambda: schemas.DELIVERY, 0),),
+)
+
+GET_DELIVERY: StaticOperationSchema = (
+    23,
+    n0,
+    _GD,
+    0,
+    GET_DELIVERY_INPUT,
+    GET_DELIVERY_OUTPUT,
+    (
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 GET_DELIVERY_DESTINATION_INPUT: StaticSchema = (
     18,
@@ -731,7 +766,7 @@ LOG_GROUP_FIELD: StaticSchema = (
     _LGF,
     0,
     (_n, _pe),
-    ((lambda: schemas.FIELD, 0), (PERCENTAGE, {_sm: 0})),
+    ((FIELD, 0), (PERCENTAGE, {_sm: 0})),
 )
 
 LOG_GROUP_FIELD_LIST: StaticSchema = (16, n0, _LGFL, 0, (_me,), ((LOG_GROUP_FIELD, 0),))
@@ -831,7 +866,7 @@ LOG_RECORD: StaticSchema = (
     _LR,
     0,
     (_k, _v),
-    ((lambda: schemas.FIELD, 0), (lambda: schemas.VALUE, 0)),
+    ((FIELD, 0), (lambda: schemas.VALUE, 0)),
 )
 
 GET_LOOKUP_TABLE_INPUT: StaticSchema = (
@@ -928,7 +963,7 @@ RESULT_FIELD: StaticSchema = (
     _RFes,
     0,
     (_fiel, _v),
-    ((lambda: schemas.FIELD, 0), (lambda: schemas.VALUE, 0)),
+    ((FIELD, 0), (lambda: schemas.VALUE, 0)),
 )
 
 RESULT_ROWS: StaticSchema = (16, n0, _RRe, 0, (_me,), ((RESULT_FIELD, 0),))
@@ -1075,29 +1110,5 @@ GET_SCHEDULED_QUERY_HISTORY: StaticOperationSchema = (
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.VALIDATION_EXCEPTION,
-    ),
-)
-
-SCHEDULED_QUERY_DESTINATION_TYPE: StaticSchema = (
-    14,
-    n0,
-    _SQDT,
-    0,
-    (_S_, _LT_),
-    ((-1, {_sV: _S_}), (-1, {_sV: _LT_})),
-)
-
-SCHEDULED_QUERY_DESTINATION: StaticSchema = (
-    18,
-    n0,
-    _SQDc,
-    0,
-    (_dTe, _dI, _sta, _pIr, _eM),
-    (
-        (SCHEDULED_QUERY_DESTINATION_TYPE, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.ACTION_STATUS, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
     ),
 )

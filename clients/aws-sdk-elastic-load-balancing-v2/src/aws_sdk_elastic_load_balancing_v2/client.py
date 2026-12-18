@@ -100,12 +100,10 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
     Balancers, and Classic Load Balancers. This reference covers the
     following load balancer types:
 
-    - Application Load Balancer - Operates at the application layer
-      (layer 7) and supports HTTP and HTTPS.
-
+    - Application Load Balancer - Operates at the application layer (layer
+    7) and supports HTTP and HTTPS.
     - Network Load Balancer - Operates at the transport layer (layer 4) and
       supports TCP, TLS, UDP, and QUIC.
-
     - Gateway Load Balancer - Operates at the network layer (layer 3).
 
     For more information, see the [Elastic Load Balancing User
@@ -288,13 +286,11 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
         For more information, see the following:
 
         - [Listeners for your Application Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html)
-
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html)
         - [Listeners for your Network Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html)
-
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html)
         - [Listeners for your Gateway Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-listeners.html)
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-listeners.html)
 
         This operation is idempotent, which means that it completes at most one
         time. If you attempt to create multiple listeners with the same
@@ -345,13 +341,11 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
         For more information, see the following:
 
         - [Application Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html)
-
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html)
         - [Network Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html)
-
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html)
         - [Gateway Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-load-balancers.html)
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-load-balancers.html)
 
         This operation is idempotent, which means that it completes at most one
         time. If you attempt to create multiple load balancers with the same
@@ -455,13 +449,11 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
         For more information, see the following:
 
         - [Target groups for your Application Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html)
-
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html)
         - [Target groups for your Network Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html)
-
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html)
         - [Target groups for your Gateway Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html)
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html)
 
         This operation is idempotent, which means that it completes at most one
         time. If you attempt to create multiple target groups with the same
@@ -835,15 +827,13 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
         For more information, see the following:
 
         - [Deregistration
-          delay](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#deregistration-delay)
+        delay](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#deregistration-delay)
           in the *Application Load Balancers User Guide*
-
         - [Deregistration
-          delay](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#deregistration-delay)
+        delay](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html#deregistration-delay)
           in the *Network Load Balancers User Guide*
-
         - [Deregistration
-          delay](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/edit-target-group-attributes.html#deregistration-delay)
+        delay](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/edit-target-group-attributes.html#deregistration-delay)
           in the *Gateway Load Balancers User Guide*
 
         Note: If the specified target does not exist, the action returns
@@ -895,13 +885,11 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
         For more information, see the following:
 
         - [Quotas for your Application Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-limits.html)
-
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-limits.html)
         - [Quotas for your Network Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-limits.html)
-
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-limits.html)
         - [Quotas for your Gateway Load
-          Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/quotas-limits.html)
+        Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/quotas-limits.html)
 
         Args:
             plugins:
@@ -1320,15 +1308,13 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
         For more information, see the following:
 
         - [Load balancer
-          attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html#load-balancer-attributes)
+        attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html#load-balancer-attributes)
           in the *Application Load Balancers Guide*
-
         - [Load balancer
-          attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html#load-balancer-attributes)
+        attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html#load-balancer-attributes)
           in the *Network Load Balancers Guide*
-
         - [Load balancer
-          attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-load-balancers.html#load-balancer-attributes)
+        attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/gateway-load-balancers.html#load-balancer-attributes)
           in the *Gateway Load Balancers Guide*
 
         Args:
@@ -1895,15 +1881,13 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
         For more information, see the following:
 
         - [Target group
-          attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-attributes)
+        attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#target-group-attributes)
           in the *Application Load Balancers Guide*
-
         - [Target group
-          attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#target-group-attributes)
+        attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html#target-group-attributes)
           in the *Network Load Balancers Guide*
-
         - [Target group
-          attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html#target-group-attributes)
+        attributes](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html#target-group-attributes)
           in the *Gateway Load Balancers Guide*
 
         Args:
@@ -3118,13 +3102,11 @@ class ElasticLoadBalancingv2Client(AwsClient[ElasticLoadBalancingv2Config]):
         For more information, see the following:
 
         - [Register targets for your Application Load
-          Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-register-targets.html)
-
+        Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-register-targets.html)
         - [Register targets for your Network Load
-          Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-register-targets.html)
-
+        Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-register-targets.html)
         - [Register targets for your Gateway Load
-          Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-group-register-targets.html)
+        Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-group-register-targets.html)
 
         Args:
             plugins:

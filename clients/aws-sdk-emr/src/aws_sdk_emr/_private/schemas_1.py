@@ -9,10 +9,10 @@ from . import schemas
 
 n0 = "com.amazonaws.emr"
 _EM = "ErrorMessage"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _sV = "smithy.api#enumValue"
 _CONTINUE = "CONTINUE"
@@ -182,7 +182,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
 _CSSM = "CreateStudioSessionMapping"
 _UP = "UsernamePassword"
-_smith = "smithy.api#sensitive"
 _Us = "Username"
 _Pas = "Password"
 _Cr = "Credentials"
@@ -546,9 +545,9 @@ CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _CE,
     {
+        _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
         _s: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),

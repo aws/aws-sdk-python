@@ -19,6 +19,7 @@ _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
 _Id = "Identifier"
+_CA = "ClusterArn"
 _Na = "Name"
 _HCN = "HubContentName"
 _ICn = "InferenceComponents"
@@ -43,7 +44,6 @@ _HCT = "HubContentType"
 _MRa = "MaxResults"
 _NTe = "NextToken"
 _MVine = "MinVersion"
-_JNo = "JobName"
 _EPJS = "EdgePackagingJobStatus"
 _DFSe = "DeviceFleetSummaries"
 _DSevic = "DeviceSummaries"
@@ -52,13 +52,13 @@ _EPJSdg = "EdgePackagingJobSummaries"
 _ESxper = "ExperimentSummaries"
 _FGSea = "FeatureGroupSummaries"
 _FDSlo = "FlowDefinitionSummaries"
+_CA__ = "CLUSTER_ARN"
 _GIGSlo = "GlobalInferenceGatewaySummaries"
 _HTUSum = "HumanTaskUiSummaries"
 _HPTJSyper = "HyperParameterTuningJobSummaries"
 _Ima = "Images"
 _IVma = "ImageVersions"
 _IRJn = "InferenceRecommendationsJobs"
-_STte = "StepType"
 _SOo = "SortOrder"
 _CAreated = "CreatedAfter"
 _CBr = "CreatedBefore"
@@ -69,6 +69,13 @@ _CTB = "CreationTimeBefore"
 _LMTA = "LastModifiedTimeAfter"
 _LMTB = "LastModifiedTimeBefore"
 _Filte = "Filters"
+_SQB = "SortQuotaBy"
+_LCQI = "ListComputeQuotasInput"
+_cLCQR = "com.amazonaws.sagemaker#ListComputeQuotasRequest"
+_LCQO = "ListComputeQuotasOutput"
+_cLCQRo = "com.amazonaws.sagemaker#ListComputeQuotasResponse"
+_CQSo = "ComputeQuotaSummaries"
+_LCQ = "ListComputeQuotas"
 _SCB = "SortContextsBy"
 _LCIist = "ListContextsInput"
 _cLCRomam = "com.amazonaws.sagemaker#ListContextsRequest"
@@ -214,12 +221,53 @@ _MPVAE = "ModelPackageVersionArnEquals"
 _LIRJO = "ListInferenceRecommendationsJobsOutput"
 _cLIRJRo = "com.amazonaws.sagemaker#ListInferenceRecommendationsJobsResponse"
 _LIRJ = "ListInferenceRecommendationsJobs"
-_LIRJSI = "ListInferenceRecommendationsJobStepsInput"
-_cLIRJSR = "com.amazonaws.sagemaker#ListInferenceRecommendationsJobStepsRequest"
-_LIRJSO = "ListInferenceRecommendationsJobStepsOutput"
-_cLIRJSRo = "com.amazonaws.sagemaker#ListInferenceRecommendationsJobStepsResponse"
-_Ste = "Steps"
-_LIRJS = "ListInferenceRecommendationsJobSteps"
+
+SORT_QUOTA_BY: StaticSchema = (
+    14,
+    n0,
+    _SQB,
+    0,
+    (_NAME, _CT__, _STATUS, _CA__),
+    ((-1, {_sV: _Na}), (-1, {_sV: _CT}), (-1, {_sV: _S}), (-1, {_sV: _CA})),
+)
+
+LIST_COMPUTE_QUOTAS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LCQI,
+    {_sSI: _cLCQR, _sm: None},
+    (_CAreated, _CBr, _NCa, _S, _CA, _SBo, _SOo, _NTe, _MRa),
+    (
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.ENTITY_NAME, 0),
+        (lambda: schemas.SCHEDULER_RESOURCE_STATUS, 0),
+        (lambda: schemas.CLUSTER_ARN, 0),
+        (SORT_QUOTA_BY, 0),
+        (lambda: schemas.SORT_ORDER, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+    ),
+)
+
+LIST_COMPUTE_QUOTAS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LCQO,
+    {_sSI: _cLCQRo, _smi: None},
+    (_CQSo, _NTe),
+    ((lambda: schemas.COMPUTE_QUOTA_SUMMARY_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
+)
+
+LIST_COMPUTE_QUOTAS: StaticOperationSchema = (
+    23,
+    n0,
+    _LCQ,
+    0,
+    LIST_COMPUTE_QUOTAS_INPUT,
+    LIST_COMPUTE_QUOTAS_OUTPUT,
+    (),
+)
 
 SORT_CONTEXTS_BY: StaticSchema = (
     14,
@@ -1276,41 +1324,4 @@ LIST_INFERENCE_RECOMMENDATIONS_JOBS: StaticOperationSchema = (
     LIST_INFERENCE_RECOMMENDATIONS_JOBS_INPUT,
     LIST_INFERENCE_RECOMMENDATIONS_JOBS_OUTPUT,
     (),
-)
-
-LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LIRJSI,
-    {_sSI: _cLIRJSR, _sm: None},
-    (_JNo, _S, _STte, _MRa, _NTe),
-    (
-        (lambda: schemas.RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.RECOMMENDATION_JOB_STATUS, 0),
-        (lambda: schemas.RECOMMENDATION_STEP_TYPE, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LIRJSO,
-    {_sSI: _cLIRJSRo, _smi: None},
-    (_Ste, _NTe),
-    (
-        (lambda: schemas.INFERENCE_RECOMMENDATIONS_JOB_STEPS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS: StaticOperationSchema = (
-    23,
-    n0,
-    _LIRJS,
-    0,
-    LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_INPUT,
-    LIST_INFERENCE_RECOMMENDATIONS_JOB_STEPS_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
 )

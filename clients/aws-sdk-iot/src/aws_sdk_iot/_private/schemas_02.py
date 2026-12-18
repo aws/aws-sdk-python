@@ -15,7 +15,6 @@ _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
@@ -38,8 +37,6 @@ _pN = "policyName"
 _DEFAULT = "DEFAULT"
 _IP = "IN_PROGRESS"
 _de = "description"
-_LEE = "LimitExceededException"
-_PT = "PolicyTarget"
 _APIt = "AttachPolicyInput"
 _cAPR = "com.amazonaws.iot#AttachPolicyRequest"
 _targ = "target"
@@ -262,36 +259,20 @@ _cDr = "creationDate"
 _lMD = "lastModifiedDate"
 _sD = "signingDisabled"
 _eCFH = "enableCachingForHttp"
-_RC = "ReasonCode"
-_CRT = "ClientRequestToken"
 _CPe = "CertificatePem"
 _CVE = "CertificateValidationException"
 _TSa = "TargetSelection"
 _CONTINUOUS = "CONTINUOUS"
 _SNAPSHOT = "SNAPSHOT"
-_LL = "LogLevel"
-_DEBUG = "DEBUG"
-_INFO = "INFO"
-_ERROR = "ERROR"
-_WARN = "WARN"
-_DISABLED = "DISABLED"
 _MAA = "MitigationActionArn"
 _PD = "PolicyDocument"
 _IDV = "IsDefaultVersion"
 _TACN = "TargetAuditCheckNames"
 _TTNh = "ThingTypeName"
 _TI = "ThingId"
-
-LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _LEE,
-    {_smith: _c, _sE: 410},
-    (_me,),
-    ((lambda: schemas.ERROR_MESSAGE2, 0),),
-)
-
-POLICY_TARGET: StaticSchema = (3, n0, _PT, 0)
+_Ve = "Version"
+_GI = "GenerationId"
+_Mes = "Message"
 
 ATTACH_POLICY_INPUT: StaticSchema = (
     18,
@@ -299,7 +280,7 @@ ATTACH_POLICY_INPUT: StaticSchema = (
     _APIt,
     {_sSI: _cAPR, _smi: None},
     (_pN, _targ),
-    ((lambda: schemas.POLICY_NAME, 9), (POLICY_TARGET, 1)),
+    ((lambda: schemas.POLICY_NAME, 9), (lambda: schemas.POLICY_TARGET, 1)),
 )
 
 ATTACH_POLICY_OUTPUT: StaticSchema = (18, n0, _APO, {_sSI: _sU, _smit: None})
@@ -318,7 +299,7 @@ ATTACH_POLICY: StaticOperationSchema = (
     (
         lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
-        LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
@@ -354,7 +335,7 @@ ATTACH_PRINCIPAL_POLICY: StaticOperationSchema = (
     (
         lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
-        LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
@@ -399,7 +380,7 @@ ATTACH_SECURITY_PROFILE: StaticOperationSchema = (
     (
         lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
-        LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
         lambda: schemas.VERSION_CONFLICT_EXCEPTION,
@@ -1102,10 +1083,6 @@ AUTHORIZER_DESCRIPTION: StaticSchema = (
     ),
 )
 
-REASON_CODE: StaticSchema = (3, n0, _RC, 0)
-
-CLIENT_REQUEST_TOKEN: StaticSchema = (3, n0, _CRT, 0)
-
 CERTIFICATE_PEM: StaticSchema = (3, n0, _CPe, 0)
 
 CERTIFICATE_VALIDATION_EXCEPTION: StaticSchema = (
@@ -1126,21 +1103,6 @@ TARGET_SELECTION: StaticSchema = (
     ((-1, {_sV: _CONTINUOUS}), (-1, {_sV: _SNAPSHOT})),
 )
 
-LOG_LEVEL: StaticSchema = (
-    14,
-    n0,
-    _LL,
-    0,
-    (_DEBUG, _INFO, _ERROR, _WARN, _DISABLED),
-    (
-        (-1, {_sV: _DEBUG}),
-        (-1, {_sV: _INFO}),
-        (-1, {_sV: _ERROR}),
-        (-1, {_sV: _WARN}),
-        (-1, {_sV: _DISABLED}),
-    ),
-)
-
 MITIGATION_ACTION_ARN: StaticSchema = (3, n0, _MAA, 0)
 
 POLICY_DOCUMENT: StaticSchema = (3, n0, _PD, 0)
@@ -1159,3 +1121,9 @@ TARGET_AUDIT_CHECK_NAMES: StaticSchema = (
 THING_TYPE_NAME: StaticSchema = (3, n0, _TTNh, 0)
 
 THING_ID: StaticSchema = (3, n0, _TI, 0)
+
+VERSION: StaticSchema = (8, n0, _Ve, {_sm: 0})
+
+GENERATION_ID: StaticSchema = (3, n0, _GI, 0)
+
+MESSAGE: StaticSchema = (3, n0, _Mes, 0)

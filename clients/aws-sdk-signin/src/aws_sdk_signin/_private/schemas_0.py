@@ -41,7 +41,6 @@ _e = "error"
 _sm = "smithy.api#required"
 _m = "message"
 _AT = "AccessToken"
-_smi = "smithy.api#sensitive"
 _aKI = "accessKeyId"
 _sN = "smithy.api#jsonName"
 _sAK = "secretAccessKey"
@@ -76,8 +75,8 @@ _RNFE = "ResourceNotFoundException"
 _TMRE = "TooManyRequestsError"
 _VE = "ValidationException"
 _BRS = "BatchRevokeSessions"
-_sCP = "smithy.rules#staticContextParams"
 _smithy = "smithy.api#http"
+_sCP = "smithy.rules#staticContextParams"
 _BTEI = "BearerTokenExpiresIn"
 _BTT = "BearerTokenType"
 _CCGT = "ClientCredentialsGrantType"
@@ -126,7 +125,6 @@ _rT = "refreshToken"
 _COATI = "CreateOAuth2TokenInput"
 _cCOATR = "com.amazonaws.signin#CreateOAuth2TokenRequest"
 _tI = "tokenInput"
-_sP = "smithy.api#httpPayload"
 _EI = "ExpiresIn"
 _IT = "IdToken"
 _TT = "TokenType"
@@ -290,8 +288,8 @@ BATCH_REVOKE_SESSIONS: StaticOperationSchema = (
     n0,
     _BRS,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType({"method": "POST", "uri": "/batch-revoke-sessions"}),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": True})}),
     },
     BATCH_REVOKE_SESSIONS_INPUT,
     BATCH_REVOKE_SESSIONS_OUTPUT,
@@ -426,10 +424,10 @@ CREATE_BEARER_TOKEN: StaticOperationSchema = (
     n0,
     _CBT,
     {
-        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v1/token?x-amz-token-request-type=bearer"}
         ),
+        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
     },
     CREATE_BEARER_TOKEN_INPUT,
     CREATE_BEARER_TOKEN_OUTPUT,
@@ -488,8 +486,8 @@ CREATE_O_AUTH2_TOKEN: StaticOperationSchema = (
     n0,
     _COAT,
     {
-        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": False})}),
         _smithy: MappingProxyType({"method": "POST", "uri": "/v1/token"}),
+        _sCP: MappingProxyType({"IsControlPlane": MappingProxyType({"value": False})}),
     },
     CREATE_O_AUTH2_TOKEN_INPUT,
     CREATE_O_AUTH2_TOKEN_OUTPUT,
@@ -549,10 +547,10 @@ CREATE_O_AUTH2_TOKEN_WITH_IAM: StaticOperationSchema = (
     n0,
     _COATWIAM,
     {
-        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {"method": "POST", "uri": "/v1/token?x-amz-client-auth-method=iam"}
         ),
+        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
     },
     CREATE_O_AUTH2_TOKEN_WITH_IAM_INPUT,
     CREATE_O_AUTH2_TOKEN_WITH_IAM_OUTPUT,
@@ -614,13 +612,13 @@ CREATE_O_AUTH2_TOKEN_WITH_TOKEN_EXCHANGE: StaticOperationSchema = (
     n0,
     _COATWTE,
     {
-        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
         _smithy: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/v1/token?x-amz-oauth-token-method=token-exchange",
             }
         ),
+        _sCP: MappingProxyType({"IsOAuthEndpoint": MappingProxyType({"value": True})}),
     },
     CREATE_O_AUTH2_TOKEN_WITH_TOKEN_EXCHANGE_INPUT,
     CREATE_O_AUTH2_TOKEN_WITH_TOKEN_EXCHANGE_OUTPUT,

@@ -930,8 +930,6 @@ AI_BENCHMARK_ENDPOINT: StaticSchema = (
     ),
 )
 
-AI_BENCHMARK_JOB_ARN: StaticSchema = (3, n0, _AIBJA, 0)
-
 AI_BENCHMARK_JOB_STATUS: StaticSchema = (
     14,
     n0,
@@ -955,7 +953,7 @@ AI_BENCHMARK_JOB_SUMMARY: StaticSchema = (
     (_AIBJN, _AIBJA, _AIBJS, _CT, _ETn, _AIWCN),
     (
         (lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),
-        (AI_BENCHMARK_JOB_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.AI_BENCHMARK_JOB_ARN, {_sO: None, _s: None}),
         (AI_BENCHMARK_JOB_STATUS, {_sO: None, _s: None}),
         (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
         (lambda: schemas.TIMESTAMP, 0),

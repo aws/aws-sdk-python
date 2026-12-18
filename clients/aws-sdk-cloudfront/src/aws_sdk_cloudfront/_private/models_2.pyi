@@ -110,18 +110,15 @@ class OriginAccessControlSummary(_SerdeShape):
     authentication information to). This field can have one of the following
     values:
 
-    - `never` -- CloudFront doesn't sign any origin requests.
-
-    - `always` -- CloudFront signs all origin requests, overwriting the
+    - `never` – CloudFront doesn't sign any origin requests.
+    - `always` – CloudFront signs all origin requests, overwriting the
       `Authorization` header from the viewer request if necessary.
-
-    - `no-override` -- If the viewer request doesn't contain the
+    - `no-override` – If the viewer request doesn't contain the
       `Authorization` header, CloudFront signs the origin request. If the
-      viewer request contains the `Authorization` header, CloudFront
-      doesn't sign the origin request, but instead passes along the
-      `Authorization` header that it received in the viewer request.
-
-    - `always-amz-auth` -- CloudFront signs all origin requests with Amazon
+      viewer request contains the `Authorization` header, CloudFront doesn't
+      sign the origin request, but instead passes along the `Authorization`
+      header that it received in the viewer request.
+    - `always-amz-auth` – CloudFront signs all origin requests with Amazon
       authentication headers, and forwards the viewer's `Authorization`
       header to the origin if one is present. This value is only valid with
       Lambda-Web origins.
@@ -346,10 +343,8 @@ class OriginRequestPolicy(_SerdeShape):
 
     - The request body and the URL path (without the domain name) from the
       viewer request.
-
     - The headers that CloudFront automatically includes in every origin
       request, including `Host`, `User-Agent`, and `X-Amz-Cf-Id`.
-
     - All HTTP headers, cookies, and URL query strings that are specified in
       the cache policy or the origin request policy. These can include items
       from the viewer request and, in the case of headers, additional ones
@@ -394,10 +389,8 @@ class OriginRequestPolicyConfig(_SerdeShape):
 
     - The request body and the URL path (without the domain name) from the
       viewer request.
-
     - The headers that CloudFront automatically includes in every origin
       request, including `Host`, `User-Agent`, and `X-Amz-Cf-Id`.
-
     - All HTTP headers, cookies, and URL query strings that are specified in
       the cache policy or the origin request policy. These can include items
       from the viewer request and, in the case of headers, additional ones
@@ -477,19 +470,16 @@ class OriginRequestPolicyCookiesConfig(_SerdeShape):
     Determines whether cookies in viewer requests are included in requests
     that CloudFront sends to the origin. Valid values are:
 
-    - `none` -- No cookies in viewer requests are included in requests that
+    - `none` – No cookies in viewer requests are included in requests that
       CloudFront sends to the origin. Even when this field is set to `none`,
       any cookies that are listed in a `CachePolicy` *are* included in
       origin requests.
-
-    - `whitelist` -- Only the cookies in viewer requests that are listed in
+    - `whitelist` – Only the cookies in viewer requests that are listed in
       the `CookieNames` type are included in requests that CloudFront sends
       to the origin.
-
-    - `all` -- All cookies in viewer requests are included in requests that
+    - `all` – All cookies in viewer requests are included in requests that
       CloudFront sends to the origin.
-
-    - `allExcept` -- All cookies in viewer requests are included in requests
+    - `allExcept` – All cookies in viewer requests are included in requests
       that CloudFront sends to the origin, ***except*** for those listed in
       the `CookieNames` type, which are not included.
     """
@@ -504,19 +494,16 @@ class OriginRequestPolicyCookiesConfigDict(TypedDict, total=False):
     Determines whether cookies in viewer requests are included in requests
     that CloudFront sends to the origin. Valid values are:
 
-    - `none` -- No cookies in viewer requests are included in requests that
+    - `none` – No cookies in viewer requests are included in requests that
       CloudFront sends to the origin. Even when this field is set to `none`,
       any cookies that are listed in a `CachePolicy` *are* included in
       origin requests.
-
-    - `whitelist` -- Only the cookies in viewer requests that are listed in
+    - `whitelist` – Only the cookies in viewer requests that are listed in
       the `CookieNames` type are included in requests that CloudFront sends
       to the origin.
-
-    - `all` -- All cookies in viewer requests are included in requests that
+    - `all` – All cookies in viewer requests are included in requests that
       CloudFront sends to the origin.
-
-    - `allExcept` -- All cookies in viewer requests are included in requests
+    - `allExcept` – All cookies in viewer requests are included in requests
       that CloudFront sends to the origin, ***except*** for those listed in
       the `CookieNames` type, which are not included.
     """
@@ -542,23 +529,19 @@ class OriginRequestPolicyHeadersConfig(_SerdeShape):
     Determines whether any HTTP headers are included in requests that
     CloudFront sends to the origin. Valid values are:
 
-    - `none` -- No HTTP headers in viewer requests are included in requests
+    - `none` – No HTTP headers in viewer requests are included in requests
       that CloudFront sends to the origin. Even when this field is set to
       `none`, any headers that are listed in a `CachePolicy` *are* included
       in origin requests.
-
-    - `whitelist` -- Only the HTTP headers that are listed in the `Headers`
+    - `whitelist` – Only the HTTP headers that are listed in the `Headers`
       type are included in requests that CloudFront sends to the origin.
-
-    - `allViewer` -- All HTTP headers in viewer requests are included in
+    - `allViewer` – All HTTP headers in viewer requests are included in
       requests that CloudFront sends to the origin.
-
-    - `allViewerAndWhitelistCloudFront` -- All HTTP headers in viewer
+    - `allViewerAndWhitelistCloudFront` – All HTTP headers in viewer
       requests and the additional CloudFront headers that are listed in the
       `Headers` type are included in requests that CloudFront sends to the
       origin. The additional headers are added by CloudFront.
-
-    - `allExcept` -- All HTTP headers in viewer requests are included in
+    - `allExcept` – All HTTP headers in viewer requests are included in
       requests that CloudFront sends to the origin, ***except*** for those
       listed in the `Headers` type, which are not included.
     """
@@ -573,23 +556,19 @@ class OriginRequestPolicyHeadersConfigDict(TypedDict, total=False):
     Determines whether any HTTP headers are included in requests that
     CloudFront sends to the origin. Valid values are:
 
-    - `none` -- No HTTP headers in viewer requests are included in requests
+    - `none` – No HTTP headers in viewer requests are included in requests
       that CloudFront sends to the origin. Even when this field is set to
       `none`, any headers that are listed in a `CachePolicy` *are* included
       in origin requests.
-
-    - `whitelist` -- Only the HTTP headers that are listed in the `Headers`
+    - `whitelist` – Only the HTTP headers that are listed in the `Headers`
       type are included in requests that CloudFront sends to the origin.
-
-    - `allViewer` -- All HTTP headers in viewer requests are included in
+    - `allViewer` – All HTTP headers in viewer requests are included in
       requests that CloudFront sends to the origin.
-
-    - `allViewerAndWhitelistCloudFront` -- All HTTP headers in viewer
+    - `allViewerAndWhitelistCloudFront` – All HTTP headers in viewer
       requests and the additional CloudFront headers that are listed in the
       `Headers` type are included in requests that CloudFront sends to the
       origin. The additional headers are added by CloudFront.
-
-    - `allExcept` -- All HTTP headers in viewer requests are included in
+    - `allExcept` – All HTTP headers in viewer requests are included in
       requests that CloudFront sends to the origin, ***except*** for those
       listed in the `Headers` type, which are not included.
     """
@@ -648,19 +627,16 @@ class OriginRequestPolicyQueryStringsConfig(_SerdeShape):
     Determines whether any URL query strings in viewer requests are included
     in requests that CloudFront sends to the origin. Valid values are:
 
-    - `none` -- No query strings in viewer requests are included in requests
+    - `none` – No query strings in viewer requests are included in requests
       that CloudFront sends to the origin. Even when this field is set to
       `none`, any query strings that are listed in a `CachePolicy` *are*
       included in origin requests.
-
-    - `whitelist` -- Only the query strings in viewer requests that are
+    - `whitelist` – Only the query strings in viewer requests that are
       listed in the `QueryStringNames` type are included in requests that
       CloudFront sends to the origin.
-
-    - `all` -- All query strings in viewer requests are included in requests
+    - `all` – All query strings in viewer requests are included in requests
       that CloudFront sends to the origin.
-
-    - `allExcept` -- All query strings in viewer requests are included in
+    - `allExcept` – All query strings in viewer requests are included in
       requests that CloudFront sends to the origin, ***except*** for those
       listed in the `QueryStringNames` type, which are not included.
     """
@@ -683,19 +659,16 @@ class OriginRequestPolicyQueryStringsConfigDict(TypedDict, total=False):
     Determines whether any URL query strings in viewer requests are included
     in requests that CloudFront sends to the origin. Valid values are:
 
-    - `none` -- No query strings in viewer requests are included in requests
+    - `none` – No query strings in viewer requests are included in requests
       that CloudFront sends to the origin. Even when this field is set to
       `none`, any query strings that are listed in a `CachePolicy` *are*
       included in origin requests.
-
-    - `whitelist` -- Only the query strings in viewer requests that are
+    - `whitelist` – Only the query strings in viewer requests that are
       listed in the `QueryStringNames` type are included in requests that
       CloudFront sends to the origin.
-
-    - `all` -- All query strings in viewer requests are included in requests
+    - `all` – All query strings in viewer requests are included in requests
       that CloudFront sends to the origin.
-
-    - `allExcept` -- All query strings in viewer requests are included in
+    - `allExcept` – All query strings in viewer requests are included in
       requests that CloudFront sends to the origin, ***except*** for those
       listed in the `QueryStringNames` type, which are not included.
     """
@@ -758,10 +731,10 @@ class OriginShield(_SerdeShape):
     """
     A flag that specifies whether Origin Shield is enabled.
 
-    When it's enabled, CloudFront routes all requests through Origin
-    Shield, which can help protect your origin. When it's disabled,
-    CloudFront might send requests directly to your origin from multiple
-    edge locations or regional edge caches.
+    When it's enabled, CloudFront routes all requests through Origin Shield,
+    which can help protect your origin. When it's disabled, CloudFront might
+    send requests directly to your origin from multiple edge locations or
+    regional edge caches.
     """
     origin_shield_region: str | None = ...
     """
@@ -787,10 +760,10 @@ class OriginShieldDict(TypedDict, total=False):
     """
     A flag that specifies whether Origin Shield is enabled.
 
-    When it's enabled, CloudFront routes all requests through Origin
-    Shield, which can help protect your origin. When it's disabled,
-    CloudFront might send requests directly to your origin from multiple
-    edge locations or regional edge caches.
+    When it's enabled, CloudFront routes all requests through Origin Shield,
+    which can help protect your origin. When it's disabled, CloudFront might
+    send requests directly to your origin from multiple edge locations or
+    regional edge caches.
     """
     origin_shield_region: str | None
     """
@@ -920,9 +893,7 @@ class ParametersInCacheKeyAndForwardedToOrigin(_SerdeShape):
     `Accept-Encoding` header, then CloudFront does the following:
 
     - Normalizes the value of the viewer's `Accept-Encoding` header
-
     - Includes the normalized header in the cache key
-
     - Includes the normalized header in the request to the origin, if a
       request is necessary
 
@@ -954,9 +925,7 @@ class ParametersInCacheKeyAndForwardedToOrigin(_SerdeShape):
     `Accept-Encoding` header, then CloudFront does the following:
 
     - Normalizes the value of the viewer's `Accept-Encoding` header
-
     - Includes the normalized header in the cache key
-
     - Includes the normalized header in the request to the origin, if a
       request is necessary
 
@@ -1010,9 +979,7 @@ class ParametersInCacheKeyAndForwardedToOriginDict(TypedDict, total=False):
     `Accept-Encoding` header, then CloudFront does the following:
 
     - Normalizes the value of the viewer's `Accept-Encoding` header
-
     - Includes the normalized header in the cache key
-
     - Includes the normalized header in the request to the origin, if a
       request is necessary
 
@@ -1044,9 +1011,7 @@ class ParametersInCacheKeyAndForwardedToOriginDict(TypedDict, total=False):
     `Accept-Encoding` header, then CloudFront does the following:
 
     - Normalizes the value of the viewer's `Accept-Encoding` header
-
     - Includes the normalized header in the cache key
-
     - Includes the normalized header in the request to the origin, if a
       request is necessary
 
@@ -1799,19 +1764,12 @@ class ResponseHeadersPolicyAccessControlAllowMethods(_SerdeShape):
     The list of HTTP methods. Valid values are:
 
     - `GET`
-
     - `DELETE`
-
     - `HEAD`
-
     - `OPTIONS`
-
     - `PATCH`
-
     - `POST`
-
     - `PUT`
-
     - `ALL`
 
     `ALL` is a special value that includes all of the listed HTTP methods.
@@ -1827,19 +1785,12 @@ class ResponseHeadersPolicyAccessControlAllowMethodsDict(TypedDict, total=False)
     The list of HTTP methods. Valid values are:
 
     - `GET`
-
     - `DELETE`
-
     - `HEAD`
-
     - `OPTIONS`
-
     - `PATCH`
-
     - `POST`
-
     - `PUT`
-
     - `ALL`
 
     `ALL` is a special value that includes all of the listed HTTP methods.
@@ -2423,19 +2374,12 @@ class ResponseHeadersPolicyReferrerPolicy(_SerdeShape):
     are:
 
     - `no-referrer`
-
     - `no-referrer-when-downgrade`
-
     - `origin`
-
     - `origin-when-cross-origin`
-
     - `same-origin`
-
     - `strict-origin`
-
     - `strict-origin-when-cross-origin`
-
     - `unsafe-url`
 
     For more information about these values, see
@@ -2458,19 +2402,12 @@ class ResponseHeadersPolicyReferrerPolicyDict(TypedDict, total=False):
     are:
 
     - `no-referrer`
-
     - `no-referrer-when-downgrade`
-
     - `origin`
-
     - `origin-when-cross-origin`
-
     - `same-origin`
-
     - `strict-origin`
-
     - `strict-origin-when-cross-origin`
-
     - `unsafe-url`
 
     For more information about these values, see
@@ -2709,14 +2646,14 @@ class ResponseHeadersPolicyServerTimingHeadersConfig(_SerdeShape):
     """
     sampling_rate: float | None = ...
     """
-    A number 0--100 (inclusive) that specifies the percentage of responses
+    A number 0–100 (inclusive) that specifies the percentage of responses
     that you want CloudFront to add the `Server-Timing` header to. When you
     set the sampling rate to 100, CloudFront adds the `Server-Timing` header
     to the HTTP response for every request that matches the cache behavior
     that this response headers policy is attached to. When you set it to 50,
     CloudFront adds the header to 50% of the responses for requests that
     match the cache behavior. You can set the sampling rate to any number
-    0--100 with up to four decimal places.
+    0–100 with up to four decimal places.
     """
 
 class ResponseHeadersPolicyServerTimingHeadersConfigDict(TypedDict, total=False):
@@ -2731,14 +2668,14 @@ class ResponseHeadersPolicyServerTimingHeadersConfigDict(TypedDict, total=False)
     """
     sampling_rate: float | None
     """
-    A number 0--100 (inclusive) that specifies the percentage of responses
+    A number 0–100 (inclusive) that specifies the percentage of responses
     that you want CloudFront to add the `Server-Timing` header to. When you
     set the sampling rate to 100, CloudFront adds the `Server-Timing` header
     to the HTTP response for every request that matches the cache behavior
     that this response headers policy is attached to. When you set it to 50,
     CloudFront adds the header to 50% of the responses for requests that
     match the cache behavior. You can set the sampling rate to any number
-    0--100 with up to four decimal places.
+    0–100 with up to four decimal places.
     """
 
 @dataclass(kw_only=True)
@@ -3009,7 +2946,7 @@ class S3OriginConfig(_SerdeShape):
         If you're using origin access control (OAC) instead of origin access
         identity, specify an empty `OriginAccessIdentity` element. For more
         information, see [Restricting access to an Amazon Web
-        Services](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-origin.html)
+    Services](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-origin.html)
         in the *Amazon CloudFront Developer Guide*.
 
     The CloudFront origin access identity to associate with the origin. Use
@@ -3019,7 +2956,7 @@ class S3OriginConfig(_SerdeShape):
 
     `origin-access-identity/cloudfront/ID-of-origin-access-identity`
 
-    The ` `*`ID-of-origin-access-identity`*` ` is the value that CloudFront
+    The ` ID-of-origin-access-identity ` is the value that CloudFront
     returned in the `ID` element when you created the origin access
     identity.
 
@@ -3060,7 +2997,7 @@ class S3OriginConfigDict(TypedDict, total=False):
         If you're using origin access control (OAC) instead of origin access
         identity, specify an empty `OriginAccessIdentity` element. For more
         information, see [Restricting access to an Amazon Web
-        Services](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-origin.html)
+    Services](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-origin.html)
         in the *Amazon CloudFront Developer Guide*.
 
     The CloudFront origin access identity to associate with the origin. Use
@@ -3070,7 +3007,7 @@ class S3OriginConfigDict(TypedDict, total=False):
 
     `origin-access-identity/cloudfront/ID-of-origin-access-identity`
 
-    The ` `*`ID-of-origin-access-identity`*` ` is the value that CloudFront
+    The ` ID-of-origin-access-identity ` is the value that CloudFront
     returned in the `ID` element when you created the origin access
     identity.
 
@@ -3119,14 +3056,14 @@ class SessionStickinessConfig(_SerdeShape):
     idle_ttl: int
     """
     The amount of time after which you want sessions to cease if no requests
-    are received. Allowed values are 300--3600 seconds (5--60 minutes).
+    are received. Allowed values are 300–3600 seconds (5–60 minutes).
 
     The value must be less than or equal to `MaximumTTL`.
     """
     maximum_ttl: int
     """
     The maximum amount of time to consider requests from the viewer as being
-    part of the same session. Allowed values are 300--3600 seconds (5--60
+    part of the same session. Allowed values are 300–3600 seconds (5–60
     minutes).
 
     The value must be greater than or equal to `IdleTTL`.
@@ -3138,14 +3075,14 @@ class SessionStickinessConfigDict(TypedDict, total=False):
     idle_ttl: Required[int]
     """
     The amount of time after which you want sessions to cease if no requests
-    are received. Allowed values are 300--3600 seconds (5--60 minutes).
+    are received. Allowed values are 300–3600 seconds (5–60 minutes).
 
     The value must be less than or equal to `MaximumTTL`.
     """
     maximum_ttl: Required[int]
     """
     The maximum amount of time to consider requests from the viewer as being
-    part of the same session. Allowed values are 300--3600 seconds (5--60
+    part of the same session. Allowed values are 300–3600 seconds (5–60
     minutes).
 
     The value must be greater than or equal to `IdleTTL`.
@@ -3277,9 +3214,8 @@ class StreamingDistribution(_SerdeShape):
     of the trusted signer or `self` if the signer is the Amazon Web Services
     account that created the distribution. The `Signer` element also
     includes the IDs of any active CloudFront key pairs that are associated
-    with the trusted signer's Amazon Web Services account. If no
-    `KeyPairId` element appears for a `Signer`, that signer can't create
-    signed URLs.
+    with the trusted signer's Amazon Web Services account. If no `KeyPairId`
+    element appears for a `Signer`, that signer can't create signed URLs.
 
     For more information, see [Serving Private Content through
     CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html)
@@ -3525,12 +3461,12 @@ class StreamingDistributionSummary(_SerdeShape):
     want to require signed URLs in requests for objects in the target origin
     that match the `PathPattern` for this cache behavior, specify `true` for
     `Enabled`, and specify the applicable values for `Quantity` and
-    `Items`.If you don't want to require signed URLs in requests for
-    objects that match `PathPattern`, specify `false` for `Enabled` and `0`
-    for `Quantity`. Omit `Items`. To add, change, or remove one or more
-    trusted signers, change `Enabled` to `true` (if it's currently
-    `false`), change `Quantity` as applicable, and specify all of the
-    trusted signers that you want to include in the updated distribution.
+    `Items`.If you don't want to require signed URLs in requests for objects
+    that match `PathPattern`, specify `false` for `Enabled` and `0` for
+    `Quantity`. Omit `Items`. To add, change, or remove one or more trusted
+    signers, change `Enabled` to `true` (if it's currently `false`), change
+    `Quantity` as applicable, and specify all of the trusted signers that
+    you want to include in the updated distribution.
 
     For more information, see [Serving Private Content through
     CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html)
@@ -3726,10 +3662,10 @@ class TagsDict(TypedDict, total=False):
 class TenantConfig(_SerdeShape):
     """
     Note:
-        This field only supports multi-tenant distributions. You can't specify
-        this field for standard distributions. For more information, see
-        [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+        This field only supports multi-tenant distributions. You can't
+        specify this field for standard distributions. For more information,
+        see [Unsupported features for SaaS Manager for Amazon
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     The configuration for a distribution tenant.
@@ -4958,9 +4894,7 @@ class UpdateAnycastIpListInput(_SerdeShape):
     of the following options:
 
     - `ipv4` only
-
     - `ipv6` only
-
     - `dualstack` - Allocate a list of both IPv4 and IPv6 addresses
     """
     ipam_cidr_configs: list[IpamCidrConfig] | None = ...
@@ -4985,9 +4919,7 @@ class UpdateAnycastIpListInputDict(TypedDict, total=False):
     of the following options:
 
     - `ipv4` only
-
     - `ipv6` only
-
     - `dualstack` - Allocate a list of both IPv4 and IPv6 addresses
     """
     ipam_cidr_configs: Sequence[IpamCidrConfig | IpamCidrConfigDict] | None
@@ -5391,10 +5323,9 @@ class UpdateDistributionTenantInput(_SerdeShape):
     distribution tenant when the domain is already associated with another
     standard distribution or distribution tenant. Valid values are:
 
-    - `allow` -- CloudFront moves the domain to this distribution tenant
-      when the domain's DNS points to this distribution tenant.
-
-    - `reject` -- CloudFront doesn't move the domain, and the request fails
+    - `allow` – CloudFront moves the domain to this distribution tenant when
+      the domain's DNS points to this distribution tenant.
+    - `reject` – CloudFront doesn't move the domain, and the request fails
       if the domain is associated with another resource. This is the default
       if you don't specify a value.
     """
@@ -5451,10 +5382,9 @@ class UpdateDistributionTenantInputDict(TypedDict, total=False):
     distribution tenant when the domain is already associated with another
     standard distribution or distribution tenant. Valid values are:
 
-    - `allow` -- CloudFront moves the domain to this distribution tenant
-      when the domain's DNS points to this distribution tenant.
-
-    - `reject` -- CloudFront doesn't move the domain, and the request fails
+    - `allow` – CloudFront moves the domain to this distribution tenant when
+      the domain's DNS points to this distribution tenant.
+    - `reject` – CloudFront doesn't move the domain, and the request fails
       if the domain is associated with another resource. This is the default
       if you don't specify a value.
     """
@@ -6297,8 +6227,8 @@ class ViewerCertificate(_SerdeShape):
     for communicating with viewers.
 
     If the distribution doesn't use `Aliases` (also known as alternate
-    domain names or CNAMEs)---that is, if the distribution uses the
-    CloudFront domain name such as `d111111abcdef8.cloudfront.net`---set
+    domain names or CNAMEs)—that is, if the distribution uses the CloudFront
+    domain name such as `d111111abcdef8.cloudfront.net`—set
     `CloudFrontDefaultCertificate` to `true` and leave all other fields
     empty.
 
@@ -6313,7 +6243,6 @@ class ViewerCertificate(_SerdeShape):
       - To accept HTTPS connections from only viewers that support SNI, set
         `SSLSupportMethod` to `sni-only`. This is recommended. Most browsers
         and clients support SNI.
-
       - To accept HTTPS connections from all viewers, including those that
         don't support SNI, set `SSLSupportMethod` to `vip`. This is not
         recommended, and results in additional monthly charges from
@@ -6322,18 +6251,17 @@ class ViewerCertificate(_SerdeShape):
     - The minimum SSL/TLS protocol version that the distribution can use to
       communicate with viewers. To specify a minimum version, choose a value
       for `MinimumProtocolVersion`. For more information, see [Security
-      Policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValues-security-policy)
+    Policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValues-security-policy)
       in the *Amazon CloudFront Developer Guide*.
 
     - The location of the SSL/TLS certificate, [Certificate Manager
-      (ACM)](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html)
+    (ACM)](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html)
       (recommended) or [Identity and Access Management
-      (IAM)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html).
+    (IAM)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html).
       You specify the location by setting a value in one of the following
       fields (not both):
 
       - `ACMCertificateArn`
-
       - `IAMCertificateId`
 
     All distributions support HTTPS connections from viewers. To require
@@ -6359,18 +6287,16 @@ class ViewerCertificate(_SerdeShape):
 
     - `ACMCertificateArn` or `IAMCertificateId` (specify a value for one,
       not both)
-
     - `MinimumProtocolVersion`
-
     - `SSLSupportMethod`
     """
     iam_certificate_id: str | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     If the distribution uses `Aliases` (alternate domain names or CNAMEs)
@@ -6398,15 +6324,13 @@ class ViewerCertificate(_SerdeShape):
     If the distribution uses `Aliases` (alternate domain names or CNAMEs),
     specify which viewers the distribution accepts HTTPS connections from.
 
-    - `sni-only` -- The distribution accepts HTTPS connections from only
+    - `sni-only` – The distribution accepts HTTPS connections from only
       viewers that support [server name indication
       (SNI)](https://en.wikipedia.org/wiki/Server_Name_Indication). This is
       recommended. Most browsers and clients support SNI.
-
-    - `vip` -- The distribution accepts HTTPS connections from all viewers
+    - `vip` – The distribution accepts HTTPS connections from all viewers
       including those that don't support SNI. This is not recommended, and
       results in additional monthly charges from CloudFront.
-
     - `static-ip` - Do not specify this value unless your distribution has
       been enabled for this feature by the CloudFront team. If you have a
       use case that requires static IP addresses for a distribution, contact
@@ -6424,7 +6348,6 @@ class ViewerCertificate(_SerdeShape):
 
     - The minimum SSL/TLS protocol that CloudFront can use to communicate
       with viewers.
-
     - The ciphers that CloudFront can use to encrypt the content that it
       returns to viewers.
 
@@ -6435,7 +6358,8 @@ class ViewerCertificate(_SerdeShape):
     in the *Amazon CloudFront Developer Guide*.
 
     Note:
-        On the CloudFront console, this setting is called **Security Policy**.
+        On the CloudFront console, this setting is called **Security
+        Policy**.
 
     When you're using SNI only (you set `SSLSupportMethod` to `sni-only`),
     you must specify `TLSv1` or higher.
@@ -6450,9 +6374,7 @@ class ViewerCertificate(_SerdeShape):
     This field is deprecated. Use one of the following fields instead:
 
     - `ACMCertificateArn`
-
     - `IAMCertificateId`
-
     - `CloudFrontDefaultCertificate`
     """
     certificate_source: str | None = ...
@@ -6460,9 +6382,7 @@ class ViewerCertificate(_SerdeShape):
     This field is deprecated. Use one of the following fields instead:
 
     - `ACMCertificateArn`
-
     - `IAMCertificateId`
-
     - `CloudFrontDefaultCertificate`
     """
 
@@ -6479,18 +6399,16 @@ class ViewerCertificateDict(TypedDict, total=False):
 
     - `ACMCertificateArn` or `IAMCertificateId` (specify a value for one,
       not both)
-
     - `MinimumProtocolVersion`
-
     - `SSLSupportMethod`
     """
     iam_certificate_id: str | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     If the distribution uses `Aliases` (alternate domain names or CNAMEs)
@@ -6518,15 +6436,13 @@ class ViewerCertificateDict(TypedDict, total=False):
     If the distribution uses `Aliases` (alternate domain names or CNAMEs),
     specify which viewers the distribution accepts HTTPS connections from.
 
-    - `sni-only` -- The distribution accepts HTTPS connections from only
+    - `sni-only` – The distribution accepts HTTPS connections from only
       viewers that support [server name indication
       (SNI)](https://en.wikipedia.org/wiki/Server_Name_Indication). This is
       recommended. Most browsers and clients support SNI.
-
-    - `vip` -- The distribution accepts HTTPS connections from all viewers
+    - `vip` – The distribution accepts HTTPS connections from all viewers
       including those that don't support SNI. This is not recommended, and
       results in additional monthly charges from CloudFront.
-
     - `static-ip` - Do not specify this value unless your distribution has
       been enabled for this feature by the CloudFront team. If you have a
       use case that requires static IP addresses for a distribution, contact
@@ -6544,7 +6460,6 @@ class ViewerCertificateDict(TypedDict, total=False):
 
     - The minimum SSL/TLS protocol that CloudFront can use to communicate
       with viewers.
-
     - The ciphers that CloudFront can use to encrypt the content that it
       returns to viewers.
 
@@ -6555,7 +6470,8 @@ class ViewerCertificateDict(TypedDict, total=False):
     in the *Amazon CloudFront Developer Guide*.
 
     Note:
-        On the CloudFront console, this setting is called **Security Policy**.
+        On the CloudFront console, this setting is called **Security
+        Policy**.
 
     When you're using SNI only (you set `SSLSupportMethod` to `sni-only`),
     you must specify `TLSv1` or higher.
@@ -6570,9 +6486,7 @@ class ViewerCertificateDict(TypedDict, total=False):
     This field is deprecated. Use one of the following fields instead:
 
     - `ACMCertificateArn`
-
     - `IAMCertificateId`
-
     - `CloudFrontDefaultCertificate`
     """
     certificate_source: str | None
@@ -6580,9 +6494,7 @@ class ViewerCertificateDict(TypedDict, total=False):
     This field is deprecated. Use one of the following fields instead:
 
     - `ACMCertificateArn`
-
     - `IAMCertificateId`
-
     - `CloudFrontDefaultCertificate`
     """
 

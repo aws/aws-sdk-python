@@ -182,15 +182,12 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
     - Microsoft Windows versions that have updates from January 2005 or
       later installed contain at least one of the required CAs in their
       trust list.
-
     - Mac OS X 10.4 with Java for Mac OS X 10.4 Release 5 (February 2007),
       Mac OS X 10.5 (October 2007), and later versions contain at least one
       of the required CAs in their trust list.
-
     - Red Hat Enterprise Linux 5 (March 2007), 6, and 7 and CentOS 5, 6, and
       7 all contain at least one of the required CAs in their default
       trusted CA list.
-
     - Java 1.4.2_12 (May 2006), 5 Update 2 (March 2005), and all later
       versions, including Java 6 (December 2006), 7, and 8, contain at least
       one of the required CAs in their default trusted CA list.
@@ -200,9 +197,7 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
     your client machines support any of the following CAs:
 
     - Amazon Root CA 1
-
     - Starfield Services Root Certificate Authority - G2
-
     - Starfield Class 2 Certification Authority
 
     Root certificates from the first two authorities are available from
@@ -548,74 +543,59 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         following topics.
 
         - [Amazon DynamoDB
-          Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping)
-
+        Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping)
         - [Amazon
-          Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping)
-
+        Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping)
         - [Amazon
-          SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource)
-
+        SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource)
         - [Amazon MQ and
-          RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping)
-
+        RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping)
         - [Amazon
           MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html)
-
         - [Apache
           Kafka](https://docs.aws.amazon.com/lambda/latest/dg/kafka-smaa.html)
-
         - [Amazon
-          DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html)
+        DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html)
 
         The following error handling options are available for stream sources
         (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):
 
-        - `BisectBatchOnFunctionError` -- If the function returns an error,
-          split the batch in two and retry.
-
-        - `MaximumRecordAgeInSeconds` -- Discard records older than the
-          specified age. The default value is infinite (-1). When set to
-          infinite (-1), failed records are retried until the record expires
-
-        - `MaximumRetryAttempts` -- Discard records after the specified number
-          of retries. The default value is infinite (-1). When set to infinite
+        - `BisectBatchOnFunctionError` – If the function returns an error, split
+          the batch in two and retry.
+        - `MaximumRecordAgeInSeconds` – Discard records older than the specified
+          age. The default value is infinite (-1). When set to infinite (-1),
+          failed records are retried until the record expires
+        - `MaximumRetryAttempts` – Discard records after the specified number of
+          retries. The default value is infinite (-1). When set to infinite
           (-1), failed records are retried until the record expires.
-
-        - `OnFailure` -- Send discarded records to an Amazon SQS queue, Amazon
+        - `OnFailure` – Send discarded records to an Amazon SQS queue, Amazon
           SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see
           [Adding a
-          destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).
+        destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).
 
         The following option is available only for DynamoDB and Kinesis event
         sources:
 
-        - `ParallelizationFactor` -- Process multiple batches from each shard
+        - `ParallelizationFactor` – Process multiple batches from each shard
           concurrently.
 
         For information about which configuration parameters apply to each event
         source, see the following topics.
 
         - [Amazon DynamoDB
-          Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params)
-
+        Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params)
         - [Amazon
-          Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params)
-
+        Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params)
         - [Amazon
-          SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params)
-
+        SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params)
         - [Amazon MQ and
-          RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params)
-
+        RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params)
         - [Amazon
-          MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms)
-
+        MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms)
         - [Apache
-          Kafka](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms)
-
+        Kafka](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms)
         - [Amazon
-          DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration)
+        DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration)
 
         Args:
             plugins:
@@ -1091,8 +1071,8 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         DeleteAlias.
 
         Note:
-            A deleted Lambda function cannot be recovered. Ensure that you specify
-            the correct function name and version before deleting.
+            A deleted Lambda function cannot be recovered. Ensure that you
+            specify the correct function name and version before deleting.
 
         To delete Lambda event source mappings that invoke a function, use
         DeleteEventSourceMapping. For Amazon Web Services services and resources
@@ -1273,9 +1253,9 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         **kwargs: _Unpack[_models.DeleteFunctionUrlConfigInputDict],
     ) -> DeleteFunctionUrlConfigOutput:
         """
-        Deletes a Lambda function URL. When you delete a function URL, you
-        can't recover it. Creating a new function URL results in a different
-        URL address.
+        Deletes a Lambda function URL. When you delete a function URL, you can't
+        recover it. Creating a new function URL results in a different URL
+        address.
 
         Args:
             plugins:
@@ -2847,8 +2827,8 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         **kwargs: _Unpack[_models.GetLayerInputDict],
     ) -> _models.GetLayerOutput | None:
         """
-        Waits for the layer's State to be Active. This waiter uses GetLayer
-        API. This should be used after new layer creation.
+        Waits for the layer's State to be Active. This waiter uses GetLayer API.
+        This should be used after new layer creation.
 
         Polls `get_layer` until the LayerActive waiter succeeds or fails.
 
@@ -3252,12 +3232,12 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         **kwargs: _Unpack[_models.GetRuntimeManagementConfigInputDict],
     ) -> GetRuntimeManagementConfigOutput:
         """
-        Retrieves the runtime management configuration for a function's
-        version. If the runtime update mode is **Manual**, this includes the ARN
-        of the runtime version and the runtime update mode. If the runtime
-        update mode is **Auto** or **Function update**, this includes the
-        runtime update mode and `null` is returned for the ARN. For more
-        information, see [Runtime
+        Retrieves the runtime management configuration for a function's version.
+        If the runtime update mode is **Manual**, this includes the ARN of the
+        runtime version and the runtime update mode. If the runtime update mode
+        is **Auto** or **Function update**, this includes the runtime update
+        mode and `null` is returned for the ARN. For more information, see
+        [Runtime
         updates](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html).
 
         Args:
@@ -3406,10 +3386,11 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         Note:
             The payload limit is 256KB. For larger payloads, for up to 1MB, use
             Invoke.
+
         Note:
-            If you do use the InvokeAsync action, note that it doesn't support the
-            use of X-Ray active tracing. Trace ID is not propagated to the function,
-            even if X-Ray active tracing is turned on.
+            If you do use the InvokeAsync action, note that it doesn't support
+            the use of X-Ray active tracing. Trace ID is not propagated to the
+            function, even if X-Ray active tracing is turned on.
 
         Args:
             plugins:
@@ -4196,9 +4177,9 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         Note:
             The `ListFunctions` operation returns a subset of the
             FunctionConfiguration fields. To get the additional fields (State,
-            StateReasonCode, StateReason, LastUpdateStatus, LastUpdateStatusReason,
-            LastUpdateStatusReasonCode, RuntimeVersionConfig) for a function or
-            version, use GetFunction.
+            StateReasonCode, StateReason, LastUpdateStatus,
+            LastUpdateStatusReason, LastUpdateStatusReasonCode,
+            RuntimeVersionConfig) for a function or version, use GetFunction.
 
         Args:
             plugins:
@@ -5619,9 +5600,9 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         a function, function version, or function alias).
 
         Warning:
-            This operation replaces any existing policy on the Lambda resource. If
-            you previously added permissions using the AddPermission operation, the
-            new policy overwrites those permissions.
+            This operation replaces any existing policy on the Lambda resource.
+            If you previously added permissions using the AddPermission
+            operation, the new policy overwrites those permissions.
 
         Args:
             plugins:
@@ -6255,74 +6236,59 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         following topics.
 
         - [Amazon DynamoDB
-          Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping)
-
+        Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping)
         - [Amazon
-          Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping)
-
+        Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping)
         - [Amazon
-          SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource)
-
+        SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource)
         - [Amazon MQ and
-          RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping)
-
+        RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping)
         - [Amazon
           MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html)
-
         - [Apache
           Kafka](https://docs.aws.amazon.com/lambda/latest/dg/kafka-smaa.html)
-
         - [Amazon
-          DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html)
+        DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html)
 
         The following error handling options are available for stream sources
         (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):
 
-        - `BisectBatchOnFunctionError` -- If the function returns an error,
-          split the batch in two and retry.
-
-        - `MaximumRecordAgeInSeconds` -- Discard records older than the
-          specified age. The default value is infinite (-1). When set to
-          infinite (-1), failed records are retried until the record expires
-
-        - `MaximumRetryAttempts` -- Discard records after the specified number
-          of retries. The default value is infinite (-1). When set to infinite
+        - `BisectBatchOnFunctionError` – If the function returns an error, split
+          the batch in two and retry.
+        - `MaximumRecordAgeInSeconds` – Discard records older than the specified
+          age. The default value is infinite (-1). When set to infinite (-1),
+          failed records are retried until the record expires
+        - `MaximumRetryAttempts` – Discard records after the specified number of
+          retries. The default value is infinite (-1). When set to infinite
           (-1), failed records are retried until the record expires.
-
-        - `OnFailure` -- Send discarded records to an Amazon SQS queue, Amazon
+        - `OnFailure` – Send discarded records to an Amazon SQS queue, Amazon
           SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see
           [Adding a
-          destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).
+        destination](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations).
 
         The following option is available only for DynamoDB and Kinesis event
         sources:
 
-        - `ParallelizationFactor` -- Process multiple batches from each shard
+        - `ParallelizationFactor` – Process multiple batches from each shard
           concurrently.
 
         For information about which configuration parameters apply to each event
         source, see the following topics.
 
         - [Amazon DynamoDB
-          Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params)
-
+        Streams](https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params)
         - [Amazon
-          Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params)
-
+        Kinesis](https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params)
         - [Amazon
-          SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params)
-
+        SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params)
         - [Amazon MQ and
-          RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params)
-
+        RabbitMQ](https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params)
         - [Amazon
-          MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms)
-
+        MSK](https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms)
         - [Apache
-          Kafka](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms)
-
+        Kafka](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms)
         - [Amazon
-          DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration)
+        DocumentDB](https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration)
 
         Args:
             plugins:
@@ -6386,9 +6352,10 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         modify the code of a published version, only the unpublished version.
 
         Note:
-            For a function defined as a container image, Lambda resolves the image
-            tag to an image digest. In Amazon ECR, if you update the image tag to a
-            new image, Lambda does not automatically update the function.
+            For a function defined as a container image, Lambda resolves the
+            image tag to an image digest. In Amazon ECR, if you update the image
+            tag to a new image, Lambda does not automatically update the
+            function.
 
         Args:
             plugins:
@@ -6581,8 +6548,8 @@ class AsyncLambdaClient(AsyncAwsClient[AsyncLambdaConfig]):
         """
         Updates the description of an [Lambda
         layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html)
-        resource. The layer must be in the `Active` state. To change the
-        layer's tags, use TagResource.
+        resource. The layer must be in the `Active` state. To change the layer's
+        tags, use TagResource.
 
         The layer's `LastUpdateStatus` is `InProgress` until the update
         finishes. Use GetLayer to check when the `LastUpdateStatus` is

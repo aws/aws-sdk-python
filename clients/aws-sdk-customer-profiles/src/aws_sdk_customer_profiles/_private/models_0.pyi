@@ -390,12 +390,9 @@ class AssociatedSegment(_SerdeShape):
 
     - **STARTING**: The segment is being prepared to publish membership
       events.
-
     - **RUNNING**: The segment is actively publishing membership events to
       the stream.
-
     - **STOPPED**: The segment has stopped publishing membership events.
-
     - **FAILED**: The segment failed to publish membership events.
     """
     message: str | None = ...
@@ -422,9 +419,7 @@ class AssociateStreamForSegmentsInput(_SerdeShape):
     membership events to the stream:
 
     - `kinesis:PutRecord`
-
     - `kinesis:PutRecords`
-
     - `kinesis:DescribeStream`
     """
 
@@ -448,9 +443,7 @@ class AssociateStreamForSegmentsInputDict(TypedDict, total=False):
     membership events to the stream:
 
     - `kinesis:PutRecord`
-
     - `kinesis:PutRecords`
-
     - `kinesis:DescribeStream`
     """
 
@@ -479,7 +472,7 @@ class AttributeDetails(_SerdeShape):
     """
     Mathematical expression that is performed on attribute items provided in
     the attribute list. Each element in the expression should follow the
-    structure of \\\"{ObjectTypeName.AttributeName}\\\".
+    structure of \\"{ObjectTypeName.AttributeName}\\".
     """
 
 class AttributeDetailsDict(TypedDict, total=False):
@@ -491,7 +484,7 @@ class AttributeDetailsDict(TypedDict, total=False):
     """
     Mathematical expression that is performed on attribute items provided in
     the attribute list. Each element in the expression should follow the
-    structure of \\\"{ObjectTypeName.AttributeName}\\\".
+    structure of \\"{ObjectTypeName.AttributeName}\\".
     """
 
 @dataclass(kw_only=True)
@@ -1246,7 +1239,6 @@ class ConflictResolution(_SerdeShape):
     profiles.
 
     - `RECENCY`: Uses the data that was most recently updated.
-
     - `SOURCE`: Uses the data from a specific source. For example, if a
       company has been aquired or two departments have merged, data from the
       specified source is used. If two duplicate profiles are from the same
@@ -1267,7 +1259,6 @@ class ConflictResolutionDict(TypedDict, total=False):
     profiles.
 
     - `RECENCY`: Uses the data that was most recently updated.
-
     - `SOURCE`: Uses the data from a specific source. For example, if a
       company has been aquired or two departments have merged, data from the
       specified source is used. If two duplicate profiles are from the same
@@ -2059,52 +2050,52 @@ class CreateProfileInput(_SerdeShape):
     account_number: str | None = ...
     """An account number that you have assigned to the customer."""
     additional_information: str | None = ...
-    """Any additional information relevant to the customer's profile."""
+    """Any additional information relevant to the customer’s profile."""
     party_type: str | None = ...
     """The type of profile used to describe the customer."""
     business_name: str | None = ...
-    """The name of the customer's business."""
+    """The name of the customer’s business."""
     first_name: str | None = ...
-    """The customer's first name."""
+    """The customer’s first name."""
     middle_name: str | None = ...
-    """The customer's middle name."""
+    """The customer’s middle name."""
     last_name: str | None = ...
-    """The customer's last name."""
+    """The customer’s last name."""
     birth_date: str | None = ...
-    """The customer's birth date."""
+    """The customer’s birth date."""
     gender: str | None = ...
     """The gender with which the customer identifies."""
     phone_number: str | None = ...
     """
-    The customer's phone number, which has not been specified as a mobile,
+    The customer’s phone number, which has not been specified as a mobile,
     home, or business number.
     """
     mobile_phone_number: str | None = ...
-    """The customer's mobile phone number."""
+    """The customer’s mobile phone number."""
     home_phone_number: str | None = ...
-    """The customer's home phone number."""
+    """The customer’s home phone number."""
     business_phone_number: str | None = ...
-    """The customer's business phone number."""
+    """The customer’s business phone number."""
     email_address: str | None = ...
     """
-    The customer's email address, which has not been specified as a personal
+    The customer’s email address, which has not been specified as a personal
     or business address.
     """
     personal_email_address: str | None = ...
-    """The customer's personal email address."""
+    """The customer’s personal email address."""
     business_email_address: str | None = ...
-    """The customer's business email address."""
+    """The customer’s business email address."""
     address: Address | None = ...
     """
     A generic address associated with the customer that is not mailing,
     shipping, or billing.
     """
     shipping_address: Address | None = ...
-    """The customer's shipping address."""
+    """The customer’s shipping address."""
     mailing_address: Address | None = ...
-    """The customer's mailing address."""
+    """The customer’s mailing address."""
     billing_address: Address | None = ...
-    """The customer's billing address."""
+    """The customer’s billing address."""
     attributes: dict[str, str] | None = ...
     """A key value pair of attributes of a customer profile."""
     party_type_string: str | None = ...
@@ -2124,52 +2115,52 @@ class CreateProfileInputDict(TypedDict, total=False):
     account_number: str | None
     """An account number that you have assigned to the customer."""
     additional_information: str | None
-    """Any additional information relevant to the customer's profile."""
+    """Any additional information relevant to the customer’s profile."""
     party_type: str | None
     """The type of profile used to describe the customer."""
     business_name: str | None
-    """The name of the customer's business."""
+    """The name of the customer’s business."""
     first_name: str | None
-    """The customer's first name."""
+    """The customer’s first name."""
     middle_name: str | None
-    """The customer's middle name."""
+    """The customer’s middle name."""
     last_name: str | None
-    """The customer's last name."""
+    """The customer’s last name."""
     birth_date: str | None
-    """The customer's birth date."""
+    """The customer’s birth date."""
     gender: str | None
     """The gender with which the customer identifies."""
     phone_number: str | None
     """
-    The customer's phone number, which has not been specified as a mobile,
+    The customer’s phone number, which has not been specified as a mobile,
     home, or business number.
     """
     mobile_phone_number: str | None
-    """The customer's mobile phone number."""
+    """The customer’s mobile phone number."""
     home_phone_number: str | None
-    """The customer's home phone number."""
+    """The customer’s home phone number."""
     business_phone_number: str | None
-    """The customer's business phone number."""
+    """The customer’s business phone number."""
     email_address: str | None
     """
-    The customer's email address, which has not been specified as a personal
+    The customer’s email address, which has not been specified as a personal
     or business address.
     """
     personal_email_address: str | None
-    """The customer's personal email address."""
+    """The customer’s personal email address."""
     business_email_address: str | None
-    """The customer's business email address."""
+    """The customer’s business email address."""
     address: Address | AddressDict | None
     """
     A generic address associated with the customer that is not mailing,
     shipping, or billing.
     """
     shipping_address: Address | AddressDict | None
-    """The customer's shipping address."""
+    """The customer’s shipping address."""
     mailing_address: Address | AddressDict | None
-    """The customer's mailing address."""
+    """The customer’s mailing address."""
     billing_address: Address | AddressDict | None
-    """The customer's billing address."""
+    """The customer’s billing address."""
     attributes: Mapping[str, str] | None
     """A key value pair of attributes of a customer profile."""
     party_type_string: str | None
@@ -3608,10 +3599,7 @@ class EventParameters(_SerdeShape):
     """Configuration parameters for events in the personalization system."""
 
     event_type: str
-    """
-    The type of event being tracked (e.g., 'click', 'purchase',
-    'view').
-    """
+    """The type of event being tracked (e.g., 'click', 'purchase', 'view')."""
     event_value_threshold: float | None = ...
     """
     The minimum value threshold that an event must meet to be considered
@@ -3627,10 +3615,7 @@ class EventParametersDict(TypedDict, total=False):
     """Dictionary form of `EventParameters`."""
 
     event_type: Required[str]
-    """
-    The type of event being tracked (e.g., 'click', 'purchase',
-    'view').
-    """
+    """The type of event being tracked (e.g., 'click', 'purchase', 'view')."""
     event_value_threshold: float | None
     """
     The minimum value threshold that an event must meet to be considered
@@ -3809,11 +3794,11 @@ class ExportingConfig(_SerdeShape):
     Jobs writes result files.
 
     Note:
-        You need to give Customer Profiles service principal write permission to
-        your S3 bucket. Otherwise, you'll get an exception in the API response.
-        For an example policy, see [Amazon Connect Customer Profiles
-        cross-service confused deputy
-        prevention](https://docs.aws.amazon.com/connect/latest/adminguide/cross-service-confused-deputy-prevention.html#customer-profiles-cross-service).
+        You need to give Customer Profiles service principal write
+        permission to your S3 bucket. Otherwise, you'll get an exception in
+        the API response. For an example policy, see [Amazon Connect
+        Customer Profiles cross-service confused deputy
+    prevention](https://docs.aws.amazon.com/connect/latest/adminguide/cross-service-confused-deputy-prevention.html#customer-profiles-cross-service).
     """
 
     s3_exporting: S3ExportingConfig | None = ...
@@ -4087,8 +4072,8 @@ class FlowDefinition(_SerdeShape):
     """A description of the flow you want to create."""
     flow_name: str
     """
-    The specified name of the flow. Use underscores (_) or hyphens (-)
-    only. Spaces are not allowed.
+    The specified name of the flow. Use underscores (_) or hyphens (-) only.
+    Spaces are not allowed.
     """
     kms_arn: str
     """
@@ -4115,8 +4100,8 @@ class FlowDefinitionDict(TypedDict, total=False):
     """A description of the flow you want to create."""
     flow_name: Required[str]
     """
-    The specified name of the flow. Use underscores (_) or hyphens (-)
-    only. Spaces are not allowed.
+    The specified name of the flow. Use underscores (_) or hyphens (-) only.
+    Spaces are not allowed.
     """
     kms_arn: Required[str]
     """
@@ -4207,8 +4192,8 @@ class GetAutoMergingPreviewOutput(_SerdeShape):
     """The number of profiles found in this preview dry run."""
     number_of_profiles_will_be_merged: int | None = ...
     """
-    The number of profiles that would be merged if this wasn't a preview
-    dry run.
+    The number of profiles that would be merged if this wasn't a preview dry
+    run.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -4322,7 +4307,7 @@ class GetCalculatedAttributeForProfileOutput(_SerdeShape):
     """The display name of the calculated attribute."""
     is_data_partial: str | None = ...
     """
-    Indicates whether the calculated attribute's value is based on partial
+    Indicates whether the calculated attribute’s value is based on partial
     data. If data is partial, it is set to true.
     """
     value: str | None = ...
@@ -4690,21 +4675,15 @@ class GetIdentityResolutionJobOutput(_SerdeShape):
     - `PENDING`: The Identity Resolution Job is scheduled but has not
       started yet. If you turn off the Identity Resolution feature in your
       domain, jobs in the `PENDING` state are deleted.
-
     - `PREPROCESSING`: The Identity Resolution Job is loading your data.
-
     - `FIND_MATCHING`: The Identity Resolution Job is using the machine
       learning model to identify profiles that belong to the same matching
       group.
-
     - `MERGING`: The Identity Resolution Job is merging duplicate profiles.
-
     - `COMPLETED`: The Identity Resolution Job completed successfully.
-
     - `PARTIAL_SUCCESS`: There's a system error and not all of the data is
       merged. The Identity Resolution Job writes a message indicating the
       source of the problem.
-
     - `FAILED`: The Identity Resolution Job did not merge any data. It
       writes a message indicating the source of the problem.
     """
@@ -4788,9 +4767,9 @@ class GetIntegrationOutput(_SerdeShape):
     """Unique identifier for the workflow."""
     is_unstructured: bool | None = ...
     """
-    Boolean that shows if the Flow that's associated with the Integration
-    is created in Amazon Appflow, or with ObjectTypeName equals
-    _unstructured via API/CLI in flowDefinition.
+    Boolean that shows if the Flow that's associated with the Integration is
+    created in Amazon Appflow, or with ObjectTypeName equals _unstructured
+    via API/CLI in flowDefinition.
     """
     role_arn: str | None = ...
     """
@@ -5091,7 +5070,7 @@ class GetProfileObjectTypeOutput(_SerdeShape):
     allow_profile_creation: bool | None = ...
     """
     Indicates whether a profile should be created when data is received if
-    one doesn't exist for an object of this type. The default is `FALSE`. If
+    one doesn’t exist for an object of this type. The default is `FALSE`. If
     the AllowProfileCreation flag is set to `FALSE`, then the service tries
     to fetch a standard profile and associate this object with the profile.
     If it is set to `TRUE`, and if no match is found, then the service
@@ -5175,7 +5154,7 @@ class GetProfileObjectTypeTemplateOutput(_SerdeShape):
     allow_profile_creation: bool | None = ...
     """
     Indicates whether a profile should be created when data is received if
-    one doesn't exist for an object of this type. The default is `FALSE`. If
+    one doesn’t exist for an object of this type. The default is `FALSE`. If
     the AllowProfileCreation flag is set to `FALSE`, then the service tries
     to fetch a standard profile and associate this object with the profile.
     If it is set to `TRUE`, and if no match is found, then the service
@@ -5728,11 +5707,8 @@ class GetSegmentSubscriptionOutput(_SerdeShape):
     valid values:
 
     - **STARTING**: Initial snapshot is in progress.
-
     - **RUNNING**: Notifications are active and running.
-
     - **STOPPED**: Notifications have been stopped.
-
     - **FAILED**: Notifications failed (for example, the Amazon Kinesis data
       stream became inaccessible).
     """
@@ -5864,10 +5840,8 @@ class GetStreamForSegmentsOutput(_SerdeShape):
 
     - **RUNNING**: The stream is associated and healthy. Segment membership
       events are being published.
-
     - **UNHEALTHY**: The stream is associated but events cannot currently be
       published. See `FailureReason` for details.
-
     - **STOPPED**: The stream is no longer publishing segment membership
       events.
     """
@@ -5918,18 +5892,13 @@ class GetUploadJobOutput(_SerdeShape):
 
     - **CREATED**: The upload job has been created, but has not started
       processing yet.
-
     - **IN_PROGRESS**: The upload job is currently in progress, ingesting
       and processing the profile data.
-
     - **PARTIALLY_SUCCEEDED**: The upload job has successfully completed the
       ingestion and processing of all profile data.
-
     - **SUCCEEDED**: The upload job has successfully completed the ingestion
       and processing of all profile data.
-
     - **FAILED**: The upload job has failed to complete.
-
     - **STOPPED**: The upload job has been manually stopped or terminated
       before completion.
     """
@@ -5939,7 +5908,6 @@ class GetUploadJobOutput(_SerdeShape):
 
     - **VALIDATION_FAILURE**: The upload job has encountered an error or
       issue and was unable to complete the profile data ingestion.
-
     - **INTERNAL_FAILURE**: Failure caused from service side
     """
     created_at: datetime | None = ...
@@ -6008,9 +5976,7 @@ class GetUploadJobPathOutput(_SerdeShape):
     token as header. The required headers are as follows:
 
     - x-amz-server-side-encryption-customer-key: Client Token
-
     - x-amz-server-side-encryption-customer-key-MD5: MD5 Client Token
-
     - x-amz-server-side-encryption-customer-algorithm: AES256
     """
     valid_until: datetime | None = ...
@@ -6173,21 +6139,15 @@ class IdentityResolutionJob(_SerdeShape):
     - `PENDING`: The Identity Resolution Job is scheduled but has not
       started yet. If you turn off the Identity Resolution feature in your
       domain, jobs in the `PENDING` state are deleted.
-
     - `PREPROCESSING`: The Identity Resolution Job is loading your data.
-
     - `FIND_MATCHING`: The Identity Resolution Job is using the machine
       learning model to identify profiles that belong to the same matching
       group.
-
     - `MERGING`: The Identity Resolution Job is merging duplicate profiles.
-
     - `COMPLETED`: The Identity Resolution Job completed successfully.
-
     - `PARTIAL_SUCCESS`: There's a system error and not all of the data is
       merged. The Identity Resolution Job writes a message indicating the
       source of the problem.
-
     - `FAILED`: The Identity Resolution Job did not merge any data. It
       writes a message indicating the source of the problem.
     """

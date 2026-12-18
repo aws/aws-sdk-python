@@ -11,7 +11,6 @@ n0 = "com.amazonaws.lexruntimev2"
 _ADE = "AccessDeniedException"
 _sm = "smithy.api#required"
 _T = "Text"
-_smi = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _n = "name"
@@ -26,7 +25,6 @@ _CE = "ConflictException"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _bI = "botId"
-_sL = "smithy.api#httpLabel"
 _bAI = "botAliasId"
 _lI = "localeId"
 _sI = "sessionId"
@@ -73,7 +71,6 @@ _xalit = "x-amz-lex-input-transcript"
 _rBM = "recognizedBotMember"
 _xalrbm = "x-amz-lex-recognized-bot-member"
 _RU = "RecognizeUtterance"
-_aP = "aws.auth#unsignedPayload"
 _CM = "ConversationMode"
 _AUDIO = "AUDIO"
 _TEXT = "TEXT"
@@ -155,8 +152,7 @@ _rESe = "responseEventStream"
 _RT = "RecognizeText"
 _SC = "StartConversation"
 _A = "AWSDeepSenseRunTimeServiceApi2_0"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 RECOGNIZED_BOT_MEMBER: StaticSchema = (
@@ -214,14 +210,13 @@ RECOGNIZE_UTTERANCE: StaticOperationSchema = (
     n0,
     _RU,
     {
-        _aP: None,
         _smithya: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}/utterance",
                 "code": 200,
             }
-        ),
+        )
     },
     RECOGNIZE_UTTERANCE_INPUT,
     RECOGNIZE_UTTERANCE_OUTPUT,
@@ -662,8 +657,7 @@ AWS_DEEP_SENSE_RUN_TIME_SERVICE_API2_0: StaticSchema = (
     n0,
     _A,
     {
-        _a: MappingProxyType({"name": "lex"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Lex Runtime V2",
                 "arnNamespace": "lex",

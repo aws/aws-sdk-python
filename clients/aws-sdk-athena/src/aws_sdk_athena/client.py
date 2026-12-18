@@ -109,9 +109,9 @@ class AthenaClient(AwsClient[AthenaConfig]):
     data in Amazon S3 and run ad-hoc queries and get results in seconds.
     Athena is serverless, so there is no infrastructure to set up or manage.
     You pay only for the queries you run. Athena scales
-    automatically---executing queries in parallel---so results are fast,
-    even with large datasets and complex queries. For more information, see
-    [What is Amazon
+    automatically—executing queries in parallel—so results are fast, even
+    with large datasets and complex queries. For more information, see [What
+    is Amazon
     Athena](http://docs.aws.amazon.com/athena/latest/ug/what-is.html) in the
     *Amazon Athena User Guide*.
 
@@ -392,11 +392,9 @@ class AthenaClient(AwsClient[AthenaConfig]):
         - CFN Stack Name with a maximum length of 128 characters and prefix
           `athenafederatedcatalog-CATALOG_NAME_SANITIZED` with length 23
           characters.
-
         - Lambda Function Name with a maximum length of 64 characters and prefix
           `athenafederatedcatalog_CATALOG_NAME_SANITIZED` with length 23
           characters.
-
         - Glue Connection Name with a maximum length of 255 characters and a
           prefix `athenafederatedcatalog_CATALOG_NAME_SANITIZED` with length 23
           characters.
@@ -1522,11 +1520,11 @@ class AthenaClient(AwsClient[AthenaConfig]):
         `GetObject` action for the Athena query results location.
 
         Warning:
-            IAM principals with permission to the Amazon S3 `GetObject` action for
-            the query results location are able to retrieve query results from
-            Amazon S3 even if permission to the `GetQueryResults` action is denied.
-            To restrict user or role access, ensure that Amazon S3 permissions to
-            the Athena query location are denied.
+            IAM principals with permission to the Amazon S3 `GetObject` action
+            for the query results location are able to retrieve query results
+            from Amazon S3 even if permission to the `GetQueryResults` action is
+            denied. To restrict user or role access, ensure that Amazon S3
+            permissions to the Athena query location are denied.
 
         Args:
             plugins:
@@ -3907,10 +3905,10 @@ class AthenaClient(AwsClient[AthenaConfig]):
 
         Note:
             Cancelling a calculation is done on a best effort basis. If a
-            calculation cannot be cancelled, you can be charged for its completion.
-            If you are concerned about being charged for a calculation that cannot
-            be cancelled, consider terminating the session in which the calculation
-            is running.
+            calculation cannot be cancelled, you can be charged for its
+            completion. If you are concerned about being charged for a
+            calculation that cannot be cancelled, consider terminating the
+            session in which the calculation is running.
 
         Args:
             plugins:

@@ -20,10 +20,10 @@ _sm = "smithy.api#input"
 _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _AS = "AllocatedStorage"
@@ -442,11 +442,11 @@ DB_CLUSTER_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBCGAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -457,11 +457,11 @@ DB_CLUSTER_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBCGQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterGroupQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -472,11 +472,11 @@ INSUFFICIENT_AVAILABLE_I_PS_IN_SUBNET_FAULT: StaticSchema = (
     n0,
     _IAIPISF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InsufficientAvailableIPsInSubnetFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -626,11 +626,11 @@ DB_CLUSTER_GROUP_SNAPSHOT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _DBCGSAEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterGroupSnapshotAlreadyExists", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -641,11 +641,11 @@ DB_CLUSTER_GROUP_SNAPSHOT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBCGSQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterGroupSnapshotQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -730,11 +730,11 @@ AUTHORIZATION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _ANFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "AuthorizationNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -745,11 +745,11 @@ BACKUP_POLICY_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _BPNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "BackupPolicyNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -760,11 +760,11 @@ CERTIFICATE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "CertificateNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1421,11 +1421,11 @@ PROVISIONED_IOPS_NOT_AVAILABLE_IN_AZ_FAULT: StaticSchema = (
     n0,
     _PINAIAZF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ProvisionedIopsNotAvailableInAZFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1594,11 +1594,11 @@ DB_SUBNET_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBSQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBSubnetQuotaExceededFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1609,11 +1609,11 @@ INVALID_DB_CLUSTER_GROUP_SNAPSHOT_STATE_FAULT: StaticSchema = (
     n0,
     _IDBCGSSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBClusterGroupSnapshotState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1624,11 +1624,11 @@ DB_INSTANCE_AUTOMATED_BACKUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBIABNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBInstanceAutomatedBackupNotFound", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

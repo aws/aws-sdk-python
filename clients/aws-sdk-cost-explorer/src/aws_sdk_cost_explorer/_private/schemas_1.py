@@ -209,6 +209,7 @@ _RESERVATIONS = "RESERVATIONS"
 _SP_ = "SAVINGS_PLANS"
 _GDVO = "GetDimensionValuesOutput"
 _cGDVR = "com.amazonaws.costexplorer#GetDimensionValuesResponse"
+_CATMR = "CostAllocationTagsMaxResults"
 _DVe = "DefaultValue"
 _RTesou = "ResourceTags"
 _Fi = "Filter"
@@ -1216,3 +1217,5 @@ GET_DIMENSION_VALUES: StaticOperationSchema = (
         RESOURCE_NOT_FOUND_EXCEPTION,
     ),
 )
+
+COST_ALLOCATION_TAGS_MAX_RESULTS: StaticSchema = (7, n0, _CATMR, 0)

@@ -1378,9 +1378,9 @@ class DeleteSecurityGroupInput(_SerdeShape):
     """The ID of the security group."""
     group_name: str | None = ...
     """
-    [Default VPC] The name of the security group. You can specify either
-    the security group name or the security group ID. For security groups in
-    a nondefault VPC, you must specify the security group ID.
+    [Default VPC] The name of the security group. You can specify either the
+    security group name or the security group ID. For security groups in a
+    nondefault VPC, you must specify the security group ID.
     """
     dry_run: bool | None = ...
     """
@@ -1397,9 +1397,9 @@ class DeleteSecurityGroupInputDict(TypedDict, total=False):
     """The ID of the security group."""
     group_name: str | None
     """
-    [Default VPC] The name of the security group. You can specify either
-    the security group name or the security group ID. For security groups in
-    a nondefault VPC, you must specify the security group ID.
+    [Default VPC] The name of the security group. You can specify either the
+    security group name or the security group ID. For security groups in a
+    nondefault VPC, you must specify the security group ID.
     """
     dry_run: bool | None
     """
@@ -1475,17 +1475,13 @@ class DeleteSnapshotReturnCode(_SerdeShape):
     The result code from the snapshot deletion attempt. Possible values:
 
     - `success` - The snapshot was successfully deleted.
-
     - `skipped` - The snapshot was not deleted because it's associated with
       other AMIs.
-
     - `missing-permissions` - The snapshot was not deleted because the role
       lacks `DeleteSnapshot` permissions. For more information, see [How
       Amazon EBS works with
-      IAM](https://docs.aws.amazon.com/ebs/latest/userguide/security_iam_service-with-iam.html).
-
+    IAM](https://docs.aws.amazon.com/ebs/latest/userguide/security_iam_service-with-iam.html).
     - `internal-error` - The snapshot was not deleted due to a server error.
-
     - `client-error` - The snapshot was not deleted due to a client
       configuration error.
 
@@ -2812,7 +2808,10 @@ class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput(_SerdeShape):
 class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput`."""
+    """
+    Dictionary form of
+    `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput`.
+    """
 
     virtual_edge_network_gateway_id: str | None
     """The ID of the virtual edge network gateway."""
@@ -3010,7 +3009,10 @@ class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput(_SerdeShape):
 class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput`."""
+    """
+    Dictionary form of
+    `DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput`.
+    """
 
     client_token: str | None
     """
@@ -4306,33 +4308,24 @@ class DescribeAddressesInput(_SerdeShape):
     One or more filters. Filter names and values are case-sensitive.
 
     - `allocation-id` - The allocation ID for the address.
-
     - `association-id` - The association ID for the address.
-
     - `instance-id` - The ID of the instance the address is associated with,
       if any.
-
     - `network-border-group` - A unique set of Availability Zones, Local
       Zones, or Wavelength Zones from where Amazon Web Services advertises
       IP addresses.
-
     - `network-interface-id` - The ID of the network interface that the
       address is associated with, if any.
-
     - `network-interface-owner-id` - The Amazon Web Services account ID of
       the owner.
-
     - `private-ip-address` - The private IP address associated with the
       Elastic IP address.
-
     - `public-ip` - The Elastic IP address, or the carrier IP address.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -4361,33 +4354,24 @@ class DescribeAddressesInputDict(TypedDict, total=False):
     One or more filters. Filter names and values are case-sensitive.
 
     - `allocation-id` - The allocation ID for the address.
-
     - `association-id` - The association ID for the address.
-
     - `instance-id` - The ID of the instance the address is associated with,
       if any.
-
     - `network-border-group` - A unique set of Availability Zones, Local
       Zones, or Wavelength Zones from where Amazon Web Services advertises
       IP addresses.
-
     - `network-interface-id` - The ID of the network interface that the
       address is associated with, if any.
-
     - `network-interface-owner-id` - The Amazon Web Services account ID of
       the owner.
-
     - `private-ip-address` - The private IP address associated with the
       Elastic IP address.
-
     - `public-ip` - The Elastic IP address, or the carrier IP address.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -4531,7 +4515,7 @@ class DescribeApplicationStatusCheckAssociationsInput(_SerdeShape):
     """
     The filters to use to limit the results.
 
-    - `association-type` -- The type of association. Valid values: `tag` and
+    - `association-type` – The type of association. Valid values: `tag` and
       `instance-id`.
     """
     max_results: int | None = ...
@@ -4566,7 +4550,7 @@ class DescribeApplicationStatusCheckAssociationsInputDict(TypedDict, total=False
     """
     The filters to use to limit the results.
 
-    - `association-type` -- The type of association. Valid values: `tag` and
+    - `association-type` – The type of association. Valid values: `tag` and
       `instance-id`.
     """
     max_results: int | None
@@ -4623,7 +4607,7 @@ class DescribeApplicationStatusChecksInput(_SerdeShape):
     """
     The filters.
 
-    - `aggregation` -- The aggregation setting. Valid values: `included` and
+    - `aggregation` – The aggregation setting. Valid values: `included` and
       `excluded`.
     """
     max_results: int | None = ...
@@ -4662,7 +4646,7 @@ class DescribeApplicationStatusChecksInputDict(TypedDict, total=False):
     """
     The filters.
 
-    - `aggregation` -- The aggregation setting. Valid values: `included` and
+    - `aggregation` – The aggregation setting. Valid values: `included` and
       `excluded`.
     """
     max_results: int | None
@@ -4721,10 +4705,9 @@ class DescribeApplicationStatusInput(_SerdeShape):
     """
     The filters.
 
-    - `availability-zone-id` -- The ID of the Availability Zone.
-
-    - `status` -- The instance-level application status. For valid values
-      and their meanings, see `ApplicationStatus`.
+    - `availability-zone-id` – The ID of the Availability Zone.
+    - `status` – The instance-level application status. For valid values and
+      their meanings, see `ApplicationStatus`.
     """
     max_results: int | None = ...
     """
@@ -4755,10 +4738,9 @@ class DescribeApplicationStatusInputDict(TypedDict, total=False):
     """
     The filters.
 
-    - `availability-zone-id` -- The ID of the Availability Zone.
-
-    - `status` -- The instance-level application status. For valid values
-      and their meanings, see `ApplicationStatus`.
+    - `availability-zone-id` – The ID of the Availability Zone.
+    - `status` – The instance-level application status. For valid values and
+      their meanings, see `ApplicationStatus`.
     """
     max_results: int | None
     """
@@ -4831,37 +4813,27 @@ class DescribeAvailabilityZonesInput(_SerdeShape):
       (for example, for Zone group `us-west-2-lax-1`, it is
       `US West (Los Angeles)`, or the Wavelength Zone (for example, for Zone
       group `us-east-1-wl1`, it is `US East (Verizon)`.
-
     - `group-name` - The name of the zone group for the Availability Zone
       (for example, `us-east-1-zg-1`), the Local Zone (for example,
       `us-west-2-lax-1`), or the Wavelength Zone (for example,
       `us-east-1-wl1`).
-
     - `message` - The Zone message.
-
     - `opt-in-status` - The opt-in status (`opted-in` | `not-opted-in` |
       `opt-in-not-required`).
-
     - `parent-zone-id` - The ID of the zone that handles some of the Local
       Zone and Wavelength Zone control plane operations, such as API calls.
-
     - `parent-zone-name` - The ID of the zone that handles some of the Local
       Zone and Wavelength Zone control plane operations, such as API calls.
-
     - `region-name` - The name of the Region for the Zone (for example,
       `us-east-1`).
-
     - `state` - The state of the Availability Zone, the Local Zone, or the
       Wavelength Zone (`available` | `unavailable` | `constrained`).
-
     - `zone-id` - The ID of the Availability Zone (for example, `use1-az1`),
       the Local Zone (for example, `usw2-lax1-az1`), or the Wavelength Zone
       (for example, `us-east-1-wl1-bos-wlz-1`).
-
     - `zone-name` - The name of the Availability Zone (for example,
       `us-east-1a`), the Local Zone (for example, `us-west-2-lax-1a`), or
       the Wavelength Zone (for example, `us-east-1-wl1-bos-wlz-1`).
-
     - `zone-type` - The type of zone (`availability-zone` | `local-zone` |
       `wavelength-zone`).
     """
@@ -4897,37 +4869,27 @@ class DescribeAvailabilityZonesInputDict(TypedDict, total=False):
       (for example, for Zone group `us-west-2-lax-1`, it is
       `US West (Los Angeles)`, or the Wavelength Zone (for example, for Zone
       group `us-east-1-wl1`, it is `US East (Verizon)`.
-
     - `group-name` - The name of the zone group for the Availability Zone
       (for example, `us-east-1-zg-1`), the Local Zone (for example,
       `us-west-2-lax-1`), or the Wavelength Zone (for example,
       `us-east-1-wl1`).
-
     - `message` - The Zone message.
-
     - `opt-in-status` - The opt-in status (`opted-in` | `not-opted-in` |
       `opt-in-not-required`).
-
     - `parent-zone-id` - The ID of the zone that handles some of the Local
       Zone and Wavelength Zone control plane operations, such as API calls.
-
     - `parent-zone-name` - The ID of the zone that handles some of the Local
       Zone and Wavelength Zone control plane operations, such as API calls.
-
     - `region-name` - The name of the Region for the Zone (for example,
       `us-east-1`).
-
     - `state` - The state of the Availability Zone, the Local Zone, or the
       Wavelength Zone (`available` | `unavailable` | `constrained`).
-
     - `zone-id` - The ID of the Availability Zone (for example, `use1-az1`),
       the Local Zone (for example, `usw2-lax1-az1`), or the Wavelength Zone
       (for example, `us-east-1-wl1-bos-wlz-1`).
-
     - `zone-name` - The name of the Availability Zone (for example,
       `us-east-1a`), the Local Zone (for example, `us-west-2-lax-1a`), or
       the Wavelength Zone (for example, `us-east-1-wl1-bos-wlz-1`).
-
     - `zone-type` - The type of zone (`availability-zone` | `local-zone` |
       `wavelength-zone`).
     """
@@ -4975,7 +4937,10 @@ class DescribeAwsNetworkPerformanceMetricSubscriptionsInput(_SerdeShape):
     """
 
 class DescribeAwsNetworkPerformanceMetricSubscriptionsInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeAwsNetworkPerformanceMetricSubscriptionsInput`."""
+    """
+    Dictionary form of
+    `DescribeAwsNetworkPerformanceMetricSubscriptionsInput`.
+    """
 
     max_results: int | None
     """
@@ -5039,26 +5004,17 @@ class DescribeBundleTasksInput(_SerdeShape):
     The filters.
 
     - `bundle-id` - The ID of the bundle task.
-
     - `error-code` - If the task failed, the error code returned.
-
     - `error-message` - If the task failed, the error message returned.
-
     - `instance-id` - The ID of the instance.
-
     - `progress` - The level of task completion, as a percentage (for
       example, 20%).
-
     - `s3-bucket` - The Amazon S3 bucket to store the AMI.
-
     - `s3-prefix` - The beginning of the AMI name.
-
     - `start-time` - The time the task started (for example,
       2013-09-15T17:15:20.000Z).
-
-    - `state` - The state of the task (`pending` | `waiting-for-shutdown`
-      | `bundling` | `storing` | `cancelling` | `complete` | `failed`).
-
+    - `state` - The state of the task (`pending` | `waiting-for-shutdown` |
+      `bundling` | `storing` | `cancelling` | `complete` | `failed`).
     - `update-time` - The time of the most recent update for the task.
     """
 
@@ -5083,26 +5039,17 @@ class DescribeBundleTasksInputDict(TypedDict, total=False):
     The filters.
 
     - `bundle-id` - The ID of the bundle task.
-
     - `error-code` - If the task failed, the error code returned.
-
     - `error-message` - If the task failed, the error message returned.
-
     - `instance-id` - The ID of the instance.
-
     - `progress` - The level of task completion, as a percentage (for
       example, 20%).
-
     - `s3-bucket` - The Amazon S3 bucket to store the AMI.
-
     - `s3-prefix` - The beginning of the AMI name.
-
     - `start-time` - The time the task started (for example,
       2013-09-15T17:15:20.000Z).
-
-    - `state` - The state of the task (`pending` | `waiting-for-shutdown`
-      | `bundling` | `storing` | `cancelling` | `complete` | `failed`).
-
+    - `state` - The state of the task (`pending` | `waiting-for-shutdown` |
+      `bundling` | `storing` | `cancelling` | `complete` | `failed`).
     - `update-time` - The time of the most recent update for the task.
     """
 
@@ -5201,17 +5148,12 @@ class DescribeCapacityBlockExtensionHistoryInput(_SerdeShape):
     One or more filters
 
     - `availability-zone` - The Availability Zone of the extension.
-
     - `availability-zone-id` - The Availability Zone ID of the extension.
-
     - `capacity-block-extension-offering-id` - The ID of the extension
       offering.
-
     - `capacity-block-extension-status` - The status of the extension
       (`payment-pending` | `payment-failed` | `payment-succeeded`).
-
     - `capacity-reservation-id` - The reservation ID of the extension.
-
     - `instance-type` - The instance type of the extension.
     """
     dry_run: bool | None = ...
@@ -5244,17 +5186,12 @@ class DescribeCapacityBlockExtensionHistoryInputDict(TypedDict, total=False):
     One or more filters
 
     - `availability-zone` - The Availability Zone of the extension.
-
     - `availability-zone-id` - The Availability Zone ID of the extension.
-
     - `capacity-block-extension-offering-id` - The ID of the extension
       offering.
-
     - `capacity-block-extension-status` - The status of the extension
       (`payment-pending` | `payment-failed` | `payment-succeeded`).
-
     - `capacity-reservation-id` - The reservation ID of the extension.
-
     - `instance-type` - The instance type of the extension.
     """
     dry_run: bool | None
@@ -5523,26 +5460,19 @@ class DescribeCapacityBlocksInput(_SerdeShape):
     One or more filters.
 
     - `capacity-block-id` - The ID of the Capacity Block.
-
     - `ultraserver-type` - The Capacity Block type. The type can be
       `instances` or `ultraservers`.
-
     - `availability-zone` - The Availability Zone of the Capacity Block.
-
     - `start-date` - The date and time at which the Capacity Block was
       started.
-
     - `end-date` - The date and time at which the Capacity Block expires.
       When a Capacity Block expires, all instances in the Capacity Block are
       terminated.
-
     - `create-date` - The date and time at which the Capacity Block was
       created.
-
     - `state` - The state of the Capacity Block (`active` | `expired` |
       `unavailable` | `cancelled` | `failed` | `scheduled` |
       `payment-pending` | `payment-failed`).
-
     - `tags` - The tags assigned to the Capacity Block.
     """
     dry_run: bool | None = ...
@@ -5572,26 +5502,19 @@ class DescribeCapacityBlocksInputDict(TypedDict, total=False):
     One or more filters.
 
     - `capacity-block-id` - The ID of the Capacity Block.
-
     - `ultraserver-type` - The Capacity Block type. The type can be
       `instances` or `ultraservers`.
-
     - `availability-zone` - The Availability Zone of the Capacity Block.
-
     - `start-date` - The date and time at which the Capacity Block was
       started.
-
     - `end-date` - The date and time at which the Capacity Block expires.
       When a Capacity Block expires, all instances in the Capacity Block are
       terminated.
-
     - `create-date` - The date and time at which the Capacity Block was
       created.
-
     - `state` - The state of the Capacity Block (`active` | `expired` |
       `unavailable` | `cancelled` | `failed` | `scheduled` |
       `payment-pending` | `payment-failed`).
-
     - `tags` - The tags assigned to the Capacity Block.
     """
     dry_run: bool | None
@@ -5797,7 +5720,6 @@ class DescribeCapacityReservationBillingRequestsInput(_SerdeShape):
     - `odcr-owner` - If you are the Capacity Reservation owner, specify this
       value to view requests that you have initiated. Not supported with the
       `requested-by` filter.
-
     - `unused-reservation-billing-owner` - If you are the consumer account,
       specify this value to view requests that have been sent to you. Not
       supported with the `unused-reservation-billing-owner` filter.
@@ -5817,11 +5739,9 @@ class DescribeCapacityReservationBillingRequestsInput(_SerdeShape):
 
     - `status` - The state of the request (`pending` | `accepted` |
       `rejected` | `cancelled` | `revoked` | `expired`).
-
     - `requested-by` - The account ID of the Capacity Reservation owner that
       initiated the request. Not supported if you specify `requested-by` for
       **Role**.
-
     - `unused-reservation-billing-owner` - The ID of the consumer account to
       which the request was sent. Not supported if you specify
       `unused-reservation-billing-owner` for **Role**.
@@ -5846,7 +5766,6 @@ class DescribeCapacityReservationBillingRequestsInputDict(TypedDict, total=False
     - `odcr-owner` - If you are the Capacity Reservation owner, specify this
       value to view requests that you have initiated. Not supported with the
       `requested-by` filter.
-
     - `unused-reservation-billing-owner` - If you are the consumer account,
       specify this value to view requests that have been sent to you. Not
       supported with the `unused-reservation-billing-owner` filter.
@@ -5866,11 +5785,9 @@ class DescribeCapacityReservationBillingRequestsInputDict(TypedDict, total=False
 
     - `status` - The state of the request (`pending` | `accepted` |
       `rejected` | `cancelled` | `revoked` | `expired`).
-
     - `requested-by` - The account ID of the Capacity Reservation owner that
       initiated the request. Not supported if you specify `requested-by` for
       **Role**.
-
     - `unused-reservation-billing-owner` - The ID of the consumer account to
       which the request was sent. Not supported if you specify
       `unused-reservation-billing-owner` for **Role**.
@@ -6078,15 +5995,12 @@ class DescribeCapacityReservationFleetsInput(_SerdeShape):
     """
     One or more filters.
 
-    - `state` - The state of the Fleet (`submitted` | `modifying` |
-      `active` | `partially_fulfilled` | `expiring` | `expired` |
-      `cancelling` | `cancelled` | `failed`).
-
+    - `state` - The state of the Fleet (`submitted` | `modifying` | `active`
+      | `partially_fulfilled` | `expiring` | `expired` | `cancelling` |
+      `cancelled` | `failed`).
     - `instance-match-criteria` - The instance matching criteria for the
       Fleet. Only `open` is supported.
-
     - `tenancy` - The tenancy of the Fleet (`default` | `dedicated`).
-
     - `allocation-strategy` - The allocation strategy used by the Fleet.
       Only `prioritized` is supported.
     """
@@ -6116,15 +6030,12 @@ class DescribeCapacityReservationFleetsInputDict(TypedDict, total=False):
     """
     One or more filters.
 
-    - `state` - The state of the Fleet (`submitted` | `modifying` |
-      `active` | `partially_fulfilled` | `expiring` | `expired` |
-      `cancelling` | `cancelled` | `failed`).
-
+    - `state` - The state of the Fleet (`submitted` | `modifying` | `active`
+      | `partially_fulfilled` | `expiring` | `expired` | `cancelling` |
+      `cancelled` | `failed`).
     - `instance-match-criteria` - The instance matching criteria for the
       Fleet. Only `open` is supported.
-
     - `tenancy` - The tenancy of the Fleet (`default` | `dedicated`).
-
     - `allocation-strategy` - The allocation strategy used by the Fleet.
       Only `prioritized` is supported.
     """
@@ -6191,7 +6102,6 @@ class DescribeCapacityReservationsInput(_SerdeShape):
 
       - `default` - The Capacity Reservation is created on hardware that is
         shared with other Amazon Web Services accounts.
-
       - `dedicated` - The Capacity Reservation is created on single-tenant
         hardware that is dedicated to a single Amazon Web Services account.
 
@@ -6203,17 +6113,13 @@ class DescribeCapacityReservationsInput(_SerdeShape):
 
       - `active`- The Capacity Reservation is active and the capacity is
         available for your use.
-
       - `expired` - The Capacity Reservation expired automatically at the
         date and time specified in your request. The reserved capacity is no
         longer available for your use.
-
       - `cancelled` - The Capacity Reservation was cancelled. The reserved
         capacity is no longer available for your use.
-
       - `pending` - The Capacity Reservation request was successful but the
         capacity provisioning is still pending.
-
       - `failed` - The Capacity Reservation request has failed. A request
         might fail due to invalid request parameters, capacity constraints,
         or instance limit constraints. Failed requests are retained for 60
@@ -6233,7 +6139,6 @@ class DescribeCapacityReservationsInput(_SerdeShape):
 
       - `unlimited` - The Capacity Reservation remains active until you
         explicitly cancel it.
-
       - `limited` - The Capacity Reservation expires automatically at a
         specified date and time.
 
@@ -6245,7 +6150,6 @@ class DescribeCapacityReservationsInput(_SerdeShape):
         Zone). Instances that have matching attributes launch into the
         Capacity Reservation automatically without specifying any additional
         parameters.
-
       - `targeted` - The Capacity Reservation only accepts instances that
         have matching attributes (instance type, platform, and Availability
         Zone), and explicitly target the Capacity Reservation. This ensures
@@ -6297,7 +6201,6 @@ class DescribeCapacityReservationsInputDict(TypedDict, total=False):
 
       - `default` - The Capacity Reservation is created on hardware that is
         shared with other Amazon Web Services accounts.
-
       - `dedicated` - The Capacity Reservation is created on single-tenant
         hardware that is dedicated to a single Amazon Web Services account.
 
@@ -6309,17 +6212,13 @@ class DescribeCapacityReservationsInputDict(TypedDict, total=False):
 
       - `active`- The Capacity Reservation is active and the capacity is
         available for your use.
-
       - `expired` - The Capacity Reservation expired automatically at the
         date and time specified in your request. The reserved capacity is no
         longer available for your use.
-
       - `cancelled` - The Capacity Reservation was cancelled. The reserved
         capacity is no longer available for your use.
-
       - `pending` - The Capacity Reservation request was successful but the
         capacity provisioning is still pending.
-
       - `failed` - The Capacity Reservation request has failed. A request
         might fail due to invalid request parameters, capacity constraints,
         or instance limit constraints. Failed requests are retained for 60
@@ -6339,7 +6238,6 @@ class DescribeCapacityReservationsInputDict(TypedDict, total=False):
 
       - `unlimited` - The Capacity Reservation remains active until you
         explicitly cancel it.
-
       - `limited` - The Capacity Reservation expires automatically at a
         specified date and time.
 
@@ -6351,7 +6249,6 @@ class DescribeCapacityReservationsInputDict(TypedDict, total=False):
         Zone). Instances that have matching attributes launch into the
         Capacity Reservation automatically without specifying any additional
         parameters.
-
       - `targeted` - The Capacity Reservation only accepts instances that
         have matching attributes (instance type, platform, and Availability
         Zone), and explicitly target the Capacity Reservation. This ensures
@@ -6430,7 +6327,6 @@ class DescribeCapacityReservationTopologyInput(_SerdeShape):
     - `availability-zone` - The name of the Availability Zone (for example,
       `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`) that the
       Capacity Reservation is in.
-
     - `instance-type` - The instance type (for example, `p4d.24xlarge`) or
       instance family (for example, `p4d*`). You can use the `*` wildcard to
       match zero or more characters, or the `?` wildcard to match zero or
@@ -6479,7 +6375,6 @@ class DescribeCapacityReservationTopologyInputDict(TypedDict, total=False):
     - `availability-zone` - The name of the Availability Zone (for example,
       `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`) that the
       Capacity Reservation is in.
-
     - `instance-type` - The instance type (for example, `p4d.24xlarge`) or
       instance family (for example, `p4d*`). You can use the `*` wildcard to
       match zero or more characters, or the `?` wildcard to match zero or
@@ -6516,23 +6411,18 @@ class DescribeCarrierGatewaysInput(_SerdeShape):
     One or more filters.
 
     - `carrier-gateway-id` - The ID of the carrier gateway.
-
     - `state` - The state of the carrier gateway (`pending` | `failed` |
       `available` | `deleting` | `deleted`).
-
     - `owner-id` - The Amazon Web Services account ID of the owner of the
       carrier gateway.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC associated with the carrier gateway.
     """
     max_results: int | None = ...
@@ -6561,23 +6451,18 @@ class DescribeCarrierGatewaysInputDict(TypedDict, total=False):
     One or more filters.
 
     - `carrier-gateway-id` - The ID of the carrier gateway.
-
     - `state` - The state of the carrier gateway (`pending` | `failed` |
       `available` | `deleting` | `deleted`).
-
     - `owner-id` - The Amazon Web Services account ID of the owner of the
       carrier gateway.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC associated with the carrier gateway.
     """
     max_results: int | None
@@ -6632,21 +6517,17 @@ class DescribeClassicLinkInstancesInput(_SerdeShape):
     """
     The filters.
 
-    - `group-id` - The ID of a VPC security group that's associated with
-      the instance.
-
+    - `group-id` - The ID of a VPC security group that's associated with the
+      instance.
     - `instance-id` - The ID of the instance.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC to which the instance is linked.
     """
     next_token: str | None = ...
@@ -6681,21 +6562,17 @@ class DescribeClassicLinkInstancesInputDict(TypedDict, total=False):
     """
     The filters.
 
-    - `group-id` - The ID of a VPC security group that's associated with
-      the instance.
-
+    - `group-id` - The ID of a VPC security group that's associated with the
+      instance.
     - `instance-id` - The ID of the instance.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
-
     - `vpc-id` - The ID of the VPC to which the instance is linked.
     """
     next_token: str | None
@@ -6753,10 +6630,8 @@ class DescribeClientVpnAuthorizationRulesInput(_SerdeShape):
     One or more filters. Filter names and values are case-sensitive.
 
     - `description` - The description of the authorization rule.
-
     - `destination-cidr` - The CIDR of the network to which the
       authorization rule applies.
-
     - `group-id` - The ID of the Active Directory group to which the
       authorization rule grants access.
     """
@@ -6786,10 +6661,8 @@ class DescribeClientVpnAuthorizationRulesInputDict(TypedDict, total=False):
     One or more filters. Filter names and values are case-sensitive.
 
     - `description` - The description of the authorization rule.
-
     - `destination-cidr` - The CIDR of the network to which the
       authorization rule applies.
-
     - `group-id` - The ID of the Active Directory group to which the
       authorization rule grants access.
     """
@@ -6830,7 +6703,6 @@ class DescribeClientVpnConnectionsInput(_SerdeShape):
     One or more filters. Filter names and values are case-sensitive.
 
     - `connection-id` - The ID of the connection.
-
     - `username` - For Active Directory client authentication, the user name
       of the client who established the client connection.
     """
@@ -6860,7 +6732,6 @@ class DescribeClientVpnConnectionsInputDict(TypedDict, total=False):
     One or more filters. Filter names and values are case-sensitive.
 
     - `connection-id` - The ID of the connection.
-
     - `username` - For Active Directory client authentication, the user name
       of the client who established the client connection.
     """
@@ -6918,7 +6789,6 @@ class DescribeClientVpnEndpointsInput(_SerdeShape):
     One or more filters. Filter names and values are case-sensitive.
 
     - `endpoint-id` - The ID of the Client VPN endpoint.
-
     - `transport-protocol` - The transport protocol (`tcp` | `udp`).
     """
     dry_run: bool | None = ...
@@ -6947,7 +6817,6 @@ class DescribeClientVpnEndpointsInputDict(TypedDict, total=False):
     One or more filters. Filter names and values are case-sensitive.
 
     - `endpoint-id` - The ID of the Client VPN endpoint.
-
     - `transport-protocol` - The transport protocol (`tcp` | `udp`).
     """
     dry_run: bool | None
@@ -6988,10 +6857,8 @@ class DescribeClientVpnRoutesInput(_SerdeShape):
     One or more filters. Filter names and values are case-sensitive.
 
     - `destination-cidr` - The CIDR of the route destination.
-
     - `origin` - How the route was associated with the Client VPN endpoint
       (`associate` | `add-route`).
-
     - `target-subnet` - The ID of the subnet through which traffic is
       routed.
     """
@@ -7021,10 +6888,8 @@ class DescribeClientVpnRoutesInputDict(TypedDict, total=False):
     One or more filters. Filter names and values are case-sensitive.
 
     - `destination-cidr` - The CIDR of the route destination.
-
     - `origin` - How the route was associated with the Client VPN endpoint
       (`associate` | `add-route`).
-
     - `target-subnet` - The ID of the subnet through which traffic is
       routed.
     """
@@ -7084,10 +6949,8 @@ class DescribeClientVpnTargetNetworksInput(_SerdeShape):
     One or more filters. Filter names and values are case-sensitive.
 
     - `association-id` - The ID of the association.
-
     - `target-network-id` - The ID of the subnet specified as the target
       network.
-
     - `vpc-id` - The ID of the VPC in which the target network is located.
     """
     dry_run: bool | None = ...
@@ -7118,10 +6981,8 @@ class DescribeClientVpnTargetNetworksInputDict(TypedDict, total=False):
     One or more filters. Filter names and values are case-sensitive.
 
     - `association-id` - The ID of the association.
-
     - `target-network-id` - The ID of the subnet specified as the target
       network.
-
     - `vpc-id` - The ID of the VPC in which the target network is located.
     """
     dry_run: bool | None
@@ -7163,7 +7024,6 @@ class DescribeCoipPoolsInput(_SerdeShape):
 
     - `coip-pool.local-gateway-route-table-id` - The ID of the local gateway
       route table.
-
     - `coip-pool.pool-id` - The ID of the address pool.
     """
     max_results: int | None = ...
@@ -7193,7 +7053,6 @@ class DescribeCoipPoolsInputDict(TypedDict, total=False):
 
     - `coip-pool.local-gateway-route-table-id` - The ID of the local gateway
       route table.
-
     - `coip-pool.pool-id` - The ID of the address pool.
     """
     max_results: int | None
@@ -7288,24 +7147,18 @@ class DescribeCustomerGatewaysInput(_SerdeShape):
 
     - `bgp-asn` - The customer gateway's Border Gateway Protocol (BGP)
       Autonomous System Number (ASN).
-
     - `customer-gateway-id` - The ID of the customer gateway.
-
     - `ip-address` - The IP address of the customer gateway device's
       external interface.
-
-    - `state` - The state of the customer gateway (`pending` | `available`
-      | `deleting` | `deleted`).
-
+    - `state` - The state of the customer gateway (`pending` | `available` |
+      `deleting` | `deleted`).
     - `type` - The type of customer gateway. Currently, the only supported
       type is `ipsec.1`.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -7333,24 +7186,18 @@ class DescribeCustomerGatewaysInputDict(TypedDict, total=False):
 
     - `bgp-asn` - The customer gateway's Border Gateway Protocol (BGP)
       Autonomous System Number (ASN).
-
     - `customer-gateway-id` - The ID of the customer gateway.
-
     - `ip-address` - The IP address of the customer gateway device's
       external interface.
-
-    - `state` - The state of the customer gateway (`pending` | `available`
-      | `deleting` | `deleted`).
-
+    - `state` - The state of the customer gateway (`pending` | `available` |
+      `deleting` | `deleted`).
     - `type` - The type of customer gateway. Currently, the only supported
       type is `ipsec.1`.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -7477,20 +7324,15 @@ class DescribeDhcpOptionsInput(_SerdeShape):
     The filters.
 
     - `dhcp-options-id` - The ID of a DHCP options set.
-
     - `key` - The key for one of the options (for example, `domain-name`).
-
     - `value` - The value for one of the options.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       DHCP options set.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -7525,20 +7367,15 @@ class DescribeDhcpOptionsInputDict(TypedDict, total=False):
     The filters.
 
     - `dhcp-options-id` - The ID of a DHCP options set.
-
     - `key` - The key for one of the options (for example, `domain-name`).
-
     - `value` - The value for one of the options.
-
     - `owner-id` - The ID of the Amazon Web Services account that owns the
       DHCP options set.
-
     - `tag` - The key/value combination of a tag assigned to the resource.
       Use the tag key in the filter name and the tag value as the filter
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -7597,7 +7434,6 @@ class DescribeEgressOnlyInternetGatewaysInput(_SerdeShape):
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -7636,7 +7472,6 @@ class DescribeEgressOnlyInternetGatewaysInputDict(TypedDict, total=False):
       value. For example, to find all resources that have a tag with the key
       `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name
       and `TeamA` for the filter value.
-
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -7680,16 +7515,12 @@ class DescribeElasticGpusInput(_SerdeShape):
 
     - `availability-zone` - The Availability Zone in which the Elastic
       Graphics accelerator resides.
-
     - `elastic-gpu-health` - The status of the Elastic Graphics accelerator
       (`OK` | `IMPAIRED`).
-
     - `elastic-gpu-state` - The state of the Elastic Graphics accelerator
       (`ATTACHED`).
-
     - `elastic-gpu-type` - The type of Elastic Graphics accelerator; for
       example, `eg1.medium`.
-
     - `instance-id` - The ID of the instance to which the Elastic Graphics
       accelerator is associated.
     """
@@ -7720,16 +7551,12 @@ class DescribeElasticGpusInputDict(TypedDict, total=False):
 
     - `availability-zone` - The Availability Zone in which the Elastic
       Graphics accelerator resides.
-
     - `elastic-gpu-health` - The status of the Elastic Graphics accelerator
       (`OK` | `IMPAIRED`).
-
     - `elastic-gpu-state` - The state of the Elastic Graphics accelerator
       (`ATTACHED`).
-
     - `elastic-gpu-type` - The type of Elastic Graphics accelerator; for
       example, `eg1.medium`.
-
     - `instance-id` - The ID of the instance to which the Elastic Graphics
       accelerator is associated.
     """

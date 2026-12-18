@@ -229,14 +229,14 @@ class AacSettings(_SerdeShape):
     """
     input_type: str | None = ...
     """
-    Set to \"broadcasterMixedAd\" when input contains pre-mixed main audio +
+    Set to "broadcasterMixedAd" when input contains pre-mixed main audio +
     AD (narration) as a stereo pair. The Audio Type field (audioType) will
     be set to 3, which signals to downstream systems that this stream
-    contains \"broadcaster mixed AD\". Note that the input received by the
+    contains "broadcaster mixed AD". Note that the input received by the
     encoder must contain pre-mixed audio; the encoder does not perform the
     mixing. The values in audioTypeControl and audioType (in
     AudioDescription) are ignored when set to broadcasterMixedAd. Leave set
-    to \"normal\" when input does not contain pre-mixed audio + AD.
+    to "normal" when input does not contain pre-mixed audio + AD.
     """
     profile: str | None = ...
     """AAC Profile."""
@@ -272,14 +272,14 @@ class AacSettingsDict(TypedDict, total=False):
     """
     input_type: str | None
     """
-    Set to \"broadcasterMixedAd\" when input contains pre-mixed main audio +
+    Set to "broadcasterMixedAd" when input contains pre-mixed main audio +
     AD (narration) as a stereo pair. The Audio Type field (audioType) will
     be set to 3, which signals to downstream systems that this stream
-    contains \"broadcaster mixed AD\". Note that the input received by the
+    contains "broadcaster mixed AD". Note that the input received by the
     encoder must contain pre-mixed audio; the encoder does not perform the
     mixing. The values in audioTypeControl and audioType (in
     AudioDescription) are ignored when set to broadcasterMixedAd. Leave set
-    to \"normal\" when input does not contain pre-mixed audio + AD.
+    to "normal" when input does not contain pre-mixed audio + AD.
     """
     profile: str | None
     """AAC Profile."""
@@ -359,7 +359,7 @@ class AbWatermarkingCustomProfile(_SerdeShape):
     """
     The initial offset for the first embedded watermark (in frames). This
     parameter is used for periodic watermarking only when frequencyMode is
-    either \"periodical\" or \"frames\". The offset value cannot exceed the
+    either "periodical" or "frames". The offset value cannot exceed the
     value of the embeddingFrequency parameter. Set this parameter to -1 if
     there are no particular preferences.
     """
@@ -401,7 +401,7 @@ class AbWatermarkingCustomProfileDict(TypedDict, total=False):
     """
     The initial offset for the first embedded watermark (in frames). This
     parameter is used for periodic watermarking only when frequencyMode is
-    either \"periodical\" or \"frames\". The offset value cannot exceed the
+    either "periodical" or "frames". The offset value cannot exceed the
     value of the embeddingFrequency parameter. Set this parameter to -1 if
     there are no particular preferences.
     """
@@ -471,13 +471,13 @@ class AbWatermarkingVmaskProfile(_SerdeShape):
     """
     The initial offset for the first embedded watermark (in frames). This
     parameter is used for periodic watermarking only when frequencyMode is
-    either \"periodical\" or \"frames\". The offset value cannot exceed the
+    either "periodical" or "frames". The offset value cannot exceed the
     value of the embeddingFrequency parameter. Set this parameter to -1 if
     there are no particular preferences.
     """
     preset: str | None = ...
     """
-    The visibility mask preset. When set to \"custom\", the psnrLf, psnrHf,
+    The visibility mask preset. When set to "custom", the psnrLf, psnrHf,
     and strength values are used directly. Other presets use predefined PSNR
     and strength values.
     """
@@ -485,13 +485,13 @@ class AbWatermarkingVmaskProfile(_SerdeShape):
     """
     The base PSNR value for high-frequency embedding. Controls watermark
     strength in textured/detailed areas of the frame. This value is required
-    when preset is set to \"custom\"
+    when preset is set to "custom"
     """
     psnr_lf: float | None = ...
     """
     The base PSNR value for low-frequency embedding. Controls watermark
     strength in smooth/flat areas of the frame. This value is required when
-    preset is set to \"custom\"
+    preset is set to "custom"
     """
     scene_cut: float | None = ...
     """
@@ -502,7 +502,7 @@ class AbWatermarkingVmaskProfile(_SerdeShape):
     """
     The visibility mask strength. Higher values provide stronger masking of
     the watermark in visually sensitive regions. This value is required when
-    preset is set to \"custom\"
+    preset is set to "custom"
     """
 
 class AbWatermarkingVmaskProfileDict(TypedDict, total=False):
@@ -535,13 +535,13 @@ class AbWatermarkingVmaskProfileDict(TypedDict, total=False):
     """
     The initial offset for the first embedded watermark (in frames). This
     parameter is used for periodic watermarking only when frequencyMode is
-    either \"periodical\" or \"frames\". The offset value cannot exceed the
+    either "periodical" or "frames". The offset value cannot exceed the
     value of the embeddingFrequency parameter. Set this parameter to -1 if
     there are no particular preferences.
     """
     preset: str | None
     """
-    The visibility mask preset. When set to \"custom\", the psnrLf, psnrHf,
+    The visibility mask preset. When set to "custom", the psnrLf, psnrHf,
     and strength values are used directly. Other presets use predefined PSNR
     and strength values.
     """
@@ -549,13 +549,13 @@ class AbWatermarkingVmaskProfileDict(TypedDict, total=False):
     """
     The base PSNR value for high-frequency embedding. Controls watermark
     strength in textured/detailed areas of the frame. This value is required
-    when preset is set to \"custom\"
+    when preset is set to "custom"
     """
     psnr_lf: float | None
     """
     The base PSNR value for low-frequency embedding. Controls watermark
     strength in smooth/flat areas of the frame. This value is required when
-    preset is set to \"custom\"
+    preset is set to "custom"
     """
     scene_cut: float | None
     """
@@ -566,7 +566,7 @@ class AbWatermarkingVmaskProfileDict(TypedDict, total=False):
     """
     The visibility mask strength. Higher values provide stronger masking of
     the watermark in visually sensitive regions. This value is required when
-    preset is set to \"custom\"
+    preset is set to "custom"
     """
 
 class Ac3AttenuationControl(UnknownEnumMixin, StrEnum):
@@ -646,7 +646,7 @@ class Ac3Settings(_SerdeShape):
     """
     metadata_control: str | None = ...
     """
-    When set to \"followInput\", encoder metadata will be sourced from the
+    When set to "followInput", encoder metadata will be sourced from the
     DD, DD+, or DolbyE decoder that supplied this audio data. If audio was
     not supplied from one of these streams, then the static metadata
     settings will be used.
@@ -689,7 +689,7 @@ class Ac3SettingsDict(TypedDict, total=False):
     """
     metadata_control: str | None
     """
-    When set to \"followInput\", encoder metadata will be sourced from the
+    When set to "followInput", encoder metadata will be sourced from the
     DD, DD+, or DolbyE decoder that supplied this audio data. If audio was
     not supplied from one of these streams, then the static metadata
     settings will be used.
@@ -1186,7 +1186,7 @@ class AudioDolbyEDecode(_SerdeShape):
     in the audio) of the Dolby E program to extract from the specified
     track. One program extracted per audio selector. To select multiple
     programs, create multiple selectors with the same Track and different
-    Program numbers. "All channels" means to ignore the program IDs and
+    Program numbers. “All channels” means to ignore the program IDs and
     include all the channels in this selector; useful if metadata is known
     to be incorrect.
     """
@@ -1200,7 +1200,7 @@ class AudioDolbyEDecodeDict(TypedDict, total=False):
     in the audio) of the Dolby E program to extract from the specified
     track. One program extracted per audio selector. To select multiple
     programs, create multiple selectors with the same Track and different
-    Program numbers. "All channels" means to ignore the program IDs and
+    Program numbers. “All channels” means to ignore the program IDs and
     include all the channels in this selector; useful if metadata is known
     to be incorrect.
     """
@@ -1277,11 +1277,11 @@ class AudioLanguageSelection(_SerdeShape):
     """
     language_selection_policy: str | None = ...
     """
-    When set to \"strict\", the transport stream demux strictly identifies
+    When set to "strict", the transport stream demux strictly identifies
     audio streams by their language descriptor. If a PMT update occurs such
     that an audio stream matching the initially selected language is no
     longer present then mute will be encoded until the language returns. If
-    \"loose\", then on a PMT update the demux will choose another audio
+    "loose", then on a PMT update the demux will choose another audio
     stream in the program with the same stream type if it can't find one
     with the same language.
     """
@@ -1296,11 +1296,11 @@ class AudioLanguageSelectionDict(TypedDict, total=False):
     """
     language_selection_policy: str | None
     """
-    When set to \"strict\", the transport stream demux strictly identifies
+    When set to "strict", the transport stream demux strictly identifies
     audio streams by their language descriptor. If a PMT update occurs such
     that an audio stream matching the initially selected language is no
     longer present then mute will be encoded until the language returns. If
-    \"loose\", then on a PMT update the demux will choose another audio
+    "loose", then on a PMT update the demux will choose another audio
     stream in the program with the same stream type if it can't find one
     with the same language.
     """
@@ -1436,8 +1436,8 @@ class AudioOnlyHlsSettings(_SerdeShape):
     Optional. Specifies the .jpg or .png image to use as the cover art for
     an audio-only output. We recommend a low bit-size file because the image
     increases the output audio bandwidth. The image is attached to the audio
-    as an ID3 tag, frame type APIC, picture type 0x10, as per the \"ID3 tag
-    version 2.4.0 - Native Frames\" standard.
+    as an ID3 tag, frame type APIC, picture type 0x10, as per the "ID3 tag
+    version 2.4.0 - Native Frames" standard.
     """
     audio_track_type: str | None = ...
     """
@@ -1467,8 +1467,8 @@ class AudioOnlyHlsSettingsDict(TypedDict, total=False):
     Optional. Specifies the .jpg or .png image to use as the cover art for
     an audio-only output. We recommend a low bit-size file because the image
     increases the output audio bandwidth. The image is attached to the audio
-    as an ID3 tag, frame type APIC, picture type 0x10, as per the \"ID3 tag
-    version 2.4.0 - Native Frames\" standard.
+    as an ID3 tag, frame type APIC, picture type 0x10, as per the "ID3 tag
+    version 2.4.0 - Native Frames" standard.
     """
     audio_track_type: str | None
     """
@@ -1510,7 +1510,7 @@ class AudioPid(_SerdeShape):
     'pids' array, if this field is not specified and Dolby E content is
     present, the decoder will extract the specified program. To maintain
     legacy behavior (allPrograms), explicitly set programSelection to
-    \"allChannels\".
+    "allChannels".
     """
     pid: int | None = ...
     """PID value from within a source."""
@@ -1531,7 +1531,7 @@ class AudioPidDict(TypedDict, total=False):
     'pids' array, if this field is not specified and Dolby E content is
     present, the decoder will extract the specified program. To maintain
     legacy behavior (allPrograms), explicitly set programSelection to
-    \"allChannels\".
+    "allChannels".
     """
     pid: int | None
     """PID value from within a source."""
@@ -1787,7 +1787,7 @@ class AutoFilterSettings(_SerdeShape):
     System-managed filter selection. Resolves to the perceptual filter at
     strength 1 where the codec is eligible (AV1 and H.265 unconditionally;
     H.264 only at enhanced_quality), and to no filter otherwise. An empty /
-    undefined filter_settings_choice is treated as \"auto\". Carries no body
+    undefined filter_settings_choice is treated as "auto". Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
@@ -1898,15 +1898,15 @@ class Av1FilterSettings(_SerdeShape):
     System-managed filter selection. Resolves to the perceptual filter at
     strength 1 where the codec is eligible (AV1 and H.265 unconditionally;
     H.264 only at enhanced_quality), and to no filter otherwise. An empty /
-    undefined filter_settings_choice is treated as \"auto\". Carries no body
+    undefined filter_settings_choice is treated as "auto". Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
     none_filter_settings: NoneFilterSettings | None = ...
     """
     Explicitly disables the video filter. This is the customer opt-out: a
-    video description set to \"none\" never has a filter applied and is
-    never overridden by the system-managed \"auto\" default. Carries no body
+    video description set to "none" never has a filter applied and is
+    never overridden by the system-managed "auto" default. Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
@@ -1921,15 +1921,15 @@ class Av1FilterSettingsDict(TypedDict, total=False):
     System-managed filter selection. Resolves to the perceptual filter at
     strength 1 where the codec is eligible (AV1 and H.265 unconditionally;
     H.264 only at enhanced_quality), and to no filter otherwise. An empty /
-    undefined filter_settings_choice is treated as \"auto\". Carries no body
+    undefined filter_settings_choice is treated as "auto". Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
     none_filter_settings: NoneFilterSettings | NoneFilterSettingsDict | None
     """
     Explicitly disables the video filter. This is the customer opt-out: a
-    video description set to \"none\" never has a filter applied and is
-    never overridden by the system-managed \"auto\" default. Carries no body
+    video description set to "none" never has a filter applied and is
+    never overridden by the system-managed "auto" default. Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """
@@ -2743,11 +2743,11 @@ class BlackoutSlate(_SerdeShape):
     network_end_blackout: str | None = ...
     """
     Setting to enabled causes the encoder to blackout the video, audio, and
-    captions, and raise the \"Network Blackout Image\" slate when an
+    captions, and raise the "Network Blackout Image" slate when an
     SCTE104/35 Network End Segmentation Descriptor is encountered. The
     blackout will be lifted when the Network Start Segmentation Descriptor
     is encountered. The Network End and Network Start descriptors must
-    contain a network ID that matches the value entered in \"Network ID\".
+    contain a network ID that matches the value entered in "Network ID".
     """
     network_end_blackout_image: InputLocation | None = ...
     """
@@ -2757,7 +2757,7 @@ class BlackoutSlate(_SerdeShape):
     network_id: str | None = ...
     """
     Provides Network ID that matches EIDR ID format (e.g.,
-    \"10.XXXX/XXXX-XXXX-XXXX-XXXX-XXXX-C\").
+    "10.XXXX/XXXX-XXXX-XXXX-XXXX-XXXX-C").
     """
     state: str | None = ...
     """
@@ -2776,11 +2776,11 @@ class BlackoutSlateDict(TypedDict, total=False):
     network_end_blackout: str | None
     """
     Setting to enabled causes the encoder to blackout the video, audio, and
-    captions, and raise the \"Network Blackout Image\" slate when an
+    captions, and raise the "Network Blackout Image" slate when an
     SCTE104/35 Network End Segmentation Descriptor is encountered. The
     blackout will be lifted when the Network Start Segmentation Descriptor
     is encountered. The Network End and Network Start descriptors must
-    contain a network ID that matches the value entered in \"Network ID\".
+    contain a network ID that matches the value entered in "Network ID".
     """
     network_end_blackout_image: InputLocation | InputLocationDict | None
     """
@@ -2790,7 +2790,7 @@ class BlackoutSlateDict(TypedDict, total=False):
     network_id: str | None
     """
     Provides Network ID that matches EIDR ID format (e.g.,
-    \"10.XXXX/XXXX-XXXX-XXXX-XXXX-XXXX-C\").
+    "10.XXXX/XXXX-XXXX-XXXX-XXXX-XXXX-C").
     """
     state: str | None
     """
@@ -2835,7 +2835,7 @@ class BurnInDestinationSettings(_SerdeShape):
     Similarly, setting a left alignment will align captions to the bottom
     left of the output. If x and y positions are given in conjunction with
     the alignment parameter, the font will be justified (either left or
-    centered) relative to those coordinates. Selecting \"smart\"
+    centered) relative to those coordinates. Selecting "smart"
     justification will left-justify live subtitles and center-justify
     pre-recorded subtitles. All burn-in and DVB-Sub font settings must
     match.
@@ -2963,7 +2963,7 @@ class BurnInDestinationSettingsDict(TypedDict, total=False):
     Similarly, setting a left alignment will align captions to the bottom
     left of the output. If x and y positions are given in conjunction with
     the alignment parameter, the font will be justified (either left or
-    centered) relative to those coordinates. Selecting \"smart\"
+    centered) relative to those coordinates. Selecting "smart"
     justification will left-justify live subtitles and center-justify
     pre-recorded subtitles. All burn-in and DVB-Sub font settings must
     match.
@@ -3390,7 +3390,7 @@ class CaptionRectangle(_SerdeShape):
     """
     See the description in leftOffset. For height, specify the entire height
     of the rectangle as a percentage of the underlying frame height. For
-    example, \\\"80\\\" means the rectangle height is 80% of the underlying
+    example, \\"80\\" means the rectangle height is 80% of the underlying
     frame height. The topOffset and rectangleHeight must add up to 100% or
     less. This field corresponds to tts:extent - Y in the TTML standard.
     """
@@ -3407,7 +3407,7 @@ class CaptionRectangle(_SerdeShape):
     specify a value for all of them. For leftOffset, specify the position of
     the left edge of the rectangle, as a percentage of the underlying frame
     width, and relative to the left edge of the frame. For example,
-    \\\"10\\\" means the measurement is 10% of the underlying frame width.
+    \\"10\\" means the measurement is 10% of the underlying frame width.
     The rectangle left edge starts at that position from the left edge of
     the frame. This field corresponds to tts:origin - X in the TTML
     standard.
@@ -3417,7 +3417,7 @@ class CaptionRectangle(_SerdeShape):
     See the description in leftOffset. For topOffset, specify the position
     of the top edge of the rectangle, as a percentage of the underlying
     frame height, and relative to the top edge of the frame. For example,
-    \\\"10\\\" means the measurement is 10% of the underlying frame height.
+    \\"10\\" means the measurement is 10% of the underlying frame height.
     The rectangle top edge starts at that position from the top edge of the
     frame. This field corresponds to tts:origin - Y in the TTML standard.
     """
@@ -3425,7 +3425,7 @@ class CaptionRectangle(_SerdeShape):
     """
     See the description in leftOffset. For width, specify the entire width
     of the rectangle as a percentage of the underlying frame width. For
-    example, \\\"80\\\" means the rectangle width is 80% of the underlying
+    example, \\"80\\" means the rectangle width is 80% of the underlying
     frame width. The leftOffset and rectangleWidth must add up to 100% or
     less. This field corresponds to tts:extent - X in the TTML standard.
     """
@@ -3437,7 +3437,7 @@ class CaptionRectangleDict(TypedDict, total=False):
     """
     See the description in leftOffset. For height, specify the entire height
     of the rectangle as a percentage of the underlying frame height. For
-    example, \\\"80\\\" means the rectangle height is 80% of the underlying
+    example, \\"80\\" means the rectangle height is 80% of the underlying
     frame height. The topOffset and rectangleHeight must add up to 100% or
     less. This field corresponds to tts:extent - Y in the TTML standard.
     """
@@ -3454,7 +3454,7 @@ class CaptionRectangleDict(TypedDict, total=False):
     specify a value for all of them. For leftOffset, specify the position of
     the left edge of the rectangle, as a percentage of the underlying frame
     width, and relative to the left edge of the frame. For example,
-    \\\"10\\\" means the measurement is 10% of the underlying frame width.
+    \\"10\\" means the measurement is 10% of the underlying frame width.
     The rectangle left edge starts at that position from the left edge of
     the frame. This field corresponds to tts:origin - X in the TTML
     standard.
@@ -3464,7 +3464,7 @@ class CaptionRectangleDict(TypedDict, total=False):
     See the description in leftOffset. For topOffset, specify the position
     of the top edge of the rectangle, as a percentage of the underlying
     frame height, and relative to the top edge of the frame. For example,
-    \\\"10\\\" means the measurement is 10% of the underlying frame height.
+    \\"10\\" means the measurement is 10% of the underlying frame height.
     The rectangle top edge starts at that position from the top edge of the
     frame. This field corresponds to tts:origin - Y in the TTML standard.
     """
@@ -3472,7 +3472,7 @@ class CaptionRectangleDict(TypedDict, total=False):
     """
     See the description in leftOffset. For width, specify the entire width
     of the rectangle as a percentage of the underlying frame width. For
-    example, \\\"80\\\" means the rectangle width is 80% of the underlying
+    example, \\"80\\" means the rectangle width is 80% of the underlying
     frame width. The leftOffset and rectangleWidth must add up to 100% or
     less. This field corresponds to tts:extent - X in the TTML standard.
     """
@@ -4217,9 +4217,9 @@ class CmafIngestAbWatermarkerIrdetoSettings(_SerdeShape):
     """A/B Watermarker settings for CMAF Ingest output groups."""
 
     additional_destinations_alternate_destinations: list[OutputLocationRef] | None = ...
-    """The \"B\" pipeline renditions for the additional destinations."""
+    """The "B" pipeline renditions for the additional destinations."""
     alternate_destination: OutputLocationRef | None = ...
-    """The \"B\" pipeline renditions for the main destination."""
+    """The "B" pipeline renditions for the main destination."""
     custom_profile: AbWatermarkingCustomProfile | None = ...
     """The vendor-provided custom profile values."""
     license: str | None = ...
@@ -4242,7 +4242,7 @@ class CmafIngestAbWatermarkerIrdetoSettings(_SerdeShape):
     vmask_profile: AbWatermarkingVmaskProfile | None = ...
     """
     The vendor-provided visibility mask profile values. Used when profile is
-    set to \"vmask\". Vmask provides content-adaptive embedding that masks
+    set to "vmask". Vmask provides content-adaptive embedding that masks
     out frame areas where the watermark may become visible.
     """
 
@@ -4252,9 +4252,9 @@ class CmafIngestAbWatermarkerIrdetoSettingsDict(TypedDict, total=False):
     additional_destinations_alternate_destinations: (
         Sequence[OutputLocationRef | OutputLocationRefDict] | None
     )
-    """The \"B\" pipeline renditions for the additional destinations."""
+    """The "B" pipeline renditions for the additional destinations."""
     alternate_destination: OutputLocationRef | OutputLocationRefDict | None
-    """The \"B\" pipeline renditions for the main destination."""
+    """The "B" pipeline renditions for the main destination."""
     custom_profile: AbWatermarkingCustomProfile | AbWatermarkingCustomProfileDict | None
     """The vendor-provided custom profile values."""
     license: str | None
@@ -4277,7 +4277,7 @@ class CmafIngestAbWatermarkerIrdetoSettingsDict(TypedDict, total=False):
     vmask_profile: AbWatermarkingVmaskProfile | AbWatermarkingVmaskProfileDict | None
     """
     The vendor-provided visibility mask profile values. Used when profile is
-    set to \"vmask\". Vmask provides content-adaptive embedding that masks
+    set to "vmask". Vmask provides content-adaptive embedding that masks
     out frame areas where the watermark may become visible.
     """
 
@@ -4323,14 +4323,14 @@ class CmafIngestGroupSettings(_SerdeShape):
     """
     scte35_type: str | None = ...
     """
-    SCTE-35 insertion type. Option \"none\" indicates that a SCTE-35 marker
+    SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker
     will not be inserted, nor will an IDR be inserted at the SCTE-35 cue
-    point, nor will the segment be segmented. Option \"scte35WithoutIdr\"
+    point, nor will the segment be segmented. Option "scte35WithoutIdr"
     indicates that a SCTE-35 marker will be inserted to indicate the cue
     point, but MediaLive will not insert an IDR on that frame nor will it
     introduce a new segment boundary there if it wasn't already going to be
     one (this option is required for use with downstream multiview bitstream
-    stitching workflows). Option \"scte35WithoutSegmentation\" indicates
+    stitching workflows). Option "scte35WithoutSegmentation" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, and an
     IDR will be inserted on that frame so that a downstream re-packager
     might split the segment there, but MediaLive itself will not introduce a
@@ -4355,27 +4355,27 @@ class CmafIngestGroupSettings(_SerdeShape):
     klv_name_modifier: str | None = ...
     """
     Change the modifier that MediaLive automatically adds to the Streams()
-    name that identifies a KLV track. The default is \"klv\", which means
+    name that identifies a KLV track. The default is "klv", which means
     the default name will be Streams(klv.cmfm). Any string you enter here
-    will replace the \"klv\" string.\\nThe modifier can only contain:
-    numbers, letters, plus (+), minus (-), underscore (_) and period (.)
-    and has a maximum length of 100 characters.
+    will replace the "klv" string.\\nThe modifier can only contain:
+    numbers, letters, plus (+), minus (-), underscore (_) and period (.) and
+    has a maximum length of 100 characters.
     """
     nielsen_id3_name_modifier: str | None = ...
     """
     Change the modifier that MediaLive automatically adds to the Streams()
-    name that identifies a Nielsen ID3 track. The default is \"nid3\", which
+    name that identifies a Nielsen ID3 track. The default is "nid3", which
     means the default name will be Streams(nid3.cmfm). Any string you enter
-    here will replace the \"nid3\" string.\\nThe modifier can only contain:
-    numbers, letters, plus (+), minus (-), underscore (_) and period (.)
-    and has a maximum length of 100 characters.
+    here will replace the "nid3" string.\\nThe modifier can only contain:
+    numbers, letters, plus (+), minus (-), underscore (_) and period (.) and
+    has a maximum length of 100 characters.
     """
     scte35_name_modifier: str | None = ...
     """
     Change the modifier that MediaLive automatically adds to the Streams()
-    name for a SCTE 35 track. The default is \"scte\", which means the
+    name for a SCTE 35 track. The default is "scte", which means the
     default name will be Streams(scte.cmfm). Any string you enter here will
-    replace the \"scte\" string.\\nThe modifier can only contain: numbers,
+    replace the "scte" string.\\nThe modifier can only contain: numbers,
     letters, plus (+), minus (-), underscore (_) and period (.) and has a
     maximum length of 100 characters.
     """
@@ -4388,11 +4388,11 @@ class CmafIngestGroupSettings(_SerdeShape):
     id3_name_modifier: str | None = ...
     """
     Change the modifier that MediaLive automatically adds to the Streams()
-    name that identifies an ID3 track. The default is \"id3\", which means
+    name that identifies an ID3 track. The default is "id3", which means
     the default name will be Streams(id3.cmfm). Any string you enter here
-    will replace the \"id3\" string.\\nThe modifier can only contain:
-    numbers, letters, plus (+), minus (-), underscore (_) and period (.)
-    and has a maximum length of 100 characters.
+    will replace the "id3" string.\\nThe modifier can only contain:
+    numbers, letters, plus (+), minus (-), underscore (_) and period (.) and
+    has a maximum length of 100 characters.
     """
     caption_language_mappings: list[CmafIngestCaptionLanguageMapping] | None = ...
     """
@@ -4432,14 +4432,14 @@ class CmafIngestGroupSettingsDict(TypedDict, total=False):
     """
     scte35_type: str | None
     """
-    SCTE-35 insertion type. Option \"none\" indicates that a SCTE-35 marker
+    SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker
     will not be inserted, nor will an IDR be inserted at the SCTE-35 cue
-    point, nor will the segment be segmented. Option \"scte35WithoutIdr\"
+    point, nor will the segment be segmented. Option "scte35WithoutIdr"
     indicates that a SCTE-35 marker will be inserted to indicate the cue
     point, but MediaLive will not insert an IDR on that frame nor will it
     introduce a new segment boundary there if it wasn't already going to be
     one (this option is required for use with downstream multiview bitstream
-    stitching workflows). Option \"scte35WithoutSegmentation\" indicates
+    stitching workflows). Option "scte35WithoutSegmentation" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, and an
     IDR will be inserted on that frame so that a downstream re-packager
     might split the segment there, but MediaLive itself will not introduce a
@@ -4464,27 +4464,27 @@ class CmafIngestGroupSettingsDict(TypedDict, total=False):
     klv_name_modifier: str | None
     """
     Change the modifier that MediaLive automatically adds to the Streams()
-    name that identifies a KLV track. The default is \"klv\", which means
+    name that identifies a KLV track. The default is "klv", which means
     the default name will be Streams(klv.cmfm). Any string you enter here
-    will replace the \"klv\" string.\\nThe modifier can only contain:
-    numbers, letters, plus (+), minus (-), underscore (_) and period (.)
-    and has a maximum length of 100 characters.
+    will replace the "klv" string.\\nThe modifier can only contain:
+    numbers, letters, plus (+), minus (-), underscore (_) and period (.) and
+    has a maximum length of 100 characters.
     """
     nielsen_id3_name_modifier: str | None
     """
     Change the modifier that MediaLive automatically adds to the Streams()
-    name that identifies a Nielsen ID3 track. The default is \"nid3\", which
+    name that identifies a Nielsen ID3 track. The default is "nid3", which
     means the default name will be Streams(nid3.cmfm). Any string you enter
-    here will replace the \"nid3\" string.\\nThe modifier can only contain:
-    numbers, letters, plus (+), minus (-), underscore (_) and period (.)
-    and has a maximum length of 100 characters.
+    here will replace the "nid3" string.\\nThe modifier can only contain:
+    numbers, letters, plus (+), minus (-), underscore (_) and period (.) and
+    has a maximum length of 100 characters.
     """
     scte35_name_modifier: str | None
     """
     Change the modifier that MediaLive automatically adds to the Streams()
-    name for a SCTE 35 track. The default is \"scte\", which means the
+    name for a SCTE 35 track. The default is "scte", which means the
     default name will be Streams(scte.cmfm). Any string you enter here will
-    replace the \"scte\" string.\\nThe modifier can only contain: numbers,
+    replace the "scte" string.\\nThe modifier can only contain: numbers,
     letters, plus (+), minus (-), underscore (_) and period (.) and has a
     maximum length of 100 characters.
     """
@@ -4497,11 +4497,11 @@ class CmafIngestGroupSettingsDict(TypedDict, total=False):
     id3_name_modifier: str | None
     """
     Change the modifier that MediaLive automatically adds to the Streams()
-    name that identifies an ID3 track. The default is \"id3\", which means
+    name that identifies an ID3 track. The default is "id3", which means
     the default name will be Streams(id3.cmfm). Any string you enter here
-    will replace the \"id3\" string.\\nThe modifier can only contain:
-    numbers, letters, plus (+), minus (-), underscore (_) and period (.)
-    and has a maximum length of 100 characters.
+    will replace the "id3" string.\\nThe modifier can only contain:
+    numbers, letters, plus (+), minus (-), underscore (_) and period (.) and
+    has a maximum length of 100 characters.
     """
     caption_language_mappings: (
         Sequence[
@@ -4734,8 +4734,9 @@ class CreateChannelInput(_SerdeShape):
     request_id: str | None = ...
     """
     Unique request ID to be specified. This is needed to prevent retries
-    from creating multiple resources. This field is autopopulated if not
-    provided.
+    from creating multiple resources.
+
+    This field is autopopulated if not provided.
     """
     reserved: str | None = ...
     """Deprecated field that's only usable by whitelisted customers."""
@@ -4801,8 +4802,9 @@ class CreateChannelInputDict(TypedDict, total=False):
     request_id: str | None
     """
     Unique request ID to be specified. This is needed to prevent retries
-    from creating multiple resources. This field is autopopulated if not
-    provided.
+    from creating multiple resources.
+
+    This field is autopopulated if not provided.
     """
     reserved: str | None
     """Deprecated field that's only usable by whitelisted customers."""
@@ -4880,8 +4882,9 @@ class CreateChannelPlacementGroupInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. the request. This field is autopopulated if not
-    provided.
+    when creating resources. the request.
+
+    This field is autopopulated if not provided.
     """
     tags: dict[str, str] | None = ...
     """A collection of key-value pairs."""
@@ -4906,8 +4909,9 @@ class CreateChannelPlacementGroupInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. the request. This field is autopopulated if not
-    provided.
+    when creating resources. the request.
+
+    This field is autopopulated if not provided.
     """
     tags: Mapping[str, str] | None
     """A collection of key-value pairs."""
@@ -4963,7 +4967,9 @@ class CreateCloudWatchAlarmTemplateGroupInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 class CreateCloudWatchAlarmTemplateGroupInputDict(TypedDict, total=False):
@@ -4981,7 +4987,9 @@ class CreateCloudWatchAlarmTemplateGroupInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
@@ -5073,7 +5081,9 @@ class CreateCloudWatchAlarmTemplateInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 class CreateCloudWatchAlarmTemplateInputDict(TypedDict, total=False):
@@ -5132,7 +5142,9 @@ class CreateCloudWatchAlarmTemplateInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
@@ -5244,8 +5256,9 @@ class CreateClusterInput(_SerdeShape):
     """
     request_id: str | None = ...
     """
-    The unique ID of the request. This field is autopopulated if not
-    provided.
+    The unique ID of the request.
+
+    This field is autopopulated if not provided.
     """
     tags: dict[str, str] | None = ...
     """A collection of key-value pairs."""
@@ -5283,8 +5296,9 @@ class CreateClusterInputDict(TypedDict, total=False):
     """
     request_id: str | None
     """
-    The unique ID of the request. This field is autopopulated if not
-    provided.
+    The unique ID of the request.
+
+    This field is autopopulated if not provided.
     """
     tags: Mapping[str, str] | None
     """A collection of key-value pairs."""
@@ -5346,7 +5360,9 @@ class CreateEventBridgeRuleTemplateGroupInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 class CreateEventBridgeRuleTemplateGroupInputDict(TypedDict, total=False):
@@ -5364,7 +5380,9 @@ class CreateEventBridgeRuleTemplateGroupInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
@@ -5424,7 +5442,9 @@ class CreateEventBridgeRuleTemplateInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 class CreateEventBridgeRuleTemplateInputDict(TypedDict, total=False):
@@ -5454,7 +5474,9 @@ class CreateEventBridgeRuleTemplateInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
@@ -5521,8 +5543,9 @@ class CreateInputInput(_SerdeShape):
     request_id: str | None = ...
     """
     Unique identifier of the request to ensure the request is handled
-    exactly once in case of retries. This field is autopopulated if not
-    provided.
+    exactly once in case of retries.
+
+    This field is autopopulated if not provided.
     """
     role_arn: str | None = ...
     """
@@ -5593,8 +5616,9 @@ class CreateInputInputDict(TypedDict, total=False):
     request_id: str | None
     """
     Unique identifier of the request to ensure the request is handled
-    exactly once in case of retries. This field is autopopulated if not
-    provided.
+    exactly once in case of retries.
+
+    This field is autopopulated if not provided.
     """
     role_arn: str | None
     """
@@ -5708,7 +5732,9 @@ class CreateMultiplexInput(_SerdeShape):
     request_id: str | None = ...
     """
     Unique request ID. This prevents retries from creating multiple
-    resources. This field is autopopulated if not provided.
+    resources.
+
+    This field is autopopulated if not provided.
     """
     tags: dict[str, str] | None = ...
     """A collection of key-value pairs."""
@@ -5728,7 +5754,9 @@ class CreateMultiplexInputDict(TypedDict, total=False):
     request_id: str | None
     """
     Unique request ID. This prevents retries from creating multiple
-    resources. This field is autopopulated if not provided.
+    resources.
+
+    This field is autopopulated if not provided.
     """
     tags: Mapping[str, str] | None
     """A collection of key-value pairs."""
@@ -5760,7 +5788,9 @@ class CreateMultiplexProgramInput(_SerdeShape):
     request_id: str | None = ...
     """
     Unique request ID. This prevents retries from creating multiple
-    resources. This field is autopopulated if not provided.
+    resources.
+
+    This field is autopopulated if not provided.
     """
 
 class CreateMultiplexProgramInputDict(TypedDict, total=False):
@@ -5777,7 +5807,9 @@ class CreateMultiplexProgramInputDict(TypedDict, total=False):
     request_id: str | None
     """
     Unique request ID. This prevents retries from creating multiple
-    resources. This field is autopopulated if not provided.
+    resources.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
@@ -5815,7 +5847,9 @@ class CreateNetworkInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
     routes: list[RouteCreateRequest] | None = ...
     """
@@ -5845,7 +5879,9 @@ class CreateNetworkInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
     routes: Sequence[RouteCreateRequest | RouteCreateRequestDict] | None
     """
@@ -5912,7 +5948,9 @@ class CreateNodeInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
     role: str | None = ...
     """
@@ -5940,7 +5978,9 @@ class CreateNodeInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
     role: str | None
     """
@@ -6025,7 +6065,9 @@ class CreateNodeRegistrationScriptInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
     role: str | None = ...
     """
@@ -6058,7 +6100,9 @@ class CreateNodeRegistrationScriptInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
     role: str | None
     """
@@ -6093,8 +6137,9 @@ class CreatePartnerInputInput(_SerdeShape):
     request_id: str | None = ...
     """
     Unique identifier of the request to ensure the request is handled
-    exactly once in case of retries. This field is autopopulated if not
-    provided.
+    exactly once in case of retries.
+
+    This field is autopopulated if not provided.
     """
     tags: dict[str, str] | None = ...
     """A collection of key-value pairs."""
@@ -6107,8 +6152,9 @@ class CreatePartnerInputInputDict(TypedDict, total=False):
     request_id: str | None
     """
     Unique identifier of the request to ensure the request is handled
-    exactly once in case of retries. This field is autopopulated if not
-    provided.
+    exactly once in case of retries.
+
+    This field is autopopulated if not provided.
     """
     tags: Mapping[str, str] | None
     """A collection of key-value pairs."""
@@ -6145,7 +6191,9 @@ class CreateSdiSourceInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
     tags: dict[str, str] | None = ...
     """A collection of key-value pairs."""
@@ -6172,7 +6220,9 @@ class CreateSdiSourceInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
     tags: Mapping[str, str] | None
     """A collection of key-value pairs."""
@@ -6218,7 +6268,9 @@ class CreateSignalMapInput(_SerdeShape):
     request_id: str | None = ...
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 class CreateSignalMapInputDict(TypedDict, total=False):
@@ -6242,7 +6294,9 @@ class CreateSignalMapInputDict(TypedDict, total=False):
     request_id: str | None
     """
     An ID that you assign to a create request. This ID ensures idempotency
-    when creating resources. This field is autopopulated if not provided.
+    when creating resources.
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)

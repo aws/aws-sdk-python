@@ -183,8 +183,8 @@ class AmiDistributionConfiguration(_SerdeShape):
     """
     The name of the output AMI. The name must include the
     `{{ imagebuilder:buildDate }}` dynamic tag so that each build produces a
-    uniquely named AMI. If you don't specify a name, Image Builder names
-    the output AMI with the image name followed by the build timestamp, for
+    uniquely named AMI. If you don't specify a name, Image Builder names the
+    output AMI with the image name followed by the build timestamp, for
     example `my-image 2022-10-26T22-30-05.912619Z`.
     """
     description: str | None = ...
@@ -192,8 +192,8 @@ class AmiDistributionConfiguration(_SerdeShape):
     The description to apply to the distributed AMI. Image Builder sets this
     as the output AMI's description in each target Region and account. If
     you don't specify a description, the AMI in the build Region uses the
-    image recipe's description, if the recipe has one. Copies distributed
-    to other Regions and accounts don't receive a default description.
+    image recipe's description, if the recipe has one. Copies distributed to
+    other Regions and accounts don't receive a default description.
     """
     target_account_ids: list[str] | None = ...
     """
@@ -225,8 +225,8 @@ class AmiDistributionConfigurationDict(TypedDict, total=False):
     """
     The name of the output AMI. The name must include the
     `{{ imagebuilder:buildDate }}` dynamic tag so that each build produces a
-    uniquely named AMI. If you don't specify a name, Image Builder names
-    the output AMI with the image name followed by the build timestamp, for
+    uniquely named AMI. If you don't specify a name, Image Builder names the
+    output AMI with the image name followed by the build timestamp, for
     example `my-image 2022-10-26T22-30-05.912619Z`.
     """
     description: str | None
@@ -234,8 +234,8 @@ class AmiDistributionConfigurationDict(TypedDict, total=False):
     The description to apply to the distributed AMI. Image Builder sets this
     as the output AMI's description in each target Region and account. If
     you don't specify a description, the AMI in the build Region uses the
-    image recipe's description, if the recipe has one. Copies distributed
-    to other Regions and accounts don't receive a default description.
+    image recipe's description, if the recipe has one. Copies distributed to
+    other Regions and accounts don't receive a default description.
     """
     target_account_ids: Sequence[str] | None
     """
@@ -661,7 +661,7 @@ class ComponentParameterDetail(_SerdeShape):
     type: str
     """
     The type of input this parameter provides. The currently supported value
-    is \"string\".
+    is "string".
     """
     default_value: list[str] | None = ...
     """The default value of this parameter if no input is provided."""
@@ -748,18 +748,16 @@ class ComponentVersion(_SerdeShape):
     The Amazon Resource Name (ARN) of the component.
 
     Note:
-        Semantic versioning is included in each object's Amazon Resource Name
-        (ARN), at the level that applies to that object as follows:
+        Semantic versioning is included in each object's Amazon Resource
+        Name (ARN), at the level that applies to that object as follows:
 
-        1.  Versionless ARNs and Name ARNs do not include specific values in any
-        of the nodes. The nodes are either left off entirely, or they are
-        specified as wildcards, for example: x.x.x.
-
-        2.  Version ARNs have only the first three nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}
-
-        3.  Build version ARNs have all four nodes, and point to a specific
-        build for a specific version of an object.
+        1. Versionless ARNs and Name ARNs do not include specific values in
+           any of the nodes. The nodes are either left off entirely, or they
+           are specified as wildcards, for example: x.x.x.
+        2. Version ARNs have only the first three nodes:
+           `<major>`.`<minor>`.`<patch>`
+        3. Build version ARNs have all four nodes, and point to a specific
+           build for a specific version of an object.
     """
     name: str | None = ...
     """The name of the component."""
@@ -769,23 +767,23 @@ class ComponentVersion(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
 
         **Filtering:** You can use wildcards (x) to specify the most recent
-        versions or nodes when selecting the base image or components for your
-        recipe. When you use a wildcard in any node, all nodes to the right of
-        the first wildcard must also be wildcards.
+        versions or nodes when selecting the base image or components for
+        your recipe. When you use a wildcard in any node, all nodes to the
+        right of the first wildcard must also be wildcards.
     """
     description: str | None = ...
     """The description of the component."""
@@ -882,18 +880,16 @@ class ContainerRecipe(_SerdeShape):
     The Amazon Resource Name (ARN) of the container recipe.
 
     Note:
-        Semantic versioning is included in each object's Amazon Resource Name
-        (ARN), at the level that applies to that object as follows:
+        Semantic versioning is included in each object's Amazon Resource
+        Name (ARN), at the level that applies to that object as follows:
 
-        1.  Versionless ARNs and Name ARNs do not include specific values in any
-        of the nodes. The nodes are either left off entirely, or they are
-        specified as wildcards, for example: x.x.x.
-
-        2.  Version ARNs have only the first three nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}
-
-        3.  Build version ARNs have all four nodes, and point to a specific
-        build for a specific version of an object.
+        1. Versionless ARNs and Name ARNs do not include specific values in
+           any of the nodes. The nodes are either left off entirely, or they
+           are specified as wildcards, for example: x.x.x.
+        2. Version ARNs have only the first three nodes:
+           `<major>`.`<minor>`.`<patch>`
+        3. Build version ARNs have all four nodes, and point to a specific
+           build for a specific version of an object.
     """
     container_type: str | None = ...
     """Specifies the type of container, such as Docker."""
@@ -914,23 +910,23 @@ class ContainerRecipe(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
 
         **Filtering:** You can use wildcards (x) to specify the most recent
-        versions or nodes when selecting the base image or components for your
-        recipe. When you use a wildcard in any node, all nodes to the right of
-        the first wildcard must also be wildcards.
+        versions or nodes when selecting the base image or components for
+        your recipe. When you use a wildcard in any node, all nodes to the
+        right of the first wildcard must also be wildcards.
     """
     components: list[ComponentConfiguration] | None = ...
     """
@@ -964,8 +960,7 @@ class ContainerRecipe(_SerdeShape):
     (KeyId)](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id-key-ARN)
     in the *Key Management Service Developer Guide*. If you don't specify a
     key, Image Builder encrypts the template data with a KMS key that Image
-    Builder owns. This key isn't used to encrypt the output container
-    image.
+    Builder owns. This key isn't used to encrypt the output container image.
     """
     encrypted: bool | None = ...
     """
@@ -997,7 +992,7 @@ class ContainerRecipeSummary(_SerdeShape):
     arn: str | None = ...
     """The Amazon Resource Name (ARN) of the container recipe."""
     container_type: str | None = ...
-    """Specifies the type of container, such as \"Docker\"."""
+    """Specifies the type of container, such as "Docker"."""
     name: str | None = ...
     """The name of the container recipe."""
     platform: str | None = ...
@@ -1051,18 +1046,18 @@ class CreateComponentInput(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     description: str | None = ...
     """Describes the contents of the component."""
@@ -1147,18 +1142,18 @@ class CreateComponentInputDict(TypedDict, total=False):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     description: str | None
     """Describes the contents of the component."""
@@ -1273,18 +1268,18 @@ class CreateContainerRecipeInput(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     components: list[ComponentConfiguration] | None = ...
     """
@@ -1390,18 +1385,18 @@ class CreateContainerRecipeInputDict(TypedDict, total=False):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     components: Sequence[ComponentConfiguration | ComponentConfigurationDict] | None
     """
@@ -1843,8 +1838,8 @@ class CreateImagePipelineInput(_SerdeShape):
     image_tests_configuration: ImageTestsConfiguration | None = ...
     """
     Specifies the test settings that Image Builder applies to images that
-    this pipeline creates. If you don't provide test settings, Image
-    Builder stores a default configuration with image tests enabled.
+    this pipeline creates. If you don't provide test settings, Image Builder
+    stores a default configuration with image tests enabled.
     """
     enhanced_image_metadata_enabled: bool | None = ...
     """
@@ -1854,8 +1849,8 @@ class CreateImagePipelineInput(_SerdeShape):
     """
     schedule: Schedule | None = ...
     """
-    The schedule of the image pipeline. If you don't provide a schedule,
-    the pipeline runs only when you call StartImagePipelineExecution.
+    The schedule of the image pipeline. If you don't provide a schedule, the
+    pipeline runs only when you call StartImagePipelineExecution.
     """
     status: str | None = ...
     """
@@ -1868,9 +1863,9 @@ class CreateImagePipelineInput(_SerdeShape):
     image_tags: dict[str, str] | None = ...
     """
     The tags that Image Builder applies to the Image Builder image resource
-    that this pipeline's scheduled executions create. These tags don't
-    apply to the output AMI. To tag output AMIs, use `amiTags` in the
-    pipeline's distribution configuration.
+    that this pipeline's scheduled executions create. These tags don't apply
+    to the output AMI. To tag output AMIs, use `amiTags` in the pipeline's
+    distribution configuration.
     """
     client_token: str | None = ...
     """
@@ -1957,8 +1952,8 @@ class CreateImagePipelineInputDict(TypedDict, total=False):
     )
     """
     Specifies the test settings that Image Builder applies to images that
-    this pipeline creates. If you don't provide test settings, Image
-    Builder stores a default configuration with image tests enabled.
+    this pipeline creates. If you don't provide test settings, Image Builder
+    stores a default configuration with image tests enabled.
     """
     enhanced_image_metadata_enabled: bool | None
     """
@@ -1968,8 +1963,8 @@ class CreateImagePipelineInputDict(TypedDict, total=False):
     """
     schedule: Schedule | ScheduleDict | None
     """
-    The schedule of the image pipeline. If you don't provide a schedule,
-    the pipeline runs only when you call StartImagePipelineExecution.
+    The schedule of the image pipeline. If you don't provide a schedule, the
+    pipeline runs only when you call StartImagePipelineExecution.
     """
     status: str | None
     """
@@ -1982,9 +1977,9 @@ class CreateImagePipelineInputDict(TypedDict, total=False):
     image_tags: Mapping[str, str] | None
     """
     The tags that Image Builder applies to the Image Builder image resource
-    that this pipeline's scheduled executions create. These tags don't
-    apply to the output AMI. To tag output AMIs, use `amiTags` in the
-    pipeline's distribution configuration.
+    that this pipeline's scheduled executions create. These tags don't apply
+    to the output AMI. To tag output AMIs, use `amiTags` in the pipeline's
+    distribution configuration.
     """
     client_token: str | None
     """
@@ -2078,26 +2073,26 @@ class CreateImageRecipeInput(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     components: list[ComponentConfiguration] | None = ...
     """
     The components included in the image recipe. Components are optional. A
     recipe with no components bakes the base image without additional
     customization. You can specify each component only one time in a recipe.
-    Components with a status of `DEPRECATED` or `DISABLED` can't be added
-    to new recipes.
+    Components with a status of `DEPRECATED` or `DISABLED` can't be added to
+    new recipes.
     """
     parent_image: str | None = ...
     """
@@ -2105,12 +2100,9 @@ class CreateImageRecipeInput(_SerdeShape):
     specify the parent image using one of the following options:
 
     - AMI ID
-
     - Image Builder image Amazon Resource Name (ARN)
-
     - Amazon Web Services Systems Manager (SSM) Parameter Store Parameter,
       prefixed by `ssm:`, followed by the parameter name or ARN.
-
     - Amazon Web Services Marketplace product ID
 
     If you enter an AMI ID or an SSM parameter that contains the AMI ID, you
@@ -2127,9 +2119,9 @@ class CreateImageRecipeInput(_SerdeShape):
     """The tags of the image recipe."""
     working_directory: str | None = ...
     """
-    The working directory used during build and test workflows. If you
-    don't specify a working directory, Image Builder uses `/tmp` for Linux
-    and macOS build instances, and `C:/` for Windows build instances.
+    The working directory used during build and test workflows. If you don't
+    specify a working directory, Image Builder uses `/tmp` for Linux and
+    macOS build instances, and `C:/` for Windows build instances.
     """
     additional_instance_configuration: AdditionalInstanceConfiguration | None = ...
     """The additional settings and launch scripts for your build instances."""
@@ -2187,26 +2179,26 @@ class CreateImageRecipeInputDict(TypedDict, total=False):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     components: Sequence[ComponentConfiguration | ComponentConfigurationDict] | None
     """
     The components included in the image recipe. Components are optional. A
     recipe with no components bakes the base image without additional
     customization. You can specify each component only one time in a recipe.
-    Components with a status of `DEPRECATED` or `DISABLED` can't be added
-    to new recipes.
+    Components with a status of `DEPRECATED` or `DISABLED` can't be added to
+    new recipes.
     """
     parent_image: Required[str]
     """
@@ -2214,12 +2206,9 @@ class CreateImageRecipeInputDict(TypedDict, total=False):
     specify the parent image using one of the following options:
 
     - AMI ID
-
     - Image Builder image Amazon Resource Name (ARN)
-
     - Amazon Web Services Systems Manager (SSM) Parameter Store Parameter,
       prefixed by `ssm:`, followed by the parameter name or ARN.
-
     - Amazon Web Services Marketplace product ID
 
     If you enter an AMI ID or an SSM parameter that contains the AMI ID, you
@@ -2238,9 +2227,9 @@ class CreateImageRecipeInputDict(TypedDict, total=False):
     """The tags of the image recipe."""
     working_directory: str | None
     """
-    The working directory used during build and test workflows. If you
-    don't specify a working directory, Image Builder uses `/tmp` for Linux
-    and macOS build instances, and `C:/` for Windows build instances.
+    The working directory used during build and test workflows. If you don't
+    specify a working directory, Image Builder uses `/tmp` for Linux and
+    macOS build instances, and `C:/` for Windows build instances.
     """
     additional_instance_configuration: (
         AdditionalInstanceConfiguration | AdditionalInstanceConfigurationDict | None
@@ -2396,17 +2385,21 @@ class CreateInfrastructureConfigurationInput(_SerdeShape):
     """
     The instance metadata service (IMDS) settings that Image Builder applies
     to the EC2 build and test instances it launches during image creation.
-    If you don't set these options, the EC2 launch defaults for the
-    instance apply. For more information about instance metadata options,
-    see one of the following links:
+    If you don't set these options, the EC2 launch defaults for the instance
+    apply. For more information about instance metadata options, see one of
+    the following links:
 
     - [Configure the instance metadata
-      options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
-      in the Amazon EC2 User Guide for Linux instances.
+    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
+      in the
+
+      **Amazon EC2 User Guide** for Linux instances.
 
     - [Configure the instance metadata
-      options](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/configuring-instance-metadata-options.html)
-      in the Amazon EC2 Windows Guide for Windows instances.
+    options](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/configuring-instance-metadata-options.html)
+      in the
+
+      **Amazon EC2 Windows Guide** for Windows instances.
     """
     tags: dict[str, str] | None = ...
     """
@@ -2541,17 +2534,21 @@ class CreateInfrastructureConfigurationInputDict(TypedDict, total=False):
     """
     The instance metadata service (IMDS) settings that Image Builder applies
     to the EC2 build and test instances it launches during image creation.
-    If you don't set these options, the EC2 launch defaults for the
-    instance apply. For more information about instance metadata options,
-    see one of the following links:
+    If you don't set these options, the EC2 launch defaults for the instance
+    apply. For more information about instance metadata options, see one of
+    the following links:
 
     - [Configure the instance metadata
-      options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
-      in the Amazon EC2 User Guide for Linux instances.
+    options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
+      in the
+
+      **Amazon EC2 User Guide** for Linux instances.
 
     - [Configure the instance metadata
-      options](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/configuring-instance-metadata-options.html)
-      in the Amazon EC2 Windows Guide for Windows instances.
+    options](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/configuring-instance-metadata-options.html)
+      in the
+
+      **Amazon EC2 Windows Guide** for Windows instances.
     """
     tags: Mapping[str, str] | None
     """
@@ -2635,9 +2632,9 @@ class CreateLifecyclePolicyInput(_SerdeShape):
     """Optional description for the lifecycle policy."""
     status: str | None = ...
     """
-    Indicates whether the lifecycle policy resource is enabled. If you
-    don't specify a status, it defaults to `ENABLED`. Only enabled policies
-    run on their schedule.
+    Indicates whether the lifecycle policy resource is enabled. If you don't
+    specify a status, it defaults to `ENABLED`. Only enabled policies run on
+    their schedule.
     """
     execution_role: str | None = ...
     """
@@ -2701,9 +2698,9 @@ class CreateLifecyclePolicyInputDict(TypedDict, total=False):
     """Optional description for the lifecycle policy."""
     status: str | None
     """
-    Indicates whether the lifecycle policy resource is enabled. If you
-    don't specify a status, it defaults to `ENABLED`. Only enabled policies
-    run on their schedule.
+    Indicates whether the lifecycle policy resource is enabled. If you don't
+    specify a status, it defaults to `ENABLED`. Only enabled policies run on
+    their schedule.
     """
     execution_role: Required[str]
     """
@@ -2796,18 +2793,18 @@ class CreateWorkflowInput(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     description: str | None = ...
     """Describes the workflow."""
@@ -2889,18 +2886,18 @@ class CreateWorkflowInputDict(TypedDict, total=False):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     description: str | None
     """Describes the workflow."""
@@ -3355,10 +3352,8 @@ class DistributeImageInput(_SerdeShape):
     following formats:
 
     - An AMI ID.
-
     - An Amazon Web Services Systems Manager Parameter Store reference,
       prefixed by `ssm:`, followed by the parameter name or ARN.
-
     - An Image Builder image Amazon Resource Name (ARN). An image version
       ARN resolves to the latest available build version.
 
@@ -3405,10 +3400,8 @@ class DistributeImageInputDict(TypedDict, total=False):
     following formats:
 
     - An AMI ID.
-
     - An Amazon Web Services Systems Manager Parameter Store reference,
       prefixed by `ssm:`, followed by the parameter name or ARN.
-
     - An Image Builder image Amazon Resource Name (ARN). An image version
       ARN resolves to the latest available build version.
 
@@ -3564,7 +3557,6 @@ class DistributionConfiguration(_SerdeShape):
     can configure:
 
     - The Regions to distribute the image to.
-
     - The Region-specific settings to apply, such as output AMI names,
       launch permissions for other Amazon Web Services accounts, and target
       container repositories.
@@ -3676,7 +3668,7 @@ class EbsInstanceBlockDeviceSpecification(_SerdeShape):
     """Overrides the volume type for the device."""
     throughput: int | None = ...
     """
-    **For GP3 volumes only** -- The throughput in MiB/s that the volume
+    **For GP3 volumes only** – The throughput in MiB/s that the volume
     supports.
     """
 
@@ -3708,7 +3700,7 @@ class EbsInstanceBlockDeviceSpecificationDict(TypedDict, total=False):
     """Overrides the volume type for the device."""
     throughput: int | None
     """
-    **For GP3 volumes only** -- The throughput in MiB/s that the volume
+    **For GP3 volumes only** – The throughput in MiB/s that the volume
     supports.
     """
 
@@ -3907,10 +3899,10 @@ class Filter(_SerdeShape):
     The name of the filter. Filter names are case-sensitive.
 
     The `name` filter matches the name that you gave the resource when you
-    created it, exactly as you entered it. It doesn't match the name
-    segment of the resource ARN, which Image Builder converts to lowercase
-    with hyphens in place of spaces and underscores. For example, a resource
-    named `My Image` has an ARN that contains `my-image` -- filter on
+    created it, exactly as you entered it. It doesn't match the name segment
+    of the resource ARN, which Image Builder converts to lowercase with
+    hyphens in place of spaces and underscores. For example, a resource
+    named `My Image` has an ARN that contains `my-image` – filter on
     `My Image` to find it.
     """
     values: list[str] | None = ...
@@ -3930,10 +3922,10 @@ class FilterDict(TypedDict, total=False):
     The name of the filter. Filter names are case-sensitive.
 
     The `name` filter matches the name that you gave the resource when you
-    created it, exactly as you entered it. It doesn't match the name
-    segment of the resource ARN, which Image Builder converts to lowercase
-    with hyphens in place of spaces and underscores. For example, a resource
-    named `My Image` has an ARN that contains `my-image` -- filter on
+    created it, exactly as you entered it. It doesn't match the name segment
+    of the resource ARN, which Image Builder converts to lowercase with
+    hyphens in place of spaces and underscores. For example, a resource
+    named `My Image` has an ARN that contains `my-image` – filter on
     `My Image` to find it.
     """
     values: Sequence[str] | None
@@ -4777,8 +4769,8 @@ class GetWorkflowStepExecutionOutput(_SerdeShape):
     """
     The maximum number of attempts allowed for the specified runtime
     instance of the workflow step, based on the retry configuration in the
-    workflow document. If the step doesn't configure retries, the maximum
-    is one attempt.
+    workflow document. If the step doesn't configure retries, the maximum is
+    one attempt.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -4810,7 +4802,7 @@ class Image(_SerdeShape):
     An Image Builder image resource that keeps track of all of the settings
     used to create, configure, and distribute output for that image. An
     image that Image Builder built from a recipe contains exactly one recipe
-    -- either a container recipe (`containerRecipe`), which creates a
+    – either a container recipe (`containerRecipe`), which creates a
     container image, or an image recipe (`imageRecipe`), which creates an
     AMI. Imported images don't contain a recipe.
     """
@@ -4820,18 +4812,16 @@ class Image(_SerdeShape):
     The Amazon Resource Name (ARN) of the image.
 
     Note:
-        Semantic versioning is included in each object's Amazon Resource Name
-        (ARN), at the level that applies to that object as follows:
+        Semantic versioning is included in each object's Amazon Resource
+        Name (ARN), at the level that applies to that object as follows:
 
-        1.  Versionless ARNs and Name ARNs do not include specific values in any
-        of the nodes. The nodes are either left off entirely, or they are
-        specified as wildcards, for example: x.x.x.
-
-        2.  Version ARNs have only the first three nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}
-
-        3.  Build version ARNs have all four nodes, and point to a specific
-        build for a specific version of an object.
+        1. Versionless ARNs and Name ARNs do not include specific values in
+           any of the nodes. The nodes are either left off entirely, or they
+           are specified as wildcards, for example: x.x.x.
+        2. Version ARNs have only the first three nodes:
+           `<major>`.`<minor>`.`<patch>`
+        3. Build version ARNs have all four nodes, and point to a specific
+           build for a specific version of an object.
     """
     type: str | None = ...
     """Specifies whether this image produces an AMI or a container image."""
@@ -4843,23 +4833,23 @@ class Image(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
 
         **Filtering:** You can use wildcards (x) to specify the most recent
-        versions or nodes when selecting the base image or components for your
-        recipe. When you use a wildcard in any node, all nodes to the right of
-        the first wildcard must also be wildcards.
+        versions or nodes when selecting the base image or components for
+        your recipe. When you use a wildcard in any node, all nodes to the
+        right of the first wildcard must also be wildcards.
     """
     platform: str | None = ...
     """The image operating system platform, such as Linux or Windows."""
@@ -4922,15 +4912,12 @@ class Image(_SerdeShape):
     Indicates the type of build that created this image. The build can be
     initiated in the following ways:
 
-    - **USER_INITIATED** -- A manual pipeline build request.
-
-    - **SCHEDULED** -- A pipeline build initiated by a cron expression in
-      the Image Builder pipeline, or from EventBridge.
-
-    - **IMPORT** -- A VM import created the image to use as the base image
+    - **USER_INITIATED** – A manual pipeline build request.
+    - **SCHEDULED** – A pipeline build initiated by a cron expression in the
+      Image Builder pipeline, or from EventBridge.
+    - **IMPORT** – A VM import created the image to use as the base image
       for the recipe.
-
-    - **IMPORT_ISO** -- An ISO disk import created the image.
+    - **IMPORT_ISO** – An ISO disk import created the image.
     """
     image_source: str | None = ...
     """
@@ -5132,8 +5119,8 @@ class ImagePipeline(_SerdeShape):
     """The schedule of the image pipeline."""
     status: str | None = ...
     """
-    The status of the image pipeline. A disabled pipeline doesn't run on
-    its schedule, but you can still start builds manually. Image Builder can
+    The status of the image pipeline. A disabled pipeline doesn't run on its
+    schedule, but you can still start builds manually. Image Builder can
     also disable a pipeline automatically when consecutive scheduled builds
     fail.
     """
@@ -5160,9 +5147,8 @@ class ImagePipeline(_SerdeShape):
     image_tags: dict[str, str] | None = ...
     """
     The tags that Image Builder applies to the Image Builder image resource
-    that this pipeline's scheduled executions create. These tags don't
-    apply to the output AMI. Builds that you start manually use the tags
-    from the
+    that this pipeline's scheduled executions create. These tags don't apply
+    to the output AMI. Builds that you start manually use the tags from the
     [StartImagePipelineExecution](https://docs.aws.amazon.com/imagebuilder/latest/APIReference/API_StartImagePipelineExecution.html)
     request instead.
     """
@@ -5186,7 +5172,6 @@ class ImagePipeline(_SerdeShape):
 
     - If the pipeline execution is successful, the number of consecutive
       failures resets to zero.
-
     - If the pipeline execution fails, Image Builder increments the number
       of consecutive failures. If the failure count reaches the limit
       defined in the AutoDisablePolicy, Image Builder disables the pipeline.
@@ -5195,7 +5180,6 @@ class ImagePipeline(_SerdeShape):
     conditions:
 
     - The pipeline runs manually and succeeds.
-
     - The pipeline configuration is updated.
 
     If the pipeline runs manually and fails, the count remains the same. The
@@ -5254,12 +5238,9 @@ class ImageRecipe(_SerdeShape):
     specify the parent image using one of the following options:
 
     - AMI ID
-
     - Image Builder image Amazon Resource Name (ARN)
-
     - Amazon Web Services Systems Manager (SSM) Parameter Store Parameter,
       prefixed by `ssm:`, followed by the parameter name or ARN.
-
     - Amazon Web Services Marketplace product ID
     """
     block_device_mappings: list[InstanceBlockDeviceMapping] | None = ...
@@ -5273,9 +5254,9 @@ class ImageRecipe(_SerdeShape):
     """The tags of the image recipe."""
     working_directory: str | None = ...
     """
-    The working directory used during build and test workflows. If you
-    don't specify a working directory, Image Builder uses `/tmp` for Linux
-    and macOS build instances, and `C:/` for Windows build instances.
+    The working directory used during build and test workflows. If you don't
+    specify a working directory, Image Builder uses `/tmp` for Linux and
+    macOS build instances, and `C:/` for Windows build instances.
     """
     additional_instance_configuration: AdditionalInstanceConfiguration | None = ...
     """
@@ -5370,12 +5351,10 @@ class ImageScanFinding(_SerdeShape):
     are identified in the finding through a version update. Valid values
     include:
 
-    - `YES` -- A fix is available for all of the packages identified in the
+    - `YES` – A fix is available for all of the packages identified in the
       finding.
-
-    - `NO` -- No fix is available.
-
-    - `PARTIAL` -- A fix is available for some, but not all, of the packages
+    - `NO` – No fix is available.
+    - `PARTIAL` – A fix is available for some, but not all, of the packages
       identified in the finding.
     """
 
@@ -5416,16 +5395,13 @@ class ImageScanFindingsFilter(_SerdeShape):
     The name of the image scan finding filter. Filter names are
     case-sensitive. Valid filter names are:
 
-    - `imageBuildVersionArn` -- Filters findings by the image build version
+    - `imageBuildVersionArn` – Filters findings by the image build version
       that was scanned.
-
-    - `imagePipelineArn` -- Filters findings by the pipeline that created
-      the scanned image.
-
-    - `vulnerabilityId` -- Filters findings by vulnerability ID, for example
+    - `imagePipelineArn` – Filters findings by the pipeline that created the
+      scanned image.
+    - `vulnerabilityId` – Filters findings by vulnerability ID, for example
       a CVE ID.
-
-    - `severity` -- Filters findings by severity level.
+    - `severity` – Filters findings by severity level.
     """
     values: list[str] | None = ...
     """The filter values. Filter values are case-sensitive."""
@@ -5438,16 +5414,13 @@ class ImageScanFindingsFilterDict(TypedDict, total=False):
     The name of the image scan finding filter. Filter names are
     case-sensitive. Valid filter names are:
 
-    - `imageBuildVersionArn` -- Filters findings by the image build version
+    - `imageBuildVersionArn` – Filters findings by the image build version
       that was scanned.
-
-    - `imagePipelineArn` -- Filters findings by the pipeline that created
-      the scanned image.
-
-    - `vulnerabilityId` -- Filters findings by vulnerability ID, for example
+    - `imagePipelineArn` – Filters findings by the pipeline that created the
+      scanned image.
+    - `vulnerabilityId` – Filters findings by vulnerability ID, for example
       a CVE ID.
-
-    - `severity` -- Filters findings by severity level.
+    - `severity` – Filters findings by severity level.
     """
     values: Sequence[str] | None
     """The filter values. Filter values are case-sensitive."""
@@ -5488,18 +5461,17 @@ class ImageScanningConfiguration(_SerdeShape):
       Inspector for Amazon EC2 scanning in the account and Amazon Web
       Services Region where the build runs. The Image Builder
       `ListImageScanFindings` operation returns the findings.
-
     - With `ON_DEMAND_AMI_CVE`, Amazon Inspector starts an on-demand scan of
       the output AMI during image tests. To use this scan, you must build
       from an image recipe, but you do not need to activate Amazon Inspector
       in your account. The Amazon EC2
-      [GetImageFindings](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetImageFindings.html)
+    [GetImageFindings](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetImageFindings.html)
       operation returns the findings.
     """
     scan_result_condition: ScanResultCondition | None = ...
     """
-    The condition that the output AMI's scan results must meet for the
-    image to pass. You can set `scanResultCondition` only when
+    The condition that the output AMI's scan results must meet for the image
+    to pass. You can set `scanResultCondition` only when
     `imageScanningTypes` is `ON_DEMAND_AMI_CVE`. If you omit it, Image
     Builder starts the scan but does not wait for it or use its results to
     pass or fail the image.
@@ -5544,18 +5516,17 @@ class ImageScanningConfigurationDict(TypedDict, total=False):
       Inspector for Amazon EC2 scanning in the account and Amazon Web
       Services Region where the build runs. The Image Builder
       `ListImageScanFindings` operation returns the findings.
-
     - With `ON_DEMAND_AMI_CVE`, Amazon Inspector starts an on-demand scan of
       the output AMI during image tests. To use this scan, you must build
       from an image recipe, but you do not need to activate Amazon Inspector
       in your account. The Amazon EC2
-      [GetImageFindings](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetImageFindings.html)
+    [GetImageFindings](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetImageFindings.html)
       operation returns the findings.
     """
     scan_result_condition: ScanResultCondition | ScanResultConditionDict | None
     """
-    The condition that the output AMI's scan results must meet for the
-    image to pass. You can set `scanResultCondition` only when
+    The condition that the output AMI's scan results must meet for the image
+    to pass. You can set `scanResultCondition` only when
     `imageScanningTypes` is `ON_DEMAND_AMI_CVE`. If you omit it, Image
     Builder starts the scan but does not wait for it or use its results to
     pass or fail the image.
@@ -5676,15 +5647,12 @@ class ImageSummary(_SerdeShape):
     Indicates the type of build that created this image. The build can be
     initiated in the following ways:
 
-    - **USER_INITIATED** -- A manual pipeline build request.
-
-    - **SCHEDULED** -- A pipeline build initiated by a cron expression in
-      the Image Builder pipeline, or from EventBridge.
-
-    - **IMPORT** -- A VM import created the image to use as the base image
+    - **USER_INITIATED** – A manual pipeline build request.
+    - **SCHEDULED** – A pipeline build initiated by a cron expression in the
+      Image Builder pipeline, or from EventBridge.
+    - **IMPORT** – A VM import created the image to use as the base image
       for the recipe.
-
-    - **IMPORT_ISO** -- An ISO disk import created the image.
+    - **IMPORT_ISO** – An ISO disk import created the image.
     """
     image_source: str | None = ...
     """
@@ -5762,18 +5730,16 @@ class ImageVersion(_SerdeShape):
     image.
 
     Note:
-        Semantic versioning is included in each object's Amazon Resource Name
-        (ARN), at the level that applies to that object as follows:
+        Semantic versioning is included in each object's Amazon Resource
+        Name (ARN), at the level that applies to that object as follows:
 
-        1.  Versionless ARNs and Name ARNs do not include specific values in any
-        of the nodes. The nodes are either left off entirely, or they are
-        specified as wildcards, for example: x.x.x.
-
-        2.  Version ARNs have only the first three nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}
-
-        3.  Build version ARNs have all four nodes, and point to a specific
-        build for a specific version of an object.
+        1. Versionless ARNs and Name ARNs do not include specific values in
+           any of the nodes. The nodes are either left off entirely, or they
+           are specified as wildcards, for example: x.x.x.
+        2. Version ARNs have only the first three nodes:
+           `<major>`.`<minor>`.`<patch>`
+        3. Build version ARNs have all four nodes, and point to a specific
+           build for a specific version of an object.
     """
     name: str | None = ...
     """The name of this specific version of an Image Builder image."""
@@ -5786,28 +5752,28 @@ class ImageVersion(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
 
         **Filtering:** You can use wildcards (x) to specify the most recent
-        versions or nodes when selecting the base image or components for your
-        recipe. When you use a wildcard in any node, all nodes to the right of
-        the first wildcard must also be wildcards.
+        versions or nodes when selecting the base image or components for
+        your recipe. When you use a wildcard in any node, all nodes to the
+        right of the first wildcard must also be wildcards.
     """
     platform: str | None = ...
     """
     The operating system platform of the image version, for example
-    \"Windows\" or \"Linux\".
+    "Windows" or "Linux".
     """
     os_version: str | None = ...
     """
@@ -5826,15 +5792,12 @@ class ImageVersion(_SerdeShape):
     Indicates the type of build that created this image. The build can be
     initiated in the following ways:
 
-    - **USER_INITIATED** -- A manual pipeline build request.
-
-    - **SCHEDULED** -- A pipeline build initiated by a cron expression in
-      the Image Builder pipeline, or from EventBridge.
-
-    - **IMPORT** -- A VM import created the image to use as the base image
+    - **USER_INITIATED** – A manual pipeline build request.
+    - **SCHEDULED** – A pipeline build initiated by a cron expression in the
+      Image Builder pipeline, or from EventBridge.
+    - **IMPORT** – A VM import created the image to use as the base image
       for the recipe.
-
-    - **IMPORT_ISO** -- An ISO disk import created the image.
+    - **IMPORT_ISO** – An ISO disk import created the image.
     """
     image_source: str | None = ...
     """
@@ -5863,18 +5826,18 @@ class ImportComponentInput(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     description: str | None = ...
     """
@@ -5954,18 +5917,18 @@ class ImportComponentInputDict(TypedDict, total=False):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     description: str | None
     """
@@ -6237,18 +6200,18 @@ class ImportVmImageInput(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     description: str | None = ...
     """
@@ -6305,18 +6268,18 @@ class ImportVmImageInputDict(TypedDict, total=False):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
-        **Assignment:** For the first three nodes, you can assign any positive
-        integer value, including zero. The upper limit is 2^30-1, or
-        1073741823, for each node. Image Builder automatically assigns the build
-        number to the fourth node.
+        **Assignment:** For the first three nodes, you can assign any
+        positive integer value, including zero. The upper limit is 2^30-1,
+        or 1073741823, for each node. Image Builder automatically assigns
+        the build number to the fourth node.
 
         **Patterns:** You can use any numeric pattern that adheres to the
-        assignment requirements for the nodes that you can assign. For example,
-        you might choose a software version pattern, such as 1.0.0, or a date,
-        such as 2021.01.01.
+        assignment requirements for the nodes that you can assign. For
+        example, you might choose a software version pattern, such as 1.0.0,
+        or a date, such as 2021.01.01.
     """
     description: str | None
     """
@@ -6596,10 +6559,9 @@ class InstanceMetadataOptions(_SerdeShape):
     Indicates whether a signed token header is required for instance
     metadata retrieval requests. The values affect the response as follows:
 
-    - **required** -- When you retrieve the IAM role credentials, version
-      2.0 credentials are returned in all cases.
-
-    - **optional** -- You can include a signed token header in your request
+    - **required** – When you retrieve the IAM role credentials, version 2.0
+      credentials are returned in all cases.
+    - **optional** – You can include a signed token header in your request
       to retrieve instance metadata, or you can leave it out. If you include
       it, version 2.0 credentials are returned for the IAM role. Otherwise,
       version 1.0 credentials are returned.
@@ -6609,7 +6571,9 @@ class InstanceMetadataOptions(_SerdeShape):
     account-level instance metadata defaults. For more information, see
     [Configure the instance metadata
     options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
-    in the Amazon EC2 User Guide .
+    in the
+
+    **Amazon EC2 User Guide** .
     """
     http_put_response_hop_limit: int | None = ...
     """
@@ -6627,10 +6591,9 @@ class InstanceMetadataOptionsDict(TypedDict, total=False):
     Indicates whether a signed token header is required for instance
     metadata retrieval requests. The values affect the response as follows:
 
-    - **required** -- When you retrieve the IAM role credentials, version
-      2.0 credentials are returned in all cases.
-
-    - **optional** -- You can include a signed token header in your request
+    - **required** – When you retrieve the IAM role credentials, version 2.0
+      credentials are returned in all cases.
+    - **optional** – You can include a signed token header in your request
       to retrieve instance metadata, or you can leave it out. If you include
       it, version 2.0 credentials are returned for the IAM role. Otherwise,
       version 1.0 credentials are returned.
@@ -6640,7 +6603,9 @@ class InstanceMetadataOptionsDict(TypedDict, total=False):
     account-level instance metadata defaults. For more information, see
     [Configure the instance metadata
     options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
-    in the Amazon EC2 User Guide .
+    in the
+
+    **Amazon EC2 User Guide** .
     """
     http_put_response_hop_limit: int | None
     """
@@ -6838,8 +6803,8 @@ class LaunchTemplateConfiguration(_SerdeShape):
     set_default_version: bool | None = ...
     """
     Specifies whether to make the new launch template version that Image
-    Builder creates the default version of the launch template. If you
-    don't set a value, Image Builder treats it as `true`.
+    Builder creates the default version of the launch template. If you don't
+    set a value, Image Builder treats it as `true`.
     """
 
 class LaunchTemplateConfigurationDict(TypedDict, total=False):
@@ -6852,8 +6817,8 @@ class LaunchTemplateConfigurationDict(TypedDict, total=False):
     set_default_version: bool | None
     """
     Specifies whether to make the new launch template version that Image
-    Builder creates the default version of the launch template. If you
-    don't set a value, Image Builder treats it as `true`.
+    Builder creates the default version of the launch template. If you don't
+    set a value, Image Builder treats it as `true`.
     """
 
 @dataclass(kw_only=True)
@@ -6894,9 +6859,7 @@ class LifecycleExecutionResource(_SerdeShape):
     resource, as follows.
 
     - Image Builder image resources: Amazon Resource Name (ARN)
-
     - Distributed AMIs: AMI ID
-
     - Container images distributed to an ECR repository: image URI or SHA
       Digest
     """
@@ -6912,7 +6875,7 @@ class LifecycleExecutionResource(_SerdeShape):
     snapshots: list[LifecycleExecutionSnapshotResource] | None = ...
     """
     A list of associated resource snapshots for the impacted resource if
-    it's an AMI.
+    it’s an AMI.
     """
     image_uris: list[str] | None = ...
     """
@@ -7294,7 +7257,10 @@ class LifecyclePolicyDetailExclusionRulesAmisLastLaunched(_SerdeShape):
     """
 
 class LifecyclePolicyDetailExclusionRulesAmisLastLaunchedDict(TypedDict, total=False):
-    """Dictionary form of `LifecyclePolicyDetailExclusionRulesAmisLastLaunched`."""
+    """
+    Dictionary form of
+    `LifecyclePolicyDetailExclusionRulesAmisLastLaunched`.
+    """
 
     value: Required[int]
     """
@@ -7326,8 +7292,8 @@ class LifecyclePolicyDetailFilter(_SerdeShape):
 
     Note:
         For count-based filters, this value represents the minimum number of
-        resources to keep on hand. If you have fewer resources than this number,
-        the resource is excluded from lifecycle actions.
+        resources to keep on hand. If you have fewer resources than this
+        number, the resource is excluded from lifecycle actions.
     """
     unit: str | None = ...
     """
@@ -7357,8 +7323,8 @@ class LifecyclePolicyDetailFilterDict(TypedDict, total=False):
 
     Note:
         For count-based filters, this value represents the minimum number of
-        resources to keep on hand. If you have fewer resources than this number,
-        the resource is excluded from lifecycle actions.
+        resources to keep on hand. If you have fewer resources than this
+        number, the resource is excluded from lifecycle actions.
     """
     unit: str | None
     """
@@ -7556,8 +7522,8 @@ class ListComponentBuildVersionsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -7586,19 +7552,12 @@ class ListComponentsInput(_SerdeShape):
     Use the following filters to streamline results:
 
     - `description`
-
     - `name`
-
     - `platform`
-
     - `productCodes`
-
     - `status`
-
     - `supportedOsVersion`
-
     - `type`
-
     - `version`
     """
     by_name: bool | None = ...
@@ -7638,19 +7597,12 @@ class ListComponentsInputDict(TypedDict, total=False):
     Use the following filters to streamline results:
 
     - `description`
-
     - `name`
-
     - `platform`
-
     - `productCodes`
-
     - `status`
-
     - `supportedOsVersion`
-
     - `type`
-
     - `version`
     """
     by_name: bool | None
@@ -7685,14 +7637,14 @@ class ListComponentsOutput(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
     """
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -7719,11 +7671,8 @@ class ListContainerRecipesInput(_SerdeShape):
     Use the following filters to streamline results:
 
     - `containerType`
-
     - `name`
-
     - `parentImage`
-
     - `platform`
     """
     max_results: int | None = ...
@@ -7754,11 +7703,8 @@ class ListContainerRecipesInputDict(TypedDict, total=False):
     Use the following filters to streamline results:
 
     - `containerType`
-
     - `name`
-
     - `parentImage`
-
     - `platform`
     """
     max_results: int | None
@@ -7785,8 +7731,8 @@ class ListContainerRecipesOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -7847,8 +7793,8 @@ class ListDistributionConfigurationsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -7867,10 +7813,9 @@ class ListImageBuildVersionsInput(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of the image version whose build versions
     you want to retrieve. The ARN must specify an exact version
-    (`<major>`{=html}`.``<minor>`{=html}`.``<patch>`{=html}) - wildcards
-    aren't allowed. This parameter is optional. If you don't specify it,
-    Image Builder returns build versions for all of the images in your
-    account.
+    (`<major>.<minor>.<patch>`) - wildcards aren't allowed. This parameter
+    is optional. If you don't specify it, Image Builder returns build
+    versions for all of the images in your account.
 
     If the ARN that you specify doesn't exist, Image Builder returns an
     empty list rather than a `ResourceNotFoundException` error.
@@ -7880,13 +7825,9 @@ class ListImageBuildVersionsInput(_SerdeShape):
     Use the following filters to streamline results:
 
     - `name`
-
     - `osVersion`
-
     - `platform`
-
     - `type`
-
     - `version`
     """
     max_results: int | None = ...
@@ -7909,10 +7850,9 @@ class ListImageBuildVersionsInputDict(TypedDict, total=False):
     """
     The Amazon Resource Name (ARN) of the image version whose build versions
     you want to retrieve. The ARN must specify an exact version
-    (`<major>`{=html}`.``<minor>`{=html}`.``<patch>`{=html}) - wildcards
-    aren't allowed. This parameter is optional. If you don't specify it,
-    Image Builder returns build versions for all of the images in your
-    account.
+    (`<major>.<minor>.<patch>`) - wildcards aren't allowed. This parameter
+    is optional. If you don't specify it, Image Builder returns build
+    versions for all of the images in your account.
 
     If the ARN that you specify doesn't exist, Image Builder returns an
     empty list rather than a `ResourceNotFoundException` error.
@@ -7922,13 +7862,9 @@ class ListImageBuildVersionsInputDict(TypedDict, total=False):
     Use the following filters to streamline results:
 
     - `name`
-
     - `osVersion`
-
     - `platform`
-
     - `type`
-
     - `version`
     """
     max_results: int | None
@@ -7955,8 +7891,8 @@ class ListImageBuildVersionsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8021,8 +7957,8 @@ class ListImagePackagesOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8050,7 +7986,6 @@ class ListImagePipelineImagesInput(_SerdeShape):
     Use the following filters to streamline results:
 
     - `name`
-
     - `version`
     """
     max_results: int | None = ...
@@ -8082,7 +8017,6 @@ class ListImagePipelineImagesInputDict(TypedDict, total=False):
     Use the following filters to streamline results:
 
     - `name`
-
     - `version`
     """
     max_results: int | None
@@ -8109,8 +8043,8 @@ class ListImagePipelineImagesOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8130,15 +8064,10 @@ class ListImagePipelinesInput(_SerdeShape):
     Use the following filters to streamline results:
 
     - `description`
-
     - `distributionConfigurationArn`
-
     - `imageRecipeArn`
-
     - `infrastructureConfigurationArn`
-
     - `name`
-
     - `status`
     """
     max_results: int | None = ...
@@ -8162,15 +8091,10 @@ class ListImagePipelinesInputDict(TypedDict, total=False):
     Use the following filters to streamline results:
 
     - `description`
-
     - `distributionConfigurationArn`
-
     - `imageRecipeArn`
-
     - `infrastructureConfigurationArn`
-
     - `name`
-
     - `status`
     """
     max_results: int | None
@@ -8197,8 +8121,8 @@ class ListImagePipelinesOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8225,9 +8149,7 @@ class ListImageRecipesInput(_SerdeShape):
     Use the following filters to streamline results:
 
     - `name`
-
     - `parentImage`
-
     - `platform`
     """
     max_results: int | None = ...
@@ -8258,9 +8180,7 @@ class ListImageRecipesInputDict(TypedDict, total=False):
     Use the following filters to streamline results:
 
     - `name`
-
     - `parentImage`
-
     - `platform`
     """
     max_results: int | None
@@ -8291,8 +8211,8 @@ class ListImageRecipesOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8313,9 +8233,7 @@ class ListImageScanFindingAggregationsInput(_SerdeShape):
     that Image Builder returns. Use one of the following filter names:
 
     - `imageBuildVersionArn`
-
     - `imagePipelineArn`
-
     - `vulnerabilityId`
 
     If you don't specify a filter, Image Builder returns an aggregation for
@@ -8336,9 +8254,7 @@ class ListImageScanFindingAggregationsInputDict(TypedDict, total=False):
     that Image Builder returns. Use one of the following filter names:
 
     - `imageBuildVersionArn`
-
     - `imagePipelineArn`
-
     - `vulnerabilityId`
 
     If you don't specify a filter, Image Builder returns an aggregation for
@@ -8360,17 +8276,14 @@ class ListImageScanFindingAggregationsOutput(_SerdeShape):
     """
     The aggregation type specifies what type of key is used to group the
     image scan findings. Image Builder returns results based on the request
-    filter. If you didn't specify a filter in the request, the type
-    defaults to `accountId`.
+    filter. If you didn't specify a filter in the request, the type defaults
+    to `accountId`.
 
     **Aggregation types**
 
     - accountId
-
     - imageBuildVersionArn
-
     - imagePipelineArn
-
     - vulnerabilityId
 
     Each aggregation includes counts by severity level for medium severity
@@ -8385,8 +8298,8 @@ class ListImageScanFindingAggregationsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8406,16 +8319,13 @@ class ListImageScanFindingsInput(_SerdeShape):
     An array of name value pairs that you can use to filter your results.
     You can use the following filters to streamline results:
 
-    - `imageBuildVersionArn` -- Filters findings by the image build version
+    - `imageBuildVersionArn` – Filters findings by the image build version
       that was scanned.
-
-    - `imagePipelineArn` -- Filters findings by the pipeline that created
-      the scanned image.
-
-    - `vulnerabilityId` -- Filters findings by vulnerability ID, for example
+    - `imagePipelineArn` – Filters findings by the pipeline that created the
+      scanned image.
+    - `vulnerabilityId` – Filters findings by vulnerability ID, for example
       a CVE ID.
-
-    - `severity` -- Filters findings by severity level.
+    - `severity` – Filters findings by severity level.
 
     If you don't request a filter, then all findings in your account are
     listed.
@@ -8441,16 +8351,13 @@ class ListImageScanFindingsInputDict(TypedDict, total=False):
     An array of name value pairs that you can use to filter your results.
     You can use the following filters to streamline results:
 
-    - `imageBuildVersionArn` -- Filters findings by the image build version
+    - `imageBuildVersionArn` – Filters findings by the image build version
       that was scanned.
-
-    - `imagePipelineArn` -- Filters findings by the pipeline that created
-      the scanned image.
-
-    - `vulnerabilityId` -- Filters findings by vulnerability ID, for example
+    - `imagePipelineArn` – Filters findings by the pipeline that created the
+      scanned image.
+    - `vulnerabilityId` – Filters findings by vulnerability ID, for example
       a CVE ID.
-
-    - `severity` -- Filters findings by severity level.
+    - `severity` – Filters findings by severity level.
 
     If you don't request a filter, then all findings in your account are
     listed.
@@ -8482,8 +8389,8 @@ class ListImageScanFindingsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8508,13 +8415,9 @@ class ListImagesInput(_SerdeShape):
     Use the following filters to streamline results:
 
     - `name`
-
     - `osVersion`
-
     - `platform`
-
     - `type`
-
     - `version`
     """
     by_name: bool | None = ...
@@ -8556,13 +8459,9 @@ class ListImagesInputDict(TypedDict, total=False):
     Use the following filters to streamline results:
 
     - `name`
-
     - `osVersion`
-
     - `platform`
-
     - `type`
-
     - `version`
     """
     by_name: bool | None
@@ -8603,19 +8502,19 @@ class ListImagesOutput(_SerdeShape):
 
     Note:
         The semantic version has four nodes:
-        `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-        can assign values for the first three, and can filter on all of them.
+        `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+        the first three, and can filter on all of them.
 
         **Filtering:** You can use wildcards (x) to specify the most recent
-        versions or nodes when selecting the base image or components for your
-        recipe. When you use a wildcard in any node, all nodes to the right of
-        the first wildcard must also be wildcards.
+        versions or nodes when selecting the base image or components for
+        your recipe. When you use a wildcard in any node, all nodes to the
+        right of the first wildcard must also be wildcards.
     """
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8676,8 +8575,8 @@ class ListInfrastructureConfigurationsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8701,9 +8600,8 @@ class ListLifecycleExecutionResourcesInput(_SerdeShape):
     You can get this value from the `resourceId` in the top-level response.
     If you leave this property empty, the response lists the Image Builder
     resources that the lifecycle execution identified for lifecycle actions.
-    If the image build version that you specify in `parentResourceId`
-    wasn't part of this lifecycle execution, the response contains an empty
-    list.
+    If the image build version that you specify in `parentResourceId` wasn't
+    part of this lifecycle execution, the response contains an empty list.
     """
     max_results: int | None = ...
     """
@@ -8730,9 +8628,8 @@ class ListLifecycleExecutionResourcesInputDict(TypedDict, total=False):
     You can get this value from the `resourceId` in the top-level response.
     If you leave this property empty, the response lists the Image Builder
     resources that the lifecycle execution identified for lifecycle actions.
-    If the image build version that you specify in `parentResourceId`
-    wasn't part of this lifecycle execution, the response contains an empty
-    list.
+    If the image build version that you specify in `parentResourceId` wasn't
+    part of this lifecycle execution, the response contains an empty list.
     """
     max_results: int | None
     """
@@ -8760,8 +8657,8 @@ class ListLifecycleExecutionResourcesOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8830,8 +8727,8 @@ class ListLifecycleExecutionsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8897,8 +8794,8 @@ class ListLifecyclePoliciesOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -8989,8 +8886,8 @@ class ListWaitingWorkflowStepsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -9062,8 +8959,8 @@ class ListWorkflowBuildVersionsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -9145,8 +9042,8 @@ class ListWorkflowExecutionsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -9239,8 +9136,8 @@ class ListWorkflowsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -9326,8 +9223,8 @@ class ListWorkflowStepExecutionsOutput(_SerdeShape):
     next_token: str | None = ...
     """
     The next token used for paginated responses. When this field isn't
-    empty, there are additional elements that the service hasn't included
-    in this request. Use this token with the next request to retrieve
+    empty, there are additional elements that the service hasn't included in
+    this request. Use this token with the next request to retrieve
     additional objects.
     """
     response_metadata: ResponseMetadata = ...
@@ -9526,7 +9423,7 @@ class Placement(_SerdeShape):
     runs on a Dedicated Host.
 
     If tenancy is set to `host`, then you can optionally specify one target
-    for placement -- either host ID or host resource group ARN. If automatic
+    for placement – either host ID or host resource group ARN. If automatic
     placement is enabled for your host, and you don't specify any placement
     target, Amazon EC2 will try to find an available host for your build and
     test instances.
@@ -9555,7 +9452,7 @@ class PlacementDict(TypedDict, total=False):
     runs on a Dedicated Host.
 
     If tenancy is set to `host`, then you can optionally specify one target
-    for placement -- either host ID or host resource group ARN. If automatic
+    for placement – either host ID or host resource group ARN. If automatic
     placement is enabled for your host, and you don't specify any placement
     target, Amazon EC2 will try to find an available host for your build and
     test instances.

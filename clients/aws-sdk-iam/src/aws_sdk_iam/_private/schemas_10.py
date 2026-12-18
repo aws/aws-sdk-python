@@ -11,13 +11,12 @@ n0 = "com.amazonaws.iam"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _DRI = "DelegationRequestId"
-_sm = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _me = "member"
 _UN = "UserName"
@@ -48,7 +47,9 @@ _WIPA = "WorkloadIdentityProviderArn"
 _OSu = "OutboundSigner"
 _SDIH = "SigningDelayInHours"
 _SCN = "ServerCertificateName"
+_cIT = "certificateIdType"
 _CI = "CertificateId"
+_pKIT = "publicKeyIdType"
 _SSHPKI = "SSHPublicKeyId"
 _WITA = "WorkloadIdentityTemplateArn"
 _bOT = "booleanObjectType"
@@ -63,10 +64,12 @@ _PRP = "PasswordReusePrevention"
 _HE = "HardExpiry"
 _No = "Notes"
 _SCM = "ServerCertificateMetadata"
+_UDp = "UploadDate"
 _CB = "CertificateBody"
 _CC = "CertificateChain"
 _SSHPK = "SSHPublicKey"
 _SSHPKB = "SSHPublicKeyBody"
+_SCi = "SigningCertificate"
 _tKLT = "tagKeyListType"
 _TKa = "TagKeys"
 _URI = "UntagRoleInput"
@@ -203,12 +206,30 @@ _USSHPKOp = "UploadSSHPublicKeyOutput"
 _cUSSHPKRom = "com.amazonaws.iam#UploadSSHPublicKeyResponse"
 _USSHPKp = "UploadSSHPublicKey"
 _AWSIMV = "AWSIdentityManagementV20100508"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
+CERTIFICATE_ID_TYPE: StaticSchema = (3, n0, _cIT, 0)
+
+PUBLIC_KEY_ID_TYPE: StaticSchema = (3, n0, _pKIT, 0)
+
 BOOLEAN_OBJECT_TYPE: StaticSchema = (2, n0, _bOT, 0)
+
+SIGNING_CERTIFICATE: StaticSchema = (
+    18,
+    n0,
+    _SCi,
+    0,
+    (_UN, _CI, _CB, _S, _UDp),
+    (
+        (lambda: schemas.USER_NAME_TYPE, 1),
+        (CERTIFICATE_ID_TYPE, 1),
+        (lambda: schemas.CERTIFICATE_BODY_TYPE, 1),
+        (lambda: schemas.STATUS_TYPE, 1),
+        (lambda: schemas.DATE_TYPE, 0),
+    ),
+)
 
 TAG_KEY_LIST_TYPE: StaticSchema = (
     16,
@@ -830,7 +851,7 @@ UPDATE_SIGNING_CERTIFICATE_INPUT: StaticSchema = (
     (_UN, _CI, _S),
     (
         (lambda: schemas.EXISTING_USER_NAME_TYPE, 0),
-        (lambda: schemas.CERTIFICATE_ID_TYPE, 1),
+        (CERTIFICATE_ID_TYPE, 1),
         (lambda: schemas.STATUS_TYPE, 1),
     ),
 )
@@ -865,7 +886,7 @@ UPDATE_SSH_PUBLIC_KEY_INPUT: StaticSchema = (
     (_UN, _SSHPKI, _S),
     (
         (lambda: schemas.USER_NAME_TYPE, 1),
-        (lambda: schemas.PUBLIC_KEY_ID_TYPE, 1),
+        (PUBLIC_KEY_ID_TYPE, 1),
         (lambda: schemas.STATUS_TYPE, 1),
     ),
 )
@@ -957,9 +978,9 @@ KEY_PAIR_MISMATCH_EXCEPTION: StaticSchema = (
     n0,
     _KPME,
     {
+        _aQE: MappingProxyType({"code": "KeyPairMismatch", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KeyPairMismatch", "httpResponseCode": 400}),
     },
     (_m,),
     ((KEY_PAIR_MISMATCH_MESSAGE, 0),),
@@ -972,11 +993,11 @@ MALFORMED_CERTIFICATE_EXCEPTION: StaticSchema = (
     n0,
     _MCE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "MalformedCertificate", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((MALFORMED_CERTIFICATE_MESSAGE, 0),),
@@ -1035,11 +1056,11 @@ DUPLICATE_CERTIFICATE_EXCEPTION: StaticSchema = (
     n0,
     _DCEu,
     {
-        _smit: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "DuplicateCertificate", "httpResponseCode": 409}
         ),
+        _smit: _c,
+        _sE: 409,
     },
     (_m,),
     ((DUPLICATE_CERTIFICATE_MESSAGE, 0),),
@@ -1052,9 +1073,9 @@ INVALID_CERTIFICATE_EXCEPTION: StaticSchema = (
     n0,
     _ICE,
     {
+        _aQE: MappingProxyType({"code": "InvalidCertificate", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidCertificate", "httpResponseCode": 400}),
     },
     (_m,),
     ((INVALID_CERTIFICATE_MESSAGE, 0),),
@@ -1078,7 +1099,7 @@ UPLOAD_SIGNING_CERTIFICATE_OUTPUT: StaticSchema = (
     _USCOplo,
     {_sSI: _cUSCRomamaz, _smi: None},
     (_Cert,),
-    ((lambda: schemas.SIGNING_CERTIFICATE, 1),),
+    ((SIGNING_CERTIFICATE, 1),),
 )
 
 UPLOAD_SIGNING_CERTIFICATE: StaticOperationSchema = (
@@ -1107,11 +1128,11 @@ DUPLICATE_SSH_PUBLIC_KEY_EXCEPTION: StaticSchema = (
     n0,
     _DSSHPKE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DuplicateSSHPublicKey", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((DUPLICATE_SSH_PUBLIC_KEY_MESSAGE, 0),),
@@ -1124,9 +1145,9 @@ INVALID_PUBLIC_KEY_EXCEPTION: StaticSchema = (
     n0,
     _IPKE,
     {
+        _aQE: MappingProxyType({"code": "InvalidPublicKey", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidPublicKey", "httpResponseCode": 400}),
     },
     (_m,),
     ((INVALID_PUBLIC_KEY_MESSAGE, 0),),
@@ -1174,9 +1195,7 @@ AWS_IDENTITY_MANAGEMENT_V20100508: StaticSchema = (
     n0,
     _AWSIMV,
     {
-        _aw: MappingProxyType({"name": "iam"}),
-        _aQ: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "IAM",
                 "arnNamespace": "iam",
@@ -1185,6 +1204,7 @@ AWS_IDENTITY_MANAGEMENT_V20100508: StaticSchema = (
                 "endpointPrefix": "iam",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType({"uri": "https://iam.amazonaws.com/doc/2010-05-08/"}),
     },
 )

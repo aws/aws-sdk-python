@@ -1,0 +1,27 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "89f060d7d92e7fb953001704e33fcceb387618db3925846231d6dabe2b2e861a",
+    "pyproject.toml": "1297361f4e2158e3a73bba76eb88cd9be60206c96181065427fd92af3f1fa9ab",
+    "src/aws_sdk_sso_oidc/__init__.py": "11297ed30e73077bf6e1edbaa227b77acc096e9d25fa5e9f1e2e0ceac7aa9f3f",
+    "src/aws_sdk_sso_oidc/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_sso_oidc/_private/endpoints.py": "05aaec4a5ccc6d5d7139f05bba7892fd0c3772b6f7758947213b9e3a8872786d",
+    "src/aws_sdk_sso_oidc/_private/schemas.py": "9d0f1255a008c88a50c0bde7c0fd2a83e8f52490f11cf4346833ddfe5ce02a83",
+    "src/aws_sdk_sso_oidc/aio/__init__.py": "e5d2ca5407ff8f34bc6827a81d3938771b1bff2a2bdb8972064d3c8b50f6a00b",
+    "src/aws_sdk_sso_oidc/aio/client.py": "914ecf0597d1b24098e3f4e65a73d3d85e1b444060591d3004ec315de20e08b3",
+    "src/aws_sdk_sso_oidc/aio/config.py": "2bf32a47c795840775987963b2662998159c2f4624f2859477ee2e1604975451",
+    "src/aws_sdk_sso_oidc/auth.py": "fcc0349008db30971defb1733a6b5b80957373287eb3066eb37d0a3d3dd0ccd9",
+    "src/aws_sdk_sso_oidc/client.py": "6968df28c84756793fb4878b6b6f2fee84de2bcfd228faed889a288ec586a744",
+    "src/aws_sdk_sso_oidc/config.py": "9d120fa01ae31ebb1455f5d2c2f19254c2debfa8dcafe14776aa96927c3d8f4a",
+    "src/aws_sdk_sso_oidc/models.py": "f2545be8ce74879f2f6dda9b98807929d932b5172fe9890532ceabcd0aa09ab4",
+    "src/aws_sdk_sso_oidc/models.pyi": "5140e2c0029f779ffad995d3c86b3d37e867751c56aab84dbb5f969baf1fa43e",
+    "src/aws_sdk_sso_oidc/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "ccc1a5326113f14b9c8405944613f5b3a96b80e4fb35ed1dd22e84c025e1b8c7",
+    "tests/test_endpoints.py": "a55b5b82697cbca091eba30f2cfd9d81c57b0cd2d862e3af7c9c8a6faad5cb9d",
+    "tests/test_model_conformance.py": "cd1c6bd6f024b7cfac2a512cc16afacff5d2f6f5701b598b23e28f04f8acea0c",
+    "tests/test_restjson_protocol.py": "18ad3a5d8c2469ef60ecc54a61bb05ebd47c0d3069e382daf99243fd05100d6f"
+  },
+  "version": 1
+}

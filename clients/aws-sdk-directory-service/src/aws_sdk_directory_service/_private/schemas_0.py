@@ -10,7 +10,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cASDR = "com.amazonaws.directoryservice#AcceptSharedDirectoryRequest"
 _s = "smithy.api#input"
 _SDI = "SharedDirectoryId"
-_sm = "smithy.api#required"
 _CDT = "CreatedDateTime"
 _LUDT = "LastUpdatedDateTime"
 _CI = "CustomerId"
@@ -19,7 +18,6 @@ _ORGANIZATIONS = "ORGANIZATIONS"
 _sV = "smithy.api#enumValue"
 _HANDSHAKE = "HANDSHAKE"
 _N = "Notes"
-_smi = "smithy.api#sensitive"
 _SS = "ShareStatus"
 _SHARED = "SHARED"
 _S = "Shared"
@@ -200,11 +198,6 @@ _Dere = "Deregistered"
 _DF = "DEREGISTER_FAILED"
 _DFe = "DeregisterFailed"
 _CSR = "CertificateStateReason"
-_CT = "CertificateType"
-_CCA = "CLIENT_CERT_AUTH"
-_CCAl = "ClientCertAuth"
-_CL = "CLIENT_LDAPS"
-_CLDAPS = "ClientLDAPS"
 _ENABLED = "ENABLED"
 _E = "Enabled"
 _CAT = "ClientAuthenticationType"
@@ -893,15 +886,6 @@ CERTIFICATE_STATE: StaticSchema = (
 )
 
 CERTIFICATE_STATE_REASON: StaticSchema = (3, n0, _CSR, 0)
-
-CERTIFICATE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CT,
-    0,
-    (_CCA, _CL),
-    ((-1, {_sV: _CCAl}), (-1, {_sV: _CLDAPS})),
-)
 
 CLIENT_AUTHENTICATION_TYPE: StaticSchema = (
     14,

@@ -177,17 +177,15 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
       whenever the rate of errors exceeds a threshold that you specify.
       CloudWatch Logs uses your log data for monitoring so no code changes
       are required. For example, you can monitor application logs for
-      specific literal terms (such as \"NullReferenceException\"). You can
+      specific literal terms (such as "NullReferenceException"). You can
       also count the number of occurrences of a literal term at a particular
-      position in log data (such as \"404\" status codes in an Apache access
+      position in log data (such as "404" status codes in an Apache access
       log). When the term you are searching for is found, CloudWatch Logs
       reports the data to a CloudWatch metric that you specify.
-
     - **Monitor CloudTrail logged events**: You can create alarms in
       CloudWatch and receive notifications of particular API activity as
       captured by CloudTrail. You can use the notification to perform
       troubleshooting.
-
     - **Archive log data**: You can use CloudWatch Logs to store your log
       data in highly durable storage. You can change the log retention
       setting so that any log events earlier than this setting are
@@ -197,8 +195,9 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
     Note:
         CloudWatch Logs might log request contents for fields that aren't
-        considered sensitive, such as API request parameters for CloudWatch Logs
-        actions. This provides debugging information for failed API requests.
+        considered sensitive, such as API request parameters for CloudWatch
+        Logs actions. This provides debugging information for failed API
+        requests.
     """
 
     def __init__(
@@ -255,9 +254,9 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         - Specify the `resourceIdentifier` parameter with a `query-result`
           resource, to use that key to encrypt the stored results of all future
-          [StartQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html)
+        [StartQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html)
           operations in the account. The response from a
-          [GetQueryResults](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetQueryResults.html)
+        [GetQueryResults](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetQueryResults.html)
           operation will still return the query results in plain text.
 
           Even if you have not associated a key with your query results, the
@@ -269,15 +268,16 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
           any, is used.
 
         Warning:
-            If you delete the key that is used to encrypt log events or log group
-            query results, then all the associated stored log events or query
-            results that were encrypted with that key will be unencryptable and
-            unusable.
+            If you delete the key that is used to encrypt log events or log
+            group query results, then all the associated stored log events or
+            query results that were encrypted with that key will be
+            unencryptable and unusable.
+
         Note:
-            CloudWatch Logs supports only symmetric KMS keys. Do not associate an
-            asymmetric KMS key with your log group or query results. For more
+            CloudWatch Logs supports only symmetric KMS keys. Do not associate
+            an asymmetric KMS key with your log group or query results. For more
             information, see [Using Symmetric and Asymmetric
-            Keys](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html).
+        Keys](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html).
 
         It can take up to 5 minutes for this operation to take effect.
 
@@ -326,9 +326,9 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
     ) -> AssociateSourceToS3TableIntegrationOutput:
         """
         Associates a data source with an S3 Table Integration for query access
-        in the 'logs' namespace. This enables querying log data using
-        analytics engines that support Iceberg such as Amazon Athena, Amazon
-        Redshift, and Apache Spark.
+        in the 'logs' namespace. This enables querying log data using analytics
+        engines that support Iceberg such as Amazon Athena, Amazon Redshift, and
+        Apache Spark.
 
         Args:
             plugins:
@@ -475,17 +475,14 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         - Create a delivery source, which is a logical object that represents
           the resource that is actually sending the logs. For more information,
           see
-          [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
-
+        [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
         - Create a *delivery destination*, which is a logical object that
           represents the actual delivery destination. For more information, see
-          [PutDeliveryDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
-
+        [PutDeliveryDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
         - If you are delivering logs cross-account, you must use
-          [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
+        [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
           in the destination account to assign an IAM policy to the destination.
           This policy allows delivery to that destination.
-
         - Use `CreateDelivery` to create a *delivery* by pairing exactly one
           delivery source and one delivery destination.
 
@@ -561,15 +558,16 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         prefix to be used as the Amazon S3 key prefix for all exported objects.
 
         Note:
-            We recommend that you don't regularly export to Amazon S3 as a way to
-            continuously archive your logs. For that use case, we instead recommend
-            that you use subscriptions. For more information about subscriptions,
-            see [Real-time processing of log data with
-            subscriptions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html).
+            We recommend that you don't regularly export to Amazon S3 as a way
+            to continuously archive your logs. For that use case, we instead
+            recommend that you use subscriptions. For more information about
+            subscriptions, see [Real-time processing of log data with
+        subscriptions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html).
+
         Note:
-            Time-based sorting on chunks of log data inside an exported file is not
-            guaranteed. You can sort the exported log field data by using Linux
-            utilities.
+            Time-based sorting on chunks of log data inside an exported file is
+            not guaranteed. You can sort the exported log field data by using
+            Linux utilities.
 
         Args:
             plugins:
@@ -628,22 +626,31 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
           principal and have the following permissions:
 
           - cloudtrail:GetEventDataStoreData
-
           - logs:CreateLogGroup
-
           - logs:CreateLogStream
-
           - logs:PutResourcePolicy
-
           - (If source has an associated Amazon Web Services KMS Key)
             kms:Decrypt
-
           - (If source has an associated Amazon Web Services KMS Key)
             kms:GenerateDataKey
 
           Example IAM policy for provided import role:
 
-          `[ { "Effect": "Allow", "Action": "iam:PassRole", "Resource": "arn:aws:iam::123456789012:role/apiCallerCredentials", "Condition": { "StringLike": { "iam:AssociatedResourceARN": "arn:aws:logs:us-east-1:123456789012:log-group:aws/cloudtrail/f1d45bff-d0e3-4868-b5d9-2eb678aa32fb:*" } } }, { "Effect": "Allow", "Action": [ "cloudtrail:GetEventDataStoreData" ], "Resource": [ "arn:aws:cloudtrail:us-east-1:123456789012:eventdatastore/f1d45bff-d0e3-4868-b5d9-2eb678aa32fb" ] }, { "Effect": "Allow", "Action": [ "logs:CreateImportTask", "logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutResourcePolicy" ], "Resource": [ "arn:aws:logs:us-east-1:123456789012:log-group:/aws/cloudtrail/*" ] }, { "Effect": "Allow", "Action": [ "kms:Decrypt", "kms:GenerateDataKey" ], "Resource": [ "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012" ] } ]`
+          `[ { \"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\":
+        \"arn:aws:iam::123456789012:role/apiCallerCredentials\", \"Condition\": {
+        \"StringLike\": { \"iam:AssociatedResourceARN\":
+        \"arn:aws:logs:us-east-1:123456789012:log-group:aws/cloudtrail/f1d45bff-d0e3-4868-b5d9-2eb678aa32fb:*\"
+        } } }, { \"Effect\": \"Allow\", \"Action\": [
+        \"cloudtrail:GetEventDataStoreData\" ], \"Resource\": [
+        \"arn:aws:cloudtrail:us-east-1:123456789012:eventdatastore/f1d45bff-d0e3-4868-b5d9-2eb678aa32fb\"
+        ] }, { \"Effect\": \"Allow\", \"Action\": [ \"logs:CreateImportTask\",
+        \"logs:CreateLogGroup\", \"logs:CreateLogStream\", \"logs:PutResourcePolicy\"
+        ], \"Resource\": [
+        \"arn:aws:logs:us-east-1:123456789012:log-group:/aws/cloudtrail/*\" ] }, {
+        \"Effect\": \"Allow\", \"Action\": [ \"kms:Decrypt\", \"kms:GenerateDataKey\" ],
+        \"Resource\": [
+        \"arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012\"
+        ] } ]`
 
         - If the import source has a customer managed key, the
           \"cloudtrail.amazonaws.com\" principal needs permissions to perform
@@ -728,7 +735,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
             Any parts of log events that are masked as sensitive data are not
             scanned for anomalies. For more information about masking sensitive
             data, see [Help protect sensitive log data with
-            masking](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html).
+        masking](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html).
 
         Args:
             plugins:
@@ -776,13 +783,10 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         - Log group names must be unique within a Region for an Amazon Web
           Services account.
-
         - Log group names can be between 1 and 512 characters long.
-
         - Log group names consist of the following characters: a-z, A-Z, 0-9,
-          '_' (underscore), '-' (hyphen), '/' (forward slash), '.'
-          (period), and '#' (number sign)
-
+          '_' (underscore), '-' (hyphen), '/' (forward slash), '.' (period), and
+          '#' (number sign)
         - Log group names can't start with the string `aws/`
 
         When you create a log group, by default the log events in the log group
@@ -800,10 +804,10 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         `InvalidParameterException` error.
 
         Warning:
-            CloudWatch Logs supports only symmetric KMS keys. Do not associate an
-            asymmetric KMS key with your log group. For more information, see [Using
-            Symmetric and Asymmetric
-            Keys](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html).
+            CloudWatch Logs supports only symmetric KMS keys. Do not associate
+            an asymmetric KMS key with your log group. For more information, see
+            [Using Symmetric and Asymmetric
+        Keys](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html).
 
         Args:
             plugins:
@@ -855,9 +859,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         You must use the following guidelines when naming a log stream:
 
         - Log stream names must be unique within the log group.
-
         - Log stream names can be between 1 and 512 characters long.
-
         - Don't use ':' (colon) or '*' (asterisk) characters.
 
         Args:
@@ -2001,18 +2003,14 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         - To see data protection policies, you must have the
           `logs:GetDataProtectionPolicy` and `logs:DescribeAccountPolicies`
           permissions.
-
         - To see subscription filter policies, you must have the
           `logs:DescribeSubscriptionFilters` and `logs:DescribeAccountPolicies`
           permissions.
-
         - To see transformer policies, you must have the `logs:GetTransformer`
           and `logs:DescribeAccountPolicies` permissions.
-
         - To see field index policies, you must have the
           `logs:DescribeIndexPolicies` and `logs:DescribeAccountPolicies`
           permissions.
-
         - To see retention policies, you must have the
           `logs:DescribeAccountPolicies` permission.
 
@@ -2176,8 +2174,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         A *delivery* is a connection between a [*delivery
         source*](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html)
         and a [*delivery
-        destination*](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html)
-        .
+        destination*](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
 
         A delivery source represents an Amazon Web Services resource that sends
         logs to an logs delivery destination. The destination can be CloudWatch
@@ -2860,12 +2857,11 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         `retentionPolicyName` shows the name of the policy.
 
         CloudWatch Logs doesn't support IAM policies that control access to the
-        `DescribeLogGroups` action by using the
-        `aws:ResourceTag/`*`key-name`*` ` condition key. Other CloudWatch Logs
-        actions do support the use of the `aws:ResourceTag/`*`key-name`*` `
-        condition key to control access. For more information about using tags
-        to control access, see [Controlling access to Amazon Web Services
-        resources using
+        `DescribeLogGroups` action by using the `aws:ResourceTag/key-name `
+        condition key. Other CloudWatch Logs actions do support the use of the
+        `aws:ResourceTag/key-name ` condition key to control access. For more
+        information about using tags to control access, see [Controlling access
+        to Amazon Web Services resources using
         tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html).
 
         If you are using CloudWatch cross-account observability, you can use
@@ -3508,11 +3504,10 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
           with the log group are still encrypted with that key. Therefore,
           CloudWatch Logs will need permissions for the key whenever that data
           is accessed.
-
         - Specify the `resourceIdentifier` parameter with the `query-result`
           resource to stop using the KMS key to encrypt the results of all
           future
-          [StartQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html)
+        [StartQuery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html)
           operations in the account. They will instead be encrypted with the
           default CloudWatch Logs method. The results from queries that ran
           while the key was associated with the account are still encrypted with
@@ -3609,9 +3604,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         events or filter the results using one or more of the following:
 
         - A filter pattern
-
         - A time range
-
         - The log stream name, or a log stream name prefix that matches multiple
           log streams
 
@@ -3651,11 +3644,11 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         Note:
             If you are using [log
-            transformation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html),
-            the `FilterLogEvents` operation returns only the original versions of
-            log events, before they were transformed. To view the transformed
+        transformation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html),
+            the `FilterLogEvents` operation returns only the original versions
+            of log events, before they were transformed. To view the transformed
             versions, you must use a [CloudWatch Logs
-            query.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html)
+        query.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html)
 
         Args:
             plugins:
@@ -3802,8 +3795,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         a connection between a [*delivery
         source*](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html)
         and a [*delivery
-        destination*](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html)
-        .
+        destination*](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
 
         A delivery source represents an Amazon Web Services resource that sends
         logs to an logs delivery destination. The destination can be CloudWatch
@@ -4086,12 +4078,12 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         returned tokens are never null.
 
         Note:
-            If you set `startFromHead` to `true` and you don't include `endTime` in
-            your request, you can end up in a situation where the pagination
+            If you set `startFromHead` to `true` and you don’t include `endTime`
+            in your request, you can end up in a situation where the pagination
             doesn't terminate. This can happen when the new log events are being
-            added to the target log streams faster than they are being read. This
-            situation is a good use case for the CloudWatch Logs [Live
-            Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_LiveTail.html)
+            added to the target log streams faster than they are being read.
+            This situation is a good use case for the CloudWatch Logs [Live
+        Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_LiveTail.html)
             feature.
 
         If you are using CloudWatch cross-account observability, you can use
@@ -4105,11 +4097,11 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         Note:
             If you are using [log
-            transformation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html),
-            the `GetLogEvents` operation returns only the original versions of log
-            events, before they were transformed. To view the transformed versions,
-            you must use a [CloudWatch Logs
-            query.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html)
+        transformation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html),
+            the `GetLogEvents` operation returns only the original versions of
+            log events, before they were transformed. To view the transformed
+            versions, you must use a [CloudWatch Logs
+        query.](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html)
 
         Args:
             plugins:
@@ -4334,15 +4326,14 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         `@ptr.$['AAA']`, or any other path matching your log structure.
 
         Note:
-            The `GetLogObject` API routes requests using SDK host prefix injection.
-            SDK versions released before April 1, 2026 route to
-            `streaming-logs.`*`Region`*`.amazonaws.com`, which does not support VPC
+            The `GetLogObject` API routes requests using SDK host prefix
+            injection. SDK versions released before April 1, 2026 route to
+            `streaming-logs.Region.amazonaws.com`, which does not support VPC
             endpoints. SDK versions released on or after April 1, 2026 route to
-            `stream-logs.`*`Region`*`.amazonaws.com`, which supports VPC endpoints.
-            To set up a VPC endpoint for this API, see [Creating a VPC endpoint for
+            `stream-logs.Region.amazonaws.com`, which supports VPC endpoints. To
+            set up a VPC endpoint for this API, see [Creating a VPC endpoint for
             CloudWatch
-            Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-and-interface-VPC.html#create-VPC-endpoint-for-CloudWatchLogs)
-            .
+        Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-and-interface-VPC.html#create-VPC-endpoint-for-CloudWatchLogs).
 
         Args:
             plugins:
@@ -5658,7 +5649,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         Warning:
             The ListTagsLogGroup operation is on the path to deprecation. We
             recommend that you use
-            [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html)
+        [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html)
             instead.
 
         Lists the tags for the specified log group.
@@ -5711,12 +5702,12 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         multiple Regions, create the policy separately in each Region.
 
         Warning:
-            `PutAccountPolicy` is an account-wide administrative operation intended
-            for CloudWatch Logs administrators. Because it affects all log groups
-            (or a broad subset) in the account, you should grant
-            `logs:PutAccountPolicy` permissions only to administrators who manage
-            logging configuration across the account, not to application teams or
-            individual log group owners.
+            `PutAccountPolicy` is an account-wide administrative operation
+            intended for CloudWatch Logs administrators. Because it affects all
+            log groups (or a broad subset) in the account, you should grant
+            `logs:PutAccountPolicy` permissions only to administrators who
+            manage logging configuration across the account, not to application
+            teams or individual log group owners.
 
         **Conflict resolution between account-level and log-group-level
         policies**
@@ -5725,31 +5716,26 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         same type apply to a log group, the resolution depends on the policy
         type:
 
-        - *Data protection* --- The two policies are cumulative. Any sensitive
+        - *Data protection* — The two policies are cumulative. Any sensitive
           term specified in either the account-level or the log-group-level
           policy is masked.
-
-        - *Subscription filters* --- Account-level and log-group-level
+        - *Subscription filters* — Account-level and log-group-level
           subscription filters are additive. A log group can have up to 1
           account-level and up to 2 log-group-level subscription filters.
-
-        - *Transformers* --- A log-group-level transformer overrides the
+        - *Transformers* — A log-group-level transformer overrides the
           account-level transformer. If a log group has its own transformer, it
           ignores the account-level transformer policy.
-
-        - *Field index policies* --- If a log group has its own field index
-          policy (created with `PutIndexPolicy`), any account-level policy that
-          uses `LogGroupNamePrefix` selection criteria or has no selection
-          criteria is ignored for that log group. However, account-level
-          policies that use `DataSourceName` and `DataSourceType` selection
-          criteria still apply alongside the log-group-level policy.
-
-        - *Metric extraction policies* --- Metric extraction policies are
+        - *Field index policies* — If a log group has its own field index policy
+          (created with `PutIndexPolicy`), any account-level policy that uses
+          `LogGroupNamePrefix` selection criteria or has no selection criteria
+          is ignored for that log group. However, account-level policies that
+          use `DataSourceName` and `DataSourceType` selection criteria still
+          apply alongside the log-group-level policy.
+        - *Metric extraction policies* — Metric extraction policies are
           account-level only and have no log-group-level equivalent, so no
           conflict resolution applies.
-
-        - *Retention policies* --- An account-level retention policy overrides
-          the retention setting of the log group.
+        - *Retention policies* — An account-level retention policy overrides the
+          retention setting of the log group.
 
         For field index policies, you can configure indexed fields as *facets*
         to enable interactive exploration of your logs. Facets provide value
@@ -5764,23 +5750,17 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         - To create a data protection policy, you must have the
           `logs:PutDataProtectionPolicy` and `logs:PutAccountPolicy`
           permissions.
-
         - To create a subscription filter policy, you must have the
           `logs:PutSubscriptionFilter` and `logs:PutAccountPolicy` permissions.
-
         - To create a transformer policy, you must have the
           `logs:PutTransformer` and `logs:PutAccountPolicy` permissions.
-
         - To create a field index policy, you must have the
           `logs:PutIndexPolicy` and `logs:PutAccountPolicy` permissions.
-
         - To configure facets for field index policies, you must have the
           `logs:PutIndexPolicy` and `logs:PutAccountPolicy` permissions.
-
         - To create a metric extraction policy, you must have the
           `logs:PutMetricExtractionPolicy` and `logs:PutAccountPolicy`
           permissions.
-
         - To create a retention policy, you must have the
           `logs:PutRetentionPolicy` and `logs:PutAccountPolicy` permissions. A
           dry run requires the same permissions as the operation that it
@@ -5795,8 +5775,8 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         Warning:
             Sensitive data is detected and masked when it is ingested into a log
-            group. When you set a data protection policy, log events ingested into
-            the log groups before that time are not masked.
+            group. When you set a data protection policy, log events ingested
+            into the log groups before that time are not masked.
 
         If you use `PutAccountPolicy` to create a data protection policy for
         your whole account, it applies to both existing log groups and all log
@@ -5846,15 +5826,12 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         - An Kinesis Data Streams data stream in the same account as the
           subscription policy, for same-account delivery.
-
         - An Firehose data stream in the same account as the subscription
           policy, for same-account delivery.
-
         - A Lambda function in the same account as the subscription policy, for
           same-account delivery.
-
         - A logical destination in a different account created with
-          [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html),
+        [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html),
           for cross-account delivery. Kinesis Data Streams and Firehose are
           supported as logical destinations.
 
@@ -5937,9 +5914,9 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         For example, suppose you have created a field index for `requestId`.
         Then, any CloudWatch Logs Insights query on that log group that includes
-        `requestId = `*`value`*` ` or
-        `requestId in [`*`value`*`, `*`value`*`, ...]` will attempt to process
-        only the log events where the indexed field matches the specified value.
+        `requestId = value ` or `requestId in [value, value, ...]` will attempt
+        to process only the log events where the indexed field matches the
+        specified value.
 
         Matches of log events to the names of indexed fields are case-sensitive.
         For example, an indexed field of `RequestId` won't match a log event
@@ -5972,23 +5949,14 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         for the following fields:
 
         - `@logStream`
-
         - `@aws.region`
-
         - `@aws.account`
-
         - `@source.log`
-
         - `@data_source_name`
-
         - `@data_source_type`
-
         - `@data_format`
-
         - `traceId`
-
         - `severityText`
-
         - `attributes.session.id`
 
         CloudWatch Logs provides default field indexes for certain data source
@@ -5999,47 +5967,32 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         `amazon_vpc.flow`
 
         - `action`
-
         - `logStatus`
-
         - `region`
-
         - `flowDirection`
-
         - `type`
 
         `amazon_route53.resolver_query`
 
         - `transport`
-
         - `rcode`
 
         `aws_waf.access`
 
         - `action`
-
         - `httpRequest.country`
 
         `aws_cloudtrail.data`, `aws_cloudtrail.management`
 
         - `eventSource`
-
         - `eventName`
-
         - `awsRegion`
-
         - `userAgent`
-
         - `errorCode`
-
         - `eventType`
-
         - `managementEvent`
-
         - `readOnly`
-
         - `eventCategory`
-
         - `requestId`
 
         Default field indexes are in addition to any custom field indexes you
@@ -6069,12 +6022,13 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         created from them.
 
         Warning:
-            Creating a policy disables metrics for Amazon Web Services features that
-            use EMF to create metrics, such as CloudWatch Container Insights and
-            CloudWatch Application Signals. To prevent turning off those features by
-            accident, we recommend that you exclude the underlying log-groups
-            through a selection-criteria such as
-            `LogGroupNamePrefix NOT IN ["/aws/containerinsights", "/aws/ecs/containerinsights", "/aws/application-signals/data"]`.
+            Creating a policy disables metrics for Amazon Web Services features
+            that use EMF to create metrics, such as CloudWatch Container
+            Insights and CloudWatch Application Signals. To prevent turning off
+            those features by accident, we recommend that you exclude the
+            underlying log-groups through a selection-criteria such as
+            `LogGroupNamePrefix NOT IN [\"/aws/containerinsights\",
+        \"/aws/ecs/containerinsights\", \"/aws/application-signals/data\"]`.
 
         Each account can have either one account-level metric extraction policy
         that applies to all log groups, or up to 5 policies that are each scoped
@@ -6085,17 +6039,17 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         The selection criteria can be specified in these formats:
 
-        `LogGroupName IN ["log-group-1", "log-group-2"]`
+        `LogGroupName IN [\"log-group-1\", \"log-group-2\"]`
 
-        `LogGroupNamePrefix NOT IN ["/aws/prefix1", "/aws/prefix2"]`
+        `LogGroupNamePrefix NOT IN [\"/aws/prefix1\", \"/aws/prefix2\"]`
 
         If you have multiple account-level metric extraction policies with
         selection criteria, no two of them can have overlapping criteria. For
         example, if you have one policy with selection criteria
-        `LogGroupNamePrefix IN ["my-log"]`, you can't have another metric
+        `LogGroupNamePrefix IN [\"my-log\"]`, you can't have another metric
         extraction policy with selection criteria
-        `LogGroupNamePrefix IN ["/my-log-prod"]` or
-        `LogGroupNamePrefix IN ["/my-logging"]`, as the set of log groups
+        `LogGroupNamePrefix IN [\"/my-log-prod\"]` or
+        `LogGroupNamePrefix IN [\"/my-logging\"]`, as the set of log groups
         matching these prefixes would be a subset of the log groups matching the
         first policy's prefix, creating an overlap.
 
@@ -6103,21 +6057,20 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         account.
 
         When combining policies with `IN` and `NOT IN` operators, the overlap
-        check ensures that policies don't have conflicting effects. Two
-        policies with `IN` and `NOT IN` operators do not overlap if and only if
-        every value in the `IN `policy is completely contained within some value
-        in the `NOT IN` policy. For example:
+        check ensures that policies don't have conflicting effects. Two policies
+        with `IN` and `NOT IN` operators do not overlap if and only if every
+        value in the `IN `policy is completely contained within some value in
+        the `NOT IN` policy. For example:
 
-        - If you have a `NOT IN` policy for prefix `"/aws/lambda"`, you can
+        - If you have a `NOT IN` policy for prefix `\"/aws/lambda\"`, you can
           create an `IN` policy for the exact log group name
-          `"/aws/lambda/function1"` because the set of log groups matching
-          `"/aws/lambda/function1"` is a subset of the log groups matching
-          `"/aws/lambda"`.
-
-        - If you have a `NOT IN` policy for prefix `"/aws/lambda"`, you cannot
-          create an `IN` policy for prefix `"/aws"` because the set of log
-          groups matching `"/aws"` is not a subset of the log groups matching
-          `"/aws/lambda"`.
+          `\"/aws/lambda/function1\"` because the set of log groups matching
+          `\"/aws/lambda/function1\"` is a subset of the log groups matching
+          `\"/aws/lambda\"`.
+        - If you have a `NOT IN` policy for prefix `\"/aws/lambda\"`, you cannot
+          create an `IN` policy for prefix `\"/aws\"` because the set of log
+          groups matching `\"/aws\"` is not a subset of the log groups matching
+          `\"/aws/lambda\"`.
 
         **Retention policy**
 
@@ -6146,15 +6099,17 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         `retentionPolicyName`.
 
         Note:
-            Account-level retention policies require a minimum retention period of
-            30 days.
+            Account-level retention policies require a minimum retention period
+            of 30 days.
+
         Note:
             A retention policy takes effect 24 hours after you create it. If you
-            update a policy, the new retention period takes effect 24 hours after
-            the update, and the previous retention period stays in effect until
-            then. During this period, `DescribeLogGroups` and log event expiration
-            use the retention period that is currently in effect, but a dry run
-            reports the impact as if the policy were already in effect.
+            update a policy, the new retention period takes effect 24 hours
+            after the update, and the previous retention period stays in effect
+            until then. During this period, `DescribeLogGroups` and log event
+            expiration use the retention period that is currently in effect, but
+            a dry run reports the impact as if the policy were already in
+            effect.
 
         Before you create, update, or delete a retention policy, you can specify
         `true` for `dryRun` to preview how many log groups would have a longer,
@@ -6162,14 +6117,14 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         [DryRunResult](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DryRunResult.html).
 
         Warning:
-            An account-level retention policy replaces the retention period set on a
-            log group, including when the log group's own retention period is
-            longer. For example, if a log group is set to retain log events for 10
-            years and you create a retention policy that sets a 90-day retention
-            period for that log group, CloudWatch Logs deletes the log events in
-            that log group that are older than 90 days. Specify `true` for `dryRun`
-            to see which log groups would have a shorter retention period before you
-            create or update the policy.
+            An account-level retention policy replaces the retention period set
+            on a log group, including when the log group's own retention period
+            is longer. For example, if a log group is set to retain log events
+            for 10 years and you create a retention policy that sets a 90-day
+            retention period for that log group, CloudWatch Logs deletes the log
+            events in that log group that are older than 90 days. Specify `true`
+            for `dryRun` to see which log groups would have a shorter retention
+            period before you create or update the policy.
 
         Args:
             plugins:
@@ -6264,9 +6219,9 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         the log group by auditing and masking the sensitive log data.
 
         Warning:
-            Sensitive data is detected and masked when it is ingested into the log
-            group. When you set a data protection policy, log events ingested into
-            the log group before that time are not masked.
+            Sensitive data is detected and masked when it is ingested into the
+            log group. When you set a data protection policy, log events
+            ingested into the log group before that time are not masked.
 
         By default, when a user views a log event that includes masked data, the
         sensitive data is replaced by asterisks. A user who has the
@@ -6345,22 +6300,19 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         - Create a delivery source, which is a logical object that represents
           the resource that is actually sending the logs. For more information,
           see
-          [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
-
+        [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
         - Use `PutDeliveryDestination` to create a *delivery destination* in the
           same account of the actual delivery destination. The delivery
           destination that you create is a logical object that represents the
           actual delivery destination.
-
         - If you are delivering logs cross-account, you must use
-          [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
+        [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
           in the destination account to assign an IAM policy to the destination.
           This policy allows delivery to that destination.
-
         - Use `CreateDelivery` to create a *delivery* by pairing exactly one
           delivery source and one delivery destination. For more information,
           see
-          [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
+        [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
 
         You can configure a single delivery source to send logs to multiple
         destinations by creating multiple deliveries. You can also create
@@ -6426,18 +6378,15 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         - Create a delivery source, which is a logical object that represents
           the resource that is actually sending the logs. For more information,
           see
-          [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
-
+        [PutDeliverySource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html).
         - Create a *delivery destination*, which is a logical object that
           represents the actual delivery destination. For more information, see
-          [PutDeliveryDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
-
+        [PutDeliveryDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
         - Use this operation in the destination account to assign an IAM policy
           to the destination. This policy allows delivery to that destination.
-
         - Create a *delivery* by pairing exactly one delivery source and one
           delivery destination. For more information, see
-          [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
+        [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
 
         Only some Amazon Web Services services support being configured as a
         delivery source. These services are listed as **Supported [V2
@@ -6500,21 +6449,18 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         - Use `PutDeliverySource` to create a delivery source, which is a
           logical object that represents the resource that is actually sending
           the logs.
-
         - Use `PutDeliveryDestination` to create a *delivery destination*, which
           is a logical object that represents the actual delivery destination.
           For more information, see
-          [PutDeliveryDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
-
+        [PutDeliveryDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html).
         - If you are delivering logs cross-account, you must use
-          [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
+        [PutDeliveryDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html)
           in the destination account to assign an IAM policy to the destination.
           This policy allows delivery to that destination.
-
         - Use `CreateDelivery` to create a *delivery* by pairing exactly one
           delivery source and one delivery destination. For more information,
           see
-          [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
+        [CreateDelivery](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html).
 
         You can configure a single delivery source to send logs to multiple
         destinations by creating multiple deliveries. You can also create
@@ -6706,22 +6652,17 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         For example, suppose you have created a field index for `requestId`.
         Then, any CloudWatch Logs Insights query on that log group that includes
-        `requestId = `*`value`*` ` or
-        `requestId IN [`*`value`*`, `*`value`*`, ...]` will process fewer log
-        events to reduce costs, and have improved performance.
+        `requestId = value ` or `requestId IN [value, value, ...]` will process
+        fewer log events to reduce costs, and have improved performance.
 
         CloudWatch Logs provides default field indexes for all log groups in the
         Standard log class. Default field indexes are automatically available
         for the following fields:
 
         - `@logStream`
-
         - `@aws.region`
-
         - `@aws.account`
-
         - `@source.log`
-
         - `traceId`
 
         Default field indexes are in addition to any custom field indexes you
@@ -6731,7 +6672,6 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         Each index policy has the following quotas and restrictions:
 
         - As many as 20 fields can be included in the policy.
-
         - Each field name can include as many as 100 characters.
 
         Matches of log events to the names of indexed fields are case-sensitive.
@@ -6844,22 +6784,19 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         Warning:
             The sequence token is now ignored in `PutLogEvents` actions.
             `PutLogEvents` actions are always accepted and never return
-            `InvalidSequenceTokenException` or `DataAlreadyAcceptedException` even
-            if the sequence token is not valid. You can use parallel `PutLogEvents`
-            actions on the same log stream.
+            `InvalidSequenceTokenException` or `DataAlreadyAcceptedException`
+            even if the sequence token is not valid. You can use parallel
+            `PutLogEvents` actions on the same log stream.
 
         The batch of events must satisfy the following constraints:
 
         - The maximum batch size is 1,048,576 bytes. This size is calculated as
           the sum of all event messages in UTF-8, plus 26 bytes for each log
           event.
-
         - Events more than 2 hours in the future are rejected while processing
           remaining valid events.
-
         - Events older than 14 days or preceding the log group's retention
           period are rejected while processing remaining valid events.
-
         - The log events in the batch must be in chronological order by their
           timestamp. The timestamp is the time that the event occurred,
           expressed as the number of milliseconds after
@@ -6867,23 +6804,19 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
           PowerShell and the Amazon Web Services SDK for .NET, the timestamp is
           specified in .NET format: `yyyy-mm-ddThh:mm:ss`. For example,
           `2017-09-15T13:45:30`.)
-
         - A batch of log events in a single request must be in a chronological
           order. Otherwise, the operation fails.
-
         - Each log event can be no larger than 1 MB.
-
         - The maximum number of log events in a batch is 10,000.
-
         - For valid events (within 14 days in the past to 2 hours in future),
           the time span in a single batch cannot exceed 24 hours. Otherwise, the
           operation fails.
 
         Warning:
-            The quota of five requests per second per log stream has been removed.
-            Instead, `PutLogEvents` actions are throttled based on a per-second
-            per-account quota. You can request an increase to the per-second
-            throttling quota by using the Service Quotas service.
+            The quota of five requests per second per log stream has been
+            removed. Instead, `PutLogEvents` actions are throttled based on a
+            per-second per-account quota. You can request an increase to the
+            per-second throttling quota by using the Service Quotas service.
 
         If a call to `PutLogEvents` returns \"UnrecognizedClientException\" the
         most likely cause is a non-valid Amazon Web Services access key ID or
@@ -6997,10 +6930,10 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         Warning:
             Metrics extracted from log events are charged as custom metrics. To
-            prevent unexpected high charges, do not specify high-cardinality fields
-            such as `IPAddress` or `requestID` as dimensions. Each different value
-            found for a dimension is treated as a separate metric and accrues
-            charges as a separate custom metric.
+            prevent unexpected high charges, do not specify high-cardinality
+            fields such as `IPAddress` or `requestID` as dimensions. Each
+            different value found for a dimension is treated as a separate
+            metric and accrues charges as a separate custom metric.
 
             CloudWatch Logs might disable a metric filter if it generates 1,000
             different name/value pairs for your specified dimensions within one
@@ -7009,7 +6942,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
             You can also set up a billing alarm to alert you if your charges are
             higher than expected. For more information, see [Creating a Billing
             Alarm to Monitor Your Estimated Amazon Web Services
-            Charges](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html).
+        Charges](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html).
 
         Args:
             plugins:
@@ -7110,19 +7043,17 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         - **Supported actions** - Policy only supports `logs:PutLogEvents` and
           `logs:CreateLogStream ` actions
-
         - **Supported principals** - Policy only applies when operations are
           invoked by Amazon Web Services service principals (not IAM users,
           roles, or cross-account principals)
-
         - **Policy limits** - An account can have a maximum of 10 policies
           without resourceARN and one per LogGroup resourceARN
 
         Warning:
             Resource policies with actions invoked by non-Amazon Web Services
             service principals (such as IAM users, roles, or other Amazon Web
-            Services accounts) will not be enforced. For access control involving
-            these principals, use the IAM policies.
+            Services accounts) will not be enforced. For access control
+            involving these principals, use the IAM policies.
 
         Args:
             plugins:
@@ -7180,25 +7111,27 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         the account-level policy no longer applies to the log group.
 
         Note:
-            CloudWatch Logs doesn't immediately delete log events when they reach
-            their retention setting. It typically takes up to 72 hours after that
-            before log events are deleted, but in rare situations might take longer.
+            CloudWatch Logs doesn't immediately delete log events when they
+            reach their retention setting. It typically takes up to 72 hours
+            after that before log events are deleted, but in rare situations
+            might take longer.
 
             To illustrate, imagine that you change a log group to have a longer
             retention setting when it contains log events that are past the
-            expiration date, but haven't been deleted. Those log events will take
-            up to 72 hours to be deleted after the new retention date is reached. To
-            make sure that log data is deleted permanently, keep a log group at its
-            lower retention setting until 72 hours after the previous retention
-            period ends. Alternatively, wait to change the retention setting until
-            you confirm that the earlier log events are deleted.
+            expiration date, but haven't been deleted. Those log events will
+            take up to 72 hours to be deleted after the new retention date is
+            reached. To make sure that log data is deleted permanently, keep a
+            log group at its lower retention setting until 72 hours after the
+            previous retention period ends. Alternatively, wait to change the
+            retention setting until you confirm that the earlier log events are
+            deleted.
 
             When log events reach their retention setting they are marked for
-            deletion. After they are marked for deletion, they do not add to your
-            archival storage costs anymore, even if they are not actually deleted
-            until later. These log events marked for deletion are also not included
-            when you use an API to retrieve the `storedBytes` value to see how many
-            bytes a log group is storing.
+            deletion. After they are marked for deletion, they do not add to
+            your archival storage costs anymore, even if they are not actually
+            deleted until later. These log events marked for deletion are also
+            not included when you use an API to retrieve the `storedBytes` value
+            to see how many bytes a log group is storing.
 
         Args:
             plugins:
@@ -7296,16 +7229,13 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         - An Amazon Kinesis data stream belonging to the same account as the
           subscription filter, for same-account delivery.
-
         - A logical destination created with
-          [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html)
+        [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html)
           that belongs to a different account, for cross-account delivery. We
           currently support Kinesis Data Streams and Firehose as logical
           destinations.
-
         - An Amazon Kinesis Data Firehose delivery stream that belongs to the
           same account as the subscription filter, for same-account delivery.
-
         - An Lambda function that belongs to the same account as the
           subscription filter, for same-account delivery.
 
@@ -7502,11 +7432,11 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
         The following objects are sent over the stream:
 
         - A single
-          [LiveTailSessionStart](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_LiveTailSessionStart.html)
+        [LiveTailSessionStart](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_LiveTailSessionStart.html)
           object is sent at the start of the session.
 
         - Every second, a
-          [LiveTailSessionUpdate](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_LiveTailSessionUpdate.html)
+        [LiveTailSessionUpdate](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_LiveTailSessionUpdate.html)
           object is sent. Each of these objects contains an array of the actual
           log events.
 
@@ -7524,29 +7454,29 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
           or 5000 log events, after which it starts dropping the oldest events.
 
         - A
-          [SessionStreamingException](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartLiveTailResponseStream.html#CWL-Type-StartLiveTailResponseStream-SessionStreamingException)
+        [SessionStreamingException](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartLiveTailResponseStream.html#CWL-Type-StartLiveTailResponseStream-SessionStreamingException)
           object is returned if an unknown error occurs on the server side.
 
         - A
-          [SessionTimeoutException](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartLiveTailResponseStream.html#CWL-Type-StartLiveTailResponseStream-SessionTimeoutException)
+        [SessionTimeoutException](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartLiveTailResponseStream.html#CWL-Type-StartLiveTailResponseStream-SessionTimeoutException)
           object is returned when the session times out, after it has been kept
           open for three hours.
 
         Note:
-            The `StartLiveTail` API routes requests using SDK host prefix injection.
-            SDK versions released before April 1, 2026 route to
-            `streaming-logs.`*`Region`*`.amazonaws.com`, which does not support VPC
+            The `StartLiveTail` API routes requests using SDK host prefix
+            injection. SDK versions released before April 1, 2026 route to
+            `streaming-logs.Region.amazonaws.com`, which does not support VPC
             endpoints. SDK versions released on or after April 1, 2026 route to
-            `stream-logs.`*`Region`*`.amazonaws.com`, which supports VPC endpoints.
-            To set up a VPC endpoint for this API, see [Creating a VPC endpoint for
+            `stream-logs.Region.amazonaws.com`, which supports VPC endpoints. To
+            set up a VPC endpoint for this API, see [Creating a VPC endpoint for
             CloudWatch
-            Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-and-interface-VPC.html#create-VPC-endpoint-for-CloudWatchLogs)
-            .
+        Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-and-interface-VPC.html#create-VPC-endpoint-for-CloudWatchLogs).
+
         Warning:
-            You can end a session before it times out by closing the session stream
-            or by closing the client that is receiving the stream. The session also
-            ends if the established connection between the client and the server
-            breaks.
+            You can end a session before it times out by closing the session
+            stream or by closing the client that is receiving the stream. The
+            session also ends if the established connection between the client
+            and the server breaks.
 
         For examples of using an SDK to start a Live Tail session, see [Start a
         Live Tail session using an Amazon Web Services
@@ -7621,16 +7551,17 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
             include one of the following:
 
             - Either exactly one of the following parameters: `logGroupName`,
-            `logGroupNames`, or `logGroupIdentifiers`
+              `logGroupNames`, or `logGroupIdentifiers`
 
             - Or the `queryString` must include a `SOURCE` command to select log
-            groups for the query. The `SOURCE` command can select log groups based
-            on log group name prefix, account ID, and log class, or select data
-            sources using dataSource syntax in LogsQL, PPL, and SQL. In LogsQL,
-            the `SOURCE` command also supports filtering by log group tags.
+              groups for the query. The `SOURCE` command can select log groups
+              based on log group name prefix, account ID, and log class, or
+              select data sources using dataSource syntax in LogsQL, PPL, and
+              SQL. In LogsQL, the `SOURCE` command also supports filtering by
+              log group tags.
 
-            For more information about the `SOURCE` command, see
-            [SOURCE](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Source.html).
+              For more information about the `SOURCE` command, see
+        [SOURCE](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Source.html).
 
         If you have associated a KMS key with the query results in this account,
         then
@@ -7741,9 +7672,9 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
     ) -> TagLogGroupOutput:
         """
         Warning:
-            The TagLogGroup operation is on the path to deprecation. We recommend
-            that you use
-            [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html)
+            The TagLogGroup operation is on the path to deprecation. We
+            recommend that you use
+        [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html)
             instead.
 
         Adds or updates the specified tags for the specified log group.
@@ -7760,7 +7691,7 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
 
         CloudWatch Logs doesn't support IAM policies that prevent users from
         assigning specified tags to log groups using the
-        `aws:Resource/`*`key-name`*` ` or `aws:TagKeys` condition keys. For more
+        `aws:Resource/key-name ` or `aws:TagKeys` condition keys. For more
         information about using tags to control access, see [Controlling access
         to Amazon Web Services resources using
         tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html).
@@ -7950,9 +7881,9 @@ class AsyncCloudWatchLogsClient(AsyncAwsClient[AsyncCloudWatchLogsConfig]):
     ) -> UntagLogGroupOutput:
         """
         Warning:
-            The UntagLogGroup operation is on the path to deprecation. We recommend
-            that you use
-            [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html)
+            The UntagLogGroup operation is on the path to deprecation. We
+            recommend that you use
+        [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html)
             instead.
 
         Removes the specified tags from the specified log group.

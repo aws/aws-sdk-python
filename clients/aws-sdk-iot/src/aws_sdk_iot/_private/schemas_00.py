@@ -18,7 +18,6 @@ _MNOET = "MinimumNumberOfExecutedThings"
 _ATP = "AbortThresholdPercentage"
 _AC = "AbortCriteria"
 _fT = "failureType"
-_s = "smithy.api#required"
 _a = "action"
 _tP = "thresholdPercentage"
 _mNOET = "minNumberOfExecutedThings"
@@ -34,7 +33,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cACTR = "com.amazonaws.iot#AcceptCertificateTransferRequest"
 _smi = "smithy.api#input"
 _cI = "certificateId"
-_sL = "smithy.api#httpLabel"
 _sAA = "setAsActive"
 _sQ = "smithy.api#httpQuery"
 _ACTO = "AcceptCertificateTransferOutput"
@@ -281,6 +279,8 @@ _bN = "bucketName"
 _cAa = "cannedAcl"
 _ST = "SalesforceToken"
 _SE = "SalesforceEndpoint"
+_SAa = "SalesforceAction"
+_tok = "token"
 
 ABORT_ACTION: StaticSchema = (14, n0, _AA, 0, (_CANCEL,), ((-1, {_sV: _CANCEL}),))
 
@@ -1008,3 +1008,12 @@ S3_ACTION: StaticSchema = (
 SALESFORCE_TOKEN: StaticSchema = (3, n0, _ST, 0)
 
 SALESFORCE_ENDPOINT: StaticSchema = (3, n0, _SE, 0)
+
+SALESFORCE_ACTION: StaticSchema = (
+    18,
+    n0,
+    _SAa,
+    0,
+    (_tok, _u),
+    ((SALESFORCE_TOKEN, 1), (SALESFORCE_ENDPOINT, 1)),
+)

@@ -290,11 +290,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "IDENTITY_CENTER_APPLICATION_ARN",
         "IDENTITY_STORE_ID",
         "IDENTITY_CENTER_OPTIONS",
-        "PROPERTY_VALUE_TYPE",
         "VERSION_LIST",
     ),
     (
         "KMS_KEY_ID",
+        "PROPERTY_VALUE_TYPE",
         "MODIFYING_PROPERTIES",
         "MODIFYING_PROPERTIES_LIST",
         "VPC_DERIVED_INFO",

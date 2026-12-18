@@ -541,7 +541,6 @@ class GetModelMonitorConfigInput(_SerdeShape):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
 
@@ -554,7 +553,6 @@ class GetModelMonitorConfigInputDict(TypedDict, total=False):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
 
@@ -615,7 +613,6 @@ class GetModelMonitorExecutionInput(_SerdeShape):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
     scheduled_at: datetime | None = ...
@@ -630,7 +627,6 @@ class GetModelMonitorExecutionInputDict(TypedDict, total=False):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
     scheduled_at: datetime | None
@@ -899,7 +895,7 @@ class GitConfig(_SerdeShape):
     repository. The secret must have a staging label of `AWSCURRENT` and
     must be in the following format:
 
-    `{"username": `*`UserName`*`, "password": `*`Password`*`}`
+    `{"username": UserName, "password": Password}`
     """
 
 class GitConfigDict(TypedDict, total=False):
@@ -916,7 +912,7 @@ class GitConfigDict(TypedDict, total=False):
     repository. The secret must have a staging label of `AWSCURRENT` and
     must be in the following format:
 
-    `{"username": `*`UserName`*`, "password": `*`Password`*`}`
+    `{"username": UserName, "password": Password}`
     """
 
 @dataclass(kw_only=True)
@@ -933,7 +929,7 @@ class GitConfigForUpdate(_SerdeShape):
     repository. The secret must have a staging label of `AWSCURRENT` and
     must be in the following format:
 
-    `{"username": `*`UserName`*`, "password": `*`Password`*`}`
+    `{"username": UserName, "password": Password}`
     """
 
 class GitConfigForUpdateDict(TypedDict, total=False):
@@ -946,7 +942,7 @@ class GitConfigForUpdateDict(TypedDict, total=False):
     repository. The secret must have a staging label of `AWSCURRENT` and
     must be in the following format:
 
-    `{"username": `*`UserName`*`, "password": `*`Password`*`}`
+    `{"username": UserName, "password": Password}`
     """
 
 @dataclass(kw_only=True)
@@ -1305,9 +1301,7 @@ class HostMetrics(_SerdeShape):
     The level of host metrics to collect. Valid values:
 
     - `DISABLED`: Don't collect host metrics.
-
     - `BASIC`: Collect CPU, memory, and disk I/O metrics.
-
     - `ADVANCED`: Collect the basic set and additional host metrics.
     """
 
@@ -1319,9 +1313,7 @@ class HostMetricsDict(TypedDict, total=False):
     The level of host metrics to collect. Valid values:
 
     - `DISABLED`: Don't collect host metrics.
-
     - `BASIC`: Collect CPU, memory, and disk I/O metrics.
-
     - `ADVANCED`: Collect the basic set and additional host metrics.
     """
 
@@ -1681,202 +1673,116 @@ class HumanLoopConfig(_SerdeShape):
     takes in your initial testing, the more you should offer.
 
     - 0.036
-
     - 0.048
-
     - 0.060
-
     - 0.072
-
     - 0.120
-
     - 0.240
-
     - 0.360
-
     - 0.480
-
     - 0.600
-
     - 0.720
-
     - 0.840
-
     - 0.960
-
     - 1.080
-
     - 1.200
 
     Use one of the following prices for image classification, text
     classification, and custom tasks. Prices are in US dollars.
 
     - 0.012
-
     - 0.024
-
     - 0.036
-
     - 0.048
-
     - 0.060
-
     - 0.072
-
     - 0.120
-
     - 0.240
-
     - 0.360
-
     - 0.480
-
     - 0.600
-
     - 0.720
-
     - 0.840
-
     - 0.960
-
     - 1.080
-
     - 1.200
 
     Use one of the following prices for semantic segmentation tasks. Prices
     are in US dollars.
 
     - 0.840
-
     - 0.960
-
     - 1.080
-
     - 1.200
 
     Use one of the following prices for Textract AnalyzeDocument Important
     Form Key Amazon Augmented AI review tasks. Prices are in US dollars.
 
     - 2.400
-
     - 2.280
-
     - 2.160
-
     - 2.040
-
     - 1.920
-
     - 1.800
-
     - 1.680
-
     - 1.560
-
     - 1.440
-
     - 1.320
-
     - 1.200
-
     - 1.080
-
     - 0.960
-
     - 0.840
-
     - 0.720
-
     - 0.600
-
     - 0.480
-
     - 0.360
-
     - 0.240
-
     - 0.120
-
     - 0.072
-
     - 0.060
-
     - 0.048
-
     - 0.036
-
     - 0.024
-
     - 0.012
 
     Use one of the following prices for Rekognition DetectModerationLabels
     Amazon Augmented AI review tasks. Prices are in US dollars.
 
     - 1.200
-
     - 1.080
-
     - 0.960
-
     - 0.840
-
     - 0.720
-
     - 0.600
-
     - 0.480
-
     - 0.360
-
     - 0.240
-
     - 0.120
-
     - 0.072
-
     - 0.060
-
     - 0.048
-
     - 0.036
-
     - 0.024
-
     - 0.012
 
     Use one of the following prices for Amazon Augmented AI custom human
     review tasks. Prices are in US dollars.
 
     - 1.200
-
     - 1.080
-
     - 0.960
-
     - 0.840
-
     - 0.720
-
     - 0.600
-
     - 0.480
-
     - 0.360
-
     - 0.240
-
     - 0.120
-
     - 0.072
-
     - 0.060
-
     - 0.048
-
     - 0.036
-
     - 0.024
-
     - 0.012
     """
 
@@ -1944,202 +1850,116 @@ class HumanLoopConfigDict(TypedDict, total=False):
     takes in your initial testing, the more you should offer.
 
     - 0.036
-
     - 0.048
-
     - 0.060
-
     - 0.072
-
     - 0.120
-
     - 0.240
-
     - 0.360
-
     - 0.480
-
     - 0.600
-
     - 0.720
-
     - 0.840
-
     - 0.960
-
     - 1.080
-
     - 1.200
 
     Use one of the following prices for image classification, text
     classification, and custom tasks. Prices are in US dollars.
 
     - 0.012
-
     - 0.024
-
     - 0.036
-
     - 0.048
-
     - 0.060
-
     - 0.072
-
     - 0.120
-
     - 0.240
-
     - 0.360
-
     - 0.480
-
     - 0.600
-
     - 0.720
-
     - 0.840
-
     - 0.960
-
     - 1.080
-
     - 1.200
 
     Use one of the following prices for semantic segmentation tasks. Prices
     are in US dollars.
 
     - 0.840
-
     - 0.960
-
     - 1.080
-
     - 1.200
 
     Use one of the following prices for Textract AnalyzeDocument Important
     Form Key Amazon Augmented AI review tasks. Prices are in US dollars.
 
     - 2.400
-
     - 2.280
-
     - 2.160
-
     - 2.040
-
     - 1.920
-
     - 1.800
-
     - 1.680
-
     - 1.560
-
     - 1.440
-
     - 1.320
-
     - 1.200
-
     - 1.080
-
     - 0.960
-
     - 0.840
-
     - 0.720
-
     - 0.600
-
     - 0.480
-
     - 0.360
-
     - 0.240
-
     - 0.120
-
     - 0.072
-
     - 0.060
-
     - 0.048
-
     - 0.036
-
     - 0.024
-
     - 0.012
 
     Use one of the following prices for Rekognition DetectModerationLabels
     Amazon Augmented AI review tasks. Prices are in US dollars.
 
     - 1.200
-
     - 1.080
-
     - 0.960
-
     - 0.840
-
     - 0.720
-
     - 0.600
-
     - 0.480
-
     - 0.360
-
     - 0.240
-
     - 0.120
-
     - 0.072
-
     - 0.060
-
     - 0.048
-
     - 0.036
-
     - 0.024
-
     - 0.012
 
     Use one of the following prices for Amazon Augmented AI custom human
     review tasks. Prices are in US dollars.
 
     - 1.200
-
     - 1.080
-
     - 0.960
-
     - 0.840
-
     - 0.720
-
     - 0.600
-
     - 0.480
-
     - 0.360
-
     - 0.240
-
     - 0.120
-
     - 0.072
-
     - 0.060
-
     - 0.048
-
     - 0.036
-
     - 0.024
-
     - 0.012
     """
 
@@ -2195,27 +2015,16 @@ class HumanTaskConfig(_SerdeShape):
     based on the Jaccard index of the boxes.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-BoundingBox`
 
     **Image classification** - Uses a variant of the Expectation
@@ -2223,195 +2032,182 @@ class HumanTaskConfig(_SerdeShape):
     annotations from individual workers.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-ImageMultiClass`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-ImageMultiClass`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-ImageMultiClass`
-
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-ImageMultiClass`
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-ImageMultiClass`
-
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-ImageMultiClass`
-
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-ImageMultiClass`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-ImageMultiClass`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-ImageMultiClass`
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-ImageMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-ImageMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-ImageMultiClass`
 
     **Multi-label image classification** - Uses a variant of the Expectation
     Maximization approach to estimate the true classes of an image based on
     annotations from individual workers.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-ImageMultiClassMultiLabel`
 
     **Semantic segmentation** - Treats each pixel in an image as a
     multi-class classification and treats pixel annotations from workers as
-    \"votes\" for the correct label.
+    "votes" for the correct label.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-SemanticSegmentation`
 
     **Text classification** - Uses a variant of the Expectation Maximization
     approach to estimate the true class of text based on annotations from
     individual workers.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-TextMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-TextMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-TextMultiClass`
-
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-TextMultiClass`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-TextMultiClass`
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-TextMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-TextMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-TextMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-TextMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-TextMultiClass`
 
     **Multi-label text classification** - Uses a variant of the Expectation
     Maximization approach to estimate the true classes of text based on
     annotations from individual workers.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-TextMultiClassMultiLabel`
 
     **Named entity recognition** - Groups similar selections and calculates
     aggregate boundaries, resolving to most-assigned label.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-NamedEntityRecognition`
 
     **Video Classification** - Use this task type when you need workers to
     classify videos using predefined labels that you specify. Workers are
     shown videos and are asked to choose one label for each video.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoMultiClass`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoMultiClass`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoMultiClass`
-
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoMultiClass`
-
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoMultiClass`
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoMultiClass`
-
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoMultiClass`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoMultiClass`
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoMultiClass`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoMultiClass`
 
     **Video Frame Object Detection** - Use this task type to have workers
     identify and locate objects in a sequence of video frames (images
@@ -2419,29 +2215,30 @@ class HumanTaskConfig(_SerdeShape):
     this task to ask workers to identify and localize various objects in a
     series of video frames, such as cars, bikes, and pedestrians.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoObjectDetection`
 
     **Video Frame Object Tracking** - Use this task type to have workers
     track the movement of objects in a sequence of video frames (images
@@ -2449,29 +2246,30 @@ class HumanTaskConfig(_SerdeShape):
     this task to ask workers to track the movement of objects, such as cars,
     bikes, and pedestrians.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoObjectTracking`
 
     **3D Point Cloud Modalities**
 
@@ -2486,29 +2284,30 @@ class HumanTaskConfig(_SerdeShape):
     to identify different types of objects in a point cloud, such as cars,
     bikes, and pedestrians.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudObjectDetection`
 
     **3D Point Cloud Object Tracking** - Use this task type when you want
     workers to draw 3D cuboids around objects that appear in a sequence of
@@ -2516,343 +2315,342 @@ class HumanTaskConfig(_SerdeShape):
     workers to track the movement of vehicles across multiple point cloud
     frames.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudObjectTracking`
 
     **3D Point Cloud Semantic Segmentation** - Use this task type when you
     want workers to create a point-level semantic segmentation masks by
     painting objects in a 3D point cloud using different colors where each
     color is assigned to one of the classes you specify.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudSemanticSegmentation`
 
     **Use the following ARNs for Label Verification and Adjustment Jobs**
 
     Use label verification and adjustment jobs to review and adjust labels.
     To learn more, see [Verify and Adjust
-    Labels](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html)
-    .
+    Labels](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html).
 
     **Bounding box verification** - Uses a variant of the Expectation
     Maximization approach to estimate the true class of verification
     judgement for bounding box labels based on annotations from individual
     workers.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VerificationBoundingBox`
 
     **Bounding box adjustment** - Finds the most similar boxes from
     different workers based on the Jaccard index of the adjusted
     annotations.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentBoundingBox`
 
     **Semantic segmentation verification** - Uses a variant of the
     Expectation Maximization approach to estimate the true class of
     verification judgment for semantic segmentation labels based on
     annotations from individual workers.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VerificationSemanticSegmentation`
 
     **Semantic segmentation adjustment** - Treats each pixel in an image as
     a multi-class classification and treats pixel adjusted annotations from
-    workers as \"votes\" for the correct label.
+    workers as "votes" for the correct label.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentSemanticSegmentation`
 
     **Video Frame Object Detection Adjustment** - Use this task type when
     you want workers to adjust bounding boxes that workers have added to
     video frames to classify and localize objects in a sequence of video
     frames.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentVideoObjectDetection`
 
     **Video Frame Object Tracking Adjustment** - Use this task type when you
     want workers to adjust bounding boxes that workers have added to video
     frames to track object movement across a sequence of video frames.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentVideoObjectTracking`
 
     **3D point cloud object detection adjustment** - Adjust 3D cuboids in a
     point cloud frame.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudObjectDetection`
 
     **3D point cloud object tracking adjustment** - Adjust 3D cuboids across
     a sequence of point cloud frames.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudObjectTracking`
 
     **3D point cloud semantic segmentation adjustment** - Adjust semantic
     segmentation masks in a 3D point cloud.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
 
     **Generative AI/Custom** - Direct passthrough of input data without any
     transformation.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-PassThrough`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-PassThrough`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-PassThrough`
-
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-PassThrough`
-
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-PassThrough`
-
     - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-PassThrough`
     """
     task_keywords: list[str] | None = ...
@@ -2878,13 +2676,12 @@ class HumanTaskConfig(_SerdeShape):
     the maximum for this parameter depends on the task type you use:
 
     - For
-      [image](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-label-images.html)
+    [image](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-label-images.html)
       and
-      [text](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-label-text.html)
+    [text](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-label-text.html)
       labeling jobs, the maximum is 8 hours (28,800 seconds).
-
     - For [3D point
-      cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-point-cloud.html)
+    cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-point-cloud.html)
       and [video
       frame](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video.html)
       labeling jobs, the maximum is 30 days (2952,000 seconds) for non-AL
@@ -2898,7 +2695,6 @@ class HumanTaskConfig(_SerdeShape):
 
     - If you choose the Amazon Mechanical Turk workforce, the maximum is 12
       hours (43,200 seconds). The default is 6 hours (21,600 seconds).
-
     - If you choose a private or vendor workforce, the default value is 30
       days (2592,000 seconds) for non-AL mode. For most users, the maximum
       is also 30 days.
@@ -2949,27 +2745,16 @@ class HumanTaskConfigDict(TypedDict, total=False):
     based on the Jaccard index of the boxes.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-BoundingBox`
-
     - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-BoundingBox`
 
     **Image classification** - Uses a variant of the Expectation
@@ -2977,195 +2762,182 @@ class HumanTaskConfigDict(TypedDict, total=False):
     annotations from individual workers.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-ImageMultiClass`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-ImageMultiClass`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-ImageMultiClass`
-
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-ImageMultiClass`
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-ImageMultiClass`
-
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-ImageMultiClass`
-
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-ImageMultiClass`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-ImageMultiClass`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-ImageMultiClass`
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-ImageMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-ImageMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-ImageMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-ImageMultiClass`
 
     **Multi-label image classification** - Uses a variant of the Expectation
     Maximization approach to estimate the true classes of an image based on
     annotations from individual workers.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-ImageMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-ImageMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-ImageMultiClassMultiLabel`
 
     **Semantic segmentation** - Treats each pixel in an image as a
     multi-class classification and treats pixel annotations from workers as
-    \"votes\" for the correct label.
+    "votes" for the correct label.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-SemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-SemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-SemanticSegmentation`
 
     **Text classification** - Uses a variant of the Expectation Maximization
     approach to estimate the true class of text based on annotations from
     individual workers.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-TextMultiClass`
-
     - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-TextMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-TextMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-TextMultiClass`
-
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-TextMultiClass`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-TextMultiClass`
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-TextMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-TextMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-TextMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-TextMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-TextMultiClass`
 
     **Multi-label text classification** - Uses a variant of the Expectation
     Maximization approach to estimate the true classes of text based on
     annotations from individual workers.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-TextMultiClassMultiLabel`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-TextMultiClassMultiLabel`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-TextMultiClassMultiLabel`
 
     **Named entity recognition** - Groups similar selections and calculates
     aggregate boundaries, resolving to most-assigned label.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-NamedEntityRecognition`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-NamedEntityRecognition`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-NamedEntityRecognition`
 
     **Video Classification** - Use this task type when you need workers to
     classify videos using predefined labels that you specify. Workers are
     shown videos and are asked to choose one label for each video.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoMultiClass`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoMultiClass`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoMultiClass`
-
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoMultiClass`
-
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoMultiClass`
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoMultiClass`
-
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoMultiClass`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoMultiClass`
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoMultiClass`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoMultiClass`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoMultiClass`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoMultiClass`
 
     **Video Frame Object Detection** - Use this task type to have workers
     identify and locate objects in a sequence of video frames (images
@@ -3173,29 +2945,30 @@ class HumanTaskConfigDict(TypedDict, total=False):
     this task to ask workers to identify and localize various objects in a
     series of video frames, such as cars, bikes, and pedestrians.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoObjectDetection`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoObjectDetection`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoObjectDetection`
 
     **Video Frame Object Tracking** - Use this task type to have workers
     track the movement of objects in a sequence of video frames (images
@@ -3203,29 +2976,30 @@ class HumanTaskConfigDict(TypedDict, total=False):
     this task to ask workers to track the movement of objects, such as cars,
     bikes, and pedestrians.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoObjectTracking`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VideoObjectTracking`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VideoObjectTracking`
 
     **3D Point Cloud Modalities**
 
@@ -3240,29 +3014,30 @@ class HumanTaskConfigDict(TypedDict, total=False):
     to identify different types of objects in a point cloud, such as cars,
     bikes, and pedestrians.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudObjectDetection`
 
     **3D Point Cloud Object Tracking** - Use this task type when you want
     workers to draw 3D cuboids around objects that appear in a sequence of
@@ -3270,343 +3045,342 @@ class HumanTaskConfigDict(TypedDict, total=False):
     workers to track the movement of vehicles across multiple point cloud
     frames.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudObjectTracking`
 
     **3D Point Cloud Semantic Segmentation** - Use this task type when you
     want workers to create a point-level semantic segmentation masks by
     painting objects in a 3D point cloud using different colors where each
     color is assigned to one of the classes you specify.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-3DPointCloudSemanticSegmentation`
 
     **Use the following ARNs for Label Verification and Adjustment Jobs**
 
     Use label verification and adjustment jobs to review and adjust labels.
     To learn more, see [Verify and Adjust
-    Labels](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html)
-    .
+    Labels](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-verification-data.html).
 
     **Bounding box verification** - Uses a variant of the Expectation
     Maximization approach to estimate the true class of verification
     judgement for bounding box labels based on annotations from individual
     workers.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VerificationBoundingBox`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VerificationBoundingBox`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VerificationBoundingBox`
 
     **Bounding box adjustment** - Finds the most similar boxes from
     different workers based on the Jaccard index of the adjusted
     annotations.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentBoundingBox`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentBoundingBox`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentBoundingBox`
 
     **Semantic segmentation verification** - Uses a variant of the
     Expectation Maximization approach to estimate the true class of
     verification judgment for semantic segmentation labels based on
     annotations from individual workers.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VerificationSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-VerificationSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-VerificationSemanticSegmentation`
 
     **Semantic segmentation adjustment** - Treats each pixel in an image as
     a multi-class classification and treats pixel adjusted annotations from
-    workers as \"votes\" for the correct label.
+    workers as "votes" for the correct label.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentSemanticSegmentation`
 
     **Video Frame Object Detection Adjustment** - Use this task type when
     you want workers to adjust bounding boxes that workers have added to
     video frames to classify and localize objects in a sequence of video
     frames.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentVideoObjectDetection`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentVideoObjectDetection`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentVideoObjectDetection`
 
     **Video Frame Object Tracking Adjustment** - Use this task type when you
     want workers to adjust bounding boxes that workers have added to video
     frames to track object movement across a sequence of video frames.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentVideoObjectTracking`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-AdjustmentVideoObjectTracking`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-AdjustmentVideoObjectTracking`
 
     **3D point cloud object detection adjustment** - Adjust 3D cuboids in a
     point cloud frame.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudObjectDetection`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudObjectDetection`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudObjectDetection`
 
     **3D point cloud object tracking adjustment** - Adjust 3D cuboids across
     a sequence of point cloud frames.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudObjectTracking`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudObjectTracking`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudObjectTracking`
 
     **3D point cloud semantic segmentation adjustment** - Adjust semantic
     segmentation masks in a 3D point cloud.
 
-    - `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
-
-    - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-1:432418664414:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-east-2:266458841044:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:us-west-2:081040173940:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-1:568282634449:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-south-1:565803892007:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-central-1:203001061592:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:eu-west-2:487402164563:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
+    -
+    `arn:aws:lambda:ca-central-1:918755190332:function:PRE-Adjustment3DPointCloudSemanticSegmentation`
 
     **Generative AI/Custom** - Direct passthrough of input data without any
     transformation.
 
     - `arn:aws:lambda:us-east-1:432418664414:function:PRE-PassThrough`
-
     - `arn:aws:lambda:us-east-2:266458841044:function:PRE-PassThrough`
-
     - `arn:aws:lambda:us-west-2:081040173940:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ca-central-1:918755190332:function:PRE-PassThrough`
-
     - `arn:aws:lambda:eu-west-1:568282634449:function:PRE-PassThrough`
-
     - `arn:aws:lambda:eu-west-2:487402164563:function:PRE-PassThrough`
-
     - `arn:aws:lambda:eu-central-1:203001061592:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-northeast-1:477331159723:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-northeast-2:845288260483:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-south-1:565803892007:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-southeast-1:377565633583:function:PRE-PassThrough`
-
     - `arn:aws:lambda:ap-southeast-2:454466003867:function:PRE-PassThrough`
     """
     task_keywords: Sequence[str] | None
@@ -3632,13 +3406,12 @@ class HumanTaskConfigDict(TypedDict, total=False):
     the maximum for this parameter depends on the task type you use:
 
     - For
-      [image](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-label-images.html)
+    [image](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-label-images.html)
       and
-      [text](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-label-text.html)
+    [text](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-label-text.html)
       labeling jobs, the maximum is 8 hours (28,800 seconds).
-
     - For [3D point
-      cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-point-cloud.html)
+    cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-point-cloud.html)
       and [video
       frame](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-video.html)
       labeling jobs, the maximum is 30 days (2952,000 seconds) for non-AL
@@ -3652,7 +3425,6 @@ class HumanTaskConfigDict(TypedDict, total=False):
 
     - If you choose the Amazon Mechanical Turk workforce, the maximum is 12
       hours (43,200 seconds). The default is 6 hours (21,600 seconds).
-
     - If you choose a private or vendor workforce, the default value is 30
       days (2592,000 seconds) for non-AL mode. For most users, the maximum
       is also 30 days.
@@ -3722,13 +3494,9 @@ class HyperbandStrategyConfig(_SerdeShape):
     [StaticsHyperParameters](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTrainingJobDefinition.html#sagemaker-Type-HyperParameterTrainingJobDefinition-StaticHyperParameters):
 
     - `epochs`
-
     - `numepochs`
-
     - `n-epochs`
-
     - `n_epochs`
-
     - `num_epochs`
 
     If `HyperbandStrategyConfig` is unable to infer a value for
@@ -3765,13 +3533,9 @@ class HyperbandStrategyConfigDict(TypedDict, total=False):
     [StaticsHyperParameters](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTrainingJobDefinition.html#sagemaker-Type-HyperParameterTrainingJobDefinition-StaticHyperParameters):
 
     - `epochs`
-
     - `numepochs`
-
     - `n-epochs`
-
     - `n_epochs`
-
     - `num_epochs`
 
     If `HyperbandStrategyConfig` is unable to infer a value for
@@ -4014,11 +3778,11 @@ class HyperParameterTrainingJobDefinition(_SerdeShape):
     hyperparameter tuning job.
 
     Note:
-        The maximum number of items specified for `Array Members` refers to the
-        maximum number of hyperparameters for each range and also the maximum
-        for the hyperparameter tuning job itself. That is, the sum of the number
-        of hyperparameters for all the ranges can't exceed the maximum number
-        specified.
+        The maximum number of items specified for `Array Members` refers to
+        the maximum number of hyperparameters for each range and also the
+        maximum for the hyperparameter tuning job itself. That is, the sum
+        of the number of hyperparameters for all the ranges can't exceed the
+        maximum number specified.
     """
     static_hyper_parameters: dict[str, str] | None = ...
     """
@@ -4138,11 +3902,12 @@ class HyperParameterTrainingJobDefinition(_SerdeShape):
     for more information.
 
     Note:
-        The maximum number of items specified for `Map Entries` refers to the
-        maximum number of environment variables for each `TrainingJobDefinition`
-        and also the maximum for the hyperparameter tuning job itself. That is,
-        the sum of the number of environment variables for all the training job
-        definitions can't exceed the maximum number specified.
+        The maximum number of items specified for `Map Entries` refers to
+        the maximum number of environment variables for each
+        `TrainingJobDefinition` and also the maximum for the hyperparameter
+        tuning job itself. That is, the sum of the number of environment
+        variables for all the training job definitions can't exceed the
+        maximum number specified.
     """
 
 class HyperParameterTrainingJobDefinitionDict(TypedDict, total=False):
@@ -4172,11 +3937,11 @@ class HyperParameterTrainingJobDefinitionDict(TypedDict, total=False):
     hyperparameter tuning job.
 
     Note:
-        The maximum number of items specified for `Array Members` refers to the
-        maximum number of hyperparameters for each range and also the maximum
-        for the hyperparameter tuning job itself. That is, the sum of the number
-        of hyperparameters for all the ranges can't exceed the maximum number
-        specified.
+        The maximum number of items specified for `Array Members` refers to
+        the maximum number of hyperparameters for each range and also the
+        maximum for the hyperparameter tuning job itself. That is, the sum
+        of the number of hyperparameters for all the ranges can't exceed the
+        maximum number specified.
     """
     static_hyper_parameters: Mapping[str, str] | None
     """
@@ -4302,11 +4067,12 @@ class HyperParameterTrainingJobDefinitionDict(TypedDict, total=False):
     for more information.
 
     Note:
-        The maximum number of items specified for `Map Entries` refers to the
-        maximum number of environment variables for each `TrainingJobDefinition`
-        and also the maximum for the hyperparameter tuning job itself. That is,
-        the sum of the number of environment variables for all the training job
-        definitions can't exceed the maximum number specified.
+        The maximum number of items specified for `Map Entries` refers to
+        the maximum number of environment variables for each
+        `TrainingJobDefinition` and also the maximum for the hyperparameter
+        tuning job itself. That is, the sum of the number of environment
+        variables for all the training job definitions can't exceed the
+        maximum number specified.
     """
 
 @dataclass(kw_only=True)
@@ -4356,12 +4122,8 @@ class HyperParameterTrainingJobSummary(_SerdeShape):
       evaluated by the hyperparameter tuning job and used in the
       hyperparameter tuning process.
 
-    <!-- -->
-
     - Pending: The training job is in progress and evaluation of its final
       objective metric is pending.
-
-    <!-- -->
 
     - Failed: The final objective metric for the training job was not
       evaluated, and was not used in the hyperparameter tuning process. This
@@ -4512,7 +4274,7 @@ class HyperParameterTuningJobConfig(_SerdeShape):
         job when they are unlikely to perform better than previously
         completed training jobs. For more information, see [Stop Training
         Jobs
-        Early](https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-early-stopping.html).
+    Early](https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-early-stopping.html).
     """
     tuning_job_completion_criteria: TuningJobCompletionCriteria | None = ...
     """The tuning job's completion criteria."""
@@ -4588,7 +4350,7 @@ class HyperParameterTuningJobConfigDict(TypedDict, total=False):
         job when they are unlikely to perform better than previously
         completed training jobs. For more information, see [Stop Training
         Jobs
-        Early](https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-early-stopping.html).
+    Early](https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-early-stopping.html).
     """
     tuning_job_completion_criteria: (
         TuningJobCompletionCriteria | TuningJobCompletionCriteriaDict | None
@@ -4699,9 +4461,9 @@ class HyperParameterTuningJobSearchEntity(_SerdeShape):
     training job.
 
     Note:
-        All training jobs launched by parent hyperparameter tuning jobs and the
-        new hyperparameter tuning jobs count against the limit of training jobs
-        for the tuning job.
+        All training jobs launched by parent hyperparameter tuning jobs and
+        the new hyperparameter tuning jobs count against the limit of
+        training jobs for the tuning job.
     """
     failure_reason: str | None = ...
     """The error that was created when a hyperparameter tuning job failed."""
@@ -4834,9 +4596,9 @@ class HyperParameterTuningJobWarmStartConfig(_SerdeShape):
     training job.
 
     Note:
-        All training jobs launched by parent hyperparameter tuning jobs and the
-        new hyperparameter tuning jobs count against the limit of training jobs
-        for the tuning job.
+        All training jobs launched by parent hyperparameter tuning jobs and
+        the new hyperparameter tuning jobs count against the limit of
+        training jobs for the tuning job.
     """
 
     parent_hyper_parameter_tuning_jobs: list[ParentHyperParameterTuningJob] | None = ...
@@ -4984,7 +4746,7 @@ class HyperParameterTuningResourceConfig(_SerdeShape):
 
     Note:
         SageMaker supports only the [General Purpose SSD
-        (gp2)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html)
+    (gp2)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html)
         storage volume type.
     """
     volume_kms_key_id: str | None = ...
@@ -5030,8 +4792,8 @@ class HyperParameterTuningResourceConfig(_SerdeShape):
         If you only want to use a single instance configuration inside the
         `HyperParameterTuningResourceConfig` API, do not provide a value for
         `InstanceConfigs`. Instead, use `InstanceType`, `VolumeSizeInGB` and
-        `InstanceCount`. If you use `InstanceConfigs`, do not provide values for
-        `InstanceType`, `VolumeSizeInGB` or `InstanceCount`.
+        `InstanceCount`. If you use `InstanceConfigs`, do not provide values
+        for `InstanceType`, `VolumeSizeInGB` or `InstanceCount`.
     """
 
 class HyperParameterTuningResourceConfigDict(TypedDict, total=False):
@@ -5067,7 +4829,7 @@ class HyperParameterTuningResourceConfigDict(TypedDict, total=False):
 
     Note:
         SageMaker supports only the [General Purpose SSD
-        (gp2)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html)
+    (gp2)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html)
         storage volume type.
     """
     volume_kms_key_id: str | None
@@ -5118,8 +4880,8 @@ class HyperParameterTuningResourceConfigDict(TypedDict, total=False):
         If you only want to use a single instance configuration inside the
         `HyperParameterTuningResourceConfig` API, do not provide a value for
         `InstanceConfigs`. Instead, use `InstanceType`, `VolumeSizeInGB` and
-        `InstanceCount`. If you use `InstanceConfigs`, do not provide values for
-        `InstanceType`, `VolumeSizeInGB` or `InstanceCount`.
+        `InstanceCount`. If you use `InstanceConfigs`, do not provide values
+        for `InstanceType`, `VolumeSizeInGB` or `InstanceCount`.
     """
 
 @dataclass(kw_only=True)
@@ -5384,7 +5146,6 @@ class ImageConfig(_SerdeShape):
     Set this to one of the following values:
 
     - `Platform` - The model image is hosted in Amazon ECR.
-
     - `Vpc` - The model image is hosted in a private Docker registry in your
       VPC.
     """
@@ -5405,7 +5166,6 @@ class ImageConfigDict(TypedDict, total=False):
     Set this to one of the following values:
 
     - `Platform` - The model image is hosted in Amazon ECR.
-
     - `Vpc` - The model image is hosted in a private Docker registry in your
       VPC.
     """
@@ -5627,13 +5387,12 @@ class InferenceComponentCapacitySize(_SerdeShape):
     as either of the following:
 
     - A count of inference component copies
-
     - The overall percentage or your fleet
 
-    For a rollback strategy, if you don't specify the fields in this
-    object, or if you set the `Value` parameter to 100%, then SageMaker AI
-    uses a blue/green rollback strategy and rolls all traffic back to the
-    blue fleet.
+    For a rollback strategy, if you don't specify the fields in this object,
+    or if you set the `Value` parameter to 100%, then SageMaker AI uses a
+    blue/green rollback strategy and rolls all traffic back to the blue
+    fleet.
     """
 
     type: str | None = ...
@@ -5868,8 +5627,8 @@ class InferenceComponentDataCacheConfig(_SerdeShape):
     With caching enabled, the endpoint caches this data in each instance
     that it provisions for the inference component. That way, the inference
     component deploys faster during the auto scaling process. If caching
-    isn't enabled, the inference component takes longer to deploy because
-    of the time it spends downloading the data.
+    isn't enabled, the inference component takes longer to deploy because of
+    the time it spends downloading the data.
     """
 
 class InferenceComponentDataCacheConfigDict(TypedDict, total=False):
@@ -5883,8 +5642,8 @@ class InferenceComponentDataCacheConfigDict(TypedDict, total=False):
     With caching enabled, the endpoint caches this data in each instance
     that it provisions for the inference component. That way, the inference
     component deploys faster during the auto scaling process. If caching
-    isn't enabled, the inference component takes longer to deploy because
-    of the time it spends downloading the data.
+    isn't enabled, the inference component takes longer to deploy because of
+    the time it spends downloading the data.
     """
 
 @dataclass(kw_only=True)
@@ -6408,7 +6167,6 @@ class InferenceExecutionConfig(_SerdeShape):
     valid.
 
     - `SERIAL` - Containers run as a serial pipeline.
-
     - `DIRECT` - Only the individual container that you specify is run.
     """
 
@@ -6421,7 +6179,6 @@ class InferenceExecutionConfigDict(TypedDict, total=False):
     valid.
 
     - `SERIAL` - Containers run as a serial pipeline.
-
     - `DIRECT` - Only the individual container that you specify is run.
     """
 
@@ -6682,8 +6439,8 @@ class InferenceRouterStatus(UnknownEnumMixin, StrEnum):
 
     IN_SERVICE = "InService"
     """
-    The inference router's latest change has been applied, and the router
-    is ready.
+    The inference router's latest change has been applied, and the router is
+    ready.
     """
     CREATING = "Creating"
     """The inference router is being created."""
@@ -6816,14 +6573,12 @@ class InputConfig(_SerdeShape):
       - Examples for one input:
 
         - If using the console, `{"input":[1,1024,1024,3]}`
-
         - If using the CLI, `{\\"input\\":[1,1024,1024,3]}`
 
       - Examples for two inputs:
 
         - If using the console,
           `{"data1": [1,28,28,1], "data2":[1,28,28,1]}`
-
         - If using the CLI,
           `{\\"data1\\": [1,28,28,1], \\"data2\\":[1,28,28,1]}`
 
@@ -6837,14 +6592,12 @@ class InputConfig(_SerdeShape):
       - Examples for one input:
 
         - If using the console, `{"input_1":[1,3,224,224]}`
-
         - If using the CLI, `{\\"input_1\\":[1,3,224,224]}`
 
       - Examples for two inputs:
 
         - If using the console,
           `{"input_1": [1,3,224,224], "input_2":[1,3,224,224]} `
-
         - If using the CLI,
           `{\\"input_1\\": [1,3,224,224], \\"input_2\\":[1,3,224,224]}`
 
@@ -6856,13 +6609,11 @@ class InputConfig(_SerdeShape):
       - Examples for one input:
 
         - If using the console, `{"data":[1,3,1024,1024]}`
-
         - If using the CLI, `{\\"data\\":[1,3,1024,1024]}`
 
       - Examples for two inputs:
 
         - If using the console, `{"var1": [1,1,28,28], "var2":[1,1,28,28]} `
-
         - If using the CLI, `{\\"var1\\": [1,1,28,28], \\"var2\\":[1,1,28,28]}`
 
     - `PyTorch`: You can either specify the name and shape (NCHW format) of
@@ -6874,7 +6625,6 @@ class InputConfig(_SerdeShape):
       - Examples for one input in dictionary format:
 
         - If using the console, `{"input0":[1,3,224,224]}`
-
         - If using the CLI, `{\\"input0\\":[1,3,224,224]}`
 
       - Example for one input in list format: `[[1,3,224,224]]`
@@ -6883,7 +6633,6 @@ class InputConfig(_SerdeShape):
 
         - If using the console,
           `{"input0":[1,3,224,224], "input1":[1,3,224,224]}`
-
         - If using the CLI,
           `{\\"input0\\":[1,3,224,224], \\"input1\\":[1,3,224,224]} `
 
@@ -6903,7 +6652,6 @@ class InputConfig(_SerdeShape):
         the input shape will be within some specific interval in that
         dimension, for example:
         `{"input_1": {"shape": ["1..10", 224, 224, 3]}}`
-
       - Enumerated shapes. Sometimes, the models are trained to work only on
         a select set of inputs. You can enumerate all supported input
         shapes, for example:
@@ -6912,7 +6660,8 @@ class InputConfig(_SerdeShape):
     - `default_shape`: Default input shape. You can set a default shape
       during conversion for both Range Dimension and Enumerated Shapes. For
       example
-      `{"input_1": {"shape": ["1..10", 224, 224, 3], "default_shape": [1, 224, 224, 3]}}`
+      `{"input_1": {"shape": ["1..10", 224, 224, 3], "default_shape": [1,
+    224, 224, 3]}}`
 
     - `type`: Input type. Allowed values: `Image` and `Tensor`. By default,
       the converter generates an ML Model with inputs of type Tensor
@@ -6932,22 +6681,26 @@ class InputConfig(_SerdeShape):
 
     - Tensor type input:
 
-      - `"DataInputConfig": {"input_1": {"shape": [[1,224,224,3], [1,160,160,3]], "default_shape": [1,224,224,3]}}`
+      - `"DataInputConfig": {"input_1": {"shape": [[1,224,224,3],
+    [1,160,160,3]], "default_shape": [1,224,224,3]}}`
 
     - Tensor type input without input name (PyTorch):
 
-      - `"DataInputConfig": [{"shape": [[1,3,224,224], [1,3,160,160]], "default_shape": [1,3,224,224]}]`
+      - `"DataInputConfig": [{"shape": [[1,3,224,224], [1,3,160,160]],
+    "default_shape": [1,3,224,224]}]`
 
     - Image type input:
 
-      - `"DataInputConfig": {"input_1": {"shape": [[1,224,224,3], [1,160,160,3]], "default_shape": [1,224,224,3], "type": "Image", "bias": [-1,-1,-1], "scale": 0.007843137255}}`
-
+      - `"DataInputConfig": {"input_1": {"shape": [[1,224,224,3],
+    [1,160,160,3]], "default_shape": [1,224,224,3], "type": "Image", "bias":
+    [-1,-1,-1], "scale": 0.007843137255}}`
       - `"CompilerOptions": {"class_labels": "imagenet_labels_1000.txt"}`
 
     - Image type input without input name (PyTorch):
 
-      - `"DataInputConfig": [{"shape": [[1,3,224,224], [1,3,160,160]], "default_shape": [1,3,224,224], "type": "Image", "bias": [-1,-1,-1], "scale": 0.007843137255}]`
-
+      - `"DataInputConfig": [{"shape": [[1,3,224,224], [1,3,160,160]],
+    "default_shape": [1,3,224,224], "type": "Image", "bias": [-1,-1,-1],
+    "scale": 0.007843137255}]`
       - `"CompilerOptions": {"class_labels": "imagenet_labels_1000.txt"}`
 
     Depending on the model format, `DataInputConfig` requires the following
@@ -6957,22 +6710,20 @@ class InputConfig(_SerdeShape):
     - For TensorFlow models saved in the SavedModel format, specify the
       input names from `signature_def_key` and the input model shapes for
       `DataInputConfig`. Specify the `signature_def_key` in
-      [`OutputConfig:CompilerOptions`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html#sagemaker-Type-OutputConfig-CompilerOptions)
+    [`OutputConfig:CompilerOptions`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html#sagemaker-Type-OutputConfig-CompilerOptions)
       if the model does not use TensorFlow's default signature def key. For
       example:
 
       - `"DataInputConfig": {"inputs": [1, 224, 224, 3]}`
-
       - `"CompilerOptions": {"signature_def_key": "serving_custom"}`
 
     - For TensorFlow models saved as a frozen graph, specify the input
       tensor names and shapes in `DataInputConfig` and the output tensor
       names for `output_names` in
-      [`OutputConfig:CompilerOptions`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html#sagemaker-Type-OutputConfig-CompilerOptions)
-      . For example:
+    [`OutputConfig:CompilerOptions`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html#sagemaker-Type-OutputConfig-CompilerOptions).
+      For example:
 
       - `"DataInputConfig": {"input_tensor:0": [1, 224, 224, 3]}`
-
       - `"CompilerOptions": {"output_names": ["output_tensor:0"]}`
     """
     framework: str | None = ...
@@ -7014,14 +6765,12 @@ class InputConfigDict(TypedDict, total=False):
       - Examples for one input:
 
         - If using the console, `{"input":[1,1024,1024,3]}`
-
         - If using the CLI, `{\\"input\\":[1,1024,1024,3]}`
 
       - Examples for two inputs:
 
         - If using the console,
           `{"data1": [1,28,28,1], "data2":[1,28,28,1]}`
-
         - If using the CLI,
           `{\\"data1\\": [1,28,28,1], \\"data2\\":[1,28,28,1]}`
 
@@ -7035,14 +6784,12 @@ class InputConfigDict(TypedDict, total=False):
       - Examples for one input:
 
         - If using the console, `{"input_1":[1,3,224,224]}`
-
         - If using the CLI, `{\\"input_1\\":[1,3,224,224]}`
 
       - Examples for two inputs:
 
         - If using the console,
           `{"input_1": [1,3,224,224], "input_2":[1,3,224,224]} `
-
         - If using the CLI,
           `{\\"input_1\\": [1,3,224,224], \\"input_2\\":[1,3,224,224]}`
 
@@ -7054,13 +6801,11 @@ class InputConfigDict(TypedDict, total=False):
       - Examples for one input:
 
         - If using the console, `{"data":[1,3,1024,1024]}`
-
         - If using the CLI, `{\\"data\\":[1,3,1024,1024]}`
 
       - Examples for two inputs:
 
         - If using the console, `{"var1": [1,1,28,28], "var2":[1,1,28,28]} `
-
         - If using the CLI, `{\\"var1\\": [1,1,28,28], \\"var2\\":[1,1,28,28]}`
 
     - `PyTorch`: You can either specify the name and shape (NCHW format) of
@@ -7072,7 +6817,6 @@ class InputConfigDict(TypedDict, total=False):
       - Examples for one input in dictionary format:
 
         - If using the console, `{"input0":[1,3,224,224]}`
-
         - If using the CLI, `{\\"input0\\":[1,3,224,224]}`
 
       - Example for one input in list format: `[[1,3,224,224]]`
@@ -7081,7 +6825,6 @@ class InputConfigDict(TypedDict, total=False):
 
         - If using the console,
           `{"input0":[1,3,224,224], "input1":[1,3,224,224]}`
-
         - If using the CLI,
           `{\\"input0\\":[1,3,224,224], \\"input1\\":[1,3,224,224]} `
 
@@ -7101,7 +6844,6 @@ class InputConfigDict(TypedDict, total=False):
         the input shape will be within some specific interval in that
         dimension, for example:
         `{"input_1": {"shape": ["1..10", 224, 224, 3]}}`
-
       - Enumerated shapes. Sometimes, the models are trained to work only on
         a select set of inputs. You can enumerate all supported input
         shapes, for example:
@@ -7110,7 +6852,8 @@ class InputConfigDict(TypedDict, total=False):
     - `default_shape`: Default input shape. You can set a default shape
       during conversion for both Range Dimension and Enumerated Shapes. For
       example
-      `{"input_1": {"shape": ["1..10", 224, 224, 3], "default_shape": [1, 224, 224, 3]}}`
+      `{"input_1": {"shape": ["1..10", 224, 224, 3], "default_shape": [1,
+    224, 224, 3]}}`
 
     - `type`: Input type. Allowed values: `Image` and `Tensor`. By default,
       the converter generates an ML Model with inputs of type Tensor
@@ -7130,22 +6873,26 @@ class InputConfigDict(TypedDict, total=False):
 
     - Tensor type input:
 
-      - `"DataInputConfig": {"input_1": {"shape": [[1,224,224,3], [1,160,160,3]], "default_shape": [1,224,224,3]}}`
+      - `"DataInputConfig": {"input_1": {"shape": [[1,224,224,3],
+    [1,160,160,3]], "default_shape": [1,224,224,3]}}`
 
     - Tensor type input without input name (PyTorch):
 
-      - `"DataInputConfig": [{"shape": [[1,3,224,224], [1,3,160,160]], "default_shape": [1,3,224,224]}]`
+      - `"DataInputConfig": [{"shape": [[1,3,224,224], [1,3,160,160]],
+    "default_shape": [1,3,224,224]}]`
 
     - Image type input:
 
-      - `"DataInputConfig": {"input_1": {"shape": [[1,224,224,3], [1,160,160,3]], "default_shape": [1,224,224,3], "type": "Image", "bias": [-1,-1,-1], "scale": 0.007843137255}}`
-
+      - `"DataInputConfig": {"input_1": {"shape": [[1,224,224,3],
+    [1,160,160,3]], "default_shape": [1,224,224,3], "type": "Image", "bias":
+    [-1,-1,-1], "scale": 0.007843137255}}`
       - `"CompilerOptions": {"class_labels": "imagenet_labels_1000.txt"}`
 
     - Image type input without input name (PyTorch):
 
-      - `"DataInputConfig": [{"shape": [[1,3,224,224], [1,3,160,160]], "default_shape": [1,3,224,224], "type": "Image", "bias": [-1,-1,-1], "scale": 0.007843137255}]`
-
+      - `"DataInputConfig": [{"shape": [[1,3,224,224], [1,3,160,160]],
+    "default_shape": [1,3,224,224], "type": "Image", "bias": [-1,-1,-1],
+    "scale": 0.007843137255}]`
       - `"CompilerOptions": {"class_labels": "imagenet_labels_1000.txt"}`
 
     Depending on the model format, `DataInputConfig` requires the following
@@ -7155,22 +6902,20 @@ class InputConfigDict(TypedDict, total=False):
     - For TensorFlow models saved in the SavedModel format, specify the
       input names from `signature_def_key` and the input model shapes for
       `DataInputConfig`. Specify the `signature_def_key` in
-      [`OutputConfig:CompilerOptions`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html#sagemaker-Type-OutputConfig-CompilerOptions)
+    [`OutputConfig:CompilerOptions`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html#sagemaker-Type-OutputConfig-CompilerOptions)
       if the model does not use TensorFlow's default signature def key. For
       example:
 
       - `"DataInputConfig": {"inputs": [1, 224, 224, 3]}`
-
       - `"CompilerOptions": {"signature_def_key": "serving_custom"}`
 
     - For TensorFlow models saved as a frozen graph, specify the input
       tensor names and shapes in `DataInputConfig` and the output tensor
       names for `output_names` in
-      [`OutputConfig:CompilerOptions`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html#sagemaker-Type-OutputConfig-CompilerOptions)
-      . For example:
+    [`OutputConfig:CompilerOptions`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputConfig.html#sagemaker-Type-OutputConfig-CompilerOptions).
+      For example:
 
       - `"DataInputConfig": {"input_tensor:0": [1, 224, 224, 3]}`
-
       - `"CompilerOptions": {"output_names": ["output_tensor:0"]}`
     """
     framework: str | None
@@ -7484,14 +7229,13 @@ class InstancePreference(_SerdeShape):
     Specify the instance count for the training job in one of the following
     two ways:
 
-    1.  **Per preference** -- Set `InstanceCount` on every preference in the
-        `InstancePreferences` list and don't set
-        `ResourceConfig$InstanceCount`. Use this when each instance type
-        needs a different number of instances to deliver equivalent compute.
-
-    2.  **One count for the job** -- Set `ResourceConfig$InstanceCount` and
-        omit it from every preference. SageMaker applies this to all
-        instance types in the list.
+    1. **Per preference** – Set `InstanceCount` on every preference in the
+       `InstancePreferences` list and don't set
+       `ResourceConfig$InstanceCount`. Use this when each instance type
+       needs a different number of instances to deliver equivalent compute.
+    2. **One count for the job** – Set `ResourceConfig$InstanceCount` and
+       omit it from every preference. SageMaker applies this to all instance
+       types in the list.
 
     For example, in a list of five preferences, either all five specify
     `InstanceCount` or none of them do. SageMaker rejects requests that set
@@ -7522,14 +7266,13 @@ class InstancePreferenceDict(TypedDict, total=False):
     Specify the instance count for the training job in one of the following
     two ways:
 
-    1.  **Per preference** -- Set `InstanceCount` on every preference in the
-        `InstancePreferences` list and don't set
-        `ResourceConfig$InstanceCount`. Use this when each instance type
-        needs a different number of instances to deliver equivalent compute.
-
-    2.  **One count for the job** -- Set `ResourceConfig$InstanceCount` and
-        omit it from every preference. SageMaker applies this to all
-        instance types in the list.
+    1. **Per preference** – Set `InstanceCount` on every preference in the
+       `InstancePreferences` list and don't set
+       `ResourceConfig$InstanceCount`. Use this when each instance type
+       needs a different number of instances to deliver equivalent compute.
+    2. **One count for the job** – Set `ResourceConfig$InstanceCount` and
+       omit it from every preference. SageMaker applies this to all instance
+       types in the list.
 
     For example, in a list of five preferences, either all five specify
     `InstanceCount` or none of them do. SageMaker rejects requests that set
@@ -8062,12 +7805,13 @@ class JupyterLabAppSettings(_SerdeShape):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     custom_images: list[CustomImage] | None = ...
     """
@@ -8114,12 +7858,13 @@ class JupyterLabAppSettingsDict(TypedDict, total=False):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     custom_images: Sequence[CustomImage | CustomImageDict] | None
     """
@@ -8174,8 +7919,8 @@ class JupyterServerAppSettings(_SerdeShape):
     `DefaultResourceSpec` parameter is also required.
 
     Note:
-        To remove a Lifecycle Config, you must set `LifecycleConfigArns` to an
-        empty list.
+        To remove a Lifecycle Config, you must set `LifecycleConfigArns` to
+        an empty list.
     """
     code_repositories: list[CodeRepository] | None = ...
     """
@@ -8199,8 +7944,8 @@ class JupyterServerAppSettingsDict(TypedDict, total=False):
     `DefaultResourceSpec` parameter is also required.
 
     Note:
-        To remove a Lifecycle Config, you must set `LifecycleConfigArns` to an
-        empty list.
+        To remove a Lifecycle Config, you must set `LifecycleConfigArns` to
+        an empty list.
     """
     code_repositories: Sequence[CodeRepository | CodeRepositoryDict] | None
     """
@@ -8240,10 +7985,10 @@ class KernelGatewayAppSettings(_SerdeShape):
     default SageMaker AI image used by the KernelGateway app.
 
     Note:
-        The Amazon SageMaker AI Studio UI does not use the default instance type
-        value set here. The default instance type set here is used when Apps are
-        created using the CLI or CloudFormation and the instance type parameter
-        value is not passed.
+        The Amazon SageMaker AI Studio UI does not use the default instance
+        type value set here. The default instance type set here is used when
+        Apps are created using the CLI or CloudFormation and the instance
+        type parameter value is not passed.
     """
     custom_images: list[CustomImage] | None = ...
     """
@@ -8253,9 +7998,7 @@ class KernelGatewayAppSettings(_SerdeShape):
     The maximum number of custom images are as follows.
 
     - On a domain level: 200
-
     - On a space level: 5
-
     - On a user profile level: 5
     """
     lifecycle_config_arns: list[str] | None = ...
@@ -8264,8 +8007,8 @@ class KernelGatewayAppSettings(_SerdeShape):
     to the the user profile or domain.
 
     Note:
-        To remove a Lifecycle Config, you must set `LifecycleConfigArns` to an
-        empty list.
+        To remove a Lifecycle Config, you must set `LifecycleConfigArns` to
+        an empty list.
     """
 
 class KernelGatewayAppSettingsDict(TypedDict, total=False):
@@ -8277,10 +8020,10 @@ class KernelGatewayAppSettingsDict(TypedDict, total=False):
     default SageMaker AI image used by the KernelGateway app.
 
     Note:
-        The Amazon SageMaker AI Studio UI does not use the default instance type
-        value set here. The default instance type set here is used when Apps are
-        created using the CLI or CloudFormation and the instance type parameter
-        value is not passed.
+        The Amazon SageMaker AI Studio UI does not use the default instance
+        type value set here. The default instance type set here is used when
+        Apps are created using the CLI or CloudFormation and the instance
+        type parameter value is not passed.
     """
     custom_images: Sequence[CustomImage | CustomImageDict] | None
     """
@@ -8290,9 +8033,7 @@ class KernelGatewayAppSettingsDict(TypedDict, total=False):
     The maximum number of custom images are as follows.
 
     - On a domain level: 200
-
     - On a space level: 5
-
     - On a user profile level: 5
     """
     lifecycle_config_arns: Sequence[str] | None
@@ -8301,8 +8042,8 @@ class KernelGatewayAppSettingsDict(TypedDict, total=False):
     to the the user profile or domain.
 
     Note:
-        To remove a Lifecycle Config, you must set `LifecycleConfigArns` to an
-        empty list.
+        To remove a Lifecycle Config, you must set `LifecycleConfigArns` to
+        an empty list.
     """
 
 @dataclass(kw_only=True)
@@ -8398,19 +8139,19 @@ class LabelingJobAlgorithmsConfig(_SerdeShape):
 
     - *Image classification*
 
-      `arn:aws:sagemaker:`*`region`*`:027400017018:labeling-job-algorithm-specification/image-classification`
+    `arn:aws:sagemaker:region:027400017018:labeling-job-algorithm-specification/image-classification`
 
     - *Text classification*
 
-      `arn:aws:sagemaker:`*`region`*`:027400017018:labeling-job-algorithm-specification/text-classification`
+    `arn:aws:sagemaker:region:027400017018:labeling-job-algorithm-specification/text-classification`
 
     - *Object detection*
 
-      `arn:aws:sagemaker:`*`region`*`:027400017018:labeling-job-algorithm-specification/object-detection`
+    `arn:aws:sagemaker:region:027400017018:labeling-job-algorithm-specification/object-detection`
 
     - *Semantic Segmentation*
 
-      `arn:aws:sagemaker:`*`region`*`:027400017018:labeling-job-algorithm-specification/semantic-segmentation`
+    `arn:aws:sagemaker:region:027400017018:labeling-job-algorithm-specification/semantic-segmentation`
     """
     initial_active_learning_model_arn: str | None = ...
     """
@@ -8432,19 +8173,19 @@ class LabelingJobAlgorithmsConfigDict(TypedDict, total=False):
 
     - *Image classification*
 
-      `arn:aws:sagemaker:`*`region`*`:027400017018:labeling-job-algorithm-specification/image-classification`
+    `arn:aws:sagemaker:region:027400017018:labeling-job-algorithm-specification/image-classification`
 
     - *Text classification*
 
-      `arn:aws:sagemaker:`*`region`*`:027400017018:labeling-job-algorithm-specification/text-classification`
+    `arn:aws:sagemaker:region:027400017018:labeling-job-algorithm-specification/text-classification`
 
     - *Object detection*
 
-      `arn:aws:sagemaker:`*`region`*`:027400017018:labeling-job-algorithm-specification/object-detection`
+    `arn:aws:sagemaker:region:027400017018:labeling-job-algorithm-specification/object-detection`
 
     - *Semantic Segmentation*
 
-      `arn:aws:sagemaker:`*`region`*`:027400017018:labeling-job-algorithm-specification/semantic-segmentation`
+    `arn:aws:sagemaker:region:027400017018:labeling-job-algorithm-specification/semantic-segmentation`
     """
     initial_active_learning_model_arn: str | None
     """
@@ -8688,7 +8429,7 @@ class LabelingJobResourceConfig(_SerdeShape):
 
     - Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
     """
     vpc_config: VpcConfig | None = ...
     """
@@ -8725,7 +8466,7 @@ class LabelingJobResourceConfigDict(TypedDict, total=False):
 
     - Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
     """
     vpc_config: VpcConfig | VpcConfigDict | None
     """
@@ -8752,7 +8493,6 @@ class LabelingJobS3DataSource(_SerdeShape):
     - `source-ref`: The source of the object is the Amazon S3 object
       specified in the value. Use this value when the object is a binary
       object, such as an image.
-
     - `source`: The source of the object is the value. Use this value when
       the object is a text value.
 
@@ -8778,7 +8518,6 @@ class LabelingJobS3DataSourceDict(TypedDict, total=False):
     - `source-ref`: The source of the object is the Amazon S3 object
       specified in the value. Use this value when the object is a binary
       object, such as an image.
-
     - `source`: The source of the object is the value. Use this value when
       the object is a text value.
 
@@ -8978,7 +8717,6 @@ class LeaderboardCandidateFilters(_SerdeShape):
     Returns only the candidates with this dataset. You can specify:
 
     - The ARN of a SageMaker hub content document of type `DataSet`.
-
     - The S3 URI of the dataset.
     """
     eval_criteria_arn: str | None = ...
@@ -8995,7 +8733,6 @@ class LeaderboardCandidateFiltersDict(TypedDict, total=False):
     Returns only the candidates with this dataset. You can specify:
 
     - The ARN of a SageMaker hub content document of type `DataSet`.
-
     - The S3 URI of the dataset.
     """
     eval_criteria_arn: str | None
@@ -9043,17 +8780,15 @@ class LeaderboardCustomerModelConfig(_SerdeShape):
 
     - `RAG_KNOWLEDGE_BASE_ARN` - The ARN of the Amazon Bedrock knowledge
       base used for retrieval, in the format
-      `arn:partition:bedrock:region:account-id:knowledge-base/knowledge-base-id`.
+    `arn:partition:bedrock:region:account-id:knowledge-base/knowledge-base-id`.
       The partition is `aws`, `aws-cn`, or `aws-us-gov`, the account ID is
       12 digits, and the knowledge base ID is 10 letters or digits. You can
       add a revision suffix, a colon followed by 12 lowercase hexadecimal
       characters.
-
     - `RAG_NUMBER_OF_RESULTS` - The number of passages retrieved from the
       knowledge base, from 1 to 100, with no leading zeros. Required when
       you specify `RAG_KNOWLEDGE_BASE_ARN`. Specify the value even if it's
       the default.
-
     - `RAG_PROMPT_TEMPLATE_ARN` - The versioned ARN of the Amazon Bedrock
       prompt used as the retrieval-augmented generation (RAG) prompt
       template, in the format
@@ -9062,13 +8797,11 @@ class LeaderboardCustomerModelConfig(_SerdeShape):
       digits) is required. This key is optional. If you don't specify it,
       the default RAG prompt template is used. Requires
       `RAG_KNOWLEDGE_BASE_ARN`.
-
     - `RAG_KNOWLEDGE_BASE_LAST_MODIFIED_TIME` - When the knowledge base's
       settings or synced content last changed, as an RFC 3339 timestamp in
       UTC that ends in `Z`, such as `2026-11-20T18:30:00Z`. A fractional
       second can have 1 to 9 digits, without trailing zeros. Optional.
       Requires `RAG_KNOWLEDGE_BASE_ARN`.
-
     - `PROMPT_TEMPLATE_ARN` - The ARN of the candidate's prompt template,
       from 20 to 2048 characters. This is the same as `PromptTemplateArn`.
       If you specify both, they must have the same value.
@@ -9442,8 +9175,8 @@ class ListAIBenchmarkJobsInput(_SerdeShape):
     """The maximum number of benchmark jobs to return in the response."""
     next_token: str | None = ...
     """
-    If the previous call to `ListAIBenchmarkJobs` didn't return the full
-    set of jobs, the call returns a token for getting the next set.
+    If the previous call to `ListAIBenchmarkJobs` didn't return the full set
+    of jobs, the call returns a token for getting the next set.
     """
     name_contains: str | None = ...
     """
@@ -9468,8 +9201,8 @@ class ListAIBenchmarkJobsInputDict(TypedDict, total=False):
     """The maximum number of benchmark jobs to return in the response."""
     next_token: str | None
     """
-    If the previous call to `ListAIBenchmarkJobs` didn't return the full
-    set of jobs, the call returns a token for getting the next set.
+    If the previous call to `ListAIBenchmarkJobs` didn't return the full set
+    of jobs, the call returns a token for getting the next set.
     """
     name_contains: str | None
     """
@@ -10164,8 +9897,8 @@ class ListAssociationsInput(_SerdeShape):
     """The sort order. The default value is `Descending`."""
     next_token: str | None = ...
     """
-    If the previous call to `ListAssociations` didn't return the full set
-    of associations, the call returns a token for getting the next set of
+    If the previous call to `ListAssociations` didn't return the full set of
+    associations, the call returns a token for getting the next set of
     associations.
     """
     max_results: int | None = ...
@@ -10209,8 +9942,8 @@ class ListAssociationsInputDict(TypedDict, total=False):
     """The sort order. The default value is `Descending`."""
     next_token: str | None
     """
-    If the previous call to `ListAssociations` didn't return the full set
-    of associations, the call returns a token for getting the next set of
+    If the previous call to `ListAssociations` didn't return the full set of
+    associations, the call returns a token for getting the next set of
     associations.
     """
     max_results: int | None
@@ -10385,8 +10118,8 @@ class ListCandidatesInput(_SerdeShape):
     sort_by: str | None = ...
     """
     The field to sort the candidates by. If you specify `METRIC`, you must
-    also specify `SortMetric`. If you don't specify `SortBy`, the
-    candidates are sorted by `CandidateId`.
+    also specify `SortMetric`. If you don't specify `SortBy`, the candidates
+    are sorted by `CandidateId`.
     """
     sort_metric: LeaderboardSortMetric | None = ...
     """
@@ -10423,8 +10156,8 @@ class ListCandidatesInputDict(TypedDict, total=False):
     sort_by: str | None
     """
     The field to sort the candidates by. If you specify `METRIC`, you must
-    also specify `SortMetric`. If you don't specify `SortBy`, the
-    candidates are sorted by `CandidateId`.
+    also specify `SortMetric`. If you don't specify `SortBy`, the candidates
+    are sorted by `CandidateId`.
     """
     sort_metric: LeaderboardSortMetric | LeaderboardSortMetricDict | None
     """

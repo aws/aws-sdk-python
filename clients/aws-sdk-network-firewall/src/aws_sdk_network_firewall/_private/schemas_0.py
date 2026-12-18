@@ -11,7 +11,6 @@ _cANFTGAR = (
     "com.amazonaws.networkfirewall#AcceptNetworkFirewallTransitGatewayAttachmentRequest"
 )
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _TGAS = "TransitGatewayAttachmentStatus"
 _CREATING = "CREATING"
 _sV = "smithy.api#enumValue"

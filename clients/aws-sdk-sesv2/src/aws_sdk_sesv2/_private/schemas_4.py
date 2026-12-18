@@ -37,7 +37,6 @@ _SUCCESS = "SUCCESS"
 _MI = "MessageId"
 _CIa = "CampaignId"
 _JI = "JobId"
-_sL = "smithy.api#httpLabel"
 _ENABLED = "ENABLED"
 _DISABLED = "DISABLED"
 _CSN = "ConfigurationSetName"
@@ -69,6 +68,7 @@ _EIn = "EndpointId"
 _SSe = "SendingStatus"
 _REINSTATED = "REINSTATED"
 _CTr = "CreatedTimestamp"
+_Pe = "Percentage"
 _IN = "IspName"
 _IPn = "InboxPercentage"
 _SP = "SpamPercentage"
@@ -249,6 +249,10 @@ SENDING_STATUS: StaticSchema = (
     (_ENABLED, _REINSTATED, _DISABLED),
     ((-1, {_sV: _ENABLED}), (-1, {_sV: _REINSTATED}), (-1, {_sV: _DISABLED})),
 )
+
+PERCENTAGE: StaticSchema = (10, n0, _Pe, 0)
+
+ISP_NAME: StaticSchema = (3, n0, _IN, 0)
 
 GET_CONTACT_INPUT: StaticSchema = (
     18,
@@ -607,11 +611,11 @@ PLACEMENT_STATISTICS: StaticSchema = (
     0,
     (_IPn, _SP, _MP, _SPp, _DP),
     (
-        (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.PERCENTAGE, 0),
-        (lambda: schemas.PERCENTAGE, 0),
+        (PERCENTAGE, 0),
+        (PERCENTAGE, 0),
+        (PERCENTAGE, 0),
+        (PERCENTAGE, 0),
+        (PERCENTAGE, 0),
     ),
 )
 
@@ -621,7 +625,7 @@ ISP_PLACEMENT: StaticSchema = (
     _IPs,
     0,
     (_IN, _PSl),
-    ((lambda: schemas.ISP_NAME, 0), (PLACEMENT_STATISTICS, 0)),
+    ((ISP_NAME, 0), (PLACEMENT_STATISTICS, 0)),
 )
 
 ISP_PLACEMENTS: StaticSchema = (16, n0, _IPsp, 0, (_m,), ((ISP_PLACEMENT, 0),))
@@ -720,7 +724,7 @@ OVERALL_VOLUME: StaticSchema = (
     (_VS, _RRP, _DIPo),
     (
         (lambda: schemas.VOLUME_STATISTICS, 0),
-        (lambda: schemas.PERCENTAGE, 0),
+        (PERCENTAGE, 0),
         (lambda: schemas.DOMAIN_ISP_PLACEMENTS, 0),
     ),
 )

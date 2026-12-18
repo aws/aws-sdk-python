@@ -11,7 +11,6 @@ n0 = "com.amazonaws.bedrock"
 _s = "smithy.api#default"
 _m = "message"
 _me = "member"
-_smi = "smithy.api#required"
 _SELECTIVE = "SELECTIVE"
 _sV = "smithy.api#enumValue"
 _gV = "guardrailVersion"
@@ -48,10 +47,8 @@ _t = "temperature"
 _tP = "topP"
 _sS = "stopSequences"
 _aMRF = "additionalModelRequestFields"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _nT = "nextToken"
-_smithya = "smithy.api#sensitive"
 _d = "description"
 _n = "name"
 _ty = "type"
@@ -286,6 +283,7 @@ _ES_ = "EXTERNAL_SOURCES"
 _EPRSI = "EvaluationPrecomputedRagSourceIdentifier"
 _EPRAGSC = "EvaluationPrecomputedRetrieveAndGenerateSourceConfig"
 _rSI = "ragSourceIdentifier"
+_EPRSC = "EvaluationPrecomputedRetrieveSourceConfig"
 
 PUT_ACCOUNT_DATA_RETENTION_STORAGE_INPUT: StaticSchema = (
     18,
@@ -1319,6 +1317,15 @@ EVALUATION_PRECOMPUTED_RETRIEVE_AND_GENERATE_SOURCE_CONFIG: StaticSchema = (
     18,
     n0,
     _EPRAGSC,
+    0,
+    (_rSI,),
+    ((EVALUATION_PRECOMPUTED_RAG_SOURCE_IDENTIFIER, 1),),
+)
+
+EVALUATION_PRECOMPUTED_RETRIEVE_SOURCE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _EPRSC,
     0,
     (_rSI,),
     ((EVALUATION_PRECOMPUTED_RAG_SOURCE_IDENTIFIER, 1),),

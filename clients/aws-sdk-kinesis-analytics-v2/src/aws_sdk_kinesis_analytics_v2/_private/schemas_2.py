@@ -7,7 +7,6 @@ from . import schemas
 
 n0 = "com.amazonaws.kinesisanalyticsv2"
 _AN = "ApplicationName"
-_s = "smithy.api#required"
 _CT = "ConditionalToken"
 _AVI = "ApplicationVersionId"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -30,8 +29,8 @@ _SCLU = "S3ContentLocationUpdate"
 _BARNU = "BucketARNUpdate"
 _FKU = "FileKeyUpdate"
 _ACCU = "ApplicationCodeConfigurationUpdate"
-_PGr = "PropertyGroups"
 _AC = "ApplicationConfiguration"
+_SA = "SnapshotArn"
 _SN = "SnapshotName"
 _ACD = "ApplicationConfigurationDescription"
 _AECU = "ApplicationEncryptionConfigurationUpdate"
@@ -204,16 +203,9 @@ _CAPUO = "CreateApplicationPresignedUrlOutput"
 _cCAPURo = "com.amazonaws.kinesisanalyticsv2#CreateApplicationPresignedUrlResponse"
 _CAPU = "CreateApplicationPresignedUrl"
 
-SNAPSHOT_NAME: StaticSchema = (3, n0, _SN, 0)
+SNAPSHOT_ARN: StaticSchema = (3, n0, _SA, 0)
 
-ENVIRONMENT_PROPERTY_UPDATES: StaticSchema = (
-    18,
-    n0,
-    _EPU,
-    0,
-    (_PGr,),
-    ((lambda: schemas.PROPERTY_GROUPS, 1),),
-)
+SNAPSHOT_NAME: StaticSchema = (3, n0, _SN, 0)
 
 CHECKPOINT_CONFIGURATION_UPDATE: StaticSchema = (
     18,
@@ -523,7 +515,7 @@ APPLICATION_CONFIGURATION_UPDATE: StaticSchema = (
         (SQL_APPLICATION_CONFIGURATION_UPDATE, 0),
         (lambda: schemas.APPLICATION_CODE_CONFIGURATION_UPDATE, 0),
         (FLINK_APPLICATION_CONFIGURATION_UPDATE, 0),
-        (ENVIRONMENT_PROPERTY_UPDATES, 0),
+        (lambda: schemas.ENVIRONMENT_PROPERTY_UPDATES, 0),
         (lambda: schemas.APPLICATION_SNAPSHOT_CONFIGURATION_UPDATE, 0),
         (lambda: schemas.APPLICATION_SYSTEM_ROLLBACK_CONFIGURATION_UPDATE, 0),
         (VPC_CONFIGURATION_UPDATES, 0),

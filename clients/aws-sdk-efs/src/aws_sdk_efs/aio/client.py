@@ -103,16 +103,16 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
         the access point. The operating system user and group override any
         identity information provided by the NFS client. The file system path is
         exposed as the access point's root directory. Applications using the
-        access point can only access data in the application's own directory
-        and any subdirectories. A file system can have a maximum of 10,000
-        access points unless you request an increase. To learn more, see
-        [Mounting a file system using EFS access
+        access point can only access data in the application's own directory and
+        any subdirectories. A file system can have a maximum of 10,000 access
+        points unless you request an increase. To learn more, see [Mounting a
+        file system using EFS access
         points](https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html).
 
         Note:
-            If multiple requests to create access points on the same file system are
-            sent in quick succession, and the file system is near the limit of
-            access points, you may experience a throttling response for these
+            If multiple requests to create access points on the same file system
+            are sent in quick succession, and the file system is near the limit
+            of access points, you may experience a throttling response for these
             requests. This is to ensure that the file system does not exceed the
             stated access point limit.
 
@@ -175,7 +175,6 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
 
         - Creates a new, empty file system. The file system will have an Amazon
           EFS assigned ID, and an initial lifecycle state `creating`.
-
         - Returns with the description of the created file system.
 
         Otherwise, this operation returns a `FileSystemAlreadyExists` error with
@@ -199,10 +198,10 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
         in the *Amazon EFS User Guide*.
 
         Note:
-            The `CreateFileSystem` call returns while the file system's lifecycle
-            state is still `creating`. You can check the file system creation status
-            by calling the DescribeFileSystems operation, which among other things
-            returns the file system state.
+            The `CreateFileSystem` call returns while the file system's
+            lifecycle state is still `creating`. You can check the file system
+            creation status by calling the DescribeFileSystems operation, which
+            among other things returns the file system state.
 
         This operation accepts an optional `PerformanceMode` parameter that you
         choose for your file system. We recommend `generalPurpose`
@@ -341,8 +340,8 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
         `Ipv6Address`). You use this IP address when mounting the file system in
         an EC2 instance. You can also use the mount target's DNS name when
         mounting the file system. The EC2 instance on which you mount the file
-        system by using the mount target can resolve the mount target's DNS
-        name to its IP address. For more information, see [How Amazon EFS
+        system by using the mount target can resolve the mount target's DNS name
+        to its IP address. For more information, see [How Amazon EFS
         works](https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html).
 
         Note that you can create mount targets for a file system in only one
@@ -357,11 +356,9 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
 
         - Creates a new network interface in the subnet with the folowing:
 
-          - The description
-            `Mount target `*`fsmt-id`*` for file system `*`fs-id`*` ` where
-            ` `*`fsmt-id`*` ` is the mount target ID, and ` `*`fs-id`*` ` is the
+          - The description `Mount target fsmt-id for file system fs-id ` where
+            ` fsmt-id ` is the mount target ID, and ` fs-id ` is the
             `FileSystemId`.
-
           - The `requesterManaged` property of the network interface set to
             `true`, and the `requesterId` value set to `EFS`.
 
@@ -374,8 +371,8 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
 
         Note:
             The `CreateMountTarget` call returns only after creating the network
-            interface, but while the mount target state is still `creating`, you can
-            check the mount target creation status by calling the
+            interface, but while the mount target state is still `creating`, you
+            can check the mount target creation status by calling the
             DescribeMountTargets operation, which among other things returns the
             mount target state.
 
@@ -390,9 +387,7 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
         also requires permissions for the following Amazon EC2 actions:
 
         - `ec2:DescribeSubnets`
-
         - `ec2:DescribeNetworkInterfaces`
-
         - `ec2:CreateNetworkInterface`
 
         Args:
@@ -441,15 +436,15 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
         in the *Amazon EFS User Guide*. The replication configuration specifies
         the following:
 
-        - **Source file system** -- The EFS file system that you want to
+        - **Source file system** – The EFS file system that you want to
           replicate.
 
-        - **Destination file system** -- The destination file system to which
-          the source file system is replicated. There can only be one
-          destination file system in a replication configuration.
+        - **Destination file system** – The destination file system to which the
+          source file system is replicated. There can only be one destination
+          file system in a replication configuration.
 
           Note:
-            A file system can be part of only one replication configuration.
+              A file system can be part of only one replication configuration.
 
           The destination parameters for the replication configuration depend on
           whether you are replicating to a new file system or to an existing
@@ -503,8 +498,8 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
     ) -> CreateTagsOutput:
         """
         Note:
-            DEPRECATED - `CreateTags` is deprecated and not maintained. To create
-            tags for EFS resources, use the API action.
+            DEPRECATED - `CreateTags` is deprecated and not maintained. To
+            create tags for EFS resources, use the API action.
 
         Creates or overwrites tags associated with a file system. Each tag is a
         key-value pair. If a tag key specified in the request already exists on
@@ -612,18 +607,19 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
 
         Note:
             You cannot delete a file system that is part of an EFS replication
-            configuration. You need to delete the replication configuration first.
+            configuration. You need to delete the replication configuration
+            first.
 
         You can't delete a file system that is in use. That is, if the file
         system has any mount targets, you must first delete them. For more
         information, see DescribeMountTargets and DeleteMountTarget.
 
         Note:
-            The `DeleteFileSystem` call returns while the file system state is still
-            `deleting`. You can check the file system deletion status by calling the
-            DescribeFileSystems operation, which returns a list of file systems in
-            your account. If you pass file system ID or creation token for the
-            deleted file system, the DescribeFileSystems returns a
+            The `DeleteFileSystem` call returns while the file system state is
+            still `deleting`. You can check the file system deletion status by
+            calling the DescribeFileSystems operation, which returns a list of
+            file systems in your account. If you pass file system ID or creation
+            token for the deleted file system, the DescribeFileSystems returns a
             `404 FileSystemNotFound` error.
 
         This operation requires permissions for the
@@ -736,9 +732,9 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
 
         Note:
             The `DeleteMountTarget` call returns while the mount target state is
-            still `deleting`. You can check the mount target deletion by calling the
-            DescribeMountTargets operation, which returns a list of mount target
-            descriptions for the given file system.
+            still `deleting`. You can check the mount target deletion by calling
+            the DescribeMountTargets operation, which returns a list of mount
+            target descriptions for the given file system.
 
         Unless you use the [Amazon EFS service-linked
         role](https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html),
@@ -838,12 +834,12 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
     ) -> DeleteTagsOutput:
         """
         Note:
-            DEPRECATED - `DeleteTags` is deprecated and not maintained. To remove
-            tags from EFS resources, use the API action.
+            DEPRECATED - `DeleteTags` is deprecated and not maintained. To
+            remove tags from EFS resources, use the API action.
 
         Deletes the specified tags from a file system. If the `DeleteTags`
-        request includes a tag key that doesn't exist, Amazon EFS ignores it
-        and doesn't cause an error. For more information about tags and related
+        request includes a tag key that doesn't exist, Amazon EFS ignores it and
+        doesn't cause an error. For more information about tags and related
         restrictions, see [Tag
         restrictions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)
         in the *Billing and Cost Management User Guide*.
@@ -1451,7 +1447,6 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
 
         - `elasticfilesystem:DescribeMountTargetSecurityGroups` action on the
           mount target's file system.
-
         - `ec2:DescribeNetworkInterfaceAttribute` action on the mount target's
           network interface.
 
@@ -1617,8 +1612,8 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
     ) -> DescribeTagsOutput:
         """
         Note:
-            DEPRECATED - The `DescribeTags` action is deprecated and not maintained.
-            To view tags associated with EFS resources, use the
+            DEPRECATED - The `DescribeTags` action is deprecated and not
+            maintained. To view tags associated with EFS resources, use the
             `ListTagsForResource` API action.
 
         Returns the tags associated with a file system. The order of tags
@@ -1851,10 +1846,9 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
 
         - `elasticfilesystem:ModifyMountTargetSecurityGroups` action on the
           mount target's file system.
-
         - `ec2:ModifyNetworkInterfaceAttribute` action on the mount target's
           network interface. Unless you use the [Amazon EFS service-linked
-          role](https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html),
+        role](https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html),
           which performs this action on your behalf by default, you must have
           this permission.
 
@@ -1910,10 +1904,11 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
         IDs](https://docs.aws.amazon.com/efs/latest/ug/manage-efs-resource-ids.html).
 
         Note:
-            Starting in October, 2021, you will receive an error if you try to set
-            the account preference to use the short 8 character format resource ID.
-            Contact Amazon Web Services support if you receive an error and must use
-            short IDs for file system and mount target resources.
+            Starting in October, 2021, you will receive an error if you try to
+            set the account preference to use the short 8 character format
+            resource ID. Contact Amazon Web Services support if you receive an
+            error and must use short IDs for file system and mount target
+            resources.
 
         Args:
             plugins:
@@ -2057,25 +2052,24 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
         `LifecycleConfiguration` consists of one or more `LifecyclePolicy`
         objects that define the following:
 
-        - **`TransitionToIA`** -- When to move files in the file system from
+        - **`TransitionToIA`** – When to move files in the file system from
           primary storage (Standard storage class) into the Infrequent Access
           (IA) storage.
 
-        - **`TransitionToArchive`** -- When to move files in the file system
-          from their current storage class (either IA or Standard storage) into
-          the Archive storage.
+        - **`TransitionToArchive`** – When to move files in the file system from
+          their current storage class (either IA or Standard storage) into the
+          Archive storage.
 
           File systems cannot transition into Archive storage before
           transitioning into IA storage. Therefore, TransitionToArchive must
           either not be set or must be later than TransitionToIA.
 
           Note:
-            The Archive storage class is available only for file systems that use
-            the Elastic throughput mode and the General Purpose performance mode.
+              The Archive storage class is available only for file systems that
+              use the Elastic throughput mode and the General Purpose
+              performance mode.
 
-        <!-- -->
-
-        - **`TransitionToPrimaryStorageClass`** -- Whether to move files in the
+        - **`TransitionToPrimaryStorageClass`** – Whether to move files in the
           file system back to primary storage (Standard storage class) after
           they are accessed in IA or Archive storage.
 
@@ -2098,10 +2092,10 @@ class AsyncEFSClient(AsyncAwsClient[AsyncEFSConfig]):
           primary storage.
 
           Note:
-            Amazon EFS requires that each `LifecyclePolicy` object have only have
-            a single transition, so the `LifecyclePolicies` array needs to be
-            structured with separate `LifecyclePolicy` objects. See the example
-            requests in the following section for more information.
+              Amazon EFS requires that each `LifecyclePolicy` object have only
+              have a single transition, so the `LifecyclePolicies` array needs
+              to be structured with separate `LifecyclePolicy` objects. See the
+              example requests in the following section for more information.
 
         This operation requires permissions for the
         `elasticfilesystem:PutLifecycleConfiguration` operation.

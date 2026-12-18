@@ -324,7 +324,7 @@ class HarnessLiteLlmModelConfig(_SerdeShape):
     """
 
     model_id: str
-    """The LiteLLM model identifier (e.g., \"anthropic/claude-3-sonnet\")."""
+    """The LiteLLM model identifier (e.g., "anthropic/claude-3-sonnet")."""
     api_key_arn: str | None = ...
     """
     The ARN of the API key in AgentCore Identity for authenticating with the
@@ -351,7 +351,7 @@ class HarnessLiteLlmModelConfigDict(TypedDict, total=False):
     """Dictionary form of `HarnessLiteLlmModelConfig`."""
 
     model_id: Required[str]
-    """The LiteLLM model identifier (e.g., \"anthropic/claude-3-sonnet\")."""
+    """The LiteLLM model identifier (e.g., "anthropic/claude-3-sonnet")."""
     api_key_arn: str | None
     """
     The ARN of the API key in AgentCore Identity for authenticating with the
@@ -1217,8 +1217,8 @@ HarnessToolResultContentBlockDict = Union[
     HarnessToolResultContentBlockTextDict | HarnessToolResultContentBlockJsonDict
 ]
 """
-Dictionary form of `HarnessToolResultContentBlock`, setting exactly
-one variant.
+Dictionary form of `HarnessToolResultContentBlock`, setting exactly one
+variant.
 """
 
 @dataclass(kw_only=True)
@@ -2133,11 +2133,9 @@ class InvokeAgentRuntimeInput(_SerdeShape):
     The name of the MCP resource, tool, or prompt being accessed. The value
     depends on the method:
 
-    - `tools/call` -- The tool name.
-
-    - `resources/read` -- The resource URI.
-
-    - `prompts/get` -- The prompt name.
+    - `tools/call` – The tool name.
+    - `resources/read` – The resource URI.
+    - `prompts/get` – The prompt name.
     """
     runtime_user_id: str | None = ...
     """The identifier of the runtime user."""
@@ -2210,11 +2208,9 @@ class InvokeAgentRuntimeInputDict(TypedDict, total=False):
     The name of the MCP resource, tool, or prompt being accessed. The value
     depends on the method:
 
-    - `tools/call` -- The tool name.
-
-    - `resources/read` -- The resource URI.
-
-    - `prompts/get` -- The prompt name.
+    - `tools/call` – The tool name.
+    - `resources/read` – The resource URI.
+    - `prompts/get` – The prompt name.
     """
     runtime_user_id: str | None
     """The identifier of the runtime user."""
@@ -2802,10 +2798,7 @@ class KeyPressArguments(_SerdeShape):
     key: str
     """The key name to press (for example, `enter`, `tab`, `escape`)."""
     presses: int | None = ...
-    """
-    The number of times to press the key. Valid range: 1--100. Defaults to
-    1.
-    """
+    """The number of times to press the key. Valid range: 1–100. Defaults to 1."""
 
 class KeyPressArgumentsDict(TypedDict, total=False):
     """Dictionary form of `KeyPressArguments`."""
@@ -2813,10 +2806,7 @@ class KeyPressArgumentsDict(TypedDict, total=False):
     key: Required[str]
     """The key name to press (for example, `enter`, `tab`, `escape`)."""
     presses: int | None
-    """
-    The number of times to press the key. Valid range: 1--100. Defaults to
-    1.
-    """
+    """The number of times to press the key. Valid range: 1–100. Defaults to 1."""
 
 @dataclass(kw_only=True)
 class KeyPressResult(_SerdeShape):
@@ -4586,7 +4576,7 @@ class MessageMetadata(_SerdeShape):
     """The identifier of the event associated with this message."""
     message_index: int
     """
-    The position of this message within that event's ordered list of
+    The position of this message within that event’s ordered list of
     messages.
     """
 
@@ -4637,7 +4627,7 @@ class MouseClickArguments(_SerdeShape):
     button: str | None = ...
     """The mouse button to use. Defaults to `LEFT`."""
     click_count: int | None = ...
-    """The number of clicks to perform. Valid range: 1--10. Defaults to 1."""
+    """The number of clicks to perform. Valid range: 1–10. Defaults to 1."""
 
 class MouseClickArgumentsDict(TypedDict, total=False):
     """Dictionary form of `MouseClickArguments`."""
@@ -4649,7 +4639,7 @@ class MouseClickArgumentsDict(TypedDict, total=False):
     button: str | None
     """The mouse button to use. Defaults to `LEFT`."""
     click_count: int | None
-    """The number of clicks to perform. Valid range: 1--10. Defaults to 1."""
+    """The number of clicks to perform. Valid range: 1–10. Defaults to 1."""
 
 @dataclass(kw_only=True)
 class MouseClickResult(_SerdeShape):
@@ -4774,7 +4764,7 @@ class MppPaymentInput(_SerdeShape):
     """
 
     version: str
-    """The MPP protocol version, for example \"1\" or \"2\"."""
+    """The MPP protocol version, for example "1" or "2"."""
     www_authenticate_headers: list[str]
     """
     The raw `WWW-Authenticate: Payment` header value from the 402 response,
@@ -4800,7 +4790,7 @@ class MppPaymentInputDict(TypedDict, total=False):
     """Dictionary form of `MppPaymentInput`."""
 
     version: Required[str]
-    """The MPP protocol version, for example \"1\" or \"2\"."""
+    """The MPP protocol version, for example "1" or "2"."""
     www_authenticate_headers: Required[Sequence[str]]
     """
     The raw `WWW-Authenticate: Payment` header value from the 402 response,
@@ -4827,7 +4817,7 @@ class MppPaymentOutput(_SerdeShape):
     """Contains the payment credential, ready to retry the request."""
 
     version: str
-    """The MPP protocol version, for example \"1\" or \"2\"."""
+    """The MPP protocol version, for example "1" or "2"."""
     selected_payment_id: str
     """
     The id of the challenge that was paid, echoed from the input challenge
@@ -4835,10 +4825,9 @@ class MppPaymentOutput(_SerdeShape):
     """
     payment_credential: str
     """
-    Ready-to-send value for the `Authorization` header, in the form
-    \"Payment <base64url-token>\". Attach this header and retry the
-    original request. To inspect the full credential, base64url-decode the
-    token.
+    Ready-to-send value for the `Authorization` header, in the form "Payment
+    <base64url-token>". Attach this header and retry the original request.
+    To inspect the full credential, base64url-decode the token.
     """
 
 @dataclass(kw_only=True)
@@ -5320,16 +5309,12 @@ class PaymentIntent(_SerdeShape):
 
     - `BUYER_APPROVAL_REQUIRED` - The buyer hasn't started approving the
       current version of the payment intent.
-
     - `BUYER_APPROVAL_IN_PROGRESS` - The buyer opened the buyer approval URL
       and hasn't decided yet.
-
     - `BUYER_APPROVAL_CONFIRMED` - The buyer approved the current version of
       the payment intent.
-
     - `BUYER_APPROVAL_REJECTED` - The buyer declined the current version of
       the payment intent.
-
     - `BUYER_APPROVAL_EXPIRED` - The buyer approval expired before the buyer
       decided.
     """
@@ -5345,41 +5330,30 @@ class PaymentIntent(_SerdeShape):
     The status of the payment intent. Valid values:
 
     - `CREATED` - The payment intent was created.
-
     - `INITIATED` - The payment intent was initiated with the payment
       provider.
-
     - `AUTHORIZED` - The funds are authorized (held) but not yet captured.
       Applies to the `FUTURE` capture strategy.
-
     - `PARTIALLY_CAPTURED` - Part of the authorized funds was captured, and
       more captures can follow. For the `SETUP` capture strategy, part of
       the total amount was charged off-session, and more charges can follow
       until the total amount is reached.
-
     - `CAPTURED` - The funds were captured.
-
     - `FAILED` - The payment failed, for example because it was declined,
       the authorization expired, or a terminal error occurred.
-
     - `CANCELLED` - The payment intent was cancelled before authorization,
       or its authorization was voided.
-
     - `SAVE_PENDING` - For the `SETUP` capture strategy, the Stripe-hosted
       setup Checkout Session was created and is waiting for the buyer to
       save a payment method.
-
     - `SAVED` - For the `SETUP` capture strategy, a payment method was saved
       and can be charged off-session.
-
     - `SAVE_FAILED` - For the `SETUP` capture strategy, the buyer abandoned
       or failed to save a payment method. This status is terminal.
-
     - `REAUTH_REQUIRED` - For the `SETUP` capture strategy, the first
       off-session charge requires the buyer to authenticate again. This
       status is terminal. A later charge that requires authentication fails
       without changing a `PARTIALLY_CAPTURED` payment intent.
-
     - `PAYMENT_DECLINED` - For the `SETUP` capture strategy, the first
       off-session charge against the saved payment method was declined. This
       status is terminal. A later declined charge fails without changing a
@@ -5391,10 +5365,8 @@ class PaymentIntent(_SerdeShape):
     intent. Valid values:
 
     - `INSTANT` - Captures the funds when the payment intent is authorized.
-
     - `FUTURE` - Holds the funds when the payment intent is authorized, so
       that you can capture them later with `CapturePaymentIntent`.
-
     - `SETUP` - Saves a payment method without charging it. The service
       starts a Stripe-hosted Checkout Session in setup mode. Later
       `CapturePaymentIntent` calls charge the saved payment method
@@ -5441,7 +5413,6 @@ class PaymentIntentAmount(_SerdeShape):
     The currency of the amount. Valid values:
 
     - `USD` - US dollar.
-
     - `EUR` - Euro.
     """
 
@@ -5455,7 +5426,6 @@ class PaymentIntentAmountDict(TypedDict, total=False):
     The currency of the amount. Valid values:
 
     - `USD` - US dollar.
-
     - `EUR` - Euro.
     """
 
@@ -5517,7 +5487,6 @@ class PaymentIntentCheckoutDetails(_SerdeShape):
 
     - `EXACT` - Charges exactly the total amount. This is the default, for a
       purchase that the buyer completes now.
-
     - `UPTO` - Treats the total amount as a maximum. Off-session charges can
       add up to this amount, and the service rejects any charge that would
       take the total above it. Use it with the `SETUP` capture strategy.
@@ -5564,7 +5533,6 @@ class PaymentIntentCheckoutDetailsDict(TypedDict, total=False):
 
     - `EXACT` - Charges exactly the total amount. This is the default, for a
       purchase that the buyer completes now.
-
     - `UPTO` - Treats the total amount as a maximum. Off-session charges can
       add up to this amount, and the service rejects any charge that would
       take the total above it. Use it with the `SETUP` capture strategy.
@@ -5962,7 +5930,6 @@ class PayPalTokenResponseOutput(_SerdeShape):
     only with that environment's API. Valid values:
 
     - `LIVE` - The PayPal live environment (`https://api-m.paypal.com`).
-
     - `SANDBOX` - The PayPal sandbox environment
       (`https://api-m.sandbox.paypal.com`).
     """
@@ -6312,10 +6279,7 @@ RecommendationConfigDict = Union[
     RecommendationConfigSystemPromptRecommendationConfigDict
     | RecommendationConfigToolDescriptionRecommendationConfigDict
 ]
-"""
-Dictionary form of `RecommendationConfig`, setting exactly one
-variant.
-"""
+"""Dictionary form of `RecommendationConfig`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class RecommendationEvaluationConfig(_SerdeShape):
@@ -7303,7 +7267,8 @@ class SearchRegistryRecordsInput(_SerdeShape):
     logical operators (`$and`, `$or`) on filterable fields (`name`,
     `descriptorType`, `version`). For example, to filter by descriptor type:
     `{"descriptorType": {"$eq": "MCP"}}`. To combine filters:
-    `{"$and": [{"descriptorType": {"$eq": "MCP"}}, {"name": {"$eq": "my-tool"}}]}`.
+    `{"$and": [{"descriptorType": {"$eq": "MCP"}}, {"name": {"$eq":
+    "my-tool"}}]}`.
     """
 
 class SearchRegistryRecordsInputDict(TypedDict, total=False):
@@ -7330,7 +7295,8 @@ class SearchRegistryRecordsInputDict(TypedDict, total=False):
     logical operators (`$and`, `$or`) on filterable fields (`name`,
     `descriptorType`, `version`). For example, to filter by descriptor type:
     `{"descriptorType": {"$eq": "MCP"}}`. To combine filters:
-    `{"$and": [{"descriptorType": {"$eq": "MCP"}}, {"name": {"$eq": "my-tool"}}]}`.
+    `{"$and": [{"descriptorType": {"$eq": "MCP"}}, {"name": {"$eq":
+    "my-tool"}}]}`.
     """
 
 @dataclass(kw_only=True)

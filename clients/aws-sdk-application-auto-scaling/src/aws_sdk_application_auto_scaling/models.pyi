@@ -13,6 +13,101 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AdjustmentType",
+    "Alarm",
+    "CapacityForecast",
+    "ConcurrentUpdateException",
+    "CustomizedMetricSpecification",
+    "DELETE_SCALING_POLICY",
+    "DELETE_SCHEDULED_ACTION",
+    "DEREGISTER_SCALABLE_TARGET",
+    "DESCRIBE_SCALABLE_TARGETS",
+    "DESCRIBE_SCALING_ACTIVITIES",
+    "DESCRIBE_SCALING_POLICIES",
+    "DESCRIBE_SCHEDULED_ACTIONS",
+    "DeleteScalingPolicyInput",
+    "DeleteScalingPolicyOutput",
+    "DeleteScheduledActionInput",
+    "DeleteScheduledActionOutput",
+    "DeregisterScalableTargetInput",
+    "DeregisterScalableTargetOutput",
+    "DescribeScalableTargetsInput",
+    "DescribeScalableTargetsOutput",
+    "DescribeScalingActivitiesInput",
+    "DescribeScalingActivitiesOutput",
+    "DescribeScalingPoliciesInput",
+    "DescribeScalingPoliciesOutput",
+    "DescribeScheduledActionsInput",
+    "DescribeScheduledActionsOutput",
+    "FailedResourceAccessException",
+    "GET_PREDICTIVE_SCALING_FORECAST",
+    "GetPredictiveScalingForecastInput",
+    "GetPredictiveScalingForecastOutput",
+    "InternalServiceException",
+    "InvalidNextTokenException",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LimitExceededException",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LoadForecast",
+    "MetricAggregationType",
+    "MetricDimension",
+    "MetricStatistic",
+    "MetricType",
+    "NotScaledReason",
+    "ObjectNotFoundException",
+    "PUT_SCALING_POLICY",
+    "PUT_SCHEDULED_ACTION",
+    "PolicyType",
+    "PredefinedMetricSpecification",
+    "PredictiveScalingCustomizedMetricSpecification",
+    "PredictiveScalingMaxCapacityBreachBehavior",
+    "PredictiveScalingMetric",
+    "PredictiveScalingMetricDataQuery",
+    "PredictiveScalingMetricDimension",
+    "PredictiveScalingMetricSpecification",
+    "PredictiveScalingMetricStat",
+    "PredictiveScalingMode",
+    "PredictiveScalingPolicyConfiguration",
+    "PredictiveScalingPredefinedLoadMetricSpecification",
+    "PredictiveScalingPredefinedMetricPairSpecification",
+    "PredictiveScalingPredefinedScalingMetricSpecification",
+    "PutScalingPolicyInput",
+    "PutScalingPolicyOutput",
+    "PutScheduledActionInput",
+    "PutScheduledActionOutput",
+    "REGISTER_SCALABLE_TARGET",
+    "RegisterScalableTargetInput",
+    "RegisterScalableTargetOutput",
+    "ResourceNotFoundException",
+    "ScalableDimension",
+    "ScalableTarget",
+    "ScalableTargetAction",
+    "ScalingActivity",
+    "ScalingActivityStatusCode",
+    "ScalingPolicy",
+    "ScheduledAction",
+    "ServiceError",
+    "ServiceNamespace",
+    "StepAdjustment",
+    "StepScalingPolicyConfiguration",
+    "SuspendedState",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TargetTrackingMetric",
+    "TargetTrackingMetricDataQuery",
+    "TargetTrackingMetricDimension",
+    "TargetTrackingMetricStat",
+    "TargetTrackingScalingPolicyConfiguration",
+    "TooManyTagsException",
+    "UNTAG_RESOURCE",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "ValidationException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -87,9 +182,8 @@ class CustomizedMetricSpecification(_SerdeShape):
       existing metric, or a new metric that you create. To use your own
       metric, you must first publish the metric to CloudWatch. For more
       information, see [Publish custom
-      metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html)
+    metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html)
       in the *Amazon CloudWatch User Guide*.
-
     - Choose a metric that changes proportionally with capacity. The value
       of the metric should increase or decrease in inverse proportion to the
       number of capacity units. That is, the value of the metric should
@@ -194,79 +288,60 @@ class DeleteScalingPolicyInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -277,76 +352,53 @@ class DeleteScalingPolicyInput(_SerdeShape):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -370,79 +422,60 @@ class DeleteScalingPolicyInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -453,76 +486,53 @@ class DeleteScalingPolicyInputDict(TypedDict, total=False):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -559,79 +569,60 @@ class DeleteScheduledActionInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -642,76 +633,53 @@ class DeleteScheduledActionInput(_SerdeShape):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -735,79 +703,60 @@ class DeleteScheduledActionInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -818,76 +767,53 @@ class DeleteScheduledActionInputDict(TypedDict, total=False):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -922,79 +848,60 @@ class DeregisterScalableTargetInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -1005,76 +912,53 @@ class DeregisterScalableTargetInput(_SerdeShape):
     consists of the service namespace, resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -1096,79 +980,60 @@ class DeregisterScalableTargetInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -1179,76 +1044,53 @@ class DeregisterScalableTargetInputDict(TypedDict, total=False):
     consists of the service namespace, resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -1283,79 +1125,60 @@ class DescribeScalableTargetsInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -1368,76 +1191,53 @@ class DescribeScalableTargetsInput(_SerdeShape):
     ID.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -1472,79 +1272,60 @@ class DescribeScalableTargetsInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -1557,76 +1338,53 @@ class DescribeScalableTargetsInputDict(TypedDict, total=False):
     ID.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -1681,79 +1439,60 @@ class DescribeScalingActivitiesInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -1765,76 +1504,53 @@ class DescribeScalingActivitiesInput(_SerdeShape):
     dimension, you must also specify a resource ID.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -1878,79 +1594,60 @@ class DescribeScalingActivitiesInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -1962,76 +1659,53 @@ class DescribeScalingActivitiesInputDict(TypedDict, total=False):
     dimension, you must also specify a resource ID.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -2097,79 +1771,60 @@ class DescribeScalingPoliciesInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -2181,76 +1836,53 @@ class DescribeScalingPoliciesInput(_SerdeShape):
     dimension, you must also specify a resource ID.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -2287,79 +1919,60 @@ class DescribeScalingPoliciesInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -2371,76 +1984,53 @@ class DescribeScalingPoliciesInputDict(TypedDict, total=False):
     dimension, you must also specify a resource ID.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -2497,79 +2087,60 @@ class DescribeScheduledActionsInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -2581,76 +2152,53 @@ class DescribeScheduledActionsInput(_SerdeShape):
     dimension, you must also specify a resource ID.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -2687,79 +2235,60 @@ class DescribeScheduledActionsInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -2771,76 +2300,53 @@ class DescribeScheduledActionsInputDict(TypedDict, total=False):
     dimension, you must also specify a resource ID.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -3176,13 +2682,9 @@ class NotScaledReason(_SerdeShape):
     Valid values:
 
     - AutoScalingAnticipatedFlapping
-
     - TargetServicePutResourceAsUnscalable
-
     - AlreadyAtMaxCapacity
-
     - AlreadyAtMinCapacity
-
     - AlreadyAtDesiredCapacity
     """
     max_capacity: int | None = ...
@@ -3233,14 +2735,12 @@ class PredefinedMetricSpecification(_SerdeShape):
 
     - `ALBRequestCountPerTarget` - This metric type applies only to Spot
       Fleets and ECS services.
-
     - `ECSServiceAverageCPUUtilizationHighResolution` - The high-resolution
       version of `ECSServiceAverageCPUUtilization` that uses 20-second
       CloudWatch metrics. Use this metric for target tracking scaling
       policies that evaluate metrics every 20 seconds. You must enable
       high-resolution metrics in Amazon ECS before creating a scaling policy
       with this metric type.
-
     - `ECSServiceAverageMemoryUtilizationHighResolution` - The
       high-resolution version of `ECSServiceAverageMemoryUtilization` that
       uses 20-second CloudWatch metrics. Use this metric for target tracking
@@ -3264,11 +2764,10 @@ class PredefinedMetricSpecification(_SerdeShape):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -3286,14 +2785,12 @@ class PredefinedMetricSpecificationDict(TypedDict, total=False):
 
     - `ALBRequestCountPerTarget` - This metric type applies only to Spot
       Fleets and ECS services.
-
     - `ECSServiceAverageCPUUtilizationHighResolution` - The high-resolution
       version of `ECSServiceAverageCPUUtilization` that uses 20-second
       CloudWatch metrics. Use this metric for target tracking scaling
       policies that evaluate metrics every 20 seconds. You must enable
       high-resolution metrics in Amazon ECS before creating a scaling policy
       with this metric type.
-
     - `ECSServiceAverageMemoryUtilizationHighResolution` - The
       high-resolution version of `ECSServiceAverageMemoryUtilization` that
       uses 20-second CloudWatch metrics. Use this metric for target tracking
@@ -3317,11 +2814,10 @@ class PredefinedMetricSpecificationDict(TypedDict, total=False):
 
     Where:
 
-    - app/`<load-balancer-name>`{=html}/`<load-balancer-id>`{=html} is the
-      final portion of the load balancer ARN
-
-    - targetgroup/`<target-group-name>`{=html}/`<target-group-id>`{=html} is
-      the final portion of the target group ARN.
+    - app/`<load-balancer-name>`/`<load-balancer-id>` is the final portion
+      of the load balancer ARN
+    - targetgroup/`<target-group-name>`/`<target-group-id>` is the final
+      portion of the target group ARN.
 
     To find the ARN for an Application Load Balancer, use the
     [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
@@ -3778,21 +3274,13 @@ class PredictiveScalingPredefinedLoadMetricSpecification(_SerdeShape):
     The following predefined metrics are available for predictive scaling:
 
     - `ECSServiceAverageCPUUtilization`
-
     - `ECSServiceAverageMemoryUtilization`
-
     - `ECSServiceCPUUtilization`
-
     - `ECSServiceMemoryUtilization`
-
     - `ECSServiceTotalCPUUtilization`
-
     - `ECSServiceTotalMemoryUtilization`
-
     - `ALBRequestCount`
-
     - `ALBRequestCountPerTarget`
-
     - `TotalALBRequestCount`
     """
 
@@ -3817,21 +3305,13 @@ class PredictiveScalingPredefinedMetricPairSpecification(_SerdeShape):
     The following predefined metrics are available for predictive scaling:
 
     - `ECSServiceAverageCPUUtilization`
-
     - `ECSServiceAverageMemoryUtilization`
-
     - `ECSServiceCPUUtilization`
-
     - `ECSServiceMemoryUtilization`
-
     - `ECSServiceTotalCPUUtilization`
-
     - `ECSServiceTotalMemoryUtilization`
-
     - `ALBRequestCount`
-
     - `ALBRequestCountPerTarget`
-
     - `TotalALBRequestCount`
     """
 
@@ -3872,21 +3352,13 @@ class PredictiveScalingPredefinedScalingMetricSpecification(_SerdeShape):
     The following predefined metrics are available for predictive scaling:
 
     - `ECSServiceAverageCPUUtilization`
-
     - `ECSServiceAverageMemoryUtilization`
-
     - `ECSServiceCPUUtilization`
-
     - `ECSServiceMemoryUtilization`
-
     - `ECSServiceTotalCPUUtilization`
-
     - `ECSServiceTotalMemoryUtilization`
-
     - `ALBRequestCount`
-
     - `ALBRequestCountPerTarget`
-
     - `TotalALBRequestCount`
     """
 
@@ -3899,7 +3371,10 @@ class PredictiveScalingPredefinedScalingMetricSpecification(_SerdeShape):
     """
 
 class PredictiveScalingPredefinedScalingMetricSpecificationDict(TypedDict, total=False):
-    """Dictionary form of `PredictiveScalingPredefinedScalingMetricSpecification`."""
+    """
+    Dictionary form of
+    `PredictiveScalingPredefinedScalingMetricSpecification`.
+    """
 
     predefined_metric_type: Required[str]
     """The metric type."""
@@ -3935,79 +3410,60 @@ class PutScalingPolicyInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -4018,76 +3474,53 @@ class PutScalingPolicyInput(_SerdeShape):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -4098,12 +3531,12 @@ class PutScalingPolicyInput(_SerdeShape):
 
     The following policy types are supported:
 
-    `TargetTrackingScaling`---Not supported for Amazon EMR.
+    `TargetTrackingScaling`—Not supported for Amazon EMR.
 
-    `StepScaling`---Not supported for DynamoDB, Amazon Comprehend, Lambda,
+    `StepScaling`—Not supported for DynamoDB, Amazon Comprehend, Lambda,
     Amazon Keyspaces, Amazon MSK, Amazon ElastiCache, or Neptune.
 
-    `PredictiveScaling`---Only supported for Amazon ECS.
+    `PredictiveScaling`—Only supported for Amazon ECS.
 
     For more information, see [Target tracking scaling
     policies](https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-target-tracking.html),
@@ -4160,79 +3593,60 @@ class PutScalingPolicyInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -4243,76 +3657,53 @@ class PutScalingPolicyInputDict(TypedDict, total=False):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -4323,12 +3714,12 @@ class PutScalingPolicyInputDict(TypedDict, total=False):
 
     The following policy types are supported:
 
-    `TargetTrackingScaling`---Not supported for Amazon EMR.
+    `TargetTrackingScaling`—Not supported for Amazon EMR.
 
-    `StepScaling`---Not supported for DynamoDB, Amazon Comprehend, Lambda,
+    `StepScaling`—Not supported for DynamoDB, Amazon Comprehend, Lambda,
     Amazon Keyspaces, Amazon MSK, Amazon ElastiCache, or Neptune.
 
-    `PredictiveScaling`---Only supported for Amazon ECS.
+    `PredictiveScaling`—Only supported for Amazon ECS.
 
     For more information, see [Target tracking scaling
     policies](https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-target-tracking.html),
@@ -4396,12 +3787,9 @@ class PutScheduledActionInput(_SerdeShape):
     """
     The schedule for this action. The following formats are supported:
 
-    - At expressions -
-      \"`at(`*`yyyy`*`-`*`mm`*`-`*`dd`*`T`*`hh`*`:`*`mm`*`:`*`ss`*`)`\"
-
-    - Rate expressions - \"`rate(`*`value`*` `*`unit`*`)`\"
-
-    - Cron expressions - \"`cron(`*`fields`*`)`\"
+    - At expressions - "`at(yyyy-mm-ddThh:mm:ss)`"
+    - Rate expressions - "`rate(value unit)`"
+    - Cron expressions - "`cron(fields)`"
 
     At expressions are useful for one-time schedules. Cron expressions are
     useful for scheduled actions that run periodically at a specified date
@@ -4411,8 +3799,7 @@ class PutScheduledActionInput(_SerdeShape):
     At and cron expressions use Universal Coordinated Time (UTC) by default.
 
     The cron format consists of six fields separated by white spaces:
-    [Minutes] [Hours] [Day_of_Month] [Month] [Day_of_Week]
-    [Year].
+    [Minutes] [Hours] [Day_of_Month] [Month] [Day_of_Week] [Year].
 
     For rate expressions, *value* is a positive integer and *unit* is
     `minute` | `minutes` | `hour` | `hours` | `day` | `days`.
@@ -4429,7 +3816,8 @@ class PutScheduledActionInput(_SerdeShape):
 
     Valid values are the canonical names of the IANA time zones supported by
     Joda-Time (such as `Etc/GMT+9` or `Pacific/Tahiti`). For more
-    information, see <https://www.joda.org/joda-time/timezones.html>.
+    information, see
+    [https://www.joda.org/joda-time/timezones.html](https://www.joda.org/joda-time/timezones.html).
     """
     scheduled_action_name: str | None = ...
     """
@@ -4444,79 +3832,60 @@ class PutScheduledActionInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -4527,76 +3896,53 @@ class PutScheduledActionInput(_SerdeShape):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -4626,12 +3972,9 @@ class PutScheduledActionInputDict(TypedDict, total=False):
     """
     The schedule for this action. The following formats are supported:
 
-    - At expressions -
-      \"`at(`*`yyyy`*`-`*`mm`*`-`*`dd`*`T`*`hh`*`:`*`mm`*`:`*`ss`*`)`\"
-
-    - Rate expressions - \"`rate(`*`value`*` `*`unit`*`)`\"
-
-    - Cron expressions - \"`cron(`*`fields`*`)`\"
+    - At expressions - "`at(yyyy-mm-ddThh:mm:ss)`"
+    - Rate expressions - "`rate(value unit)`"
+    - Cron expressions - "`cron(fields)`"
 
     At expressions are useful for one-time schedules. Cron expressions are
     useful for scheduled actions that run periodically at a specified date
@@ -4641,8 +3984,7 @@ class PutScheduledActionInputDict(TypedDict, total=False):
     At and cron expressions use Universal Coordinated Time (UTC) by default.
 
     The cron format consists of six fields separated by white spaces:
-    [Minutes] [Hours] [Day_of_Month] [Month] [Day_of_Week]
-    [Year].
+    [Minutes] [Hours] [Day_of_Month] [Month] [Day_of_Week] [Year].
 
     For rate expressions, *value* is a positive integer and *unit* is
     `minute` | `minutes` | `hour` | `hours` | `day` | `days`.
@@ -4659,7 +4001,8 @@ class PutScheduledActionInputDict(TypedDict, total=False):
 
     Valid values are the canonical names of the IANA time zones supported by
     Joda-Time (such as `Etc/GMT+9` or `Pacific/Tahiti`). For more
-    information, see <https://www.joda.org/joda-time/timezones.html>.
+    information, see
+    [https://www.joda.org/joda-time/timezones.html](https://www.joda.org/joda-time/timezones.html).
     """
     scheduled_action_name: Required[str]
     """
@@ -4674,79 +4017,60 @@ class PutScheduledActionInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -4757,76 +4081,53 @@ class PutScheduledActionInputDict(TypedDict, total=False):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -4873,79 +4174,60 @@ class RegisterScalableTargetInput(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -4956,76 +4238,53 @@ class RegisterScalableTargetInput(_SerdeShape):
     consists of the service namespace, resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -5039,23 +4298,14 @@ class RegisterScalableTargetInput(_SerdeShape):
     For the following resources, the minimum value allowed is 0.
 
     - AppStream 2.0 fleets
-
     - Aurora DB clusters
-
     - ECS services
-
     - EMR clusters
-
     - Lambda provisioned concurrency
-
     - SageMaker endpoint variants
-
     - SageMaker inference components
-
     - SageMaker serverless endpoint provisioned concurrency
-
     - Spot Fleets
-
     - custom resources
 
     It's strongly recommended that you specify a value greater than 0. A
@@ -5110,11 +4360,9 @@ class RegisterScalableTargetInput(_SerdeShape):
     - For `DynamicScalingInSuspended`, while a suspension is in effect, all
       scale-in activities that are triggered by a scaling policy are
       suspended.
-
     - For `DynamicScalingOutSuspended`, while a suspension is in effect, all
       scale-out activities that are triggered by a scaling policy are
       suspended.
-
     - For `ScheduledScalingSuspended`, while a suspension is in effect, all
       scaling activities that involve scheduled actions are suspended.
 
@@ -5155,79 +4403,60 @@ class RegisterScalableTargetInputDict(TypedDict, total=False):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -5238,76 +4467,53 @@ class RegisterScalableTargetInputDict(TypedDict, total=False):
     consists of the service namespace, resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -5321,23 +4527,14 @@ class RegisterScalableTargetInputDict(TypedDict, total=False):
     For the following resources, the minimum value allowed is 0.
 
     - AppStream 2.0 fleets
-
     - Aurora DB clusters
-
     - ECS services
-
     - EMR clusters
-
     - Lambda provisioned concurrency
-
     - SageMaker endpoint variants
-
     - SageMaker inference components
-
     - SageMaker serverless endpoint provisioned concurrency
-
     - Spot Fleets
-
     - custom resources
 
     It's strongly recommended that you specify a value greater than 0. A
@@ -5392,11 +4589,9 @@ class RegisterScalableTargetInputDict(TypedDict, total=False):
     - For `DynamicScalingInSuspended`, while a suspension is in effect, all
       scale-in activities that are triggered by a scaling policy are
       suspended.
-
     - For `DynamicScalingOutSuspended`, while a suspension is in effect, all
       scale-out activities that are triggered by a scaling policy are
       suspended.
-
     - For `ScheduledScalingSuspended`, while a suspension is in effect, all
       scaling activities that involve scheduled actions are suspended.
 
@@ -5506,79 +4701,60 @@ class ScalableTarget(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -5589,76 +4765,53 @@ class ScalableTarget(_SerdeShape):
     consists of the service namespace, resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -5753,79 +4906,60 @@ class ScalingActivity(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -5836,76 +4970,53 @@ class ScalingActivity(_SerdeShape):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -5971,79 +5082,60 @@ class ScalingPolicy(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -6054,76 +5146,53 @@ class ScalingPolicy(_SerdeShape):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -6133,12 +5202,12 @@ class ScalingPolicy(_SerdeShape):
 
     The following policy types are supported:
 
-    `TargetTrackingScaling`---Not supported for Amazon EMR
+    `TargetTrackingScaling`—Not supported for Amazon EMR
 
-    `StepScaling`---Not supported for DynamoDB, Amazon Comprehend, Lambda,
+    `StepScaling`—Not supported for DynamoDB, Amazon Comprehend, Lambda,
     Amazon Keyspaces, Amazon MSK, Amazon ElastiCache, or Neptune.
 
-    `PredictiveScaling`---Only supported for Amazon ECS
+    `PredictiveScaling`—Only supported for Amazon ECS
     """
     step_scaling_policy_configuration: StepScalingPolicyConfiguration | None = ...
     """A step scaling policy."""
@@ -6172,12 +5241,9 @@ class ScheduledAction(_SerdeShape):
     """
     The schedule for this action. The following formats are supported:
 
-    - At expressions -
-      \"`at(`*`yyyy`*`-`*`mm`*`-`*`dd`*`T`*`hh`*`:`*`mm`*`:`*`ss`*`)`\"
-
-    - Rate expressions - \"`rate(`*`value`*` `*`unit`*`)`\"
-
-    - Cron expressions - \"`cron(`*`fields`*`)`\"
+    - At expressions - "`at(yyyy-mm-ddThh:mm:ss)`"
+    - Rate expressions - "`rate(value unit)`"
+    - Cron expressions - "`cron(fields)`"
 
     At expressions are useful for one-time schedules. Cron expressions are
     useful for scheduled actions that run periodically at a specified date
@@ -6187,8 +5253,7 @@ class ScheduledAction(_SerdeShape):
     At and cron expressions use Universal Coordinated Time (UTC) by default.
 
     The cron format consists of six fields separated by white spaces:
-    [Minutes] [Hours] [Day_of_Month] [Month] [Day_of_Week]
-    [Year].
+    [Minutes] [Hours] [Day_of_Month] [Month] [Day_of_Week] [Year].
 
     For rate expressions, *value* is a positive integer and *unit* is
     `minute` | `minutes` | `hour` | `hours` | `day` | `days`.
@@ -6210,79 +5275,60 @@ class ScheduledAction(_SerdeShape):
     - ECS service - The resource type is `service` and the unique identifier
       is the cluster name and service name. Example:
       `service/my-cluster/my-service`.
-
     - Spot Fleet - The resource type is `spot-fleet-request` and the unique
       identifier is the Spot Fleet request ID. Example:
       `spot-fleet-request/sfr-73fbd2ce-aa30-494c-8788-1cee4EXAMPLE`.
-
     - EMR cluster - The resource type is `instancegroup` and the unique
       identifier is the cluster ID and instance group ID. Example:
       `instancegroup/j-2EEZNYKUA1NTV/ig-1791Y4E1L8YI0`.
-
     - AppStream 2.0 fleet - The resource type is `fleet` and the unique
       identifier is the fleet name. Example: `fleet/sample-fleet`.
-
     - DynamoDB table - The resource type is `table` and the unique
       identifier is the table name. Example: `table/my-table`.
-
     - DynamoDB global secondary index - The resource type is `index` and the
       unique identifier is the index name. Example:
       `table/my-table/index/my-table-index`.
-
     - Aurora DB cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:my-db-cluster`.
-
     - SageMaker endpoint variant - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - Custom resources are not supported with a resource type. This
       parameter must specify the `OutputValue` from the CloudFormation
       template stack used to access the resources. The unique identifier is
       defined by the service provider. More information is available in our
       [GitHub
       repository](https://github.com/aws/aws-auto-scaling-custom-resource).
-
     - Amazon Comprehend document classification endpoint - The resource type
       and unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:document-classifier-endpoint/EXAMPLE`.
     - Amazon Comprehend entity recognizer endpoint - The resource type and
       unique identifier are specified using the endpoint ARN. Example:
-      `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
-
+    `arn:aws:comprehend:us-west-2:123456789012:entity-recognizer-endpoint/EXAMPLE`.
     - Lambda provisioned concurrency - The resource type is `function` and
       the unique identifier is the function name with a function version or
       alias name suffix that is not `$LATEST`. Example:
       `function:my-function:prod` or `function:my-function:1`.
-
     - Amazon Keyspaces table - The resource type is `table` and the unique
       identifier is the table name. Example:
       `keyspace/mykeyspace/table/mytable`.
-
     - Amazon MSK cluster - The resource type and unique identifier are
       specified using the cluster ARN. Example:
-      `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
-
+    `arn:aws:kafka:us-east-1:123456789012:cluster/demo-cluster-1/6357e0b2-0e6a-4b86-a0b4-70df934c2e31-5`.
     - Amazon ElastiCache replication group - The resource type is
       `replication-group` and the unique identifier is the replication group
       name. Example: `replication-group/mycluster`.
-
     - Amazon ElastiCache cache cluster - The resource type is
       `cache-cluster` and the unique identifier is the cache cluster name.
       Example: `cache-cluster/mycluster`.
-
     - Neptune cluster - The resource type is `cluster` and the unique
       identifier is the cluster name. Example: `cluster:mycluster`.
-
     - SageMaker serverless endpoint - The resource type is `variant` and the
       unique identifier is the resource ID. Example:
       `endpoint/my-end-point/variant/KMeansClustering`.
-
     - SageMaker inference component - The resource type is
       `inference-component` and the unique identifier is the resource ID.
       Example: `inference-component/my-inference-component`.
-
     - Pool of WorkSpaces - The resource type is `workspacespool` and the
       unique identifier is the pool ID. Example:
       `workspacespool/wspool-123456`.
@@ -6293,76 +5339,53 @@ class ScheduledAction(_SerdeShape):
     resource type, and scaling property.
 
     - `ecs:service:DesiredCount` - The task count of an ECS service.
-
     - `elasticmapreduce:instancegroup:InstanceCount` - The instance count of
       an EMR Instance Group.
-
     - `ec2:spot-fleet-request:TargetCapacity` - The target capacity of a
       Spot Fleet.
-
     - `appstream:fleet:DesiredCapacity` - The capacity of an AppStream 2.0
       fleet.
-
     - `dynamodb:table:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB table.
-
     - `dynamodb:table:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB table.
-
     - `dynamodb:index:ReadCapacityUnits` - The provisioned read capacity for
       a DynamoDB global secondary index.
-
     - `dynamodb:index:WriteCapacityUnits` - The provisioned write capacity
       for a DynamoDB global secondary index.
-
     - `rds:cluster:ReadReplicaCount` - The count of Aurora Replicas in an
       Aurora DB cluster. Available for Aurora MySQL-compatible edition and
       Aurora PostgreSQL-compatible edition.
-
     - `sagemaker:variant:DesiredInstanceCount` - The number of EC2 instances
       for a SageMaker model endpoint variant.
-
     - `custom-resource:ResourceType:Property` - The scalable dimension for a
       custom resource provided by your own application or service.
-
     - `comprehend:document-classifier-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend document
       classification endpoint.
-
     - `comprehend:entity-recognizer-endpoint:DesiredInferenceUnits` - The
       number of inference units for an Amazon Comprehend entity recognizer
       endpoint.
-
     - `lambda:function:ProvisionedConcurrency` - The provisioned concurrency
       for a Lambda function.
-
     - `cassandra:table:ReadCapacityUnits` - The provisioned read capacity
       for an Amazon Keyspaces table.
-
     - `cassandra:table:WriteCapacityUnits` - The provisioned write capacity
       for an Amazon Keyspaces table.
-
     - `kafka:broker-storage:VolumeSize` - The provisioned volume size (in
       GiB) for brokers in an Amazon MSK cluster.
-
     - `elasticache:cache-cluster:Nodes` - The number of nodes for an Amazon
       ElastiCache cache cluster.
-
     - `elasticache:replication-group:NodeGroups` - The number of node groups
       for an Amazon ElastiCache replication group.
-
     - `elasticache:replication-group:Replicas` - The number of replicas per
       node group for an Amazon ElastiCache replication group.
-
     - `neptune:cluster:ReadReplicaCount` - The count of read replicas in an
       Amazon Neptune DB cluster.
-
     - `sagemaker:variant:DesiredProvisionedConcurrency` - The provisioned
       concurrency for a SageMaker serverless endpoint.
-
     - `sagemaker:inference-component:DesiredCopyCount` - The number of
       copies across an endpoint for a SageMaker inference component.
-
     - `workspaces:workspacespool:DesiredUserSessions` - The number of user
       sessions for the WorkSpaces in the pool.
     """
@@ -6413,7 +5436,6 @@ class StepAdjustment(_SerdeShape):
     - To initiate the adjustment when the metric is greater than or equal to
       50 and less than 60, specify a lower bound of `0` and an upper bound
       of `10`.
-
     - To initiate the adjustment when the metric is greater than 40 and less
       than or equal to 50, specify a lower bound of `-10` and an upper bound
       of `0`.
@@ -6421,15 +5443,12 @@ class StepAdjustment(_SerdeShape):
     There are a few rules for the step adjustments for your step policy:
 
     - The ranges of your step adjustments can't overlap or have a gap.
-
     - At most one step adjustment can have a null lower bound. If one step
       adjustment has a negative lower bound, then there must be a step
       adjustment with a null lower bound.
-
     - At most one step adjustment can have a null upper bound. If one step
       adjustment has a positive upper bound, then there must be a step
       adjustment with a null upper bound.
-
     - The upper and lower bound can't be null in the same step adjustment.
     """
 
@@ -6990,15 +6009,15 @@ class TargetTrackingScalingPolicyConfiguration(_SerdeShape):
     """
     The target value for the metric. Although this property accepts numbers
     of type Double, it won't accept values that are either too small or too
-    large. Values must be in the range of -2^360 to 2^360. The value must
-    be a valid number based on the choice of metric. For example, if the
-    metric is CPU utilization, then the target value is a percent value that
+    large. Values must be in the range of -2^360 to 2^360. The value must be
+    a valid number based on the choice of metric. For example, if the metric
+    is CPU utilization, then the target value is a percent value that
     represents how much of the CPU can be used before scaling out.
 
     Note:
         If the scaling policy specifies the `ALBRequestCountPerTarget`
-        predefined metric, specify the target utilization as the optimal average
-        request count per target during any one-minute interval.
+        predefined metric, specify the target utilization as the optimal
+        average request count per target during any one-minute interval.
     """
     predefined_metric_specification: PredefinedMetricSpecification | None = ...
     """
@@ -7043,15 +6062,15 @@ class TargetTrackingScalingPolicyConfigurationDict(TypedDict, total=False):
     """
     The target value for the metric. Although this property accepts numbers
     of type Double, it won't accept values that are either too small or too
-    large. Values must be in the range of -2^360 to 2^360. The value must
-    be a valid number based on the choice of metric. For example, if the
-    metric is CPU utilization, then the target value is a percent value that
+    large. Values must be in the range of -2^360 to 2^360. The value must be
+    a valid number based on the choice of metric. For example, if the metric
+    is CPU utilization, then the target value is a percent value that
     represents how much of the CPU can be used before scaling out.
 
     Note:
         If the scaling policy specifies the `ALBRequestCountPerTarget`
-        predefined metric, specify the target utilization as the optimal average
-        request count per target during any one-minute interval.
+        predefined metric, specify the target utilization as the optimal
+        average request count per target during any one-minute interval.
     """
     predefined_metric_specification: (
         PredefinedMetricSpecification | PredefinedMetricSpecificationDict | None

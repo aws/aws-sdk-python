@@ -32,7 +32,7 @@ _as = "associating"
 _ass = "associated"
 _di = "disassociating"
 _dis = "disassociated"
-_As = "Associations"
+_SIu = "SubnetId"
 _OIw = "OwnerId"
 _oI = "ownerId"
 _C = "Code"
@@ -44,7 +44,6 @@ _sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
 _VI = "VpcId"
-_vI = "vpcId"
 _er = "error"
 _dRr = "dryRun"
 _CB = "CidrBlock"
@@ -56,6 +55,7 @@ _F = "From"
 _fr = "from"
 _To = "To"
 _to = "to"
+_Ci = "Cidr"
 _egr = "egress"
 _pR = "portRange"
 _P = "Protocol"
@@ -69,7 +69,6 @@ _aZ = "availabilityZone"
 _AZI = "AvailabilityZoneId"
 _aZI = "availabilityZoneId"
 _II = "InstanceId"
-_RTo = "RouteTable"
 _Sub = "Subnet"
 _Des = "Description"
 _stan = "standard"
@@ -83,13 +82,10 @@ _desc = "description"
 _OA = "OutpostArn"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _af = "association_failed"
 _af_ = "association-failed"
 _KKI = "KmsKeyId"
 _SIn = "SnapshotId"
-_RTIo = "RouteTableId"
-_rTIo = "routeTableId"
 _GIr = "GroupId"
 _df_ = "disassociation_failed"
 _df__ = "disassociation-failed"
@@ -123,6 +119,7 @@ _iu_ = "in-use"
 _oAu = "outpostArn"
 _STs = "SseType"
 _sTs = "sseType"
+_RTes = "ReservationType"
 _Ty = "Type"
 _ty = "type"
 _IN = "Ipv6Native"
@@ -166,16 +163,7 @@ _ITC = "IcmpTypeCode"
 _all = "allow"
 _deny = "deny"
 _iTC = "icmpTypeCode"
-_ASsso = "AssociationSet"
-_aSss = "associationSet"
 _OK = "ObjectKey"
-_RL = "RouteList"
-_PVro = "PropagatingVgws"
-_PVS = "PropagatingVgwSet"
-_pVS = "propagatingVgwSet"
-_Rout = "Routes"
-_RSout = "RouteSet"
-_rSou = "routeSet"
 _SNT = "SecondaryNetworkType"
 _rdma = "rdma"
 _ve__ = "virtual_edge"
@@ -352,6 +340,16 @@ _cCSRomama = "com.amazonaws.ec2#CreateSubnetRequest"
 _CSOrea = "CreateSubnetOutput"
 _cCSRomamaz = "com.amazonaws.ec2#CreateSubnetResult"
 _CSreat = "CreateSubnet"
+_SCRT = "SubnetCidrReservationType"
+_expl = "explicit"
+_CSCRI = "CreateSubnetCidrReservationInput"
+_cCSCRR = "com.amazonaws.ec2#CreateSubnetCidrReservationRequest"
+_SCRIu = "SubnetCidrReservationId"
+_SCRu = "SubnetCidrReservation"
+_CSCRO = "CreateSubnetCidrReservationOutput"
+_cCSCRRo = "com.amazonaws.ec2#CreateSubnetCidrReservationResult"
+_sCRu = "subnetCidrReservation"
+_CSCR = "CreateSubnetCidrReservation"
 _SISe = "SecondaryInterfaceStatus"
 
 SNAPSHOT_LOCATION_ENUM: StaticSchema = (
@@ -361,32 +359,6 @@ SNAPSHOT_LOCATION_ENUM: StaticSchema = (
     0,
     (_REGIONAL, _LOCAL),
     ((-1, {_sV: _regi}), (-1, {_sV: _lo})),
-)
-
-ROUTE_LIST: StaticSchema = (
-    16,
-    n0,
-    _RL,
-    0,
-    (_me,),
-    ((lambda: schemas.ROUTE, {_sN: _i}),),
-)
-
-ROUTE_TABLE: StaticSchema = (
-    18,
-    n0,
-    _RTo,
-    0,
-    (_As, _PVro, _RTIo, _Rout, _Tag, _VI, _OIw),
-    (
-        (lambda: schemas.ROUTE_TABLE_ASSOCIATION_LIST, {_aQN: _ASsso, _sN: _aSss}),
-        (lambda: schemas.PROPAGATING_VGW_LIST, {_aQN: _PVS, _sN: _pVS}),
-        (lambda: schemas.STRING, {_aQN: _RTIo, _sN: _rTIo}),
-        (ROUTE_LIST, {_aQN: _RSout, _sN: _rSou}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-    ),
 )
 
 SECONDARY_NETWORK_TYPE: StaticSchema = (
@@ -768,7 +740,7 @@ CREATE_SECONDARY_NETWORK_ACL_ENTRIES_INPUT: StaticSchema = (
     (_DR, _Ent, _SNAI),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (SECONDARY_NETWORK_ACL_ENTRY_REQUEST_LIST, {_sN: _Entr, _sO: None, _smi: None}),
+        (SECONDARY_NETWORK_ACL_ENTRY_REQUEST_LIST, {_sO: None, _sN: _Entr, _smi: None}),
         (SECONDARY_NETWORK_ACL_ID, {_sO: None, _smi: None}),
     ),
 )
@@ -1000,7 +972,7 @@ CREATE_SECURITY_GROUP_INPUT: StaticSchema = (
     {_sSI: _cCSGR, _sm: None},
     (_Des, _GN, _VI, _TSa, _DR),
     (
-        (lambda: schemas.STRING, {_sN: _GD, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _sN: _GD, _smi: None}),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.VPC_ID, 0),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
@@ -1258,7 +1230,7 @@ CREATE_SPOT_DATAFEED_SUBSCRIPTION_INPUT: StaticSchema = (
     (_DR, _Bu, _Pre),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.STRING, {_aQN: _Bu, _sN: _buc, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _Bu, _sO: None, _sN: _buc, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _Pre, _sN: _pre}),
     ),
 )
@@ -1410,6 +1382,52 @@ CREATE_SUBNET: StaticOperationSchema = (
     CREATE_SUBNET_OUTPUT,
     (),
 )
+
+SUBNET_CIDR_RESERVATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _SCRT,
+    0,
+    (_pre, _expl),
+    ((-1, {_sV: _pre}), (-1, {_sV: _expl})),
+)
+
+CREATE_SUBNET_CIDR_RESERVATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CSCRI,
+    {_sSI: _cCSCRR, _sm: None},
+    (_SIu, _Ci, _RTes, _Des, _DR, _TSa),
+    (
+        (lambda: schemas.SUBNET_ID, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (SUBNET_CIDR_RESERVATION_TYPE, {_sO: None, _smi: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+    ),
+)
+
+CREATE_SUBNET_CIDR_RESERVATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSCRO,
+    {_sSI: _cCSCRRo, _smit: None},
+    (_SCRu,),
+    ((lambda: schemas.SUBNET_CIDR_RESERVATION, {_aQN: _SCRu, _sN: _sCRu}),),
+)
+
+CREATE_SUBNET_CIDR_RESERVATION: StaticOperationSchema = (
+    23,
+    n0,
+    _CSCR,
+    0,
+    CREATE_SUBNET_CIDR_RESERVATION_INPUT,
+    CREATE_SUBNET_CIDR_RESERVATION_OUTPUT,
+    (),
+)
+
+SUBNET_CIDR_RESERVATION_ID: StaticSchema = (3, n0, _SCRIu, 0)
 
 SECONDARY_INTERFACE_STATUS: StaticSchema = (
     14,

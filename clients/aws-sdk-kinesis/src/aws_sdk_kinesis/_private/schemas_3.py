@@ -163,9 +163,8 @@ _USWTI = "UpdateStreamWarmThroughputInput"
 _USWTO = "UpdateStreamWarmThroughputOutput"
 _USWT = "UpdateStreamWarmThroughput"
 _K_ = "Kinesis_20131202"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 REGISTER_STREAM_CONSUMER_INPUT: StaticSchema = (
@@ -1211,9 +1210,7 @@ KINESIS_20131202: StaticSchema = (
     n0,
     _K_,
     {
-        _a: MappingProxyType({"name": "kinesis"}),
-        _a_: MappingProxyType({"http": ("http/1.1", "h2"), "eventStreamHttp": ("h2",)}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Kinesis",
                 "arnNamespace": "kinesis",
@@ -1222,6 +1219,7 @@ KINESIS_20131202: StaticSchema = (
                 "endpointPrefix": "kinesis",
             }
         ),
+        _a_: MappingProxyType({"http": ("http/1.1", "h2"), "eventStreamHttp": ("h2",)}),
         _sN: MappingProxyType({"uri": "http://kinesis.amazonaws.com/doc/2013-12-02"}),
     },
 )

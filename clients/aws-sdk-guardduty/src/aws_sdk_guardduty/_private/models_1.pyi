@@ -783,9 +783,8 @@ class GetInvestigationInput(_SerdeShape):
     The format in which to return the investigation summary. Possible
     values:
 
-    - `STRING` -- (Default) Returns the summary as text in `Summary`.
-
-    - `STRUCTURED` -- Returns a typed summary in `SummaryData`.
+    - `STRING` – (Default) Returns the summary as text in `Summary`.
+    - `STRUCTURED` – Returns a typed summary in `SummaryData`.
 
     GuardDuty returns a summary only when the investigation status is
     `COMPLETED`.
@@ -811,9 +810,8 @@ class GetInvestigationInputDict(TypedDict, total=False):
     The format in which to return the investigation summary. Possible
     values:
 
-    - `STRING` -- (Default) Returns the summary as text in `Summary`.
-
-    - `STRUCTURED` -- Returns a typed summary in `SummaryData`.
+    - `STRING` – (Default) Returns the summary as text in `Summary`.
+    - `STRUCTURED` – Returns a typed summary in `SummaryData`.
 
     GuardDuty returns a summary only when the investigation status is
     `COMPLETED`.
@@ -1013,7 +1011,8 @@ class GetMalwareScanOutput(_SerdeShape):
     The unique detector ID of the administrator account that the request is
     associated with. If the account is an administrator, the
     `AdminDetectorId` will be the same as the one used for
-    `DetectorId. If the customer is not a GuardDuty customer, this field will not be present.`.
+    `DetectorId. If the customer is not a GuardDuty customer, this field
+    will not be present.`.
 
     To find the `detectorId` in the current Region, see the Settings page in
     the GuardDuty console, or run the
@@ -2059,16 +2058,12 @@ class InvestigationFilterCriteria(_SerdeShape):
     match. When you specify more than one attribute, an investigation must
     match the conditions for every attribute. Valid attributes and values:
 
-    - `STATUS` -- `RUNNING`, `COMPLETED`, and `FAILED`.
-
-    - `RISK_LEVEL` -- `Info`, `Low`, `Medium`, `High`, and `Critical`.
-
-    - `CONFIDENCE` -- `Unknown`, `Low`, `Medium`, and `High`.
-
-    - `FINDING_ID` -- A finding ID, which is 32 lowercase hexadecimal
+    - `STATUS` – `RUNNING`, `COMPLETED`, and `FAILED`.
+    - `RISK_LEVEL` – `Info`, `Low`, `Medium`, `High`, and `Critical`.
+    - `CONFIDENCE` – `Unknown`, `Low`, `Medium`, and `High`.
+    - `FINDING_ID` – A finding ID, which is 32 lowercase hexadecimal
       characters.
-
-    - `INVESTIGATION_TYPE` -- `FINDING`, `ACCOUNT`, and `ORGANIZATION`.
+    - `INVESTIGATION_TYPE` – `FINDING`, `ACCOUNT`, and `ORGANIZATION`.
 
     Values are case sensitive. GuardDuty sets the risk level, confidence,
     and investigation type of an investigation only when the investigation
@@ -2087,16 +2082,12 @@ class InvestigationFilterCriteriaDict(TypedDict, total=False):
     match. When you specify more than one attribute, an investigation must
     match the conditions for every attribute. Valid attributes and values:
 
-    - `STATUS` -- `RUNNING`, `COMPLETED`, and `FAILED`.
-
-    - `RISK_LEVEL` -- `Info`, `Low`, `Medium`, `High`, and `Critical`.
-
-    - `CONFIDENCE` -- `Unknown`, `Low`, `Medium`, and `High`.
-
-    - `FINDING_ID` -- A finding ID, which is 32 lowercase hexadecimal
+    - `STATUS` – `RUNNING`, `COMPLETED`, and `FAILED`.
+    - `RISK_LEVEL` – `Info`, `Low`, `Medium`, `High`, and `Critical`.
+    - `CONFIDENCE` – `Unknown`, `Low`, `Medium`, and `High`.
+    - `FINDING_ID` – A finding ID, which is 32 lowercase hexadecimal
       characters.
-
-    - `INVESTIGATION_TYPE` -- `FINDING`, `ACCOUNT`, and `ORGANIZATION`.
+    - `INVESTIGATION_TYPE` – `FINDING`, `ACCOUNT`, and `ORGANIZATION`.
 
     Values are case sensitive. GuardDuty sets the risk level, confidence,
     and investigation type of an investigation only when the investigation
@@ -2217,23 +2208,19 @@ class InvestigationRecord(_SerdeShape):
     """
     The type of the record. Possible values:
 
-    - `UPDATE` -- A progress milestone, such as the request that started the
+    - `UPDATE` – A progress milestone, such as the request that started the
       investigation or a response from GuardDuty.
-
-    - `FETCH` -- Data that GuardDuty retrieved for the investigation, such
-      as a finding, a detector configuration, or a list of your member
+    - `FETCH` – Data that GuardDuty retrieved for the investigation, such as
+      a finding, a detector configuration, or a list of your member
       accounts. The record includes what GuardDuty requested and what it
       received.
-
-    - `OBSERVATION` -- A fact that GuardDuty noted about your environment,
+    - `OBSERVATION` – A fact that GuardDuty noted about your environment,
       such as the affected resource, the activity on that resource, or your
       detection coverage.
-
-    - `ANALYSIS` -- An assessment that GuardDuty derived from the data, such
+    - `ANALYSIS` – An assessment that GuardDuty derived from the data, such
       as a threat assessment, a comparison against normal behavior, or a
       process lineage.
-
-    - `METADATA` -- Operational details about the investigation itself, such
+    - `METADATA` – Operational details about the investigation itself, such
       as how long the investigation took.
     """
     title: str | None = ...
@@ -2327,12 +2314,10 @@ class InvestigationScope(_SerdeShape):
     """
     The type of investigation. Possible values:
 
-    - `FINDING` -- An investigation of a specific GuardDuty finding.
-
-    - `ACCOUNT` -- An investigation of the threat posture of an Amazon Web
+    - `FINDING` – An investigation of a specific GuardDuty finding.
+    - `ACCOUNT` – An investigation of the threat posture of an Amazon Web
       Services account.
-
-    - `ORGANIZATION` -- An investigation of your organization's threat
+    - `ORGANIZATION` – An investigation of your organization's threat
       posture.
     """
     finding_id: str | None = ...
@@ -2548,8 +2533,8 @@ class InviteMembersInput(_SerdeShape):
     """
     message: str | None = ...
     """
-    The invitation message that you want to send to the accounts that
-    you're inviting to GuardDuty as members.
+    The invitation message that you want to send to the accounts that you're
+    inviting to GuardDuty as members.
     """
 
 class InviteMembersInputDict(TypedDict, total=False):
@@ -2578,8 +2563,8 @@ class InviteMembersInputDict(TypedDict, total=False):
     """
     message: str | None
     """
-    The invitation message that you want to send to the accounts that
-    you're inviting to GuardDuty as members.
+    The invitation message that you want to send to the accounts that you're
+    inviting to GuardDuty as members.
     """
 
 @dataclass(kw_only=True)
@@ -3471,7 +3456,8 @@ class ListFindingsInput(_SerdeShape):
 
     - resource.instanceDetails.networkInterfaces.ipv6Addresses
 
-    - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
+    -
+    resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
 
     - resource.instanceDetails.networkInterfaces.publicDnsName
 
@@ -3521,13 +3507,16 @@ class ListFindingsInput(_SerdeShape):
 
     - service.action.networkConnectionAction.protocol
 
-    - service.action.networkConnectionAction.remoteIpDetails.country.countryName
+    -
+    service.action.networkConnectionAction.remoteIpDetails.country.countryName
 
     - service.action.networkConnectionAction.remoteIpDetails.ipAddressV4
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.asn
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.asn
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
 
     - service.action.networkConnectionAction.remotePortDetails.port
 
@@ -3536,9 +3525,8 @@ class ListFindingsInput(_SerdeShape):
     - service.archived
 
       When this attribute is set to 'true', only archived findings are
-      listed. When it's set to 'false', only unarchived findings are
-      listed. When this attribute is not set, all existing findings are
-      listed.
+      listed. When it's set to 'false', only unarchived findings are listed.
+      When this attribute is not set, all existing findings are listed.
 
     - service.ebsVolumeScanDetails.scanId
 
@@ -3611,7 +3599,8 @@ class ListFindingsInputDict(TypedDict, total=False):
 
     - resource.instanceDetails.networkInterfaces.ipv6Addresses
 
-    - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
+    -
+    resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
 
     - resource.instanceDetails.networkInterfaces.publicDnsName
 
@@ -3661,13 +3650,16 @@ class ListFindingsInputDict(TypedDict, total=False):
 
     - service.action.networkConnectionAction.protocol
 
-    - service.action.networkConnectionAction.remoteIpDetails.country.countryName
+    -
+    service.action.networkConnectionAction.remoteIpDetails.country.countryName
 
     - service.action.networkConnectionAction.remoteIpDetails.ipAddressV4
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.asn
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.asn
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
 
     - service.action.networkConnectionAction.remotePortDetails.port
 
@@ -3676,9 +3668,8 @@ class ListFindingsInputDict(TypedDict, total=False):
     - service.archived
 
       When this attribute is set to 'true', only archived findings are
-      listed. When it's set to 'false', only unarchived findings are
-      listed. When this attribute is not set, all existing findings are
-      listed.
+      listed. When it's set to 'false', only unarchived findings are listed.
+      When this attribute is not set, all existing findings are listed.
 
     - service.ebsVolumeScanDetails.scanId
 
@@ -4276,8 +4267,8 @@ class ListMembersInput(_SerdeShape):
     members (including members who haven't been invited yet or have been
     disassociated). Member accounts must have been previously associated
     with the GuardDuty administrator account using
-    [`Create Members`](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_CreateMembers.html)
-    .
+    [`Create
+    Members`](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_CreateMembers.html).
     """
 
 class ListMembersInputDict(TypedDict, total=False):
@@ -4310,8 +4301,8 @@ class ListMembersInputDict(TypedDict, total=False):
     members (including members who haven't been invited yet or have been
     disassociated). Member accounts must have been previously associated
     with the GuardDuty administrator account using
-    [`Create Members`](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_CreateMembers.html)
-    .
+    [`Create
+    Members`](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_CreateMembers.html).
     """
 
 @dataclass(kw_only=True)
@@ -4323,8 +4314,8 @@ class ListMembersOutput(_SerdeShape):
     A list of members.
 
     Note:
-        The values for `email` and `invitedAt` are available only if the member
-        accounts are added by invitation.
+        The values for `email` and `invitedAt` are available only if the
+        member accounts are added by invitation.
     """
     next_token: str | None = ...
     """
@@ -5837,12 +5828,10 @@ class OrganizationFeatureConfigurationResult(_SerdeShape):
 
     - `NEW`: Indicates that when a new account joins the organization, they
       will have the feature enabled automatically.
-
     - `ALL`: Indicates that all accounts in the organization have the
       feature enabled automatically. This includes `NEW` accounts that join
       the organization and accounts that may have been suspended or removed
       from the organization in GuardDuty.
-
     - `NONE`: Indicates that the feature will not be automatically enabled
       for any account in the organization. In this case, each account will
       be managed individually by the administrator.

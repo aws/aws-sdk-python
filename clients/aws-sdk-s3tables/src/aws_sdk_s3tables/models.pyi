@@ -14,6 +14,322 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "BadRequestException",
+    "COMPLETE_TABLE_MIGRATION",
+    "CREATE_NAMESPACE",
+    "CREATE_TABLE",
+    "CREATE_TABLE_BUCKET",
+    "ChannelErrorCode",
+    "ChannelState",
+    "ChecksumAlgorithm",
+    "CompleteTableMigrationInput",
+    "CompleteTableMigrationOutput",
+    "CompressionCodec",
+    "ConflictException",
+    "CreateNamespaceInput",
+    "CreateNamespaceOutput",
+    "CreateTableBucketInput",
+    "CreateTableBucketOutput",
+    "CreateTableInput",
+    "CreateTableOutput",
+    "DELETE_NAMESPACE",
+    "DELETE_STORAGE_LENS_CONFIGURATION",
+    "DELETE_TABLE",
+    "DELETE_TABLE_BUCKET",
+    "DELETE_TABLE_BUCKET_ENCRYPTION",
+    "DELETE_TABLE_BUCKET_METRICS_CONFIGURATION",
+    "DELETE_TABLE_BUCKET_POLICY",
+    "DELETE_TABLE_BUCKET_REPLICATION",
+    "DELETE_TABLE_POLICY",
+    "DELETE_TABLE_REPLICATION",
+    "DISASSOCIATE_TABLE_REPLICATION",
+    "DataFileFormat",
+    "DataMigrationOverview",
+    "DataMigrationSettings",
+    "DeleteNamespaceInput",
+    "DeleteNamespaceOutput",
+    "DeleteStorageLensConfigurationInput",
+    "DeleteStorageLensConfigurationOutput",
+    "DeleteTableBucketEncryptionInput",
+    "DeleteTableBucketEncryptionOutput",
+    "DeleteTableBucketInput",
+    "DeleteTableBucketMetricsConfigurationInput",
+    "DeleteTableBucketMetricsConfigurationOutput",
+    "DeleteTableBucketOutput",
+    "DeleteTableBucketPolicyInput",
+    "DeleteTableBucketPolicyOutput",
+    "DeleteTableBucketReplicationInput",
+    "DeleteTableBucketReplicationOutput",
+    "DeleteTableInput",
+    "DeleteTableOutput",
+    "DeleteTablePolicyInput",
+    "DeleteTablePolicyOutput",
+    "DeleteTableReplicationInput",
+    "DeleteTableReplicationOutput",
+    "DestinationTable",
+    "DisassociateTableReplicationInput",
+    "DisassociateTableReplicationOutput",
+    "EncryptionConfiguration",
+    "FindingCategory",
+    "ForbiddenException",
+    "GET_CHANNEL",
+    "GET_NAMESPACE",
+    "GET_STORAGE_LENS_CONFIGURATION",
+    "GET_TABLE",
+    "GET_TABLE_BUCKET",
+    "GET_TABLE_BUCKET_ENCRYPTION",
+    "GET_TABLE_BUCKET_LOGGING",
+    "GET_TABLE_BUCKET_MAINTENANCE_CONFIGURATION",
+    "GET_TABLE_BUCKET_METRICS_CONFIGURATION",
+    "GET_TABLE_BUCKET_POLICY",
+    "GET_TABLE_BUCKET_REPLICATION",
+    "GET_TABLE_BUCKET_STORAGE_CLASS",
+    "GET_TABLE_ENCRYPTION",
+    "GET_TABLE_MAINTENANCE_CONFIGURATION",
+    "GET_TABLE_MAINTENANCE_JOB_STATUS",
+    "GET_TABLE_METADATA_LOCATION",
+    "GET_TABLE_MIGRATION",
+    "GET_TABLE_POLICY",
+    "GET_TABLE_RECORD_EXPIRATION_CONFIGURATION",
+    "GET_TABLE_RECORD_EXPIRATION_JOB_STATUS",
+    "GET_TABLE_REPLICATION",
+    "GET_TABLE_REPLICATION_STATUS",
+    "GET_TABLE_STORAGE_CLASS",
+    "GetChannelInput",
+    "GetChannelOutput",
+    "GetNamespaceInput",
+    "GetNamespaceOutput",
+    "GetStorageLensConfigurationInput",
+    "GetStorageLensConfigurationOutput",
+    "GetTableBucketEncryptionInput",
+    "GetTableBucketEncryptionOutput",
+    "GetTableBucketInput",
+    "GetTableBucketLoggingInput",
+    "GetTableBucketLoggingOutput",
+    "GetTableBucketMaintenanceConfigurationInput",
+    "GetTableBucketMaintenanceConfigurationOutput",
+    "GetTableBucketMetricsConfigurationInput",
+    "GetTableBucketMetricsConfigurationOutput",
+    "GetTableBucketOutput",
+    "GetTableBucketPolicyInput",
+    "GetTableBucketPolicyOutput",
+    "GetTableBucketReplicationInput",
+    "GetTableBucketReplicationOutput",
+    "GetTableBucketStorageClassInput",
+    "GetTableBucketStorageClassOutput",
+    "GetTableEncryptionInput",
+    "GetTableEncryptionOutput",
+    "GetTableInput",
+    "GetTableMaintenanceConfigurationInput",
+    "GetTableMaintenanceConfigurationOutput",
+    "GetTableMaintenanceJobStatusInput",
+    "GetTableMaintenanceJobStatusOutput",
+    "GetTableMetadataLocationInput",
+    "GetTableMetadataLocationOutput",
+    "GetTableMigrationInput",
+    "GetTableMigrationOutput",
+    "GetTableOutput",
+    "GetTablePolicyInput",
+    "GetTablePolicyOutput",
+    "GetTableRecordExpirationConfigurationInput",
+    "GetTableRecordExpirationConfigurationOutput",
+    "GetTableRecordExpirationJobStatusInput",
+    "GetTableRecordExpirationJobStatusOutput",
+    "GetTableReplicationInput",
+    "GetTableReplicationOutput",
+    "GetTableReplicationStatusInput",
+    "GetTableReplicationStatusOutput",
+    "GetTableStorageClassInput",
+    "GetTableStorageClassOutput",
+    "GlueTableSource",
+    "IcebergCompactionSettings",
+    "IcebergCompactionStrategy",
+    "IcebergMetadata",
+    "IcebergNullOrder",
+    "IcebergPartitionField",
+    "IcebergPartitionSpec",
+    "IcebergSchema",
+    "IcebergSchemaV2",
+    "IcebergSnapshotManagementSettings",
+    "IcebergSortDirection",
+    "IcebergSortField",
+    "IcebergSortOrder",
+    "IcebergUnreferencedFileRemovalSettings",
+    "IncompatibleValuesPolicy",
+    "InternalServerErrorException",
+    "JobStatus",
+    "LIST_NAMESPACES",
+    "LIST_STORAGE_LENS_CONFIGURATIONS",
+    "LIST_TABLES",
+    "LIST_TABLE_BUCKETS",
+    "LIST_TABLE_MIGRATIONS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LastSuccessfulReplicatedUpdate",
+    "ListNamespacesInput",
+    "ListNamespacesOutput",
+    "ListStorageLensConfigurationsInput",
+    "ListStorageLensConfigurationsOutput",
+    "ListTableBucketsInput",
+    "ListTableBucketsOutput",
+    "ListTableMigrationsInput",
+    "ListTableMigrationsOutput",
+    "ListTablesInput",
+    "ListTablesOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LoggingEnabled",
+    "MaintenanceSettings",
+    "MaintenanceStatus",
+    "ManagedTableInformation",
+    "MethodNotAllowedException",
+    "MigrationCompactionSettings",
+    "MigrationFailureCode",
+    "MigrationFailureReason",
+    "MigrationOutputConfiguration",
+    "MigrationOutputOverview",
+    "MigrationPolicies",
+    "MigrationReportPrefixes",
+    "MigrationRequestedState",
+    "MigrationSnapshotManagementSettings",
+    "MigrationSourceType",
+    "MigrationState",
+    "MigrationStats",
+    "MigrationSummary",
+    "MigrationTableProperties",
+    "MigrationType",
+    "NamespaceSummary",
+    "NotFoundException",
+    "OpenTableFormat",
+    "PUT_ROWS",
+    "PUT_STORAGE_LENS_CONFIGURATION",
+    "PUT_TABLE_BUCKET_ENCRYPTION",
+    "PUT_TABLE_BUCKET_LOGGING",
+    "PUT_TABLE_BUCKET_MAINTENANCE_CONFIGURATION",
+    "PUT_TABLE_BUCKET_METRICS_CONFIGURATION",
+    "PUT_TABLE_BUCKET_POLICY",
+    "PUT_TABLE_BUCKET_REPLICATION",
+    "PUT_TABLE_BUCKET_STORAGE_CLASS",
+    "PUT_TABLE_MAINTENANCE_CONFIGURATION",
+    "PUT_TABLE_POLICY",
+    "PUT_TABLE_RECORD_EXPIRATION_CONFIGURATION",
+    "PUT_TABLE_REPLICATION",
+    "PartitionDateSource",
+    "PartitionedPrefix",
+    "PayloadFormat",
+    "PlanningStats",
+    "PutRowsInput",
+    "PutRowsOutput",
+    "PutStorageLensConfigurationInput",
+    "PutStorageLensConfigurationOutput",
+    "PutTableBucketEncryptionInput",
+    "PutTableBucketEncryptionOutput",
+    "PutTableBucketLoggingInput",
+    "PutTableBucketLoggingOutput",
+    "PutTableBucketMaintenanceConfigurationInput",
+    "PutTableBucketMaintenanceConfigurationOutput",
+    "PutTableBucketMetricsConfigurationInput",
+    "PutTableBucketMetricsConfigurationOutput",
+    "PutTableBucketPolicyInput",
+    "PutTableBucketPolicyOutput",
+    "PutTableBucketReplicationInput",
+    "PutTableBucketReplicationOutput",
+    "PutTableBucketStorageClassInput",
+    "PutTableBucketStorageClassOutput",
+    "PutTableMaintenanceConfigurationInput",
+    "PutTableMaintenanceConfigurationOutput",
+    "PutTablePolicyInput",
+    "PutTablePolicyOutput",
+    "PutTableRecordExpirationConfigurationInput",
+    "PutTableRecordExpirationConfigurationOutput",
+    "PutTableReplicationInput",
+    "PutTableReplicationOutput",
+    "RENAME_TABLE",
+    "RenameTableInput",
+    "RenameTableOutput",
+    "ReplicationDestination",
+    "ReplicationDestinationStatusModel",
+    "ReplicationInformation",
+    "ReplicationMetrics",
+    "ReplicationMetricsStatus",
+    "ReplicationStatus",
+    "ReportOverview",
+    "S3BucketDestination",
+    "SSEAlgorithm",
+    "START_TABLE_MIGRATION",
+    "SYNC_TABLE_MIGRATION",
+    "SchemaField",
+    "SchemaV2Field",
+    "SchemaV2FieldType",
+    "ServiceError",
+    "ServiceUnavailableException",
+    "SourceConfiguration",
+    "SourceConfigurationGlueTable",
+    "SourceConfigurationUnknown",
+    "StartTableMigrationInput",
+    "StartTableMigrationOutput",
+    "StorageClass",
+    "StorageClassConfiguration",
+    "StorageLensAwsOrg",
+    "StorageLensConfiguration",
+    "StorageLensConfigurationItem",
+    "StorageLensConfigurationSummary",
+    "StorageLensDataExport",
+    "StorageLensMetricsCategoryType",
+    "StorageLensOutputFormat",
+    "StorageLensOutputSchemaVersion",
+    "StorageLensScope",
+    "StorageLensTableDestination",
+    "SyncTableMigrationInput",
+    "SyncTableMigrationOutput",
+    "TAG_RESOURCE",
+    "TableBucketLoggingStatus",
+    "TableBucketMaintenanceConfigurationValue",
+    "TableBucketMaintenanceSettings",
+    "TableBucketMaintenanceSettingsIcebergUnreferencedFileRemoval",
+    "TableBucketMaintenanceSettingsUnknown",
+    "TableBucketMaintenanceType",
+    "TableBucketReplicationConfiguration",
+    "TableBucketReplicationRule",
+    "TableBucketSummary",
+    "TableBucketType",
+    "TableMaintenanceConfigurationValue",
+    "TableMaintenanceJobStatusValue",
+    "TableMaintenanceJobType",
+    "TableMaintenanceSettings",
+    "TableMaintenanceSettingsIcebergCompaction",
+    "TableMaintenanceSettingsIcebergSnapshotManagement",
+    "TableMaintenanceSettingsUnknown",
+    "TableMaintenanceType",
+    "TableMetadata",
+    "TableMetadataIceberg",
+    "TableMetadataUnknown",
+    "TableRecordExpirationConfigurationValue",
+    "TableRecordExpirationJobMetrics",
+    "TableRecordExpirationJobStatus",
+    "TableRecordExpirationSettings",
+    "TableRecordExpirationStatus",
+    "TableReplicationConfiguration",
+    "TableReplicationRule",
+    "TableSummary",
+    "TableType",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TargetObjectKeyFormat",
+    "TooManyRequestsException",
+    "UNTAG_RESOURCE",
+    "UPDATE_TABLE_METADATA_LOCATION",
+    "UPDATE_TABLE_MIGRATION",
+    "UnmatchedSourceFieldsPolicy",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateTableMetadataLocationInput",
+    "UpdateTableMetadataLocationOutput",
+    "UpdateTableMigrationInput",
+    "UpdateTableMigrationOutput",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -61,16 +377,13 @@ class ChannelErrorCode(UnknownEnumMixin, StrEnum):
     blocking a channel from committing rows to the table. The following
     values are possible:
 
-    - `kms_access_denied` -- Amazon S3 Tables doesn't have permission to
-      use the table's AWS Key Management Service (AWS KMS) key. To resolve
-      this error, update the key policy so that Amazon S3 Tables can use the
-      key.
-
-    - `kms_key_disabled` -- The table's AWS KMS key is disabled, pending
+    - `kms_access_denied` – Amazon S3 Tables doesn't have permission to use
+      the table's AWS Key Management Service (AWS KMS) key. To resolve this
+      error, update the key policy so that Amazon S3 Tables can use the key.
+    - `kms_key_disabled` – The table's AWS KMS key is disabled, pending
       deletion, or pending import. To resolve this error, enable the key,
       cancel its scheduled deletion, or import its key material.
-
-    - `kms_key_not_found` -- The table's AWS KMS key doesn't exist, for
+    - `kms_key_not_found` – The table's AWS KMS key doesn't exist, for
       example because the key was deleted. You can't recover a deleted key
       or change the encryption key of an existing table. To continue writing
       rows, create a table that uses a KMS key that exists, and write rows
@@ -86,9 +399,8 @@ class ChannelState(UnknownEnumMixin, StrEnum):
     Specifies the state of a channel. `GetChannel` returns one of the
     following values:
 
-    - `active` -- The channel is operating normally.
-
-    - `failing` -- The channel can't commit rows to the table because of an
+    - `active` – The channel is operating normally.
+    - `failing` – The channel can't commit rows to the table because of an
       error that requires your action. For details, see `errorCode` and
       `errorMessage` in the `GetChannel` response.
     """
@@ -102,13 +414,9 @@ class ChecksumAlgorithm(UnknownEnumMixin, StrEnum):
     payload. The following values are possible:
 
     - `CRC32`
-
     - `CRC32C`
-
     - `CRC64NVME`
-
     - `SHA1`
-
     - `SHA256`
     """
 
@@ -328,9 +636,9 @@ class CreateTableInput(_SerdeShape):
 
     Note:
         If you choose SSE-KMS encryption you must grant the S3 Tables
-        maintenance principal access to your KMS key. For more information, see
-        [Permissions requirements for S3 Tables SSE-KMS
-        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
+        maintenance principal access to your KMS key. For more information,
+        see [Permissions requirements for S3 Tables SSE-KMS
+    encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
     """
     storage_class_configuration: StorageClassConfiguration | None = ...
     """
@@ -379,9 +687,9 @@ class CreateTableInputDict(TypedDict, total=False):
 
     Note:
         If you choose SSE-KMS encryption you must grant the S3 Tables
-        maintenance principal access to your KMS key. For more information, see
-        [Permissions requirements for S3 Tables SSE-KMS
-        encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
+        maintenance principal access to your KMS key. For more information,
+        see [Permissions requirements for S3 Tables SSE-KMS
+    encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
     """
     storage_class_configuration: (
         StorageClassConfiguration | StorageClassConfigurationDict | None
@@ -813,10 +1121,10 @@ class DestinationTable(_SerdeShape):
     """
     storage_class_configuration: StorageClassConfiguration | None = ...
     """
-    The storage class configuration for the table. If you don't specify
-    one, the table inherits the storage class configuration of its table
-    bucket. If you specify a storage class configuration, the migration role
-    must have the `s3tables:PutTableStorageClass` permission.
+    The storage class configuration for the table. If you don't specify one,
+    the table inherits the storage class configuration of its table bucket.
+    If you specify a storage class configuration, the migration role must
+    have the `s3tables:PutTableStorageClass` permission.
     """
     tags: dict[str, str] | None = ...
     """
@@ -886,10 +1194,10 @@ class DestinationTableDict(TypedDict, total=False):
         StorageClassConfiguration | StorageClassConfigurationDict | None
     )
     """
-    The storage class configuration for the table. If you don't specify
-    one, the table inherits the storage class configuration of its table
-    bucket. If you specify a storage class configuration, the migration role
-    must have the `s3tables:PutTableStorageClass` permission.
+    The storage class configuration for the table. If you don't specify one,
+    the table inherits the storage class configuration of its table bucket.
+    If you specify a storage class configuration, the migration role must
+    have the `s3tables:PutTableStorageClass` permission.
     """
     tags: Mapping[str, str] | None
     """
@@ -1006,17 +1314,14 @@ class FindingCategory(UnknownEnumMixin, StrEnum):
     The category of a compatibility report finding, by what you change to
     fix it. Valid values:
 
-    - `access` - A permission or a request setting. You don't need to
-      change the source.
-
+    - `access` - A permission or a request setting. You don't need to change
+      the source.
     - `metadata` - The Amazon Web Services Glue table definition, or
       properties of a source object, such as its size, storage class,
       encryption or Parquet types.
-
     - `data` - The contents of a source object, such as a partition value
       that can't be read, an object overwritten after an earlier migration,
       or a corrupt file.
-
     - `internal` - An internal error in S3 Tables. Retry the migration, and
       contact Amazon Web Services Support if the error persists.
     """
@@ -1072,9 +1377,8 @@ class GetChannelOutput(_SerdeShape):
     The current state of the channel. The state is one of the following
     values:
 
-    - `active` -- The channel is operating normally.
-
-    - `failing` -- The channel can't commit rows to the table because of an
+    - `active` – The channel is operating normally.
+    - `failing` – The channel can't commit rows to the table because of an
       error that requires your action. For details, see `errorCode` and
       `errorMessage`.
     """
@@ -1663,7 +1967,6 @@ class GetTableMigrationOutput(_SerdeShape):
     The type of the migration. Valid values:
 
     - `start` - A migration that `StartTableMigration` started.
-
     - `sync` - A migration that `SyncTableMigration` started.
     """
     state: str
@@ -1671,27 +1974,19 @@ class GetTableMigrationOutput(_SerdeShape):
     The state of the migration. Valid values:
 
     - `new` - S3 Tables accepted the request.
-
     - `planning` - The migration is checking the source table, its objects
       and the destination for compatibility, and writing the compatibility
       reports.
-
     - `pendingReview` - Planning finished, and the migration waits for you
       to continue or cancel it with `UpdateTableMigration`.
-
     - `queued` - The migration is waiting to start migrating data.
-
     - `migrating` - The migration is running the plan from the `planning`
       state: it copies data and commits it to the destination table. A
       migration reaches this state only if `hasValidPlan` is `true`.
-
     - `succeeded` - Every planned object migrated.
-
     - `failed` - The migration failed. Check `failureReason` for the cause.
-
     - `cancelling` - You cancelled the migration, and it is finishing the
       work in progress.
-
     - `cancelled` - The migration is cancelled.
 
     A migration ends in the `succeeded`, `failed` or `cancelled` state. You
@@ -1743,8 +2038,8 @@ class GetTableMigrationOutput(_SerdeShape):
     """
     migration_output: MigrationOutputOverview
     """
-    The bucket and prefixes for the migration's reports, and the location
-    of each report once it is written.
+    The bucket and prefixes for the migration's reports, and the location of
+    each report once it is written.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -3025,42 +3320,33 @@ class MigrationFailureReason(_SerdeShape):
     - `rolePermissions` - S3 Tables couldn't assume the migration role, or
       the role doesn't have a permission that the migration needs. `detail`
       is the role ARN.
-
     - `sourcePermissions` - The migration role couldn't read the Amazon Web
       Services Glue table or the source objects. `detail` names the table
       (`database.table`) or the source bucket.
-
     - `destinationPermissions` - The migration role couldn't write to the
       table bucket, the destination table or the report bucket. `detail`
       names the destination table or the bucket.
-
-    - `resourceNotFound` - A resource that you specified doesn't exist,
-      such as the Amazon Web Services Glue table, the source bucket, or the
+    - `resourceNotFound` - A resource that you specified doesn't exist, such
+      as the Amazon Web Services Glue table, the source bucket, or the
       report bucket. `detail` names it.
-
-    - `sourceNotSupported` - The source table can't be migrated, for
-      example because it is empty, has too many objects, or has columns or
+    - `sourceNotSupported` - The source table can't be migrated, for example
+      because it is empty, has too many objects, or has columns or
       partitions that can't be migrated. The table compatibility report
       lists the findings.
-
     - `tableCompatibilityReport` - The migration couldn't create the
       destination table, for example because a table with that name was
       created while the migration ran, or the KMS key can't be used. For a
       sync, the destination table changed after the previous migration. The
       table compatibility report lists the finding.
-
     - `objectCompatibilityReport` - Some source objects can't be migrated,
       for example because they are archived, or because they were
       overwritten after an earlier migration migrated them. The object
       compatibility report lists them.
-
     - `objectMigrationReport` - Some source objects failed to migrate. The
       object migration report lists them and the cause for each.
-
     - `reportBucketNotSupported` - The report bucket can't receive the
       migration's reports, for example because it is in a different Region
       than the table bucket.
-
     - `internalError` - S3 Tables encountered an internal error. Retry the
       migration, and contact Amazon Web Services Support if the error
       persists. A migration that waits in the `pendingReview` state for more
@@ -3154,7 +3440,6 @@ class MigrationPolicies(_SerdeShape):
       that no Amazon Web Services Glue partition references, including
       objects in a subdirectory of an unpartitioned table, also fail the
       migration. This is the default.
-
     - `drop` - Leaves source columns that the destination schema doesn't
       have out of the destination table, and doesn't migrate source objects
       outside the Amazon Web Services Glue table's partition locations.
@@ -3168,11 +3453,10 @@ class MigrationPolicies(_SerdeShape):
     type can't hold. Valid values:
 
     - `fail` - Fails the migration. This is the default.
-
-    - `setNull` - Writes null for a value that the destination column's
-      type can't hold. If a column's or nested field's type in a source
-      object is incompatible with the destination type, that column or field
-      is null for that whole object.
+    - `setNull` - Writes null for a value that the destination column's type
+      can't hold. If a column's or nested field's type in a source object is
+      incompatible with the destination type, that column or field is null
+      for that whole object.
 
     A value that would be written as null in a required column, or a type
     that migration doesn't support, fails the migration under either value.
@@ -3190,7 +3474,6 @@ class MigrationPoliciesDict(TypedDict, total=False):
       that no Amazon Web Services Glue partition references, including
       objects in a subdirectory of an unpartitioned table, also fail the
       migration. This is the default.
-
     - `drop` - Leaves source columns that the destination schema doesn't
       have out of the destination table, and doesn't migrate source objects
       outside the Amazon Web Services Glue table's partition locations.
@@ -3204,11 +3487,10 @@ class MigrationPoliciesDict(TypedDict, total=False):
     type can't hold. Valid values:
 
     - `fail` - Fails the migration. This is the default.
-
-    - `setNull` - Writes null for a value that the destination column's
-      type can't hold. If a column's or nested field's type in a source
-      object is incompatible with the destination type, that column or field
-      is null for that whole object.
+    - `setNull` - Writes null for a value that the destination column's type
+      can't hold. If a column's or nested field's type in a source object is
+      incompatible with the destination type, that column or field is null
+      for that whole object.
 
     A value that would be written as null in a required column, or a type
     that migration doesn't support, fails the migration under either value.
@@ -3329,14 +3611,14 @@ class MigrationStats(_SerdeShape):
     """
     objects_failed_migration: int | None = ...
     """
-    The number of source objects that didn't migrate, because they failed
-    or because another object, such as an object in the same partition,
-    failed. The object migration report lists the cause for each object.
+    The number of source objects that didn't migrate, because they failed or
+    because another object, such as an object in the same partition, failed.
+    The object migration report lists the cause for each object.
     """
     objects_pending_migration: int | None = ...
     """
-    The number of source objects that haven't migrated or failed yet. When
-    a migration fails or is cancelled, these are the objects that it didn't
+    The number of source objects that haven't migrated or failed yet. When a
+    migration fails or is cancelled, these are the objects that it didn't
     migrate.
     """
 
@@ -3365,7 +3647,6 @@ class MigrationSummary(_SerdeShape):
     The type of the migration. Valid values:
 
     - `start` - A migration that `StartTableMigration` started.
-
     - `sync` - A migration that `SyncTableMigration` started.
     """
     state: str
@@ -3373,27 +3654,19 @@ class MigrationSummary(_SerdeShape):
     The state of the migration. Valid values:
 
     - `new` - S3 Tables accepted the request.
-
     - `planning` - The migration is checking the source table, its objects
       and the destination for compatibility, and writing the compatibility
       reports.
-
     - `pendingReview` - Planning finished, and the migration waits for you
       to continue or cancel it with `UpdateTableMigration`.
-
     - `queued` - The migration is waiting to start migrating data.
-
     - `migrating` - The migration is running the plan from the `planning`
       state: it copies data and commits it to the destination table. A
       migration reaches this state only if `hasValidPlan` is `true`.
-
     - `succeeded` - Every planned object migrated.
-
     - `failed` - The migration failed. Check `failureReason` for the cause.
-
     - `cancelling` - You cancelled the migration, and it is finishing the
       work in progress.
-
     - `cancelled` - The migration is cancelled.
     """
     has_valid_plan: bool | None = ...
@@ -3530,10 +3803,9 @@ class PayloadFormat(UnknownEnumMixin, StrEnum):
     Specifies the format of the rows in a `PutRows` payload. The following
     values are possible:
 
-    - `JSON` -- Newline-delimited JSON: each row is one JSON object on its
+    - `JSON` – Newline-delimited JSON: each row is one JSON object on its
       own line.
-
-    - `AVRO` -- Apache Avro data in the Object Container File (OCF) format.
+    - `AVRO` – Apache Avro data in the Object Container File (OCF) format.
       Other Avro encodings, such as single-object encoding or Avro data
       without the container, aren't accepted. Each field of the writer
       schema must match a column of the table.
@@ -3589,10 +3861,9 @@ class PutRowsInput(_SerdeShape):
     Specifies the format of the rows in `payload`. The following values are
     valid:
 
-    - `JSON` -- Newline-delimited JSON: each row is one JSON object on its
+    - `JSON` – Newline-delimited JSON: each row is one JSON object on its
       own line.
-
-    - `AVRO` -- Apache Avro data in the Object Container File (OCF) format.
+    - `AVRO` – Apache Avro data in the Object Container File (OCF) format.
       Other Avro encodings, such as single-object encoding or Avro data
       without the container, aren't accepted. Each field of the writer
       schema must match a column of the table.
@@ -3627,10 +3898,9 @@ class PutRowsInputDict(TypedDict, total=False):
     Specifies the format of the rows in `payload`. The following values are
     valid:
 
-    - `JSON` -- Newline-delimited JSON: each row is one JSON object on its
+    - `JSON` – Newline-delimited JSON: each row is one JSON object on its
       own line.
-
-    - `AVRO` -- Apache Avro data in the Object Container File (OCF) format.
+    - `AVRO` – Apache Avro data in the Object Container File (OCF) format.
       Other Avro encodings, such as single-object encoding or Avro data
       without the container, aren't accepted. Each field of the writer
       schema must match a column of the table.
@@ -3680,14 +3950,14 @@ class PutStorageLensConfigurationInput(_SerdeShape):
 
     If you specify `tags` for an existing configuration, they replace all of
     its tags. To remove all of its tags, specify an empty map. If you don't
-    specify `tags`, the existing tags don't change. A configuration can
-    have up to 50 tags.
+    specify `tags`, the existing tags don't change. A configuration can have
+    up to 50 tags.
 
     Note:
-        You must have the `s3tables:TagResource` permission in addition to the
-        `s3tables:PutStorageLensConfiguration` permission to apply tags. To
-        remove tags from an existing configuration, you must also have the
-        `s3tables:UntagResource` permission.
+        You must have the `s3tables:TagResource` permission in addition to
+        the `s3tables:PutStorageLensConfiguration` permission to apply tags.
+        To remove tags from an existing configuration, you must also have
+        the `s3tables:UntagResource` permission.
     """
 
 class PutStorageLensConfigurationInputDict(TypedDict, total=False):
@@ -3713,14 +3983,14 @@ class PutStorageLensConfigurationInputDict(TypedDict, total=False):
 
     If you specify `tags` for an existing configuration, they replace all of
     its tags. To remove all of its tags, specify an empty map. If you don't
-    specify `tags`, the existing tags don't change. A configuration can
-    have up to 50 tags.
+    specify `tags`, the existing tags don't change. A configuration can have
+    up to 50 tags.
 
     Note:
-        You must have the `s3tables:TagResource` permission in addition to the
-        `s3tables:PutStorageLensConfiguration` permission to apply tags. To
-        remove tags from an existing configuration, you must also have the
-        `s3tables:UntagResource` permission.
+        You must have the `s3tables:TagResource` permission in addition to
+        the `s3tables:PutStorageLensConfiguration` permission to apply tags.
+        To remove tags from an existing configuration, you must also have
+        the `s3tables:UntagResource` permission.
     """
 
 @dataclass(kw_only=True)
@@ -4304,10 +4574,9 @@ class ReplicationMetrics(_SerdeShape):
     """
     The status of the replication metrics configuration. Valid values:
 
-    - `enabled` -- S3 Tables publishes replication metrics for the
+    - `enabled` – S3 Tables publishes replication metrics for the
       destination.
-
-    - `disabled` -- S3 Tables doesn't publish replication metrics for the
+    - `disabled` – S3 Tables doesn't publish replication metrics for the
       destination.
     """
 
@@ -4318,10 +4587,9 @@ class ReplicationMetricsDict(TypedDict, total=False):
     """
     The status of the replication metrics configuration. Valid values:
 
-    - `enabled` -- S3 Tables publishes replication metrics for the
+    - `enabled` – S3 Tables publishes replication metrics for the
       destination.
-
-    - `disabled` -- S3 Tables doesn't publish replication metrics for the
+    - `disabled` – S3 Tables doesn't publish replication metrics for the
       destination.
     """
 
@@ -4646,7 +4914,6 @@ class StartTableMigrationInput(_SerdeShape):
       `UpdateTableMigration` with `requestedState` set to `queued`. If you
       don't continue or cancel the migration within 30 days, the migration
       fails with `internalError`.
-
     - `false` - The migration continues without waiting for review. This is
       the default.
     """
@@ -4695,7 +4962,6 @@ class StartTableMigrationInputDict(TypedDict, total=False):
       `UpdateTableMigration` with `requestedState` set to `queued`. If you
       don't continue or cancel the migration within 30 days, the migration
       fails with `internalError`.
-
     - `false` - The migration continues without waiting for review. This is
       the default.
     """
@@ -4805,11 +5071,9 @@ class StorageLensConfiguration(_SerdeShape):
       files, metadata files, and manifest files), and each table's
       maintenance settings. Specify this category to collect the advanced
       storage metrics in addition to the basic storage metrics.
-
     - `ActivityMetrics` - How your tables are accessed, such as request
       counts by request type, bytes uploaded and downloaded, error counts by
       status code, and request latency.
-
     - `MaintenanceMetrics` - What managed table maintenance did, such as the
       outcomes of compaction, unreferenced file removal, and snapshot
       expiration, including the files that each operation removed and any
@@ -4875,11 +5139,9 @@ class StorageLensConfigurationDict(TypedDict, total=False):
       files, metadata files, and manifest files), and each table's
       maintenance settings. Specify this category to collect the advanced
       storage metrics in addition to the basic storage metrics.
-
     - `ActivityMetrics` - How your tables are accessed, such as request
       counts by request type, bytes uploaded and downloaded, error counts by
       status code, and request latency.
-
     - `MaintenanceMetrics` - What managed table maintenance did, such as the
       outcomes of compaction, unreferenced file removal, and snapshot
       expiration, including the files that each operation removed and any
@@ -5118,7 +5380,6 @@ class SyncTableMigrationInput(_SerdeShape):
       `UpdateTableMigration` with `requestedState` set to `queued`. If you
       don't continue or cancel the sync within 30 days, the sync fails with
       `internalError`.
-
     - `false` - The sync continues without waiting for review. This is the
       default.
     """
@@ -5159,7 +5420,6 @@ class SyncTableMigrationInputDict(TypedDict, total=False):
       `UpdateTableMigration` with `requestedState` set to `queued`. If you
       don't continue or cancel the sync within 30 days, the sync fails with
       `internalError`.
-
     - `false` - The sync continues without waiting for review. This is the
       default.
     """
@@ -5274,8 +5534,8 @@ TableBucketMaintenanceSettingsDict = Union[
     TableBucketMaintenanceSettingsIcebergUnreferencedFileRemovalDict
 ]
 """
-Dictionary form of `TableBucketMaintenanceSettings`, setting exactly
-one variant.
+Dictionary form of `TableBucketMaintenanceSettings`, setting exactly one
+variant.
 """
 
 class TableBucketMaintenanceType(UnknownEnumMixin, StrEnum):

@@ -16,16 +16,15 @@ _EC = "ExactCapacity"
 _RI = "ResourceId"
 _A = "Alarm"
 _AN = "AlarmName"
-_s = "smithy.api#required"
 _AARN = "AlarmARN"
 _Al = "Alarms"
 _m = "member"
 _EM = "ErrorMessage"
 _CUE = "ConcurrentUpdateException"
+_aQE = "aws.protocols#awsQueryError"
 _sm = "smithy.api#error"
 _se = "server"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _RIML = "ResourceIdMaxLen1600"
 _SD = "ScalableDimension"
@@ -282,11 +281,11 @@ CONCURRENT_UPDATE_EXCEPTION: StaticSchema = (
     n0,
     _CUE,
     {
-        _sm: _se,
-        _sE: 500,
         _aQE: MappingProxyType(
             {"code": "ConcurrentUpdateException", "httpResponseCode": 500}
         ),
+        _sm: _se,
+        _sE: 500,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -435,11 +434,11 @@ INTERNAL_SERVICE_EXCEPTION: StaticSchema = (
     n0,
     _ISE,
     {
-        _sm: _se,
-        _sE: 500,
         _aQE: MappingProxyType(
             {"code": "InternalServiceException", "httpResponseCode": 500}
         ),
+        _sm: _se,
+        _sE: 500,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -450,11 +449,11 @@ OBJECT_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _ONFE,
     {
-        _sm: _cl,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ObjectNotFoundException", "httpResponseCode": 400}
         ),
+        _sm: _cl,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -465,11 +464,11 @@ VALIDATION_EXCEPTION: StaticSchema = (
     n0,
     _VE,
     {
-        _sm: _cl,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ValidationException", "httpResponseCode": 400}
         ),
+        _sm: _cl,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -636,11 +635,11 @@ INVALID_NEXT_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _INTE,
     {
-        _sm: _cl,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidNextTokenException", "httpResponseCode": 400}
         ),
+        _sm: _cl,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),

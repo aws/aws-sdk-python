@@ -9,10 +9,8 @@ n0 = "com.amazonaws.directoryservice"
 _DI = "DirectoryId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _LUDT = "LastUpdatedDateTime"
 _sV = "smithy.api#enumValue"
-_smi = "smithy.api#sensitive"
 _smit = "smithy.api#output"
 _RI = "RequestId"
 _smith = "smithy.api#error"
@@ -37,6 +35,11 @@ _DISABLED = "DISABLED"
 _Dis = "Disabled"
 _CIe = "CertificateId"
 _CCAS = "ClientCertAuthSettings"
+_CT = "CertificateType"
+_CCA = "CLIENT_CERT_AUTH"
+_CCAl = "ClientCertAuth"
+_CL = "CLIENT_LDAPS"
+_CLDAPS = "ClientLDAPS"
 _Ce = "Certificate"
 _Sta = "State"
 _SRt = "StateReason"
@@ -196,6 +199,15 @@ _DCFO = "DeleteConditionalForwarderOutput"
 _cDCFRo = "com.amazonaws.directoryservice#DeleteConditionalForwarderResult"
 _DCF = "DeleteConditionalForwarder"
 
+CERTIFICATE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CT,
+    0,
+    (_CCA, _CL),
+    ((-1, {_sV: _CCAl}), (-1, {_sV: _CLDAPS})),
+)
+
 CERTIFICATE: StaticSchema = (
     18,
     n0,
@@ -209,7 +221,7 @@ CERTIFICATE: StaticSchema = (
         (lambda: schemas.CERTIFICATE_CN, 0),
         (lambda: schemas.CERTIFICATE_REGISTERED_DATE_TIME, 0),
         (lambda: schemas.CERTIFICATE_EXPIRY_DATE_TIME, 0),
-        (lambda: schemas.CERTIFICATE_TYPE, 0),
+        (CERTIFICATE_TYPE, 0),
         (lambda: schemas.CLIENT_CERT_AUTH_SETTINGS, 0),
     ),
 )
@@ -245,7 +257,7 @@ CERTIFICATE_INFO: StaticSchema = (
         (lambda: schemas.CERTIFICATE_CN, 0),
         (lambda: schemas.CERTIFICATE_STATE, 0),
         (lambda: schemas.CERTIFICATE_EXPIRY_DATE_TIME, 0),
-        (lambda: schemas.CERTIFICATE_TYPE, 0),
+        (CERTIFICATE_TYPE, 0),
     ),
 )
 

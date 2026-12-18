@@ -10,13 +10,12 @@ from . import schemas
 n0 = "com.amazonaws.iam"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _sV = "smithy.api#enumValue"
 _EP = "EntityPath"
@@ -759,9 +758,9 @@ FEATURE_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _FDE,
     {
+        _aQE: MappingProxyType({"code": "FeatureDisabled", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "FeatureDisabled", "httpResponseCode": 404}),
     },
     (_m,),
     ((FEATURE_DISABLED_MESSAGE, 0),),
@@ -848,11 +847,11 @@ INVALID_AUTHENTICATION_CODE_EXCEPTION: StaticSchema = (
     n0,
     _IACE,
     {
-        _smit: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "InvalidAuthenticationCode", "httpResponseCode": 403}
         ),
+        _smit: _c,
+        _sE: 403,
     },
     (_m,),
     ((INVALID_AUTHENTICATION_CODE_MESSAGE, 0),),
@@ -987,9 +986,9 @@ FEATURE_ENABLED_EXCEPTION: StaticSchema = (
     n0,
     _FEE,
     {
+        _aQE: MappingProxyType({"code": "FeatureEnabled", "httpResponseCode": 409}),
         _smit: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "FeatureEnabled", "httpResponseCode": 409}),
     },
     (_m,),
     ((FEATURE_ENABLED_MESSAGE, 0),),

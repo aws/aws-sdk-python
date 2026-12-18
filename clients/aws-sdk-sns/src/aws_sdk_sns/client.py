@@ -118,8 +118,8 @@ class SNSClient(AwsClient[SNSConfig]):
         **kwargs: _Unpack[_models.AddPermissionInputDict],
     ) -> AddPermissionOutput:
         """
-        Adds a statement to a topic's access control policy, granting access
-        for the specified Amazon Web Services accounts to the specified actions.
+        Adds a statement to a topic's access control policy, granting access for
+        the specified Amazon Web Services accounts to the specified actions.
 
         Note:
             To remove the ability to change topic permissions, you must deny
@@ -272,21 +272,16 @@ class SNSClient(AwsClient[SNSConfig]):
 
         - For ADM, `PlatformPrincipal` is `client id` and `PlatformCredential`
           is `client secret`.
-
         - For APNS and `APNS_SANDBOX` using certificate credentials,
           `PlatformPrincipal` is `SSL certificate` and `PlatformCredential` is
           `private key`.
-
         - For APNS and `APNS_SANDBOX` using token credentials,
           `PlatformPrincipal` is `signing key ID` and `PlatformCredential` is
           `signing key`.
-
         - For Baidu, `PlatformPrincipal` is `API key` and `PlatformCredential`
           is `secret key`.
-
         - For GCM (Firebase Cloud Messaging) using key credentials, there is no
           `PlatformPrincipal`. The `PlatformCredential` is `API key`.
-
         - For GCM (Firebase Cloud Messaging) using token credentials, there is
           no `PlatformPrincipal`. The `PlatformCredential` is a JSON formatted
           private key file. When using the Amazon Web Services CLI or Amazon Web
@@ -294,10 +289,8 @@ class SNSClient(AwsClient[SNSConfig]):
           characters must be ignored. To format the file correctly, Amazon SNS
           recommends using the following command:
           `SERVICE_JSON=$(jq @json < service.json)`.
-
         - For MPNS, `PlatformPrincipal` is `TLS certificate` and
           `PlatformCredential` is `private key`.
-
         - For WNS, `PlatformPrincipal` is `Package Security Identifier` and
           `PlatformCredential` is `secret key`.
 
@@ -460,8 +453,8 @@ class SNSClient(AwsClient[SNSConfig]):
         more information, see [Creating an Amazon SNS
         topic](https://docs.aws.amazon.com/sns/latest/dg/sns-create-topic.html)
         in the *Amazon SNS Developer Guide*. This action is idempotent, so if
-        the requester already owns a topic with the specified name, that
-        topic's ARN is returned without creating a new topic.
+        the requester already owns a topic with the specified name, that topic's
+        ARN is returned without creating a new topic.
 
         Args:
             plugins:
@@ -697,7 +690,7 @@ class SNSClient(AwsClient[SNSConfig]):
             Amazon SNS message data protection is no longer available to new
             customers. For more information and guidance on alternatives, see
             [Amazon SNS message data protection availability
-            change](https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html).
+        change](https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html).
 
         Retrieves the specified inline `DataProtectionPolicy` document that is
         stored in the specified Amazon SNS topic.
@@ -2050,8 +2043,8 @@ class SNSClient(AwsClient[SNSConfig]):
         Devices](https://docs.aws.amazon.com/sns/latest/dg/mobile-push-send-custommessage.html).
 
         Warning:
-            You can publish messages only to topics and endpoints in the same Amazon
-            Web Services Region.
+            You can publish messages only to topics and endpoints in the same
+            Amazon Web Services Region.
 
         Args:
             plugins:
@@ -2120,10 +2113,10 @@ class SNSClient(AwsClient[SNSConfig]):
 
         Warning:
             The `PublishBatch` API can send up to 10 messages at a time. If you
-            attempt to send more than 10 messages in one request, you will encounter
-            a `TooManyEntriesInBatchRequest` exception. In such cases, split your
-            messages into multiple requests, each containing no more than 10
-            messages.
+            attempt to send more than 10 messages in one request, you will
+            encounter a `TooManyEntriesInBatchRequest` exception. In such cases,
+            split your messages into multiple requests, each containing no more
+            than 10 messages.
 
         Some actions take lists of parameters. These lists are specified using
         the `param.n` notation. Values of `n` are integers starting from **1**.
@@ -2185,7 +2178,7 @@ class SNSClient(AwsClient[SNSConfig]):
             Amazon SNS message data protection is no longer available to new
             customers. For more information and guidance on alternatives, see
             [Amazon SNS message data protection availability
-            change](https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html).
+        change](https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html).
 
         Adds or updates an inline policy document that is stored in the
         specified Amazon SNS topic.
@@ -2380,8 +2373,9 @@ class SNSClient(AwsClient[SNSConfig]):
         in the *Amazon SNS Developer Guide*.
 
         Note:
-            To use this operation, you must grant the Amazon SNS service principal
-            (`sns.amazonaws.com`) permission to perform the `s3:ListBucket` action.
+            To use this operation, you must grant the Amazon SNS service
+            principal (`sns.amazonaws.com`) permission to perform the
+            `s3:ListBucket` action.
 
         Args:
             plugins:
@@ -2567,19 +2561,15 @@ class SNSClient(AwsClient[SNSConfig]):
         When you use topic tags, keep the following guidelines in mind:
 
         - Adding more than 50 tags to a topic isn't recommended.
-
         - Tags don't have any semantic meaning. Amazon SNS interprets tags as
           character strings.
-
         - Tags are case-sensitive.
-
         - A new tag with a key identical to that of an existing tag overwrites
           the existing tag.
-
         - Tagging actions are limited to 10 TPS per Amazon Web Services account,
           per Amazon Web Services Region. If your application requires a higher
           throughput, file a [technical support
-          request](https://console.aws.amazon.com/support/home#/case/create?issueType=technical).
+        request](https://console.aws.amazon.com/support/home#/case/create?issueType=technical).
 
         Args:
             plugins:

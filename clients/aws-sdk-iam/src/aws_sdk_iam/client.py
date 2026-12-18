@@ -289,17 +289,15 @@ class IAMClient(AwsClient[IAMConfig]):
     **Additional resources**
 
     - [Amazon Web Services security
-      credentials](https://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html).
+    credentials](https://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html).
       This topic provides general information about the types of credentials
       used for accessing Amazon Web Services.
-
     - [IAM best
-      practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAMBestPractices.html).
+    practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAMBestPractices.html).
       This topic presents a list of suggestions for using the IAM service to
       help secure your Amazon Web Services resources.
-
     - [Signing Amazon Web Services API
-      requests](https://docs.aws.amazon.com/general/latest/gr/signing_aws_api_requests.html).
+    requests](https://docs.aws.amazon.com/general/latest/gr/signing_aws_api_requests.html).
       This set of topics walk you through the process of signing a request
       using an access key ID and secret access key.
     """
@@ -385,9 +383,9 @@ class IAMClient(AwsClient[IAMConfig]):
     ) -> AcquireRoleOutput:
         """
         Creates an IAM role from the specified role template. The new role takes
-        its configuration---including its name, path, trust policy, inline and
+        its configuration—including its name, path, trust policy, inline and
         managed policies, permissions boundary, tags, and maximum session
-        duration---from the role template version that you specify. For more
+        duration—from the role template version that you specify. For more
         information about roles, see [IAM
         roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
         in the *IAM User Guide*.
@@ -498,18 +496,20 @@ class IAMClient(AwsClient[IAMConfig]):
         or you can stop your instance and then restart it.
 
         Note:
-            The caller of this operation must be granted the `PassRole` permission
-            on the IAM role by a permissions policy.
+            The caller of this operation must be granted the `PassRole`
+            permission on the IAM role by a permissions policy.
+
         Warning:
             When using the
-            [iam:AssociatedResourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#available-keys-for-iam)
+        [iam:AssociatedResourceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#available-keys-for-iam)
             condition in a policy to restrict the
-            [PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)
-            IAM action, special considerations apply if the policy is intended to
-            define access for the `AddRoleToInstanceProfile` action. In this case,
-            you cannot specify a Region or instance ID in the EC2 instance ARN. The
-            ARN value must be `arn:aws:ec2:*:CallerAccountId:instance/*`. Using any
-            other ARN value may lead to unexpected evaluation results.
+        [PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)
+            IAM action, special considerations apply if the policy is intended
+            to define access for the `AddRoleToInstanceProfile` action. In this
+            case, you cannot specify a Region or instance ID in the EC2 instance
+            ARN. The ARN value must be
+            `arn:aws:ec2:*:CallerAccountId:instance/*`. Using any other ARN
+            value may lead to unexpected evaluation results.
 
         For more information about roles, see [IAM
         roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
@@ -662,8 +662,7 @@ class IAMClient(AwsClient[IAMConfig]):
 
         You use this operation to attach a managed policy to a group. To embed
         an inline policy in a group, use
-        [`PutGroupPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutGroupPolicy.html)
-        .
+        [`PutGroupPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutGroupPolicy.html).
 
         As a best practice, you can validate your IAM policies. To learn more,
         see [Validating IAM
@@ -718,17 +717,16 @@ class IAMClient(AwsClient[IAMConfig]):
         of the role's permission (access) policy.
 
         Note:
-            You cannot use a managed policy as the role's trust policy. The role's
-            trust policy is created at the same time as the role, using
-            [`CreateRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html)
-            . You can update a role's trust policy using
-            [`UpdateAssumerolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAssumeRolePolicy.html)
-            .
+            You cannot use a managed policy as the role's trust policy. The
+            role's trust policy is created at the same time as the role, using
+        [`CreateRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html).
+            You can update a role's trust policy using
+        [`UpdateAssumerolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAssumeRolePolicy.html).
 
         Use this operation to attach a *managed* policy to a role. To embed an
         inline policy in a role, use
-        [`PutRolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutRolePolicy.html)
-        . For more information about policies, see [Managed policies and inline
+        [`PutRolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutRolePolicy.html).
+        For more information about policies, see [Managed policies and inline
         policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html)
         in the *IAM User Guide*.
 
@@ -780,8 +778,7 @@ class IAMClient(AwsClient[IAMConfig]):
 
         You use this operation to attach a *managed* policy to a user. To embed
         an inline policy in a user, use
-        [`PutUserPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutUserPolicy.html)
-        .
+        [`PutUserPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutUserPolicy.html).
 
         As a best practice, you can validate your IAM policies. To learn more,
         see [Validating IAM
@@ -901,11 +898,11 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         Warning:
-            To ensure the security of your Amazon Web Services account, the secret
-            access key is accessible only during key and user creation. You must
-            save the key (for example, in a text file) if you want to be able to
-            access it again. If a secret key is lost, you can delete the access keys
-            for the associated user and then create new keys.
+            To ensure the security of your Amazon Web Services account, the
+            secret access key is accessible only during key and user creation.
+            You must save the key (for example, in a text file) if you want to
+            be able to access it again. If a secret key is lost, you can delete
+            the access keys for the associated user and then create new keys.
 
         Args:
             plugins:
@@ -1209,23 +1206,18 @@ class IAMClient(AwsClient[IAMConfig]):
         When you create the IAM OIDC provider, you specify the following:
 
         - The URL of the OIDC identity provider (IdP) to trust
-
         - A list of client IDs (also known as audiences) that identify the
           application or applications allowed to authenticate using the OIDC
           provider
-
         - A list of tags that are attached to the specified IAM OIDC provider
-
         - A list of thumbprints of one or more server certificates that the IdP
           uses
-
         - A trusted identity propagation context provider that defines how the
           subject is derived and how keys from the provider's token are mapped
           into trusted context keys. Specifying a context provider enables
           trusted identity propagation for the provider. For more information,
           see
-          [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
-
+        [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
         - The ARN of an IAM Identity Center instance to associate with the OIDC
           provider. If you specify an IAM Identity Center instance, you must
           also specify a context provider.
@@ -1234,16 +1226,18 @@ class IAMClient(AwsClient[IAMConfig]):
         to use to access Amazon Web Services.
 
         Note:
-            Amazon Web Services secures communication with OIDC identity providers
-            (IdPs) using our library of trusted root certificate authorities (CAs)
-            to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If
-            your OIDC IdP relies on a certificate that is not signed by one of these
-            trusted CAs, only then we secure communication using the thumbprints set
-            in the IdP's configuration.
+            Amazon Web Services secures communication with OIDC identity
+            providers (IdPs) using our library of trusted root certificate
+            authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's
+            TLS certificate. If your OIDC IdP relies on a certificate that is
+            not signed by one of these trusted CAs, only then we secure
+            communication using the thumbprints set in the IdP's configuration.
+
         Note:
-            The trust for the OIDC provider is derived from the IAM provider that
-            this operation creates. Therefore, it is best to limit access to the
-            [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html)
+            The trust for the OIDC provider is derived from the IAM provider
+            that this operation creates. Therefore, it is best to limit access
+            to the
+        [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html)
             operation to highly privileged users.
 
         To control who can configure trusted identity propagation on an OIDC
@@ -1363,9 +1357,9 @@ class IAMClient(AwsClient[IAMConfig]):
         [DeletePolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeletePolicyVersion.html)
         before you create a new version.
 
-        Optionally, you can set the new version as the policy's default
-        version. The default version is the version that is in effect for the
-        IAM users, groups, and roles to which the policy is attached.
+        Optionally, you can set the new version as the policy's default version.
+        The default version is the version that is in effect for the IAM users,
+        groups, and roles to which the policy is attached.
 
         For more information about managed policy versions, see [Versioning for
         managed
@@ -1470,15 +1464,15 @@ class IAMClient(AwsClient[IAMConfig]):
         API access to Amazon Web Services.
 
         When you create the SAML provider resource, you upload a SAML metadata
-        document that you get from your IdP. That document includes the
-        issuer's name, expiration information, and keys that can be used to
-        validate the SAML authentication response (assertions) that the IdP
-        sends. You must generate the metadata document using the identity
-        management software that is used as your organization's IdP.
+        document that you get from your IdP. That document includes the issuer's
+        name, expiration information, and keys that can be used to validate the
+        SAML authentication response (assertions) that the IdP sends. You must
+        generate the metadata document using the identity management software
+        that is used as your organization's IdP.
 
         Note:
             This operation requires [Signature Version
-            4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
+        4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
 
         For more information, see [Enabling SAML 2.0 federated users to access
         the Amazon Web Services Management
@@ -1612,17 +1606,15 @@ class IAMClient(AwsClient[IAMConfig]):
         - For service-specific credentials with CodeCommit, refer to [IAM
           credentials for CodeCommit: Git credentials, SSH keys, and Amazon Web
           Services access
-          keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_ssh-keys.html)
+        keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_ssh-keys.html)
           in the *IAM User Guide*.
-
         - For service-specific credentials with Amazon Keyspaces (for Apache
           Cassandra), refer to [Use IAM with Amazon Keyspaces (for Apache
-          Cassandra)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_keyspaces.html)
+        Cassandra)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_keyspaces.html)
           in the *IAM User Guide*.
-
         - For services that support long-term API keys, refer to [API keys for
           Amazon Web Services
-          services](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_api_keys_for_aws_services.html)
+        services](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_api_keys_for_aws_services.html)
           in the *IAM User Guide*.
 
         Args:
@@ -1730,9 +1722,9 @@ class IAMClient(AwsClient[IAMConfig]):
             The seed information contained in the QR code and the Base32 string
             should be treated like any other secret access information. In other
             words, protect the seed information as you would your Amazon Web
-            Services access keys or your passwords. After you provision your virtual
-            device, you should ensure that the information is destroyed following
-            secure procedures.
+            Services access keys or your passwords. After you provision your
+            virtual device, you should ensure that the information is destroyed
+            following secure procedures.
 
         Args:
             plugins:
@@ -1857,39 +1849,31 @@ class IAMClient(AwsClient[IAMConfig]):
 
         - It is in the US East (N. Virginia) Amazon Web Services Region,
           `us-east-1`.
-
         - Its status is `ACTIVE`.
-
         - Its type is `ROOT` or `SUBORDINATE`. A subordinate certificate
           authority must chain up to a root certificate authority, which is the
           certificate IAM publishes as the trust anchor.
-
         - Its key algorithm is one of `EC_prime256v1`, `EC_secp384r1`,
           `EC_secp521r1`, `RSA_2048`, `RSA_3072` or `RSA_4096`. ML-DSA and SM2
           keys are not supported.
-
         - It is a service-affiliated certificate authority created for use with
           IAM Workload Identity, with a `UsageMode` of `SERVICE_AFFILIATED` and
           a service affiliation code of `IAM_WORKLOAD_IDENTITY`.
 
-        IAM chooses the signature algorithm from the certificate authority's
-        key algorithm rather than from the certificate authority's configured
+        IAM chooses the signature algorithm from the certificate authority's key
+        algorithm rather than from the certificate authority's configured
         signing algorithm:
 
         - `EC_prime256v1` signs with `ECDSA_SHA_256`.
-
         - `EC_secp384r1` signs with `ECDSA_SHA_384`.
-
         - `EC_secp521r1` signs with `ECDSA_SHA_512`.
-
         - `RSA_2048` signs with `RSASSA_PKCS1_V1_5_SHA_256`.
-
         - `RSA_3072` and `RSA_4096` sign with `RSASSA_PKCS1_V1_5_SHA_384`.
 
         Note:
-            IAM calls Amazon Web Services Private CA with your credentials, so you
-            need the `acm-pca` permissions on the certificate authority. If the
-            certificate authority is in another account, that certificate
+            IAM calls Amazon Web Services Private CA with your credentials, so
+            you need the `acm-pca` permissions on the certificate authority. If
+            the certificate authority is in another account, that certificate
             authority's resource policy must grant them too.
 
         Args:
@@ -1948,16 +1932,15 @@ class IAMClient(AwsClient[IAMConfig]):
         need a pattern or an attestation policy that the available definitions
         do not offer.
 
-        - **Template definition mode** -- You name a service-owned definition
+        - **Template definition mode** – You name a service-owned definition
           through `TemplateDefinition` and supply only the values that
           definition leaves open.
-          [WorkloadIdentityTemplateDefinitionType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html)
+        [WorkloadIdentityTemplateDefinitionType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html)
           carries which values a given definition leaves open and the name it
           gives each one. IAM renders `PathPattern` and `AttestationPolicy` from
           the definition, so you author neither. In this mode, `Tags` is the
           only other request parameter you can supply.
-
-        - **Direct authoring mode** -- You must supply `Name`,
+        - **Direct authoring mode** – You must supply `Name`,
           `WorkloadIdentityProviderArn` and `PathPattern` yourself, and you can
           supply `Description`, `PathPrefix`, `AttestationPolicy` and `Tags`.
 
@@ -2295,10 +2278,10 @@ class IAMClient(AwsClient[IAMConfig]):
         have an associated role.
 
         Warning:
-            Make sure that you do not have any Amazon EC2 instances running with the
-            instance profile you are about to delete. Deleting a role or instance
-            profile that is associated with a running instance will break any
-            applications running on the instance.
+            Make sure that you do not have any Amazon EC2 instances running with
+            the instance profile you are about to delete. Deleting a role or
+            instance profile that is associated with a running instance will
+            break any applications running on the instance.
 
         For more information about instance profiles, see [Using instance
         profiles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html)
@@ -2355,13 +2338,13 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Warning:
             Deleting a user's password does not prevent a user from accessing
-            Amazon Web Services through the command line interface or the API. To
-            prevent all user access, you must also either make any access keys
-            inactive or delete them. For more information about making keys inactive
-            or deleting them, see
-            [UpdateAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccessKey.html)
+            Amazon Web Services through the command line interface or the API.
+            To prevent all user access, you must also either make any access
+            keys inactive or delete them. For more information about making keys
+            inactive or deleting them, see
+        [UpdateAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccessKey.html)
             and
-            [DeleteAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteAccessKey.html).
+        [DeleteAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteAccessKey.html).
 
         Args:
             plugins:
@@ -2460,23 +2443,21 @@ class IAMClient(AwsClient[IAMConfig]):
 
         - Detach the policy from all users, groups, and roles that the policy is
           attached to, using
-          [DetachUserPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html),
-          [DetachGroupPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachGroupPolicy.html),
+        [DetachUserPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html),
+        [DetachGroupPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachGroupPolicy.html),
           or
-          [DetachRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html).
+        [DetachRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html).
           To list all the users, groups, and roles that a policy is attached to,
           use
-          [ListEntitiesForPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListEntitiesForPolicy.html).
-
+        [ListEntitiesForPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListEntitiesForPolicy.html).
         - Delete all versions of the policy using
-          [DeletePolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeletePolicyVersion.html).
+        [DeletePolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeletePolicyVersion.html).
           To list the policy's versions, use
-          [ListPolicyVersions](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html).
+        [ListPolicyVersions](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html).
           You cannot use
-          [DeletePolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeletePolicyVersion.html)
+        [DeletePolicyVersion](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeletePolicyVersion.html)
           to delete the version that is marked as the default version. You
           delete the policy's default version in the next step of the process.
-
         - Delete the policy (this automatically deletes the policy's default
           version) using this operation.
 
@@ -2585,23 +2566,20 @@ class IAMClient(AwsClient[IAMConfig]):
         Before attempting to delete a role, remove the following attached items:
 
         - Inline policies
-          ([DeleteRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteRolePolicy.html))
-
+        ([DeleteRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteRolePolicy.html))
         - Attached managed policies
-          ([DetachRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html))
-
+        ([DetachRolePolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html))
         - Instance profile
-          ([RemoveRoleFromInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_RemoveRoleFromInstanceProfile.html))
-
-        - Optional -- Delete instance profile after detaching from role for
+        ([RemoveRoleFromInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_RemoveRoleFromInstanceProfile.html))
+        - Optional – Delete instance profile after detaching from role for
           resource clean up
-          ([DeleteInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteInstanceProfile.html))
+        ([DeleteInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteInstanceProfile.html))
 
         Warning:
-            Make sure that you do not have any Amazon EC2 instances running with the
-            role you are about to delete. Deleting a role or instance profile that
-            is associated with a running instance will break any applications
-            running on the instance.
+            Make sure that you do not have any Amazon EC2 instances running with
+            the role you are about to delete. Deleting a role or instance
+            profile that is associated with a running instance will break any
+            applications running on the instance.
 
         Args:
             plugins:
@@ -2649,8 +2627,8 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Warning:
             Deleting the permissions boundary for a role might increase its
-            permissions. For example, it might allow anyone who assumes the role to
-            perform all the actions granted in its permissions policies.
+            permissions. For example, it might allow anyone who assumes the role
+            to perform all the actions granted in its permissions policies.
 
         Args:
             plugins:
@@ -2744,13 +2722,13 @@ class IAMClient(AwsClient[IAMConfig]):
         Deletes a SAML provider resource in IAM.
 
         Deleting the provider resource from IAM does not update any roles that
-        reference the SAML provider resource's ARN as a principal in their
-        trust policies. Any attempt to assume a role that references a
-        non-existent provider resource ARN fails.
+        reference the SAML provider resource's ARN as a principal in their trust
+        policies. Any attempt to assume a role that references a non-existent
+        provider resource ARN fails.
 
         Note:
             This operation requires [Signature Version
-            4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
+        4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
 
         Args:
             plugins:
@@ -2803,14 +2781,14 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Warning:
             If you are using a server certificate with Elastic Load Balancing,
-            deleting the certificate could have implications for your application.
-            If Elastic Load Balancing doesn't detect the deletion of bound
-            certificates, it may continue to use the certificates. This could cause
-            Elastic Load Balancing to stop accepting traffic. We recommend that you
-            remove the reference to the certificate from Elastic Load Balancing
-            before using this command to delete the certificate. For more
-            information, see
-            [DeleteLoadBalancerListeners](https://docs.aws.amazon.com/ElasticLoadBalancing/latest/APIReference/API_DeleteLoadBalancerListeners.html)
+            deleting the certificate could have implications for your
+            application. If Elastic Load Balancing doesn't detect the deletion
+            of bound certificates, it may continue to use the certificates. This
+            could cause Elastic Load Balancing to stop accepting traffic. We
+            recommend that you remove the reference to the certificate from
+            Elastic Load Balancing before using this command to delete the
+            certificate. For more information, see
+        [DeleteLoadBalancerListeners](https://docs.aws.amazon.com/ElasticLoadBalancing/latest/APIReference/API_DeleteLoadBalancerListeners.html)
             in the *Elastic Load Balancing API Reference*.
 
         Args:
@@ -3066,32 +3044,24 @@ class IAMClient(AwsClient[IAMConfig]):
         Before attempting to delete a user, remove the following items:
 
         - Password
-          ([DeleteLoginProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteLoginProfile.html))
-
+        ([DeleteLoginProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteLoginProfile.html))
         - Access keys
-          ([DeleteAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteAccessKey.html))
-
+        ([DeleteAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteAccessKey.html))
         - Signing certificate
-          ([DeleteSigningCertificate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteSigningCertificate.html))
-
+        ([DeleteSigningCertificate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteSigningCertificate.html))
         - SSH public key
-          ([DeleteSSHPublicKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteSSHPublicKey.html))
-
+        ([DeleteSSHPublicKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteSSHPublicKey.html))
         - Git credentials
-          ([DeleteServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteServiceSpecificCredential.html))
-
+        ([DeleteServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteServiceSpecificCredential.html))
         - Multi-factor authentication (MFA) device
-          ([DeactivateMFADevice](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html),
-          [DeleteVirtualMFADevice](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteVirtualMFADevice.html))
-
+        ([DeactivateMFADevice](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html),
+        [DeleteVirtualMFADevice](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteVirtualMFADevice.html))
         - Inline policies
-          ([DeleteUserPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteUserPolicy.html))
-
+        ([DeleteUserPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteUserPolicy.html))
         - Attached managed policies
-          ([DetachUserPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html))
-
+        ([DetachUserPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html))
         - Group memberships
-          ([RemoveUserFromGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_RemoveUserFromGroup.html))
+        ([RemoveUserFromGroup](https://docs.aws.amazon.com/IAM/latest/APIReference/API_RemoveUserFromGroup.html))
 
         Args:
             plugins:
@@ -3137,8 +3107,8 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Warning:
             Deleting the permissions boundary for a user might increase its
-            permissions by allowing the user to perform all the actions granted in
-            its permissions policies.
+            permissions by allowing the user to perform all the actions granted
+            in its permissions policies.
 
         Args:
             plugins:
@@ -3233,9 +3203,9 @@ class IAMClient(AwsClient[IAMConfig]):
         Deletes a virtual MFA device.
 
         Note:
-            You must deactivate a user's virtual MFA device before you can delete
-            it. For information about deactivating MFA devices, see
-            [DeactivateMFADevice](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html).
+            You must deactivate a user's virtual MFA device before you can
+            delete it. For information about deactivating MFA devices, see
+        [DeactivateMFADevice](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html).
 
         Args:
             plugins:
@@ -3343,7 +3313,7 @@ class IAMClient(AwsClient[IAMConfig]):
         Warning:
             Credentials issued by a deleted signer can no longer be verified. To
             stop signing while keeping existing credentials verifiable, use
-            [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html)
+        [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html)
             and wait until the signer is `INACTIVE` before you delete it.
 
         You can delete a `VALIDATING` or an `INACTIVE` entry. IAM rejects an
@@ -3419,9 +3389,9 @@ class IAMClient(AwsClient[IAMConfig]):
             Removing the policy while member accounts hold records bound to this
             provider leaves those members unable to delete their own records,
             because
-            [DeleteWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html)
-            requires `iam:DisassociateWorkloadIdentityTemplate` permission on the
-            provider.
+        [DeleteWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html)
+            requires `iam:DisassociateWorkloadIdentityTemplate` permission on
+            the provider.
 
         Args:
             plugins:
@@ -3511,9 +3481,9 @@ class IAMClient(AwsClient[IAMConfig]):
         ],
     ) -> DeleteWorkloadIdentityTemplateAttestationPolicyOutput:
         """
-        Removes a workload identity template's attestation policy and leaves
-        the template itself in place. The template admits nothing until a policy
-        is set again.
+        Removes a workload identity template's attestation policy and leaves the
+        template itself in place. The template admits nothing until a policy is
+        set again.
 
         A template that holds no policy returns `NoSuchEntityException` rather
         than success.
@@ -3526,7 +3496,8 @@ class IAMClient(AwsClient[IAMConfig]):
                 invocations.
 
         Returns:
-            An instance of `DeleteWorkloadIdentityTemplateAttestationPolicyOutput`.
+            An instance of
+            `DeleteWorkloadIdentityTemplateAttestationPolicyOutput`.
         """
 
     def delete_workload_identity_template_attestation_policy(
@@ -3787,7 +3758,8 @@ class IAMClient(AwsClient[IAMConfig]):
                 invocations.
 
         Returns:
-            An instance of `DisableOrganizationsRootCredentialsManagementOutput`.
+            An instance of
+            `DisableOrganizationsRootCredentialsManagementOutput`.
         """
 
     def disable_organizations_root_credentials_management(
@@ -3924,22 +3896,19 @@ class IAMClient(AwsClient[IAMConfig]):
         For an organization-scoped provider, only the organization's management
         account or a delegated administrator can call this operation.
 
-        - **It stops every X.509 signer that is signing or waiting to sign** --
+        - **It stops every X.509 signer that is signing or waiting to sign** –
           That includes both halves of a rotation in progress, across all slots.
           A signing entry gets an `EndSigningTime` of now, and an entry still in
           `IN_TRANSITION` stops before it ever signs.
-
-        - **It keeps trust material published for 12 hours** -- Every stopped
+        - **It keeps trust material published for 12 hours** – Every stopped
           entry gets a `DiscoveryExpirationTime` of now plus 12 hours, so
           credentials it already issued keep verifying. Stopped entries become
           `VALIDATING`, then `INACTIVE` after 12 hours.
-
-        - **It removes nothing** -- IAM keeps the certificate authority
+        - **It removes nothing** – IAM keeps the certificate authority
           associations and the signer configuration, so
-          [EnableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html)
+        [EnableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html)
           can resume signing.
-
-        - **It is idempotent** -- Calling it again while a signer is still
+        - **It is idempotent** – Calling it again while a signer is still
           `VALIDATING` succeeds and changes nothing.
 
         Args:
@@ -3950,7 +3919,8 @@ class IAMClient(AwsClient[IAMConfig]):
                 invocations.
 
         Returns:
-            An instance of `DisableWorkloadIdentityProviderOutboundSignerOutput`.
+            An instance of
+            `DisableWorkloadIdentityProviderOutboundSignerOutput`.
         """
 
     def disable_workload_identity_provider_outbound_signer(
@@ -4051,16 +4021,14 @@ class IAMClient(AwsClient[IAMConfig]):
         with the following settings:
 
         - You must manage your Amazon Web Services accounts in
-          [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
-
+        [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
         - Your organization must have All features enabled. For more
           information, see [Available feature
-          sets](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set)
+        sets](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set)
           in the *Organizations User Guide*.
-
         - Enable trusted access for Identity and Access Management in
           Organizations. For details, see [IAM and
-          Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html)
+        Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html)
           in the *Organizations User Guide*.
 
         Args:
@@ -4118,11 +4086,10 @@ class IAMClient(AwsClient[IAMConfig]):
         configured with the following settings:
 
         - You must manage your Amazon Web Services accounts in
-          [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
-
+        [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
         - Enable trusted access for Identity and Access Management in
           Organizations. For details, see [IAM and
-          Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html)
+        Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html)
           in the *Organizations User Guide*.
 
         Args:
@@ -4177,11 +4144,10 @@ class IAMClient(AwsClient[IAMConfig]):
         the following settings:
 
         - You must manage your Amazon Web Services accounts in
-          [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
-
+        [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
         - Enable trusted access for Identity and Access Management in
           Organizations. For details, see [IAM and
-          Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-ra.html)
+        Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-ra.html)
           in the *Organizations User Guide*.
 
         Args:
@@ -4295,10 +4261,10 @@ class IAMClient(AwsClient[IAMConfig]):
         period.
 
         Warning:
-            IAM does not recheck the certificate authority when it resumes a signer.
-            Confirm that the certificate authority is still active in Amazon Web
-            Services Private CA before you enable the signer. Otherwise, credentials
-            issued after signing resumes fail.
+            IAM does not recheck the certificate authority when it resumes a
+            signer. Confirm that the certificate authority is still active in
+            Amazon Web Services Private CA before you enable the signer.
+            Otherwise, credentials issued after signing resumes fail.
 
         Args:
             plugins:
@@ -4401,9 +4367,9 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         You can generate a service last accessed data report for entities by
-        specifying only the entity's path. This data includes a list of
-        services that are allowed by any service control policies (SCPs) that
-        apply to the entity.
+        specifying only the entity's path. This data includes a list of services
+        that are allowed by any service control policies (SCPs) that apply to
+        the entity.
 
         You can generate a service last accessed data report for a policy by
         specifying an entity's path and an optional Organizations policy ID.
@@ -4419,50 +4385,47 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         Warning:
-            The data includes all attempts to access Amazon Web Services, not just
-            the successful ones. This includes all attempts that were made using the
-            Amazon Web Services Management Console, the Amazon Web Services API
-            through any of the SDKs, or any of the command line tools. An unexpected
-            entry in the service last accessed data does not mean that an account
-            has been compromised, because the request might have been denied. Refer
-            to your CloudTrail logs as the authoritative source for information
-            about all API calls and whether they were successful or denied access.
-            For more information, see [Logging IAM events with
-            CloudTrail](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html)
+            The data includes all attempts to access Amazon Web Services, not
+            just the successful ones. This includes all attempts that were made
+            using the Amazon Web Services Management Console, the Amazon Web
+            Services API through any of the SDKs, or any of the command line
+            tools. An unexpected entry in the service last accessed data does
+            not mean that an account has been compromised, because the request
+            might have been denied. Refer to your CloudTrail logs as the
+            authoritative source for information about all API calls and whether
+            they were successful or denied access. For more information, see
+            [Logging IAM events with
+        CloudTrail](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html)
             in the *IAM User Guide*.
 
         This operation returns a `JobId`. Use this parameter in the
-        ` `[`GetOrganizationsAccessReport`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetOrganizationsAccessReport.html)` `
-        operation to check the status of the report generation. To check the
-        status of this request, use the `JobId` parameter in the
-        ` `[`GetOrganizationsAccessReport`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetOrganizationsAccessReport.html)` `
-        operation and test the `JobStatus` response parameter. When the job is
-        complete, you can retrieve the report.
+        ` GetOrganizationsAccessReport ` operation to check the status of the
+        report generation. To check the status of this request, use the `JobId`
+        parameter in the ` GetOrganizationsAccessReport ` operation and test the
+        `JobStatus` response parameter. When the job is complete, you can
+        retrieve the report.
 
         To generate a service last accessed data report for entities, specify an
         entity path without specifying the optional Organizations policy ID. The
         type of entity that you specify determines the data returned in the
         report.
 
-        - **Root** -- When you specify the organizations root as the entity, the
+        - **Root** – When you specify the organizations root as the entity, the
           resulting report lists all of the services allowed by SCPs that are
           attached to your root. For each service, the report includes data for
           all accounts in your organization except the management account,
           because the management account is not limited by SCPs.
-
-        - **OU** -- When you specify an organizational unit (OU) as the entity,
+        - **OU** – When you specify an organizational unit (OU) as the entity,
           the resulting report lists all of the services allowed by SCPs that
           are attached to the OU and its parents. For each service, the report
           includes data for all accounts in the OU or its children. This data
           excludes the management account, because the management account is not
           limited by SCPs.
-
-        - **management account** -- When you specify the management account, the
+        - **management account** – When you specify the management account, the
           resulting report lists all Amazon Web Services services, because the
           management account is not limited by SCPs. For each service, the
           report includes data for only the management account.
-
-        - **Account** -- When you specify another account as the entity, the
+        - **Account** – When you specify another account as the entity, the
           resulting report lists all of the services allowed by SCPs that are
           attached to the account and its parents. For each service, the report
           includes data for only the specified account.
@@ -4471,7 +4434,7 @@ class IAMClient(AwsClient[IAMConfig]):
         entity path and the optional Organizations policy ID. The type of entity
         that you specify determines the data returned for each service.
 
-        - **Root** -- When you specify the root entity and a policy ID, the
+        - **Root** – When you specify the root entity and a policy ID, the
           resulting report lists all of the services that are allowed by the
           specified SCP. For each service, the report includes data for all
           accounts in your organization to which the SCP applies. This data
@@ -4479,8 +4442,7 @@ class IAMClient(AwsClient[IAMConfig]):
           limited by SCPs. If the SCP is not attached to any entities in the
           organization, then the report will return a list of services with no
           data.
-
-        - **OU** -- When you specify an OU entity and a policy ID, the resulting
+        - **OU** – When you specify an OU entity and a policy ID, the resulting
           report lists all of the services that are allowed by the specified
           SCP. For each service, the report includes data for all accounts in
           the OU or its children to which the SCP applies. This means that other
@@ -4489,29 +4451,27 @@ class IAMClient(AwsClient[IAMConfig]):
           because the management account is not limited by SCPs. If the SCP is
           not attached to the OU or one of its children, the report will return
           a list of services with no data.
-
-        - **management account** -- When you specify the management account, the
+        - **management account** – When you specify the management account, the
           resulting report lists all Amazon Web Services services, because the
           management account is not limited by SCPs. If you specify a policy ID
           in the CLI or API, the policy is ignored. For each service, the report
           includes data for only the management account.
-
-        - **Account** -- When you specify another account entity and a policy
-          ID, the resulting report lists all of the services that are allowed by
-          the specified SCP. For each service, the report includes data for only
-          the specified account. This means that other accounts in the
-          organization that are affected by the SCP might not be included in the
-          data. If the SCP is not attached to the account, the report will
-          return a list of services with no data.
+        - **Account** – When you specify another account entity and a policy ID,
+          the resulting report lists all of the services that are allowed by the
+          specified SCP. For each service, the report includes data for only the
+          specified account. This means that other accounts in the organization
+          that are affected by the SCP might not be included in the data. If the
+          SCP is not attached to the account, the report will return a list of
+          services with no data.
 
         Note:
             Service last accessed data does not use other policy types when
             determining whether a principal could access a service. These other
-            policy types include identity-based policies, resource-based policies,
-            access control lists, IAM permissions boundaries, and STS assume role
-            policies. It only applies SCP logic. For more about the evaluation of
-            policy types, see [Evaluating
-            policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics)
+            policy types include identity-based policies, resource-based
+            policies, access control lists, IAM permissions boundaries, and STS
+            assume role policies. It only applies SCP logic. For more about the
+            evaluation of policy types, see [Evaluating
+        policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics)
             in the *IAM User Guide*.
 
         For more information about service last accessed data, see [Reducing
@@ -4574,25 +4534,26 @@ class IAMClient(AwsClient[IAMConfig]):
         actions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_access-advisor-action-last-accessed.html).
 
         Warning:
-            The service last accessed data includes all attempts to access an Amazon
-            Web Services API, not just the successful ones. This includes all
-            attempts that were made using the Amazon Web Services Management
-            Console, the Amazon Web Services API through any of the SDKs, or any of
-            the command line tools. An unexpected entry in the service last accessed
-            data does not mean that your account has been compromised, because the
-            request might have been denied. Refer to your CloudTrail logs as the
-            authoritative source for information about all API calls and whether
-            they were successful or denied access. For more information, see
-            [Logging IAM events with
-            CloudTrail](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html)
+            The service last accessed data includes all attempts to access an
+            Amazon Web Services API, not just the successful ones. This includes
+            all attempts that were made using the Amazon Web Services Management
+            Console, the Amazon Web Services API through any of the SDKs, or any
+            of the command line tools. An unexpected entry in the service last
+            accessed data does not mean that your account has been compromised,
+            because the request might have been denied. Refer to your CloudTrail
+            logs as the authoritative source for information about all API calls
+            and whether they were successful or denied access. For more
+            information, see [Logging IAM events with
+        CloudTrail](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html)
             in the *IAM User Guide*.
 
         The `GenerateServiceLastAccessedDetails` operation returns a `JobId`.
         Use this parameter in the following operations to retrieve the following
         details from your report:
 
-        - [GetServiceLastAccessedDetails](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetServiceLastAccessedDetails.html)
-          -- Use this operation for users, groups, roles, or policies to list
+        -
+        [GetServiceLastAccessedDetails](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetServiceLastAccessedDetails.html)
+          – Use this operation for users, groups, roles, or policies to list
           every Amazon Web Services service that the resource could access using
           permissions policies. For each service, the response includes
           information about the most recent access attempt.
@@ -4601,10 +4562,11 @@ class IAMClient(AwsClient[IAMConfig]):
           used by the same role within a session, or by the same user when used
           to call `GetServiceLastAccessedDetail`.
 
-        - [GetServiceLastAccessedDetailsWithEntities](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetServiceLastAccessedDetailsWithEntities.html)
-          -- Use this operation for groups and policies to list information
-          about the associated entities (users or roles) that attempted to
-          access a specific Amazon Web Services service.
+        -
+        [GetServiceLastAccessedDetailsWithEntities](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetServiceLastAccessedDetailsWithEntities.html)
+          – Use this operation for groups and policies to list information about
+          the associated entities (users or roles) that attempted to access a
+          specific Amazon Web Services service.
 
         To check the status of the `GenerateServiceLastAccessedDetails` request,
         use the `JobId` parameter in the same operations and test the
@@ -4619,10 +4581,10 @@ class IAMClient(AwsClient[IAMConfig]):
             Service last accessed data does not use other policy types when
             determining whether a resource could access a service. These other
             policy types include resource-based policies, access control lists,
-            Organizations policies, IAM permissions boundaries, and STS assume role
-            policies. It only applies permissions policy logic. For more about the
-            evaluation of policy types, see [Evaluating
-            policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics)
+            Organizations policies, IAM permissions boundaries, and STS assume
+            role policies. It only applies permissions policy logic. For more
+            about the evaluation of policy types, see [Evaluating
+        policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics)
             in the *IAM User Guide*.
 
         For more information about service and action last accessed data, see
@@ -4724,13 +4686,13 @@ class IAMClient(AwsClient[IAMConfig]):
         your account.
 
         Note:
-            Policies returned by this operation are URL-encoded compliant with [RFC
-            3986](https://tools.ietf.org/html/rfc3986). You can use a URL decoding
-            method to convert the policy back to plain JSON text. For example, if
-            you use Java, you can use the `decode` method of the
-            `java.net.URLDecoder` utility class in the Java SDK. Other languages and
-            SDKs provide similar functionality, and some SDKs do this decoding
-            automatically.
+            Policies returned by this operation are URL-encoded compliant with
+            [RFC 3986](https://tools.ietf.org/html/rfc3986). You can use a URL
+            decoding method to convert the policy back to plain JSON text. For
+            example, if you use Java, you can use the `decode` method of the
+            `java.net.URLDecoder` utility class in the Java SDK. Other languages
+            and SDKs provide similar functionality, and some SDKs do this
+            decoding automatically.
 
         You can optionally filter the results using the `Filter` parameter. You
         can paginate the results using the `MaxItems` and `Marker` parameters.
@@ -5062,10 +5024,10 @@ class IAMClient(AwsClient[IAMConfig]):
         [GetContextKeysForPrincipalPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetContextKeysForPrincipalPolicy.html)
         to understand what key names and values you must supply when you call
         [SimulatePrincipalPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_SimulatePrincipalPolicy.html).
-        This operation doesn't return context keys referenced by service
-        control policies (SCPs). Only context keys referenced by the
-        identity-based policies attached to the specified entity, and any
-        additional policies that you provide, are included.
+        This operation doesn't return context keys referenced by service control
+        policies (SCPs). Only context keys referenced by the identity-based
+        policies attached to the specified entity, and any additional policies
+        that you provide, are included.
 
         Args:
             plugins:
@@ -5310,13 +5272,13 @@ class IAMClient(AwsClient[IAMConfig]):
         specified IAM group.
 
         Note:
-            Policies returned by this operation are URL-encoded compliant with [RFC
-            3986](https://tools.ietf.org/html/rfc3986). You can use a URL decoding
-            method to convert the policy back to plain JSON text. For example, if
-            you use Java, you can use the `decode` method of the
-            `java.net.URLDecoder` utility class in the Java SDK. Other languages and
-            SDKs provide similar functionality, and some SDKs do this decoding
-            automatically.
+            Policies returned by this operation are URL-encoded compliant with
+            [RFC 3986](https://tools.ietf.org/html/rfc3986). You can use a URL
+            decoding method to convert the policy back to plain JSON text. For
+            example, if you use Java, you can use the `decode` method of the
+            `java.net.URLDecoder` utility class in the Java SDK. Other languages
+            and SDKs provide similar functionality, and some SDKs do this
+            decoding automatically.
 
         An IAM group can also have managed policies attached to it. To retrieve
         a managed policy document that is attached to a group, use
@@ -5381,8 +5343,8 @@ class IAMClient(AwsClient[IAMConfig]):
         `GetHumanReadableSummary` for the delegation request to retrieve a
         summary of that request. Once the delegation request is fully owned, the
         owner of the request gets a default permission to get that delegation
-        request. For more details, read [default permissions granted to
-        delegation requests](). These rules are identical to
+        request. For more details, read default permissions granted to
+        delegation requests. These rules are identical to
         [GetDelegationRequest](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetDelegationRequest.html)
         API behavior, such that a party who has permissions to call
         [GetDelegationRequest](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetDelegationRequest.html)
@@ -5685,8 +5647,7 @@ class IAMClient(AwsClient[IAMConfig]):
     ) -> GetOrganizationsAccessReportOutput:
         """
         Retrieves the service last accessed data report for Organizations that
-        was previously generated using the
-        ` `[`GenerateOrganizationsAccessReport`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GenerateOrganizationsAccessReport.html)` `
+        was previously generated using the ` GenerateOrganizationsAccessReport `
         operation. This operation retrieves the status of your report job and
         the report contents.
 
@@ -5933,13 +5894,13 @@ class IAMClient(AwsClient[IAMConfig]):
         managed policy, including the policy document.
 
         Note:
-            Policies returned by this operation are URL-encoded compliant with [RFC
-            3986](https://tools.ietf.org/html/rfc3986). You can use a URL decoding
-            method to convert the policy back to plain JSON text. For example, if
-            you use Java, you can use the `decode` method of the
-            `java.net.URLDecoder` utility class in the Java SDK. Other languages and
-            SDKs provide similar functionality, and some SDKs do this decoding
-            automatically.
+            Policies returned by this operation are URL-encoded compliant with
+            [RFC 3986](https://tools.ietf.org/html/rfc3986). You can use a URL
+            decoding method to convert the policy back to plain JSON text. For
+            example, if you use Java, you can use the `decode` method of the
+            `java.net.URLDecoder` utility class in the Java SDK. Other languages
+            and SDKs provide similar functionality, and some SDKs do this
+            decoding automatically.
 
         To list the available versions for a policy, use
         [ListPolicyVersions](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html).
@@ -6008,13 +5969,13 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         Note:
-            Policies returned by this operation are URL-encoded compliant with [RFC
-            3986](https://tools.ietf.org/html/rfc3986). You can use a URL decoding
-            method to convert the policy back to plain JSON text. For example, if
-            you use Java, you can use the `decode` method of the
-            `java.net.URLDecoder` utility class in the Java SDK. Other languages and
-            SDKs provide similar functionality, and some SDKs do this decoding
-            automatically.
+            Policies returned by this operation are URL-encoded compliant with
+            [RFC 3986](https://tools.ietf.org/html/rfc3986). You can use a URL
+            decoding method to convert the policy back to plain JSON text. For
+            example, if you use Java, you can use the `decode` method of the
+            `java.net.URLDecoder` utility class in the Java SDK. Other languages
+            and SDKs provide similar functionality, and some SDKs do this
+            decoding automatically.
 
         Args:
             plugins:
@@ -6130,13 +6091,13 @@ class IAMClient(AwsClient[IAMConfig]):
         specified IAM role.
 
         Note:
-            Policies returned by this operation are URL-encoded compliant with [RFC
-            3986](https://tools.ietf.org/html/rfc3986). You can use a URL decoding
-            method to convert the policy back to plain JSON text. For example, if
-            you use Java, you can use the `decode` method of the
-            `java.net.URLDecoder` utility class in the Java SDK. Other languages and
-            SDKs provide similar functionality, and some SDKs do this decoding
-            automatically.
+            Policies returned by this operation are URL-encoded compliant with
+            [RFC 3986](https://tools.ietf.org/html/rfc3986). You can use a URL
+            decoding method to convert the policy back to plain JSON text. For
+            example, if you use Java, you can use the `decode` method of the
+            `java.net.URLDecoder` utility class in the Java SDK. Other languages
+            and SDKs provide similar functionality, and some SDKs do this
+            decoding automatically.
 
         An IAM role can also have managed policies attached to it. To retrieve a
         managed policy document that is attached to a role, use
@@ -6194,10 +6155,10 @@ class IAMClient(AwsClient[IAMConfig]):
     ) -> GetRoleTemplateVersionOutput:
         """
         Retrieves information about a version of the specified role template.
-        Role templates define a reusable configuration---including role name and
+        Role templates define a reusable configuration—including role name and
         path patterns, trust policy, inline and managed policies, permissions
-        boundary, tags, and maximum session duration---that you use to create
-        IAM roles with
+        boundary, tags, and maximum session duration—that you use to create IAM
+        roles with
         [AcquireRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AcquireRole.html).
 
         If you do not specify a minor version, the service returns the
@@ -6247,7 +6208,7 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             This operation requires [Signature Version
-            4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
+        4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
 
         Args:
             plugins:
@@ -6351,10 +6312,10 @@ class IAMClient(AwsClient[IAMConfig]):
             Service last accessed data does not use other policy types when
             determining whether a resource could access a service. These other
             policy types include resource-based policies, access control lists,
-            Organizations policies, IAM permissions boundaries, and STS assume role
-            policies. It only applies permissions policy logic. For more about the
-            evaluation of policy types, see [Evaluating
-            policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics)
+            Organizations policies, IAM permissions boundaries, and STS assume
+            role policies. It only applies permissions policy logic. For more
+            about the evaluation of policy types, see [Evaluating
+        policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics)
             in the *IAM User Guide*.
 
         For each service that the resource could access using permissions
@@ -6370,14 +6331,11 @@ class IAMClient(AwsClient[IAMConfig]):
         returns the ARN of the following entity, depending on the resource ARN
         that you used to generate the report:
 
-        - **User** -- Returns the user ARN that you used to generate the report
-
-        - **Group** -- Returns the ARN of the group member (user) that last
+        - **User** – Returns the user ARN that you used to generate the report
+        - **Group** – Returns the ARN of the group member (user) that last
           attempted to access the service
-
-        - **Role** -- Returns the role ARN that you used to generate the report
-
-        - **Policy** -- Returns the ARN of the user or role that last used the
+        - **Role** – Returns the role ARN that you used to generate the report
+        - **Policy** – Returns the ARN of the user or role that last used the
           policy to attempt to access the service
 
         By default, the list is sorted by service namespace.
@@ -6439,11 +6397,10 @@ class IAMClient(AwsClient[IAMConfig]):
         could have used group or policy permissions to access the specified
         service.
 
-        - **Group** -- For a group report, this operation returns a list of
-          users in the group that could have used the group's policies in an
-          attempt to access the service.
-
-        - **Policy** -- For a policy report, this operation returns a list of
+        - **Group** – For a group report, this operation returns a list of users
+          in the group that could have used the group’s policies in an attempt
+          to access the service.
+        - **Policy** – For a policy report, this operation returns a list of
           entities (users or roles) that could have used the policy in an
           attempt to access the service.
 
@@ -6596,8 +6553,8 @@ class IAMClient(AwsClient[IAMConfig]):
         **kwargs: _Unpack[_models.GetUserInputDict],
     ) -> GetUserOutput:
         """
-        Retrieves information about the specified IAM user, including the
-        user's creation date, path, unique ID, and ARN.
+        Retrieves information about the specified IAM user, including the user's
+        creation date, path, unique ID, and ARN.
 
         If you do not specify a user name, IAM determines the user name
         implicitly based on the Amazon Web Services access key ID used to sign
@@ -6717,13 +6674,13 @@ class IAMClient(AwsClient[IAMConfig]):
         specified IAM user.
 
         Note:
-            Policies returned by this operation are URL-encoded compliant with [RFC
-            3986](https://tools.ietf.org/html/rfc3986). You can use a URL decoding
-            method to convert the policy back to plain JSON text. For example, if
-            you use Java, you can use the `decode` method of the
-            `java.net.URLDecoder` utility class in the Java SDK. Other languages and
-            SDKs provide similar functionality, and some SDKs do this decoding
-            automatically.
+            Policies returned by this operation are URL-encoded compliant with
+            [RFC 3986](https://tools.ietf.org/html/rfc3986). You can use a URL
+            decoding method to convert the policy back to plain JSON text. For
+            example, if you use Java, you can use the `decode` method of the
+            `java.net.URLDecoder` utility class in the Java SDK. Other languages
+            and SDKs provide similar functionality, and some SDKs do this
+            decoding automatically.
 
         An IAM user can also have managed policies attached to it. To retrieve a
         managed policy document that is attached to a user, use
@@ -7028,8 +6985,8 @@ class IAMClient(AwsClient[IAMConfig]):
         root user returns it's own access key IDs by running this command.
 
         Note:
-            To ensure the security of your Amazon Web Services account, the secret
-            access key is accessible only during key and user creation.
+            To ensure the security of your Amazon Web Services account, the
+            secret access key is accessible only during key and user creation.
 
         Args:
             plugins:
@@ -8089,10 +8046,10 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             IAM resource-listing operations return a subset of the available
-            attributes for the resource. For example, this operation does not return
-            tags, even though they are an attribute of the returned object. To view
-            all of the information for an instance profile, see
-            [GetInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetInstanceProfile.html).
+            attributes for the resource. For example, this operation does not
+            return tags, even though they are an attribute of the returned
+            object. To view all of the information for an instance profile, see
+        [GetInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetInstanceProfile.html).
 
         You can paginate the results using the `MaxItems` and `Marker`
         parameters.
@@ -8646,10 +8603,10 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             IAM resource-listing operations return a subset of the available
-            attributes for the resource. For example, this operation does not return
-            tags, even though they are an attribute of the returned object. To view
-            all of the information for an OIDC provider, see
-            [GetOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetOpenIDConnectProvider.html).
+            attributes for the resource. For example, this operation does not
+            return tags, even though they are an attribute of the returned
+            object. To view all of the information for an OIDC provider, see
+        [GetOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetOpenIDConnectProvider.html).
 
         Args:
             plugins:
@@ -8870,10 +8827,11 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             IAM resource-listing operations return a subset of the available
-            attributes for the resource. For example, this operation does not return
-            tags, even though they are an attribute of the returned object. To view
-            all of the information for a customer manged policy, see
-            [GetPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicy.html).
+            attributes for the resource. For example, this operation does not
+            return tags, even though they are an attribute of the returned
+            object. To view all of the information for a customer manged policy,
+            see
+        [GetPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicy.html).
 
         Args:
             plugins:
@@ -8980,28 +8938,26 @@ class IAMClient(AwsClient[IAMConfig]):
         role) can use to access each specified service.
 
         Note:
-            This operation does not use other policy types when determining whether
-            a resource could access a service. These other policy types include
-            resource-based policies, access control lists, Organizations policies,
-            IAM permissions boundaries, and STS assume role policies. It only
-            applies permissions policy logic. For more about the evaluation of
-            policy types, see [Evaluating
-            policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics)
+            This operation does not use other policy types when determining
+            whether a resource could access a service. These other policy types
+            include resource-based policies, access control lists, Organizations
+            policies, IAM permissions boundaries, and STS assume role policies.
+            It only applies permissions policy logic. For more about the
+            evaluation of policy types, see [Evaluating
+        policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-basics)
             in the *IAM User Guide*.
 
         The list of policies returned by the operation depends on the ARN of the
         identity that you provide.
 
-        - **User** -- The list of policies includes the managed and inline
+        - **User** – The list of policies includes the managed and inline
           policies that are attached to the user directly. The list also
           includes any additional managed and inline policies that are attached
           to the group to which the user belongs.
-
-        - **Group** -- The list of policies includes only the managed and inline
+        - **Group** – The list of policies includes only the managed and inline
           policies that are attached to the group directly. Policies that are
-          attached to the group's user are not included.
-
-        - **Role** -- The list of policies includes only the managed and inline
+          attached to the group’s user are not included.
+        - **Role** – The list of policies includes only the managed and inline
           policies that are attached to the role.
 
         For each managed policy, this operation returns the ARN and policy name.
@@ -9398,17 +9354,15 @@ class IAMClient(AwsClient[IAMConfig]):
         Note:
             IAM resource-listing operations return a subset of the available
             attributes for the resource. This operation does not return the
-            following attributes, even though they are an attribute of the returned
-            object:
+            following attributes, even though they are an attribute of the
+            returned object:
 
             - PermissionsBoundary
-
             - RoleLastUsed
-
             - Tags
 
             To view all of the information for a role, see
-            [GetRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetRole.html).
+        [GetRole](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetRole.html).
 
         You can paginate the results using the `MaxItems` and `Marker`
         parameters.
@@ -9627,7 +9581,7 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Warning:
             This operation requires [Signature Version
-            4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
+        4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html).
 
         Args:
             plugins:
@@ -9795,10 +9749,10 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             IAM resource-listing operations return a subset of the available
-            attributes for the resource. For example, this operation does not return
-            tags, even though they are an attribute of the returned object. To view
-            all of the information for a servercertificate, see
-            [GetServerCertificate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetServerCertificate.html).
+            attributes for the resource. For example, this operation does not
+            return tags, even though they are an attribute of the returned
+            object. To view all of the information for a servercertificate, see
+        [GetServerCertificate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetServerCertificate.html).
 
         Args:
             plugins:
@@ -9915,11 +9869,12 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         Note:
-            For certificates in a Region supported by Certificate Manager (ACM), we
-            recommend that you don't use IAM server certificates. Instead, use ACM
-            to provision, manage, and deploy your server certificates. For more
-            information about IAM server certificates, [Working with server
-            certificates](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html)
+            For certificates in a Region supported by Certificate Manager (ACM),
+            we recommend that you don't use IAM server certificates. Instead,
+            use ACM to provision, manage, and deploy your server certificates.
+            For more information about IAM server certificates, [Working with
+            server
+        certificates](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html)
             in the *IAM User Guide*.
 
         Args:
@@ -10035,17 +9990,15 @@ class IAMClient(AwsClient[IAMConfig]):
         - For service-specific credentials with CodeCommit, refer to [IAM
           credentials for CodeCommit: Git credentials, SSH keys, and Amazon Web
           Services access
-          keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_ssh-keys.html)
+        keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_ssh-keys.html)
           in the *IAM User Guide*.
-
         - For service-specific credentials with Amazon Keyspaces (for Apache
           Cassandra), refer to [Use IAM with Amazon Keyspaces (for Apache
-          Cassandra)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_keyspaces.html)
+        Cassandra)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_keyspaces.html)
           in the *IAM User Guide*.
-
         - For services that support long-term API keys, refer to [API keys for
           Amazon Web Services
-          services](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_api_keys_for_aws_services.html)
+        services](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_api_keys_for_aws_services.html)
           in the *IAM User Guide*.
 
         Args:
@@ -10446,15 +10399,14 @@ class IAMClient(AwsClient[IAMConfig]):
         Note:
             IAM resource-listing operations return a subset of the available
             attributes for the resource. This operation does not return the
-            following attributes, even though they are an attribute of the returned
-            object:
+            following attributes, even though they are an attribute of the
+            returned object:
 
             - PermissionsBoundary
-
             - Tags
 
             To view all of the information for a user, see
-            [GetUser](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUser.html).
+        [GetUser](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUser.html).
 
         You can paginate the results using the `MaxItems` and `Marker`
         parameters.
@@ -10672,10 +10624,10 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             IAM resource-listing operations return a subset of the available
-            attributes for the resource. For example, this operation does not return
-            tags, even though they are an attribute of the returned object. To view
-            tag information for a virtual MFA device, see
-            [ListMFADeviceTags](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListMFADeviceTags.html).
+            attributes for the resource. For example, this operation does not
+            return tags, even though they are an attribute of the returned
+            object. To view tag information for a virtual MFA device, see
+        [ListMFADeviceTags](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListMFADeviceTags.html).
 
         You can paginate the results using the `MaxItems` and `Marker`
         parameters.
@@ -10795,18 +10747,15 @@ class IAMClient(AwsClient[IAMConfig]):
         format and without retired entries. Use this operation to see every
         entry, for example to find retired entries to delete.
 
-        - **One flat list** -- `SignerType` on each entry tells you its format
+        - **One flat list** – `SignerType` on each entry tells you its format
           and which member of `Configuration` is set.
-
-        - **Consistent order, not chronological** -- Signers are returned in the
+        - **Consistent order, not chronological** – Signers are returned in the
           same order on every call, but that order is not by signing time, so a
           signer recorded later can appear before one recorded earlier. Sort on
           `StartSigningTime` if you need time order.
-
-        - **Consistent paging** -- Signers created or deleted between calls do
+        - **Consistent paging** – Signers created or deleted between calls do
           not shift the page boundary, so each entry appears at most once.
-
-        - **Markers are tied to the request** -- A marker only works with the
+        - **Markers are tied to the request** – A marker only works with the
           same provider ARN, spelled exactly as in the request that returned it.
 
         A provider with no signers returns an empty list with `IsTruncated` set
@@ -11462,10 +11411,10 @@ class IAMClient(AwsClient[IAMConfig]):
 
         A user can also have managed policies attached to it. To attach a
         managed policy to a group, use
-        [`AttachGroupPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachGroupPolicy.html)
-        . To create a new managed policy, use
-        [`CreatePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html)
-        . For information about policies, see [Managed policies and inline
+        [`AttachGroupPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachGroupPolicy.html).
+        To create a new managed policy, use
+        [`CreatePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html).
+        For information about policies, see [Managed policies and inline
         policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html)
         in the *IAM User Guide*.
 
@@ -11475,10 +11424,10 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         Note:
-            Because policy documents can be large, you should use POST rather than
-            GET when calling `PutGroupPolicy`. For general information about using
-            the Query API with IAM, see [Making query
-            requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html)
+            Because policy documents can be large, you should use POST rather
+            than GET when calling `PutGroupPolicy`. For general information
+            about using the Query API with IAM, see [Making query
+        requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html)
             in the *IAM User Guide*.
 
         Args:
@@ -11531,11 +11480,11 @@ class IAMClient(AwsClient[IAMConfig]):
         You cannot set the boundary for a service-linked role.
 
         Warning:
-            Policies used as permissions boundaries do not provide permissions. You
-            must also attach a permissions policy to the role. To learn how the
-            effective permissions for a role are evaluated, see [IAM JSON policy
-            evaluation
-            logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)
+            Policies used as permissions boundaries do not provide permissions.
+            You must also attach a permissions policy to the role. To learn how
+            the effective permissions for a role are evaluated, see [IAM JSON
+            policy evaluation
+        logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)
             in the IAM User Guide.
 
         Args:
@@ -11581,21 +11530,21 @@ class IAMClient(AwsClient[IAMConfig]):
         specified IAM role.
 
         When you embed an inline policy in a role, the inline policy is used as
-        part of the role's access (permissions) policy. The role's trust
-        policy is created at the same time as the role, using
-        [`CreateRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html)
-        . You can update a role's trust policy using
-        [`UpdateAssumeRolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAssumeRolePolicy.html)
-        . For more information about roles, see [IAM
+        part of the role's access (permissions) policy. The role's trust policy
+        is created at the same time as the role, using
+        [`CreateRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html).
+        You can update a role's trust policy using
+        [`UpdateAssumeRolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAssumeRolePolicy.html).
+        For more information about roles, see [IAM
         roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-toplevel.html)
         in the *IAM User Guide*.
 
         A role can also have a managed policy attached to it. To attach a
         managed policy to a role, use
-        [`AttachRolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachRolePolicy.html)
-        . To create a new managed policy, use
-        [`CreatePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html)
-        . For information about policies, see [Managed policies and inline
+        [`AttachRolePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachRolePolicy.html).
+        To create a new managed policy, use
+        [`CreatePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html).
+        For information about policies, see [Managed policies and inline
         policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html)
         in the *IAM User Guide*.
 
@@ -11605,10 +11554,10 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         Note:
-            Because policy documents can be large, you should use POST rather than
-            GET when calling `PutRolePolicy`. For general information about using
-            the Query API with IAM, see [Making query
-            requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html)
+            Because policy documents can be large, you should use POST rather
+            than GET when calling `PutRolePolicy`. For general information about
+            using the Query API with IAM, see [Making query
+        requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html)
             in the *IAM User Guide*.
 
         Args:
@@ -11660,10 +11609,10 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Warning:
             Policies that are used as permissions boundaries do not provide
-            permissions. You must also attach a permissions policy to the user. To
-            learn how the effective permissions for a user are evaluated, see [IAM
-            JSON policy evaluation
-            logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)
+            permissions. You must also attach a permissions policy to the user.
+            To learn how the effective permissions for a user are evaluated, see
+            [IAM JSON policy evaluation
+        logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)
             in the IAM User Guide.
 
         Args:
@@ -11710,10 +11659,10 @@ class IAMClient(AwsClient[IAMConfig]):
 
         An IAM user can also have a managed policy attached to it. To attach a
         managed policy to a user, use
-        [`AttachUserPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachUserPolicy.html)
-        . To create a new managed policy, use
-        [`CreatePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html)
-        . For information about policies, see [Managed policies and inline
+        [`AttachUserPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachUserPolicy.html).
+        To create a new managed policy, use
+        [`CreatePolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html).
+        For information about policies, see [Managed policies and inline
         policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html)
         in the *IAM User Guide*.
 
@@ -11723,10 +11672,10 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         Note:
-            Because policy documents can be large, you should use POST rather than
-            GET when calling `PutUserPolicy`. For general information about using
-            the Query API with IAM, see [Making query
-            requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html)
+            Because policy documents can be large, you should use POST rather
+            than GET when calling `PutUserPolicy`. For general information about
+            using the Query API with IAM, see [Making query
+        requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html)
             in the *IAM User Guide*.
 
         Args:
@@ -11823,8 +11772,8 @@ class IAMClient(AwsClient[IAMConfig]):
         ],
     ) -> PutWorkloadIdentityTemplateAttestationPolicyOutput:
         """
-        Sets a workload identity template's attestation policy. The operation
-        is an upsert, so any previous policy is superseded.
+        Sets a workload identity template's attestation policy. The operation is
+        an upsert, so any previous policy is superseded.
 
         Args:
             plugins:
@@ -11972,10 +11921,10 @@ class IAMClient(AwsClient[IAMConfig]):
         profile.
 
         Warning:
-            Make sure that you do not have any Amazon EC2 instances running with the
-            role you are about to remove from the instance profile. Removing a role
-            from an instance profile that is associated with a running instance
-            might break any applications running on the instance.
+            Make sure that you do not have any Amazon EC2 instances running with
+            the role you are about to remove from the instance profile. Removing
+            a role from an instance profile that is associated with a running
+            instance might break any applications running on the instance.
 
         For more information about roles, see [IAM
         roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
@@ -12337,13 +12286,12 @@ class IAMClient(AwsClient[IAMConfig]):
         """
         Simulate how a set of IAM policies and optionally a resource-based
         policy works with a list of API operations and Amazon Web Services
-        resources to determine the policies' effective permissions. The
-        policies are provided as strings.
+        resources to determine the policies' effective permissions. The policies
+        are provided as strings.
 
         The simulation does not perform the API operations; it only checks the
         authorization to determine if the simulated policies allow or deny the
-        operations. You can simulate resources that don't exist in your
-        account.
+        operations. You can simulate resources that don't exist in your account.
 
         If you want to simulate existing policies that are attached to an IAM
         user, group, or role, use
@@ -12362,16 +12310,16 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             The IAM policy simulator evaluates statements in identity-based
-            policies, service control policies (SCPs) including their condition keys
-            and resource scoping, and the inputs that you provide during simulation.
-            The policy simulator results can differ from your live Amazon Web
-            Services environment. We recommend that you check your policies against
-            your live Amazon Web Services environment after testing using the policy
-            simulator to confirm that you have the desired results. For more
-            information about using the policy simulator, see [Testing IAM policies
-            with the IAM policy
-            simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)
-            in the *IAM User Guide*.
+            policies, service control policies (SCPs) including their condition
+            keys and resource scoping, and the inputs that you provide during
+            simulation. The policy simulator results can differ from your live
+            Amazon Web Services environment. We recommend that you check your
+            policies against your live Amazon Web Services environment after
+            testing using the policy simulator to confirm that you have the
+            desired results. For more information about using the policy
+            simulator, see [Testing IAM policies with the IAM policy
+        simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)in
+            the *IAM User Guide*.
 
         Args:
             plugins:
@@ -12522,16 +12470,16 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             The IAM policy simulator evaluates statements in identity-based
-            policies, service control policies (SCPs) including their condition keys
-            and resource scoping, and the inputs that you provide during simulation.
-            The policy simulator results can differ from your live Amazon Web
-            Services environment. We recommend that you check your policies against
-            your live Amazon Web Services environment after testing using the policy
-            simulator to confirm that you have the desired results. For more
-            information about using the policy simulator, see [Testing IAM policies
-            with the IAM policy
-            simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)
-            in the *IAM User Guide*.
+            policies, service control policies (SCPs) including their condition
+            keys and resource scoping, and the inputs that you provide during
+            simulation. The policy simulator results can differ from your live
+            Amazon Web Services environment. We recommend that you check your
+            policies against your live Amazon Web Services environment after
+            testing using the policy simulator to confirm that you have the
+            desired results. For more information about using the policy
+            simulator, see [Testing IAM policies with the IAM policy
+        simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html)in
+            the *IAM User Guide*.
 
         Args:
             plugins:
@@ -12648,26 +12596,25 @@ class IAMClient(AwsClient[IAMConfig]):
           all resources with the key name *Project* and the value
           *MyImportantProject*. Or search for all resources with the key name
           *Cost Center* and the value *41200*.
-
         - **Access control** - Include tags in IAM user-based and resource-based
           policies. You can use tags to restrict access to only an IAM instance
           profile that has a specified tag attached. For examples of policies
           that show how to use tags to control access, see [Control access using
           IAM
-          tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
+        tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
           in the *IAM User Guide*.
 
         Note:
-            - If any one of the tags is invalid or if you exceed the allowed maximum
-            number of tags, then the entire request fails and the resource is not
-            created. For more information about tagging, see [Tagging IAM
-            resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-            in the *IAM User Guide*.
-
+            - If any one of the tags is invalid or if you exceed the allowed
+              maximum number of tags, then the entire request fails and the
+              resource is not created. For more information about tagging, see
+              [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+              in the *IAM User Guide*.
             - Amazon Web Services always interprets the tag `Value` as a single
-            string. If you need to store an array, you can store comma-separated
-            values in the string. However, you must interpret the value in your
-            code.
+              string. If you need to store an array, you can store
+              comma-separated values in the string. However, you must interpret
+              the value in your code.
 
         Args:
             plugins:
@@ -12720,26 +12667,25 @@ class IAMClient(AwsClient[IAMConfig]):
           all resources with the key name *Project* and the value
           *MyImportantProject*. Or search for all resources with the key name
           *Cost Center* and the value *41200*.
-
         - **Access control** - Include tags in IAM user-based and resource-based
           policies. You can use tags to restrict access to only an IAM virtual
           MFA device that has a specified tag attached. For examples of policies
           that show how to use tags to control access, see [Control access using
           IAM
-          tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
+        tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
           in the *IAM User Guide*.
 
         Note:
-            - If any one of the tags is invalid or if you exceed the allowed maximum
-            number of tags, then the entire request fails and the resource is not
-            created. For more information about tagging, see [Tagging IAM
-            resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-            in the *IAM User Guide*.
-
+            - If any one of the tags is invalid or if you exceed the allowed
+              maximum number of tags, then the entire request fails and the
+              resource is not created. For more information about tagging, see
+              [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+              in the *IAM User Guide*.
             - Amazon Web Services always interprets the tag `Value` as a single
-            string. If you need to store an array, you can store comma-separated
-            values in the string. However, you must interpret the value in your
-            code.
+              string. If you need to store an array, you can store
+              comma-separated values in the string. However, you must interpret
+              the value in your code.
 
         Args:
             plugins:
@@ -12796,26 +12742,25 @@ class IAMClient(AwsClient[IAMConfig]):
           all resources with the key name *Project* and the value
           *MyImportantProject*. Or search for all resources with the key name
           *Cost Center* and the value *41200*.
-
         - **Access control** - Include tags in IAM identity-based and
           resource-based policies. You can use tags to restrict access to only
           an OIDC provider that has a specified tag attached. For examples of
           policies that show how to use tags to control access, see [Control
           access using IAM
-          tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
+        tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
           in the *IAM User Guide*.
 
         Note:
-            - If any one of the tags is invalid or if you exceed the allowed maximum
-            number of tags, then the entire request fails and the resource is not
-            created. For more information about tagging, see [Tagging IAM
-            resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-            in the *IAM User Guide*.
-
+            - If any one of the tags is invalid or if you exceed the allowed
+              maximum number of tags, then the entire request fails and the
+              resource is not created. For more information about tagging, see
+              [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+              in the *IAM User Guide*.
             - Amazon Web Services always interprets the tag `Value` as a single
-            string. If you need to store an array, you can store comma-separated
-            values in the string. However, you must interpret the value in your
-            code.
+              string. If you need to store an array, you can store
+              comma-separated values in the string. However, you must interpret
+              the value in your code.
 
         Args:
             plugins:
@@ -12868,26 +12813,25 @@ class IAMClient(AwsClient[IAMConfig]):
           all resources with the key name *Project* and the value
           *MyImportantProject*. Or search for all resources with the key name
           *Cost Center* and the value *41200*.
-
         - **Access control** - Include tags in IAM user-based and resource-based
           policies. You can use tags to restrict access to only an IAM customer
           managed policy that has a specified tag attached. For examples of
           policies that show how to use tags to control access, see [Control
           access using IAM
-          tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
+        tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
           in the *IAM User Guide*.
 
         Note:
-            - If any one of the tags is invalid or if you exceed the allowed maximum
-            number of tags, then the entire request fails and the resource is not
-            created. For more information about tagging, see [Tagging IAM
-            resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-            in the *IAM User Guide*.
-
+            - If any one of the tags is invalid or if you exceed the allowed
+              maximum number of tags, then the entire request fails and the
+              resource is not created. For more information about tagging, see
+              [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+              in the *IAM User Guide*.
             - Amazon Web Services always interprets the tag `Value` as a single
-            string. If you need to store an array, you can store comma-separated
-            values in the string. However, you must interpret the value in your
-            code.
+              string. If you need to store an array, you can store
+              comma-separated values in the string. However, you must interpret
+              the value in your code.
 
         Args:
             plugins:
@@ -12940,30 +12884,28 @@ class IAMClient(AwsClient[IAMConfig]):
           all resources with the key name *Project* and the value
           *MyImportantProject*. Or search for all resources with the key name
           *Cost Center* and the value *41200*.
-
         - **Access control** - Include tags in IAM user-based and resource-based
           policies. You can use tags to restrict access to only an IAM role that
           has a specified tag attached. You can also restrict access to only
           those resources that have a certain tag attached. For examples of
           policies that show how to use tags to control access, see [Control
           access using IAM
-          tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
+        tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
           in the *IAM User Guide*.
-
         - **Cost allocation** - Use tags to help track which individuals and
           teams are using which Amazon Web Services resources.
 
         Note:
-            - If any one of the tags is invalid or if you exceed the allowed maximum
-            number of tags, then the entire request fails and the resource is not
-            created. For more information about tagging, see [Tagging IAM
-            resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-            in the *IAM User Guide*.
-
+            - If any one of the tags is invalid or if you exceed the allowed
+              maximum number of tags, then the entire request fails and the
+              resource is not created. For more information about tagging, see
+              [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+              in the *IAM User Guide*.
             - Amazon Web Services always interprets the tag `Value` as a single
-            string. If you need to store an array, you can store comma-separated
-            values in the string. However, you must interpret the value in your
-            code.
+              string. If you need to store an array, you can store
+              comma-separated values in the string. However, you must interpret
+              the value in your code.
 
         For more information about tagging, see [Tagging IAM
         identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
@@ -13011,8 +12953,8 @@ class IAMClient(AwsClient[IAMConfig]):
         Adds one or more tags to a Security Assertion Markup Language (SAML)
         identity provider. For more information about these providers, see
         [About SAML 2.0-based
-        federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html)
-        . If a tag with the same key name already exists, then that tag is
+        federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html).
+        If a tag with the same key name already exists, then that tag is
         overwritten with the new value.
 
         A tag consists of a key name and an associated value. By assigning tags
@@ -13023,26 +12965,25 @@ class IAMClient(AwsClient[IAMConfig]):
           all resources with the key name *Project* and the value
           *MyImportantProject*. Or search for all resources with the key name
           *Cost Center* and the value *41200*.
-
         - **Access control** - Include tags in IAM user-based and resource-based
           policies. You can use tags to restrict access to only a SAML identity
           provider that has a specified tag attached. For examples of policies
           that show how to use tags to control access, see [Control access using
           IAM
-          tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
+        tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
           in the *IAM User Guide*.
 
         Note:
-            - If any one of the tags is invalid or if you exceed the allowed maximum
-            number of tags, then the entire request fails and the resource is not
-            created. For more information about tagging, see [Tagging IAM
-            resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-            in the *IAM User Guide*.
-
+            - If any one of the tags is invalid or if you exceed the allowed
+              maximum number of tags, then the entire request fails and the
+              resource is not created. For more information about tagging, see
+              [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+              in the *IAM User Guide*.
             - Amazon Web Services always interprets the tag `Value` as a single
-            string. If you need to store an array, you can store comma-separated
-            values in the string. However, you must interpret the value in your
-            code.
+              string. If you need to store an array, you can store
+              comma-separated values in the string. However, you must interpret
+              the value in your code.
 
         Args:
             plugins:
@@ -13089,11 +13030,12 @@ class IAMClient(AwsClient[IAMConfig]):
         value.
 
         Note:
-            For certificates in a Region supported by Certificate Manager (ACM), we
-            recommend that you don't use IAM server certificates. Instead, use ACM
-            to provision, manage, and deploy your server certificates. For more
-            information about IAM server certificates, [Working with server
-            certificates](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html)
+            For certificates in a Region supported by Certificate Manager (ACM),
+            we recommend that you don't use IAM server certificates. Instead,
+            use ACM to provision, manage, and deploy your server certificates.
+            For more information about IAM server certificates, [Working with
+            server
+        certificates](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html)
             in the *IAM User Guide*.
 
         A tag consists of a key name and an associated value. By assigning tags
@@ -13104,29 +13046,27 @@ class IAMClient(AwsClient[IAMConfig]):
           all resources with the key name *Project* and the value
           *MyImportantProject*. Or search for all resources with the key name
           *Cost Center* and the value *41200*.
-
         - **Access control** - Include tags in IAM user-based and resource-based
           policies. You can use tags to restrict access to only a server
           certificate that has a specified tag attached. For examples of
           policies that show how to use tags to control access, see [Control
           access using IAM
-          tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
+        tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
           in the *IAM User Guide*.
-
         - **Cost allocation** - Use tags to help track which individuals and
           teams are using which Amazon Web Services resources.
 
         Note:
-            - If any one of the tags is invalid or if you exceed the allowed maximum
-            number of tags, then the entire request fails and the resource is not
-            created. For more information about tagging, see [Tagging IAM
-            resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-            in the *IAM User Guide*.
-
+            - If any one of the tags is invalid or if you exceed the allowed
+              maximum number of tags, then the entire request fails and the
+              resource is not created. For more information about tagging, see
+              [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+              in the *IAM User Guide*.
             - Amazon Web Services always interprets the tag `Value` as a single
-            string. If you need to store an array, you can store comma-separated
-            values in the string. However, you must interpret the value in your
-            code.
+              string. If you need to store an array, you can store
+              comma-separated values in the string. However, you must interpret
+              the value in your code.
 
         Args:
             plugins:
@@ -13178,30 +13118,28 @@ class IAMClient(AwsClient[IAMConfig]):
           all resources with the key name *Project* and the value
           *MyImportantProject*. Or search for all resources with the key name
           *Cost Center* and the value *41200*.
-
         - **Access control** - Include tags in IAM identity-based and
           resource-based policies. You can use tags to restrict access to only
           an IAM requesting user that has a specified tag attached. You can also
           restrict access to only those resources that have a certain tag
           attached. For examples of policies that show how to use tags to
           control access, see [Control access using IAM
-          tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
+        tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
           in the *IAM User Guide*.
-
         - **Cost allocation** - Use tags to help track which individuals and
           teams are using which Amazon Web Services resources.
 
         Note:
-            - If any one of the tags is invalid or if you exceed the allowed maximum
-            number of tags, then the entire request fails and the resource is not
-            created. For more information about tagging, see [Tagging IAM
-            resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
-            in the *IAM User Guide*.
-
+            - If any one of the tags is invalid or if you exceed the allowed
+              maximum number of tags, then the entire request fails and the
+              resource is not created. For more information about tagging, see
+              [Tagging IAM
+        resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+              in the *IAM User Guide*.
             - Amazon Web Services always interprets the tag `Value` as a single
-            string. If you need to store an array, you can store comma-separated
-            values in the string. However, you must interpret the value in your
-            code.
+              string. If you need to store an array, you can store
+              comma-separated values in the string. However, you must interpret
+              the value in your code.
 
         For more information about tagging, see [Tagging IAM
         identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
@@ -13626,11 +13564,12 @@ class IAMClient(AwsClient[IAMConfig]):
         in the *IAM User Guide*.
 
         Note:
-            For certificates in a Region supported by Certificate Manager (ACM), we
-            recommend that you don't use IAM server certificates. Instead, use ACM
-            to provision, manage, and deploy your server certificates. For more
-            information about IAM server certificates, [Working with server
-            certificates](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html)
+            For certificates in a Region supported by Certificate Manager (ACM),
+            we recommend that you don't use IAM server certificates. Instead,
+            use ACM to provision, manage, and deploy your server certificates.
+            For more information about IAM server certificates, [Working with
+            server
+        certificates](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html)
             in the *IAM User Guide*.
 
         Args:
@@ -13870,12 +13809,12 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             This operation does not support partial updates. No parameters are
-            required, but if you do not specify a parameter, that parameter's value
-            reverts to its default value. See the **Request Parameters** section for
-            each parameter's default value. Also note that some parameters do not
-            allow the default parameter to be explicitly set. Instead, to invoke the
-            default value, do not include that parameter when you invoke the
-            operation.
+            required, but if you do not specify a parameter, that parameter's
+            value reverts to its default value. See the **Request Parameters**
+            section for each parameter's default value. Also note that some
+            parameters do not allow the default parameter to be explicitly set.
+            Instead, to invoke the default value, do not include that parameter
+            when you invoke the operation.
 
         For more information about using a password policy, see [Managing an IAM
         password
@@ -13923,9 +13862,9 @@ class IAMClient(AwsClient[IAMConfig]):
     ) -> UpdateAssumeRolePolicyOutput:
         """
         Updates the policy that grants an IAM entity permission to assume a
-        role. This is typically referred to as the \"role trust policy\". For
-        more information about roles, see [Using roles to delegate permissions
-        and federate
+        role. This is typically referred to as the \"role trust policy\". For more
+        information about roles, see [Using roles to delegate permissions and
+        federate
         identities](https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-toplevel.html).
 
         Args:
@@ -14021,17 +13960,18 @@ class IAMClient(AwsClient[IAMConfig]):
         Warning:
             You should understand the implications of changing a group's path or
             name. For more information, see [Renaming users and
-            groups](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_WorkingWithGroupsAndUsers.html)
+        groups](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_WorkingWithGroupsAndUsers.html)
             in the *IAM User Guide*.
+
         Note:
-            The person making the request (the principal), must have permission to
-            change the role group with the old name and the new name. For example,
-            to change the group named `Managers` to `MGRs`, the principal must have
-            a policy that allows them to update both groups. If the principal has
-            permission to update the `Managers` group, but not the `MGRs` group,
-            then the update fails. For more information about permissions, see
-            [Access
-            management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html).
+            The person making the request (the principal), must have permission
+            to change the role group with the old name and the new name. For
+            example, to change the group named `Managers` to `MGRs`, the
+            principal must have a policy that allows them to update both groups.
+            If the principal has permission to update the `Managers` group, but
+            not the `MGRs` group, then the update fails. For more information
+            about permissions, see [Access
+        management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html).
 
         Args:
             plugins:
@@ -14131,9 +14071,9 @@ class IAMClient(AwsClient[IAMConfig]):
         provider.
 
         Note:
-            This operation does not update the OIDC provider's server certificate
-            thumbprints. Thumbprints are managed only by the
-            [UpdateOpenIDConnectProviderThumbprint](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProviderThumbprint.html)
+            This operation does not update the OIDC provider's server
+            certificate thumbprints. Thumbprints are managed only by the
+        [UpdateOpenIDConnectProviderThumbprint](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProviderThumbprint.html)
             operation. To change a provider's thumbprints, call that operation
             instead.
 
@@ -14215,17 +14155,18 @@ class IAMClient(AwsClient[IAMConfig]):
         certificate thumbprint is updated.
 
         Note:
-            Amazon Web Services secures communication with OIDC identity providers
-            (IdPs) using our library of trusted root certificate authorities (CAs)
-            to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If
-            your OIDC IdP relies on a certificate that is not signed by one of these
-            trusted CAs, only then we secure communication using the thumbprints set
-            in the IdP's configuration.
+            Amazon Web Services secures communication with OIDC identity
+            providers (IdPs) using our library of trusted root certificate
+            authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's
+            TLS certificate. If your OIDC IdP relies on a certificate that is
+            not signed by one of these trusted CAs, only then we secure
+            communication using the thumbprints set in the IdP's configuration.
+
         Note:
-            Trust for the OIDC provider is derived from the provider certificate and
-            is validated by the thumbprint. Therefore, it is best to limit access to
-            the `UpdateOpenIDConnectProviderThumbprint` operation to highly
-            privileged users.
+            Trust for the OIDC provider is derived from the provider certificate
+            and is validated by the thumbprint. Therefore, it is best to limit
+            access to the `UpdateOpenIDConnectProviderThumbprint` operation to
+            highly privileged users.
 
         Args:
             plugins:
@@ -14445,17 +14386,19 @@ class IAMClient(AwsClient[IAMConfig]):
             You should understand the implications of changing a server
             certificate's path or name. For more information, see [Renaming a
             server
-            certificate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs_manage.html#RenamingServerCerts)
+        certificate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs_manage.html#RenamingServerCerts)
             in the *IAM User Guide*.
+
         Note:
-            The person making the request (the principal), must have permission to
-            change the server certificate with the old name and the new name. For
-            example, to change the certificate named `ProductionCert` to `ProdCert`,
-            the principal must have a policy that allows them to update both
-            certificates. If the principal has permission to update the
-            `ProductionCert` group, but not the `ProdCert` certificate, then the
-            update fails. For more information about permissions, see [Access
-            management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html)
+            The person making the request (the principal), must have permission
+            to change the server certificate with the old name and the new name.
+            For example, to change the certificate named `ProductionCert` to
+            `ProdCert`, the principal must have a policy that allows them to
+            update both certificates. If the principal has permission to update
+            the `ProductionCert` group, but not the `ProdCert` certificate, then
+            the update fails. For more information about permissions, see
+            [Access
+        management](https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html)
             in the *IAM User Guide*.
 
         Args:
@@ -14598,8 +14541,8 @@ class IAMClient(AwsClient[IAMConfig]):
         """
         Sets the status of an IAM user's SSH public key to active or inactive.
         SSH public keys that are inactive cannot be used for authentication.
-        This operation can be used to disable a user's SSH public key as part
-        of a key rotation work flow.
+        This operation can be used to disable a user's SSH public key as part of
+        a key rotation work flow.
 
         The SSH public key affected by this operation is used only for
         authenticating the associated IAM user to an CodeCommit repository. For
@@ -14650,19 +14593,20 @@ class IAMClient(AwsClient[IAMConfig]):
         Updates the name and/or the path of the specified IAM user.
 
         Warning:
-            You should understand the implications of changing an IAM user's path
-            or name. For more information, see [Renaming an IAM
-            user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_manage.html#id_users_renaming)
+            You should understand the implications of changing an IAM user's
+            path or name. For more information, see [Renaming an IAM
+        user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_manage.html#id_users_renaming)
             and [Renaming an IAM
-            group](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_manage_rename.html)
+        group](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_manage_rename.html)
             in the *IAM User Guide*.
+
         Note:
-            To change a user name, the requester must have appropriate permissions
-            on both the source object and the target object. For example, to change
-            Bob to Robert, the entity making the request must have permission on Bob
-            and Robert, or must have permission on all (*). For more information
-            about permissions, see [Permissions and
-            policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PermissionsAndPolicies.html).
+            To change a user name, the requester must have appropriate
+            permissions on both the source object and the target object. For
+            example, to change Bob to Robert, the entity making the request must
+            have permission on Bob and Robert, or must have permission on all
+            (*). For more information about permissions, see [Permissions and
+        policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/PermissionsAndPolicies.html).
 
         Args:
             plugins:
@@ -14716,24 +14660,21 @@ class IAMClient(AwsClient[IAMConfig]):
 
         The certificate authority you specify determines what happens:
 
-        - **A new authority** -- IAM adds a new entry that starts signing after
+        - **A new authority** – IAM adds a new entry that starts signing after
           `SigningDelayInHours`. The current signer keeps signing until that
           moment and then stops, so there is no gap and no overlap in signing.
           The current signer stays `VALIDATING` for 12 hours after it stops,
           then becomes `INACTIVE`.
-
-        - **The authority that is currently signing** -- If a rotation is
+        - **The authority that is currently signing** – If a rotation is
           pending, IAM cancels it and signing continues without interruption. If
           no rotation is pending, the request makes no change.
-
-        - **The authority that is being rotated in** -- This changes the
+        - **The authority that is being rotated in** – This changes the
           rotation's timing. Its start time moves to now plus
           `SigningDelayInHours`, and the current signer stops at that same
           moment. IAM adds no entry. You can shorten the delay, and IAM does not
           check that the delay leaves verifiers enough time to obtain the new
           trust material.
-
-        - **An authority whose entry in the slot has stopped signing** -- An
+        - **An authority whose entry in the slot has stopped signing** – An
           entry that is disabled, `VALIDATING` or `INACTIVE` attaches again as
           the incoming signer, following the rotation process above.
 
@@ -14820,15 +14761,15 @@ class IAMClient(AwsClient[IAMConfig]):
 
         Note:
             Because the body of the public key certificate, private key, and the
-            certificate chain can be large, you should use POST rather than GET when
-            calling `UploadServerCertificate`. For information about setting up
-            signatures and authorization through the API, see [Signing Amazon Web
-            Services API
-            requests](https://docs.aws.amazon.com/general/latest/gr/signing_aws_api_requests.html)
-            in the *Amazon Web Services General Reference*. For general information
-            about using the Query API with IAM, see [Calling the API by making HTTP
-            query
-            requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/programming.html)
+            certificate chain can be large, you should use POST rather than GET
+            when calling `UploadServerCertificate`. For information about
+            setting up signatures and authorization through the API, see
+            [Signing Amazon Web Services API
+        requests](https://docs.aws.amazon.com/general/latest/gr/signing_aws_api_requests.html)
+            in the *Amazon Web Services General Reference*. For general
+            information about using the Query API with IAM, see [Calling the API
+            by making HTTP query
+        requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/programming.html)
             in the *IAM User Guide*.
 
         Args:
@@ -14890,14 +14831,14 @@ class IAMClient(AwsClient[IAMConfig]):
         Services account has no associated users.
 
         Note:
-            Because the body of an X.509 certificate can be large, you should use
-            POST rather than GET when calling `UploadSigningCertificate`. For
-            information about setting up signatures and authorization through the
-            API, see [Signing Amazon Web Services API
-            requests](https://docs.aws.amazon.com/general/latest/gr/signing_aws_api_requests.html)
-            in the *Amazon Web Services General Reference*. For general information
-            about using the Query API with IAM, see [Making query
-            requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html)
+            Because the body of an X.509 certificate can be large, you should
+            use POST rather than GET when calling `UploadSigningCertificate`.
+            For information about setting up signatures and authorization
+            through the API, see [Signing Amazon Web Services API
+        requests](https://docs.aws.amazon.com/general/latest/gr/signing_aws_api_requests.html)
+            in the *Amazon Web Services General Reference*. For general
+            information about using the Query API with IAM, see [Making query
+        requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html)
             in the *IAM User Guide*.
 
         Args:

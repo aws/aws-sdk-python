@@ -98,7 +98,6 @@ _pCr = "proxyConfiguration"
 _eS = "ephemeralStorage"
 _eFI = "enableFaultInjection"
 _tEC = "trustedExecutionConfiguration"
-_sTm = "smithy.api#idempotencyToken"
 _sAe = "serviceArn"
 _ser = "service"
 _rAes = "resourceArn"
@@ -294,9 +293,8 @@ _URO = "UntagResourceOutput"
 _cURRo = "com.amazonaws.ecs#UntagResourceResponse"
 _UR = "UntagResource"
 _AECCSV = "AmazonEC2ContainerServiceV20141113"
-_a__ = "aws.protocols#awsJson1_1"
 _awsa = "aws.api#service"
-_awsau = "aws.auth#sigv4"
+_a__ = "aws.protocols#awsJson1_1"
 _sNm = "smithy.api#xmlNamespace"
 
 SERVICE_REVISION: StaticSchema = (
@@ -1516,7 +1514,6 @@ AMAZON_EC2_CONTAINER_SERVICE_V20141113: StaticSchema = (
     n0,
     _AECCSV,
     {
-        _a__: None,
         _awsa: MappingProxyType(
             {
                 "sdkId": "ECS",
@@ -1527,7 +1524,7 @@ AMAZON_EC2_CONTAINER_SERVICE_V20141113: StaticSchema = (
                 "cloudWatchNamespace": "AWS/ECS",
             }
         ),
-        _awsau: MappingProxyType({"name": "ecs"}),
+        _a__: None,
         _sNm: MappingProxyType({"uri": "http://ecs.amazonaws.com/doc/2014-11-13/"}),
     },
 )

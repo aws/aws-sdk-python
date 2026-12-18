@@ -28,9 +28,7 @@ _ve = "version"
 _nV = "nullValue"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
 _rA = "resourceArn"
@@ -89,7 +87,6 @@ _dSat = "datasetStatus"
 _eTn = "endTime"
 _gN = "gatewayName"
 _gI = "gatewayId"
-_smithyap = "smithy.api#sensitive"
 _tN = "taskName"
 _eV = "environmentVariables"
 _aPC = "artifactsPersistenceConfiguration"
@@ -106,11 +103,13 @@ _pIo = "portalId"
 _pS = "portalStatus"
 _pNr = "projectName"
 _pDr = "projectDescription"
+_sTto = "storageType"
 _tC = "taskConfiguration"
 _wD = "workspaceDescription"
 _eCn = "encryptionConfiguration"
 _wS = "workspaceStatus"
 _aPss = "assetProperty"
+_cSo = "configurationStatus"
 _cNa = "capabilityNamespace"
 _cSS = "capabilitySyncStatus"
 _cC = "capabilityConfiguration"
@@ -119,7 +118,18 @@ _sI = "searchId"
 _qS = "queryStatement"
 _sTe = "searchType"
 _gIr = "groupId"
+_mLS = "multiLayerStorage"
+_dDS = "disassociatedDataStorage"
+_rPet = "retentionPeriod"
+_wT = "warmTier"
+_wTRP = "warmTierRetentionPeriod"
+_dINNN = "disallowIngestNullNaN"
 _aMPs = "assetModelProperty"
+_PSCI = "PutStorageConfigurationInput"
+_cPSCR = "com.amazonaws.iotsitewise#PutStorageConfigurationRequest"
+_PSCO = "PutStorageConfigurationOutput"
+_cPSCRo = "com.amazonaws.iotsitewise#PutStorageConfigurationResponse"
+_PSC = "PutStorageConfiguration"
 _RCNNL = "RedriveComputeNodeNameList"
 _RPEI = "RedrivePipelineExecutionInput"
 _cRPER = "com.amazonaws.iotsitewise#RedrivePipelineExecutionRequest"
@@ -264,9 +274,66 @@ _DL = "DatumList"
 _Ro = "Row"
 _Row = "Rows"
 _AWSITSW = "AWSIoTSiteWise"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+
+PUT_STORAGE_CONFIGURATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PSCI,
+    {_sSI: _cPSCR, _smit: None},
+    (_sTto, _mLS, _dDS, _rPet, _wT, _wTRP, _dINNN),
+    (
+        (lambda: schemas.STORAGE_TYPE, 1),
+        (lambda: schemas.MULTI_LAYER_STORAGE, 0),
+        (lambda: schemas.DISASSOCIATED_DATA_STORAGE_STATE, 0),
+        (lambda: schemas.RETENTION_PERIOD, 0),
+        (lambda: schemas.WARM_TIER_STATE, 0),
+        (lambda: schemas.WARM_TIER_RETENTION_PERIOD, 0),
+        (lambda: schemas.DISALLOW_INGEST_NULL_NA_N, 0),
+    ),
+)
+
+PUT_STORAGE_CONFIGURATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PSCO,
+    {_sSI: _cPSCRo, _smith: None},
+    (_sTto, _mLS, _dDS, _rPet, _cSo, _wT, _wTRP, _dINNN),
+    (
+        (lambda: schemas.STORAGE_TYPE, 1),
+        (lambda: schemas.MULTI_LAYER_STORAGE, 0),
+        (lambda: schemas.DISASSOCIATED_DATA_STORAGE_STATE, 0),
+        (lambda: schemas.RETENTION_PERIOD, 0),
+        (lambda: schemas.CONFIGURATION_STATUS, 1),
+        (lambda: schemas.WARM_TIER_STATE, 0),
+        (lambda: schemas.WARM_TIER_RETENTION_PERIOD, 0),
+        (lambda: schemas.DISALLOW_INGEST_NULL_NA_N, 0),
+    ),
+)
+
+PUT_STORAGE_CONFIGURATION: StaticOperationSchema = (
+    23,
+    n0,
+    _PSC,
+    {
+        _smithy: MappingProxyType({"hostPrefix": "api."}),
+        _smithya: MappingProxyType(
+            {"method": "POST", "uri": "/configuration/account/storage", "code": 200}
+        ),
+    },
+    PUT_STORAGE_CONFIGURATION_INPUT,
+    PUT_STORAGE_CONFIGURATION_OUTPUT,
+    (
+        lambda: schemas.CONFLICTING_OPERATION_EXCEPTION,
+        lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
+        lambda: schemas.INVALID_REQUEST_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.RESOURCE_ALREADY_EXISTS_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+    ),
+)
 
 REDRIVE_COMPUTE_NODE_NAME_LIST: StaticSchema = (
     16,
@@ -1384,8 +1451,7 @@ AWS_IO_T_SITE_WISE: StaticSchema = (
     n0,
     _AWSITSW,
     {
-        _aw: MappingProxyType({"name": "iotsitewise"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "IoTSiteWise",
                 "arnNamespace": "iotsitewise",

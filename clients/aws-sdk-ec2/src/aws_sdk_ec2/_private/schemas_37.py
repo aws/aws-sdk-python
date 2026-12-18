@@ -794,11 +794,11 @@ SPOT_FLEET_REQUEST_CONFIG_DATA: StaticSchema = (
         (EXCESS_CAPACITY_TERMINATION_POLICY, {_aQN: _ECTP, _sN: _eCTP}),
         (lambda: schemas.DOUBLE, {_aQN: _FCu, _sN: _fCu}),
         (lambda: schemas.DOUBLE, {_aQN: _ODFC, _sN: _oDFC}),
-        (lambda: schemas.STRING, {_aQN: _IFRa, _sN: _iFR, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _IFRa, _sO: None, _sN: _iFR, _smi: None}),
         (LAUNCH_SPECS_LIST, {_aQN: _LSau, _sN: _lSa}),
         (LAUNCH_TEMPLATE_CONFIG_LIST, {_aQN: _LTC, _sN: _lTC}),
         (lambda: schemas.STRING, {_aQN: _SPpo, _sN: _sPp}),
-        (lambda: schemas.INTEGER, {_aQN: _TCar, _sN: _tCar, _sO: None, _smi: None}),
+        (lambda: schemas.INTEGER, {_aQN: _TCar, _sO: None, _sN: _tCar, _smi: None}),
         (lambda: schemas.INTEGER, {_aQN: _ODTC, _sN: _oDTC}),
         (lambda: schemas.STRING, {_aQN: _ODMTP, _sN: _oDMTP}),
         (lambda: schemas.STRING, {_aQN: _SMTP, _sN: _sMTP}),
@@ -1004,7 +1004,7 @@ RUN_INSTANCES_MONITORING_ENABLED: StaticSchema = (
     (_MCIe, _Ena),
     (
         (lambda: schemas.METRIC_CATEGORY_ID_LIST, {_sN: _MCI}),
-        (lambda: schemas.BOOLEAN, {_aQN: _Ena, _sN: _en, _sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _Ena, _sO: None, _sN: _en, _smi: None}),
     ),
 )
 

@@ -28,9 +28,7 @@ _smi = "smithy.api#output"
 _ECA = "EvalCriteriaArn"
 _CN = "CriterionName"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _Na = "Name"
-_ACTIVE = "ACTIVE"
 _Ar = "Arn"
 _SUr = "S3Uri"
 _MSU = "ManifestS3Uri"
@@ -64,10 +62,6 @@ _CD = "ContentDigest"
 _Bi = "Bias"
 _Rep = "Report"
 _ERA = "ExecutionRoleArn"
-_Act = "Active"
-_INACTIVE = "INACTIVE"
-_Ina = "Inactive"
-_smith = "smithy.api#sensitive"
 _CREATING = "CREATING"
 _Cr = "Creating"
 _SEc = "ScheduleExpression"
@@ -324,7 +318,6 @@ _ADll = "AllData"
 _MO_ = "METADATA_ONLY"
 _MOe = "MetadataOnly"
 _MCEJS = "ModelCardExportJobStatus"
-_MMCS = "ModelMonitorConfigStatus"
 
 JOB_CATEGORY: StaticSchema = (
     14,
@@ -487,6 +480,8 @@ LABELING_JOB_INPUT_CONFIG: StaticSchema = (
 
 LABEL_ATTRIBUTE_NAME: StaticSchema = (3, n0, _LAN, 0)
 
+MODEL_ARN: StaticSchema = (3, n0, _MA, 0)
+
 LABELING_JOB_ALGORITHM_SPECIFICATION_ARN: StaticSchema = (3, n0, _LJASA, 0)
 
 LABELING_JOB_RESOURCE_CONFIG: StaticSchema = (
@@ -506,7 +501,7 @@ LABELING_JOB_ALGORITHMS_CONFIG: StaticSchema = (
     (_LJASA, _IALMA, _LJRC),
     (
         (LABELING_JOB_ALGORITHM_SPECIFICATION_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_ARN, 0),
+        (MODEL_ARN, 0),
         (LABELING_JOB_RESOURCE_CONFIG, 0),
     ),
 )
@@ -812,7 +807,7 @@ CREATE_MODEL_OUTPUT: StaticSchema = (
     _CMO,
     {_smi: None},
     (_MA,),
-    ((lambda: schemas.MODEL_ARN, {_sO: None, _s: None}),),
+    ((MODEL_ARN, {_sO: None, _s: None}),),
 )
 
 CREATE_MODEL: StaticOperationSchema = (
@@ -1395,21 +1390,4 @@ MODEL_CARD_EXPORT_JOB_STATUS: StaticSchema = (
     0,
     (_IP, _COMPLETED, _FAILED),
     ((-1, {_sV: _IPn}), (-1, {_sV: _Co}), (-1, {_sV: _F})),
-)
-
-MODEL_MONITOR_CONFIG_STATUS: StaticSchema = (
-    14,
-    n0,
-    _MMCS,
-    0,
-    (_CREATING, _ACTIVE, _INACTIVE, _UPDATING, _DELETING, _FAILED, _DF__),
-    (
-        (-1, {_sV: _Cr}),
-        (-1, {_sV: _Act}),
-        (-1, {_sV: _Ina}),
-        (-1, {_sV: _Up}),
-        (-1, {_sV: _Del}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _DFel}),
-    ),
 )

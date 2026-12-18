@@ -37,6 +37,7 @@ _OIw = "OwnerId"
 _oI = "ownerId"
 _TSag = "TagSet"
 _tS = "tagSet"
+_dRr = "dryRun"
 _Ci = "Cidr"
 _PLI = "PrefixListId"
 _pLI = "prefixListId"
@@ -48,7 +49,6 @@ _IPI = "IpamPoolId"
 _desc = "description"
 _iPI = "ipamPoolId"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _eip = "eip"
 _ail = "anycast_ip_list"
 _ail_ = "anycast-ip-list"
@@ -86,6 +86,7 @@ _Ty = "Type"
 _ty = "type"
 _df___ = "delete_failed"
 _df____ = "delete-failed"
+_KN = "KeyName"
 _cip = "create_in_progress"
 _cip_ = "create-in-progress"
 _cc_ = "create_complete"
@@ -345,6 +346,21 @@ _CIS = "CreateIpamScope"
 _KF = "KeyFormat"
 _pem = "pem"
 _ppk = "ppk"
+_KT = "KeyType"
+_rsa = "rsa"
+_ed = "ed25519"
+_CKPI = "CreateKeyPairInput"
+_cCKPR = "com.amazonaws.ec2#CreateKeyPairRequest"
+_CKPO = "CreateKeyPairOutput"
+_cKP = "com.amazonaws.ec2#KeyPair"
+_KPI = "KeyPairId"
+_kPI = "keyPairId"
+_kN = "keyName"
+_KFe = "KeyFingerprint"
+_kF = "keyFingerprint"
+_KM = "KeyMaterial"
+_kM = "keyMaterial"
+_CKP = "CreateKeyPair"
 
 IPAM_INTERNET_REGISTRY_ASSOCIATION_ID: StaticSchema = (3, n0, _IIRAI, 0)
 
@@ -1197,7 +1213,7 @@ CREATE_IPAM_ROUTING_POLICY_REGISTRATION_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, 0),
         (IPAM_INTERNET_REGISTRY_ASSOCIATION_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (ASN_LIST, {_sN: _Asn, _sO: None, _smi: None}),
+        (ASN_LIST, {_sO: None, _sN: _Asn, _smi: None}),
         (lambda: schemas.BOXED_BOOLEAN, 0),
         (IPAM_ROUTING_POLICY_REGISTRATION_MAX_LENGTH, 0),
         (lambda: schemas.STRING, 0),
@@ -1359,4 +1375,53 @@ KEY_FORMAT: StaticSchema = (
     0,
     (_pem, _ppk),
     ((-1, {_sV: _pem}), (-1, {_sV: _ppk})),
+)
+
+KEY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _KT,
+    0,
+    (_rsa, _ed),
+    ((-1, {_sV: _rsa}), (-1, {_sV: _ed})),
+)
+
+CREATE_KEY_PAIR_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CKPI,
+    {_sSI: _cCKPR, _sm: None},
+    (_KN, _KT, _TSa, _KF, _DR),
+    (
+        (lambda: schemas.STRING, {_sO: None, _smi: None}),
+        (KEY_TYPE, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (KEY_FORMAT, 0),
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+    ),
+)
+
+CREATE_KEY_PAIR_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CKPO,
+    {_sSI: _cKP, _smit: None},
+    (_KPI, _Tag, _KN, _KFe, _KM),
+    (
+        (lambda: schemas.STRING, {_aQN: _KPI, _sN: _kPI}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.STRING, {_aQN: _KN, _sN: _kN}),
+        (lambda: schemas.STRING, {_aQN: _KFe, _sN: _kF}),
+        (lambda: schemas.SENSITIVE_USER_DATA, {_aQN: _KM, _sN: _kM}),
+    ),
+)
+
+CREATE_KEY_PAIR: StaticOperationSchema = (
+    23,
+    n0,
+    _CKP,
+    0,
+    CREATE_KEY_PAIR_INPUT,
+    CREATE_KEY_PAIR_OUTPUT,
+    (),
 )

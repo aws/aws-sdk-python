@@ -1,6 +1,6 @@
 # The smithy-python commit `make clients` builds codegen from. May be any commit
 # reachable from the colocated smithy-python checkout, including a local one.
-commit = "5bbc59d5f6f31e904bac744dc9af2bf324afec5d"
+commit = "f27c565d56d183069cc706269f3570e359231df2"
 # The commit this pointer moved from; with `commit` it bounds the range linked
 # in codegen sync changelog entries.
-previous_commit = "92d0f1dee0bc56b5e00f07cf97d19da2eb4318e1"
+previous_commit = "5bbc59d5f6f31e904bac744dc9af2bf324afec5d"

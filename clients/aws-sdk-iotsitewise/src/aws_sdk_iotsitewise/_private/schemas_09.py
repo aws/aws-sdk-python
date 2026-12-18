@@ -35,9 +35,7 @@ _iAMI = "interfaceAssetModelId"
 _ve = "version"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _smith = "smithy.api#output"
 _rA = "resourceArn"
 _smithy = "smithy.api#endpoint"
@@ -65,7 +63,6 @@ _tN = "taskName"
 _pAi = "pipelineArn"
 _pTo = "portalType"
 _pIo = "portalId"
-_sTto = "storageType"
 _tA = "taskArn"
 _eTnc = "encryptionType"
 _kKI = "kmsKeyId"
@@ -92,12 +89,6 @@ _qS = "queryStatement"
 _sTe = "searchType"
 _sR = "statusReason"
 _gIr = "groupId"
-_mLS = "multiLayerStorage"
-_dDS = "disassociatedDataStorage"
-_rPet = "retentionPeriod"
-_wT = "warmTier"
-_wTRP = "warmTierRetentionPeriod"
-_dINNN = "disallowIngestNullNaN"
 _tSCD = "timeSeriesCreationDate"
 _tSLUD = "timeSeriesLastUpdateDate"
 _tSA = "timeSeriesArn"
@@ -257,11 +248,6 @@ _cPLOR = "com.amazonaws.iotsitewise#PutLoggingOptionsRequest"
 _PLOO = "PutLoggingOptionsOutput"
 _cPLORo = "com.amazonaws.iotsitewise#PutLoggingOptionsResponse"
 _PLO = "PutLoggingOptions"
-_PSCI = "PutStorageConfigurationInput"
-_cPSCR = "com.amazonaws.iotsitewise#PutStorageConfigurationRequest"
-_PSCO = "PutStorageConfigurationOutput"
-_cPSCRo = "com.amazonaws.iotsitewise#PutStorageConfigurationResponse"
-_PSC = "PutStorageConfiguration"
 
 LIST_EXECUTIONS_INPUT: StaticSchema = (
     18,
@@ -1342,64 +1328,6 @@ PUT_LOGGING_OPTIONS: StaticOperationSchema = (
         lambda: schemas.CONFLICTING_OPERATION_EXCEPTION,
         lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
         lambda: schemas.INVALID_REQUEST_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-    ),
-)
-
-PUT_STORAGE_CONFIGURATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PSCI,
-    {_sSI: _cPSCR, _smit: None},
-    (_sTto, _mLS, _dDS, _rPet, _wT, _wTRP, _dINNN),
-    (
-        (lambda: schemas.STORAGE_TYPE, 1),
-        (lambda: schemas.MULTI_LAYER_STORAGE, 0),
-        (lambda: schemas.DISASSOCIATED_DATA_STORAGE_STATE, 0),
-        (lambda: schemas.RETENTION_PERIOD, 0),
-        (lambda: schemas.WARM_TIER_STATE, 0),
-        (lambda: schemas.WARM_TIER_RETENTION_PERIOD, 0),
-        (lambda: schemas.DISALLOW_INGEST_NULL_NA_N, 0),
-    ),
-)
-
-PUT_STORAGE_CONFIGURATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PSCO,
-    {_sSI: _cPSCRo, _smith: None},
-    (_sTto, _mLS, _dDS, _rPet, _cSo, _wT, _wTRP, _dINNN),
-    (
-        (lambda: schemas.STORAGE_TYPE, 1),
-        (lambda: schemas.MULTI_LAYER_STORAGE, 0),
-        (lambda: schemas.DISASSOCIATED_DATA_STORAGE_STATE, 0),
-        (lambda: schemas.RETENTION_PERIOD, 0),
-        (lambda: schemas.CONFIGURATION_STATUS, 1),
-        (lambda: schemas.WARM_TIER_STATE, 0),
-        (lambda: schemas.WARM_TIER_RETENTION_PERIOD, 0),
-        (lambda: schemas.DISALLOW_INGEST_NULL_NA_N, 0),
-    ),
-)
-
-PUT_STORAGE_CONFIGURATION: StaticOperationSchema = (
-    23,
-    n0,
-    _PSC,
-    {
-        _smithy: MappingProxyType({"hostPrefix": "api."}),
-        _smithya: MappingProxyType(
-            {"method": "POST", "uri": "/configuration/account/storage", "code": 200}
-        ),
-    },
-    PUT_STORAGE_CONFIGURATION_INPUT,
-    PUT_STORAGE_CONFIGURATION_OUTPUT,
-    (
-        lambda: schemas.CONFLICTING_OPERATION_EXCEPTION,
-        lambda: schemas.INTERNAL_FAILURE_EXCEPTION,
-        lambda: schemas.INVALID_REQUEST_EXCEPTION,
-        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.RESOURCE_ALREADY_EXISTS_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.THROTTLING_EXCEPTION,
     ),

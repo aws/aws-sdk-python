@@ -200,12 +200,12 @@ class SnsAction(_SerdeShape):
     message_format: str | None = ...
     """
     (Optional) The message format of the message to publish. Accepted values
-    are \"JSON\" and \"RAW\". The default value of the attribute is \"RAW\".
-    SNS uses this setting to determine if the payload should be parsed and
+    are "JSON" and "RAW". The default value of the attribute is "RAW". SNS
+    uses this setting to determine if the payload should be parsed and
     relevant platform-specific bits of the payload should be extracted. To
     read more about SNS message formats, see
-    <https://docs.aws.amazon.com/sns/latest/dg/json-formats.html> refer to
-    their official documentation.
+    [https://docs.aws.amazon.com/sns/latest/dg/json-formats.html](https://docs.aws.amazon.com/sns/latest/dg/json-formats.html)
+    refer to their official documentation.
     """
 
 class SnsActionDict(TypedDict, total=False):
@@ -218,12 +218,12 @@ class SnsActionDict(TypedDict, total=False):
     message_format: str | None
     """
     (Optional) The message format of the message to publish. Accepted values
-    are \"JSON\" and \"RAW\". The default value of the attribute is \"RAW\".
-    SNS uses this setting to determine if the payload should be parsed and
+    are "JSON" and "RAW". The default value of the attribute is "RAW". SNS
+    uses this setting to determine if the payload should be parsed and
     relevant platform-specific bits of the payload should be extracted. To
     read more about SNS message formats, see
-    <https://docs.aws.amazon.com/sns/latest/dg/json-formats.html> refer to
-    their official documentation.
+    [https://docs.aws.amazon.com/sns/latest/dg/json-formats.html](https://docs.aws.amazon.com/sns/latest/dg/json-formats.html)
+    refer to their official documentation.
     """
 
 class SortOrder(UnknownEnumMixin, StrEnum):
@@ -635,7 +635,7 @@ class StepFunctionsAction(_SerdeShape):
     role_arn: str
     """
     The ARN of the role that grants IoT permission to start execution of a
-    state machine (\"Action\":\"states:StartExecution\").
+    state machine ("Action":"states:StartExecution").
     """
 
 class StepFunctionsActionDict(TypedDict, total=False):
@@ -656,7 +656,7 @@ class StepFunctionsActionDict(TypedDict, total=False):
     role_arn: Required[str]
     """
     The ARN of the role that grants IoT permission to start execution of a
-    state machine (\"Action\":\"states:StartExecution\").
+    state machine ("Action":"states:StartExecution").
     """
 
 @dataclass(kw_only=True)
@@ -1235,30 +1235,26 @@ class ThingIndexingConfiguration(_SerdeShape):
     """
     Thing indexing mode. Valid values are:
 
-    - REGISTRY -- Your thing index contains registry data only.
-
+    - REGISTRY – Your thing index contains registry data only.
     - REGISTRY_AND_SHADOW - Your thing index contains registry and shadow
       data.
-
     - OFF - Thing indexing is disabled.
     """
     thing_connectivity_indexing_mode: str | None = ...
     """
     Thing connectivity indexing mode. Valid values are:
 
-    - STATUS -- Your thing index contains connectivity status. To enable
+    - STATUS – Your thing index contains connectivity status. To enable
       thing connectivity indexing, *thingIndexMode* must not be set to OFF.
-
     - OFF - Thing connectivity status indexing is disabled.
     """
     device_defender_indexing_mode: str | None = ...
     """
     Device Defender indexing mode. Valid values are:
 
-    - VIOLATIONS -- Your thing index contains Device Defender violations. To
+    - VIOLATIONS – Your thing index contains Device Defender violations. To
       enable Device Defender indexing, *deviceDefenderIndexingMode* must not
       be set to OFF.
-
     - OFF - Device Defender indexing is disabled.
 
     For more information about Device Defender violations, see [Device
@@ -1269,9 +1265,8 @@ class ThingIndexingConfiguration(_SerdeShape):
     """
     Named shadow indexing mode. Valid values are:
 
-    - ON -- Your thing index contains named shadow. To enable thing named
+    - ON – Your thing index contains named shadow. To enable thing named
       shadow indexing, *namedShadowIndexingMode* must not be set to OFF.
-
     - OFF - Named shadow indexing is disabled.
 
     For more information about Shadows, see [IoT Device Shadow
@@ -1304,12 +1299,11 @@ class ThingIndexingConfiguration(_SerdeShape):
     - If you store geolocation data in a class/unnamed shadow, set
       `thingIndexingMode` to be `REGISTRY_AND_SHADOW` and specify your
       geolocation data in `geoLocations` filter.
-
     - If you store geolocation data in a named shadow, set
       `namedShadowIndexingMode` to be `ON`, add the shadow name in
       `namedShadowNames` filter, and specify your geolocation data in
       `geoLocations` filter. For more information, see [Managing fleet
-      indexing](https://docs.aws.amazon.com/iot/latest/developerguide/managing-fleet-index.html).
+    indexing](https://docs.aws.amazon.com/iot/latest/developerguide/managing-fleet-index.html).
     """
 
 class ThingIndexingConfigurationDict(TypedDict, total=False):
@@ -1319,30 +1313,26 @@ class ThingIndexingConfigurationDict(TypedDict, total=False):
     """
     Thing indexing mode. Valid values are:
 
-    - REGISTRY -- Your thing index contains registry data only.
-
+    - REGISTRY – Your thing index contains registry data only.
     - REGISTRY_AND_SHADOW - Your thing index contains registry and shadow
       data.
-
     - OFF - Thing indexing is disabled.
     """
     thing_connectivity_indexing_mode: str | None
     """
     Thing connectivity indexing mode. Valid values are:
 
-    - STATUS -- Your thing index contains connectivity status. To enable
+    - STATUS – Your thing index contains connectivity status. To enable
       thing connectivity indexing, *thingIndexMode* must not be set to OFF.
-
     - OFF - Thing connectivity status indexing is disabled.
     """
     device_defender_indexing_mode: str | None
     """
     Device Defender indexing mode. Valid values are:
 
-    - VIOLATIONS -- Your thing index contains Device Defender violations. To
+    - VIOLATIONS – Your thing index contains Device Defender violations. To
       enable Device Defender indexing, *deviceDefenderIndexingMode* must not
       be set to OFF.
-
     - OFF - Device Defender indexing is disabled.
 
     For more information about Device Defender violations, see [Device
@@ -1353,9 +1343,8 @@ class ThingIndexingConfigurationDict(TypedDict, total=False):
     """
     Named shadow indexing mode. Valid values are:
 
-    - ON -- Your thing index contains named shadow. To enable thing named
+    - ON – Your thing index contains named shadow. To enable thing named
       shadow indexing, *namedShadowIndexingMode* must not be set to OFF.
-
     - OFF - Named shadow indexing is disabled.
 
     For more information about Shadows, see [IoT Device Shadow
@@ -1388,12 +1377,11 @@ class ThingIndexingConfigurationDict(TypedDict, total=False):
     - If you store geolocation data in a class/unnamed shadow, set
       `thingIndexingMode` to be `REGISTRY_AND_SHADOW` and specify your
       geolocation data in `geoLocations` filter.
-
     - If you store geolocation data in a named shadow, set
       `namedShadowIndexingMode` to be `ON`, add the shadow name in
       `namedShadowNames` filter, and specify your geolocation data in
       `geoLocations` filter. For more information, see [Managing fleet
-      indexing](https://docs.aws.amazon.com/iot/latest/developerguide/managing-fleet-index.html).
+    indexing](https://docs.aws.amazon.com/iot/latest/developerguide/managing-fleet-index.html).
     """
 
 class ThingIndexingMode(UnknownEnumMixin, StrEnum):
@@ -1416,10 +1404,8 @@ class ThingPrincipalObject(_SerdeShape):
     to a thing. The value defaults to `NON_EXCLUSIVE_THING`.
 
     - `EXCLUSIVE_THING` - Attaches the specified principal to the specified
-      thing, exclusively. The thing will be the only thing that's attached
+      thing, exclusively. The thing will be the only thing that’s attached
       to the principal.
-
-    <!-- -->
 
     - `NON_EXCLUSIVE_THING` - Attaches the specified principal to the
       specified thing. Multiple things can be attached to the principal.
@@ -2131,9 +2117,9 @@ class UpdateAccountAuditConfigurationInput(_SerdeShape):
     enabled. When a check is disabled, any data collected so far in relation
     to the check is deleted.
 
-    You cannot disable a check if it's used by any scheduled audit. You
-    must first delete the check from the scheduled audit or delete the
-    scheduled audit itself.
+    You cannot disable a check if it's used by any scheduled audit. You must
+    first delete the check from the scheduled audit or delete the scheduled
+    audit itself.
 
     On the first call to `UpdateAccountAuditConfiguration`, this parameter
     is required and must specify at least one enabled check.
@@ -2164,9 +2150,9 @@ class UpdateAccountAuditConfigurationInputDict(TypedDict, total=False):
     enabled. When a check is disabled, any data collected so far in relation
     to the check is deleted.
 
-    You cannot disable a check if it's used by any scheduled audit. You
-    must first delete the check from the scheduled audit or delete the
-    scheduled audit itself.
+    You cannot disable a check if it's used by any scheduled audit. You must
+    first delete the check from the scheduled audit or delete the scheduled
+    audit itself.
 
     On the first call to `UpdateAccountAuditConfiguration`, this parameter
     is required and must specify at least one enabled check.
@@ -2257,7 +2243,7 @@ class UpdateAuthorizerInput(_SerdeShape):
     """The status of the update authorizer request."""
     enable_caching_for_http: bool | None = ...
     """
-    When `true`, the result from the authorizer's Lambda function is cached
+    When `true`, the result from the authorizer’s Lambda function is cached
     for the time specified in `refreshAfterInSeconds`. The cached result is
     used while the device reuses the same HTTP connection.
     """
@@ -2277,7 +2263,7 @@ class UpdateAuthorizerInputDict(TypedDict, total=False):
     """The status of the update authorizer request."""
     enable_caching_for_http: bool | None
     """
-    When `true`, the result from the authorizer's Lambda function is cached
+    When `true`, the result from the authorizer’s Lambda function is cached
     for the time specified in `refreshAfterInSeconds`. The cached result is
     used while the device reuses the same HTTP connection.
     """
@@ -2361,7 +2347,7 @@ class UpdateCACertificateInput(_SerdeShape):
     new_auto_registration_status: str | None = ...
     """
     The new value for the auto registration status. Valid values are:
-    \"ENABLE\" or \"DISABLE\".
+    "ENABLE" or "DISABLE".
     """
     registration_config: RegistrationConfig | None = ...
     """Information about the registration configuration."""
@@ -2383,7 +2369,7 @@ class UpdateCACertificateInputDict(TypedDict, total=False):
     new_auto_registration_status: str | None
     """
     The new value for the auto registration status. Valid values are:
-    \"ENABLE\" or \"DISABLE\".
+    "ENABLE" or "DISABLE".
     """
     registration_config: RegistrationConfig | RegistrationConfigDict | None
     """Information about the registration configuration."""
@@ -2486,10 +2472,7 @@ class UpdateCertificateProviderInput(_SerdeShape):
     certificate_provider_name: str | None = ...
     """The name of the certificate provider."""
     lambda_function_arn: str | None = ...
-    """
-    The Lambda function ARN that's associated with the certificate
-    provider.
-    """
+    """The Lambda function ARN that's associated with the certificate provider."""
     account_default_for_operations: list[str] | None = ...
     """
     A list of the operations that the certificate provider will use to
@@ -2502,10 +2485,7 @@ class UpdateCertificateProviderInputDict(TypedDict, total=False):
     certificate_provider_name: Required[str]
     """The name of the certificate provider."""
     lambda_function_arn: str | None
-    """
-    The Lambda function ARN that's associated with the certificate
-    provider.
-    """
+    """The Lambda function ARN that's associated with the certificate provider."""
     account_default_for_operations: Sequence[str] | None
     """
     A list of the operations that the certificate provider will use to
@@ -2617,8 +2597,8 @@ class UpdateCustomMetricOutput(_SerdeShape):
 
     Warning:
         The type `number` only takes a single metric value as an input, but
-        while submitting the metrics value in the DeviceMetrics report, it must
-        be passed as an array with a single value.
+        while submitting the metrics value in the DeviceMetrics report, it
+        must be passed as an array with a single value.
     """
     display_name: str | None = ...
     """A friendly name in the console for the custom metric"""
@@ -2672,7 +2652,7 @@ class UpdateDimensionInput(_SerdeShape):
     """
     Specifies the value or list of values for the dimension. For
     `TOPIC_FILTER` dimensions, this is a pattern used to match the MQTT
-    topic (for example, \"admin/#\").
+    topic (for example, "admin/#").
     """
 
 class UpdateDimensionInputDict(TypedDict, total=False):
@@ -2687,7 +2667,7 @@ class UpdateDimensionInputDict(TypedDict, total=False):
     """
     Specifies the value or list of values for the dimension. For
     `TOPIC_FILTER` dimensions, this is a pattern used to match the MQTT
-    topic (for example, \"admin/#\").
+    topic (for example, "admin/#").
     """
 
 @dataclass(kw_only=True)
@@ -2747,31 +2727,23 @@ class UpdateDomainConfigurationInput(_SerdeShape):
     - `CUSTOM_AUTH_X509` - Use custom authentication and authorization with
       additional details from the X.509 client certificate.
 
-    <!-- -->
-
     - `CUSTOM_AUTH` - Use custom authentication and authorization. For more
       information, see [Custom authentication and
-      authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `AWS_X509` - Use X.509 client certificates without custom
       authentication and authorization. For more information, see [X.509
       client
-      certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
-
-    <!-- -->
+    certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
 
     - `AWS_SIGV4` - Use Amazon Web Services Signature Version 4. For more
       information, see [IAM users, groups, and
-      roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `DEFAULT ` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify authentication type. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     application_protocol: str | None = ...
     """
@@ -2779,20 +2751,14 @@ class UpdateDomainConfigurationInput(_SerdeShape):
 
     - `SECURE_MQTT` - MQTT over TLS.
 
-    <!-- -->
-
     - `MQTT_WSS` - MQTT over WebSocket.
 
-    <!-- -->
-
     - `HTTPS` - HTTP over TLS.
-
-    <!-- -->
 
     - `DEFAULT` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify application_layer protocol. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     client_certificate_config: ClientCertificateConfig | None = ...
     """
@@ -2824,31 +2790,23 @@ class UpdateDomainConfigurationInputDict(TypedDict, total=False):
     - `CUSTOM_AUTH_X509` - Use custom authentication and authorization with
       additional details from the X.509 client certificate.
 
-    <!-- -->
-
     - `CUSTOM_AUTH` - Use custom authentication and authorization. For more
       information, see [Custom authentication and
-      authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    authorization](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `AWS_X509` - Use X.509 client certificates without custom
       authentication and authorization. For more information, see [X.509
       client
-      certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
-
-    <!-- -->
+    certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html).
 
     - `AWS_SIGV4` - Use Amazon Web Services Signature Version 4. For more
       information, see [IAM users, groups, and
-      roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
-
-    <!-- -->
+    roles](https://docs.aws.amazon.com/iot/latest/developerguide/custom-authentication.html).
 
     - `DEFAULT ` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify authentication type. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     application_protocol: str | None
     """
@@ -2856,20 +2814,14 @@ class UpdateDomainConfigurationInputDict(TypedDict, total=False):
 
     - `SECURE_MQTT` - MQTT over TLS.
 
-    <!-- -->
-
     - `MQTT_WSS` - MQTT over WebSocket.
 
-    <!-- -->
-
     - `HTTPS` - HTTP over TLS.
-
-    <!-- -->
 
     - `DEFAULT` - Use a combination of port and Application Layer Protocol
       Negotiation (ALPN) to specify application_layer protocol. For more
       information, see [Device communication
-      protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
+    protocols](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html).
     """
     client_certificate_config: (
         ClientCertificateConfig | ClientCertificateConfigDict | None
@@ -2919,7 +2871,7 @@ class UpdateDynamicThingGroupInput(_SerdeShape):
     The dynamic thing group query version to update.
 
     Note:
-        Currently one query version is supported: \"2017-09-30\". If not
+        Currently one query version is supported: "2017-09-30". If not
         specified, the query version defaults to this value.
     """
 
@@ -2946,7 +2898,7 @@ class UpdateDynamicThingGroupInputDict(TypedDict, total=False):
     The dynamic thing group query version to update.
 
     Note:
-        Currently one query version is supported: \"2017-09-30\". If not
+        Currently one query version is supported: "2017-09-30". If not
         specified, the query version defaults to this value.
     """
 
@@ -3166,12 +3118,12 @@ class UpdateJobInput(_SerdeShape):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
     job_executions_retry_config: JobExecutionsRetryConfig | None = ...
     """Allows you to create the criteria to retry a job."""
@@ -3207,12 +3159,12 @@ class UpdateJobInputDict(TypedDict, total=False):
     Core sends jobs notifications to MQTT topics that contain the value in
     the following format.
 
-    `$aws/things/`*`THING_NAME`*`/jobs/`*`JOB_ID`*`/notify-namespace-`*`NAMESPACE_ID`*`/`
+    `$aws/things/THING_NAME/jobs/JOB_ID/notify-namespace-NAMESPACE_ID/`
 
     Note:
-        The `namespaceId` feature is only supported by IoT Greengrass at this
-        time. For more information, see [Setting up IoT Greengrass core
-        devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
+        The `namespaceId` feature is only supported by IoT Greengrass at
+        this time. For more information, see [Setting up IoT Greengrass core
+    devices.](https://docs.aws.amazon.com/greengrass/v2/developerguide/setting-up.html)
     """
     job_executions_retry_config: (
         JobExecutionsRetryConfig | JobExecutionsRetryConfigDict | None
@@ -3414,7 +3366,7 @@ class UpdatePackageVersionInput(_SerdeShape):
     """The package version description."""
     attributes: dict[str, str] | None = ...
     """
-    Metadata that can be used to define a package version's configuration.
+    Metadata that can be used to define a package version’s configuration.
     For example, the Amazon S3 file location, configuration options that are
     being sent to the device or fleet.
 
@@ -3457,7 +3409,7 @@ class UpdatePackageVersionInputDict(TypedDict, total=False):
     """The package version description."""
     attributes: Mapping[str, str] | None
     """
-    Metadata that can be used to define a package version's configuration.
+    Metadata that can be used to define a package version’s configuration.
     For example, the Amazon S3 file location, configuration options that are
     being sent to the device or fleet.
 
@@ -3628,14 +3580,14 @@ class UpdateScheduledAuditInput(_SerdeShape):
     The day of the month on which the scheduled audit takes place. This can
     be `1` through `31` or `LAST`. This field is required if the `frequency`
     parameter is set to `MONTHLY`. If days 29-31 are specified, and the
-    month does not have that many days, the audit takes place on the
-    \"LAST\" day of the month.
+    month does not have that many days, the audit takes place on the "LAST"
+    day of the month.
     """
     day_of_week: str | None = ...
     """
     The day of the week on which the scheduled audit takes place. This can
     be one of `SUN`, `MON`, `TUE`, `WED`, `THU`, `FRI`, or `SAT`. This field
-    is required if the \"frequency\" parameter is set to `WEEKLY` or
+    is required if the "frequency" parameter is set to `WEEKLY` or
     `BIWEEKLY`.
     """
     target_check_names: list[str] | None = ...
@@ -3662,14 +3614,14 @@ class UpdateScheduledAuditInputDict(TypedDict, total=False):
     The day of the month on which the scheduled audit takes place. This can
     be `1` through `31` or `LAST`. This field is required if the `frequency`
     parameter is set to `MONTHLY`. If days 29-31 are specified, and the
-    month does not have that many days, the audit takes place on the
-    \"LAST\" day of the month.
+    month does not have that many days, the audit takes place on the "LAST"
+    day of the month.
     """
     day_of_week: str | None
     """
     The day of the week on which the scheduled audit takes place. This can
     be one of `SUN`, `MON`, `TUE`, `WED`, `THU`, `FRI`, or `SAT`. This field
-    is required if the \"frequency\" parameter is set to `WEEKLY` or
+    is required if the "frequency" parameter is set to `WEEKLY` or
     `BIWEEKLY`.
     """
     target_check_names: Sequence[str] | None

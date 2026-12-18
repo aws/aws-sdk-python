@@ -195,7 +195,6 @@ _sH = "smithy.api#httpHeader"
 _XABARSI = "X-Amzn-Bedrock-AgentCore-Runtime-Session-Id"
 _sT = "smithy.api#idempotencyToken"
 _aRA = "agentRuntimeArn"
-_sL = "smithy.api#httpLabel"
 _q = "qualifier"
 _sQ = "smithy.api#httpQuery"
 _SI = "SessionId"
@@ -205,7 +204,6 @@ _cGACRo = "com.amazonaws.bedrockagentcore#GetAgentCardResponse"
 _smith = "smithy.api#output"
 _sP = "smithy.api#httpPayload"
 _sC = "statusCode"
-_sRC = "smithy.api#httpResponseCode"
 _ISE = "InternalServerException"
 _se = "server"
 _RNFE = "ResourceNotFoundException"
@@ -314,7 +312,6 @@ _NT = "NextToken"
 _CISI = "CodeInterpreterSessionId"
 _DI = "DatasetId"
 _BED = "BatchEvaluationDescription"
-_CPN = "CredentialProviderName"
 _WITT = "WorkloadIdentityTokenType"
 
 INLINE_CONTENT: StaticSchema = (3, n0, _IC, 0)
@@ -1090,7 +1087,5 @@ CODE_INTERPRETER_SESSION_ID: StaticSchema = (3, n0, _CISI, 0)
 DATASET_ID: StaticSchema = (3, n0, _DI, 0)
 
 BATCH_EVALUATION_DESCRIPTION: StaticSchema = (3, n0, _BED, 0)
-
-CREDENTIAL_PROVIDER_NAME: StaticSchema = (3, n0, _CPN, 0)
 
 WORKLOAD_IDENTITY_TOKEN_TYPE: StaticSchema = (3, n0, _WITT, 4)

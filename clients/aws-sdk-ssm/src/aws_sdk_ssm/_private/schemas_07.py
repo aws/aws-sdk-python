@@ -11,8 +11,6 @@ n0 = "com.amazonaws.ssm"
 _S = "String"
 _s = "smithy.api#error"
 _c = "client"
-_sm = "smithy.api#required"
-_smi = "smithy.api#sensitive"
 _sV = "smithy.api#enumValue"
 _STANDARD = "STANDARD"
 _St = "Standard"
@@ -83,7 +81,9 @@ _GT = "GreaterThan"
 _GT_ = "GREATER_THAN"
 _OIw = "OwnerInformation"
 _Ope = "Operator"
+_MWTA = "MaintenanceWindowTaskArn"
 _TAa = "TaskArn"
+_MWETIL = "MaintenanceWindowExecutionTaskIdentityList"
 _DMWIe = "DescribeMaintenanceWindowsInput"
 _cDMWRom = "com.amazonaws.ssm#DescribeMaintenanceWindowsRequest"
 _MWIa = "MaintenanceWindowIdentity"
@@ -262,6 +262,17 @@ _DPOes = "DescribeParametersOutput"
 _cDPRomama = "com.amazonaws.ssm#DescribeParametersResult"
 _IFO = "InvalidFilterOption"
 _DPes = "DescribeParameters"
+
+MAINTENANCE_WINDOW_TASK_ARN: StaticSchema = (3, n0, _MWTA, 0)
+
+MAINTENANCE_WINDOW_EXECUTION_TASK_IDENTITY_LIST: StaticSchema = (
+    16,
+    n0,
+    _MWETIL,
+    0,
+    (_m,),
+    ((lambda: schemas.MAINTENANCE_WINDOW_EXECUTION_TASK_IDENTITY, 0),),
+)
 
 DESCRIBE_MAINTENANCE_WINDOWS_INPUT: StaticSchema = (
     18,
@@ -598,7 +609,7 @@ MAINTENANCE_WINDOW_TASK: StaticSchema = (
     (
         (lambda: schemas.MAINTENANCE_WINDOW_ID, 0),
         (lambda: schemas.MAINTENANCE_WINDOW_TASK_ID, 0),
-        (lambda: schemas.MAINTENANCE_WINDOW_TASK_ARN, 0),
+        (MAINTENANCE_WINDOW_TASK_ARN, 0),
         (lambda: schemas.MAINTENANCE_WINDOW_TASK_TYPE, 0),
         (lambda: schemas.TARGETS, 0),
         (MAINTENANCE_WINDOW_TASK_PARAMETERS, 0),
@@ -1024,10 +1035,10 @@ INVALID_FILTER_OPTION: StaticSchema = (
     n0,
     _IFO,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidFilterOption", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),

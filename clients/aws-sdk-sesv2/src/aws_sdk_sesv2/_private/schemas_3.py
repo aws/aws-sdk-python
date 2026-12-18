@@ -33,7 +33,6 @@ _TNe = "TemplateName"
 _Des = "Destination"
 _CIa = "CampaignId"
 _JI = "JobId"
-_sL = "smithy.api#httpLabel"
 _CWD = "CloudWatchDestination"
 _Com = "Complaint"
 _DISABLED = "DISABLED"
@@ -75,8 +74,6 @@ _ENn = "EndpointName"
 _SA = "SuppressionAttributes"
 _CTr = "CreatedTimestamp"
 _RA = "ResourceArn"
-_Pe = "Percentage"
-_IN = "IspName"
 _DAa = "DashboardAttributes"
 _DCLI = "DeleteContactListInput"
 _cDCLR = "com.amazonaws.sesv2#DeleteContactListRequest"
@@ -244,10 +241,6 @@ _cGCSEDR = "com.amazonaws.sesv2#GetConfigurationSetEventDestinationsRequest"
 _GCSEDO = "GetConfigurationSetEventDestinationsOutput"
 _cGCSEDRo = "com.amazonaws.sesv2#GetConfigurationSetEventDestinationsResponse"
 _GCSED = "GetConfigurationSetEventDestinations"
-
-PERCENTAGE: StaticSchema = (10, n0, _Pe, 0)
-
-ISP_NAME: StaticSchema = (3, n0, _IN, 0)
 
 DASHBOARD_ATTRIBUTES: StaticSchema = (
     18,
@@ -742,9 +735,9 @@ DOMAIN_DELIVERABILITY_CAMPAIGN: StaticSchema = (
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.VOLUME, 0),
         (lambda: schemas.VOLUME, 0),
-        (PERCENTAGE, 0),
-        (PERCENTAGE, 0),
-        (PERCENTAGE, 0),
+        (lambda: schemas.PERCENTAGE, 0),
+        (lambda: schemas.PERCENTAGE, 0),
+        (lambda: schemas.PERCENTAGE, 0),
         (lambda: schemas.VOLUME, 0),
         (ESPS, 0),
     ),
@@ -759,7 +752,7 @@ DOMAIN_DELIVERABILITY_CAMPAIGN_LIST: StaticSchema = (
     ((DOMAIN_DELIVERABILITY_CAMPAIGN, 0),),
 )
 
-ISP_NAME_LIST: StaticSchema = (16, n0, _INL, 0, (_m,), ((ISP_NAME, 0),))
+ISP_NAME_LIST: StaticSchema = (16, n0, _INL, 0, (_m,), ((lambda: schemas.ISP_NAME, 0),))
 
 INBOX_PLACEMENT_TRACKING_OPTION: StaticSchema = (
     18,

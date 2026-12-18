@@ -68,7 +68,6 @@ _sIe = "serviceId"
 _Rea = "Reason"
 _rea = "reason"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _FCa = "FailureCode"
 _fC = "failureCode"
@@ -1532,8 +1531,8 @@ DETACH_CLASSIC_LINK_VPC_INPUT: StaticSchema = (
     (_DR, _II, _VI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
     ),
 )
 
@@ -1598,9 +1597,9 @@ DETACH_INTERNET_GATEWAY_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.INTERNET_GATEWAY_ID,
-            {_aQN: _IGI, _sN: _iGI, _sO: None, _smi: None},
+            {_aQN: _IGI, _sO: None, _sN: _iGI, _smi: None},
         ),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
     ),
 )
 
@@ -1633,7 +1632,7 @@ DETACH_NETWORK_INTERFACE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             NETWORK_INTERFACE_ATTACHMENT_ID,
-            {_aQN: _AIt, _sN: _aIt, _sO: None, _smi: None},
+            {_aQN: _AIt, _sO: None, _sN: _aIt, _smi: None},
         ),
         (lambda: schemas.BOOLEAN, {_aQN: _Fo, _sN: _for}),
     ),

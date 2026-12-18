@@ -11,8 +11,8 @@ n0 = "com.amazonaws.guardduty"
 _DI = "DetectorId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _sL = "smithy.api#httpLabel"
+_sm = "smithy.api#required"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
 _II = "InvitationId"
@@ -954,7 +954,7 @@ GET_IP_SET_INPUT: StaticSchema = (
     (_DI, _ISI),
     (
         (lambda: schemas.DETECTOR_ID, 9),
-        (lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),
+        (lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),
     ),
 )
 
@@ -1018,7 +1018,7 @@ GET_MALWARE_PROTECTION_PLAN_INPUT: StaticSchema = (
     _GMPPI,
     {_sSI: _cGMPPR, _s: None},
     (_MPPI,),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),),
+    ((lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),),
 )
 
 GET_MALWARE_PROTECTION_PLAN_OUTPUT: StaticSchema = (
@@ -1095,7 +1095,7 @@ GET_MALWARE_SCAN_INPUT: StaticSchema = (
     _GMSI,
     {_sSI: _cGMSR, _s: None},
     (_SIc,),
-    ((lambda: schemas.STRING, {_sO: None, _sm: None, _sL: None}),),
+    ((lambda: schemas.STRING, {_sO: None, _sL: None, _sm: None}),),
 )
 
 GET_MALWARE_SCAN_OUTPUT: StaticSchema = (

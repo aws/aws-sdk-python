@@ -135,9 +135,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "UPDATE_CAPACITY_PROVIDER_INPUT",
         "UPDATE_CAPACITY_PROVIDER_OUTPUT",
         "UPDATE_CAPACITY_PROVIDER",
-        "CODE_SIGNING_CONFIG_ID",
     ),
     (
+        "CODE_SIGNING_CONFIG_ID",
         "CODE_SIGNING_POLICY",
         "CODE_SIGNING_POLICIES",
         "CREATE_CODE_SIGNING_CONFIG_INPUT",
@@ -262,7 +262,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CONTEXT_SUCCEEDED_DETAILS",
         "EVENT_ID",
         "BLOB",
-        "RESOURCE_POLICY",
     ),
     (
         "EVENT_TYPE",
@@ -430,8 +429,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CREATE_FUNCTION_OUTPUT",
         "CREATE_FUNCTION",
         "RESERVED_CONCURRENT_EXECUTIONS",
-        "FUNCTION_LIST",
-        "MAX_LAYER_LIST_ITEMS",
     ),
     (
         "SENSITIVE_STRING",
@@ -509,6 +506,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "FUNCTION_SCALING_CONFIG_EXECUTION_ENVIRONMENTS",
         "FUNCTION_SCALING_CONFIG",
         "UPDATE_RUNTIME_ON",
+        "FUNCTION_LIST",
         "LAYER_ARN",
     ),
     (
@@ -658,6 +656,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "GET_RESOURCE_POLICY_INPUT",
         "GET_RESOURCE_POLICY_OUTPUT",
         "GET_RESOURCE_POLICY",
+        "RESOURCE_POLICY",
         "CREATE_LAYER_INPUT",
         "CREATE_LAYER_OUTPUT",
         "CREATE_LAYER",
@@ -673,6 +672,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "GET_LAYER",
     ),
     (
+        "MAX_LAYER_LIST_ITEMS",
         "LAYER_STATE_FILTER",
         "LAYER_STATE_FILTERS",
         "LIST_LAYERS_INPUT",

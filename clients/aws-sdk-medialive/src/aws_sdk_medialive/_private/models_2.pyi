@@ -335,7 +335,7 @@ class InputDeviceTransferType(UnknownEnumMixin, StrEnum):
 class InputDeviceType(UnknownEnumMixin, StrEnum):
     """
     The type of the input device. For an AWS Elemental Link device that
-    outputs resolutions up to 1080, choose \"HD\".
+    outputs resolutions up to 1080, choose "HD".
     """
 
     HD = "HD"
@@ -450,7 +450,7 @@ class InputLocation(_SerdeShape):
     Uniform Resource Identifier - This should be a path to a file accessible
     to the Live system (eg. a http:// URI) depending on the output type. For
     example, a RTMP destination should have a uri simliar to:
-    \"rtmp://fmsserver/live\".
+    "rtmp://fmsserver/live".
     """
     username: str | None = ...
     """Documentation update needed"""
@@ -465,7 +465,7 @@ class InputLocationDict(TypedDict, total=False):
     Uniform Resource Identifier - This should be a path to a file accessible
     to the Live system (eg. a http:// URI) depending on the output type. For
     example, a RTMP destination should have a uri simliar to:
-    \"rtmp://fmsserver/live\".
+    "rtmp://fmsserver/live".
     """
     username: str | None
     """Documentation update needed"""
@@ -503,12 +503,12 @@ class InputLossBehavior(_SerdeShape):
     """Documentation update needed"""
     input_loss_image_color: str | None = ...
     """
-    When input loss image type is \"color\" this field specifies the color
+    When input loss image type is "color" this field specifies the color
     to use. Value: 6 hex characters representing the values of RGB.
     """
     input_loss_image_slate: InputLocation | None = ...
     """
-    When input loss image type is \"slate\" these fields specify the
+    When input loss image type is "slate" these fields specify the
     parameters for accessing the slate.
     """
     input_loss_image_type: str | None = ...
@@ -526,12 +526,12 @@ class InputLossBehaviorDict(TypedDict, total=False):
     """Documentation update needed"""
     input_loss_image_color: str | None
     """
-    When input loss image type is \"color\" this field specifies the color
+    When input loss image type is "color" this field specifies the color
     to use. Value: 6 hex characters representing the values of RGB.
     """
     input_loss_image_slate: InputLocation | InputLocationDict | None
     """
-    When input loss image type is \"slate\" these fields specify the
+    When input loss image type is "slate" these fields specify the
     parameters for accessing the slate.
     """
     input_loss_image_type: str | None
@@ -594,8 +594,8 @@ class InputPreference(UnknownEnumMixin, StrEnum):
     """
     Input preference when deciding which input to make active when a
     previously failed input has recovered. If
-    \\\"EQUAL_INPUT_PREFERENCE\\\", then the active input will stay active
-    as long as it is healthy. If \\\"PRIMARY_INPUT_PREFERRED\\\", then
+    \\"EQUAL_INPUT_PREFERENCE\\", then the active input will stay active
+    as long as it is healthy. If \\"PRIMARY_INPUT_PREFERRED\\", then
     always switch back to the primary input when it is healthy.
     """
 
@@ -916,7 +916,7 @@ class InputState(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class InputSwitchScheduleActionSettings(_SerdeShape):
     """
-    Settings for the \"switch input\" action: to switch from ingesting one
+    Settings for the "switch input" action: to switch from ingesting one
     input to ingesting another input.
     """
 
@@ -2580,7 +2580,7 @@ class M2tsSettings(_SerdeShape):
     When set, enforces that Encoder Boundary Points do not come within the
     specified time interval of each other by looking ahead at input video.
     If another EBP is going to come in within the specified time interval,
-    the current EBP is not emitted, and the segment is \"stretched\" to the
+    the current EBP is not emitted, and the segment is "stretched" to the
     next marker. The lookahead value does not add latency to the system. The
     Live Event must be configured elsewhere to create sufficient latency to
     make the lookahead accurate.
@@ -2685,14 +2685,14 @@ class M2tsSettings(_SerdeShape):
     """
     scte35_control: str | None = ...
     """
-    SCTE-35 control. Option \"none\" indicates that a SCTE-35 marker will
+    SCTE-35 control. Option "none" indicates that a SCTE-35 marker will
     not be inserted, nor will an IDR be inserted at the SCTE-35 cue point,
-    nor will the segment be segmented. Option \"scte35WithoutIdr\" indicates
+    nor will the segment be segmented. Option "scte35WithoutIdr" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, but
     MediaLive will not insert an IDR on that frame nor will it introduce a
     new segment boundary there if it wasn't already going to be one (this
     option is required for use with downstream multiview bitstream stitching
-    workflows). Option \"passthrough\" indicates that a SCTE-35 marker will
+    workflows). Option "passthrough" indicates that a SCTE-35 marker will
     be inserted to indicate the cue point, and an IDR will be inserted on
     that frame, and MediaLive itself will introduce a new segment boundary
     there.
@@ -2719,11 +2719,11 @@ class M2tsSettings(_SerdeShape):
     The segmentation style parameter controls how segmentation markers are
     inserted into the transport stream. With avails, it is possible that
     segments may be truncated, which can influence where future segmentation
-    markers are inserted. When a segmentation style of \"resetCadence\" is
+    markers are inserted. When a segmentation style of "resetCadence" is
     selected and a segment is truncated due to an avail, we will reset the
     segmentation cadence. This means the subsequent segment will have a
     duration of $segmentationTime seconds. When a segmentation style of
-    \"maintainCadence\" is selected and a segment is truncated due to an
+    "maintainCadence" is selected and a segment is truncated due to an
     avail, we will not reset the segmentation cadence. This means the
     subsequent segment will likely be truncated as well. However, all
     segments after that will have a duration of $segmentationTime seconds.
@@ -2876,7 +2876,7 @@ class M2tsSettingsDict(TypedDict, total=False):
     When set, enforces that Encoder Boundary Points do not come within the
     specified time interval of each other by looking ahead at input video.
     If another EBP is going to come in within the specified time interval,
-    the current EBP is not emitted, and the segment is \"stretched\" to the
+    the current EBP is not emitted, and the segment is "stretched" to the
     next marker. The lookahead value does not add latency to the system. The
     Live Event must be configured elsewhere to create sufficient latency to
     make the lookahead accurate.
@@ -2981,14 +2981,14 @@ class M2tsSettingsDict(TypedDict, total=False):
     """
     scte35_control: str | None
     """
-    SCTE-35 control. Option \"none\" indicates that a SCTE-35 marker will
+    SCTE-35 control. Option "none" indicates that a SCTE-35 marker will
     not be inserted, nor will an IDR be inserted at the SCTE-35 cue point,
-    nor will the segment be segmented. Option \"scte35WithoutIdr\" indicates
+    nor will the segment be segmented. Option "scte35WithoutIdr" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, but
     MediaLive will not insert an IDR on that frame nor will it introduce a
     new segment boundary there if it wasn't already going to be one (this
     option is required for use with downstream multiview bitstream stitching
-    workflows). Option \"passthrough\" indicates that a SCTE-35 marker will
+    workflows). Option "passthrough" indicates that a SCTE-35 marker will
     be inserted to indicate the cue point, and an IDR will be inserted on
     that frame, and MediaLive itself will introduce a new segment boundary
     there.
@@ -3015,11 +3015,11 @@ class M2tsSettingsDict(TypedDict, total=False):
     The segmentation style parameter controls how segmentation markers are
     inserted into the transport stream. With avails, it is possible that
     segments may be truncated, which can influence where future segmentation
-    markers are inserted. When a segmentation style of \"resetCadence\" is
+    markers are inserted. When a segmentation style of "resetCadence" is
     selected and a segment is truncated due to an avail, we will reset the
     segmentation cadence. This means the subsequent segment will have a
     duration of $segmentationTime seconds. When a segmentation style of
-    \"maintainCadence\" is selected and a segment is truncated due to an
+    "maintainCadence" is selected and a segment is truncated due to an
     avail, we will not reset the segmentation cadence. This means the
     subsequent segment will likely be truncated as well. However, all
     segments after that will have a duration of $segmentationTime seconds.
@@ -3114,7 +3114,7 @@ class M3u8Settings(_SerdeShape):
     pat_interval: int | None = ...
     """
     The number of milliseconds between instances of this table in the output
-    transport stream. A value of \\\"0\\\" writes out the PMT once per
+    transport stream. A value of \\"0\\" writes out the PMT once per
     segment file.
     """
     pcr_control: str | None = ...
@@ -3139,7 +3139,7 @@ class M3u8Settings(_SerdeShape):
     pmt_interval: int | None = ...
     """
     The number of milliseconds between instances of this table in the output
-    transport stream. A value of \\\"0\\\" writes out the PMT once per
+    transport stream. A value of \\"0\\" writes out the PMT once per
     segment file.
     """
     pmt_pid: str | None = ...
@@ -3214,7 +3214,7 @@ class M3u8SettingsDict(TypedDict, total=False):
     pat_interval: int | None
     """
     The number of milliseconds between instances of this table in the output
-    transport stream. A value of \\\"0\\\" writes out the PMT once per
+    transport stream. A value of \\"0\\" writes out the PMT once per
     segment file.
     """
     pcr_control: str | None
@@ -3239,7 +3239,7 @@ class M3u8SettingsDict(TypedDict, total=False):
     pmt_interval: int | None
     """
     The number of milliseconds between instances of this table in the output
-    transport stream. A value of \\\"0\\\" writes out the PMT once per
+    transport stream. A value of \\"0\\" writes out the PMT once per
     segment file.
     """
     pmt_pid: str | None
@@ -3693,9 +3693,9 @@ class MediaPackageV2AbWatermarkerIrdetoSettings(_SerdeShape):
     """A/B Watermarker settings for MediaPackage V2 output groups."""
 
     additional_destinations_alternate_destinations: list[OutputLocationRef] | None = ...
-    """The \"B\" pipeline renditions for the additional destinations."""
+    """The "B" pipeline renditions for the additional destinations."""
     alternate_destination: OutputLocationRef | None = ...
-    """The \"B\" pipeline renditions for the main destination."""
+    """The "B" pipeline renditions for the main destination."""
     custom_profile: AbWatermarkingCustomProfile | None = ...
     """The vendor-provided custom profile values."""
     license: str | None = ...
@@ -3718,7 +3718,7 @@ class MediaPackageV2AbWatermarkerIrdetoSettings(_SerdeShape):
     vmask_profile: AbWatermarkingVmaskProfile | None = ...
     """
     The vendor-provided visibility mask profile values. Used when profile is
-    set to \"vmask\". Vmask provides content-adaptive embedding that masks
+    set to "vmask". Vmask provides content-adaptive embedding that masks
     out frame areas where the watermark may become visible.
     """
 
@@ -3728,9 +3728,9 @@ class MediaPackageV2AbWatermarkerIrdetoSettingsDict(TypedDict, total=False):
     additional_destinations_alternate_destinations: (
         Sequence[OutputLocationRef | OutputLocationRefDict] | None
     )
-    """The \"B\" pipeline renditions for the additional destinations."""
+    """The "B" pipeline renditions for the additional destinations."""
     alternate_destination: OutputLocationRef | OutputLocationRefDict | None
-    """The \"B\" pipeline renditions for the main destination."""
+    """The "B" pipeline renditions for the main destination."""
     custom_profile: AbWatermarkingCustomProfile | AbWatermarkingCustomProfileDict | None
     """The vendor-provided custom profile values."""
     license: str | None
@@ -3753,7 +3753,7 @@ class MediaPackageV2AbWatermarkerIrdetoSettingsDict(TypedDict, total=False):
     vmask_profile: AbWatermarkingVmaskProfile | AbWatermarkingVmaskProfileDict | None
     """
     The vendor-provided visibility mask profile values. Used when profile is
-    set to \"vmask\". Vmask provides content-adaptive embedding that masks
+    set to "vmask". Vmask provides content-adaptive embedding that masks
     out frame areas where the watermark may become visible.
     """
 
@@ -3903,14 +3903,14 @@ class MediaPackageV2GroupSettings(_SerdeShape):
     """
     scte35_type: str | None = ...
     """
-    SCTE-35 insertion type. Option \"none\" indicates that a SCTE-35 marker
+    SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker
     will not be inserted, nor will an IDR be inserted at the SCTE-35 cue
-    point, nor will the segment be segmented. Option \"scte35WithoutIdr\"
+    point, nor will the segment be segmented. Option "scte35WithoutIdr"
     indicates that a SCTE-35 marker will be inserted to indicate the cue
     point, but MediaLive will not insert an IDR on that frame nor will it
     introduce a new segment boundary there if it wasn't already going to be
     one (this option is required for use with downstream multiview bitstream
-    stitching workflows). Option \"scte35WithoutSegmentation\" indicates
+    stitching workflows). Option "scte35WithoutSegmentation" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, and an
     IDR will be inserted on that frame so that a downstream re-packager
     might split the segment there, but MediaLive itself will not introduce a
@@ -3984,14 +3984,14 @@ class MediaPackageV2GroupSettingsDict(TypedDict, total=False):
     """
     scte35_type: str | None
     """
-    SCTE-35 insertion type. Option \"none\" indicates that a SCTE-35 marker
+    SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker
     will not be inserted, nor will an IDR be inserted at the SCTE-35 cue
-    point, nor will the segment be segmented. Option \"scte35WithoutIdr\"
+    point, nor will the segment be segmented. Option "scte35WithoutIdr"
     indicates that a SCTE-35 marker will be inserted to indicate the cue
     point, but MediaLive will not insert an IDR on that frame nor will it
     introduce a new segment boundary there if it wasn't already going to be
     one (this option is required for use with downstream multiview bitstream
-    stitching workflows). Option \"scte35WithoutSegmentation\" indicates
+    stitching workflows). Option "scte35WithoutSegmentation" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, and an
     IDR will be inserted on that frame so that a downstream re-packager
     might split the segment there, but MediaLive itself will not introduce a
@@ -4402,7 +4402,7 @@ class Mpeg2Settings(_SerdeShape):
     Choose the type of color space conversion to apply to the output. For
     detailed information on setting up both the input and the output to
     obtain the desired color space in the output, see the section on
-    \\\"MediaLive Features - Video - color space\\\" in the MediaLive User
+    \\"MediaLive Features - Video - color space\\" in the MediaLive User
     Guide. PASSTHROUGH: Keep the color space of the input content - do not
     convert it. AUTO:Convert all content that is SD to rec 601, and convert
     all content that is HD to rec 709.
@@ -4429,7 +4429,7 @@ class Mpeg2Settings(_SerdeShape):
     """
     framerate_denominator: int | None = ...
     """
-    description\": \"The framerate denominator. For example, 1001. The
+    description": "The framerate denominator. For example, 1001. The
     framerate is the numerator divided by the denominator. For example,
     24000 / 1001 = 23.976 FPS.
     """
@@ -4477,8 +4477,8 @@ class Mpeg2Settings(_SerdeShape):
     """
     Determines how MediaLive inserts timecodes in the output video. For
     detailed information about setting up the input and the output for a
-    timecode, see the section on \\\"MediaLive Features - Timecode
-    configuration\\\" in the MediaLive User Guide. DISABLED: do not include
+    timecode, see the section on \\"MediaLive Features - Timecode
+    configuration\\" in the MediaLive User Guide. DISABLED: do not include
     timecodes. GOP_TIMECODE: Include timecode metadata in the GOP header.
     """
     timecode_burnin_settings: TimecodeBurninSettings | None = ...
@@ -4513,7 +4513,7 @@ class Mpeg2SettingsDict(TypedDict, total=False):
     Choose the type of color space conversion to apply to the output. For
     detailed information on setting up both the input and the output to
     obtain the desired color space in the output, see the section on
-    \\\"MediaLive Features - Video - color space\\\" in the MediaLive User
+    \\"MediaLive Features - Video - color space\\" in the MediaLive User
     Guide. PASSTHROUGH: Keep the color space of the input content - do not
     convert it. AUTO:Convert all content that is SD to rec 601, and convert
     all content that is HD to rec 709.
@@ -4540,7 +4540,7 @@ class Mpeg2SettingsDict(TypedDict, total=False):
     """
     framerate_denominator: int | None
     """
-    description\": \"The framerate denominator. For example, 1001. The
+    description": "The framerate denominator. For example, 1001. The
     framerate is the numerator divided by the denominator. For example,
     24000 / 1001 = 23.976 FPS.
     """
@@ -4588,8 +4588,8 @@ class Mpeg2SettingsDict(TypedDict, total=False):
     """
     Determines how MediaLive inserts timecodes in the output video. For
     detailed information about setting up the input and the output for a
-    timecode, see the section on \\\"MediaLive Features - Timecode
-    configuration\\\" in the MediaLive User Guide. DISABLED: do not include
+    timecode, see the section on \\"MediaLive Features - Timecode
+    configuration\\" in the MediaLive User Guide. DISABLED: do not include
     timecodes. GOP_TIMECODE: Include timecode metadata in the GOP header.
     """
     timecode_burnin_settings: TimecodeBurninSettings | TimecodeBurninSettingsDict | None
@@ -4638,7 +4638,7 @@ class MsSmoothGroupSettings(_SerdeShape):
     destination: OutputLocationRef | None = ...
     """
     Smooth Streaming publish point on an IIS server. Elemental Live acts as
-    a \"Push\" encoder to IIS.
+    a "Push" encoder to IIS.
     """
     event_id: str | None = ...
     """
@@ -4650,9 +4650,9 @@ class MsSmoothGroupSettings(_SerdeShape):
     Specifies whether or not to send an event ID to the IIS server. If no
     event ID is sent and the same Live Event is used without changing the
     publishing point, clients might see cached video from the previous run.
-    Options: - \"useConfigured\" - use the value provided in eventId -
-    \"useTimestamp\" - generate and send an event ID based on the current
-    timestamp - \"noEventId\" - do not send an event ID to the IIS server.
+    Options: - "useConfigured" - use the value provided in eventId -
+    "useTimestamp" - generate and send an event ID based on the current
+    timestamp - "noEventId" - do not send an event ID to the IIS server.
     """
     event_stop_behavior: str | None = ...
     """
@@ -4740,7 +4740,7 @@ class MsSmoothGroupSettingsDict(TypedDict, total=False):
     destination: OutputLocationRef | OutputLocationRefDict | None
     """
     Smooth Streaming publish point on an IIS server. Elemental Live acts as
-    a \"Push\" encoder to IIS.
+    a "Push" encoder to IIS.
     """
     event_id: str | None
     """
@@ -4752,9 +4752,9 @@ class MsSmoothGroupSettingsDict(TypedDict, total=False):
     Specifies whether or not to send an event ID to the IIS server. If no
     event ID is sent and the same Live Event is used without changing the
     publishing point, clients might see cached video from the previous run.
-    Options: - \"useConfigured\" - use the value provided in eventId -
-    \"useTimestamp\" - generate and send an event ID based on the current
-    timestamp - \"noEventId\" - do not send an event ID to the IIS server.
+    Options: - "useConfigured" - use the value provided in eventId -
+    "useTimestamp" - generate and send an event ID based on the current
+    timestamp - "noEventId" - do not send an event ID to the IIS server.
     """
     event_stop_behavior: str | None
     """
@@ -5183,14 +5183,14 @@ class MultiplexM2tsSettings(_SerdeShape):
     """
     scte35_control: str | None = ...
     """
-    SCTE-35 control. Option \"none\" indicates that a SCTE-35 marker will
+    SCTE-35 control. Option "none" indicates that a SCTE-35 marker will
     not be inserted, nor will an IDR be inserted at the SCTE-35 cue point,
-    nor will the segment be segmented. Option \"scte35WithoutIdr\" indicates
+    nor will the segment be segmented. Option "scte35WithoutIdr" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, but
     MediaLive will not insert an IDR on that frame nor will it introduce a
     new segment boundary there if it wasn't already going to be one (this
     option is required for use with downstream multiview bitstream stitching
-    workflows). Option \"passthrough\" indicates that a SCTE-35 marker will
+    workflows). Option "passthrough" indicates that a SCTE-35 marker will
     be inserted to indicate the cue point, and an IDR will be inserted on
     that frame, and MediaLive itself will introduce a new segment boundary
     there.
@@ -5269,14 +5269,14 @@ class MultiplexM2tsSettingsDict(TypedDict, total=False):
     """
     scte35_control: str | None
     """
-    SCTE-35 control. Option \"none\" indicates that a SCTE-35 marker will
+    SCTE-35 control. Option "none" indicates that a SCTE-35 marker will
     not be inserted, nor will an IDR be inserted at the SCTE-35 cue point,
-    nor will the segment be segmented. Option \"scte35WithoutIdr\" indicates
+    nor will the segment be segmented. Option "scte35WithoutIdr" indicates
     that a SCTE-35 marker will be inserted to indicate the cue point, but
     MediaLive will not insert an IDR on that frame nor will it introduce a
     new segment boundary there if it wasn't already going to be one (this
     option is required for use with downstream multiview bitstream stitching
-    workflows). Option \"passthrough\" indicates that a SCTE-35 marker will
+    workflows). Option "passthrough" indicates that a SCTE-35 marker will
     be inserted to indicate the cue point, and an IDR will be inserted on
     that frame, and MediaLive itself will introduce a new segment boundary
     there.
@@ -5874,8 +5874,8 @@ class NielsenWatermarksSettings(_SerdeShape):
     """
     nielsen_distribution_type: str | None = ...
     """
-    Choose the distribution types that you want to assign to the
-    watermarks: - PROGRAM_CONTENT - FINAL_DISTRIBUTOR
+    Choose the distribution types that you want to assign to the watermarks:
+    - PROGRAM_CONTENT - FINAL_DISTRIBUTOR
     """
     nielsen_naes_ii_nw_settings: NielsenNaesIiNw | None = ...
     """
@@ -5898,8 +5898,8 @@ class NielsenWatermarksSettingsDict(TypedDict, total=False):
     """
     nielsen_distribution_type: str | None
     """
-    Choose the distribution types that you want to assign to the
-    watermarks: - PROGRAM_CONTENT - FINAL_DISTRIBUTOR
+    Choose the distribution types that you want to assign to the watermarks:
+    - PROGRAM_CONTENT - FINAL_DISTRIBUTOR
     """
     nielsen_naes_ii_nw_settings: NielsenNaesIiNw | NielsenNaesIiNwDict | None
     """
@@ -5988,7 +5988,7 @@ class NodeInterfaceMappingCreateRequest(_SerdeShape):
     that this node belongs to. For example, my-Inputs-Interface.
     """
     network_interface_mode: str | None = ...
-    """The style of the network \\-- NAT or BRIDGE."""
+    """The style of the network -- NAT or BRIDGE."""
     physical_interface_name: str | None = ...
     """
     Specify the physical name that corresponds to the logicalInterfaceName
@@ -6005,7 +6005,7 @@ class NodeInterfaceMappingCreateRequestDict(TypedDict, total=False):
     that this node belongs to. For example, my-Inputs-Interface.
     """
     network_interface_mode: str | None
-    """The style of the network \\-- NAT or BRIDGE."""
+    """The style of the network -- NAT or BRIDGE."""
     physical_interface_name: str | None
     """
     Specify the physical name that corresponds to the logicalInterfaceName
@@ -6042,8 +6042,8 @@ class NodeState(UnknownEnumMixin, StrEnum):
 class NoneFilterSettings(_SerdeShape):
     """
     Explicitly disables the video filter. This is the customer opt-out: a
-    video description set to \"none\" never has a filter applied and is
-    never overridden by the system-managed \"auto\" default. Carries no body
+    video description set to "none" never has a filter applied and is
+    never overridden by the system-managed "auto" default. Carries no body
     (extends EmptySettings, which sets additionalProperties: false),
     mirroring the ColorSpacePassthroughSettings empty-settings pattern.
     """

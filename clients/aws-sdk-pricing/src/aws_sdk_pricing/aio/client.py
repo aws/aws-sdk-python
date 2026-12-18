@@ -11,7 +11,6 @@ from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.config.types import ConfigSource
 from smithy_aws_core.identity.components import AWSCredentialsIdentity
 from smithy_core.aio.pagination import AsyncItemPaginator
-from smithy_core.types import JsonString
 from smithy_http.aio.interfaces import AsyncHTTPClient
 
 from .. import __version__, models as _models
@@ -43,11 +42,8 @@ class AsyncPricingClient(AsyncAwsClient[AsyncPricingConfig]):
     following:
 
     - Build cost control and scenario planning tools
-
     - Reconcile billing data
-
     - Forecast future spend for budgeting purposes
-
     - Provide cost benefit analysis that compare your internal workloads
       with Amazon Web Services
 
@@ -390,7 +386,7 @@ class AsyncPricingClient(AsyncAwsClient[AsyncPricingConfig]):
         *,
         plugins: list[Plugin] | None = None,
         stop_on_same_token: bool = True,
-    ) -> AsyncItemPaginator[_models.GetProductsOutput, str | JsonString]: ...
+    ) -> AsyncItemPaginator[_models.GetProductsOutput, str]: ...
 
     @_overload
     def paginate_get_products(
@@ -400,7 +396,7 @@ class AsyncPricingClient(AsyncAwsClient[AsyncPricingConfig]):
         plugins: list[Plugin] | None = None,
         stop_on_same_token: bool = True,
         **kwargs: _Unpack[_models.GetProductsInputDict],
-    ) -> AsyncItemPaginator[_models.GetProductsOutput, str | JsonString]:
+    ) -> AsyncItemPaginator[_models.GetProductsOutput, str]:
         """
         Iterates the pages of the GetProducts operation.
 
@@ -429,7 +425,7 @@ class AsyncPricingClient(AsyncAwsClient[AsyncPricingConfig]):
         plugins: list[Plugin] | None = None,
         stop_on_same_token: bool = True,
         **kwargs: object,
-    ) -> AsyncItemPaginator[_models.GetProductsOutput, str | JsonString]:
+    ) -> AsyncItemPaginator[_models.GetProductsOutput, str]:
         return AsyncItemPaginator(
             self._build_input(
                 self._select_input(_models.GET_PRODUCTS, args, kwargs),
@@ -470,9 +466,9 @@ class AsyncPricingClient(AsyncAwsClient[AsyncPricingConfig]):
         authorized to view, given a `ServiceCode`, `CurrencyCode`, and an
         `EffectiveDate`. Use without a `RegionCode` filter to list Price List
         references from all available Amazon Web Services Regions. Use with a
-        `RegionCode` filter to get the Price List reference that's specific to
-        a specific Amazon Web Services Region. You can use the `PriceListArn`
-        from the response to get your preferred Price List files through the
+        `RegionCode` filter to get the Price List reference that's specific to a
+        specific Amazon Web Services Region. You can use the `PriceListArn` from
+        the response to get your preferred Price List files through the
         [GetPriceListFileUrl](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetPriceListFileUrl.html)
         API.
 

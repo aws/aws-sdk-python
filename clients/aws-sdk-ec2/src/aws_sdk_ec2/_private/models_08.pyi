@@ -276,9 +276,9 @@ class InstanceState(_SerdeShape):
     """
     The state of the instance as a 16-bit unsigned integer.
 
-    The high byte is all of the bits between 2^8 and (2^16)-1, which
-    equals decimal values between 256 and 65,535. These numerical values are
-    used for internal purposes and should be ignored.
+    The high byte is all of the bits between 2^8 and (2^16)-1, which equals
+    decimal values between 256 and 65,535. These numerical values are used
+    for internal purposes and should be ignored.
 
     The low byte is all of the bits between 2^0 and (2^8)-1, which equals
     decimal values between 0 and 255.
@@ -287,15 +287,10 @@ class InstanceState(_SerdeShape):
     low byte and they are:
 
     - `0` : `pending`
-
     - `16` : `running`
-
     - `32` : `shutting-down`
-
     - `48` : `terminated`
-
     - `64` : `stopping`
-
     - `80` : `stopped`
 
     You can ignore the high byte value by zeroing out all of the bits above
@@ -470,7 +465,6 @@ class InstanceTopology(_SerdeShape):
     The value is `null` or empty if:
 
     - The instance type is not supported.
-
     - The instance is in a state other than `running`.
     """
     availability_zone: str | None = ...
@@ -2364,7 +2358,6 @@ class Ipam(_SerdeShape):
 
     - `ipam-owner` (default): The Amazon Web Services account which owns the
       IPAM is charged for all active IP addresses managed in IPAM.
-
     - `resource-owner`: The Amazon Web Services account that owns the IP
       address is charged for the active IP address.
     """
@@ -2600,14 +2593,12 @@ class IpamDiscoveredResourceCidr(_SerdeShape):
 
     - For resources that are VPCs, this is the percentage of IP address
       space in the VPC that's taken up by subnet CIDRs.
-
     - For resources that are subnets, if the subnet has an IPv4 CIDR
       provisioned to it, this is the percentage of IPv4 address space in the
       subnet that's in use. If the subnet has an IPv6 CIDR provisioned to
       it, the percentage of IPv6 address space in use is not represented.
       The percentage of IPv6 address space in use cannot currently be
       calculated.
-
     - For resources that are public IPv4 pools, this is the percentage of IP
       address space in the pool that's been allocated to Elastic IP
       addresses (EIPs).
@@ -2648,19 +2639,12 @@ class IpamDiscoveredRoute(_SerdeShape):
     The state of the BYOIP CIDR. Possible values:
 
     - `advertised` - The CIDR is being advertised.
-
     - `deprovisioned` - The CIDR has been deprovisioned.
-
     - `failed-deprovision` - Deprovisioning failed.
-
     - `failed-provision` - Provisioning failed.
-
     - `pending-deprovision` - Deprovisioning is in progress.
-
     - `pending-provision` - Provisioning is in progress.
-
     - `provisioned` - The CIDR is provisioned.
-
     - `provisioned-not-publicly-advertisable` - The CIDR is provisioned but
       not publicly advertisable.
     """
@@ -2670,7 +2654,6 @@ class IpamDiscoveredRoute(_SerdeShape):
 
     - `regional` - The IP address is advertised from a single location
       (regional services such as Amazon EC2).
-
     - `global` - The IP address is advertised from multiple global locations
       simultaneously (global services such as Amazon CloudFront).
     """
@@ -2701,9 +2684,7 @@ class IpamDiscoveryFailureReason(_SerdeShape):
       following:
 
       - SLR has not been created yet and IPAM is still creating it.
-
       - You have opted-out of the IPAM home Region.
-
       - Account you are using as your IPAM account has been suspended.
 
     - `throttling-failure` - IPAM account is already using the allotted
@@ -2712,7 +2693,7 @@ class IpamDiscoveryFailureReason(_SerdeShape):
 
     - `unauthorized-failure` - Amazon Web Services account making the
       request is not authorized. For more information, see
-      [AuthFailure](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html)
+    [AuthFailure](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html)
       in the *Amazon Elastic Compute Cloud API Reference*.
     """
     message: str | None = ...
@@ -2784,13 +2765,9 @@ class IpamInternetRegistryAssociation(_SerdeShape):
     The internet registry. Possible values:
 
     - `ripe` - RIPE NCC (Europe, the Middle East, and Central Asia).
-
     - `apnic` - APNIC (Asia Pacific).
-
     - `arin` - ARIN (North America).
-
     - `lacnic` - LACNIC (Latin America and the Caribbean).
-
     - `nicbr` - NIC.br (Brazil).
     """
     organization_handle: str | None = ...
@@ -3008,15 +2985,10 @@ class IpamPolicyDocument(_SerdeShape):
     include:
 
     - Elastic IP addresses
-
     - Application Load Balancers
-
     - Amazon RDS
-
     - NAT gateways in regional availability mode
-
     - Lambda Network Connector
-
     - Automated Internet Firewall
     """
     allocation_rules: list[IpamPolicyAllocationRule] | None = ...
@@ -3112,11 +3084,10 @@ class IpamPool(_SerdeShape):
 
     - An Amazon Web Services Region where you want this IPAM pool to be
       available for allocations.
-
     - The network border group for an Amazon Web Services Local Zone where
       you want this IPAM pool to be available for allocations ([supported
       Local
-      Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)).
+    Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail)).
       This option is only available for IPAM IPv4 pools in the public scope.
 
     If you choose an Amazon Web Services Region for locale that has not been
@@ -3196,7 +3167,7 @@ class IpamPool(_SerdeShape):
     aws_service: str | None = ...
     """
     Limits which service in Amazon Web Services that the pool can be used
-    in. \"ec2\", for example, allows users to use space for Elastic IP
+    in. "ec2", for example, allows users to use space for Elastic IP
     addresses and VPCs.
     """
     public_ip_source: str | None = ...
@@ -3279,11 +3250,11 @@ class IpamPoolCidr(_SerdeShape):
     """The IPAM pool CIDR ID."""
     netmask_length: int | None = ...
     """
-    The netmask length of the CIDR you'd like to provision to a pool. Can
-    be used for provisioning Amazon-provided IPv6 CIDRs to top-level pools
-    and for provisioning CIDRs to pools with source pools. Cannot be used to
-    provision BYOIP CIDRs to top-level pools. \"NetmaskLength\" or \"Cidr\"
-    is required.
+    The netmask length of the CIDR you'd like to provision to a pool. Can be
+    used for provisioning Amazon-provided IPv6 CIDRs to top-level pools and
+    for provisioning CIDRs to pools with source pools. Cannot be used to
+    provision BYOIP CIDRs to top-level pools. "NetmaskLength" or "Cidr" is
+    required.
     """
 
 class IpamPoolCidrFailureCode(UnknownEnumMixin, StrEnum):
@@ -3374,11 +3345,11 @@ class IpamPrefixListResolver(_SerdeShape):
     Describes an IPAM prefix list resolver.
 
     An IPAM prefix list resolver is a component that manages the
-    synchronization between IPAM's CIDR selection rules and
-    customer-managed prefix lists. It automates connectivity configurations
-    by selecting CIDRs from IPAM's database based on your business logic
-    and synchronizing them with prefix lists used in resources such as VPC
-    route tables and security groups.
+    synchronization between IPAM's CIDR selection rules and customer-managed
+    prefix lists. It automates connectivity configurations by selecting
+    CIDRs from IPAM's database based on your business logic and
+    synchronizing them with prefix lists used in resources such as VPC route
+    tables and security groups.
     """
 
     owner_id: str | None = ...
@@ -3499,7 +3470,6 @@ class IpamPrefixListResolverRuleCondition(_SerdeShape):
 
           - **IPAM pool ID**: Select an IPAM pool that contains the
             resources
-
           - **CIDR** (like 10.24.34.0/23)
 
         - **Operation**: Equals/Not equals
@@ -3521,13 +3491,9 @@ class IpamPrefixListResolverRuleCondition(_SerdeShape):
 
           - Resource ID: The unique ID of a resource (like
             vpc-1234567890abcdef0)
-
           - Resource owner (like 111122223333)
-
           - Resource region (like us-east-1)
-
           - Resource tag (like key: name, value: dev-vpc-1)
-
           - CIDR (like 10.24.34.0/23)
 
         - **Operation**: Equals/Not equals
@@ -3609,7 +3575,6 @@ class IpamPrefixListResolverRuleConditionRequest(_SerdeShape):
 
           - **IPAM pool ID**: Select an IPAM pool that contains the
             resources
-
           - **CIDR** (like 10.24.34.0/23)
 
         - **Operation**: Equals/Not equals
@@ -3631,13 +3596,9 @@ class IpamPrefixListResolverRuleConditionRequest(_SerdeShape):
 
           - Resource ID: The unique ID of a resource (like
             vpc-1234567890abcdef0)
-
           - Resource owner (like 111122223333)
-
           - Resource region (like us-east-1)
-
           - Resource tag (like key: name, value: dev-vpc-1)
-
           - CIDR (like 10.24.34.0/23)
 
         - **Operation**: Equals/Not equals
@@ -3749,7 +3710,6 @@ class IpamPrefixListResolverRuleRequest(_SerdeShape):
 
           - **IPAM pool ID**: Select an IPAM pool that contains the
             resources
-
           - **CIDR** (like 10.24.34.0/23)
 
         - **Operation**: Equals/Not equals
@@ -3771,13 +3731,9 @@ class IpamPrefixListResolverRuleRequest(_SerdeShape):
 
           - Resource ID: The unique ID of a resource (like
             vpc-1234567890abcdef0)
-
           - Resource owner (like 111122223333)
-
           - Resource region (like us-east-1)
-
           - Resource tag (like key: name, value: dev-vpc-1)
-
           - CIDR (like 10.24.34.0/23)
 
         - **Operation**: Equals/Not equals
@@ -3956,7 +3912,6 @@ class IpamPrefixListResolverVersion(_SerdeShape):
     Production environment:
 
     - vpc-prod-web (10.1.0.0/16) - tagged env=prod
-
     - vpc-prod-db (10.2.0.0/16) - tagged env=prod
 
     Resolver rule: Include all VPCs tagged env=prod
@@ -4083,14 +4038,12 @@ class IpamResourceCidr(_SerdeShape):
 
     - For resources that are VPCs, this is the percentage of IP address
       space in the VPC that's taken up by subnet CIDRs.
-
     - For resources that are subnets, if the subnet has an IPv4 CIDR
       provisioned to it, this is the percentage of IPv4 address space in the
       subnet that's in use. If the subnet has an IPv6 CIDR provisioned to
       it, the percentage of IPv6 address space in use is not represented.
       The percentage of IPv6 address space in use cannot currently be
       calculated.
-
     - For resources that are public IPv4 pools, this is the percentage of IP
       address space in the pool that's been allocated to Elastic IP
       addresses (EIPs).
@@ -4162,29 +4115,18 @@ class IpamResourceDiscovery(_SerdeShape):
     The lifecycle state of the resource discovery.
 
     - `create-in-progress` - Resource discovery is being created.
-
     - `create-complete` - Resource discovery creation is complete.
-
     - `create-failed` - Resource discovery creation has failed.
-
     - `modify-in-progress` - Resource discovery is being modified.
-
     - `modify-complete` - Resource discovery modification is complete.
-
     - `modify-failed` - Resource discovery modification has failed.
-
     - `delete-in-progress` - Resource discovery is being deleted.
-
     - `delete-complete` - Resource discovery deletion is complete.
-
     - `delete-failed` - Resource discovery deletion has failed.
-
     - `isolate-in-progress` - Amazon Web Services account that created the
       resource discovery has been removed and the resource discovery is
       being isolated.
-
     - `isolate-complete` - Resource discovery isolation is complete.
-
     - `restore-in-progress` - Amazon Web Services account that created the
       resource discovery and was isolated has been restored.
     """
@@ -4237,7 +4179,6 @@ class IpamResourceDiscoveryAssociation(_SerdeShape):
 
     - `active` - Connection or permissions required to read the results of
       the resource discovery are intact.
-
     - `not-found` - Connection or permissions required to read the results
       of the resource discovery are broken. This may happen if the owner of
       the resource discovery stopped sharing it or deleted the resource
@@ -4250,25 +4191,17 @@ class IpamResourceDiscoveryAssociation(_SerdeShape):
     disassociate a resource discovery.
 
     - `associate-in-progress` - Resource discovery is being associated.
-
     - `associate-complete` - Resource discovery association is complete.
-
     - `associate-failed` - Resource discovery association has failed.
-
     - `disassociate-in-progress` - Resource discovery is being
       disassociated.
-
     - `disassociate-complete` - Resource discovery disassociation is
       complete.
-
     - `disassociate-failed ` - Resource discovery disassociation has failed.
-
     - `isolate-in-progress` - Amazon Web Services account that created the
       resource discovery association has been removed and the resource
       discovery association is being isolated.
-
     - `isolate-complete` - Resource discovery isolation is complete.
-
     - `restore-in-progress` - Resource discovery is being restored.
     """
     tags: list[Tag] | None = ...
@@ -4399,19 +4332,12 @@ class IpamRouteProtectionFinding(_SerdeShape):
     The state of the BYOIP CIDR. Possible values:
 
     - `advertised` - The CIDR is being advertised.
-
     - `deprovisioned` - The CIDR has been deprovisioned.
-
     - `failed-deprovision` - Deprovisioning failed.
-
     - `failed-provision` - Provisioning failed.
-
     - `pending-deprovision` - Deprovisioning is in progress.
-
     - `pending-provision` - Provisioning is in progress.
-
     - `provisioned` - The CIDR is provisioned.
-
     - `provisioned-not-publicly-advertisable` - The CIDR is provisioned but
       not publicly advertisable.
     """
@@ -4421,7 +4347,6 @@ class IpamRouteProtectionFinding(_SerdeShape):
 
     - `regional` - The IP address is advertised from a single location
       (regional services such as Amazon EC2).
-
     - `global` - The IP address is advertised from multiple global locations
       simultaneously (global services such as Amazon CloudFront).
     """
@@ -4437,10 +4362,8 @@ class IpamRouteProtectionFinding(_SerdeShape):
 
     - `valid` - The route has a matching ROA that covers the prefix and
       origin ASN.
-
     - `invalid` - The route has a ROA for the prefix, but the origin ASN or
       prefix length does not match.
-
     - `unknown` - No ROA exists for the prefix, so RPKI validation cannot be
       performed.
     """
@@ -4449,7 +4372,6 @@ class IpamRouteProtectionFinding(_SerdeShape):
     The RPKI enforcement strength for the route. Possible values:
 
     - `strict` - Invalid routes are rejected.
-
     - `permissive` - Invalid routes are accepted but flagged.
     """
     roas: list[IpamRouteOriginAuthorization] | None = ...
@@ -4634,8 +4556,7 @@ class IpamScopeExternalAuthorityConfiguration(_SerdeShape):
     """
     The identifier for the external resource managing this scope. For
     Infoblox integrations, this is the Infoblox resource identifier in the
-    format
-    `<version>`{=html}`.identity.account.``<entity_realm>`{=html}`.``<entity_id>`{=html}.
+    format `<version>.identity.account.<entity_realm>.<entity_id>`.
     """
 
 class IpamScopeExternalAuthorityType(UnknownEnumMixin, StrEnum):
@@ -4774,15 +4695,15 @@ class IpRange(_SerdeShape):
 
     Note:
         Amazon Web Services
-        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4 and
-        IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the CIDR
-        block, Amazon Web Services canonicalizes the CIDR block to
+        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4
+        and IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the
+        CIDR block, Amazon Web Services canonicalizes the CIDR block to
         100.68.0.0/18. Any subsequent DescribeSecurityGroups and
-        DescribeSecurityGroupRules calls will return the canonicalized form of
-        the CIDR block. Additionally, if you attempt to add another rule with
-        the non-canonical form of the CIDR (such as 100.68.0.18/18) and there is
-        already a rule for the canonicalized form of the CIDR block (such as
-        100.68.0.0/18), the API throws an duplicate rule error.
+        DescribeSecurityGroupRules calls will return the canonicalized form
+        of the CIDR block. Additionally, if you attempt to add another rule
+        with the non-canonical form of the CIDR (such as 100.68.0.18/18) and
+        there is already a rule for the canonicalized form of the CIDR block
+        (such as 100.68.0.0/18), the API throws an duplicate rule error.
     """
 
 class IpRangeDict(TypedDict, total=False):
@@ -4804,15 +4725,15 @@ class IpRangeDict(TypedDict, total=False):
 
     Note:
         Amazon Web Services
-        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4 and
-        IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the CIDR
-        block, Amazon Web Services canonicalizes the CIDR block to
+        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4
+        and IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the
+        CIDR block, Amazon Web Services canonicalizes the CIDR block to
         100.68.0.0/18. Any subsequent DescribeSecurityGroups and
-        DescribeSecurityGroupRules calls will return the canonicalized form of
-        the CIDR block. Additionally, if you attempt to add another rule with
-        the non-canonical form of the CIDR (such as 100.68.0.18/18) and there is
-        already a rule for the canonicalized form of the CIDR block (such as
-        100.68.0.0/18), the API throws an duplicate rule error.
+        DescribeSecurityGroupRules calls will return the canonicalized form
+        of the CIDR block. Additionally, if you attempt to add another rule
+        with the non-canonical form of the CIDR (such as 100.68.0.18/18) and
+        there is already a rule for the canonicalized form of the CIDR block
+        (such as 100.68.0.0/18), the API throws an duplicate rule error.
     """
 
 class IpScopeEnum(UnknownEnumMixin, StrEnum):
@@ -4948,15 +4869,15 @@ class Ipv6Range(_SerdeShape):
 
     Note:
         Amazon Web Services
-        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4 and
-        IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the CIDR
-        block, Amazon Web Services canonicalizes the CIDR block to
+        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4
+        and IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the
+        CIDR block, Amazon Web Services canonicalizes the CIDR block to
         100.68.0.0/18. Any subsequent DescribeSecurityGroups and
-        DescribeSecurityGroupRules calls will return the canonicalized form of
-        the CIDR block. Additionally, if you attempt to add another rule with
-        the non-canonical form of the CIDR (such as 100.68.0.18/18) and there is
-        already a rule for the canonicalized form of the CIDR block (such as
-        100.68.0.0/18), the API throws an duplicate rule error.
+        DescribeSecurityGroupRules calls will return the canonicalized form
+        of the CIDR block. Additionally, if you attempt to add another rule
+        with the non-canonical form of the CIDR (such as 100.68.0.18/18) and
+        there is already a rule for the canonicalized form of the CIDR block
+        (such as 100.68.0.0/18), the API throws an duplicate rule error.
     """
 
 class Ipv6RangeDict(TypedDict, total=False):
@@ -4978,15 +4899,15 @@ class Ipv6RangeDict(TypedDict, total=False):
 
     Note:
         Amazon Web Services
-        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4 and
-        IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the CIDR
-        block, Amazon Web Services canonicalizes the CIDR block to
+        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4
+        and IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the
+        CIDR block, Amazon Web Services canonicalizes the CIDR block to
         100.68.0.0/18. Any subsequent DescribeSecurityGroups and
-        DescribeSecurityGroupRules calls will return the canonicalized form of
-        the CIDR block. Additionally, if you attempt to add another rule with
-        the non-canonical form of the CIDR (such as 100.68.0.18/18) and there is
-        already a rule for the canonicalized form of the CIDR block (such as
-        100.68.0.0/18), the API throws an duplicate rule error.
+        DescribeSecurityGroupRules calls will return the canonicalized form
+        of the CIDR block. Additionally, if you attempt to add another rule
+        with the non-canonical form of the CIDR (such as 100.68.0.18/18) and
+        there is already a rule for the canonicalized form of the CIDR block
+        (such as 100.68.0.0/18), the API throws an duplicate rule error.
     """
 
 class Ipv6SupportValue(UnknownEnumMixin, StrEnum):
@@ -5033,7 +4954,6 @@ class KeyPairInfo(_SerdeShape):
 
     - For RSA key pairs, the key fingerprint is the SHA-1 digest of the DER
       encoded private key.
-
     - For ED25519 key pairs, the key fingerprint is the base64-encoded
       SHA-256 digest, which is the default for OpenSSH, starting with
       [OpenSSH 6.8](http://www.openssh.com/txt/release-6.8).
@@ -5042,7 +4962,6 @@ class KeyPairInfo(_SerdeShape):
 
     - For RSA key pairs, the key fingerprint is the MD5 public key
       fingerprint as specified in section 4 of RFC4716.
-
     - For ED25519 key pairs, the key fingerprint is the base64-encoded
       SHA-256 digest, which is the default for OpenSSH, starting with
       [OpenSSH 6.8](http://www.openssh.com/txt/release-6.8).
@@ -5300,11 +5219,9 @@ class LaunchTemplateCapacityReservationSpecificationRequest(_SerdeShape):
     - `capacity-reservations-only` - The instance will only run in a
       Capacity Reservation or Capacity Reservation group. If capacity isn't
       available, the instance will fail to launch.
-
     - `open` - The instance can run in any `open` Capacity Reservation that
       has matching attributes (instance type, platform, Availability Zone,
       tenancy).
-
     - `none` - The instance avoids running in a Capacity Reservation even if
       one is available. The instance runs in On-Demand capacity.
     """
@@ -5315,7 +5232,10 @@ class LaunchTemplateCapacityReservationSpecificationRequest(_SerdeShape):
     """
 
 class LaunchTemplateCapacityReservationSpecificationRequestDict(TypedDict, total=False):
-    """Dictionary form of `LaunchTemplateCapacityReservationSpecificationRequest`."""
+    """
+    Dictionary form of
+    `LaunchTemplateCapacityReservationSpecificationRequest`.
+    """
 
     capacity_reservation_preference: str | None
     """
@@ -5325,11 +5245,9 @@ class LaunchTemplateCapacityReservationSpecificationRequestDict(TypedDict, total
     - `capacity-reservations-only` - The instance will only run in a
       Capacity Reservation or Capacity Reservation group. If capacity isn't
       available, the instance will fail to launch.
-
     - `open` - The instance can run in any `open` Capacity Reservation that
       has matching attributes (instance type, platform, Availability Zone,
       tenancy).
-
     - `none` - The instance avoids running in a Capacity Reservation even if
       one is available. The instance runs in On-Demand capacity.
     """
@@ -5352,7 +5270,6 @@ class LaunchTemplateCapacityReservationSpecificationResponse(_SerdeShape):
 
     - `open` - The instance can run in any `open` Capacity Reservation that
       has matching attributes (instance type, platform, Availability Zone).
-
     - `none` - The instance avoids running in a Capacity Reservation even if
       one is available. The instance runs in On-Demand capacity.
     """
@@ -5536,13 +5453,9 @@ class LaunchTemplateEbsBlockDeviceRequest(_SerdeShape):
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
-
     - `gp3a`: 1,000 - 80,000 IOPS
-
     - `io1`: 100 - 64,000 IOPS
-
     - `io2`: 100 - 256,000 IOPS
-
     - `io2a`: 100 - 256,000 IOPS
 
     For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
@@ -5567,19 +5480,12 @@ class LaunchTemplateEbsBlockDeviceRequest(_SerdeShape):
     volume type:
 
     - `gp2`: 1 - 16,384 GiB
-
     - `gp3`: 1 - 65,536 GiB
-
     - `gp3a`: 1 - 65,536 GiB
-
     - `io1`: 4 - 16,384 GiB
-
     - `io2`: 4 - 65,536 GiB
-
     - `io2a`: 4 - 65,536 GiB
-
     - `st1` and `sc1`: 125 - 16,384 GiB
-
     - `standard`: 1 - 1024 GiB
     """
     volume_type: str | None = ...
@@ -5612,9 +5518,10 @@ class LaunchTemplateEbsBlockDeviceRequest(_SerdeShape):
       case, the volume is fully initialized at creation.
 
       Note:
-        If you specify a snapshot that is enabled for fast snapshot restore
-        and a volume initialization rate, the volume will be initialized at
-        the specified rate instead of fast snapshot restore.
+          If you specify a snapshot that is enabled for fast snapshot
+          restore and a volume initialization rate, the volume will be
+          initialized at the specified rate instead of fast snapshot
+          restore.
 
     - You want to create a volume that is initialized at the default rate.
 
@@ -5661,13 +5568,9 @@ class LaunchTemplateEbsBlockDeviceRequestDict(TypedDict, total=False):
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
-
     - `gp3a`: 1,000 - 80,000 IOPS
-
     - `io1`: 100 - 64,000 IOPS
-
     - `io2`: 100 - 256,000 IOPS
-
     - `io2a`: 100 - 256,000 IOPS
 
     For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
@@ -5692,19 +5595,12 @@ class LaunchTemplateEbsBlockDeviceRequestDict(TypedDict, total=False):
     volume type:
 
     - `gp2`: 1 - 16,384 GiB
-
     - `gp3`: 1 - 65,536 GiB
-
     - `gp3a`: 1 - 65,536 GiB
-
     - `io1`: 4 - 16,384 GiB
-
     - `io2`: 4 - 65,536 GiB
-
     - `io2a`: 4 - 65,536 GiB
-
     - `st1` and `sc1`: 125 - 16,384 GiB
-
     - `standard`: 1 - 1024 GiB
     """
     volume_type: str | None
@@ -5737,9 +5633,10 @@ class LaunchTemplateEbsBlockDeviceRequestDict(TypedDict, total=False):
       case, the volume is fully initialized at creation.
 
       Note:
-        If you specify a snapshot that is enabled for fast snapshot restore
-        and a volume initialization rate, the volume will be initialized at
-        the specified rate instead of fast snapshot restore.
+          If you specify a snapshot that is enabled for fast snapshot
+          restore and a volume initialization rate, the volume will be
+          initialized at the specified rate instead of fast snapshot
+          restore.
 
     - You want to create a volume that is initialized at the default rate.
 
@@ -5957,7 +5854,10 @@ class LaunchTemplateIamInstanceProfileSpecificationRequest(_SerdeShape):
     """The name of the instance profile."""
 
 class LaunchTemplateIamInstanceProfileSpecificationRequestDict(TypedDict, total=False):
-    """Dictionary form of `LaunchTemplateIamInstanceProfileSpecificationRequest`."""
+    """
+    Dictionary form of
+    `LaunchTemplateIamInstanceProfileSpecificationRequest`.
+    """
 
     arn: str | None
     """The Amazon Resource Name (ARN) of the instance profile."""
@@ -6057,7 +5957,6 @@ class LaunchTemplateInstanceMetadataOptions(_SerdeShape):
       retrieve IAM role credentials without a session token, you receive the
       IMDSv1 role credentials. If you retrieve IAM role credentials using a
       valid session token, you receive the IMDSv2 role credentials.
-
     - `required` - IMDSv2 is required. You must send a session token in your
       instance metadata retrieval requests. With this option, retrieving the
       IAM role credentials always returns IMDSv2 credentials; IMDSv1
@@ -6115,7 +6014,6 @@ class LaunchTemplateInstanceMetadataOptionsRequest(_SerdeShape):
       retrieve IAM role credentials without a session token, you receive the
       IMDSv1 role credentials. If you retrieve IAM role credentials using a
       valid session token, you receive the IMDSv2 role credentials.
-
     - `required` - IMDSv2 is required. You must send a session token in your
       instance metadata retrieval requests. With this option, retrieving the
       IAM role credentials always returns IMDSv2 credentials; IMDSv1
@@ -6172,7 +6070,6 @@ class LaunchTemplateInstanceMetadataOptionsRequestDict(TypedDict, total=False):
       retrieve IAM role credentials without a session token, you receive the
       IMDSv1 role credentials. If you retrieve IAM role credentials using a
       valid session token, you receive the IMDSv2 role credentials.
-
     - `required` - IMDSv2 is required. You must send a session token in your
       instance metadata retrieval requests. With this option, retrieving the
       IAM role credentials always returns IMDSv2 credentials; IMDSv1
@@ -6391,8 +6288,8 @@ class LaunchTemplateInstanceNetworkInterfaceSpecificationRequest(_SerdeShape):
     ipv6_addresses: list[InstanceIpv6AddressRequest] | None = ...
     """
     One or more specific IPv6 addresses from the IPv6 CIDR block range of
-    your subnet. You can't use this option if you're specifying a number
-    of IPv6 addresses.
+    your subnet. You can't use this option if you're specifying a number of
+    IPv6 addresses.
     """
     network_interface_id: str | None = ...
     """The ID of the network interface."""
@@ -6462,7 +6359,10 @@ class LaunchTemplateInstanceNetworkInterfaceSpecificationRequest(_SerdeShape):
 class LaunchTemplateInstanceNetworkInterfaceSpecificationRequestDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `LaunchTemplateInstanceNetworkInterfaceSpecificationRequest`."""
+    """
+    Dictionary form of
+    `LaunchTemplateInstanceNetworkInterfaceSpecificationRequest`.
+    """
 
     associate_carrier_ip_address: bool | None
     """
@@ -6528,8 +6428,8 @@ class LaunchTemplateInstanceNetworkInterfaceSpecificationRequestDict(
     )
     """
     One or more specific IPv6 addresses from the IPv6 CIDR block range of
-    your subnet. You can't use this option if you're specifying a number
-    of IPv6 addresses.
+    your subnet. You can't use this option if you're specifying a number of
+    IPv6 addresses.
     """
     network_interface_id: str | None
     """The ID of the network interface."""
@@ -6731,7 +6631,10 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest(_SerdeShape):
 class LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest`."""
+    """
+    Dictionary form of
+    `LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest`.
+    """
 
     delete_on_termination: bool | None
     """
@@ -6896,8 +6799,8 @@ class LaunchTemplateOverrides(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     subnet_id: str | None = ...
     """The ID of the subnet in which to launch the instances."""
@@ -6922,11 +6825,11 @@ class LaunchTemplateOverrides(_SerdeShape):
 
     Note:
         When specifying weights, the price used in the `lowestPrice` and
-        `priceCapacityOptimized` allocation strategies is per *unit* hour (where
-        the instance price is divided by the specified weight). However, if all
-        the specified weights are above the requested `TargetCapacity`,
-        resulting in only 1 instance being launched, the price used is per
-        *instance* hour.
+        `priceCapacityOptimized` allocation strategies is per *unit* hour
+        (where the instance price is divided by the specified weight).
+        However, if all the specified weights are above the requested
+        `TargetCapacity`, resulting in only 1 instance being launched, the
+        price used is per *instance* hour.
     """
     priority: float | None = ...
     """
@@ -6981,8 +6884,8 @@ class LaunchTemplateOverridesDict(TypedDict, total=False):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
     """
     subnet_id: str | None
     """The ID of the subnet in which to launch the instances."""
@@ -7007,11 +6910,11 @@ class LaunchTemplateOverridesDict(TypedDict, total=False):
 
     Note:
         When specifying weights, the price used in the `lowestPrice` and
-        `priceCapacityOptimized` allocation strategies is per *unit* hour (where
-        the instance price is divided by the specified weight). However, if all
-        the specified weights are above the requested `TargetCapacity`,
-        resulting in only 1 instance being launched, the price used is per
-        *instance* hour.
+        `priceCapacityOptimized` allocation strategies is per *unit* hour
+        (where the instance price is divided by the specified weight).
+        However, if all the specified weights are above the requested
+        `TargetCapacity`, resulting in only 1 instance being launched, the
+        price used is per *instance* hour.
     """
     priority: float | None
     """
@@ -7415,8 +7318,9 @@ class LaunchTemplateSpotMarketOptionsRequest(_SerdeShape):
     to launch an instance.
 
     Warning:
-        If you specify a maximum price, your Spot Instances will be interrupted
-        more frequently than if you do not specify this parameter.
+        If you specify a maximum price, your Spot Instances will be
+        interrupted more frequently than if you do not specify this
+        parameter.
     """
     spot_instance_type: str | None = ...
     """The Spot Instance request type."""
@@ -7430,7 +7334,6 @@ class LaunchTemplateSpotMarketOptionsRequest(_SerdeShape):
     - For a persistent request, the request remains active until the
       `ValidUntil` date and time is reached. Otherwise, the request remains
       active until you cancel it.
-
     - For a one-time request, `ValidUntil` is not supported. The request
       remains active until all instances launch or you cancel the request.
 
@@ -7456,8 +7359,9 @@ class LaunchTemplateSpotMarketOptionsRequestDict(TypedDict, total=False):
     to launch an instance.
 
     Warning:
-        If you specify a maximum price, your Spot Instances will be interrupted
-        more frequently than if you do not specify this parameter.
+        If you specify a maximum price, your Spot Instances will be
+        interrupted more frequently than if you do not specify this
+        parameter.
     """
     spot_instance_type: str | None
     """The Spot Instance request type."""
@@ -7471,7 +7375,6 @@ class LaunchTemplateSpotMarketOptionsRequestDict(TypedDict, total=False):
     - For a persistent request, the request remains active until the
       `ValidUntil` date and time is reached. Otherwise, the request remains
       active until you cancel it.
-
     - For a one-time request, `ValidUntil` is not supported. The request
       remains active until all instances launch or you cancel the request.
 
@@ -7506,9 +7409,9 @@ class LaunchTemplateTagSpecificationRequest(_SerdeShape):
     Valid Values lists all resource types for Amazon EC2 that can be tagged.
     When you create a launch template, you can specify tags for the
     following resource types only: `instance` | `volume` |
-    `network-interface` | `spot-instances-request`. If the instance does
-    not include the resource type that you specify, the instance launch
-    fails. For example, not all instance types include a volume.
+    `network-interface` | `spot-instances-request`. If the instance does not
+    include the resource type that you specify, the instance launch fails.
+    For example, not all instance types include a volume.
 
     To tag a resource after it has been created, see
     [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
@@ -7526,9 +7429,9 @@ class LaunchTemplateTagSpecificationRequestDict(TypedDict, total=False):
     Valid Values lists all resource types for Amazon EC2 that can be tagged.
     When you create a launch template, you can specify tags for the
     following resource types only: `instance` | `volume` |
-    `network-interface` | `spot-instances-request`. If the instance does
-    not include the resource type that you specify, the instance launch
-    fails. For example, not all instance types include a volume.
+    `network-interface` | `spot-instances-request`. If the instance does not
+    include the resource type that you specify, the instance launch fails.
+    For example, not all instance types include a volume.
 
     To tag a resource after it has been created, see
     [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
@@ -8154,16 +8057,13 @@ class LockedSnapshotsInfo(_SerdeShape):
       but it is still within the cooling-off period. The snapshot can't be
       deleted, but it can be unlocked and the lock settings can be modified
       by users with appropriate permissions.
-
     - `governance` - The snapshot is locked in governance mode. The snapshot
       can't be deleted, but it can be unlocked and the lock settings can be
       modified by users with appropriate permissions.
-
     - `compliance` - The snapshot is locked in compliance mode and the
       cooling-off period has expired. The snapshot can't be unlocked or
       deleted. The lock duration can only be increased by users with
       appropriate permissions.
-
     - `expired` - The snapshot was locked in compliance or governance mode
       but the lock duration has expired. The snapshot is not locked and can
       be deleted.
@@ -8222,7 +8122,6 @@ class LockSnapshotInput(_SerdeShape):
       conditions are met:
 
       - The lock duration expires.
-
       - The snapshot is unlocked by a user with the appropriate permissions.
 
       Users with the appropriate IAM permissions can unlock the snapshot,
@@ -8304,7 +8203,6 @@ class LockSnapshotInputDict(TypedDict, total=False):
       conditions are met:
 
       - The lock duration expires.
-
       - The snapshot is unlocked by a user with the appropriate permissions.
 
       Users with the appropriate IAM permissions can unlock the snapshot,
@@ -8379,16 +8277,13 @@ class LockSnapshotOutput(_SerdeShape):
       but it is still within the cooling-off period. The snapshot can't be
       deleted, but it can be unlocked and the lock settings can be modified
       by users with appropriate permissions.
-
     - `governance` - The snapshot is locked in governance mode. The snapshot
       can't be deleted, but it can be unlocked and the lock settings can be
       modified by users with appropriate permissions.
-
     - `compliance` - The snapshot is locked in compliance mode and the
       cooling-off period has expired. The snapshot can't be unlocked or
       deleted. The lock duration can only be increased by users with
       appropriate permissions.
-
     - `expired` - The snapshot was locked in compliance or governance mode
       but the lock duration has expired. The snapshot is not locked and can
       be deleted.

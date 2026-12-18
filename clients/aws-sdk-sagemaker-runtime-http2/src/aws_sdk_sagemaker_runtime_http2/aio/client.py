@@ -101,10 +101,10 @@ class AsyncSageMakerRuntimeHTTP2Client(
         data type and completion state.
 
         Note:
-            Endpoints are scoped to an individual account, and are not public. The
-            URL does not contain the account ID, but Amazon SageMaker AI determines
-            the account ID from the authentication token that is supplied by the
-            caller.
+            Endpoints are scoped to an individual account, and are not public.
+            The URL does not contain the account ID, but Amazon SageMaker AI
+            determines the account ID from the authentication token that is
+            supplied by the caller.
 
         Args:
             plugins:

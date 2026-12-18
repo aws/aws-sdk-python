@@ -14,10 +14,10 @@ _TA = "TopicArn"
 _sm = "smithy.api#required"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _PN = "PhoneNumber"
 _pN = "phoneNumber"
@@ -497,11 +497,11 @@ VALIDATION_EXCEPTION: StaticSchema = (
     n0,
     _VE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ValidationException", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.STRING, 1),),
@@ -845,9 +845,9 @@ ENDPOINT_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _EDE,
     {
+        _aQE: MappingProxyType({"code": "EndpointDisabled", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "EndpointDisabled", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -858,11 +858,11 @@ INVALID_PARAMETER_VALUE_EXCEPTION: StaticSchema = (
     n0,
     _IPVE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ParameterValueInvalid", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -873,9 +873,9 @@ KMS_ACCESS_DENIED_EXCEPTION: StaticSchema = (
     n0,
     _KMSADE,
     {
+        _aQE: MappingProxyType({"code": "KMSAccessDenied", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KMSAccessDenied", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),

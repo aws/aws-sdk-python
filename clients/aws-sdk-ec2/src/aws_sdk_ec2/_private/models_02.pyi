@@ -586,7 +586,7 @@ class CreateNetworkInterfaceInput(_SerdeShape):
     """
     enable_primary_ipv6: bool | None = ...
     """
-    If you're creating a network interface in a dual-stack or IPv6-only
+    If you’re creating a network interface in a dual-stack or IPv6-only
     subnet, you have the option to assign a primary IPv6 IP address. A
     primary IPv6 address is an IPv6 GUA address associated with an ENI that
     you have enabled to use a primary IPv6 address. Use this option if the
@@ -626,9 +626,9 @@ class CreateNetworkInterfaceInput(_SerdeShape):
     """
     The private IPv4 addresses.
 
-    You can't specify private IPv4 addresses if you've specified one of
-    the following: a count of private IPv4 addresses, specific IPv4
-    prefixes, or a count of IPv4 prefixes.
+    You can't specify private IPv4 addresses if you've specified one of the
+    following: a count of private IPv4 addresses, specific IPv4 prefixes, or
+    a count of IPv4 prefixes.
     """
     secondary_private_ip_address_count: int | None = ...
     """
@@ -638,9 +638,9 @@ class CreateNetworkInterfaceInput(_SerdeShape):
     can't specify this option and specify more than one private IP address
     using `privateIpAddresses`.
 
-    You can't specify a count of private IPv4 addresses if you've
-    specified one of the following: specific private IPv4 addresses,
-    specific IPv4 prefixes, or a count of IPv4 prefixes.
+    You can't specify a count of private IPv4 addresses if you've specified
+    one of the following: specific private IPv4 addresses, specific IPv4
+    prefixes, or a count of IPv4 prefixes.
     """
     ipv6_addresses: list[InstanceIpv6Address] | None = ...
     """
@@ -656,8 +656,8 @@ class CreateNetworkInterfaceInput(_SerdeShape):
     EC2 automatically selects the IPv6 addresses from the subnet range.
 
     You can't specify a count of IPv6 addresses using this parameter if
-    you've specified one of the following: specific IPv6 addresses,
-    specific IPv6 prefixes, or a count of IPv6 prefixes.
+    you've specified one of the following: specific IPv6 addresses, specific
+    IPv6 prefixes, or a count of IPv6 prefixes.
 
     If your subnet has the `AssignIpv6AddressOnCreation` attribute set, you
     can override that setting by specifying 0 as the IPv6 address count.
@@ -735,7 +735,7 @@ class CreateNetworkInterfaceInputDict(TypedDict, total=False):
     """
     enable_primary_ipv6: bool | None
     """
-    If you're creating a network interface in a dual-stack or IPv6-only
+    If you’re creating a network interface in a dual-stack or IPv6-only
     subnet, you have the option to assign a primary IPv6 IP address. A
     primary IPv6 address is an IPv6 GUA address associated with an ENI that
     you have enabled to use a primary IPv6 address. Use this option if the
@@ -780,9 +780,9 @@ class CreateNetworkInterfaceInputDict(TypedDict, total=False):
     """
     The private IPv4 addresses.
 
-    You can't specify private IPv4 addresses if you've specified one of
-    the following: a count of private IPv4 addresses, specific IPv4
-    prefixes, or a count of IPv4 prefixes.
+    You can't specify private IPv4 addresses if you've specified one of the
+    following: a count of private IPv4 addresses, specific IPv4 prefixes, or
+    a count of IPv4 prefixes.
     """
     secondary_private_ip_address_count: int | None
     """
@@ -792,9 +792,9 @@ class CreateNetworkInterfaceInputDict(TypedDict, total=False):
     can't specify this option and specify more than one private IP address
     using `privateIpAddresses`.
 
-    You can't specify a count of private IPv4 addresses if you've
-    specified one of the following: specific private IPv4 addresses,
-    specific IPv4 prefixes, or a count of IPv4 prefixes.
+    You can't specify a count of private IPv4 addresses if you've specified
+    one of the following: specific private IPv4 addresses, specific IPv4
+    prefixes, or a count of IPv4 prefixes.
     """
     ipv6_addresses: Sequence[InstanceIpv6Address | InstanceIpv6AddressDict] | None
     """
@@ -810,8 +810,8 @@ class CreateNetworkInterfaceInputDict(TypedDict, total=False):
     EC2 automatically selects the IPv6 addresses from the subnet range.
 
     You can't specify a count of IPv6 addresses using this parameter if
-    you've specified one of the following: specific IPv6 addresses,
-    specific IPv6 prefixes, or a count of IPv6 prefixes.
+    you've specified one of the following: specific IPv6 addresses, specific
+    IPv6 prefixes, or a count of IPv6 prefixes.
 
     If your subnet has the `AssignIpv6AddressOnCreation` attribute set, you
     can override that setting by specifying 0 as the IPv6 address count.
@@ -919,7 +919,7 @@ class CreatePeeringConnectionOptionsRequest(_SerdeShape):
 
     The following value is valid:
 
-    - `always-on` -- Replicates traffic across multiple network paths while
+    - `always-on` – Replicates traffic across multiple network paths while
       multipath resilience is in effect.
 
     If `AllowMultipathResilience` is `true` and you don't specify a mode,
@@ -945,7 +945,7 @@ class CreatePeeringConnectionOptionsRequestDict(TypedDict, total=False):
 
     The following value is valid:
 
-    - `always-on` -- Replicates traffic across multiple network paths while
+    - `always-on` – Replicates traffic across multiple network paths while
       multipath resilience is in effect.
 
     If `AllowMultipathResilience` is `true` and you don't specify a mode,
@@ -967,9 +967,8 @@ class CreatePlacementGroupInput(_SerdeShape):
     """
     Determines how placement groups spread instances.
 
-    - Host -- You can use `host` only with Outpost placement groups.
-
-    - Rack -- No usage restrictions.
+    - Host – You can use `host` only with Outpost placement groups.
+    - Rack – No usage restrictions.
     """
     linked_group_id: str | None = ...
     """Reserved for future use."""
@@ -1011,9 +1010,8 @@ class CreatePlacementGroupInputDict(TypedDict, total=False):
     """
     Determines how placement groups spread instances.
 
-    - Host -- You can use `host` only with Outpost placement groups.
-
-    - Rack -- No usage restrictions.
+    - Host – You can use `host` only with Outpost placement groups.
+    - Rack – No usage restrictions.
     """
     linked_group_id: str | None
     """Reserved for future use."""
@@ -1196,9 +1194,10 @@ class CreateReplaceRootVolumeTaskInput(_SerdeShape):
       case, the volume is fully initialized at creation.
 
       Note:
-        If you specify a snapshot that is enabled for fast snapshot restore
-        and a volume initialization rate, the volume will be initialized at
-        the specified rate instead of fast snapshot restore.
+          If you specify a snapshot that is enabled for fast snapshot
+          restore and a volume initialization rate, the volume will be
+          initialized at the specified rate instead of fast snapshot
+          restore.
 
     - You want to create a volume that is initialized at the default rate.
 
@@ -1289,9 +1288,10 @@ class CreateReplaceRootVolumeTaskInputDict(TypedDict, total=False):
       case, the volume is fully initialized at creation.
 
       Note:
-        If you specify a snapshot that is enabled for fast snapshot restore
-        and a volume initialization rate, the volume will be initialized at
-        the specified rate instead of fast snapshot restore.
+          If you specify a snapshot that is enabled for fast snapshot
+          restore and a volume initialization rate, the volume will be
+          initialized at the specified rate instead of fast snapshot
+          restore.
 
     - You want to create a volume that is initialized at the default rate.
 
@@ -1414,7 +1414,6 @@ class CreateRestoreImageTaskInput(_SerdeShape):
     the AMI, the snapshots, or both.
 
     - To tag the AMI, the value for `ResourceType` must be `image`.
-
     - To tag the snapshots, the value for `ResourceType` must be `snapshot`.
       The same tag is applied to all of the snapshots that are created.
     """
@@ -1445,7 +1444,6 @@ class CreateRestoreImageTaskInputDict(TypedDict, total=False):
     the AMI, the snapshots, or both.
 
     - To tag the AMI, the value for `ResourceType` must be `image`.
-
     - To tag the snapshots, the value for `ResourceType` must be `snapshot`.
       The same tag is applied to all of the snapshots that are created.
     """
@@ -1685,7 +1683,7 @@ class CreateRouteServerInput(_SerdeShape):
     """
     The private Autonomous System Number (ASN) for the Amazon side of the
     BGP session. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
+    private ASN in the 64512–65534 (16-bit ASN) or 4200000000–4294967294
     (32-bit ASN) range.
     """
     client_token: str | None = ...
@@ -1736,7 +1734,7 @@ class CreateRouteServerInputDict(TypedDict, total=False):
     """
     The private Autonomous System Number (ASN) for the Amazon side of the
     BGP session. Valid values are from 1 to 4294967295. We recommend using a
-    private ASN in the 64512--65534 (16-bit ASN) or 4200000000--4294967294
+    private ASN in the 64512–65534 (16-bit ASN) or 4200000000–4294967294
     (32-bit ASN) range.
     """
     client_token: str | None
@@ -2467,13 +2465,12 @@ class CreateSnapshotInput(_SerdeShape):
     outpost_arn: str | None = ...
     """
     Note:
-        Only supported for volumes on Outposts. If the source volume is not on
-        an Outpost, omit this parameter.
+        Only supported for volumes on Outposts. If the source volume is not
+        on an Outpost, omit this parameter.
 
     - To create the snapshot on the same Outpost as the source volume,
       specify the ARN of that Outpost. The snapshot must be created on the
       same Outpost as the volume.
-
     - To create the snapshot in the parent Region of the Outpost, omit this
       parameter.
 
@@ -2488,12 +2485,11 @@ class CreateSnapshotInput(_SerdeShape):
     location: str | None = ...
     """
     Note:
-        Only supported for volumes in Local Zones. If the source volume is not
-        in a Local Zone, omit this parameter.
+        Only supported for volumes in Local Zones. If the source volume is
+        not in a Local Zone, omit this parameter.
 
     - To create a local snapshot in the same Local Zone as the source
       volume, specify `local`.
-
     - To create a regional snapshot in the parent Region of the Local Zone,
       specify `regional` or omit this parameter.
 
@@ -2515,13 +2511,12 @@ class CreateSnapshotInputDict(TypedDict, total=False):
     outpost_arn: str | None
     """
     Note:
-        Only supported for volumes on Outposts. If the source volume is not on
-        an Outpost, omit this parameter.
+        Only supported for volumes on Outposts. If the source volume is not
+        on an Outpost, omit this parameter.
 
     - To create the snapshot on the same Outpost as the source volume,
       specify the ARN of that Outpost. The snapshot must be created on the
       same Outpost as the volume.
-
     - To create the snapshot in the parent Region of the Outpost, omit this
       parameter.
 
@@ -2536,12 +2531,11 @@ class CreateSnapshotInputDict(TypedDict, total=False):
     location: str | None
     """
     Note:
-        Only supported for volumes in Local Zones. If the source volume is not
-        in a Local Zone, omit this parameter.
+        Only supported for volumes in Local Zones. If the source volume is
+        not in a Local Zone, omit this parameter.
 
     - To create a local snapshot in the same Local Zone as the source
       volume, specify `local`.
-
     - To create a regional snapshot in the parent Region of the Local Zone,
       specify `regional` or omit this parameter.
 
@@ -2606,7 +2600,6 @@ class CreateSnapshotOutput(_SerdeShape):
 
     - `standard` - The snapshot copy was created with a standard snapshot
       copy operation.
-
     - `time-based` - The snapshot copy was created with a time-based
       snapshot copy operation.
     """
@@ -2626,9 +2619,10 @@ class CreateSnapshotOutput(_SerdeShape):
     The full size of the snapshot, in bytes.
 
     Warning:
-        This is **not** the incremental size of the snapshot. This is the full
-        snapshot size and represents the size of all the blocks that were
-        written to the source volume at the time the snapshot was created.
+        This is **not** the incremental size of the snapshot. This is the
+        full snapshot size and represents the size of all the blocks that
+        were written to the source volume at the time the snapshot was
+        created.
     """
     associated_kms_keys: list[AssociatedKmsKey] | None = ...
     """The additional KMS keys that are associated with the snapshot."""
@@ -2702,13 +2696,12 @@ class CreateSnapshotsInput(_SerdeShape):
     outpost_arn: str | None = ...
     """
     Note:
-        Only supported for instances on Outposts. If the source instance is not
-        on an Outpost, omit this parameter.
+        Only supported for instances on Outposts. If the source instance is
+        not on an Outpost, omit this parameter.
 
     - To create the snapshots on the same Outpost as the source instance,
       specify the ARN of that Outpost. The snapshots must be created on the
       same Outpost as the instance.
-
     - To create the snapshots in the parent Region of the Outpost, omit this
       parameter.
 
@@ -2730,12 +2723,11 @@ class CreateSnapshotsInput(_SerdeShape):
     location: str | None = ...
     """
     Note:
-        Only supported for instances in Local Zones. If the source instance is
-        not in a Local Zone, omit this parameter.
+        Only supported for instances in Local Zones. If the source instance
+        is not in a Local Zone, omit this parameter.
 
     - To create local snapshots in the same Local Zone as the source
       instance, specify `local`.
-
     - To create regional snapshots in the parent Region of the Local Zone,
       specify `regional` or omit this parameter.
 
@@ -2755,13 +2747,12 @@ class CreateSnapshotsInputDict(TypedDict, total=False):
     outpost_arn: str | None
     """
     Note:
-        Only supported for instances on Outposts. If the source instance is not
-        on an Outpost, omit this parameter.
+        Only supported for instances on Outposts. If the source instance is
+        not on an Outpost, omit this parameter.
 
     - To create the snapshots on the same Outpost as the source instance,
       specify the ARN of that Outpost. The snapshots must be created on the
       same Outpost as the instance.
-
     - To create the snapshots in the parent Region of the Outpost, omit this
       parameter.
 
@@ -2783,12 +2774,11 @@ class CreateSnapshotsInputDict(TypedDict, total=False):
     location: str | None
     """
     Note:
-        Only supported for instances in Local Zones. If the source instance is
-        not in a Local Zone, omit this parameter.
+        Only supported for instances in Local Zones. If the source instance
+        is not in a Local Zone, omit this parameter.
 
     - To create local snapshots in the same Local Zone as the source
       instance, specify `local`.
-
     - To create regional snapshots in the parent Region of the Local Zone,
       specify `regional` or omit this parameter.
 
@@ -2944,7 +2934,6 @@ class CreateSubnetCidrReservationInput(_SerdeShape):
 
     - `prefix` - Amazon Web Services assigns the reserved IP addresses to
       network interfaces.
-
     - `explicit` - You assign the reserved IP addresses to network
       interfaces.
     """
@@ -2974,7 +2963,6 @@ class CreateSubnetCidrReservationInputDict(TypedDict, total=False):
 
     - `prefix` - Amazon Web Services assigns the reserved IP addresses to
       network interfaces.
-
     - `explicit` - You assign the reserved IP addresses to network
       interfaces.
     """
@@ -4303,7 +4291,7 @@ class CreateTransitGatewayPeeringAttachmentRequestOptions(_SerdeShape):
 
     The following value is valid:
 
-    - `always-on` -- Replicates traffic across multiple network paths while
+    - `always-on` – Replicates traffic across multiple network paths while
       multipath resilience is in effect.
 
     If `AllowMultipathResilience` is `true` and you don't specify a mode,
@@ -4311,7 +4299,10 @@ class CreateTransitGatewayPeeringAttachmentRequestOptions(_SerdeShape):
     """
 
 class CreateTransitGatewayPeeringAttachmentRequestOptionsDict(TypedDict, total=False):
-    """Dictionary form of `CreateTransitGatewayPeeringAttachmentRequestOptions`."""
+    """
+    Dictionary form of
+    `CreateTransitGatewayPeeringAttachmentRequestOptions`.
+    """
 
     dynamic_routing: str | None
     """Indicates whether dynamic routing is enabled or disabled."""
@@ -4331,7 +4322,7 @@ class CreateTransitGatewayPeeringAttachmentRequestOptionsDict(TypedDict, total=F
 
     The following value is valid:
 
-    - `always-on` -- Replicates traffic across multiple network paths while
+    - `always-on` – Replicates traffic across multiple network paths while
       multipath resilience is in effect.
 
     If `AllowMultipathResilience` is `true` and you don't specify a mode,
@@ -5631,7 +5622,10 @@ class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput(_SerdeShape):
 class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput`."""
+    """
+    Dictionary form of
+    `CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput`.
+    """
 
     virtual_edge_network_gateway_id: str | None
     """The ID of the virtual edge network gateway."""
@@ -5875,7 +5869,10 @@ class CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput(_SerdeShape):
 class CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput`."""
+    """
+    Dictionary form of
+    `CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput`.
+    """
 
     bgp_options: (
         VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest
@@ -6050,8 +6047,8 @@ class CreateVirtualEdgeNetworkRouteServerPeerInput(_SerdeShape):
     `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
     `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both. The
     range must be within the CIDR block of the secondary subnet and must not
-    include the subnet's reserved IP addresses. It must not overlap the
-    peer address range of another route server peer on the same route server
+    include the subnet's reserved IP addresses. It must not overlap the peer
+    address range of another route server peer on the same route server
     endpoint. Route server peers on different endpoints can use the same
     range, which is the expected configuration for a redundant pair.
     """
@@ -6062,8 +6059,8 @@ class CreateVirtualEdgeNetworkRouteServerPeerInput(_SerdeShape):
     `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
     `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both. The
     range must be within the CIDR block of the secondary subnet and must not
-    include the subnet's reserved IP addresses. It must not overlap the
-    peer address range of another route server peer on the same route server
+    include the subnet's reserved IP addresses. It must not overlap the peer
+    address range of another route server peer on the same route server
     endpoint. Route server peers on different endpoints can use the same
     range, which is the expected configuration for a redundant pair.
     """
@@ -6120,8 +6117,8 @@ class CreateVirtualEdgeNetworkRouteServerPeerInputDict(TypedDict, total=False):
     `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
     `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both. The
     range must be within the CIDR block of the secondary subnet and must not
-    include the subnet's reserved IP addresses. It must not overlap the
-    peer address range of another route server peer on the same route server
+    include the subnet's reserved IP addresses. It must not overlap the peer
+    address range of another route server peer on the same route server
     endpoint. Route server peers on different endpoints can use the same
     range, which is the expected configuration for a redundant pair.
     """
@@ -6132,8 +6129,8 @@ class CreateVirtualEdgeNetworkRouteServerPeerInputDict(TypedDict, total=False):
     `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
     `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both. The
     range must be within the CIDR block of the secondary subnet and must not
-    include the subnet's reserved IP addresses. It must not overlap the
-    peer address range of another route server peer on the same route server
+    include the subnet's reserved IP addresses. It must not overlap the peer
+    address range of another route server peer on the same route server
     endpoint. Route server peers on different endpoints can use the same
     range, which is the expected configuration for a redundant pair.
     """
@@ -6217,20 +6214,16 @@ class CreateVolumeInput(_SerdeShape):
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
-
     - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
-
     - io1: `100 - 64,000` IOPS
-
     - io2: `100 - 256,000` IOPS
-
     - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
-        System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-        can support up to 256,000 IOPS. Other instances can support up to 32,000
-        IOPS.
+    System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
+        can support up to 256,000 IOPS. Other instances can support up to
+        32,000 IOPS.
     """
     kms_key_id: str | None = ...
     """
@@ -6241,12 +6234,9 @@ class CreateVolumeInput(_SerdeShape):
     You can specify the KMS key using any of the following:
 
     - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
     - Key alias. For example, alias/ExampleAlias.
-
     - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
+    arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
     - Alias ARN. For example,
       arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
 
@@ -6274,19 +6264,12 @@ class CreateVolumeInput(_SerdeShape):
     Valid sizes:
 
     - gp2: `1 - 16,384` GiB
-
     - gp3: `1 - 65,536` GiB
-
     - gp3a: `1 - 65,536` GiB
-
     - io1: `4 - 16,384` GiB
-
     - io2: `4 - 65,536` GiB
-
     - io2a: `4 - 65,536` GiB
-
     - st1 and sc1: `125 - 16,384` GiB
-
     - standard: `1 - 1024` GiB
     """
     snapshot_id: str | None = ...
@@ -6299,22 +6282,16 @@ class CreateVolumeInput(_SerdeShape):
     The volume type. This parameter can be one of the following values:
 
     - General Purpose SSD: `gp2` | `gp3`
-
     - General Purpose Adaptive SSD: `gp3a`
-
     - Provisioned IOPS SSD: `io1` | `io2`
-
     - Provisioned IOPS Adaptive SSD: `io2a`
-
     - Throughput Optimized HDD: `st1`
-
     - Cold HDD: `sc1`
-
     - Magnetic: `standard`
 
     Warning:
-        Throughput Optimized HDD (`st1`) and Cold HDD (`sc1`) volumes can't be
-        used as boot volumes.
+        Throughput Optimized HDD (`st1`) and Cold HDD (`sc1`) volumes can't
+        be used as boot volumes.
 
     For more information, see [Amazon EBS volume
     types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)
@@ -6369,9 +6346,10 @@ class CreateVolumeInput(_SerdeShape):
       case, the volume is fully initialized at creation.
 
       Note:
-        If you specify a snapshot that is enabled for fast snapshot restore
-        and a volume initialization rate, the volume will be initialized at
-        the specified rate instead of fast snapshot restore.
+          If you specify a snapshot that is enabled for fast snapshot
+          restore and a volume initialization rate, the volume will be
+          initialized at the specified rate instead of fast snapshot
+          restore.
 
     - You want to create a volume that is initialized at the default rate.
 
@@ -6411,7 +6389,6 @@ class CreateVolumeInput(_SerdeShape):
     Valid values:
 
     - `enabled`: The volume reports TRIM support to the operating system.
-
     - `disabled`: The volume does not report TRIM support to the operating
       system.
     """
@@ -6465,20 +6442,16 @@ class CreateVolumeInputDict(TypedDict, total=False):
     Valid ranges:
 
     - gp3: `3,000 `(*default*)` - 80,000` IOPS
-
     - gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
-
     - io1: `100 - 64,000` IOPS
-
     - io2: `100 - 256,000` IOPS
-
     - io2a: `100 - 256,000` IOPS
 
     Note:
         [Instances built on the Nitro
-        System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
-        can support up to 256,000 IOPS. Other instances can support up to 32,000
-        IOPS.
+    System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html)
+        can support up to 256,000 IOPS. Other instances can support up to
+        32,000 IOPS.
     """
     kms_key_id: str | None
     """
@@ -6489,12 +6462,9 @@ class CreateVolumeInputDict(TypedDict, total=False):
     You can specify the KMS key using any of the following:
 
     - Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.
-
     - Key alias. For example, alias/ExampleAlias.
-
     - Key ARN. For example,
-      arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
-
+    arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.
     - Alias ARN. For example,
       arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.
 
@@ -6522,19 +6492,12 @@ class CreateVolumeInputDict(TypedDict, total=False):
     Valid sizes:
 
     - gp2: `1 - 16,384` GiB
-
     - gp3: `1 - 65,536` GiB
-
     - gp3a: `1 - 65,536` GiB
-
     - io1: `4 - 16,384` GiB
-
     - io2: `4 - 65,536` GiB
-
     - io2a: `4 - 65,536` GiB
-
     - st1 and sc1: `125 - 16,384` GiB
-
     - standard: `1 - 1024` GiB
     """
     snapshot_id: str | None
@@ -6547,22 +6510,16 @@ class CreateVolumeInputDict(TypedDict, total=False):
     The volume type. This parameter can be one of the following values:
 
     - General Purpose SSD: `gp2` | `gp3`
-
     - General Purpose Adaptive SSD: `gp3a`
-
     - Provisioned IOPS SSD: `io1` | `io2`
-
     - Provisioned IOPS Adaptive SSD: `io2a`
-
     - Throughput Optimized HDD: `st1`
-
     - Cold HDD: `sc1`
-
     - Magnetic: `standard`
 
     Warning:
-        Throughput Optimized HDD (`st1`) and Cold HDD (`sc1`) volumes can't be
-        used as boot volumes.
+        Throughput Optimized HDD (`st1`) and Cold HDD (`sc1`) volumes can't
+        be used as boot volumes.
 
     For more information, see [Amazon EBS volume
     types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)
@@ -6617,9 +6574,10 @@ class CreateVolumeInputDict(TypedDict, total=False):
       case, the volume is fully initialized at creation.
 
       Note:
-        If you specify a snapshot that is enabled for fast snapshot restore
-        and a volume initialization rate, the volume will be initialized at
-        the specified rate instead of fast snapshot restore.
+          If you specify a snapshot that is enabled for fast snapshot
+          restore and a volume initialization rate, the volume will be
+          initialized at the specified rate instead of fast snapshot
+          restore.
 
     - You want to create a volume that is initialized at the default rate.
 
@@ -6661,7 +6619,6 @@ class CreateVolumeInputDict(TypedDict, total=False):
     Valid values:
 
     - `enabled`: The volume reports TRIM support to the operating system.
-
     - `disabled`: The volume does not report TRIM support to the operating
       system.
     """
@@ -6753,7 +6710,6 @@ class CreateVolumeOutput(_SerdeShape):
     Valid values:
 
     - `enabled`: The volume reports TRIM support to the operating system.
-
     - `disabled`: The volume does not report TRIM support to the operating
       system.
     """
@@ -6858,7 +6814,6 @@ class CreateVpcBlockPublicAccessExclusionInput(_SerdeShape):
 
     - `allow-bidirectional`: Allow all internet traffic to and from the
       excluded VPCs and subnets.
-
     - `allow-egress`: Allow outbound internet traffic from the excluded VPCs
       and subnets. Block inbound internet traffic to the excluded VPCs and
       subnets. Only applies when VPC Block Public Access is set to
@@ -6893,7 +6848,6 @@ class CreateVpcBlockPublicAccessExclusionInputDict(TypedDict, total=False):
 
     - `allow-bidirectional`: Allow all internet traffic to and from the
       excluded VPCs and subnets.
-
     - `allow-egress`: Allow outbound internet traffic from the excluded VPCs
       and subnets. Block inbound internet traffic to the excluded VPCs and
       subnets. Only applies when VPC Block Public Access is set to
@@ -7143,7 +7097,6 @@ class CreateVpcEndpointInput(_SerdeShape):
     - For a Resource endpoint, you can specify a resource configuration that
       is of type `SINGLE`, `GROUP`, or `ARN`. To reach a resource that
       belongs to a group, specify the parent `GROUP` resource configuration.
-
     - For a Tunnel endpoint, you can specify a resource configuration that
       is of type `CIDR`.
 
@@ -7257,7 +7210,6 @@ class CreateVpcEndpointInputDict(TypedDict, total=False):
     - For a Resource endpoint, you can specify a resource configuration that
       is of type `SINGLE`, `GROUP`, or `ARN`. To reach a resource that
       belongs to a group, specify the parent `GROUP` resource configuration.
-
     - For a Tunnel endpoint, you can specify a resource configuration that
       is of type `CIDR`.
 
@@ -7793,7 +7745,7 @@ class CreateVpnConnectionInput(_SerdeShape):
     pre_shared_key_storage: str | None = ...
     """
     Specifies the storage mode for the pre-shared key (PSK). Valid values
-    are `Standard`\" (stored in the Site-to-Site VPN service) or
+    are `Standard`" (stored in the Site-to-Site VPN service) or
     `SecretsManager` (stored in Amazon Web Services Secrets Manager).
     """
     dry_run: bool | None = ...
@@ -7830,7 +7782,7 @@ class CreateVpnConnectionInputDict(TypedDict, total=False):
     pre_shared_key_storage: str | None
     """
     Specifies the storage mode for the pre-shared key (PSK). Valid values
-    are `Standard`\" (stored in the Site-to-Site VPN service) or
+    are `Standard`" (stored in the Site-to-Site VPN service) or
     `SecretsManager` (stored in Amazon Web Services Secrets Manager).
     """
     dry_run: bool | None
@@ -8208,9 +8160,7 @@ class DeclarativePoliciesReport(_SerdeShape):
     Format:
 
     - For root: `r-ab12`
-
     - For OU: `ou-ab12-cdef1234`
-
     - For account: `123456789012`
     """
     start_time: datetime | None = ...
@@ -9205,9 +9155,9 @@ class DeleteIpamInput(_SerdeShape):
       pools in private scopes.
 
       Note:
-        No VPC resources are deleted as a result of enabling this option. The
-        CIDR associated with the resource will no longer be allocated from an
-        IPAM pool, but the CIDR itself will remain unchanged.
+          No VPC resources are deleted as a result of enabling this option.
+          The CIDR associated with the resource will no longer be allocated
+          from an IPAM pool, but the CIDR itself will remain unchanged.
 
     - Deprovisions all IPv4 CIDRs provisioned to IPAM pools in private
       scopes.
@@ -9242,9 +9192,9 @@ class DeleteIpamInputDict(TypedDict, total=False):
       pools in private scopes.
 
       Note:
-        No VPC resources are deleted as a result of enabling this option. The
-        CIDR associated with the resource will no longer be allocated from an
-        IPAM pool, but the CIDR itself will remain unchanged.
+          No VPC resources are deleted as a result of enabling this option.
+          The CIDR associated with the resource will no longer be allocated
+          from an IPAM pool, but the CIDR itself will remain unchanged.
 
     - Deprovisions all IPv4 CIDRs provisioned to IPAM pools in private
       scopes.
@@ -9383,8 +9333,8 @@ class DeleteIpamPoolInput(_SerdeShape):
 
     Warning:
         You can only use this option to delete pools in the private scope or
-        pools in the public scope with a source resource. A source resource is a
-        resource used to provision CIDRs to a resource planning pool.
+        pools in the public scope with a source resource. A source resource
+        is a resource used to provision CIDRs to a resource planning pool.
     """
 
 class DeleteIpamPoolInputDict(TypedDict, total=False):
@@ -9406,8 +9356,8 @@ class DeleteIpamPoolInputDict(TypedDict, total=False):
 
     Warning:
         You can only use this option to delete pools in the private scope or
-        pools in the public scope with a source resource. A source resource is a
-        resource used to provision CIDRs to a resource planning pool.
+        pools in the public scope with a source resource. A source resource
+        is a resource used to provision CIDRs to a resource planning pool.
     """
 
 @dataclass(kw_only=True)
@@ -10023,7 +9973,10 @@ class DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput(_SerdeSh
 class DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput`."""
+    """
+    Dictionary form of
+    `DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput`.
+    """
 
     local_gateway_route_table_virtual_interface_group_association_id: str | None
     """

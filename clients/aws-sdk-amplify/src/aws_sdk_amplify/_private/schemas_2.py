@@ -12,6 +12,8 @@ _sm = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _m = "message"
+_k = "key"
+_v = "value"
 _st = "stage"
 _f = "framework"
 _eAB = "enableAutoBuild"
@@ -51,7 +53,6 @@ _aI = "appId"
 _smith = "smithy.api#output"
 _a = "app"
 _smithy = "smithy.api#http"
-_sL = "smithy.api#httpLabel"
 _eN = "environmentName"
 _bEA = "backendEnvironmentArn"
 _eNn = "enableNotification"
@@ -81,6 +82,11 @@ _sUT = "sourceUrlType"
 _jS = "jobSummary"
 _lU = "logUrl"
 _aIr = "artifactId"
+_Co = "Context"
+_TN = "ThumbnailName"
+_Sc = "Screenshots"
+_SNt = "StepName"
+_TAU = "TestArtifactsUrl"
 _TCU = "TestConfigUrl"
 _Ste = "Step"
 _sNt = "stepName"
@@ -217,10 +223,26 @@ _UWO = "UpdateWebhookOutput"
 _cUWRo = "com.amazonaws.amplify#UpdateWebhookResult"
 _UW = "UpdateWebhook"
 _Am = "Amplify"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
-_sNm = "smithy.api#xmlNamespace"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+_sNm = "smithy.api#xmlNamespace"
+
+CONTEXT: StaticSchema = (3, n0, _Co, 0)
+
+THUMBNAIL_NAME: StaticSchema = (3, n0, _TN, 0)
+
+SCREENSHOTS: StaticSchema = (
+    17,
+    n0,
+    _Sc,
+    0,
+    (_k, _v),
+    ((THUMBNAIL_NAME, 0), (lambda: schemas.THUMBNAIL_URL, 0)),
+)
+
+STEP_NAME: StaticSchema = (3, n0, _SNt, 0)
+
+TEST_ARTIFACTS_URL: StaticSchema = (3, n0, _TAU, 0)
 
 TEST_CONFIG_URL: StaticSchema = (3, n0, _TCU, 0)
 
@@ -231,17 +253,17 @@ STEP: StaticSchema = (
     0,
     (_sNt, _sT, _sta, _eT, _lU, _aUr, _tAU, _tCU, _sc, _sR, _con),
     (
-        (lambda: schemas.STEP_NAME, 1),
+        (STEP_NAME, 1),
         (lambda: schemas.START_TIME, 1),
         (lambda: schemas.JOB_STATUS, 1),
         (lambda: schemas.END_TIME, 1),
         (lambda: schemas.LOG_URL, 0),
         (lambda: schemas.ARTIFACTS_URL, 0),
-        (lambda: schemas.TEST_ARTIFACTS_URL, 0),
+        (TEST_ARTIFACTS_URL, 0),
         (TEST_CONFIG_URL, 0),
-        (lambda: schemas.SCREENSHOTS, 0),
+        (SCREENSHOTS, 0),
         (lambda: schemas.STATUS_REASON, 0),
-        (lambda: schemas.CONTEXT, 0),
+        (CONTEXT, 0),
     ),
 )
 
@@ -1149,8 +1171,7 @@ AMPLIFY: StaticSchema = (
     n0,
     _Am,
     {
-        _aw: MappingProxyType({"name": "amplify"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Amplify",
                 "arnNamespace": "amplify",
@@ -1159,7 +1180,7 @@ AMPLIFY: StaticSchema = (
                 "endpointPrefix": "amplify",
             }
         ),
-        _sNm: MappingProxyType({"uri": "http://amplify.amazonaws.com"}),
         _aJ: None,
+        _sNm: MappingProxyType({"uri": "http://amplify.amazonaws.com"}),
     },
 )

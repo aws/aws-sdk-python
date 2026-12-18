@@ -13,6 +13,102 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AmbiguousRoleResolutionType",
+    "CREATE_IDENTITY_POOL",
+    "CognitoIdentityProvider",
+    "ConcurrentModificationException",
+    "CreateIdentityPoolInput",
+    "CreateIdentityPoolOutput",
+    "Credentials",
+    "DELETE_IDENTITIES",
+    "DELETE_IDENTITY_POOL",
+    "DESCRIBE_IDENTITY",
+    "DESCRIBE_IDENTITY_POOL",
+    "DeleteIdentitiesInput",
+    "DeleteIdentitiesOutput",
+    "DeleteIdentityPoolInput",
+    "DeleteIdentityPoolOutput",
+    "DescribeIdentityInput",
+    "DescribeIdentityOutput",
+    "DescribeIdentityPoolInput",
+    "DescribeIdentityPoolOutput",
+    "DeveloperUserAlreadyRegisteredException",
+    "ErrorCode",
+    "ExternalServiceException",
+    "GET_CREDENTIALS_FOR_IDENTITY",
+    "GET_ID",
+    "GET_IDENTITY_POOL_ROLES",
+    "GET_OPEN_ID_TOKEN",
+    "GET_OPEN_ID_TOKEN_FOR_DEVELOPER_IDENTITY",
+    "GET_PRINCIPAL_TAG_ATTRIBUTE_MAP",
+    "GetCredentialsForIdentityInput",
+    "GetCredentialsForIdentityOutput",
+    "GetIdInput",
+    "GetIdOutput",
+    "GetIdentityPoolRolesInput",
+    "GetIdentityPoolRolesOutput",
+    "GetOpenIdTokenForDeveloperIdentityInput",
+    "GetOpenIdTokenForDeveloperIdentityOutput",
+    "GetOpenIdTokenInput",
+    "GetOpenIdTokenOutput",
+    "GetPrincipalTagAttributeMapInput",
+    "GetPrincipalTagAttributeMapOutput",
+    "IdentityDescription",
+    "IdentityPoolShortDescription",
+    "InternalErrorException",
+    "InvalidIdentityPoolConfigurationException",
+    "InvalidParameterException",
+    "LIST_IDENTITIES",
+    "LIST_IDENTITY_POOLS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LOOKUP_DEVELOPER_IDENTITY",
+    "LimitExceededException",
+    "ListIdentitiesInput",
+    "ListIdentitiesOutput",
+    "ListIdentityPoolsInput",
+    "ListIdentityPoolsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LookupDeveloperIdentityInput",
+    "LookupDeveloperIdentityOutput",
+    "MERGE_DEVELOPER_IDENTITIES",
+    "MappingRule",
+    "MappingRuleMatchType",
+    "MergeDeveloperIdentitiesInput",
+    "MergeDeveloperIdentitiesOutput",
+    "NotAuthorizedException",
+    "ResourceConflictException",
+    "ResourceNotFoundException",
+    "RoleMapping",
+    "RoleMappingType",
+    "RulesConfigurationType",
+    "SET_IDENTITY_POOL_ROLES",
+    "SET_PRINCIPAL_TAG_ATTRIBUTE_MAP",
+    "ServiceError",
+    "SetIdentityPoolRolesInput",
+    "SetIdentityPoolRolesOutput",
+    "SetPrincipalTagAttributeMapInput",
+    "SetPrincipalTagAttributeMapOutput",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TooManyRequestsException",
+    "UNLINK_DEVELOPER_IDENTITY",
+    "UNLINK_IDENTITY",
+    "UNTAG_RESOURCE",
+    "UPDATE_IDENTITY_POOL",
+    "UnlinkDeveloperIdentityInput",
+    "UnlinkDeveloperIdentityOutput",
+    "UnlinkIdentityInput",
+    "UnlinkIdentityOutput",
+    "UnprocessedIdentityId",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateIdentityPoolInput",
+    "UpdateIdentityPoolOutput",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -45,7 +141,7 @@ class CognitoIdentityProvider(_SerdeShape):
     server_side_token_check: bool | None = ...
     """
     TRUE if server-side token validation is enabled for the identity
-    provider's token.
+    provider’s token.
 
     Once you set `ServerSideTokenCheck` to TRUE for an identity pool, that
     identity pool will check with the integrated user pools to make sure
@@ -70,7 +166,7 @@ class CognitoIdentityProviderDict(TypedDict, total=False):
     server_side_token_check: bool | None
     """
     TRUE if server-side token validation is enabled for the identity
-    provider's token.
+    provider’s token.
 
     Once you set `ServerSideTokenCheck` to TRUE for an identity pool, that
     identity pool will check with the integrated user pools to make sure
@@ -113,7 +209,7 @@ class CreateIdentityPoolInput(_SerdeShape):
     """Optional key:value pairs mapping provider names to provider app IDs."""
     developer_provider_name: str | None = ...
     """
-    The \"domain\" by which Cognito will refer to your users. This name acts
+    The "domain" by which Cognito will refer to your users. This name acts
     as a placeholder that allows your backend and the Cognito service to
     communicate about the developer provider. For the
     `DeveloperProviderName`, you can use letters as well as period (`.`),
@@ -156,7 +252,7 @@ class CreateIdentityPoolInputDict(TypedDict, total=False):
     """Optional key:value pairs mapping provider names to provider app IDs."""
     developer_provider_name: str | None
     """
-    The \"domain\" by which Cognito will refer to your users. This name acts
+    The "domain" by which Cognito will refer to your users. This name acts
     as a placeholder that allows your backend and the Cognito service to
     communicate about the developer provider. For the
     `DeveloperProviderName`, you can use letters as well as period (`.`),
@@ -203,7 +299,7 @@ class CreateIdentityPoolOutput(_SerdeShape):
     supported_login_providers: dict[str, str] | None = ...
     """Optional key:value pairs mapping provider names to provider app IDs."""
     developer_provider_name: str | None = ...
-    """The \"domain\" by which Cognito will refer to your users."""
+    """The "domain" by which Cognito will refer to your users."""
     open_id_connect_provider_ar_ns: list[str] | None = ...
     """The ARNs of the OpenID Connect providers."""
     cognito_identity_providers: list[CognitoIdentityProvider] | None = ...
@@ -362,7 +458,7 @@ class DescribeIdentityPoolOutput(_SerdeShape):
     supported_login_providers: dict[str, str] | None = ...
     """Optional key:value pairs mapping provider names to provider app IDs."""
     developer_provider_name: str | None = ...
-    """The \"domain\" by which Cognito will refer to your users."""
+    """The "domain" by which Cognito will refer to your users."""
     open_id_connect_provider_ar_ns: list[str] | None = ...
     """The ARNs of the OpenID Connect providers."""
     cognito_identity_providers: list[CognitoIdentityProvider] | None = ...
@@ -430,8 +526,8 @@ class GetCredentialsForIdentityInput(_SerdeShape):
     logins: dict[str, str] | None = ...
     """
     A set of optional name-value pairs that map provider names to provider
-    tokens. The name-value pair will follow the syntax \"provider_name\":
-    \"provider_user_identifier\".
+    tokens. The name-value pair will follow the syntax "provider_name":
+    "provider_user_identifier".
 
     Logins should not be specified when trying to get credentials for an
     unauthenticated identity.
@@ -458,8 +554,8 @@ class GetCredentialsForIdentityInputDict(TypedDict, total=False):
     logins: Mapping[str, str] | None
     """
     A set of optional name-value pairs that map provider names to provider
-    tokens. The name-value pair will follow the syntax \"provider_name\":
-    \"provider_user_identifier\".
+    tokens. The name-value pair will follow the syntax "provider_name":
+    "provider_user_identifier".
 
     Logins should not be specified when trying to get credentials for an
     unauthenticated identity.
@@ -550,18 +646,12 @@ class GetIdInput(_SerdeShape):
     tokens. The available provider names for `Logins` are as follows:
 
     - Facebook: `graph.facebook.com`
-
     - Amazon Cognito user pool:
-      `cognito-idp.``<region>`{=html}`.amazonaws.com/``<your_user_pool_id>`{=html},
-      for example,
+      `cognito-idp.<region>.amazonaws.com/<YOUR_USER_POOL_ID>`, for example,
       `cognito-idp.us-east-1.amazonaws.com/us-east-1_123456789`.
-
     - Google: `accounts.google.com`
-
     - Amazon: `www.amazon.com`
-
     - Twitter: `api.twitter.com`
-
     - Digits: `www.digits.com`
     """
 
@@ -578,18 +668,12 @@ class GetIdInputDict(TypedDict, total=False):
     tokens. The available provider names for `Logins` are as follows:
 
     - Facebook: `graph.facebook.com`
-
     - Amazon Cognito user pool:
-      `cognito-idp.``<region>`{=html}`.amazonaws.com/``<your_user_pool_id>`{=html},
-      for example,
+      `cognito-idp.<region>.amazonaws.com/<YOUR_USER_POOL_ID>`, for example,
       `cognito-idp.us-east-1.amazonaws.com/us-east-1_123456789`.
-
     - Google: `accounts.google.com`
-
     - Amazon: `www.amazon.com`
-
     - Twitter: `api.twitter.com`
-
     - Digits: `www.digits.com`
     """
 
@@ -622,8 +706,8 @@ class GetOpenIdTokenForDeveloperIdentityInput(_SerdeShape):
     developer provider. If the user is from a developer provider, the
     name-value pair will follow the syntax
     `"developer_provider_name": "developer_user_identifier"`. The developer
-    provider is the \"domain\" by which Cognito will refer to your users;
-    you provided this domain while creating/updating the identity pool. The
+    provider is the "domain" by which Cognito will refer to your users; you
+    provided this domain while creating/updating the identity pool. The
     developer user identifier is an identifier from your backend that
     uniquely identifies a user. When you create an identity pool, you can
     specify the supported logins.
@@ -643,8 +727,8 @@ class GetOpenIdTokenForDeveloperIdentityInput(_SerdeShape):
     Web Services resources for the token's duration.
 
     Note:
-        Please provide for a small grace period, usually no more than 5 minutes,
-        to account for clock skew.
+        Please provide for a small grace period, usually no more than 5
+        minutes, to account for clock skew.
     """
 
 class GetOpenIdTokenForDeveloperIdentityInputDict(TypedDict, total=False):
@@ -661,8 +745,8 @@ class GetOpenIdTokenForDeveloperIdentityInputDict(TypedDict, total=False):
     developer provider. If the user is from a developer provider, the
     name-value pair will follow the syntax
     `"developer_provider_name": "developer_user_identifier"`. The developer
-    provider is the \"domain\" by which Cognito will refer to your users;
-    you provided this domain while creating/updating the identity pool. The
+    provider is the "domain" by which Cognito will refer to your users; you
+    provided this domain while creating/updating the identity pool. The
     developer user identifier is an identifier from your backend that
     uniquely identifies a user. When you create an identity pool, you can
     specify the supported logins.
@@ -682,8 +766,8 @@ class GetOpenIdTokenForDeveloperIdentityInputDict(TypedDict, total=False):
     Web Services resources for the token's duration.
 
     Note:
-        Please provide for a small grace period, usually no more than 5 minutes,
-        to account for clock skew.
+        Please provide for a small grace period, usually no more than 5
+        minutes, to account for clock skew.
     """
 
 @dataclass(kw_only=True)
@@ -1093,8 +1177,8 @@ class MappingRule(_SerdeShape):
 
     claim: str
     """
-    The claim name that must be present in the token, for example,
-    \"isAdmin\" or \"paid\".
+    The claim name that must be present in the token, for example, "isAdmin"
+    or "paid".
     """
     match_type: str
     """
@@ -1102,10 +1186,7 @@ class MappingRule(_SerdeShape):
     IdP token must match `Value`.
     """
     value: str
-    """
-    A brief string that the claim must match, for example, \"paid\" or
-    \"yes\".
-    """
+    """A brief string that the claim must match, for example, "paid" or "yes"."""
     role_arn: str
     """The role ARN."""
 
@@ -1114,8 +1195,8 @@ class MappingRuleDict(TypedDict, total=False):
 
     claim: Required[str]
     """
-    The claim name that must be present in the token, for example,
-    \"isAdmin\" or \"paid\".
+    The claim name that must be present in the token, for example, "isAdmin"
+    or "paid".
     """
     match_type: Required[str]
     """
@@ -1123,10 +1204,7 @@ class MappingRuleDict(TypedDict, total=False):
     IdP token must match `Value`.
     """
     value: Required[str]
-    """
-    A brief string that the claim must match, for example, \"paid\" or
-    \"yes\".
-    """
+    """A brief string that the claim must match, for example, "paid" or "yes"."""
     role_arn: Required[str]
     """The role ARN."""
 
@@ -1152,7 +1230,7 @@ class MergeDeveloperIdentitiesInput(_SerdeShape):
     """
     developer_provider_name: str | None = ...
     """
-    The \"domain\" by which Cognito will refer to your users. This is a
+    The "domain" by which Cognito will refer to your users. This is a
     (pseudo) domain name that you provide while creating an identity pool.
     This name acts as a placeholder that allows your backend and the Cognito
     service to communicate about the developer provider. For the
@@ -1177,7 +1255,7 @@ class MergeDeveloperIdentitiesInputDict(TypedDict, total=False):
     """
     developer_provider_name: Required[str]
     """
-    The \"domain\" by which Cognito will refer to your users. This is a
+    The "domain" by which Cognito will refer to your users. This is a
     (pseudo) domain name that you provide while creating an identity pool.
     This name acts as a placeholder that allows your backend and the Cognito
     service to communicate about the developer provider. For the
@@ -1334,8 +1412,8 @@ class SetIdentityPoolRolesInput(_SerdeShape):
     roles: dict[str, str] | None = ...
     """
     The map of roles associated with this pool. For a given role, the key
-    will be either \"authenticated\" or \"unauthenticated\" and the value
-    will be the Role ARN.
+    will be either "authenticated" or "unauthenticated" and the value will
+    be the Role ARN.
     """
     role_mappings: dict[str, RoleMapping] | None = ...
     """
@@ -1355,8 +1433,8 @@ class SetIdentityPoolRolesInputDict(TypedDict, total=False):
     roles: Required[Mapping[str, str]]
     """
     The map of roles associated with this pool. For a given role, the key
-    will be either \"authenticated\" or \"unauthenticated\" and the value
-    will be the Role ARN.
+    will be either "authenticated" or "unauthenticated" and the value will
+    be the Role ARN.
     """
     role_mappings: Mapping[str, RoleMapping | RoleMappingDict] | None
     """
@@ -1488,7 +1566,7 @@ class UnlinkDeveloperIdentityInput(_SerdeShape):
     identity_pool_id: str | None = ...
     """An identity pool ID in the format REGION:GUID."""
     developer_provider_name: str | None = ...
-    """The \"domain\" by which Cognito will refer to your users."""
+    """The "domain" by which Cognito will refer to your users."""
     developer_user_identifier: str | None = ...
     """
     A unique ID used by your backend authentication process to identify a
@@ -1503,7 +1581,7 @@ class UnlinkDeveloperIdentityInputDict(TypedDict, total=False):
     identity_pool_id: Required[str]
     """An identity pool ID in the format REGION:GUID."""
     developer_provider_name: Required[str]
-    """The \"domain\" by which Cognito will refer to your users."""
+    """The "domain" by which Cognito will refer to your users."""
     developer_user_identifier: Required[str]
     """
     A unique ID used by your backend authentication process to identify a
@@ -1622,7 +1700,7 @@ class UpdateIdentityPoolInput(_SerdeShape):
     supported_login_providers: dict[str, str] | None = ...
     """Optional key:value pairs mapping provider names to provider app IDs."""
     developer_provider_name: str | None = ...
-    """The \"domain\" by which Cognito will refer to your users."""
+    """The "domain" by which Cognito will refer to your users."""
     open_id_connect_provider_ar_ns: list[str] | None = ...
     """The ARNs of the OpenID Connect providers."""
     cognito_identity_providers: list[CognitoIdentityProvider] | None = ...
@@ -1659,7 +1737,7 @@ class UpdateIdentityPoolInputDict(TypedDict, total=False):
     supported_login_providers: Mapping[str, str] | None
     """Optional key:value pairs mapping provider names to provider app IDs."""
     developer_provider_name: str | None
-    """The \"domain\" by which Cognito will refer to your users."""
+    """The "domain" by which Cognito will refer to your users."""
     open_id_connect_provider_ar_ns: Sequence[str] | None
     """The ARNs of the OpenID Connect providers."""
     cognito_identity_providers: (
@@ -1699,7 +1777,7 @@ class UpdateIdentityPoolOutput(_SerdeShape):
     supported_login_providers: dict[str, str] | None = ...
     """Optional key:value pairs mapping provider names to provider app IDs."""
     developer_provider_name: str | None = ...
-    """The \"domain\" by which Cognito will refer to your users."""
+    """The "domain" by which Cognito will refer to your users."""
     open_id_connect_provider_ar_ns: list[str] | None = ...
     """The ARNs of the OpenID Connect providers."""
     cognito_identity_providers: list[CognitoIdentityProvider] | None = ...

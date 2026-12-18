@@ -254,16 +254,12 @@ class ServiceDiscoveryClient(AwsClient[ServiceDiscoveryConfig]):
         following entities:
 
         - For public and private DNS namespaces, one of the following
-          combinations of DNS records in Amazon Route 53:
+          combinations of DNS records in Amazon Route 53:
 
           - `A`
-
           - `AAAA`
-
           - `A` and `AAAA`
-
           - `SRV`
-
           - `CNAME`
 
         - Optionally, a health check
@@ -444,7 +440,7 @@ class ServiceDiscoveryClient(AwsClient[ServiceDiscoveryConfig]):
         **kwargs: _Unpack[_models.DeregisterInstanceInputDict],
     ) -> DeregisterInstanceOutput:
         """
-        Deletes the Amazon Route 53 DNS records and health check, if any, that
+        Deletes the Amazon Route 53 DNS records and health check, if any, that
         Cloud Map created for the specified instance.
 
         Args:
@@ -769,7 +765,7 @@ class ServiceDiscoveryClient(AwsClient[ServiceDiscoveryConfig]):
 
         Note:
             To get a list of operations that match specified criteria, see
-            [ListOperations](https://docs.aws.amazon.com/cloud-map/latest/api/API_ListOperations.html).
+        [ListOperations](https://docs.aws.amazon.com/cloud-map/latest/api/API_ListOperations.html).
 
         Args:
             plugins:
@@ -1347,13 +1343,11 @@ class ServiceDiscoveryClient(AwsClient[ServiceDiscoveryConfig]):
         check based on the settings in a specified service. When you submit a
         `RegisterInstance` request, the following occurs:
 
-        - For each DNS record that you define in the service that's specified
-          by `ServiceId`, a record is created or updated in the hosted zone
-          that's associated with the corresponding namespace.
-
+        - For each DNS record that you define in the service that's specified by
+          `ServiceId`, a record is created or updated in the hosted zone that's
+          associated with the corresponding namespace.
         - If the service includes `HealthCheckConfig`, a health check is created
           based on the settings in the health check configuration.
-
         - The health check, if any, is associated with each of the new or
           updated records.
 
@@ -1368,10 +1362,8 @@ class ServiceDiscoveryClient(AwsClient[ServiceDiscoveryConfig]):
         returns the applicable value:
 
         - **If the health check is healthy**: returns all the records
-
         - **If the health check is unhealthy**: returns the applicable value for
           the last healthy instance
-
         - **If you didn't specify a health check configuration**: returns all
           the records
 
@@ -1549,8 +1541,8 @@ class ServiceDiscoveryClient(AwsClient[ServiceDiscoveryConfig]):
 
         You can use `UpdateInstanceCustomHealthStatus` to change the status only
         for custom health checks, which you define using
-        `HealthCheckCustomConfig` when you create a service. You can't use it
-        to change the status for Route 53 health checks, which you define using
+        `HealthCheckCustomConfig` when you create a service. You can't use it to
+        change the status for Route 53 health checks, which you define using
         `HealthCheckConfig`.
 
         For more information, see
@@ -1688,15 +1680,14 @@ class ServiceDiscoveryClient(AwsClient[ServiceDiscoveryConfig]):
         - Add, update, or delete `HealthCheckConfig` for a specified service
 
           Note:
-            You can't add, update, or delete a `HealthCheckCustomConfig`
-            configuration.
+              You can't add, update, or delete a `HealthCheckCustomConfig`
+              configuration.
 
         For public and private DNS namespaces, note the following:
 
         - If you omit any existing `DnsRecords` or `HealthCheckConfig`
           configurations from an `UpdateService` request, the configurations are
           deleted from the service.
-
         - If you omit an existing `HealthCheckCustomConfig` configuration from
           an `UpdateService` request, the configuration isn't deleted from the
           service.
@@ -1706,10 +1697,9 @@ class ServiceDiscoveryClient(AwsClient[ServiceDiscoveryConfig]):
             scenarios:
 
             - When the service is associated with an HTTP namespace
-
-            - When the service is associated with a shared namespace and contains
-            instances that were registered by Amazon Web Services accounts other
-            than the account making the `UpdateService` call
+            - When the service is associated with a shared namespace and
+              contains instances that were registered by Amazon Web Services
+              accounts other than the account making the `UpdateService` call
 
         When you update settings for a service, Cloud Map also updates the
         corresponding settings in all the records and health checks that were

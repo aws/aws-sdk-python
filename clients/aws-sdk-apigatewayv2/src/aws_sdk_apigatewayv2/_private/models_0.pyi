@@ -227,15 +227,15 @@ class Authorizer(_SerdeShape):
     The authorizer's Uniform Resource Identifier (URI). For REQUEST
     authorizers, this must be a well-formed Lambda function URI, for
     example,
-    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{=html}{account_id}`</replaceable>`{=html}:function:`<replaceable>`{=html}{lambda_function_name}`</replaceable>`{=html}/invocations.
+    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{account_id}`</replaceable>`:function:`<replaceable>`{lambda_function_name}`</replaceable>`/invocations.
     In general, the URI has this form:
-    arn:aws:apigateway:`<replaceable>`{=html}{region}`</replaceable>`{=html}:lambda:path/`<replaceable>`{=html}{service_api}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}`</replaceable>`{=html}{region} is the
-    same as the region hosting the Lambda function, path indicates that the
-    remaining substring in the URI should be treated as the path to the
-    resource, including the initial /. For Lambda functions, this is usually
-    of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported
-    only for REQUEST authorizers.
+    arn:aws:apigateway:`<replaceable>`{region}`</replaceable>`:lambda:path/`<replaceable>`{service_api}`</replaceable>`
+    , where `<replaceable>``</replaceable>`{region} is the same as the
+    region hosting the Lambda function, path indicates that the remaining
+    substring in the URI should be treated as the path to the resource,
+    including the initial /. For Lambda functions, this is usually of the
+    form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for
+    REQUEST authorizers.
     """
     enable_simple_responses: bool | None = ...
     """
@@ -256,8 +256,8 @@ class Authorizer(_SerdeShape):
     Name query string parameter are defined as identity sources, this value
     is route.request.header.Auth, route.request.querystring.Name for
     WebSocket APIs. For HTTP APIs, use selection expressions prefixed with
-    $, for example, $request.header.Auth, $request.querystring.Name.
-    These parameters are used to perform runtime validation for Lambda-based
+    $, for example, $request.header.Auth, $request.querystring.Name. These
+    parameters are used to perform runtime validation for Lambda-based
     authorizers by verifying all of the identity-related request parameters
     are present in the request, not null, and non-empty. Only when this is
     true does the authorizer invoke the authorizer Lambda function.
@@ -458,8 +458,8 @@ class CreateApiInput(_SerdeShape):
     This property is part of quick create. It specifies the credentials
     required for the integration, if any. For a Lambda integration, three
     options are available. To specify an IAM Role for API Gateway to assume,
-    use the role's Amazon Resource Name (ARN). To require that the
-    caller's identity be passed through from the request, specify
+    use the role's Amazon Resource Name (ARN). To require that the caller's
+    identity be passed through from the request, specify
     arn:aws:iam::*:user/*. To use resource-based permissions on supported
     AWS services, specify null. Currently, this property is not used for
     HTTP integrations. Supported only for HTTP APIs.
@@ -490,9 +490,9 @@ class CreateApiInput(_SerdeShape):
     This property is part of quick create. If you don't specify a routeKey,
     a default route of $default is created. The $default route acts as a
     catch-all for any request made to your API, for a particular stage. The
-    $default route key can't be modified. You can add routes after
-    creating the API, and you can update the route keys of additional
-    routes. Supported only for HTTP APIs.
+    $default route key can't be modified. You can add routes after creating
+    the API, and you can update the route keys of additional routes.
+    Supported only for HTTP APIs.
     """
     route_selection_expression: str | None = ...
     """
@@ -538,8 +538,8 @@ class CreateApiInputDict(TypedDict, total=False):
     This property is part of quick create. It specifies the credentials
     required for the integration, if any. For a Lambda integration, three
     options are available. To specify an IAM Role for API Gateway to assume,
-    use the role's Amazon Resource Name (ARN). To require that the
-    caller's identity be passed through from the request, specify
+    use the role's Amazon Resource Name (ARN). To require that the caller's
+    identity be passed through from the request, specify
     arn:aws:iam::*:user/*. To use resource-based permissions on supported
     AWS services, specify null. Currently, this property is not used for
     HTTP integrations. Supported only for HTTP APIs.
@@ -570,9 +570,9 @@ class CreateApiInputDict(TypedDict, total=False):
     This property is part of quick create. If you don't specify a routeKey,
     a default route of $default is created. The $default route acts as a
     catch-all for any request made to your API, for a particular stage. The
-    $default route key can't be modified. You can add routes after
-    creating the API, and you can update the route keys of additional
-    routes. Supported only for HTTP APIs.
+    $default route key can't be modified. You can add routes after creating
+    the API, and you can update the route keys of additional routes.
+    Supported only for HTTP APIs.
     """
     route_selection_expression: str | None
     """
@@ -762,15 +762,15 @@ class CreateAuthorizerInput(_SerdeShape):
     The authorizer's Uniform Resource Identifier (URI). For REQUEST
     authorizers, this must be a well-formed Lambda function URI, for
     example,
-    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{=html}{account_id}`</replaceable>`{=html}:function:`<replaceable>`{=html}{lambda_function_name}`</replaceable>`{=html}/invocations.
+    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{account_id}`</replaceable>`:function:`<replaceable>`{lambda_function_name}`</replaceable>`/invocations.
     In general, the URI has this form:
-    arn:aws:apigateway:`<replaceable>`{=html}{region}`</replaceable>`{=html}:lambda:path/`<replaceable>`{=html}{service_api}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}`</replaceable>`{=html}{region} is the
-    same as the region hosting the Lambda function, path indicates that the
-    remaining substring in the URI should be treated as the path to the
-    resource, including the initial /. For Lambda functions, this is usually
-    of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported
-    only for REQUEST authorizers.
+    arn:aws:apigateway:`<replaceable>`{region}`</replaceable>`:lambda:path/`<replaceable>`{service_api}`</replaceable>`
+    , where `<replaceable>``</replaceable>`{region} is the same as the
+    region hosting the Lambda function, path indicates that the remaining
+    substring in the URI should be treated as the path to the resource,
+    including the initial /. For Lambda functions, this is usually of the
+    form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for
+    REQUEST authorizers.
     """
     enable_simple_responses: bool | None = ...
     """
@@ -792,8 +792,8 @@ class CreateAuthorizerInput(_SerdeShape):
     Name query string parameter are defined as identity sources, this value
     is route.request.header.Auth, route.request.querystring.Name for
     WebSocket APIs. For HTTP APIs, use selection expressions prefixed with
-    $, for example, $request.header.Auth, $request.querystring.Name.
-    These parameters are used to perform runtime validation for Lambda-based
+    $, for example, $request.header.Auth, $request.querystring.Name. These
+    parameters are used to perform runtime validation for Lambda-based
     authorizers by verifying all of the identity-related request parameters
     are present in the request, not null, and non-empty. Only when this is
     true does the authorizer invoke the authorizer Lambda function.
@@ -857,15 +857,15 @@ class CreateAuthorizerInputDict(TypedDict, total=False):
     The authorizer's Uniform Resource Identifier (URI). For REQUEST
     authorizers, this must be a well-formed Lambda function URI, for
     example,
-    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{=html}{account_id}`</replaceable>`{=html}:function:`<replaceable>`{=html}{lambda_function_name}`</replaceable>`{=html}/invocations.
+    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{account_id}`</replaceable>`:function:`<replaceable>`{lambda_function_name}`</replaceable>`/invocations.
     In general, the URI has this form:
-    arn:aws:apigateway:`<replaceable>`{=html}{region}`</replaceable>`{=html}:lambda:path/`<replaceable>`{=html}{service_api}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}`</replaceable>`{=html}{region} is the
-    same as the region hosting the Lambda function, path indicates that the
-    remaining substring in the URI should be treated as the path to the
-    resource, including the initial /. For Lambda functions, this is usually
-    of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported
-    only for REQUEST authorizers.
+    arn:aws:apigateway:`<replaceable>`{region}`</replaceable>`:lambda:path/`<replaceable>`{service_api}`</replaceable>`
+    , where `<replaceable>``</replaceable>`{region} is the same as the
+    region hosting the Lambda function, path indicates that the remaining
+    substring in the URI should be treated as the path to the resource,
+    including the initial /. For Lambda functions, this is usually of the
+    form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for
+    REQUEST authorizers.
     """
     enable_simple_responses: bool | None
     """
@@ -887,8 +887,8 @@ class CreateAuthorizerInputDict(TypedDict, total=False):
     Name query string parameter are defined as identity sources, this value
     is route.request.header.Auth, route.request.querystring.Name for
     WebSocket APIs. For HTTP APIs, use selection expressions prefixed with
-    $, for example, $request.header.Auth, $request.querystring.Name.
-    These parameters are used to perform runtime validation for Lambda-based
+    $, for example, $request.header.Auth, $request.querystring.Name. These
+    parameters are used to perform runtime validation for Lambda-based
     authorizers by verifying all of the identity-related request parameters
     are present in the request, not null, and non-empty. Only when this is
     true does the authorizer invoke the authorizer Lambda function.
@@ -953,15 +953,15 @@ class CreateAuthorizerOutput(_SerdeShape):
     The authorizer's Uniform Resource Identifier (URI). For REQUEST
     authorizers, this must be a well-formed Lambda function URI, for
     example,
-    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{=html}{account_id}`</replaceable>`{=html}:function:`<replaceable>`{=html}{lambda_function_name}`</replaceable>`{=html}/invocations.
+    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{account_id}`</replaceable>`:function:`<replaceable>`{lambda_function_name}`</replaceable>`/invocations.
     In general, the URI has this form:
-    arn:aws:apigateway:`<replaceable>`{=html}{region}`</replaceable>`{=html}:lambda:path/`<replaceable>`{=html}{service_api}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}`</replaceable>`{=html}{region} is the
-    same as the region hosting the Lambda function, path indicates that the
-    remaining substring in the URI should be treated as the path to the
-    resource, including the initial /. For Lambda functions, this is usually
-    of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported
-    only for REQUEST authorizers.
+    arn:aws:apigateway:`<replaceable>`{region}`</replaceable>`:lambda:path/`<replaceable>`{service_api}`</replaceable>`
+    , where `<replaceable>``</replaceable>`{region} is the same as the
+    region hosting the Lambda function, path indicates that the remaining
+    substring in the URI should be treated as the path to the resource,
+    including the initial /. For Lambda functions, this is usually of the
+    form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for
+    REQUEST authorizers.
     """
     enable_simple_responses: bool | None = ...
     """
@@ -982,8 +982,8 @@ class CreateAuthorizerOutput(_SerdeShape):
     Name query string parameter are defined as identity sources, this value
     is route.request.header.Auth, route.request.querystring.Name for
     WebSocket APIs. For HTTP APIs, use selection expressions prefixed with
-    $, for example, $request.header.Auth, $request.querystring.Name.
-    These parameters are used to perform runtime validation for Lambda-based
+    $, for example, $request.header.Auth, $request.querystring.Name. These
+    parameters are used to perform runtime validation for Lambda-based
     authorizers by verifying all of the identity-related request parameters
     are present in the request, not null, and non-empty. Only when this is
     true does the authorizer invoke the authorizer Lambda function.
@@ -1196,7 +1196,7 @@ class CreateIntegrationInput(_SerdeShape):
     integrations, use an HTTP_PROXY integration.
 
     MOCK: for integrating the route or method request with API Gateway as a
-    \"loopback\" endpoint without invoking any backend. Supported only for
+    "loopback" endpoint without invoking any backend. Supported only for
     WebSocket APIs.
     """
     integration_uri: str | None = ...
@@ -1249,10 +1249,9 @@ class CreateIntegrationInput(_SerdeShape):
     request parameter value or static value that must be enclosed within
     single quotes and pre-encoded as required by the backend. The method
     request parameter value must match the pattern of
-    method.request.`<replaceable>`{=html}{location}`</replaceable>`{=html}.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{location}`</replaceable>`{=html} is
-    querystring, path, or header; and
-    `<replaceable>`{=html}{name}`</replaceable>`{=html} must be a valid and
+    method.request.`<replaceable>`{location}`</replaceable>`.`<replaceable>`{name}`</replaceable>`
+    , where `<replaceable>`{location}`</replaceable>` is querystring, path,
+    or header; and `<replaceable>`{name}`</replaceable>` must be a valid and
     unique method request parameter name.
 
     For HTTP API integrations with a specified integrationSubtype, request
@@ -1266,11 +1265,10 @@ class CreateIntegrationInput(_SerdeShape):
     For HTTP API integrations without a specified integrationSubtype request
     parameters are a key-value map specifying how to transform HTTP requests
     before sending them to the backend. The key should follow the pattern
-    <action>:<header|querystring|path>.<location> where action can
-    be append, overwrite or remove. For values, you can provide static
-    values, or map request data, stage variables, or context variables that
-    are evaluated at runtime. To learn more, see [Transforming API requests
-    and
+    <action>:<header|querystring|path>.<location> where action can be
+    append, overwrite or remove. For values, you can provide static values,
+    or map request data, stage variables, or context variables that are
+    evaluated at runtime. To learn more, see [Transforming API requests and
     responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html).
     """
     request_templates: dict[str, str] | None = ...
@@ -1385,7 +1383,7 @@ class CreateIntegrationInputDict(TypedDict, total=False):
     integrations, use an HTTP_PROXY integration.
 
     MOCK: for integrating the route or method request with API Gateway as a
-    \"loopback\" endpoint without invoking any backend. Supported only for
+    "loopback" endpoint without invoking any backend. Supported only for
     WebSocket APIs.
     """
     integration_uri: str | None
@@ -1438,10 +1436,9 @@ class CreateIntegrationInputDict(TypedDict, total=False):
     request parameter value or static value that must be enclosed within
     single quotes and pre-encoded as required by the backend. The method
     request parameter value must match the pattern of
-    method.request.`<replaceable>`{=html}{location}`</replaceable>`{=html}.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{location}`</replaceable>`{=html} is
-    querystring, path, or header; and
-    `<replaceable>`{=html}{name}`</replaceable>`{=html} must be a valid and
+    method.request.`<replaceable>`{location}`</replaceable>`.`<replaceable>`{name}`</replaceable>`
+    , where `<replaceable>`{location}`</replaceable>` is querystring, path,
+    or header; and `<replaceable>`{name}`</replaceable>` must be a valid and
     unique method request parameter name.
 
     For HTTP API integrations with a specified integrationSubtype, request
@@ -1455,11 +1452,10 @@ class CreateIntegrationInputDict(TypedDict, total=False):
     For HTTP API integrations without a specified integrationSubtype request
     parameters are a key-value map specifying how to transform HTTP requests
     before sending them to the backend. The key should follow the pattern
-    <action>:<header|querystring|path>.<location> where action can
-    be append, overwrite or remove. For values, you can provide static
-    values, or map request data, stage variables, or context variables that
-    are evaluated at runtime. To learn more, see [Transforming API requests
-    and
+    <action>:<header|querystring|path>.<location> where action can be
+    append, overwrite or remove. For values, you can provide static values,
+    or map request data, stage variables, or context variables that are
+    evaluated at runtime. To learn more, see [Transforming API requests and
     responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html).
     """
     request_templates: Mapping[str, str] | None
@@ -1587,7 +1583,7 @@ class CreateIntegrationOutput(_SerdeShape):
     referred to as HTTP proxy integration.
 
     MOCK: for integrating the route or method request with API Gateway as a
-    \"loopback\" endpoint without invoking any backend. Supported only for
+    "loopback" endpoint without invoking any backend. Supported only for
     WebSocket APIs.
     """
     integration_uri: str | None = ...
@@ -1640,10 +1636,9 @@ class CreateIntegrationOutput(_SerdeShape):
     request parameter value or static value that must be enclosed within
     single quotes and pre-encoded as required by the backend. The method
     request parameter value must match the pattern of
-    method.request.`<replaceable>`{=html}{location}`</replaceable>`{=html}.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{location}`</replaceable>`{=html} is
-    querystring, path, or header; and
-    `<replaceable>`{=html}{name}`</replaceable>`{=html} must be a valid and
+    method.request.`<replaceable>`{location}`</replaceable>`.`<replaceable>`{name}`</replaceable>`
+    , where `<replaceable>`{location}`</replaceable>` is querystring, path,
+    or header; and `<replaceable>`{name}`</replaceable>` must be a valid and
     unique method request parameter name.
 
     For HTTP API integrations with a specified integrationSubtype, request
@@ -1657,11 +1652,11 @@ class CreateIntegrationOutput(_SerdeShape):
     For HTTP API integrations, without a specified integrationSubtype
     request parameters are a key-value map specifying how to transform HTTP
     requests before sending them to backend integrations. The key should
-    follow the pattern
-    <action>:<header|querystring|path>.<location>. The action can be
-    append, overwrite or remove. For values, you can provide static values,
-    or map request data, stage variables, or context variables that are
-    evaluated at runtime. To learn more, see [Transforming API requests and
+    follow the pattern <action>:<header|querystring|path>.<location>. The
+    action can be append, overwrite or remove. For values, you can provide
+    static values, or map request data, stage variables, or context
+    variables that are evaluated at runtime. To learn more, see
+    [Transforming API requests and
     responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html).
     """
     request_templates: dict[str, str] | None = ...
@@ -1880,7 +1875,7 @@ class CreateModelInput(_SerdeShape):
     api_id: str | None = ...
     """The API identifier."""
     content_type: str | None = ...
-    """The content-type for the model, for example, \"application/json\"."""
+    """The content-type for the model, for example, "application/json"."""
     description: str | None = ...
     """The description of the model."""
     name: str | None = ...
@@ -1897,7 +1892,7 @@ class CreateModelInputDict(TypedDict, total=False):
     api_id: Required[str]
     """The API identifier."""
     content_type: str | None
-    """The content-type for the model, for example, \"application/json\"."""
+    """The content-type for the model, for example, "application/json"."""
     description: str | None
     """The description of the model."""
     name: str | None
@@ -1913,7 +1908,7 @@ class CreateModelOutput(_SerdeShape):
     """Dataclass for CreateModelOutput structure."""
 
     content_type: str | None = ...
-    """The content-type for the model, for example, \"application/json\"."""
+    """The content-type for the model, for example, "application/json"."""
     description: str | None = ...
     """The description of the model."""
     model_id: str | None = ...
@@ -3767,8 +3762,8 @@ class ExportApiInput(_SerdeShape):
     """
     stage_name: str | None = ...
     """
-    The name of the API stage to export. If you don't specify this
-    property, a representation of the latest API configuration is exported.
+    The name of the API stage to export. If you don't specify this property,
+    a representation of the latest API configuration is exported.
     """
 
 class ExportApiInputDict(TypedDict, total=False):
@@ -3800,8 +3795,8 @@ class ExportApiInputDict(TypedDict, total=False):
     """
     stage_name: str | None
     """
-    The name of the API stage to export. If you don't specify this
-    property, a representation of the latest API configuration is exported.
+    The name of the API stage to export. If you don't specify this property,
+    a representation of the latest API configuration is exported.
     """
 
 @dataclass(kw_only=True)
@@ -4096,15 +4091,15 @@ class GetAuthorizerOutput(_SerdeShape):
     The authorizer's Uniform Resource Identifier (URI). For REQUEST
     authorizers, this must be a well-formed Lambda function URI, for
     example,
-    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{=html}{account_id}`</replaceable>`{=html}:function:`<replaceable>`{=html}{lambda_function_name}`</replaceable>`{=html}/invocations.
+    arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:`<replaceable>`{account_id}`</replaceable>`:function:`<replaceable>`{lambda_function_name}`</replaceable>`/invocations.
     In general, the URI has this form:
-    arn:aws:apigateway:`<replaceable>`{=html}{region}`</replaceable>`{=html}:lambda:path/`<replaceable>`{=html}{service_api}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}`</replaceable>`{=html}{region} is the
-    same as the region hosting the Lambda function, path indicates that the
-    remaining substring in the URI should be treated as the path to the
-    resource, including the initial /. For Lambda functions, this is usually
-    of the form /2015-03-31/functions/[FunctionARN]/invocations. Supported
-    only for REQUEST authorizers.
+    arn:aws:apigateway:`<replaceable>`{region}`</replaceable>`:lambda:path/`<replaceable>`{service_api}`</replaceable>`
+    , where `<replaceable>``</replaceable>`{region} is the same as the
+    region hosting the Lambda function, path indicates that the remaining
+    substring in the URI should be treated as the path to the resource,
+    including the initial /. For Lambda functions, this is usually of the
+    form /2015-03-31/functions/[FunctionARN]/invocations. Supported only for
+    REQUEST authorizers.
     """
     enable_simple_responses: bool | None = ...
     """
@@ -4125,8 +4120,8 @@ class GetAuthorizerOutput(_SerdeShape):
     Name query string parameter are defined as identity sources, this value
     is route.request.header.Auth, route.request.querystring.Name for
     WebSocket APIs. For HTTP APIs, use selection expressions prefixed with
-    $, for example, $request.header.Auth, $request.querystring.Name.
-    These parameters are used to perform runtime validation for Lambda-based
+    $, for example, $request.header.Auth, $request.querystring.Name. These
+    parameters are used to perform runtime validation for Lambda-based
     authorizers by verifying all of the identity-related request parameters
     are present in the request, not null, and non-empty. Only when this is
     true does the authorizer invoke the authorizer Lambda function.
@@ -4478,7 +4473,7 @@ class GetIntegrationOutput(_SerdeShape):
     referred to as HTTP proxy integration.
 
     MOCK: for integrating the route or method request with API Gateway as a
-    \"loopback\" endpoint without invoking any backend. Supported only for
+    "loopback" endpoint without invoking any backend. Supported only for
     WebSocket APIs.
     """
     integration_uri: str | None = ...
@@ -4531,10 +4526,9 @@ class GetIntegrationOutput(_SerdeShape):
     request parameter value or static value that must be enclosed within
     single quotes and pre-encoded as required by the backend. The method
     request parameter value must match the pattern of
-    method.request.`<replaceable>`{=html}{location}`</replaceable>`{=html}.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{location}`</replaceable>`{=html} is
-    querystring, path, or header; and
-    `<replaceable>`{=html}{name}`</replaceable>`{=html} must be a valid and
+    method.request.`<replaceable>`{location}`</replaceable>`.`<replaceable>`{name}`</replaceable>`
+    , where `<replaceable>`{location}`</replaceable>` is querystring, path,
+    or header; and `<replaceable>`{name}`</replaceable>` must be a valid and
     unique method request parameter name.
 
     For HTTP API integrations with a specified integrationSubtype, request
@@ -4548,11 +4542,11 @@ class GetIntegrationOutput(_SerdeShape):
     For HTTP API integrations, without a specified integrationSubtype
     request parameters are a key-value map specifying how to transform HTTP
     requests before sending them to backend integrations. The key should
-    follow the pattern
-    <action>:<header|querystring|path>.<location>. The action can be
-    append, overwrite or remove. For values, you can provide static values,
-    or map request data, stage variables, or context variables that are
-    evaluated at runtime. To learn more, see [Transforming API requests and
+    follow the pattern <action>:<header|querystring|path>.<location>. The
+    action can be append, overwrite or remove. For values, you can provide
+    static values, or map request data, stage variables, or context
+    variables that are evaluated at runtime. To learn more, see
+    [Transforming API requests and
     responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html).
     """
     request_templates: dict[str, str] | None = ...
@@ -4795,7 +4789,7 @@ class GetModelOutput(_SerdeShape):
     """Dataclass for GetModelOutput structure."""
 
     content_type: str | None = ...
-    """The content-type for the model, for example, \"application/json\"."""
+    """The content-type for the model, for example, "application/json"."""
     description: str | None = ...
     """The description of the model."""
     model_id: str | None = ...
@@ -5674,7 +5668,7 @@ class IdentifierPartsDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class ImportApiInput(_SerdeShape):
-    """"""
+    """Dataclass for ImportApiInput structure."""
 
     basepath: str | None = ...
     """
@@ -5881,7 +5875,7 @@ class Integration(_SerdeShape):
     referred to as HTTP proxy integration.
 
     MOCK: for integrating the route or method request with API Gateway as a
-    \"loopback\" endpoint without invoking any backend. Supported only for
+    "loopback" endpoint without invoking any backend. Supported only for
     WebSocket APIs.
     """
     integration_uri: str | None = ...
@@ -5934,10 +5928,9 @@ class Integration(_SerdeShape):
     request parameter value or static value that must be enclosed within
     single quotes and pre-encoded as required by the backend. The method
     request parameter value must match the pattern of
-    method.request.`<replaceable>`{=html}{location}`</replaceable>`{=html}.`<replaceable>`{=html}{name}`</replaceable>`{=html}
-    , where `<replaceable>`{=html}{location}`</replaceable>`{=html} is
-    querystring, path, or header; and
-    `<replaceable>`{=html}{name}`</replaceable>`{=html} must be a valid and
+    method.request.`<replaceable>`{location}`</replaceable>`.`<replaceable>`{name}`</replaceable>`
+    , where `<replaceable>`{location}`</replaceable>` is querystring, path,
+    or header; and `<replaceable>`{name}`</replaceable>` must be a valid and
     unique method request parameter name.
 
     For HTTP API integrations with a specified integrationSubtype, request
@@ -5951,11 +5944,11 @@ class Integration(_SerdeShape):
     For HTTP API integrations, without a specified integrationSubtype
     request parameters are a key-value map specifying how to transform HTTP
     requests before sending them to backend integrations. The key should
-    follow the pattern
-    <action>:<header|querystring|path>.<location>. The action can be
-    append, overwrite or remove. For values, you can provide static values,
-    or map request data, stage variables, or context variables that are
-    evaluated at runtime. To learn more, see [Transforming API requests and
+    follow the pattern <action>:<header|querystring|path>.<location>. The
+    action can be append, overwrite or remove. For values, you can provide
+    static values, or map request data, stage variables, or context
+    variables that are evaluated at runtime. To learn more, see
+    [Transforming API requests and
     responses](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-parameter-mapping.html).
     """
     request_templates: dict[str, str] | None = ...
@@ -6078,7 +6071,7 @@ class JWTConfiguration(_SerdeShape):
     """
     The base domain of the identity provider that issues JSON Web Tokens.
     For example, an Amazon Cognito user pool has the following format:
-    https://cognito-idp.`<replaceable>`{=html}{region}`</replaceable>`{=html}.amazonaws.com/`<replaceable>`{=html}{userPoolId}`</replaceable>`{=html}
+    https://cognito-idp.`<replaceable>`{region}`</replaceable>`.amazonaws.com/`<replaceable>`{userPoolId}`</replaceable>`
     . Required for the JWT authorizer type. Supported only for HTTP APIs.
     """
 
@@ -6096,7 +6089,7 @@ class JWTConfigurationDict(TypedDict, total=False):
     """
     The base domain of the identity provider that issues JSON Web Tokens.
     For example, an Amazon Cognito user pool has the following format:
-    https://cognito-idp.`<replaceable>`{=html}{region}`</replaceable>`{=html}.amazonaws.com/`<replaceable>`{=html}{userPoolId}`</replaceable>`{=html}
+    https://cognito-idp.`<replaceable>`{region}`</replaceable>`.amazonaws.com/`<replaceable>`{userPoolId}`</replaceable>`
     . Required for the JWT authorizer type. Supported only for HTTP APIs.
     """
 
@@ -6354,7 +6347,7 @@ class Model(_SerdeShape):
     """
 
     content_type: str | None = ...
-    """The content-type for the model, for example, \"application/json\"."""
+    """The content-type for the model, for example, "application/json"."""
     description: str | None = ...
     """The description of the model."""
     model_id: str | None = ...
@@ -6375,7 +6368,7 @@ class MutualTlsAuthentication(_SerdeShape):
     """
     An Amazon S3 URL that specifies the truststore for mutual TLS
     authentication, for example,
-    s3://`<replaceable>`{=html}bucket-name`</replaceable>`{=html}/`<replaceable>`{=html}key-name`</replaceable>`{=html}.
+    s3://`<replaceable>`bucket-name`</replaceable>`/`<replaceable>`key-name`</replaceable>`.
     The truststore can contain certificates from public or private
     certificate authorities. To update the truststore, upload a new version
     to S3, and then update your custom domain name to use the new version.
@@ -6404,7 +6397,7 @@ class MutualTlsAuthenticationInput(_SerdeShape):
     """
     An Amazon S3 URL that specifies the truststore for mutual TLS
     authentication, for example,
-    s3://`<replaceable>`{=html}bucket-name`</replaceable>`{=html}/`<replaceable>`{=html}key-name`</replaceable>`{=html}.
+    s3://`<replaceable>`bucket-name`</replaceable>`/`<replaceable>`key-name`</replaceable>`.
     The truststore can contain certificates from public or private
     certificate authorities. To update the truststore, upload a new version
     to S3, and then update your custom domain name to use the new version.
@@ -6424,7 +6417,7 @@ class MutualTlsAuthenticationInputDict(TypedDict, total=False):
     """
     An Amazon S3 URL that specifies the truststore for mutual TLS
     authentication, for example,
-    s3://`<replaceable>`{=html}bucket-name`</replaceable>`{=html}/`<replaceable>`{=html}key-name`</replaceable>`{=html}.
+    s3://`<replaceable>`bucket-name`</replaceable>`/`<replaceable>`key-name`</replaceable>`.
     The truststore can contain certificates from public or private
     certificate authorities. To update the truststore, upload a new version
     to S3, and then update your custom domain name to use the new version.
@@ -6809,7 +6802,7 @@ class PutRoutingRuleOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ReimportApiInput(_SerdeShape):
-    """"""
+    """Dataclass for ReimportApiInput structure."""
 
     api_id: str | None = ...
     """The API identifier."""
@@ -7223,8 +7216,8 @@ class RoutingRuleMatchHeaderValue(_SerdeShape):
     After evaluating a selection expression, the result is compared against
     one or more selection keys to find a matching key. See [Selection
     Expressions](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-apikey-selection-expressions)
-    for a list of expressions and each expression's associated selection
-    key type.
+    for a list of expressions and each expression's associated selection key
+    type.
     """
     value_glob: str | None = ...
     """
@@ -7241,8 +7234,8 @@ class RoutingRuleMatchHeaderValueDict(TypedDict, total=False):
     After evaluating a selection expression, the result is compared against
     one or more selection keys to find a matching key. See [Selection
     Expressions](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-apikey-selection-expressions)
-    for a list of expressions and each expression's associated selection
-    key type.
+    for a list of expressions and each expression's associated selection key
+    type.
     """
     value_glob: str | None
     """
@@ -7501,8 +7494,8 @@ class UpdateApiInput(_SerdeShape):
     This property is part of quick create. It specifies the credentials
     required for the integration, if any. For a Lambda integration, three
     options are available. To specify an IAM Role for API Gateway to assume,
-    use the role's Amazon Resource Name (ARN). To require that the
-    caller's identity be passed through from the request, specify
+    use the role's Amazon Resource Name (ARN). To require that the caller's
+    identity be passed through from the request, specify
     arn:aws:iam::*:user/*. To use resource-based permissions on supported
     AWS services, don't specify this parameter. Currently, this property is
     not used for HTTP integrations. If provided, this value replaces the
@@ -7572,8 +7565,8 @@ class UpdateApiInputDict(TypedDict, total=False):
     This property is part of quick create. It specifies the credentials
     required for the integration, if any. For a Lambda integration, three
     options are available. To specify an IAM Role for API Gateway to assume,
-    use the role's Amazon Resource Name (ARN). To require that the
-    caller's identity be passed through from the request, specify
+    use the role's Amazon Resource Name (ARN). To require that the caller's
+    identity be passed through from the request, specify
     arn:aws:iam::*:user/*. To use resource-based permissions on supported
     AWS services, don't specify this parameter. Currently, this property is
     not used for HTTP integrations. If provided, this value replaces the

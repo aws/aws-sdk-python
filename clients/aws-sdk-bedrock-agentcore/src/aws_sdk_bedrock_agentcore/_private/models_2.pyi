@@ -1067,7 +1067,7 @@ class StripePrivyTokenRequestInput(_SerdeShape):
     """Stripe Privy token request parameters."""
 
     request_host: str | None = ...
-    """The host for the Privy API request. Defaults to \"api.privy.io\"."""
+    """The host for the Privy API request. Defaults to "api.privy.io"."""
     request_path: str
     """The path of the Stripe Privy API request."""
     request_body: str
@@ -1079,7 +1079,7 @@ class StripePrivyTokenRequestInputDict(TypedDict, total=False):
     """Dictionary form of `StripePrivyTokenRequestInput`."""
 
     request_host: str | None
-    """The host for the Privy API request. Defaults to \"api.privy.io\"."""
+    """The host for the Privy API request. Defaults to "api.privy.io"."""
     request_path: Required[str]
     """The path of the Stripe Privy API request."""
     request_body: Required[str]
@@ -1493,10 +1493,7 @@ class ToolDescriptionConfigTextDict(TypedDict):
     """The tool description as inline text."""
 
 ToolDescriptionConfigDict = Union[ToolDescriptionConfigTextDict]
-"""
-Dictionary form of `ToolDescriptionConfig`, setting exactly one
-variant.
-"""
+"""Dictionary form of `ToolDescriptionConfig`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class ToolDescriptionConfigurationBundle(_SerdeShape):
@@ -1655,10 +1652,7 @@ ToolDescriptionSourceDict = Union[
     ToolDescriptionSourceToolDescriptionTextDict
     | ToolDescriptionSourceConfigurationBundleDict
 ]
-"""
-Dictionary form of `ToolDescriptionSource`, setting exactly one
-variant.
-"""
+"""Dictionary form of `ToolDescriptionSource`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class ToolDescriptionTextInput(_SerdeShape):
@@ -1758,7 +1752,6 @@ one of the following:
 
 - `s3FilesConfiguration` - Mounts an Amazon Simple Storage Service
   (Amazon S3) Files access point.
-
 - `efsConfiguration` - Mounts an Amazon Elastic File System (Amazon EFS)
   access point.
 """
@@ -2060,7 +2053,6 @@ class UpdateAgentInsightInput(_SerdeShape):
     The archive status to apply to the Agent Insight. Valid values:
 
     - `ACTIVE` - Marks the insight as active.
-
     - `ARCHIVED` - Marks the insight as archived.
     """
 
@@ -2076,7 +2068,6 @@ class UpdateAgentInsightInputDict(TypedDict, total=False):
     The archive status to apply to the Agent Insight. Valid values:
 
     - `ACTIVE` - Marks the insight as active.
-
     - `ARCHIVED` - Marks the insight as archived.
     """
 
@@ -2091,7 +2082,6 @@ class UpdateAgentInsightOutput(_SerdeShape):
     The archive status of the updated Agent Insight. Valid values:
 
     - `ACTIVE` - The insight is active.
-
     - `ARCHIVED` - The insight is archived.
     """
     updated_at: datetime
@@ -2171,7 +2161,7 @@ class UpdateBrowserStreamOutput(_SerdeShape):
 @dataclass
 class UserIdentifierUserToken(_SerdeShape):
     """
-    The OAuth2.0 token issued by the user's identity provider that was used
+    The OAuth2.0 token issued by the user’s identity provider that was used
     to generate the workload access token
     """
 
@@ -2211,7 +2201,7 @@ class _UserIdentifierDeserializer:
 class UserIdentifierUserTokenDict(TypedDict):
     user_token: str
     """
-    The OAuth2.0 token issued by the user's identity provider that was used
+    The OAuth2.0 token issued by the user’s identity provider that was used
     to generate the workload access token
     """
 

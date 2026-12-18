@@ -258,10 +258,10 @@ class AcceptAddressTransferInput(_SerdeShape):
     """The Elastic IP address you are accepting for transfer."""
     tag_specifications: list[TagSpecification] | None = ...
     """
-    `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-    the resource. Use the tag key in the filter name and the tag value as
-    the filter value. For example, to find all resources that have a tag
-    with the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+    `tag`:`<key>` - The key/value combination of a tag assigned to the
+    resource. Use the tag key in the filter name and the tag value as the
+    filter value. For example, to find all resources that have a tag with
+    the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
     filter name and `TeamA` for the filter value.
     """
     dry_run: bool | None = ...
@@ -279,10 +279,10 @@ class AcceptAddressTransferInputDict(TypedDict, total=False):
     """The Elastic IP address you are accepting for transfer."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """
-    `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-    the resource. Use the tag key in the filter name and the tag value as
-    the filter value. For example, to find all resources that have a tag
-    with the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+    `tag`:`<key>` - The key/value combination of a tag assigned to the
+    resource. Use the tag key in the filter name and the tag value as the
+    filter value. For example, to find all resources that have a tag with
+    the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
     filter name and `TeamA` for the filter value.
     """
     dry_run: bool | None
@@ -475,7 +475,10 @@ class AcceptTransitGatewayMulticastDomainAssociationsInput(_SerdeShape):
     """
 
 class AcceptTransitGatewayMulticastDomainAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `AcceptTransitGatewayMulticastDomainAssociationsInput`."""
+    """
+    Dictionary form of
+    `AcceptTransitGatewayMulticastDomainAssociationsInput`.
+    """
 
     transit_gateway_multicast_domain_id: str | None
     """The ID of the transit gateway multicast domain."""
@@ -1035,19 +1038,16 @@ class AddIpamOrganizationalUnitExclusion(_SerdeShape):
     - Example 1
 
       - Path to a child OU:
-        `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/ou-jkl0-awsddddd/`
-
+    `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/ou-jkl0-awsddddd/`
       - In this example, `o-a1b2c3d4e5` is the organization ID,
         `r-f6g7h8i9j0example` is the root ID , `ou-ghi0-awsccccc` is an OU
         ID, and `ou-jkl0-awsddddd` is a child OU ID.
-
       - IPAM will not manage the IP addresses in accounts in the child OU.
 
     - Example 2
 
       - Path where all child OUs will be part of the exclusion:
         `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/*`
-
       - In this example, IPAM will not manage the IP addresses in accounts
         in the OU (`ou-ghi0-awsccccc`) or in accounts in any OUs that are
         children of the OU.
@@ -1070,19 +1070,16 @@ class AddIpamOrganizationalUnitExclusionDict(TypedDict, total=False):
     - Example 1
 
       - Path to a child OU:
-        `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/ou-jkl0-awsddddd/`
-
+    `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/ou-jkl0-awsddddd/`
       - In this example, `o-a1b2c3d4e5` is the organization ID,
         `r-f6g7h8i9j0example` is the root ID , `ou-ghi0-awsccccc` is an OU
         ID, and `ou-jkl0-awsddddd` is a child OU ID.
-
       - IPAM will not manage the IP addresses in accounts in the child OU.
 
     - Example 2
 
       - Path where all child OUs will be part of the exclusion:
         `o-a1b2c3d4e5/r-f6g7h8i9j0example/ou-ghi0-awsccccc/*`
-
       - In this example, IPAM will not manage the IP addresses in accounts
         in the OU (`ou-ghi0-awsccccc`) or in accounts in any OUs that are
         children of the OU.
@@ -1307,14 +1304,12 @@ class AdvertiseByoipCidrInput(_SerdeShape):
     following Local Zone network border groups:
 
     - us-east-1-dfw-2
-
     - us-west-2-lax-1
-
     - us-west-2-phx-2
 
     Note:
-        You cannot provision or advertise BYOIPv6 address ranges in Local Zones
-        at this time.
+        You cannot provision or advertise BYOIPv6 address ranges in Local
+        Zones at this time.
     """
 
 class AdvertiseByoipCidrInputDict(TypedDict, total=False):
@@ -1348,14 +1343,12 @@ class AdvertiseByoipCidrInputDict(TypedDict, total=False):
     following Local Zone network border groups:
 
     - us-east-1-dfw-2
-
     - us-west-2-lax-1
-
     - us-west-2-phx-2
 
     Note:
-        You cannot provision or advertise BYOIPv6 address ranges in Local Zones
-        at this time.
+        You cannot provision or advertise BYOIPv6 address ranges in Local
+        Zones at this time.
     """
 
 @dataclass(kw_only=True)
@@ -1566,7 +1559,6 @@ class AllocateHostsInput(_SerdeShape):
     - If you specify this parameter, you can omit **Quantity**. In this
       case, Amazon EC2 allocates a Dedicated Host on each specified hardware
       asset.
-
     - If you specify both **AssetIds** and **Quantity**, then the value for
       **Quantity** must be equal to the number of asset IDs specified.
     """
@@ -1668,7 +1660,6 @@ class AllocateHostsInputDict(TypedDict, total=False):
     - If you specify this parameter, you can omit **Quantity**. In this
       case, Amazon EC2 allocates a Dedicated Host on each specified hardware
       asset.
-
     - If you specify both **AssetIds** and **Quantity**, then the value for
       **Quantity** must be equal to the number of asset IDs specified.
     """
@@ -1754,7 +1745,6 @@ class AllocateIpamPoolCidrInput(_SerdeShape):
 
     - If there is no DefaultNetmaskLength allocation rule set on the pool,
       you must specify either the NetmaskLength or the CIDR.
-
     - If the DefaultNetmaskLength allocation rule is set on the pool, you
       can specify either the NetmaskLength or the CIDR and the
       DefaultNetmaskLength allocation rule will be ignored.
@@ -1768,7 +1758,6 @@ class AllocateIpamPoolCidrInput(_SerdeShape):
 
     - If there is no DefaultNetmaskLength allocation rule set on the pool,
       you must specify either the NetmaskLength or the CIDR.
-
     - If the DefaultNetmaskLength allocation rule is set on the pool, you
       can specify either the NetmaskLength or the CIDR and the
       DefaultNetmaskLength allocation rule will be ignored.
@@ -1830,7 +1819,6 @@ class AllocateIpamPoolCidrInputDict(TypedDict, total=False):
 
     - If there is no DefaultNetmaskLength allocation rule set on the pool,
       you must specify either the NetmaskLength or the CIDR.
-
     - If the DefaultNetmaskLength allocation rule is set on the pool, you
       can specify either the NetmaskLength or the CIDR and the
       DefaultNetmaskLength allocation rule will be ignored.
@@ -1844,7 +1832,6 @@ class AllocateIpamPoolCidrInputDict(TypedDict, total=False):
 
     - If there is no DefaultNetmaskLength allocation rule set on the pool,
       you must specify either the NetmaskLength or the CIDR.
-
     - If the DefaultNetmaskLength allocation rule is set on the pool, you
       can specify either the NetmaskLength or the CIDR and the
       DefaultNetmaskLength allocation rule will be ignored.
@@ -2066,9 +2053,7 @@ class AnalysisRouteTableRoute(_SerdeShape):
 
     - CreateRouteTable - The route was automatically created when the route
       table was created.
-
     - CreateRoute - The route was manually added to the route table.
-
     - EnableVgwRoutePropagation - The route was propagated by route
       propagation.
     """
@@ -2081,7 +2066,6 @@ class AnalysisRouteTableRoute(_SerdeShape):
     The state. The following are the possible values:
 
     - active
-
     - blackhole
     """
     carrier_gateway_id: str | None = ...
@@ -2102,7 +2086,6 @@ class AnalysisSecurityGroupRule(_SerdeShape):
     The direction. The following are the possible values:
 
     - egress
-
     - ingress
     """
     security_group_id: str | None = ...
@@ -2173,20 +2156,15 @@ class ApplicationStatus(_SerdeShape):
     from application status checks with `Aggregation` set to `included`.
     Possible values:
 
-    - `ok` -- All included checks passed.
-
-    - `impaired` -- At least one included check failed.
-
-    - `initializing` -- At least one included check is initializing, and no
+    - `ok` – All included checks passed.
+    - `impaired` – At least one included check failed.
+    - `initializing` – At least one included check is initializing, and no
       included check is impaired.
-
-    - `insufficient-data` -- At least one included check has insufficient
+    - `insufficient-data` – At least one included check has insufficient
       data, and no included check is impaired or initializing.
-
-    - `not-applicable` -- No checks with `Aggregation` set to `included`
+    - `not-applicable` – No checks with `Aggregation` set to `included`
       apply to the instance.
-
-    - `suppressed` -- Application status reporting is suppressed for the
+    - `suppressed` – Application status reporting is suppressed for the
       instance.
 
     Checks with `Aggregation` set to `excluded` do not affect this value.
@@ -2218,10 +2196,9 @@ class ApplicationStatusCheckAssociationObject(_SerdeShape):
     The type of target that the application status check is associated with.
     Possible values:
 
-    - `tag` -- The check applies to current and future instances with a
+    - `tag` – The check applies to current and future instances with a
       matching tag key-value pair.
-
-    - `instance-id` -- The check applies to a specific instance.
+    - `instance-id` – The check applies to a specific instance.
     """
     key: str | None = ...
     """
@@ -2338,17 +2315,13 @@ class ApplicationStatusDetail(_SerdeShape):
     """
     The status of the individual application status check. Possible values:
 
-    - `passed` -- The check reached its success threshold.
-
-    - `failed` -- The check reached its failure threshold.
-
-    - `initializing` -- The check is initializing or has not reached a
+    - `passed` – The check reached its success threshold.
+    - `failed` – The check reached its failure threshold.
+    - `initializing` – The check is initializing or has not reached a
       success or failure threshold.
-
-    - `insufficient-data` -- The check does not have enough data to
-      determine a result.
-
-    - `not-applicable` -- The check does not apply to the instance.
+    - `insufficient-data` – The check does not have enough data to determine
+      a result.
+    - `not-applicable` – The check does not apply to the instance.
 
     This value reflects the check result and is not affected by aggregation
     or suppression.
@@ -2384,20 +2357,15 @@ class ApplicationStatusReason(_SerdeShape):
     The reason code for the application status check result. Possible
     values:
 
-    - `ResponseCodeMatched` -- The HTTP status code returned by the health
+    - `ResponseCodeMatched` – The HTTP status code returned by the health
       check matched the configured `StatusCodeMatcher`.
-
-    - `ResponseCodeMismatch` -- The HTTP status code returned by the health
+    - `ResponseCodeMismatch` – The HTTP status code returned by the health
       check did not match the configured `StatusCodeMatcher`.
-
-    - `ConnectionTimeout` -- The connection to the target timed out.
-
-    - `ResponseTimeout` -- The health check timed out while waiting for a
+    - `ConnectionTimeout` – The connection to the target timed out.
+    - `ResponseTimeout` – The health check timed out while waiting for a
       response from the target.
-
-    - `ConnectionRefused` -- The target refused the health check connection.
-
-    - `ConnectionReset` -- The target reset the health check connection
+    - `ConnectionRefused` – The target refused the health check connection.
+    - `ConnectionReset` – The target reset the health check connection
       before returning a response.
 
     Current health check results use the values in the preceding list.
@@ -2674,8 +2642,8 @@ class AssignPrivateIpAddressesInput(_SerdeShape):
     private_ip_addresses: list[str] | None = ...
     """
     The IP addresses to be assigned as a secondary private IP address to the
-    network interface. You can't specify this parameter when also
-    specifying a number of secondary IP addresses.
+    network interface. You can't specify this parameter when also specifying
+    a number of secondary IP addresses.
 
     If you don't specify an IP address, Amazon EC2 automatically selects an
     IP address within the subnet range.
@@ -2712,8 +2680,8 @@ class AssignPrivateIpAddressesInputDict(TypedDict, total=False):
     private_ip_addresses: Sequence[str] | None
     """
     The IP addresses to be assigned as a secondary private IP address to the
-    network interface. You can't specify this parameter when also
-    specifying a number of secondary IP addresses.
+    network interface. You can't specify this parameter when also specifying
+    a number of secondary IP addresses.
 
     If you don't specify an IP address, Amazon EC2 automatically selects an
     IP address within the subnet range.
@@ -4467,8 +4435,8 @@ class AttachImageWatermarkInput(_SerdeShape):
     form the `WatermarkKey` (`accountId:watermarkName`).
 
     Constraints: 3-128 alphanumeric characters, parentheses (()), square
-    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-),
-    single quotes ('), at-signs (@), or underscores(_)
+    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-), single
+    quotes ('), at-signs (@), or underscores(_)
     """
     dry_run: bool | None = ...
     """
@@ -4489,8 +4457,8 @@ class AttachImageWatermarkInputDict(TypedDict, total=False):
     form the `WatermarkKey` (`accountId:watermarkName`).
 
     Constraints: 3-128 alphanumeric characters, parentheses (()), square
-    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-),
-    single quotes ('), at-signs (@), or underscores(_)
+    brackets ([]), spaces ( ), periods (.), slashes (/), dashes (-), single
+    quotes ('), at-signs (@), or underscores(_)
     """
     dry_run: bool | None
     """
@@ -4850,15 +4818,14 @@ class AttachVolumeOutput(_SerdeShape):
     support to the operating system for this attachment. Amazon EBS sets
     this value from the volume's `TrimOnAttach` setting when the volume
     attaches, and the value doesn't change for the life of the attachment.
-    You can't set `TrimState` directly. To change it, modify
-    `TrimOnAttach`, then detach and reattach the volume. For volumes with
-    Multi-Attach enabled, each attachment has its own `TrimState`. This
-    value isn't returned for unattached volumes.
+    You can't set `TrimState` directly. To change it, modify `TrimOnAttach`,
+    then detach and reattach the volume. For volumes with Multi-Attach
+    enabled, each attachment has its own `TrimState`. This value isn't
+    returned for unattached volumes.
 
     Valid values:
 
     - `enabled`: The volume reports TRIM support to the operating system.
-
     - `disabled`: The volume does not report TRIM support to the operating
       system.
     """
@@ -5194,15 +5161,15 @@ class AuthorizeSecurityGroupIngressInput(_SerdeShape):
 
     Note:
         Amazon Web Services
-        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4 and
-        IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the CIDR
-        block, Amazon Web Services canonicalizes the CIDR block to
+        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4
+        and IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the
+        CIDR block, Amazon Web Services canonicalizes the CIDR block to
         100.68.0.0/18. Any subsequent DescribeSecurityGroups and
-        DescribeSecurityGroupRules calls will return the canonicalized form of
-        the CIDR block. Additionally, if you attempt to add another rule with
-        the non-canonical form of the CIDR (such as 100.68.0.18/18) and there is
-        already a rule for the canonicalized form of the CIDR block (such as
-        100.68.0.0/18), the API throws an duplicate rule error.
+        DescribeSecurityGroupRules calls will return the canonicalized form
+        of the CIDR block. Additionally, if you attempt to add another rule
+        with the non-canonical form of the CIDR (such as 100.68.0.18/18) and
+        there is already a rule for the canonicalized form of the CIDR block
+        (such as 100.68.0.0/18), the API throws an duplicate rule error.
 
     To specify an IPv6 address range, use IP permissions instead.
 
@@ -5221,8 +5188,8 @@ class AuthorizeSecurityGroupIngressInput(_SerdeShape):
     """The ID of the security group."""
     group_name: str | None = ...
     """
-    [Default VPC] The name of the security group. For security groups for
-    a default VPC you can specify either the ID or the name of the security
+    [Default VPC] The name of the security group. For security groups for a
+    default VPC you can specify either the ID or the name of the security
     group. For security groups for a nondefault VPC, you must specify the ID
     of the security group.
     """
@@ -5288,15 +5255,15 @@ class AuthorizeSecurityGroupIngressInputDict(TypedDict, total=False):
 
     Note:
         Amazon Web Services
-        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4 and
-        IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the CIDR
-        block, Amazon Web Services canonicalizes the CIDR block to
+        [canonicalizes](https://en.wikipedia.org/wiki/Canonicalization) IPv4
+        and IPv6 CIDRs. For example, if you specify 100.68.0.18/18 for the
+        CIDR block, Amazon Web Services canonicalizes the CIDR block to
         100.68.0.0/18. Any subsequent DescribeSecurityGroups and
-        DescribeSecurityGroupRules calls will return the canonicalized form of
-        the CIDR block. Additionally, if you attempt to add another rule with
-        the non-canonical form of the CIDR (such as 100.68.0.18/18) and there is
-        already a rule for the canonicalized form of the CIDR block (such as
-        100.68.0.0/18), the API throws an duplicate rule error.
+        DescribeSecurityGroupRules calls will return the canonicalized form
+        of the CIDR block. Additionally, if you attempt to add another rule
+        with the non-canonical form of the CIDR (such as 100.68.0.18/18) and
+        there is already a rule for the canonicalized form of the CIDR block
+        (such as 100.68.0.0/18), the API throws an duplicate rule error.
 
     To specify an IPv6 address range, use IP permissions instead.
 
@@ -5315,8 +5282,8 @@ class AuthorizeSecurityGroupIngressInputDict(TypedDict, total=False):
     """The ID of the security group."""
     group_name: str | None
     """
-    [Default VPC] The name of the security group. For security groups for
-    a default VPC you can specify either the ID or the name of the security
+    [Default VPC] The name of the security group. For security groups for a
+    default VPC you can specify either the ID or the name of the security
     group. For security groups for a nondefault VPC, you must specify the ID
     of the security group.
     """
@@ -5444,9 +5411,7 @@ class AvailabilityZone(_SerdeShape):
     The name of the zone group. For example:
 
     - Availability Zones - `us-east-1-zg-1`
-
     - Local Zones - `us-west-2-lax-1`
-
     - Wavelength Zones - `us-east-1-wl1-bos-wlz-1`
     """
     network_border_group: str | None = ...
@@ -5648,7 +5613,7 @@ class BareMetal(UnknownEnumMixin, StrEnum):
 class BaselineEbsBandwidthMbps(_SerdeShape):
     """
     The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For
-    more information, see [Amazon EBS--optimized
+    more information, see [Amazon EBS–optimized
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
     in the *Amazon EC2 User Guide*.
     """
@@ -5682,7 +5647,7 @@ class BaselineEbsBandwidthMbpsDict(TypedDict, total=False):
 class BaselineEbsBandwidthMbpsRequest(_SerdeShape):
     """
     The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For
-    more information, see [Amazon EBS--optimized
+    more information, see [Amazon EBS–optimized
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
     in the *Amazon EC2 User Guide*.
     """
@@ -5971,11 +5936,9 @@ class BlockPublicAccessStates(_SerdeShape):
 
     - `off`: VPC BPA is not enabled and traffic is allowed to and from
       internet gateways and egress-only internet gateways in this Region.
-
     - `block-bidirectional`: Block all traffic to and from internet gateways
       and egress-only internet gateways in this Region (except for excluded
       VPCs and subnets).
-
     - `block-ingress`: Block all internet traffic to the VPCs in this Region
       (except for VPCs or subnets which are excluded). Only traffic to and
       from NAT gateways and egress-only internet gateways is allowed because
@@ -6139,25 +6102,18 @@ class ByoipCidr(_SerdeShape):
 
     - `advertised`: The address range is being advertised to the internet by
       Amazon Web Services.
-
     - `deprovisioned`: The address range is deprovisioned.
-
     - `failed-deprovision`: The request to deprovision the address range was
       unsuccessful. Ensure that all EIPs from the range have been
       deallocated and try again.
-
     - `failed-provision`: The request to provision the address range was
       unsuccessful.
-
-    - `pending-deprovision`: You've submitted a request to deprovision an
+    - `pending-deprovision`: You’ve submitted a request to deprovision an
       address range and it's pending.
-
-    - `pending-provision`: You've submitted a request to provision an
+    - `pending-provision`: You’ve submitted a request to provision an
       address range and it's pending.
-
     - `provisioned`: The address range is provisioned and can be advertised.
       The range is not currently advertised.
-
     - `provisioned-not-publicly-advertisable`: The address range is
       provisioned and cannot be advertised.
     """
@@ -6174,14 +6130,12 @@ class ByoipCidr(_SerdeShape):
     following Local Zone network border groups:
 
     - us-east-1-dfw-2
-
     - us-west-2-lax-1
-
     - us-west-2-phx-2
 
     Note:
-        You cannot provision or advertise BYOIPv6 address ranges in Local Zones
-        at this time.
+        You cannot provision or advertise BYOIPv6 address ranges in Local
+        Zones at this time.
     """
     advertisement_type: str | None = ...
     """
@@ -6189,7 +6143,6 @@ class ByoipCidr(_SerdeShape):
 
     - `unicast`: IP is advertised from a single location (regional services
       like EC2)
-
     - `anycast`: IP is advertised from multiple global locations
       simultaneously (global services like CloudFront)
 

@@ -97,9 +97,7 @@ class AttributeDefinition(_SerdeShape):
     The data type for the attribute, where:
 
     - `S` - the attribute is of type String
-
     - `N` - the attribute is of type Number
-
     - `B` - the attribute is of type Binary
     """
 
@@ -113,9 +111,7 @@ class AttributeDefinitionDict(TypedDict, total=False):
     The data type for the attribute, where:
 
     - `S` - the attribute is of type String
-
     - `N` - the attribute is of type Number
-
     - `B` - the attribute is of type Binary
     """
 
@@ -424,19 +420,20 @@ class AttributeValueUpdate(_SerdeShape):
         from the existing attribute.
 
         Note:
-        If you use `ADD` to increment or decrement a number value for an
-        item that doesn't exist before the update, DynamoDB uses 0 as the
-        initial value.
+            If you use `ADD` to increment or decrement a number value for an
+            item that doesn't exist before the update, DynamoDB uses 0 as
+            the initial value.
 
-        In addition, if you use `ADD` to update an existing item, and intend
-        to increment or decrement an attribute value which does not yet
-        exist, DynamoDB uses `0` as the initial value. For example, suppose
-        that the item you want to update does not yet have an attribute
-        named *itemcount*, but you decide to `ADD` the number `3` to this
-        attribute anyway, even though it currently does not exist. DynamoDB
-        will create the *itemcount* attribute, set its initial value to `0`,
-        and finally add `3` to it. The result will be a new *itemcount*
-        attribute in the item, with a value of `3`.
+            In addition, if you use `ADD` to update an existing item, and
+            intend to increment or decrement an attribute value which does
+            not yet exist, DynamoDB uses `0` as the initial value. For
+            example, suppose that the item you want to update does not yet
+            have an attribute named *itemcount*, but you decide to `ADD` the
+            number `3` to this attribute anyway, even though it currently
+            does not exist. DynamoDB will create the *itemcount* attribute,
+            set its initial value to `0`, and finally add `3` to it. The
+            result will be a new *itemcount* attribute in the item, with a
+            value of `3`.
 
       - If the existing data type is a set, and if the `Value` is also a
         set, then the `Value` is added to the existing set. (This is a *set*
@@ -458,9 +455,7 @@ class AttributeValueUpdate(_SerdeShape):
 
     - `PUT` - DynamoDB creates a new item with the specified primary key,
       and then adds the attribute.
-
     - `DELETE` - Nothing happens; there is no attribute to delete.
-
     - `ADD` - DynamoDB creates a new item with the supplied primary key and
       number (or set) for the attribute value. The only data types allowed
       are number, number set, string set or binary set.
@@ -510,19 +505,20 @@ class AttributeValueUpdateDict(TypedDict, total=False):
         from the existing attribute.
 
         Note:
-        If you use `ADD` to increment or decrement a number value for an
-        item that doesn't exist before the update, DynamoDB uses 0 as the
-        initial value.
+            If you use `ADD` to increment or decrement a number value for an
+            item that doesn't exist before the update, DynamoDB uses 0 as
+            the initial value.
 
-        In addition, if you use `ADD` to update an existing item, and intend
-        to increment or decrement an attribute value which does not yet
-        exist, DynamoDB uses `0` as the initial value. For example, suppose
-        that the item you want to update does not yet have an attribute
-        named *itemcount*, but you decide to `ADD` the number `3` to this
-        attribute anyway, even though it currently does not exist. DynamoDB
-        will create the *itemcount* attribute, set its initial value to `0`,
-        and finally add `3` to it. The result will be a new *itemcount*
-        attribute in the item, with a value of `3`.
+            In addition, if you use `ADD` to update an existing item, and
+            intend to increment or decrement an attribute value which does
+            not yet exist, DynamoDB uses `0` as the initial value. For
+            example, suppose that the item you want to update does not yet
+            have an attribute named *itemcount*, but you decide to `ADD` the
+            number `3` to this attribute anyway, even though it currently
+            does not exist. DynamoDB will create the *itemcount* attribute,
+            set its initial value to `0`, and finally add `3` to it. The
+            result will be a new *itemcount* attribute in the item, with a
+            value of `3`.
 
       - If the existing data type is a set, and if the `Value` is also a
         set, then the `Value` is added to the existing set. (This is a *set*
@@ -544,9 +540,7 @@ class AttributeValueUpdateDict(TypedDict, total=False):
 
     - `PUT` - DynamoDB creates a new item with the specified primary key,
       and then adds the attribute.
-
     - `DELETE` - Nothing happens; there is no attribute to delete.
-
     - `ADD` - DynamoDB creates a new item with the supplied primary key and
       number (or set) for the attribute value. The only data types allowed
       are number, number set, string set or binary set.
@@ -667,8 +661,8 @@ class AutoScalingTargetTrackingScalingPolicyConfigurationDescription(_SerdeShape
     """
     Indicates whether scale in by the target tracking policy is disabled. If
     the value is true, scale in is disabled and the target tracking policy
-    won't remove capacity from the scalable resource. Otherwise, scale in
-    is enabled and the target tracking policy can remove capacity from the
+    won't remove capacity from the scalable resource. Otherwise, scale in is
+    enabled and the target tracking policy can remove capacity from the
     scalable resource. The default value is false.
     """
     scale_in_cooldown: int | None = ...
@@ -707,8 +701,8 @@ class AutoScalingTargetTrackingScalingPolicyConfigurationUpdate(_SerdeShape):
     """
     Indicates whether scale in by the target tracking policy is disabled. If
     the value is true, scale in is disabled and the target tracking policy
-    won't remove capacity from the scalable resource. Otherwise, scale in
-    is enabled and the target tracking policy can remove capacity from the
+    won't remove capacity from the scalable resource. Otherwise, scale in is
+    enabled and the target tracking policy can remove capacity from the
     scalable resource. The default value is false.
     """
     scale_in_cooldown: int | None = ...
@@ -739,14 +733,17 @@ class AutoScalingTargetTrackingScalingPolicyConfigurationUpdate(_SerdeShape):
 class AutoScalingTargetTrackingScalingPolicyConfigurationUpdateDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `AutoScalingTargetTrackingScalingPolicyConfigurationUpdate`."""
+    """
+    Dictionary form of
+    `AutoScalingTargetTrackingScalingPolicyConfigurationUpdate`.
+    """
 
     disable_scale_in: bool | None
     """
     Indicates whether scale in by the target tracking policy is disabled. If
     the value is true, scale in is disabled and the target tracking policy
-    won't remove capacity from the scalable resource. Otherwise, scale in
-    is enabled and the target tracking policy can remove capacity from the
+    won't remove capacity from the scalable resource. Otherwise, scale in is
+    enabled and the target tracking policy can remove capacity from the
     scalable resource. The default value is false.
     """
     scale_in_cooldown: int | None
@@ -809,13 +806,11 @@ class BackupDetails(_SerdeShape):
 
     - `USER` - You create and manage these using the on-demand backup
       feature.
-
     - `SYSTEM` - If you delete a table with point-in-time recovery enabled,
       a `SYSTEM` backup is automatically created and is retained for 35 days
       (at no additional cost). System backups allow you to restore the
       deleted table to the state it was in just before the point of
       deletion.
-
     - `AWS_BACKUP` - On-demand backup created by you from Backup service.
     """
     backup_creation_date_time: datetime
@@ -893,13 +888,11 @@ class BackupSummary(_SerdeShape):
 
     - `USER` - You create and manage these using the on-demand backup
       feature.
-
     - `SYSTEM` - If you delete a table with point-in-time recovery enabled,
       a `SYSTEM` backup is automatically created and is retained for 35 days
       (at no additional cost). System backups allow you to restore the
       deleted table to the state it was in just before the point of
       deletion.
-
     - `AWS_BACKUP` - On-demand backup created by you from Backup service.
     """
     backup_size_bytes: int | None = ...
@@ -1008,10 +1001,8 @@ class BatchGetItemInput(_SerdeShape):
 
       - To access an attribute whose name conflicts with a DynamoDB reserved
         word.
-
       - To create a placeholder for repeating occurrences of an attribute
         name in an expression.
-
       - To prevent special characters in an attribute name from being
         misinterpreted in an expression.
 
@@ -1023,7 +1014,7 @@ class BatchGetItemInput(_SerdeShape):
       The name of this attribute conflicts with a reserved word, so it
       cannot be used directly in an expression. (For the complete list of
       reserved words, see [Reserved
-      Words](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html)
+    Words](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html)
       in the *Amazon DynamoDB Developer Guide*). To work around this, you
       could specify the following for `ExpressionAttributeNames`:
 
@@ -1035,12 +1026,13 @@ class BatchGetItemInput(_SerdeShape):
       - `#P = :val`
 
       Note:
-        Tokens that begin with the **:** character are *expression attribute
-        values*, which are placeholders for the actual value at runtime.
+          Tokens that begin with the **:** character are *expression
+          attribute values*, which are placeholders for the actual value at
+          runtime.
 
       For more information about expression attribute names, see [Accessing
       Item
-      Attributes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.AccessingItemAttributes.html)
+    Attributes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.AccessingItemAttributes.html)
       in the *Amazon DynamoDB Developer Guide*.
 
     - `Keys` - An array of primary key attribute values that define specific
@@ -1059,12 +1051,12 @@ class BatchGetItemInput(_SerdeShape):
       in the result.
 
       For more information, see [Accessing Item
-      Attributes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.AccessingItemAttributes.html)
+    Attributes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.AccessingItemAttributes.html)
       in the *Amazon DynamoDB Developer Guide*.
 
     - `AttributesToGet` - This is a legacy parameter. Use
       `ProjectionExpression` instead. For more information, see
-      [AttributesToGet](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.AttributesToGet.html)
+    [AttributesToGet](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.AttributesToGet.html)
       in the *Amazon DynamoDB Developer Guide*.
     """
     return_consumed_capacity: str | None = ...
@@ -1106,10 +1098,8 @@ class BatchGetItemInputDict(TypedDict, total=False):
 
       - To access an attribute whose name conflicts with a DynamoDB reserved
         word.
-
       - To create a placeholder for repeating occurrences of an attribute
         name in an expression.
-
       - To prevent special characters in an attribute name from being
         misinterpreted in an expression.
 
@@ -1121,7 +1111,7 @@ class BatchGetItemInputDict(TypedDict, total=False):
       The name of this attribute conflicts with a reserved word, so it
       cannot be used directly in an expression. (For the complete list of
       reserved words, see [Reserved
-      Words](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html)
+    Words](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReservedWords.html)
       in the *Amazon DynamoDB Developer Guide*). To work around this, you
       could specify the following for `ExpressionAttributeNames`:
 
@@ -1133,12 +1123,13 @@ class BatchGetItemInputDict(TypedDict, total=False):
       - `#P = :val`
 
       Note:
-        Tokens that begin with the **:** character are *expression attribute
-        values*, which are placeholders for the actual value at runtime.
+          Tokens that begin with the **:** character are *expression
+          attribute values*, which are placeholders for the actual value at
+          runtime.
 
       For more information about expression attribute names, see [Accessing
       Item
-      Attributes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.AccessingItemAttributes.html)
+    Attributes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.AccessingItemAttributes.html)
       in the *Amazon DynamoDB Developer Guide*.
 
     - `Keys` - An array of primary key attribute values that define specific
@@ -1157,12 +1148,12 @@ class BatchGetItemInputDict(TypedDict, total=False):
       in the result.
 
       For more information, see [Accessing Item
-      Attributes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.AccessingItemAttributes.html)
+    Attributes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.AccessingItemAttributes.html)
       in the *Amazon DynamoDB Developer Guide*.
 
     - `AttributesToGet` - This is a legacy parameter. Use
       `ProjectionExpression` instead. For more information, see
-      [AttributesToGet](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.AttributesToGet.html)
+    [AttributesToGet](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LegacyConditionalParameters.AttributesToGet.html)
       in the *Amazon DynamoDB Developer Guide*.
     """
     return_consumed_capacity: str | None
@@ -1206,11 +1197,9 @@ class BatchGetItemOutput(_SerdeShape):
 
     - `Keys` - An array of primary key attribute values that define specific
       items in the table.
-
     - `ProjectionExpression` - One or more attributes to be retrieved from
       the table or index. By default, all attributes are returned. If a
       requested attribute is not found, it does not appear in the result.
-
     - `ConsistentRead` - The consistency of a read operation. If set to
       `true`, then a strongly consistent read is used; otherwise, an
       eventually consistent read is used.
@@ -1225,7 +1214,6 @@ class BatchGetItemOutput(_SerdeShape):
     Each element consists of:
 
     - `TableName` - The table that consumed the provisioned throughput.
-
     - `CapacityUnits` - The total number of capacity units consumed.
     """
     response_metadata: ResponseMetadata = ...
@@ -1502,7 +1490,6 @@ class BatchWriteItemOutput(_SerdeShape):
     Each element consists of:
 
     - `TableName` - The table that consumed the provisioned throughput.
-
     - `CapacityUnits` - The total number of capacity units consumed.
 
     If the table has vector indexes, each element also includes a
@@ -1541,7 +1528,6 @@ class BillingModeSummary(_SerdeShape):
 
     - `PROVISIONED` - Sets the read/write capacity mode to `PROVISIONED`. We
       recommend using `PROVISIONED` for predictable workloads.
-
     - `PAY_PER_REQUEST` - Sets the read/write capacity mode to
       `PAY_PER_REQUEST`. We recommend using `PAY_PER_REQUEST` for
       unpredictable workloads.
@@ -1600,9 +1586,9 @@ class BulkOperationDescription(_SerdeShape):
 
     :   The bulk operation failed. DynamoDB might write some items before
         the operation reaches this status. See
-        [FailureCode](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BulkOperationDescription.html#DDB-Type-BulkOperationDescription-FailureCode)
+    [FailureCode](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BulkOperationDescription.html#DDB-Type-BulkOperationDescription-FailureCode)
         and
-        [FailureMessage](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BulkOperationDescription.html#DDB-Type-BulkOperationDescription-FailureMessage)
+    [FailureMessage](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BulkOperationDescription.html#DDB-Type-BulkOperationDescription-FailureMessage)
         for details.
     """
     table_details: list[BulkOperationTableDetail] | None = ...
@@ -1869,7 +1855,7 @@ class Condition(_SerdeShape):
     String value comparisons for greater than, equals, or less than are
     based on ASCII character code values. For example, `a` is greater than
     `A`, and `a` is greater than `B`. For a list of code values, see
-    <http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters>.
+    [http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters](http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters).
 
     For Binary, DynamoDB treats each byte of the binary data as unsigned
     when it compares binary values.
@@ -1881,7 +1867,8 @@ class Condition(_SerdeShape):
 
     The following comparison operators are available:
 
-    `EQ | NE | LE | LT | GE | GT | NOT_NULL | NULL | CONTAINS | NOT_CONTAINS | BEGINS_WITH | IN | BETWEEN`
+    `EQ | NE | LE | LT | GE | GT | NOT_NULL | NULL | CONTAINS | NOT_CONTAINS
+    | BEGINS_WITH | IN | BETWEEN`
 
     The following are descriptions of each comparison operator.
 
@@ -1945,21 +1932,21 @@ class Condition(_SerdeShape):
       data types, including lists and maps.
 
       Note:
-        This operator tests for the existence of an attribute, not its data
-        type. If the data type of attribute \"`a`\" is null, and you evaluate
-        it using `NOT_NULL`, the result is a Boolean `true`. This result is
-        because the attribute \"`a`\" exists; its data type is not relevant to
-        the `NOT_NULL` comparison operator.
+          This operator tests for the existence of an attribute, not its
+          data type. If the data type of attribute "`a`" is null, and you
+          evaluate it using `NOT_NULL`, the result is a Boolean `true`. This
+          result is because the attribute "`a`" exists; its data type is not
+          relevant to the `NOT_NULL` comparison operator.
 
     - `NULL` : The attribute does not exist. `NULL` is supported for all
       data types, including lists and maps.
 
       Note:
-        This operator tests for the nonexistence of an attribute, not its data
-        type. If the data type of attribute \"`a`\" is null, and you evaluate
-        it using `NULL`, the result is a Boolean `false`. This is because the
-        attribute \"`a`\" exists; its data type is not relevant to the `NULL`
-        comparison operator.
+          This operator tests for the nonexistence of an attribute, not its
+          data type. If the data type of attribute "`a`" is null, and you
+          evaluate it using `NULL`, the result is a Boolean `false`. This is
+          because the attribute "`a`" exists; its data type is not relevant
+          to the `NULL` comparison operator.
 
     - `CONTAINS` : Checks for a subsequence, or value in a set.
 
@@ -1969,13 +1956,12 @@ class Condition(_SerdeShape):
       checks for a substring match. If the target attribute of the
       comparison is of type Binary, then the operator looks for a
       subsequence of the target that matches the input. If the target
-      attribute of the comparison is a set (\"`SS`\", \"`NS`\", or
-      \"`BS`\"), then the operator evaluates to true if it finds an exact
-      match with any member of the set.
+      attribute of the comparison is a set ("`SS`", "`NS`", or "`BS`"), then
+      the operator evaluates to true if it finds an exact match with any
+      member of the set.
 
-      CONTAINS is supported for lists: When evaluating \"`a CONTAINS b`\",
-      \"`a`\" can be a list; however, \"`b`\" cannot be a set, a map, or a
-      list.
+      CONTAINS is supported for lists: When evaluating "`a CONTAINS b`",
+      "`a`" can be a list; however, "`b`" cannot be a set, a map, or a list.
 
     - `NOT_CONTAINS` : Checks for absence of a subsequence, or absence of a
       value in a set.
@@ -1986,13 +1972,13 @@ class Condition(_SerdeShape):
       the absence of a substring match. If the target attribute of the
       comparison is Binary, then the operator checks for the absence of a
       subsequence of the target that matches the input. If the target
-      attribute of the comparison is a set (\"`SS`\", \"`NS`\", or
-      \"`BS`\"), then the operator evaluates to true if it *does not* find
-      an exact match with any member of the set.
+      attribute of the comparison is a set ("`SS`", "`NS`", or "`BS`"), then
+      the operator evaluates to true if it *does not* find an exact match
+      with any member of the set.
 
       NOT_CONTAINS is supported for lists: When evaluating
-      \"`a NOT CONTAINS b`\", \"`a`\" can be a list; however, \"`b`\" cannot
-      be a set, a map, or a list.
+      "`a NOT CONTAINS b`", "`a`" can be a list; however, "`b`" cannot be a
+      set, a map, or a list.
 
     - `BEGINS_WITH` : Checks for a prefix.
 
@@ -2040,7 +2026,7 @@ class ConditionDict(TypedDict, total=False):
     String value comparisons for greater than, equals, or less than are
     based on ASCII character code values. For example, `a` is greater than
     `A`, and `a` is greater than `B`. For a list of code values, see
-    <http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters>.
+    [http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters](http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters).
 
     For Binary, DynamoDB treats each byte of the binary data as unsigned
     when it compares binary values.
@@ -2052,7 +2038,8 @@ class ConditionDict(TypedDict, total=False):
 
     The following comparison operators are available:
 
-    `EQ | NE | LE | LT | GE | GT | NOT_NULL | NULL | CONTAINS | NOT_CONTAINS | BEGINS_WITH | IN | BETWEEN`
+    `EQ | NE | LE | LT | GE | GT | NOT_NULL | NULL | CONTAINS | NOT_CONTAINS
+    | BEGINS_WITH | IN | BETWEEN`
 
     The following are descriptions of each comparison operator.
 
@@ -2116,21 +2103,21 @@ class ConditionDict(TypedDict, total=False):
       data types, including lists and maps.
 
       Note:
-        This operator tests for the existence of an attribute, not its data
-        type. If the data type of attribute \"`a`\" is null, and you evaluate
-        it using `NOT_NULL`, the result is a Boolean `true`. This result is
-        because the attribute \"`a`\" exists; its data type is not relevant to
-        the `NOT_NULL` comparison operator.
+          This operator tests for the existence of an attribute, not its
+          data type. If the data type of attribute "`a`" is null, and you
+          evaluate it using `NOT_NULL`, the result is a Boolean `true`. This
+          result is because the attribute "`a`" exists; its data type is not
+          relevant to the `NOT_NULL` comparison operator.
 
     - `NULL` : The attribute does not exist. `NULL` is supported for all
       data types, including lists and maps.
 
       Note:
-        This operator tests for the nonexistence of an attribute, not its data
-        type. If the data type of attribute \"`a`\" is null, and you evaluate
-        it using `NULL`, the result is a Boolean `false`. This is because the
-        attribute \"`a`\" exists; its data type is not relevant to the `NULL`
-        comparison operator.
+          This operator tests for the nonexistence of an attribute, not its
+          data type. If the data type of attribute "`a`" is null, and you
+          evaluate it using `NULL`, the result is a Boolean `false`. This is
+          because the attribute "`a`" exists; its data type is not relevant
+          to the `NULL` comparison operator.
 
     - `CONTAINS` : Checks for a subsequence, or value in a set.
 
@@ -2140,13 +2127,12 @@ class ConditionDict(TypedDict, total=False):
       checks for a substring match. If the target attribute of the
       comparison is of type Binary, then the operator looks for a
       subsequence of the target that matches the input. If the target
-      attribute of the comparison is a set (\"`SS`\", \"`NS`\", or
-      \"`BS`\"), then the operator evaluates to true if it finds an exact
-      match with any member of the set.
+      attribute of the comparison is a set ("`SS`", "`NS`", or "`BS`"), then
+      the operator evaluates to true if it finds an exact match with any
+      member of the set.
 
-      CONTAINS is supported for lists: When evaluating \"`a CONTAINS b`\",
-      \"`a`\" can be a list; however, \"`b`\" cannot be a set, a map, or a
-      list.
+      CONTAINS is supported for lists: When evaluating "`a CONTAINS b`",
+      "`a`" can be a list; however, "`b`" cannot be a set, a map, or a list.
 
     - `NOT_CONTAINS` : Checks for absence of a subsequence, or absence of a
       value in a set.
@@ -2157,13 +2143,13 @@ class ConditionDict(TypedDict, total=False):
       the absence of a substring match. If the target attribute of the
       comparison is Binary, then the operator checks for the absence of a
       subsequence of the target that matches the input. If the target
-      attribute of the comparison is a set (\"`SS`\", \"`NS`\", or
-      \"`BS`\"), then the operator evaluates to true if it *does not* find
-      an exact match with any member of the set.
+      attribute of the comparison is a set ("`SS`", "`NS`", or "`BS`"), then
+      the operator evaluates to true if it *does not* find an exact match
+      with any member of the set.
 
       NOT_CONTAINS is supported for lists: When evaluating
-      \"`a NOT CONTAINS b`\", \"`a`\" can be a list; however, \"`b`\" cannot
-      be a set, a map, or a list.
+      "`a NOT CONTAINS b`", "`a`" can be a list; however, "`b`" cannot be a
+      set, a map, or a list.
 
     - `BEGINS_WITH` : Checks for a prefix.
 
@@ -2320,8 +2306,8 @@ class ConsumedCapacity(_SerdeShape):
     table_name: str | None = ...
     """
     The name of the table that was affected by the operation. If you had
-    specified the Amazon Resource Name (ARN) of a table in the input,
-    you'll see the table ARN in the response.
+    specified the Amazon Resource Name (ARN) of a table in the input, you'll
+    see the table ARN in the response.
     """
     capacity_units: float | None = ...
     """The total number of capacity units consumed by the operation."""
@@ -2587,10 +2573,8 @@ class CreateGlobalTableWitnessGroupMemberAction(_SerdeShape):
     the replicas and within the same Region set:
 
     - US Region set: US East (N. Virginia), US East (Ohio), US West (Oregon)
-
     - EU Region set: Europe (Ireland), Europe (London), Europe (Paris),
       Europe (Frankfurt)
-
     - AP Region set: Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia
       Pacific (Osaka)
     """
@@ -2605,10 +2589,8 @@ class CreateGlobalTableWitnessGroupMemberActionDict(TypedDict, total=False):
     the replicas and within the same Region set:
 
     - US Region set: US East (N. Virginia), US East (Ohio), US West (Oregon)
-
     - EU Region set: Europe (Ireland), Europe (London), Europe (Paris),
       Europe (Frankfurt)
-
     - AP Region set: Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia
       Pacific (Osaka)
     """
@@ -2726,19 +2708,18 @@ class CreateTableInput(_SerdeShape):
     - `KeyType` - The role that the key attribute will assume:
 
       - `HASH` - partition key
-
       - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from the DynamoDB usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from the DynamoDB usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
 
     For a simple primary key (partition key), you must provide exactly one
     element with a `KeyType` of `HASH`.
@@ -2776,11 +2757,9 @@ class CreateTableInput(_SerdeShape):
 
         - `KEYS_ONLY` - Only the index and primary keys are projected into
           the index.
-
         - `INCLUDE` - Only the specified table attributes are projected into
           the index. The list of projected attributes is in
           `NonKeyAttributes`.
-
         - `ALL` - All of the table attributes are projected into the index.
 
       - `NonKeyAttributes` - A list of one or more non-key attribute names
@@ -2815,11 +2794,9 @@ class CreateTableInput(_SerdeShape):
 
         - `KEYS_ONLY` - Only the index and primary keys are projected into
           the index.
-
         - `INCLUDE` - Only the specified table attributes are projected into
           the index. The list of projected attributes is in
           `NonKeyAttributes`.
-
         - `ALL` - All of the table attributes are projected into the index.
 
       - `NonKeyAttributes` - A list of one or more non-key attribute names
@@ -2843,13 +2820,12 @@ class CreateTableInput(_SerdeShape):
     - `PAY_PER_REQUEST` - We recommend using `PAY_PER_REQUEST` for most
       DynamoDB workloads. `PAY_PER_REQUEST` sets the billing mode to
       [On-demand capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
-
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
     - `PROVISIONED` - We recommend using `PROVISIONED` for steady workloads
       with predictable growth where capacity requirements can be reliably
       forecasted. `PROVISIONED` sets the billing mode to [Provisioned
       capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
     """
     provisioned_throughput: ProvisionedThroughput | None = ...
     """
@@ -2874,18 +2850,15 @@ class CreateTableInput(_SerdeShape):
       (true) or disabled (false).
 
     - `StreamViewType` - When an item in the table is modified,
-      `StreamViewType` determines what information is written to the
-      table's stream. Valid values for `StreamViewType` are:
+      `StreamViewType` determines what information is written to the table's
+      stream. Valid values for `StreamViewType` are:
 
       - `KEYS_ONLY` - Only the key attributes of the modified item are
         written to the stream.
-
       - `NEW_IMAGE` - The entire item, as it appears after it was modified,
         is written to the stream.
-
       - `OLD_IMAGE` - The entire item, as it appeared before it was
         modified, is written to the stream.
-
       - `NEW_AND_OLD_IMAGES` - Both the new and the old item images of the
         item are written to the stream.
     """
@@ -2928,8 +2901,8 @@ class CreateTableInput(_SerdeShape):
 
     Note:
         You need to specify the `CreateTable` and `PutResourcePolicy` IAM
-        actions for authorizing a user to create a table with a resource-based
-        policy.
+        actions for authorizing a user to create a table with a
+        resource-based policy.
     """
     on_demand_throughput: OnDemandThroughput | None = ...
     """
@@ -2957,22 +2930,17 @@ class CreateTableInput(_SerdeShape):
 
     - `IndexName` - The name of the vector index. Must be unique within the
       table.
-
     - `VectorAttribute` - The attribute that contains vector embeddings. If
       multiple vector indexes reference the same attribute, they must all
       use the same number of dimensions.
-
     - `Dimensions` - The number of dimensions in each vector.
-
     - `DistanceFunction` - The distance function used to calculate
       similarity. Valid values: `COSINE`, `EUCLIDEAN`, `DOT_PRODUCT`.
-
     - `Projection` - Specifies attributes that are copied (projected) from
       the table into the vector index. The total number of projected non-key
       attributes is shared across the vector attribute (counts as 1) and
       `INLINE_FILTER` search schema elements (each counts as 1). `HASH`
       search schema elements do not count toward this limit.
-
     - `SearchSchema` - (Optional) Defines the partition key (`HASH`) and
       inline filter (`INLINE_FILTER`) attributes for the vector index.
     """
@@ -3007,19 +2975,18 @@ class CreateTableInputDict(TypedDict, total=False):
     - `KeyType` - The role that the key attribute will assume:
 
       - `HASH` - partition key
-
       - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from the DynamoDB usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from the DynamoDB usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
 
     For a simple primary key (partition key), you must provide exactly one
     element with a `KeyType` of `HASH`.
@@ -3059,11 +3026,9 @@ class CreateTableInputDict(TypedDict, total=False):
 
         - `KEYS_ONLY` - Only the index and primary keys are projected into
           the index.
-
         - `INCLUDE` - Only the specified table attributes are projected into
           the index. The list of projected attributes is in
           `NonKeyAttributes`.
-
         - `ALL` - All of the table attributes are projected into the index.
 
       - `NonKeyAttributes` - A list of one or more non-key attribute names
@@ -3100,11 +3065,9 @@ class CreateTableInputDict(TypedDict, total=False):
 
         - `KEYS_ONLY` - Only the index and primary keys are projected into
           the index.
-
         - `INCLUDE` - Only the specified table attributes are projected into
           the index. The list of projected attributes is in
           `NonKeyAttributes`.
-
         - `ALL` - All of the table attributes are projected into the index.
 
       - `NonKeyAttributes` - A list of one or more non-key attribute names
@@ -3128,13 +3091,12 @@ class CreateTableInputDict(TypedDict, total=False):
     - `PAY_PER_REQUEST` - We recommend using `PAY_PER_REQUEST` for most
       DynamoDB workloads. `PAY_PER_REQUEST` sets the billing mode to
       [On-demand capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
-
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html).
     - `PROVISIONED` - We recommend using `PROVISIONED` for steady workloads
       with predictable growth where capacity requirements can be reliably
       forecasted. `PROVISIONED` sets the billing mode to [Provisioned
       capacity
-      mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
+    mode](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html).
     """
     provisioned_throughput: ProvisionedThroughput | ProvisionedThroughputDict | None
     """
@@ -3159,18 +3121,15 @@ class CreateTableInputDict(TypedDict, total=False):
       (true) or disabled (false).
 
     - `StreamViewType` - When an item in the table is modified,
-      `StreamViewType` determines what information is written to the
-      table's stream. Valid values for `StreamViewType` are:
+      `StreamViewType` determines what information is written to the table's
+      stream. Valid values for `StreamViewType` are:
 
       - `KEYS_ONLY` - Only the key attributes of the modified item are
         written to the stream.
-
       - `NEW_IMAGE` - The entire item, as it appears after it was modified,
         is written to the stream.
-
       - `OLD_IMAGE` - The entire item, as it appeared before it was
         modified, is written to the stream.
-
       - `NEW_AND_OLD_IMAGES` - Both the new and the old item images of the
         item are written to the stream.
     """
@@ -3213,8 +3172,8 @@ class CreateTableInputDict(TypedDict, total=False):
 
     Note:
         You need to specify the `CreateTable` and `PutResourcePolicy` IAM
-        actions for authorizing a user to create a table with a resource-based
-        policy.
+        actions for authorizing a user to create a table with a
+        resource-based policy.
     """
     on_demand_throughput: OnDemandThroughput | OnDemandThroughputDict | None
     """
@@ -3242,22 +3201,17 @@ class CreateTableInputDict(TypedDict, total=False):
 
     - `IndexName` - The name of the vector index. Must be unique within the
       table.
-
     - `VectorAttribute` - The attribute that contains vector embeddings. If
       multiple vector indexes reference the same attribute, they must all
       use the same number of dimensions.
-
     - `Dimensions` - The number of dimensions in each vector.
-
     - `DistanceFunction` - The distance function used to calculate
       similarity. Valid values: `COSINE`, `EUCLIDEAN`, `DOT_PRODUCT`.
-
     - `Projection` - Specifies attributes that are copied (projected) from
       the table into the vector index. The total number of projected non-key
       attributes is shared across the vector attribute (counts as 1) and
       `INLINE_FILTER` search schema elements (each counts as 1). `HASH`
       search schema elements do not count toward this limit.
-
     - `SearchSchema` - (Optional) Defines the partition key (`HASH`) and
       inline filter (`INLINE_FILTER`) attributes for the vector index.
     """
@@ -3531,7 +3485,6 @@ class DeleteItemInput(_SerdeShape):
     - `NONE` - If `ReturnValues` is not specified, or if its value is
       `NONE`, then nothing is returned. (This setting is the default for
       `ReturnValues`.)
-
     - `ALL_OLD` - The content of the old item is returned.
 
     There is no additional cost associated with requesting a return value
@@ -3540,8 +3493,8 @@ class DeleteItemInput(_SerdeShape):
 
     Note:
         The `ReturnValues` parameter is used by several DynamoDB operations;
-        however, `DeleteItem` does not recognize any values other than `NONE` or
-        `ALL_OLD`.
+        however, `DeleteItem` does not recognize any values other than
+        `NONE` or `ALL_OLD`.
     """
     return_consumed_capacity: str | None = ...
     """
@@ -3576,7 +3529,8 @@ class DeleteItemInput(_SerdeShape):
     An expression can contain any of the following:
 
     - Functions:
-      `attribute_exists | attribute_not_exists | attribute_type | contains | begins_with | size`
+      `attribute_exists | attribute_not_exists | attribute_type | contains |
+    begins_with | size`
 
       These function names are case-sensitive.
 
@@ -3595,10 +3549,8 @@ class DeleteItemInput(_SerdeShape):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -3641,7 +3593,8 @@ class DeleteItemInput(_SerdeShape):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -3702,7 +3655,6 @@ class DeleteItemInputDict(TypedDict, total=False):
     - `NONE` - If `ReturnValues` is not specified, or if its value is
       `NONE`, then nothing is returned. (This setting is the default for
       `ReturnValues`.)
-
     - `ALL_OLD` - The content of the old item is returned.
 
     There is no additional cost associated with requesting a return value
@@ -3711,8 +3663,8 @@ class DeleteItemInputDict(TypedDict, total=False):
 
     Note:
         The `ReturnValues` parameter is used by several DynamoDB operations;
-        however, `DeleteItem` does not recognize any values other than `NONE` or
-        `ALL_OLD`.
+        however, `DeleteItem` does not recognize any values other than
+        `NONE` or `ALL_OLD`.
     """
     return_consumed_capacity: str | None
     """
@@ -3747,7 +3699,8 @@ class DeleteItemInputDict(TypedDict, total=False):
     An expression can contain any of the following:
 
     - Functions:
-      `attribute_exists | attribute_not_exists | attribute_type | contains | begins_with | size`
+      `attribute_exists | attribute_not_exists | attribute_type | contains |
+    begins_with | size`
 
       These function names are case-sensitive.
 
@@ -3766,10 +3719,8 @@ class DeleteItemInputDict(TypedDict, total=False):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -3814,7 +3765,8 @@ class DeleteItemInputDict(TypedDict, total=False):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -3987,9 +3939,8 @@ class DeleteResourcePolicyOutput(_SerdeShape):
 
     revision_id: str | None = ...
     """
-    A unique string that represents the revision ID of the policy. If
-    you're comparing revision IDs, make sure to always use string
-    comparison logic.
+    A unique string that represents the revision ID of the policy. If you're
+    comparing revision IDs, make sure to always use string comparison logic.
 
     This value will be empty if you make a request against a resource
     without a policy.
@@ -4191,13 +4142,10 @@ class DescribeContributorInsightsOutput(_SerdeShape):
       Insights rule limit reached. Please disable Contributor Insights for
       other tables/indexes OR disable Contributor Insights rules before
       retrying.
-
     - AccessDeniedException - Amazon CloudWatch Contributor Insights rules
       cannot be modified due to insufficient permissions.
-
     - AccessDeniedException - Failed to create service-linked role for
       Contributor Insights due to insufficient permissions.
-
     - InternalServerError - Failed to create Amazon CloudWatch Contributor
       Insights rules. Please retry request.
     """
@@ -4524,7 +4472,6 @@ class DescribeTimeToLiveOutput(_SerdeShape):
     """Dataclass for DescribeTimeToLiveOutput structure."""
 
     time_to_live_description: TimeToLiveDescription | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -4906,10 +4853,10 @@ class ExecuteStatementOutput(_SerdeShape):
     The primary key of the item where the operation stopped, inclusive of
     the previous result set. Use this value to start a new operation,
     excluding this value in the new request. If `LastEvaluatedKey` is empty,
-    then the \"last page\" of results has been processed and there is no
-    more data to be retrieved. If `LastEvaluatedKey` is not empty, it does
-    not necessarily mean that there is more data in the result set. The only
-    way to know when you have reached the end of the result set is when
+    then the "last page" of results has been processed and there is no more
+    data to be retrieved. If `LastEvaluatedKey` is not empty, it does not
+    necessarily mean that there is more data in the result set. The only way
+    to know when you have reached the end of the result set is when
     `LastEvaluatedKey` is empty.
     """
     response_metadata: ResponseMetadata = ...
@@ -4999,7 +4946,6 @@ class ExpectedAttributeValue(_SerdeShape):
       against an attribute. Use `ComparisonOperator` to specify how you want
       to perform the comparison. If the comparison evaluates to true, then
       the conditional operation succeeds.
-
     - Use `Value` to specify a value that DynamoDB will compare against an
       attribute. If the values match, then `ExpectedAttributeValue`
       evaluates to true and the conditional operation succeeds. Optionally,
@@ -5033,7 +4979,6 @@ class ExpectedAttributeValue(_SerdeShape):
       value already exists in the table. If it is found, then the operation
       succeeds. If it is not found, the operation fails with a
       `ConditionCheckFailedException`.
-
     - If `Exists` is `false`, DynamoDB assumes that the attribute value does
       not exist in the table. If in fact the value does not exist, then the
       assumption is valid and the operation succeeds. If the value is found,
@@ -5048,7 +4993,6 @@ class ExpectedAttributeValue(_SerdeShape):
 
     - `Exists` is `true` but there is no `Value` to check. (You expect a
       value to exist, but don't specify what that value is.)
-
     - `Exists` is `false` but you also provide a `Value`. (You cannot expect
       an attribute to have a value, while also expecting it not to exist.)
     """
@@ -5059,7 +5003,8 @@ class ExpectedAttributeValue(_SerdeShape):
 
     The following comparison operators are available:
 
-    `EQ | NE | LE | LT | GE | GT | NOT_NULL | NULL | CONTAINS | NOT_CONTAINS | BEGINS_WITH | IN | BETWEEN`
+    `EQ | NE | LE | LT | GE | GT | NOT_NULL | NULL | CONTAINS | NOT_CONTAINS
+    | BEGINS_WITH | IN | BETWEEN`
 
     The following are descriptions of each comparison operator.
 
@@ -5123,21 +5068,21 @@ class ExpectedAttributeValue(_SerdeShape):
       data types, including lists and maps.
 
       Note:
-        This operator tests for the existence of an attribute, not its data
-        type. If the data type of attribute \"`a`\" is null, and you evaluate
-        it using `NOT_NULL`, the result is a Boolean `true`. This result is
-        because the attribute \"`a`\" exists; its data type is not relevant to
-        the `NOT_NULL` comparison operator.
+          This operator tests for the existence of an attribute, not its
+          data type. If the data type of attribute "`a`" is null, and you
+          evaluate it using `NOT_NULL`, the result is a Boolean `true`. This
+          result is because the attribute "`a`" exists; its data type is not
+          relevant to the `NOT_NULL` comparison operator.
 
     - `NULL` : The attribute does not exist. `NULL` is supported for all
       data types, including lists and maps.
 
       Note:
-        This operator tests for the nonexistence of an attribute, not its data
-        type. If the data type of attribute \"`a`\" is null, and you evaluate
-        it using `NULL`, the result is a Boolean `false`. This is because the
-        attribute \"`a`\" exists; its data type is not relevant to the `NULL`
-        comparison operator.
+          This operator tests for the nonexistence of an attribute, not its
+          data type. If the data type of attribute "`a`" is null, and you
+          evaluate it using `NULL`, the result is a Boolean `false`. This is
+          because the attribute "`a`" exists; its data type is not relevant
+          to the `NULL` comparison operator.
 
     - `CONTAINS` : Checks for a subsequence, or value in a set.
 
@@ -5147,13 +5092,12 @@ class ExpectedAttributeValue(_SerdeShape):
       checks for a substring match. If the target attribute of the
       comparison is of type Binary, then the operator looks for a
       subsequence of the target that matches the input. If the target
-      attribute of the comparison is a set (\"`SS`\", \"`NS`\", or
-      \"`BS`\"), then the operator evaluates to true if it finds an exact
-      match with any member of the set.
+      attribute of the comparison is a set ("`SS`", "`NS`", or "`BS`"), then
+      the operator evaluates to true if it finds an exact match with any
+      member of the set.
 
-      CONTAINS is supported for lists: When evaluating \"`a CONTAINS b`\",
-      \"`a`\" can be a list; however, \"`b`\" cannot be a set, a map, or a
-      list.
+      CONTAINS is supported for lists: When evaluating "`a CONTAINS b`",
+      "`a`" can be a list; however, "`b`" cannot be a set, a map, or a list.
 
     - `NOT_CONTAINS` : Checks for absence of a subsequence, or absence of a
       value in a set.
@@ -5164,13 +5108,13 @@ class ExpectedAttributeValue(_SerdeShape):
       the absence of a substring match. If the target attribute of the
       comparison is Binary, then the operator checks for the absence of a
       subsequence of the target that matches the input. If the target
-      attribute of the comparison is a set (\"`SS`\", \"`NS`\", or
-      \"`BS`\"), then the operator evaluates to true if it *does not* find
-      an exact match with any member of the set.
+      attribute of the comparison is a set ("`SS`", "`NS`", or "`BS`"), then
+      the operator evaluates to true if it *does not* find an exact match
+      with any member of the set.
 
       NOT_CONTAINS is supported for lists: When evaluating
-      \"`a NOT CONTAINS b`\", \"`a`\" can be a list; however, \"`b`\" cannot
-      be a set, a map, or a list.
+      "`a NOT CONTAINS b`", "`a`" can be a list; however, "`b`" cannot be a
+      set, a map, or a list.
 
     - `BEGINS_WITH` : Checks for a prefix.
 
@@ -5209,7 +5153,7 @@ class ExpectedAttributeValue(_SerdeShape):
     String value comparisons for greater than, equals, or less than are
     based on ASCII character code values. For example, `a` is greater than
     `A`, and `a` is greater than `B`. For a list of code values, see
-    <http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters>.
+    [http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters](http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters).
 
     For Binary, DynamoDB treats each byte of the binary data as unsigned
     when it compares binary values.
@@ -5242,7 +5186,6 @@ class ExpectedAttributeValueDict(TypedDict, total=False):
       value already exists in the table. If it is found, then the operation
       succeeds. If it is not found, the operation fails with a
       `ConditionCheckFailedException`.
-
     - If `Exists` is `false`, DynamoDB assumes that the attribute value does
       not exist in the table. If in fact the value does not exist, then the
       assumption is valid and the operation succeeds. If the value is found,
@@ -5257,7 +5200,6 @@ class ExpectedAttributeValueDict(TypedDict, total=False):
 
     - `Exists` is `true` but there is no `Value` to check. (You expect a
       value to exist, but don't specify what that value is.)
-
     - `Exists` is `false` but you also provide a `Value`. (You cannot expect
       an attribute to have a value, while also expecting it not to exist.)
     """
@@ -5268,7 +5210,8 @@ class ExpectedAttributeValueDict(TypedDict, total=False):
 
     The following comparison operators are available:
 
-    `EQ | NE | LE | LT | GE | GT | NOT_NULL | NULL | CONTAINS | NOT_CONTAINS | BEGINS_WITH | IN | BETWEEN`
+    `EQ | NE | LE | LT | GE | GT | NOT_NULL | NULL | CONTAINS | NOT_CONTAINS
+    | BEGINS_WITH | IN | BETWEEN`
 
     The following are descriptions of each comparison operator.
 
@@ -5332,21 +5275,21 @@ class ExpectedAttributeValueDict(TypedDict, total=False):
       data types, including lists and maps.
 
       Note:
-        This operator tests for the existence of an attribute, not its data
-        type. If the data type of attribute \"`a`\" is null, and you evaluate
-        it using `NOT_NULL`, the result is a Boolean `true`. This result is
-        because the attribute \"`a`\" exists; its data type is not relevant to
-        the `NOT_NULL` comparison operator.
+          This operator tests for the existence of an attribute, not its
+          data type. If the data type of attribute "`a`" is null, and you
+          evaluate it using `NOT_NULL`, the result is a Boolean `true`. This
+          result is because the attribute "`a`" exists; its data type is not
+          relevant to the `NOT_NULL` comparison operator.
 
     - `NULL` : The attribute does not exist. `NULL` is supported for all
       data types, including lists and maps.
 
       Note:
-        This operator tests for the nonexistence of an attribute, not its data
-        type. If the data type of attribute \"`a`\" is null, and you evaluate
-        it using `NULL`, the result is a Boolean `false`. This is because the
-        attribute \"`a`\" exists; its data type is not relevant to the `NULL`
-        comparison operator.
+          This operator tests for the nonexistence of an attribute, not its
+          data type. If the data type of attribute "`a`" is null, and you
+          evaluate it using `NULL`, the result is a Boolean `false`. This is
+          because the attribute "`a`" exists; its data type is not relevant
+          to the `NULL` comparison operator.
 
     - `CONTAINS` : Checks for a subsequence, or value in a set.
 
@@ -5356,13 +5299,12 @@ class ExpectedAttributeValueDict(TypedDict, total=False):
       checks for a substring match. If the target attribute of the
       comparison is of type Binary, then the operator looks for a
       subsequence of the target that matches the input. If the target
-      attribute of the comparison is a set (\"`SS`\", \"`NS`\", or
-      \"`BS`\"), then the operator evaluates to true if it finds an exact
-      match with any member of the set.
+      attribute of the comparison is a set ("`SS`", "`NS`", or "`BS`"), then
+      the operator evaluates to true if it finds an exact match with any
+      member of the set.
 
-      CONTAINS is supported for lists: When evaluating \"`a CONTAINS b`\",
-      \"`a`\" can be a list; however, \"`b`\" cannot be a set, a map, or a
-      list.
+      CONTAINS is supported for lists: When evaluating "`a CONTAINS b`",
+      "`a`" can be a list; however, "`b`" cannot be a set, a map, or a list.
 
     - `NOT_CONTAINS` : Checks for absence of a subsequence, or absence of a
       value in a set.
@@ -5373,13 +5315,13 @@ class ExpectedAttributeValueDict(TypedDict, total=False):
       the absence of a substring match. If the target attribute of the
       comparison is Binary, then the operator checks for the absence of a
       subsequence of the target that matches the input. If the target
-      attribute of the comparison is a set (\"`SS`\", \"`NS`\", or
-      \"`BS`\"), then the operator evaluates to true if it *does not* find
-      an exact match with any member of the set.
+      attribute of the comparison is a set ("`SS`", "`NS`", or "`BS`"), then
+      the operator evaluates to true if it *does not* find an exact match
+      with any member of the set.
 
       NOT_CONTAINS is supported for lists: When evaluating
-      \"`a NOT CONTAINS b`\", \"`a`\" can be a list; however, \"`b`\" cannot
-      be a set, a map, or a list.
+      "`a NOT CONTAINS b`", "`a`" can be a list; however, "`b`" cannot be a
+      set, a map, or a list.
 
     - `BEGINS_WITH` : Checks for a prefix.
 
@@ -5418,7 +5360,7 @@ class ExpectedAttributeValueDict(TypedDict, total=False):
     String value comparisons for greater than, equals, or less than are
     based on ASCII character code values. For example, `a` is greater than
     `A`, and `a` is greater than `B`. For a list of code values, see
-    <http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters>.
+    [http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters](http://en.wikipedia.org/wiki/ASCII#ASCII_printable_characters).
 
     For Binary, DynamoDB treats each byte of the binary data as unsigned
     when it compares binary values.
@@ -5487,7 +5429,6 @@ class ExportDescription(_SerdeShape):
     values for `S3SseAlgorithm` are:
 
     - `AES256` - server-side encryption with Amazon S3 managed keys
-
     - `KMS` - server-side encryption with KMS managed keys
     """
     s3_sse_kms_key_id: str | None = ...
@@ -5601,8 +5542,8 @@ class ExportTableToPointInTimeInput(_SerdeShape):
     export will be stored in.
 
     Note:
-        S3BucketOwner is a required parameter when exporting to a S3 bucket in
-        another account.
+        S3BucketOwner is a required parameter when exporting to a S3 bucket
+        in another account.
     """
     s3_prefix: str | None = ...
     """
@@ -5615,7 +5556,6 @@ class ExportTableToPointInTimeInput(_SerdeShape):
     Valid values for `S3SseAlgorithm` are:
 
     - `AES256` - server-side encryption with Amazon S3 managed keys
-
     - `KMS` - server-side encryption with KMS managed keys
     """
     s3_sse_kms_key_id: str | None = ...
@@ -5684,8 +5624,8 @@ class ExportTableToPointInTimeInputDict(TypedDict, total=False):
     export will be stored in.
 
     Note:
-        S3BucketOwner is a required parameter when exporting to a S3 bucket in
-        another account.
+        S3BucketOwner is a required parameter when exporting to a S3 bucket
+        in another account.
     """
     s3_prefix: str | None
     """
@@ -5698,7 +5638,6 @@ class ExportTableToPointInTimeInputDict(TypedDict, total=False):
     Valid values for `S3SseAlgorithm` are:
 
     - `AES256` - server-side encryption with Amazon S3 managed keys
-
     - `KMS` - server-side encryption with KMS managed keys
     """
     s3_sse_kms_key_id: str | None
@@ -5767,8 +5706,8 @@ class FailureException(_SerdeShape):
 class FilterSpecification(_SerdeShape):
     """
     Contains the filter criteria used to limit which items are included in
-    an export. If you don't include this parameter, all items and
-    attributes are exported.
+    an export. If you don't include this parameter, all items and attributes
+    are exported.
     """
 
     filter_expression: str | None = ...
@@ -5983,10 +5922,8 @@ class GetItemInput(_SerdeShape):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -6088,10 +6025,8 @@ class GetItemInputDict(TypedDict, total=False):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -6183,9 +6118,8 @@ class GetResourcePolicyOutput(_SerdeShape):
     """
     revision_id: str | None = ...
     """
-    A unique string that represents the revision ID of the policy. If
-    you're comparing revision IDs, make sure to always use string
-    comparison logic.
+    A unique string that represents the revision ID of the policy. If you're
+    comparing revision IDs, make sure to always use string comparison logic.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -6210,19 +6144,18 @@ class GlobalSecondaryIndex(_SerdeShape):
     one or more pairs of attribute names and key types:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
     projection: Projection
     """
@@ -6271,19 +6204,18 @@ class GlobalSecondaryIndexDict(TypedDict, total=False):
     one or more pairs of attribute names and key types:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
     projection: Required[Projection | ProjectionDict]
     """
@@ -6360,19 +6292,18 @@ class GlobalSecondaryIndexDescription(_SerdeShape):
     one or more pairs of attribute names and key types:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
     projection: Projection | None = ...
     """
@@ -6385,11 +6316,8 @@ class GlobalSecondaryIndexDescription(_SerdeShape):
     The current state of the global secondary index:
 
     - `CREATING` - The index is being created.
-
     - `UPDATING` - The index is being updated.
-
     - `DELETING` - The index is being deleted.
-
     - `ACTIVE` - The index is ready for use.
     """
     backfilling: bool | None = ...
@@ -6408,7 +6336,8 @@ class GlobalSecondaryIndexDescription(_SerdeShape):
 
     Note:
         For indexes that were created during a `CreateTable` operation, the
-        `Backfilling` attribute does not appear in the `DescribeTable` output.
+        `Backfilling` attribute does not appear in the `DescribeTable`
+        output.
     """
     provisioned_throughput: ProvisionedThroughputDescription | None = ...
     """
@@ -6461,19 +6390,18 @@ class GlobalSecondaryIndexInfo(_SerdeShape):
     one or more pairs of attribute names and key types:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
     projection: Projection | None = ...
     """
@@ -6499,10 +6427,8 @@ class GlobalSecondaryIndexUpdate(_SerdeShape):
     Represents one of the following:
 
     - A new global secondary index to be added to an existing table.
-
     - New provisioned throughput parameters for an existing global secondary
       index.
-
     - An existing global secondary index to be removed from an existing
       table.
     """
@@ -6518,13 +6444,9 @@ class GlobalSecondaryIndexUpdate(_SerdeShape):
     existing table:
 
     - `IndexName `
-
     - `KeySchema `
-
     - `AttributeDefinitions `
-
     - `Projection `
-
     - `ProvisionedThroughput `
     """
     delete: DeleteGlobalSecondaryIndexAction | None = ...
@@ -6548,13 +6470,9 @@ class GlobalSecondaryIndexUpdateDict(TypedDict, total=False):
     existing table:
 
     - `IndexName `
-
     - `KeySchema `
-
     - `AttributeDefinitions `
-
     - `Projection `
-
     - `ProvisionedThroughput `
     """
     delete: (
@@ -6621,11 +6539,8 @@ class GlobalTableDescription(_SerdeShape):
     The current state of the global table:
 
     - `CREATING` - The global table is being created.
-
     - `UPDATING` - The global table is being updated.
-
     - `DELETING` - The global table is being deleted.
-
     - `ACTIVE` - The global table is ready for use.
     """
     global_table_name: str | None = ...
@@ -6718,7 +6633,6 @@ class GlobalTableWitnessGroupUpdate(_SerdeShape):
     Represents one of the following:
 
     - A new witness to be added to a new global table.
-
     - An existing witness to be removed from an existing global table.
 
     You can configure one witness per MRSC global table.
@@ -7146,8 +7060,8 @@ class InputS3Configuration(_SerdeShape):
     requester.
 
     Note:
-        `S3BucketOwner` is required when the bucket is owned by another Amazon
-        Web Services account.
+        `S3BucketOwner` is required when the bucket is owned by another
+        Amazon Web Services account.
     """
     s3_bucket: str
     """The name of the Amazon S3 bucket that contains the input objects."""
@@ -7177,8 +7091,8 @@ class InputS3ConfigurationDict(TypedDict, total=False):
     requester.
 
     Note:
-        `S3BucketOwner` is required when the bucket is owned by another Amazon
-        Web Services account.
+        `S3BucketOwner` is required when the bucket is owned by another
+        Amazon Web Services account.
     """
     s3_bucket: Required[str]
     """The name of the Amazon S3 bucket that contains the input objects."""
@@ -7353,10 +7267,8 @@ class KeysAndAttributes(_SerdeShape):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -7431,10 +7343,8 @@ class KeysAndAttributesDict(TypedDict, total=False):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -7491,19 +7401,18 @@ class KeySchemaElement(_SerdeShape):
     The role that this key attribute will assume:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
 
 class KeySchemaElementDict(TypedDict, total=False):
@@ -7516,19 +7425,18 @@ class KeySchemaElementDict(TypedDict, total=False):
     The role that this key attribute will assume:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
 
 class KeyType(UnknownEnumMixin, StrEnum):
@@ -7624,9 +7532,7 @@ class ListBackupsInput(_SerdeShape):
 
     - `USER` - On-demand backup created by you. (The default setting if no
       other backup types are specified.)
-
     - `SYSTEM` - On-demand backup automatically created by DynamoDB.
-
     - `ALL` - All types of on-demand backups (USER and SYSTEM).
     """
 
@@ -7666,9 +7572,7 @@ class ListBackupsInputDict(TypedDict, total=False):
 
     - `USER` - On-demand backup created by you. (The default setting if no
       other backup types are specified.)
-
     - `SYSTEM` - On-demand backup automatically created by DynamoDB.
-
     - `ALL` - All types of on-demand backups (USER and SYSTEM).
     """
 
@@ -8084,19 +7988,18 @@ class LocalSecondaryIndex(_SerdeShape):
     or more pairs of attribute names and key types:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
     projection: Projection
     """
@@ -8119,19 +8022,18 @@ class LocalSecondaryIndexDict(TypedDict, total=False):
     or more pairs of attribute names and key types:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
     projection: Required[Projection | ProjectionDict]
     """
@@ -8152,19 +8054,18 @@ class LocalSecondaryIndexDescription(_SerdeShape):
     or more pairs of attribute names and key types:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
     projection: Projection | None = ...
     """
@@ -8202,19 +8103,18 @@ class LocalSecondaryIndexInfo(_SerdeShape):
     one or more pairs of attribute names and key types:
 
     - `HASH` - partition key
-
     - `RANGE` - sort key
 
     Note:
-        The partition key of an item is also known as its *hash attribute*. The
-        term \"hash attribute\" derives from DynamoDB's usage of an internal
-        hash function to evenly distribute data items across partitions, based
-        on their partition key values.
+        The partition key of an item is also known as its *hash attribute*.
+        The term "hash attribute" derives from DynamoDB's usage of an
+        internal hash function to evenly distribute data items across
+        partitions, based on their partition key values.
 
-        The sort key of an item is also known as its *range attribute*. The term
-        \"range attribute\" derives from the way DynamoDB stores items with the
-        same partition key physically close together, in sorted order by the
-        sort key value.
+        The sort key of an item is also known as its *range attribute*. The
+        term "range attribute" derives from the way DynamoDB stores items
+        with the same partition key physically close together, in sorted
+        order by the sort key value.
     """
     projection: Projection | None = ...
     """
@@ -8280,8 +8180,8 @@ class OnDemandThroughputDict(TypedDict, total=False):
 class OnDemandThroughputOverride(_SerdeShape):
     """
     Overrides the on-demand throughput settings for this replica table. If
-    you don't specify a value for this parameter, it uses the source
-    table's on-demand throughput settings.
+    you don't specify a value for this parameter, it uses the source table's
+    on-demand throughput settings.
     """
 
     max_read_request_units: int | None = ...
@@ -8308,8 +8208,8 @@ class OutputS3Configuration(_SerdeShape):
     requester.
 
     Note:
-        `S3BucketOwner` is required when the bucket is owned by another Amazon
-        Web Services account.
+        `S3BucketOwner` is required when the bucket is owned by another
+        Amazon Web Services account.
     """
     s3_bucket: str | None = ...
     """The name of the Amazon S3 bucket where DynamoDB writes output records."""
@@ -8355,8 +8255,8 @@ class OutputS3ConfigurationDict(TypedDict, total=False):
     requester.
 
     Note:
-        `S3BucketOwner` is required when the bucket is owned by another Amazon
-        Web Services account.
+        `S3BucketOwner` is required when the bucket is owned by another
+        Amazon Web Services account.
     """
     s3_bucket: str | None
     """The name of the Amazon S3 bucket where DynamoDB writes output records."""
@@ -8440,7 +8340,6 @@ class PointInTimeRecoveryDescription(_SerdeShape):
     The current state of point in time recovery:
 
     - `ENABLED` - Point in time recovery is enabled.
-
     - `DISABLED` - Point in time recovery is disabled.
     """
     recovery_period_in_days: int | None = ...
@@ -8514,9 +8413,9 @@ class PolicyNotFoundException(ServiceError, _SerdeShape):
     """
     The operation tried to access a nonexistent resource-based policy.
 
-    If you specified an `ExpectedRevisionId`, it's possible that a policy
-    is present for the resource but its revision ID didn't match the
-    expected value.
+    If you specified an `ExpectedRevisionId`, it's possible that a policy is
+    present for the resource but its revision ID didn't match the expected
+    value.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -8541,11 +8440,9 @@ class Projection(_SerdeShape):
 
     - `KEYS_ONLY` - Only the index and primary keys are projected into the
       index.
-
     - `INCLUDE` - In addition to the attributes described in `KEYS_ONLY`,
       the secondary index will include other non-key attributes that you
       specify.
-
     - `ALL` - All of the table attributes are projected into the index.
 
     When using the DynamoDB console, `ALL` is selected by default.
@@ -8574,11 +8471,9 @@ class ProjectionDict(TypedDict, total=False):
 
     - `KEYS_ONLY` - Only the index and primary keys are projected into the
       index.
-
     - `INCLUDE` - In addition to the attributes described in `KEYS_ONLY`,
       the secondary index will include other non-key attributes that you
       specify.
-
     - `ALL` - All of the table attributes are projected into the index.
 
     When using the DynamoDB console, `ALL` is selected by default.
@@ -8608,7 +8503,7 @@ class ProvisionedThroughput(_SerdeShape):
     """
     Represents the provisioned throughput settings for the specified global
     secondary index. You must use `ProvisionedThroughput` or
-    `OnDemandThroughput` based on your table's capacity mode.
+    `OnDemandThroughput` based on your table’s capacity mode.
 
     For current minimum and maximum provisioned throughput values, see
     [Service, Account, and Table
@@ -8861,9 +8756,7 @@ class PutItemInput(_SerdeShape):
 
     - The vector attribute must be a list of numbers with dimensions
       matching the index configuration.
-
     - Vector values must fit in 32-bit IEEE-754 floating point format (f32).
-
     - Partition key and inline filter attributes defined in the search
       schema must have data types matching the index schema definition.
 
@@ -8893,7 +8786,6 @@ class PutItemInput(_SerdeShape):
     - `NONE` - If `ReturnValues` is not specified, or if its value is
       `NONE`, then nothing is returned. (This setting is the default for
       `ReturnValues`.)
-
     - `ALL_OLD` - If `PutItem` overwrote an attribute name-value pair, then
       the content of the old item is returned.
 
@@ -8905,8 +8797,8 @@ class PutItemInput(_SerdeShape):
 
     Note:
         The `ReturnValues` parameter is used by several DynamoDB operations;
-        however, `PutItem` does not recognize any values other than `NONE` or
-        `ALL_OLD`.
+        however, `PutItem` does not recognize any values other than `NONE`
+        or `ALL_OLD`.
     """
     return_consumed_capacity: str | None = ...
     """
@@ -8948,7 +8840,8 @@ class PutItemInput(_SerdeShape):
     An expression can contain any of the following:
 
     - Functions:
-      `attribute_exists | attribute_not_exists | attribute_type | contains | begins_with | size`
+      `attribute_exists | attribute_not_exists | attribute_type | contains |
+    begins_with | size`
 
       These function names are case-sensitive.
 
@@ -8967,10 +8860,8 @@ class PutItemInput(_SerdeShape):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -9013,7 +8904,8 @@ class PutItemInput(_SerdeShape):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -9062,9 +8954,7 @@ class PutItemInputDict(TypedDict, total=False):
 
     - The vector attribute must be a list of numbers with dimensions
       matching the index configuration.
-
     - Vector values must fit in 32-bit IEEE-754 floating point format (f32).
-
     - Partition key and inline filter attributes defined in the search
       schema must have data types matching the index schema definition.
 
@@ -9094,7 +8984,6 @@ class PutItemInputDict(TypedDict, total=False):
     - `NONE` - If `ReturnValues` is not specified, or if its value is
       `NONE`, then nothing is returned. (This setting is the default for
       `ReturnValues`.)
-
     - `ALL_OLD` - If `PutItem` overwrote an attribute name-value pair, then
       the content of the old item is returned.
 
@@ -9106,8 +8995,8 @@ class PutItemInputDict(TypedDict, total=False):
 
     Note:
         The `ReturnValues` parameter is used by several DynamoDB operations;
-        however, `PutItem` does not recognize any values other than `NONE` or
-        `ALL_OLD`.
+        however, `PutItem` does not recognize any values other than `NONE`
+        or `ALL_OLD`.
     """
     return_consumed_capacity: str | None
     """
@@ -9149,7 +9038,8 @@ class PutItemInputDict(TypedDict, total=False):
     An expression can contain any of the following:
 
     - Functions:
-      `attribute_exists | attribute_not_exists | attribute_type | contains | begins_with | size`
+      `attribute_exists | attribute_not_exists | attribute_type | contains |
+    begins_with | size`
 
       These function names are case-sensitive.
 
@@ -9168,10 +9058,8 @@ class PutItemInputDict(TypedDict, total=False):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -9216,7 +9104,8 @@ class PutItemInputDict(TypedDict, total=False):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -9345,7 +9234,6 @@ class PutResourcePolicyInput(_SerdeShape):
     - The maximum size supported for a resource-based policy document is 20
       KB. DynamoDB counts whitespaces when calculating the size of a policy
       against this limit.
-
     - Within a resource-based policy, if the action for a DynamoDB
       service-linked role (SLR) to replicate data for a global table is
       denied, adding or deleting a replica will fail with an error.
@@ -9362,9 +9250,9 @@ class PutResourcePolicyInput(_SerdeShape):
 
     Note:
         When you provide an expected revision ID, if the revision ID of the
-        existing policy on the resource doesn't match or if there's no policy
-        attached to the resource, your request will be rejected with a
-        `PolicyNotFoundException`.
+        existing policy on the resource doesn't match or if there's no
+        policy attached to the resource, your request will be rejected with
+        a `PolicyNotFoundException`.
 
     To conditionally attach a policy when no policy exists for the resource,
     specify `NO_POLICY` for the revision ID.
@@ -9399,7 +9287,6 @@ class PutResourcePolicyInputDict(TypedDict, total=False):
     - The maximum size supported for a resource-based policy document is 20
       KB. DynamoDB counts whitespaces when calculating the size of a policy
       against this limit.
-
     - Within a resource-based policy, if the action for a DynamoDB
       service-linked role (SLR) to replicate data for a global table is
       denied, adding or deleting a replica will fail with an error.
@@ -9416,9 +9303,9 @@ class PutResourcePolicyInputDict(TypedDict, total=False):
 
     Note:
         When you provide an expected revision ID, if the revision ID of the
-        existing policy on the resource doesn't match or if there's no policy
-        attached to the resource, your request will be rejected with a
-        `PolicyNotFoundException`.
+        existing policy on the resource doesn't match or if there's no
+        policy attached to the resource, your request will be rejected with
+        a `PolicyNotFoundException`.
 
     To conditionally attach a policy when no policy exists for the resource,
     specify `NO_POLICY` for the revision ID.
@@ -9435,9 +9322,8 @@ class PutResourcePolicyOutput(_SerdeShape):
 
     revision_id: str | None = ...
     """
-    A unique string that represents the revision ID of the policy. If
-    you're comparing revision IDs, make sure to always use string
-    comparison logic.
+    A unique string that represents the revision ID of the policy. If you're
+    comparing revision IDs, make sure to always use string comparison logic.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -9511,8 +9397,8 @@ class QueryInput(_SerdeShape):
 
     Note:
         If you use the `ProjectionExpression` parameter, then the value for
-        `Select` can only be `SPECIFIC_ATTRIBUTES`. Any other value for `Select`
-        will return an error.
+        `Select` can only be `SPECIFIC_ATTRIBUTES`. Any other value for
+        `Select` will return an error.
     """
     attributes_to_get: list[str] | None = ...
     """
@@ -9636,9 +9522,9 @@ class QueryInput(_SerdeShape):
     filter expression based on a partition key or a sort key.
 
     Note:
-        A `FilterExpression` is applied after the items have already been read;
-        the process of filtering does not consume any additional read capacity
-        units.
+        A `FilterExpression` is applied after the items have already been
+        read; the process of filtering does not consume any additional read
+        capacity units.
 
     For more information, see [Filter
     Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html)
@@ -9673,23 +9559,17 @@ class QueryInput(_SerdeShape):
 
     - `sortKeyName` `=` `:sortkeyval` - true if the sort key value is equal
       to `:sortkeyval`.
-
     - `sortKeyName` `<` `:sortkeyval` - true if the sort key value is less
       than `:sortkeyval`.
-
     - `sortKeyName` `<=` `:sortkeyval` - true if the sort key value is less
       than or equal to `:sortkeyval`.
-
     - `sortKeyName` `>` `:sortkeyval` - true if the sort key value is
       greater than `:sortkeyval`.
-
     - `sortKeyName` `>= ` `:sortkeyval` - true if the sort key value is
       greater than or equal to `:sortkeyval`.
-
     - `sortKeyName` `BETWEEN` `:sortkeyval1` `AND` `:sortkeyval2` - true if
       the sort key value is greater than or equal to `:sortkeyval1`, and
       less than or equal to `:sortkeyval2`.
-
     - `begins_with (` `sortKeyName`, `:sortkeyval` `)` - true if the sort
       key value begins with a particular operand. (You cannot use this
       function with a sort key that is of type Number.) Note that the
@@ -9729,10 +9609,8 @@ class QueryInput(_SerdeShape):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -9775,7 +9653,8 @@ class QueryInput(_SerdeShape):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -9849,8 +9728,8 @@ class QueryInputDict(TypedDict, total=False):
 
     Note:
         If you use the `ProjectionExpression` parameter, then the value for
-        `Select` can only be `SPECIFIC_ATTRIBUTES`. Any other value for `Select`
-        will return an error.
+        `Select` can only be `SPECIFIC_ATTRIBUTES`. Any other value for
+        `Select` will return an error.
     """
     attributes_to_get: Sequence[str] | None
     """
@@ -9974,9 +9853,9 @@ class QueryInputDict(TypedDict, total=False):
     filter expression based on a partition key or a sort key.
 
     Note:
-        A `FilterExpression` is applied after the items have already been read;
-        the process of filtering does not consume any additional read capacity
-        units.
+        A `FilterExpression` is applied after the items have already been
+        read; the process of filtering does not consume any additional read
+        capacity units.
 
     For more information, see [Filter
     Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html)
@@ -10011,23 +9890,17 @@ class QueryInputDict(TypedDict, total=False):
 
     - `sortKeyName` `=` `:sortkeyval` - true if the sort key value is equal
       to `:sortkeyval`.
-
     - `sortKeyName` `<` `:sortkeyval` - true if the sort key value is less
       than `:sortkeyval`.
-
     - `sortKeyName` `<=` `:sortkeyval` - true if the sort key value is less
       than or equal to `:sortkeyval`.
-
     - `sortKeyName` `>` `:sortkeyval` - true if the sort key value is
       greater than `:sortkeyval`.
-
     - `sortKeyName` `>= ` `:sortkeyval` - true if the sort key value is
       greater than or equal to `:sortkeyval`.
-
     - `sortKeyName` `BETWEEN` `:sortkeyval1` `AND` `:sortkeyval2` - true if
       the sort key value is greater than or equal to `:sortkeyval1`, and
       less than or equal to `:sortkeyval2`.
-
     - `begins_with (` `sortKeyName`, `:sortkeyval` `)` - true if the sort
       key value begins with a particular operand. (You cannot use this
       function with a sort key that is of type Number.) Note that the
@@ -10067,10 +9940,8 @@ class QueryInputDict(TypedDict, total=False):
 
     - To access an attribute whose name conflicts with a DynamoDB reserved
       word.
-
     - To create a placeholder for repeating occurrences of an attribute name
       in an expression.
-
     - To prevent special characters in an attribute name from being
       misinterpreted in an expression.
 
@@ -10115,7 +9986,8 @@ class QueryInputDict(TypedDict, total=False):
 
     You would first need to specify `ExpressionAttributeValues` as follows:
 
-    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"}, ":disc":{"S":"Discontinued"} }`
+    `{ ":avail":{"S":"Available"}, ":back":{"S":"Backordered"},
+    ":disc":{"S":"Discontinued"} }`
 
     You could then use these values in an expression, such as this:
 
@@ -10164,8 +10036,8 @@ class QueryOutput(_SerdeShape):
     the previous result set. Use this value to start a new operation,
     excluding this value in the new request.
 
-    If `LastEvaluatedKey` is empty, then the \"last page\" of results has
-    been processed and there is no more data to be retrieved.
+    If `LastEvaluatedKey` is empty, then the "last page" of results has been
+    processed and there is no more data to be retrieved.
 
     If `LastEvaluatedKey` is not empty, it does not necessarily mean that
     there is more data in the result set. The only way to know when you have
@@ -10244,11 +10116,8 @@ class ReplicaAutoScalingDescription(_SerdeShape):
     The current state of the replica:
 
     - `CREATING` - The replica is being created.
-
     - `UPDATING` - The replica is being updated.
-
     - `DELETING` - The replica is being deleted.
-
     - `ACTIVE` - The replica is ready for use.
     """
 
@@ -10319,18 +10188,19 @@ class ReplicaDescription(_SerdeShape):
       Services Region has been disabled.
 
       Note:
-        If the Amazon Web Services Region remains inaccessible for more than
-        20 hours, DynamoDB will remove this replica from the replication
-        group. The replica will not be deleted and replication will stop from
-        and to this region.
+          If the Amazon Web Services Region remains inaccessible for more
+          than 20 hours, DynamoDB will remove this replica from the
+          replication group. The replica will not be deleted and replication
+          will stop from and to this region.
 
     - `INACCESSIBLE_ENCRYPTION_CREDENTIALS ` - The KMS key used to encrypt
       the table is inaccessible.
 
       Note:
-        If the KMS key remains inaccessible for more than 20 hours, DynamoDB
-        will remove this replica from the replication group. The replica will
-        not be deleted and replication will stop from and to this region.
+          If the KMS key remains inaccessible for more than 20 hours,
+          DynamoDB will remove this replica from the replication group. The
+          replica will not be deleted and replication will stop from and to
+          this region.
     """
     replica_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the global table replica."""
@@ -10371,10 +10241,8 @@ class ReplicaDescription(_SerdeShape):
 
     - `ENABLED`: Indicates that the settings synchronization mode for the
       global table replica is enabled.
-
     - `DISABLED`: Indicates that the settings synchronization mode for the
       global table replica is disabled.
-
     - `ENABLED_WITH_OVERRIDES`: This mode is set by default for a same
       account global table. Indicates that certain global table settings can
       be overridden.
@@ -10431,12 +10299,9 @@ class ReplicaGlobalSecondaryIndexAutoScalingDescription(_SerdeShape):
     The current state of the replica global secondary index:
 
     - `CREATING` - The index is being created.
-
     - `UPDATING` - The table/index configuration is being updated. The
       table/index remains available for data operations when `UPDATING`
-
     - `DELETING` - The index is being deleted.
-
     - `ACTIVE` - The index is ready for use.
     """
     provisioned_read_capacity_auto_scaling_settings: (
@@ -10517,11 +10382,8 @@ class ReplicaGlobalSecondaryIndexSettingsDescription(_SerdeShape):
     The current status of the global secondary index:
 
     - `CREATING` - The global secondary index is being created.
-
     - `UPDATING` - The global secondary index is being updated.
-
     - `DELETING` - The global secondary index is being deleted.
-
     - `ACTIVE` - The global secondary index is ready for use.
     """
     provisioned_read_capacity_units: int | None = ...
@@ -10618,11 +10480,8 @@ class ReplicaSettingsDescription(_SerdeShape):
     The current state of the Region:
 
     - `CREATING` - The Region is being created.
-
     - `UPDATING` - The Region is being updated.
-
     - `DELETING` - The Region is being deleted.
-
     - `ACTIVE` - The Region is ready for use.
     """
     replica_billing_mode_summary: BillingModeSummary | None = ...
@@ -10650,10 +10509,7 @@ class ReplicaSettingsDescription(_SerdeShape):
     replica_provisioned_write_capacity_auto_scaling_settings: (
         AutoScalingSettingsDescription | None
     ) = ...
-    """
-    Auto scaling settings for a global table replica's write capacity
-    units.
-    """
+    """Auto scaling settings for a global table replica's write capacity units."""
     replica_global_secondary_index_settings: (
         list[ReplicaGlobalSecondaryIndexSettingsDescription] | None
     ) = ...
@@ -10770,14 +10626,11 @@ class ReplicationGroupUpdate(_SerdeShape):
     - A new replica to be added to an existing regional table or global
       table. This request invokes the `CreateTableReplica` action in the
       destination Region.
-
     - New parameters for an existing replica. This request invokes the
       `UpdateTable` action in the destination Region.
-
     - An existing replica to be deleted. The request invokes the
       `DeleteTableReplica` action in the destination Region, deleting the
       replica and all if its items in the destination Region.
-
     - The local replica to be disassociated from a global table and retained
       as a standalone regional table.
 
@@ -10787,8 +10640,8 @@ class ReplicationGroupUpdate(_SerdeShape):
 
     Note:
         When you manually remove a table or global table replica, you do not
-        automatically remove any associated scalable targets, scaling policies,
-        or CloudWatch alarms.
+        automatically remove any associated scalable targets, scaling
+        policies, or CloudWatch alarms.
     """
 
     create: CreateReplicationGroupMemberAction | None = ...
@@ -10840,9 +10693,7 @@ class ReplicaUpdate(_SerdeShape):
     Represents one of the following:
 
     - A new replica to be added to an existing global table.
-
     - New parameters for an existing replica.
-
     - An existing replica to be removed from an existing global table.
     """
 

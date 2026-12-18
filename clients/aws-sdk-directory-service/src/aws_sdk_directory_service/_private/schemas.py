@@ -113,7 +113,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CERTIFICATE_REGISTERED_DATE_TIME",
         "CERTIFICATE_STATE",
         "CERTIFICATE_STATE_REASON",
-        "CERTIFICATE_TYPE",
         "CLIENT_AUTHENTICATION_TYPE",
         "IPV6_ADDR",
         "SECRET_ARN",
@@ -131,6 +130,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DIRECTORY_IN_DESIRED_STATE_EXCEPTION",
     ),
     (
+        "CERTIFICATE_TYPE",
         "CERTIFICATE",
         "CERTIFICATE_ALREADY_EXISTS_EXCEPTION",
         "CERTIFICATE_DATA",
@@ -369,9 +369,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DESCRIBE_UPDATE_DIRECTORY_OUTPUT",
         "DESCRIBE_UPDATE_DIRECTORY",
         "OS_UPDATE_SETTINGS",
-        "UPDATE_VALUE",
     ),
     (
+        "UPDATE_VALUE",
         "UPDATE_INFO_ENTRY",
         "UPDATE_ACTIVITIES",
         "DIRECTORY_LIMITS",
@@ -451,9 +451,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "SCHEMA_EXTENSION_STATUS",
         "SCHEMA_EXTENSION_STATUS_REASON",
         "SCHEMA_EXTENSION_INFO",
-        "SCHEMA_EXTENSIONS_INFO",
     ),
     (
+        "SCHEMA_EXTENSIONS_INFO",
         "LIST_TAGS_FOR_RESOURCE_INPUT",
         "LIST_TAGS_FOR_RESOURCE_OUTPUT",
         "LIST_TAGS_FOR_RESOURCE",

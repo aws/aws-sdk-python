@@ -12,13 +12,11 @@ _m = "member"
 _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _sm = "smithy.api#error"
-_c = "client"
 _sE = "smithy.api#httpError"
 _Me = "Message"
 _Q = "Quantity"
 _smi = "smithy.api#required"
 _I = "Items"
-_KG = "KeyGroup"
 _E = "Enabled"
 _A = "Aliases"
 _IAT = "IpAddressType"
@@ -36,7 +34,6 @@ _MI = "MaxItems"
 _IT = "IsTruncated"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
@@ -52,7 +49,6 @@ _CPa = "CachePolicy"
 _ma = "managed"
 _cu = "custom"
 _T = "Type"
-_smithya = "smithy.api#sensitive"
 _DN = "DomainName"
 _PC = "PriceClass"
 _ARN = "ARN"
@@ -74,12 +70,8 @@ _SOr = "S3Origin"
 _NOCC = "NumberOfCaCertificates"
 _Rea = "Reason"
 _AIc = "AccountId"
-_NSR = "NoSuchResource"
 _RA = "ResourceArn"
 _PDo = "PolicyDocument"
-_KGS = "KeyGroupSummary"
-_KGSL = "KeyGroupSummaryList"
-_KGL = "KeyGroupList"
 _LKVSI = "ListKeyValueStoresInput"
 _cLKVSR = "com.amazonaws.cloudfront#ListKeyValueStoresRequest"
 _KVSSL = "KeyValueStoreSummaryList"
@@ -219,47 +211,6 @@ _cUCPR = "com.amazonaws.cloudfront#UpdateCachePolicyRequest"
 _UCPO = "UpdateCachePolicyOutput"
 _cUCPRo = "com.amazonaws.cloudfront#UpdateCachePolicyResult"
 _UCP = "UpdateCachePolicy"
-
-NO_SUCH_RESOURCE: StaticSchema = (
-    18,
-    n0,
-    _NSR,
-    {_sm: _c, _sE: 404},
-    (_Me,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-KEY_GROUP_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _KGS,
-    0,
-    (_KG,),
-    ((lambda: schemas.KEY_GROUP, 1),),
-)
-
-KEY_GROUP_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _KGSL,
-    0,
-    (_m,),
-    ((KEY_GROUP_SUMMARY, {_sN: _KGS}),),
-)
-
-KEY_GROUP_LIST: StaticSchema = (
-    18,
-    n0,
-    _KGL,
-    0,
-    (_NM, _MI, _Q, _I),
-    (
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.INTEGER, 1),
-        (lambda: schemas.INTEGER, 1),
-        (KEY_GROUP_SUMMARY_LIST, 0),
-    ),
-)
 
 LIST_KEY_VALUE_STORES_INPUT: StaticSchema = (
     18,
@@ -802,7 +753,7 @@ LIST_TAGS_FOR_RESOURCE: StaticOperationSchema = (
         lambda: schemas.ACCESS_DENIED,
         lambda: schemas.INVALID_ARGUMENT,
         lambda: schemas.INVALID_TAGGING,
-        NO_SUCH_RESOURCE,
+        lambda: schemas.NO_SUCH_RESOURCE,
     ),
 )
 
@@ -1088,7 +1039,7 @@ TAG_RESOURCE_INPUT: StaticSchema = (
     (_Res, _Tag),
     (
         (RESOURCE_ARN, {_sQ: _Res, _smi: None}),
-        (lambda: schemas.TAGS, {_sN: _Tag, _smi: None, _sP: None}),
+        (lambda: schemas.TAGS, {_sN: _Tag, _sP: None, _smi: None}),
     ),
 )
 
@@ -1109,7 +1060,7 @@ TAG_RESOURCE: StaticOperationSchema = (
         lambda: schemas.ACCESS_DENIED,
         lambda: schemas.INVALID_ARGUMENT,
         lambda: schemas.INVALID_TAGGING,
-        NO_SUCH_RESOURCE,
+        lambda: schemas.NO_SUCH_RESOURCE,
     ),
 )
 
@@ -1273,7 +1224,7 @@ UNTAG_RESOURCE_INPUT: StaticSchema = (
     (_Res, _TKa),
     (
         (RESOURCE_ARN, {_sQ: _Res, _smi: None}),
-        (TAG_KEYS, {_sN: _TKa, _smi: None, _sP: None}),
+        (TAG_KEYS, {_sN: _TKa, _sP: None, _smi: None}),
     ),
 )
 
@@ -1298,7 +1249,7 @@ UNTAG_RESOURCE: StaticOperationSchema = (
         lambda: schemas.ACCESS_DENIED,
         lambda: schemas.INVALID_ARGUMENT,
         lambda: schemas.INVALID_TAGGING,
-        NO_SUCH_RESOURCE,
+        lambda: schemas.NO_SUCH_RESOURCE,
     ),
 )
 
@@ -1353,7 +1304,7 @@ UPDATE_CACHE_POLICY_INPUT: StaticSchema = (
     {_sSI: _cUCPR, _smit: None},
     (_CPC, _Id, _IM),
     (
-        (lambda: schemas.CACHE_POLICY_CONFIG, {_sN: _CPC, _smi: None, _sP: None}),
+        (lambda: schemas.CACHE_POLICY_CONFIG, {_sN: _CPC, _sP: None, _smi: None}),
         (lambda: schemas.STRING, 9),
         (lambda: schemas.STRING, {_sH: _IM_}),
     ),

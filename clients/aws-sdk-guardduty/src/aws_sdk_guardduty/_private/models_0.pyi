@@ -59,7 +59,7 @@ from ..models import (
     ScanDetections,
     SecurityContext,
     SecurityGroup,
-    Sequence as _aws_sdk_guardduty_models_Sequence,
+    Sequence as ___models_Sequence,
     Service,
     ServiceError,
     Session,
@@ -308,7 +308,7 @@ class AccountDetail(_SerdeShape):
 
     - The local name can't contain any of the following characters:
 
-      whitespace, \" ' ( ) < > [ ] : ' , \\ | % &
+      whitespace, " ' ( ) < > [ ] : ' , \\ | % &
 
     - The local name can't begin with a dot (.).
 
@@ -340,7 +340,7 @@ class AccountDetailDict(TypedDict, total=False):
 
     - The local name can't contain any of the following characters:
 
-      whitespace, \" ' ( ) < > [ ] : ' , \\ | % &
+      whitespace, " ' ( ) < > [ ] : ' , \\ | % &
 
     - The local name can't begin with a dot (.).
 
@@ -1605,13 +1605,12 @@ class CoverageEc2InstanceDetails(_SerdeShape):
 
     - `AUTO_MANAGED` indicates that GuardDuty deploys and manages updates
       for this resource.
-
     - `MANUAL` indicates that you are responsible to deploy, update, and
       manage the GuardDuty security agent updates for this resource.
 
     Note:
-        The `DISABLED` status doesn't apply to Amazon EC2 instances and Amazon
-        EKS clusters.
+        The `DISABLED` status doesn't apply to Amazon EC2 instances and
+        Amazon EKS clusters.
     """
 
 @dataclass(kw_only=True)
@@ -2143,27 +2142,35 @@ class CreateFilterInput(_SerdeShape):
 
     - resource.accessKeyDetails.userIdentity.principalId
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.attributes.mfaAuthenticated
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.attributes.mfaAuthenticated
 
     - resource.accessKeyDetails.userIdentity.sessionContext.ec2RoleDelivery
 
     - resource.accessKeyDetails.userIdentity.sessionContext.invokedBy
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.accountId
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.accountId
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.arn
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.arn
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.principalId
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.principalId
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.type
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.type
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.userName
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.userName
 
     - resource.accessKeyDetails.userIdentity.sessionContext.sourceIdentity
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.attributes
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.attributes
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.federatedProvider
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.federatedProvider
 
     - resource.accessKeyDetails.userIdentity.type
 
@@ -2255,11 +2262,14 @@ class CreateFilterInput(_SerdeShape):
 
     - resource.ecsClusterDetails.taskDetails.containers.name
 
-    - resource.ecsClusterDetails.taskDetails.containers.securityContext.allowPrivilegeEscalation
+    -
+    resource.ecsClusterDetails.taskDetails.containers.securityContext.allowPrivilegeEscalation
 
-    - resource.ecsClusterDetails.taskDetails.containers.securityContext.privileged
+    -
+    resource.ecsClusterDetails.taskDetails.containers.securityContext.privileged
 
-    - resource.ecsClusterDetails.taskDetails.containers.volumeMounts.mountPath
+    -
+    resource.ecsClusterDetails.taskDetails.containers.volumeMounts.mountPath
 
     - resource.ecsClusterDetails.taskDetails.containers.volumeMounts.name
 
@@ -2333,9 +2343,11 @@ class CreateFilterInput(_SerdeShape):
 
     - resource.instanceDetails.networkInterfaces.privateIpAddress
 
-    - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateDnsName
+    -
+    resource.instanceDetails.networkInterfaces.privateIpAddresses.privateDnsName
 
-    - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
+    -
+    resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
 
     - resource.instanceDetails.networkInterfaces.publicDnsName
 
@@ -2363,9 +2375,11 @@ class CreateFilterInput(_SerdeShape):
 
     - resource.kubernetesDetails.kubernetesUserDetails.groups
 
-    - resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.groups
+    -
+    resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.groups
 
-    - resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.username
+    -
+    resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.username
 
     - resource.kubernetesDetails.kubernetesUserDetails.sessionName
 
@@ -2373,23 +2387,29 @@ class CreateFilterInput(_SerdeShape):
 
     - resource.kubernetesDetails.kubernetesUserDetails.username
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.containerRuntime
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.containerRuntime
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.id
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.image
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.imagePrefix
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.imagePrefix
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.name
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.allowPrivilegeEscalation
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.allowPrivilegeEscalation
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.privileged
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.privileged
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.mountPath
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.mountPath
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.name
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.name
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.hostIpc
 
@@ -2401,13 +2421,15 @@ class CreateFilterInput(_SerdeShape):
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.namespace
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.serviceAccountName
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.serviceAccountName
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.type
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.uid
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.hostPath.path
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.hostPath.path
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.name
 
@@ -2513,29 +2535,41 @@ class CreateFilterInput(_SerdeShape):
 
     - resource.s3BucketDetails.publicAccess.effectivePermission
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicAcls
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicAcls
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicPolicy
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicPolicy
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.ignorePublicAcls
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.ignorePublicAcls
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.restrictPublicBuckets
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.restrictPublicBuckets
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicReadAccess
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicReadAccess
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicWriteAccess
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicWriteAccess
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicAcls
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicAcls
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicPolicy
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicPolicy
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.ignorePublicAcls
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.ignorePublicAcls
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.restrictPublicBuckets
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.restrictPublicBuckets
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicReadAccess
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicReadAccess
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicWriteAccess
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicWriteAccess
 
     - resource.s3BucketDetails.s3ObjectDetails.eTag
 
@@ -2613,9 +2647,11 @@ class CreateFilterInput(_SerdeShape):
 
     - service.action.kubernetesApiCallAction.remoteIpDetails.city.cityName
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.country.countryCode
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.country.countryCode
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.country.countryName
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.country.countryName
 
     - service.action.kubernetesApiCallAction.remoteIpDetails.geoLocation.lat
 
@@ -2625,13 +2661,17 @@ class CreateFilterInput(_SerdeShape):
 
     - service.action.kubernetesApiCallAction.remoteIpDetails.ipAddressV6
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.organization.asn
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.organization.asn
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.organization.asnOrg
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.organization.asnOrg
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.organization.isp
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.organization.isp
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.organization.org
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.organization.org
 
     - service.action.kubernetesApiCallAction.requestUri
 
@@ -2691,9 +2731,11 @@ class CreateFilterInput(_SerdeShape):
 
     - service.action.networkConnectionAction.remoteIpDetails.city.cityName
 
-    - service.action.networkConnectionAction.remoteIpDetails.country.countryCode
+    -
+    service.action.networkConnectionAction.remoteIpDetails.country.countryCode
 
-    - service.action.networkConnectionAction.remoteIpDetails.country.countryName
+    -
+    service.action.networkConnectionAction.remoteIpDetails.country.countryName
 
     - service.action.networkConnectionAction.remoteIpDetails.geoLocation.lat
 
@@ -2703,13 +2745,17 @@ class CreateFilterInput(_SerdeShape):
 
     - service.action.networkConnectionAction.remoteIpDetails.ipAddressV6
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.asn
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.asn
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.isp
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.isp
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.org
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.org
 
     - service.action.networkConnectionAction.remotePortDetails.port
 
@@ -2717,49 +2763,67 @@ class CreateFilterInput(_SerdeShape):
 
     - service.action.portProbeAction.blocked
 
-    - service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV4
+    -
+    service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV4
 
-    - service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV6
+    -
+    service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV6
 
     - service.action.portProbeAction.portProbeDetails.localPortDetails.port
 
-    - service.action.portProbeAction.portProbeDetails.localPortDetails.portName
+    -
+    service.action.portProbeAction.portProbeDetails.localPortDetails.portName
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.city.cityName
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.city.cityName
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryCode
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryCode
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryName
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryName
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lat
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lat
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lon
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lon
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV4
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV4
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV6
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV6
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asn
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asn
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asnOrg
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asnOrg
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.isp
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.isp
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.org
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.org
 
     - service.action.rdsLoginAttemptAction.loginAttributes.application
 
-    - service.action.rdsLoginAttemptAction.loginAttributes.failedLoginAttempts
+    -
+    service.action.rdsLoginAttemptAction.loginAttributes.failedLoginAttempts
 
-    - service.action.rdsLoginAttemptAction.loginAttributes.successfulLoginAttempts
+    -
+    service.action.rdsLoginAttemptAction.loginAttributes.successfulLoginAttempts
 
     - service.action.rdsLoginAttemptAction.loginAttributes.user
 
     - service.action.rdsLoginAttemptAction.remoteIpDetails.city.cityName
 
-    - service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryCode
+    -
+    service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryCode
 
-    - service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryName
+    -
+    service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryName
 
     - service.action.rdsLoginAttemptAction.remoteIpDetails.geoLocation.lat
 
@@ -2771,7 +2835,8 @@ class CreateFilterInput(_SerdeShape):
 
     - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asn
 
-    - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asnOrg
+    -
+    service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asnOrg
 
     - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.isp
 
@@ -2911,9 +2976,11 @@ class CreateFilterInput(_SerdeShape):
 
     - service.detection.sequence.resources.data.accessKey.userType
 
-    - service.detection.sequence.resources.data.autoscalingAutoScalingGroup.ec2InstanceUids
+    -
+    service.detection.sequence.resources.data.autoscalingAutoScalingGroup.ec2InstanceUids
 
-    - service.detection.sequence.resources.data.cloudformationStack.ec2InstanceUids
+    -
+    service.detection.sequence.resources.data.cloudformationStack.ec2InstanceUids
 
     - service.detection.sequence.resources.data.container.image
 
@@ -2923,11 +2990,14 @@ class CreateFilterInput(_SerdeShape):
 
     - service.detection.sequence.resources.data.ec2Instance.availabilityZone
 
-    - service.detection.sequence.resources.data.ec2Instance.ec2NetworkInterfaceUids
+    -
+    service.detection.sequence.resources.data.ec2Instance.ec2NetworkInterfaceUids
 
-    - service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.arn
+    -
+    service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.arn
 
-    - service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.id
+    -
+    service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.id
 
     - service.detection.sequence.resources.data.ec2Instance.imageDescription
 
@@ -2939,25 +3009,33 @@ class CreateFilterInput(_SerdeShape):
 
     - service.detection.sequence.resources.data.ec2Instance.platform
 
-    - service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeId
+    -
+    service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeId
 
-    - service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeType
+    -
+    service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeType
 
-    - service.detection.sequence.resources.data.ec2LaunchTemplate.ec2InstanceUids
+    -
+    service.detection.sequence.resources.data.ec2LaunchTemplate.ec2InstanceUids
 
     - service.detection.sequence.resources.data.ec2LaunchTemplate.version
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.ipv6Addresses
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.ipv6Addresses
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateDnsName
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateDnsName
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateIpAddress
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateIpAddress
 
     - service.detection.sequence.resources.data.ec2NetworkInterface.publicIp
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupId
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupId
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupName
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupName
 
     - service.detection.sequence.resources.data.ec2NetworkInterface.subNetId
 
@@ -2991,31 +3069,41 @@ class CreateFilterInput(_SerdeShape):
 
     - service.detection.sequence.resources.data.eksCluster.vpcId
 
-    - service.detection.sequence.resources.data.iamInstanceProfile.ec2InstanceUids
+    -
+    service.detection.sequence.resources.data.iamInstanceProfile.ec2InstanceUids
 
     - service.detection.sequence.resources.data.iamInstanceProfile.id
 
-    - service.detection.sequence.resources.data.kubernetesWorkload.containerUids
+    -
+    service.detection.sequence.resources.data.kubernetesWorkload.containerUids
 
     - service.detection.sequence.resources.data.kubernetesWorkload.namespace
 
     - service.detection.sequence.resources.data.kubernetesWorkload.type
 
-    - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclAccess
+    -
+    service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclAccess
 
-    - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclIgnoreBehavior
+    -
+    service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclIgnoreBehavior
 
-    - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicBucketRestrictBehavior
+    -
+    service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicBucketRestrictBehavior
 
-    - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicPolicyAccess
+    -
+    service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicPolicyAccess
 
-    - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclAccess
+    -
+    service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclAccess
 
-    - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclIgnoreBehavior
+    -
+    service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclIgnoreBehavior
 
-    - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicBucketRestrictBehavior
+    -
+    service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicBucketRestrictBehavior
 
-    - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicPolicyAccess
+    -
+    service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicPolicyAccess
 
     - service.detection.sequence.resources.data.s3Bucket.createdAt
 
@@ -3109,11 +3197,14 @@ class CreateFilterInput(_SerdeShape):
 
       Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
 
-    - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.count
+    -
+    service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.count
 
-    - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.severity
+    -
+    service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.severity
 
-    - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.threatName
+    -
+    service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.threatName
 
     - service.ebsVolumeScanDetails.scanDetections.scannedItemCount.files
 
@@ -3121,27 +3212,38 @@ class CreateFilterInput(_SerdeShape):
 
     - service.ebsVolumeScanDetails.scanDetections.scannedItemCount.volumes
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.itemCount
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.itemCount
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.shortened
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.shortened
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.fileName
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.fileName
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.filePath
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.filePath
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.hash
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.hash
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.volumeArn
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.volumeArn
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.itemCount
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.itemCount
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.name
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.name
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.severity
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.severity
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.uniqueThreatNameCount
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.uniqueThreatNameCount
 
-    - service.ebsVolumeScanDetails.scanDetections.threatsDetectedItemCount.files
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatsDetectedItemCount.files
 
     - service.ebsVolumeScanDetails.scanId
 
@@ -3173,7 +3275,8 @@ class CreateFilterInput(_SerdeShape):
 
     - service.malwareScanDetails.scanCategory
 
-    - service.malwareScanDetails.scanConfiguration.incrementalScanDetails.baselineResourceArn
+    -
+    service.malwareScanDetails.scanConfiguration.incrementalScanDetails.baselineResourceArn
 
     - service.malwareScanDetails.scanConfiguration.triggerType
 
@@ -3185,9 +3288,11 @@ class CreateFilterInput(_SerdeShape):
 
     - service.malwareScanDetails.threats.hash
 
-    - service.malwareScanDetails.threats.itemDetails.additionalInfo.deviceName
+    -
+    service.malwareScanDetails.threats.itemDetails.additionalInfo.deviceName
 
-    - service.malwareScanDetails.threats.itemDetails.additionalInfo.versionId
+    -
+    service.malwareScanDetails.threats.itemDetails.additionalInfo.versionId
 
     - service.malwareScanDetails.threats.itemDetails.hash
 
@@ -3406,19 +3511,16 @@ class CreateFilterInput(_SerdeShape):
     - severity
 
       To configure severity based filters, use the following for the
-      [FindingCriteria](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_FindingCriteria.html)
+    [FindingCriteria](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_FindingCriteria.html)
       condition:
 
       - **Low**: `["1", "2", "3"]`
-
       - **Medium**: `["4", "5", "6"]`
-
       - **High**: `["7", "8"]`
-
       - **Critical**: `["9", "10"]`
 
       For more information, see [Findings severity
-      levels](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-severity.html)
+    levels](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-severity.html)
       in the *Amazon GuardDuty User Guide*.
 
     - type
@@ -3511,27 +3613,35 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - resource.accessKeyDetails.userIdentity.principalId
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.attributes.mfaAuthenticated
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.attributes.mfaAuthenticated
 
     - resource.accessKeyDetails.userIdentity.sessionContext.ec2RoleDelivery
 
     - resource.accessKeyDetails.userIdentity.sessionContext.invokedBy
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.accountId
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.accountId
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.arn
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.arn
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.principalId
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.principalId
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.type
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.type
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.userName
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.userName
 
     - resource.accessKeyDetails.userIdentity.sessionContext.sourceIdentity
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.attributes
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.attributes
 
-    - resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.federatedProvider
+    -
+    resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.federatedProvider
 
     - resource.accessKeyDetails.userIdentity.type
 
@@ -3623,11 +3733,14 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - resource.ecsClusterDetails.taskDetails.containers.name
 
-    - resource.ecsClusterDetails.taskDetails.containers.securityContext.allowPrivilegeEscalation
+    -
+    resource.ecsClusterDetails.taskDetails.containers.securityContext.allowPrivilegeEscalation
 
-    - resource.ecsClusterDetails.taskDetails.containers.securityContext.privileged
+    -
+    resource.ecsClusterDetails.taskDetails.containers.securityContext.privileged
 
-    - resource.ecsClusterDetails.taskDetails.containers.volumeMounts.mountPath
+    -
+    resource.ecsClusterDetails.taskDetails.containers.volumeMounts.mountPath
 
     - resource.ecsClusterDetails.taskDetails.containers.volumeMounts.name
 
@@ -3701,9 +3814,11 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - resource.instanceDetails.networkInterfaces.privateIpAddress
 
-    - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateDnsName
+    -
+    resource.instanceDetails.networkInterfaces.privateIpAddresses.privateDnsName
 
-    - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
+    -
+    resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
 
     - resource.instanceDetails.networkInterfaces.publicDnsName
 
@@ -3731,9 +3846,11 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - resource.kubernetesDetails.kubernetesUserDetails.groups
 
-    - resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.groups
+    -
+    resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.groups
 
-    - resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.username
+    -
+    resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.username
 
     - resource.kubernetesDetails.kubernetesUserDetails.sessionName
 
@@ -3741,23 +3858,29 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - resource.kubernetesDetails.kubernetesUserDetails.username
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.containerRuntime
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.containerRuntime
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.id
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.image
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.imagePrefix
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.imagePrefix
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.name
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.allowPrivilegeEscalation
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.allowPrivilegeEscalation
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.privileged
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.privileged
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.mountPath
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.mountPath
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.name
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.name
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.hostIpc
 
@@ -3769,13 +3892,15 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.namespace
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.serviceAccountName
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.serviceAccountName
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.type
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.uid
 
-    - resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.hostPath.path
+    -
+    resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.hostPath.path
 
     - resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.name
 
@@ -3881,29 +4006,41 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - resource.s3BucketDetails.publicAccess.effectivePermission
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicAcls
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicAcls
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicPolicy
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicPolicy
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.ignorePublicAcls
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.ignorePublicAcls
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.restrictPublicBuckets
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.restrictPublicBuckets
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicReadAccess
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicReadAccess
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicWriteAccess
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicWriteAccess
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicAcls
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicAcls
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicPolicy
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicPolicy
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.ignorePublicAcls
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.ignorePublicAcls
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.restrictPublicBuckets
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.restrictPublicBuckets
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicReadAccess
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicReadAccess
 
-    - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicWriteAccess
+    -
+    resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicWriteAccess
 
     - resource.s3BucketDetails.s3ObjectDetails.eTag
 
@@ -3981,9 +4118,11 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.action.kubernetesApiCallAction.remoteIpDetails.city.cityName
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.country.countryCode
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.country.countryCode
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.country.countryName
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.country.countryName
 
     - service.action.kubernetesApiCallAction.remoteIpDetails.geoLocation.lat
 
@@ -3993,13 +4132,17 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.action.kubernetesApiCallAction.remoteIpDetails.ipAddressV6
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.organization.asn
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.organization.asn
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.organization.asnOrg
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.organization.asnOrg
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.organization.isp
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.organization.isp
 
-    - service.action.kubernetesApiCallAction.remoteIpDetails.organization.org
+    -
+    service.action.kubernetesApiCallAction.remoteIpDetails.organization.org
 
     - service.action.kubernetesApiCallAction.requestUri
 
@@ -4059,9 +4202,11 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.action.networkConnectionAction.remoteIpDetails.city.cityName
 
-    - service.action.networkConnectionAction.remoteIpDetails.country.countryCode
+    -
+    service.action.networkConnectionAction.remoteIpDetails.country.countryCode
 
-    - service.action.networkConnectionAction.remoteIpDetails.country.countryName
+    -
+    service.action.networkConnectionAction.remoteIpDetails.country.countryName
 
     - service.action.networkConnectionAction.remoteIpDetails.geoLocation.lat
 
@@ -4071,13 +4216,17 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.action.networkConnectionAction.remoteIpDetails.ipAddressV6
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.asn
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.asn
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.isp
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.isp
 
-    - service.action.networkConnectionAction.remoteIpDetails.organization.org
+    -
+    service.action.networkConnectionAction.remoteIpDetails.organization.org
 
     - service.action.networkConnectionAction.remotePortDetails.port
 
@@ -4085,49 +4234,67 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.action.portProbeAction.blocked
 
-    - service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV4
+    -
+    service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV4
 
-    - service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV6
+    -
+    service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV6
 
     - service.action.portProbeAction.portProbeDetails.localPortDetails.port
 
-    - service.action.portProbeAction.portProbeDetails.localPortDetails.portName
+    -
+    service.action.portProbeAction.portProbeDetails.localPortDetails.portName
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.city.cityName
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.city.cityName
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryCode
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryCode
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryName
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryName
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lat
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lat
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lon
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lon
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV4
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV4
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV6
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV6
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asn
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asn
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asnOrg
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asnOrg
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.isp
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.isp
 
-    - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.org
+    -
+    service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.org
 
     - service.action.rdsLoginAttemptAction.loginAttributes.application
 
-    - service.action.rdsLoginAttemptAction.loginAttributes.failedLoginAttempts
+    -
+    service.action.rdsLoginAttemptAction.loginAttributes.failedLoginAttempts
 
-    - service.action.rdsLoginAttemptAction.loginAttributes.successfulLoginAttempts
+    -
+    service.action.rdsLoginAttemptAction.loginAttributes.successfulLoginAttempts
 
     - service.action.rdsLoginAttemptAction.loginAttributes.user
 
     - service.action.rdsLoginAttemptAction.remoteIpDetails.city.cityName
 
-    - service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryCode
+    -
+    service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryCode
 
-    - service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryName
+    -
+    service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryName
 
     - service.action.rdsLoginAttemptAction.remoteIpDetails.geoLocation.lat
 
@@ -4139,7 +4306,8 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asn
 
-    - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asnOrg
+    -
+    service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asnOrg
 
     - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.isp
 
@@ -4279,9 +4447,11 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.detection.sequence.resources.data.accessKey.userType
 
-    - service.detection.sequence.resources.data.autoscalingAutoScalingGroup.ec2InstanceUids
+    -
+    service.detection.sequence.resources.data.autoscalingAutoScalingGroup.ec2InstanceUids
 
-    - service.detection.sequence.resources.data.cloudformationStack.ec2InstanceUids
+    -
+    service.detection.sequence.resources.data.cloudformationStack.ec2InstanceUids
 
     - service.detection.sequence.resources.data.container.image
 
@@ -4291,11 +4461,14 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.detection.sequence.resources.data.ec2Instance.availabilityZone
 
-    - service.detection.sequence.resources.data.ec2Instance.ec2NetworkInterfaceUids
+    -
+    service.detection.sequence.resources.data.ec2Instance.ec2NetworkInterfaceUids
 
-    - service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.arn
+    -
+    service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.arn
 
-    - service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.id
+    -
+    service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.id
 
     - service.detection.sequence.resources.data.ec2Instance.imageDescription
 
@@ -4307,25 +4480,33 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.detection.sequence.resources.data.ec2Instance.platform
 
-    - service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeId
+    -
+    service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeId
 
-    - service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeType
+    -
+    service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeType
 
-    - service.detection.sequence.resources.data.ec2LaunchTemplate.ec2InstanceUids
+    -
+    service.detection.sequence.resources.data.ec2LaunchTemplate.ec2InstanceUids
 
     - service.detection.sequence.resources.data.ec2LaunchTemplate.version
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.ipv6Addresses
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.ipv6Addresses
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateDnsName
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateDnsName
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateIpAddress
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateIpAddress
 
     - service.detection.sequence.resources.data.ec2NetworkInterface.publicIp
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupId
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupId
 
-    - service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupName
+    -
+    service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupName
 
     - service.detection.sequence.resources.data.ec2NetworkInterface.subNetId
 
@@ -4359,31 +4540,41 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.detection.sequence.resources.data.eksCluster.vpcId
 
-    - service.detection.sequence.resources.data.iamInstanceProfile.ec2InstanceUids
+    -
+    service.detection.sequence.resources.data.iamInstanceProfile.ec2InstanceUids
 
     - service.detection.sequence.resources.data.iamInstanceProfile.id
 
-    - service.detection.sequence.resources.data.kubernetesWorkload.containerUids
+    -
+    service.detection.sequence.resources.data.kubernetesWorkload.containerUids
 
     - service.detection.sequence.resources.data.kubernetesWorkload.namespace
 
     - service.detection.sequence.resources.data.kubernetesWorkload.type
 
-    - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclAccess
+    -
+    service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclAccess
 
-    - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclIgnoreBehavior
+    -
+    service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclIgnoreBehavior
 
-    - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicBucketRestrictBehavior
+    -
+    service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicBucketRestrictBehavior
 
-    - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicPolicyAccess
+    -
+    service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicPolicyAccess
 
-    - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclAccess
+    -
+    service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclAccess
 
-    - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclIgnoreBehavior
+    -
+    service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclIgnoreBehavior
 
-    - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicBucketRestrictBehavior
+    -
+    service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicBucketRestrictBehavior
 
-    - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicPolicyAccess
+    -
+    service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicPolicyAccess
 
     - service.detection.sequence.resources.data.s3Bucket.createdAt
 
@@ -4477,11 +4668,14 @@ class CreateFilterInputDict(TypedDict, total=False):
 
       Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
 
-    - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.count
+    -
+    service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.count
 
-    - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.severity
+    -
+    service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.severity
 
-    - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.threatName
+    -
+    service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.threatName
 
     - service.ebsVolumeScanDetails.scanDetections.scannedItemCount.files
 
@@ -4489,27 +4683,38 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.ebsVolumeScanDetails.scanDetections.scannedItemCount.volumes
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.itemCount
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.itemCount
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.shortened
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.shortened
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.fileName
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.fileName
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.filePath
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.filePath
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.hash
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.hash
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.volumeArn
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.volumeArn
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.itemCount
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.itemCount
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.name
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.name
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.severity
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.severity
 
-    - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.uniqueThreatNameCount
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.uniqueThreatNameCount
 
-    - service.ebsVolumeScanDetails.scanDetections.threatsDetectedItemCount.files
+    -
+    service.ebsVolumeScanDetails.scanDetections.threatsDetectedItemCount.files
 
     - service.ebsVolumeScanDetails.scanId
 
@@ -4541,7 +4746,8 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.malwareScanDetails.scanCategory
 
-    - service.malwareScanDetails.scanConfiguration.incrementalScanDetails.baselineResourceArn
+    -
+    service.malwareScanDetails.scanConfiguration.incrementalScanDetails.baselineResourceArn
 
     - service.malwareScanDetails.scanConfiguration.triggerType
 
@@ -4553,9 +4759,11 @@ class CreateFilterInputDict(TypedDict, total=False):
 
     - service.malwareScanDetails.threats.hash
 
-    - service.malwareScanDetails.threats.itemDetails.additionalInfo.deviceName
+    -
+    service.malwareScanDetails.threats.itemDetails.additionalInfo.deviceName
 
-    - service.malwareScanDetails.threats.itemDetails.additionalInfo.versionId
+    -
+    service.malwareScanDetails.threats.itemDetails.additionalInfo.versionId
 
     - service.malwareScanDetails.threats.itemDetails.hash
 
@@ -4774,19 +4982,16 @@ class CreateFilterInputDict(TypedDict, total=False):
     - severity
 
       To configure severity based filters, use the following for the
-      [FindingCriteria](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_FindingCriteria.html)
+    [FindingCriteria](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_FindingCriteria.html)
       condition:
 
       - **Low**: `["1", "2", "3"]`
-
       - **Medium**: `["4", "5", "6"]`
-
       - **High**: `["7", "8"]`
-
       - **Critical**: `["9", "10"]`
 
       For more information, see [Findings severity
-      levels](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-severity.html)
+    levels](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-severity.html)
       in the *Amazon GuardDuty User Guide*.
 
     - type
@@ -4836,10 +5041,9 @@ class CreateInvestigationInput(_SerdeShape):
     """
     A natural-language description of what to investigate. For example:
 
-    - `"Investigate finding 1ab2c3d4e5f6a7b8c9d0e1f2a3b4c5d6 in account 123456789012"`
-
+    - `"Investigate finding 1ab2c3d4e5f6a7b8c9d0e1f2a3b4c5d6 in account
+    123456789012"`
     - `"Analyze findings in account with id 123456789012"`
-
     - `"Analyze findings in my organization"`
     """
     client_token: str | None = ...
@@ -4866,10 +5070,9 @@ class CreateInvestigationInputDict(TypedDict, total=False):
     """
     A natural-language description of what to investigate. For example:
 
-    - `"Investigate finding 1ab2c3d4e5f6a7b8c9d0e1f2a3b4c5d6 in account 123456789012"`
-
+    - `"Investigate finding 1ab2c3d4e5f6a7b8c9d0e1f2a3b4c5d6 in account
+    123456789012"`
     - `"Analyze findings in account with id 123456789012"`
-
     - `"Analyze findings in my organization"`
     """
     client_token: str | None
@@ -5753,7 +5956,7 @@ class DateStatistics(_SerdeShape):
     The timestamp when the total findings count is observed.
 
     For example, `Date` would look like `"2024-09-05T17:00:00-07:00"`
-    whereas `LastGeneratedAt` would look like 2024-09-05T17:12:29-07:00\".
+    whereas `LastGeneratedAt` would look like 2024-09-05T17:12:29-07:00".
     """
     last_generated_at: datetime | None = ...
     """
@@ -6531,10 +6734,10 @@ class DescribeOrganizationConfigurationOutput(_SerdeShape):
       account in the organization individually.
 
       When you update the auto-enable setting from `ALL` or `NEW` to `NONE`,
-      this action doesn't disable the corresponding option for your
-      existing accounts. This configuration will apply to the new accounts
-      that join the organization. After you update the auto-enable settings,
-      no new account will have the corresponding option as enabled.
+      this action doesn't disable the corresponding option for your existing
+      accounts. This configuration will apply to the new accounts that join
+      the organization. After you update the auto-enable settings, no new
+      account will have the corresponding option as enabled.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -6718,7 +6921,7 @@ class Detection(_SerdeShape):
     The details about the anomalous activity that caused GuardDuty to
     generate the finding.
     """
-    sequence: _aws_sdk_guardduty_models_Sequence | None = ...
+    sequence: ___models_Sequence | None = ...
     """The details about the attack sequence."""
 
 @dataclass(kw_only=True)
@@ -7676,7 +7879,6 @@ class FargateDetails(_SerdeShape):
 
     - `AUTO_MANAGED` indicates that GuardDuty deploys and manages updates
       for this resource.
-
     - `DISABLED` indicates that the deployment of the GuardDuty security
       agent is disabled for this resource.
 
@@ -7779,20 +7981,14 @@ class FetchRecord(_SerdeShape):
     The kind of data that GuardDuty retrieved. The value determines which
     members of `Query` and `Result` can be set. Possible values:
 
-    - `FINDINGS` -- GuardDuty findings.
-
-    - `DETECTOR` -- The configuration of a GuardDuty detector.
-
-    - `REPUTATION` -- Reputation information about a threat indicator, such
+    - `FINDINGS` – GuardDuty findings.
+    - `DETECTOR` – The configuration of a GuardDuty detector.
+    - `REPUTATION` – Reputation information about a threat indicator, such
       as an IP address, a domain, or a file hash.
-
-    - `FINDING_TYPE_DOCUMENTATION` -- The documentation for a finding type.
-
-    - `CLOUD_TRAIL_RAW_EVENTS` -- Amazon Web Services CloudTrail events.
-
-    - `RUNTIME_SIGNALS` -- Runtime signals.
-
-    - `MEMBER_ACCOUNTS` -- A list of member accounts.
+    - `FINDING_TYPE_DOCUMENTATION` – The documentation for a finding type.
+    - `CLOUD_TRAIL_RAW_EVENTS` – Amazon Web Services CloudTrail events.
+    - `RUNTIME_SIGNALS` – Runtime signals.
+    - `MEMBER_ACCOUNTS` – A list of member accounts.
     """
     query: FetchQuery | None = ...
     """The request that GuardDuty made. Not every record includes a query."""

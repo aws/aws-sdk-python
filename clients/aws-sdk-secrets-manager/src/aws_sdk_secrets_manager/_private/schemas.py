@@ -109,9 +109,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "EXCLUDE_CHARACTERS_TYPE",
         "EXCLUDE_LOWERCASE_TYPE",
         "EXCLUDE_NUMBERS_TYPE",
-        "EXCLUDE_PUNCTUATION_TYPE",
     ),
     (
+        "EXCLUDE_PUNCTUATION_TYPE",
         "EXCLUDE_UPPERCASE_TYPE",
         "INCLUDE_SPACE_TYPE",
         "PASSWORD_LENGTH_TYPE",

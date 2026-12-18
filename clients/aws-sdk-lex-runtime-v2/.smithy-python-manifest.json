@@ -1,0 +1,29 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "6801d2d02f72a3dd1e039916e9e97f7fbac6acc159445e5aaa0d752f92346cb7",
+    "pyproject.toml": "f32a3c2496fd430bbd3939690676b67dfbebaec9098229610d14be2b6d0996fa",
+    "src/aws_sdk_lex_runtime_v2/__init__.py": "76445895fdb923b6b646aba30aa06cc0534a45b3ee0ad85152bb587da9f55583",
+    "src/aws_sdk_lex_runtime_v2/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_lex_runtime_v2/_private/endpoints.py": "46522cfbd99d86cfeb6dcbe237126604a77db86fcd3208af9df6a6b6aa800ad4",
+    "src/aws_sdk_lex_runtime_v2/_private/schemas.py": "e99746c731d946a7eb81034dfca2228c8af9e747cf2320b5ae1594a0f4a39fbd",
+    "src/aws_sdk_lex_runtime_v2/_private/schemas_0.py": "bc82349f1115f919637cc0fdc74575ae1064982f838779c2594e01a1463e74e2",
+    "src/aws_sdk_lex_runtime_v2/_private/schemas_1.py": "94530d34d041150d1af1b29cc0ffd1a502da466d6482a02faaba37cf0020c7e0",
+    "src/aws_sdk_lex_runtime_v2/aio/__init__.py": "c841804f93cf62b67f3be9a97c34bbf5d100b334e5c672aa15f78e85c78a88ec",
+    "src/aws_sdk_lex_runtime_v2/aio/client.py": "366d45646dde0e42a416c0746ecb420c9f2f87a8f6236093d7be729c9b5d389c",
+    "src/aws_sdk_lex_runtime_v2/aio/config.py": "70832f24e293e3c815d9d11fd3e48735e85ba1417f4429a73349d0c786777a6b",
+    "src/aws_sdk_lex_runtime_v2/auth.py": "401b056c05fe77208b18bab2a47a878e1cd7fc806bd211393ddecc3215dec0a3",
+    "src/aws_sdk_lex_runtime_v2/client.py": "72fff7fa5e0f7a1f6a3fad314c34468fe5c799fbe6f9ea20a2551c5688a4a205",
+    "src/aws_sdk_lex_runtime_v2/config.py": "683bc2d400c954bc90bf60e5395c48edaeddc112fa42f43af87daa4fae378346",
+    "src/aws_sdk_lex_runtime_v2/models.py": "805a4df583e1b5eb122473fa54540cdfaf28366ee3fe56ae35851dfc358c97a2",
+    "src/aws_sdk_lex_runtime_v2/models.pyi": "5ec98f1122c66bbd534dc88820cffeea69b54c3fd893b7a1bec38af080c5e7fd",
+    "src/aws_sdk_lex_runtime_v2/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "10f2dc59c160e1435ddf60390ecf26a894fb08a59c16424f84fedd3f048c2914",
+    "tests/test_endpoints.py": "3f639ee13ab32c40ab366d72b8bf18560041feebfb069ca659a2bfcee8ed7b4e",
+    "tests/test_model_conformance.py": "267e7f2850a7b6bd6d76e41876a40a1fae07531bb027313a862d655080185fe6",
+    "tests/test_restjson_protocol.py": "2a291a988b7711c5388f0566f7de0aac0a2f8f7028d3a9cdf936189fee77d619"
+  },
+  "version": 1
+}

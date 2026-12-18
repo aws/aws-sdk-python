@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.textract"
 _AI = "AdapterId"
 _m = "member"
-_sm = "smithy.api#required"
 _AN = "AdapterName"
 _FTe = "FeatureTypes"
 _CT = "CreationTime"
@@ -56,6 +55,7 @@ _War = "Warnings"
 _JA = "JobArn"
 _SU = "S3Uri"
 _OCu = "OutputConfiguration"
+_PLr = "PredictionList"
 _PC = "PageClassification"
 _PTag = "PageType"
 _LR = "LendingResult"
@@ -170,10 +170,18 @@ _UPO = "UpdateProjectOutput"
 _cUPRo = "com.amazonaws.textract#UpdateProjectResponse"
 _UP = "UpdateProject"
 _Te = "Textract"
-_aw = "aws.auth#sigv4"
-_sC = "smithy.protocols#rpcv2Cbor"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
+_sC = "smithy.protocols#rpcv2Cbor"
+
+PREDICTION_LIST: StaticSchema = (
+    16,
+    n0,
+    _PLr,
+    0,
+    (_m,),
+    ((lambda: schemas.PREDICTION, 0),),
+)
 
 PAGE_CLASSIFICATION: StaticSchema = (
     18,
@@ -181,7 +189,7 @@ PAGE_CLASSIFICATION: StaticSchema = (
     _PC,
     0,
     (_PTag, _PN),
-    ((lambda: schemas.PREDICTION_LIST, 1), (lambda: schemas.PREDICTION_LIST, 1)),
+    ((PREDICTION_LIST, 1), (PREDICTION_LIST, 1)),
 )
 
 LENDING_RESULT: StaticSchema = (
@@ -1007,10 +1015,7 @@ TEXTRACT: StaticSchema = (
     n0,
     _Te,
     {
-        _aw: MappingProxyType({"name": "textract"}),
-        _sC: None,
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Textract",
                 "arnNamespace": "textract",
@@ -1019,5 +1024,7 @@ TEXTRACT: StaticSchema = (
                 "endpointPrefix": "textract",
             }
         ),
+        _a_: None,
+        _sC: None,
     },
 )

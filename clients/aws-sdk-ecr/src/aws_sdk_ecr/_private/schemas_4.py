@@ -13,7 +13,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _rI = "registryId"
 _rN = "repositoryName"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _smi = "smithy.api#output"
 _smit = "smithy.api#error"
@@ -196,9 +195,8 @@ _iV = "isValid"
 _fa = "failure"
 _VPTCR = "ValidatePullThroughCacheRule"
 _AV_ = "AmazonEC2ContainerRegistry_V20150921"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 IMAGE_TAG_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
@@ -1162,9 +1160,7 @@ AMAZON_EC2_CONTAINER_REGISTRY_V20150921: StaticSchema = (
     n0,
     _AV_,
     {
-        _aw: MappingProxyType({"name": "ecr"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "ECR",
                 "arnNamespace": "ecr",
@@ -1173,6 +1169,7 @@ AMAZON_EC2_CONTAINER_REGISTRY_V20150921: StaticSchema = (
                 "endpointPrefix": "api.ecr",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType({"uri": "http://ecr.amazonaws.com/doc/2015-09-21/"}),
     },
 )

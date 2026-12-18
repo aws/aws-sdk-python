@@ -120,13 +120,13 @@ class DirectoryServiceClient(AwsClient[DirectoryServiceConfig]):
     Guide](http://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html).
 
     Note:
-        Amazon Web Services provides SDKs that consist of libraries and sample
-        code for various programming languages and platforms (Java, Ruby, .Net,
-        iOS, Android, etc.). The SDKs provide a convenient way to create
-        programmatic access to Directory Service and other Amazon Web Services
-        services. For more information about the Amazon Web Services SDKs,
-        including how to download and install them, see [Tools for Amazon Web
-        Services](http://aws.amazon.com/tools/).
+        Amazon Web Services provides SDKs that consist of libraries and
+        sample code for various programming languages and platforms (Java,
+        Ruby, .Net, iOS, Android, etc.). The SDKs provide a convenient way
+        to create programmatic access to Directory Service and other Amazon
+        Web Services services. For more information about the Amazon Web
+        Services SDKs, including how to download and install them, see
+        [Tools for Amazon Web Services](http://aws.amazon.com/tools/).
     """
 
     def __init__(
@@ -432,11 +432,11 @@ class DirectoryServiceClient(AwsClient[DirectoryServiceConfig]):
         """
         Creates an alias for a directory and assigns the alias to the directory.
         The alias is used to construct the access URL for the directory, such as
-        `http://``<alias>`{=html}`.awsapps.com`.
+        `http://<alias>.awsapps.com`.
 
         Warning:
-            After an alias has been created, it cannot be deleted or reused, so this
-            operation should only be used when absolutely necessary.
+            After an alias has been created, it cannot be deleted or reused, so
+            this operation should only be used when absolutely necessary.
 
         Args:
             plugins:
@@ -2618,9 +2618,9 @@ class DirectoryServiceClient(AwsClient[DirectoryServiceConfig]):
         certificates.
 
         Warning:
-            Disabling the CA enrollment policy prevents new certificates from being
-            automatically enrolled, but existing certificates remain valid and
-            functional until they expire.
+            Disabling the CA enrollment policy prevents new certificates from
+            being automatically enrolled, but existing certificates remain valid
+            and functional until they expire.
 
         Args:
             plugins:
@@ -2881,9 +2881,9 @@ class DirectoryServiceClient(AwsClient[DirectoryServiceConfig]):
         Certificate Authority.
 
         Note:
-            Before enabling CA enrollment, ensure that the PCA connector is properly
-            configured and accessible from the directory. The connector must be in
-            an active state and have the necessary permissions.
+            Before enabling CA enrollment, ensure that the PCA connector is
+            properly configured and accessible from the directory. The connector
+            must be in an active state and have the necessary permissions.
 
         Args:
             plugins:
@@ -4114,14 +4114,13 @@ class DirectoryServiceClient(AwsClient[DirectoryServiceConfig]):
         - For Simple AD, you cannot reset the password for any user that is a
           member of either the **Domain Admins** or **Enterprise Admins** group
           except for the administrator user.
-
         - For Managed Microsoft AD, you can only reset the password for a user
           that is in an OU based off of the NetBIOS name that you typed when you
           created your directory. For example, you cannot reset the password for
           a user in the **Amazon Web Services Reserved** OU. For more
           information about the OU structure for an Managed Microsoft AD
           directory, see [What Gets
-          Created](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_getting_started_what_gets_created.html)
+        Created](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_getting_started_what_gets_created.html)
           in the *Directory Service Administration Guide*.
 
         Args:

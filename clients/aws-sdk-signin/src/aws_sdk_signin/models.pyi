@@ -12,6 +12,80 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "AccessToken",
+    "BATCH_REVOKE_SESSIONS",
+    "BatchRevokeSessionError",
+    "BatchRevokeSessionsInput",
+    "BatchRevokeSessionsOutput",
+    "CREATE_BEARER_TOKEN",
+    "CREATE_O_AUTH2_TOKEN",
+    "CREATE_O_AUTH2_TOKEN_WITH_IAM",
+    "CREATE_O_AUTH2_TOKEN_WITH_TOKEN_EXCHANGE",
+    "ClientType",
+    "ConflictException",
+    "CreateBearerTokenInput",
+    "CreateBearerTokenOutput",
+    "CreateOAuth2TokenInput",
+    "CreateOAuth2TokenOutput",
+    "CreateOAuth2TokenRequestBody",
+    "CreateOAuth2TokenResponseBody",
+    "CreateOAuth2TokenWithIAMInput",
+    "CreateOAuth2TokenWithIAMOutput",
+    "CreateOAuth2TokenWithTokenExchangeInput",
+    "CreateOAuth2TokenWithTokenExchangeOutput",
+    "DELETE_CONSOLE_AUTHORIZATION_CONFIGURATION",
+    "DELETE_RESOURCE_PERMISSION_STATEMENT",
+    "DeleteConsoleAuthorizationConfigurationInput",
+    "DeleteConsoleAuthorizationConfigurationOutput",
+    "DeleteResourcePermissionStatementInput",
+    "DeleteResourcePermissionStatementOutput",
+    "GET_CONSOLE_AUTHORIZATION_CONFIGURATION",
+    "GET_RESOURCE_POLICY",
+    "GET_SESSION",
+    "GetConsoleAuthorizationConfigurationInput",
+    "GetConsoleAuthorizationConfigurationOutput",
+    "GetResourcePolicyInput",
+    "GetResourcePolicyOutput",
+    "GetSessionInput",
+    "GetSessionOutput",
+    "INTROSPECT_O_AUTH2_TOKEN_WITH_IAM",
+    "InternalServerException",
+    "IntrospectOAuth2TokenWithIAMInput",
+    "IntrospectOAuth2TokenWithIAMOutput",
+    "InvalidGrantException",
+    "InvalidScopeException",
+    "LIST_RESOURCE_PERMISSION_STATEMENTS",
+    "LIST_SESSIONS",
+    "ListResourcePermissionStatementsInput",
+    "ListResourcePermissionStatementsOutput",
+    "ListSessionsInput",
+    "ListSessionsOutput",
+    "OAuth2ErrorCode",
+    "PUT_CONSOLE_AUTHORIZATION_CONFIGURATION",
+    "PUT_RESOURCE_PERMISSION_STATEMENT",
+    "PermissionStatementSummary",
+    "PolicyStatement",
+    "PutConsoleAuthorizationConfigurationInput",
+    "PutConsoleAuthorizationConfigurationOutput",
+    "PutResourcePermissionStatementInput",
+    "PutResourcePermissionStatementOutput",
+    "REVOKE_O_AUTH2_TOKEN_WITH_IAM",
+    "ResourceNotFoundException",
+    "RevokeOAuth2TokenWithIAMInput",
+    "RevokeOAuth2TokenWithIAMOutput",
+    "RevokedSession",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "ServiceUnavailableException",
+    "Session",
+    "SessionStatus",
+    "SigninResourceBasedPolicy",
+    "TooManyRequestsError",
+    "ValidationException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -142,9 +216,9 @@ class CreateBearerTokenInput(_SerdeShape):
     """Input structure for CreateBearerToken operation"""
 
     grant_type: str | None = ...
-    """The grant type. Must be \"client_credentials\"."""
+    """The grant type. Must be "client_credentials"."""
     resource: str | None = ...
-    """The AWS service the bearer token is for. Example: \"ecr.amazonaws.com\"."""
+    """The AWS service the bearer token is for. Example: "ecr.amazonaws.com"."""
     duration_seconds: int | None = ...
     """
     The requested token lifetime in seconds, from 300 (5 minutes) up to the
@@ -156,9 +230,9 @@ class CreateBearerTokenInputDict(TypedDict, total=False):
     """Dictionary form of `CreateBearerTokenInput`."""
 
     grant_type: Required[str]
-    """The grant type. Must be \"client_credentials\"."""
+    """The grant type. Must be "client_credentials"."""
     resource: Required[str]
-    """The AWS service the bearer token is for. Example: \"ecr.amazonaws.com\"."""
+    """The AWS service the bearer token is for. Example: "ecr.amazonaws.com"."""
     duration_seconds: int | None
     """
     The requested token lifetime in seconds, from 300 (5 minutes) up to the
@@ -176,7 +250,7 @@ class CreateBearerTokenOutput(_SerdeShape):
     access_token: str
     """The bearer token. Present it to the AWS service named in the request."""
     token_type: str
-    """The token type. Always \"Bearer\"."""
+    """The token type. Always "Bearer"."""
     expires_in: int
     """Token lifetime in seconds."""
     response_metadata: ResponseMetadata = ...
@@ -198,7 +272,7 @@ class CreateOAuth2TokenInput(_SerdeShape):
 
     token_input: CreateOAuth2TokenRequestBody | None = ...
     """
-    Flattened token operation inputs. The \"grant_type\" in the request body
+    Flattened token operation inputs. The "grant_type" in the request body
     determines the specific operation.
     """
 
@@ -209,7 +283,7 @@ class CreateOAuth2TokenInputDict(TypedDict, total=False):
         CreateOAuth2TokenRequestBody | CreateOAuth2TokenRequestBodyDict
     ]
     """
-    Flattened token operation inputs. The \"grant_type\" in the request body
+    Flattened token operation inputs. The "grant_type" in the request body
     determines the specific operation.
     """
 
@@ -240,40 +314,40 @@ class CreateOAuth2TokenRequestBody(_SerdeShape):
     """
     The request body for creating an OAuth 2.0 token. Supports both the
     authorization code and refresh token flows, selected by the
-    \"grant_type\" parameter.
+    "grant_type" parameter.
     """
 
     client_id: str
     """
     The OAuth 2.0 client identifier. Expected values:
-    \"arn:aws:signin:::devtools/same-device\" or
-    \"arn:aws:signin:::devtools/cross-device\".
+    "arn:aws:signin:::devtools/same-device" or
+    "arn:aws:signin:::devtools/cross-device".
     """
     grant_type: str
     """
-    The OAuth 2.0 grant type. Supported values: - \"authorization_code\" -
-    Exchange an authorization code for tokens. - \"refresh_token\" - Use a
+    The OAuth 2.0 grant type. Supported values: - "authorization_code" -
+    Exchange an authorization code for tokens. - "refresh_token" - Use a
     refresh token to obtain a new access token.
     """
     code: str | None = ...
     """
-    The authorization code received from the \"/v1/authorize\" endpoint.
-    Required when \"grant_type=authorization_code\".
+    The authorization code received from the "/v1/authorize" endpoint.
+    Required when "grant_type=authorization_code".
     """
     redirect_uri: str | None = ...
     """
     The redirect URI that was used in the original authorization request.
-    Must match exactly. Required when \"grant_type=authorization_code\".
+    Must match exactly. Required when "grant_type=authorization_code".
     """
     code_verifier: str | None = ...
     """
     The PKCE code verifier that proves possession of the original code
-    challenge. Required when \"grant_type=authorization_code\".
+    challenge. Required when "grant_type=authorization_code".
     """
     refresh_token: str | None = ...
     """
     The refresh token issued by a previous token response. Required when
-    \"grant_type=refresh_token\".
+    "grant_type=refresh_token".
     """
 
 class CreateOAuth2TokenRequestBodyDict(TypedDict, total=False):
@@ -282,43 +356,43 @@ class CreateOAuth2TokenRequestBodyDict(TypedDict, total=False):
     client_id: Required[str]
     """
     The OAuth 2.0 client identifier. Expected values:
-    \"arn:aws:signin:::devtools/same-device\" or
-    \"arn:aws:signin:::devtools/cross-device\".
+    "arn:aws:signin:::devtools/same-device" or
+    "arn:aws:signin:::devtools/cross-device".
     """
     grant_type: Required[str]
     """
-    The OAuth 2.0 grant type. Supported values: - \"authorization_code\" -
-    Exchange an authorization code for tokens. - \"refresh_token\" - Use a
+    The OAuth 2.0 grant type. Supported values: - "authorization_code" -
+    Exchange an authorization code for tokens. - "refresh_token" - Use a
     refresh token to obtain a new access token.
     """
     code: str | None
     """
-    The authorization code received from the \"/v1/authorize\" endpoint.
-    Required when \"grant_type=authorization_code\".
+    The authorization code received from the "/v1/authorize" endpoint.
+    Required when "grant_type=authorization_code".
     """
     redirect_uri: str | None
     """
     The redirect URI that was used in the original authorization request.
-    Must match exactly. Required when \"grant_type=authorization_code\".
+    Must match exactly. Required when "grant_type=authorization_code".
     """
     code_verifier: str | None
     """
     The PKCE code verifier that proves possession of the original code
-    challenge. Required when \"grant_type=authorization_code\".
+    challenge. Required when "grant_type=authorization_code".
     """
     refresh_token: str | None
     """
     The refresh token issued by a previous token response. Required when
-    \"grant_type=refresh_token\".
+    "grant_type=refresh_token".
     """
 
 @dataclass(kw_only=True)
 class CreateOAuth2TokenResponseBody(_SerdeShape):
     """
     The response body for an OAuth 2.0 token request. The fields returned
-    depend on the \"grant_type\". The authorization code flow returns
-    \"refresh_token\" and \"id_token\". The refresh token flow omits
-    \"id_token\".
+    depend on the "grant_type". The authorization code flow returns
+    "refresh_token" and "id_token". The refresh token flow omits
+    "id_token".
     """
 
     access_token: AccessToken
@@ -328,7 +402,7 @@ class CreateOAuth2TokenResponseBody(_SerdeShape):
     SigV4.
     """
     token_type: str
-    """The type of token issued. Value is \"aws_sigv4\"."""
+    """The type of token issued. Value is "aws_sigv4"."""
     expires_in: int
     """
     The number of seconds until the access token expires. Maximum value is
@@ -342,7 +416,7 @@ class CreateOAuth2TokenResponseBody(_SerdeShape):
     id_token: str | None = ...
     """
     A JSON Web Token (JWT) containing user identity claims. Present only
-    when \"grant_type=authorization_code\". Not included in refresh token
+    when "grant_type=authorization_code". Not included in refresh token
     responses.
     """
 
@@ -351,22 +425,22 @@ class CreateOAuth2TokenWithIAMInput(_SerdeShape):
     """Input structure for CreateOAuth2TokenWithIAM operation"""
 
     grant_type: str | None = ...
-    """The OAuth 2.0 grant type. Must be \"client_credentials\"."""
+    """The OAuth 2.0 grant type. Must be "client_credentials"."""
     resource: str | None = ...
     """
     The OAuth resource for which the access token is requested. Example:
-    \"aws-mcp.amazonaws.com\".
+    "aws-mcp.amazonaws.com".
     """
 
 class CreateOAuth2TokenWithIAMInputDict(TypedDict, total=False):
     """Dictionary form of `CreateOAuth2TokenWithIAMInput`."""
 
     grant_type: Required[str]
-    """The OAuth 2.0 grant type. Must be \"client_credentials\"."""
+    """The OAuth 2.0 grant type. Must be "client_credentials"."""
     resource: Required[str]
     """
     The OAuth resource for which the access token is requested. Example:
-    \"aws-mcp.amazonaws.com\".
+    "aws-mcp.amazonaws.com".
     """
 
 @dataclass(kw_only=True)
@@ -382,7 +456,7 @@ class CreateOAuth2TokenWithIAMOutput(_SerdeShape):
     session metadata.
     """
     token_type: str
-    """The token type. Always \"Bearer\" as defined in RFC 6749."""
+    """The token type. Always "Bearer" as defined in RFC 6749."""
     expires_in: int
     """
     The token lifetime in seconds. Value is the minimum of the caller's
@@ -403,50 +477,49 @@ class CreateOAuth2TokenWithTokenExchangeInput(_SerdeShape):
     grant_type: str | None = ...
     """
     The OAuth 2.0 grant type. Currently supports
-    \"urn:ietf:params:oauth:grant-type:token-exchange\" and
-    \"urn:ietf:params:oauth:grant-type:jwt-bearer\".
+    "urn:ietf:params:oauth:grant-type:token-exchange" and
+    "urn:ietf:params:oauth:grant-type:jwt-bearer".
     """
     subject_token: str | None = ...
     """
     The subject token that represents the identity of the party on whose
     behalf the request is made. Required when
-    \"grant_type=urn:ietf:params:oauth:grant-type:token-exchange\".
+    "grant_type=urn:ietf:params:oauth:grant-type:token-exchange".
     """
     subject_token_type: str | None = ...
     """
     The token type of the subject token. Currently only supports
-    \"urn:ietf:params:oauth:token-type:jwt\". Required when
-    \"grant_type=urn:ietf:params:oauth:grant-type:token-exchange\".
+    "urn:ietf:params:oauth:token-type:jwt". Required when
+    "grant_type=urn:ietf:params:oauth:grant-type:token-exchange".
     """
     assertion: str | None = ...
     """
     The JWT authorization grant, as defined in RFC 7523. Required when
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\".
+    "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer".
     """
     client_id: str | None = ...
     """
     The OAuth 2.0 client identifier. If provided with
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\", must match
-    the assertion's \"client_id\" claim.
+    "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer", must match
+    the assertion's "client_id" claim.
     """
     resource: str | None = ...
     """
     The OAuth resource for which the access token is requested: -
-    \"grant_type=urn:ietf:params:oauth:grant-type:token-exchange\":
-    Required. Must be a service principal. Example:
-    \"glue.amazonaws.com\". -
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\": Required
-    when the assertion has no \"resource\" claim, otherwise must match it.
-    Must be a URI. Example: \"https://aws-mcp.us-east-1.api.aws/mcp\".
+    "grant_type=urn:ietf:params:oauth:grant-type:token-exchange":
+    Required. Must be a service principal. Example: "glue.amazonaws.com".
+    - "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer": Required
+    when the assertion has no "resource" claim, otherwise must match it.
+    Must be a URI. Example: "https://aws-mcp.us-east-1.api.aws/mcp".
     """
     scope: str | None = ...
     """
     The IAM managed policy Amazon Resource Names (ARNs) to apply as session
     policies that further scope down the permissions of the issued access
     token, provided as a space-delimited list. Example:
-    \"arn:aws:iam::444455556666:policy/MyPolicy\". If provided with
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\", must match
-    the assertion's \"scope\" claim.
+    "arn:aws:iam::444455556666:policy/MyPolicy". If provided with
+    "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer", must match
+    the assertion's "scope" claim.
     """
 
 class CreateOAuth2TokenWithTokenExchangeInputDict(TypedDict, total=False):
@@ -455,50 +528,49 @@ class CreateOAuth2TokenWithTokenExchangeInputDict(TypedDict, total=False):
     grant_type: Required[str]
     """
     The OAuth 2.0 grant type. Currently supports
-    \"urn:ietf:params:oauth:grant-type:token-exchange\" and
-    \"urn:ietf:params:oauth:grant-type:jwt-bearer\".
+    "urn:ietf:params:oauth:grant-type:token-exchange" and
+    "urn:ietf:params:oauth:grant-type:jwt-bearer".
     """
     subject_token: str | None
     """
     The subject token that represents the identity of the party on whose
     behalf the request is made. Required when
-    \"grant_type=urn:ietf:params:oauth:grant-type:token-exchange\".
+    "grant_type=urn:ietf:params:oauth:grant-type:token-exchange".
     """
     subject_token_type: str | None
     """
     The token type of the subject token. Currently only supports
-    \"urn:ietf:params:oauth:token-type:jwt\". Required when
-    \"grant_type=urn:ietf:params:oauth:grant-type:token-exchange\".
+    "urn:ietf:params:oauth:token-type:jwt". Required when
+    "grant_type=urn:ietf:params:oauth:grant-type:token-exchange".
     """
     assertion: str | None
     """
     The JWT authorization grant, as defined in RFC 7523. Required when
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\".
+    "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer".
     """
     client_id: str | None
     """
     The OAuth 2.0 client identifier. If provided with
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\", must match
-    the assertion's \"client_id\" claim.
+    "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer", must match
+    the assertion's "client_id" claim.
     """
     resource: str | None
     """
     The OAuth resource for which the access token is requested: -
-    \"grant_type=urn:ietf:params:oauth:grant-type:token-exchange\":
-    Required. Must be a service principal. Example:
-    \"glue.amazonaws.com\". -
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\": Required
-    when the assertion has no \"resource\" claim, otherwise must match it.
-    Must be a URI. Example: \"https://aws-mcp.us-east-1.api.aws/mcp\".
+    "grant_type=urn:ietf:params:oauth:grant-type:token-exchange":
+    Required. Must be a service principal. Example: "glue.amazonaws.com".
+    - "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer": Required
+    when the assertion has no "resource" claim, otherwise must match it.
+    Must be a URI. Example: "https://aws-mcp.us-east-1.api.aws/mcp".
     """
     scope: str | None
     """
     The IAM managed policy Amazon Resource Names (ARNs) to apply as session
     policies that further scope down the permissions of the issued access
     token, provided as a space-delimited list. Example:
-    \"arn:aws:iam::444455556666:policy/MyPolicy\". If provided with
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\", must match
-    the assertion's \"scope\" claim.
+    "arn:aws:iam::444455556666:policy/MyPolicy". If provided with
+    "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer", must match
+    the assertion's "scope" claim.
     """
 
 @dataclass(kw_only=True)
@@ -517,13 +589,13 @@ class CreateOAuth2TokenWithTokenExchangeOutput(_SerdeShape):
     issued_token_type: str | None = ...
     """
     The token type of the issued token. Returned when
-    \"grant_type=urn:ietf:params:oauth:grant-type:token-exchange\". Value is
-    \"urn:ietf:params:oauth:token-type:access_token\" as defined in RFC 8693
+    "grant_type=urn:ietf:params:oauth:grant-type:token-exchange". Value is
+    "urn:ietf:params:oauth:token-type:access_token" as defined in RFC 8693
     §2.2.1.
     """
     token_type: str
     """
-    The token type. Currently only supports \"Bearer\" as defined in RFC
+    The token type. Currently only supports "Bearer" as defined in RFC
     6749.
     """
     expires_in: int
@@ -534,13 +606,13 @@ class CreateOAuth2TokenWithTokenExchangeOutput(_SerdeShape):
     resource: str | None = ...
     """
     The resource the access token is scoped to. Returned when
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\".
+    "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer".
     """
     scope: str | None = ...
     """
     The IAM managed policy ARNs applied as session policies, as a
     space-delimited list. Returned when
-    \"grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer\" and the
+    "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer" and the
     assertion has a scope.
     """
     response_metadata: ResponseMetadata = ...
@@ -590,8 +662,9 @@ class DeleteResourcePermissionStatementInput(_SerdeShape):
     """Unique identifier of the permission statement to delete"""
     client_token: str | None = ...
     """
-    Idempotency token for the request This field is autopopulated if not
-    provided.
+    Idempotency token for the request
+
+    This field is autopopulated if not provided.
     """
 
 class DeleteResourcePermissionStatementInputDict(TypedDict, total=False):
@@ -601,8 +674,9 @@ class DeleteResourcePermissionStatementInputDict(TypedDict, total=False):
     """Unique identifier of the permission statement to delete"""
     client_token: str | None
     """
-    Idempotency token for the request This field is autopopulated if not
-    provided.
+    Idempotency token for the request
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
@@ -758,8 +832,8 @@ class IntrospectOAuth2TokenWithIAMInput(_SerdeShape):
     """
     An optional hint about the type of the token submitted for
     introspection, as defined in RFC 7662 §2.1. The server checks both token
-    types regardless of the hint. Allowed values: \"access_token\",
-    \"refresh_token\".
+    types regardless of the hint. Allowed values: "access_token",
+    "refresh_token".
     """
 
 class IntrospectOAuth2TokenWithIAMInputDict(TypedDict, total=False):
@@ -771,8 +845,8 @@ class IntrospectOAuth2TokenWithIAMInputDict(TypedDict, total=False):
     """
     An optional hint about the type of the token submitted for
     introspection, as defined in RFC 7662 §2.1. The server checks both token
-    types regardless of the hint. Allowed values: \"access_token\",
-    \"refresh_token\".
+    types regardless of the hint. Allowed values: "access_token",
+    "refresh_token".
     """
 
 @dataclass(kw_only=True)
@@ -785,7 +859,7 @@ class IntrospectOAuth2TokenWithIAMOutput(_SerdeShape):
 
     active: bool
     """
-    Indicates whether the token is currently active. Returns \"true\" only
+    Indicates whether the token is currently active. Returns "true" only
     when the token is valid, has not expired, has not been revoked, and
     belongs to the caller's account.
     """
@@ -793,20 +867,20 @@ class IntrospectOAuth2TokenWithIAMOutput(_SerdeShape):
     """Client identifier for the OAuth 2.0 client that requested the token."""
     user_id: str | None = ...
     """
-    User identifier matching the \"UserId\" field from
-    \"sts:GetCallerIdentity\" for the token's subject principal.
+    User identifier matching the "UserId" field from
+    "sts:GetCallerIdentity" for the token's subject principal.
     """
     token_type: str | None = ...
     """
-    Indicates which kind of token was introspected. One of \"access_token\"
-    or \"refresh_token\".
+    Indicates which kind of token was introspected. One of "access_token"
+    or "refresh_token".
     """
     exp: int | None = ...
     """Token expiration time as a NumericDate (Unix epoch seconds)."""
     iat: int | None = ...
     """Token issuance time as a NumericDate (Unix epoch seconds)."""
     nbf: int | None = ...
-    """Token \"not before\" time as a NumericDate (Unix epoch seconds)."""
+    """Token "not before" time as a NumericDate (Unix epoch seconds)."""
     sub: str | None = ...
     """
     The IAM principal Amazon Resource Name (ARN). For assumed-role sessions,
@@ -815,10 +889,10 @@ class IntrospectOAuth2TokenWithIAMOutput(_SerdeShape):
     aud: str | None = ...
     """
     The OAuth resource the token is scoped to. Omitted for refresh tokens.
-    Example: \"aws-mcp.amazonaws.com\".
+    Example: "aws-mcp.amazonaws.com".
     """
     iss: str | None = ...
-    """Issuer of the token. Always \"signin.amazonaws.com\" for AWS Sign-In."""
+    """Issuer of the token. Always "signin.amazonaws.com" for AWS Sign-In."""
     jti: str | None = ...
     """Unique identifier for the token."""
     account_id: str | None = ...
@@ -1087,8 +1161,9 @@ class PutResourcePermissionStatementInput(_SerdeShape):
     """Principal to exclude from the permission statement"""
     client_token: str | None = ...
     """
-    Idempotency token for the request This field is autopopulated if not
-    provided.
+    Idempotency token for the request
+
+    This field is autopopulated if not provided.
     """
 
 class PutResourcePermissionStatementInputDict(TypedDict, total=False):
@@ -1113,8 +1188,9 @@ class PutResourcePermissionStatementInputDict(TypedDict, total=False):
     """Principal to exclude from the permission statement"""
     client_token: str | None
     """
-    Idempotency token for the request This field is autopopulated if not
-    provided.
+    Idempotency token for the request
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)

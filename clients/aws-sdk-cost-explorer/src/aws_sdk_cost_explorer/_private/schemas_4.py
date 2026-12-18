@@ -20,7 +20,6 @@ _M = "Message"
 _SUCCEEDED = "SUCCEEDED"
 _PROCESSING = "PROCESSING"
 _FAILED = "FAILED"
-_smi = "smithy.api#required"
 _CPAC = "CommitmentPurchaseAnalysisConfiguration"
 _ECT = "EstimatedCompletionTime"
 _AST = "AnalysisStartedTime"
@@ -58,6 +57,7 @@ _RIe = "RecommendationId"
 _Tag = "Tags"
 _NTe = "NextToken"
 _BF = "BackfillFrom"
+_CATBRL = "CostAllocationTagBackfillRequestList"
 _CATS = "CostAllocationTagStatus"
 _ACTIVE = "ACTIVE"
 _Ac = "Active"
@@ -240,11 +240,19 @@ _UCCD = "UpdateCostCategoryDefinition"
 _GCAUC = "GetCostAndUsageComparisons"
 _GCCD = "GetCostComparisonDrivers"
 _AWSIIS = "AWSInsightsIndexService"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 
 RECOMMENDATIONS_PAGE_SIZE: StaticSchema = (7, n0, _RPS, {_s: 0})
+
+COST_ALLOCATION_TAG_BACKFILL_REQUEST_LIST: StaticSchema = (
+    16,
+    n0,
+    _CATBRL,
+    0,
+    (_m,),
+    ((lambda: schemas.COST_ALLOCATION_TAG_BACKFILL_REQUEST, 0),),
+)
 
 COST_ALLOCATION_TAG_STATUS: StaticSchema = (
     14,
@@ -1219,9 +1227,7 @@ AWS_INSIGHTS_INDEX_SERVICE: StaticSchema = (
     n0,
     _AWSIIS,
     {
-        _a: MappingProxyType({"name": "ce"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Cost Explorer",
                 "arnNamespace": "ce",
@@ -1231,5 +1237,6 @@ AWS_INSIGHTS_INDEX_SERVICE: StaticSchema = (
                 "endpointPrefix": "ce",
             }
         ),
+        _a_: None,
     },
 )

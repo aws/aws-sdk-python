@@ -60,20 +60,15 @@ class AccountLimit(_SerdeShape):
 
     - **MAX_HEALTH_CHECKS_BY_OWNER**: The maximum number of health checks
       that you can create using the current account.
-
     - **MAX_HEALTH_CHECK_SOURCES_BY_OWNER**: The maximum number of health
       check sources that you can create using the current account.
-
     - **MAX_HOSTED_ZONES_BY_OWNER**: The maximum number of hosted zones that
       you can create using the current account.
-
     - **MAX_REUSABLE_DELEGATION_SETS_BY_OWNER**: The maximum number of
       reusable delegation sets that you can create using the current
       account.
-
     - **MAX_TRAFFIC_POLICIES_BY_OWNER**: The maximum number of traffic
       policies that you can create using the current account.
-
     - **MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER**: The maximum number of
       traffic policy instances that you can create using the current
       account. (Traffic policy instances are referred to as traffic flow
@@ -163,12 +158,11 @@ class AlarmIdentifier(_SerdeShape):
         Route 53 supports CloudWatch alarms with the following features:
 
         - Standard-resolution metrics. High-resolution metrics aren't
-        supported. For more information, see [High-Resolution
-        Metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/publishingMetrics.html#high-resolution-metrics)
-        in the *Amazon CloudWatch User Guide*.
-
-        - Statistics: Average, Minimum, Maximum, Sum, and SampleCount. Extended
-        statistics aren't supported.
+          supported. For more information, see [High-Resolution
+    Metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/publishingMetrics.html#high-resolution-metrics)
+          in the *Amazon CloudWatch User Guide*.
+        - Statistics: Average, Minimum, Maximum, Sum, and SampleCount.
+          Extended statistics aren't supported.
     """
 
 class AlarmIdentifierDict(TypedDict, total=False):
@@ -194,12 +188,11 @@ class AlarmIdentifierDict(TypedDict, total=False):
         Route 53 supports CloudWatch alarms with the following features:
 
         - Standard-resolution metrics. High-resolution metrics aren't
-        supported. For more information, see [High-Resolution
-        Metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/publishingMetrics.html#high-resolution-metrics)
-        in the *Amazon CloudWatch User Guide*.
-
-        - Statistics: Average, Minimum, Maximum, Sum, and SampleCount. Extended
-        statistics aren't supported.
+          supported. For more information, see [High-Resolution
+    Metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/publishingMetrics.html#high-resolution-metrics)
+          in the *Amazon CloudWatch User Guide*.
+        - Statistics: Average, Minimum, Maximum, Sum, and SampleCount.
+          Extended statistics aren't supported.
     """
 
 @dataclass(kw_only=True)
@@ -214,7 +207,7 @@ class AliasTarget(_SerdeShape):
 
     - For information about creating failover resource record sets in a
       private hosted zone, see [Configuring Failover in a Private Hosted
-      Zone](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-private-hosted-zones.html).
+    Zone](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-private-hosted-zones.html).
     """
 
     hosted_zone_id: str
@@ -226,10 +219,9 @@ class AliasTarget(_SerdeShape):
 
     :   Specify the hosted zone ID for your API. You can get the applicable
         value using the CLI command
-        [get-domain-names](https://docs.aws.amazon.com/cli/latest/reference/apigateway/get-domain-names.html):
+    [get-domain-names](https://docs.aws.amazon.com/cli/latest/reference/apigateway/get-domain-names.html):
 
         - For regional APIs, specify the value of `regionalHostedZoneId`.
-
         - For edge-optimized APIs, specify the value of
           `distributionHostedZoneId`.
 
@@ -237,15 +229,15 @@ class AliasTarget(_SerdeShape):
 
     :   Specify the hosted zone ID for your interface endpoint. You can get
         the value of `HostedZoneId` using the CLI command
-        [describe-vpc-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html).
+    [describe-vpc-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html).
 
     CloudFront distribution
 
     :   Specify `Z2FDTNDATAQYW2`.
 
         Note:
-        Alias resource record sets for CloudFront can't be created in a
-        private zone.
+            Alias resource record sets for CloudFront can't be created in a
+            private zone.
 
     Elastic Beanstalk environment
 
@@ -253,7 +245,7 @@ class AliasTarget(_SerdeShape):
         environment in. The environment must have a regionalized subdomain.
         For a list of regions and the corresponding hosted zone IDs, see
         [Elastic Beanstalk endpoints and
-        quotas](https://docs.aws.amazon.com/general/latest/gr/elasticbeanstalk.html)
+    quotas](https://docs.aws.amazon.com/general/latest/gr/elasticbeanstalk.html)
         in the *Amazon Web Services General Reference*.
 
     ELB load balancer
@@ -278,22 +270,20 @@ class AliasTarget(_SerdeShape):
           guide:
 
           - Classic Load Balancers: Use
-            [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_DescribeLoadBalancers.html)
+    [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_DescribeLoadBalancers.html)
             to get the value of `CanonicalHostedZoneNameId`.
-
           - Application and Network Load Balancers: Use
-            [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
+    [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
             to get the value of `CanonicalHostedZoneId`.
 
         - **CLI**: Use `describe-load-balancers` to get the applicable
           value. For more information, see the applicable guide:
 
           - Classic Load Balancers: Use
-            [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elb/describe-load-balancers.html)
+    [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elb/describe-load-balancers.html)
             to get the value of `CanonicalHostedZoneNameId`.
-
           - Application and Network Load Balancers: Use
-            [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-load-balancers.html)
+    [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-load-balancers.html)
             to get the value of `CanonicalHostedZoneId`.
 
     Global Accelerator accelerator
@@ -305,7 +295,7 @@ class AliasTarget(_SerdeShape):
     :   Specify the hosted zone ID for the region that you created the
         bucket in. For more information about valid values, see the table
         [Amazon S3 Website
-        Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_website_region_endpoints)
+    Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_website_region_endpoints)
         in the *Amazon Web Services General Reference*.
 
     Another Route 53 resource record set in your hosted zone
@@ -323,26 +313,25 @@ class AliasTarget(_SerdeShape):
 
     :   Specify the applicable domain name for your API. You can get the
         applicable value using the CLI command
-        [get-domain-names](https://docs.aws.amazon.com/cli/latest/reference/apigateway/get-domain-names.html):
+    [get-domain-names](https://docs.aws.amazon.com/cli/latest/reference/apigateway/get-domain-names.html):
 
         - For regional APIs, specify the value of `regionalDomainName`.
-
         - For edge-optimized APIs, specify the value of
           `distributionDomainName`. This is the name of the associated
           CloudFront distribution, such as `da1b2c3d4e5.cloudfront.net`.
 
         Note:
-        The name of the record that you're creating must match a custom
-        domain name for your API, such as `api.example.com`.
+            The name of the record that you're creating must match a custom
+            domain name for your API, such as `api.example.com`.
 
     Amazon Virtual Private Cloud interface VPC endpoint
 
     :   Enter the API endpoint for the interface endpoint, such as
-        `vpce-123456789abcdef01-example-us-east-1a.elasticloadbalancing.us-east-1.vpce.amazonaws.com`.
+    `vpce-123456789abcdef01-example-us-east-1a.elasticloadbalancing.us-east-1.vpce.amazonaws.com`.
         For edge-optimized APIs, this is the domain name for the
         corresponding CloudFront distribution. You can get the value of
         `DnsName` using the CLI command
-        [describe-vpc-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html).
+    [describe-vpc-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html).
 
     CloudFront distribution
 
@@ -355,39 +344,39 @@ class AliasTarget(_SerdeShape):
         CloudFront distribution must include *acme.example.com* as one of
         the alternate domain names. For more information, see [Using
         Alternate Domain Names
-        (CNAMEs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html)
+    (CNAMEs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html)
         in the *Amazon CloudFront Developer Guide*.
 
         You can't create a resource record set in a private hosted zone to
         route traffic to a CloudFront distribution.
 
         Note:
-        For failover alias records, you can't specify a CloudFront
-        distribution for both the primary and secondary records. A
-        distribution must include an alternate domain name that matches the
-        name of the record. However, the primary and secondary records have
-        the same name, and you can't include the same alternate domain name
-        in more than one distribution.
+            For failover alias records, you can't specify a CloudFront
+            distribution for both the primary and secondary records. A
+            distribution must include an alternate domain name that matches
+            the name of the record. However, the primary and secondary
+            records have the same name, and you can't include the same
+            alternate domain name in more than one distribution.
 
     Elastic Beanstalk environment
 
     :   If the domain name for your Elastic Beanstalk environment includes
         the region that you deployed the environment in, you can create an
         alias record that routes traffic to the environment. For example,
-        the domain name
-        `my-environment.`*`us-west-2`*`.elasticbeanstalk.com` is a
+        the domain name `my-environment.us-west-2.elasticbeanstalk.com` is a
         regionalized domain name.
 
         Warning:
-        For environments that were created before early 2016, the domain
-        name doesn't include the region. To route traffic to these
-        environments, you must create a CNAME record instead of an alias
-        record. Note that you can't create a CNAME record for the root
-        domain name. For example, if your domain name is example.com, you
-        can create a record that routes traffic for acme.example.com to your
-        Elastic Beanstalk environment, but you can't create a record that
-        routes traffic for example.com to your Elastic Beanstalk
-        environment.
+            For environments that were created before early 2016, the domain
+            name doesn't include the region. To route traffic to these
+            environments, you must create a CNAME record instead of an alias
+            record. Note that you can't create a CNAME record for the root
+            domain name. For example, if your domain name is example.com,
+            you can create a record that routes traffic for acme.example.com
+            to your Elastic Beanstalk environment, but you can't create a
+            record that routes traffic for example.com to your Elastic
+            Beanstalk environment.
+
         For Elastic Beanstalk environments that have regionalized
         subdomains, specify the `CNAME` attribute for the environment. You
         can use the following methods to get the value of the CNAME
@@ -396,17 +385,15 @@ class AliasTarget(_SerdeShape):
         - *Amazon Web Services Management Console*: For information about
           how to get the value by using the console, see [Using Custom
           Domains with Elastic
-          Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customdomains.html)
+    Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customdomains.html)
           in the *Elastic Beanstalk Developer Guide*.
-
         - *Elastic Beanstalk API*: Use the `DescribeEnvironments` action to
           get the value of the `CNAME` attribute. For more information, see
-          [DescribeEnvironments](https://docs.aws.amazon.com/elasticbeanstalk/latest/api/API_DescribeEnvironments.html)
+    [DescribeEnvironments](https://docs.aws.amazon.com/elasticbeanstalk/latest/api/API_DescribeEnvironments.html)
           in the *Elastic Beanstalk API Reference*.
-
         - *CLI*: Use the `describe-environments` command to get the value of
           the `CNAME` attribute. For more information, see
-          [describe-environments](https://docs.aws.amazon.com/cli/latest/reference/elasticbeanstalk/describe-environments.html)
+    [describe-environments](https://docs.aws.amazon.com/cli/latest/reference/elasticbeanstalk/describe-environments.html)
           in the *CLI Command Reference*.
 
     ELB load balancer
@@ -421,38 +408,35 @@ class AliasTarget(_SerdeShape):
           **DNS name** field.
 
           If you're routing traffic to a Classic Load Balancer, get the
-          value that begins with **dualstack**. If you're routing traffic
-          to another type of load balancer, get the value that applies to
-          the record type, A or AAAA.
+          value that begins with **dualstack**. If you're routing traffic to
+          another type of load balancer, get the value that applies to the
+          record type, A or AAAA.
 
         - **Elastic Load Balancing API**: Use `DescribeLoadBalancers` to get
           the value of `DNSName`. For more information, see the applicable
           guide:
 
           - Classic Load Balancers:
-            [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_DescribeLoadBalancers.html)
-
+    [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_DescribeLoadBalancers.html)
           - Application and Network Load Balancers:
-            [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
+    [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
 
         - **CLI**: Use `describe-load-balancers` to get the value of
           `DNSName`. For more information, see the applicable guide:
 
           - Classic Load Balancers:
-            [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elb/describe-load-balancers.html)
-
+    [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elb/describe-load-balancers.html)
           - Application and Network Load Balancers:
-            [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-load-balancers.html)
+    [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-load-balancers.html)
 
     Global Accelerator accelerator
 
     :   Specify the DNS name for your accelerator:
 
         - **Global Accelerator API:** To get the DNS name, use
-          [DescribeAccelerator](https://docs.aws.amazon.com/global-accelerator/latest/api/API_DescribeAccelerator.html).
-
+    [DescribeAccelerator](https://docs.aws.amazon.com/global-accelerator/latest/api/API_DescribeAccelerator.html).
         - **CLI:** To get the DNS name, use
-          [describe-accelerator](https://docs.aws.amazon.com/cli/latest/reference/globalaccelerator/describe-accelerator.html).
+    [describe-accelerator](https://docs.aws.amazon.com/cli/latest/reference/globalaccelerator/describe-accelerator.html).
 
     Amazon S3 bucket that is configured as a static website
 
@@ -460,11 +444,11 @@ class AliasTarget(_SerdeShape):
         created the bucket in, for example,
         `s3-website.us-east-2.amazonaws.com`. For more information about
         valid values, see the table [Amazon S3 Website
-        Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_website_region_endpoints)
+    Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_website_region_endpoints)
         in the *Amazon Web Services General Reference*. For more information
         about using S3 buckets for websites, see [Getting Started with
         Amazon Route
-        53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/getting-started.html)
+    53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/getting-started.html)
         in the *Amazon Route 53 Developer Guide.*
 
     Another Route 53 resource record set
@@ -473,12 +457,13 @@ class AliasTarget(_SerdeShape):
         the current hosted zone.
 
         Note:
-        If you're creating an alias record that has the same name as the
-        hosted zone (known as the zone apex), you can't specify the domain
-        name for a record for which the value of `Type` is `CNAME`. This is
-        because the alias record must have the same type as the record that
-        you're routing traffic to, and creating a CNAME record for the zone
-        apex isn't supported even for an alias record.
+            If you're creating an alias record that has the same name as the
+            hosted zone (known as the zone apex), you can't specify the
+            domain name for a record for which the value of `Type` is
+            `CNAME`. This is because the alias record must have the same
+            type as the record that you're routing traffic to, and creating
+            a CNAME record for the zone apex isn't supported even for an
+            alias record.
     """
     evaluate_target_health: bool | None = ...
     """
@@ -492,8 +477,8 @@ class AliasTarget(_SerdeShape):
 
     CloudFront distributions
 
-    :   You can't set `EvaluateTargetHealth` to `true` when the alias
-        target is a CloudFront distribution.
+    :   You can't set `EvaluateTargetHealth` to `true` when the alias target
+        is a CloudFront distribution.
 
     Elastic Beanstalk environments that have regionalized subdomains
 
@@ -532,16 +517,15 @@ class AliasTarget(_SerdeShape):
             at least one healthy target. If any target group contains only
             unhealthy targets, the load balancer is considered unhealthy,
             and Route 53 routes queries to other resources.
-
           - A target group that has no registered targets is considered
             unhealthy.
 
         Note:
-        When you create a load balancer, you configure settings for Elastic
-        Load Balancing health checks; they're not Route 53 health checks,
-        but they perform a similar function. Do not create Route 53 health
-        checks for the EC2 instances that you register with an ELB load
-        balancer.
+            When you create a load balancer, you configure settings for
+            Elastic Load Balancing health checks; they're not Route 53
+            health checks, but they perform a similar function. Do not
+            create Route 53 health checks for the EC2 instances that you
+            register with an ELB load balancer.
 
     API Gateway APIs
 
@@ -550,7 +534,7 @@ class AliasTarget(_SerdeShape):
         because API Gateway is highly available by design,
         `EvaluateTargetHealth` provides no operational benefit and [Route 53
         health
-        checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
+    checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
         are recommended instead for failover scenarios.
 
     S3 buckets
@@ -559,7 +543,7 @@ class AliasTarget(_SerdeShape):
         to `true` when the alias target is an S3 bucket. However, because S3
         buckets are highly available by design, `EvaluateTargetHealth`
         provides no operational benefit and [Route 53 health
-        checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
+    checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
         are recommended instead for failover scenarios.
 
     VPC interface endpoints
@@ -569,7 +553,7 @@ class AliasTarget(_SerdeShape):
         However, because VPC interface endpoints are highly available by
         design, `EvaluateTargetHealth` provides no operational benefit and
         [Route 53 health
-        checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
+    checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
         are recommended instead for failover scenarios.
 
     Other records in the same hosted zone
@@ -579,18 +563,19 @@ class AliasTarget(_SerdeShape):
         records) but is not another alias record, we recommend that you
         associate a health check with all of the records in the alias
         target. For more information, see [What Happens When You Omit Health
-        Checks?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-complex-configs.html#dns-failover-complex-configs-hc-omitting)
+    Checks?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-complex-configs.html#dns-failover-complex-configs-hc-omitting)
         in the *Amazon Route 53 Developer Guide*.
 
     Note:
-        While `EvaluateTargetHealth` can be set to `true` for highly available
-        Amazon Web Services services (such as S3 buckets, VPC interface
-        endpoints, and API Gateway), these services are designed for high
-        availability and rarely experience outages that would be detected by
-        this feature. For failover scenarios with these services, consider using
-        [Route 53 health
-        checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
-        that monitor your application's ability to access the service instead.
+        While `EvaluateTargetHealth` can be set to `true` for highly
+        available Amazon Web Services services (such as S3 buckets, VPC
+        interface endpoints, and API Gateway), these services are designed
+        for high availability and rarely experience outages that would be
+        detected by this feature. For failover scenarios with these
+        services, consider using [Route 53 health
+    checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
+        that monitor your application's ability to access the service
+        instead.
 
     For more information and examples, see [Amazon Route 53 Health Checks
     and DNS
@@ -610,10 +595,9 @@ class AliasTargetDict(TypedDict, total=False):
 
     :   Specify the hosted zone ID for your API. You can get the applicable
         value using the CLI command
-        [get-domain-names](https://docs.aws.amazon.com/cli/latest/reference/apigateway/get-domain-names.html):
+    [get-domain-names](https://docs.aws.amazon.com/cli/latest/reference/apigateway/get-domain-names.html):
 
         - For regional APIs, specify the value of `regionalHostedZoneId`.
-
         - For edge-optimized APIs, specify the value of
           `distributionHostedZoneId`.
 
@@ -621,15 +605,15 @@ class AliasTargetDict(TypedDict, total=False):
 
     :   Specify the hosted zone ID for your interface endpoint. You can get
         the value of `HostedZoneId` using the CLI command
-        [describe-vpc-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html).
+    [describe-vpc-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html).
 
     CloudFront distribution
 
     :   Specify `Z2FDTNDATAQYW2`.
 
         Note:
-        Alias resource record sets for CloudFront can't be created in a
-        private zone.
+            Alias resource record sets for CloudFront can't be created in a
+            private zone.
 
     Elastic Beanstalk environment
 
@@ -637,7 +621,7 @@ class AliasTargetDict(TypedDict, total=False):
         environment in. The environment must have a regionalized subdomain.
         For a list of regions and the corresponding hosted zone IDs, see
         [Elastic Beanstalk endpoints and
-        quotas](https://docs.aws.amazon.com/general/latest/gr/elasticbeanstalk.html)
+    quotas](https://docs.aws.amazon.com/general/latest/gr/elasticbeanstalk.html)
         in the *Amazon Web Services General Reference*.
 
     ELB load balancer
@@ -662,22 +646,20 @@ class AliasTargetDict(TypedDict, total=False):
           guide:
 
           - Classic Load Balancers: Use
-            [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_DescribeLoadBalancers.html)
+    [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_DescribeLoadBalancers.html)
             to get the value of `CanonicalHostedZoneNameId`.
-
           - Application and Network Load Balancers: Use
-            [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
+    [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
             to get the value of `CanonicalHostedZoneId`.
 
         - **CLI**: Use `describe-load-balancers` to get the applicable
           value. For more information, see the applicable guide:
 
           - Classic Load Balancers: Use
-            [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elb/describe-load-balancers.html)
+    [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elb/describe-load-balancers.html)
             to get the value of `CanonicalHostedZoneNameId`.
-
           - Application and Network Load Balancers: Use
-            [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-load-balancers.html)
+    [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-load-balancers.html)
             to get the value of `CanonicalHostedZoneId`.
 
     Global Accelerator accelerator
@@ -689,7 +671,7 @@ class AliasTargetDict(TypedDict, total=False):
     :   Specify the hosted zone ID for the region that you created the
         bucket in. For more information about valid values, see the table
         [Amazon S3 Website
-        Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_website_region_endpoints)
+    Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_website_region_endpoints)
         in the *Amazon Web Services General Reference*.
 
     Another Route 53 resource record set in your hosted zone
@@ -707,26 +689,25 @@ class AliasTargetDict(TypedDict, total=False):
 
     :   Specify the applicable domain name for your API. You can get the
         applicable value using the CLI command
-        [get-domain-names](https://docs.aws.amazon.com/cli/latest/reference/apigateway/get-domain-names.html):
+    [get-domain-names](https://docs.aws.amazon.com/cli/latest/reference/apigateway/get-domain-names.html):
 
         - For regional APIs, specify the value of `regionalDomainName`.
-
         - For edge-optimized APIs, specify the value of
           `distributionDomainName`. This is the name of the associated
           CloudFront distribution, such as `da1b2c3d4e5.cloudfront.net`.
 
         Note:
-        The name of the record that you're creating must match a custom
-        domain name for your API, such as `api.example.com`.
+            The name of the record that you're creating must match a custom
+            domain name for your API, such as `api.example.com`.
 
     Amazon Virtual Private Cloud interface VPC endpoint
 
     :   Enter the API endpoint for the interface endpoint, such as
-        `vpce-123456789abcdef01-example-us-east-1a.elasticloadbalancing.us-east-1.vpce.amazonaws.com`.
+    `vpce-123456789abcdef01-example-us-east-1a.elasticloadbalancing.us-east-1.vpce.amazonaws.com`.
         For edge-optimized APIs, this is the domain name for the
         corresponding CloudFront distribution. You can get the value of
         `DnsName` using the CLI command
-        [describe-vpc-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html).
+    [describe-vpc-endpoints](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpc-endpoints.html).
 
     CloudFront distribution
 
@@ -739,39 +720,39 @@ class AliasTargetDict(TypedDict, total=False):
         CloudFront distribution must include *acme.example.com* as one of
         the alternate domain names. For more information, see [Using
         Alternate Domain Names
-        (CNAMEs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html)
+    (CNAMEs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html)
         in the *Amazon CloudFront Developer Guide*.
 
         You can't create a resource record set in a private hosted zone to
         route traffic to a CloudFront distribution.
 
         Note:
-        For failover alias records, you can't specify a CloudFront
-        distribution for both the primary and secondary records. A
-        distribution must include an alternate domain name that matches the
-        name of the record. However, the primary and secondary records have
-        the same name, and you can't include the same alternate domain name
-        in more than one distribution.
+            For failover alias records, you can't specify a CloudFront
+            distribution for both the primary and secondary records. A
+            distribution must include an alternate domain name that matches
+            the name of the record. However, the primary and secondary
+            records have the same name, and you can't include the same
+            alternate domain name in more than one distribution.
 
     Elastic Beanstalk environment
 
     :   If the domain name for your Elastic Beanstalk environment includes
         the region that you deployed the environment in, you can create an
         alias record that routes traffic to the environment. For example,
-        the domain name
-        `my-environment.`*`us-west-2`*`.elasticbeanstalk.com` is a
+        the domain name `my-environment.us-west-2.elasticbeanstalk.com` is a
         regionalized domain name.
 
         Warning:
-        For environments that were created before early 2016, the domain
-        name doesn't include the region. To route traffic to these
-        environments, you must create a CNAME record instead of an alias
-        record. Note that you can't create a CNAME record for the root
-        domain name. For example, if your domain name is example.com, you
-        can create a record that routes traffic for acme.example.com to your
-        Elastic Beanstalk environment, but you can't create a record that
-        routes traffic for example.com to your Elastic Beanstalk
-        environment.
+            For environments that were created before early 2016, the domain
+            name doesn't include the region. To route traffic to these
+            environments, you must create a CNAME record instead of an alias
+            record. Note that you can't create a CNAME record for the root
+            domain name. For example, if your domain name is example.com,
+            you can create a record that routes traffic for acme.example.com
+            to your Elastic Beanstalk environment, but you can't create a
+            record that routes traffic for example.com to your Elastic
+            Beanstalk environment.
+
         For Elastic Beanstalk environments that have regionalized
         subdomains, specify the `CNAME` attribute for the environment. You
         can use the following methods to get the value of the CNAME
@@ -780,17 +761,15 @@ class AliasTargetDict(TypedDict, total=False):
         - *Amazon Web Services Management Console*: For information about
           how to get the value by using the console, see [Using Custom
           Domains with Elastic
-          Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customdomains.html)
+    Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/customdomains.html)
           in the *Elastic Beanstalk Developer Guide*.
-
         - *Elastic Beanstalk API*: Use the `DescribeEnvironments` action to
           get the value of the `CNAME` attribute. For more information, see
-          [DescribeEnvironments](https://docs.aws.amazon.com/elasticbeanstalk/latest/api/API_DescribeEnvironments.html)
+    [DescribeEnvironments](https://docs.aws.amazon.com/elasticbeanstalk/latest/api/API_DescribeEnvironments.html)
           in the *Elastic Beanstalk API Reference*.
-
         - *CLI*: Use the `describe-environments` command to get the value of
           the `CNAME` attribute. For more information, see
-          [describe-environments](https://docs.aws.amazon.com/cli/latest/reference/elasticbeanstalk/describe-environments.html)
+    [describe-environments](https://docs.aws.amazon.com/cli/latest/reference/elasticbeanstalk/describe-environments.html)
           in the *CLI Command Reference*.
 
     ELB load balancer
@@ -805,38 +784,35 @@ class AliasTargetDict(TypedDict, total=False):
           **DNS name** field.
 
           If you're routing traffic to a Classic Load Balancer, get the
-          value that begins with **dualstack**. If you're routing traffic
-          to another type of load balancer, get the value that applies to
-          the record type, A or AAAA.
+          value that begins with **dualstack**. If you're routing traffic to
+          another type of load balancer, get the value that applies to the
+          record type, A or AAAA.
 
         - **Elastic Load Balancing API**: Use `DescribeLoadBalancers` to get
           the value of `DNSName`. For more information, see the applicable
           guide:
 
           - Classic Load Balancers:
-            [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_DescribeLoadBalancers.html)
-
+    [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_DescribeLoadBalancers.html)
           - Application and Network Load Balancers:
-            [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
+    [DescribeLoadBalancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeLoadBalancers.html)
 
         - **CLI**: Use `describe-load-balancers` to get the value of
           `DNSName`. For more information, see the applicable guide:
 
           - Classic Load Balancers:
-            [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elb/describe-load-balancers.html)
-
+    [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elb/describe-load-balancers.html)
           - Application and Network Load Balancers:
-            [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-load-balancers.html)
+    [describe-load-balancers](http://docs.aws.amazon.com/cli/latest/reference/elbv2/describe-load-balancers.html)
 
     Global Accelerator accelerator
 
     :   Specify the DNS name for your accelerator:
 
         - **Global Accelerator API:** To get the DNS name, use
-          [DescribeAccelerator](https://docs.aws.amazon.com/global-accelerator/latest/api/API_DescribeAccelerator.html).
-
+    [DescribeAccelerator](https://docs.aws.amazon.com/global-accelerator/latest/api/API_DescribeAccelerator.html).
         - **CLI:** To get the DNS name, use
-          [describe-accelerator](https://docs.aws.amazon.com/cli/latest/reference/globalaccelerator/describe-accelerator.html).
+    [describe-accelerator](https://docs.aws.amazon.com/cli/latest/reference/globalaccelerator/describe-accelerator.html).
 
     Amazon S3 bucket that is configured as a static website
 
@@ -844,11 +820,11 @@ class AliasTargetDict(TypedDict, total=False):
         created the bucket in, for example,
         `s3-website.us-east-2.amazonaws.com`. For more information about
         valid values, see the table [Amazon S3 Website
-        Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_website_region_endpoints)
+    Endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_website_region_endpoints)
         in the *Amazon Web Services General Reference*. For more information
         about using S3 buckets for websites, see [Getting Started with
         Amazon Route
-        53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/getting-started.html)
+    53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/getting-started.html)
         in the *Amazon Route 53 Developer Guide.*
 
     Another Route 53 resource record set
@@ -857,12 +833,13 @@ class AliasTargetDict(TypedDict, total=False):
         the current hosted zone.
 
         Note:
-        If you're creating an alias record that has the same name as the
-        hosted zone (known as the zone apex), you can't specify the domain
-        name for a record for which the value of `Type` is `CNAME`. This is
-        because the alias record must have the same type as the record that
-        you're routing traffic to, and creating a CNAME record for the zone
-        apex isn't supported even for an alias record.
+            If you're creating an alias record that has the same name as the
+            hosted zone (known as the zone apex), you can't specify the
+            domain name for a record for which the value of `Type` is
+            `CNAME`. This is because the alias record must have the same
+            type as the record that you're routing traffic to, and creating
+            a CNAME record for the zone apex isn't supported even for an
+            alias record.
     """
     evaluate_target_health: bool | None
     """
@@ -876,8 +853,8 @@ class AliasTargetDict(TypedDict, total=False):
 
     CloudFront distributions
 
-    :   You can't set `EvaluateTargetHealth` to `true` when the alias
-        target is a CloudFront distribution.
+    :   You can't set `EvaluateTargetHealth` to `true` when the alias target
+        is a CloudFront distribution.
 
     Elastic Beanstalk environments that have regionalized subdomains
 
@@ -916,16 +893,15 @@ class AliasTargetDict(TypedDict, total=False):
             at least one healthy target. If any target group contains only
             unhealthy targets, the load balancer is considered unhealthy,
             and Route 53 routes queries to other resources.
-
           - A target group that has no registered targets is considered
             unhealthy.
 
         Note:
-        When you create a load balancer, you configure settings for Elastic
-        Load Balancing health checks; they're not Route 53 health checks,
-        but they perform a similar function. Do not create Route 53 health
-        checks for the EC2 instances that you register with an ELB load
-        balancer.
+            When you create a load balancer, you configure settings for
+            Elastic Load Balancing health checks; they're not Route 53
+            health checks, but they perform a similar function. Do not
+            create Route 53 health checks for the EC2 instances that you
+            register with an ELB load balancer.
 
     API Gateway APIs
 
@@ -934,7 +910,7 @@ class AliasTargetDict(TypedDict, total=False):
         because API Gateway is highly available by design,
         `EvaluateTargetHealth` provides no operational benefit and [Route 53
         health
-        checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
+    checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
         are recommended instead for failover scenarios.
 
     S3 buckets
@@ -943,7 +919,7 @@ class AliasTargetDict(TypedDict, total=False):
         to `true` when the alias target is an S3 bucket. However, because S3
         buckets are highly available by design, `EvaluateTargetHealth`
         provides no operational benefit and [Route 53 health
-        checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
+    checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
         are recommended instead for failover scenarios.
 
     VPC interface endpoints
@@ -953,7 +929,7 @@ class AliasTargetDict(TypedDict, total=False):
         However, because VPC interface endpoints are highly available by
         design, `EvaluateTargetHealth` provides no operational benefit and
         [Route 53 health
-        checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
+    checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
         are recommended instead for failover scenarios.
 
     Other records in the same hosted zone
@@ -963,18 +939,19 @@ class AliasTargetDict(TypedDict, total=False):
         records) but is not another alias record, we recommend that you
         associate a health check with all of the records in the alias
         target. For more information, see [What Happens When You Omit Health
-        Checks?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-complex-configs.html#dns-failover-complex-configs-hc-omitting)
+    Checks?](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-complex-configs.html#dns-failover-complex-configs-hc-omitting)
         in the *Amazon Route 53 Developer Guide*.
 
     Note:
-        While `EvaluateTargetHealth` can be set to `true` for highly available
-        Amazon Web Services services (such as S3 buckets, VPC interface
-        endpoints, and API Gateway), these services are designed for high
-        availability and rarely experience outages that would be detected by
-        this feature. For failover scenarios with these services, consider using
-        [Route 53 health
-        checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
-        that monitor your application's ability to access the service instead.
+        While `EvaluateTargetHealth` can be set to `true` for highly
+        available Amazon Web Services services (such as S3 buckets, VPC
+        interface endpoints, and API Gateway), these services are designed
+        for high availability and rarely experience outages that would be
+        detected by this feature. For failover scenarios with these
+        services, consider using [Route 53 health
+    checks](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
+        that monitor your application's ability to access the service
+        instead.
 
     For more information and examples, see [Amazon Route 53 Health Checks
     and DNS
@@ -994,8 +971,8 @@ class AssociateVPCWithHostedZoneInput(_SerdeShape):
     The ID of the private hosted zone that you want to associate an Amazon
     VPC with.
 
-    Note that you can't associate a VPC with a hosted zone that doesn't
-    have an existing VPC association.
+    Note that you can't associate a VPC with a hosted zone that doesn't have
+    an existing VPC association.
     """
     vpc: VPC | None = ...
     """
@@ -1013,8 +990,8 @@ class AssociateVPCWithHostedZoneInputDict(TypedDict, total=False):
     The ID of the private hosted zone that you want to associate an Amazon
     VPC with.
 
-    Note that you can't associate a VPC with a hosted zone that doesn't
-    have an existing VPC association.
+    Note that you can't associate a VPC with a hosted zone that doesn't have
+    an existing VPC association.
     """
     vpc: Required[VPC | VPCDict]
     """
@@ -1046,18 +1023,18 @@ class AZAffinity(_SerdeShape):
     """
     Specifies the location that an AZ-affinity resource record set answers
     DNS queries from. For the location types, from most to least specific,
-    see `LocationType`. A query matches a location when Route 53 VPC
+    see `LocationType`. A query matches a location when Route 53 VPC
     Resolver reports that the query came from an Availability Zone (AZ) in
-    that location. If Route 53 doesn't know which AZ a query came from, the
+    that location. If Route 53 doesn't know which AZ a query came from, the
     query matches only the record for the `Global` location type.
     AZ-affinity routing chooses which record to return. It doesn't restrict
     which clients can get a record. You must specify both `LocationType` and
     `LocationId`.
 
-    To have Route 53 fall back to a less specific location when a resource
+    To have Route 53 fall back to a less specific location when a resource
     is unhealthy, associate a health check with each record, or set
     `EvaluateTargetHealth` to `true` for alias records. If every record that
-    matches a query is unhealthy, Route 53 responds with the most specific
+    matches a query is unhealthy, Route 53 responds with the most specific
     one.
     """
 
@@ -1067,21 +1044,17 @@ class AZAffinity(_SerdeShape):
     from most to least specific:
 
     - `AvailabilityZone`: A single Availability Zone.
-
     - `AvailabilityZoneGroup`: A Zone Group, which is a group of
       Availability Zones in an Amazon Web Services Region.
-
     - `Region`: An entire Amazon Web Services Region.
-
     - `Partition`: An entire Amazon Web Services partition.
-
     - `Global`: All locations.
 
     We recommend that you create a record for the `Global` location type so
-    that every query gets an answer. Route 53 responds with it when a query
+    that every query gets an answer. Route 53 responds with it when a query
     matches no more specific record, or when it's the only healthy record
-    that matches. Without a `Global` record, Route 53 returns a \"no
-    answer\" response to queries that don't match any other record.
+    that matches. Without a `Global` record, Route 53 returns a "no answer"
+    response to queries that don't match any other record.
     """
     location_id: str | None = ...
     """
@@ -1092,14 +1065,10 @@ class AZAffinity(_SerdeShape):
 
     - For `AvailabilityZone`, the Availability Zone ID (not the Availability
       Zone name or a Local Zone ID), such as `use1-az1`.
-
     - For `AvailabilityZoneGroup`, the Zone Group that an Availability Zone
       belongs to (not a Local Zone group), such as `us-east-1-zg-1`.
-
     - For `Region`, the Region code, such as `us-east-1`.
-
     - For `Partition`, the partition name, such as `aws`.
-
     - For `Global`, the value `global`.
     """
 
@@ -1112,21 +1081,17 @@ class AZAffinityDict(TypedDict, total=False):
     from most to least specific:
 
     - `AvailabilityZone`: A single Availability Zone.
-
     - `AvailabilityZoneGroup`: A Zone Group, which is a group of
       Availability Zones in an Amazon Web Services Region.
-
     - `Region`: An entire Amazon Web Services Region.
-
     - `Partition`: An entire Amazon Web Services partition.
-
     - `Global`: All locations.
 
     We recommend that you create a record for the `Global` location type so
-    that every query gets an answer. Route 53 responds with it when a query
+    that every query gets an answer. Route 53 responds with it when a query
     matches no more specific record, or when it's the only healthy record
-    that matches. Without a `Global` record, Route 53 returns a \"no
-    answer\" response to queries that don't match any other record.
+    that matches. Without a `Global` record, Route 53 returns a "no answer"
+    response to queries that don't match any other record.
     """
     location_id: str | None
     """
@@ -1137,14 +1102,10 @@ class AZAffinityDict(TypedDict, total=False):
 
     - For `AvailabilityZone`, the Availability Zone ID (not the Availability
       Zone name or a Local Zone ID), such as `use1-az1`.
-
     - For `AvailabilityZoneGroup`, the Zone Group that an Availability Zone
       belongs to (not a Local Zone group), such as `us-east-1-zg-1`.
-
     - For `Region`, the Region code, such as `us-east-1`.
-
     - For `Partition`, the partition name, such as `aws`.
-
     - For `Global`, the value `global`.
     """
 
@@ -1168,14 +1129,14 @@ class Change(_SerdeShape):
     - `DELETE`: Deletes a existing resource record set.
 
       Warning:
-        To delete the resource record set that is associated with a traffic
-        policy instance, use
-        [DeleteTrafficPolicyInstance](https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteTrafficPolicyInstance.html).
-        Amazon Route 53 will delete the resource record set automatically. If
-        you delete the resource record set by using
-        `ChangeResourceRecordSets`, Route 53 doesn't automatically delete the
-        traffic policy instance, and you'll continue to be charged for it
-        even though it's no longer in use.
+          To delete the resource record set that is associated with a
+          traffic policy instance, use
+    [DeleteTrafficPolicyInstance](https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteTrafficPolicyInstance.html).
+          Amazon Route 53 will delete the resource record set automatically.
+          If you delete the resource record set by using
+          `ChangeResourceRecordSets`, Route 53 doesn't automatically delete
+          the traffic policy instance, and you'll continue to be charged for
+          it even though it's no longer in use.
 
     - `UPSERT`: If a resource record set doesn't already exist, Route 53
       creates it. If a resource record set does exist, Route 53 updates it
@@ -1196,14 +1157,14 @@ class ChangeDict(TypedDict, total=False):
     - `DELETE`: Deletes a existing resource record set.
 
       Warning:
-        To delete the resource record set that is associated with a traffic
-        policy instance, use
-        [DeleteTrafficPolicyInstance](https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteTrafficPolicyInstance.html).
-        Amazon Route 53 will delete the resource record set automatically. If
-        you delete the resource record set by using
-        `ChangeResourceRecordSets`, Route 53 doesn't automatically delete the
-        traffic policy instance, and you'll continue to be charged for it
-        even though it's no longer in use.
+          To delete the resource record set that is associated with a
+          traffic policy instance, use
+    [DeleteTrafficPolicyInstance](https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteTrafficPolicyInstance.html).
+          Amazon Route 53 will delete the resource record set automatically.
+          If you delete the resource record set by using
+          `ChangeResourceRecordSets`, Route 53 doesn't automatically delete
+          the traffic policy instance, and you'll continue to be charged for
+          it even though it's no longer in use.
 
     - `UPSERT`: If a resource record set doesn't already exist, Route 53
       creates it. If a resource record set does exist, Route 53 updates it
@@ -1288,20 +1249,19 @@ class ChangeCidrCollectionInput(_SerdeShape):
     """The UUID of the CIDR collection to update."""
     collection_version: int | None = ...
     """
-    A sequential counter that Amazon Route 53 sets to 1 when you create a
+    A sequential counter that Amazon Route 53 sets to 1 when you create a
     collection and increments it by 1 each time you update the collection.
 
     We recommend that you use `ListCidrCollection` to get the current value
     of `CollectionVersion` for the collection that you want to update, and
-    then include that value with the change request. This prevents Route 53
+    then include that value with the change request. This prevents Route 53
     from overwriting an intervening update:
 
     - If the value in the request matches the value of `CollectionVersion`
-      in the collection, Route 53 updates the collection.
-
+      in the collection, Route 53 updates the collection.
     - If the value of `CollectionVersion` in the collection is greater than
       the value in the request, the collection was changed after you got the
-      version number. Route 53 does not update the collection, and it
+      version number. Route 53 does not update the collection, and it
       returns a `CidrCollectionVersionMismatch` error.
     """
     changes: list[CidrCollectionChange] | None = ...
@@ -1314,20 +1274,19 @@ class ChangeCidrCollectionInputDict(TypedDict, total=False):
     """The UUID of the CIDR collection to update."""
     collection_version: int | None
     """
-    A sequential counter that Amazon Route 53 sets to 1 when you create a
+    A sequential counter that Amazon Route 53 sets to 1 when you create a
     collection and increments it by 1 each time you update the collection.
 
     We recommend that you use `ListCidrCollection` to get the current value
     of `CollectionVersion` for the collection that you want to update, and
-    then include that value with the change request. This prevents Route 53
+    then include that value with the change request. This prevents Route 53
     from overwriting an intervening update:
 
     - If the value in the request matches the value of `CollectionVersion`
-      in the collection, Route 53 updates the collection.
-
+      in the collection, Route 53 updates the collection.
     - If the value of `CollectionVersion` in the collection is greater than
       the value in the request, the collection was changed after you got the
-      version number. Route 53 does not update the collection, and it
+      version number. Route 53 does not update the collection, and it
       returns a `CidrCollectionVersionMismatch` error.
     """
     changes: Required[Sequence[CidrCollectionChange | CidrCollectionChangeDict]]
@@ -1500,7 +1459,6 @@ class ChangeHistoryFeature(_SerdeShape):
     values are the following:
 
     - `ENABLED`: Change History is turned on for the hosted zone.
-
     - `DISABLED`: Change History is turned off for the hosted zone.
 
     Route 53 turns Change History on or off when the hosted zone moves to or
@@ -1619,9 +1577,7 @@ class ChangeTagsForResourceInput(_SerdeShape):
     The type of the resource.
 
     - The resource type for health checks is `healthcheck`.
-
     - The resource type for health check sources is `healthchecksource`.
-
     - The resource type for hosted zones is `hostedzone`.
     """
     resource_id: str | None = ...
@@ -1653,9 +1609,7 @@ class ChangeTagsForResourceInputDict(TypedDict, total=False):
     The type of the resource.
 
     - The resource type for health checks is `healthcheck`.
-
     - The resource type for health check sources is `healthchecksource`.
-
     - The resource type for hosted zones is `hostedzone`.
     """
     resource_id: Required[str]
@@ -1727,7 +1681,7 @@ class CidrCollection(_SerdeShape):
     """The name of a CIDR collection."""
     version: int | None = ...
     """
-    A sequential counter that Route 53 sets to 1 when you create a CIDR
+    A sequential counter that Route 53 sets to 1 when you create a CIDR
     collection and increments by 1 each time you update settings for the
     CIDR collection.
     """
@@ -1808,7 +1762,7 @@ class CidrRoutingConfig(_SerdeShape):
     The object that is specified in resource record set object when you are
     linking a resource record set to a CIDR location.
 
-    A `LocationName` with an asterisk "*" can be used to create a default
+    A `LocationName` with an asterisk “*” can be used to create a default
     CIDR record. `CollectionId` is still required for default record.
     """
 
@@ -1942,7 +1896,7 @@ class CollectionSummary(_SerdeShape):
     """The name of a CIDR collection."""
     version: int | None = ...
     """
-    A sequential counter that Route 53 sets to 1 when you create a CIDR
+    A sequential counter that Route 53 sets to 1 when you create a CIDR
     collection and increments by 1 each time you update settings for the
     CIDR collection.
     """
@@ -1971,8 +1925,7 @@ class ConcurrentModification(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class ConflictingDomainExists(ServiceError, _SerdeShape):
     """
-    The cause of this error depends on the operation that you're
-    performing:
+    The cause of this error depends on the operation that you're performing:
 
     - **Create a public hosted zone:** Two hosted zones that have the same
       name or that have a parent/child relationship (example.com and
@@ -1981,12 +1934,10 @@ class ConflictingDomainExists(ServiceError, _SerdeShape):
       or that's the parent or child of an existing hosted zone, and you
       specified a delegation set that shares one or more name servers with
       the existing hosted zone. For more information, see
-      [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
-
+    [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
     - **Create a private hosted zone:** A hosted zone with the specified
       name already exists and is already associated with the Amazon VPC that
       you specified.
-
     - **Associate VPCs with a private hosted zone:** The VPC that you
       specified is already associated with another hosted zone that has the
       same name.
@@ -2026,12 +1977,12 @@ class Coordinates(_SerdeShape):
 
     latitude: str
     """
-    Specifies a coordinate of the north--south position of a geographic
-    point on the surface of the Earth (-90 - 90).
+    Specifies a coordinate of the north–south position of a geographic point
+    on the surface of the Earth (-90 - 90).
     """
     longitude: str
     """
-    Specifies a coordinate of the east--west position of a geographic point
+    Specifies a coordinate of the east–west position of a geographic point
     on the surface of the Earth (-180 - 180).
     """
 
@@ -2040,12 +1991,12 @@ class CoordinatesDict(TypedDict, total=False):
 
     latitude: Required[str]
     """
-    Specifies a coordinate of the north--south position of a geographic
-    point on the surface of the Earth (-90 - 90).
+    Specifies a coordinate of the north–south position of a geographic point
+    on the surface of the Earth (-90 - 90).
     """
     longitude: Required[str]
     """
-    Specifies a coordinate of the east--west position of a geographic point
+    Specifies a coordinate of the east–west position of a geographic point
     on the surface of the Earth (-180 - 180).
     """
 
@@ -2111,15 +2062,12 @@ class CreateHealthCheckInput(_SerdeShape):
       health check doesn't exist, Amazon Route 53 creates the health check.
       If the health check does exist, Route 53 returns the health check
       configuration in the response.
-
     - If you send a `CreateHealthCheck` request with the same
       `CallerReference` as a deleted health check, regardless of the
       settings, Route 53 returns a `HealthCheckAlreadyExists` error.
-
     - If you send a `CreateHealthCheck` request with the same
       `CallerReference` as an existing health check but with different
       settings, Route 53 returns a `HealthCheckAlreadyExists` error.
-
     - If you send a `CreateHealthCheck` request with a unique
       `CallerReference` but settings identical to an existing health check,
       Route 53 creates the health check.
@@ -2145,15 +2093,12 @@ class CreateHealthCheckInputDict(TypedDict, total=False):
       health check doesn't exist, Amazon Route 53 creates the health check.
       If the health check does exist, Route 53 returns the health check
       configuration in the response.
-
     - If you send a `CreateHealthCheck` request with the same
       `CallerReference` as a deleted health check, regardless of the
       settings, Route 53 returns a `HealthCheckAlreadyExists` error.
-
     - If you send a `CreateHealthCheck` request with the same
       `CallerReference` as an existing health check but with different
       settings, Route 53 returns a `HealthCheckAlreadyExists` error.
-
     - If you send a `CreateHealthCheck` request with a unique
       `CallerReference` but settings identical to an existing health check,
       Route 53 creates the health check.
@@ -2200,12 +2145,12 @@ class CreateHealthCheckSourceInput(_SerdeShape):
     A unique, case-sensitive identifier that ensures that the operation
     completes no more than one time. If you retry a
     `CreateHealthCheckSource` request with the same `CallerReference` and
-    the same settings as a previous request, Route 53 returns the existing
+    the same settings as a previous request, Route 53 returns the existing
     health check source without creating a duplicate. If that health check
-    source has a status of `CREATE_FAILED`, Route 53 tries to create it
+    source has a status of `CREATE_FAILED`, Route 53 tries to create it
     again. To create a new health check source after a failure, specify a
     new value for `CallerReference`. If a health check source with the same
-    `CallerReference` already exists and the settings differ, Route 53
+    `CallerReference` already exists and the settings differ, Route 53
     returns a `HealthCheckSourceAlreadyExists` error.
 
     This field is autopopulated if not provided.
@@ -2229,12 +2174,12 @@ class CreateHealthCheckSourceInputDict(TypedDict, total=False):
     A unique, case-sensitive identifier that ensures that the operation
     completes no more than one time. If you retry a
     `CreateHealthCheckSource` request with the same `CallerReference` and
-    the same settings as a previous request, Route 53 returns the existing
+    the same settings as a previous request, Route 53 returns the existing
     health check source without creating a duplicate. If that health check
-    source has a status of `CREATE_FAILED`, Route 53 tries to create it
+    source has a status of `CREATE_FAILED`, Route 53 tries to create it
     again. To create a new health check source after a failure, specify a
     new value for `CallerReference`. If a health check source with the same
-    `CallerReference` already exists and the settings differ, Route 53
+    `CallerReference` already exists and the settings differ, Route 53
     returns a `HealthCheckSourceAlreadyExists` error.
 
     This field is autopopulated if not provided.
@@ -2258,7 +2203,7 @@ class CreateHealthCheckSourceOutput(_SerdeShape):
 
     health_check_source_id: str
     """
-    The ID of the new health check source. Route 53 assigns this ID when it
+    The ID of the new health check source. Route 53 assigns this ID when it
     creates the source.
     """
     health_check_source_status: str
@@ -2288,14 +2233,14 @@ class CreateHostedZoneInput(_SerdeShape):
     name: str | None = ...
     """
     The name of the domain. Specify a fully qualified domain name, for
-    example, *www.example.com*. The trailing dot is optional; Amazon
-    Route 53 assumes that the domain name is fully qualified. This means
-    that Route 53 treats *www.example.com* (without a trailing dot) and
+    example, *www.example.com*. The trailing dot is optional; Amazon Route
+    53 assumes that the domain name is fully qualified. This means that
+    Route 53 treats *www.example.com* (without a trailing dot) and
     *www.example.com.* (with a trailing dot) as identical.
 
     If you're creating a public hosted zone, this is the name you have
     registered with your DNS registrar. If your domain name is registered
-    with a registrar other than Route 53, change the name servers for your
+    with a registrar other than Route 53, change the name servers for your
     domain to the set of `NameServers` that `CreateHostedZone` returns in
     `DelegationSet`.
     """
@@ -2325,7 +2270,6 @@ class CreateHostedZoneInput(_SerdeShape):
     (Optional) A complex type that contains the following optional values:
 
     - For public and private hosted zones, an optional comment
-
     - For private hosted zones, an optional `PrivateZone` element
 
     If you don't specify a comment or the `PrivateZone` element, omit
@@ -2334,7 +2278,7 @@ class CreateHostedZoneInput(_SerdeShape):
     delegation_set_id: str | None = ...
     """
     If you want to associate a reusable delegation set with this hosted
-    zone, the ID that Amazon Route 53 assigned to the reusable delegation
+    zone, the ID that Amazon Route 53 assigned to the reusable delegation
     set when you created it. For more information about reusable delegation
     sets, see
     [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
@@ -2377,14 +2321,14 @@ class CreateHostedZoneInputDict(TypedDict, total=False):
     name: Required[str]
     """
     The name of the domain. Specify a fully qualified domain name, for
-    example, *www.example.com*. The trailing dot is optional; Amazon
-    Route 53 assumes that the domain name is fully qualified. This means
-    that Route 53 treats *www.example.com* (without a trailing dot) and
+    example, *www.example.com*. The trailing dot is optional; Amazon Route
+    53 assumes that the domain name is fully qualified. This means that
+    Route 53 treats *www.example.com* (without a trailing dot) and
     *www.example.com.* (with a trailing dot) as identical.
 
     If you're creating a public hosted zone, this is the name you have
     registered with your DNS registrar. If your domain name is registered
-    with a registrar other than Route 53, change the name servers for your
+    with a registrar other than Route 53, change the name servers for your
     domain to the set of `NameServers` that `CreateHostedZone` returns in
     `DelegationSet`.
     """
@@ -2414,7 +2358,6 @@ class CreateHostedZoneInputDict(TypedDict, total=False):
     (Optional) A complex type that contains the following optional values:
 
     - For public and private hosted zones, an optional comment
-
     - For private hosted zones, an optional `PrivateZone` element
 
     If you don't specify a comment or the `PrivateZone` element, omit
@@ -2423,7 +2366,7 @@ class CreateHostedZoneInputDict(TypedDict, total=False):
     delegation_set_id: str | None
     """
     If you want to associate a reusable delegation set with this hosted
-    zone, the ID that Amazon Route 53 assigned to the reusable delegation
+    zone, the ID that Amazon Route 53 assigned to the reusable delegation
     set when you created it. For more information about reusable delegation
     sets, see
     [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
@@ -2523,9 +2466,7 @@ class CreateKeySigningKeyInput(_SerdeShape):
     :   The key policy must give permission for the following actions:
 
         - DescribeKey
-
         - GetPublicKey
-
         - Sign
 
         The key policy must also include the Amazon Route 53 service in the
@@ -2583,9 +2524,7 @@ class CreateKeySigningKeyInputDict(TypedDict, total=False):
     :   The key policy must give permission for the following actions:
 
         - DescribeKey
-
         - GetPublicKey
-
         - Sign
 
         The key policy must also include the Amazon Route 53 service in the
@@ -3259,7 +3198,7 @@ class DeleteHealthCheckSourceOutput(_SerdeShape):
     """The ID of the health check source that is being deleted."""
     health_check_source_status: str
     """
-    The status of the health check source after Route 53 accepts the delete
+    The status of the health check source after Route 53 accepts the delete
     request. The value is `DELETE_PENDING`, or the current status if
     deletion of the health check source was already in progress.
     """
@@ -3459,9 +3398,9 @@ class DeleteTrafficPolicyInstanceInput(_SerdeShape):
     The ID of the traffic policy instance that you want to delete.
 
     Warning:
-        When you delete a traffic policy instance, Amazon Route 53 also deletes
-        all of the resource record sets that were created when you created the
-        traffic policy instance.
+        When you delete a traffic policy instance, Amazon Route 53 also
+        deletes all of the resource record sets that were created when you
+        created the traffic policy instance.
     """
 
 class DeleteTrafficPolicyInstanceInputDict(TypedDict, total=False):
@@ -3472,9 +3411,9 @@ class DeleteTrafficPolicyInstanceInputDict(TypedDict, total=False):
     The ID of the traffic policy instance that you want to delete.
 
     Warning:
-        When you delete a traffic policy instance, Amazon Route 53 also deletes
-        all of the resource record sets that were created when you created the
-        traffic policy instance.
+        When you delete a traffic policy instance, Amazon Route 53 also
+        deletes all of the resource record sets that were created when you
+        created the traffic policy instance.
     """
 
 @dataclass(kw_only=True)
@@ -3785,17 +3724,11 @@ class GeoLocation(_SerdeShape):
     Amazon Route 53 supports the following continent codes:
 
     - **AF**: Africa
-
     - **AN**: Antarctica
-
     - **AS**: Asia
-
     - **EU**: Europe
-
     - **OC**: Oceania
-
     - **NA**: North America
-
     - **SA**: South America
 
     Constraint: Specifying `ContinentCode` with either `CountryCode` or
@@ -3816,7 +3749,7 @@ class GeoLocation(_SerdeShape):
     For geolocation resource record sets, the two-letter code for a state of
     the United States. Route 53 doesn't support any other values for
     `SubdivisionCode`. For a list of state abbreviations, see [Appendix B:
-    Two--Letter State and Possession
+    Two–Letter State and Possession
     Abbreviations](https://pe.usps.com/text/pub28/28apb.htm) on the United
     States Postal Service website.
 
@@ -3834,17 +3767,11 @@ class GeoLocationDict(TypedDict, total=False):
     Amazon Route 53 supports the following continent codes:
 
     - **AF**: Africa
-
     - **AN**: Antarctica
-
     - **AS**: Asia
-
     - **EU**: Europe
-
     - **OC**: Oceania
-
     - **NA**: North America
-
     - **SA**: South America
 
     Constraint: Specifying `ContinentCode` with either `CountryCode` or
@@ -3865,7 +3792,7 @@ class GeoLocationDict(TypedDict, total=False):
     For geolocation resource record sets, the two-letter code for a state of
     the United States. Route 53 doesn't support any other values for
     `SubdivisionCode`. For a list of state abbreviations, see [Appendix B:
-    Two--Letter State and Possession
+    Two–Letter State and Possession
     Abbreviations](https://pe.usps.com/text/pub28/28apb.htm) on the United
     States Postal Service website.
 
@@ -3892,7 +3819,7 @@ class GeoLocationDetails(_SerdeShape):
     """
     The code for the subdivision, such as a particular state within the
     United States. For a list of US state abbreviations, see [Appendix B:
-    Two--Letter State and Possession
+    Two–Letter State and Possession
     Abbreviations](https://pe.usps.com/text/pub28/28apb.htm) on the United
     States Postal Service website. For a list of all supported subdivision
     codes, use the
@@ -3914,7 +3841,7 @@ class GeoProximityLocation(_SerdeShape):
 
     For more information about geoproximity routing, see [Geoproximity
     routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geoproximity.html)
-    in the *Amazon Route 53 Developer Guide*.
+    in the *Amazon Route 53 Developer Guide*.
     """
 
     aws_region: str | None = ...
@@ -3944,17 +3871,16 @@ class GeoProximityLocation(_SerdeShape):
     bias: int | None = ...
     """
     The bias increases or decreases the size of the geographic region from
-    which Route 53 routes traffic to a resource.
+    which Route 53 routes traffic to a resource.
 
     To use `Bias` to change the size of the geographic region, specify the
     applicable value for the bias:
 
-    - To expand the size of the geographic region from which Route 53 routes
+    - To expand the size of the geographic region from which Route 53 routes
       traffic to a resource, specify a positive integer from 1 to 99 for the
-      bias. Route 53 shrinks the size of adjacent regions.
-
-    - To shrink the size of the geographic region from which Route 53 routes
-      traffic to a resource, specify a negative bias of -1 to -99. Route 53
+      bias. Route 53 shrinks the size of adjacent regions.
+    - To shrink the size of the geographic region from which Route 53 routes
+      traffic to a resource, specify a negative bias of -1 to -99. Route 53
       expands the size of adjacent regions.
     """
 
@@ -3988,17 +3914,16 @@ class GeoProximityLocationDict(TypedDict, total=False):
     bias: int | None
     """
     The bias increases or decreases the size of the geographic region from
-    which Route 53 routes traffic to a resource.
+    which Route 53 routes traffic to a resource.
 
     To use `Bias` to change the size of the geographic region, specify the
     applicable value for the bias:
 
-    - To expand the size of the geographic region from which Route 53 routes
+    - To expand the size of the geographic region from which Route 53 routes
       traffic to a resource, specify a positive integer from 1 to 99 for the
-      bias. Route 53 shrinks the size of adjacent regions.
-
-    - To shrink the size of the geographic region from which Route 53 routes
-      traffic to a resource, specify a negative bias of -1 to -99. Route 53
+      bias. Route 53 shrinks the size of adjacent regions.
+    - To shrink the size of the geographic region from which Route 53 routes
+      traffic to a resource, specify a negative bias of -1 to -99. Route 53
       expands the size of adjacent regions.
     """
 
@@ -4015,20 +3940,15 @@ class GetAccountLimitInput(_SerdeShape):
 
     - **MAX_HEALTH_CHECKS_BY_OWNER**: The maximum number of health checks
       that you can create using the current account.
-
     - **MAX_HEALTH_CHECK_SOURCES_BY_OWNER**: The maximum number of health
       check sources that you can create using the current account.
-
     - **MAX_HOSTED_ZONES_BY_OWNER**: The maximum number of hosted zones that
       you can create using the current account.
-
     - **MAX_REUSABLE_DELEGATION_SETS_BY_OWNER**: The maximum number of
       reusable delegation sets that you can create using the current
       account.
-
     - **MAX_TRAFFIC_POLICIES_BY_OWNER**: The maximum number of traffic
       policies that you can create using the current account.
-
     - **MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER**: The maximum number of
       traffic policy instances that you can create using the current
       account. (Traffic policy instances are referred to as traffic flow
@@ -4044,20 +3964,15 @@ class GetAccountLimitInputDict(TypedDict, total=False):
 
     - **MAX_HEALTH_CHECKS_BY_OWNER**: The maximum number of health checks
       that you can create using the current account.
-
     - **MAX_HEALTH_CHECK_SOURCES_BY_OWNER**: The maximum number of health
       check sources that you can create using the current account.
-
     - **MAX_HOSTED_ZONES_BY_OWNER**: The maximum number of hosted zones that
       you can create using the current account.
-
     - **MAX_REUSABLE_DELEGATION_SETS_BY_OWNER**: The maximum number of
       reusable delegation sets that you can create using the current
       account.
-
     - **MAX_TRAFFIC_POLICIES_BY_OWNER**: The maximum number of traffic
       policies that you can create using the current account.
-
     - **MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER**: The maximum number of
       traffic policy instances that you can create using the current
       account. (Traffic policy instances are referred to as traffic flow
@@ -4195,17 +4110,11 @@ class GetGeoLocationInput(_SerdeShape):
     codes:
 
     - **AF**: Africa
-
     - **AN**: Antarctica
-
     - **AS**: Asia
-
     - **EU**: Europe
-
     - **OC**: Oceania
-
     - **NA**: North America
-
     - **SA**: South America
     """
     country_code: str | None = ...
@@ -4220,7 +4129,7 @@ class GetGeoLocationInput(_SerdeShape):
     """
     The code for the subdivision, such as a particular state within the
     United States. For a list of US state abbreviations, see [Appendix B:
-    Two--Letter State and Possession
+    Two–Letter State and Possession
     Abbreviations](https://pe.usps.com/text/pub28/28apb.htm) on the United
     States Postal Service website. For a list of all supported subdivision
     codes, use the
@@ -4238,17 +4147,11 @@ class GetGeoLocationInputDict(TypedDict, total=False):
     codes:
 
     - **AF**: Africa
-
     - **AN**: Antarctica
-
     - **AS**: Asia
-
     - **EU**: Europe
-
     - **OC**: Oceania
-
     - **NA**: North America
-
     - **SA**: South America
     """
     country_code: str | None
@@ -4263,7 +4166,7 @@ class GetGeoLocationInputDict(TypedDict, total=False):
     """
     The code for the subdivision, such as a particular state within the
     United States. For a list of US state abbreviations, see [Appendix B:
-    Two--Letter State and Possession
+    Two–Letter State and Possession
     Abbreviations](https://pe.usps.com/text/pub28/28apb.htm) on the United
     States Postal Service website. For a list of all supported subdivision
     codes, use the
@@ -4464,10 +4367,10 @@ class GetHealthCheckStatusInput(_SerdeShape):
     response, in the `HealthCheckId` element.
 
     Note:
-        If you want to check the status of a calculated health check, you must
-        use the Amazon Route 53 console or the CloudWatch console. You can't
-        use `GetHealthCheckStatus` to get the status of a calculated health
-        check.
+        If you want to check the status of a calculated health check, you
+        must use the Amazon Route 53 console or the CloudWatch console. You
+        can't use `GetHealthCheckStatus` to get the status of a calculated
+        health check.
     """
 
 class GetHealthCheckStatusInputDict(TypedDict, total=False):
@@ -4480,10 +4383,10 @@ class GetHealthCheckStatusInputDict(TypedDict, total=False):
     response, in the `HealthCheckId` element.
 
     Note:
-        If you want to check the status of a calculated health check, you must
-        use the Amazon Route 53 console or the CloudWatch console. You can't
-        use `GetHealthCheckStatus` to get the status of a calculated health
-        check.
+        If you want to check the status of a calculated health check, you
+        must use the Amazon Route 53 console or the CloudWatch console. You
+        can't use `GetHealthCheckStatus` to get the status of a calculated
+        health check.
     """
 
 @dataclass(kw_only=True)
@@ -4605,7 +4508,6 @@ class GetHostedZoneLimitInput(_SerdeShape):
 
     - **MAX_RRSETS_BY_ZONE**: The maximum number of records that you can
       create in the specified hosted zone.
-
     - **MAX_VPCS_ASSOCIATED_BY_ZONE**: The maximum number of Amazon VPCs
       that you can associate with the specified private hosted zone.
     """
@@ -4621,7 +4523,6 @@ class GetHostedZoneLimitInputDict(TypedDict, total=False):
 
     - **MAX_RRSETS_BY_ZONE**: The maximum number of records that you can
       create in the specified hosted zone.
-
     - **MAX_VPCS_ASSOCIATED_BY_ZONE**: The maximum number of Amazon VPCs
       that you can associate with the specified private hosted zone.
     """
@@ -4960,7 +4861,6 @@ class HealthCheckAlreadyExists(ServiceError, _SerdeShape):
     - The same value for `CallerReference` as an existing health check, and
       one or more values that differ from the existing health check that has
       the same caller reference.
-
     - The same value for `CallerReference` as a health check that you
       created and later deleted, regardless of the other settings in the
       request.
@@ -4991,7 +4891,6 @@ class HealthCheckConfig(_SerdeShape):
 
     - **IPv4 address**: four values between 0 and 255, separated by periods
       (.), for example, `192.0.2.44`.
-
     - **IPv6 address**: eight groups of four hexadecimal values, separated
       by colons (:), for example, `2001:0db8:85a3:0000:0000:abcd:0001:2345`.
       You can also shorten IPv6 addresses as described in RFC 5952, for
@@ -5013,10 +4912,8 @@ class HealthCheckConfig(_SerdeShape):
 
     - [RFC 5735, Special Use IPv4
       Addresses](https://tools.ietf.org/html/rfc5735)
-
     - [RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address
       Space](https://tools.ietf.org/html/rfc6598)
-
     - [RFC 5156, Special-Use IPv6
       Addresses](https://tools.ietf.org/html/rfc5156)
 
@@ -5034,8 +4931,8 @@ class HealthCheckConfig(_SerdeShape):
     checks on.
 
     Note:
-        Don't specify a value for `Port` when you specify a value for `Type` of
-        `CLOUDWATCH_METRIC` or `CALCULATED`.
+        Don't specify a value for `Port` when you specify a value for `Type`
+        of `CLOUDWATCH_METRIC` or `CALCULATED`.
     """
     type: str
     """
@@ -5043,7 +4940,8 @@ class HealthCheckConfig(_SerdeShape):
     Amazon Route 53 determines whether an endpoint is healthy.
 
     Warning:
-        You can't change the value of `Type` after you create a health check.
+        You can't change the value of `Type` after you create a health
+        check.
 
     You can create the following types of health checks:
 
@@ -5056,8 +4954,8 @@ class HealthCheckConfig(_SerdeShape):
       status code of 200 or greater and less than 400.
 
       Warning:
-        If you specify `HTTPS` for the value of `Type`, the endpoint must
-        support TLS v1.0, v1.1, or v1.2.
+          If you specify `HTTPS` for the value of `Type`, the endpoint must
+          support TLS v1.0, v1.1, or v1.2.
 
     - **HTTP_STR_MATCH**: Route 53 tries to establish a TCP connection. If
       successful, Route 53 submits an HTTP request and searches the first
@@ -5122,11 +5020,9 @@ class HealthCheckConfig(_SerdeShape):
     - If you specify a value of `80` for `Port` and `HTTP` or
       `HTTP_STR_MATCH` for `Type`, Route 53 passes the value of
       `FullyQualifiedDomainName` to the endpoint in the Host header.
-
     - If you specify a value of `443` for `Port` and `HTTPS` or
       `HTTPS_STR_MATCH` for `Type`, Route 53 passes the value of
       `FullyQualifiedDomainName` to the endpoint in the `Host` header.
-
     - If you specify another value for `Port` and any value except `TCP` for
       `Type`, Route 53 passes `FullyQualifiedDomainName:Port` to the
       endpoint in the `Host` header.
@@ -5143,11 +5039,11 @@ class HealthCheckConfig(_SerdeShape):
     checks the health of the endpoint.
 
     Note:
-        If you don't specify a value for `IPAddress`, Route 53 uses only IPv4
-        to send health checks to the endpoint. If there's no resource record
-        set with a type of A for the name that you specify for
-        `FullyQualifiedDomainName`, the health check fails with a \"DNS
-        resolution failed\" error.
+        If you don't specify a value for `IPAddress`, Route 53 uses only
+        IPv4 to send health checks to the endpoint. If there's no resource
+        record set with a type of A for the name that you specify for
+        `FullyQualifiedDomainName`, the health check fails with a "DNS
+        resolution failed" error.
 
     If you want to check the health of weighted, latency, or failover
     resource record sets and you choose to specify the endpoint only by
@@ -5159,10 +5055,10 @@ class HealthCheckConfig(_SerdeShape):
     record sets (www.example.com).
 
     Warning:
-        In this configuration, if you create a health check for which the value
-        of `FullyQualifiedDomainName` matches the name of the resource record
-        sets and you then associate the health check with those resource record
-        sets, health check results will be unpredictable.
+        In this configuration, if you create a health check for which the
+        value of `FullyQualifiedDomainName` matches the name of the resource
+        record sets and you then associate the health check with those
+        resource record sets, health check results will be unpredictable.
 
     In addition, if the value that you specify for `Type` is `HTTP`,
     `HTTPS`, `HTTP_STR_MATCH`, or `HTTPS_STR_MATCH`, Route 53 passes the
@@ -5194,8 +5090,8 @@ class HealthCheckConfig(_SerdeShape):
         You can't change the value of `RequestInterval` after you create a
         health check.
 
-    If you don't specify a value for `RequestInterval`, the default value
-    is `30` seconds.
+    If you don't specify a value for `RequestInterval`, the default value is
+    `30` seconds.
     """
     failure_threshold: int | None = ...
     """
@@ -5239,10 +5135,8 @@ class HealthCheckConfig(_SerdeShape):
 
     - **Health checks that check the health of endpoints:** Route 53 stops
       submitting requests to your application, server, or other resource.
-
     - **Calculated health checks:** Route 53 stops aggregating the status of
       the referenced health checks.
-
     - **Health checks that monitor CloudWatch alarms:** Route 53 stops
       monitoring the corresponding CloudWatch metrics.
 
@@ -5270,7 +5164,6 @@ class HealthCheckConfig(_SerdeShape):
 
     - If you specify a number greater than the number of child health
       checks, Route 53 always considers this health check to be unhealthy.
-
     - If you specify `0`, Route 53 always considers this health check to be
       healthy.
     """
@@ -5311,9 +5204,9 @@ class HealthCheckConfig(_SerdeShape):
     which you want Amazon Route 53 health checkers to check the specified
     endpoint.
 
-    If you don't specify any regions, Route 53 health checkers
-    automatically performs checks from all of the regions that are listed
-    under **Valid Values**.
+    If you don't specify any regions, Route 53 health checkers automatically
+    performs checks from all of the regions that are listed under **Valid
+    Values**.
 
     If you update a health check to remove a region that has been performing
     health checks, Route 53 will briefly continue to perform checks from
@@ -5334,9 +5227,7 @@ class HealthCheckConfig(_SerdeShape):
     health check:
 
     - `Healthy`: Route 53 considers the health check to be healthy.
-
     - `Unhealthy`: Route 53 considers the health check to be unhealthy.
-
     - `LastKnownStatus`: Route 53 uses the status of the health check from
       the last time that CloudWatch had sufficient data to determine the
       alarm state. For new health checks that have no last known status, the
@@ -5358,15 +5249,14 @@ class HealthCheckConfig(_SerdeShape):
 
     - `PUBLIC`: The health check targets an endpoint that is reachable over
       the internet. This is the default.
-
     - `PRIVATE`: The health check targets a private endpoint in your virtual
       private cloud. You must also specify `HealthCheckSourceId`. `PRIVATE`
       isn't supported for health checks with a `Type` of `CALCULATED`,
       `CLOUDWATCH_METRIC`, or `RECOVERY_CONTROL`.
 
     Warning:
-        You can't change the value of `EndpointType` after you create a health
-        check.
+        You can't change the value of `EndpointType` after you create a
+        health check.
     """
     health_check_source_id: str | None = ...
     """
@@ -5397,7 +5287,6 @@ class HealthCheckConfigDict(TypedDict, total=False):
 
     - **IPv4 address**: four values between 0 and 255, separated by periods
       (.), for example, `192.0.2.44`.
-
     - **IPv6 address**: eight groups of four hexadecimal values, separated
       by colons (:), for example, `2001:0db8:85a3:0000:0000:abcd:0001:2345`.
       You can also shorten IPv6 addresses as described in RFC 5952, for
@@ -5419,10 +5308,8 @@ class HealthCheckConfigDict(TypedDict, total=False):
 
     - [RFC 5735, Special Use IPv4
       Addresses](https://tools.ietf.org/html/rfc5735)
-
     - [RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address
       Space](https://tools.ietf.org/html/rfc6598)
-
     - [RFC 5156, Special-Use IPv6
       Addresses](https://tools.ietf.org/html/rfc5156)
 
@@ -5440,8 +5327,8 @@ class HealthCheckConfigDict(TypedDict, total=False):
     checks on.
 
     Note:
-        Don't specify a value for `Port` when you specify a value for `Type` of
-        `CLOUDWATCH_METRIC` or `CALCULATED`.
+        Don't specify a value for `Port` when you specify a value for `Type`
+        of `CLOUDWATCH_METRIC` or `CALCULATED`.
     """
     type: Required[str]
     """
@@ -5449,7 +5336,8 @@ class HealthCheckConfigDict(TypedDict, total=False):
     Amazon Route 53 determines whether an endpoint is healthy.
 
     Warning:
-        You can't change the value of `Type` after you create a health check.
+        You can't change the value of `Type` after you create a health
+        check.
 
     You can create the following types of health checks:
 
@@ -5462,8 +5350,8 @@ class HealthCheckConfigDict(TypedDict, total=False):
       status code of 200 or greater and less than 400.
 
       Warning:
-        If you specify `HTTPS` for the value of `Type`, the endpoint must
-        support TLS v1.0, v1.1, or v1.2.
+          If you specify `HTTPS` for the value of `Type`, the endpoint must
+          support TLS v1.0, v1.1, or v1.2.
 
     - **HTTP_STR_MATCH**: Route 53 tries to establish a TCP connection. If
       successful, Route 53 submits an HTTP request and searches the first
@@ -5528,11 +5416,9 @@ class HealthCheckConfigDict(TypedDict, total=False):
     - If you specify a value of `80` for `Port` and `HTTP` or
       `HTTP_STR_MATCH` for `Type`, Route 53 passes the value of
       `FullyQualifiedDomainName` to the endpoint in the Host header.
-
     - If you specify a value of `443` for `Port` and `HTTPS` or
       `HTTPS_STR_MATCH` for `Type`, Route 53 passes the value of
       `FullyQualifiedDomainName` to the endpoint in the `Host` header.
-
     - If you specify another value for `Port` and any value except `TCP` for
       `Type`, Route 53 passes `FullyQualifiedDomainName:Port` to the
       endpoint in the `Host` header.
@@ -5549,11 +5435,11 @@ class HealthCheckConfigDict(TypedDict, total=False):
     checks the health of the endpoint.
 
     Note:
-        If you don't specify a value for `IPAddress`, Route 53 uses only IPv4
-        to send health checks to the endpoint. If there's no resource record
-        set with a type of A for the name that you specify for
-        `FullyQualifiedDomainName`, the health check fails with a \"DNS
-        resolution failed\" error.
+        If you don't specify a value for `IPAddress`, Route 53 uses only
+        IPv4 to send health checks to the endpoint. If there's no resource
+        record set with a type of A for the name that you specify for
+        `FullyQualifiedDomainName`, the health check fails with a "DNS
+        resolution failed" error.
 
     If you want to check the health of weighted, latency, or failover
     resource record sets and you choose to specify the endpoint only by
@@ -5565,10 +5451,10 @@ class HealthCheckConfigDict(TypedDict, total=False):
     record sets (www.example.com).
 
     Warning:
-        In this configuration, if you create a health check for which the value
-        of `FullyQualifiedDomainName` matches the name of the resource record
-        sets and you then associate the health check with those resource record
-        sets, health check results will be unpredictable.
+        In this configuration, if you create a health check for which the
+        value of `FullyQualifiedDomainName` matches the name of the resource
+        record sets and you then associate the health check with those
+        resource record sets, health check results will be unpredictable.
 
     In addition, if the value that you specify for `Type` is `HTTP`,
     `HTTPS`, `HTTP_STR_MATCH`, or `HTTPS_STR_MATCH`, Route 53 passes the
@@ -5600,8 +5486,8 @@ class HealthCheckConfigDict(TypedDict, total=False):
         You can't change the value of `RequestInterval` after you create a
         health check.
 
-    If you don't specify a value for `RequestInterval`, the default value
-    is `30` seconds.
+    If you don't specify a value for `RequestInterval`, the default value is
+    `30` seconds.
     """
     failure_threshold: int | None
     """
@@ -5645,10 +5531,8 @@ class HealthCheckConfigDict(TypedDict, total=False):
 
     - **Health checks that check the health of endpoints:** Route 53 stops
       submitting requests to your application, server, or other resource.
-
     - **Calculated health checks:** Route 53 stops aggregating the status of
       the referenced health checks.
-
     - **Health checks that monitor CloudWatch alarms:** Route 53 stops
       monitoring the corresponding CloudWatch metrics.
 
@@ -5676,7 +5560,6 @@ class HealthCheckConfigDict(TypedDict, total=False):
 
     - If you specify a number greater than the number of child health
       checks, Route 53 always considers this health check to be unhealthy.
-
     - If you specify `0`, Route 53 always considers this health check to be
       healthy.
     """
@@ -5717,9 +5600,9 @@ class HealthCheckConfigDict(TypedDict, total=False):
     which you want Amazon Route 53 health checkers to check the specified
     endpoint.
 
-    If you don't specify any regions, Route 53 health checkers
-    automatically performs checks from all of the regions that are listed
-    under **Valid Values**.
+    If you don't specify any regions, Route 53 health checkers automatically
+    performs checks from all of the regions that are listed under **Valid
+    Values**.
 
     If you update a health check to remove a region that has been performing
     health checks, Route 53 will briefly continue to perform checks from
@@ -5740,9 +5623,7 @@ class HealthCheckConfigDict(TypedDict, total=False):
     health check:
 
     - `Healthy`: Route 53 considers the health check to be healthy.
-
     - `Unhealthy`: Route 53 considers the health check to be unhealthy.
-
     - `LastKnownStatus`: Route 53 uses the status of the health check from
       the last time that CloudWatch had sufficient data to determine the
       alarm state. For new health checks that have no last known status, the
@@ -5764,15 +5645,14 @@ class HealthCheckConfigDict(TypedDict, total=False):
 
     - `PUBLIC`: The health check targets an endpoint that is reachable over
       the internet. This is the default.
-
     - `PRIVATE`: The health check targets a private endpoint in your virtual
       private cloud. You must also specify `HealthCheckSourceId`. `PRIVATE`
       isn't supported for health checks with a `Type` of `CALCULATED`,
       `CLOUDWATCH_METRIC`, or `RECOVERY_CONTROL`.
 
     Warning:
-        You can't change the value of `EndpointType` after you create a health
-        check.
+        You can't change the value of `EndpointType` after you create a
+        health check.
     """
     health_check_source_id: str | None
     """
@@ -5837,13 +5717,13 @@ class HealthCheckSource(_SerdeShape):
     """
     A complex type that contains information about a health check source:
     its ID, its status, and the virtual private cloud (VPC), subnets, and
-    security groups from which Route 53 sends health check requests to
+    security groups from which Route 53 sends health check requests to
     private endpoints.
     """
 
     health_check_source_id: str
     """
-    The ID of the health check source. Route 53 assigns this ID when it
+    The ID of the health check source. Route 53 assigns this ID when it
     creates the source.
     """
     health_check_source_status: str
@@ -5851,28 +5731,21 @@ class HealthCheckSource(_SerdeShape):
     The current status of the health check source. The health check source
     status can have one of the following values:
 
-    - `CREATE_PENDING` - Route 53 accepted the request to create the source
+    - `CREATE_PENDING` - Route 53 accepted the request to create the source
       and hasn't started creating it. You can't use the source in a health
       check until its status is `CREATE_COMPLETED`.
-
-    - `CREATE_IN_PROGRESS` - Route 53 is creating the source. You can't use
+    - `CREATE_IN_PROGRESS` - Route 53 is creating the source. You can't use
       the source in a health check until its status is `CREATE_COMPLETED`.
-
     - `CREATE_COMPLETED` - The source is ready to use.
-
-    - `CREATE_FAILED` - Route 53 couldn't create the source.
+    - `CREATE_FAILED` - Route 53 couldn't create the source.
       `StatusReasonCode` and `StatusReason` explain why.
-
-    - `DELETE_PENDING` - Route 53 accepted the request to delete the source
+    - `DELETE_PENDING` - Route 53 accepted the request to delete the source
       and hasn't started deleting it.
-
-    - `DELETE_IN_PROGRESS` - Route 53 is deleting the source.
-
-    - `DELETE_COMPLETED` - Route 53 has deleted the source. You can't
+    - `DELETE_IN_PROGRESS` - Route 53 is deleting the source.
+    - `DELETE_COMPLETED` - Route 53 has deleted the source. You can't
       retrieve a health check source in this status: `GetHealthCheckSource`
       returns `NoSuchHealthCheckSource`.
-
-    - `DELETE_FAILED` - Route 53 couldn't delete the source.
+    - `DELETE_FAILED` - Route 53 couldn't delete the source.
       `StatusReasonCode` and `StatusReason` explain why.
 
     If the status is `CREATE_FAILED`, fix the cause that `StatusReasonCode`
@@ -5889,58 +5762,51 @@ class HealthCheckSource(_SerdeShape):
     status_reason_code: str | None = ...
     """
     A code that indicates why the health check source has a status of
-    `CREATE_FAILED` or `DELETE_FAILED`. Route 53 returns this member only
+    `CREATE_FAILED` or `DELETE_FAILED`. Route 53 returns this member only
     when the status is one of those values. The code can have one of the
     following values:
 
     - `INSUFFICIENT_SUBNET_IPS` - One of the specified subnets doesn't have
       enough free private IP addresses. Check the available IP addresses in
       each subnet, and delete network interfaces that you don't need.
-
     - `EC2_LIMIT_EXCEEDED` - Your account reached an Amazon virtual private
       cloud (VPC) quota for network interfaces or security groups. Delete
-      network interfaces that you don't need, specify fewer security
-      groups, or request a quota increase.
-
-    - `INVALID_SUBNET` - One of the specified subnets doesn't exist or
-      isn't valid, or an `AvailabilityZoneId` doesn't match the
-      Availability Zone of its subnet. Check that each subnet ID is correct,
-      that the subnet exists, and that each `AvailabilityZoneId` matches its
-      subnet.
-
+      network interfaces that you don't need, specify fewer security groups,
+      or request a quota increase.
+    - `INVALID_SUBNET` - One of the specified subnets doesn't exist or isn't
+      valid, or an `AvailabilityZoneId` doesn't match the Availability Zone
+      of its subnet. Check that each subnet ID is correct, that the subnet
+      exists, and that each `AvailabilityZoneId` matches its subnet.
     - `INVALID_SECURITY_GROUP` - One of the specified security groups
       doesn't exist or isn't valid. Check that each security group ID is
       correct and that the security group exists.
-
     - `INVALID_CONFIGURATION` - The combination of VPC, subnets, and
-      security groups isn't valid. Check that `VpcId` is correct and
-      exists, that each subnet is in that VPC, and that the security groups
-      for each subnet are in the same VPC as that subnet.
-
-    - `SLR_MISSING_OR_NOT_ASSUMABLE` - Route 53 couldn't assume its
+      security groups isn't valid. Check that `VpcId` is correct and exists,
+      that each subnet is in that VPC, and that the security groups for each
+      subnet are in the same VPC as that subnet.
+    - `SLR_MISSING_OR_NOT_ASSUMABLE` - Route 53 couldn't assume its
       service-linked role in your account. In IAM, check that the
-      service-linked role for Route 53 private endpoint health checks exists
+      service-linked role for Route 53 private endpoint health checks exists
       and that no deletion task for it is in progress.
-
-    - `INTERNAL_ERROR` - Route 53 encountered an internal error. Contact
+    - `INTERNAL_ERROR` - Route 53 encountered an internal error. Contact
       Amazon Web Services Support and provide the health check source ID.
     """
     status_reason: str | None = ...
     """
     A description of why the health check source has a status of
     `CREATE_FAILED` or `DELETE_FAILED`, and what you can do about it. The
-    text corresponds to the value of `StatusReasonCode`. Route 53 returns
+    text corresponds to the value of `StatusReasonCode`. Route 53 returns
     this member only when `StatusReasonCode` is present.
     """
 
 @dataclass(kw_only=True)
 class HealthCheckSourceAlreadyExists(ServiceError, _SerdeShape):
     """
-    The health check source that you're attempting to create already
-    exists. Route 53 returns this error when you submit a request that has
-    the same value for `CallerReference` as an existing health check source
-    and one or more values that differ from the existing health check
-    source. To create another health check source, specify a new value for
+    The health check source that you're attempting to create already exists.
+    Route 53 returns this error when you submit a request that has the same
+    value for `CallerReference` as an existing health check source and one
+    or more values that differ from the existing health check source. To
+    create another health check source, specify a new value for
     `CallerReference`. To find the existing health check source, call
     `ListHealthCheckSources`.
     """
@@ -5970,9 +5836,9 @@ class HealthCheckSourceConfig(_SerdeShape):
     subnet_configuration_list: list[SubnetConfiguration]
     """
     A complex type that contains two or three `SubnetConfiguration`
-    elements, one in each Availability Zone that Route 53 uses for private
+    elements, one in each Availability Zone that Route 53 uses for private
     endpoint health checks in the Amazon Web Services Region. The
-    Availability Zones must be distinct. Route 53 creates network interfaces
+    Availability Zones must be distinct. Route 53 creates network interfaces
     in each subnet and sends health check requests from all of them.
     """
 
@@ -5990,9 +5856,9 @@ class HealthCheckSourceConfigDict(TypedDict, total=False):
     ]
     """
     A complex type that contains two or three `SubnetConfiguration`
-    elements, one in each Availability Zone that Route 53 uses for private
+    elements, one in each Availability Zone that Route 53 uses for private
     endpoint health checks in the Amazon Web Services Region. The
-    Availability Zones must be distinct. Route 53 creates network interfaces
+    Availability Zones must be distinct. Route 53 creates network interfaces
     in each subnet and sends health check requests from all of them.
     """
 
@@ -6028,8 +5894,8 @@ class HealthCheckType(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class HealthCheckVersionMismatch(ServiceError, _SerdeShape):
     """
-    The value of `HealthCheckVersion` in the request doesn't match the
-    value of `HealthCheckVersion` in the health check.
+    The value of `HealthCheckVersion` in the request doesn't match the value
+    of `HealthCheckVersion` in the health check.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -6104,8 +5970,8 @@ class HostedZoneAlreadyExists(ServiceError, _SerdeShape):
 class HostedZoneConfig(_SerdeShape):
     """
     A complex type that contains an optional comment about your hosted zone.
-    If you don't want to specify a comment, omit both the
-    `HostedZoneConfig` and `Comment` elements.
+    If you don't want to specify a comment, omit both the `HostedZoneConfig`
+    and `Comment` elements.
     """
 
     comment: str | None = ...
@@ -6127,9 +5993,9 @@ class HostedZoneConfig(_SerdeShape):
     :   `ADVANCED` is a tier that includes Change History and offers more
         optional features.
 
-    If you don't specify a tier when you create a hosted zone, Route 53
-    uses `STANDARD`. Route 53 always returns this value. For pricing
-    information, see Amazon Route 53 pricing on the [AWS
+    If you don't specify a tier when you create a hosted zone, Route 53 uses
+    `STANDARD`. Route 53 always returns this value. For pricing information,
+    see Amazon Route 53 pricing on the [AWS
     website](https://aws.amazon.com/route53/pricing/).
     """
 
@@ -6155,9 +6021,9 @@ class HostedZoneConfigDict(TypedDict, total=False):
     :   `ADVANCED` is a tier that includes Change History and offers more
         optional features.
 
-    If you don't specify a tier when you create a hosted zone, Route 53
-    uses `STANDARD`. Route 53 always returns this value. For pricing
-    information, see Amazon Route 53 pricing on the [AWS
+    If you don't specify a tier when you create a hosted zone, Route 53 uses
+    `STANDARD`. Route 53 always returns this value. For pricing information,
+    see Amazon Route 53 pricing on the [AWS
     website](https://aws.amazon.com/route53/pricing/).
     """
 
@@ -6189,12 +6055,9 @@ class HostedZoneFeatures(_SerdeShape):
     values:
 
     - `ENABLED`: Public DNS fallback is enabled.
-
     - `DISABLED`: Public DNS fallback is disabled.
-
     - `ENABLING`: A request to enable public DNS fallback is still
       propagating.
-
     - `DISABLING`: A request to disable public DNS fallback is still
       propagating.
     """
@@ -6227,7 +6090,6 @@ class HostedZoneLimit(_SerdeShape):
 
     - **MAX_RRSETS_BY_ZONE**: The maximum number of records that you can
       create in the specified hosted zone.
-
     - **MAX_VPCS_ASSOCIATED_BY_ZONE**: The maximum number of Amazon VPCs
       that you can associate with the specified private hosted zone.
     """
@@ -6357,8 +6219,8 @@ class HostedZoneType(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class IncompatibleVersion(ServiceError, _SerdeShape):
     """
-    The resource you're trying to access is unsupported on this Amazon
-    Route 53 endpoint.
+    The resource you're trying to access is unsupported on this Amazon Route
+    53 endpoint.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -6378,16 +6240,12 @@ class InsufficientCloudWatchLogsResourcePolicy(ServiceError, _SerdeShape):
 
     - There is no resource policy that specifies the log group ARN in the
       value for `Resource`.
-
     - The resource policy that includes the log group ARN in the value for
       `Resource` doesn't have the necessary permissions.
-
     - The resource policy hasn't finished propagating yet.
-
-    - The Key management service (KMS) key you specified doesn't exist or it
-      can't be used with the log group associated with query log. Update or
+    - The Key management service (KMS) key you specified doesn’t exist or it
+      can’t be used with the log group associated with query log. Update or
       provide a resource policy to grant permissions for the KMS key.
-
     - The Key management service (KMS) key you specified is marked as
       disabled for the log group associated with query log. Update or
       provide a resource policy to grant permissions for the KMS key.
@@ -6432,7 +6290,6 @@ class InvalidChangeBatch(ServiceError, _SerdeShape):
     """
 
     messages: list[str] | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -6627,9 +6484,7 @@ class KeySigningKey(_SerdeShape):
     :   The key policy must give permission for the following actions:
 
         - DescribeKey
-
         - GetPublicKey
-
         - Sign
 
         The key policy must also include the Amazon Route 53 service in the
@@ -6767,8 +6622,8 @@ class KeySigningKeyInParentDSRecord(ServiceError, _SerdeShape):
 class KeySigningKeyInUse(ServiceError, _SerdeShape):
     """
     The key-signing key (KSK) that you specified can't be deactivated
-    because it's the only KSK for a currently-enabled DNSSEC. Disable
-    DNSSEC signing, or add or enable another KSK.
+    because it's the only KSK for a currently-enabled DNSSEC. Disable DNSSEC
+    signing, or add or enable another KSK.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -7170,8 +7025,8 @@ class ListHealthChecksBySourceInput(_SerdeShape):
     max_items: int | None = ...
     """
     The maximum number of health checks that you want
-    `ListHealthChecksBySource` to return. Route 53 returns a maximum of 1000
-    health checks. If you specify a value greater than 1000, Route 53
+    `ListHealthChecksBySource` to return. Route 53 returns a maximum of 1000
+    health checks. If you specify a value greater than 1000, Route 53
     returns only the first 1000.
     """
 
@@ -7190,8 +7045,8 @@ class ListHealthChecksBySourceInputDict(TypedDict, total=False):
     max_items: int | None
     """
     The maximum number of health checks that you want
-    `ListHealthChecksBySource` to return. Route 53 returns a maximum of 1000
-    health checks. If you specify a value greater than 1000, Route 53
+    `ListHealthChecksBySource` to return. Route 53 returns a maximum of 1000
+    health checks. If you specify a value greater than 1000, Route 53
     returns only the first 1000.
     """
 
@@ -7307,8 +7162,8 @@ class ListHealthCheckSourcesInput(_SerdeShape):
     max_results: int | None = ...
     """
     The maximum number of health check sources that you want
-    `ListHealthCheckSources` to return. Route 53 returns a maximum of 100
-    health check sources. If you specify a value greater than 100, Route 53
+    `ListHealthCheckSources` to return. Route 53 returns a maximum of 100
+    health check sources. If you specify a value greater than 100, Route 53
     returns only the first 100.
     """
 
@@ -7323,8 +7178,8 @@ class ListHealthCheckSourcesInputDict(TypedDict, total=False):
     max_results: int | None
     """
     The maximum number of health check sources that you want
-    `ListHealthCheckSources` to return. Route 53 returns a maximum of 100
-    health check sources. If you specify a value greater than 100, Route 53
+    `ListHealthCheckSources` to return. Route 53 returns a maximum of 100
+    health check sources. If you specify a value greater than 100, Route 53
     returns only the first 100.
     """
 
@@ -7414,9 +7269,9 @@ class ListHostedZoneChangeBatchesInput(_SerdeShape):
     includes `SubmittedAfter`.
 
     If you don't specify a value, the range starts at `RetentionStartsAt`.
-    If you specify a value that's earlier than `RetentionStartsAt`, Route
-    53 returns an `InvalidInput` error that includes the earliest time that
-    you can specify.
+    If you specify a value that's earlier than `RetentionStartsAt`, Route 53
+    returns an `InvalidInput` error that includes the earliest time that you
+    can specify.
 
     Because submit times can be slightly out of order, a returned
     `SubmittedAt` can fall just outside the range that you requested.
@@ -7451,9 +7306,8 @@ class ListHostedZoneChangeBatchesInput(_SerdeShape):
     The order in which you want Route 53 to return change batches. Valid
     values:
 
-    - `DESCENDING` -- Newest first. This is the default.
-
-    - `ASCENDING` -- Oldest first.
+    - `DESCENDING` – Newest first. This is the default.
+    - `ASCENDING` – Oldest first.
     """
     max_results: int | None = ...
     """
@@ -7489,9 +7343,9 @@ class ListHostedZoneChangeBatchesInputDict(TypedDict, total=False):
     includes `SubmittedAfter`.
 
     If you don't specify a value, the range starts at `RetentionStartsAt`.
-    If you specify a value that's earlier than `RetentionStartsAt`, Route
-    53 returns an `InvalidInput` error that includes the earliest time that
-    you can specify.
+    If you specify a value that's earlier than `RetentionStartsAt`, Route 53
+    returns an `InvalidInput` error that includes the earliest time that you
+    can specify.
 
     Because submit times can be slightly out of order, a returned
     `SubmittedAt` can fall just outside the range that you requested.
@@ -7526,9 +7380,8 @@ class ListHostedZoneChangeBatchesInputDict(TypedDict, total=False):
     The order in which you want Route 53 to return change batches. Valid
     values:
 
-    - `DESCENDING` -- Newest first. This is the default.
-
-    - `ASCENDING` -- Oldest first.
+    - `DESCENDING` – Newest first. This is the default.
+    - `ASCENDING` – Oldest first.
     """
     max_results: int | None
     """
@@ -7739,8 +7592,8 @@ class ListHostedZonesByVPCInput(_SerdeShape):
     For the value of `NextToken`, specify the value of `NextToken` from the
     previous response.
 
-    If the previous response didn't include a `NextToken` element, there
-    are no more hosted zones to get.
+    If the previous response didn't include a `NextToken` element, there are
+    no more hosted zones to get.
     """
 
 class ListHostedZonesByVPCInputDict(TypedDict, total=False):
@@ -7770,8 +7623,8 @@ class ListHostedZonesByVPCInputDict(TypedDict, total=False):
     For the value of `NextToken`, specify the value of `NextToken` from the
     previous response.
 
-    If the previous response didn't include a `NextToken` element, there
-    are no more hosted zones to get.
+    If the previous response didn't include a `NextToken` element, there are
+    no more hosted zones to get.
     """
 
 @dataclass(kw_only=True)
@@ -7833,9 +7686,9 @@ class ListHostedZonesInput(_SerdeShape):
     """
     delegation_set_id: str | None = ...
     """
-    If you're using reusable delegation sets and you want to list all of
-    the hosted zones that are associated with a reusable delegation set,
-    specify the ID of that reusable delegation set.
+    If you're using reusable delegation sets and you want to list all of the
+    hosted zones that are associated with a reusable delegation set, specify
+    the ID of that reusable delegation set.
     """
     hosted_zone_type: str | None = ...
     """(Optional) Specifies if the hosted zone is private."""
@@ -7866,9 +7719,9 @@ class ListHostedZonesInputDict(TypedDict, total=False):
     """
     delegation_set_id: str | None
     """
-    If you're using reusable delegation sets and you want to list all of
-    the hosted zones that are associated with a reusable delegation set,
-    specify the ID of that reusable delegation set.
+    If you're using reusable delegation sets and you want to list all of the
+    hosted zones that are associated with a reusable delegation set, specify
+    the ID of that reusable delegation set.
     """
     hosted_zone_type: str | None
     """(Optional) Specifies if the hosted zone is private."""
@@ -7923,9 +7776,9 @@ class ListQueryLoggingConfigsInput(_SerdeShape):
     (Optional) If you want to list the query logging configuration that is
     associated with a hosted zone, specify the ID in `HostedZoneId`.
 
-    If you don't specify a hosted zone ID, `ListQueryLoggingConfigs`
-    returns all of the configurations that are associated with the current
-    Amazon Web Services account.
+    If you don't specify a hosted zone ID, `ListQueryLoggingConfigs` returns
+    all of the configurations that are associated with the current Amazon
+    Web Services account.
     """
     next_token: str | None = ...
     """
@@ -7960,9 +7813,9 @@ class ListQueryLoggingConfigsInputDict(TypedDict, total=False):
     (Optional) If you want to list the query logging configuration that is
     associated with a hosted zone, specify the ID in `HostedZoneId`.
 
-    If you don't specify a hosted zone ID, `ListQueryLoggingConfigs`
-    returns all of the configurations that are associated with the current
-    Amazon Web Services account.
+    If you don't specify a hosted zone ID, `ListQueryLoggingConfigs` returns
+    all of the configurations that are associated with the current Amazon
+    Web Services account.
     """
     next_token: str | None
     """
@@ -8049,9 +7902,9 @@ class ListResourceRecordSetChangesInput(_SerdeShape):
     includes `SubmittedAfter`.
 
     If you don't specify a value, the range starts at `RetentionStartsAt`.
-    If you specify a value that's earlier than `RetentionStartsAt`, Route
-    53 returns an `InvalidInput` error that includes the earliest time that
-    you can specify.
+    If you specify a value that's earlier than `RetentionStartsAt`, Route 53
+    returns an `InvalidInput` error that includes the earliest time that you
+    can specify.
 
     Because submit times can be slightly out of order, a returned
     `SubmittedAt` can fall just outside the range that you requested.
@@ -8073,9 +7926,8 @@ class ListResourceRecordSetChangesInput(_SerdeShape):
     """
     The order in which you want Route 53 to return changes. Valid values:
 
-    - `DESCENDING` -- Newest first. This is the default.
-
-    - `ASCENDING` -- Oldest first.
+    - `DESCENDING` – Newest first. This is the default.
+    - `ASCENDING` – Oldest first.
     """
     max_results: int | None = ...
     """
@@ -8125,9 +7977,9 @@ class ListResourceRecordSetChangesInputDict(TypedDict, total=False):
     includes `SubmittedAfter`.
 
     If you don't specify a value, the range starts at `RetentionStartsAt`.
-    If you specify a value that's earlier than `RetentionStartsAt`, Route
-    53 returns an `InvalidInput` error that includes the earliest time that
-    you can specify.
+    If you specify a value that's earlier than `RetentionStartsAt`, Route 53
+    returns an `InvalidInput` error that includes the earliest time that you
+    can specify.
 
     Because submit times can be slightly out of order, a returned
     `SubmittedAt` can fall just outside the range that you requested.
@@ -8149,9 +8001,8 @@ class ListResourceRecordSetChangesInputDict(TypedDict, total=False):
     """
     The order in which you want Route 53 to return changes. Valid values:
 
-    - `DESCENDING` -- Newest first. This is the default.
-
-    - `ASCENDING` -- Oldest first.
+    - `DESCENDING` – Newest first. This is the default.
+    - `ASCENDING` – Oldest first.
     """
     max_results: int | None
     """
@@ -8320,27 +8171,20 @@ class ListResourceRecordSetsInput(_SerdeShape):
     The type of resource record set to begin the record listing from.
 
     Valid values for basic resource record sets: `A` | `AAAA` | `CAA` |
-    `CNAME` | `MX` | `NAPTR` | `NS` | `PTR` | `SOA` | `SPF` | `SRV`
-    | `TXT`
+    `CNAME` | `MX` | `NAPTR` | `NS` | `PTR` | `SOA` | `SPF` | `SRV` | `TXT`
 
     Values for weighted, latency, geolocation, and failover resource record
-    sets: `A` | `AAAA` | `CAA` | `CNAME` | `MX` | `NAPTR` | `PTR` |
-    `SPF` | `SRV` | `TXT`
+    sets: `A` | `AAAA` | `CAA` | `CNAME` | `MX` | `NAPTR` | `PTR` | `SPF` |
+    `SRV` | `TXT`
 
     Values for alias resource record sets:
 
     - **API Gateway custom regional API or edge-optimized API**: A
-
     - **CloudFront distribution**: A or AAAA
-
     - **Elastic Beanstalk environment that has a regionalized subdomain**: A
-
     - **Elastic Load Balancing load balancer**: A | AAAA
-
     - **S3 bucket**: A
-
     - **VPC interface VPC endpoint**: A
-
     - **Another resource record set in this hosted zone:** The type of the
       resource record set that the alias references.
 
@@ -8384,27 +8228,20 @@ class ListResourceRecordSetsInputDict(TypedDict, total=False):
     The type of resource record set to begin the record listing from.
 
     Valid values for basic resource record sets: `A` | `AAAA` | `CAA` |
-    `CNAME` | `MX` | `NAPTR` | `NS` | `PTR` | `SOA` | `SPF` | `SRV`
-    | `TXT`
+    `CNAME` | `MX` | `NAPTR` | `NS` | `PTR` | `SOA` | `SPF` | `SRV` | `TXT`
 
     Values for weighted, latency, geolocation, and failover resource record
-    sets: `A` | `AAAA` | `CAA` | `CNAME` | `MX` | `NAPTR` | `PTR` |
-    `SPF` | `SRV` | `TXT`
+    sets: `A` | `AAAA` | `CAA` | `CNAME` | `MX` | `NAPTR` | `PTR` | `SPF` |
+    `SRV` | `TXT`
 
     Values for alias resource record sets:
 
     - **API Gateway custom regional API or edge-optimized API**: A
-
     - **CloudFront distribution**: A or AAAA
-
     - **Elastic Beanstalk environment that has a regionalized subdomain**: A
-
     - **Elastic Load Balancing load balancer**: A | AAAA
-
     - **S3 bucket**: A
-
     - **VPC interface VPC endpoint**: A
-
     - **Another resource record set in this hosted zone:** The type of the
       resource record set that the alias references.
 
@@ -8582,9 +8419,7 @@ class ListTagsForResourceInput(_SerdeShape):
     The type of the resource.
 
     - The resource type for health checks is `healthcheck`.
-
     - The resource type for health check sources is `healthchecksource`.
-
     - The resource type for hosted zones is `hostedzone`.
     """
     resource_id: str | None = ...
@@ -8598,9 +8433,7 @@ class ListTagsForResourceInputDict(TypedDict, total=False):
     The type of the resource.
 
     - The resource type for health checks is `healthcheck`.
-
     - The resource type for health check sources is `healthchecksource`.
-
     - The resource type for hosted zones is `hostedzone`.
     """
     resource_id: Required[str]
@@ -8638,9 +8471,7 @@ class ListTagsForResourcesInput(_SerdeShape):
     The type of the resources.
 
     - The resource type for health checks is `healthcheck`.
-
     - The resource type for health check sources is `healthchecksource`.
-
     - The resource type for hosted zones is `hostedzone`.
     """
     resource_ids: list[str] | None = ...
@@ -8657,9 +8488,7 @@ class ListTagsForResourcesInputDict(TypedDict, total=False):
     The type of the resources.
 
     - The resource type for health checks is `healthcheck`.
-
     - The resource type for health check sources is `healthchecksource`.
-
     - The resource type for hosted zones is `hostedzone`.
     """
     resource_ids: Required[Sequence[str]]

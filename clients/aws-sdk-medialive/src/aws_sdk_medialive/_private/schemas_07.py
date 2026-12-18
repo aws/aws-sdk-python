@@ -13,6 +13,8 @@ _sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _MAIN = "MAIN"
 _NONE = "NONE"
+_A = "Algorithm"
+_a = "algorithm"
 _DISABLED = "DISABLED"
 _ENABLED = "ENABLED"
 _CBR = "CBR"
@@ -35,8 +37,6 @@ _Id = "Id"
 _id = "id"
 _M = "Message"
 _me = "message"
-_St = "State"
-_st = "state"
 _FIXED = "FIXED"
 _FSo = "FontSize"
 _fS = "fontSize"
@@ -46,48 +46,32 @@ _AUTO = "AUTO"
 _OFF = "OFF"
 _PI = "PipelineId"
 _pI = "pipelineId"
-_CIS = "CdiInputSpecification"
-_CCh = "ChannelClass"
+_SIt = "StreamId"
+_sIt = "streamId"
 _IGNORE = "IGNORE"
 _HS = "Hdr10Settings"
 _hS = "hdr10Settings"
 _CSSo = "ColorSpaceSettings"
 _cSS = "colorSpaceSettings"
-_ISn = "InputSpecification"
-_JXIS = "JpegXsInputSpecification"
-_LLo = "LogLevel"
 _Ta = "Tags"
-_cIS = "cdiInputSpecification"
-_cCh = "channelClass"
-_De = "Destinations"
-_des = "destinations"
-_EE = "EgressEndpoints"
-_eE = "egressEndpoints"
-_IAn = "InputAttachments"
-_iA = "inputAttachments"
-_iSn = "inputSpecification"
-_lL = "logLevel"
-_Ma = "Maintenance"
-_ma = "maintenance"
-_PRC = "PipelinesRunningCount"
-_pRC = "pipelinesRunningCount"
-_RA = "RoleArn"
-_rA = "roleArn"
 _ta = "tags"
-_Vp = "Vpc"
-_vp = "vpc"
-_ASn = "AnywhereSettings"
-_aSn = "anywhereSettings"
-_CEV = "ChannelEngineVersion"
-_cEV = "channelEngineVersion"
-_LCS = "LinkedChannelSettings"
-_lCS = "linkedChannelSettings"
-_CSG = "ChannelSecurityGroups"
-_cSG = "channelSecurityGroups"
-_ISnf = "InferenceSettings"
-_iSnf = "inferenceSettings"
-_jXIS = "jpegXsInputSpecification"
+_CAr = "CreatedAt"
+_cA = "createdAt"
+_Des = "Description"
+_desc = "description"
+_MA = "ModifiedAt"
+_mA = "modifiedAt"
 _DYNAMIC = "DYNAMIC"
+_PSA = "PassphraseSecretArn"
+_pSA = "passphraseSecretArn"
+_Dec = "Decryption"
+_dec = "decryption"
+_MLi = "MinimumLatency"
+_mL = "minimumLatency"
+_SLA = "SrtListenerAddress"
+_sLA = "srtListenerAddress"
+_SLP = "SrtListenerPort"
+_sLP = "srtListenerPort"
 _INTERLACED = "INTERLACED"
 _PROGRESSIVE = "PROGRESSIVE"
 _MBa = "MaxBitrate"
@@ -104,6 +88,15 @@ _MEDIUM = "MEDIUM"
 _Str = "Strength"
 _str = "strength"
 _INSERT = "INSERT"
+_SMSi = "SignalMapSummary"
+_MDS = "MonitorDeploymentStatus"
+_mDS = "monitorDeploymentStatus"
+_Stat = "Status"
+_stat = "status"
+_lOSMS = "__listOfSignalMapSummary"
+_SCDR = "SrtCallerDecryptionRequest"
+_SCSR = "SrtCallerSourceRequest"
+_lOSCSR = "__listOfSrtCallerSourceRequest"
 _TT = "ThumbnailType"
 _UNSPECIFIED = "UNSPECIFIED"
 _CA_ = "CURRENT_ACTIVE"
@@ -412,20 +405,76 @@ _HMTP = "H265MvTemporalPredictor"
 _HPr = "H265Profile"
 _M__ = "MAIN_10BIT"
 _HRCMa = "H265RateControlMode"
-_HSTc = "H265ScanType"
-_HSCDc = "H265SceneChangeDetect"
-_HSGLu = "H265SubGopLength"
-_HTi = "H265Tier"
-_HTP = "H265TilePadding"
-_PADDED = "PADDED"
-_HTIBi = "H265TimecodeInsertionBehavior"
-_HTS = "H265TreeblockSize"
-_TS_ = "TREE_SIZE_32X32"
-_ESn = "EncoderSettings"
-_Cha = "Channel"
-_eSn = "encoderSettings"
-_PDi = "PipelineDetails"
-_pDi = "pipelineDetails"
+
+SIGNAL_MAP_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _SMSi,
+    0,
+    (_Ar, _CAr, _Des, _Id, _MA, _MDS, _N, _Stat, _Ta),
+    (
+        (
+            lambda: schemas.STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP,
+            {_sO: None, _sN: _ar, _sm: None},
+        ),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sO: None, _sN: _cA, _sm: None}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
+        (
+            lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097,
+            {_sO: None, _sN: _id, _sm: None},
+        ),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (
+            lambda: schemas.SIGNAL_MAP_MONITOR_DEPLOYMENT_STATUS,
+            {_sO: None, _sN: _mDS, _sm: None},
+        ),
+        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sO: None, _sN: _n, _sm: None}),
+        (lambda: schemas.SIGNAL_MAP_STATUS, {_sO: None, _sN: _stat, _sm: None}),
+        (lambda: schemas.TAG_MAP, {_sN: _ta}),
+    ),
+)
+
+LIST_OF_SIGNAL_MAP_SUMMARY: StaticSchema = (
+    16,
+    n0,
+    _lOSMS,
+    0,
+    (_m,),
+    ((SIGNAL_MAP_SUMMARY, 0),),
+)
+
+SRT_CALLER_DECRYPTION_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _SCDR,
+    0,
+    (_A, _PSA),
+    ((lambda: schemas.ALGORITHM, {_sN: _a}), (lambda: schemas.STRING, {_sN: _pSA})),
+)
+
+SRT_CALLER_SOURCE_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _SCSR,
+    0,
+    (_Dec, _MLi, _SLA, _SLP, _SIt),
+    (
+        (SRT_CALLER_DECRYPTION_REQUEST, {_sN: _dec}),
+        (lambda: schemas.INTEGER, {_sN: _mL}),
+        (lambda: schemas.STRING, {_sN: _sLA}),
+        (lambda: schemas.STRING, {_sN: _sLP}),
+        (lambda: schemas.STRING, {_sN: _sIt}),
+    ),
+)
+
+LIST_OF_SRT_CALLER_SOURCE_REQUEST: StaticSchema = (
+    16,
+    n0,
+    _lOSCSR,
+    0,
+    (_m,),
+    ((SRT_CALLER_SOURCE_REQUEST, 0),),
+)
 
 THUMBNAIL_TYPE: StaticSchema = (
     14,
@@ -443,14 +492,14 @@ THUMBNAIL: StaticSchema = (
     0,
     (_Bo, _CTo, _TT, _TS),
     (
-        (lambda: schemas.__STRING, {_sN: _bo}),
-        (lambda: schemas.__STRING, {_sN: _cTo}),
+        (lambda: schemas.STRING, {_sN: _bo}),
+        (lambda: schemas.STRING, {_sN: _cTo}),
         (THUMBNAIL_TYPE, {_sN: _tT}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _tS}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _tS}),
     ),
 )
 
-__LIST_OF_THUMBNAIL: StaticSchema = (16, n0, _lOT, 0, (_m,), ((THUMBNAIL, 0),))
+LIST_OF_THUMBNAIL: StaticSchema = (16, n0, _lOT, 0, (_m,), ((THUMBNAIL, 0),))
 
 THUMBNAIL_DETAIL: StaticSchema = (
     18,
@@ -458,10 +507,10 @@ THUMBNAIL_DETAIL: StaticSchema = (
     _TD,
     0,
     (_PI, _Thum),
-    ((lambda: schemas.__STRING, {_sN: _pI}), (__LIST_OF_THUMBNAIL, {_sN: _thu})),
+    ((lambda: schemas.STRING, {_sN: _pI}), (LIST_OF_THUMBNAIL, {_sN: _thu})),
 )
 
-__LIST_OF_THUMBNAIL_DETAIL: StaticSchema = (
+LIST_OF_THUMBNAIL_DETAIL: StaticSchema = (
     16,
     n0,
     _lOTD,
@@ -486,14 +535,14 @@ TRANSFERRING_INPUT_DEVICE_SUMMARY: StaticSchema = (
     0,
     (_Id, _M, _TCI, _TTr),
     (
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__STRING, {_sN: _me}),
-        (lambda: schemas.__STRING, {_sN: _tCI}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _me}),
+        (lambda: schemas.STRING, {_sN: _tCI}),
         (INPUT_DEVICE_TRANSFER_TYPE, {_sN: _tTr}),
     ),
 )
 
-__LIST_OF_TRANSFERRING_INPUT_DEVICE_SUMMARY: StaticSchema = (
+LIST_OF_TRANSFERRING_INPUT_DEVICE_SUMMARY: StaticSchema = (
     16,
     n0,
     _lOTIDS,
@@ -508,10 +557,10 @@ VALIDATION_ERROR: StaticSchema = (
     _VE,
     0,
     (_EPl, _EMr),
-    ((lambda: schemas.__STRING, {_sN: _ePl}), (lambda: schemas.__STRING, {_sN: _eMr})),
+    ((lambda: schemas.STRING, {_sN: _ePl}), (lambda: schemas.STRING, {_sN: _eMr})),
 )
 
-__LIST_OF_VALIDATION_ERROR: StaticSchema = (
+LIST_OF_VALIDATION_ERROR: StaticSchema = (
     16,
     n0,
     _lOVE,
@@ -761,7 +810,7 @@ TIMECODE_BURNIN_SETTINGS: StaticSchema = (
     (
         (TIMECODE_BURNIN_FONT_SIZE, {_sO: None, _sN: _fS, _sm: None}),
         (TIMECODE_BURNIN_POSITION, {_sO: None, _sN: _po, _sm: None}),
-        (lambda: schemas.__STRING_MAX255, {_sN: _pre}),
+        (lambda: schemas.STRING_MAX255, {_sN: _pre}),
     ),
 )
 
@@ -808,25 +857,25 @@ AV1_SETTINGS: StaticSchema = (
     ),
     (
         (AFD_SIGNALING, {_sN: _aSf}),
-        (lambda: schemas.__INTEGER_MIN50000_MAX24000000, {_sN: _bSu}),
+        (lambda: schemas.INTEGER_MIN50000_MAX24000000, {_sN: _bSu}),
         (AV1_COLOR_SPACE_SETTINGS, {_sN: _cSS}),
         (FIXED_AFD, {_sN: _fAi}),
-        (lambda: schemas.__INTEGER_MIN1_MAX3003, {_sO: None, _sN: _fDr, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN1, {_sO: None, _sN: _fN, _sm: None}),
-        (lambda: schemas.__DOUBLE_MIN0, {_sN: _gS}),
+        (lambda: schemas.INTEGER_MIN1_MAX3003, {_sO: None, _sN: _fDr, _sm: None}),
+        (lambda: schemas.INTEGER_MIN1, {_sO: None, _sN: _fN, _sm: None}),
+        (lambda: schemas.DOUBLE_MIN0, {_sN: _gS}),
         (AV1_GOP_SIZE_UNITS, {_sN: _gSU}),
         (AV1_LEVEL, {_sN: _le}),
         (AV1_LOOK_AHEAD_RATE_CONTROL, {_sN: _lARC}),
-        (lambda: schemas.__INTEGER_MIN50000_MAX12000000, {_sN: _mBa}),
-        (lambda: schemas.__INTEGER_MIN0_MAX30, {_sN: _mIIi}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _pD}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _pNa}),
-        (lambda: schemas.__INTEGER_MIN1_MAX10, {_sN: _qQL}),
+        (lambda: schemas.INTEGER_MIN50000_MAX12000000, {_sN: _mBa}),
+        (lambda: schemas.INTEGER_MIN0_MAX30, {_sN: _mIIi}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _pD}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _pNa}),
+        (lambda: schemas.INTEGER_MIN1_MAX10, {_sN: _qQL}),
         (AV1_SCENE_CHANGE_DETECT, {_sN: _sCD}),
         (TIMECODE_BURNIN_SETTINGS, {_sN: _tBS}),
-        (lambda: schemas.__INTEGER_MIN50000_MAX12000000, {_sN: _bi}),
+        (lambda: schemas.INTEGER_MIN50000_MAX12000000, {_sN: _bi}),
         (AV1_RATE_CONTROL_MODE, {_sN: _rCM}),
-        (lambda: schemas.__INTEGER_MIN0_MAX8000000, {_sN: _mBi}),
+        (lambda: schemas.INTEGER_MIN0_MAX8000000, {_sN: _mBi}),
         (AV1_SPATIAL_AQ, {_sN: _sAp}),
         (AV1_TEMPORAL_AQ, {_sN: _tA}),
         (AV1_TIMECODE_INSERTION_BEHAVIOR, {_sN: _tIi}),
@@ -851,7 +900,7 @@ FRAME_CAPTURE_SETTINGS: StaticSchema = (
     0,
     (_CIa, _CIU, _TBS),
     (
-        (lambda: schemas.__INTEGER_MIN1_MAX3600000, {_sN: _cIa}),
+        (lambda: schemas.INTEGER_MIN1_MAX3600000, {_sN: _cIa}),
         (FRAME_CAPTURE_INTERVAL_UNIT, {_sN: _cIU}),
         (TIMECODE_BURNIN_SETTINGS, {_sN: _tBS}),
     ),
@@ -1296,9 +1345,9 @@ H264_SETTINGS: StaticSchema = (
     (
         (H264_ADAPTIVE_QUANTIZATION, {_sN: _aQ}),
         (AFD_SIGNALING, {_sN: _aSf}),
-        (lambda: schemas.__INTEGER_MIN1000, {_sN: _bi}),
-        (lambda: schemas.__INTEGER_MIN0_MAX100, {_sN: _bFP}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _bSu}),
+        (lambda: schemas.INTEGER_MIN1000, {_sN: _bi}),
+        (lambda: schemas.INTEGER_MIN0_MAX100, {_sN: _bFP}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _bSu}),
         (H264_COLOR_METADATA, {_sN: _cMol}),
         (H264_COLOR_SPACE_SETTINGS, {_sN: _cSS}),
         (H264_ENTROPY_ENCODING, {_sN: _eEn}),
@@ -1307,37 +1356,37 @@ H264_SETTINGS: StaticSchema = (
         (H264_FLICKER_AQ, {_sN: _fAli}),
         (H264_FORCE_FIELD_PICTURES, {_sN: _fFP}),
         (H264_FRAMERATE_CONTROL, {_sN: _fCr}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _fDr}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _fN}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _fDr}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _fN}),
         (H264_GOP_B_REFERENCE, {_sN: _gBR}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _gCC}),
-        (lambda: schemas.__INTEGER_MIN0_MAX7, {_sN: _gNBF}),
-        (lambda: schemas.__DOUBLE, {_sN: _gS}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _gCC}),
+        (lambda: schemas.INTEGER_MIN0_MAX7, {_sN: _gNBF}),
+        (lambda: schemas.DOUBLE, {_sN: _gS}),
         (H264_GOP_SIZE_UNITS, {_sN: _gSU}),
         (H264_LEVEL, {_sN: _le}),
         (H264_LOOK_AHEAD_RATE_CONTROL, {_sN: _lARC}),
-        (lambda: schemas.__INTEGER_MIN1000, {_sN: _mBa}),
-        (lambda: schemas.__INTEGER_MIN0_MAX30, {_sN: _mIIi}),
-        (lambda: schemas.__INTEGER_MIN1_MAX6, {_sN: _nRF}),
+        (lambda: schemas.INTEGER_MIN1000, {_sN: _mBa}),
+        (lambda: schemas.INTEGER_MIN0_MAX30, {_sN: _mIIi}),
+        (lambda: schemas.INTEGER_MIN1_MAX6, {_sN: _nRF}),
         (H264_PAR_CONTROL, {_sN: _pCar}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _pD}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _pNa}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _pD}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _pNa}),
         (H264_PROFILE, {_sN: _p}),
         (H264_QUALITY_LEVEL, {_sN: _qL}),
-        (lambda: schemas.__INTEGER_MIN1_MAX10, {_sN: _qQL}),
+        (lambda: schemas.INTEGER_MIN1_MAX10, {_sN: _qQL}),
         (H264_RATE_CONTROL_MODE, {_sN: _rCM}),
         (H264_SCAN_TYPE, {_sN: _sTc}),
         (H264_SCENE_CHANGE_DETECT, {_sN: _sCD}),
-        (lambda: schemas.__INTEGER_MIN1_MAX32, {_sN: _sl}),
-        (lambda: schemas.__INTEGER_MIN0_MAX128, {_sN: _sof}),
+        (lambda: schemas.INTEGER_MIN1_MAX32, {_sN: _sl}),
+        (lambda: schemas.INTEGER_MIN0_MAX128, {_sN: _sof}),
         (H264_SPATIAL_AQ, {_sN: _sAp}),
         (H264_SUB_GOP_LENGTH, {_sN: _sLu}),
         (H264_SYNTAX, {_sN: _sy}),
         (H264_TEMPORAL_AQ, {_sN: _tA}),
         (H264_TIMECODE_INSERTION_BEHAVIOR, {_sN: _tIi}),
         (TIMECODE_BURNIN_SETTINGS, {_sN: _tBS}),
-        (lambda: schemas.__INTEGER_MIN1_MAX51, {_sN: _mQ}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _mBi}),
+        (lambda: schemas.INTEGER_MIN1_MAX51, {_sN: _mQ}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _mBi}),
         (H264_ALLOW_EXPLICIT_WEIGHTED_PREDICTION, {_sN: _aEWP}),
     ),
 )
@@ -1531,126 +1580,4 @@ H265_RATE_CONTROL_MODE: StaticSchema = (
     0,
     (_CBR, _MULTIPLEX, _QVBR),
     ((-1, {_sV: _CBR}), (-1, {_sV: _MULTIPLEX}), (-1, {_sV: _QVBR})),
-)
-
-H265_SCAN_TYPE: StaticSchema = (
-    14,
-    n0,
-    _HSTc,
-    0,
-    (_INTERLACED, _PROGRESSIVE),
-    ((-1, {_sV: _INTERLACED}), (-1, {_sV: _PROGRESSIVE})),
-)
-
-H265_SCENE_CHANGE_DETECT: StaticSchema = (
-    14,
-    n0,
-    _HSCDc,
-    0,
-    (_DISABLED, _ENABLED),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
-)
-
-H265_SUB_GOP_LENGTH: StaticSchema = (
-    14,
-    n0,
-    _HSGLu,
-    0,
-    (_DYNAMIC, _FIXED),
-    ((-1, {_sV: _DYNAMIC}), (-1, {_sV: _FIXED})),
-)
-
-H265_TIER: StaticSchema = (
-    14,
-    n0,
-    _HTi,
-    0,
-    (_HIGH, _MAIN),
-    ((-1, {_sV: _HIGH}), (-1, {_sV: _MAIN})),
-)
-
-H265_TILE_PADDING: StaticSchema = (
-    14,
-    n0,
-    _HTP,
-    0,
-    (_NONE, _PADDED),
-    ((-1, {_sV: _NONE}), (-1, {_sV: _PADDED})),
-)
-
-H265_TIMECODE_INSERTION_BEHAVIOR: StaticSchema = (
-    14,
-    n0,
-    _HTIBi,
-    0,
-    (_DISABLED, _PTS_),
-    ((-1, {_sV: _DISABLED}), (-1, {_sV: _PTS_})),
-)
-
-H265_TREEBLOCK_SIZE: StaticSchema = (
-    14,
-    n0,
-    _HTS,
-    0,
-    (_AUTO, _TS_),
-    ((-1, {_sV: _AUTO}), (-1, {_sV: _TS_})),
-)
-
-CHANNEL: StaticSchema = (
-    18,
-    n0,
-    _Cha,
-    0,
-    (
-        _Ar,
-        _CIS,
-        _CCh,
-        _De,
-        _EE,
-        _ESn,
-        _Id,
-        _IAn,
-        _ISn,
-        _LLo,
-        _Ma,
-        _N,
-        _PDi,
-        _PRC,
-        _RA,
-        _St,
-        _Ta,
-        _Vp,
-        _ASn,
-        _CEV,
-        _LCS,
-        _CSG,
-        _ISnf,
-        _JXIS,
-    ),
-    (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.CDI_INPUT_SPECIFICATION, {_sN: _cIS}),
-        (lambda: schemas.CHANNEL_CLASS, {_sN: _cCh}),
-        (lambda: schemas.__LIST_OF_OUTPUT_DESTINATION, {_sN: _des}),
-        (lambda: schemas.__LIST_OF_CHANNEL_EGRESS_ENDPOINT, {_sN: _eE}),
-        (lambda: schemas.ENCODER_SETTINGS, {_sN: _eSn}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__LIST_OF_INPUT_ATTACHMENT, {_sN: _iA}),
-        (lambda: schemas.INPUT_SPECIFICATION, {_sN: _iSn}),
-        (lambda: schemas.LOG_LEVEL, {_sN: _lL}),
-        (lambda: schemas.MAINTENANCE_STATUS, {_sN: _ma}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__LIST_OF_PIPELINE_DETAIL, {_sN: _pDi}),
-        (lambda: schemas.__INTEGER, {_sN: _pRC}),
-        (lambda: schemas.__STRING, {_sN: _rA}),
-        (lambda: schemas.CHANNEL_STATE, {_sN: _st}),
-        (lambda: schemas.TAGS, {_sN: _ta}),
-        (lambda: schemas.VPC_OUTPUT_SETTINGS_DESCRIPTION, {_sN: _vp}),
-        (lambda: schemas.DESCRIBE_ANYWHERE_SETTINGS, {_sN: _aSn}),
-        (lambda: schemas.CHANNEL_ENGINE_VERSION_RESPONSE, {_sN: _cEV}),
-        (lambda: schemas.DESCRIBE_LINKED_CHANNEL_SETTINGS, {_sN: _lCS}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _cSG}),
-        (lambda: schemas.DESCRIBE_INFERENCE_SETTINGS, {_sN: _iSnf}),
-        (lambda: schemas.JPEG_XS_INPUT_SPECIFICATION, {_sN: _jXIS}),
-    ),
 )

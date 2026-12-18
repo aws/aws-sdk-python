@@ -68,7 +68,6 @@ _IF = "InstanceFamily"
 _aP = "autoPlacement"
 _CTl = "ClientToken"
 _HI = "HostIds"
-_sT = "smithy.api#idempotencyToken"
 _SGIe = "SecurityGroupIds"
 _ASCI = "ApplicationStatusCheckId"
 _sU = "smithy.api#Unit"
@@ -83,7 +82,6 @@ _GIr = "GroupId"
 _G = "Groups"
 _IIm = "ImageId"
 _DI = "DeviceIndex"
-_smith = "smithy.api#sensitive"
 _VIo = "VolumeId"
 _DOT = "DeleteOnTermination"
 _dOT = "deleteOnTermination"
@@ -1076,7 +1074,7 @@ MODIFY_HOSTS_INPUT: StaticSchema = (
         (lambda: schemas.HOST_MAINTENANCE, 0),
         (
             lambda: schemas.REQUEST_HOST_ID_LIST,
-            {_aQN: _HIo, _sN: _hI, _sO: None, _smi: None},
+            {_aQN: _HIo, _sO: None, _sN: _hI, _smi: None},
         ),
         (lambda: schemas.AUTO_PLACEMENT, {_aQN: _APu, _sN: _aP}),
     ),
@@ -1111,9 +1109,9 @@ MODIFY_IDENTITY_ID_FORMAT_INPUT: StaticSchema = (
     {_sSI: _cMIIFR, _sm: None},
     (_Reso, _ULI, _PAr),
     (
-        (lambda: schemas.STRING, {_aQN: _Reso, _sN: _reso, _sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_aQN: _ULI, _sN: _uLI, _sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_aQN: _PAr, _sN: _pAr, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _Reso, _sO: None, _sN: _reso, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _ULI, _sO: None, _sN: _uLI, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _PAr, _sO: None, _sN: _pAr, _smi: None}),
     ),
 )
 
@@ -1308,7 +1306,7 @@ MODIFY_INSTANCE_ATTRIBUTE_INPUT: StaticSchema = (
         (ENCLAVE_OPTIONS_REQUEST, 0),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
         (lambda: schemas.INSTANCE_ATTRIBUTE_NAME, {_aQN: _Attr, _sN: _attr}),
         (MODIFY_INSTANCE_ATTRIBUTE_VALUE, {_aQN: _Va, _sN: _va}),
         (INSTANCE_BLOCK_DEVICE_MAPPING_SPECIFICATION_LIST, {_aQN: _BDM, _sN: _bDM}),
@@ -1491,7 +1489,7 @@ MODIFY_INSTANCE_CREDIT_SPECIFICATION_INPUT: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (
             INSTANCE_CREDIT_SPECIFICATION_LIST_REQUEST,
-            {_sN: _ICS, _sO: None, _smi: None},
+            {_sO: None, _sN: _ICS, _smi: None},
         ),
     ),
 )

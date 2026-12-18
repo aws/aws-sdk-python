@@ -113,7 +113,6 @@ _def = "default"
 _of = "off"
 _OA = "OutpostArn"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _ASll = "AllocationStrategy"
 _SGIe = "SecurityGroupIds"
 _DOI = "DhcpOptionsId"
@@ -830,7 +829,7 @@ CREATE_CLIENT_VPN_ENDPOINT_INPUT: StaticSchema = (
     (
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (CLIENT_VPN_AUTHENTICATION_REQUEST_LIST, {_sN: _Au, _sO: None, _smi: None}),
+        (CLIENT_VPN_AUTHENTICATION_REQUEST_LIST, {_sO: None, _sN: _Au, _smi: None}),
         (CONNECTION_LOG_OPTIONS, {_sO: None, _smi: None}),
         (lambda: schemas.VALUE_STRING_LIST, 0),
         (TRANSPORT_PROTOCOL, 0),

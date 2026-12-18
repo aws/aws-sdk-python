@@ -221,6 +221,10 @@ _RA = "RoleArn"
 _ENABLED = "ENABLED"
 _DISABLED = "DISABLED"
 _SU = "SourceUri"
+_IP = "IN_PROGRESS"
+_IPn = "InProgress"
+_COMPLETED = "COMPLETED"
+_Co = "Completed"
 _FAILED = "FAILED"
 _F = "Failed"
 _STOPPED = "STOPPED"
@@ -231,7 +235,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _No = "None"
 _NONE = "NONE"
 _MDS = "ModelDataSource"
@@ -357,6 +360,8 @@ _CEo = "ContainerEntrypoint"
 _CAo = "ContainerArguments"
 _PENDING = "PENDING"
 _Pe = "Pending"
+_DELETING = "DELETING"
+_Del = "Deleting"
 _MP___________ = "ML_P3DN_24XLARGE"
 _mlpd = "ml.p3dn.24xlarge"
 _MR______________________________________________ = "ML_R5_8XLARGE"
@@ -462,6 +467,8 @@ _SCHEDULED = "SCHEDULED"
 _Sch = "Scheduled"
 _CFM = "CertifyForMarketplace"
 _SEc = "ScheduleExpression"
+_DF__ = "DELETE_FAILED"
+_DFel = "DeleteFailed"
 _MPN = "ModelPackageName"
 _MPe = "MetadataProperties"
 _NCe = "NetworkConfig"
@@ -562,6 +569,12 @@ _NIATo = "NotebookInstanceAcceleratorTypes"
 _DIA = "DirectInternetAccess"
 _MIMSV = "MinimumInstanceMetadataServiceVersion"
 _IMSC = "InstanceMetadataServiceConfiguration"
+_CAFO = "CrossAccountFilterOption"
+_SA__ = "SAME_ACCOUNT"
+_SAam = "SameAccount"
+_CA_ = "CROSS_ACCOUNT"
+_CAro = "CrossAccount"
+_MPGS = "ModelPackageGroupStatus"
 _SSc = "ScheduleStatus"
 
 MANAGED_STORAGE_TYPE: StaticSchema = (
@@ -1426,6 +1439,31 @@ INSTANCE_TYPE: StaticSchema = (
         (-1, {_sV: _mlgexlar}),
         (-1, {_sV: _mlgexlarge}),
         (-1, {_sV: _mlgexlarge_}),
+    ),
+)
+
+CROSS_ACCOUNT_FILTER_OPTION: StaticSchema = (
+    14,
+    n0,
+    _CAFO,
+    0,
+    (_SA__, _CA_),
+    ((-1, {_sV: _SAam}), (-1, {_sV: _CAro})),
+)
+
+MODEL_PACKAGE_GROUP_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MPGS,
+    0,
+    (_PENDING, _IP, _COMPLETED, _FAILED, _DELETING, _DF__),
+    (
+        (-1, {_sV: _Pe}),
+        (-1, {_sV: _IPn}),
+        (-1, {_sV: _Co}),
+        (-1, {_sV: _F}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _DFel}),
     ),
 )
 

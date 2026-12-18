@@ -10,13 +10,13 @@ from . import schemas
 n0 = "com.amazonaws.bedrock"
 _s = "smithy.api#default"
 _me = "member"
-_smi = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _gI = "guardrailIdentifier"
 _gV = "guardrailVersion"
 _gA = "guardrailArn"
 _gIu = "guardrailId"
 _cA = "createdAt"
+_uA = "updatedAt"
 _sU = "s3Uri"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
@@ -26,10 +26,8 @@ _smithy = "smithy.api#http"
 _iC = "inferenceConfig"
 _jN = "jobName"
 _jD = "jobDescription"
-_sT = "smithy.api#idempotencyToken"
 _ta = "tags"
 _jA = "jobArn"
-_sL = "smithy.api#httpLabel"
 _cTr = "creationTime"
 _lMT = "lastModifiedTime"
 _mR = "maxResults"
@@ -39,7 +37,6 @@ _sB = "sortBy"
 _sO = "sortOrder"
 _jSo = "jobSummaries"
 _st = "status"
-_smithya = "smithy.api#sensitive"
 _d = "description"
 _n = "name"
 _ty = "type"
@@ -47,6 +44,7 @@ _ve = "version"
 _cRT = "clientRequestToken"
 _kKI = "kmsKeyId"
 _cTo = "confidenceThreshold"
+_kKA = "kmsKeyArn"
 _TEXT = "TEXT"
 _te = "text"
 _nC = "nameContains"
@@ -61,8 +59,6 @@ _cTA = "creationTimeAfter"
 _NONE = "NONE"
 _def = "definition"
 _STANDARD = "STANDARD"
-_rSI = "ragSourceIdentifier"
-_EPRSC = "EvaluationPrecomputedRetrieveSourceConfig"
 _EPRSCv = "EvaluationPrecomputedRagSourceConfig"
 _rSC = "retrieveSourceConfig"
 _rAGSC = "retrieveAndGenerateSourceConfig"
@@ -260,6 +256,20 @@ _DGO = "DeleteGuardrailOutput"
 _cDGRo = "com.amazonaws.bedrock#DeleteGuardrailResponse"
 _DG = "DeleteGuardrail"
 _GV = "GuardrailVersion"
+_GGI = "GetGuardrailInput"
+_cGGR = "com.amazonaws.bedrock#GetGuardrailRequest"
+_GGO = "GetGuardrailOutput"
+_cGGRo = "com.amazonaws.bedrock#GetGuardrailResponse"
+_tPo = "topicPolicy"
+_cP = "contentPolicy"
+_wP = "wordPolicy"
+_sIP = "sensitiveInformationPolicy"
+_cGP = "contextualGroundingPolicy"
+_aRP = "automatedReasoningPolicy"
+_cRD = "crossRegionDetails"
+_sRt = "statusReasons"
+_fRa = "failureRecommendations"
+_GG = "GetGuardrail"
 _jTo = "jobTags"
 _CEJI = "CreateEvaluationJobInput"
 _cCEJRo = "com.amazonaws.bedrock#CreateEvaluationJobRequest"
@@ -271,15 +281,6 @@ _fMai = "failureMessages"
 _CEJ = "CreateEvaluationJob"
 _GEJ = "GetEvaluationJob"
 
-EVALUATION_PRECOMPUTED_RETRIEVE_SOURCE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _EPRSC,
-    0,
-    (_rSI,),
-    ((lambda: schemas.EVALUATION_PRECOMPUTED_RAG_SOURCE_IDENTIFIER, 1),),
-)
-
 EVALUATION_PRECOMPUTED_RAG_SOURCE_CONFIG: StaticSchema = (
     19,
     n0,
@@ -287,7 +288,7 @@ EVALUATION_PRECOMPUTED_RAG_SOURCE_CONFIG: StaticSchema = (
     0,
     (_rSC, _rAGSC),
     (
-        (EVALUATION_PRECOMPUTED_RETRIEVE_SOURCE_CONFIG, 0),
+        (lambda: schemas.EVALUATION_PRECOMPUTED_RETRIEVE_SOURCE_CONFIG, 0),
         (lambda: schemas.EVALUATION_PRECOMPUTED_RETRIEVE_AND_GENERATE_SOURCE_CONFIG, 0),
     ),
 )
@@ -1292,3 +1293,83 @@ DELETE_GUARDRAIL: StaticOperationSchema = (
 )
 
 GUARDRAIL_VERSION: StaticSchema = (3, n0, _GV, 0)
+
+GET_GUARDRAIL_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GGI,
+    {_sSI: _cGGR, _smit: None},
+    (_gI, _gV),
+    ((lambda: schemas.GUARDRAIL_IDENTIFIER, 9), (GUARDRAIL_VERSION, {_sQ: _gV})),
+)
+
+GET_GUARDRAIL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GGO,
+    {_sSI: _cGGRo, _smith: None},
+    (
+        _n,
+        _d,
+        _gIu,
+        _gA,
+        _ve,
+        _st,
+        _tPo,
+        _cP,
+        _wP,
+        _sIP,
+        _cGP,
+        _aRP,
+        _cRD,
+        _cA,
+        _uA,
+        _sRt,
+        _fRa,
+        _bIM,
+        _bOM,
+        _kKA,
+    ),
+    (
+        (GUARDRAIL_NAME, 1),
+        (GUARDRAIL_DESCRIPTION, 0),
+        (lambda: schemas.GUARDRAIL_ID, 1),
+        (lambda: schemas.GUARDRAIL_ARN, 1),
+        (GUARDRAIL_VERSION, 1),
+        (lambda: schemas.GUARDRAIL_STATUS, 1),
+        (lambda: schemas.GUARDRAIL_TOPIC_POLICY, 0),
+        (lambda: schemas.GUARDRAIL_CONTENT_POLICY, 0),
+        (lambda: schemas.GUARDRAIL_WORD_POLICY, 0),
+        (lambda: schemas.GUARDRAIL_SENSITIVE_INFORMATION_POLICY, 0),
+        (lambda: schemas.GUARDRAIL_CONTEXTUAL_GROUNDING_POLICY, 0),
+        (lambda: schemas.GUARDRAIL_AUTOMATED_REASONING_POLICY, 0),
+        (lambda: schemas.GUARDRAIL_CROSS_REGION_DETAILS, 0),
+        (lambda: schemas.TIMESTAMP, 1),
+        (lambda: schemas.TIMESTAMP, 1),
+        (lambda: schemas.GUARDRAIL_STATUS_REASONS, 0),
+        (lambda: schemas.GUARDRAIL_FAILURE_RECOMMENDATIONS, 0),
+        (GUARDRAIL_BLOCKED_MESSAGING, 1),
+        (GUARDRAIL_BLOCKED_MESSAGING, 1),
+        (lambda: schemas.KMS_KEY_ARN, 0),
+    ),
+)
+
+GET_GUARDRAIL: StaticOperationSchema = (
+    23,
+    n0,
+    _GG,
+    {
+        _smithy: MappingProxyType(
+            {"code": 200, "method": "GET", "uri": "/guardrails/{guardrailIdentifier}"}
+        )
+    },
+    GET_GUARDRAIL_INPUT,
+    GET_GUARDRAIL_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)

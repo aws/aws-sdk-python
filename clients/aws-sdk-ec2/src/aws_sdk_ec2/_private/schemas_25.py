@@ -32,9 +32,7 @@ _IC = "InstanceCount"
 _OI = "OfferingId"
 _av = "available"
 _St = "State"
-_TGMDI = "TransitGatewayMulticastDomainId"
 _fa = "failed"
-_tGMDI = "transitGatewayMulticastDomainId"
 _As = "Associations"
 _C = "Code"
 _co = "code"
@@ -67,8 +65,6 @@ _des = "destination"
 _Sou = "Source"
 _so = "source"
 _Reso = "Resource"
-_ANt = "AttributeName"
-_aN = "attributeName"
 _AVECc = "AccountVpcEncryptionControl"
 _IT = "InstanceType"
 _iT = "instanceType"
@@ -123,25 +119,12 @@ _rNe = "regionName"
 _Metr = "Metric"
 _ASsso = "AssociationSet"
 _aSss = "associationSet"
-_NIPIe = "NetworkInterfacePermissionId"
 _VISL = "VolumeIdStringList"
 _TGAISL = "TransitGatewayAttachmentIdStringList"
 _Ow = "Owner"
+_VFLI = "VpcFlowLogId"
+_FLIL = "FlowLogIdList"
 _tag = "tag"
-_GIA = "GroupIpAddress"
-_DNIIe = "DeregisteredNetworkInterfaceIds"
-_dNII = "deregisteredNetworkInterfaceIds"
-_gIA = "groupIpAddress"
-_TGMDGS = "TransitGatewayMulticastDeregisteredGroupSources"
-_DAAI = "DescribeAccountAttributesInput"
-_cDAAR = "com.amazonaws.ec2#DescribeAccountAttributesRequest"
-_ANtt = "AttributeNames"
-_DAAO = "DescribeAccountAttributesOutput"
-_cDAARo = "com.amazonaws.ec2#DescribeAccountAttributesResult"
-_AAc = "AccountAttributes"
-_AASc = "AccountAttributeSet"
-_aASc = "accountAttributeSet"
-_DAA = "DescribeAccountAttributes"
 _DAVECI = "DescribeAccountVpcEncryptionControlInput"
 _cDAVECR = "com.amazonaws.ec2#DescribeAccountVpcEncryptionControlRequest"
 _DAVECO = "DescribeAccountVpcEncryptionControlOutput"
@@ -431,6 +414,14 @@ _CBDH = "CapacityBlockDurationHours"
 _cBDH = "capacityBlockDurationHours"
 _CBDM = "CapacityBlockDurationMinutes"
 _cBDM = "capacityBlockDurationMinutes"
+_CBOSS = "CapacityBlockOfferingSegmentSet"
+_CBO = "CapacityBlockOffering"
+_CBOI = "CapacityBlockOfferingId"
+_cBOI = "capacityBlockOfferingId"
+_uTl = "ultraserverType"
+_uC = "ultraserverCount"
+_CBOSa = "CapacityBlockOfferingSegments"
+_cBOSS = "capacityBlockOfferingSegmentSet"
 _CBOSap = "CapacityBlockOfferingSet"
 _DCBOO = "DescribeCapacityBlockOfferingsOutput"
 _cDCBORo = "com.amazonaws.ec2#DescribeCapacityBlockOfferingsResult"
@@ -444,9 +435,11 @@ _DELAYED = "DELAYED"
 _UNSUPPORTED = "UNSUPPORTED"
 _RETIRED = "RETIRED"
 _reti = "retired"
+_RHILe = "RequestHostIdList"
 _IMRp = "IpamMaxResults"
 _IPASp = "IpamPoolAllocationSet"
 _IPMR = "Ipv6PoolMaxResults"
+_PLMR = "PrefixListMaxResults"
 _Flo = "Float"
 _RIPD = "RIProductDescription"
 _LU___ = "Linux_UNIX"
@@ -487,50 +480,15 @@ TRANSIT_GATEWAY_ATTACHMENT_ID_STRING_LIST: StaticSchema = (
     ((lambda: schemas.TRANSIT_GATEWAY_ATTACHMENT_ID, 0),),
 )
 
-NETWORK_INTERFACE_PERMISSION_ID: StaticSchema = (3, n0, _NIPIe, 0)
+VPC_FLOW_LOG_ID: StaticSchema = (3, n0, _VFLI, 0)
 
-TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_SOURCES: StaticSchema = (
-    18,
+FLOW_LOG_ID_LIST: StaticSchema = (
+    16,
     n0,
-    _TGMDGS,
+    _FLIL,
     0,
-    (_TGMDI, _DNIIe, _GIA),
-    (
-        (lambda: schemas.STRING, {_aQN: _TGMDI, _sN: _tGMDI}),
-        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _DNIIe, _sN: _dNII}),
-        (lambda: schemas.STRING, {_aQN: _GIA, _sN: _gIA}),
-    ),
-)
-
-DESCRIBE_ACCOUNT_ATTRIBUTES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAAI,
-    {_sSI: _cDAAR, _sm: None},
-    (_DR, _ANtt),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.ACCOUNT_ATTRIBUTE_NAME_STRING_LIST, {_aQN: _ANt, _sN: _aN}),
-    ),
-)
-
-DESCRIBE_ACCOUNT_ATTRIBUTES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAAO,
-    {_sSI: _cDAARo, _smit: None},
-    (_AAc,),
-    ((lambda: schemas.ACCOUNT_ATTRIBUTE_LIST, {_aQN: _AASc, _sN: _aASc}),),
-)
-
-DESCRIBE_ACCOUNT_ATTRIBUTES: StaticOperationSchema = (
-    23,
-    n0,
-    _DAA,
-    0,
-    DESCRIBE_ACCOUNT_ATTRIBUTES_INPUT,
-    DESCRIBE_ACCOUNT_ATTRIBUTES_OUTPUT,
-    (),
+    (_me,),
+    ((VPC_FLOW_LOG_ID, {_sN: _i}),),
 )
 
 DESCRIBE_ACCOUNT_VPC_ENCRYPTION_CONTROL_INPUT: StaticSchema = (
@@ -1680,6 +1638,56 @@ CAPACITY_BLOCK_OFFERING_SEGMENT: StaticSchema = (
     ),
 )
 
+CAPACITY_BLOCK_OFFERING_SEGMENT_SET: StaticSchema = (
+    16,
+    n0,
+    _CBOSS,
+    0,
+    (_me,),
+    ((CAPACITY_BLOCK_OFFERING_SEGMENT, {_sN: _i}),),
+)
+
+CAPACITY_BLOCK_OFFERING: StaticSchema = (
+    18,
+    n0,
+    _CBO,
+    0,
+    (
+        _CBOI,
+        _IT,
+        _AZ,
+        _IC,
+        _SDt,
+        _ED,
+        _CBDH,
+        _UF,
+        _CC,
+        _Ten,
+        _UTl,
+        _UC,
+        _CBDM,
+        _ZT,
+        _CBOSa,
+    ),
+    (
+        (OFFERING_ID, {_aQN: _CBOI, _sN: _cBOI}),
+        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
+        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
+        (lambda: schemas.INTEGER, {_aQN: _IC, _sN: _iC}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _SDt, _sN: _sDt}),
+        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ED, _sN: _eD}),
+        (lambda: schemas.INTEGER, {_aQN: _CBDH, _sN: _cBDH}),
+        (lambda: schemas.STRING, {_aQN: _UF, _sN: _uF}),
+        (lambda: schemas.STRING, {_aQN: _CC, _sN: _cC}),
+        (lambda: schemas.CAPACITY_RESERVATION_TENANCY, {_aQN: _Ten, _sN: _ten}),
+        (lambda: schemas.STRING, {_aQN: _UTl, _sN: _uTl}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _UC, _sN: _uC}),
+        (lambda: schemas.INTEGER, {_aQN: _CBDM, _sN: _cBDM}),
+        (lambda: schemas.STRING, {_aQN: _ZT, _sN: _zT}),
+        (CAPACITY_BLOCK_OFFERING_SEGMENT_SET, {_aQN: _CBOSS, _sN: _cBOSS}),
+    ),
+)
+
 COIP_POOL_MAX_RESULTS: StaticSchema = (7, n0, _CPMR, 0)
 
 OWNER_STRING_LIST: StaticSchema = (
@@ -1724,6 +1732,15 @@ RESERVATION_STATE: StaticSchema = (
     ),
 )
 
+REQUEST_HOST_ID_LIST: StaticSchema = (
+    16,
+    n0,
+    _RHILe,
+    0,
+    (_me,),
+    ((lambda: schemas.DEDICATED_HOST_ID, {_sN: _i}),),
+)
+
 IPAM_MAX_RESULTS: StaticSchema = (7, n0, _IMRp, 0)
 
 IPAM_POOL_ALLOCATION_SET: StaticSchema = (
@@ -1736,6 +1753,8 @@ IPAM_POOL_ALLOCATION_SET: StaticSchema = (
 )
 
 IPV6_POOL_MAX_RESULTS: StaticSchema = (7, n0, _IPMR, 0)
+
+PREFIX_LIST_MAX_RESULTS: StaticSchema = (7, n0, _PLMR, 0)
 
 FLOAT: StaticSchema = (9, n0, _Flo, 0)
 

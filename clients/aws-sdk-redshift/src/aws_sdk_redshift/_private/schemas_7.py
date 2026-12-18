@@ -18,10 +18,10 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _NT = "NodeType"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _AT = "ActionType"
 _RC_ = "RESTORE_CLUSTER"
@@ -293,11 +293,11 @@ INVALID_ENDPOINT_STATE_FAULT: StaticSchema = (
     n0,
     _IESF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidEndpointState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -308,11 +308,11 @@ INVALID_S3_KEY_PREFIX_FAULT: StaticSchema = (
     n0,
     _ISKPF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidS3KeyPrefixFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -369,11 +369,11 @@ INCOMPATIBLE_ORDERABLE_OPTIONS: StaticSchema = (
     n0,
     _IOO,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IncompatibleOrderableOptions", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -384,11 +384,11 @@ SNAPSHOT_COPY_ALREADY_ENABLED_FAULT: StaticSchema = (
     n0,
     _SCAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotCopyAlreadyEnabledFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -399,11 +399,11 @@ UNKNOWN_SNAPSHOT_COPY_REGION_FAULT: StaticSchema = (
     n0,
     _USCRF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "UnknownSnapshotCopyRegionFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -414,11 +414,11 @@ ENDPOINT_AUTHORIZATION_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _EANFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "EndpointAuthorizationNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -579,11 +579,11 @@ REDSHIFT_INVALID_PARAMETER_FAULT: StaticSchema = (
     n0,
     _RIPF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "RedshiftInvalidParameter", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -748,9 +748,9 @@ INVALID_POLICY_FAULT: StaticSchema = (
     n0,
     _IPF,
     {
+        _aQE: MappingProxyType({"code": "InvalidPolicyFault", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidPolicyFault", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -770,14 +770,14 @@ IN_PROGRESS_TABLE_RESTORE_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _IPTRQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "InProgressTableRestoreQuotaExceededFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -788,9 +788,9 @@ INVALID_RESTORE_FAULT: StaticSchema = (
     n0,
     _IRF,
     {
+        _aQE: MappingProxyType({"code": "InvalidRestore", "httpResponseCode": 406}),
         _smit: _c,
         _sE: 406,
-        _aQE: MappingProxyType({"code": "InvalidRestore", "httpResponseCode": 406}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -801,11 +801,11 @@ INVALID_TABLE_RESTORE_ARGUMENT_FAULT: StaticSchema = (
     n0,
     _ITRAF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidTableRestoreArgument", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1170,9 +1170,9 @@ TABLE_LIMIT_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _TLEFa,
     {
+        _aQE: MappingProxyType({"code": "TableLimitExceeded", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "TableLimitExceeded", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1436,9 +1436,9 @@ SUBNET_ALREADY_IN_USE: StaticSchema = (
     n0,
     _SAIU,
     {
+        _aQE: MappingProxyType({"code": "SubnetAlreadyInUse", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SubnetAlreadyInUse", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

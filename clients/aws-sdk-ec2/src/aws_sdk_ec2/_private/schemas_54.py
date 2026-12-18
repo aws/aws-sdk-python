@@ -81,7 +81,6 @@ _IIm = "ImageId"
 _NCI = "NetworkCardIndex"
 _EQC = "EnaQueueCount"
 _DI = "DeviceIndex"
-_smith = "smithy.api#sensitive"
 _VIo = "VolumeId"
 _DOT = "DeleteOnTermination"
 _vIo = "volumeId"
@@ -542,12 +541,12 @@ REPORT_INSTANCE_STATUS_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.INSTANCE_ID_STRING_LIST,
-            {_aQN: _II, _sN: _iI, _sO: None, _smi: None},
+            {_aQN: _II, _sO: None, _sN: _iI, _smi: None},
         ),
-        (REPORT_STATUS_TYPE, {_aQN: _Sta, _sN: _sta, _sO: None, _smi: None}),
+        (REPORT_STATUS_TYPE, {_aQN: _Sta, _sO: None, _sN: _sta, _smi: None}),
         (lambda: schemas.DATE_TIME, {_aQN: _ST, _sN: _sTt}),
         (lambda: schemas.DATE_TIME, {_aQN: _ETnd, _sN: _eTnd}),
-        (REASON_CODES_LIST, {_aQN: _RCeas, _sN: _rCea, _sO: None, _smi: None}),
+        (REASON_CODES_LIST, {_aQN: _RCeas, _sO: None, _sN: _rCea, _smi: None}),
         (REPORT_INSTANCE_STATUS_REQUEST_DESCRIPTION, {_aQN: _Des, _sN: _desc}),
     ),
 )
@@ -574,7 +573,7 @@ REQUEST_SPOT_FLEET_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.SPOT_FLEET_REQUEST_CONFIG_DATA,
-            {_aQN: _SFRC, _sN: _sFRC, _sO: None, _smi: None},
+            {_aQN: _SFRC, _sO: None, _sN: _sFRC, _smi: None},
         ),
     ),
 )
@@ -844,10 +843,10 @@ RESET_INSTANCE_ATTRIBUTE_INPUT: StaticSchema = (
     (_DR, _II, _Attr),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
         (
             lambda: schemas.INSTANCE_ATTRIBUTE_NAME,
-            {_aQN: _Attr, _sN: _attr, _sO: None, _smi: None},
+            {_aQN: _Attr, _sO: None, _sN: _attr, _smi: None},
         ),
     ),
 )
@@ -879,7 +878,7 @@ RESET_NETWORK_INTERFACE_ATTRIBUTE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _SDC, _sN: _sDC}),
     ),
@@ -940,7 +939,7 @@ RESTORE_ADDRESS_TO_CLASSIC_INPUT: StaticSchema = (
     (_DR, _PI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.STRING, {_aQN: _PI, _sN: _pI, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _PI, _sO: None, _sN: _pI, _smi: None}),
     ),
 )
 
@@ -1191,7 +1190,7 @@ REVOKE_SECURITY_GROUP_EGRESS_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.SECURITY_GROUP_ID,
-            {_aQN: _GIr, _sN: _gIr, _sO: None, _smi: None},
+            {_aQN: _GIr, _sO: None, _sN: _gIr, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _SSGN, _sN: _sSGN}),
         (lambda: schemas.STRING, {_aQN: _SSGOI, _sN: _sSGOI}),

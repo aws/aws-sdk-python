@@ -26,7 +26,6 @@ _TC = "TemplateContent"
 _TD = "TemplateData"
 _Des = "Destination"
 _MI = "MessageId"
-_sL = "smithy.api#httpLabel"
 _CO = "ConfigurationOverrides"
 _CSN = "ConfigurationSetName"
 _UA = "UnsubscribeAll"
@@ -203,8 +202,7 @@ _UREPO = "UpdateReputationEntityPolicyOutput"
 _cUREPRo = "com.amazonaws.sesv2#UpdateReputationEntityPolicyResponse"
 _UREP = "UpdateReputationEntityPolicy"
 _Sv = "SimpleEmailService_v2"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 PUT_DEDICATED_IP_WARMUP_ATTRIBUTES_INPUT: StaticSchema = (
@@ -1221,8 +1219,7 @@ SIMPLE_EMAIL_SERVICE_V2: StaticSchema = (
     n0,
     _Sv,
     {
-        _a: MappingProxyType({"name": "ses"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "SESv2",
                 "arnNamespace": "ses",

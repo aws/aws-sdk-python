@@ -14,7 +14,6 @@ _m = "member"
 _C = "Condition"
 _E = "Expression"
 _CI = "CatalogId"
-_s = "smithy.api#required"
 _N = "Name"
 _DN = "DatabaseName"
 _TN = "TableName"
@@ -65,7 +64,6 @@ _LFTOD = "LFTagOnDatabase"
 _LFTOT = "LFTagsOnTable"
 _LFTOC = "LFTagsOnColumns"
 _QAOT = "QueryAsOfTime"
-_smithyapi = "smithy.api#sensitive"
 _LRLSPAI = "ListRLSPolicyAttachmentsInput"
 _cLRLSPAR = "com.amazonaws.lakeformation#ListRLSPolicyAttachmentsRequest"
 _RLSPA = "RLSPolicyAttachment"
@@ -216,8 +214,7 @@ _UTSOO = "UpdateTableStorageOptimizerOutput"
 _cUTSORo = "com.amazonaws.lakeformation#UpdateTableStorageOptimizerResponse"
 _UTSO = "UpdateTableStorageOptimizer"
 _AWSLF = "AWSLakeFormation"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 LIST_RLS_POLICY_ATTACHMENTS_INPUT: StaticSchema = (
@@ -1191,8 +1188,7 @@ AWS_LAKE_FORMATION: StaticSchema = (
     n0,
     _AWSLF,
     {
-        _a: MappingProxyType({"name": "lakeformation"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "LakeFormation",
                 "arnNamespace": "lakeformation",

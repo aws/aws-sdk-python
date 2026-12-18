@@ -11,17 +11,14 @@ n0 = "com.amazonaws.customerprofiles"
 _M = "Message"
 _sV = "smithy.api#enumValue"
 _me = "member"
-_sm = "smithy.api#required"
 _V = "Values"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _PI = "ProfileId"
 _DN = "DomainName"
-_sL = "smithy.api#httpLabel"
 _smit = "smithy.api#output"
 _smith = "smithy.api#http"
 _A = "Address"
-_smithy = "smithy.api#sensitive"
 _INCLUSIVE = "INCLUSIVE"
 _EXCLUSIVE = "EXCLUSIVE"
 _CONTAINS = "CONTAINS"
@@ -52,7 +49,6 @@ _Val = "Value"
 _CR = "ConflictResolution"
 _AMu = "AutoMerging"
 _En = "Enabled"
-_aR = "awsRegion"
 _DAYS = "DAYS"
 _U = "Unit"
 _CAN = "CalculatedAttributeName"
@@ -88,6 +84,7 @@ _Cond = "Conditions"
 _ALL = "ALL"
 _ANY = "ANY"
 _NONE = "NONE"
+_Inc = "Include"
 _Gr = "Groups"
 _Stat = "Statistic"
 _FO = "FIRST_OCCURRENCE"
@@ -261,7 +258,14 @@ _CSV = "CSV"
 _JSONL = "JSONL"
 _ORC = "ORC"
 
-AWS_REGION: StaticSchema = (3, n0, _aR, 0)
+FILTER: StaticSchema = (
+    18,
+    n0,
+    _F,
+    0,
+    (_Inc, _Gr),
+    ((lambda: schemas.INCLUDE, 1), (lambda: schemas.GROUP_LIST, 1)),
+)
 
 STATISTIC: StaticSchema = (
     14,
@@ -295,7 +299,7 @@ CREATE_CALCULATED_ATTRIBUTE_DEFINITION_INPUT: StaticSchema = (
         (lambda: schemas.SENSITIVE_TEXT, 0),
         (lambda: schemas.ATTRIBUTE_DETAILS, 1),
         (lambda: schemas.CONDITIONS, 0),
-        (lambda: schemas.FILTER, 0),
+        (FILTER, 0),
         (STATISTIC, 1),
         (lambda: schemas.OPTIONAL_BOOLEAN, 0),
         (lambda: schemas.TAG_MAP, 0),
@@ -314,7 +318,7 @@ CREATE_CALCULATED_ATTRIBUTE_DEFINITION_OUTPUT: StaticSchema = (
         (lambda: schemas.SENSITIVE_TEXT, 0),
         (lambda: schemas.ATTRIBUTE_DETAILS, 0),
         (lambda: schemas.CONDITIONS, 0),
-        (lambda: schemas.FILTER, 0),
+        (FILTER, 0),
         (STATISTIC, 0),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.TIMESTAMP, 0),
@@ -647,7 +651,7 @@ CREATE_DOMAIN_REPLICA_DEFINITION_INPUT: StaticSchema = (
     (_DN, _Reg, _KK, _DLQU),
     (
         (lambda: schemas.NAME, 9),
-        (AWS_REGION, 1),
+        (lambda: schemas.AWS_REGION, 1),
         (ENCRYPTION_KEY, 1),
         (SQS_QUEUE_URL, 0),
     ),
@@ -694,7 +698,7 @@ DOMAIN_REPLICA_DEFINITION: StaticSchema = (
     0,
     (_Reg, _KK, _DLQU, _CA, _LUA),
     (
-        (AWS_REGION, 1),
+        (lambda: schemas.AWS_REGION, 1),
         (ENCRYPTION_KEY, 1),
         (SQS_QUEUE_URL, 0),
         (lambda: schemas.TIMESTAMP, 1),

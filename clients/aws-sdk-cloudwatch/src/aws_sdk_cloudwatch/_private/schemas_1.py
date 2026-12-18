@@ -260,11 +260,11 @@ CONCURRENT_MODIFICATION_EXCEPTION: StaticSchema = (
     n0,
     _CME,
     {
-        _smit: _c,
-        _sE: 429,
         _aQE: MappingProxyType(
             {"code": "ConcurrentModificationException", "httpResponseCode": 429}
         ),
+        _smit: _c,
+        _sE: 429,
     },
     (_Mes,),
     ((lambda: schemas.FAULT_DESCRIPTION, 0),),
@@ -395,11 +395,11 @@ DASHBOARD_INVALID_INPUT_ERROR: StaticSchema = (
     n0,
     _DIIE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidParameterInput", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me, _dVM),
     ((DASHBOARD_ERROR_MESSAGE, 0), (DASHBOARD_VALIDATION_MESSAGES, 0)),
@@ -414,9 +414,9 @@ DASHBOARD_NOT_FOUND_ERROR: StaticSchema = (
     n0,
     _DNFE,
     {
+        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((DASHBOARD_ERROR_MESSAGE, 0),),
@@ -514,9 +514,9 @@ RESOURCE_CONFLICT: StaticSchema = (
     n0,
     _RC,
     {
+        _aQE: MappingProxyType({"code": "ResourceConflict", "httpResponseCode": 409}),
         _smit: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "ResourceConflict", "httpResponseCode": 409}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -562,11 +562,11 @@ INTERNAL_SERVICE_FAULT: StaticSchema = (
     n0,
     _ISF,
     {
-        _smit: _se,
-        _sE: 500,
         _aQE: MappingProxyType(
             {"code": "InternalServiceError", "httpResponseCode": 500}
         ),
+        _smit: _se,
+        _sE: 500,
     },
     (_Mes,),
     ((lambda: schemas.FAULT_DESCRIPTION, 0),),
@@ -577,11 +577,11 @@ INVALID_PARAMETER_COMBINATION_EXCEPTION: StaticSchema = (
     n0,
     _IPCE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidParameterCombination", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.AWS_QUERY_ERROR_MESSAGE, 0),),
@@ -592,11 +592,11 @@ INVALID_PARAMETER_VALUE_EXCEPTION: StaticSchema = (
     n0,
     _IPVE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidParameterValue", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.AWS_QUERY_ERROR_MESSAGE, 0),),
@@ -607,9 +607,9 @@ MISSING_REQUIRED_PARAMETER_EXCEPTION: StaticSchema = (
     n0,
     _MRPE,
     {
+        _aQE: MappingProxyType({"code": "MissingParameter", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "MissingParameter", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.AWS_QUERY_ERROR_MESSAGE, 0),),
@@ -786,9 +786,9 @@ INVALID_NEXT_TOKEN: StaticSchema = (
     n0,
     _INT,
     {
+        _aQE: MappingProxyType({"code": "InvalidNextToken", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidNextToken", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1060,11 +1060,11 @@ LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _LEE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "LimitExceededException", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_Mes,),
     ((lambda: schemas.FAULT_DESCRIPTION, 0),),

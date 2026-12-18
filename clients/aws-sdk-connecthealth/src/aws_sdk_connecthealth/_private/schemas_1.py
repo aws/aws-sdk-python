@@ -10,8 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.connecthealth"
 _sm = "smithy.api#input"
 _dI = "domainId"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sI = "subscriptionId"
 _sV = "smithy.api#enumValue"
 _a = "arn"
@@ -23,12 +21,12 @@ _smithy = "smithy.api#http"
 _IP = "IN_PROGRESS"
 _FAILED = "FAILED"
 _COMPLETED = "COMPLETED"
-_smithya = "smithy.api#sensitive"
 _me = "member"
 _i = "items"
 _sOP = "s3OutputPath"
 _mC = "medicalCoding"
 _n = "name"
+_co = "config"
 _dIa = "datasetId"
 _t = "type"
 _kKA = "kmsKeyArn"
@@ -36,11 +34,15 @@ _ta = "tags"
 _eC = "encryptionContext"
 _wAU = "webAppUrl"
 _wAC = "webAppConfiguration"
+_GDI = "GetDatasetInput"
 _MCDA = "MedicalCodingDatasetArtifacts"
 _eSU = "evaluationS3Uri"
 _DAa = "DatasetArtifacts"
+_GDO = "GetDatasetOutput"
 _sD = "statusDetails"
+_ar = "artifacts"
 _uA = "updatedAt"
+_GD = "GetDataset"
 _GDIe = "GetDomainInput"
 _GDOe = "GetDomainOutput"
 _GDe = "GetDomain"
@@ -197,10 +199,59 @@ _DSa = "DatasetSummary"
 _DSL = "DatasetSummaryList"
 _LDO = "ListDatasetsOutput"
 _LD = "ListDatasets"
-_LDIi = "ListDomainsInput"
-_LDOi = "ListDomainsOutput"
-_d = "domains"
-_LDi = "ListDomains"
+
+GET_DATASET_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GDI,
+    {_sm: None},
+    (_dI, _dIa),
+    ((lambda: schemas.DOMAIN_ID, 9), (lambda: schemas.DATASET_ID, 9)),
+)
+
+GET_DATASET_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GDO,
+    {_smit: None},
+    (_a, _dIa, _n, _t, _co, _st, _sD, _ar, _cA, _uA),
+    (
+        (lambda: schemas.DATASET_ARN, 1),
+        (lambda: schemas.DATASET_ID, 1),
+        (lambda: schemas.BOUNDED_SAFE_STRING, 1),
+        (lambda: schemas.DATASET_TYPE, 1),
+        (lambda: schemas.DATASET_CONFIG, 1),
+        (lambda: schemas.DATASET_STATUS, 1),
+        (lambda: schemas.BOUNDED_SAFE_STRING, 0),
+        (lambda: DATASET_ARTIFACTS, 0),
+        (4, 1),
+        (4, 1),
+    ),
+)
+
+GET_DATASET: StaticOperationSchema = (
+    23,
+    n0,
+    _GD,
+    {
+        _smithy: MappingProxyType(
+            {
+                "code": 200,
+                "method": "GET",
+                "uri": "/domains/{domainId}/datasets/{datasetId}",
+            }
+        )
+    },
+    GET_DATASET_INPUT,
+    GET_DATASET_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 MEDICAL_CODING_DATASET_ARTIFACTS: StaticSchema = (
     18,
@@ -840,31 +891,3 @@ DATASET_SUMMARY: StaticSchema = (
 )
 
 DATASET_SUMMARY_LIST: StaticSchema = (16, n0, _DSL, 0, (_me,), ((DATASET_SUMMARY, 0),))
-
-LIST_DOMAINS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LDIi,
-    {_sm: None},
-    (_st, _mR, _nT),
-    ((lambda: schemas.DOMAIN_STATUS, {_sQ: _st}), (7, {_sQ: _mR}), (3, {_sQ: _nT})),
-)
-
-LIST_DOMAINS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LDOi,
-    {_smit: None},
-    (_d, _nT),
-    ((lambda: schemas.DOMAIN_SUMMARY_LIST, 1), (3, 0)),
-)
-
-LIST_DOMAINS: StaticOperationSchema = (
-    23,
-    n0,
-    _LDi,
-    {_smithy: MappingProxyType({"method": "GET", "uri": "/domain"})},
-    LIST_DOMAINS_INPUT,
-    LIST_DOMAINS_OUTPUT,
-    (),
-)

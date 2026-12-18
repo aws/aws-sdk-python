@@ -52,7 +52,6 @@ _def = "default"
 _ho = "host"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _IPAI = "IpamPoolAllocationId"
 _IPA = "IpamPoolAllocation"
 _RR = "ResourceRegion"
@@ -594,7 +593,7 @@ MODIFY_INSTANCE_PLACEMENT_INPUT: StaticSchema = (
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.PLACEMENT_GROUP_ID, 0),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
         (HOST_TENANCY, {_aQN: _Ten, _sN: _ten}),
         (lambda: schemas.AFFINITY, {_aQN: _Af, _sN: _aff}),
         (lambda: schemas.DEDICATED_HOST_ID, {_aQN: _HIo, _sN: _hI}),
@@ -968,7 +967,7 @@ MODIFY_IPAM_ROUTING_POLICY_REGISTRATION_INPUT: StaticSchema = (
             {_sO: None, _smi: None},
         ),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.ASN_LIST, {_sN: _Asn, _sO: None, _smi: None}),
+        (lambda: schemas.ASN_LIST, {_sO: None, _sN: _Asn, _smi: None}),
         (lambda: schemas.BOXED_BOOLEAN, 0),
         (lambda: schemas.IPAM_ROUTING_POLICY_REGISTRATION_MAX_LENGTH, 0),
         (lambda: schemas.STRING, 0),
@@ -1200,7 +1199,7 @@ MODIFY_METRIC_CATEGORY_INPUT: StaticSchema = (
         (lambda: schemas.METRIC_CATEGORY_ID, {_sO: None, _smi: None}),
         (
             lambda: schemas.METRIC_CATEGORY_METRIC_NAME_LIST,
-            {_sN: _Metr, _sO: None, _smi: None},
+            {_sO: None, _sN: _Metr, _smi: None},
         ),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1308,7 +1307,7 @@ MODIFY_NETWORK_INTERFACE_ATTRIBUTE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
         (lambda: schemas.ATTRIBUTE_VALUE, {_aQN: _Des, _sN: _desc}),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, {_aQN: _SDC, _sN: _sDC}),
@@ -1427,10 +1426,10 @@ MODIFY_RESERVED_INSTANCES_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.RESERVED_INSTANCES_ID_STRING_LIST,
-            {_sN: _RIIes, _sO: None, _smi: None},
+            {_sO: None, _sN: _RIIes, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _CTl, _sN: _cTl}),
-        (RESERVED_INSTANCES_CONFIGURATION_LIST, {_sN: _RICSIT, _sO: None, _smi: None}),
+        (RESERVED_INSTANCES_CONFIGURATION_LIST, {_sO: None, _sN: _RICSIT, _smi: None}),
     ),
 )
 
@@ -1534,7 +1533,7 @@ MODIFY_SECURITY_GROUP_RULES_INPUT: StaticSchema = (
     (_GIr, _SGRe, _DR),
     (
         (lambda: schemas.SECURITY_GROUP_ID, {_sO: None, _smi: None}),
-        (SECURITY_GROUP_RULE_UPDATE_LIST, {_sN: _SGR, _sO: None, _smi: None}),
+        (SECURITY_GROUP_RULE_UPDATE_LIST, {_sO: None, _sN: _SGR, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )

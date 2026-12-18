@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.sts"
-_s = "smithy.api#sensitive"
 _sm = "smithy.api#required"
 _A = "Arn"
 _m = "member"
@@ -30,10 +29,10 @@ _smit = "smithy.api#output"
 _PPS = "PackedPolicySize"
 _STU = "SessionTokenUtilization"
 _STS = "SessionTokenSize"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _Au = "Audience"
 _S = "Subject"
@@ -195,10 +194,8 @@ _cIWICRo = "com.amazonaws.sts#IssueWorkloadIdentityContextResponse"
 _SE = "SessionExpiration"
 _IWIC = "IssueWorkloadIdentityContext"
 _AWSSTSV = "AWSSecurityTokenServiceV20110615"
-_aw = "aws.auth#sigv4"
-_aws = "aws.auth#sigv4a"
+_aw = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_awsa = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 GET_CERTIFICATE_INPUT: StaticSchema = (
@@ -253,14 +250,14 @@ MALFORMED_CERTIFICATE_SIGNING_REQUEST_EXCEPTION: StaticSchema = (
     n0,
     _MCSRE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "MalformedCertificateSigningRequestException",
                 "httpResponseCode": 400,
             }
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((MALFORMED_CERTIFICATE_SIGNING_REQUEST_MESSAGE, 0),),
@@ -273,11 +270,11 @@ REGIONAL_SIGNER_UNAVAILABLE_EXCEPTION: StaticSchema = (
     n0,
     _RSUE,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "RegionalSignerUnavailableException", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((REGIONAL_SIGNER_UNAVAILABLE_MESSAGE, 0),),
@@ -290,11 +287,11 @@ SIGNER_NOT_CONFIGURED_EXCEPTION: StaticSchema = (
     n0,
     _SNCE,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "SignerNotConfiguredException", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((SIGNER_NOT_CONFIGURED_MESSAGE, 0),),
@@ -307,11 +304,11 @@ EXPIRED_TRADE_IN_TOKEN_EXCEPTION: StaticSchema = (
     n0,
     _ETITE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ExpiredTradeInTokenException", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXPIRED_TRADE_IN_TOKEN_EXCEPTION_MESSAGE, 0),),
@@ -484,11 +481,11 @@ INSUFFICIENT_SESSION_LIFETIME_EXCEPTION: StaticSchema = (
     n0,
     _ISLE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InsufficientSessionLifetime", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((INSUFFICIENT_SESSION_LIFETIME_MESSAGE, 0),),
@@ -501,11 +498,11 @@ INVALID_SUBJECT_CREDENTIALS_EXCEPTION: StaticSchema = (
     n0,
     _ISCE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidSubjectCredentials", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((INVALID_SUBJECT_CREDENTIALS_MESSAGE, 0),),
@@ -609,11 +606,11 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RNFE,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ResourceNotFoundException", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me, _RI, _RT),
     ((RESOURCE_NOT_FOUND_MESSAGE, 0), (RESOURCE_ID_TYPE, 0), (RESOURCE_TYPE_TYPE, 0)),
@@ -705,11 +702,11 @@ JWT_PAYLOAD_SIZE_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _JWTPSEEa,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "JWTPayloadSizeExceededException", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((JWT_PAYLOAD_SIZE_EXCEEDED_EXCEPTION2, 0),),
@@ -722,14 +719,14 @@ OUTBOUND_WEB_IDENTITY_FEDERATION_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _OWIFDEu,
     {
-        _smith: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {
                 "code": "OutboundWebIdentityFederationDisabledException",
                 "httpResponseCode": 403,
             }
         ),
+        _smith: _c,
+        _sE: 403,
     },
     (_me,),
     ((OUTBOUND_WEB_IDENTITY_FEDERATION_DISABLED_EXCEPTION2, 0),),
@@ -742,11 +739,11 @@ SESSION_DURATION_ESCALATION_EXCEPTION: StaticSchema = (
     n0,
     _SDEEe,
     {
-        _smith: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "SessionDurationEscalationException", "httpResponseCode": 403}
         ),
+        _smith: _c,
+        _sE: 403,
     },
     (_me,),
     ((SESSION_DURATION_ESCALATION_EXCEPTION2, 0),),
@@ -777,11 +774,11 @@ INVALID_ATTESTATION_DOCUMENT_EXCEPTION: StaticSchema = (
     n0,
     _IADE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidAttestationDocument", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me, _r),
     (
@@ -806,11 +803,11 @@ INVALID_WORKLOAD_IDENTITY_CONFIGURATION_EXCEPTION: StaticSchema = (
     n0,
     _IWICE,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidWorkloadIdentityConfiguration", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me, _r),
     (
@@ -873,10 +870,7 @@ AWS_SECURITY_TOKEN_SERVICE_V20110615: StaticSchema = (
     n0,
     _AWSSTSV,
     {
-        _aw: MappingProxyType({"name": "sts"}),
-        _aws: MappingProxyType({"name": "sts"}),
-        _aQ: None,
-        _awsa: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "STS",
                 "arnNamespace": "sts",
@@ -885,6 +879,7 @@ AWS_SECURITY_TOKEN_SERVICE_V20110615: StaticSchema = (
                 "endpointPrefix": "sts",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType({"uri": "https://sts.amazonaws.com/doc/2011-06-15/"}),
     },
 )
