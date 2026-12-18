@@ -353,6 +353,30 @@ def map_modules[T](fn: Callable[[Module], T], modules: Iterable[Module]) -> list
         )
 
 
+def map_packages[T](fn: Callable[[Package], T], targets: Iterable[Package]) -> list[T]:
+    """Applies ``fn`` to each package in forked worker processes, in package order.
+
+    The largest packages start first, so they don't finish last. ``fn`` must be a
+    module-level function and its result picklable.
+    """
+    position = {id(p): i for i, p in enumerate(packages())}
+    chosen = [position[id(p)] for p in targets]
+    if _IN_WORKER or len(chosen) < 2 or jobs() < 2:
+        return [fn(packages()[i]) for i in chosen]
+    order = sorted(chosen, key=lambda i: -_source_size(packages()[i]))
+    with ProcessPoolExecutor(
+        max_workers=min(jobs(), len(chosen)), mp_context=_FORK, initializer=_mark_worker
+    ) as pool:
+        done = dict(
+            zip(
+                order,
+                pool.map(_apply_package, itertools.repeat(fn), order),
+                strict=True,
+            )
+        )
+    return [done[i] for i in chosen]
+
+
 def jobs() -> int:
     """Workers per pool: ``VERIFY_JOBS``, else the CPUs this process may use.
 
@@ -821,6 +845,14 @@ def _apply[T](fn: Callable[[Module], T], name: str) -> T:
         # a worker at one task's trees instead of every tree it has parsed.
         while _WORKER_TREES:
             _WORKER_TREES.pop().__dict__.pop("tree", None)
+
+
+def _apply_package[T](fn: Callable[[Package], T], position: int) -> T:
+    return fn(packages()[position])
+
+
+def _source_size(package: Package) -> int:
+    return sum(p.stat().st_size for p in package.src.rglob("*.py"))
 
 
 type _ImportRow = tuple[str, str | None, str | None, int, Context, bool]

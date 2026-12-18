@@ -10,6 +10,7 @@ the canonical-imports verification. Both ``__name__`` and ``__qualname__`` are
 compared, so an exported nested object is caught too.
 """
 
+import functools
 import importlib
 import inspect
 import sys
@@ -17,10 +18,12 @@ import typing
 
 from _common import (
     Finding,
+    Package,
     main,
+    map_packages,
+    module_index,
     owned_roots,
     packages,
-    public_runtime_module_names,
     runtime_modules,
 )
 
@@ -28,44 +31,62 @@ from _common import (
 def check() -> list[Finding]:
     for package in packages():
         sys.path.insert(0, str(package.src))
-    findings: list[Finding] = []
-    by_name = {m.name: m for m in runtime_modules()}
-    paths = {name: m.path for name, m in by_name.items()}
+    # Built before the workers fork, so they share them.
+    module_index()
+    owned_roots()
+    _public_modules()
+    # A worker imports one package's modules at a time, like the serial run did.
+    return [f for found in map_packages(_package_findings, packages()) for f in found]
+
+
+def _package_findings(package: Package) -> list[Finding]:
     roots = owned_roots()
-    for modname in public_runtime_module_names():
-        try:
-            module = importlib.import_module(modname)
-        except Exception as e:
+    return [
+        f
+        for modname in _public_modules().get(package.dist, [])
+        for f in _module_findings(modname, roots)
+    ]
+
+
+@functools.cache
+def _public_modules() -> dict[str, list[str]]:
+    """Each package's public modules, in module order."""
+    grouped: dict[str, list[str]] = {}
+    for module in runtime_modules():
+        if module.public and module.package is not None:
+            grouped.setdefault(module.package.dist, []).append(module.name)
+    return grouped
+
+
+def _module_findings(modname: str, roots: frozenset[str]) -> list[Finding]:
+    findings: list[Finding] = []
+    source = module_index()[modname]
+    try:
+        module = importlib.import_module(modname)
+    except Exception as e:
+        return [
+            Finding(f"cannot import {modname}: {e}", source.path, severity="warning")
+        ]
+    names = getattr(module, "__all__", None) or [
+        n for n in vars(module) if not n.startswith("_")
+    ]
+    stub_only = [
+        n for n in source.stub_names if not n.startswith("_") and n not in names
+    ]
+    for name in [*names, *stub_only]:
+        obj = getattr(module, name, None)
+        if not _is_named(obj) or not _owned(obj, roots):
+            continue
+        actual = getattr(obj, "__name__", None)
+        qualname = getattr(obj, "__qualname__", actual)
+        if actual != name or qualname != name:
+            shown = actual if qualname == actual else f"{actual} (qualname {qualname})"
             findings.append(
                 Finding(
-                    f"cannot import {modname}: {e}", paths[modname], severity="warning"
+                    f"{modname}.{name} is exported under a different name: {shown}",
+                    source.path,
                 )
             )
-            continue
-        names = getattr(module, "__all__", None) or [
-            n for n in vars(module) if not n.startswith("_")
-        ]
-        stub_only = [
-            n
-            for n in by_name[modname].stub_names
-            if not n.startswith("_") and n not in names
-        ]
-        for name in [*names, *stub_only]:
-            obj = getattr(module, name, None)
-            if not _is_named(obj) or not _owned(obj, roots):
-                continue
-            actual = getattr(obj, "__name__", None)
-            qualname = getattr(obj, "__qualname__", actual)
-            if actual != name or qualname != name:
-                shown = (
-                    actual if qualname == actual else f"{actual} (qualname {qualname})"
-                )
-                findings.append(
-                    Finding(
-                        f"{modname}.{name} is exported under a different name: {shown}",
-                        paths[modname],
-                    )
-                )
     return findings
 
 
