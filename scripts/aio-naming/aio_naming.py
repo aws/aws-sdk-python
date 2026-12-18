@@ -40,9 +40,12 @@ import argparse
 import ast
 import importlib
 import inspect
+import multiprocessing
+import os
 import re
 import sys
 from collections.abc import Iterator
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Literal
@@ -100,12 +103,10 @@ def main() -> int:
     args = parser.parse_args()
 
     src_dirs: list[Path] = args.src_dirs or _default_src_dirs()
-    findings, modules = _load([src.resolve() for src in src_dirs])
-    findings.extend(_check_modules(modules))
-    findings.extend(_check_parity(modules))
+    findings, twins = _run([src.resolve() for src in src_dirs])
     findings = [_soften(f) for f in findings]
 
-    sys.stdout.write(dual_mode_tree(modules))
+    sys.stdout.write(dual_mode_tree(twins))
     if findings:
         sys.stdout.write("\n")
     for finding in findings:
@@ -120,15 +121,14 @@ def main() -> int:
 
 def check(src_dirs: list[Path]) -> list[Finding]:
     """Checks all package source roots under the given src directories."""
-    findings, modules = _load(src_dirs)
-    found = findings + _check_modules(modules) + _check_parity(modules)
-    return [_soften(f) for f in found]
+    findings, _ = _run(src_dirs)
+    return [_soften(f) for f in findings]
 
 
 def dual_mode_report() -> str:
     """Render the dual-mode symbol tree for the default package source roots."""
-    _, modules = _load([src.resolve() for src in _default_src_dirs()])
-    return dual_mode_tree(modules)
+    roots = _source_roots([src.resolve() for src in _default_src_dirs()])
+    return dual_mode_tree(_twin_modules(roots))
 
 
 def dual_mode_tree(modules: "list[_Module]") -> str:
@@ -174,33 +174,125 @@ def _default_src_dirs() -> list[Path]:
     )
 
 
-def _load(src_dirs: list[Path]) -> "tuple[list[Finding], list[_Module]]":
-    findings: list[Finding] = []
+def _run(src_dirs: list[Path]) -> "tuple[list[Finding], list[_Module]]":
+    """Every finding, in source root order, and the modules twins are drawn from.
+
+    Each source root is checked in its own worker process, so no process holds
+    every tree at once.
+    """
+    roots = _source_roots(src_dirs)
+    results = _map_roots(roots)
+    findings = [f for loaded, _ in results for f in loaded]
+    findings += [f for _, checked in results for f in checked]
+    twins = _twin_modules(roots)
+    findings += _check_parity(twins)
+    return findings, twins
+
+
+def _source_roots(src_dirs: list[Path]) -> list[Path]:
+    return [
+        root
+        for src in src_dirs
+        for root in sorted(p for p in src.iterdir() if _is_source_dir(p))
+    ]
+
+
+def _load_root(root: Path) -> "tuple[list[Finding], list[_Module]]":
+    findings = list(_misplaced_aio(root))
     modules: list[_Module] = []
-    for src in src_dirs:
-        for root in sorted(p for p in src.iterdir() if _is_source_dir(p)):
-            findings.extend(_misplaced_aio(root))
-            for path in sorted(root.rglob("*.py")):
-                if "__pycache__" in path.relative_to(root).parts:
-                    continue
-                try:
-                    modules.append(_Module.load(root, path))
-                except SyntaxError as e:
-                    findings.append(
-                        Finding(
-                            path,
-                            e.lineno or 0,
-                            e.offset or 0,
-                            "error",
-                            f"syntax: {e.msg}",
-                        )
-                    )
+    for path in sorted(root.rglob("*.py")):
+        if "__pycache__" in path.relative_to(root).parts:
+            continue
+        try:
+            modules.append(_Module.load(root, path))
+        except SyntaxError as e:
+            findings.append(
+                Finding(path, e.lineno or 0, e.offset or 0, "error", f"syntax: {e.msg}")
+            )
     return findings, modules
 
 
-def _check_modules(modules: "list[_Module]") -> list[Finding]:
+def _twin_modules(roots: list[Path]) -> "list[_Module]":
+    """The modules of every root named like a root under ``packages/``.
+
+    Twins are only paired under ``packages/``, and a sync twin comes from the
+    same root name, so no other root can add a pair.
+    """
+    names = {root.name for root in roots if root.is_relative_to(PACKAGES_DIR)}
+    return [m for root in roots if root.name in names for m in _load_root(root)[1]]
+
+
+# CAUTION: fork, so workers inherit _ROOTS and this module as the parent loaded it.
+_FORK = multiprocessing.get_context("fork")
+_ROOTS: list[Path] = []
+
+
+def _map_roots(roots: list[Path]) -> "list[tuple[list[Finding], list[Finding]]]":
+    """Each root's load findings and module findings, checked in worker processes."""
+    global _ROOTS
+    _ROOTS = roots
+    workers = min(_jobs(), len(roots))
+    if workers < 2:
+        return [_check_root(i) for i in range(len(roots))]
+    # Largest first, so the biggest clients don't finish last.
+    order = sorted(range(len(roots)), key=lambda i: -_source_size(roots[i]))
+    with ProcessPoolExecutor(max_workers=workers, mp_context=_FORK) as pool:
+        done = dict(zip(order, pool.map(_check_root, order), strict=True))
+    return [done[i] for i in range(len(roots))]
+
+
+def _check_root(position: int) -> "tuple[list[Finding], list[Finding]]":
+    loaded, modules = _load_root(_ROOTS[position])
+    index = _Index(_with_reachable_roots(position, modules))
+    return loaded, _check_modules(modules, index)
+
+
+def _with_reachable_roots(position: int, own: "list[_Module]") -> "list[_Module]":
+    """A root's modules plus those of every root its imports reach, in root order.
+
+    Base classes resolve only through imports, so the index needs no other root
+    to answer as one over every root would.
+    """
+    by_name: dict[str, list[int]] = {}
+    for i, root in enumerate(_ROOTS):
+        by_name.setdefault(root.name, []).append(i)
+    loaded = {position: own}
+    pending = list(own)
+    # A root sharing this one's name shadows its modules in a full index.
+    for i in by_name[_ROOTS[position].name]:
+        if i not in loaded:
+            loaded[i] = _load_root(_ROOTS[i])[1]
+            pending.extend(loaded[i])
+    while pending:
+        module = pending.pop()
+        for source, _ in module.imports.values():
+            for i in by_name.get(source.split(".")[0], ()):
+                if i not in loaded:
+                    loaded[i] = _load_root(_ROOTS[i])[1]
+                    pending.extend(loaded[i])
+    return [m for i in sorted(loaded) for m in loaded[i]]
+
+
+def _source_size(root: Path) -> int:
+    return sum(p.stat().st_size for p in root.rglob("*.py"))
+
+
+def _jobs() -> int:
+    """Workers per pool: ``VERIFY_JOBS``, else the CPUs this process may use."""
+    if requested := os.environ.get("VERIFY_JOBS"):
+        return max(1, int(requested))
+    counts = [os.cpu_count() or 4]
+    if hasattr(os, "sched_getaffinity"):
+        counts.append(len(os.sched_getaffinity(0)))
+    return max(1, min(counts))
+
+
+def _check_modules(
+    modules: "list[_Module]", index: "_Index | None" = None
+) -> list[Finding]:
     findings: list[Finding] = []
-    index = _Index(modules)
+    if index is None:
+        index = _Index(modules)
     for module in modules:
         checker = (_AioChecker if module.in_aio else _SyncChecker)(module, index)
         checker.visit_body(module.tree.body, in_class=False, private=module.private)
