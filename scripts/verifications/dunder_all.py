@@ -21,6 +21,7 @@ from _common import (
     Finding,
     Module,
     analyzed_modules,
+    load_index,
     main,
     module_findings,
     module_index,
@@ -33,6 +34,8 @@ _NOT_API = frozenset({"logger"})
 
 
 def check() -> list[Finding]:
+    # Loaded before the workers fork, so they parse only modules with an __all__.
+    load_index()
     return module_findings(_module_findings, analyzed_modules())
 
 

@@ -25,8 +25,11 @@ import sys
 from _common import (
     Finding,
     Module,
+    Package,
     analyzed_modules,
+    load_index,
     main,
+    map_packages,
     members,
     module_findings,
     packages,
@@ -40,9 +43,25 @@ _GENERIC = frozenset({"Exception", "BaseException", "RuntimeError"})
 def check() -> list[Finding]:
     for package in packages():
         sys.path.insert(0, str(package.src))
+    # Loaded before the workers fork, so they read each module's bindings from it.
+    load_index()
     return [
-        *module_findings(_class_findings, runtime_modules()),
+        # A worker imports one package's modules at a time.
+        *(
+            f
+            for found in map_packages(_package_class_findings, packages())
+            for f in found
+        ),
         *module_findings(_raise_findings, analyzed_modules()),
+    ]
+
+
+def _package_class_findings(package: Package) -> list[Finding]:
+    return [
+        f
+        for module in runtime_modules()
+        if module.package is package
+        for f in _class_findings(module)
     ]
 
 

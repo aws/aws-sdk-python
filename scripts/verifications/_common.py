@@ -196,7 +196,7 @@ class Module:
         if self.model_data:
             return []
         if not _IN_WORKER:
-            _load_index()
+            load_index()
             if "imports" in self.__dict__:
                 return self.__dict__["imports"]
         return self._collect_imports()
@@ -208,7 +208,7 @@ class Module:
         Includes a sibling stub's bindings: lazily built models exist only there.
         """
         if not _IN_WORKER and not self.model_data:
-            _load_index()
+            load_index()
             if "defined" in self.__dict__:
                 return self.__dict__["defined"]
         return self._collect_defined()
@@ -243,7 +243,7 @@ class Module:
     @functools.cached_property
     def dunder_all(self) -> list[str] | None:
         if not _IN_WORKER and not self.model_data:
-            _load_index()
+            load_index()
             if "dunder_all" in self.__dict__:
                 return self.__dict__["dunder_all"]
         return self._collect_dunder_all()
@@ -403,6 +403,37 @@ def module_findings(
 @functools.cache
 def module_index() -> dict[str, Module]:
     return {m.name: m for m in runtime_modules()}
+
+
+@functools.cache
+def load_index() -> None:
+    """Collects every runtime module's imports and bindings in parallel the first time any is read.
+
+    Model data is left out: its imports aren't indexed and its bindings are read
+    only on demand.
+    """
+    modules = [m for m in runtime_modules() if not m.model_data]
+    cache = _INDEX_CACHE if _INDEX_CACHE.parent.is_dir() else None
+    cached = _read_index_cache(cache) if cache else {}
+    keys = {m.name: (str(m.path), _source_digest(m)) for m in modules}
+    stale = [m for m in modules if cached.get(m.name, (None,))[:2] != keys[m.name]]
+    fresh = dict(zip((m.name for m in stale), map_modules(_facts, stale), strict=True))
+    for module in modules:
+        rows, defined, dunder_all = (
+            fresh[module.name] if module.name in fresh else cached[module.name][2]
+        )
+        module.__dict__["imports"] = [Import(module, *row) for row in rows]
+        module.__dict__["defined"] = defined
+        module.__dict__["dunder_all"] = dunder_all
+    if cache and stale:
+        entries = {
+            m.name: (
+                *keys[m.name],
+                fresh[m.name] if m.name in fresh else cached[m.name][2],
+            )
+            for m in modules
+        }
+        _write_index_cache(cache, entries)
 
 
 @functools.cache
@@ -903,37 +934,6 @@ def _facts(module: Module) -> _Facts:
         module._collect_defined(),
         module._collect_dunder_all(),
     )
-
-
-@functools.cache
-def _load_index() -> None:
-    """Collects every runtime module's imports and bindings in parallel the first time any is read.
-
-    Model data is left out: its imports aren't indexed and its bindings are read
-    only on demand.
-    """
-    modules = [m for m in runtime_modules() if not m.model_data]
-    cache = _INDEX_CACHE if _INDEX_CACHE.parent.is_dir() else None
-    cached = _read_index_cache(cache) if cache else {}
-    keys = {m.name: (str(m.path), _source_digest(m)) for m in modules}
-    stale = [m for m in modules if cached.get(m.name, (None,))[:2] != keys[m.name]]
-    fresh = dict(zip((m.name for m in stale), map_modules(_facts, stale), strict=True))
-    for module in modules:
-        rows, defined, dunder_all = (
-            fresh[module.name] if module.name in fresh else cached[module.name][2]
-        )
-        module.__dict__["imports"] = [Import(module, *row) for row in rows]
-        module.__dict__["defined"] = defined
-        module.__dict__["dunder_all"] = dunder_all
-    if cache and stale:
-        entries = {
-            m.name: (
-                *keys[m.name],
-                fresh[m.name] if m.name in fresh else cached[m.name][2],
-            )
-            for m in modules
-        }
-        _write_index_cache(cache, entries)
 
 
 # The index of each module, keyed by its path and source digest, so each check
