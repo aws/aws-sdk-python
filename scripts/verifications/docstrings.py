@@ -18,10 +18,8 @@ import ast
 import functools
 import importlib
 import inspect
-import os
 import re
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from _common import (
@@ -30,11 +28,13 @@ from _common import (
     Module,
     Package,
     analyzed_modules,
+    is_model_data,
     main,
-    model_data_globs,
+    map_packages,
     module_findings,
     packages,
-    run,
+    relative,
+    ruff_check,
     runtime_modules,
 )
 
@@ -44,47 +44,83 @@ _LOCATION = re.compile(
     r"^(?P<path>[^:]+):(?P<line>\d+):\d+: (?P<message>(?P<code>D\d+) .*)"
 )
 
+# Set before the inherit workers fork: ruff's findings, and per package the
+# positions of those that may inherit a docstring.
+_FOUND: list[Finding] = []
+_PENDING: dict[str, list[int]] = {}
+
 
 def check() -> list[Finding]:
     return [
-        *(f for f in _ruff_findings() if not _inherits_docstring(f)),
+        *_without_inherited(_ruff_findings()),
         *module_findings(_constant_findings, analyzed_modules()),
     ]
 
 
 def _ruff_findings() -> list[Finding]:
-    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
-        return [
-            f for found in pool.map(_package_ruff_findings, packages()) for f in found
-        ]
-
-
-def _package_ruff_findings(package: Package) -> list[Finding]:
-    ruff = str(Path(sys.executable).parent / "ruff")
-    proc = run(
-        [
-            ruff,
-            "check",
-            "--config",
-            str(package.dir / "pyproject.toml"),
-            "--select",
-            _SELECT,
-            "--output-format",
-            "concise",
-            "--no-cache",
-            *(
-                arg
-                for glob in model_data_globs(package)
-                for arg in ("--extend-exclude", glob)
-            ),
-            str(package.src),
-        ]
+    # Model data is filtered here rather than excluded: ruff compiles CLI excludes
+    # into every package's config, and one glob set per client made it 6x slower.
+    _, lines = ruff_check(
+        ["--select", _SELECT, "--output-format", "concise", "--no-cache"], packages()
     )
+    projects = {relative(p.dir): p for p in packages()}
+
+    @functools.cache
+    def kept(shown: str) -> Path | None:
+        path = (ROOT / shown).resolve()
+        package = projects.get("/".join(shown.split("/")[:2]))
+        if package is not None and _is_model_data_file(package, path):
+            return None
+        return path
+
     return [
-        Finding(match["message"], (ROOT / match["path"]).resolve(), int(match["line"]))
-        for line in proc.stdout.splitlines()
+        Finding(match["message"], path, int(match["line"]))
+        for line in lines
         if (match := _LOCATION.match(line)) is not None
+        and (path := kept(match["path"])) is not None
     ]
+
+
+def _is_model_data_file(package: Package, path: Path) -> bool:
+    """Whether ruff would have skipped ``path`` as one of ``model_data_globs(package)``."""
+    if package.dir.parent.name != "clients" or not path.is_relative_to(package.src):
+        return False
+    root = path.relative_to(package.src).parts[0]
+    return (
+        root in package.roots
+        and path.suffix in (".py", ".pyi")
+        and is_model_data(package, path)
+    )
+
+
+def _without_inherited(found: list[Finding]) -> list[Finding]:
+    """Drops each D102 method that shows an inherited docstring.
+
+    Each package's methods are looked up in a worker that imports only that package.
+    """
+    global _FOUND
+    _FOUND = found
+    _PENDING.clear()
+    projects = {relative(p.dir): p for p in packages()}
+    for i, finding in enumerate(found):
+        if not finding.message.startswith("D102 ") or finding.path is None:
+            continue
+        package = projects.get("/".join(relative(finding.path).split("/")[:2]))
+        if package is not None:
+            _PENDING.setdefault(package.dist, []).append(i)
+    if not _PENDING:
+        return found
+    for package in packages():
+        if str(package.src) not in sys.path:
+            sys.path.insert(0, str(package.src))
+    _modules_by_path()
+    targets = [p for p in packages() if p.dist in _PENDING]
+    inherited = {i for kept in map_packages(_inherited, targets) for i in kept}
+    return [f for i, f in enumerate(found) if i not in inherited]
+
+
+def _inherited(package: Package) -> list[int]:
+    return [i for i in _PENDING[package.dist] if _inherits_docstring(_FOUND[i])]
 
 
 def _inherits_docstring(finding: Finding) -> bool:
@@ -97,9 +133,6 @@ def _inherits_docstring(finding: Finding) -> bool:
     qualname = _method_qualname(module.tree, finding.line)
     if qualname is None:
         return False
-    for package in packages():
-        if str(package.src) not in sys.path:
-            sys.path.insert(0, str(package.src))
     try:
         obj: object = importlib.import_module(module.name)
         for part in qualname:

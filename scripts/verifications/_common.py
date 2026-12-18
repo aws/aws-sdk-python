@@ -863,14 +863,24 @@ def _apply[T](fn: Callable[[Module], T], name: str) -> T:
     try:
         return fn(module_index()[name])
     finally:
-        # A tree holds ~30x its source in memory. Freeing those the task parsed keeps
-        # a worker at one task's trees instead of every tree it has parsed.
-        while _WORKER_TREES:
-            _WORKER_TREES.pop().__dict__.pop("tree", None)
+        _free_trees()
 
 
 def _apply_package[T](fn: Callable[[Package], T], position: int) -> T:
-    return fn(packages()[position])
+    try:
+        return fn(packages()[position])
+    finally:
+        _free_trees()
+
+
+def _free_trees() -> None:
+    """Frees the trees a worker's task parsed.
+
+    A tree holds 20-30x its source in memory, so a worker keeps one task's trees
+    instead of every tree it has parsed.
+    """
+    while _WORKER_TREES:
+        _WORKER_TREES.pop().__dict__.pop("tree", None)
 
 
 def _source_size(package: Package) -> int:
