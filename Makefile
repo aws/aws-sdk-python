@@ -53,14 +53,29 @@ test-unit:
 	done
 	uv run --no-project --python $(PYTHON_VERSION) --with pytest python -m pytest scripts/release/tests -q
 
-test-functional:
-	# Generated smoke tests call live services and need a smoke_client fixture, so they do not run here.
-	# pytest exits 5 when a generated protocol test file has no cases.
-	@set -e; for p in $(PROJECTS); do \
-		[ -n "$$(find $$p/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' -not -path '*/tests/smoke/*' 2>/dev/null)" ] || continue; \
-		echo "== $$p"; \
-		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration --ignore=$$p/tests/smoke || [ $$? -eq 5 ]; \
-	done
+# Keeps each project's output together; needs GNU make 4.0 or later.
+OUTPUT_SYNC := $(if $(filter output-sync,$(.FEATURES)),--output-sync=target)
+# The CPUs this make may use. nproc honors taskset; macOS has no nproc.
+CPUS := $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
+
+# Functional tests are offline, and each project runs in its own venv, so projects
+# run at once. -k runs every project even after one fails; make still exits non-zero
+# if any failed.
+FUNCTIONAL_JOBS ?= $(CPUS)
+
+test-functional: ## Runs each project's offline generated and hand-written functional tests.
+	@start=$$(date +%s); \
+	$(MAKE) --no-print-directory -k -j$(FUNCTIONAL_JOBS) $(OUTPUT_SYNC) $(addprefix functional/,$(PROJECTS)); \
+	status=$$?; \
+	echo "== test-functional finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
+	exit $$status
+
+# Generated smoke tests call live services and need a smoke_client fixture, so they do not run here.
+# pytest exits 5 when a generated protocol test file has no cases.
+functional/%: FORCE
+	@[ -n "$$(find $*/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' -not -path '*/tests/smoke/*' 2>/dev/null)" ] || exit 0; \
+	echo "== $*"; \
+	$(UV_RUN) $* --group test pytest $*/tests --ignore=$*/tests/unit --ignore=$*/tests/integration --ignore=$*/tests/smoke || [ $$? -eq 5 ]
 
 # Each project tests its own service, so projects run at once. -k runs every project
 # even after one fails; make still exits non-zero if any failed.
@@ -68,8 +83,6 @@ INTEGRATION_JOBS ?= 4
 # playback answers from committed recordings. Tests without recordings still call AWS.
 INTEGRATION_MODE ?= playback
 INTEGRATION_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/integration,%,$(wildcard $(addsuffix /tests/integration,$(PROJECTS)))))
-# Keeps each project's output together; needs GNU make 4.0 or later.
-OUTPUT_SYNC := $(if $(filter output-sync,$(.FEATURES)),--output-sync=target)
 
 test-integration: ## Runs the integration tests against their recordings, and live where a test can't be recorded, so CI checks each client.
 	@start=$$(date +%s); \
