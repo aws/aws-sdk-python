@@ -27,9 +27,9 @@ from _common import (
     main,
     package_by_dist,
     packages,
-    probe,
     run,
 )
+from _probes import jobs, probe
 from packaging.utils import canonicalize_name
 
 _SHOWN_PYRIGHT_ERRORS = 40
@@ -69,15 +69,6 @@ def check() -> list[Finding]:
         frozen = run(["uv", "pip", "freeze", "--python", python]).stdout
         findings.append(Finding(f"resolved:\n{frozen.strip()}", severity="info"))
 
-        for name, report in sorted(probe(all_runtime_module_names(), python).items()):
-            if not report["ok"]:
-                error = report["error"]
-                findings.append(
-                    Finding(
-                        f"{name} fails to import: {error['type']}: {error['message']}"
-                    )
-                )
-
         pyright = str(Path(sys.executable).parent / "pyright")
 
         def typecheck(package: Package) -> list[str]:
@@ -105,8 +96,19 @@ def check() -> list[Finding]:
 
         handwritten = [p for p in packages() if p.dir.parent.name != "clients"]
         errors: list[str] = []
-        with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
-            for result in pool.map(typecheck, handwritten):
+        # The type checks and the import probes don't depend on each other.
+        with ThreadPoolExecutor(max_workers=jobs()) as pool:
+            typechecked = pool.map(typecheck, handwritten)
+            reports = probe(all_runtime_module_names(), python)
+            for name, report in sorted(reports.items()):
+                if not report["ok"]:
+                    error = report["error"]
+                    findings.append(
+                        Finding(
+                            f"{name} fails to import: {error['type']}: {error['message']}"
+                        )
+                    )
+            for result in typechecked:
                 errors.extend(result)
         for line in errors[:_SHOWN_PYRIGHT_ERRORS]:
             findings.append(
