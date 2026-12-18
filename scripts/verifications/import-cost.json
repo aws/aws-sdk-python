@@ -202,7 +202,7 @@
   "aws_sdk_sso_oidc": 1,
   "aws_sdk_sso_oidc (all public modules)": 11,
   "aws_sdk_sts": 1,
-  "aws_sdk_sts (all public modules)": 12,
+  "aws_sdk_sts (all public modules)": 15,
   "aws_sdk_textract": 1,
   "aws_sdk_textract (all public modules)": 12,
   "aws_sdk_transcribe_streaming": 1,

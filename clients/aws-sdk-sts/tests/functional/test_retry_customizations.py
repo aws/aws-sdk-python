@@ -11,8 +11,6 @@ from smithy_core.client import RequestPipeline
 from smithy_test import mock
 
 
-# TODO: retry IDPCommunicationError
-@pytest.mark.skip
 def test_idp_communication_error_is_retryable(monkeypatch: pytest.MonkeyPatch) -> None:
     # Only the attempt count matters here, so the backoff waits are skipped.
     """STS retries IDPCommunicationError."""
