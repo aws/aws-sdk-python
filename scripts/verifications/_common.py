@@ -5,9 +5,11 @@
 import ast
 import fnmatch
 import functools
+import hashlib
 import importlib.metadata
 import itertools
 import json
+import marshal
 import multiprocessing
 import os
 import subprocess
@@ -180,7 +182,7 @@ class Module:
     def in_aio(self) -> bool:
         return AIO in self.name.split(".")
 
-    @property
+    @functools.cached_property
     def model_data(self) -> bool:
         """Whether this is a generated client's per-shape module.
 
@@ -911,9 +913,59 @@ def _load_index() -> None:
     only on demand.
     """
     modules = [m for m in runtime_modules() if not m.model_data]
-    for module, (rows, defined, dunder_all) in zip(
-        modules, map_modules(_facts, modules), strict=True
-    ):
+    cache = _INDEX_CACHE if _INDEX_CACHE.parent.is_dir() else None
+    cached = _read_index_cache(cache) if cache else {}
+    keys = {m.name: (str(m.path), _source_digest(m)) for m in modules}
+    stale = [m for m in modules if cached.get(m.name, (None,))[:2] != keys[m.name]]
+    fresh = dict(zip((m.name for m in stale), map_modules(_facts, stale), strict=True))
+    for module in modules:
+        rows, defined, dunder_all = (
+            fresh[module.name] if module.name in fresh else cached[module.name][2]
+        )
         module.__dict__["imports"] = [Import(module, *row) for row in rows]
         module.__dict__["defined"] = defined
         module.__dict__["dunder_all"] = dunder_all
+    if cache and stale:
+        entries = {
+            m.name: (
+                *keys[m.name],
+                fresh[m.name] if m.name in fresh else cached[m.name][2],
+            )
+            for m in modules
+        }
+        _write_index_cache(cache, entries)
+
+
+# The index of each module, keyed by its path and source digest, so each check
+# after the first reads it rather than parsing every module again. It lives in
+# the shared verification venv, and is skipped when the checks run elsewhere.
+_INDEX_CACHE = ROOT / ".venv-verify" / "verify-index.marshal"
+# Facts change with the code that collects them and the parser that reads the source.
+_INDEX_SALT = hashlib.blake2b(
+    Path(__file__).read_bytes() + sys.version.encode(), digest_size=16
+).digest()
+
+type _CacheEntry = tuple[str, bytes, _Facts]
+
+
+def _source_digest(module: Module) -> bytes:
+    digest = hashlib.blake2b(module.path.read_bytes(), digest_size=16)
+    stub = module.path.with_suffix(".pyi")
+    if stub.exists():
+        digest.update(b"\0stub\0" + stub.read_bytes())
+    return digest.digest()
+
+
+def _read_index_cache(path: Path) -> dict[str, _CacheEntry]:
+    try:
+        salt, entries = marshal.loads(path.read_bytes())
+    except (OSError, EOFError, ValueError, TypeError):
+        return {}
+    return entries if salt == _INDEX_SALT else {}
+
+
+def _write_index_cache(path: Path, entries: dict[str, _CacheEntry]) -> None:
+    # Replaced whole, so a check running at the same time reads the old or the new file.
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(marshal.dumps((_INDEX_SALT, entries)))
+    tmp.replace(path)
