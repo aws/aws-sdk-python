@@ -248,6 +248,39 @@ def test_resolver_shares_token_between_concurrent_threads() -> None:
 _LISTING = "/latest/meta-data/iam/security-credentials/"
 
 
+def test_resolver_fetches_once_for_concurrent_callers() -> None:
+    callers = 10
+    start = threading.Barrier(callers)
+    future = (datetime.now(UTC) + timedelta(minutes=10)).strftime(ISO8601)
+    paths: list[str] = []
+
+    def get(*, path: str) -> str:
+        paths.append(path)
+        time.sleep(0.05)
+        return (
+            "test-profile"
+            if path == _LISTING
+            else json.dumps({**_CREDS, "Expiration": future})
+        )
+
+    imds_client = Mock()
+    imds_client.get.side_effect = get
+    resolver = IMDSCredentialsResolver(Mock(), IMDSConfig())
+    resolver._imds_client = imds_client
+
+    def call() -> Any:
+        start.wait(timeout=5)
+        return resolver.get_identity(properties={})
+
+    with ThreadPoolExecutor(callers) as pool:
+        results = [
+            f.result(timeout=10) for f in [pool.submit(call) for _ in range(callers)]
+        ]
+
+    assert all(r is results[0] for r in results)
+    assert paths == [_LISTING, f"{_LISTING}test-profile"]
+
+
 def _not_found(profile: str) -> _IMDSRequestError:
     return _IMDSRequestError(
         f"IMDS returned 404 for path '{_LISTING}{profile}'.",

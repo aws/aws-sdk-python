@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # pyright: reportPrivateUsage=false
+import asyncio
 import json
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -156,6 +157,33 @@ async def test_resolver_closes_default_http_client() -> None:
 
 
 _LISTING = "/latest/meta-data/iam/security-credentials/"
+
+
+async def test_resolver_fetches_once_for_concurrent_callers() -> None:
+    callers = 10
+    future = (datetime.now(UTC) + timedelta(minutes=10)).strftime(ISO8601)
+    paths: list[str] = []
+
+    async def get(*, path: str) -> str:
+        paths.append(path)
+        await asyncio.sleep(0.05)
+        return (
+            "test-profile"
+            if path == _LISTING
+            else json.dumps({**_CREDS, "Expiration": future})
+        )
+
+    imds_client = AsyncMock()
+    imds_client.get.side_effect = get
+    resolver = AsyncIMDSCredentialsResolver(AsyncMock(), IMDSConfig())
+    resolver._imds_client = imds_client
+
+    results = await asyncio.gather(
+        *(resolver.get_identity(properties={}) for _ in range(callers))
+    )
+
+    assert all(r is results[0] for r in results)
+    assert paths == [_LISTING, f"{_LISTING}test-profile"]
 
 
 def _not_found(profile: str) -> _IMDSRequestError:

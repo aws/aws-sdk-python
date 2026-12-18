@@ -1,5 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
+import asyncio
+
 from smithy_aws_core.identity import AWSCredentialsIdentity, AWSIdentityProperties
 from smithy_core.aio.interfaces.identity import AsyncIdentityResolver
 from smithy_core.aio.program import run_program_async
@@ -30,6 +32,8 @@ class AsyncIMDSCredentialsResolver(
         self._credentials: AWSCredentialsIdentity | None = None
         # The instance profile name found by discovery, reused so later fetches skip it.
         self._profile_name: str | None = None
+        # Keeps the cached credentials and profile name updating together.
+        self._fetch_lock = asyncio.Lock()
 
     async def get_identity(
         self, *, properties: AWSIdentityProperties
@@ -37,14 +41,17 @@ class AsyncIMDSCredentialsResolver(
         """Return cached credentials if valid, otherwise fetch from IMDS."""
         if self._credentials is not None and is_fresh(self._credentials):
             return self._credentials
-        if self._imds_client is not None:
-            self._credentials = await self._resolve(self._imds_client)
-        else:
-            async with AIOHTTPClient() as http_client:
-                self._credentials = await self._resolve(
-                    AsyncIMDSClient(http_client=http_client, config=self._config)
-                )
-        return self._credentials
+        async with self._fetch_lock:
+            if self._credentials is not None and is_fresh(self._credentials):
+                return self._credentials
+            if self._imds_client is not None:
+                self._credentials = await self._resolve(self._imds_client)
+            else:
+                async with AIOHTTPClient() as http_client:
+                    self._credentials = await self._resolve(
+                        AsyncIMDSClient(http_client=http_client, config=self._config)
+                    )
+            return self._credentials
 
     async def _resolve(self, imds_client: AsyncIMDSClient) -> AWSCredentialsIdentity:
         self._profile_name, credentials = await run_program_async(

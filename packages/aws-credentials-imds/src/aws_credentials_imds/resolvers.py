@@ -1,5 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
+import threading
+
 from smithy_aws_core.identity import AWSCredentialsIdentity, AWSIdentityProperties
 from smithy_core.interfaces.identity import IdentityResolver
 from smithy_core.program import run_program
@@ -39,6 +41,8 @@ class IMDSCredentialsResolver(
         self._credentials: AWSCredentialsIdentity | None = None
         # The instance profile name found by discovery, reused so later fetches skip it.
         self._profile_name: str | None = None
+        # Keeps the cached credentials and profile name updating together.
+        self._fetch_lock = threading.Lock()
 
     def get_identity(
         self, *, properties: AWSIdentityProperties
@@ -46,11 +50,14 @@ class IMDSCredentialsResolver(
         """Return cached credentials if valid, otherwise fetch from IMDS."""
         if self._credentials is not None and is_fresh(self._credentials):
             return self._credentials
-        self._profile_name, self._credentials = run_program(
-            resolve_credentials(
-                get=lambda path: self._imds_client.get(path=path),
-                instance_profile_name=self._config.ec2_instance_profile_name,
-                discovered_profile_name=self._profile_name,
+        with self._fetch_lock:
+            if self._credentials is not None and is_fresh(self._credentials):
+                return self._credentials
+            self._profile_name, self._credentials = run_program(
+                resolve_credentials(
+                    get=lambda path: self._imds_client.get(path=path),
+                    instance_profile_name=self._config.ec2_instance_profile_name,
+                    discovered_profile_name=self._profile_name,
+                )
             )
-        )
-        return self._credentials
+            return self._credentials
