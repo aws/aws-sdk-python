@@ -10,6 +10,7 @@ import pytest
 from aws_credentials_imds.client import IMDSConfigurationError
 from aws_credentials_imds.providers import Ec2InstanceMetadataProvider
 from aws_credentials_imds.resolvers import IMDSCredentialsResolver
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity
@@ -113,6 +114,7 @@ def test_registers_non_terminal_resolver(
         StandardProvider.EC2_INSTANCE_METADATA.canonical_name
     )
     assert isinstance(setup.resolvers[0].resolver, IMDSCredentialsResolver)
+    assert setup.resolvers[0].feature_ids == (AwsFeatureId.CREDENTIALS_IMDS,)
 
 
 @pytest.mark.parametrize("value", ["true", "True", "TRUE"])

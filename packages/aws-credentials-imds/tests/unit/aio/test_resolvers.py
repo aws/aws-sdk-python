@@ -4,9 +4,11 @@
 # pyright: reportPrivateUsage=false
 import json
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
+from aws_credentials_imds._imds import _IMDSRequestError
 from aws_credentials_imds.aio.resolvers import AsyncIMDSCredentialsResolver
 from aws_credentials_imds.client import IMDSConfig
 from smithy_core.exceptions import SmithyIdentityError
@@ -108,7 +110,6 @@ async def test_resolver_refreshes_expired_credentials() -> None:
     imds_client.get.side_effect = [
         "test-profile",
         json.dumps({**_CREDS, "AccessKeyId": "expired-key", "Expiration": past}),
-        "test-profile",
         json.dumps({**_CREDS, "AccessKeyId": "fresh-key", "Expiration": future}),
     ]
 
@@ -118,8 +119,8 @@ async def test_resolver_refreshes_expired_credentials() -> None:
     assert first is not second
     assert first.access_key_id == "expired-key"
     assert second.access_key_id == "fresh-key"
-    # Both the profile lookup and credential fetch run again on refresh
-    assert imds_client.get.await_count == 4
+    # The refresh reuses the discovered profile name and skips discovery
+    assert imds_client.get.await_count == 3
 
 
 async def test_resolver_requires_access_key_and_secret() -> None:
@@ -152,3 +153,169 @@ async def test_resolver_closes_default_http_client() -> None:
 
     assert credentials.access_key_id == "test-access-key"
     default_client.return_value.__aexit__.assert_awaited_once()
+
+
+_LISTING = "/latest/meta-data/iam/security-credentials/"
+
+
+def _not_found(profile: str) -> _IMDSRequestError:
+    return _IMDSRequestError(
+        f"IMDS returned 404 for path '{_LISTING}{profile}'.",
+        status=404,
+        is_retry_safe=False,
+    )
+
+
+def _expiring(access_key_id: str, minutes: int) -> str:
+    expiration = (datetime.now(UTC) + timedelta(minutes=minutes)).strftime(ISO8601)
+    return json.dumps(
+        {**_CREDS, "AccessKeyId": access_key_id, "Expiration": expiration}
+    )
+
+
+def _paths(imds_client: AsyncMock) -> list[str]:
+    return [call.kwargs["path"] for call in imds_client.get.call_args_list]
+
+
+def _resolver_with(*replies: Any, config: IMDSConfig | None = None):
+    imds_client = AsyncMock()
+    imds_client.get.side_effect = list(replies)
+    resolver = AsyncIMDSCredentialsResolver(AsyncMock(), config or IMDSConfig())
+    resolver._imds_client = imds_client
+    return resolver, imds_client
+
+
+async def test_resolver_rediscovers_profile_name_after_not_found() -> None:
+    resolver, imds_client = _resolver_with(
+        "old-profile",
+        _expiring("old-key", -10),
+        _not_found("old-profile"),
+        "new-profile",
+        _expiring("new-key", -10),
+        _expiring("newer-key", 10),
+    )
+
+    assert (await resolver.get_identity(properties={})).access_key_id == "old-key"
+    assert (await resolver.get_identity(properties={})).access_key_id == "new-key"
+    assert (await resolver.get_identity(properties={})).access_key_id == "newer-key"
+
+    assert _paths(imds_client) == [
+        _LISTING,
+        f"{_LISTING}old-profile",
+        f"{_LISTING}old-profile",
+        _LISTING,
+        f"{_LISTING}new-profile",
+        f"{_LISTING}new-profile",
+    ]
+
+
+async def test_resolver_rediscovers_profile_name_only_once_per_call() -> None:
+    resolver, imds_client = _resolver_with(
+        "old-profile",
+        _expiring("old-key", -10),
+        _not_found("old-profile"),
+        "new-profile",
+        _not_found("new-profile"),
+    )
+    await resolver.get_identity(properties={})
+
+    with pytest.raises(SmithyIdentityError, match="404"):
+        await resolver.get_identity(properties={})
+
+    assert _paths(imds_client) == [
+        _LISTING,
+        f"{_LISTING}old-profile",
+        f"{_LISTING}old-profile",
+        _LISTING,
+        f"{_LISTING}new-profile",
+    ]
+
+
+async def test_resolver_keeps_profile_name_after_other_failures() -> None:
+    resolver, imds_client = _resolver_with(
+        "test-profile",
+        _expiring("old-key", -10),
+        SmithyIdentityError("IMDS request failed after 4 attempt(s)"),
+        _expiring("new-key", 10),
+    )
+    await resolver.get_identity(properties={})
+
+    with pytest.raises(SmithyIdentityError, match="4 attempt"):
+        await resolver.get_identity(properties={})
+    assert (await resolver.get_identity(properties={})).access_key_id == "new-key"
+
+    assert _paths(imds_client) == [
+        _LISTING,
+        f"{_LISTING}test-profile",
+        f"{_LISTING}test-profile",
+        f"{_LISTING}test-profile",
+    ]
+
+
+async def test_resolver_does_not_rediscover_configured_profile_name() -> None:
+    resolver, imds_client = _resolver_with(
+        _not_found("configured-profile"),
+        config=IMDSConfig(ec2_instance_profile_name="configured-profile"),
+    )
+
+    with pytest.raises(SmithyIdentityError, match="404"):
+        await resolver.get_identity(properties={})
+
+    assert _paths(imds_client) == [f"{_LISTING}configured-profile"]
+
+
+async def test_resolver_does_not_rediscover_after_not_found_on_first_lookup() -> None:
+    resolver, imds_client = _resolver_with("test-profile", _not_found("test-profile"))
+
+    with pytest.raises(SmithyIdentityError, match="404"):
+        await resolver.get_identity(properties={})
+
+    assert _paths(imds_client) == [_LISTING, f"{_LISTING}test-profile"]
+    assert resolver._profile_name is None
+
+
+async def test_resolver_does_not_store_configured_profile_name() -> None:
+    resolver, _ = _resolver_with(
+        _expiring("test-key", 10),
+        config=IMDSConfig(ec2_instance_profile_name="configured-profile"),
+    )
+
+    await resolver.get_identity(properties={})
+
+    assert resolver._profile_name is None
+
+
+async def test_resolver_reuses_profile_name_with_default_http_client() -> None:
+    expired = {**_CREDS, "Expiration": "2000-01-01T00:00:00Z"}
+    http_client = AsyncMock()
+    http_client.send.side_effect = [
+        Mock(status=200, body=body, fields=Fields())
+        for body in (
+            b"token",
+            b"test-profile",
+            json.dumps(expired).encode(),
+            # The resolver builds a new HTTP client for each fetch, so the second
+            # fetch requests a new token, but it reuses the profile name.
+            b"token",
+            json.dumps(_CREDS).encode(),
+        )
+    ]
+    with patch("aws_credentials_imds.aio.resolvers.AIOHTTPClient") as default_client:
+        default_client.return_value.__aenter__.return_value = http_client
+        resolver = AsyncIMDSCredentialsResolver()
+        await resolver.get_identity(properties={})
+        await resolver.get_identity(properties={})
+
+    paths = [
+        c.kwargs["request"].destination.path for c in http_client.send.call_args_list
+    ]
+    assert paths.count(_LISTING) == 1
+
+
+@pytest.mark.parametrize("listing", ["test-profile\n", " test-profile "])
+async def test_resolver_strips_whitespace_from_profile_listing(listing: str) -> None:
+    resolver, imds_client = _resolver_with(listing, json.dumps(_CREDS))
+
+    await resolver.get_identity(properties={})
+
+    assert _paths(imds_client) == [_LISTING, f"{_LISTING}test-profile"]

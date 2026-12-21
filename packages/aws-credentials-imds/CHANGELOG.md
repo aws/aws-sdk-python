@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.2
+
+### Enhancements
+* The IMDS credentials resolvers now keep the instance profile name they discover and reuse it on later fetches, so a credential refresh skips the role lookup.
+* Record the EC2 instance metadata credential feature ID in the User-Agent header.
+
 ## v0.6.1
 
 ### Dependencies

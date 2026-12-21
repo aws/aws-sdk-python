@@ -28,6 +28,8 @@ class AsyncIMDSCredentialsResolver(
             else None
         )
         self._credentials: AWSCredentialsIdentity | None = None
+        # The instance profile name found by discovery, reused so later fetches skip it.
+        self._profile_name: str | None = None
 
     async def get_identity(
         self, *, properties: AWSIdentityProperties
@@ -45,9 +47,11 @@ class AsyncIMDSCredentialsResolver(
         return self._credentials
 
     async def _resolve(self, imds_client: AsyncIMDSClient) -> AWSCredentialsIdentity:
-        return await run_program_async(
+        self._profile_name, credentials = await run_program_async(
             resolve_credentials(
                 get=lambda path: imds_client.get(path=path),
                 instance_profile_name=self._config.ec2_instance_profile_name,
+                discovered_profile_name=self._profile_name,
             )
         )
+        return credentials
