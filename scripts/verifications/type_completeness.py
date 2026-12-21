@@ -23,6 +23,7 @@ from pathlib import Path
 from _common import (
     Finding,
     build_wheels,
+    jobs,
     main,
     make_venv,
     packages,
@@ -31,6 +32,7 @@ from _common import (
 )
 
 _SHOWN_PER_PACKAGE = 20
+_SOURCE = (".py", ".pyi")
 
 
 def check() -> list[Finding]:
@@ -54,9 +56,14 @@ def check() -> list[Finding]:
             )
             return _report(path, name, proc.stdout, proc.stderr)
 
-        with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
-            for result in pool.map(one, _targets()):
-                findings.extend(result)
+        targets = _targets()
+        with ThreadPoolExecutor(max_workers=jobs()) as pool:
+            # Largest first, so the slowest targets don't start last.
+            futures = {
+                t: pool.submit(one, t) for t in sorted(targets, key=_size, reverse=True)
+            }
+            for target in targets:
+                findings.extend(futures[target].result())
     return findings
 
 
@@ -81,7 +88,24 @@ def _targets() -> list[tuple[Path, str]]:
             and not m.model_data
             and not any(d.startswith(m.name + ".") for d in data)
         )
-    return targets
+    # For the same reason, a target inside another target (aio.client inside aio)
+    # only repeats what that target reports.
+    names = {name for _, name in targets}
+    return [(path, name) for path, name in targets if not _parents(name) & names]
+
+
+def _parents(name: str) -> set[str]:
+    parts = name.split(".")
+    return {".".join(parts[:i]) for i in range(1, len(parts))}
+
+
+def _size(target: tuple[Path, str]) -> int:
+    """Source bytes a target covers: its module, or every module of its package."""
+    path, _ = target
+    if path.is_file() and path.name != "__init__.py":
+        return path.stat().st_size
+    root = path if path.is_dir() else path.parent
+    return sum(f.stat().st_size for f in root.rglob("*") if f.suffix in _SOURCE)
 
 
 def _report(path: Path, root: str, stdout: str, stderr: str) -> list[Finding]:

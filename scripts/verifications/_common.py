@@ -458,6 +458,20 @@ def main(title: str, check: Callable[[], list[Finding]]) -> None:
     sys.exit(1 if errors else 0)
 
 
+def jobs() -> int:
+    """How many workers a check runs at once: ``VERIFY_JOBS``, else the usable CPUs.
+
+    The usable CPUs honor ``taskset`` and container CPU sets, which
+    ``os.cpu_count()`` ignores before Python 3.13.
+    """
+    if value := os.environ.get("VERIFY_JOBS"):
+        return max(1, int(value))
+    try:
+        return len(os.sched_getaffinity(0))
+    except AttributeError:
+        return os.cpu_count() or 4
+
+
 def run(
     args: list[str],
     *,
@@ -486,7 +500,7 @@ def build_wheels(dest: Path) -> list[Path]:
                 f"uv build of {package.dist} failed:\n{proc.stderr[-3000:]}"
             )
 
-    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
+    with ThreadPoolExecutor(max_workers=jobs()) as pool:
         list(pool.map(one, packages()))
     return sorted(dest.glob("*.whl"))
 
