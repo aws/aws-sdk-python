@@ -7,7 +7,7 @@ SMITHY_PYTHON ?= ../smithy-python
 # Clients per gradle build in `make clients`; lower it if the build runs out of heap.
 BATCH_SIZE ?= 25
 
-.PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json pypi-existence publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
+.PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json pypi-existence publish-codegen aio-check meta-package-check project-checks static-analysis test-unit test-functional test-integration test-integration-record \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -35,8 +35,7 @@ INTEGRATION_SKIP := clients/aws-sdk-qbusiness clients/aws-sdk-lex-runtime-v2
 static-analysis:
 	$(MAKE) meta-package-check
 	$(MAKE) wwr
-	uv run --no-project --python $(PYTHON_VERSION) python scripts/project-checks/project_checks.py \
-		$(RUFF_VERSION) $(PYRIGHT_VERSION) $(PYTHON_VERSION) $(PROJECTS)
+	$(MAKE) project-checks
 	$(MAKE) aio-check
 	$(MAKE) check-imports
 	$(MAKE) check-conventions
@@ -149,6 +148,10 @@ gen:
 ifeq (gen,$(firstword $(MAKECMDGOALS)))
 $(eval $(filter-out gen,$(MAKECMDGOALS)):;@:)
 endif
+
+project-checks: ## Lints and type-checks each client and package in its own venv.
+	uv run --no-project --python $(PYTHON_VERSION) python scripts/project-checks/project_checks.py \
+		$(RUFF_VERSION) $(PYRIGHT_VERSION) $(PYTHON_VERSION) $(PROJECTS)
 
 # Enforces aio naming and separation in package and client sources.
 aio-check: $(VERIFY_STAMP)
