@@ -16,10 +16,10 @@ _V = "Value"
 _m = "member"
 _s = "smithy.api#input"
 _sm = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smi = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _sO = "smithy.api#clientOptional"
 _smit = "smithy.api#required"
@@ -212,8 +212,6 @@ _GTS = "GeneratedTemplateStatus"
 _UP__ = "UPDATE_PENDING"
 _SDDI = "StackDriftDetectionId"
 _SINFE = "StackInstanceNotFoundException"
-_SSS = "StackSetStatus"
-_ACTIVE = "ACTIVE"
 _LRIo = "LogicalResourceIds"
 
 PREVIOUS_DEPLOYMENT_CONTEXT: StaticSchema = (3, n0, _PDC, 0)
@@ -425,9 +423,9 @@ CHANGE_SET_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _CSNFE,
     {
+        _aQE: MappingProxyType({"code": "ChangeSetNotFound", "httpResponseCode": 404}),
         _smi: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ChangeSetNotFound", "httpResponseCode": 404}),
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -779,11 +777,11 @@ INSUFFICIENT_CAPABILITIES_EXCEPTION: StaticSchema = (
     n0,
     _ICE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InsufficientCapabilitiesException", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -794,11 +792,11 @@ CONCURRENT_RESOURCES_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _CRLEE,
     {
-        _smi: _c,
-        _sE: 429,
         _aQE: MappingProxyType(
             {"code": "ConcurrentResourcesLimitExceeded", "httpResponseCode": 429}
         ),
+        _smi: _c,
+        _sE: 429,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -919,11 +917,11 @@ GENERATED_TEMPLATE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _GTNFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "GeneratedTemplateNotFound", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -965,26 +963,17 @@ STACK_INSTANCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _SINFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "StackInstanceNotFoundException", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
 )
 
 METADATA: StaticSchema = (3, n0, _Me, 0)
-
-STACK_SET_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SSS,
-    0,
-    (_ACTIVE, _DELETED),
-    ((-1, {_sV: _ACTIVE}), (-1, {_sV: _DELETED})),
-)
 
 LOGICAL_RESOURCE_IDS: StaticSchema = (
     16,

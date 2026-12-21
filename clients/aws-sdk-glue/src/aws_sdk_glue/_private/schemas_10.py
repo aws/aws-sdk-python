@@ -10,10 +10,8 @@ from . import schemas
 n0 = "com.amazonaws.glue"
 _k = "key"
 _v = "value"
-_A = "Action"
 _m = "member"
 _sV = "smithy.api#enumValue"
-_smi = "smithy.api#required"
 _N = "Name"
 _D = "Description"
 _AVl = "AllowedValues"
@@ -21,14 +19,11 @@ _smit = "smithy.api#default"
 _ST = "SourceType"
 _Ta = "Table"
 _AIs = "AssetId"
-_St = "Status"
-_E = "Error"
 _II = "ItemIdentifier"
 _IFN = "IterableFormName"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _AIss = "AssetIdentifier"
-_sL = "smithy.api#httpLabel"
 _IIt = "ItemId"
 _smithy = "smithy.api#output"
 _smithya = "smithy.api#http"
@@ -48,7 +43,6 @@ _PV = "PartitionValues"
 _TI = "TransactionId"
 _VIe = "VersionId"
 _Sch = "Schedule"
-_Sta = "State"
 _Ve = "Version"
 _Conf = "Configuration"
 _Tag = "Tags"
@@ -73,7 +67,6 @@ _ATHENA = "ATHENA"
 _DIa = "DatabaseIdentifier"
 _Reg = "Region"
 _TTa = "TargetTable"
-_CTreat = "CreateTime"
 _FULL = "FULL"
 _CITI = "CreateIcebergTableInput"
 _MO = "MetadataOperation"
@@ -283,21 +276,7 @@ _cDFTR = "com.amazonaws.glue#DeleteFormTypeRequest"
 _DFTO = "DeleteFormTypeOutput"
 _cDFTRo = "com.amazonaws.glue#DeleteFormTypeResponse"
 _DFT = "DeleteFormType"
-_UTp = "UpdateTime"
-_SDtat = "StatusDetails"
-_ITM = "IcebergTableMetadata"
-_RLSP = "RLSProperties"
-_IRWLF = "IsRegisteredWithLakeFormation"
-_RCeq = "RequestedChange"
-_VVi = "ViewValidations"
-_CBre = "CreatedBy"
-_IMDV = "IsMultiDialectView"
-_IMV = "IsMaterializedView"
-_TSa = "TableStatus"
-_RBeq = "RequestedBy"
-_UBpda = "UpdatedBy"
-_RTeq = "RequestTime"
-_Det = "Details"
+_TVab = "TableVersion"
 
 ICEBERG_INPUT: StaticSchema = (
     18,
@@ -1457,94 +1436,11 @@ DELETE_FORM_TYPE: StaticOperationSchema = (
     ),
 )
 
-STATUS_DETAILS: StaticSchema = (
+TABLE_VERSION: StaticSchema = (
     18,
     n0,
-    _SDtat,
+    _TVab,
     0,
-    (_RCeq, _VVi),
-    ((lambda: TABLE, 0), (lambda: schemas.VIEW_VALIDATION_LIST, 0)),
-)
-
-TABLE: StaticSchema = (
-    18,
-    n0,
-    _Ta,
-    0,
-    (
-        _N,
-        _DN,
-        _D,
-        _Ow,
-        _CTreat,
-        _UTp,
-        _LAT,
-        _LATa,
-        _Ret,
-        _SD,
-        _PKa,
-        _VOT,
-        _VET,
-        _TTab,
-        _Par,
-        _CBre,
-        _IRWLF,
-        _TTa,
-        _CI,
-        _VIe,
-        _FT,
-        _VDi,
-        _IMDV,
-        _IMV,
-        _ITM,
-        _St,
-        _RLSP,
-    ),
-    (
-        (lambda: schemas.NAME_STRING, 1),
-        (lambda: schemas.NAME_STRING, 0),
-        (lambda: schemas.DESCRIPTION_STRING, 0),
-        (lambda: schemas.NAME_STRING, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.NON_NEGATIVE_INTEGER, {_smit: 0}),
-        (lambda: schemas.STORAGE_DESCRIPTOR, 0),
-        (lambda: schemas.COLUMN_LIST, 0),
-        (VIEW_TEXT_STRING, 0),
-        (VIEW_TEXT_STRING, 0),
-        (TABLE_TYPE_STRING, 0),
-        (lambda: schemas.PARAMETERS_MAP, 0),
-        (lambda: schemas.NAME_STRING, 0),
-        (lambda: schemas.BOOLEAN, {_smit: False}),
-        (TABLE_IDENTIFIER, 0),
-        (lambda: schemas.CATALOG_ID_STRING, 0),
-        (lambda: schemas.VERSION_STRING, 0),
-        (FEDERATED_TABLE, 0),
-        (lambda: schemas.VIEW_DEFINITION, 0),
-        (lambda: schemas.NULLABLE_BOOLEAN, 0),
-        (lambda: schemas.NULLABLE_BOOLEAN, 0),
-        (lambda: schemas.ICEBERG_TABLE_METADATA, 0),
-        (lambda: TABLE_STATUS, 0),
-        (lambda: schemas.RLS_PROPERTIES, 0),
-    ),
-)
-
-TABLE_STATUS: StaticSchema = (
-    18,
-    n0,
-    _TSa,
-    0,
-    (_RBeq, _UBpda, _RTeq, _UTp, _A, _Sta, _E, _Det),
-    (
-        (lambda: schemas.NAME_STRING, 0),
-        (lambda: schemas.NAME_STRING, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.RESOURCE_ACTION, 0),
-        (lambda: schemas.RESOURCE_STATE, 0),
-        (lambda: schemas.ERROR_DETAIL, 0),
-        (STATUS_DETAILS, 0),
-    ),
+    (_Ta, _VIe),
+    ((lambda: schemas.TABLE, 0), (lambda: schemas.VERSION_STRING, 0)),
 )

@@ -35,8 +35,34 @@ _AES_ = "AES192"
 _AES__ = "AES256"
 _SWI = "SCTE_35_WITHOUT_IDR"
 _MSt = "M2tsSettings"
+_AIAB = "AbsentInputAudioBehavior"
+_aIAB = "absentInputAudioBehavior"
+_Ari = "Arib"
+_ari = "arib"
+_ABMu = "AudioBufferModel"
+_aBM = "audioBufferModel"
+_AFPP = "AudioFramesPerPes"
+_aFPP = "audioFramesPerPes"
+_AST = "AudioStreamType"
+_aST = "audioStreamType"
+_CDc = "CcDescriptor"
+_cD = "ccDescriptor"
+_E = "Ebif"
+_e = "ebif"
+_ERIP = "EsRateInPes"
+_eRIP = "esRateInPes"
+_K = "Klv"
+_kl = "klv"
 _NIB = "NielsenId3Behavior"
 _nIB = "nielsenId3Behavior"
+_PCc = "PcrControl"
+_pCc = "pcrControl"
+_PPc = "PcrPeriod"
+_pPc = "pcrPeriod"
+_SCc = "Scte35Control"
+_sCc = "scte35Control"
+_SPPM = "Scte35PrerollPullupMilliseconds"
+_sPPM = "scte35PrerollPullupMilliseconds"
 _mSt = "m2tsSettings"
 _AOS = "ArchiveOutputSettings"
 _CSont = "ContainerSettings"
@@ -400,15 +426,45 @@ _SGCM = "SmoothGroupCertificateMode"
 _SGEIM = "SmoothGroupEventIdMode"
 _NEI = "NO_EVENT_ID"
 _UT = "USE_TIMESTAMP"
-_SGESB = "SmoothGroupEventStopBehavior"
-_SE = "SEND_EOS"
-_ILAFMSO = "InputLossActionForMsSmoothOut"
-_SGSM = "SmoothGroupSegmentationMode"
-_SGSTT = "SmoothGroupSparseTrackType"
-_S_ = "SCTE_35"
-_SGSMB = "SmoothGroupStreamManifestBehavior"
-_DNS_ = "DO_NOT_SEND"
-_SEND = "SEND"
+
+MULTIPLEX_M2TS_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MMS,
+    0,
+    (
+        _AIAB,
+        _Ari,
+        _ABMu,
+        _AFPP,
+        _AST,
+        _CDc,
+        _E,
+        _ERIP,
+        _K,
+        _NIB,
+        _PCc,
+        _PPc,
+        _SCc,
+        _SPPM,
+    ),
+    (
+        (lambda: schemas.M2TS_ABSENT_INPUT_AUDIO_BEHAVIOR, {_sN: _aIAB}),
+        (lambda: schemas.M2TS_ARIB, {_sN: _ari}),
+        (lambda: schemas.M2TS_AUDIO_BUFFER_MODEL, {_sN: _aBM}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _aFPP}),
+        (lambda: schemas.M2TS_AUDIO_STREAM_TYPE, {_sN: _aST}),
+        (lambda: schemas.M2TS_CC_DESCRIPTOR, {_sN: _cD}),
+        (lambda: schemas.M2TS_EBIF_CONTROL, {_sN: _e}),
+        (lambda: schemas.M2TS_ES_RATE_IN_PES, {_sN: _eRIP}),
+        (lambda: schemas.M2TS_KLV, {_sN: _kl}),
+        (lambda: schemas.M2TS_NIELSEN_ID3_BEHAVIOR, {_sN: _nIB}),
+        (lambda: schemas.M2TS_PCR_CONTROL, {_sN: _pCc}),
+        (lambda: schemas.INTEGER_MIN0_MAX500, {_sN: _pPc}),
+        (lambda: schemas.M2TS_SCTE35_CONTROL, {_sN: _sCc}),
+        (lambda: schemas.DOUBLE_MIN0_MAX5000, {_sN: _sPPM}),
+    ),
+)
 
 MULTIPLEX_CONTAINER_SETTINGS: StaticSchema = (
     18,
@@ -416,7 +472,7 @@ MULTIPLEX_CONTAINER_SETTINGS: StaticSchema = (
     _MCSu,
     0,
     (_MMS,),
-    ((lambda: schemas.MULTIPLEX_M2TS_SETTINGS, {_sN: _mMS}),),
+    ((MULTIPLEX_M2TS_SETTINGS, {_sN: _mMS}),),
 )
 
 MULTIPLEX_OUTPUT_SETTINGS: StaticSchema = (
@@ -448,9 +504,9 @@ RTMP_OUTPUT_SETTINGS: StaticSchema = (
     (_CMe, _CRIo, _D, _NRu),
     (
         (RTMP_OUTPUT_CERTIFICATE_MODE, {_sN: _cMe}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _cRIo}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _cRIo}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _nRu}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _nRu}),
     ),
 )
 
@@ -479,11 +535,11 @@ SRT_OUTPUT_SETTINGS: StaticSchema = (
     0,
     (_BMuf, _CSont, _D, _ET, _L),
     (
-        (lambda: schemas.__INTEGER_MIN0_MAX10000, {_sN: _bMuf}),
+        (lambda: schemas.INTEGER_MIN0_MAX10000, {_sN: _bMuf}),
         (UDP_CONTAINER_SETTINGS, {_sO: None, _sN: _cSont, _sm: None}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
         (SRT_ENCRYPTION_TYPE, {_sN: _eT}),
-        (lambda: schemas.__INTEGER_MIN40_MAX16000, {_sN: _l}),
+        (lambda: schemas.INTEGER_MIN40_MAX16000, {_sN: _l}),
     ),
 )
 
@@ -503,9 +559,9 @@ FEC_OUTPUT_SETTINGS: StaticSchema = (
     0,
     (_CDo, _IFn, _RL),
     (
-        (lambda: schemas.__INTEGER_MIN4_MAX20, {_sN: _cDo}),
+        (lambda: schemas.INTEGER_MIN4_MAX20, {_sN: _cDo}),
         (FEC_OUTPUT_INCLUDE_FEC, {_sN: _iFn}),
-        (lambda: schemas.__INTEGER_MIN1_MAX20, {_sN: _rL}),
+        (lambda: schemas.INTEGER_MIN1_MAX20, {_sN: _rL}),
     ),
 )
 
@@ -516,7 +572,7 @@ UDP_OUTPUT_SETTINGS: StaticSchema = (
     0,
     (_BMuf, _CSont, _D, _FOS),
     (
-        (lambda: schemas.__INTEGER_MIN0_MAX10000, {_sN: _bMuf}),
+        (lambda: schemas.INTEGER_MIN0_MAX10000, {_sN: _bMuf}),
         (UDP_CONTAINER_SETTINGS, {_sO: None, _sN: _cSont, _sm: None}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
         (FEC_OUTPUT_SETTINGS, {_sN: _fOS}),
@@ -551,17 +607,17 @@ OUTPUT: StaticSchema = (
     0,
     (_ADN, _CDN, _ON, _OSut, _VDNi),
     (
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _aDN}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _cDN}),
-        (lambda: schemas.__STRING_MIN1_MAX255, {_sN: _oN}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _aDN}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _cDN}),
+        (lambda: schemas.STRING_MIN1_MAX255, {_sN: _oN}),
         (OUTPUT_SETTINGS, {_sO: None, _sN: _oSut, _sm: None}),
-        (lambda: schemas.__STRING, {_sN: _vDNi}),
+        (lambda: schemas.STRING, {_sN: _vDNi}),
     ),
 )
 
-__LIST_OF_OUTPUT: StaticSchema = (16, n0, _lOOi, 0, (_m,), ((OUTPUT, 0),))
+LIST_OF_OUTPUT: StaticSchema = (16, n0, _lOOi, 0, (_m,), ((OUTPUT, 0),))
 
-__STRING_MAX32: StaticSchema = (3, n0, _sMtringa, 0)
+STRING_MAX32: StaticSchema = (3, n0, _sMtringa, 0)
 
 S3_CANNED_ACL: StaticSchema = (
     14,
@@ -599,7 +655,7 @@ ARCHIVE_GROUP_SETTINGS: StaticSchema = (
     (
         (ARCHIVE_CDN_SETTINGS, {_sN: _aCS}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _rIo}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _rIo}),
     ),
 )
 
@@ -612,7 +668,7 @@ CMAF_ID3_BEHAVIOR: StaticSchema = (
     ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
 )
 
-__STRING_MAX100: StaticSchema = (3, n0, _sMtringax, 0)
+STRING_MAX100: StaticSchema = (3, n0, _sMtringax, 0)
 
 CMAF_KLV_BEHAVIOR: StaticSchema = (
     14,
@@ -668,7 +724,7 @@ CMAF_TIMED_METADATA_PASSTHROUGH: StaticSchema = (
     ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
 )
 
-__LIST_OF_OUTPUT_LOCATION_REF: StaticSchema = (
+LIST_OF_OUTPUT_LOCATION_REF: StaticSchema = (
     16,
     n0,
     _lOOLR,
@@ -698,14 +754,11 @@ AB_WATERMARKING_CUSTOM_PROFILE: StaticSchema = (
     0,
     (_EF, _SCce, _TPa, _FM, _IO),
     (
-        (lambda: schemas.__DOUBLE, {_sO: None, _sN: _eF, _sm: None}),
-        (
-            lambda: schemas.__DOUBLE_MIN_NEGATIVE1_MAX5,
-            {_sO: None, _sN: _sCce, _sm: None},
-        ),
-        (lambda: schemas.__DOUBLE_MIN32_MAX46, {_sO: None, _sN: _tP, _sm: None}),
+        (lambda: schemas.DOUBLE, {_sO: None, _sN: _eF, _sm: None}),
+        (lambda: schemas.DOUBLE_MIN_NEGATIVE1_MAX5, {_sO: None, _sN: _sCce, _sm: None}),
+        (lambda: schemas.DOUBLE_MIN32_MAX46, {_sO: None, _sN: _tP, _sm: None}),
         (AB_WATERMARKING_FREQUENCY_MODE, {_sN: _fM}),
-        (lambda: schemas.__INTEGER_MIN_NEGATIVE1, {_sN: _iO}),
+        (lambda: schemas.INTEGER_MIN_NEGATIVE1, {_sN: _iO}),
     ),
 )
 
@@ -747,17 +800,14 @@ AB_WATERMARKING_VMASK_PROFILE: StaticSchema = (
     0,
     (_EF, _FM, _IO, _Pr, _PH, _PL, _SCce, _Str),
     (
-        (lambda: schemas.__DOUBLE, {_sO: None, _sN: _eF, _sm: None}),
+        (lambda: schemas.DOUBLE, {_sO: None, _sN: _eF, _sm: None}),
         (AB_WATERMARKING_FREQUENCY_MODE, {_sN: _fM}),
-        (lambda: schemas.__INTEGER_MIN_NEGATIVE1, {_sN: _iO}),
+        (lambda: schemas.INTEGER_MIN_NEGATIVE1, {_sN: _iO}),
         (AB_WATERMARKING_VMASK_PRESET, {_sO: None, _sN: _pr, _sm: None}),
-        (lambda: schemas.__DOUBLE_MIN34_MAX40, {_sN: _pH}),
-        (lambda: schemas.__DOUBLE_MIN40_MAX48, {_sN: _pL}),
-        (
-            lambda: schemas.__DOUBLE_MIN_NEGATIVE1_MAX5,
-            {_sO: None, _sN: _sCce, _sm: None},
-        ),
-        (lambda: schemas.__DOUBLE_MIN1_MAX10, {_sN: _str}),
+        (lambda: schemas.DOUBLE_MIN34_MAX40, {_sN: _pH}),
+        (lambda: schemas.DOUBLE_MIN40_MAX48, {_sN: _pL}),
+        (lambda: schemas.DOUBLE_MIN_NEGATIVE1_MAX5, {_sO: None, _sN: _sCce, _sm: None}),
+        (lambda: schemas.DOUBLE_MIN1_MAX10, {_sN: _str}),
     ),
 )
 
@@ -777,12 +827,12 @@ CMAF_INGEST_AB_WATERMARKER_IRDETO_SETTINGS: StaticSchema = (
     0,
     (_ADAD, _ADl, _CP, _Li, _OIp, _PPo, _P, _WIL, _VPm),
     (
-        (__LIST_OF_OUTPUT_LOCATION_REF, {_sN: _aDAD}),
+        (LIST_OF_OUTPUT_LOCATION_REF, {_sN: _aDAD}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _aD, _sm: None}),
         (AB_WATERMARKING_CUSTOM_PROFILE, {_sN: _cP}),
-        (lambda: schemas.__STRING, {_sN: _lic}),
-        (lambda: schemas.__INTEGER_MIN1_MAX511, {_sO: None, _sN: _oIp, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN1_MAX1000, {_sN: _pPo}),
+        (lambda: schemas.STRING, {_sN: _lic}),
+        (lambda: schemas.INTEGER_MIN1_MAX511, {_sO: None, _sN: _oIp, _sm: None}),
+        (lambda: schemas.INTEGER_MIN1_MAX1000, {_sN: _pPo}),
         (AB_WATERMARKING_PROFILE, {_sO: None, _sN: _p, _sm: None}),
         (AB_WATERMARKER_ID_LENGTH, {_sN: _wIL}),
         (AB_WATERMARKING_VMASK_PROFILE, {_sN: _vPm}),
@@ -827,20 +877,20 @@ CMAF_INGEST_GROUP_SETTINGS: StaticSchema = (
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
         (CMAF_NIELSEN_ID3_BEHAVIOR, {_sN: _nIB}),
         (SCTE35_TYPE, {_sN: _sTct}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _sL}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _sL}),
         (CMAF_INGEST_SEGMENT_LENGTH_UNITS, {_sN: _sLU}),
-        (lambda: schemas.__INTEGER_MIN0_MAX2000, {_sN: _sDM}),
+        (lambda: schemas.INTEGER_MIN0_MAX2000, {_sN: _sDM}),
         (CMAF_KLV_BEHAVIOR, {_sN: _kB}),
-        (__STRING_MAX100, {_sN: _kNM}),
-        (__STRING_MAX100, {_sN: _nINM}),
-        (__STRING_MAX100, {_sN: _sNM}),
+        (STRING_MAX100, {_sN: _kNM}),
+        (STRING_MAX100, {_sN: _nINM}),
+        (STRING_MAX100, {_sN: _sNM}),
         (CMAF_ID3_BEHAVIOR, {_sN: _iB}),
-        (__STRING_MAX100, {_sN: _iNM}),
-        (lambda: schemas.__LIST_OF_CMAF_INGEST_CAPTION_LANGUAGE_MAPPING, {_sN: _cLM}),
+        (STRING_MAX100, {_sN: _iNM}),
+        (lambda: schemas.LIST_OF_CMAF_INGEST_CAPTION_LANGUAGE_MAPPING, {_sN: _cLM}),
         (CMAF_TIMED_METADATA_ID3_FRAME, {_sN: _tMIF}),
-        (lambda: schemas.__INTEGER_MIN0_MAX10000, {_sN: _tMIP}),
+        (lambda: schemas.INTEGER_MIN0_MAX10000, {_sN: _tMIP}),
         (CMAF_TIMED_METADATA_PASSTHROUGH, {_sN: _tMPi}),
-        (lambda: schemas.__LIST_OF_ADDITIONAL_DESTINATIONS, {_sN: _aDd}),
+        (lambda: schemas.LIST_OF_ADDITIONAL_DESTINATIONS, {_sN: _aDd}),
         (CMAF_INGEST_WATERMARKING_SETTINGS, {_sN: _wSa}),
     ),
 )
@@ -902,7 +952,7 @@ HLS_CODEC_SPECIFICATION: StaticSchema = (
     ((-1, {_sV: _R_____}), (-1, {_sV: _R______})),
 )
 
-__STRING_MIN32_MAX32: StaticSchema = (3, n0, _sMMtringina, 0)
+STRING_MIN32_MAX32: StaticSchema = (3, n0, _sMMtringina, 0)
 
 HLS_DIRECTORY_STRUCTURE: StaticSchema = (
     14,
@@ -947,13 +997,13 @@ HLS_AKAMAI_SETTINGS: StaticSchema = (
     0,
     (_CRIo, _FDi, _HTM, _NRu, _RDe, _Sa, _To),
     (
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _cRIo}),
-        (lambda: schemas.__INTEGER_MIN0_MAX600, {_sN: _fD}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _cRIo}),
+        (lambda: schemas.INTEGER_MIN0_MAX600, {_sN: _fD}),
         (HLS_AKAMAI_HTTP_TRANSFER_MODE, {_sN: _hTM}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _nRu}),
-        (lambda: schemas.__INTEGER_MIN0_MAX15, {_sN: _rD}),
-        (lambda: schemas.__STRING, {_sN: _sa}),
-        (lambda: schemas.__STRING, {_sN: _to}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _nRu}),
+        (lambda: schemas.INTEGER_MIN0_MAX15, {_sN: _rD}),
+        (lambda: schemas.STRING, {_sN: _sa}),
+        (lambda: schemas.STRING, {_sN: _to}),
     ),
 )
 
@@ -964,10 +1014,10 @@ HLS_BASIC_PUT_SETTINGS: StaticSchema = (
     0,
     (_CRIo, _FDi, _NRu, _RDe),
     (
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _cRIo}),
-        (lambda: schemas.__INTEGER_MIN0_MAX600, {_sN: _fD}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _nRu}),
-        (lambda: schemas.__INTEGER_MIN0_MAX15, {_sN: _rD}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _cRIo}),
+        (lambda: schemas.INTEGER_MIN0_MAX600, {_sN: _fD}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _nRu}),
+        (lambda: schemas.INTEGER_MIN0_MAX15, {_sN: _rD}),
     ),
 )
 
@@ -987,11 +1037,11 @@ HLS_MEDIA_STORE_SETTINGS: StaticSchema = (
     0,
     (_CRIo, _FDi, _MSSC, _NRu, _RDe),
     (
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _cRIo}),
-        (lambda: schemas.__INTEGER_MIN0_MAX600, {_sN: _fD}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _cRIo}),
+        (lambda: schemas.INTEGER_MIN0_MAX600, {_sN: _fD}),
         (HLS_MEDIA_STORE_STORAGE_CLASS, {_sN: _mSSC}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _nRu}),
-        (lambda: schemas.__INTEGER_MIN0_MAX15, {_sN: _rD}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _nRu}),
+        (lambda: schemas.INTEGER_MIN0_MAX15, {_sN: _rD}),
     ),
 )
 
@@ -1020,11 +1070,11 @@ HLS_WEBDAV_SETTINGS: StaticSchema = (
     0,
     (_CRIo, _FDi, _HTM, _NRu, _RDe),
     (
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _cRIo}),
-        (lambda: schemas.__INTEGER_MIN0_MAX600, {_sN: _fD}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _cRIo}),
+        (lambda: schemas.INTEGER_MIN0_MAX600, {_sN: _fD}),
         (HLS_WEBDAV_HTTP_TRANSFER_MODE, {_sN: _hTM}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _nRu}),
-        (lambda: schemas.__INTEGER_MIN0_MAX15, {_sN: _rD}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _nRu}),
+        (lambda: schemas.INTEGER_MIN0_MAX15, {_sN: _rD}),
     ),
 )
 
@@ -1105,7 +1155,7 @@ STATIC_KEY_SETTINGS: StaticSchema = (
     (_KPS, _SKV),
     (
         (lambda: schemas.INPUT_LOCATION, {_sN: _kPS}),
-        (__STRING_MIN32_MAX32, {_sO: None, _sN: _sKV, _sm: None}),
+        (STRING_MIN32_MAX32, {_sO: None, _sN: _sKV, _sm: None}),
     ),
 )
 
@@ -1268,16 +1318,16 @@ HLS_GROUP_SETTINGS: StaticSchema = (
         _TFM,
     ),
     (
-        (lambda: schemas.__LIST_OF_HLS_AD_MARKERS, {_sN: _aM}),
-        (lambda: schemas.__STRING, {_sN: _bUC}),
-        (lambda: schemas.__STRING, {_sN: _bUCa}),
-        (lambda: schemas.__STRING, {_sN: _bUM}),
-        (lambda: schemas.__STRING, {_sN: _bUMa}),
-        (lambda: schemas.__LIST_OF_CAPTION_LANGUAGE_MAPPING, {_sN: _cLM}),
+        (lambda: schemas.LIST_OF_HLS_AD_MARKERS, {_sN: _aM}),
+        (lambda: schemas.STRING, {_sN: _bUC}),
+        (lambda: schemas.STRING, {_sN: _bUCa}),
+        (lambda: schemas.STRING, {_sN: _bUM}),
+        (lambda: schemas.STRING, {_sN: _bUMa}),
+        (lambda: schemas.LIST_OF_CAPTION_LANGUAGE_MAPPING, {_sN: _cLM}),
         (HLS_CAPTION_LANGUAGE_SETTING, {_sN: _cLS}),
         (HLS_CLIENT_CACHE, {_sN: _cCl}),
         (HLS_CODEC_SPECIFICATION, {_sN: _cSod}),
-        (__STRING_MIN32_MAX32, {_sN: _cIon}),
+        (STRING_MIN32_MAX32, {_sN: _cIon}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
         (HLS_DIRECTORY_STRUCTURE, {_sN: _dSi}),
         (HLS_DISCONTINUITY_TAGS, {_sN: _dT}),
@@ -1286,30 +1336,30 @@ HLS_GROUP_SETTINGS: StaticSchema = (
         (HLS_ID3_SEGMENT_TAGGING_STATE, {_sN: _hIST}),
         (I_FRAME_ONLY_PLAYLIST_TYPE, {_sN: _iFOP}),
         (HLS_INCOMPLETE_SEGMENT_BEHAVIOR, {_sN: _iSB}),
-        (lambda: schemas.__INTEGER_MIN3, {_sN: _iNS}),
+        (lambda: schemas.INTEGER_MIN3, {_sN: _iNS}),
         (INPUT_LOSS_ACTION_FOR_HLS_OUT, {_sN: _iLA}),
         (HLS_IV_IN_MANIFEST, {_sN: _iIM}),
         (HLS_IV_SOURCE, {_sN: _iSv}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _kS}),
-        (lambda: schemas.__STRING, {_sN: _kF}),
-        (lambda: schemas.__STRING, {_sN: _kFV}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _kS}),
+        (lambda: schemas.STRING, {_sN: _kF}),
+        (lambda: schemas.STRING, {_sN: _kFV}),
         (KEY_PROVIDER_SETTINGS, {_sN: _kPSe}),
         (HLS_MANIFEST_COMPRESSION, {_sN: _mCan}),
         (HLS_MANIFEST_DURATION_FORMAT, {_sN: _mDF}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _mSL}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _mSL}),
         (HLS_MODE, {_sN: _mo}),
         (HLS_OUTPUT_SELECTION, {_sN: _oSutp}),
         (HLS_PROGRAM_DATE_TIME, {_sN: _pDT}),
         (HLS_PROGRAM_DATE_TIME_CLOCK, {_sN: _pDTC}),
-        (lambda: schemas.__INTEGER_MIN0_MAX3600, {_sN: _pDTP}),
+        (lambda: schemas.INTEGER_MIN0_MAX3600, {_sN: _pDTP}),
         (HLS_REDUNDANT_MANIFEST, {_sN: _rMe}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _sL}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _sL}),
         (HLS_SEGMENTATION_MODE, {_sN: _sMegm}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _sPSe}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _sPSe}),
         (HLS_STREAM_INF_RESOLUTION, {_sN: _sIR}),
         (HLS_TIMED_METADATA_ID3_FRAME, {_sN: _tMIF}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _tMIP}),
-        (lambda: schemas.__INTEGER_MIN0, {_sN: _tDM}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _tMIP}),
+        (lambda: schemas.INTEGER_MIN0, {_sN: _tDM}),
         (HLS_TS_FILE_MODE, {_sN: _tFM}),
     ),
 )
@@ -1320,7 +1370,7 @@ MEDIA_CONNECT_ROUTER_GROUP_SETTINGS: StaticSchema = (
     _MCRGS,
     0,
     (_AZ,),
-    ((lambda: schemas.__LIST_OF__STRING, {_sN: _aZ}),),
+    ((lambda: schemas.LIST_OF_STRING, {_sN: _aZ}),),
 )
 
 MEDIA_PACKAGE_V2_CAPTION_LANGUAGE_SETTING: StaticSchema = (
@@ -1339,12 +1389,12 @@ MEDIA_PACKAGE_V2_AB_WATERMARKER_IRDETO_SETTINGS: StaticSchema = (
     0,
     (_ADAD, _ADl, _CP, _Li, _OIp, _PPo, _P, _WIL, _VPm),
     (
-        (__LIST_OF_OUTPUT_LOCATION_REF, {_sN: _aDAD}),
+        (LIST_OF_OUTPUT_LOCATION_REF, {_sN: _aDAD}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _aD, _sm: None}),
         (AB_WATERMARKING_CUSTOM_PROFILE, {_sN: _cP}),
-        (lambda: schemas.__STRING, {_sN: _lic}),
-        (lambda: schemas.__INTEGER_MIN1_MAX511, {_sO: None, _sN: _oIp, _sm: None}),
-        (lambda: schemas.__INTEGER_MIN1_MAX1000, {_sN: _pPo}),
+        (lambda: schemas.STRING, {_sN: _lic}),
+        (lambda: schemas.INTEGER_MIN1_MAX511, {_sO: None, _sN: _oIp, _sm: None}),
+        (lambda: schemas.INTEGER_MIN1_MAX1000, {_sN: _pPo}),
         (AB_WATERMARKING_PROFILE, {_sO: None, _sN: _p, _sm: None}),
         (AB_WATERMARKER_ID_LENGTH, {_sN: _wIL}),
         (AB_WATERMARKING_VMASK_PROFILE, {_sN: _vPm}),
@@ -1367,17 +1417,17 @@ MEDIA_PACKAGE_V2_GROUP_SETTINGS: StaticSchema = (
     0,
     (_CLMa, _IB, _KB, _NIB, _STct, _SLe, _SLU, _TMIF, _TMIP, _TMPi, _AD, _WSa, _CLS),
     (
-        (lambda: schemas.__LIST_OF_CAPTION_LANGUAGE_MAPPING, {_sN: _cLM}),
+        (lambda: schemas.LIST_OF_CAPTION_LANGUAGE_MAPPING, {_sN: _cLM}),
         (CMAF_ID3_BEHAVIOR, {_sN: _iB}),
         (CMAF_KLV_BEHAVIOR, {_sN: _kB}),
         (CMAF_NIELSEN_ID3_BEHAVIOR, {_sN: _nIB}),
         (SCTE35_TYPE, {_sN: _sTct}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _sL}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _sL}),
         (CMAF_INGEST_SEGMENT_LENGTH_UNITS, {_sN: _sLU}),
         (CMAF_TIMED_METADATA_ID3_FRAME, {_sN: _tMIF}),
-        (lambda: schemas.__INTEGER_MIN0_MAX10000, {_sN: _tMIP}),
+        (lambda: schemas.INTEGER_MIN0_MAX10000, {_sN: _tMIP}),
         (CMAF_TIMED_METADATA_PASSTHROUGH, {_sN: _tMPi}),
-        (lambda: schemas.__LIST_OF_MEDIA_PACKAGE_ADDITIONAL_DESTINATIONS, {_sN: _aDd}),
+        (lambda: schemas.LIST_OF_MEDIA_PACKAGE_ADDITIONAL_DESTINATIONS, {_sN: _aDd}),
         (MEDIA_PACKAGE_V2_WATERMARKING_SETTINGS, {_sN: _wSa}),
         (MEDIA_PACKAGE_V2_CAPTION_LANGUAGE_SETTING, {_sN: _cLS}),
     ),
@@ -1420,49 +1470,4 @@ SMOOTH_GROUP_EVENT_ID_MODE: StaticSchema = (
     0,
     (_NEI, _UC, _UT),
     ((-1, {_sV: _NEI}), (-1, {_sV: _UC}), (-1, {_sV: _UT})),
-)
-
-SMOOTH_GROUP_EVENT_STOP_BEHAVIOR: StaticSchema = (
-    14,
-    n0,
-    _SGESB,
-    0,
-    (_NONE, _SE),
-    ((-1, {_sV: _NONE}), (-1, {_sV: _SE})),
-)
-
-INPUT_LOSS_ACTION_FOR_MS_SMOOTH_OUT: StaticSchema = (
-    14,
-    n0,
-    _ILAFMSO,
-    0,
-    (_EO__, _PO),
-    ((-1, {_sV: _EO__}), (-1, {_sV: _PO})),
-)
-
-SMOOTH_GROUP_SEGMENTATION_MODE: StaticSchema = (
-    14,
-    n0,
-    _SGSM,
-    0,
-    (_UIS, _USD),
-    ((-1, {_sV: _UIS}), (-1, {_sV: _USD})),
-)
-
-SMOOTH_GROUP_SPARSE_TRACK_TYPE: StaticSchema = (
-    14,
-    n0,
-    _SGSTT,
-    0,
-    (_NONE, _S_, _SWS),
-    ((-1, {_sV: _NONE}), (-1, {_sV: _S_}), (-1, {_sV: _SWS})),
-)
-
-SMOOTH_GROUP_STREAM_MANIFEST_BEHAVIOR: StaticSchema = (
-    14,
-    n0,
-    _SGSMB,
-    0,
-    (_DNS_, _SEND),
-    ((-1, {_sV: _DNS_}), (-1, {_sV: _SEND})),
 )

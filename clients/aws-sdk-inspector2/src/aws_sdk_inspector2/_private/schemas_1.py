@@ -12,7 +12,6 @@ _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _m = "message"
-_sm = "smithy.api#required"
 _e = "ec2"
 _ec = "ecr"
 _l = "lambda"
@@ -150,7 +149,6 @@ _lS = "lastSeen"
 _tar = "targets"
 _tt = "ttps"
 _AU = "AuthorizationUrl"
-_smithyap = "smithy.api#sensitive"
 _AE = "AutoEnable"
 _ACCA = "AwsConfigConnectorArn"
 _ACCAC = "AwsConfigConnectorArnComparison"
@@ -260,7 +258,8 @@ _fA = "failedAssociations"
 _sA = "successfulAssociations"
 _CE = "ConflictException"
 _BACSSC = "BatchAssociateCodeSecurityScanConfiguration"
-_CSCA = "CisScanConfigurationArn"
+_EDIS = "Ec2DeepInspectionStatus"
+_RIe = "ResourceId"
 _CSIA = "CodeSecurityIntegrationArn"
 _CAon = "ConnectorArn"
 _FAilt = "FilterArn"
@@ -1041,7 +1040,9 @@ CONFLICT_EXCEPTION: StaticSchema = (
     ((3, 1), (3, 1), (3, 1)),
 )
 
-CIS_SCAN_CONFIGURATION_ARN: StaticSchema = (3, n0, _CSCA, 0)
+EC2_DEEP_INSPECTION_STATUS: StaticSchema = (3, n0, _EDIS, 0)
+
+RESOURCE_ID: StaticSchema = (3, n0, _RIe, 0)
 
 CODE_SECURITY_INTEGRATION_ARN: StaticSchema = (3, n0, _CSIA, 0)
 

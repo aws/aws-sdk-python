@@ -17,10 +17,10 @@ _RA = "RoleArn"
 _FN = "FeatureName"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _SN = "SubscriptionName"
 _SI = "SourceIdentifier"
@@ -221,9 +221,8 @@ _SGCO = "SwitchoverGlobalClusterOutput"
 _cSGCR = "com.amazonaws.neptune#SwitchoverGlobalClusterResult"
 _SGC = "SwitchoverGlobalCluster"
 _ARDS = "AmazonRDSv19"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_aw = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 MODIFY_DB_CLUSTER_ENDPOINT_INPUT: StaticSchema = (
@@ -352,11 +351,11 @@ SHARED_SNAPSHOT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _SSQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SharedSnapshotQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -367,11 +366,11 @@ CERTIFICATE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "CertificateNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -382,11 +381,11 @@ DB_UPGRADE_DEPENDENCY_FAILURE_FAULT: StaticSchema = (
     n0,
     _DBUDFF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBUpgradeDependencyFailure", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -590,9 +589,9 @@ SUBNET_ALREADY_IN_USE: StaticSchema = (
     n0,
     _SAIU,
     {
+        _aQE: MappingProxyType({"code": "SubnetAlreadyInUse", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "SubnetAlreadyInUse", "httpResponseCode": 400}),
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -784,11 +783,11 @@ DB_CLUSTER_ROLE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCRNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterRoleNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -972,11 +971,11 @@ INSUFFICIENT_DB_CLUSTER_CAPACITY_FAULT: StaticSchema = (
     n0,
     _IDBCCF,
     {
-        _smit: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "InsufficientDBClusterCapacityFault", "httpResponseCode": 403}
         ),
+        _smit: _c,
+        _sE: 403,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -987,11 +986,11 @@ INVALID_DB_SNAPSHOT_STATE_FAULT: StaticSchema = (
     n0,
     _IDBSSFn,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBSnapshotState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1002,11 +1001,11 @@ INVALID_RESTORE_FAULT: StaticSchema = (
     n0,
     _IRF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidRestoreFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1290,9 +1289,7 @@ AMAZON_RD_SV19: StaticSchema = (
     n0,
     _ARDS,
     {
-        _a: MappingProxyType({"name": "rds"}),
-        _aQ: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Neptune",
                 "arnNamespace": "rds",
@@ -1301,6 +1298,7 @@ AMAZON_RD_SV19: StaticSchema = (
                 "endpointPrefix": "rds",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType({"uri": "http://rds.amazonaws.com/doc/2014-10-31/"}),
     },
 )

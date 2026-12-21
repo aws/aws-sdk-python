@@ -10,10 +10,10 @@ from . import schemas
 n0 = "com.amazonaws.emr"
 _EM = "ErrorMessage"
 _ADE = "AccessDeniedException"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _AOF = "ActionOnFailure"
 _TJF = "TERMINATE_JOB_FLOW"
@@ -329,11 +329,11 @@ ACCESS_DENIED_EXCEPTION: StaticSchema = (
     n0,
     _ADE,
     {
-        _s: _c,
-        _sE: 403,
         _aQE: MappingProxyType(
             {"code": "AccessDeniedException", "httpResponseCode": 403}
         ),
+        _s: _c,
+        _sE: 403,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -849,9 +849,9 @@ INTERNAL_SERVER_ERROR: StaticSchema = (
     n0,
     _ISEn,
     {
+        _aQE: MappingProxyType({"code": "InternalFailure", "httpResponseCode": 500}),
         _s: _se,
         _sE: 500,
-        _aQE: MappingProxyType({"code": "InternalFailure", "httpResponseCode": 500}),
     },
 )
 

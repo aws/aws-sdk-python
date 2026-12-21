@@ -12,10 +12,10 @@ _sV = "smithy.api#enumValue"
 _m = "member"
 _N = "Name"
 _Va = "Value"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _sm = "smithy.api#required"
@@ -542,9 +542,9 @@ INVALID_NEXT_TOKEN: StaticSchema = (
     n0,
     _INT,
     {
+        _aQE: MappingProxyType({"code": "InvalidNextToken", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidNextToken", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.XML_STRING_MAX_LEN255, 0),),

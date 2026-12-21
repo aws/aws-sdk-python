@@ -103,7 +103,6 @@ class AcceptReservedNodeExchangeOutput(_SerdeShape):
     """Dataclass for AcceptReservedNodeExchangeOutput structure."""
 
     exchanged_reserved_node: ReservedNode | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -209,19 +208,17 @@ class AccountIdentityFederation(_SerdeShape):
 
     Valid values are:
 
-    - `DEFAULT` -- Preserves existing IAM role-based access and records the
+    - `DEFAULT` – Preserves existing IAM role-based access and records the
       IAM federated user's subject in
-      [STL_CONNECTION_LOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html).
+    [STL_CONNECTION_LOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html).
       If the IAM role has no database user, the federated user logs in as
       the database user with the same name, which is created if it doesn't
       exist. The login fails if that database user exists but is not enabled
       for federation. Does not associate IdP groups with database roles.
-
-    - `FEDERATED` -- Logs the IAM federated user in as the database user
-      with the same name, or creates that user if none exists. Does not
-      associate IdP groups with database roles.
-
-    - `FEDERATED_WITH_GROUPS` -- Everything in `FEDERATED`. In addition,
+    - `FEDERATED` – Logs the IAM federated user in as the database user with
+      the same name, or creates that user if none exists. Does not associate
+      IdP groups with database roles.
+    - `FEDERATED_WITH_GROUPS` – Everything in `FEDERATED`. In addition,
       associates each IdP group with the existing database role with the
       same name. Associates a group with a system-defined role only if the
       system roles federation setting allows it.
@@ -241,19 +238,17 @@ class AccountIdentityFederationDict(TypedDict, total=False):
 
     Valid values are:
 
-    - `DEFAULT` -- Preserves existing IAM role-based access and records the
+    - `DEFAULT` – Preserves existing IAM role-based access and records the
       IAM federated user's subject in
-      [STL_CONNECTION_LOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html).
+    [STL_CONNECTION_LOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html).
       If the IAM role has no database user, the federated user logs in as
       the database user with the same name, which is created if it doesn't
       exist. The login fails if that database user exists but is not enabled
       for federation. Does not associate IdP groups with database roles.
-
-    - `FEDERATED` -- Logs the IAM federated user in as the database user
-      with the same name, or creates that user if none exists. Does not
-      associate IdP groups with database roles.
-
-    - `FEDERATED_WITH_GROUPS` -- Everything in `FEDERATED`. In addition,
+    - `FEDERATED` – Logs the IAM federated user in as the database user with
+      the same name, or creates that user if none exists. Does not associate
+      IdP groups with database roles.
+    - `FEDERATED_WITH_GROUPS` – Everything in `FEDERATED`. In addition,
       associates each IdP group with the existing database role with the
       same name. Associates a group with a system-defined role only if the
       system roles federation setting allows it.
@@ -613,7 +608,7 @@ class AuthorizationStatus(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class AuthorizeClusterSecurityGroupIngressInput(_SerdeShape):
-    """"""
+    """Dataclass for AuthorizeClusterSecurityGroupIngressInput structure."""
 
     cluster_security_group_name: str | None = ...
     """The name of the security group to which the ingress rule is added."""
@@ -824,7 +819,7 @@ class AuthorizeEndpointAccessOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class AuthorizeSnapshotAccessInput(_SerdeShape):
-    """"""
+    """Dataclass for AuthorizeSnapshotAccessInput structure."""
 
     snapshot_identifier: str | None = ...
     """The identifier of the snapshot the account is authorized to restore."""
@@ -834,11 +829,10 @@ class AuthorizeSnapshotAccessInput(_SerdeShape):
     """
     The identifier of the cluster the snapshot was created from.
 
-    - *If the snapshot to access doesn't exist and the associated IAM
-      policy doesn't allow access to all (*) snapshots* - This parameter
-      is required. Otherwise, permissions aren't available to check if the
+    - *If the snapshot to access doesn't exist and the associated IAM policy
+      doesn't allow access to all (*) snapshots* - This parameter is
+      required. Otherwise, permissions aren't available to check if the
       snapshot exists.
-
     - *If the snapshot to access exists* - This parameter isn't required.
       Redshift can retrieve the cluster identifier and use it to validate
       snapshot authorization.
@@ -863,11 +857,10 @@ class AuthorizeSnapshotAccessInputDict(TypedDict, total=False):
     """
     The identifier of the cluster the snapshot was created from.
 
-    - *If the snapshot to access doesn't exist and the associated IAM
-      policy doesn't allow access to all (*) snapshots* - This parameter
-      is required. Otherwise, permissions aren't available to check if the
+    - *If the snapshot to access doesn't exist and the associated IAM policy
+      doesn't allow access to all (*) snapshots* - This parameter is
+      required. Otherwise, permissions aren't available to check if the
       snapshot exists.
-
     - *If the snapshot to access exists* - This parameter isn't required.
       Redshift can retrieve the cluster identifier and use it to validate
       snapshot authorization.
@@ -902,7 +895,6 @@ class AvailabilityZone(_SerdeShape):
     name: str | None = ...
     """The name of the availability zone."""
     supported_platforms: list[SupportedPlatform] | None = ...
-    """"""
 
 @dataclass(kw_only=True)
 class BatchDeleteClusterSnapshotsInput(_SerdeShape):
@@ -1190,43 +1182,24 @@ class Cluster(_SerdeShape):
     The current state of the cluster. Possible values are the following:
 
     - `available`
-
     - `available, prep-for-resize`
-
     - `available, resize-cleanup`
-
     - `cancelling-resize`
-
     - `creating`
-
     - `deleting`
-
     - `final-snapshot`
-
     - `hardware-failure`
-
     - `incompatible-hsm`
-
     - `incompatible-network`
-
     - `incompatible-parameters`
-
     - `incompatible-restore`
-
     - `modifying`
-
     - `paused`
-
     - `rebooting`
-
     - `renaming`
-
     - `resizing`
-
     - `rotating-keys`
-
     - `storage-full`
-
     - `updating-hsm`
     """
     cluster_availability_status: str | None = ...
@@ -1235,15 +1208,11 @@ class Cluster(_SerdeShape):
     the following:
 
     - Available - The cluster is available for queries.
-
     - Unavailable - The cluster is not available for queries.
-
     - Maintenance - The cluster is intermittently available for queries due
       to maintenance activities.
-
     - Modifying - The cluster is intermittently available for queries due to
       changes that modify the cluster.
-
     - Failed - The cluster failed and is not available for queries.
     """
     modify_status: str | None = ...
@@ -1348,7 +1317,6 @@ class Cluster(_SerdeShape):
     snapshot.
     """
     data_transfer_progress: DataTransferProgress | None = ...
-    """"""
     hsm_status: HsmStatus | None = ...
     """
     A value that reports whether the Amazon Redshift cluster has finished
@@ -1421,7 +1389,6 @@ class Cluster(_SerdeShape):
     following:
 
     - OnTrack - The next snapshot is expected to be taken on time.
-
     - Pending - The next snapshot is pending to be taken.
     """
     next_maintenance_window_start_time: datetime | None = ...
@@ -1432,7 +1399,6 @@ class Cluster(_SerdeShape):
 
     - AllowCancelResize: a boolean value indicating if the resize operation
       can be cancelled.
-
     - ResizeType: Returns ClassicResize
     """
     availability_zone_relocation_status: str | None = ...
@@ -1528,12 +1494,10 @@ class ClusterAlreadyExistsFault(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class ClusterAssociatedToSchedule(_SerdeShape):
-    """"""
+    """Dataclass for ClusterAssociatedToSchedule structure."""
 
     cluster_identifier: str | None = ...
-    """"""
     schedule_association_state: str | None = ...
-    """"""
 
 @dataclass(kw_only=True)
 class ClusterDbRevision(_SerdeShape):
@@ -1572,10 +1536,8 @@ class ClusterIamRole(_SerdeShape):
     The following are possible statuses and descriptions.
 
     - `in-sync`: The role is available for use by the cluster.
-
     - `adding`: The role is in the process of being associated with the
       cluster.
-
     - `removing`: The role is in the process of being disassociated with the
       cluster.
     """
@@ -1706,21 +1668,15 @@ class ClusterParameterStatus(_SerdeShape):
     The following are possible statuses and descriptions.
 
     - `in-sync`: The parameter value is in sync with the database.
-
     - `pending-reboot`: The parameter value will be applied after the
       cluster reboots.
-
     - `applying`: The parameter value is being applied to the database.
-
     - `invalid-parameter`: Cannot apply the parameter value because it has
       an invalid value or syntax.
-
     - `apply-deferred`: The parameter contains static property changes. The
       changes are deferred until the cluster reboots.
-
     - `apply-error`: Cannot connect to the cluster. The parameter change
       will be applied after the cluster reboots.
-
     - `unknown-error`: Cannot apply the parameter change right now. The
       change will be applied after the cluster reboots.
     """
@@ -1734,8 +1690,9 @@ class ClusterParameterStatus(_SerdeShape):
 class ClusterQuotaExceededFault(ServiceError, _SerdeShape):
     """
     The request would exceed the allowed number of cluster instances for
-    this account. For information about increasing your quota, go to [Limits
-    in Amazon
+    this account.
+
+    For information about increasing your quota, go to [Limits in Amazon
     Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/amazon-redshift-limits.html)
     in the *Amazon Redshift Cluster Management Guide*.
     """
@@ -2037,7 +1994,7 @@ class ConnectDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class CopyClusterSnapshotInput(_SerdeShape):
-    """"""
+    """Dataclass for CopyClusterSnapshotInput structure."""
 
     source_snapshot_identifier: str | None = ...
     """
@@ -2066,13 +2023,9 @@ class CopyClusterSnapshotInput(_SerdeShape):
     Constraints:
 
     - Cannot be null, empty, or blank.
-
     - Must contain from 1 to 255 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for the Amazon Web Services account that is making the
       request.
     """
@@ -2116,13 +2069,9 @@ class CopyClusterSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Cannot be null, empty, or blank.
-
     - Must contain from 1 to 255 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for the Amazon Web Services account that is making the
       request.
     """
@@ -2206,7 +2155,7 @@ class CreateAuthenticationProfileOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateClusterInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateClusterInput structure."""
 
     db_name: str | None = ...
     """
@@ -2224,12 +2173,10 @@ class CreateClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain 1 to 64 alphanumeric characters.
-
     - Must contain only lowercase letters.
-
     - Cannot be a word that is reserved by the service. A list of reserved
       words can be found in [Reserved
-      Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html)
+    Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html)
       in the Amazon Redshift Database Developer Guide.
     """
     cluster_identifier: str | None = ...
@@ -2241,13 +2188,9 @@ class CreateClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 alphanumeric characters or hyphens.
-
     - Alphabetic characters must be lowercase.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for all clusters within an Amazon Web Services account.
 
     Example: `myexamplecluster`
@@ -2257,7 +2200,6 @@ class CreateClusterInput(_SerdeShape):
     The type of the cluster. When cluster type is specified as
 
     - `single-node`, the **NumberOfNodes** parameter is not required.
-
     - `multi-node`, the **NumberOfNodes** parameter is required.
 
     Valid Values: `multi-node` | `single-node`
@@ -2271,8 +2213,8 @@ class CreateClusterInput(_SerdeShape):
     Clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html#how-many-nodes)
     in the *Amazon Redshift Cluster Management Guide*.
 
-    Valid Values: `dc2.large` | `dc2.8xlarge` | `rg.large` | `rg.xlarge`
-    | `rg.4xlarge` | `rg.12xlarge` | `ra3.large` | `ra3.xlplus` |
+    Valid Values: `dc2.large` | `dc2.8xlarge` | `rg.large` | `rg.xlarge` |
+    `rg.4xlarge` | `rg.12xlarge` | `ra3.large` | `ra3.xlplus` |
     `ra3.4xlarge` | `ra3.16xlarge`
     """
     master_username: str | None = ...
@@ -2284,17 +2226,13 @@ class CreateClusterInput(_SerdeShape):
 
     - Must be 1 - 128 alphanumeric characters or hyphens. The user name
       can't be `PUBLIC`.
-
     - Must contain only lowercase letters, numbers, underscore, plus sign,
       period (dot), at symbol (@), or hyphen.
-
     - The first character must be a letter.
-
     - Must not contain a colon (:) or a slash (/).
-
     - Cannot be a reserved word. A list of reserved words can be found in
       [Reserved
-      Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html)
+    Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html)
       in the Amazon Redshift Database Developer Guide.
     """
     master_user_password: str | None = ...
@@ -2307,13 +2245,9 @@ class CreateClusterInput(_SerdeShape):
     Constraints:
 
     - Must be between 8 and 64 characters in length.
-
     - Must contain at least one uppercase letter.
-
     - Must contain at least one lowercase letter.
-
     - Must contain one number.
-
     - Can be any printable ASCII character (ASCII code 33-126) except `'`
       (single quote), `"` (double quote), `\\`, `/`, or `@`.
     """
@@ -2381,9 +2315,7 @@ class CreateClusterInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     automated_snapshot_retention_period: int | None = ...
@@ -2424,7 +2356,6 @@ class CreateClusterInput(_SerdeShape):
       `5431-5455` or `8191-8215`. (If you have an existing cluster with RG
       or RA3 nodes, it isn't required that you change the port to these
       ranges.)
-
     - For clusters with dc2 nodes - Select a port within the range
       `1150-65535`.
     """
@@ -2461,9 +2392,9 @@ class CreateClusterInput(_SerdeShape):
     Clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html#how-many-nodes)
     in the *Amazon Redshift Cluster Management Guide*.
 
-    If you don't specify this parameter, you get a single-node cluster.
-    When requesting a multi-node cluster, you must specify the number of
-    nodes that you want in the cluster.
+    If you don't specify this parameter, you get a single-node cluster. When
+    requesting a multi-node cluster, you must specify the number of nodes
+    that you want in the cluster.
 
     Default: `1`
 
@@ -2568,8 +2499,8 @@ class CreateClusterInput(_SerdeShape):
     """
     manage_master_password: bool | None = ...
     """
-    If `true`, Amazon Redshift uses Secrets Manager to manage this
-    cluster's admin credentials. You can't use `MasterUserPassword` if
+    If `true`, Amazon Redshift uses Secrets Manager to manage this cluster's
+    admin credentials. You can't use `MasterUserPassword` if
     `ManageMasterPassword` is true. If `ManageMasterPassword` is false or
     not set, Amazon Redshift uses `MasterUserPassword` for the admin user
     account's password.
@@ -2603,7 +2534,6 @@ class CreateClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain at least one lowercase letter.
-
     - Can only contain lowercase letters (a-z), numbers (0-9), underscores
       (_), and hyphens (-).
 
@@ -2640,12 +2570,10 @@ class CreateClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain 1 to 64 alphanumeric characters.
-
     - Must contain only lowercase letters.
-
     - Cannot be a word that is reserved by the service. A list of reserved
       words can be found in [Reserved
-      Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html)
+    Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html)
       in the Amazon Redshift Database Developer Guide.
     """
     cluster_identifier: str | None
@@ -2657,13 +2585,9 @@ class CreateClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 alphanumeric characters or hyphens.
-
     - Alphabetic characters must be lowercase.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for all clusters within an Amazon Web Services account.
 
     Example: `myexamplecluster`
@@ -2673,7 +2597,6 @@ class CreateClusterInputDict(TypedDict, total=False):
     The type of the cluster. When cluster type is specified as
 
     - `single-node`, the **NumberOfNodes** parameter is not required.
-
     - `multi-node`, the **NumberOfNodes** parameter is required.
 
     Valid Values: `multi-node` | `single-node`
@@ -2687,8 +2610,8 @@ class CreateClusterInputDict(TypedDict, total=False):
     Clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html#how-many-nodes)
     in the *Amazon Redshift Cluster Management Guide*.
 
-    Valid Values: `dc2.large` | `dc2.8xlarge` | `rg.large` | `rg.xlarge`
-    | `rg.4xlarge` | `rg.12xlarge` | `ra3.large` | `ra3.xlplus` |
+    Valid Values: `dc2.large` | `dc2.8xlarge` | `rg.large` | `rg.xlarge` |
+    `rg.4xlarge` | `rg.12xlarge` | `ra3.large` | `ra3.xlplus` |
     `ra3.4xlarge` | `ra3.16xlarge`
     """
     master_username: str | None
@@ -2700,17 +2623,13 @@ class CreateClusterInputDict(TypedDict, total=False):
 
     - Must be 1 - 128 alphanumeric characters or hyphens. The user name
       can't be `PUBLIC`.
-
     - Must contain only lowercase letters, numbers, underscore, plus sign,
       period (dot), at symbol (@), or hyphen.
-
     - The first character must be a letter.
-
     - Must not contain a colon (:) or a slash (/).
-
     - Cannot be a reserved word. A list of reserved words can be found in
       [Reserved
-      Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html)
+    Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html)
       in the Amazon Redshift Database Developer Guide.
     """
     master_user_password: str | None
@@ -2723,13 +2642,9 @@ class CreateClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be between 8 and 64 characters in length.
-
     - Must contain at least one uppercase letter.
-
     - Must contain at least one lowercase letter.
-
     - Must contain one number.
-
     - Can be any printable ASCII character (ASCII code 33-126) except `'`
       (single quote), `"` (double quote), `\\`, `/`, or `@`.
     """
@@ -2797,9 +2712,7 @@ class CreateClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     automated_snapshot_retention_period: int | None
@@ -2840,7 +2753,6 @@ class CreateClusterInputDict(TypedDict, total=False):
       `5431-5455` or `8191-8215`. (If you have an existing cluster with RG
       or RA3 nodes, it isn't required that you change the port to these
       ranges.)
-
     - For clusters with dc2 nodes - Select a port within the range
       `1150-65535`.
     """
@@ -2877,9 +2789,9 @@ class CreateClusterInputDict(TypedDict, total=False):
     Clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html#how-many-nodes)
     in the *Amazon Redshift Cluster Management Guide*.
 
-    If you don't specify this parameter, you get a single-node cluster.
-    When requesting a multi-node cluster, you must specify the number of
-    nodes that you want in the cluster.
+    If you don't specify this parameter, you get a single-node cluster. When
+    requesting a multi-node cluster, you must specify the number of nodes
+    that you want in the cluster.
 
     Default: `1`
 
@@ -2984,8 +2896,8 @@ class CreateClusterInputDict(TypedDict, total=False):
     """
     manage_master_password: bool | None
     """
-    If `true`, Amazon Redshift uses Secrets Manager to manage this
-    cluster's admin credentials. You can't use `MasterUserPassword` if
+    If `true`, Amazon Redshift uses Secrets Manager to manage this cluster's
+    admin credentials. You can't use `MasterUserPassword` if
     `ManageMasterPassword` is true. If `ManageMasterPassword` is false or
     not set, Amazon Redshift uses `MasterUserPassword` for the admin user
     account's password.
@@ -3019,7 +2931,6 @@ class CreateClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain at least one lowercase letter.
-
     - Can only contain lowercase letters (a-z), numbers (0-9), underscores
       (_), and hyphens (-).
 
@@ -3053,7 +2964,7 @@ class CreateClusterOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateClusterParameterGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateClusterParameterGroupInput structure."""
 
     parameter_group_name: str | None = ...
     """
@@ -3062,11 +2973,8 @@ class CreateClusterParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters or hyphens
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique withing your Amazon Web Services account.
 
     Note:
@@ -3083,7 +2991,7 @@ class CreateClusterParameterGroupInput(_SerdeShape):
     Services account, including the default parameter groups for each Amazon
     Redshift engine version. The parameter group family names associated
     with the default parameter groups provide you the valid values. For
-    example, a valid family name is \"redshift-1.0\".
+    example, a valid family name is "redshift-1.0".
     """
     description: str | None = ...
     """A description of the parameter group."""
@@ -3100,11 +3008,8 @@ class CreateClusterParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters or hyphens
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique withing your Amazon Web Services account.
 
     Note:
@@ -3121,7 +3026,7 @@ class CreateClusterParameterGroupInputDict(TypedDict, total=False):
     Services account, including the default parameter groups for each Amazon
     Redshift engine version. The parameter group family names associated
     with the default parameter groups provide you the valid values. For
-    example, a valid family name is \"redshift-1.0\".
+    example, a valid family name is "redshift-1.0".
     """
     description: str | None
     """A description of the parameter group."""
@@ -3144,7 +3049,7 @@ class CreateClusterParameterGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateClusterSecurityGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateClusterSecurityGroupInput structure."""
 
     cluster_security_group_name: str | None = ...
     """
@@ -3154,9 +3059,7 @@ class CreateClusterSecurityGroupInput(_SerdeShape):
     Constraints:
 
     - Must contain no more than 255 alphanumeric characters or hyphens.
-
-    - Must not be \"Default\".
-
+    - Must not be "Default".
     - Must be unique for all security groups that are created by your Amazon
       Web Services account.
 
@@ -3178,9 +3081,7 @@ class CreateClusterSecurityGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain no more than 255 alphanumeric characters or hyphens.
-
-    - Must not be \"Default\".
-
+    - Must not be "Default".
     - Must be unique for all security groups that are created by your Amazon
       Web Services account.
 
@@ -3207,7 +3108,7 @@ class CreateClusterSecurityGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateClusterSnapshotInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateClusterSnapshotInput structure."""
 
     snapshot_identifier: str | None = ...
     """
@@ -3218,11 +3119,8 @@ class CreateClusterSnapshotInput(_SerdeShape):
     Constraints:
 
     - Cannot be null, empty, or blank
-
     - Must contain from 1 to 255 alphanumeric characters or hyphens
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Example: `my-snapshot-id`
@@ -3253,11 +3151,8 @@ class CreateClusterSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Cannot be null, empty, or blank
-
     - Must contain from 1 to 255 alphanumeric characters or hyphens
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
 
     Example: `my-snapshot-id`
@@ -3292,7 +3187,7 @@ class CreateClusterSnapshotOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateClusterSubnetGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateClusterSubnetGroupInput structure."""
 
     cluster_subnet_group_name: str | None = ...
     """
@@ -3302,9 +3197,7 @@ class CreateClusterSubnetGroupInput(_SerdeShape):
     Constraints:
 
     - Must contain no more than 255 alphanumeric characters or hyphens.
-
-    - Must not be \"Default\".
-
+    - Must not be "Default".
     - Must be unique for all subnet groups that are created by your Amazon
       Web Services account.
 
@@ -3331,9 +3224,7 @@ class CreateClusterSubnetGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain no more than 255 alphanumeric characters or hyphens.
-
-    - Must not be \"Default\".
-
+    - Must not be "Default".
     - Must be unique for all subnet groups that are created by your Amazon
       Web Services account.
 
@@ -3512,7 +3403,7 @@ class CreateEndpointAccessOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateEventSubscriptionInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateEventSubscriptionInput structure."""
 
     subscription_name: str | None = ...
     """
@@ -3521,11 +3412,8 @@ class CreateEventSubscriptionInput(_SerdeShape):
     Constraints:
 
     - Cannot be null, empty, or blank.
-
     - Must contain from 1 to 255 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     sns_topic_arn: str | None = ...
@@ -3589,11 +3477,8 @@ class CreateEventSubscriptionInputDict(TypedDict, total=False):
     Constraints:
 
     - Cannot be null, empty, or blank.
-
     - Must contain from 1 to 255 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     sns_topic_arn: str | None
@@ -3663,7 +3548,7 @@ class CreateEventSubscriptionOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateHsmClientCertificateInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateHsmClientCertificateInput structure."""
 
     hsm_client_certificate_identifier: str | None = ...
     """
@@ -3706,7 +3591,7 @@ class CreateHsmClientCertificateOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateHsmConfigurationInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateHsmConfigurationInput structure."""
 
     hsm_configuration_identifier: str | None = ...
     """
@@ -3809,7 +3694,7 @@ class CreateIntegrationInput(_SerdeShape):
     """A list of tags."""
     additional_encryption_context: dict[str, str] | None = ...
     """
-    An optional set of non-secret key--value pairs that contains additional
+    An optional set of non-secret key–value pairs that contains additional
     contextual information about the data. For more information, see
     [Encryption
     context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
@@ -3846,7 +3731,7 @@ class CreateIntegrationInputDict(TypedDict, total=False):
     """A list of tags."""
     additional_encryption_context: Mapping[str, str] | None
     """
-    An optional set of non-secret key--value pairs that contains additional
+    An optional set of non-secret key–value pairs that contains additional
     contextual information about the data. For more information, see
     [Encryption
     context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context)
@@ -4202,7 +4087,7 @@ class CreateScheduledActionOutput(_SerdeShape):
     A JSON format string of the Amazon Redshift API operation with input
     parameters.
 
-    \"`{\\"ResizeCluster\\":{\\"NodeType\\":\\"ra3.4xlarge\\",\\"ClusterIdentifier\\":\\"my-test-cluster\\",\\"NumberOfNodes\\":3}}`\".
+    "`{\\"ResizeCluster\\":{\\"NodeType\\":\\"ra3.4xlarge\\",\\"ClusterIdentifier\\":\\"my-test-cluster\\",\\"NumberOfNodes\\":3}}`".
     """
     schedule: str | None = ...
     """
@@ -4210,12 +4095,12 @@ class CreateScheduledActionOutput(_SerdeShape):
     scheduled action. Schedule invocations must be separated by at least one
     hour.
 
-    Format of at expressions is \"`at(yyyy-mm-ddThh:mm:ss)`\". For example,
-    \"`at(2016-03-04T17:27:00)`\".
+    Format of at expressions is "`at(yyyy-mm-ddThh:mm:ss)`". For example,
+    "`at(2016-03-04T17:27:00)`".
 
     Format of cron expressions is
-    \"`cron(Minutes Hours Day-of-month Month Day-of-week Year)`\". For
-    example, \"`cron(0 10 ? * MON *)`\". For more information, see [Cron
+    "`cron(Minutes Hours Day-of-month Month Day-of-week Year)`". For
+    example, "`cron(0 10 ? * MON *)`". For more information, see [Cron
     Expressions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions)
     in the *Amazon CloudWatch Events User Guide*.
     """
@@ -4225,8 +4110,10 @@ class CreateScheduledActionOutput(_SerdeShape):
     have permission to run the Amazon Redshift API operation in the
     scheduled action. This IAM role must allow the Amazon Redshift scheduler
     (Principal scheduler.redshift.amazonaws.com) to assume permissions on
-    your behalf. For more information about the IAM role to use with the
-    Amazon Redshift scheduler, see [Using Identity-Based Policies for Amazon
+    your behalf.
+
+    For more information about the IAM role to use with the Amazon Redshift
+    scheduler, see [Using Identity-Based Policies for Amazon
     Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html)
     in the *Amazon Redshift Cluster Management Guide*.
     """
@@ -4266,13 +4153,9 @@ class CreateSnapshotCopyGrantInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 alphanumeric characters or hyphens.
-
     - Alphabetic characters must be lowercase.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for all clusters within an Amazon Web Services account.
     """
     kms_key_id: str | None = ...
@@ -4295,13 +4178,9 @@ class CreateSnapshotCopyGrantInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 alphanumeric characters or hyphens.
-
     - Alphabetic characters must be lowercase.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for all clusters within an Amazon Web Services account.
     """
     kms_key_id: str | None
@@ -4343,8 +4222,7 @@ class CreateSnapshotScheduleInput(_SerdeShape):
     schedule_definitions: list[str] | None = ...
     """
     The definition of the snapshot schedule. The definition is made up of
-    schedule expressions, for example \"cron(30 12 *)\" or \"rate(12
-    hours)\".
+    schedule expressions, for example "cron(30 12 *)" or "rate(12 hours)".
     """
     schedule_identifier: str | None = ...
     """
@@ -4356,9 +4234,7 @@ class CreateSnapshotScheduleInput(_SerdeShape):
     tags: list[Tag] | None = ...
     """An optional set of tags you can use to search for the schedule."""
     dry_run: bool | None = ...
-    """"""
     next_invocations: int | None = ...
-    """"""
 
 class CreateSnapshotScheduleInputDict(TypedDict, total=False):
     """Dictionary form of `CreateSnapshotScheduleInput`."""
@@ -4366,8 +4242,7 @@ class CreateSnapshotScheduleInputDict(TypedDict, total=False):
     schedule_definitions: Sequence[str] | None
     """
     The definition of the snapshot schedule. The definition is made up of
-    schedule expressions, for example \"cron(30 12 *)\" or \"rate(12
-    hours)\".
+    schedule expressions, for example "cron(30 12 *)" or "rate(12 hours)".
     """
     schedule_identifier: str | None
     """
@@ -4379,9 +4254,7 @@ class CreateSnapshotScheduleInputDict(TypedDict, total=False):
     tags: Sequence[Tag | TagDict] | None
     """An optional set of tags you can use to search for the schedule."""
     dry_run: bool | None
-    """"""
     next_invocations: int | None
-    """"""
 
 @dataclass(kw_only=True)
 class CreateSnapshotScheduleOutput(_SerdeShape):
@@ -4400,7 +4273,6 @@ class CreateSnapshotScheduleOutput(_SerdeShape):
     tags: list[Tag] | None = ...
     """An optional set of tags describing the schedule."""
     next_invocations: list[datetime] | None = ...
-    """"""
     associated_cluster_count: int | None = ...
     """The number of clusters associated with the schedule."""
     associated_clusters: list[ClusterAssociatedToSchedule] | None = ...
@@ -4432,7 +4304,8 @@ class CreateTagsInput(_SerdeShape):
     corresponding value is passed in with the parameter `Value`. The `Key`
     and `Value` parameters are separated by a comma (,). Separate multiple
     tags with a space. For example,
-    `--tags "Key"="owner","Value"="admin" "Key"="environment","Value"="test" "Key"="version","Value"="1.0"`.
+    `--tags "Key"="owner","Value"="admin" "Key"="environment","Value"="test"
+    "Key"="version","Value"="1.0"`.
     """
 
 class CreateTagsInputDict(TypedDict, total=False):
@@ -4450,7 +4323,8 @@ class CreateTagsInputDict(TypedDict, total=False):
     corresponding value is passed in with the parameter `Value`. The `Key`
     and `Value` parameters are separated by a comma (,). Separate multiple
     tags with a space. For example,
-    `--tags "Key"="owner","Value"="admin" "Key"="environment","Value"="test" "Key"="version","Value"="1.0"`.
+    `--tags "Key"="owner","Value"="admin" "Key"="environment","Value"="test"
+    "Key"="version","Value"="1.0"`.
     """
 
 @dataclass(kw_only=True)
@@ -4571,9 +4445,7 @@ class CreateUsageLimitOutput(_SerdeShape):
     Possible values are:
 
     - **log** - To log an event in a system table. The default is log.
-
     - **emit-metric** - To emit CloudWatch metrics.
-
     - **disable** - To disable the feature until the next usage period
       begins.
     """
@@ -4853,7 +4725,7 @@ class DeleteAuthenticationProfileOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteClusterInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteClusterInput structure."""
 
     cluster_identifier: str | None = ...
     """
@@ -4862,11 +4734,8 @@ class DeleteClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain lowercase characters.
-
     - Must contain from 1 to 63 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     skip_final_cluster_snapshot: bool | None = ...
@@ -4891,9 +4760,7 @@ class DeleteClusterInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     final_cluster_snapshot_retention_period: int | None = ...
@@ -4916,11 +4783,8 @@ class DeleteClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain lowercase characters.
-
     - Must contain from 1 to 63 alphanumeric characters or hyphens.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     skip_final_cluster_snapshot: bool | None
@@ -4945,9 +4809,7 @@ class DeleteClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters.
-
     - First character must be a letter.
-
     - Cannot end with a hyphen or contain two consecutive hyphens.
     """
     final_cluster_snapshot_retention_period: int | None
@@ -4976,7 +4838,7 @@ class DeleteClusterOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteClusterParameterGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteClusterParameterGroupInput structure."""
 
     parameter_group_name: str | None = ...
     """
@@ -4985,7 +4847,6 @@ class DeleteClusterParameterGroupInput(_SerdeShape):
     Constraints:
 
     - Must be the name of an existing cluster parameter group.
-
     - Cannot delete a default cluster parameter group.
     """
 
@@ -4999,7 +4860,6 @@ class DeleteClusterParameterGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be the name of an existing cluster parameter group.
-
     - Cannot delete a default cluster parameter group.
     """
 
@@ -5017,7 +4877,7 @@ class DeleteClusterParameterGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteClusterSecurityGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteClusterSecurityGroupInput structure."""
 
     cluster_security_group_name: str | None = ...
     """The name of the cluster security group to be deleted."""
@@ -5042,7 +4902,7 @@ class DeleteClusterSecurityGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteClusterSnapshotInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteClusterSnapshotInput structure."""
 
     snapshot_identifier: str | None = ...
     """
@@ -5083,7 +4943,7 @@ class DeleteClusterSnapshotInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DeleteClusterSnapshotMessage(_SerdeShape):
-    """"""
+    """Dataclass for DeleteClusterSnapshotMessage structure."""
 
     snapshot_identifier: str | None = ...
     """
@@ -5138,7 +4998,7 @@ class DeleteClusterSnapshotOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteClusterSubnetGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteClusterSubnetGroupInput structure."""
 
     cluster_subnet_group_name: str | None = ...
     """The name of the cluster subnet group name to be deleted."""
@@ -5243,7 +5103,7 @@ class DeleteEndpointAccessOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteEventSubscriptionInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteEventSubscriptionInput structure."""
 
     subscription_name: str | None = ...
     """
@@ -5274,7 +5134,7 @@ class DeleteEventSubscriptionOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteHsmClientCertificateInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteHsmClientCertificateInput structure."""
 
     hsm_client_certificate_identifier: str | None = ...
     """The identifier of the HSM client certificate to be deleted."""
@@ -5299,7 +5159,7 @@ class DeleteHsmClientCertificateOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteHsmConfigurationInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteHsmConfigurationInput structure."""
 
     hsm_configuration_identifier: str | None = ...
     """The identifier of the Amazon Redshift HSM configuration to be deleted."""
@@ -5899,7 +5759,7 @@ class DescribeClusterDbRevisionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeClusterParameterGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClusterParameterGroupsInput structure."""
 
     parameter_group_name: str | None = ...
     """
@@ -6030,7 +5890,7 @@ class DescribeClusterParameterGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeClusterParametersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClusterParametersInput structure."""
 
     parameter_group_name: str | None = ...
     """The name of a cluster parameter group for which to return details."""
@@ -6131,7 +5991,7 @@ class DescribeClusterParametersOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeClusterSecurityGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClusterSecurityGroupsInput structure."""
 
     cluster_security_group_name: str | None = ...
     """
@@ -6242,7 +6102,7 @@ class DescribeClusterSecurityGroupsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeClusterSecurityGroupsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClusterSecurityGroupsOutput structure."""
 
     marker: str | None = ...
     """
@@ -6265,7 +6125,7 @@ class DescribeClusterSecurityGroupsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeClustersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClustersInput structure."""
 
     cluster_identifier: str | None = ...
     """
@@ -6372,7 +6232,7 @@ class DescribeClustersInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeClusterSnapshotsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClusterSnapshotsInput structure."""
 
     cluster_identifier: str | None = ...
     """The identifier of the cluster which generated the requested snapshots."""
@@ -6465,20 +6325,16 @@ class DescribeClusterSnapshotsInput(_SerdeShape):
     Values for this parameter work as follows:
 
     - If `ClusterExists` is set to `true`, `ClusterIdentifier` is required.
-
     - If `ClusterExists` is set to `false` and `ClusterIdentifier` isn't
       specified, all snapshots associated with deleted clusters (orphaned
       snapshots) are returned.
-
     - If `ClusterExists` is set to `false` and `ClusterIdentifier` is
       specified for a deleted cluster, snapshots associated with that
       cluster are returned.
-
     - If `ClusterExists` is set to `false` and `ClusterIdentifier` is
       specified for an existing cluster, no snapshots are returned.
     """
     sorting_entities: list[SnapshotSortingEntity] | None = ...
-    """"""
 
 class DescribeClusterSnapshotsInputDict(TypedDict, total=False):
     """Dictionary form of `DescribeClusterSnapshotsInput`."""
@@ -6574,20 +6430,16 @@ class DescribeClusterSnapshotsInputDict(TypedDict, total=False):
     Values for this parameter work as follows:
 
     - If `ClusterExists` is set to `true`, `ClusterIdentifier` is required.
-
     - If `ClusterExists` is set to `false` and `ClusterIdentifier` isn't
       specified, all snapshots associated with deleted clusters (orphaned
       snapshots) are returned.
-
     - If `ClusterExists` is set to `false` and `ClusterIdentifier` is
       specified for a deleted cluster, snapshots associated with that
       cluster are returned.
-
     - If `ClusterExists` is set to `false` and `ClusterIdentifier` is
       specified for an existing cluster, no snapshots are returned.
     """
     sorting_entities: Sequence[SnapshotSortingEntity | SnapshotSortingEntityDict] | None
-    """"""
 
 @dataclass(kw_only=True)
 class DescribeClusterSnapshotsOutput(_SerdeShape):
@@ -6637,7 +6489,7 @@ class DescribeClustersOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeClusterSubnetGroupsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClusterSubnetGroupsInput structure."""
 
     cluster_subnet_group_name: str | None = ...
     """The name of the cluster subnet group for which information is requested."""
@@ -6811,7 +6663,7 @@ class DescribeClusterTracksOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeClusterVersionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClusterVersionsInput structure."""
 
     cluster_version: str | None = ...
     """
@@ -6827,9 +6679,7 @@ class DescribeClusterVersionsInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
     max_records: int | None = ...
@@ -6871,9 +6721,7 @@ class DescribeClusterVersionsInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
     max_records: int | None
@@ -7216,7 +7064,7 @@ class DescribeDataSharesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeDefaultClusterParametersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeDefaultClusterParametersInput structure."""
 
     parameter_group_family: str | None = ...
     """The name of the cluster parameter group family."""
@@ -7449,7 +7297,7 @@ class DescribeEndpointAuthorizationOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeEventCategoriesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventCategoriesInput structure."""
 
     source_type: str | None = ...
     """
@@ -7474,7 +7322,7 @@ class DescribeEventCategoriesInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeEventCategoriesOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventCategoriesOutput structure."""
 
     event_categories_map_list: list[EventCategoriesMap] | None = ...
     """A list of event categories descriptions."""
@@ -7488,7 +7336,7 @@ class DescribeEventCategoriesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeEventsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventsInput structure."""
 
     source_identifier: str | None = ...
     """
@@ -7501,13 +7349,10 @@ class DescribeEventsInput(_SerdeShape):
     If *SourceIdentifier* is supplied, *SourceType* must also be provided.
 
     - Specify a cluster identifier when *SourceType* is `cluster`.
-
     - Specify a cluster security group name when *SourceType* is
       `cluster-security-group`.
-
     - Specify a cluster parameter group name when *SourceType* is
       `cluster-parameter-group`.
-
     - Specify a cluster snapshot identifier when *SourceType* is
       `cluster-snapshot`.
     """
@@ -7521,13 +7366,10 @@ class DescribeEventsInput(_SerdeShape):
     If *SourceType* is supplied, *SourceIdentifier* must also be provided.
 
     - Specify `cluster` when *SourceIdentifier* is a cluster identifier.
-
     - Specify `cluster-security-group` when *SourceIdentifier* is a cluster
       security group name.
-
     - Specify `cluster-parameter-group` when *SourceIdentifier* is a cluster
       parameter group name.
-
     - Specify `cluster-snapshot` when *SourceIdentifier* is a cluster
       snapshot identifier.
     """
@@ -7592,13 +7434,10 @@ class DescribeEventsInputDict(TypedDict, total=False):
     If *SourceIdentifier* is supplied, *SourceType* must also be provided.
 
     - Specify a cluster identifier when *SourceType* is `cluster`.
-
     - Specify a cluster security group name when *SourceType* is
       `cluster-security-group`.
-
     - Specify a cluster parameter group name when *SourceType* is
       `cluster-parameter-group`.
-
     - Specify a cluster snapshot identifier when *SourceType* is
       `cluster-snapshot`.
     """
@@ -7612,13 +7451,10 @@ class DescribeEventsInputDict(TypedDict, total=False):
     If *SourceType* is supplied, *SourceIdentifier* must also be provided.
 
     - Specify `cluster` when *SourceIdentifier* is a cluster identifier.
-
     - Specify `cluster-security-group` when *SourceIdentifier* is a cluster
       security group name.
-
     - Specify `cluster-parameter-group` when *SourceIdentifier* is a cluster
       parameter group name.
-
     - Specify `cluster-snapshot` when *SourceIdentifier* is a cluster
       snapshot identifier.
     """
@@ -7671,7 +7507,7 @@ class DescribeEventsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeEventsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventsOutput structure."""
 
     marker: str | None = ...
     """
@@ -7694,7 +7530,7 @@ class DescribeEventsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeEventSubscriptionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventSubscriptionsInput structure."""
 
     subscription_name: str | None = ...
     """
@@ -7795,7 +7631,7 @@ class DescribeEventSubscriptionsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeEventSubscriptionsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeEventSubscriptionsOutput structure."""
 
     marker: str | None = ...
     """
@@ -7818,7 +7654,7 @@ class DescribeEventSubscriptionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeHsmClientCertificatesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeHsmClientCertificatesInput structure."""
 
     hsm_client_certificate_identifier: str | None = ...
     """
@@ -7921,7 +7757,7 @@ class DescribeHsmClientCertificatesInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeHsmClientCertificatesOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeHsmClientCertificatesOutput structure."""
 
     marker: str | None = ...
     """
@@ -7948,7 +7784,7 @@ class DescribeHsmClientCertificatesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeHsmConfigurationsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeHsmConfigurationsInput structure."""
 
     hsm_configuration_identifier: str | None = ...
     """
@@ -8051,7 +7887,7 @@ class DescribeHsmConfigurationsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeHsmConfigurationsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeHsmConfigurationsOutput structure."""
 
     marker: str | None = ...
     """
@@ -8259,7 +8095,7 @@ class DescribeIntegrationsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeLoggingStatusInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeLoggingStatusInput structure."""
 
     cluster_identifier: str | None = ...
     """
@@ -8326,11 +8162,11 @@ class DescribeNodeConfigurationOptionsInput(_SerdeShape):
     action_type: str | None = ...
     """
     The action type to evaluate for possible node configurations. Specify
-    \"restore-cluster\" to get configuration combinations based on an
-    existing snapshot. Specify \"recommend-node-config\" to get
-    configuration recommendations based on an existing cluster or snapshot.
-    Specify \"resize-cluster\" to get configuration combinations for elastic
-    resize based on an existing cluster.
+    "restore-cluster" to get configuration combinations based on an existing
+    snapshot. Specify "recommend-node-config" to get configuration
+    recommendations based on an existing cluster or snapshot. Specify
+    "resize-cluster" to get configuration combinations for elastic resize
+    based on an existing cluster.
     """
     cluster_identifier: str | None = ...
     """
@@ -8384,11 +8220,11 @@ class DescribeNodeConfigurationOptionsInputDict(TypedDict, total=False):
     action_type: str | None
     """
     The action type to evaluate for possible node configurations. Specify
-    \"restore-cluster\" to get configuration combinations based on an
-    existing snapshot. Specify \"recommend-node-config\" to get
-    configuration recommendations based on an existing cluster or snapshot.
-    Specify \"resize-cluster\" to get configuration combinations for elastic
-    resize based on an existing cluster.
+    "restore-cluster" to get configuration combinations based on an existing
+    snapshot. Specify "recommend-node-config" to get configuration
+    recommendations based on an existing cluster or snapshot. Specify
+    "resize-cluster" to get configuration combinations for elastic resize
+    based on an existing cluster.
     """
     cluster_identifier: str | None
     """
@@ -8464,7 +8300,7 @@ class DescribeNodeConfigurationOptionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeOrderableClusterOptionsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeOrderableClusterOptionsInput structure."""
 
     cluster_version: str | None = ...
     """
@@ -8866,7 +8702,7 @@ class DescribeReservedNodeExchangeStatusOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeReservedNodeOfferingsInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeReservedNodeOfferingsInput structure."""
 
     reserved_node_offering_id: str | None = ...
     """The unique identifier for the offering."""
@@ -8921,7 +8757,7 @@ class DescribeReservedNodeOfferingsInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeReservedNodeOfferingsOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeReservedNodeOfferingsOutput structure."""
 
     marker: str | None = ...
     """

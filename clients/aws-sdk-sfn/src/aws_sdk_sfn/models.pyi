@@ -13,6 +13,235 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ActivityAlreadyExists",
+    "ActivityDoesNotExist",
+    "ActivityFailedEventDetails",
+    "ActivityLimitExceeded",
+    "ActivityListItem",
+    "ActivityScheduleFailedEventDetails",
+    "ActivityScheduledEventDetails",
+    "ActivityStartedEventDetails",
+    "ActivitySucceededEventDetails",
+    "ActivityTimedOutEventDetails",
+    "ActivityWorkerLimitExceeded",
+    "AssignedVariablesDetails",
+    "BillingDetails",
+    "CREATE_ACTIVITY",
+    "CREATE_STATE_MACHINE",
+    "CREATE_STATE_MACHINE_ALIAS",
+    "CloudWatchEventsExecutionDataDetails",
+    "CloudWatchLogsLogGroup",
+    "ConflictException",
+    "CreateActivityInput",
+    "CreateActivityOutput",
+    "CreateStateMachineAliasInput",
+    "CreateStateMachineAliasOutput",
+    "CreateStateMachineInput",
+    "CreateStateMachineOutput",
+    "DELETE_ACTIVITY",
+    "DELETE_STATE_MACHINE",
+    "DELETE_STATE_MACHINE_ALIAS",
+    "DELETE_STATE_MACHINE_VERSION",
+    "DESCRIBE_ACTIVITY",
+    "DESCRIBE_EXECUTION",
+    "DESCRIBE_MAP_RUN",
+    "DESCRIBE_STATE_MACHINE",
+    "DESCRIBE_STATE_MACHINE_ALIAS",
+    "DESCRIBE_STATE_MACHINE_FOR_EXECUTION",
+    "DeleteActivityInput",
+    "DeleteActivityOutput",
+    "DeleteStateMachineAliasInput",
+    "DeleteStateMachineAliasOutput",
+    "DeleteStateMachineInput",
+    "DeleteStateMachineOutput",
+    "DeleteStateMachineVersionInput",
+    "DeleteStateMachineVersionOutput",
+    "DescribeActivityInput",
+    "DescribeActivityOutput",
+    "DescribeExecutionInput",
+    "DescribeExecutionOutput",
+    "DescribeMapRunInput",
+    "DescribeMapRunOutput",
+    "DescribeStateMachineAliasInput",
+    "DescribeStateMachineAliasOutput",
+    "DescribeStateMachineForExecutionInput",
+    "DescribeStateMachineForExecutionOutput",
+    "DescribeStateMachineInput",
+    "DescribeStateMachineOutput",
+    "EncryptionConfiguration",
+    "EncryptionType",
+    "EvaluationFailedEventDetails",
+    "ExecutionAbortedEventDetails",
+    "ExecutionAlreadyExists",
+    "ExecutionDoesNotExist",
+    "ExecutionFailedEventDetails",
+    "ExecutionLimitExceeded",
+    "ExecutionListItem",
+    "ExecutionNotRedrivable",
+    "ExecutionRedriveFilter",
+    "ExecutionRedriveStatus",
+    "ExecutionRedrivenEventDetails",
+    "ExecutionStartedEventDetails",
+    "ExecutionStatus",
+    "ExecutionSucceededEventDetails",
+    "ExecutionTimedOutEventDetails",
+    "GET_ACTIVITY_TASK",
+    "GET_EXECUTION_HISTORY",
+    "GetActivityTaskInput",
+    "GetActivityTaskOutput",
+    "GetExecutionHistoryInput",
+    "GetExecutionHistoryOutput",
+    "HistoryEvent",
+    "HistoryEventExecutionDataDetails",
+    "HistoryEventType",
+    "IncludedData",
+    "InspectionData",
+    "InspectionDataRequest",
+    "InspectionDataResponse",
+    "InspectionErrorDetails",
+    "InspectionLevel",
+    "InvalidArn",
+    "InvalidDefinition",
+    "InvalidEncryptionConfiguration",
+    "InvalidExecutionInput",
+    "InvalidLoggingConfiguration",
+    "InvalidName",
+    "InvalidOutput",
+    "InvalidToken",
+    "InvalidTracingConfiguration",
+    "KmsAccessDeniedException",
+    "KmsInvalidStateException",
+    "KmsKeyState",
+    "KmsThrottlingException",
+    "LIST_ACTIVITIES",
+    "LIST_EXECUTIONS",
+    "LIST_MAP_RUNS",
+    "LIST_STATE_MACHINES",
+    "LIST_STATE_MACHINE_ALIASES",
+    "LIST_STATE_MACHINE_VERSIONS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LambdaFunctionFailedEventDetails",
+    "LambdaFunctionScheduleFailedEventDetails",
+    "LambdaFunctionScheduledEventDetails",
+    "LambdaFunctionStartFailedEventDetails",
+    "LambdaFunctionSucceededEventDetails",
+    "LambdaFunctionTimedOutEventDetails",
+    "ListActivitiesInput",
+    "ListActivitiesOutput",
+    "ListExecutionsInput",
+    "ListExecutionsOutput",
+    "ListMapRunsInput",
+    "ListMapRunsOutput",
+    "ListStateMachineAliasesInput",
+    "ListStateMachineAliasesOutput",
+    "ListStateMachineVersionsInput",
+    "ListStateMachineVersionsOutput",
+    "ListStateMachinesInput",
+    "ListStateMachinesOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LogDestination",
+    "LogLevel",
+    "LoggingConfiguration",
+    "MapIterationEventDetails",
+    "MapRunExecutionCounts",
+    "MapRunFailedEventDetails",
+    "MapRunItemCounts",
+    "MapRunListItem",
+    "MapRunRedrivenEventDetails",
+    "MapRunStartedEventDetails",
+    "MapRunStatus",
+    "MapStateStartedEventDetails",
+    "MissingRequiredParameter",
+    "MockErrorOutput",
+    "MockInput",
+    "MockResponseValidationMode",
+    "PUBLISH_STATE_MACHINE_VERSION",
+    "PublishStateMachineVersionInput",
+    "PublishStateMachineVersionOutput",
+    "REDRIVE_EXECUTION",
+    "RedriveExecutionInput",
+    "RedriveExecutionOutput",
+    "ResourceNotFound",
+    "RoutingConfigurationListItem",
+    "SEND_TASK_FAILURE",
+    "SEND_TASK_HEARTBEAT",
+    "SEND_TASK_SUCCESS",
+    "START_EXECUTION",
+    "START_SYNC_EXECUTION",
+    "STOP_EXECUTION",
+    "SendTaskFailureInput",
+    "SendTaskFailureOutput",
+    "SendTaskHeartbeatInput",
+    "SendTaskHeartbeatOutput",
+    "SendTaskSuccessInput",
+    "SendTaskSuccessOutput",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "StartExecutionInput",
+    "StartExecutionOutput",
+    "StartSyncExecutionInput",
+    "StartSyncExecutionOutput",
+    "StateEnteredEventDetails",
+    "StateExitedEventDetails",
+    "StateMachineAliasListItem",
+    "StateMachineAlreadyExists",
+    "StateMachineDeleting",
+    "StateMachineDoesNotExist",
+    "StateMachineLimitExceeded",
+    "StateMachineListItem",
+    "StateMachineStatus",
+    "StateMachineType",
+    "StateMachineTypeNotSupported",
+    "StateMachineVersionListItem",
+    "StopExecutionInput",
+    "StopExecutionOutput",
+    "SyncExecutionStatus",
+    "TAG_RESOURCE",
+    "TEST_STATE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TaskCredentials",
+    "TaskDoesNotExist",
+    "TaskFailedEventDetails",
+    "TaskScheduledEventDetails",
+    "TaskStartFailedEventDetails",
+    "TaskStartedEventDetails",
+    "TaskSubmitFailedEventDetails",
+    "TaskSubmittedEventDetails",
+    "TaskSucceededEventDetails",
+    "TaskTimedOut",
+    "TaskTimedOutEventDetails",
+    "TestExecutionStatus",
+    "TestStateConfiguration",
+    "TestStateInput",
+    "TestStateOutput",
+    "TooManyTags",
+    "TracingConfiguration",
+    "UNTAG_RESOURCE",
+    "UPDATE_MAP_RUN",
+    "UPDATE_STATE_MACHINE",
+    "UPDATE_STATE_MACHINE_ALIAS",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateMapRunInput",
+    "UpdateMapRunOutput",
+    "UpdateStateMachineAliasInput",
+    "UpdateStateMachineAliasOutput",
+    "UpdateStateMachineInput",
+    "UpdateStateMachineOutput",
+    "VALIDATE_STATE_MACHINE_DEFINITION",
+    "ValidateStateMachineDefinitionDiagnostic",
+    "ValidateStateMachineDefinitionInput",
+    "ValidateStateMachineDefinitionOutput",
+    "ValidateStateMachineDefinitionResultCode",
+    "ValidateStateMachineDefinitionSeverity",
+    "ValidationException",
+    "ValidationExceptionReason",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -88,17 +317,11 @@ class ActivityListItem(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -224,7 +447,7 @@ class CloudWatchEventsExecutionDataDetails(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CloudWatchLogsLogGroup(_SerdeShape):
-    """"""
+    """Dataclass for CloudWatchLogsLogGroup structure."""
 
     log_group_arn: str | None = ...
     """
@@ -272,17 +495,11 @@ class CreateActivityInput(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -316,17 +533,11 @@ class CreateActivityInputDict(TypedDict, total=False):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -377,8 +588,8 @@ class CreateStateMachineAliasInput(_SerdeShape):
     """
     The name of the state machine alias.
 
-    To avoid conflict with version ARNs, don't use an integer in the name
-    of the alias.
+    To avoid conflict with version ARNs, don't use an integer in the name of
+    the alias.
     """
     routing_configuration: list[RoutingConfigurationListItem] | None = ...
     """
@@ -399,8 +610,8 @@ class CreateStateMachineAliasInputDict(TypedDict, total=False):
     """
     The name of the state machine alias.
 
-    To avoid conflict with version ARNs, don't use an integer in the name
-    of the alias.
+    To avoid conflict with version ARNs, don't use an integer in the name of
+    the alias.
     """
     routing_configuration: Required[
         Sequence[RoutingConfigurationListItem | RoutingConfigurationListItemDict]
@@ -444,17 +655,11 @@ class CreateStateMachineInput(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -483,8 +688,9 @@ class CreateStateMachineInput(_SerdeShape):
     logged.
 
     Note:
-        By default, the `level` is set to `OFF`. For more information see [Log
-        Levels](https://docs.aws.amazon.com/step-functions/latest/dg/cloudwatch-log-level.html)
+        By default, the `level` is set to `OFF`. For more information see
+        [Log
+    Levels](https://docs.aws.amazon.com/step-functions/latest/dg/cloudwatch-log-level.html)
         in the Step Functions User Guide.
     """
     tags: list[Tag] | None = ...
@@ -528,17 +734,11 @@ class CreateStateMachineInputDict(TypedDict, total=False):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -567,8 +767,9 @@ class CreateStateMachineInputDict(TypedDict, total=False):
     logged.
 
     Note:
-        By default, the `level` is set to `OFF`. For more information see [Log
-        Levels](https://docs.aws.amazon.com/step-functions/latest/dg/cloudwatch-log-level.html)
+        By default, the `level` is set to `OFF`. For more information see
+        [Log
+    Levels](https://docs.aws.amazon.com/step-functions/latest/dg/cloudwatch-log-level.html)
         in the Step Functions User Guide.
     """
     tags: Sequence[Tag | TagDict] | None
@@ -755,17 +956,11 @@ class DescribeActivityOutput(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -827,17 +1022,11 @@ class DescribeExecutionOutput(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -874,12 +1063,12 @@ class DescribeExecutionOutput(_SerdeShape):
 
     Note:
         For X-Ray traces, all Amazon Web Services services use the
-        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is the
-        preferred mechanism to identify a trace. `StartExecution` and
-        `StartSyncExecution` API operations can also use `traceHeader` from the
-        body of the request payload. If **both** sources are provided, Step
-        Functions will use the **header value** (preferred) over the value in
-        the request body.
+        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is
+        the preferred mechanism to identify a trace. `StartExecution` and
+        `StartSyncExecution` API operations can also use `traceHeader` from
+        the body of the request payload. If **both** sources are provided,
+        Step Functions will use the **header value** (preferred) over the
+        value in the request body.
     """
     map_run_arn: str | None = ...
     """
@@ -944,7 +1133,7 @@ class DescribeExecutionOutput(_SerdeShape):
 
       You can redrive failed or timed out `EXPRESS` workflows *only if*
       they're a part of a Map Run. When you
-      [redrive](https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html)
+    [redrive](https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html)
       the Map Run, these workflows are restarted using the StartExecution
       API action.
     """
@@ -958,17 +1147,11 @@ class DescribeExecutionOutput(_SerdeShape):
       include one of the following reasons:
 
       - `State machine is in DELETING status`.
-
       - `Execution is RUNNING and cannot be redriven`.
-
       - `Execution is SUCCEEDED and cannot be redriven`.
-
       - `Execution was started before the launch of RedriveExecution`.
-
       - `Execution history event limit exceeded`.
-
       - `Execution has exceeded the max execution time`.
-
       - `Execution redrivable period exceeded`.
 
     - For a Distributed Map that includes child workflows of type `EXPRESS`,
@@ -1231,9 +1414,9 @@ class DescribeStateMachineInput(_SerdeShape):
     Note:
         When calling a labelled ARN for an encrypted state machine, the
         `includedData = METADATA_ONLY` parameter will not apply because Step
-        Functions needs to decrypt the entire state machine definition to get
-        the Distributed Map state's definition. In this case, the API caller
-        needs to have `kms:Decrypt` permission.
+        Functions needs to decrypt the entire state machine definition to
+        get the Distributed Map state’s definition. In this case, the API
+        caller needs to have `kms:Decrypt` permission.
     """
 
 class DescribeStateMachineInputDict(TypedDict, total=False):
@@ -1259,9 +1442,9 @@ class DescribeStateMachineInputDict(TypedDict, total=False):
     Note:
         When calling a labelled ARN for an encrypted state machine, the
         `includedData = METADATA_ONLY` parameter will not apply because Step
-        Functions needs to decrypt the entire state machine definition to get
-        the Distributed Map state's definition. In this case, the API caller
-        needs to have `kms:Decrypt` permission.
+        Functions needs to decrypt the entire state machine definition to
+        get the Distributed Map state’s definition. In this case, the API
+        caller needs to have `kms:Decrypt` permission.
     """
 
 @dataclass(kw_only=True)
@@ -1284,17 +1467,11 @@ class DescribeStateMachineOutput(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -1379,10 +1556,11 @@ class EncryptionConfiguration(_SerdeShape):
     will be encrypted with the key applied to the Activity.
 
     Note:
-        Step Functions automatically enables encryption at rest using Amazon Web
-        Services owned keys at no charge. However, KMS charges apply when using
-        a customer managed key. For more information about pricing, see [Key
-        Management Service pricing](https://aws.amazon.com/kms/pricing/).
+        Step Functions automatically enables encryption at rest using Amazon
+        Web Services owned keys at no charge. However, KMS charges apply
+        when using a customer managed key. For more information about
+        pricing, see [Key Management Service
+        pricing](https://aws.amazon.com/kms/pricing/).
 
     For more information on KMS, see [What is Key Management
     Service?](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)
@@ -1462,7 +1640,8 @@ class ExecutionAlreadyExists(ServiceError, _SerdeShape):
     `input`).
 
     Note:
-        Executions with the same `name` and `input` are considered idempotent.
+        Executions with the same `name` and `input` are considered
+        idempotent.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -1527,17 +1706,11 @@ class ExecutionListItem(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -3027,7 +3200,7 @@ class ListTagsForResourceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class LogDestination(_SerdeShape):
-    """"""
+    """Dataclass for LogDestination structure."""
 
     cloud_watch_logs_log_group: CloudWatchLogsLogGroup | None = ...
     """
@@ -3097,7 +3270,7 @@ class MapIterationEventDetails(_SerdeShape):
     """Contains details about an iteration of a Map state."""
 
     name: str | None = ...
-    """The name of the iteration's parent Map state."""
+    """The name of the iteration’s parent Map state."""
     index: int | None = ...
     """The index of the array belonging to the Map state iteration."""
 
@@ -3359,9 +3532,7 @@ class MockInput(_SerdeShape):
 
     - `STRICT`: All required fields must be present, and all present fields
       must conform to the API's schema.
-
     - `PRESENT`: All present fields must conform to the API's schema.
-
     - `NONE`: No validation is performed.
 
     If no value is specified, the default value is `STRICT`.
@@ -3385,9 +3556,7 @@ class MockInputDict(TypedDict, total=False):
 
     - `STRICT`: All required fields must be present, and all present fields
       must conform to the API's schema.
-
     - `PRESENT`: All present fields must conform to the API's schema.
-
     - `NONE`: No validation is performed.
 
     If no value is specified, the default value is `STRICT`.
@@ -3415,10 +3584,11 @@ class PublishStateMachineVersionInput(_SerdeShape):
     `ConflictException`.
 
     Note:
-        To specify an initial revision ID for a state machine with no revision
-        ID assigned, specify the string `INITIAL` for the `revisionId`
-        parameter. For example, you can specify a `revisionID` of `INITIAL` when
-        you create a state machine using the CreateStateMachine API action.
+        To specify an initial revision ID for a state machine with no
+        revision ID assigned, specify the string `INITIAL` for the
+        `revisionId` parameter. For example, you can specify a `revisionID`
+        of `INITIAL` when you create a state machine using the
+        CreateStateMachine API action.
     """
     description: str | None = ...
     """An optional description of the state machine version."""
@@ -3439,10 +3609,11 @@ class PublishStateMachineVersionInputDict(TypedDict, total=False):
     `ConflictException`.
 
     Note:
-        To specify an initial revision ID for a state machine with no revision
-        ID assigned, specify the string `INITIAL` for the `revisionId`
-        parameter. For example, you can specify a `revisionID` of `INITIAL` when
-        you create a state machine using the CreateStateMachine API action.
+        To specify an initial revision ID for a state machine with no
+        revision ID assigned, specify the string `INITIAL` for the
+        `revisionId` parameter. For example, you can specify a `revisionID`
+        of `INITIAL` when you create a state machine using the
+        CreateStateMachine API action.
     """
     description: str | None
     """An optional description of the state machine version."""
@@ -3475,7 +3646,7 @@ class RedriveExecutionInput(_SerdeShape):
     client_token: str | None = ...
     """
     A unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. If you don't specify a client token, the
+    idempotency of the request. If you don’t specify a client token, the
     Amazon Web Services SDK automatically generates a client token and uses
     it for the request to ensure idempotency. The API will return idempotent
     responses for the last 10 client tokens used to successfully redrive the
@@ -3493,7 +3664,7 @@ class RedriveExecutionInputDict(TypedDict, total=False):
     client_token: str | None
     """
     A unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the request. If you don't specify a client token, the
+    idempotency of the request. If you don’t specify a client token, the
     Amazon Web Services SDK automatically generates a client token and uses
     it for the request to ensure idempotency. The API will return idempotent
     responses for the last 10 client tokens used to successfully redrive the
@@ -3727,31 +3898,31 @@ class StartExecutionInput(_SerdeShape):
 
     The `stateMachineArn` parameter accepts one of the following inputs:
 
-    - **An unqualified state machine ARN** -- Refers to a state machine ARN
+    - **An unqualified state machine ARN** – Refers to a state machine ARN
       that isn't qualified with a version or alias ARN. The following is an
       example of an unqualified state machine ARN.
 
-      `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<mystatemachine>`{=html}
+    `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine>`
 
       Step Functions doesn't associate state machine executions that you
       start with an unqualified ARN with a version. This is true even if
       that version uses the same revision that the execution used.
 
-    - **A state machine version ARN** -- Refers to a version ARN, which is a
+    - **A state machine version ARN** – Refers to a version ARN, which is a
       combination of state machine ARN and the version number separated by a
       colon (:). The following is an example of the ARN for version 10.
 
-      `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<mystatemachine>`{=html}`:10`
+    `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine>:10`
 
       Step Functions doesn't associate executions that you start with a
       version ARN with any aliases that point to that version.
 
-    - **A state machine alias ARN** -- Refers to an alias ARN, which is a
+    - **A state machine alias ARN** – Refers to an alias ARN, which is a
       combination of state machine ARN and the alias name separated by a
       colon (:). The following is an example of the ARN for an alias named
       `PROD`.
 
-      `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<prod>`{=html}
+    `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine:PROD>`
 
       Step Functions associates executions that you start with an alias ARN
       with that alias and the state machine version used for that execution.
@@ -3774,17 +3945,11 @@ class StartExecutionInput(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -3811,12 +3976,12 @@ class StartExecutionInput(_SerdeShape):
 
     Note:
         For X-Ray traces, all Amazon Web Services services use the
-        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is the
-        preferred mechanism to identify a trace. `StartExecution` and
-        `StartSyncExecution` API operations can also use `traceHeader` from the
-        body of the request payload. If **both** sources are provided, Step
-        Functions will use the **header value** (preferred) over the value in
-        the request body.
+        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is
+        the preferred mechanism to identify a trace. `StartExecution` and
+        `StartSyncExecution` API operations can also use `traceHeader` from
+        the body of the request payload. If **both** sources are provided,
+        Step Functions will use the **header value** (preferred) over the
+        value in the request body.
     """
 
 class StartExecutionInputDict(TypedDict, total=False):
@@ -3828,31 +3993,31 @@ class StartExecutionInputDict(TypedDict, total=False):
 
     The `stateMachineArn` parameter accepts one of the following inputs:
 
-    - **An unqualified state machine ARN** -- Refers to a state machine ARN
+    - **An unqualified state machine ARN** – Refers to a state machine ARN
       that isn't qualified with a version or alias ARN. The following is an
       example of an unqualified state machine ARN.
 
-      `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<mystatemachine>`{=html}
+    `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine>`
 
       Step Functions doesn't associate state machine executions that you
       start with an unqualified ARN with a version. This is true even if
       that version uses the same revision that the execution used.
 
-    - **A state machine version ARN** -- Refers to a version ARN, which is a
+    - **A state machine version ARN** – Refers to a version ARN, which is a
       combination of state machine ARN and the version number separated by a
       colon (:). The following is an example of the ARN for version 10.
 
-      `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<mystatemachine>`{=html}`:10`
+    `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine>:10`
 
       Step Functions doesn't associate executions that you start with a
       version ARN with any aliases that point to that version.
 
-    - **A state machine alias ARN** -- Refers to an alias ARN, which is a
+    - **A state machine alias ARN** – Refers to an alias ARN, which is a
       combination of state machine ARN and the alias name separated by a
       colon (:). The following is an example of the ARN for an alias named
       `PROD`.
 
-      `arn:``<partition>`{=html}`:states:``<region>`{=html}`:``<account-id>`{=html}`:stateMachine:``<prod>`{=html}
+    `arn:<partition>:states:<region>:<account-id>:stateMachine:<myStateMachine:PROD>`
 
       Step Functions associates executions that you start with an alias ARN
       with that alias and the state machine version used for that execution.
@@ -3875,17 +4040,11 @@ class StartExecutionInputDict(TypedDict, total=False):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -3912,12 +4071,12 @@ class StartExecutionInputDict(TypedDict, total=False):
 
     Note:
         For X-Ray traces, all Amazon Web Services services use the
-        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is the
-        preferred mechanism to identify a trace. `StartExecution` and
-        `StartSyncExecution` API operations can also use `traceHeader` from the
-        body of the request payload. If **both** sources are provided, Step
-        Functions will use the **header value** (preferred) over the value in
-        the request body.
+        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is
+        the preferred mechanism to identify a trace. `StartExecution` and
+        `StartSyncExecution` API operations can also use `traceHeader` from
+        the body of the request payload. If **both** sources are provided,
+        Step Functions will use the **header value** (preferred) over the
+        value in the request body.
     """
 
 @dataclass(kw_only=True)
@@ -3965,12 +4124,12 @@ class StartSyncExecutionInput(_SerdeShape):
 
     Note:
         For X-Ray traces, all Amazon Web Services services use the
-        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is the
-        preferred mechanism to identify a trace. `StartExecution` and
-        `StartSyncExecution` API operations can also use `traceHeader` from the
-        body of the request payload. If **both** sources are provided, Step
-        Functions will use the **header value** (preferred) over the value in
-        the request body.
+        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is
+        the preferred mechanism to identify a trace. `StartExecution` and
+        `StartSyncExecution` API operations can also use `traceHeader` from
+        the body of the request payload. If **both** sources are provided,
+        Step Functions will use the **header value** (preferred) over the
+        value in the request body.
     """
     included_data: str | None = ...
     """
@@ -4008,12 +4167,12 @@ class StartSyncExecutionInputDict(TypedDict, total=False):
 
     Note:
         For X-Ray traces, all Amazon Web Services services use the
-        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is the
-        preferred mechanism to identify a trace. `StartExecution` and
-        `StartSyncExecution` API operations can also use `traceHeader` from the
-        body of the request payload. If **both** sources are provided, Step
-        Functions will use the **header value** (preferred) over the value in
-        the request body.
+        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is
+        the preferred mechanism to identify a trace. `StartExecution` and
+        `StartSyncExecution` API operations can also use `traceHeader` from
+        the body of the request payload. If **both** sources are provided,
+        Step Functions will use the **header value** (preferred) over the
+        value in the request body.
     """
     included_data: str | None
     """
@@ -4068,12 +4227,12 @@ class StartSyncExecutionOutput(_SerdeShape):
 
     Note:
         For X-Ray traces, all Amazon Web Services services use the
-        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is the
-        preferred mechanism to identify a trace. `StartExecution` and
-        `StartSyncExecution` API operations can also use `traceHeader` from the
-        body of the request payload. If **both** sources are provided, Step
-        Functions will use the **header value** (preferred) over the value in
-        the request body.
+        `X-Amzn-Trace-Id` header from the HTTP request. Using the header is
+        the preferred mechanism to identify a trace. `StartExecution` and
+        `StartSyncExecution` API operations can also use `traceHeader` from
+        the body of the request payload. If **both** sources are provided,
+        Step Functions will use the **header value** (preferred) over the
+        value in the request body.
     """
     billing_details: BillingDetails | None = ...
     """
@@ -4114,17 +4273,11 @@ class StateExitedEventDetails(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
@@ -4222,24 +4375,17 @@ class StateMachineListItem(_SerdeShape):
     A name must *not* contain:
 
     - white space
-
     - brackets `< > { } [ ]`
-
     - wildcard characters `? *`
-
-    - special characters `` " # % \\ ^ | ~ ` $ & , ; : / ``
-
+    - special characters ``" # % \\ ^ | ~ ` $ & , ; : /``
     - control characters (`U+0000-001F`, `U+007F-009F`, `U+FFFE-FFFF`)
-
     - surrogates (`U+D800-DFFF`)
-
     - invalid characters (` U+10FFFF`)
 
     To enable logging with CloudWatch Logs, the name should only contain
     0-9, A-Z, a-z, - and _.
     """
     type: str
-    """"""
     creation_date: datetime
     """The date the state machine is created."""
 
@@ -4630,10 +4776,8 @@ class TestStateInput(_SerdeShape):
 
     - `INFO`: Shows the final state output. By default, Step Functions sets
       `inspectionLevel` to `INFO` if you don't specify a level.
-
     - `DEBUG`: Shows the final state output along with the input and output
       data processing result.
-
     - `TRACE`: Shows the HTTP request and response for an HTTP Task. This
       level also shows the final state output along with the input and
       output data processing result.
@@ -4708,10 +4852,8 @@ class TestStateInputDict(TypedDict, total=False):
 
     - `INFO`: Shows the final state output. By default, Step Functions sets
       `inspectionLevel` to `INFO` if you don't specify a level.
-
     - `DEBUG`: Shows the final state output along with the input and output
       data processing result.
-
     - `TRACE`: Shows the HTTP request and response for an HTTP Task. This
       level also shows the final state output along with the input and
       output data processing result.
@@ -5042,8 +5184,7 @@ class UpdateStateMachineOutput(_SerdeShape):
     """
     The Amazon Resource Name (ARN) of the published state machine version.
 
-    If the `publish` parameter isn't set to `true`, this field returns
-    null.
+    If the `publish` parameter isn't set to `true`, this field returns null.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -5062,11 +5203,12 @@ class ValidateStateMachineDefinitionDiagnostic(_SerdeShape):
 
     Note:
         The
-        [ValidateStateMachineDefinitionlAPI](https://docs.aws.amazon.com/step-functions/latest/apireference/API_ValidateStateMachineDefinition.html)
+    [ValidateStateMachineDefinitionlAPI](https://docs.aws.amazon.com/step-functions/latest/apireference/API_ValidateStateMachineDefinition.html)
         might add new diagnostics in the future, adjust diagnostic codes, or
-        change the message wording. Your automated processes should only rely on
-        the value of the **result** field value (OK, FAIL). Do **not** rely on
-        the exact order, count, or wording of diagnostic messages.
+        change the message wording. Your automated processes should only
+        rely on the value of the **result** field value (OK, FAIL). Do
+        **not** rely on the exact order, count, or wording of diagnostic
+        messages.
 
     **List of warning codes**
 
@@ -5140,7 +5282,7 @@ class ValidateStateMachineDefinitionDiagnostic(_SerdeShape):
 
     MISSING_TRANSITION_TARGET
 
-    :   The value of \"Next\" field doesn't match a known state name.
+    :   The value of "Next" field doesn't match a known state name.
 
     TOO_DEEPLY_NESTED
 
@@ -5164,7 +5306,7 @@ class ValidateStateMachineDefinitionDiagnostic(_SerdeShape):
     Location of the issue in the state machine, if available.
 
     For errors specific to a field, the location could be in the format:
-    `/States/``<statename>`{=html}`/``<fieldname>`{=html}, for example:
+    `/States/<StateName>/<FieldName>`, for example:
     `/States/FailState/ErrorPath`.
     """
 

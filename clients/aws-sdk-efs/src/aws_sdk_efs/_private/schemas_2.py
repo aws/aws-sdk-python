@@ -44,7 +44,6 @@ _CTre = "CreationTime"
 _NOMT = "NumberOfMountTargets"
 _SIB = "SizeInBytes"
 _FSP = "FileSystemProtection"
-_sL = "smithy.api#httpLabel"
 _IA = "IpAddress"
 _IAp = "Ipv6Address"
 _SGec = "SecurityGroups"
@@ -171,8 +170,7 @@ _UFSPO = "UpdateFileSystemProtectionOutput"
 _cFSPDo = "com.amazonaws.efs#FileSystemProtectionDescription"
 _UFSP = "UpdateFileSystemProtection"
 _Mv = "MagnolioAPIService_v20150201"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 DESCRIBE_LIFECYCLE_CONFIGURATION_INPUT: StaticSchema = (
@@ -1006,8 +1004,7 @@ MAGNOLIO_API_SERVICE_V20150201: StaticSchema = (
     n0,
     _Mv,
     {
-        _aw: MappingProxyType({"name": "elasticfilesystem"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "EFS",
                 "arnNamespace": "elasticfilesystem",

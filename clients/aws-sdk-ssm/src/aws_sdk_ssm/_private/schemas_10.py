@@ -11,8 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
-_smi = "smithy.api#sensitive"
 _sV = "smithy.api#enumValue"
 _m = "member"
 _sN = "smithy.api#xmlName"
@@ -838,7 +836,7 @@ INVALID_KEY_ID: StaticSchema = (
     18,
     n0,
     _IKI,
-    {_s: _c, _aQE: MappingProxyType({"code": "InvalidKeyId", "httpResponseCode": 400})},
+    {_aQE: MappingProxyType({"code": "InvalidKeyId", "httpResponseCode": 400}), _s: _c},
     (_me,),
     ((lambda: schemas.STRING, 0),),
 )
@@ -848,10 +846,10 @@ PARAMETER_VERSION_NOT_FOUND: StaticSchema = (
     n0,
     _PVNF,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ParameterVersionNotFound", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1228,10 +1226,10 @@ SERVICE_SETTING_NOT_FOUND: StaticSchema = (
     n0,
     _SSNF,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ServiceSettingNotFound", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),

@@ -140,8 +140,6 @@ _MCSo = "ModelCardStatus"
 _MCN = "ModelCardName"
 _MCAo = "ModelCardArn"
 _MCV = "ModelCardVersion"
-_MCEJN = "ModelCardExportJobName"
-_MCEJA = "ModelCardExportJobArn"
 _TSU = "TrackingServerUrl"
 _RIec = "RecommendationId"
 _DRe = "DeploymentRecommendation"
@@ -158,6 +156,7 @@ _MVCSL = "ModelVariantConfigSummaryList"
 _IESn = "InferenceExperimentStatus"
 _CANCELLED = "CANCELLED"
 _Can = "Cancelled"
+_IESR = "InferenceExperimentStatusReason"
 _SRta = "StatusReason"
 _CTompl = "CompletionTime"
 _DIRJI = "DescribeInferenceRecommendationsJobInput"
@@ -311,14 +310,6 @@ _DCelete = "DeleteCompleted"
 _DMCOe = "DescribeModelCardOutput"
 _cDMCRom = "com.amazonaws.sagemaker#DescribeModelCardResponse"
 _DMCe = "DescribeModelCard"
-_DMCEJI = "DescribeModelCardExportJobInput"
-_cDMCEJR = "com.amazonaws.sagemaker#DescribeModelCardExportJobRequest"
-_DMCEJO = "DescribeModelCardExportJobOutput"
-_cDMCEJRo = "com.amazonaws.sagemaker#DescribeModelCardExportJobResponse"
-_CAreate = "CreatedAt"
-_LMA = "LastModifiedAt"
-_EAxp = "ExportArtifacts"
-_DMCEJ = "DescribeModelCardExportJob"
 
 ENDPOINT_METADATA: StaticSchema = (
     18,
@@ -398,6 +389,8 @@ INFERENCE_EXPERIMENT_STATUS: StaticSchema = (
         (-1, {_sV: _Can}),
     ),
 )
+
+INFERENCE_EXPERIMENT_STATUS_REASON: StaticSchema = (3, n0, _IESR, 0)
 
 DESCRIBE_INFERENCE_RECOMMENDATIONS_JOB_INPUT: StaticSchema = (
     18,
@@ -1337,43 +1330,4 @@ MODEL_CARD_PROCESSING_STATUS: StaticSchema = (
         (-1, {_sV: _DCelete}),
         (-1, {_sV: _DFel}),
     ),
-)
-
-DESCRIBE_MODEL_CARD_EXPORT_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DMCEJI,
-    {_sSI: _cDMCEJR, _sm: None},
-    (_MCEJA,),
-    ((lambda: schemas.MODEL_CARD_EXPORT_JOB_ARN, {_sO: None, _s: None}),),
-)
-
-DESCRIBE_MODEL_CARD_EXPORT_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DMCEJO,
-    {_sSI: _cDMCEJRo, _smi: None},
-    (_MCEJN, _MCEJA, _S, _MCN, _MCV, _OCu, _CAreate, _LMA, _FR, _EAxp),
-    (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_CARD_EXPORT_JOB_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_CARD_EXPORT_JOB_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.INTEGER, {_sO: None, _s: None}),
-        (lambda: schemas.MODEL_CARD_EXPORT_OUTPUT_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.FAILURE_REASON, 0),
-        (lambda: schemas.MODEL_CARD_EXPORT_ARTIFACTS, 0),
-    ),
-)
-
-DESCRIBE_MODEL_CARD_EXPORT_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _DMCEJ,
-    0,
-    DESCRIBE_MODEL_CARD_EXPORT_JOB_INPUT,
-    DESCRIBE_MODEL_CARD_EXPORT_JOB_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
 )

@@ -253,25 +253,21 @@ class RDSClient(AwsClient[RDSConfig]):
     **Amazon RDS API Reference**
 
     - For the alphabetical list of API actions, see [API
-      Actions](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_Operations.html).
-
+    Actions](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_Operations.html).
     - For the alphabetical list of data types, see [Data
-      Types](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_Types.html).
-
+    Types](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_Types.html).
     - For a list of common query parameters, see [Common
-      Parameters](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/CommonParameters.html).
-
+    Parameters](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/CommonParameters.html).
     - For descriptions of the error codes, see [Common
-      Errors](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/CommonErrors.html).
+    Errors](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/CommonErrors.html).
 
     **Amazon RDS User Guide**
 
     - For a summary of the Amazon RDS interfaces, see [Available RDS
-      Interfaces](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html#Welcome.Interfaces).
-
+    Interfaces](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html#Welcome.Interfaces).
     - For more information about how to use the Query API, see [Using the
       Query
-      API](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Using_the_Query_API.html).
+    API](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Using_the_Query_API.html).
     """
 
     def __init__(
@@ -396,8 +392,8 @@ class RDSClient(AwsClient[RDSConfig]):
         role with a DB instance.
 
         Note:
-            To add a role to a DB instance, the status of the DB instance must be
-            `available`.
+            To add a role to a DB instance, the status of the DB instance must
+            be `available`.
 
         This command doesn't apply to RDS Custom.
 
@@ -588,8 +584,8 @@ class RDSClient(AwsClient[RDSConfig]):
         (EC2SecurityGroupOwnerId and either EC2SecurityGroupName or
         EC2SecurityGroupId for non-VPC).
 
-        You can't authorize ingress from an EC2 security group in one Amazon
-        Web Services Region to an Amazon RDS DB instance in another. You can't
+        You can't authorize ingress from an EC2 security group in one Amazon Web
+        Services Region to an Amazon RDS DB instance in another. You can't
         authorize ingress from a VPC security group in one VPC to an Amazon RDS
         DB instance in another.
 
@@ -600,12 +596,12 @@ class RDSClient(AwsClient[RDSConfig]):
             EC2-Classic was retired on August 15, 2022. If you haven't migrated
             from EC2-Classic to a VPC, we recommend that you migrate as soon as
             possible. For more information, see [Migrate from EC2-Classic to a
-            VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
+        VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
             in the *Amazon EC2 User Guide*, the blog [EC2-Classic Networking is
-            Retiring -- Here's How to
-            Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
+            Retiring – Here’s How to
+        Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
             and [Moving a DB instance not in a VPC into a
-            VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
+        VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
             in the *Amazon RDS User Guide*.
 
         Args:
@@ -718,7 +714,6 @@ class RDSClient(AwsClient[RDSConfig]):
 
         - The reservation must be in the `active`, `assessing`, or `delayed`
           state.
-
         - The reservation must not be past its end date.
 
         Args:
@@ -807,8 +802,8 @@ class RDSClient(AwsClient[RDSConfig]):
         Copies the specified DB cluster parameter group.
 
         Note:
-            You can't copy a default DB cluster parameter group. Instead, create a
-            new custom DB cluster parameter group, which copies the default
+            You can't copy a default DB cluster parameter group. Instead, create
+            a new custom DB cluster parameter group, which copies the default
             parameters and values for the specified DB cluster parameter group
             family.
 
@@ -868,11 +863,9 @@ class RDSClient(AwsClient[RDSConfig]):
         - `KmsKeyId` - The Amazon Web Services Key Management System (Amazon Web
           Services KMS) key identifier for the key to use to encrypt the copy of
           the DB cluster snapshot in the destination Amazon Web Services Region.
-
         - `TargetDBClusterSnapshotIdentifier` - The identifier for the new copy
           of the DB cluster snapshot in the destination Amazon Web Services
           Region.
-
         - `SourceDBClusterSnapshotIdentifier` - The DB cluster snapshot
           identifier for the encrypted DB cluster snapshot to be copied. This
           identifier must be in the ARN format for the source Amazon Web
@@ -1307,21 +1300,17 @@ class RDSClient(AwsClient[RDSConfig]):
           DB instance class. The letter after `db.` gives the DB instance class
           family. For example, `db.x2g.xlarge` qualifies, and `db.z1d.xlarge`
           doesn't.
-
         - If `DBInstanceClass` is a `db.m` or `db.r` DB instance class, it must
           be from generation 7 or later. The digit after the family letter gives
           the generation. For example, `db.m7g.xlarge` qualifies, and
           `db.m5.xlarge` doesn't. A `db.c`, `db.t`, or `db.x` DB instance class
           has no generation requirement.
-
         - The reserved capacity must total at least 32 vCPUs in each
           Availability Zone. Multiply `CapacityPerAvailabilityZone` by the
           number of vCPUs of the DB instance class. The product must be 32 or
           more.
-
         - `CommitmentDuration` must be at least 14 days. For a `db.x` DB
           instance class, it must be at least 84 days.
-
         - `StartDate` must be from 5 to 120 days in the future.
 
         Therefore, a DB instance class with 2 vCPUs needs a
@@ -1334,10 +1323,11 @@ class RDSClient(AwsClient[RDSConfig]):
 
         Note:
             You can't modify a future-dated reservation before it starts. You
-            can't cancel a future-dated reservation in the `scheduled` state. You
-            can't cancel a reservation in the `active` state during its capacity
-            commitment. Therefore, you can't cancel a future-dated reservation from
-            the time that Amazon RDS schedules it until the commitment ends.
+            can't cancel a future-dated reservation in the `scheduled` state.
+            You can't cancel a reservation in the `active` state during its
+            capacity commitment. Therefore, you can't cancel a future-dated
+            reservation from the time that Amazon RDS schedules it until the
+            commitment ends.
 
         Args:
             plugins:
@@ -1612,18 +1602,19 @@ class RDSClient(AwsClient[RDSConfig]):
         DB cluster parameter group and associated settings to take effect.
 
         Warning:
-            After you create a DB cluster parameter group, you should wait at least
-            5 minutes before creating your first DB cluster that uses that DB
-            cluster parameter group as the default parameter group. This allows
-            Amazon RDS to fully complete the create action before the DB cluster
-            parameter group is used as the default for a new DB cluster. This is
-            especially important for parameters that are critical when creating the
-            default database for a DB cluster, such as the character set for the
-            default database defined by the `character_set_database` parameter. You
-            can use the *Parameter Groups* option of the [Amazon RDS
+            After you create a DB cluster parameter group, you should wait at
+            least 5 minutes before creating your first DB cluster that uses that
+            DB cluster parameter group as the default parameter group. This
+            allows Amazon RDS to fully complete the create action before the DB
+            cluster parameter group is used as the default for a new DB cluster.
+            This is especially important for parameters that are critical when
+            creating the default database for a DB cluster, such as the
+            character set for the default database defined by the
+            `character_set_database` parameter. You can use the *Parameter
+            Groups* option of the [Amazon RDS
             console](https://console.aws.amazon.com/rds/) or the
-            `DescribeDBClusterParameters` operation to verify that your DB cluster
-            parameter group has been created or modified.
+            `DescribeDBClusterParameters` operation to verify that your DB
+            cluster parameter group has been created or modified.
 
         For more information on Amazon Aurora, see [What is Amazon
         Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -1798,7 +1789,8 @@ class RDSClient(AwsClient[RDSConfig]):
         from the source DB instance or cluster, except as specified.
 
         Warning:
-            Your source DB instance or cluster must have backup retention enabled.
+            Your source DB instance or cluster must have backup retention
+            enabled.
 
         Args:
             plugins:
@@ -1990,12 +1982,12 @@ class RDSClient(AwsClient[RDSConfig]):
             EC2-Classic was retired on August 15, 2022. If you haven't migrated
             from EC2-Classic to a VPC, we recommend that you migrate as soon as
             possible. For more information, see [Migrate from EC2-Classic to a
-            VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
+        VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
             in the *Amazon EC2 User Guide*, the blog [EC2-Classic Networking is
-            Retiring -- Here's How to
-            Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
+            Retiring – Here’s How to
+        Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
             and [Moving a DB instance not in a VPC into a
-            VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
+        VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
             in the *Amazon RDS User Guide*.
 
         Args:
@@ -2522,7 +2514,6 @@ class RDSClient(AwsClient[RDSConfig]):
 
         - The CEV must not be the default for RDS Custom. If it is, change the
           default before running this command.
-
         - The CEV must not be associated with an RDS Custom DB instance, RDS
           Custom instance snapshot, or automated backup of your RDS Custom
           instance.
@@ -2530,12 +2521,12 @@ class RDSClient(AwsClient[RDSConfig]):
         Typically, deletion takes a few minutes.
 
         Note:
-            The MediaImport service that imports files from Amazon S3 to create CEVs
-            isn't integrated with Amazon Web Services CloudTrail. If you turn on
-            data logging for Amazon RDS in CloudTrail, calls to the
-            `DeleteCustomDbEngineVersion` event aren't logged. However, you might
-            see calls from the API gateway that accesses your Amazon S3 bucket.
-            These calls originate from the MediaImport service for the
+            The MediaImport service that imports files from Amazon S3 to create
+            CEVs isn't integrated with Amazon Web Services CloudTrail. If you
+            turn on data logging for Amazon RDS in CloudTrail, calls to the
+            `DeleteCustomDbEngineVersion` event aren't logged. However, you
+            might see calls from the API gateway that accesses your Amazon S3
+            bucket. These calls originate from the MediaImport service for the
             `DeleteCustomDbEngineVersion` event.
 
         For more information, see [Deleting a
@@ -2631,9 +2622,9 @@ class RDSClient(AwsClient[RDSConfig]):
         are deleted and can't be recovered. Manual DB cluster snapshots of the
         specified DB cluster are not deleted.
 
-        If you're deleting a Multi-AZ DB cluster with read replicas, all
-        cluster members are terminated and read replicas are promoted to
-        standalone instances.
+        If you're deleting a Multi-AZ DB cluster with read replicas, all cluster
+        members are terminated and read replicas are promoted to standalone
+        instances.
 
         To delete an Amazon Aurora DB cluster and all of its DB instances in a
         single call, set `DeleteDBInstances` to `true`. Otherwise, delete each
@@ -2779,8 +2770,8 @@ class RDSClient(AwsClient[RDSConfig]):
         **kwargs: _Unpack[_models.DeleteDBClusterGroupInputDict],
     ) -> DeleteDBClusterGroupOutput:
         """
-        Deletes a DB cluster group. You can't delete a DB cluster group that
-        has deletion protection enabled.
+        Deletes a DB cluster group. You can't delete a DB cluster group that has
+        deletion protection enabled.
 
         Remove all DB clusters from the DB cluster group with
         `RemoveDBClusterFromDBClusterGroup` before you delete it.
@@ -2966,7 +2957,8 @@ class RDSClient(AwsClient[RDSConfig]):
         operation is terminated.
 
         Note:
-            The DB cluster snapshot must be in the `available` state to be deleted.
+            The DB cluster snapshot must be in the `available` state to be
+            deleted.
 
         For more information on Amazon Aurora, see [What is Amazon
         Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -3035,7 +3027,6 @@ class RDSClient(AwsClient[RDSConfig]):
         true:
 
         - The DB cluster is a read replica of another Amazon Aurora DB cluster.
-
         - The DB instance is the only instance in the DB cluster.
 
         To delete a DB instance in this case, first use the
@@ -3046,10 +3037,10 @@ class RDSClient(AwsClient[RDSConfig]):
 
         Warning:
             For RDS Custom DB instances, deleting the DB instance permanently
-            deletes the EC2 instance and the associated EBS volumes. Make sure that
-            you don't terminate or delete these resources before you delete the DB
-            instance. Otherwise, deleting the DB instance and creation of the final
-            snapshot might fail.
+            deletes the EC2 instance and the associated EBS volumes. Make sure
+            that you don't terminate or delete these resources before you delete
+            the DB instance. Otherwise, deleting the DB instance and creation of
+            the final snapshot might fail.
 
         Args:
             plugins:
@@ -3274,12 +3265,12 @@ class RDSClient(AwsClient[RDSConfig]):
             EC2-Classic was retired on August 15, 2022. If you haven't migrated
             from EC2-Classic to a VPC, we recommend that you migrate as soon as
             possible. For more information, see [Migrate from EC2-Classic to a
-            VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
+        VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
             in the *Amazon EC2 User Guide*, the blog [EC2-Classic Networking is
-            Retiring -- Here's How to
-            Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
+            Retiring – Here’s How to
+        Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
             and [Moving a DB instance not in a VPC into a
-            VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
+        VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
             in the *Amazon RDS User Guide*.
 
         Args:
@@ -3411,8 +3402,8 @@ class RDSClient(AwsClient[RDSConfig]):
         Deletes a DB subnet group.
 
         Note:
-            The specified database subnet group must not be associated with any DB
-            instances.
+            The specified database subnet group must not be associated with any
+            DB instances.
 
         Args:
             plugins:
@@ -4613,9 +4604,9 @@ class RDSClient(AwsClient[RDSConfig]):
         reservation reserves capacity for Amazon RDS DB instances in one or more
         Availability Zones.
 
-        If you don't specify a `DBCapacityReservationIdentifier`, this
-        operation returns information about all DB capacity reservations for
-        your Amazon Web Services account.
+        If you don't specify a `DBCapacityReservationIdentifier`, this operation
+        returns information about all DB capacity reservations for your Amazon
+        Web Services account.
 
         This operation supports pagination.
 
@@ -7958,12 +7949,12 @@ class RDSClient(AwsClient[RDSConfig]):
             EC2-Classic was retired on August 15, 2022. If you haven't migrated
             from EC2-Classic to a VPC, we recommend that you migrate as soon as
             possible. For more information, see [Migrate from EC2-Classic to a
-            VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
+        VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
             in the *Amazon EC2 User Guide*, the blog [EC2-Classic Networking is
-            Retiring -- Here's How to
-            Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
+            Retiring – Here’s How to
+        Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
             and [Moving a DB instance not in a VPC into a
-            VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
+        VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
             in the *Amazon RDS User Guide*.
 
         Args:
@@ -8892,8 +8883,7 @@ class RDSClient(AwsClient[RDSConfig]):
         [*Amazon RDS User
         Guide*](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Events.Messages.html)
         or the [*Amazon Aurora User
-        Guide*](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Events.Messages.html)
-        .
+        Guide*](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Events.Messages.html).
 
         Args:
             plugins:
@@ -10717,9 +10707,9 @@ class RDSClient(AwsClient[RDSConfig]):
         in the *Amazon Aurora User Guide*.
 
         Note:
-            This operation applies only to Aurora Serverless v2 and provisioned DB
-            clusters. To disable the HTTP endpoint for Aurora Serverless v1 DB
-            clusters, use the `EnableHttpEndpoint` parameter of the
+            This operation applies only to Aurora Serverless v2 and provisioned
+            DB clusters. To disable the HTTP endpoint for Aurora Serverless v1
+            DB clusters, use the `EnableHttpEndpoint` parameter of the
             `ModifyDBCluster` operation.
 
         Args:
@@ -10768,10 +10758,10 @@ class RDSClient(AwsClient[RDSConfig]):
         This command doesn't apply to RDS Custom.
 
         Note:
-            This operation uses resources on database instances. Because of this, we
-            recommend publishing database logs to CloudWatch and then using the
-            GetLogEvents operation. For more information, see
-            [GetLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetLogEvents.html)
+            This operation uses resources on database instances. Because of
+            this, we recommend publishing database logs to CloudWatch and then
+            using the GetLogEvents operation. For more information, see
+        [GetLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetLogEvents.html)
             in the *Amazon CloudWatch Logs API Reference*.
 
         Args:
@@ -10887,8 +10877,8 @@ class RDSClient(AwsClient[RDSConfig]):
         in the *Amazon Aurora User Guide*.
 
         Note:
-            This operation applies only to Aurora Serverless v2 and provisioned DB
-            clusters. To enable the HTTP endpoint for Aurora Serverless v1 DB
+            This operation applies only to Aurora Serverless v2 and provisioned
+            DB clusters. To enable the HTTP endpoint for Aurora Serverless v1 DB
             clusters, use the `EnableHttpEndpoint` parameter of the
             `ModifyDBCluster` operation.
 
@@ -11008,16 +10998,16 @@ class RDSClient(AwsClient[RDSConfig]):
 
         Note:
             Although this operation can be used either to fail over or to switch
-            over a global database cluster, its intended use is for global database
-            failover. To switch over a global database cluster, we recommend that
-            you use the SwitchoverGlobalCluster operation instead.
+            over a global database cluster, its intended use is for global
+            database failover. To switch over a global database cluster, we
+            recommend that you use the SwitchoverGlobalCluster operation
+            instead.
 
         How you use this operation depends on whether you are failing over or
         switching over your global database cluster:
 
-        - Failing over - Specify the `AllowDataLoss` parameter and don't
-          specify the `Switchover` parameter.
-
+        - Failing over - Specify the `AllowDataLoss` parameter and don't specify
+          the `Switchover` parameter.
         - Switching over - Specify the `Switchover` parameter or omit it, but
           don't specify the `AllowDataLoss` parameter.
 
@@ -11037,7 +11027,7 @@ class RDSClient(AwsClient[RDSConfig]):
 
           For more information about failing over an Amazon Aurora global
           database, see [Performing managed failovers for Aurora global
-          databases](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html#aurora-global-database-failover.managed-unplanned)
+        databases](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html#aurora-global-database-failover.managed-unplanned)
           in the *Amazon Aurora User Guide*.
 
         - *Switching over* - Use this operation on a healthy global database
@@ -11047,7 +11037,7 @@ class RDSClient(AwsClient[RDSConfig]):
 
           For more information about switching over an Amazon Aurora global
           database, see [Performing switchovers for Aurora global
-          databases](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html#aurora-global-database-disaster-recovery.managed-failover)
+        databases](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html#aurora-global-database-disaster-recovery.managed-failover)
           in the *Amazon Aurora User Guide*.
 
         Args:
@@ -11143,8 +11133,8 @@ class RDSClient(AwsClient[RDSConfig]):
         locked (default) or unlocked. A locked policy is read-only, whereas an
         unlocked policy is read/write. If your activity stream is started and
         locked, you can unlock it, customize your audit policy, and then lock
-        your activity stream. Restarting the activity stream isn't required.
-        For more information, see [Modifying a database activity
+        your activity stream. Restarting the activity stream isn't required. For
+        more information, see [Modifying a database activity
         stream](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/DBActivityStreams.Modifying.html)
         in the *Amazon RDS User Guide*.
 
@@ -11206,7 +11196,6 @@ class RDSClient(AwsClient[RDSConfig]):
           certificate authority (CA) certificate, but the new CA certificate is
           not yet the RDS default CA certificate for the specified Amazon Web
           Services Region.
-
         - RDS has already moved to a new default CA certificate for the
           specified Amazon Web Services Region, but you are still in the process
           of supporting the new CA certificate. In this case, you temporarily
@@ -11284,8 +11273,9 @@ class RDSClient(AwsClient[RDSConfig]):
             `TimeoutAction`, connections that prevent Aurora Serverless v1 from
             finding a scaling point might be dropped. For more information about
             scaling points, see [Autoscaling for Aurora Serverless
-            v1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless.how-it-works.html#aurora-serverless.how-it-works.auto-scaling)
+        v1](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless.how-it-works.html#aurora-serverless.how-it-works.auto-scaling)
             in the *Amazon Aurora User Guide*.
+
         Note:
             This operation only applies to Aurora Serverless v1 DB clusters.
 
@@ -11335,12 +11325,12 @@ class RDSClient(AwsClient[RDSConfig]):
         to modify by calling `DescribeDBEngineVersions`.
 
         Note:
-            The MediaImport service that imports files from Amazon S3 to create CEVs
-            isn't integrated with Amazon Web Services CloudTrail. If you turn on
-            data logging for Amazon RDS in CloudTrail, calls to the
-            `ModifyCustomDbEngineVersion` event aren't logged. However, you might
-            see calls from the API gateway that accesses your Amazon S3 bucket.
-            These calls originate from the MediaImport service for the
+            The MediaImport service that imports files from Amazon S3 to create
+            CEVs isn't integrated with Amazon Web Services CloudTrail. If you
+            turn on data logging for Amazon RDS in CloudTrail, calls to the
+            `ModifyCustomDbEngineVersion` event aren't logged. However, you
+            might see calls from the API gateway that accesses your Amazon S3
+            bucket. These calls originate from the MediaImport service for the
             `ModifyCustomDbEngineVersion` event.
 
         For more information, see [Modifying CEV
@@ -11635,13 +11625,14 @@ class RDSClient(AwsClient[RDSConfig]):
 
         Warning:
             There are two types of parameters - dynamic parameters and static
-            parameters. Changes to dynamic parameters are applied to the DB cluster
-            immediately without a reboot. Changes to static parameters are applied
-            only after the DB cluster is rebooted, which can be done using
-            `RebootDBCluster` operation. You can use the *Parameter Groups* option
-            of the [Amazon RDS console](https://console.aws.amazon.com/rds/) or the
-            `DescribeDBClusterParameters` operation to verify that your DB cluster
-            parameter group has been created or modified.
+            parameters. Changes to dynamic parameters are applied to the DB
+            cluster immediately without a reboot. Changes to static parameters
+            are applied only after the DB cluster is rebooted, which can be done
+            using `RebootDBCluster` operation. You can use the *Parameter
+            Groups* option of the [Amazon RDS
+            console](https://console.aws.amazon.com/rds/) or the
+            `DescribeDBClusterParameters` operation to verify that your DB
+            cluster parameter group has been created or modified.
 
         For more information on Amazon Aurora DB clusters, see [What is Amazon
         Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -11704,8 +11695,8 @@ class RDSClient(AwsClient[RDSConfig]):
 
         Note:
             Don't add the `all` value for any manual DB cluster snapshots that
-            contain private information that you don't want available to all Amazon
-            Web Services accounts.
+            contain private information that you don't want available to all
+            Amazon Web Services accounts.
 
         If a manual DB cluster snapshot is encrypted, it can be shared, but only
         by specifying a list of authorized Amazon Web Services account IDs for
@@ -11813,16 +11804,16 @@ class RDSClient(AwsClient[RDSConfig]):
         Warning:
             After you modify a DB parameter group, you should wait at least 5
             minutes before creating your first DB instance that uses that DB
-            parameter group as the default parameter group. This allows Amazon RDS
-            to fully complete the modify operation before the parameter group is
-            used as the default for a new DB instance. This is especially important
-            for parameters that are critical when creating the default database for
-            a DB instance, such as the character set for the default database
-            defined by the `character_set_database` parameter. You can use the
-            *Parameter Groups* option of the [Amazon RDS
-            console](https://console.aws.amazon.com/rds/) or the
-            *DescribeDBParameters* command to verify that your DB parameter group
-            has been created or modified.
+            parameter group as the default parameter group. This allows Amazon
+            RDS to fully complete the modify operation before the parameter
+            group is used as the default for a new DB instance. This is
+            especially important for parameters that are critical when creating
+            the default database for a DB instance, such as the character set
+            for the default database defined by the `character_set_database`
+            parameter. You can use the *Parameter Groups* option of the [Amazon
+            RDS console](https://console.aws.amazon.com/rds/) or the
+            *DescribeDBParameters* command to verify that your DB parameter
+            group has been created or modified.
 
         Args:
             plugins:
@@ -12508,17 +12499,17 @@ class RDSClient(AwsClient[RDSConfig]):
         Promotes a read replica DB instance to a standalone DB instance.
 
         Note:
-            - Backup duration is a function of the amount of changes to the database
-            since the previous backup. If you plan to promote a read replica to a
-            standalone instance, we recommend that you enable backups and complete
-            at least one backup prior to promotion. In addition, a read replica
-            cannot be promoted to a standalone instance when it is in the
-            `backing-up` status. If you have enabled backups on your read replica,
-            configure the automated backup window so that daily backups do not
-            interfere with read replica promotion.
-
-            - This command doesn't apply to Aurora MySQL, Aurora PostgreSQL, or RDS
-            Custom.
+            - Backup duration is a function of the amount of changes to the
+              database since the previous backup. If you plan to promote a read
+              replica to a standalone instance, we recommend that you enable
+              backups and complete at least one backup prior to promotion. In
+              addition, a read replica cannot be promoted to a standalone
+              instance when it is in the `backing-up` status. If you have
+              enabled backups on your read replica, configure the automated
+              backup window so that daily backups do not interfere with read
+              replica promotion.
+            - This command doesn't apply to Aurora MySQL, Aurora PostgreSQL, or
+              RDS Custom.
 
         Args:
             plugins:
@@ -13244,20 +13235,21 @@ class RDSClient(AwsClient[RDSConfig]):
         in the *Amazon Aurora User Guide*.
 
         Note:
-            This operation only restores the DB cluster, not the DB instances for
-            that DB cluster. You must invoke the `CreateDBInstance` operation to
-            create DB instances for the restored DB cluster, specifying the
-            identifier of the restored DB cluster in `DBClusterIdentifier`. You can
-            create DB instances only after the `RestoreDBClusterFromS3` operation
-            has completed and the DB cluster is available.
+            This operation only restores the DB cluster, not the DB instances
+            for that DB cluster. You must invoke the `CreateDBInstance`
+            operation to create DB instances for the restored DB cluster,
+            specifying the identifier of the restored DB cluster in
+            `DBClusterIdentifier`. You can create DB instances only after the
+            `RestoreDBClusterFromS3` operation has completed and the DB cluster
+            is available.
 
         For more information on Amazon Aurora, see [What is Amazon
         Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
         in the *Amazon Aurora User Guide*.
 
         Note:
-            This operation only applies to Aurora DB clusters. The source DB engine
-            must be MySQL.
+            This operation only applies to Aurora DB clusters. The source DB
+            engine must be MySQL.
 
         You can use the `AssociatedRoles` parameter to associate one or more
         Amazon Web Services Identity and Access Management (IAM) roles with the
@@ -13306,8 +13298,8 @@ class RDSClient(AwsClient[RDSConfig]):
         Creates a new DB cluster from a DB snapshot or DB cluster snapshot.
 
         The target DB cluster is created from the source snapshot with a default
-        configuration. If you don't specify a security group, the new DB
-        cluster is associated with the default security group.
+        configuration. If you don't specify a security group, the new DB cluster
+        is associated with the default security group.
 
         You can use the `EnableVPCNetworking` and `EnableInternetAccessGateway`
         parameters together to restore an Aurora PostgreSQL cluster without VPC
@@ -13325,12 +13317,13 @@ class RDSClient(AwsClient[RDSConfig]):
         Aurora DB cluster when you restore it from a snapshot.
 
         Note:
-            This operation only restores the DB cluster, not the DB instances for
-            that DB cluster. You must invoke the `CreateDBInstance` operation to
-            create DB instances for the restored DB cluster, specifying the
-            identifier of the restored DB cluster in `DBClusterIdentifier`. You can
-            create DB instances only after the `RestoreDBClusterFromSnapshot`
-            operation has completed and the DB cluster is available.
+            This operation only restores the DB cluster, not the DB instances
+            for that DB cluster. You must invoke the `CreateDBInstance`
+            operation to create DB instances for the restored DB cluster,
+            specifying the identifier of the restored DB cluster in
+            `DBClusterIdentifier`. You can create DB instances only after the
+            `RestoreDBClusterFromSnapshot` operation has completed and the DB
+            cluster is available.
 
         For more information on Amazon Aurora DB clusters, see [What is Amazon
         Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -13502,11 +13495,12 @@ class RDSClient(AwsClient[RDSConfig]):
 
         Note:
             For Aurora, this operation only restores the DB cluster, not the DB
-            instances for that DB cluster. You must invoke the `CreateDBInstance`
-            operation to create DB instances for the restored DB cluster, specifying
-            the identifier of the restored DB cluster in `DBClusterIdentifier`. You
-            can create DB instances only after the `RestoreDBClusterToPointInTime`
-            operation has completed and the DB cluster is available.
+            instances for that DB cluster. You must invoke the
+            `CreateDBInstance` operation to create DB instances for the restored
+            DB cluster, specifying the identifier of the restored DB cluster in
+            `DBClusterIdentifier`. You can create DB instances only after the
+            `RestoreDBClusterToPointInTime` operation has completed and the DB
+            cluster is available.
 
         For more information on Amazon Aurora DB clusters, see [What is Amazon
         Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -13559,9 +13553,9 @@ class RDSClient(AwsClient[RDSConfig]):
     ) -> RestoreDBInstanceFromDBSnapshotOutput:
         """
         Creates a new DB instance from a DB snapshot. The target database is
-        created from the source database restore point with most of the
-        source's original configuration, including the default security group
-        and DB parameter group. By default, the new DB instance is created as a
+        created from the source database restore point with most of the source's
+        original configuration, including the default security group and DB
+        parameter group. By default, the new DB instance is created as a
         Single-AZ deployment, except when the instance is a SQL Server instance
         that has an option group associated with mirroring. In this case, the
         instance becomes a Multi-AZ deployment, not a Single-AZ deployment.
@@ -13589,8 +13583,8 @@ class RDSClient(AwsClient[RDSConfig]):
         version](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBSnapshot.PostgreSQL.html).
 
         Note:
-            This command doesn't apply to Aurora MySQL and Aurora PostgreSQL. For
-            Aurora, use `RestoreDBClusterFromSnapshot`.
+            This command doesn't apply to Aurora MySQL and Aurora PostgreSQL.
+            For Aurora, use `RestoreDBClusterFromSnapshot`.
 
         Args:
             plugins:
@@ -13699,8 +13693,8 @@ class RDSClient(AwsClient[RDSConfig]):
         mirrored deployment and not a single-AZ deployment.
 
         Note:
-            This operation doesn't apply to Aurora MySQL and Aurora PostgreSQL. For
-            Aurora, use `RestoreDBClusterToPointInTime`.
+            This operation doesn't apply to Aurora MySQL and Aurora PostgreSQL.
+            For Aurora, use `RestoreDBClusterToPointInTime`.
 
         Args:
             plugins:
@@ -13797,12 +13791,12 @@ class RDSClient(AwsClient[RDSConfig]):
             EC2-Classic was retired on August 15, 2022. If you haven't migrated
             from EC2-Classic to a VPC, we recommend that you migrate as soon as
             possible. For more information, see [Migrate from EC2-Classic to a
-            VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
+        VPC](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/vpc-migrate.html)
             in the *Amazon EC2 User Guide*, the blog [EC2-Classic Networking is
-            Retiring -- Here's How to
-            Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
+            Retiring – Here’s How to
+        Prepare](http://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/),
             and [Moving a DB instance not in a VPC into a
-            VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
+        VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Non-VPC2VPC.html)
             in the *Amazon RDS User Guide*.
 
         Args:
@@ -14387,9 +14381,9 @@ class RDSClient(AwsClient[RDSConfig]):
         in the *Amazon Aurora User Guide*.
 
         Note:
-            This operation is intended for controlled environments, for operations
-            such as \"regional rotation\" or to fall back to the original primary
-            after a global database failover.
+            This operation is intended for controlled environments, for
+            operations such as \"regional rotation\" or to fall back to the
+            original primary after a global database failover.
 
         Args:
             plugins:

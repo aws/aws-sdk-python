@@ -389,11 +389,10 @@ class AssetCompositeModelSummary(_SerdeShape):
     """
     The type of asset model.
 
-    - **ASSET_MODEL** -- (default) An asset model that you can use to create
+    - **ASSET_MODEL** – (default) An asset model that you can use to create
       assets. Can't be included as a component in another asset model.
-
-    - **COMPONENT_MODEL** -- A reusable component that you can include in
-      the composite models of other asset models. You can't create assets
+    - **COMPONENT_MODEL** – A reusable component that you can include in the
+      composite models of other asset models. You can't create assets
       directly from this type of asset model.
     """
     description: str
@@ -648,18 +647,17 @@ class AssetModelHierarchy(_SerdeShape):
     The ID of the asset model hierarchy. This ID is a `hierarchyId`.
 
     - If you are callling
-      [UpdateAssetModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetModel.html)
+    [UpdateAssetModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetModel.html)
       to create a *new* hierarchy: You can specify its ID here, if desired.
       IoT SiteWise automatically generates a unique ID for you, so this
       parameter is never required. However, if you prefer to supply your own
       ID instead, you can specify it here in UUID format. If you specify
       your own ID, it must be globally unique.
-
     - If you are calling UpdateAssetModel to modify an *existing* hierarchy:
       This can be either the actual ID in UUID format, or else `externalId:`
       followed by the external ID, if it has one. For more information, see
       [Referencing objects with external
-      IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references)
+    IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references)
       in the *IoT SiteWise User Guide*.
     """
     external_id: str | None = ...
@@ -706,18 +704,17 @@ class AssetModelHierarchyDict(TypedDict, total=False):
     The ID of the asset model hierarchy. This ID is a `hierarchyId`.
 
     - If you are callling
-      [UpdateAssetModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetModel.html)
+    [UpdateAssetModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetModel.html)
       to create a *new* hierarchy: You can specify its ID here, if desired.
       IoT SiteWise automatically generates a unique ID for you, so this
       parameter is never required. However, if you prefer to supply your own
       ID instead, you can specify it here in UUID format. If you specify
       your own ID, it must be globally unique.
-
     - If you are calling UpdateAssetModel to modify an *existing* hierarchy:
       This can be either the actual ID in UUID format, or else `externalId:`
       followed by the external ID, if it has one. For more information, see
       [Referencing objects with external
-      IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references)
+    IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references)
       in the *IoT SiteWise User Guide*.
     """
     external_id: str | None
@@ -844,18 +841,17 @@ class AssetModelProperty(_SerdeShape):
     The ID of the asset model property.
 
     - If you are callling
-      [UpdateAssetModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetModel.html)
+    [UpdateAssetModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetModel.html)
       to create a *new* property: You can specify its ID here, if desired.
       IoT SiteWise automatically generates a unique ID for you, so this
       parameter is never required. However, if you prefer to supply your own
       ID instead, you can specify it here in UUID format. If you specify
       your own ID, it must be globally unique.
-
     - If you are calling UpdateAssetModel to modify an *existing* property:
       This can be either the actual ID in UUID format, or else `externalId:`
       followed by the external ID, if it has one. For more information, see
       [Referencing objects with external
-      IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references)
+    IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references)
       in the *IoT SiteWise User Guide*.
     """
     external_id: str | None = ...
@@ -905,18 +901,17 @@ class AssetModelPropertyDict(TypedDict, total=False):
     The ID of the asset model property.
 
     - If you are callling
-      [UpdateAssetModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetModel.html)
+    [UpdateAssetModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetModel.html)
       to create a *new* property: You can specify its ID here, if desired.
       IoT SiteWise automatically generates a unique ID for you, so this
       parameter is never required. However, if you prefer to supply your own
       ID instead, you can specify it here in UUID format. If you specify
       your own ID, it must be globally unique.
-
     - If you are calling UpdateAssetModel to modify an *existing* property:
       This can be either the actual ID in UUID format, or else `externalId:`
       followed by the external ID, if it has one. For more information, see
       [Referencing objects with external
-      IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references)
+    IDs](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references)
       in the *IoT SiteWise User Guide*.
     """
     external_id: str | None
@@ -1226,11 +1221,10 @@ class AssetModelSummary(_SerdeShape):
     """
     The type of asset model.
 
-    - **ASSET_MODEL** -- (default) An asset model that you can use to create
+    - **ASSET_MODEL** – (default) An asset model that you can use to create
       assets. Can't be included as a component in another asset model.
-
-    - **COMPONENT_MODEL** -- A reusable component that you can include in
-      the composite models of other asset models. You can't create assets
+    - **COMPONENT_MODEL** – A reusable component that you can include in the
+      composite models of other asset models. You can't create assets
       directly from this type of asset model.
     """
     description: str
@@ -1278,8 +1272,8 @@ class AssetProperty(_SerdeShape):
     """
     notification: PropertyNotification | None = ...
     """
-    The asset property's notification topic and state. For more
-    information, see
+    The asset property's notification topic and state. For more information,
+    see
     [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
     """
     data_type: str
@@ -1444,7 +1438,7 @@ class AssetRelationshipSummary(_SerdeShape):
     The relationship type of the assets in this relationship. This value is
     one of the following:
 
-    - `HIERARCHY` -- The assets are related through an asset hierarchy. If
+    - `HIERARCHY` – The assets are related through an asset hierarchy. If
       you specify this relationship type, this asset relationship includes
       the `hierarchyInfo` object.
     """
@@ -2070,11 +2064,10 @@ class BatchGetAssetPropertyAggregatesEntry(_SerdeShape):
     To identify an asset property, you must specify one of the following:
 
     - The `assetId` and `propertyId` of an asset property.
-
     - A `propertyAlias`, which is a data stream alias (for example,
       `/company/windfarm/3/turbine/7/temperature`). To define an asset
       property's alias, see
-      [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
+    [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
     """
 
     entry_id: str
@@ -2206,7 +2199,6 @@ class BatchGetAssetPropertyAggregatesInput(_SerdeShape):
     result set is returned in the two cases, whichever occurs first.
 
     - The size of the result set is equal to 1 MB.
-
     - The number of data points in the result set is equal to the value of
       `maxResults`. The maximum value of `maxResults` is 4000.
     """
@@ -2232,7 +2224,6 @@ class BatchGetAssetPropertyAggregatesInputDict(TypedDict, total=False):
     result set is returned in the two cases, whichever occurs first.
 
     - The size of the result set is equal to 1 MB.
-
     - The number of data points in the result set is equal to the value of
       `maxResults`. The maximum value of `maxResults` is 4000.
     """
@@ -2319,11 +2310,10 @@ class BatchGetAssetPropertyValueEntry(_SerdeShape):
     To identify an asset property, you must specify one of the following:
 
     - The `assetId` and `propertyId` of an asset property.
-
     - A `propertyAlias`, which is a data stream alias (for example,
       `/company/windfarm/3/turbine/7/temperature`). To define an asset
       property's alias, see
-      [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
+    [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
     """
 
     entry_id: str
@@ -2400,11 +2390,10 @@ class BatchGetAssetPropertyValueHistoryEntry(_SerdeShape):
     To identify an asset property, you must specify one of the following:
 
     - The `assetId` and `propertyId` of an asset property.
-
     - A `propertyAlias`, which is a data stream alias (for example,
       `/company/windfarm/3/turbine/7/temperature`). To define an asset
       property's alias, see
-      [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
+    [UpdateAssetProperty](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_UpdateAssetProperty.html).
     """
 
     entry_id: str
@@ -2521,7 +2510,6 @@ class BatchGetAssetPropertyValueHistoryInput(_SerdeShape):
     result set is returned in the two cases, whichever occurs first.
 
     - The size of the result set is equal to 4 MB.
-
     - The number of data points in the result set is equal to the value of
       `maxResults`. The maximum value of `maxResults` is 20000.
     """
@@ -2547,7 +2535,6 @@ class BatchGetAssetPropertyValueHistoryInputDict(TypedDict, total=False):
     result set is returned in the two cases, whichever occurs first.
 
     - The size of the result set is equal to 4 MB.
-
     - The number of data points in the result set is equal to the value of
       `maxResults`. The maximum value of `maxResults` is 20000.
     """
@@ -3009,8 +2996,7 @@ class CompositionDetails(_SerdeShape):
     """
     Metadata for the composition relationship established by using
     `composedAssetModelId` in
-    [`CreateAssetModelCompositeModel`](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html)
-    .
+    [`CreateAssetModelCompositeModel`](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
     """
 
     composition_relationship: list[CompositionRelationshipItem] | None = ...
@@ -3350,9 +3336,9 @@ class ConfigurationStatus(_SerdeShape):
 @dataclass(kw_only=True)
 class ConflictingOperationException(ServiceError, _SerdeShape):
     """
-    Your request has conflicting operations. This can occur if you're
-    trying to perform more than one operation on the same resource at the
-    same time.
+    Your request has conflicting operations. This can occur if you're trying
+    to perform more than one operation on the same resource at the same
+    time.
     """
 
     resource_id: str
@@ -3766,7 +3752,7 @@ class CreateAssetModelCompositeModelInput(_SerdeShape):
     """
     if_match: str | None = ...
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The create
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -3847,7 +3833,7 @@ class CreateAssetModelCompositeModelInputDict(TypedDict, total=False):
     """
     if_match: str | None
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The create
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -3905,11 +3891,10 @@ class CreateAssetModelInput(_SerdeShape):
     """
     The type of asset model.
 
-    - **ASSET_MODEL** -- (default) An asset model that you can use to create
+    - **ASSET_MODEL** – (default) An asset model that you can use to create
       assets. Can't be included as a component in another asset model.
-
-    - **COMPONENT_MODEL** -- A reusable component that you can include in
-      the composite models of other asset models. You can't create assets
+    - **COMPONENT_MODEL** – A reusable component that you can include in the
+      composite models of other asset models. You can't create assets
       directly from this type of asset model.
     """
     asset_model_id: str | None = ...
@@ -3966,9 +3951,9 @@ class CreateAssetModelInput(_SerdeShape):
 
     Note:
         When creating custom composite models, you need to use
-        [CreateAssetModelCompositeModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
+    [CreateAssetModelCompositeModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
         For more information, see [Creating custom composite models
-        (Components)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html)
+    (Components)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html)
         in the *IoT SiteWise User Guide*.
     """
     client_token: str | None = ...
@@ -3996,11 +3981,10 @@ class CreateAssetModelInputDict(TypedDict, total=False):
     """
     The type of asset model.
 
-    - **ASSET_MODEL** -- (default) An asset model that you can use to create
+    - **ASSET_MODEL** – (default) An asset model that you can use to create
       assets. Can't be included as a component in another asset model.
-
-    - **COMPONENT_MODEL** -- A reusable component that you can include in
-      the composite models of other asset models. You can't create assets
+    - **COMPONENT_MODEL** – A reusable component that you can include in the
+      composite models of other asset models. You can't create assets
       directly from this type of asset model.
     """
     asset_model_id: str | None
@@ -4067,9 +4051,9 @@ class CreateAssetModelInputDict(TypedDict, total=False):
 
     Note:
         When creating custom composite models, you need to use
-        [CreateAssetModelCompositeModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
+    [CreateAssetModelCompositeModel](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
         For more information, see [Creating custom composite models
-        (Components)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html)
+    (Components)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-custom-composite-models.html)
         in the *IoT SiteWise User Guide*.
     """
     client_token: str | None
@@ -4167,9 +4151,8 @@ class CreateBulkImportJobInput(_SerdeShape):
     can specify up to 100 files for each bulk import job. Each file supports
     the following size limits:
 
-    - Parquet files -- Up to 256 MiB.
-
-    - Other file formats -- Up to 5 GiB.
+    - Parquet files – Up to 256 MiB.
+    - Other file formats – Up to 5 GiB.
     """
     error_report_location: ErrorReportLocation | None = ...
     """
@@ -4221,9 +4204,8 @@ class CreateBulkImportJobInputDict(TypedDict, total=False):
     can specify up to 100 files for each bulk import job. Each file supports
     the following size limits:
 
-    - Parquet files -- Up to 256 MiB.
-
-    - Other file formats -- Up to 5 GiB.
+    - Parquet files – Up to 256 MiB.
+    - Other file formats – Up to 5 GiB.
     """
     error_report_location: Required[ErrorReportLocation | ErrorReportLocationDict]
     """
@@ -4270,22 +4252,17 @@ class CreateBulkImportJobOutput(_SerdeShape):
     """
     The status of the bulk import job can be one of following values:
 
-    - `PENDING` -- IoT SiteWise is waiting for the current bulk import job
-      to finish.
-
-    - `CANCELLED` -- The bulk import job has been canceled.
-
-    - `RUNNING` -- IoT SiteWise is processing your request to import your
+    - `PENDING` – IoT SiteWise is waiting for the current bulk import job to
+      finish.
+    - `CANCELLED` – The bulk import job has been canceled.
+    - `RUNNING` – IoT SiteWise is processing your request to import your
       data from Amazon S3.
-
-    - `COMPLETED` -- IoT SiteWise successfully completed your request to
+    - `COMPLETED` – IoT SiteWise successfully completed your request to
       import data from Amazon S3.
-
-    - `FAILED` -- IoT SiteWise couldn't process your request to import data
+    - `FAILED` – IoT SiteWise couldn't process your request to import data
       from Amazon S3. You can use logs saved in the specified error report
       location in Amazon S3 to troubleshoot issues.
-
-    - `COMPLETED_WITH_FAILURES` -- IoT SiteWise completed your request to
+    - `COMPLETED_WITH_FAILURES` – IoT SiteWise completed your request to
       import data from Amazon S3 with errors. You can use logs saved in the
       specified error report location in Amazon S3 to troubleshoot issues.
     """
@@ -4410,10 +4387,9 @@ class CreateDashboardInput(_SerdeShape):
     The dashboard definition specified in a JSON literal.
 
     - IoT SiteWise Monitor (Classic) see [Create dashboards
-      (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html)
-
+    (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html)
     - IoT SiteWise Monitor (AI-aware) see [Create dashboards
-      (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html)
+    (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html)
 
     in the *IoT SiteWise User Guide*
     """
@@ -4447,10 +4423,9 @@ class CreateDashboardInputDict(TypedDict, total=False):
     The dashboard definition specified in a JSON literal.
 
     - IoT SiteWise Monitor (Classic) see [Create dashboards
-      (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html)
-
+    (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-using-aws-cli.html)
     - IoT SiteWise Monitor (AI-aware) see [Create dashboards
-      (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html)
+    (CLI)](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-dashboards-ai-dashboard-cli.html)
 
     in the *IoT SiteWise User Guide*
     """
@@ -4767,9 +4742,9 @@ class CreateGatewayInput(_SerdeShape):
     gateway).
 
     Note:
-        When creating a V3 gateway (`gatewayVersion=3`) with the `GreengrassV2`
-        platform, you must also specify the `coreDeviceOperatingSystem`
-        parameter.
+        When creating a V3 gateway (`gatewayVersion=3`) with the
+        `GreengrassV2` platform, you must also specify the
+        `coreDeviceOperatingSystem` parameter.
 
     We recommend creating an MQTT-enabled gateway for self-hosted gateways
     and Siemens Industrial Edge gateways. For more information on gateway
@@ -4799,9 +4774,9 @@ class CreateGatewayInputDict(TypedDict, total=False):
     gateway).
 
     Note:
-        When creating a V3 gateway (`gatewayVersion=3`) with the `GreengrassV2`
-        platform, you must also specify the `coreDeviceOperatingSystem`
-        parameter.
+        When creating a V3 gateway (`gatewayVersion=3`) with the
+        `GreengrassV2` platform, you must also specify the
+        `coreDeviceOperatingSystem` parameter.
 
     We recommend creating an MQTT-enabled gateway for self-hosted gateways
     and Siemens Industrial Edge gateways. For more information on gateway
@@ -4995,16 +4970,15 @@ class CreatePortalInput(_SerdeShape):
     The service to use to authenticate users to the portal. Choose from the
     following options:
 
-    - `SSO` -- The portal uses IAM Identity Center to authenticate users and
+    - `SSO` – The portal uses IAM Identity Center to authenticate users and
       manage user permissions. Before you can create a portal that uses IAM
       Identity Center, you must enable IAM Identity Center. For more
       information, see [Enabling IAM Identity
-      Center](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-get-started.html#mon-gs-sso)
+    Center](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-get-started.html#mon-gs-sso)
       in the *IoT SiteWise User Guide*. This option is only available in
       Amazon Web Services Regions other than the China Regions.
-
-    - `IAM` -- The portal uses Identity and Access Management to
-      authenticate users and manage user permissions.
+    - `IAM` – The portal uses Identity and Access Management to authenticate
+      users and manage user permissions.
 
     You can't change this value after you create a portal.
 
@@ -5016,10 +4990,10 @@ class CreatePortalInput(_SerdeShape):
 
     Warning:
         If you use the [IoT Events managed Lambda
-        function](https://docs.aws.amazon.com/iotevents/latest/developerguide/lambda-support.html)
+    function](https://docs.aws.amazon.com/iotevents/latest/developerguide/lambda-support.html)
         to manage your emails, you must [verify the sender email address in
         Amazon
-        SES](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-email-addresses.html).
+    SES](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-email-addresses.html).
     """
     alarms: Alarms | None = ...
     """
@@ -5087,16 +5061,15 @@ class CreatePortalInputDict(TypedDict, total=False):
     The service to use to authenticate users to the portal. Choose from the
     following options:
 
-    - `SSO` -- The portal uses IAM Identity Center to authenticate users and
+    - `SSO` – The portal uses IAM Identity Center to authenticate users and
       manage user permissions. Before you can create a portal that uses IAM
       Identity Center, you must enable IAM Identity Center. For more
       information, see [Enabling IAM Identity
-      Center](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-get-started.html#mon-gs-sso)
+    Center](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-get-started.html#mon-gs-sso)
       in the *IoT SiteWise User Guide*. This option is only available in
       Amazon Web Services Regions other than the China Regions.
-
-    - `IAM` -- The portal uses Identity and Access Management to
-      authenticate users and manage user permissions.
+    - `IAM` – The portal uses Identity and Access Management to authenticate
+      users and manage user permissions.
 
     You can't change this value after you create a portal.
 
@@ -5108,10 +5081,10 @@ class CreatePortalInputDict(TypedDict, total=False):
 
     Warning:
         If you use the [IoT Events managed Lambda
-        function](https://docs.aws.amazon.com/iotevents/latest/developerguide/lambda-support.html)
+    function](https://docs.aws.amazon.com/iotevents/latest/developerguide/lambda-support.html)
         to manage your emails, you must [verify the sender email address in
         Amazon
-        SES](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-email-addresses.html).
+    SES](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/verify-email-addresses.html).
     """
     alarms: Alarms | AlarmsDict | None
     """
@@ -5960,7 +5933,7 @@ class DeleteAssetModelCompositeModelInput(_SerdeShape):
     """
     if_match: str | None = ...
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The delete
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -5997,7 +5970,7 @@ class DeleteAssetModelCompositeModelInputDict(TypedDict, total=False):
     """
     if_match: str | None
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The delete
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -6060,7 +6033,7 @@ class DeleteAssetModelInput(_SerdeShape):
     """
     if_match: str | None = ...
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The delete
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -6101,7 +6074,7 @@ class DeleteAssetModelInputDict(TypedDict, total=False):
     """
     if_match: str | None
     """
-    The expected current entity tag (ETag) for the asset model's latest or
+    The expected current entity tag (ETag) for the asset model’s latest or
     active version (specified using `matchForVersionType`). The delete
     request is rejected if the tag does not match the latest or active
     version's current entity tag. See [Optimistic locking for asset model
@@ -7080,8 +7053,8 @@ class DescribeAssetModelCompositeModelOutput(_SerdeShape):
     """
     Metadata for the composition relationship established by using
     `composedAssetModelId` in
-    [`CreateAssetModelCompositeModel`](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html)
-    . For instance, an array detailing the path of the composition
+    [`CreateAssetModelCompositeModel`](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CreateAssetModelCompositeModel.html).
+    For instance, an array detailing the path of the composition
     relationship for this composite model.
     """
     asset_model_composite_model_summaries: list[AssetModelCompositeModelSummary]
@@ -7218,11 +7191,10 @@ class DescribeAssetModelOutput(_SerdeShape):
     """
     The type of asset model.
 
-    - **ASSET_MODEL** -- (default) An asset model that you can use to create
+    - **ASSET_MODEL** – (default) An asset model that you can use to create
       assets. Can't be included as a component in another asset model.
-
-    - **COMPONENT_MODEL** -- A reusable component that you can include in
-      the composite models of other asset models. You can't create assets
+    - **COMPONENT_MODEL** – A reusable component that you can include in the
+      composite models of other asset models. You can't create assets
       directly from this type of asset model.
     """
     asset_model_description: str

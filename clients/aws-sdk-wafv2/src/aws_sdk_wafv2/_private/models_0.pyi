@@ -86,9 +86,9 @@ class ActionCondition(_SerdeShape):
     condition. This is the action that WAF applied to the web request.
 
     For rule groups, this is either the configured rule action setting, or
-    if you've applied a rule action override to the rule, it's the
-    override action. The value `EXCLUDED_AS_COUNT` matches on excluded rules
-    and also on rules that have a rule action override of Count.
+    if you've applied a rule action override to the rule, it's the override
+    action. The value `EXCLUDED_AS_COUNT` matches on excluded rules and also
+    on rules that have a rule action override of Count.
     """
 
 class ActionConditionDict(TypedDict, total=False):
@@ -100,9 +100,9 @@ class ActionConditionDict(TypedDict, total=False):
     condition. This is the action that WAF applied to the web request.
 
     For rule groups, this is either the configured rule action setting, or
-    if you've applied a rule action override to the rule, it's the
-    override action. The value `EXCLUDED_AS_COUNT` matches on excluded rules
-    and also on rules that have a rule action override of Count.
+    if you've applied a rule action override to the rule, it's the override
+    action. The value `EXCLUDED_AS_COUNT` matches on excluded rules and also
+    on rules that have a rule action override of Count.
     """
 
 class ActionValue(UnknownEnumMixin, StrEnum):
@@ -136,7 +136,9 @@ class AddressField(_SerdeShape):
       Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901).
 
       For example, for the JSON payload
-      `{ "form": { "primaryaddressline1": "THE_ADDRESS1", "primaryaddressline2": "THE_ADDRESS2", "primaryaddressline3": "THE_ADDRESS3" } }`,
+      `{ "form": { "primaryaddressline1": "THE_ADDRESS1",
+    "primaryaddressline2": "THE_ADDRESS2", "primaryaddressline3":
+    "THE_ADDRESS3" } }`,
       the address field idenfiers are `/form/primaryaddressline1`,
       `/form/primaryaddressline2`, and `/form/primaryaddressline3`.
 
@@ -165,7 +167,9 @@ class AddressFieldDict(TypedDict, total=False):
       Object Notation (JSON) Pointer](https://tools.ietf.org/html/rfc6901).
 
       For example, for the JSON payload
-      `{ "form": { "primaryaddressline1": "THE_ADDRESS1", "primaryaddressline2": "THE_ADDRESS2", "primaryaddressline3": "THE_ADDRESS3" } }`,
+      `{ "form": { "primaryaddressline1": "THE_ADDRESS1",
+    "primaryaddressline2": "THE_ADDRESS2", "primaryaddressline3":
+    "THE_ADDRESS3" } }`,
       the address field idenfiers are `/form/primaryaddressline1`,
       `/form/primaryaddressline2`, and `/form/primaryaddressline3`.
 
@@ -266,7 +270,6 @@ class AnalyticsConfig(_SerdeShape):
     - `CROSS_REGION` - Enables security analytics. WAF transfers and stores
       the web ACL's request logs outside the Amazon Web Services Region
       where the web ACL is hosted, for aggregation and processing.
-
     - `DISABLED` - Disables security analytics. WAF stops transferring the
       web ACL's request logs.
     """
@@ -281,7 +284,6 @@ class AnalyticsConfigDict(TypedDict, total=False):
     - `CROSS_REGION` - Enables security analytics. WAF transfers and stores
       the web ACL's request logs outside the Amazon Web Services Region
       where the web ACL is hosted, for aggregation and processing.
-
     - `DISABLED` - Disables security analytics. WAF stops transferring the
       web ACL's request logs.
     """
@@ -545,34 +547,30 @@ class AssociateWebACLInput(_SerdeShape):
     The ARN must be in one of the following formats:
 
     - For an Application Load Balancer:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:loadbalancer/app/`*`load-balancer-name`*`/`*`load-balancer-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
+    `
     - For an Elastic Load Balancing for Envoy proxy:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:proxy/`*`proxy-name`*`:`*`proxy-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    `
     - For an Amazon API Gateway REST API:
-      `arn:`*`partition`*`:apigateway:`*`region`*`::/restapis/`*`api-id`*`/stages/`*`stage-name`*` `
-
+      `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name `
     - For an AppSync GraphQL API:
-      `arn:`*`partition`*`:appsync:`*`region`*`:`*`account-id`*`:apis/`*`GraphQLApiId`*` `
-
+      `arn:partition:appsync:region:account-id:apis/GraphQLApiId `
     - For an Amazon Cognito user pool:
-      `arn:`*`partition`*`:cognito-idp:`*`region`*`:`*`account-id`*`:userpool/`*`user-pool-id`*` `
-
+      `arn:partition:cognito-idp:region:account-id:userpool/user-pool-id `
     - For an App Runner service:
-      `arn:`*`partition`*`:apprunner:`*`region`*`:`*`account-id`*`:service/`*`apprunner-service-name`*`/`*`apprunner-service-id`*` `
-
+    `arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id
+    `
     - For an Amazon Web Services Verified Access instance:
-      `arn:`*`partition`*`:ec2:`*`region`*`:`*`account-id`*`:verified-access-instance/`*`instance-id`*` `
-
+    `arn:partition:ec2:region:account-id:verified-access-instance/instance-id
+    `
     - For an Amplify application:
-      `arn:`*`partition`*`:amplify:`*`region`*`:`*`account-id`*`:apps/`*`app-id`*` `
-
+      `arn:partition:amplify:region:account-id:apps/app-id `
     - For an Amazon Web Services Amplify Gen 3 application:
-      `arn:`*`partition`*`:amplifygen3:`*`region`*`:`*`account-id`*`:app/`*`app-name`*` `
-
+      `arn:partition:amplifygen3:region:account-id:app/app-name `
     - For an Amazon Bedrock AgentCore Gateway:
-      `arn:`*`partition`*`:bedrock-agentcore:`*`region`*`:`*`account-id`*`:gateway/`*`gateway-id`*` `
+      `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
+    `
     """
 
 class AssociateWebACLInputDict(TypedDict, total=False):
@@ -591,34 +589,30 @@ class AssociateWebACLInputDict(TypedDict, total=False):
     The ARN must be in one of the following formats:
 
     - For an Application Load Balancer:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:loadbalancer/app/`*`load-balancer-name`*`/`*`load-balancer-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
+    `
     - For an Elastic Load Balancing for Envoy proxy:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:proxy/`*`proxy-name`*`:`*`proxy-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    `
     - For an Amazon API Gateway REST API:
-      `arn:`*`partition`*`:apigateway:`*`region`*`::/restapis/`*`api-id`*`/stages/`*`stage-name`*` `
-
+      `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name `
     - For an AppSync GraphQL API:
-      `arn:`*`partition`*`:appsync:`*`region`*`:`*`account-id`*`:apis/`*`GraphQLApiId`*` `
-
+      `arn:partition:appsync:region:account-id:apis/GraphQLApiId `
     - For an Amazon Cognito user pool:
-      `arn:`*`partition`*`:cognito-idp:`*`region`*`:`*`account-id`*`:userpool/`*`user-pool-id`*` `
-
+      `arn:partition:cognito-idp:region:account-id:userpool/user-pool-id `
     - For an App Runner service:
-      `arn:`*`partition`*`:apprunner:`*`region`*`:`*`account-id`*`:service/`*`apprunner-service-name`*`/`*`apprunner-service-id`*` `
-
+    `arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id
+    `
     - For an Amazon Web Services Verified Access instance:
-      `arn:`*`partition`*`:ec2:`*`region`*`:`*`account-id`*`:verified-access-instance/`*`instance-id`*` `
-
+    `arn:partition:ec2:region:account-id:verified-access-instance/instance-id
+    `
     - For an Amplify application:
-      `arn:`*`partition`*`:amplify:`*`region`*`:`*`account-id`*`:apps/`*`app-id`*` `
-
+      `arn:partition:amplify:region:account-id:apps/app-id `
     - For an Amazon Web Services Amplify Gen 3 application:
-      `arn:`*`partition`*`:amplifygen3:`*`region`*`:`*`account-id`*`:app/`*`app-name`*` `
-
+      `arn:partition:amplifygen3:region:account-id:app/app-name `
     - For an Amazon Bedrock AgentCore Gateway:
-      `arn:`*`partition`*`:bedrock-agentcore:`*`region`*`:`*`account-id`*`:gateway/`*`gateway-id`*` `
+      `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
+    `
     """
 
 @dataclass(kw_only=True)
@@ -648,9 +642,9 @@ class AssociationConfig(_SerdeShape):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 
@@ -670,12 +664,13 @@ class AssociationConfig(_SerdeShape):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     Example JSON:
-    ` { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32", "APPLICATION_LOAD_BALANCER": "KB_16" }`
+    ` { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32",
+    "APPLICATION_LOAD_BALANCER": "KB_16" }`
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     """
@@ -700,10 +695,8 @@ class AssociationConfig(_SerdeShape):
     - The WAF Bot Control managed rule group
       `AWSManagedRulesBotControlRuleSet`, with the inspection level set to
       `TARGETED`.
-
     - The WAF Fraud Control account takeover prevention (ATP) managed rule
       group `AWSManagedRulesATPRuleSet`.
-
     - The WAF Fraud Control account creation fraud prevention (ACFP) managed
       rule group `AWSManagedRulesACFPRuleSet`.
 
@@ -744,12 +737,13 @@ class AssociationConfigDict(TypedDict, total=False):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     Example JSON:
-    ` { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32", "APPLICATION_LOAD_BALANCER": "KB_16" }`
+    ` { "API_GATEWAY": "KB_48", "APP_RUNNER_SERVICE": "KB_32",
+    "APPLICATION_LOAD_BALANCER": "KB_16" }`
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
     """
@@ -779,10 +773,8 @@ class AssociationConfigDict(TypedDict, total=False):
     - The WAF Bot Control managed rule group
       `AWSManagedRulesBotControlRuleSet`, with the inspection level set to
       `TARGETED`.
-
     - The WAF Fraud Control account takeover prevention (ATP) managed rule
       group `AWSManagedRulesATPRuleSet`.
-
     - The WAF Fraud Control account creation fraud prevention (ACFP) managed
       rule group `AWSManagedRulesACFPRuleSet`.
 
@@ -859,8 +851,8 @@ class AWSManagedRulesACFPRuleSet(_SerdeShape):
     by the ACFP rule group to track account creation success rates.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
 
     The ACFP rule group evaluates the responses that your protected
     resources send back to client account creation attempts, keeping count
@@ -920,8 +912,8 @@ class AWSManagedRulesACFPRuleSetDict(TypedDict, total=False):
     by the ACFP rule group to track account creation success rates.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
 
     The ACFP rule group evaluates the responses that your protected
     resources send back to client account creation attempts, keeping count
@@ -980,9 +972,9 @@ class AWSManagedRulesAntiDDoSRuleSet(_SerdeShape):
 
     client_side_action_config: ClientSideActionConfig
     """
-    Configures the request handling that's applied by the managed rule
-    group rules `ChallengeAllDuringEvent` and `ChallengeDDoSRequests` during
-    a distributed denial of service (DDoS) attack.
+    Configures the request handling that's applied by the managed rule group
+    rules `ChallengeAllDuringEvent` and `ChallengeDDoSRequests` during a
+    distributed denial of service (DDoS) attack.
     """
     sensitivity_to_block: str | None = ...
     """
@@ -998,10 +990,8 @@ class AWSManagedRulesAntiDDoSRuleSet(_SerdeShape):
       the most likely participants in an attack, which are the requests with
       the high suspicion label
       `awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request`.
-
     - Medium sensitivity causes the rule to match on the medium and high
       suspicion labels.
-
     - High sensitivity causes the rule to match on all of the suspicion
       labels: low, medium, and high.
 
@@ -1015,9 +1005,9 @@ class AWSManagedRulesAntiDDoSRuleSetDict(TypedDict, total=False):
         ClientSideActionConfig | ClientSideActionConfigDict
     ]
     """
-    Configures the request handling that's applied by the managed rule
-    group rules `ChallengeAllDuringEvent` and `ChallengeDDoSRequests` during
-    a distributed denial of service (DDoS) attack.
+    Configures the request handling that's applied by the managed rule group
+    rules `ChallengeAllDuringEvent` and `ChallengeDDoSRequests` during a
+    distributed denial of service (DDoS) attack.
     """
     sensitivity_to_block: str | None
     """
@@ -1033,10 +1023,8 @@ class AWSManagedRulesAntiDDoSRuleSetDict(TypedDict, total=False):
       the most likely participants in an attack, which are the requests with
       the high suspicion label
       `awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request`.
-
     - Medium sensitivity causes the rule to match on the medium and high
       suspicion labels.
-
     - High sensitivity causes the rule to match on all of the suspicion
       labels: low, medium, and high.
 
@@ -1082,8 +1070,8 @@ class AWSManagedRulesATPRuleSet(_SerdeShape):
     rule group to track login failure rates.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
 
     The ATP rule group evaluates the responses that your protected resources
     send back to client login attempts, keeping count of successful and
@@ -1122,8 +1110,8 @@ class AWSManagedRulesATPRuleSetDict(TypedDict, total=False):
     rule group to track login failure rates.
 
     Note:
-        Response inspection is available only in web ACLs that protect Amazon
-        CloudFront distributions.
+        Response inspection is available only in web ACLs that protect
+        Amazon CloudFront distributions.
 
     The ATP rule group evaluates the responses that your protected resources
     send back to client login attempts, keeping count of successful and
@@ -1382,27 +1370,22 @@ class Body(_SerdeShape):
     forwards the contents that are within the limit to WAF for inspection.
 
     - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
-
     - For Application Load Balancer, the default limit is 8 KB (8,192
       bytes), and you can change the limit in the web ACL
       `AssociationConfig`.
-
     - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
       Access, and Elastic Load Balancing for Envoy, the default limit is 16
       KB (16,384 bytes), and you can increase the limit for each resource
       type in the web ACL `AssociationConfig`, for additional processing
       fees.
-
     - For Amplify, use the CloudFront limit.
 
     The options for oversize handling are the following:
 
     - `CONTINUE` - Inspect the available body contents normally, according
       to the rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
 
     You can combine the `MATCH` or `NO_MATCH` settings for oversize handling
@@ -1425,27 +1408,22 @@ class BodyDict(TypedDict, total=False):
     forwards the contents that are within the limit to WAF for inspection.
 
     - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
-
     - For Application Load Balancer, the default limit is 8 KB (8,192
       bytes), and you can change the limit in the web ACL
       `AssociationConfig`.
-
     - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
       Access, and Elastic Load Balancing for Envoy, the default limit is 16
       KB (16,384 bytes), and you can increase the limit for each resource
       type in the web ACL `AssociationConfig`, for additional processing
       fees.
-
     - For Amplify, use the CloudFront limit.
 
     The options for oversize handling are the following:
 
     - `CONTINUE` - Inspect the available body contents normally, according
       to the rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
 
     You can combine the `MATCH` or `NO_MATCH` settings for oversize handling
@@ -1511,15 +1489,15 @@ class ByteMatchStatement(_SerdeShape):
       for Envoy proxies. Match against the request's JA3 fingerprint. The
       JA3 fingerprint is a 32-character hash derived from the TLS Client
       Hello of an incoming request. This fingerprint serves as a unique
-      identifier for the client's TLS configuration. You can use this
-      choice with a `ByteMatchStatement`, `RegexMatchStatement`,
+      identifier for the client's TLS configuration. You can use this choice
+      with a `ByteMatchStatement`, `RegexMatchStatement`,
       `RegexPatternSetReferenceStatement`, or `SizeConstraintStatement`. You
       can't use it with `SqliMatchStatement` or `XssMatchStatement`.
 
       You can obtain the JA3 fingerprint for client requests from the web
       ACL logs. If WAF is able to calculate the fingerprint, it includes it
       in the logs. For information about the logging fields, see [Log
-      fields](https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html)
+    fields](https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html)
       in the *WAF Developer Guide*.
 
     - `HeaderOrder`: The list of header names to match for. WAF creates a
@@ -1590,7 +1568,6 @@ class ByteMatchStatement(_SerdeShape):
       request or is preceded by a character other than an alphanumeric
       character or underscore (_). Examples include the value of a header
       and `;BadBot`.
-
     - `SearchString` is at the end of the specified part of the web request
       or is followed by a character other than an alphanumeric character or
       underscore (_), for example, `BadBot;` and `-BadBot;`.
@@ -1634,15 +1611,15 @@ class ByteMatchStatementDict(TypedDict, total=False):
       for Envoy proxies. Match against the request's JA3 fingerprint. The
       JA3 fingerprint is a 32-character hash derived from the TLS Client
       Hello of an incoming request. This fingerprint serves as a unique
-      identifier for the client's TLS configuration. You can use this
-      choice with a `ByteMatchStatement`, `RegexMatchStatement`,
+      identifier for the client's TLS configuration. You can use this choice
+      with a `ByteMatchStatement`, `RegexMatchStatement`,
       `RegexPatternSetReferenceStatement`, or `SizeConstraintStatement`. You
       can't use it with `SqliMatchStatement` or `XssMatchStatement`.
 
       You can obtain the JA3 fingerprint for client requests from the web
       ACL logs. If WAF is able to calculate the fingerprint, it includes it
       in the logs. For information about the logging fields, see [Log
-      fields](https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html)
+    fields](https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html)
       in the *WAF Developer Guide*.
 
     - `HeaderOrder`: The list of header names to match for. WAF creates a
@@ -1717,7 +1694,6 @@ class ByteMatchStatementDict(TypedDict, total=False):
       request or is preceded by a character other than an alphanumeric
       character or underscore (_). Examples include the value of a header
       and `;BadBot`.
-
     - `SearchString` is at the end of the specified part of the web request
       or is followed by a character other than an alphanumeric character or
       underscore (_), for example, `BadBot;` and `-BadBot;`.
@@ -1756,9 +1732,7 @@ class CaptchaAction(_SerdeShape):
       includes the following:
 
       - The header `x-amzn-waf-action` with a value of `captcha`.
-
       - The HTTP status code `405 Method Not Allowed`.
-
       - If the request contains an `Accept` header with a value of
         `text/html`, the response includes a `CAPTCHA` JavaScript page
         interstitial.
@@ -1850,17 +1824,15 @@ class ChallengeAction(_SerdeShape):
       and then allows the web request inspection to proceed to the next
       rule, similar to a `CountAction`.
 
-    - If the request doesn't include a valid, unexpired challenge token,
-      WAF discontinues the web ACL evaluation of the request and blocks it
-      from going to its intended destination.
+    - If the request doesn't include a valid, unexpired challenge token, WAF
+      discontinues the web ACL evaluation of the request and blocks it from
+      going to its intended destination.
 
       WAF then generates a challenge response that it sends back to the
       client, which includes the following:
 
       - The header `x-amzn-waf-action` with a value of `challenge`.
-
       - The HTTP status code `202 Request Accepted`.
-
       - If the request contains an `Accept` header with a value of
         `text/html`, the response includes a JavaScript page interstitial
         with a challenge script.
@@ -1986,7 +1958,6 @@ class CheckCapacityInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     rules: list[Rule] | None = ...
@@ -2009,7 +1980,6 @@ class CheckCapacityInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     rules: Required[Sequence[Rule | RuleDict]]
@@ -2052,7 +2022,6 @@ class ClientSideAction(_SerdeShape):
         `awswaf:managed:aws:anti-ddos:challengeable-request` to any web
         request that does not match the regular expressions provided in the
         `ClientSideAction` setting `ExemptUriRegularExpressions`.
-
       - The two rules are evaluated against web requests for protected
         resources that are experiencing a DDoS attack. The two rules only
         apply their action to matching requests that have the label
@@ -2063,20 +2032,19 @@ class ClientSideAction(_SerdeShape):
       - The managed rule group doesn't add the label
         `awswaf:managed:aws:anti-ddos:challengeable-request` to any web
         requests.
-
       - The two rules are not evaluated.
-
       - None of the other `ClientSideAction` settings have any effect.
 
     Note:
-        This setting only enables or disables the use of the two anti-DDOS rules
-        `ChallengeAllDuringEvent` and `ChallengeDDoSRequests` in the anti-DDoS
-        managed rule group.
+        This setting only enables or disables the use of the two anti-DDOS
+        rules `ChallengeAllDuringEvent` and `ChallengeDDoSRequests` in the
+        anti-DDoS managed rule group.
 
         This setting doesn't alter the action setting in the two rules. To
         override the actions used by the rules `ChallengeAllDuringEvent` and
-        `ChallengeDDoSRequests`, enable this setting, and then override the rule
-        actions in the usual way, in your managed rule group configuration.
+        `ChallengeDDoSRequests`, enable this setting, and then override the
+        rule actions in the usual way, in your managed rule group
+        configuration.
     """
     sensitivity: str | None = ...
     """
@@ -2092,10 +2060,8 @@ class ClientSideAction(_SerdeShape):
       the most likely participants in an attack, which are the requests with
       the high suspicion label
       `awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request`.
-
     - Medium sensitivity causes the rule to match on the medium and high
       suspicion labels.
-
     - High sensitivity causes the rule to match on all of the suspicion
       labels: low, medium, and high.
 
@@ -2154,7 +2120,6 @@ class ClientSideActionDict(TypedDict, total=False):
         `awswaf:managed:aws:anti-ddos:challengeable-request` to any web
         request that does not match the regular expressions provided in the
         `ClientSideAction` setting `ExemptUriRegularExpressions`.
-
       - The two rules are evaluated against web requests for protected
         resources that are experiencing a DDoS attack. The two rules only
         apply their action to matching requests that have the label
@@ -2165,20 +2130,19 @@ class ClientSideActionDict(TypedDict, total=False):
       - The managed rule group doesn't add the label
         `awswaf:managed:aws:anti-ddos:challengeable-request` to any web
         requests.
-
       - The two rules are not evaluated.
-
       - None of the other `ClientSideAction` settings have any effect.
 
     Note:
-        This setting only enables or disables the use of the two anti-DDOS rules
-        `ChallengeAllDuringEvent` and `ChallengeDDoSRequests` in the anti-DDoS
-        managed rule group.
+        This setting only enables or disables the use of the two anti-DDOS
+        rules `ChallengeAllDuringEvent` and `ChallengeDDoSRequests` in the
+        anti-DDoS managed rule group.
 
         This setting doesn't alter the action setting in the two rules. To
         override the actions used by the rules `ChallengeAllDuringEvent` and
-        `ChallengeDDoSRequests`, enable this setting, and then override the rule
-        actions in the usual way, in your managed rule group configuration.
+        `ChallengeDDoSRequests`, enable this setting, and then override the
+        rule actions in the usual way, in your managed rule group
+        configuration.
     """
     sensitivity: str | None
     """
@@ -2194,10 +2158,8 @@ class ClientSideActionDict(TypedDict, total=False):
       the most likely participants in an attack, which are the requests with
       the high suspicion label
       `awswaf:managed:aws:anti-ddos:high-suspicion-ddos-request`.
-
     - Medium sensitivity causes the rule to match on the medium and high
       suspicion labels.
-
     - High sensitivity causes the rule to match on all of the suspicion
       labels: low, medium, and high.
 
@@ -2335,7 +2297,6 @@ class ConnectedAccountChain(UnknownEnumMixin, StrEnum):
     Valid values:
 
     - `BASE` - Base mainnet.
-
     - `SOLANA` - Solana mainnet.
     """
 
@@ -2359,7 +2320,6 @@ class ConnectedAccountChainConfig(_SerdeShape):
     Valid values:
 
     - `BASE` - Base mainnet.
-
     - `SOLANA` - Solana mainnet.
     """
     prices: list[ConnectedAccountPrice]
@@ -2379,7 +2339,6 @@ class ConnectedAccountChainConfigDict(TypedDict, total=False):
     Valid values:
 
     - `BASE` - Base mainnet.
-
     - `SOLANA` - Solana mainnet.
     """
     prices: Required[Sequence[ConnectedAccountPrice | ConnectedAccountPriceDict]]
@@ -2487,7 +2446,8 @@ class CookieMatchPattern(_SerdeShape):
     or `ExcludedCookies`.
 
     Example JSON:
-    `"MatchPattern": { "IncludedCookies": [ "session-id-time", "session-id" ] }`
+    `"MatchPattern": { "IncludedCookies": [ "session-id-time", "session-id"
+    ] }`
     """
 
     all: All | None = ...
@@ -2530,7 +2490,8 @@ class Cookies(_SerdeShape):
     FieldToMatch specification.
 
     Example JSON:
-    `"Cookies": { "MatchPattern": { "All": {} }, "MatchScope": "KEY", "OversizeHandling": "MATCH" }`
+    `"Cookies": { "MatchPattern": { "All": {} }, "MatchScope": "KEY",
+    "OversizeHandling": "MATCH" }`
     """
 
     match_pattern: CookieMatchPattern
@@ -2542,7 +2503,8 @@ class Cookies(_SerdeShape):
     or `ExcludedCookies`.
 
     Example JSON:
-    `"MatchPattern": { "IncludedCookies": [ "session-id-time", "session-id" ] }`
+    `"MatchPattern": { "IncludedCookies": [ "session-id-time", "session-id"
+    ] }`
     """
     match_scope: str
     """
@@ -2567,10 +2529,8 @@ class Cookies(_SerdeShape):
 
     - `CONTINUE` - Inspect the available cookies normally, according to the
       rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -2586,7 +2546,8 @@ class CookiesDict(TypedDict, total=False):
     or `ExcludedCookies`.
 
     Example JSON:
-    `"MatchPattern": { "IncludedCookies": [ "session-id-time", "session-id" ] }`
+    `"MatchPattern": { "IncludedCookies": [ "session-id-time", "session-id"
+    ] }`
     """
     match_scope: Required[str]
     """
@@ -2611,10 +2572,8 @@ class CookiesDict(TypedDict, total=False):
 
     - `CONTINUE` - Inspect the available cookies normally, according to the
       rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -2918,7 +2877,6 @@ class CreateAPIKeyInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     token_domains: list[str] | None = ...
@@ -2945,7 +2903,6 @@ class CreateAPIKeyInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     token_domains: Required[Sequence[str]]
@@ -2995,7 +2952,6 @@ class CreateIPSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     description: str | None = ...
@@ -3014,14 +2970,11 @@ class CreateIPSetInput(_SerdeShape):
 
     - For requests that originated from the IP address 192.0.2.44, specify
       `192.0.2.44/32`.
-
     - For requests that originated from IP addresses from 192.0.2.0 to
       192.0.2.255, specify `192.0.2.0/24`.
-
     - For requests that originated from the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - For requests that originated from IP addresses
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -3034,12 +2987,9 @@ class CreateIPSetInput(_SerdeShape):
     Example JSON `Addresses` specifications:
 
     - Empty array: `"Addresses": []`
-
     - Array with one address: `"Addresses": ["192.0.2.44/32"]`
-
     - Array with three addresses:
       `"Addresses": ["192.0.2.44/32", "192.0.2.0/24", "192.0.0.0/16"]`
-
     - INVALID specification: `"Addresses": [""]` INVALID
     """
     tags: list[Tag] | None = ...
@@ -3064,7 +3014,6 @@ class CreateIPSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     description: str | None
@@ -3083,14 +3032,11 @@ class CreateIPSetInputDict(TypedDict, total=False):
 
     - For requests that originated from the IP address 192.0.2.44, specify
       `192.0.2.44/32`.
-
     - For requests that originated from IP addresses from 192.0.2.0 to
       192.0.2.255, specify `192.0.2.0/24`.
-
     - For requests that originated from the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - For requests that originated from IP addresses
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -3103,12 +3049,9 @@ class CreateIPSetInputDict(TypedDict, total=False):
     Example JSON `Addresses` specifications:
 
     - Empty array: `"Addresses": []`
-
     - Array with one address: `"Addresses": ["192.0.2.44/32"]`
-
     - Array with three addresses:
       `"Addresses": ["192.0.2.44/32", "192.0.2.0/24", "192.0.0.0/16"]`
-
     - INVALID specification: `"Addresses": [""]` INVALID
     """
     tags: Sequence[Tag | TagDict] | None
@@ -3153,7 +3096,6 @@ class CreateRegexPatternSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     description: str | None = ...
@@ -3182,7 +3124,6 @@ class CreateRegexPatternSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     description: str | None
@@ -3232,7 +3173,6 @@ class CreateRuleGroupInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     capacity: int | None = ...
@@ -3313,7 +3253,6 @@ class CreateRuleGroupInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     capacity: Required[int]
@@ -3416,7 +3355,6 @@ class CreateWebACLInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     default_action: DefaultAction | None = ...
@@ -3511,9 +3449,9 @@ class CreateWebACLInput(_SerdeShape):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 
@@ -3566,7 +3504,6 @@ class CreateWebACLInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     default_action: Required[DefaultAction | DefaultActionDict]
@@ -3663,9 +3600,9 @@ class CreateWebACLInputDict(TypedDict, total=False):
     resource types.
 
     Note:
-        You are charged additional fees when your protected resources forward
-        body sizes that are larger than the default. For more information, see
-        [WAF Pricing](http://aws.amazon.com/waf/pricing/).
+        You are charged additional fees when your protected resources
+        forward body sizes that are larger than the default. For more
+        information, see [WAF Pricing](http://aws.amazon.com/waf/pricing/).
 
     For AppSync, the limit is fixed at 8 KB (8,192 bytes).
 
@@ -3996,7 +3933,6 @@ class DataProtection(_SerdeShape):
 
     - One-way hash example:
       `ade099751dEXAMPLEHASH2ea9f3393f80dd5d3bEXAMPLEHASH966ae0d3cd5a1e`
-
     - Substitution example: `REDACTED`
     """
     exclude_rule_match_details: bool | None = ...
@@ -4038,7 +3974,6 @@ class DataProtectionDict(TypedDict, total=False):
 
     - One-way hash example:
       `ade099751dEXAMPLEHASH2ea9f3393f80dd5d3bEXAMPLEHASH966ae0d3cd5a1e`
-
     - Substitution example: `REDACTED`
     """
     exclude_rule_match_details: bool | None
@@ -4137,7 +4072,6 @@ class DeleteAPIKeyInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     api_key: str | None = ...
@@ -4157,7 +4091,6 @@ class DeleteAPIKeyInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     api_key: Required[str]
@@ -4253,7 +4186,6 @@ class DeleteIPSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -4293,7 +4225,6 @@ class DeleteIPSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -4470,7 +4401,6 @@ class DeleteRegexPatternSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -4510,7 +4440,6 @@ class DeleteRegexPatternSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -4563,7 +4492,6 @@ class DeleteRuleGroupInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -4603,7 +4531,6 @@ class DeleteRuleGroupInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -4656,7 +4583,6 @@ class DeleteWebACLInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -4696,7 +4622,6 @@ class DeleteWebACLInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -4744,7 +4669,6 @@ class DescribeAllManagedProductsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
 
@@ -4762,7 +4686,6 @@ class DescribeAllManagedProductsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
 
@@ -4803,7 +4726,6 @@ class DescribeManagedProductsByVendorInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
 
@@ -4826,7 +4748,6 @@ class DescribeManagedProductsByVendorInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
 
@@ -4872,7 +4793,6 @@ class DescribeManagedRuleGroupInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     version_name: str | None = ...
@@ -4906,7 +4826,6 @@ class DescribeManagedRuleGroupInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     version_name: str | None
@@ -4948,7 +4867,6 @@ class DescribeManagedRuleGroupOutput(_SerdeShape):
     in the *WAF Developer Guide*.
     """
     rules: list[RuleSummary] | None = ...
-    """"""
     label_namespace: str | None = ...
     """
     The label namespace prefix for this rule group. All labels added by
@@ -4957,14 +4875,14 @@ class DescribeManagedRuleGroupOutput(_SerdeShape):
     - The syntax for the label namespace prefix for a managed rule group is
       the following:
 
-      `awswaf:managed:``<vendor>`{=html}`:``<rule group name>`{=html}:
+      `awswaf:managed:<vendor>:<rule group name>`:
 
     - When a rule with a label matches a web request, WAF adds the fully
       qualified label to the request. A fully qualified label is made up of
       the label namespace from the rule group or web ACL where the rule is
       defined and the label from the rule, separated by a colon:
 
-      `<label namespace>`{=html}`:``<label from rule>`{=html}
+      `<label namespace>:<label from rule>`
     """
     available_labels: list[LabelSummary] | None = ...
     """
@@ -5025,34 +4943,30 @@ class DisassociateWebACLInput(_SerdeShape):
     The ARN must be in one of the following formats:
 
     - For an Application Load Balancer:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:loadbalancer/app/`*`load-balancer-name`*`/`*`load-balancer-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
+    `
     - For an Elastic Load Balancing for Envoy proxy:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:proxy/`*`proxy-name`*`:`*`proxy-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    `
     - For an Amazon API Gateway REST API:
-      `arn:`*`partition`*`:apigateway:`*`region`*`::/restapis/`*`api-id`*`/stages/`*`stage-name`*` `
-
+      `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name `
     - For an AppSync GraphQL API:
-      `arn:`*`partition`*`:appsync:`*`region`*`:`*`account-id`*`:apis/`*`GraphQLApiId`*` `
-
+      `arn:partition:appsync:region:account-id:apis/GraphQLApiId `
     - For an Amazon Cognito user pool:
-      `arn:`*`partition`*`:cognito-idp:`*`region`*`:`*`account-id`*`:userpool/`*`user-pool-id`*` `
-
+      `arn:partition:cognito-idp:region:account-id:userpool/user-pool-id `
     - For an App Runner service:
-      `arn:`*`partition`*`:apprunner:`*`region`*`:`*`account-id`*`:service/`*`apprunner-service-name`*`/`*`apprunner-service-id`*` `
-
+    `arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id
+    `
     - For an Amazon Web Services Verified Access instance:
-      `arn:`*`partition`*`:ec2:`*`region`*`:`*`account-id`*`:verified-access-instance/`*`instance-id`*` `
-
+    `arn:partition:ec2:region:account-id:verified-access-instance/instance-id
+    `
     - For an Amplify application:
-      `arn:`*`partition`*`:amplify:`*`region`*`:`*`account-id`*`:apps/`*`app-id`*` `
-
+      `arn:partition:amplify:region:account-id:apps/app-id `
     - For an Amazon Web Services Amplify Gen 3 application:
-      `arn:`*`partition`*`:amplifygen3:`*`region`*`:`*`account-id`*`:app/`*`app-name`*` `
-
+      `arn:partition:amplifygen3:region:account-id:app/app-name `
     - For an Amazon Bedrock AgentCore Gateway:
-      `arn:`*`partition`*`:bedrock-agentcore:`*`region`*`:`*`account-id`*`:gateway/`*`gateway-id`*` `
+      `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
+    `
     """
 
 class DisassociateWebACLInputDict(TypedDict, total=False):
@@ -5066,34 +4980,30 @@ class DisassociateWebACLInputDict(TypedDict, total=False):
     The ARN must be in one of the following formats:
 
     - For an Application Load Balancer:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:loadbalancer/app/`*`load-balancer-name`*`/`*`load-balancer-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
+    `
     - For an Elastic Load Balancing for Envoy proxy:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:proxy/`*`proxy-name`*`:`*`proxy-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    `
     - For an Amazon API Gateway REST API:
-      `arn:`*`partition`*`:apigateway:`*`region`*`::/restapis/`*`api-id`*`/stages/`*`stage-name`*` `
-
+      `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name `
     - For an AppSync GraphQL API:
-      `arn:`*`partition`*`:appsync:`*`region`*`:`*`account-id`*`:apis/`*`GraphQLApiId`*` `
-
+      `arn:partition:appsync:region:account-id:apis/GraphQLApiId `
     - For an Amazon Cognito user pool:
-      `arn:`*`partition`*`:cognito-idp:`*`region`*`:`*`account-id`*`:userpool/`*`user-pool-id`*` `
-
+      `arn:partition:cognito-idp:region:account-id:userpool/user-pool-id `
     - For an App Runner service:
-      `arn:`*`partition`*`:apprunner:`*`region`*`:`*`account-id`*`:service/`*`apprunner-service-name`*`/`*`apprunner-service-id`*` `
-
+    `arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id
+    `
     - For an Amazon Web Services Verified Access instance:
-      `arn:`*`partition`*`:ec2:`*`region`*`:`*`account-id`*`:verified-access-instance/`*`instance-id`*` `
-
+    `arn:partition:ec2:region:account-id:verified-access-instance/instance-id
+    `
     - For an Amplify application:
-      `arn:`*`partition`*`:amplify:`*`region`*`:`*`account-id`*`:apps/`*`app-id`*` `
-
+      `arn:partition:amplify:region:account-id:apps/app-id `
     - For an Amazon Web Services Amplify Gen 3 application:
-      `arn:`*`partition`*`:amplifygen3:`*`region`*`:`*`account-id`*`:app/`*`app-name`*` `
-
+      `arn:partition:amplifygen3:region:account-id:app/app-name `
     - For an Amazon Bedrock AgentCore Gateway:
-      `arn:`*`partition`*`:bedrock-agentcore:`*`region`*`:`*`account-id`*`:gateway/`*`gateway-id`*` `
+      `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
+    `
     """
 
 @dataclass(kw_only=True)
@@ -5365,7 +5275,6 @@ class EventFilter(_SerdeShape):
 
     - `EVENT_CATEGORY` - Filter by event category. The only supported filter
       value is `API_SECURITY`.
-
     - `RESOURCE_ARN` - Filter by protected resource. The filter values are
       the Amazon Resource Name (ARN)s of the protected resources.
     """
@@ -5381,7 +5290,6 @@ class EventFilterDict(TypedDict, total=False):
 
     - `EVENT_CATEGORY` - Filter by event category. The only supported filter
       value is `API_SECURITY`.
-
     - `RESOURCE_ARN` - Filter by protected resource. The filter values are
       the Amazon Resource Name (ARN)s of the protected resources.
     """
@@ -5435,8 +5343,8 @@ class ExcludedRule(_SerdeShape):
     override to `Count`.
 
     Note:
-        Instead of this option, use `RuleActionOverrides`. It accepts any valid
-        action setting, including `Count`.
+        Instead of this option, use `RuleActionOverrides`. It accepts any
+        valid action setting, including `Count`.
     """
 
     name: str
@@ -5487,12 +5395,10 @@ class FieldToMatch(_SerdeShape):
       - Even though all `FieldToMatch` settings are available, the only
         valid settings for field redaction are `UriPath`, `QueryString`,
         `SingleHeader`, and `Method`.
-
       - In this documentation, the descriptions of the individual fields
         talk about specifying the web request component to inspect, but for
         field redaction, you are specifying the component type to redact
         from the logs.
-
       - If you have request sampling enabled, the redacted fields
         configuration for logging has no impact on sampling. You can only
         exclude fields from request sampling by disabling sampling in the
@@ -5543,17 +5449,14 @@ class FieldToMatch(_SerdeShape):
     forwards the contents that are within the limit to WAF for inspection.
 
     - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
-
     - For Application Load Balancer, the default limit is 8 KB (8,192
       bytes), and you can change the limit in the web ACL
       `AssociationConfig`.
-
     - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
       Access, and Elastic Load Balancing for Envoy, the default limit is 16
       KB (16,384 bytes), and you can increase the limit for each resource
       type in the web ACL `AssociationConfig`, for additional processing
       fees.
-
     - For Amplify, use the CloudFront limit.
 
     For information about how to handle oversized request bodies, see the
@@ -5577,17 +5480,14 @@ class FieldToMatch(_SerdeShape):
     forwards the contents that are within the limit to WAF for inspection.
 
     - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
-
     - For Application Load Balancer, the default limit is 8 KB (8,192
       bytes), and you can change the limit in the web ACL
       `AssociationConfig`.
-
     - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
       Access, and Elastic Load Balancing for Envoy, the default limit is 16
       KB (16,384 bytes), and you can increase the limit for each resource
       type in the web ACL `AssociationConfig`, for additional processing
       fees.
-
     - For Amplify, use the CloudFront limit.
 
     For information about how to handle oversized request bodies, see the
@@ -5642,8 +5542,8 @@ class FieldToMatch(_SerdeShape):
     Note:
         You can use this choice with a `ByteMatchStatement`,
         `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
-        `SizeConstraintStatement`. You can't use it with `SqliMatchStatement`
-        or `XssMatchStatement`.
+        `SizeConstraintStatement`. You can't use it with
+        `SqliMatchStatement` or `XssMatchStatement`.
 
     You can obtain the JA3 fingerprint for client requests from the web ACL
     logs. If WAF is able to calculate the fingerprint, it includes it in the
@@ -5670,8 +5570,8 @@ class FieldToMatch(_SerdeShape):
     Note:
         You can use this choice with a `ByteMatchStatement`,
         `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
-        `SizeConstraintStatement`. You can't use it with `SqliMatchStatement`
-        or `XssMatchStatement`.
+        `SizeConstraintStatement`. You can't use it with
+        `SqliMatchStatement` or `XssMatchStatement`.
 
     You can obtain the JA4 fingerprint for client requests from the web ACL
     logs. If WAF is able to calculate the fingerprint, it includes it in the
@@ -5744,17 +5644,14 @@ class FieldToMatchDict(TypedDict, total=False):
     forwards the contents that are within the limit to WAF for inspection.
 
     - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
-
     - For Application Load Balancer, the default limit is 8 KB (8,192
       bytes), and you can change the limit in the web ACL
       `AssociationConfig`.
-
     - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
       Access, and Elastic Load Balancing for Envoy, the default limit is 16
       KB (16,384 bytes), and you can increase the limit for each resource
       type in the web ACL `AssociationConfig`, for additional processing
       fees.
-
     - For Amplify, use the CloudFront limit.
 
     For information about how to handle oversized request bodies, see the
@@ -5778,17 +5675,14 @@ class FieldToMatchDict(TypedDict, total=False):
     forwards the contents that are within the limit to WAF for inspection.
 
     - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
-
     - For Application Load Balancer, the default limit is 8 KB (8,192
       bytes), and you can change the limit in the web ACL
       `AssociationConfig`.
-
     - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
       Access, and Elastic Load Balancing for Envoy, the default limit is 16
       KB (16,384 bytes), and you can increase the limit for each resource
       type in the web ACL `AssociationConfig`, for additional processing
       fees.
-
     - For Amplify, use the CloudFront limit.
 
     For information about how to handle oversized request bodies, see the
@@ -5843,8 +5737,8 @@ class FieldToMatchDict(TypedDict, total=False):
     Note:
         You can use this choice with a `ByteMatchStatement`,
         `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
-        `SizeConstraintStatement`. You can't use it with `SqliMatchStatement`
-        or `XssMatchStatement`.
+        `SizeConstraintStatement`. You can't use it with
+        `SqliMatchStatement` or `XssMatchStatement`.
 
     You can obtain the JA3 fingerprint for client requests from the web ACL
     logs. If WAF is able to calculate the fingerprint, it includes it in the
@@ -5871,8 +5765,8 @@ class FieldToMatchDict(TypedDict, total=False):
     Note:
         You can use this choice with a `ByteMatchStatement`,
         `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
-        `SizeConstraintStatement`. You can't use it with `SqliMatchStatement`
-        or `XssMatchStatement`.
+        `SizeConstraintStatement`. You can't use it with
+        `SqliMatchStatement` or `XssMatchStatement`.
 
     You can obtain the JA4 fingerprint for client requests from the web ACL
     logs. If WAF is able to calculate the fingerprint, it includes it in the
@@ -5955,10 +5849,7 @@ class Filter(_SerdeShape):
     """A single logging filter, used in LoggingFilter."""
 
     behavior: str
-    """
-    How to handle logs that satisfy the filter's conditions and
-    requirement.
-    """
+    """How to handle logs that satisfy the filter's conditions and requirement."""
     requirement: str
     """
     Logic to apply to the filtering conditions. You can specify that, in
@@ -5972,10 +5863,7 @@ class FilterDict(TypedDict, total=False):
     """Dictionary form of `Filter`."""
 
     behavior: Required[str]
-    """
-    How to handle logs that satisfy the filter's conditions and
-    requirement.
-    """
+    """How to handle logs that satisfy the filter's conditions and requirement."""
     requirement: Required[str]
     """
     Logic to apply to the filtering conditions. You can specify that, in
@@ -6049,11 +5937,11 @@ class FirewallManagerRuleGroup(_SerdeShape):
     like `RuleGroupReferenceStatement` and `ManagedRuleGroupStatement`.
 
     Note:
-        This option is usually set to none. It does not affect how the rules in
-        the rule group are evaluated. If you want the rules in the rule group to
-        only count matches, do not use this and instead use the rule action
-        override option, with `Count` action, in your rule group reference
-        statement settings.
+        This option is usually set to none. It does not affect how the rules
+        in the rule group are evaluated. If you want the rules in the rule
+        group to only count matches, do not use this and instead use the
+        rule action override option, with `Count` action, in your rule group
+        reference statement settings.
     """
     visibility_config: VisibilityConfig
     """
@@ -6124,7 +6012,6 @@ class ForwardedIPConfig(_SerdeShape):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -6153,7 +6040,6 @@ class ForwardedIPConfigDict(TypedDict, total=False):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -6204,7 +6090,6 @@ class GeoMatchStatement(_SerdeShape):
     - To manage requests only by country, you can use this statement by
       itself and specify the countries that you want to match against in the
       `CountryCodes` array.
-
     - Otherwise, configure your geo match rule with Count action so that it
       only labels requests. Then, add one or more label match rules to run
       after the geo match rule and configure them to match against the
@@ -6217,12 +6102,12 @@ class GeoMatchStatement(_SerdeShape):
     `ForwardedIPConfig`.
 
     If you use the web request origin, the label formats are
-    `awswaf:clientip:geo:region:``<iso country code>`{=html}`-``<iso region code>`{=html}
-    and `awswaf:clientip:geo:country:``<iso country code>`{=html}.
+    `awswaf:clientip:geo:region:<ISO country code>-<ISO region code>` and
+    `awswaf:clientip:geo:country:<ISO country code>`.
 
     If you use a forwarded IP address, the label formats are
-    `awswaf:forwardedip:geo:region:``<iso country code>`{=html}`-``<iso region code>`{=html}
-    and `awswaf:forwardedip:geo:country:``<iso country code>`{=html}.
+    `awswaf:forwardedip:geo:region:<ISO country code>-<ISO region code>` and
+    `awswaf:forwardedip:geo:country:<ISO country code>`.
 
     For additional details, see [Geographic match rule
     statement](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html)
@@ -6300,7 +6185,6 @@ class GetDecryptedAPIKeyInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     api_key: str | None = ...
@@ -6320,7 +6204,6 @@ class GetDecryptedAPIKeyInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     api_key: Required[str]
@@ -6357,7 +6240,6 @@ class GetEventActorInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     event_actor_id: str | None = ...
@@ -6381,7 +6263,6 @@ class GetEventActorInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     event_actor_id: Required[str]
@@ -6420,7 +6301,6 @@ class GetEventInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     event_id: str | None = ...
@@ -6448,7 +6328,6 @@ class GetEventInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     event_id: Required[str]
@@ -6496,7 +6375,6 @@ class GetIPSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -6525,7 +6403,6 @@ class GetIPSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -6540,7 +6417,6 @@ class GetIPSetOutput(_SerdeShape):
     """Dataclass for GetIPSetOutput structure."""
 
     ip_set: IPSet | None = ...
-    """"""
     lock_token: str | None = ...
     """
     A token used for optimistic locking. WAF returns a token to your `get`
@@ -6674,7 +6550,6 @@ class GetManagedRuleSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -6706,7 +6581,6 @@ class GetManagedRuleSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -6823,7 +6697,6 @@ class GetRateBasedStatementManagedKeysInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     web_acl_name: str | None = ...
@@ -6846,9 +6719,9 @@ class GetRateBasedStatementManagedKeysInput(_SerdeShape):
     rule_name: str | None = ...
     """
     The name of the rate-based rule to get the keys for. If you have the
-    rule defined inside a rule group that you're using in your web ACL,
-    also provide the name of the rule group reference statement in the
-    request parameter `RuleGroupRuleName`.
+    rule defined inside a rule group that you're using in your web ACL, also
+    provide the name of the rule group reference statement in the request
+    parameter `RuleGroupRuleName`.
     """
 
 class GetRateBasedStatementManagedKeysInputDict(TypedDict, total=False):
@@ -6865,7 +6738,6 @@ class GetRateBasedStatementManagedKeysInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     web_acl_name: Required[str]
@@ -6888,9 +6760,9 @@ class GetRateBasedStatementManagedKeysInputDict(TypedDict, total=False):
     rule_name: Required[str]
     """
     The name of the rate-based rule to get the keys for. If you have the
-    rule defined inside a rule group that you're using in your web ACL,
-    also provide the name of the rule group reference statement in the
-    request parameter `RuleGroupRuleName`.
+    rule defined inside a rule group that you're using in your web ACL, also
+    provide the name of the rule group reference statement in the request
+    parameter `RuleGroupRuleName`.
     """
 
 @dataclass(kw_only=True)
@@ -6929,7 +6801,6 @@ class GetRegexPatternSetInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -6958,7 +6829,6 @@ class GetRegexPatternSetInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: Required[str]
@@ -6973,7 +6843,6 @@ class GetRegexPatternSetOutput(_SerdeShape):
     """Dataclass for GetRegexPatternSetOutput structure."""
 
     regex_pattern_set: RegexPatternSet | None = ...
-    """"""
     lock_token: str | None = ...
     """
     A token used for optimistic locking. WAF returns a token to your `get`
@@ -7284,7 +7153,6 @@ class GetRuleGroupInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -7315,7 +7183,6 @@ class GetRuleGroupInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None
@@ -7332,7 +7199,6 @@ class GetRuleGroupOutput(_SerdeShape):
     """Dataclass for GetRuleGroupOutput structure."""
 
     rule_group: RuleGroup | None = ...
-    """"""
     lock_token: str | None = ...
     """
     A token used for optimistic locking. WAF returns a token to your `get`
@@ -7377,7 +7243,6 @@ class GetSampledRequestsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     time_window: TimeWindow | None = ...
@@ -7387,8 +7252,8 @@ class GetSampledRequestsInput(_SerdeShape):
     specify the times in Coordinated Universal Time (UTC) format. UTC format
     includes the special designator, `Z`. For example,
     `"2016-09-27T14:50Z"`. You can specify any time range in the previous
-    three hours. If you specify a start time that's earlier than three
-    hours ago, WAF sets it to three hours ago.
+    three hours. If you specify a start time that's earlier than three hours
+    ago, WAF sets it to three hours ago.
     """
     max_items: int | None = ...
     """
@@ -7423,7 +7288,6 @@ class GetSampledRequestsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     time_window: Required[TimeWindow | TimeWindowDict]
@@ -7433,8 +7297,8 @@ class GetSampledRequestsInputDict(TypedDict, total=False):
     specify the times in Coordinated Universal Time (UTC) format. UTC format
     includes the special designator, `Z`. For example,
     `"2016-09-27T14:50Z"`. You can specify any time range in the previous
-    three hours. If you specify a start time that's earlier than three
-    hours ago, WAF sets it to three hours ago.
+    three hours. If you specify a start time that's earlier than three hours
+    ago, WAF sets it to three hours ago.
     """
     max_items: Required[int]
     """
@@ -7666,34 +7530,30 @@ class GetWebACLForResourceInput(_SerdeShape):
     The ARN must be in one of the following formats:
 
     - For an Application Load Balancer:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:loadbalancer/app/`*`load-balancer-name`*`/`*`load-balancer-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
+    `
     - For an Elastic Load Balancing for Envoy proxy:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:proxy/`*`proxy-name`*`:`*`proxy-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    `
     - For an Amazon API Gateway REST API:
-      `arn:`*`partition`*`:apigateway:`*`region`*`::/restapis/`*`api-id`*`/stages/`*`stage-name`*` `
-
+      `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name `
     - For an AppSync GraphQL API:
-      `arn:`*`partition`*`:appsync:`*`region`*`:`*`account-id`*`:apis/`*`GraphQLApiId`*` `
-
+      `arn:partition:appsync:region:account-id:apis/GraphQLApiId `
     - For an Amazon Cognito user pool:
-      `arn:`*`partition`*`:cognito-idp:`*`region`*`:`*`account-id`*`:userpool/`*`user-pool-id`*` `
-
+      `arn:partition:cognito-idp:region:account-id:userpool/user-pool-id `
     - For an App Runner service:
-      `arn:`*`partition`*`:apprunner:`*`region`*`:`*`account-id`*`:service/`*`apprunner-service-name`*`/`*`apprunner-service-id`*` `
-
+    `arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id
+    `
     - For an Amazon Web Services Verified Access instance:
-      `arn:`*`partition`*`:ec2:`*`region`*`:`*`account-id`*`:verified-access-instance/`*`instance-id`*` `
-
+    `arn:partition:ec2:region:account-id:verified-access-instance/instance-id
+    `
     - For an Amplify application:
-      `arn:`*`partition`*`:amplify:`*`region`*`:`*`account-id`*`:apps/`*`app-id`*` `
-
+      `arn:partition:amplify:region:account-id:apps/app-id `
     - For an Amazon Web Services Amplify Gen 3 application:
-      `arn:`*`partition`*`:amplifygen3:`*`region`*`:`*`account-id`*`:app/`*`app-name`*` `
-
+      `arn:partition:amplifygen3:region:account-id:app/app-name `
     - For an Amazon Bedrock AgentCore Gateway:
-      `arn:`*`partition`*`:bedrock-agentcore:`*`region`*`:`*`account-id`*`:gateway/`*`gateway-id`*` `
+      `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
+    `
     """
 
 class GetWebACLForResourceInputDict(TypedDict, total=False):
@@ -7707,34 +7567,30 @@ class GetWebACLForResourceInputDict(TypedDict, total=False):
     The ARN must be in one of the following formats:
 
     - For an Application Load Balancer:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:loadbalancer/app/`*`load-balancer-name`*`/`*`load-balancer-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
+    `
     - For an Elastic Load Balancing for Envoy proxy:
-      `arn:`*`partition`*`:elasticloadbalancing:`*`region`*`:`*`account-id`*`:proxy/`*`proxy-name`*`:`*`proxy-id`*` `
-
+    `arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+    `
     - For an Amazon API Gateway REST API:
-      `arn:`*`partition`*`:apigateway:`*`region`*`::/restapis/`*`api-id`*`/stages/`*`stage-name`*` `
-
+      `arn:partition:apigateway:region::/restapis/api-id/stages/stage-name `
     - For an AppSync GraphQL API:
-      `arn:`*`partition`*`:appsync:`*`region`*`:`*`account-id`*`:apis/`*`GraphQLApiId`*` `
-
+      `arn:partition:appsync:region:account-id:apis/GraphQLApiId `
     - For an Amazon Cognito user pool:
-      `arn:`*`partition`*`:cognito-idp:`*`region`*`:`*`account-id`*`:userpool/`*`user-pool-id`*` `
-
+      `arn:partition:cognito-idp:region:account-id:userpool/user-pool-id `
     - For an App Runner service:
-      `arn:`*`partition`*`:apprunner:`*`region`*`:`*`account-id`*`:service/`*`apprunner-service-name`*`/`*`apprunner-service-id`*` `
-
+    `arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id
+    `
     - For an Amazon Web Services Verified Access instance:
-      `arn:`*`partition`*`:ec2:`*`region`*`:`*`account-id`*`:verified-access-instance/`*`instance-id`*` `
-
+    `arn:partition:ec2:region:account-id:verified-access-instance/instance-id
+    `
     - For an Amplify application:
-      `arn:`*`partition`*`:amplify:`*`region`*`:`*`account-id`*`:apps/`*`app-id`*` `
-
+      `arn:partition:amplify:region:account-id:apps/app-id `
     - For an Amazon Web Services Amplify Gen 3 application:
-      `arn:`*`partition`*`:amplifygen3:`*`region`*`:`*`account-id`*`:app/`*`app-name`*` `
-
+      `arn:partition:amplifygen3:region:account-id:app/app-name `
     - For an Amazon Bedrock AgentCore Gateway:
-      `arn:`*`partition`*`:bedrock-agentcore:`*`region`*`:`*`account-id`*`:gateway/`*`gateway-id`*` `
+      `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
+    `
     """
 
 @dataclass(kw_only=True)
@@ -7774,7 +7630,6 @@ class GetWebACLInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None = ...
@@ -7805,7 +7660,6 @@ class GetWebACLInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     id: str | None
@@ -7874,7 +7728,8 @@ class HeaderMatchPattern(_SerdeShape):
     or `ExcludedHeaders`.
 
     Example JSON:
-    `"MatchPattern": { "ExcludedHeaders": [ "KeyToExclude1", "KeyToExclude2" ] }`
+    `"MatchPattern": { "ExcludedHeaders": [ "KeyToExclude1", "KeyToExclude2"
+    ] }`
     """
 
     all: All | None = ...
@@ -7929,10 +7784,8 @@ class HeaderOrder(_SerdeShape):
 
     - `CONTINUE` - Inspect the available headers normally, according to the
       rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -7951,10 +7804,8 @@ class HeaderOrderDict(TypedDict, total=False):
 
     - `CONTINUE` - Inspect the available headers normally, according to the
       rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -7972,7 +7823,8 @@ class Headers(_SerdeShape):
     `SingleHeader` `FieldToMatch` setting instead.
 
     Example JSON:
-    `"Headers": { "MatchPattern": { "All": {} }, "MatchScope": "KEY", "OversizeHandling": "MATCH" }`
+    `"Headers": { "MatchPattern": { "All": {} }, "MatchScope": "KEY",
+    "OversizeHandling": "MATCH" }`
     """
 
     match_pattern: HeaderMatchPattern
@@ -7984,7 +7836,8 @@ class Headers(_SerdeShape):
     or `ExcludedHeaders`.
 
     Example JSON:
-    `"MatchPattern": { "ExcludedHeaders": [ "KeyToExclude1", "KeyToExclude2" ] }`
+    `"MatchPattern": { "ExcludedHeaders": [ "KeyToExclude1", "KeyToExclude2"
+    ] }`
     """
     match_scope: str
     """
@@ -8009,10 +7862,8 @@ class Headers(_SerdeShape):
 
     - `CONTINUE` - Inspect the available headers normally, according to the
       rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -8028,7 +7879,8 @@ class HeadersDict(TypedDict, total=False):
     or `ExcludedHeaders`.
 
     Example JSON:
-    `"MatchPattern": { "ExcludedHeaders": [ "KeyToExclude1", "KeyToExclude2" ] }`
+    `"MatchPattern": { "ExcludedHeaders": [ "KeyToExclude1", "KeyToExclude2"
+    ] }`
     """
     match_scope: Required[str]
     """
@@ -8053,10 +7905,8 @@ class HeadersDict(TypedDict, total=False):
 
     - `CONTINUE` - Inspect the available headers normally, according to the
       rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -8090,7 +7940,6 @@ class HTTPRequest(_SerdeShape):
 
     - `c-ip`, if the viewer did not use an HTTP proxy or a load balancer to
       send the request
-
     - `x-forwarded-for`, if the viewer did use an HTTP proxy or a load
       balancer to send the request
     """
@@ -8202,14 +8051,11 @@ class IPSet(_SerdeShape):
 
     - For requests that originated from the IP address 192.0.2.44, specify
       `192.0.2.44/32`.
-
     - For requests that originated from IP addresses from 192.0.2.0 to
       192.0.2.255, specify `192.0.2.0/24`.
-
     - For requests that originated from the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - For requests that originated from IP addresses
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -8222,12 +8068,9 @@ class IPSet(_SerdeShape):
     Example JSON `Addresses` specifications:
 
     - Empty array: `"Addresses": []`
-
     - Array with one address: `"Addresses": ["192.0.2.44/32"]`
-
     - Array with three addresses:
       `"Addresses": ["192.0.2.44/32", "192.0.2.0/24", "192.0.0.0/16"]`
-
     - INVALID specification: `"Addresses": [""]` INVALID
     """
 
@@ -8269,7 +8112,6 @@ class IPSetForwardedIPConfig(_SerdeShape):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
     position: str
@@ -8284,10 +8126,8 @@ class IPSetForwardedIPConfig(_SerdeShape):
 
     - FIRST - Inspect the first IP address in the list of IP addresses in
       the header. This is usually the client's original IP.
-
     - LAST - Inspect the last IP address in the list of IP addresses in the
       header.
-
     - ANY - Inspect all IP addresses in the header for a match. If the
       header contains more than 10 IP addresses, WAF inspects the last 10.
     """
@@ -8317,7 +8157,6 @@ class IPSetForwardedIPConfigDict(TypedDict, total=False):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
     position: Required[str]
@@ -8332,10 +8171,8 @@ class IPSetForwardedIPConfigDict(TypedDict, total=False):
 
     - FIRST - Inspect the first IP address in the list of IP addresses in
       the header. This is usually the client's original IP.
-
     - LAST - Inspect the last IP address in the list of IP addresses in the
       header.
-
     - ANY - Inspect all IP addresses in the header for a match. If the
       header contains more than 10 IP addresses, WAF inspects the last 10.
     """
@@ -8444,8 +8281,8 @@ class JA3Fingerprint(_SerdeShape):
     Note:
         You can use this choice with a `ByteMatchStatement`,
         `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
-        `SizeConstraintStatement`. You can't use it with `SqliMatchStatement`
-        or `XssMatchStatement`.
+        `SizeConstraintStatement`. You can't use it with
+        `SqliMatchStatement` or `XssMatchStatement`.
 
     You can obtain the JA3 fingerprint for client requests from the web ACL
     logs. If WAF is able to calculate the fingerprint, it includes it in the
@@ -8468,7 +8305,6 @@ class JA3Fingerprint(_SerdeShape):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -8484,7 +8320,6 @@ class JA3FingerprintDict(TypedDict, total=False):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -8503,8 +8338,8 @@ class JA4Fingerprint(_SerdeShape):
     Note:
         You can use this choice with a `ByteMatchStatement`,
         `RegexMatchStatement`, `RegexPatternSetReferenceStatement`, or
-        `SizeConstraintStatement`. You can't use it with `SqliMatchStatement`
-        or `XssMatchStatement`.
+        `SizeConstraintStatement`. You can't use it with
+        `SqliMatchStatement` or `XssMatchStatement`.
 
     You can obtain the JA4 fingerprint for client requests from the web ACL
     logs. If WAF is able to calculate the fingerprint, it includes it in the
@@ -8527,7 +8362,6 @@ class JA4Fingerprint(_SerdeShape):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -8543,7 +8377,6 @@ class JA4FingerprintDict(TypedDict, total=False):
 
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
     """
 
@@ -8594,10 +8427,8 @@ class JsonBody(_SerdeShape):
     - `EVALUATE_AS_STRING` - Inspect the body as plain text. WAF applies the
       text transformations and inspection criteria that you defined for the
       JSON inspection to the body text string.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
 
     If you don't provide this setting, WAF parses and evaluates the content
@@ -8605,9 +8436,9 @@ class JsonBody(_SerdeShape):
 
     Note:
         WAF parsing doesn't fully validate the input JSON string, so parsing
-        can succeed even for invalid JSON. When parsing succeeds, WAF doesn't
-        apply the fallback behavior. For more information, see [JSON
-        body](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body)
+        can succeed even for invalid JSON. When parsing succeeds, WAF
+        doesn't apply the fallback behavior. For more information, see [JSON
+    body](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body)
         in the *WAF Developer Guide*.
     """
     oversize_handling: str | None = ...
@@ -8620,27 +8451,22 @@ class JsonBody(_SerdeShape):
     forwards the contents that are within the limit to WAF for inspection.
 
     - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
-
     - For Application Load Balancer, the default limit is 8 KB (8,192
       bytes), and you can change the limit in the web ACL
       `AssociationConfig`.
-
     - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
       Access, and Elastic Load Balancing for Envoy, the default limit is 16
       KB (16,384 bytes), and you can increase the limit for each resource
       type in the web ACL `AssociationConfig`, for additional processing
       fees.
-
     - For Amplify, use the CloudFront limit.
 
     The options for oversize handling are the following:
 
     - `CONTINUE` - Inspect the available body contents normally, according
       to the rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
 
     You can combine the `MATCH` or `NO_MATCH` settings for oversize handling
@@ -8677,10 +8503,8 @@ class JsonBodyDict(TypedDict, total=False):
     - `EVALUATE_AS_STRING` - Inspect the body as plain text. WAF applies the
       text transformations and inspection criteria that you defined for the
       JSON inspection to the body text string.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
 
     If you don't provide this setting, WAF parses and evaluates the content
@@ -8688,9 +8512,9 @@ class JsonBodyDict(TypedDict, total=False):
 
     Note:
         WAF parsing doesn't fully validate the input JSON string, so parsing
-        can succeed even for invalid JSON. When parsing succeeds, WAF doesn't
-        apply the fallback behavior. For more information, see [JSON
-        body](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body)
+        can succeed even for invalid JSON. When parsing succeeds, WAF
+        doesn't apply the fallback behavior. For more information, see [JSON
+    body](https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-fields-list.html#waf-rule-statement-request-component-json-body)
         in the *WAF Developer Guide*.
     """
     oversize_handling: str | None
@@ -8703,27 +8527,22 @@ class JsonBodyDict(TypedDict, total=False):
     forwards the contents that are within the limit to WAF for inspection.
 
     - For AppSync, the limit is fixed at 8 KB (8,192 bytes).
-
     - For Application Load Balancer, the default limit is 8 KB (8,192
       bytes), and you can change the limit in the web ACL
       `AssociationConfig`.
-
     - For CloudFront, API Gateway, Amazon Cognito, App Runner, Verified
       Access, and Elastic Load Balancing for Envoy, the default limit is 16
       KB (16,384 bytes), and you can increase the limit for each resource
       type in the web ACL `AssociationConfig`, for additional processing
       fees.
-
     - For Amplify, use the CloudFront limit.
 
     The options for oversize handling are the following:
 
     - `CONTINUE` - Inspect the available body contents normally, according
       to the rule inspection criteria.
-
     - `MATCH` - Treat the web request as matching the rule statement. WAF
       applies the rule action to the request.
-
     - `NO_MATCH` - Treat the web request as not matching the rule statement.
 
     You can combine the `MATCH` or `NO_MATCH` settings for oversize handling
@@ -8850,7 +8669,6 @@ class LabelMatchStatement(_SerdeShape):
       the name and can include any number of preceding namespace
       specifications and prefix up to providing the fully qualified label
       name.
-
     - If the `Scope` indicates `NAMESPACE`, then this specification can
       include any number of contiguous namespace strings, and can include
       the entire label namespace prefix from the rule group or web ACL where
@@ -8877,7 +8695,6 @@ class LabelMatchStatementDict(TypedDict, total=False):
       the name and can include any number of preceding namespace
       specifications and prefix up to providing the fully qualified label
       name.
-
     - If the `Scope` indicates `NAMESPACE`, then this specification can
       include any number of contiguous namespace strings, and can include
       the entire label namespace prefix from the rule group or web ACL where
@@ -8920,7 +8737,6 @@ class LabelSummary(_SerdeShape):
 
     - `AvailableLabels` - Labels that rules add to matching requests. These
       labels are defined in the `RuleLabels` for a Rule.
-
     - `ConsumedLabels` - Labels that rules match against. These labels are
       defined in a `LabelMatchStatement` specification, in the Statement
       definition of a rule.
@@ -8944,7 +8760,6 @@ class ListAPIKeysInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -8976,7 +8791,6 @@ class ListAPIKeysInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -9038,7 +8852,6 @@ class ListAvailableManagedRuleGroupsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -9070,7 +8883,6 @@ class ListAvailableManagedRuleGroupsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -9137,7 +8949,6 @@ class ListAvailableManagedRuleGroupVersionsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -9179,7 +8990,6 @@ class ListAvailableManagedRuleGroupVersionsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -9239,7 +9049,6 @@ class ListEventActorsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     time_window: TimeWindow | None = ...
@@ -9281,7 +9090,6 @@ class ListEventActorsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     time_window: Required[TimeWindow | TimeWindowDict]
@@ -9345,7 +9153,6 @@ class ListEventsByWebACLInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     web_acl_arn: str | None = ...
@@ -9395,7 +9202,6 @@ class ListEventsByWebACLInput(_SerdeShape):
     The order in which WAF sorts the events. Valid values:
 
     - `ASC` - Sort in ascending order.
-
     - `DESC` - Sort in descending order. This is the default.
     """
     sort_by: str | None = ...
@@ -9403,9 +9209,7 @@ class ListEventsByWebACLInput(_SerdeShape):
     The field that WAF sorts the events by. Valid values:
 
     - `CONFIDENCE` - Sort by the confidence level of the event detection.
-
     - `END_TIME` - Sort by the time that the event ended.
-
     - `START_TIME` - Sort by the time that the event started.
     """
     include: list[str] | None = ...
@@ -9431,7 +9235,6 @@ class ListEventsByWebACLInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     web_acl_arn: Required[str]
@@ -9481,7 +9284,6 @@ class ListEventsByWebACLInputDict(TypedDict, total=False):
     The order in which WAF sorts the events. Valid values:
 
     - `ASC` - Sort in ascending order.
-
     - `DESC` - Sort in descending order. This is the default.
     """
     sort_by: str | None
@@ -9489,9 +9291,7 @@ class ListEventsByWebACLInputDict(TypedDict, total=False):
     The field that WAF sorts the events by. Valid values:
 
     - `CONFIDENCE` - Sort by the confidence level of the event detection.
-
     - `END_TIME` - Sort by the time that the event ended.
-
     - `START_TIME` - Sort by the time that the event started.
     """
     include: Sequence[str] | None
@@ -9539,7 +9339,6 @@ class ListEventsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     time_window: TimeWindow | None = ...
@@ -9584,7 +9383,6 @@ class ListEventsInput(_SerdeShape):
     The order in which WAF sorts the events. Valid values:
 
     - `ASC` - Sort in ascending order.
-
     - `DESC` - Sort in descending order. This is the default.
     """
     sort_by: str | None = ...
@@ -9592,9 +9390,7 @@ class ListEventsInput(_SerdeShape):
     The field that WAF sorts the events by. Valid values:
 
     - `CONFIDENCE` - Sort by the confidence level of the event detection.
-
     - `END_TIME` - Sort by the time that the event ended.
-
     - `START_TIME` - Sort by the time that the event started.
     """
     include: list[str] | None = ...
@@ -9620,7 +9416,6 @@ class ListEventsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     time_window: TimeWindow | TimeWindowDict | None
@@ -9665,7 +9460,6 @@ class ListEventsInputDict(TypedDict, total=False):
     The order in which WAF sorts the events. Valid values:
 
     - `ASC` - Sort in ascending order.
-
     - `DESC` - Sort in descending order. This is the default.
     """
     sort_by: str | None
@@ -9673,9 +9467,7 @@ class ListEventsInputDict(TypedDict, total=False):
     The field that WAF sorts the events by. Valid values:
 
     - `CONFIDENCE` - Sort by the confidence level of the event detection.
-
     - `END_TIME` - Sort by the time that the event ended.
-
     - `START_TIME` - Sort by the time that the event started.
     """
     include: Sequence[str] | None
@@ -9723,7 +9515,6 @@ class ListIPSetsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -9755,7 +9546,6 @@ class ListIPSetsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -9812,7 +9602,6 @@ class ListLoggingConfigurationsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -9866,7 +9655,6 @@ class ListLoggingConfigurationsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -9945,7 +9733,6 @@ class ListManagedRuleSetsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -9977,7 +9764,6 @@ class ListManagedRuleSetsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -10099,7 +9885,6 @@ class ListRegexPatternSetsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -10131,7 +9916,6 @@ class ListRegexPatternSetsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -10189,8 +9973,8 @@ class ListResourcesForWebACLInput(_SerdeShape):
     in the *Amazon CloudFront API Reference*.
 
     Note:
-        If you don't provide a resource type, the call uses the resource type
-        `APPLICATION_LOAD_BALANCER`.
+        If you don't provide a resource type, the call uses the resource
+        type `APPLICATION_LOAD_BALANCER`.
 
     Default: `APPLICATION_LOAD_BALANCER`
     """
@@ -10210,8 +9994,8 @@ class ListResourcesForWebACLInputDict(TypedDict, total=False):
     in the *Amazon CloudFront API Reference*.
 
     Note:
-        If you don't provide a resource type, the call uses the resource type
-        `APPLICATION_LOAD_BALANCER`.
+        If you don't provide a resource type, the call uses the resource
+        type `APPLICATION_LOAD_BALANCER`.
 
     Default: `APPLICATION_LOAD_BALANCER`
     """
@@ -10245,7 +10029,6 @@ class ListRuleGroupsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -10277,7 +10060,6 @@ class ListRuleGroupsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -10489,7 +10271,6 @@ class ListWebACLsInput(_SerdeShape):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None = ...
@@ -10521,7 +10302,6 @@ class ListWebACLsInputDict(TypedDict, total=False):
 
     - CLI - Specify the Region when you use the CloudFront scope:
       `--scope=CLOUDFRONT --region=us-east-1`.
-
     - API and SDKs - For all calls, use the Region endpoint us-east-1.
     """
     next_marker: str | None
@@ -10581,21 +10361,21 @@ class LoggingConfiguration(_SerdeShape):
     You can access information about the traffic that WAF inspects using the
     following steps:
 
-    1.  Create your logging destination. You can use an Amazon CloudWatch
-        Logs log group, an Amazon Simple Storage Service (Amazon S3) bucket,
-        or an Amazon Kinesis Data Firehose.
+    1. Create your logging destination. You can use an Amazon CloudWatch
+       Logs log group, an Amazon Simple Storage Service (Amazon S3) bucket,
+       or an Amazon Kinesis Data Firehose.
 
-        The name that you give the destination must start with
-        `aws-waf-logs-`. Depending on the type of destination, you might
-        need to configure additional settings or permissions.
+       The name that you give the destination must start with
+       `aws-waf-logs-`. Depending on the type of destination, you might need
+       to configure additional settings or permissions.
 
-        For configuration requirements and pricing information for each
-        destination type, see [Logging web ACL
-        traffic](https://docs.aws.amazon.com/waf/latest/developerguide/logging.html)
-        in the *WAF Developer Guide*.
+       For configuration requirements and pricing information for each
+       destination type, see [Logging web ACL
+    traffic](https://docs.aws.amazon.com/waf/latest/developerguide/logging.html)
+       in the *WAF Developer Guide*.
 
-    2.  Associate your logging destination to your web ACL using a
-        `PutLoggingConfiguration` request.
+    2. Associate your logging destination to your web ACL using a
+       `PutLoggingConfiguration` request.
 
     When you successfully enable logging using a `PutLoggingConfiguration`
     request, WAF creates an additional role or policy that is required to
@@ -10635,17 +10415,18 @@ class LoggingConfiguration(_SerdeShape):
     to the data that WAF sends to the logs.
 
     Redaction applies only to the component that's specified in the rule's
-    `FieldToMatch` setting, so the `SingleHeader` redaction doesn't apply
-    to rules that use the `Headers` `FieldToMatch`.
+    `FieldToMatch` setting, so the `SingleHeader` redaction doesn't apply to
+    rules that use the `Headers` `FieldToMatch`.
 
     Note:
         You can specify only the following fields for redaction: `UriPath`,
         `QueryString`, `SingleHeader`, and `Method`.
+
     Note:
         This setting has no impact on request sampling. You can only exclude
         fields from request sampling by disabling sampling in the web ACL
-        visibility configuration or by configuring data protection for the web
-        ACL.
+        visibility configuration or by configuring data protection for the
+        web ACL.
     """
     managed_by_firewall_manager: bool | None = ...
     """
@@ -10727,17 +10508,18 @@ class LoggingConfigurationDict(TypedDict, total=False):
     to the data that WAF sends to the logs.
 
     Redaction applies only to the component that's specified in the rule's
-    `FieldToMatch` setting, so the `SingleHeader` redaction doesn't apply
-    to rules that use the `Headers` `FieldToMatch`.
+    `FieldToMatch` setting, so the `SingleHeader` redaction doesn't apply to
+    rules that use the `Headers` `FieldToMatch`.
 
     Note:
         You can specify only the following fields for redaction: `UriPath`,
         `QueryString`, `SingleHeader`, and `Method`.
+
     Note:
         This setting has no impact on request sampling. You can only exclude
         fields from request sampling by disabling sampling in the web ACL
-        visibility configuration or by configuring data protection for the web
-        ACL.
+        visibility configuration or by configuring data protection for the
+        web ACL.
     """
     managed_by_firewall_manager: bool | None
     """
@@ -10890,8 +10672,8 @@ class ManagedProductDescriptor(_SerdeShape):
 @dataclass(kw_only=True)
 class ManagedRuleGroupConfig(_SerdeShape):
     """
-    Additional information that's used by a managed rule group. Many
-    managed rule groups don't require this.
+    Additional information that's used by a managed rule group. Many managed
+    rule groups don't require this.
 
     The rule groups used for intelligent threat mitigation require
     additional configuration:
@@ -10901,25 +10683,21 @@ class ManagedRuleGroupConfig(_SerdeShape):
       configuration includes the registration and sign-up pages of your
       application and the locations in the account creation request payload
       of data, such as the user email and phone number fields.
-
     - Use the `AWSManagedRulesAISecurityRuleSet` configuration object to
       configure the AI security managed rule group. The configuration
       specifies whether the rule group uses Amazon Bedrock Guardrails to
       inspect web requests, or web requests and responses, and the IAM role
       that WAF uses to call Amazon Bedrock Guardrails.
-
     - Use the `AWSManagedRulesAntiDDoSRuleSet` configuration object to
       configure the anti-DDoS managed rule group. The configuration includes
       the sensitivity levels to use in the rules that typically block and
       challenge requests that might be participating in DDoS attacks and the
       specification to use to indicate whether a request can handle a silent
       browser challenge.
-
     - Use the `AWSManagedRulesATPRuleSet` configuration object to configure
       the account takeover prevention managed rule group. The configuration
       includes the sign-in page of your application and the locations in the
       login request payload of data such as the username and password.
-
     - Use the `AWSManagedRulesBotControlRuleSet` configuration object to
       configure the protection level that you want the Bot Control rule
       group to use.
@@ -10936,22 +10714,22 @@ class ManagedRuleGroupConfig(_SerdeShape):
     payload_type: str | None = ...
     """
     Note:
-        Instead of this setting, provide your configuration under the request
-        inspection configuration for `AWSManagedRulesATPRuleSet` or
+        Instead of this setting, provide your configuration under the
+        request inspection configuration for `AWSManagedRulesATPRuleSet` or
         `AWSManagedRulesACFPRuleSet`.
     """
     username_field: UsernameField | None = ...
     """
     Note:
-        Instead of this setting, provide your configuration under the request
-        inspection configuration for `AWSManagedRulesATPRuleSet` or
+        Instead of this setting, provide your configuration under the
+        request inspection configuration for `AWSManagedRulesATPRuleSet` or
         `AWSManagedRulesACFPRuleSet`.
     """
     password_field: PasswordField | None = ...
     """
     Note:
-        Instead of this setting, provide your configuration under the request
-        inspection configuration for `AWSManagedRulesATPRuleSet` or
+        Instead of this setting, provide your configuration under the
+        request inspection configuration for `AWSManagedRulesATPRuleSet` or
         `AWSManagedRulesACFPRuleSet`.
     """
     aws_managed_rules_bot_control_rule_set: (
@@ -11041,22 +10819,22 @@ class ManagedRuleGroupConfigDict(TypedDict, total=False):
     payload_type: str | None
     """
     Note:
-        Instead of this setting, provide your configuration under the request
-        inspection configuration for `AWSManagedRulesATPRuleSet` or
+        Instead of this setting, provide your configuration under the
+        request inspection configuration for `AWSManagedRulesATPRuleSet` or
         `AWSManagedRulesACFPRuleSet`.
     """
     username_field: UsernameField | UsernameFieldDict | None
     """
     Note:
-        Instead of this setting, provide your configuration under the request
-        inspection configuration for `AWSManagedRulesATPRuleSet` or
+        Instead of this setting, provide your configuration under the
+        request inspection configuration for `AWSManagedRulesATPRuleSet` or
         `AWSManagedRulesACFPRuleSet`.
     """
     password_field: PasswordField | PasswordFieldDict | None
     """
     Note:
-        Instead of this setting, provide your configuration under the request
-        inspection configuration for `AWSManagedRulesATPRuleSet` or
+        Instead of this setting, provide your configuration under the
+        request inspection configuration for `AWSManagedRulesATPRuleSet` or
         `AWSManagedRulesACFPRuleSet`.
     """
     aws_managed_rules_bot_control_rule_set: (
@@ -11155,12 +10933,12 @@ class ManagedRuleGroupStatement(_SerdeShape):
     ACL.
 
     Note:
-        You are charged additional fees when you use the WAF Bot Control managed
-        rule group `AWSManagedRulesBotControlRuleSet`, the WAF Fraud Control
-        account takeover prevention (ATP) managed rule group
-        `AWSManagedRulesATPRuleSet`, or the WAF Fraud Control account creation
-        fraud prevention (ACFP) managed rule group `AWSManagedRulesACFPRuleSet`.
-        For more information, see [WAF
+        You are charged additional fees when you use the WAF Bot Control
+        managed rule group `AWSManagedRulesBotControlRuleSet`, the WAF Fraud
+        Control account takeover prevention (ATP) managed rule group
+        `AWSManagedRulesATPRuleSet`, or the WAF Fraud Control account
+        creation fraud prevention (ACFP) managed rule group
+        `AWSManagedRulesACFPRuleSet`. For more information, see [WAF
         Pricing](http://aws.amazon.com/waf/pricing/).
     """
 
@@ -11177,9 +10955,9 @@ class ManagedRuleGroupStatement(_SerdeShape):
     version: str | None = ...
     """
     The version of the managed rule group to use. If you specify this, the
-    version setting is fixed until you change it. If you don't specify
-    this, WAF uses the vendor's default version, and then keeps the version
-    at the vendor's default when the vendor updates the managed rule group
+    version setting is fixed until you change it. If you don't specify this,
+    WAF uses the vendor's default version, and then keeps the version at the
+    vendor's default when the vendor updates the managed rule group
     settings.
     """
     excluded_rules: list[ExcludedRule] | None = ...
@@ -11187,8 +10965,8 @@ class ManagedRuleGroupStatement(_SerdeShape):
     Rules in the referenced rule group whose actions are set to `Count`.
 
     Note:
-        Instead of this option, use `RuleActionOverrides`. It accepts any valid
-        action setting, including `Count`.
+        Instead of this option, use `RuleActionOverrides`. It accepts any
+        valid action setting, including `Count`.
     """
     scope_down_statement: Statement | None = ...
     """
@@ -11200,8 +10978,8 @@ class ManagedRuleGroupStatement(_SerdeShape):
     """
     managed_rule_group_configs: list[ManagedRuleGroupConfig] | None = ...
     """
-    Additional information that's used by a managed rule group. Many
-    managed rule groups don't require this.
+    Additional information that's used by a managed rule group. Many managed
+    rule groups don't require this.
 
     The rule groups used for intelligent threat mitigation require
     additional configuration:
@@ -11211,25 +10989,21 @@ class ManagedRuleGroupStatement(_SerdeShape):
       configuration includes the registration and sign-up pages of your
       application and the locations in the account creation request payload
       of data, such as the user email and phone number fields.
-
     - Use the `AWSManagedRulesAISecurityRuleSet` configuration object to
       configure the AI security managed rule group. The configuration
       specifies whether the rule group uses Amazon Bedrock Guardrails to
       inspect web requests, or web requests and responses, and the IAM role
       that WAF uses to call Amazon Bedrock Guardrails.
-
     - Use the `AWSManagedRulesAntiDDoSRuleSet` configuration object to
       configure the anti-DDoS managed rule group. The configuration includes
       the sensitivity levels to use in the rules that typically block and
       challenge requests that might be participating in DDoS attacks and the
       specification to use to indicate whether a request can handle a silent
       browser challenge.
-
     - Use the `AWSManagedRulesATPRuleSet` configuration object to configure
       the account takeover prevention managed rule group. The configuration
       includes the sign-in page of your application and the locations in the
       login request payload of data such as the username and password.
-
     - Use the `AWSManagedRulesBotControlRuleSet` configuration object to
       configure the protection level that you want the Bot Control rule
       group to use.
@@ -11244,8 +11018,8 @@ class ManagedRuleGroupStatement(_SerdeShape):
         Verify the rule names in your overrides carefully. With managed rule
         groups, WAF silently ignores any override that uses an invalid rule
         name. With customer-owned rule groups, invalid rule names in your
-        overrides will cause web ACL updates to fail. An invalid rule name is
-        any name that doesn't exactly match the case-sensitive name of an
+        overrides will cause web ACL updates to fail. An invalid rule name
+        is any name that doesn't exactly match the case-sensitive name of an
         existing rule in the rule group.
 
     You can use overrides for testing, for example you can override all of
@@ -11271,9 +11045,9 @@ class ManagedRuleGroupStatementDict(TypedDict, total=False):
     version: str | None
     """
     The version of the managed rule group to use. If you specify this, the
-    version setting is fixed until you change it. If you don't specify
-    this, WAF uses the vendor's default version, and then keeps the version
-    at the vendor's default when the vendor updates the managed rule group
+    version setting is fixed until you change it. If you don't specify this,
+    WAF uses the vendor's default version, and then keeps the version at the
+    vendor's default when the vendor updates the managed rule group
     settings.
     """
     excluded_rules: Sequence[ExcludedRule | ExcludedRuleDict] | None
@@ -11281,8 +11055,8 @@ class ManagedRuleGroupStatementDict(TypedDict, total=False):
     Rules in the referenced rule group whose actions are set to `Count`.
 
     Note:
-        Instead of this option, use `RuleActionOverrides`. It accepts any valid
-        action setting, including `Count`.
+        Instead of this option, use `RuleActionOverrides`. It accepts any
+        valid action setting, including `Count`.
     """
     scope_down_statement: Statement | StatementDict | None
     """
@@ -11296,8 +11070,8 @@ class ManagedRuleGroupStatementDict(TypedDict, total=False):
         Sequence[ManagedRuleGroupConfig | ManagedRuleGroupConfigDict] | None
     )
     """
-    Additional information that's used by a managed rule group. Many
-    managed rule groups don't require this.
+    Additional information that's used by a managed rule group. Many managed
+    rule groups don't require this.
 
     The rule groups used for intelligent threat mitigation require
     additional configuration:
@@ -11307,25 +11081,21 @@ class ManagedRuleGroupStatementDict(TypedDict, total=False):
       configuration includes the registration and sign-up pages of your
       application and the locations in the account creation request payload
       of data, such as the user email and phone number fields.
-
     - Use the `AWSManagedRulesAISecurityRuleSet` configuration object to
       configure the AI security managed rule group. The configuration
       specifies whether the rule group uses Amazon Bedrock Guardrails to
       inspect web requests, or web requests and responses, and the IAM role
       that WAF uses to call Amazon Bedrock Guardrails.
-
     - Use the `AWSManagedRulesAntiDDoSRuleSet` configuration object to
       configure the anti-DDoS managed rule group. The configuration includes
       the sensitivity levels to use in the rules that typically block and
       challenge requests that might be participating in DDoS attacks and the
       specification to use to indicate whether a request can handle a silent
       browser challenge.
-
     - Use the `AWSManagedRulesATPRuleSet` configuration object to configure
       the account takeover prevention managed rule group. The configuration
       includes the sign-in page of your application and the locations in the
       login request payload of data such as the username and password.
-
     - Use the `AWSManagedRulesBotControlRuleSet` configuration object to
       configure the protection level that you want the Bot Control rule
       group to use.
@@ -11340,8 +11110,8 @@ class ManagedRuleGroupStatementDict(TypedDict, total=False):
         Verify the rule names in your overrides carefully. With managed rule
         groups, WAF silently ignores any override that uses an invalid rule
         name. With customer-owned rule groups, invalid rule names in your
-        overrides will cause web ACL updates to fail. An invalid rule name is
-        any name that doesn't exactly match the case-sensitive name of an
+        overrides will cause web ACL updates to fail. An invalid rule name
+        is any name that doesn't exactly match the case-sensitive name of an
         existing rule in the rule group.
 
     You can use overrides for testing, for example you can override all of
@@ -11407,8 +11177,9 @@ class ManagedRuleSet(_SerdeShape):
     for customers of WAF.
 
     Note:
-        This is intended for use only by vendors of managed rule sets. Vendors
-        are Amazon Web Services and Amazon Web Services Marketplace sellers.
+        This is intended for use only by vendors of managed rule sets.
+        Vendors are Amazon Web Services and Amazon Web Services Marketplace
+        sellers.
 
         Vendors, you can use the managed rule set APIs to provide controlled
         rollout of your versioned managed rule group offerings for your
@@ -11451,14 +11222,14 @@ class ManagedRuleSet(_SerdeShape):
     - The syntax for the label namespace prefix for a managed rule group is
       the following:
 
-      `awswaf:managed:``<vendor>`{=html}`:``<rule group name>`{=html}:
+      `awswaf:managed:<vendor>:<rule group name>`:
 
     - When a rule with a label matches a web request, WAF adds the fully
       qualified label to the request. A fully qualified label is made up of
       the label namespace from the rule group or web ACL where the rule is
       defined and the label from the rule, separated by a colon:
 
-      `<label namespace>`{=html}`:``<label from rule>`{=html}
+      `<label namespace>:<label from rule>`
     """
 
 @dataclass(kw_only=True)
@@ -11467,8 +11238,9 @@ class ManagedRuleSetSummary(_SerdeShape):
     High-level information for a managed rule set.
 
     Note:
-        This is intended for use only by vendors of managed rule sets. Vendors
-        are Amazon Web Services and Amazon Web Services Marketplace sellers.
+        This is intended for use only by vendors of managed rule sets.
+        Vendors are Amazon Web Services and Amazon Web Services Marketplace
+        sellers.
 
         Vendors, you can use the managed rule set APIs to provide controlled
         rollout of your versioned managed rule group offerings for your
@@ -11515,14 +11287,14 @@ class ManagedRuleSetSummary(_SerdeShape):
     - The syntax for the label namespace prefix for a managed rule group is
       the following:
 
-      `awswaf:managed:``<vendor>`{=html}`:``<rule group name>`{=html}:
+      `awswaf:managed:<vendor>:<rule group name>`:
 
     - When a rule with a label matches a web request, WAF adds the fully
       qualified label to the request. A fully qualified label is made up of
       the label namespace from the rule group or web ACL where the rule is
       defined and the label from the rule, separated by a colon:
 
-      `<label namespace>`{=html}`:``<label from rule>`{=html}
+      `<label namespace>:<label from rule>`
     """
 
 @dataclass(kw_only=True)
@@ -11531,8 +11303,9 @@ class ManagedRuleSetVersion(_SerdeShape):
     Information for a single version of a managed rule set.
 
     Note:
-        This is intended for use only by vendors of managed rule sets. Vendors
-        are Amazon Web Services and Amazon Web Services Marketplace sellers.
+        This is intended for use only by vendors of managed rule sets.
+        Vendors are Amazon Web Services and Amazon Web Services Marketplace
+        sellers.
 
         Vendors, you can use the managed rule set APIs to provide controlled
         rollout of your versioned managed rule group offerings for your
@@ -11571,21 +11344,21 @@ class ManagedRuleSetVersion(_SerdeShape):
     The time that you first published this version.
 
     Times are in Coordinated Universal Time (UTC) format. UTC format
-    includes the special designator, Z. For example, \"2016-09-27T14:50Z\".
+    includes the special designator, Z. For example, "2016-09-27T14:50Z".
     """
     last_update_timestamp: datetime | None = ...
     """
     The last time that you updated this version.
 
     Times are in Coordinated Universal Time (UTC) format. UTC format
-    includes the special designator, Z. For example, \"2016-09-27T14:50Z\".
+    includes the special designator, Z. For example, "2016-09-27T14:50Z".
     """
     expiry_timestamp: datetime | None = ...
     """
     The time that this version is set to expire.
 
     Times are in Coordinated Universal Time (UTC) format. UTC format
-    includes the special designator, Z. For example, \"2016-09-27T14:50Z\".
+    includes the special designator, Z. For example, "2016-09-27T14:50Z".
     """
 
 class MapMatchScope(UnknownEnumMixin, StrEnum):
@@ -11668,7 +11441,6 @@ class MonetizationConfig(_SerdeShape):
 
     - `REAL` - Settle payments in USDC on production blockchain networks
       (Base, Solana).
-
     - `TEST` - Settle on testnet networks (Base Sepolia, Solana Devnet) with
       tokens that have no monetary value.
     """
@@ -11704,7 +11476,6 @@ class MonetizationConfigDict(TypedDict, total=False):
 
     - `REAL` - Settle payments in USDC on production blockchain networks
       (Base, Solana).
-
     - `TEST` - Settle on testnet networks (Base Sepolia, Solana Devnet) with
       tokens that have no monetary value.
     """
@@ -11718,13 +11489,9 @@ class MonetizationFilter(_SerdeShape):
     Filter behavior:
 
     - Multiple values within one filter: OR (match any)
-
     - Multiple filters: AND (all must match)
-
     - No duplicate filter names allowed (rejected with error)
-
     - Duplicate values within a filter are silently deduplicated
-
     - If no `CurrencyMode` filter is specified, defaults to `REAL`
     """
 
@@ -11735,12 +11502,9 @@ class MonetizationFilter(_SerdeShape):
     Enum-restricted (invalid values rejected):
 
     - `CurrencyMode`: `REAL`, `TEST`
-
     - `ChainName`: `BASE`, `SOLANA`, `BASE_SEPOLIA`, `SOLANA_DEVNET`
-
     - `SettlementStatus`: `SETTLED`, `PENDING`, `FAILED`, `SERVICE_ERROR`,
       `SKIPPED_ORIGIN_ERROR`, `DUPLICATE`
-
     - `HttpSourceName`: `CF`, `ALB`, `APIGW`, `APPRUNNER`, `COGNITO`,
       `VERIFIED_ACCESS`
 
@@ -11752,28 +11516,19 @@ class MonetizationFilter(_SerdeShape):
 
     - `SourceName`: The name of the bot. Populated from Bot Control verified
       bot labels.
-
     - `SourceCategory`: The category classification of the bot. From Bot
       Control categorization.
-
     - `Intent`: The declared intent of the bot request.
-
     - `Organization`: The organization operating the bot.
-
     - `UriPathPrefix`: The URI path of the request that was monetized.
-
     - `RequestId`: The WAF request ID associated with the transaction.
       Matches the requestId in WAF logs. Pattern: `^[a-zA-Z0-9:._\\-=+/]+$`
-
     - `TransactionId`: The blockchain transaction identifier. Pattern:
       `^[a-zA-Z0-9:._\\-=+/]+$`
-
     - `TerminatingRuleName`: The name of the WAF rule that triggered the
       Monetize action.
-
     - `PayerAddress`: The blockchain wallet address of the paying client.
       Pattern: `^[a-zA-Z0-9:._\\-=+/]+$`
-
     - `HttpSourceId`: The identifier of the Amazon Web Services resource
       associated with the web ACL (for example, CloudFront distribution ID).
     """
@@ -11794,12 +11549,9 @@ class MonetizationFilterDict(TypedDict, total=False):
     Enum-restricted (invalid values rejected):
 
     - `CurrencyMode`: `REAL`, `TEST`
-
     - `ChainName`: `BASE`, `SOLANA`, `BASE_SEPOLIA`, `SOLANA_DEVNET`
-
     - `SettlementStatus`: `SETTLED`, `PENDING`, `FAILED`, `SERVICE_ERROR`,
       `SKIPPED_ORIGIN_ERROR`, `DUPLICATE`
-
     - `HttpSourceName`: `CF`, `ALB`, `APIGW`, `APPRUNNER`, `COGNITO`,
       `VERIFIED_ACCESS`
 
@@ -11811,28 +11563,19 @@ class MonetizationFilterDict(TypedDict, total=False):
 
     - `SourceName`: The name of the bot. Populated from Bot Control verified
       bot labels.
-
     - `SourceCategory`: The category classification of the bot. From Bot
       Control categorization.
-
     - `Intent`: The declared intent of the bot request.
-
     - `Organization`: The organization operating the bot.
-
     - `UriPathPrefix`: The URI path of the request that was monetized.
-
     - `RequestId`: The WAF request ID associated with the transaction.
       Matches the requestId in WAF logs. Pattern: `^[a-zA-Z0-9:._\\-=+/]+$`
-
     - `TransactionId`: The blockchain transaction identifier. Pattern:
       `^[a-zA-Z0-9:._\\-=+/]+$`
-
     - `TerminatingRuleName`: The name of the WAF rule that triggered the
       Monetize action.
-
     - `PayerAddress`: The blockchain wallet address of the paying client.
       Pattern: `^[a-zA-Z0-9:._\\-=+/]+$`
-
     - `HttpSourceId`: The identifier of the Amazon Web Services resource
       associated with the web ACL (for example, CloudFront distribution ID).
     """
@@ -11859,10 +11602,10 @@ class MonetizeAction(_SerdeShape):
 
     price_multiplier: str | None = ...
     """
-    An integer multiplier applied to the base price defined in the web
-    ACL's `MonetizationConfig`. The effective price for the request is the
-    base price multiplied by this value. Specify as a string. Valid values:
-    1 to 100.
+    An integer multiplier applied to the base price defined in the web ACL's
+    `MonetizationConfig`. The effective price for the request is the base
+    price multiplied by this value. Specify as a string. Valid values: 1 to
+    100.
     """
 
 class MonetizeActionDict(TypedDict, total=False):
@@ -11870,10 +11613,10 @@ class MonetizeActionDict(TypedDict, total=False):
 
     price_multiplier: str | None
     """
-    An integer multiplier applied to the base price defined in the web
-    ACL's `MonetizationConfig`. The effective price for the request is the
-    base price multiplied by this value. Specify as a string. Valid values:
-    1 to 100.
+    An integer multiplier applied to the base price defined in the web ACL's
+    `MonetizationConfig`. The effective price for the request is the base
+    price multiplied by this value. Specify as a string. Valid values: 1 to
+    100.
     """
 
 @dataclass(kw_only=True)

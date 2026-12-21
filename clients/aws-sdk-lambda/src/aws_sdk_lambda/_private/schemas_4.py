@@ -14,7 +14,6 @@ _s = "smithy.api#required"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _RI = "RevisionId"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
@@ -49,7 +48,6 @@ _Sta = "State"
 _LM = "LastModified"
 _CSCA = "CodeSigningConfigArn"
 _sU = "smithy.api#Unit"
-_smithya = "smithy.api#sensitive"
 _DC = "DurableConfig"
 _Tim = "Timeout"
 _ECrr = "ErrorCode"
@@ -251,6 +249,7 @@ _RFSC = "RequestedFunctionScalingConfig"
 _GFSC = "GetFunctionScalingConfig"
 _URO = "UpdateRuntimeOn"
 _FUu = "FunctionUpdate"
+_FLu = "FunctionList"
 _LAa = "LayerArn"
 
 SENSITIVE_STRING: StaticSchema = (3, n0, _SSe, 4)
@@ -824,6 +823,13 @@ GET_FUNCTION: StaticOperationSchema = (
     n0,
     _GF,
     {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2015-03-31/functions/{FunctionName}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "FunctionActiveV2": MappingProxyType(
@@ -962,13 +968,6 @@ GET_FUNCTION: StaticOperationSchema = (
                         "maxDelay": 300,
                     }
                 ),
-            }
-        ),
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2015-03-31/functions/{FunctionName}",
-                "code": 200,
             }
         ),
     },
@@ -1335,6 +1334,13 @@ GET_FUNCTION_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GFCe,
     {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2015-03-31/functions/{FunctionName}/configuration",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "FunctionActive": MappingProxyType(
@@ -1510,13 +1516,6 @@ GET_FUNCTION_CONFIGURATION: StaticOperationSchema = (
                 ),
             }
         ),
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/2015-03-31/functions/{FunctionName}/configuration",
-                "code": 200,
-            }
-        ),
     },
     GET_FUNCTION_CONFIGURATION_INPUT,
     GET_FUNCTION_CONFIGURATION_OUTPUT,
@@ -1652,5 +1651,7 @@ UPDATE_RUNTIME_ON: StaticSchema = (
     (_Au, _Ma, _FUu),
     ((-1, {_sV: _Au}), (-1, {_sV: _Ma}), (-1, {_sV: _FUu})),
 )
+
+FUNCTION_LIST: StaticSchema = (16, n0, _FLu, 0, (_me,), ((FUNCTION_CONFIGURATION, 0),))
 
 LAYER_ARN: StaticSchema = (3, n0, _LAa, 0)

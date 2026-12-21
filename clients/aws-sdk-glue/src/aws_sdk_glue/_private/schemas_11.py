@@ -28,7 +28,6 @@ _EM = "ErrorMessage"
 _Id = "Id"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smithy = "smithy.api#output"
 _smithya = "smithy.api#http"
 _Ty = "Type"
@@ -37,6 +36,7 @@ _SN = "SchemaName"
 _PL = "PropertyLocation"
 _DV = "DefaultValue"
 _ACuth = "AuthenticationConfiguration"
+_ATut = "AuthenticationTypes"
 _SIc = "SchemaId"
 _SAc = "SchemaArn"
 _RN = "RegistryName"
@@ -272,6 +272,15 @@ _ACPt = "AthenaConnectionProperties"
 _PCP = "PythonConnectionProperties"
 _SCPp = "SparkConnectionProperties"
 _DCTe = "DescribeConnectionType"
+
+AUTHENTICATION_TYPES: StaticSchema = (
+    16,
+    n0,
+    _ATut,
+    0,
+    (_m,),
+    ((lambda: schemas.AUTHENTICATION_TYPE, 0),),
+)
 
 DELETE_GLOSSARY_INPUT: StaticSchema = (
     18,
@@ -1177,7 +1186,7 @@ CAPABILITIES: StaticSchema = (
     0,
     (_SAT, _SDO, _SCE),
     (
-        (lambda: schemas.AUTHENTICATION_TYPES, 1),
+        (AUTHENTICATION_TYPES, 1),
         (lambda: schemas.DATA_OPERATIONS, 1),
         (COMPUTE_ENVIRONMENTS, 1),
     ),
@@ -1208,7 +1217,7 @@ COMPUTE_ENVIRONMENT_CONFIGURATION: StaticSchema = (
         (COMPUTE_ENVIRONMENT_NAME, 1),
         (COMPUTE_ENVIRONMENT_CONFIGURATION_DESCRIPTION_STRING, 1),
         (lambda: schemas.COMPUTE_ENVIRONMENT, 1),
-        (lambda: schemas.AUTHENTICATION_TYPES, 1),
+        (AUTHENTICATION_TYPES, 1),
         (lambda: schemas.PROPERTIES_MAP, 1),
         (PROPERTY_NAME_OVERRIDES, 1),
         (PROPERTY_NAME_OVERRIDES, 1),

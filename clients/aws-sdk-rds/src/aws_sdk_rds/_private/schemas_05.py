@@ -18,10 +18,10 @@ _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _AS = "AllocatedStorage"
@@ -490,14 +490,14 @@ DB_CLUSTER_AUTOMATED_BACKUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBCABQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "DBClusterAutomatedBackupQuotaExceededFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -551,11 +551,11 @@ DB_CLUSTER_AUTOMATED_BACKUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCABNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterAutomatedBackupNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -675,14 +675,14 @@ INVALID_DB_CLUSTER_AUTOMATED_BACKUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBCABSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "InvalidDBClusterAutomatedBackupStateFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -693,11 +693,11 @@ DB_CLUSTER_ENDPOINT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCENFF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBClusterEndpointNotFoundFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -853,14 +853,14 @@ INVALID_DB_CLUSTER_GROUP_AUTOMATED_BACKUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBCGABSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "InvalidDBClusterGroupAutomatedBackupState",
                 "httpResponseCode": 400,
             }
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -931,11 +931,11 @@ INVALID_DB_PARAMETER_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBPGSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBParameterGroupState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -977,11 +977,11 @@ DB_INSTANCE_AUTOMATED_BACKUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _DBIABQEF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DBInstanceAutomatedBackupQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1145,11 +1145,11 @@ INVALID_DB_INSTANCE_AUTOMATED_BACKUP_STATE_FAULT: StaticSchema = (
     n0,
     _IDBIABSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBInstanceAutomatedBackupState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1385,11 +1385,11 @@ INVALID_DB_SUBNET_STATE_FAULT: StaticSchema = (
     n0,
     _IDBSSFn,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidDBSubnetStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1431,11 +1431,11 @@ INVALID_EVENT_SUBSCRIPTION_STATE_FAULT: StaticSchema = (
     n0,
     _IESSF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidEventSubscriptionState", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1545,11 +1545,11 @@ INVALID_INTEGRATION_STATE_FAULT: StaticSchema = (
     n0,
     _IISF,
     {
-        _smith: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidIntegrationStateFault", "httpResponseCode": 400}
         ),
+        _smith: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1622,11 +1622,11 @@ DB_PROXY_TARGET_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBPTNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBProxyTargetNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

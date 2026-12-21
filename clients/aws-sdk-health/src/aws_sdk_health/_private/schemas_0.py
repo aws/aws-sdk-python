@@ -67,7 +67,6 @@ _aZv = "availabilityZones"
 _aAIL = "awsAccountIdsList"
 _B = "Boolean"
 _CTTK = "ConfigureTagsTagKey"
-_sm = "smithy.api#required"
 _eFEB = "enabledForEventBridge"
 _CTRTKL = "ConfigureTagsRequestTagKeyList"
 _CTI = "ConfigureTagsInput"
@@ -148,6 +147,9 @@ _DAEFOI = "DescribeAffectedEntitiesForOrganizationInput"
 _cDAEFOR = "com.amazonaws.health#DescribeAffectedEntitiesForOrganizationRequest"
 _oEF = "organizationEntityFilters"
 _oEAF = "organizationEntityAccountFilters"
+_OAEEI = "OrganizationAffectedEntitiesErrorItem"
+_eN = "errorName"
+_eMr = "errorMessage"
 _DAEFOO = "DescribeAffectedEntitiesForOrganizationOutput"
 _cDAEFORo = "com.amazonaws.health#DescribeAffectedEntitiesForOrganizationResponse"
 _fS = "failedSet"
@@ -733,4 +735,13 @@ DESCRIBE_AFFECTED_ENTITIES_FOR_ORGANIZATION: StaticOperationSchema = (
     DESCRIBE_AFFECTED_ENTITIES_FOR_ORGANIZATION_INPUT,
     DESCRIBE_AFFECTED_ENTITIES_FOR_ORGANIZATION_OUTPUT,
     (INVALID_PAGINATION_TOKEN, UNSUPPORTED_LOCALE),
+)
+
+ORGANIZATION_AFFECTED_ENTITIES_ERROR_ITEM: StaticSchema = (
+    18,
+    n0,
+    _OAEEI,
+    0,
+    (_aAI, _eA, _eN, _eMr),
+    ((ACCOUNT_ID, 0), (EVENT_ARN, 0), (STRING, 0), (STRING, 0)),
 )

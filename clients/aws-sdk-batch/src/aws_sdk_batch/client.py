@@ -125,13 +125,13 @@ class BatchClient(AwsClient[BatchConfig]):
         updated to `FAILED`.
 
         Note:
-            A `PENDING` job is cancelled after all dependency jobs are completed.
-            Therefore, it might take longer than expected to cancel a job in
-            `PENDING` status.
+            A `PENDING` job is cancelled after all dependency jobs are
+            completed. Therefore, it might take longer than expected to cancel a
+            job in `PENDING` status.
 
-            When you try to cancel an array parent job in `PENDING`, Batch attempts
-            to cancel all child jobs. The array parent job is cancelled when all
-            child jobs are completed.
+            When you try to cancel an array parent job in `PENDING`, Batch
+            attempts to cancel all child jobs. The array parent job is cancelled
+            when all child jobs are completed.
 
         Jobs that progressed to the `STARTING` or `RUNNING` state aren't
         cancelled. However, the API operation still succeeds, even if no job is
@@ -182,13 +182,13 @@ class BatchClient(AwsClient[BatchConfig]):
         state are cancelled and the job status is updated to `FAILED`.
 
         Note:
-            A `PENDING` job is cancelled after all dependency jobs are completed.
-            Therefore, it might take longer than expected to cancel a job in
-            `PENDING` status.
+            A `PENDING` job is cancelled after all dependency jobs are
+            completed. Therefore, it might take longer than expected to cancel a
+            job in `PENDING` status.
 
-            When you try to cancel an array parent job in `PENDING`, Batch attempts
-            to cancel all child jobs. The array parent job is cancelled when all
-            child jobs are completed.
+            When you try to cancel an array parent job in `PENDING`, Batch
+            attempts to cancel all child jobs. The array parent job is cancelled
+            when all child jobs are completed.
 
         Jobs that progressed to the `STARTING` or `RUNNING` state aren't
         cancelled. These jobs must be terminated with the TerminateJob or
@@ -198,14 +198,14 @@ class BatchClient(AwsClient[BatchConfig]):
         that were processed successfully are reported in the `successful` list.
         Jobs that encountered errors are reported in the `errors` list. The
         response returns an HTTP status code of `200` even when some jobs
-        encountered errors, so check the `errors` list. Jobs that can't be
-        found are treated as successfully processed.
+        encountered errors, so check the `errors` list. Jobs that can't be found
+        are treated as successfully processed.
 
         Warning:
-            This operation requires `batch:CancelJob` permission for each job in the
-            request. There is no separate `batch:CancelJobs` IAM action. If a
-            caller's IAM policy grants `batch:CancelJob`, they can use both the
-            singular CancelJob and bulk `CancelJobs` operations.
+            This operation requires `batch:CancelJob` permission for each job in
+            the request. There is no separate `batch:CancelJobs` IAM action. If
+            a caller's IAM policy grants `batch:CancelJob`, they can use both
+            the singular CancelJob and bulk `CancelJobs` operations.
 
         Args:
             plugins:
@@ -280,10 +280,10 @@ class BatchClient(AwsClient[BatchConfig]):
         in the *Amazon Elastic Container Service Developer Guide*.
 
         Note:
-            Batch doesn't automatically upgrade the AMIs in a compute environment
-            after it's created. For more information on how to update a compute
-            environment's AMI, see [Updating compute
-            environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
+            Batch doesn't automatically upgrade the AMIs in a compute
+            environment after it's created. For more information on how to
+            update a compute environment's AMI, see [Updating compute
+        environments](https://docs.aws.amazon.com/batch/latest/userguide/updating-compute-environments.html)
             in the *Batch User Guide*.
 
         Args:
@@ -1660,9 +1660,7 @@ class BatchClient(AwsClient[BatchConfig]):
         You must specify only one of the following items:
 
         - A job queue ID to return a list of jobs in that job queue
-
         - A multi-node parallel job ID to return a list of nodes for that job
-
         - An array job ID to return a list of the children for that job
 
         Args:
@@ -2293,10 +2291,11 @@ class BatchClient(AwsClient[BatchConfig]):
         Note:
             Job queues with a scheduling policy are limited to 500 active share
             identifiers at a time.
+
         Warning:
-            Jobs that run on Fargate resources can't be guaranteed to run for more
-            than 14 days. This is because, after 14 days, Fargate resources might
-            become unavailable and job might be terminated.
+            Jobs that run on Fargate resources can't be guaranteed to run for
+            more than 14 days. This is because, after 14 days, Fargate resources
+            might become unavailable and job might be terminated.
 
         Args:
             plugins:
@@ -2382,9 +2381,9 @@ class BatchClient(AwsClient[BatchConfig]):
         """
         Associates the specified tags to a resource with the specified
         `resourceArn`. If existing tags on a resource aren't specified in the
-        request parameters, they aren't changed. When a resource is deleted,
-        the tags that are associated with that resource are deleted as well.
-        Batch resources that support tags are compute environments, jobs, job
+        request parameters, they aren't changed. When a resource is deleted, the
+        tags that are associated with that resource are deleted as well. Batch
+        resources that support tags are compute environments, jobs, job
         definitions, job queues, and scheduling policies. ARNs for child jobs of
         array and multi-node parallel (MNP) jobs aren't supported.
 
@@ -2480,14 +2479,15 @@ class BatchClient(AwsClient[BatchConfig]):
         that were processed successfully are reported in the `successful` list.
         Jobs that encountered errors are reported in the `errors` list. The
         response returns an HTTP status code of `200` even when some jobs
-        encountered errors, so check the `errors` list. Jobs that can't be
-        found are treated as successfully processed.
+        encountered errors, so check the `errors` list. Jobs that can't be found
+        are treated as successfully processed.
 
         Warning:
-            This operation requires `batch:TerminateJob` permission for each job in
-            the request. There is no separate `batch:TerminateJobs` IAM action. If a
-            caller's IAM policy grants `batch:TerminateJob`, they can use both the
-            singular TerminateJob and bulk `TerminateJobs` operations.
+            This operation requires `batch:TerminateJob` permission for each job
+            in the request. There is no separate `batch:TerminateJobs` IAM
+            action. If a caller's IAM policy grants `batch:TerminateJob`, they
+            can use both the singular TerminateJob and bulk `TerminateJobs`
+            operations.
 
         Args:
             plugins:
@@ -2583,8 +2583,8 @@ class BatchClient(AwsClient[BatchConfig]):
         processed.
 
         Warning:
-            This operation requires `batch:TerminateServiceJob` permission for each
-            service job in the request. There is no separate
+            This operation requires `batch:TerminateServiceJob` permission for
+            each service job in the request. There is no separate
             `batch:TerminateServiceJobs` IAM action. If a caller's IAM policy
             grants `batch:TerminateServiceJob`, they can use both the singular
             `TerminateServiceJob` and bulk `TerminateServiceJobs` operations.

@@ -405,8 +405,8 @@ class BackupClient(AwsClient[BackupConfig]):
         resource tags, an encryption key, and a request ID.
 
         Note:
-            Do not include sensitive data, such as passport numbers, in the name of
-            a backup vault.
+            Do not include sensitive data, such as passport numbers, in the name
+            of a backup vault.
 
         Args:
             plugins:
@@ -553,8 +553,8 @@ class BackupClient(AwsClient[BackupConfig]):
         change the key after you create the vault.
 
         Note:
-            Do not include sensitive data, such as passport numbers, in the name of
-            a backup vault.
+            Do not include sensitive data, such as passport numbers, in the name
+            of a backup vault.
 
         Args:
             plugins:
@@ -603,8 +603,8 @@ class BackupClient(AwsClient[BackupConfig]):
         include tags and a creator request ID.
 
         Note:
-            Do not include sensitive data, such as passport numbers, in the name of
-            a backup vault.
+            Do not include sensitive data, such as passport numbers, in the name
+            of a backup vault.
 
         Args:
             plugins:
@@ -794,7 +794,6 @@ class BackupClient(AwsClient[BackupConfig]):
         and one of the following:
 
         - `ProtectedResourceArns`
-
         - `ProtectedResourceConditions`
 
         Each protected resource type can have one single value.
@@ -5006,8 +5005,8 @@ class BackupClient(AwsClient[BackupConfig]):
         resource Amazon Resource Name (ARN).
 
         Note:
-            For Amazon EFS and Amazon EC2, this action only lists recovery points
-            created by Backup.
+            For Amazon EFS and Amazon EC2, this action only lists recovery
+            points created by Backup.
 
         Args:
             plugins:
@@ -6484,11 +6483,12 @@ class BackupClient(AwsClient[BackupConfig]):
         period for future backup and copy jobs that target a backup vault.
 
         Note:
-            Backup Vault Lock has been assessed by Cohasset Associates for use in
-            environments that are subject to SEC 17a-4, CFTC, and FINRA regulations.
-            For more information about how Backup Vault Lock relates to these
-            regulations, see the [Cohasset Associates Compliance
-            Assessment.](https://docs.aws.amazon.com/aws-backup/latest/devguide/samples/cohassetreport.zip)
+            Backup Vault Lock has been assessed by Cohasset Associates for use
+            in environments that are subject to SEC 17a-4, CFTC, and FINRA
+            regulations. For more information about how Backup Vault Lock
+            relates to these regulations, see the [Cohasset Associates
+            Compliance
+        Assessment.](https://docs.aws.amazon.com/aws-backup/latest/devguide/samples/cohassetreport.zip)
 
         For more information, see [Backup Vault
         Lock](https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html).
@@ -6882,21 +6882,13 @@ class BackupClient(AwsClient[BackupConfig]):
         This action is not supported for the following services:
 
         - Amazon Aurora
-
         - Amazon DocumentDB (with MongoDB compatibility)
-
         - Amazon FSx for Lustre
-
         - Amazon FSx for NetApp ONTAP
-
         - Amazon FSx for OpenZFS
-
         - Amazon FSx for Windows File Server
-
         - Amazon Neptune
-
         - SAP HANA databases on Amazon EC2 instances
-
         - Amazon RDS
 
         Args:
@@ -7213,16 +7205,16 @@ class BackupClient(AwsClient[BackupConfig]):
         table. Backup ignores this expression for other resource types.
 
         Backups transitioned to cold storage must be stored in cold storage for
-        a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-        greater than the "transition to cold after days" setting. The
-        "transition to cold after days" setting cannot be changed after a backup
+        a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+        greater than the “transition to cold after days” setting. The
+        “transition to cold after days” setting cannot be changed after a backup
         has been transitioned to cold.
 
         Warning:
-            If your lifecycle currently uses the parameters `DeleteAfterDays` and
-            `MoveToColdStorageAfterDays`, include these parameters and their values
-            when you call this operation. Not including them may result in your plan
-            updating with null values.
+            If your lifecycle currently uses the parameters `DeleteAfterDays`
+            and `MoveToColdStorageAfterDays`, include these parameters and their
+            values when you call this operation. Not including them may result
+            in your plan updating with null values.
 
         This operation does not support continuous backups.
 
@@ -7358,13 +7350,9 @@ class BackupClient(AwsClient[BackupConfig]):
         `RecoveryPointSelection` can contain:
 
         - `Algorithm`
-
         - `ExcludeVaults`
-
         - `IncludeVaults`
-
         - `RecoveryPointTypes`
-
         - `SelectionWindowDays`
 
         Args:
@@ -7460,9 +7448,7 @@ class BackupClient(AwsClient[BackupConfig]):
         `ResourceSelection` can contain:
 
         - `Resources`
-
         - `TieringDownSettingsInDays`
-
         - `ResourceType`
 
         Args:

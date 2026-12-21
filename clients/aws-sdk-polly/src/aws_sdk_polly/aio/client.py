@@ -793,7 +793,8 @@ class AsyncPollyClient(AsyncAwsClient[AsyncPollyConfig]):
         This operation serves as a bidirectional counterpart to
         `SynthesizeSpeech`:
 
-        - [SynthesizeSpeech](https://docs.aws.amazon.com/polly/latest/dg/API_SynthesizeSpeech.html)
+        -
+        [SynthesizeSpeech](https://docs.aws.amazon.com/polly/latest/dg/API_SynthesizeSpeech.html)
 
         To use a custom voice, specify its ID in `VoiceId`. The voice must be in
         `active` status. If the voice is in `pending` or `failed` status, the

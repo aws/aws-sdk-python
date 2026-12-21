@@ -36,6 +36,9 @@ _PNr = "ProgramName"
 _pNr = "programName"
 _MSu = "MultiplexSettings"
 _mSu = "multiplexSettings"
+_SSr = "SrtSettings"
+_sSr = "srtSettings"
+_II = "InputId"
 _IR = "InputResolution"
 _Cod = "Codec"
 _cod = "codec"
@@ -101,10 +104,36 @@ _ETv = "EventType"
 _eTv = "eventType"
 _AZv = "AvailabilityZone"
 _aZv = "availabilityZone"
+_ICnp = "InputClass"
+_INL = "InputNetworkLocation"
+_IST = "InputSourceType"
 _FAl = "FlowArn"
 _fAl = "flowArn"
+_MSult = "MulticastSettings"
+_So = "Sources"
+_so = "sources"
+_SRGS = "Smpte2110ReceiverGroupSettings"
+_ACtt = "AttachedChannels"
+_aCtt = "attachedChannels"
+_iCn = "inputClass"
+_IDn = "InputDevices"
+_iD = "inputDevices"
+_IPI = "InputPartnerIds"
+_iPI = "inputPartnerIds"
+_iST = "inputSourceType"
+_MCFe = "MediaConnectFlows"
+_mCF = "mediaConnectFlows"
+_SG = "SecurityGroups"
+_sG = "securityGroups"
 _Ty = "Type"
 _ty = "type"
+_iNL = "inputNetworkLocation"
+_mSul = "multicastSettings"
+_sRGS = "smpte2110ReceiverGroupSettings"
+_SSdi = "SdiSources"
+_sSdi = "sdiSources"
+_RSo = "RouterSettings"
+_rSo = "routerSettings"
 _DSSSe = "DeviceSettingsSyncState"
 _DUS = "DeviceUpdateStatus"
 _CIo = "ConfiguredInput"
@@ -182,7 +211,6 @@ _eMr = "errorMessage"
 _sSIm = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _IDI = "InputDeviceId"
-_sLm = "smithy.api#httpLabel"
 _smit = "smithy.api#output"
 _smithy = "smithy.api#http"
 _SAch = "ScheduleActions"
@@ -220,6 +248,11 @@ _ISGIn = "InputSecurityGroupId"
 _SSId = "SdiSourceId"
 _sQ = "smithy.api#httpQuery"
 _smithyw = "smithy.waiters#waitable"
+_DIIe = "DescribeInputInput"
+_cDIRom = "com.amazonaws.medialive#DescribeInputRequest"
+_DIOe = "DescribeInputOutput"
+_cDIRoma = "com.amazonaws.medialive#DescribeInputResponse"
+_DIes = "DescribeInput"
 _DIDI = "DescribeInputDeviceInput"
 _cDIDR = "com.amazonaws.medialive#DescribeInputDeviceRequest"
 _DIDO = "DescribeInputDeviceOutput"
@@ -376,13 +409,256 @@ _cLCRoma = "com.amazonaws.medialive#ListClustersResponse"
 _Cl = "Clusters"
 _clu = "clusters"
 _LCis = "ListClusters"
-_LEBRTGI = "ListEventBridgeRuleTemplateGroupsInput"
-_cLEBRTGR = "com.amazonaws.medialive#ListEventBridgeRuleTemplateGroupsRequest"
-_LEBRTGO = "ListEventBridgeRuleTemplateGroupsOutput"
-_cLEBRTGRo = "com.amazonaws.medialive#ListEventBridgeRuleTemplateGroupsResponse"
-_EBRTG = "EventBridgeRuleTemplateGroups"
-_eBRTG = "eventBridgeRuleTemplateGroups"
-_LEBRTG = "ListEventBridgeRuleTemplateGroups"
+
+DESCRIBE_INPUT_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIIe,
+    {_sSIm: _cDIRom, _smi: None},
+    (_II,),
+    ((lambda: schemas.STRING, 9),),
+)
+
+DESCRIBE_INPUT_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIOe,
+    {_sSIm: _cDIRoma, _smit: None},
+    (
+        _Ar,
+        _ACtt,
+        _De,
+        _Id,
+        _ICnp,
+        _IDn,
+        _IPI,
+        _IST,
+        _MCFe,
+        _N,
+        _RA,
+        _SG,
+        _So,
+        _St,
+        _Ta,
+        _Ty,
+        _SSr,
+        _INL,
+        _MSult,
+        _SRGS,
+        _SSdi,
+        _RSo,
+    ),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _aCtt}),
+        (lambda: schemas.LIST_OF_INPUT_DESTINATION, {_sN: _des}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.INPUT_CLASS, {_sN: _iCn}),
+        (lambda: schemas.LIST_OF_INPUT_DEVICE_SETTINGS, {_sN: _iD}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _iPI}),
+        (lambda: schemas.INPUT_SOURCE_TYPE, {_sN: _iST}),
+        (lambda: schemas.LIST_OF_MEDIA_CONNECT_FLOW, {_sN: _mCF}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.STRING, {_sN: _rA}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _sG}),
+        (lambda: schemas.LIST_OF_INPUT_SOURCE, {_sN: _so}),
+        (lambda: schemas.INPUT_STATE, {_sN: _st}),
+        (lambda: schemas.TAGS, {_sN: _ta}),
+        (lambda: schemas.INPUT_TYPE, {_sN: _ty}),
+        (lambda: schemas.SRT_SETTINGS, {_sN: _sSr}),
+        (lambda: schemas.INPUT_NETWORK_LOCATION, {_sN: _iNL}),
+        (lambda: schemas.MULTICAST_SETTINGS, {_sN: _mSul}),
+        (lambda: schemas.SMPTE2110_RECEIVER_GROUP_SETTINGS, {_sN: _sRGS}),
+        (lambda: schemas.INPUT_SDI_SOURCES, {_sN: _sSdi}),
+        (lambda: schemas.ROUTER_INPUT_SETTINGS, {_sN: _rSo}),
+    ),
+)
+
+DESCRIBE_INPUT: StaticOperationSchema = (
+    23,
+    n0,
+    _DIes,
+    {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/prod/inputs/{InputId}", "code": 200}
+        ),
+        _smithyw: MappingProxyType(
+            {
+                "InputAttached": MappingProxyType(
+                    {
+                        "documentation": "Wait until an input has been attached",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "ATTACHED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "DETACHED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "InternalServerErrorException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+                "InputDeleted": MappingProxyType(
+                    {
+                        "documentation": "Wait until an input has been deleted",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "DELETED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "DELETING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "InternalServerErrorException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+                "InputDetached": MappingProxyType(
+                    {
+                        "documentation": "Wait until an input has been detached",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "DETACHED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "CREATING",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "ATTACHED",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "InternalServerErrorException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 5,
+                    }
+                ),
+            }
+        ),
+    },
+    DESCRIBE_INPUT_INPUT,
+    DESCRIBE_INPUT_OUTPUT,
+    (
+        lambda: schemas.BAD_GATEWAY_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.FORBIDDEN_EXCEPTION,
+        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
+        lambda: schemas.NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 DESCRIBE_INPUT_DEVICE_INPUT: StaticSchema = (
     18,
@@ -390,7 +666,7 @@ DESCRIBE_INPUT_DEVICE_INPUT: StaticSchema = (
     _DIDI,
     {_sSIm: _cDIDR, _smi: None},
     (_IDI,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_INPUT_DEVICE_OUTPUT: StaticSchema = (
@@ -417,21 +693,21 @@ DESCRIBE_INPUT_DEVICE_OUTPUT: StaticSchema = (
         _OT,
     ),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
+        (lambda: schemas.STRING, {_sN: _ar}),
         (lambda: schemas.INPUT_DEVICE_CONNECTION_STATE, {_sN: _cSon}),
         (lambda: schemas.DEVICE_SETTINGS_SYNC_STATE, {_sN: _dSSSe}),
         (lambda: schemas.DEVICE_UPDATE_STATUS, {_sN: _dUS}),
         (lambda: schemas.INPUT_DEVICE_HD_SETTINGS, {_sN: _hDS}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__STRING, {_sN: _mAa}),
-        (lambda: schemas.__STRING, {_sN: _n}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _mAa}),
+        (lambda: schemas.STRING, {_sN: _n}),
         (lambda: schemas.INPUT_DEVICE_NETWORK_SETTINGS, {_sN: _nS}),
-        (lambda: schemas.__STRING, {_sN: _sNe}),
+        (lambda: schemas.STRING, {_sN: _sNe}),
         (lambda: schemas.INPUT_DEVICE_TYPE, {_sN: _ty}),
         (lambda: schemas.INPUT_DEVICE_UHD_SETTINGS, {_sN: _uDS}),
         (lambda: schemas.TAGS, {_sN: _ta}),
-        (lambda: schemas.__STRING, {_sN: _aZv}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _mIA}),
+        (lambda: schemas.STRING, {_sN: _aZv}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _mIA}),
         (lambda: schemas.INPUT_DEVICE_OUTPUT_TYPE, {_sN: _oT}),
     ),
 )
@@ -465,7 +741,7 @@ DESCRIBE_INPUT_DEVICE_THUMBNAIL_INPUT: StaticSchema = (
     {_sSIm: _cDIDTR, _smi: None},
     (_IDI, _Acc),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (lambda: schemas.ACCEPT_HEADER, {_sO: None, _sH: _acc, _sm: None}),
     ),
 )
@@ -479,9 +755,9 @@ DESCRIBE_INPUT_DEVICE_THUMBNAIL_OUTPUT: StaticSchema = (
     (
         (lambda: INPUT_DEVICE_THUMBNAIL, {_smithyap: _v_, _sN: _bo, _sPmi: None}),
         (lambda: schemas.CONTENT_TYPE, {_sH: _CT_}),
-        (lambda: schemas.__LONG, {_sH: _CL_}),
-        (lambda: schemas.__STRING, {_sH: _ETa}),
-        (lambda: schemas.__TIMESTAMP, {_sH: _LM_}),
+        (lambda: schemas.LONG, {_sH: _CL_}),
+        (lambda: schemas.STRING, {_sH: _ETa}),
+        (lambda: schemas.TIMESTAMP, {_sH: _LM_}),
     ),
 )
 
@@ -519,7 +795,7 @@ DESCRIBE_INPUT_SECURITY_GROUP_INPUT: StaticSchema = (
     _DISGIe,
     {_sSIm: _cDISGRom, _smi: None},
     (_ISGIn,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_INPUT_SECURITY_GROUP_OUTPUT: StaticSchema = (
@@ -529,13 +805,13 @@ DESCRIBE_INPUT_SECURITY_GROUP_OUTPUT: StaticSchema = (
     {_sSIm: _cDISGRoma, _smit: None},
     (_Ar, _Id, _Inp, _St, _Ta, _WR, _Ch),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _in}),
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
         (lambda: schemas.INPUT_SECURITY_GROUP_STATE, {_sN: _st}),
         (lambda: schemas.TAGS, {_sN: _ta}),
-        (lambda: schemas.__LIST_OF_INPUT_WHITELIST_RULE, {_sN: _wR}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _ch}),
+        (lambda: schemas.LIST_OF_INPUT_WHITELIST_RULE, {_sN: _wR}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _ch}),
     ),
 )
 
@@ -571,7 +847,7 @@ DESCRIBE_MULTIPLEX_INPUT: StaticSchema = (
     _DMIe,
     {_sSIm: _cDMRom, _smi: None},
     (_MI,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_MULTIPLEX_OUTPUT: StaticSchema = (
@@ -581,14 +857,14 @@ DESCRIBE_MULTIPLEX_OUTPUT: StaticSchema = (
     {_sSIm: _cDMRoma, _smit: None},
     (_Ar, _AZ, _De, _Id, _MSu, _N, _PRC, _PCr, _St, _Ta),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _aZ}),
-        (lambda: schemas.__LIST_OF_MULTIPLEX_OUTPUT_DESTINATION, {_sN: _des}),
-        (lambda: schemas.__STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _aZ}),
+        (lambda: schemas.LIST_OF_MULTIPLEX_OUTPUT_DESTINATION, {_sN: _des}),
+        (lambda: schemas.STRING, {_sN: _id}),
         (lambda: schemas.MULTIPLEX_SETTINGS, {_sN: _mSu}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__INTEGER, {_sN: _pRC}),
-        (lambda: schemas.__INTEGER, {_sN: _pCr}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.INTEGER, {_sN: _pRC}),
+        (lambda: schemas.INTEGER, {_sN: _pCr}),
         (lambda: schemas.MULTIPLEX_STATE, {_sN: _st}),
         (lambda: schemas.TAGS, {_sN: _ta}),
     ),
@@ -599,6 +875,9 @@ DESCRIBE_MULTIPLEX: StaticOperationSchema = (
     n0,
     _DMe,
     {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/prod/multiplexes/{MultiplexId}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "MultiplexCreated": MappingProxyType(
@@ -811,9 +1090,6 @@ DESCRIBE_MULTIPLEX: StaticOperationSchema = (
                 ),
             }
         ),
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/prod/multiplexes/{MultiplexId}", "code": 200}
-        ),
     },
     DESCRIBE_MULTIPLEX_INPUT,
     DESCRIBE_MULTIPLEX_OUTPUT,
@@ -834,7 +1110,7 @@ DESCRIBE_MULTIPLEX_PROGRAM_INPUT: StaticSchema = (
     _DMPIe,
     {_sSIm: _cDMPRom, _smi: None},
     (_MI, _PNr),
-    ((lambda: schemas.__STRING, 9), (lambda: schemas.__STRING, 9)),
+    ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, 9)),
 )
 
 DESCRIBE_MULTIPLEX_PROGRAM_OUTPUT: StaticSchema = (
@@ -844,11 +1120,11 @@ DESCRIBE_MULTIPLEX_PROGRAM_OUTPUT: StaticSchema = (
     {_sSIm: _cDMPRoma, _smit: None},
     (_CIh, _MPSul, _PIM, _PDi, _PNr),
     (
-        (lambda: schemas.__STRING, {_sN: _cIh}),
+        (lambda: schemas.STRING, {_sN: _cIh}),
         (lambda: schemas.MULTIPLEX_PROGRAM_SETTINGS, {_sN: _mPSu}),
         (lambda: schemas.MULTIPLEX_PROGRAM_PACKET_IDENTIFIERS_MAP, {_sN: _pIM}),
-        (lambda: schemas.__LIST_OF_MULTIPLEX_PROGRAM_PIPELINE_DETAIL, {_sN: _pDi}),
-        (lambda: schemas.__STRING, {_sN: _pNr}),
+        (lambda: schemas.LIST_OF_MULTIPLEX_PROGRAM_PIPELINE_DETAIL, {_sN: _pDi}),
+        (lambda: schemas.STRING, {_sN: _pNr}),
     ),
 )
 
@@ -884,7 +1160,7 @@ DESCRIBE_NETWORK_INPUT: StaticSchema = (
     _DNIes,
     {_sSIm: _cDNRomam, _smi: None},
     (_NIe,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_NETWORK_OUTPUT: StaticSchema = (
@@ -894,12 +1170,12 @@ DESCRIBE_NETWORK_OUTPUT: StaticSchema = (
     {_sSIm: _cDNRomama, _smit: None},
     (_Ar, _ACI, _Id, _IPpo, _N, _Rou, _St),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _aCI}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__LIST_OF_IP_POOL, {_sN: _iPp}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__LIST_OF_ROUTE, {_sN: _ro}),
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _aCI}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.LIST_OF_IP_POOL, {_sN: _iPp}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_ROUTE, {_sN: _ro}),
         (lambda: schemas.NETWORK_STATE, {_sN: _st}),
     ),
 )
@@ -932,7 +1208,7 @@ DESCRIBE_NODE_INPUT: StaticSchema = (
     _DNIesc,
     {_sSIm: _cDNRomamaz, _smi: None},
     (_CIl, _NIo),
-    ((lambda: schemas.__STRING, 9), (lambda: schemas.__STRING, 9)),
+    ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, 9)),
 )
 
 DESCRIBE_NODE_OUTPUT: StaticSchema = (
@@ -942,14 +1218,14 @@ DESCRIBE_NODE_OUTPUT: StaticSchema = (
     {_sSIm: _cDNRomamazo, _smit: None},
     (_Ar, _CPG, _CIl, _CSon, _Id, _IAns, _N, _NIMod, _Rol, _St, _SSMd),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__LIST_OF__STRING, {_sN: _cPG}),
-        (lambda: schemas.__STRING, {_sN: _cIl}),
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _cPG}),
+        (lambda: schemas.STRING, {_sN: _cIl}),
         (lambda: schemas.NODE_CONNECTION_STATE, {_sN: _cSon}),
-        (lambda: schemas.__STRING, {_sN: _id}),
-        (lambda: schemas.__STRING, {_sN: _iAn}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__LIST_OF_NODE_INTERFACE_MAPPING, {_sN: _nIMo}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _iAn}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_NODE_INTERFACE_MAPPING, {_sN: _nIMo}),
         (lambda: schemas.NODE_ROLE, {_sN: _rol}),
         (lambda: schemas.NODE_STATE, {_sN: _st}),
         (lambda: schemas.SDI_SOURCE_MAPPINGS, {_sN: _sSM}),
@@ -961,6 +1237,13 @@ DESCRIBE_NODE: StaticOperationSchema = (
     n0,
     _DNesc,
     {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/prod/clusters/{ClusterId}/nodes/{NodeId}",
+                "code": 200,
+            }
+        ),
         _smithyw: MappingProxyType(
             {
                 "NodeDeregistered": MappingProxyType(
@@ -1101,13 +1384,6 @@ DESCRIBE_NODE: StaticOperationSchema = (
                 ),
             }
         ),
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/prod/clusters/{ClusterId}/nodes/{NodeId}",
-                "code": 200,
-            }
-        ),
     },
     DESCRIBE_NODE_INPUT,
     DESCRIBE_NODE_OUTPUT,
@@ -1128,7 +1404,7 @@ DESCRIBE_OFFERING_INPUT: StaticSchema = (
     _DOI,
     {_sSIm: _cDOR, _smi: None},
     (_OI,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_OFFERING_OUTPUT: StaticSchema = (
@@ -1138,17 +1414,17 @@ DESCRIBE_OFFERING_OUTPUT: StaticSchema = (
     {_sSIm: _cDORo, _smit: None},
     (_Ar, _CCu, _Du, _DU, _FP, _ODf, _OI, _OTf, _Reg, _RSe, _UPs),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__STRING, {_sN: _cCu}),
-        (lambda: schemas.__INTEGER, {_sN: _du}),
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.STRING, {_sN: _cCu}),
+        (lambda: schemas.INTEGER, {_sN: _du}),
         (lambda: schemas.OFFERING_DURATION_UNITS, {_sN: _dU}),
-        (lambda: schemas.__DOUBLE, {_sN: _fP}),
-        (lambda: schemas.__STRING, {_sN: _oD}),
-        (lambda: schemas.__STRING, {_sN: _oI}),
+        (lambda: schemas.DOUBLE, {_sN: _fP}),
+        (lambda: schemas.STRING, {_sN: _oD}),
+        (lambda: schemas.STRING, {_sN: _oI}),
         (lambda: schemas.OFFERING_TYPE, {_sN: _oTf}),
-        (lambda: schemas.__STRING, {_sN: _reg}),
+        (lambda: schemas.STRING, {_sN: _reg}),
         (lambda: schemas.RESERVATION_RESOURCE_SPECIFICATION, {_sN: _rSe}),
-        (lambda: schemas.__DOUBLE, {_sN: _uP}),
+        (lambda: schemas.DOUBLE, {_sN: _uP}),
     ),
 )
 
@@ -1180,7 +1456,7 @@ DESCRIBE_RESERVATION_INPUT: StaticSchema = (
     _DRIes,
     {_sSIm: _cDRRom, _smi: None},
     (_RIes,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_RESERVATION_OUTPUT: StaticSchema = (
@@ -1210,25 +1486,25 @@ DESCRIBE_RESERVATION_OUTPUT: StaticSchema = (
         _UPs,
     ),
     (
-        (lambda: schemas.__STRING, {_sN: _ar}),
-        (lambda: schemas.__INTEGER, {_sN: _cou}),
-        (lambda: schemas.__STRING, {_sN: _cCu}),
-        (lambda: schemas.__INTEGER, {_sN: _du}),
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.INTEGER, {_sN: _cou}),
+        (lambda: schemas.STRING, {_sN: _cCu}),
+        (lambda: schemas.INTEGER, {_sN: _du}),
         (lambda: schemas.OFFERING_DURATION_UNITS, {_sN: _dU}),
-        (lambda: schemas.__STRING, {_sN: _en}),
-        (lambda: schemas.__DOUBLE, {_sN: _fP}),
-        (lambda: schemas.__STRING, {_sN: _n}),
-        (lambda: schemas.__STRING, {_sN: _oD}),
-        (lambda: schemas.__STRING, {_sN: _oI}),
+        (lambda: schemas.STRING, {_sN: _en}),
+        (lambda: schemas.DOUBLE, {_sN: _fP}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.STRING, {_sN: _oD}),
+        (lambda: schemas.STRING, {_sN: _oI}),
         (lambda: schemas.OFFERING_TYPE, {_sN: _oTf}),
-        (lambda: schemas.__STRING, {_sN: _reg}),
+        (lambda: schemas.STRING, {_sN: _reg}),
         (lambda: schemas.RENEWAL_SETTINGS, {_sN: _rSen}),
-        (lambda: schemas.__STRING, {_sN: _rIes}),
+        (lambda: schemas.STRING, {_sN: _rIes}),
         (lambda: schemas.RESERVATION_RESOURCE_SPECIFICATION, {_sN: _rSe}),
-        (lambda: schemas.__STRING, {_sN: _star}),
+        (lambda: schemas.STRING, {_sN: _star}),
         (lambda: schemas.RESERVATION_STATE, {_sN: _st}),
         (lambda: schemas.TAGS, {_sN: _ta}),
-        (lambda: schemas.__DOUBLE, {_sN: _uP}),
+        (lambda: schemas.DOUBLE, {_sN: _uP}),
     ),
 )
 
@@ -1263,9 +1539,9 @@ DESCRIBE_SCHEDULE_INPUT: StaticSchema = (
     {_sSIm: _cDSRom, _smi: None},
     (_CIh, _MRa, _NT),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
     ),
 )
 
@@ -1276,8 +1552,8 @@ DESCRIBE_SCHEDULE_OUTPUT: StaticSchema = (
     {_sSIm: _cDSRoma, _smit: None},
     (_NT, _SAch),
     (
-        (lambda: schemas.__STRING, {_sN: _nT}),
-        (lambda: schemas.__LIST_OF_SCHEDULE_ACTION, {_sN: _sAc}),
+        (lambda: schemas.STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_SCHEDULE_ACTION, {_sN: _sAc}),
     ),
 )
 
@@ -1309,7 +1585,7 @@ DESCRIBE_SDI_SOURCE_INPUT: StaticSchema = (
     _DSSIe,
     {_sSIm: _cDSSRom, _smi: None},
     (_SSId,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 DESCRIBE_SDI_SOURCE_OUTPUT: StaticSchema = (
@@ -1350,9 +1626,9 @@ DESCRIBE_THUMBNAILS_INPUT: StaticSchema = (
     {_sSIm: _cDTRo, _smi: None},
     (_CIh, _PI, _TT),
     (
-        (lambda: schemas.__STRING, 9),
-        (lambda: schemas.__STRING, {_sO: None, _sQ: _pI, _sm: None}),
-        (lambda: schemas.__STRING, {_sO: None, _sQ: _tT, _sm: None}),
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.STRING, {_sO: None, _sQ: _pI, _sm: None}),
+        (lambda: schemas.STRING, {_sO: None, _sQ: _tT, _sm: None}),
     ),
 )
 
@@ -1362,7 +1638,7 @@ DESCRIBE_THUMBNAILS_OUTPUT: StaticSchema = (
     _DTOe,
     {_sSIm: _cDTRom, _smit: None},
     (_TDh,),
-    ((lambda: schemas.__LIST_OF_THUMBNAIL_DETAIL, {_sN: _tD}),),
+    ((lambda: schemas.LIST_OF_THUMBNAIL_DETAIL, {_sN: _tD}),),
 )
 
 DESCRIBE_THUMBNAILS: StaticOperationSchema = (
@@ -1398,7 +1674,7 @@ GET_CLOUD_WATCH_ALARM_TEMPLATE_INPUT: StaticSchema = (
     _GCWATI,
     {_sSIm: _cGCWATR, _smi: None},
     (_Ide,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 GET_CLOUD_WATCH_ALARM_TEMPLATE_OUTPUT: StaticSchema = (
@@ -1427,24 +1703,24 @@ GET_CLOUD_WATCH_ALARM_TEMPLATE_OUTPUT: StaticSchema = (
     ),
     (
         (
-            lambda: schemas.__STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE,
+            lambda: schemas.STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE,
             {_sN: _ar},
         ),
         (lambda: schemas.CLOUD_WATCH_ALARM_TEMPLATE_COMPARISON_OPERATOR, {_sN: _cOo}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cA}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _dTA}),
-        (lambda: schemas.__STRING_MIN0_MAX1024, {_sN: _desc}),
-        (lambda: schemas.__INTEGER_MIN1, {_sN: _eP}),
-        (lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _gI}),
-        (lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
-        (lambda: schemas.__STRING_MAX64, {_sN: _mN}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _mA}),
-        (lambda: schemas.__STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
-        (lambda: schemas.__INTEGER_MIN10_MAX86400, {_sN: _pe}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cA}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _dTA}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.INTEGER_MIN1, {_sN: _eP}),
+        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _gI}),
+        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
+        (lambda: schemas.STRING_MAX64, {_sN: _mN}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
+        (lambda: schemas.INTEGER_MIN10_MAX86400, {_sN: _pe}),
         (lambda: schemas.CLOUD_WATCH_ALARM_TEMPLATE_STATISTIC, {_sN: _sta}),
         (lambda: schemas.TAG_MAP, {_sN: _ta}),
         (lambda: schemas.CLOUD_WATCH_ALARM_TEMPLATE_TARGET_RESOURCE_TYPE, {_sN: _tRT}),
-        (lambda: schemas.__DOUBLE, {_sN: _th}),
+        (lambda: schemas.DOUBLE, {_sN: _th}),
         (lambda: schemas.CLOUD_WATCH_ALARM_TEMPLATE_TREAT_MISSING_DATA, {_sN: _tMD}),
     ),
 )
@@ -1479,7 +1755,7 @@ GET_CLOUD_WATCH_ALARM_TEMPLATE_GROUP_INPUT: StaticSchema = (
     _GCWATGI,
     {_sSIm: _cGCWATGR, _smi: None},
     (_Ide,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 GET_CLOUD_WATCH_ALARM_TEMPLATE_GROUP_OUTPUT: StaticSchema = (
@@ -1491,15 +1767,15 @@ GET_CLOUD_WATCH_ALARM_TEMPLATE_GROUP_OUTPUT: StaticSchema = (
     (
         (
             lambda: (
-                schemas.__STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE_GROUP
+                schemas.STRING_PATTERN_ARN_MEDIALIVE_CLOUDWATCH_ALARM_TEMPLATE_GROUP
             ),
             {_sN: _ar},
         ),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cA}),
-        (lambda: schemas.__STRING_MIN0_MAX1024, {_sN: _desc}),
-        (lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _mA}),
-        (lambda: schemas.__STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cA}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
         (lambda: schemas.TAG_MAP, {_sN: _ta}),
     ),
 )
@@ -1534,7 +1810,7 @@ GET_EVENT_BRIDGE_RULE_TEMPLATE_INPUT: StaticSchema = (
     _GEBRTI,
     {_sSIm: _cGEBRTR, _smi: None},
     (_Ide,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 GET_EVENT_BRIDGE_RULE_TEMPLATE_OUTPUT: StaticSchema = (
@@ -1545,17 +1821,17 @@ GET_EVENT_BRIDGE_RULE_TEMPLATE_OUTPUT: StaticSchema = (
     (_Ar, _CAr, _Des, _ETve, _ETv, _GI, _Id, _MA, _N, _Ta),
     (
         (
-            lambda: schemas.__STRING_PATTERN_ARN_MEDIALIVE_EVENTBRIDGE_RULE_TEMPLATE,
+            lambda: schemas.STRING_PATTERN_ARN_MEDIALIVE_EVENTBRIDGE_RULE_TEMPLATE,
             {_sN: _ar},
         ),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cA}),
-        (lambda: schemas.__STRING_MIN0_MAX1024, {_sN: _desc}),
-        (lambda: schemas.__LIST_OF_EVENT_BRIDGE_RULE_TEMPLATE_TARGET, {_sN: _eTve}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cA}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.LIST_OF_EVENT_BRIDGE_RULE_TEMPLATE_TARGET, {_sN: _eTve}),
         (lambda: schemas.EVENT_BRIDGE_RULE_TEMPLATE_EVENT_TYPE, {_sN: _eTv}),
-        (lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _gI}),
-        (lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _mA}),
-        (lambda: schemas.__STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
+        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _gI}),
+        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
         (lambda: schemas.TAG_MAP, {_sN: _ta}),
     ),
 )
@@ -1590,7 +1866,7 @@ GET_EVENT_BRIDGE_RULE_TEMPLATE_GROUP_INPUT: StaticSchema = (
     _GEBRTGI,
     {_sSIm: _cGEBRTGR, _smi: None},
     (_Ide,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 GET_EVENT_BRIDGE_RULE_TEMPLATE_GROUP_OUTPUT: StaticSchema = (
@@ -1602,15 +1878,15 @@ GET_EVENT_BRIDGE_RULE_TEMPLATE_GROUP_OUTPUT: StaticSchema = (
     (
         (
             lambda: (
-                schemas.__STRING_PATTERN_ARN_MEDIALIVE_EVENTBRIDGE_RULE_TEMPLATE_GROUP
+                schemas.STRING_PATTERN_ARN_MEDIALIVE_EVENTBRIDGE_RULE_TEMPLATE_GROUP
             ),
             {_sN: _ar},
         ),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cA}),
-        (lambda: schemas.__STRING_MIN0_MAX1024, {_sN: _desc}),
-        (lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _mA}),
-        (lambda: schemas.__STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cA}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
         (lambda: schemas.TAG_MAP, {_sN: _ta}),
     ),
 )
@@ -1645,7 +1921,7 @@ GET_SIGNAL_MAP_INPUT: StaticSchema = (
     _GSMI,
     {_sSIm: _cGSMR, _smi: None},
     (_Ide,),
-    ((lambda: schemas.__STRING, 9),),
+    ((lambda: schemas.STRING, 9),),
 )
 
 GET_SIGNAL_MAP_OUTPUT: StaticSchema = (
@@ -1674,22 +1950,22 @@ GET_SIGNAL_MAP_OUTPUT: StaticSchema = (
         _Ta,
     ),
     (
-        (lambda: schemas.__STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP, {_sN: _ar}),
-        (lambda: schemas.__LIST_OF__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _cWATGIl}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _cA}),
-        (lambda: schemas.__STRING_MIN0_MAX1024, {_sN: _desc}),
-        (lambda: schemas.__STRING_MIN1_MAX2048, {_sN: _dEPA}),
-        (lambda: schemas.__STRING_MIN1_MAX2048, {_sN: _eMr}),
-        (lambda: schemas.__LIST_OF__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _eBRTGIv}),
+        (lambda: schemas.STRING_PATTERN_ARN_MEDIALIVE_SIGNAL_MAP, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _cWATGIl}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _cA}),
+        (lambda: schemas.STRING_MIN0_MAX1024, {_sN: _desc}),
+        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _dEPA}),
+        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _eMr}),
+        (lambda: schemas.LIST_OF_STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _eBRTGIv}),
         (lambda: schemas.FAILED_MEDIA_RESOURCE_MAP, {_sN: _fMRM}),
-        (lambda: schemas.__STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _lDA}),
+        (lambda: schemas.STRING_MIN7_MAX11_PATTERN_AWS097, {_sN: _id}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _lDA}),
         (lambda: schemas.SUCCESSFUL_MONITOR_DEPLOYMENT, {_sN: _lSMD}),
         (lambda: schemas.MEDIA_RESOURCE_MAP, {_sN: _mRM}),
-        (lambda: schemas.__TIMESTAMP_ISO8601, {_sN: _mA}),
-        (lambda: schemas.__BOOLEAN, {_sN: _mCPD}),
+        (lambda: schemas.TIMESTAMP_ISO8601, {_sN: _mA}),
+        (lambda: schemas.BOOLEAN, {_sN: _mCPD}),
         (lambda: schemas.MONITOR_DEPLOYMENT, {_sN: _mDo}),
-        (lambda: schemas.__STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
+        (lambda: schemas.STRING_MIN1_MAX255_PATTERN_S, {_sN: _n}),
         (lambda: schemas.SIGNAL_MAP_STATUS, {_sN: _stat}),
         (lambda: schemas.TAG_MAP, {_sN: _ta}),
     ),
@@ -1700,6 +1976,9 @@ GET_SIGNAL_MAP: StaticOperationSchema = (
     n0,
     _GSM,
     {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/prod/signal-maps/{Identifier}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "SignalMapCreated": MappingProxyType(
@@ -1992,9 +2271,6 @@ GET_SIGNAL_MAP: StaticOperationSchema = (
                 ),
             }
         ),
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/prod/signal-maps/{Identifier}", "code": 200}
-        ),
     },
     GET_SIGNAL_MAP_INPUT,
     GET_SIGNAL_MAP_OUTPUT,
@@ -2014,10 +2290,10 @@ INPUT_DEVICE_MEDIA_CONNECT_CONFIGURABLE_SETTINGS: StaticSchema = (
     0,
     (_FAl, _RA, _SA, _SNo),
     (
-        (lambda: schemas.__STRING, {_sN: _fAl}),
-        (lambda: schemas.__STRING, {_sN: _rA}),
-        (lambda: schemas.__STRING, {_sN: _sA}),
-        (lambda: schemas.__STRING, {_sN: _sNo}),
+        (lambda: schemas.STRING, {_sN: _fAl}),
+        (lambda: schemas.STRING, {_sN: _rA}),
+        (lambda: schemas.STRING, {_sN: _sA}),
+        (lambda: schemas.STRING, {_sN: _sNo}),
     ),
 )
 
@@ -2029,17 +2305,15 @@ INPUT_DEVICE_CONFIGURABLE_SETTINGS: StaticSchema = (
     (_CIo, _MBa, _LM, _Cod, _MSe, _ACP, _IR),
     (
         (lambda: schemas.INPUT_DEVICE_CONFIGURED_INPUT, {_sN: _cIo}),
-        (lambda: schemas.__INTEGER, {_sN: _mBa}),
-        (lambda: schemas.__INTEGER, {_sN: _lM}),
+        (lambda: schemas.INTEGER, {_sN: _mBa}),
+        (lambda: schemas.INTEGER, {_sN: _lM}),
         (lambda: schemas.INPUT_DEVICE_CODEC, {_sN: _cod}),
         (INPUT_DEVICE_MEDIA_CONNECT_CONFIGURABLE_SETTINGS, {_sN: _mSe}),
         (
-            lambda: (
-                schemas.__LIST_OF_INPUT_DEVICE_CONFIGURABLE_AUDIO_CHANNEL_PAIR_CONFIG
-            ),
+            lambda: schemas.LIST_OF_INPUT_DEVICE_CONFIGURABLE_AUDIO_CHANNEL_PAIR_CONFIG,
             {_sN: _aCP},
         ),
-        (lambda: schemas.__STRING, {_sN: _iR}),
+        (lambda: schemas.STRING, {_sN: _iR}),
     ),
 )
 
@@ -2050,10 +2324,10 @@ LIST_ALERTS_INPUT: StaticSchema = (
     {_sSIm: _cLAR, _smi: None},
     (_CIh, _MRa, _NT, _SFt),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
-        (lambda: schemas.__STRING, {_sQ: _sFt}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _sFt}),
     ),
 )
 
@@ -2064,8 +2338,8 @@ LIST_ALERTS_OUTPUT: StaticSchema = (
     {_sSIm: _cLARo, _smit: None},
     (_Ale, _NT),
     (
-        (lambda: schemas.__LIST_OF_CHANNEL_ALERT, {_sN: _ale}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_CHANNEL_ALERT, {_sN: _ale}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -2098,9 +2372,9 @@ LIST_CHANNEL_PLACEMENT_GROUPS_INPUT: StaticSchema = (
     {_sSIm: _cLCPGR, _smi: None},
     (_CIl, _MRa, _NT),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
     ),
 )
 
@@ -2111,11 +2385,8 @@ LIST_CHANNEL_PLACEMENT_GROUPS_OUTPUT: StaticSchema = (
     {_sSIm: _cLCPGRo, _smit: None},
     (_CPG, _NT),
     (
-        (
-            lambda: schemas.__LIST_OF_DESCRIBE_CHANNEL_PLACEMENT_GROUP_SUMMARY,
-            {_sN: _cPG},
-        ),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_DESCRIBE_CHANNEL_PLACEMENT_GROUP_SUMMARY, {_sN: _cPG}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -2150,7 +2421,7 @@ LIST_CHANNELS_INPUT: StaticSchema = (
     _LCI,
     {_sSIm: _cLCR, _smi: None},
     (_MRa, _NT),
-    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.__STRING, {_sQ: _nT})),
+    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.STRING, {_sQ: _nT})),
 )
 
 LIST_CHANNELS_OUTPUT: StaticSchema = (
@@ -2160,8 +2431,8 @@ LIST_CHANNELS_OUTPUT: StaticSchema = (
     {_sSIm: _cLCRo, _smit: None},
     (_Ch, _NT),
     (
-        (lambda: schemas.__LIST_OF_CHANNEL_SUMMARY, {_sN: _ch}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_CHANNEL_SUMMARY, {_sN: _ch}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -2194,9 +2465,9 @@ LIST_CLOUD_WATCH_ALARM_TEMPLATE_GROUPS_INPUT: StaticSchema = (
     (_MRa, _NT, _Sc, _SMI),
     (
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
-        (lambda: schemas.__STRING, {_sQ: _sc}),
-        (lambda: schemas.__STRING, {_sQ: _sMI}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _sc}),
+        (lambda: schemas.STRING, {_sQ: _sMI}),
     ),
 )
 
@@ -2208,10 +2479,10 @@ LIST_CLOUD_WATCH_ALARM_TEMPLATE_GROUPS_OUTPUT: StaticSchema = (
     (_CWATG, _NT),
     (
         (
-            lambda: schemas.__LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_GROUP_SUMMARY,
+            lambda: schemas.LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_GROUP_SUMMARY,
             {_sN: _cWATG},
         ),
-        (lambda: schemas.__STRING_MIN1_MAX2048, {_sN: _nT}),
+        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _nT}),
     ),
 )
 
@@ -2246,11 +2517,11 @@ LIST_CLOUD_WATCH_ALARM_TEMPLATES_INPUT: StaticSchema = (
     {_sSIm: _cLCWATR, _smi: None},
     (_GIr, _MRa, _NT, _Sc, _SMI),
     (
-        (lambda: schemas.__STRING, {_sQ: _gIr}),
+        (lambda: schemas.STRING, {_sQ: _gIr}),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
-        (lambda: schemas.__STRING, {_sQ: _sc}),
-        (lambda: schemas.__STRING, {_sQ: _sMI}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _sc}),
+        (lambda: schemas.STRING, {_sQ: _sMI}),
     ),
 )
 
@@ -2261,8 +2532,8 @@ LIST_CLOUD_WATCH_ALARM_TEMPLATES_OUTPUT: StaticSchema = (
     {_sSIm: _cLCWATRo, _smit: None},
     (_CWAT, _NT),
     (
-        (lambda: schemas.__LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_SUMMARY, {_sN: _cWAT}),
-        (lambda: schemas.__STRING_MIN1_MAX2048, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_CLOUD_WATCH_ALARM_TEMPLATE_SUMMARY, {_sN: _cWAT}),
+        (lambda: schemas.STRING_MIN1_MAX2048, {_sN: _nT}),
     ),
 )
 
@@ -2293,10 +2564,10 @@ LIST_CLUSTER_ALERTS_INPUT: StaticSchema = (
     {_sSIm: _cLCAR, _smi: None},
     (_CIl, _MRa, _NT, _SFt),
     (
-        (lambda: schemas.__STRING, 9),
+        (lambda: schemas.STRING, 9),
         (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
-        (lambda: schemas.__STRING, {_sQ: _sFt}),
+        (lambda: schemas.STRING, {_sQ: _nT}),
+        (lambda: schemas.STRING, {_sQ: _sFt}),
     ),
 )
 
@@ -2307,8 +2578,8 @@ LIST_CLUSTER_ALERTS_OUTPUT: StaticSchema = (
     {_sSIm: _cLCARo, _smit: None},
     (_Ale, _NT),
     (
-        (lambda: schemas.__LIST_OF_CLUSTER_ALERT, {_sN: _ale}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_CLUSTER_ALERT, {_sN: _ale}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -2340,7 +2611,7 @@ LIST_CLUSTERS_INPUT: StaticSchema = (
     _LCIi,
     {_sSIm: _cLCRom, _smi: None},
     (_MRa, _NT),
-    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.__STRING, {_sQ: _nT})),
+    ((MAX_RESULTS, {_sQ: _mR}), (lambda: schemas.STRING, {_sQ: _nT})),
 )
 
 LIST_CLUSTERS_OUTPUT: StaticSchema = (
@@ -2350,8 +2621,8 @@ LIST_CLUSTERS_OUTPUT: StaticSchema = (
     {_sSIm: _cLCRoma, _smit: None},
     (_Cl, _NT),
     (
-        (lambda: schemas.__LIST_OF_DESCRIBE_CLUSTER_SUMMARY, {_sN: _clu}),
-        (lambda: schemas.__STRING, {_sN: _nT}),
+        (lambda: schemas.LIST_OF_DESCRIBE_CLUSTER_SUMMARY, {_sN: _clu}),
+        (lambda: schemas.STRING, {_sN: _nT}),
     ),
 )
 
@@ -2372,58 +2643,6 @@ LIST_CLUSTERS: StaticOperationSchema = (
         lambda: schemas.FORBIDDEN_EXCEPTION,
         lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
         lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-LIST_EVENT_BRIDGE_RULE_TEMPLATE_GROUPS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LEBRTGI,
-    {_sSIm: _cLEBRTGR, _smi: None},
-    (_MRa, _NT, _SMI),
-    (
-        (MAX_RESULTS, {_sQ: _mR}),
-        (lambda: schemas.__STRING, {_sQ: _nT}),
-        (lambda: schemas.__STRING, {_sQ: _sMI}),
-    ),
-)
-
-LIST_EVENT_BRIDGE_RULE_TEMPLATE_GROUPS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LEBRTGO,
-    {_sSIm: _cLEBRTGRo, _smit: None},
-    (_EBRTG, _NT),
-    (
-        (
-            lambda: schemas.__LIST_OF_EVENT_BRIDGE_RULE_TEMPLATE_GROUP_SUMMARY,
-            {_sN: _eBRTG},
-        ),
-        (lambda: schemas.__STRING_MIN1_MAX2048, {_sN: _nT}),
-    ),
-)
-
-LIST_EVENT_BRIDGE_RULE_TEMPLATE_GROUPS: StaticOperationSchema = (
-    23,
-    n0,
-    _LEBRTG,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/prod/eventbridge-rule-template-groups",
-                "code": 200,
-            }
-        )
-    },
-    LIST_EVENT_BRIDGE_RULE_TEMPLATE_GROUPS_INPUT,
-    LIST_EVENT_BRIDGE_RULE_TEMPLATE_GROUPS_OUTPUT,
-    (
-        lambda: schemas.BAD_REQUEST_EXCEPTION,
-        lambda: schemas.FORBIDDEN_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
-        lambda: schemas.NOT_FOUND_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),
 )

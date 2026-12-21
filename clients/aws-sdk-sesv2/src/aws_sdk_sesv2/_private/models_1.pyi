@@ -161,9 +161,8 @@ class ListTenantsFilterKey(UnknownEnumMixin, StrEnum):
     The filter key to use when listing tenants. This can be one of the
     following:
 
-    - `TENANT_NAME_CONTAINS` -- Filter by a substring of the tenant name.
-
-    - `SENDING_STATUS` -- Filter by sending status.
+    - `TENANT_NAME_CONTAINS` – Filter by a substring of the tenant name.
+    - `SENDING_STATUS` – Filter by sending status.
     """
 
     TENANT_NAME_CONTAINS = "TENANT_NAME_CONTAINS"
@@ -258,16 +257,12 @@ class MailFromAttributes(_SerdeShape):
     The status of the MAIL FROM domain. This status can have the following
     values:
 
-    - `PENDING` -- Amazon SES hasn't started searching for the MX record
-      yet.
-
-    - `SUCCESS` -- Amazon SES detected the required MX record for the MAIL
+    - `PENDING` – Amazon SES hasn't started searching for the MX record yet.
+    - `SUCCESS` – Amazon SES detected the required MX record for the MAIL
       FROM domain.
-
-    - `FAILED` -- Amazon SES can't find the required MX record, or the
-      record no longer exists.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue occurred, which prevented
+    - `FAILED` – Amazon SES can't find the required MX record, or the record
+      no longer exists.
+    - `TEMPORARY_FAILURE` – A temporary issue occurred, which prevented
       Amazon SES from determining the status of the MAIL FROM domain.
     """
     behavior_on_mx_failure: str
@@ -300,16 +295,12 @@ class MailFromDomainStatus(UnknownEnumMixin, StrEnum):
     The status of the MAIL FROM domain. This status can have the following
     values:
 
-    - `PENDING` -- Amazon SES hasn't started searching for the MX record
-      yet.
-
-    - `SUCCESS` -- Amazon SES detected the required MX record for the MAIL
+    - `PENDING` – Amazon SES hasn't started searching for the MX record yet.
+    - `SUCCESS` – Amazon SES detected the required MX record for the MAIL
       FROM domain.
-
-    - `FAILED` -- Amazon SES can't find the required MX record, or the
-      record no longer exists.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue occurred, which prevented
+    - `FAILED` – Amazon SES can't find the required MX record, or the record
+      no longer exists.
+    - `TEMPORARY_FAILURE` – A temporary issue occurred, which prevented
       Amazon SES from determining the status of the MAIL FROM domain.
     """
 
@@ -386,7 +377,6 @@ class MessageHeader(_SerdeShape):
 
     - Can contain any printable ASCII character (33 - 126) except for colon
       (:).
-
     - Can contain no more than 126 characters.
     """
     value: str
@@ -395,9 +385,7 @@ class MessageHeader(_SerdeShape):
     the following criteria:
 
     - Can contain any printable ASCII character.
-
     - Can contain no more than 995 characters.
-
     - The combined length of the header name and value must not exceed 996
       characters.
     """
@@ -412,7 +400,6 @@ class MessageHeaderDict(TypedDict, total=False):
 
     - Can contain any printable ASCII character (33 - 126) except for colon
       (:).
-
     - Can contain no more than 126 characters.
     """
     value: Required[str]
@@ -421,9 +408,7 @@ class MessageHeaderDict(TypedDict, total=False):
     the following criteria:
 
     - Can contain any printable ASCII character.
-
     - Can contain no more than 995 characters.
-
     - The combined length of the header name and value must not exceed 996
       characters.
     """
@@ -603,9 +588,8 @@ class MessageTag(_SerdeShape):
     The name of the message tag. The message tag name has to meet the
     following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 256 characters.
     """
     value: str
@@ -613,9 +597,8 @@ class MessageTag(_SerdeShape):
     The value of the message tag. The message tag value has to meet the
     following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 256 characters.
     """
 
@@ -627,9 +610,8 @@ class MessageTagDict(TypedDict, total=False):
     The name of the message tag. The message tag name has to meet the
     following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 256 characters.
     """
     value: Required[str]
@@ -637,9 +619,8 @@ class MessageTagDict(TypedDict, total=False):
     The value of the message tag. The message tag value has to meet the
     following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 256 characters.
     """
 
@@ -651,12 +632,11 @@ class MessageThreading(_SerdeShape):
     following for each email that you send with the configuration set:
 
     - Replaces the `Reply-To` header of the email with a unique address. The
-      local part of the address has the format
-      `<prefix>`{=html}`-``<token>`{=html}. The `<token>`{=html} is
-      generated by Amazon SES API v2. If you do not specify a prefix, the
-      local part is the token only. The domain of the address is the custom
-      MAIL FROM domain of the email identity that sends the email.
-
+      local part of the address has the format `<prefix>-<token>`. The
+      `<token>` is generated by Amazon SES API v2. If you do not specify a
+      prefix, the local part is the token only. The domain of the address is
+      the custom MAIL FROM domain of the email identity that sends the
+      email.
     - Adds an `X-SES-CONVERSATION-ID` header that identifies the
       conversation of the email. To add an email to an existing
       conversation, set this header to the conversation ID of that
@@ -698,11 +678,12 @@ class MessageThreading(_SerdeShape):
     The display name that Amazon SES API v2 adds to the `Reply-To` header of
     your emails. Email clients show this name next to the reply address. For
     example, the display name `Example Support` results in the header
-    `Reply-To: Example Support ``<support-knq7z3xq1fbtvy8m_cpqrs2lwxahdeujgvotizbk@mail.example.com>`{=html}.
+    `Reply-To: Example Support
+    <support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK@mail.example.com>`.
 
     The display name can have a maximum of 64 characters. It cannot contain
-    carriage returns, line feeds, double quotes (\"), or backslashes (\\).
-    An empty value, or no value, means that Amazon SES API v2 does not add a
+    carriage returns, line feeds, double quotes ("), or backslashes (\\). An
+    empty value, or no value, means that Amazon SES API v2 does not add a
     display name.
     """
     reply_rule_set_arn: str | None = ...
@@ -747,11 +728,12 @@ class MessageThreadingDict(TypedDict, total=False):
     The display name that Amazon SES API v2 adds to the `Reply-To` header of
     your emails. Email clients show this name next to the reply address. For
     example, the display name `Example Support` results in the header
-    `Reply-To: Example Support ``<support-knq7z3xq1fbtvy8m_cpqrs2lwxahdeujgvotizbk@mail.example.com>`{=html}.
+    `Reply-To: Example Support
+    <support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK@mail.example.com>`.
 
     The display name can have a maximum of 64 characters. It cannot contain
-    carriage returns, line feeds, double quotes (\"), or backslashes (\\).
-    An empty value, or no value, means that Amazon SES API v2 does not add a
+    carriage returns, line feeds, double quotes ("), or backslashes (\\). An
+    empty value, or no value, means that Amazon SES API v2 does not add a
     display name.
     """
     reply_rule_set_arn: str | None
@@ -773,41 +755,32 @@ class Metric(UnknownEnumMixin, StrEnum):
     - `SEND` - Emails sent eligible for tracking in the VDM dashboard. This
       excludes emails sent to the mailbox simulator and emails addressed to
       more than one recipient.
-
     - `COMPLAINT` - Complaints received for your account. This excludes
       complaints from the mailbox simulator, those originating from your
       account-level suppression list (if enabled), and those for emails
       addressed to more than one recipient
-
     - `PERMANENT_BOUNCE` - Permanent bounces - i.e., feedback received for
       emails sent to non-existent mailboxes. Excludes bounces from the
       mailbox simulator, those originating from your account-level
       suppression list (if enabled), and those for emails addressed to more
       than one recipient.
-
     - `TRANSIENT_BOUNCE` - Transient bounces - i.e., feedback received for
       delivery failures excluding issues with non-existent mailboxes.
       Excludes bounces from the mailbox simulator, and those for emails
       addressed to more than one recipient.
-
     - `OPEN` - Unique open events for emails including open trackers.
       Excludes opens for emails addressed to more than one recipient.
-
     - `CLICK` - Unique click events for emails including wrapped links.
       Excludes clicks for emails addressed to more than one recipient.
-
     - `DELIVERY` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator and for emails addressed
       to more than one recipient.
-
     - `DELIVERY_OPEN` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without open trackers.
-
     - `DELIVERY_CLICK` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without click trackers.
-
     - `DELIVERY_COMPLAINT` - Successful deliveries for email sending
       attempts. Excludes deliveries to the mailbox simulator, for emails
       addressed to more than one recipient, and emails addressed to
@@ -831,7 +804,6 @@ class MetricAggregation(UnknownEnumMixin, StrEnum):
     The aggregation to apply to a metric, can be one of the following:
 
     - `VOLUME` - The volume of events for this metric.
-
     - `RATE` - The rate for this metric relative to the `SEND` metric
       volume.
     """
@@ -852,10 +824,9 @@ class MetricDataError(_SerdeShape):
     """
     The query error code. Can be one of:
 
-    - `INTERNAL_FAILURE` -- Amazon SES has failed to process one of the
+    - `INTERNAL_FAILURE` – Amazon SES has failed to process one of the
       queries.
-
-    - `ACCESS_DENIED` -- You have insufficient access to retrieve metrics
+    - `ACCESS_DENIED` – You have insufficient access to retrieve metrics
       based on the given query.
     """
     message: str | None = ...
@@ -877,14 +848,11 @@ class MetricDimensionName(UnknownEnumMixin, StrEnum):
     The `BatchGetMetricDataQuery` dimension name. This can be one of the
     following:
 
-    - `EMAIL_IDENTITY` -- The email identity used when sending messages.
-
-    - `CONFIGURATION_SET` -- The configuration set used when sending
-      messages (if one was used).
-
-    - `ISP` -- The recipient ISP (e.g. `Gmail`, `Yahoo`, etc.).
-
-    - `TENANT_NAME` -- The name of the tenant used when sending messages (if
+    - `EMAIL_IDENTITY` – The email identity used when sending messages.
+    - `CONFIGURATION_SET` – The configuration set used when sending messages
+      (if one was used).
+    - `ISP` – The recipient ISP (e.g. `Gmail`, `Yahoo`, etc.).
+    - `TENANT_NAME` – The name of the tenant used when sending messages (if
       one was used).
     """
 
@@ -949,13 +917,10 @@ class MultiRegionEndpoint(_SerdeShape):
     """
     The status of the multi-region endpoint (global-endpoint).
 
-    - `CREATING` -- The resource is being provisioned.
-
-    - `READY` -- The resource is ready to use.
-
-    - `FAILED` -- The resource failed to be provisioned.
-
-    - `DELETING` -- The resource is being deleted as requested.
+    - `CREATING` – The resource is being provisioned.
+    - `READY` – The resource is ready to use.
+    - `FAILED` – The resource failed to be provisioned.
+    - `DELETING` – The resource is being deleted as requested.
     """
     endpoint_id: str | None = ...
     """The ID of the multi-region endpoint (global-endpoint)."""
@@ -1146,12 +1111,11 @@ class PutAccountDeliveryAttributesInput(_SerdeShape):
     Amazon Web Services Region. This mode applies to email that you send
     from shared IP addresses. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
     """
 
@@ -1164,12 +1128,11 @@ class PutAccountDeliveryAttributesInputDict(TypedDict, total=False):
     Amazon Web Services Region. This mode applies to email that you send
     from shared IP addresses. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
     """
 
@@ -1289,11 +1252,8 @@ class PutAccountPricingAttributesInput(_SerdeShape):
     Can be one of the following:
 
     - `NONE`
-
     - `ESSENTIALS`
-
     - `PRO`
-
     - `ENTERPRISE`
     """
 
@@ -1307,11 +1267,8 @@ class PutAccountPricingAttributesInputDict(TypedDict, total=False):
     Can be one of the following:
 
     - `NONE`
-
     - `ESSENTIALS`
-
     - `PRO`
-
     - `ENTERPRISE`
     """
 
@@ -1340,9 +1297,9 @@ class PutAccountSendingAttributesInput(_SerdeShape):
     to enable email sending, or set to `false` to disable email sending.
 
     Note:
-        If Amazon Web Services paused your account's ability to send email, you
-        can't use this operation to resume your account's ability to send
-        email.
+        If Amazon Web Services paused your account's ability to send email,
+        you can't use this operation to resume your account's ability to
+        send email.
     """
 
 class PutAccountSendingAttributesInputDict(TypedDict, total=False):
@@ -1354,9 +1311,9 @@ class PutAccountSendingAttributesInputDict(TypedDict, total=False):
     to enable email sending, or set to `false` to disable email sending.
 
     Note:
-        If Amazon Web Services paused your account's ability to send email, you
-        can't use this operation to resume your account's ability to send
-        email.
+        If Amazon Web Services paused your account's ability to send email,
+        you can't use this operation to resume your account's ability to
+        send email.
     """
 
 @dataclass(kw_only=True)
@@ -1384,11 +1341,10 @@ class PutAccountSuppressionAttributesInput(_SerdeShape):
     automatically added to the suppression list for your account. This list
     can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account when a message sent to that address results in a
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account when a message sent to that address results in a
       complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account when a message sent to that address results in a hard
       bounce.
     """
@@ -1407,11 +1363,10 @@ class PutAccountSuppressionAttributesInputDict(TypedDict, total=False):
     automatically added to the suppression list for your account. This list
     can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account when a message sent to that address results in a
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account when a message sent to that address results in a
       complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account when a message sent to that address results in a hard
       bounce.
     """
@@ -1539,15 +1494,13 @@ class PutConfigurationSetDeliveryOptionsInput(_SerdeShape):
     configuration set from shared IP addresses. This setting overrides the
     shared pool delivery mode of your account. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
-
-    - `ACCOUNT` -- The configuration set uses the shared pool delivery mode
+    - `ACCOUNT` – The configuration set uses the shared pool delivery mode
       of your account.
 
     If you don't specify a value, the current value doesn't change.
@@ -1584,15 +1537,13 @@ class PutConfigurationSetDeliveryOptionsInputDict(TypedDict, total=False):
     configuration set from shared IP addresses. This setting overrides the
     shared pool delivery mode of your account. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
-
-    - `ACCOUNT` -- The configuration set uses the shared pool delivery mode
+    - `ACCOUNT` – The configuration set uses the shared pool delivery mode
       of your account.
 
     If you don't specify a value, the current value doesn't change.
@@ -1721,9 +1672,8 @@ class PutConfigurationSetSuppressionOptionsInput(_SerdeShape):
     tenant or account suppression scope for emails sent using this
     configuration set. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
     suppressed_reasons: list[str] | None = ...
     """
@@ -1731,11 +1681,10 @@ class PutConfigurationSetSuppressionOptionsInput(_SerdeShape):
     added to the suppression list for your account or for a specific tenant.
     This list can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account or for a specific tenant when a message sent to
-      that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account or for a specific tenant when a message sent to that
+      address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account or for a specific tenant when a message sent to that
       address results in a hard bounce.
     """
@@ -1760,9 +1709,8 @@ class PutConfigurationSetSuppressionOptionsInputDict(TypedDict, total=False):
     tenant or account suppression scope for emails sent using this
     configuration set. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
     suppressed_reasons: Sequence[str] | None
     """
@@ -1770,11 +1718,10 @@ class PutConfigurationSetSuppressionOptionsInputDict(TypedDict, total=False):
     added to the suppression list for your account or for a specific tenant.
     This list can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account or for a specific tenant when a message sent to
-      that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account or for a specific tenant when a message sent to that
+      address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account or for a specific tenant when a message sent to that
       address results in a hard bounce.
     """
@@ -1894,8 +1841,8 @@ class PutDedicatedIpInPoolInput(_SerdeShape):
     ip: str | None = ...
     """
     The IP address that you want to move to the dedicated IP pool. The value
-    you specify has to be a dedicated IP address that's associated with
-    your Amazon Web Services account.
+    you specify has to be a dedicated IP address that's associated with your
+    Amazon Web Services account.
     """
     destination_pool_name: str | None = ...
     """
@@ -1909,8 +1856,8 @@ class PutDedicatedIpInPoolInputDict(TypedDict, total=False):
     ip: Required[str]
     """
     The IP address that you want to move to the dedicated IP pool. The value
-    you specify has to be a dedicated IP address that's associated with
-    your Amazon Web Services account.
+    you specify has to be a dedicated IP address that's associated with your
+    Amazon Web Services account.
     """
     destination_pool_name: Required[str]
     """
@@ -1944,7 +1891,8 @@ class PutDedicatedIpPoolScalingAttributesInput(_SerdeShape):
     The scaling mode to apply to the dedicated IP pool.
 
     Note:
-        Changing the scaling mode from `MANAGED` to `STANDARD` is not supported.
+        Changing the scaling mode from `MANAGED` to `STANDARD` is not
+        supported.
     """
 
 class PutDedicatedIpPoolScalingAttributesInputDict(TypedDict, total=False):
@@ -1957,7 +1905,8 @@ class PutDedicatedIpPoolScalingAttributesInputDict(TypedDict, total=False):
     The scaling mode to apply to the dedicated IP pool.
 
     Note:
-        Changing the scaling mode from `MANAGED` to `STANDARD` is not supported.
+        Changing the scaling mode from `MANAGED` to `STANDARD` is not
+        supported.
     """
 
 @dataclass(kw_only=True)
@@ -2175,10 +2124,9 @@ class PutEmailIdentityDkimSigningAttributesInput(_SerdeShape):
     The method to use to configure DKIM for the identity. There are the
     following possible values:
 
-    - `AWS_SES` -- Configure DKIM for the identity by using [Easy
-      DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
-
-    - `EXTERNAL` -- Configure DKIM for the identity by using Bring Your Own
+    - `AWS_SES` – Configure DKIM for the identity by using [Easy
+    DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
+    - `EXTERNAL` – Configure DKIM for the identity by using Bring Your Own
       DKIM (BYODKIM).
     """
     signing_attributes: DkimSigningAttributes | None = ...
@@ -2200,10 +2148,9 @@ class PutEmailIdentityDkimSigningAttributesInputDict(TypedDict, total=False):
     The method to use to configure DKIM for the identity. There are the
     following possible values:
 
-    - `AWS_SES` -- Configure DKIM for the identity by using [Easy
-      DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
-
-    - `EXTERNAL` -- Configure DKIM for the identity by using Bring Your Own
+    - `AWS_SES` – Configure DKIM for the identity by using [Easy
+    DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
+    - `EXTERNAL` – Configure DKIM for the identity by using Bring Your Own
       DKIM (BYODKIM).
     """
     signing_attributes: DkimSigningAttributes | DkimSigningAttributesDict | None
@@ -2240,20 +2187,16 @@ class PutEmailIdentityDkimSigningAttributesOutput(_SerdeShape):
 
     The status can be one of the following:
 
-    - `PENDING` -- The verification process was initiated, but Amazon SES
+    - `PENDING` – The verification process was initiated, but Amazon SES
       hasn't yet detected the DKIM records in the DNS configuration for the
       domain.
-
-    - `SUCCESS` -- The verification process completed successfully.
-
-    - `FAILED` -- The verification process failed. This typically occurs
-      when Amazon SES fails to find the DKIM records in the DNS
-      configuration of the domain.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue is preventing Amazon SES from
+    - `SUCCESS` – The verification process completed successfully.
+    - `FAILED` – The verification process failed. This typically occurs when
+      Amazon SES fails to find the DKIM records in the DNS configuration of
+      the domain.
+    - `TEMPORARY_FAILURE` – A temporary issue is preventing Amazon SES from
       determining the DKIM authentication status of the domain.
-
-    - `NOT_STARTED` -- The DKIM verification process hasn't been initiated
+    - `NOT_STARTED` – The DKIM verification process hasn't been initiated
       for the domain.
     """
     dkim_tokens: list[str] | None = ...
@@ -2284,11 +2227,14 @@ class PutEmailIdentityDkimSigningAttributesOutput(_SerdeShape):
     When configuring DKIM for your domain, create CNAME records in your DNS
     that point to the selectors in this hosted zone. For example:
 
-    ` selector1._domainkey.yourdomain.com CNAME selector1.``<signinghostedzone>`{=html}` `
+    ` selector1._domainkey.yourdomain.com CNAME
+    selector1.<SigningHostedZone> `
 
-    ` selector2._domainkey.yourdomain.com CNAME selector2.``<signinghostedzone>`{=html}` `
+    ` selector2._domainkey.yourdomain.com CNAME
+    selector2.<SigningHostedZone> `
 
-    ` selector3._domainkey.yourdomain.com CNAME selector3.``<signinghostedzone>`{=html}` `
+    ` selector3._domainkey.yourdomain.com CNAME
+    selector3.<SigningHostedZone> `
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2372,10 +2318,8 @@ class PutEmailIdentityMailFromAttributesInput(_SerdeShape):
     The MAIL FROM domain must meet the following criteria:
 
     - It has to be a subdomain of the verified identity.
-
     - It can't be used to receive email.
-
-    - It can't be used in a \"From\" address if the MAIL FROM domain is a
+    - It can't be used in a "From" address if the MAIL FROM domain is a
       destination for feedback forwarding emails.
     """
     behavior_on_mx_failure: str | None = ...
@@ -2402,10 +2346,8 @@ class PutEmailIdentityMailFromAttributesInputDict(TypedDict, total=False):
     The MAIL FROM domain must meet the following criteria:
 
     - It has to be a subdomain of the verified identity.
-
     - It can't be used to receive email.
-
-    - It can't be used in a \"From\" address if the MAIL FROM domain is a
+    - It can't be used in a "From" address if the MAIL FROM domain is a
       destination for feedback forwarding emails.
     """
     behavior_on_mx_failure: str | None
@@ -2507,10 +2449,9 @@ class PutTenantSuppressionAttributesInput(_SerdeShape):
     added to the suppression list for the tenant. This list can contain any
     or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list when a message sent to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      when a message sent to that address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       when a message sent to that address results in a hard bounce.
     """
     suppression_scope: str | None = ...
@@ -2535,10 +2476,9 @@ class PutTenantSuppressionAttributesInputDict(TypedDict, total=False):
     added to the suppression list for the tenant. This list can contain any
     or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list when a message sent to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      when a message sent to that address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       when a message sent to that address results in a hard bounce.
     """
     suppression_scope: str | None
@@ -2581,23 +2521,17 @@ class RawMessage(_SerdeShape):
 
     - The message has to contain a header and a body, separated by one blank
       line.
-
     - All of the required header fields must be present in the message.
-
     - Each part of a multipart MIME message must be formatted properly.
-
     - Attachments must be in a file format that the Amazon SES supports.
-
     - The raw data of the message needs to base64-encoded if you are
       accessing Amazon SES directly through the HTTPS interface. If you are
       accessing Amazon SES using an Amazon Web Services SDK, the SDK takes
       care of the base 64-encoding for you.
-
     - If any of the MIME parts in your message contain content that is
       outside of the 7-bit ASCII character range, you should encode that
       content to ensure that recipients' email clients render the message
       properly.
-
     - The length of any single line of text in the message can't exceed
       1,000 characters. This restriction is defined in [RFC
       5321](https://tools.ietf.org/html/rfc5321).
@@ -2612,23 +2546,17 @@ class RawMessageDict(TypedDict, total=False):
 
     - The message has to contain a header and a body, separated by one blank
       line.
-
     - All of the required header fields must be present in the message.
-
     - Each part of a multipart MIME message must be formatted properly.
-
     - Attachments must be in a file format that the Amazon SES supports.
-
     - The raw data of the message needs to base64-encoded if you are
       accessing Amazon SES directly through the HTTPS interface. If you are
       accessing Amazon SES using an Amazon Web Services SDK, the SDK takes
       care of the base 64-encoding for you.
-
     - If any of the MIME parts in your message contain content that is
       outside of the 7-bit ASCII character range, you should encode that
       content to ensure that recipients' email clients render the message
       properly.
-
     - The length of any single line of text in the message can't exceed
       1,000 characters. This restriction is defined in [RFC
       5321](https://tools.ietf.org/html/rfc5321).
@@ -2783,13 +2711,10 @@ class ReputationEntityFilterKey(UnknownEnumMixin, StrEnum):
     The filter key to use when listing reputation entities. This can be one
     of the following:
 
-    - `ENTITY_TYPE` -- Filter by entity type.
-
-    - `REPUTATION_IMPACT` -- Filter by reputation impact level.
-
-    - `SENDING_STATUS` -- Filter by aggregate sending status.
-
-    - `ENTITY_REFERENCE_PREFIX` -- Filter by entity reference prefix.
+    - `ENTITY_TYPE` – Filter by entity type.
+    - `REPUTATION_IMPACT` – Filter by reputation impact level.
+    - `SENDING_STATUS` – Filter by aggregate sending status.
+    - `ENTITY_REFERENCE_PREFIX` – Filter by entity reference prefix.
     """
 
     ENTITY_TYPE = "ENTITY_TYPE"
@@ -2868,10 +2793,8 @@ class ResourceType(UnknownEnumMixin, StrEnum):
 
     - `EMAIL_IDENTITY` - An email address or domain that you use to send
       email.
-
     - `CONFIGURATION_SET` - A set of rules that you can apply to emails you
       send.
-
     - `EMAIL_TEMPLATE` - A template that defines the content of an email
       message.
     """
@@ -2889,16 +2812,13 @@ class ReviewDetails(_SerdeShape):
     The status of the latest review of your account. The status can be one
     of the following:
 
-    - `PENDING` -- We have received your appeal and are in the process of
+    - `PENDING` – We have received your appeal and are in the process of
       reviewing it.
-
-    - `GRANTED` -- Your appeal has been reviewed and your production access
+    - `GRANTED` – Your appeal has been reviewed and your production access
       has been granted.
-
-    - `DENIED` -- Your appeal has been reviewed and your production access
+    - `DENIED` – Your appeal has been reviewed and your production access
       has been denied.
-
-    - `FAILED` -- An internal error occurred and we didn't receive your
+    - `FAILED` – An internal error occurred and we didn't receive your
       appeal. You can submit your appeal again.
     """
     case_id: str | None = ...
@@ -2953,7 +2873,7 @@ class SendBulkEmailInput(_SerdeShape):
 
     from_email_address: str | None = ...
     """
-    The email address to use as the \"From\" address for the email. The
+    The email address to use as the "From" address for the email. The
     address that you specify has to be verified.
     """
     from_email_address_identity_arn: str | None = ...
@@ -2976,7 +2896,7 @@ class SendBulkEmailInput(_SerdeShape):
     """
     reply_to_addresses: list[str] | None = ...
     """
-    The \"Reply-to\" email addresses for the message. When the recipient
+    The "Reply-to" email addresses for the message. When the recipient
     replies to the message, each Reply-to address receives the reply.
     """
     feedback_forwarding_email_address: str | None = ...
@@ -3026,15 +2946,15 @@ class SendBulkEmailInput(_SerdeShape):
 
     Note:
         The email sending operation will only succeed if all referenced
-        resources (identities, configuration sets, and templates) are associated
-        with this tenant.
+        resources (identities, configuration sets, and templates) are
+        associated with this tenant.
     """
     configuration_overrides: ConfigurationOverrides | None = ...
     """
     An object that overrides, for the messages in this request only,
     settings that would otherwise apply to them. The overrides apply to
-    every message in the request. Each setting that you don't override
-    keeps the value that already applies.
+    every message in the request. Each setting that you don't override keeps
+    the value that already applies.
     """
 
 class SendBulkEmailInputDict(TypedDict, total=False):
@@ -3042,7 +2962,7 @@ class SendBulkEmailInputDict(TypedDict, total=False):
 
     from_email_address: str | None
     """
-    The email address to use as the \"From\" address for the email. The
+    The email address to use as the "From" address for the email. The
     address that you specify has to be verified.
     """
     from_email_address_identity_arn: str | None
@@ -3065,7 +2985,7 @@ class SendBulkEmailInputDict(TypedDict, total=False):
     """
     reply_to_addresses: Sequence[str] | None
     """
-    The \"Reply-to\" email addresses for the message. When the recipient
+    The "Reply-to" email addresses for the message. When the recipient
     replies to the message, each Reply-to address receives the reply.
     """
     feedback_forwarding_email_address: str | None
@@ -3115,15 +3035,15 @@ class SendBulkEmailInputDict(TypedDict, total=False):
 
     Note:
         The email sending operation will only succeed if all referenced
-        resources (identities, configuration sets, and templates) are associated
-        with this tenant.
+        resources (identities, configuration sets, and templates) are
+        associated with this tenant.
     """
     configuration_overrides: ConfigurationOverrides | ConfigurationOverridesDict | None
     """
     An object that overrides, for the messages in this request only,
     settings that would otherwise apply to them. The overrides apply to
-    every message in the request. Each setting that you don't override
-    keeps the value that already applies.
+    every message in the request. Each setting that you don't override keeps
+    the value that already applies.
     """
 
 @dataclass(kw_only=True)
@@ -3200,7 +3120,7 @@ class SendEmailInput(_SerdeShape):
 
     from_email_address: str | None = ...
     """
-    The email address to use as the \"From\" address for the email. The
+    The email address to use as the "From" address for the email. The
     address that you specify has to be verified.
     """
     from_email_address_identity_arn: str | None = ...
@@ -3229,7 +3149,7 @@ class SendEmailInput(_SerdeShape):
     """An object that contains the recipients of the email message."""
     reply_to_addresses: list[str] | None = ...
     """
-    The \"Reply-to\" email addresses for the message. When the recipient
+    The "Reply-to" email addresses for the message. When the recipient
     replies to the message, each Reply-to address receives the reply.
     """
     feedback_forwarding_email_address: str | None = ...
@@ -3277,8 +3197,8 @@ class SendEmailInput(_SerdeShape):
 
     Note:
         The email sending operation will only succeed if all referenced
-        resources (identities, configuration sets, and templates) are associated
-        with this tenant.
+        resources (identities, configuration sets, and templates) are
+        associated with this tenant.
     """
     list_management_options: ListManagementOptions | None = ...
     """
@@ -3297,7 +3217,7 @@ class SendEmailInputDict(TypedDict, total=False):
 
     from_email_address: str | None
     """
-    The email address to use as the \"From\" address for the email. The
+    The email address to use as the "From" address for the email. The
     address that you specify has to be verified.
     """
     from_email_address_identity_arn: str | None
@@ -3326,7 +3246,7 @@ class SendEmailInputDict(TypedDict, total=False):
     """An object that contains the recipients of the email message."""
     reply_to_addresses: Sequence[str] | None
     """
-    The \"Reply-to\" email addresses for the message. When the recipient
+    The "Reply-to" email addresses for the message. When the recipient
     replies to the message, each Reply-to address receives the reply.
     """
     feedback_forwarding_email_address: str | None
@@ -3374,8 +3294,8 @@ class SendEmailInputDict(TypedDict, total=False):
 
     Note:
         The email sending operation will only succeed if all referenced
-        resources (identities, configuration sets, and templates) are associated
-        with this tenant.
+        resources (identities, configuration sets, and templates) are
+        associated with this tenant.
     """
     list_management_options: ListManagementOptions | ListManagementOptionsDict | None
     """
@@ -3440,8 +3360,8 @@ class SendingOptionsDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class SendingPausedException(ServiceError, _SerdeShape):
     """
-    The message can't be sent because the account's ability to send email
-    is currently paused.
+    The message can't be sent because the account's ability to send email is
+    currently paused.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -3457,11 +3377,9 @@ class SendingStatus(UnknownEnumMixin, StrEnum):
     The sending status for a reputation entity. This can be one of the
     following:
 
-    - `ENABLED` -- Sending is allowed for this entity.
-
-    - `DISABLED` -- Sending is prevented for this entity.
-
-    - `REINSTATED` -- Sending is allowed even if there are active reputation
+    - `ENABLED` – Sending is allowed for this entity.
+    - `DISABLED` – Sending is prevented for this entity.
+    - `REINSTATED` – Sending is allowed even if there are active reputation
       findings.
     """
 
@@ -3512,7 +3430,7 @@ class SignatureFormat(UnknownEnumMixin, StrEnum):
     The format of the S/MIME signature that's applied to a message. The
     following value is supported:
 
-    - `DETACHED` -- The signature is carried in a separate MIME part
+    - `DETACHED` – The signature is carried in a separate MIME part
       alongside the signed content.
     """
 
@@ -3646,13 +3564,10 @@ class Status(UnknownEnumMixin, StrEnum):
     """
     The status of the multi-region endpoint (global-endpoint).
 
-    - `CREATING` -- The resource is being provisioned.
-
-    - `READY` -- The resource is ready to use.
-
-    - `FAILED` -- The resource failed to be provisioned.
-
-    - `DELETING` -- The resource is being deleted as requested.
+    - `CREATING` – The resource is being provisioned.
+    - `READY` – The resource is ready to use.
+    - `FAILED` – The resource failed to be provisioned.
+    - `DELETING` – The resource is being deleted as requested.
     """
 
     CREATING = "CREATING"
@@ -3671,11 +3586,9 @@ class StatusRecord(_SerdeShape):
     """
     The current sending status. This can be one of the following:
 
-    - `ENABLED` -- Sending is allowed.
-
-    - `DISABLED` -- Sending is prevented.
-
-    - `REINSTATED` -- Sending is allowed even with active reputation
+    - `ENABLED` – Sending is allowed.
+    - `DISABLED` – Sending is prevented.
+    - `REINSTATED` – Sending is allowed even with active reputation
       findings.
     """
     cause: str | None = ...
@@ -3751,8 +3664,8 @@ class SuppressedDestinationSummary(_SerdeShape):
 
     email_address: str
     """
-    The email address that's on the suppression list for your account or
-    for a specific tenant.
+    The email address that's on the suppression list for your account or for
+    a specific tenant.
     """
     reason: str
     """
@@ -3778,11 +3691,10 @@ class SuppressionAttributes(_SerdeShape):
     automatically added to the suppression list for your account. This list
     can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account when a message sent to that address results in a
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account when a message sent to that address results in a
       complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account when a message sent to that address results in a hard
       bounce.
     """
@@ -3847,13 +3759,11 @@ class SuppressionConfidenceVerdictThreshold(UnknownEnumMixin, StrEnum):
     """
     The confidence level threshold for suppression validation:
 
-    - `MEDIUM` -- Allows emails to be sent to addresses with medium or high
+    - `MEDIUM` – Allows emails to be sent to addresses with medium or high
       delivery likelihood.
-
-    - `HIGH` -- Allows emails to be sent only to addresses with high
-      delivery likelihood.
-
-    - `MANAGED` -- Managed confidence threshold where Amazon SES
+    - `HIGH` – Allows emails to be sent only to addresses with high delivery
+      likelihood.
+    - `MANAGED` – Managed confidence threshold where Amazon SES
       automatically determines the appropriate level.
     """
 
@@ -3872,7 +3782,6 @@ class SuppressionListDestination(_SerdeShape):
 
     - PUT: add the addresses to the suppression list. If the record already
       exists, it will override it with the new value.
-
     - DELETE: remove the addresses from the suppression list.
     """
 
@@ -3886,7 +3795,6 @@ class SuppressionListDestinationDict(TypedDict, total=False):
 
     - PUT: add the addresses to the suppression list. If the record already
       exists, it will override it with the new value.
-
     - DELETE: remove the addresses from the suppression list.
     """
 
@@ -3896,7 +3804,6 @@ class SuppressionListImportAction(UnknownEnumMixin, StrEnum):
     values:
 
     - PUT: add the addresses to the suppression list.
-
     - DELETE: remove the address from the suppression list.
     """
 
@@ -3908,11 +3815,10 @@ class SuppressionListReason(UnknownEnumMixin, StrEnum):
     The reason that the address was added to the suppression list for your
     account or for a specific tenant. The value can be one of the following:
 
-    - `COMPLAINT` -- Amazon SES added an email address to the suppression
+    - `COMPLAINT` – Amazon SES added an email address to the suppression
       list for your account or for a specific tenant because a message sent
       to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES added an email address to the suppression list
+    - `BOUNCE` – Amazon SES added an email address to the suppression list
       for your account or for a specific tenant because a message sent to
       that address results in a hard bounce.
     """
@@ -3925,9 +3831,8 @@ class SuppressionListScope(UnknownEnumMixin, StrEnum):
     The suppression scope that determines which suppression list Amazon SES
     uses. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's own suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's own suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
 
     ACCOUNT = "ACCOUNT"
@@ -3946,11 +3851,10 @@ class SuppressionOptions(_SerdeShape):
     added to the suppression list for your account or for a specific tenant.
     This list can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account or for a specific tenant when a message sent to
-      that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account or for a specific tenant when a message sent to that
+      address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account or for a specific tenant when a message sent to that
       address results in a hard bounce.
     """
@@ -3960,9 +3864,8 @@ class SuppressionOptions(_SerdeShape):
     tenant or account suppression scope for emails sent using this
     configuration set. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
     validation_options: SuppressionValidationOptions | None = ...
     """Contains validation options for email address suppression."""
@@ -3976,11 +3879,10 @@ class SuppressionOptionsDict(TypedDict, total=False):
     added to the suppression list for your account or for a specific tenant.
     This list can contain any or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list for your account or for a specific tenant when a message sent to
-      that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      for your account or for a specific tenant when a message sent to that
+      address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       for your account or for a specific tenant when a message sent to that
       address results in a hard bounce.
     """
@@ -3990,9 +3892,8 @@ class SuppressionOptionsDict(TypedDict, total=False):
     tenant or account suppression scope for emails sent using this
     configuration set. Can be one of the following:
 
-    - `TENANT` -- Use the tenant's suppression list.
-
-    - `ACCOUNT` -- Use the account-level suppression list.
+    - `TENANT` – Use the tenant's suppression list.
+    - `ACCOUNT` – Use the account-level suppression list.
     """
     validation_options: (
         SuppressionValidationOptions | SuppressionValidationOptionsDict | None
@@ -4041,31 +3942,28 @@ class SuppressionValidationOptionsDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class Tag(_SerdeShape):
     """
-    An object that defines the tags that are associated with a resource.
-    A *tag* is a label that you optionally define and associate with a
+    An object that defines the tags that are associated with a resource. A
+    *tag* is a label that you optionally define and associate with a
     resource. Tags can help you categorize and manage resources in different
     ways, such as by purpose, owner, environment, or other criteria. A
     resource can have as many as 50 tags.
 
-    Each tag consists of a required *tag key* and an associated *tag value*,
+    Each tag consists of a required *tag key* and an associated *tag value*,
     both of which you define. A tag key is a general label that acts as a
     category for a more specific tag value. A tag value acts as a descriptor
     within a tag key. A tag key can contain as many as 128 characters. A tag
     value can contain as many as 256 characters. The characters can be
-    Unicode letters, digits, white space, or one of the following symbols:
-    _ . : / = + -. The following additional restrictions apply to tags:
+    Unicode letters, digits, white space, or one of the following symbols: _
+    . : / = + -. The following additional restrictions apply to tags:
 
     - Tag keys and values are case sensitive.
-
     - For each associated resource, each tag key must be unique and it can
       have only one value.
-
-    - The `aws:` prefix is reserved for use by Amazon Web Services; you
-      can't use it in any tag keys or values that you define. In addition,
-      you can't edit or remove tag keys or values that use this prefix.
-      Tags that use this prefix don't count against the limit of 50 tags per
+    - The `aws:` prefix is reserved for use by Amazon Web Services; you
+      can’t use it in any tag keys or values that you define. In addition,
+      you can't edit or remove tag keys or values that use this prefix. Tags
+      that use this prefix don’t count against the limit of 50 tags per
       resource.
-
     - You can associate tags with public or shared resources, but the tags
       are available only for your Amazon Web Services account, not any other
       accounts that share the resource. In addition, the tags are available
@@ -4083,8 +3981,8 @@ class Tag(_SerdeShape):
     The optional part of a key-value pair that defines a tag. The maximum
     length of a tag value is 256 characters. The minimum length is 0
     characters. If you don't want a resource to have a specific tag value,
-    don't specify a value for this parameter. If you don't specify a
-    value, Amazon SES sets the value to an empty string.
+    don't specify a value for this parameter. If you don't specify a value,
+    Amazon SES sets the value to an empty string.
     """
 
 class TagDict(TypedDict, total=False):
@@ -4100,8 +3998,8 @@ class TagDict(TypedDict, total=False):
     The optional part of a key-value pair that defines a tag. The maximum
     length of a tag value is 256 characters. The minimum length is 0
     characters. If you don't want a resource to have a specific tag value,
-    don't specify a value for this parameter. If you don't specify a
-    value, Amazon SES sets the value to an empty string.
+    don't specify a value for this parameter. If you don't specify a value,
+    Amazon SES sets the value to an empty string.
     """
 
 @dataclass(kw_only=True)
@@ -4173,9 +4071,9 @@ class Template(_SerdeShape):
     The content of the template.
 
     Note:
-        Amazon SES supports only simple substitions when you send email using
-        the `SendEmail` or `SendBulkEmail` operations and you provide the full
-        template content in the request.
+        Amazon SES supports only simple substitions when you send email
+        using the `SendEmail` or `SendBulkEmail` operations and you provide
+        the full template content in the request.
     """
     template_data: str | None = ...
     """
@@ -4207,9 +4105,9 @@ class TemplateDict(TypedDict, total=False):
     The content of the template.
 
     Note:
-        Amazon SES supports only simple substitions when you send email using
-        the `SendEmail` or `SendBulkEmail` operations and you provide the full
-        template content in the request.
+        Amazon SES supports only simple substitions when you send email
+        using the `SendEmail` or `SendBulkEmail` operations and you provide
+        the full template content in the request.
     """
     template_data: str | None
     """
@@ -4247,11 +4145,9 @@ class Tenant(_SerdeShape):
     """
     The status of sending capability for the tenant:
 
-    - `ENABLED` -- Sending is allowed for the tenant.
-
-    - `DISABLED` -- Sending is prevented for the tenant.
-
-    - `REINSTATED` -- Sending is allowed even if there are active reputation
+    - `ENABLED` – Sending is allowed for the tenant.
+    - `DISABLED` – Sending is prevented for the tenant.
+    - `REINSTATED` – Sending is allowed even if there are active reputation
       findings.
     """
     suppression_attributes: TenantSuppressionAttributes | None = ...
@@ -4276,11 +4172,9 @@ class TenantInfo(_SerdeShape):
     """
     The status of sending capability for the tenant:
 
-    - `ENABLED` -- Sending is allowed for the tenant.
-
-    - `DISABLED` -- Sending is prevented for the tenant.
-
-    - `REINSTATED` -- Sending is allowed even if there are active reputation
+    - `ENABLED` – Sending is allowed for the tenant.
+    - `DISABLED` – Sending is prevented for the tenant.
+    - `REINSTATED` – Sending is allowed even if there are active reputation
       findings.
     """
 
@@ -4312,19 +4206,17 @@ class TenantSuppressionAttributes(_SerdeShape):
     added to the suppression list for the tenant. This list can contain any
     or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list when a message sent to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      when a message sent to that address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       when a message sent to that address results in a hard bounce.
     """
     suppression_scope: str | None = ...
     """
     The suppression scope for the tenant. Can be one of the following:
 
-    - `TENANT` -- The tenant uses its own suppression list.
-
-    - `ACCOUNT` -- The tenant uses the account-level suppression list.
+    - `TENANT` – The tenant uses its own suppression list.
+    - `ACCOUNT` – The tenant uses the account-level suppression list.
 
     Note:
         If you don't specify a suppression scope, the tenant defaults to
@@ -4340,19 +4232,17 @@ class TenantSuppressionAttributesDict(TypedDict, total=False):
     added to the suppression list for the tenant. This list can contain any
     or all of the following:
 
-    - `COMPLAINT` -- Amazon SES adds an email address to the suppression
-      list when a message sent to that address results in a complaint.
-
-    - `BOUNCE` -- Amazon SES adds an email address to the suppression list
+    - `COMPLAINT` – Amazon SES adds an email address to the suppression list
+      when a message sent to that address results in a complaint.
+    - `BOUNCE` – Amazon SES adds an email address to the suppression list
       when a message sent to that address results in a hard bounce.
     """
     suppression_scope: str | None
     """
     The suppression scope for the tenant. Can be one of the following:
 
-    - `TENANT` -- The tenant uses its own suppression list.
-
-    - `ACCOUNT` -- The tenant uses the account-level suppression list.
+    - `TENANT` – The tenant uses its own suppression list.
+    - `ACCOUNT` – The tenant uses the account-level suppression list.
 
     Note:
         If you don't specify a suppression scope, the tenant defaults to
@@ -4496,8 +4386,8 @@ class TopicPreference(_SerdeShape):
     """The name of the topic."""
     subscription_status: str
     """
-    The contact's subscription status to a topic which is either `OPT_IN`
-    or `OPT_OUT`.
+    The contact's subscription status to a topic which is either `OPT_IN` or
+    `OPT_OUT`.
     """
 
 class TopicPreferenceDict(TypedDict, total=False):
@@ -4507,8 +4397,8 @@ class TopicPreferenceDict(TypedDict, total=False):
     """The name of the topic."""
     subscription_status: Required[str]
     """
-    The contact's subscription status to a topic which is either `OPT_IN`
-    or `OPT_OUT`.
+    The contact's subscription status to a topic which is either `OPT_IN` or
+    `OPT_OUT`.
     """
 
 @dataclass(kw_only=True)
@@ -4539,11 +4429,10 @@ class TrackingConfigurationOverrides(_SerdeShape):
     Specifies whether Amazon SES tracks when the recipient opens this
     message. Can be one of the following:
 
-    - `ENABLED` -- Amazon SES tracks opens for this message, even when your
+    - `ENABLED` – Amazon SES tracks opens for this message, even when your
       account-level and configuration set settings don't enable open
       tracking.
-
-    - `DISABLED` -- Amazon SES doesn't track opens for this message, even
+    - `DISABLED` – Amazon SES doesn't track opens for this message, even
       when your account-level or configuration set settings enable open
       tracking. Amazon SES doesn't add the tracking image to the message.
 
@@ -4555,11 +4444,10 @@ class TrackingConfigurationOverrides(_SerdeShape):
     Specifies whether Amazon SES tracks when the recipient clicks a link in
     this message. Can be one of the following:
 
-    - `ENABLED` -- Amazon SES tracks clicks for this message, even when your
+    - `ENABLED` – Amazon SES tracks clicks for this message, even when your
       account-level and configuration set settings don't enable click
       tracking.
-
-    - `DISABLED` -- Amazon SES doesn't track clicks for this message, even
+    - `DISABLED` – Amazon SES doesn't track clicks for this message, even
       when your account-level or configuration set settings enable click
       tracking. Amazon SES doesn't rewrite the links in the message.
 
@@ -4569,10 +4457,10 @@ class TrackingConfigurationOverrides(_SerdeShape):
     Note:
         Enabling open or click tracking with an override doesn't create an
         event destination. Amazon SES records the resulting open and click
-        events in VDM, where you can review them using VDM metrics and Message
-        Insights. To also receive these events at a destination that you own,
-        the configuration set that the message uses must have an event
-        destination that publishes open and click events.
+        events in VDM, where you can review them using VDM metrics and
+        Message Insights. To also receive these events at a destination that
+        you own, the configuration set that the message uses must have an
+        event destination that publishes open and click events.
     """
 
 class TrackingConfigurationOverridesDict(TypedDict, total=False):
@@ -4583,11 +4471,10 @@ class TrackingConfigurationOverridesDict(TypedDict, total=False):
     Specifies whether Amazon SES tracks when the recipient opens this
     message. Can be one of the following:
 
-    - `ENABLED` -- Amazon SES tracks opens for this message, even when your
+    - `ENABLED` – Amazon SES tracks opens for this message, even when your
       account-level and configuration set settings don't enable open
       tracking.
-
-    - `DISABLED` -- Amazon SES doesn't track opens for this message, even
+    - `DISABLED` – Amazon SES doesn't track opens for this message, even
       when your account-level or configuration set settings enable open
       tracking. Amazon SES doesn't add the tracking image to the message.
 
@@ -4599,11 +4486,10 @@ class TrackingConfigurationOverridesDict(TypedDict, total=False):
     Specifies whether Amazon SES tracks when the recipient clicks a link in
     this message. Can be one of the following:
 
-    - `ENABLED` -- Amazon SES tracks clicks for this message, even when your
+    - `ENABLED` – Amazon SES tracks clicks for this message, even when your
       account-level and configuration set settings don't enable click
       tracking.
-
-    - `DISABLED` -- Amazon SES doesn't track clicks for this message, even
+    - `DISABLED` – Amazon SES doesn't track clicks for this message, even
       when your account-level or configuration set settings enable click
       tracking. Amazon SES doesn't rewrite the links in the message.
 
@@ -4613,10 +4499,10 @@ class TrackingConfigurationOverridesDict(TypedDict, total=False):
     Note:
         Enabling open or click tracking with an override doesn't create an
         event destination. Amazon SES records the resulting open and click
-        events in VDM, where you can review them using VDM metrics and Message
-        Insights. To also receive these events at a destination that you own,
-        the configuration set that the message uses must have an event
-        destination that publishes open and click events.
+        events in VDM, where you can review them using VDM metrics and
+        Message Insights. To also receive these events at a destination that
+        you own, the configuration set that the message uses must have an
+        event destination that publishes open and click events.
     """
 
 @dataclass(kw_only=True)
@@ -4624,9 +4510,9 @@ class TrackingOptions(_SerdeShape):
     """
     An object that defines the tracking options for a configuration set.
     When you use the Amazon SES API v2 to send an email, it contains an
-    invisible image that's used to track when recipients open your email.
-    If your email contains links, those links are changed slightly in order
-    to track when recipients click them.
+    invisible image that's used to track when recipients open your email. If
+    your email contains links, those links are changed slightly in order to
+    track when recipients click them.
 
     These images and links include references to a domain operated by Amazon
     Web Services. You can optionally configure the Amazon SES to use a
@@ -5127,11 +5013,9 @@ class UpdateReputationEntityCustomerManagedStatusInput(_SerdeShape):
     The new customer-managed sending status for the reputation entity. This
     can be one of the following:
 
-    - `ENABLED` -- Allow sending for this entity.
-
-    - `DISABLED` -- Prevent sending for this entity.
-
-    - `REINSTATED` -- Allow sending even if there are active reputation
+    - `ENABLED` – Allow sending for this entity.
+    - `DISABLED` – Prevent sending for this entity.
+    - `REINSTATED` – Allow sending even if there are active reputation
       findings.
     """
 
@@ -5153,11 +5037,9 @@ class UpdateReputationEntityCustomerManagedStatusInputDict(TypedDict, total=Fals
     The new customer-managed sending status for the reputation entity. This
     can be one of the following:
 
-    - `ENABLED` -- Allow sending for this entity.
-
-    - `DISABLED` -- Prevent sending for this entity.
-
-    - `REINSTATED` -- Allow sending even if there are active reputation
+    - `ENABLED` – Allow sending for this entity.
+    - `DISABLED` – Prevent sending for this entity.
+    - `REINSTATED` – Allow sending even if there are active reputation
       findings.
     """
 
@@ -5244,9 +5126,8 @@ class VdmAttributes(_SerdeShape):
     Specifies the status of your VDM configuration. Can be one of the
     following:
 
-    - `ENABLED` -- Amazon SES enables VDM for your account.
-
-    - `DISABLED` -- Amazon SES disables VDM for your account.
+    - `ENABLED` – Amazon SES enables VDM for your account.
+    - `DISABLED` – Amazon SES disables VDM for your account.
     """
     dashboard_attributes: DashboardAttributes | None = ...
     """
@@ -5267,9 +5148,8 @@ class VdmAttributesDict(TypedDict, total=False):
     Specifies the status of your VDM configuration. Can be one of the
     following:
 
-    - `ENABLED` -- Amazon SES enables VDM for your account.
-
-    - `DISABLED` -- Amazon SES disables VDM for your account.
+    - `ENABLED` – Amazon SES enables VDM for your account.
+    - `DISABLED` – Amazon SES disables VDM for your account.
     """
     dashboard_attributes: DashboardAttributes | DashboardAttributesDict | None
     """
@@ -5346,45 +5226,36 @@ class VerificationInfo(_SerdeShape):
     Provides the reason for the failure describing why Amazon SES was not
     able to successfully verify the identity. Below are the possible values:
 
-    - `INVALID_VALUE` -- Amazon SES was able to find the record, but the
+    - `INVALID_VALUE` – Amazon SES was able to find the record, but the
       value contained within the record was invalid. Ensure you have
       published the correct values for the record.
-
-    - `TYPE_NOT_FOUND` -- The queried hostname exists but does not have the
+    - `TYPE_NOT_FOUND` – The queried hostname exists but does not have the
       requested type of DNS record. Ensure that you have published the
       correct type of DNS record.
-
-    - `HOST_NOT_FOUND` -- The queried hostname does not exist or was not
+    - `HOST_NOT_FOUND` – The queried hostname does not exist or was not
       reachable at the time of the request. Ensure that you have published
       the required DNS record(s).
-
-    - `SERVICE_ERROR` -- A temporary issue is preventing Amazon SES from
+    - `SERVICE_ERROR` – A temporary issue is preventing Amazon SES from
       determining the verification status of the domain.
-
-    - `DNS_SERVER_ERROR` -- The DNS server encountered an issue and was
+    - `DNS_SERVER_ERROR` – The DNS server encountered an issue and was
       unable to complete the request.
-
-    - `REPLICATION_ACCESS_DENIED` -- The verification failed because the
-      user does not have the required permissions to replicate the DKIM key
-      from the primary region. Ensure you have the necessary permissions in
-      both primary and replica regions.
-
-    - `REPLICATION_PRIMARY_NOT_FOUND` -- The verification failed because no
+    - `REPLICATION_ACCESS_DENIED` – The verification failed because the user
+      does not have the required permissions to replicate the DKIM key from
+      the primary region. Ensure you have the necessary permissions in both
+      primary and replica regions.
+    - `REPLICATION_PRIMARY_NOT_FOUND` – The verification failed because no
       corresponding identity was found in the specified primary region.
       Ensure the identity exists in the primary region before attempting
       replication.
-
-    - `REPLICATION_PRIMARY_BYO_DKIM_NOT_SUPPORTED` -- The verification
-      failed because the identity in the primary region is configured with
-      Bring Your Own DKIM (BYODKIM). DKIM key replication is only supported
-      for identities using Easy DKIM.
-
-    - `REPLICATION_REPLICA_AS_PRIMARY_NOT_SUPPORTED` -- The verification
+    - `REPLICATION_PRIMARY_BYO_DKIM_NOT_SUPPORTED` – The verification failed
+      because the identity in the primary region is configured with Bring
+      Your Own DKIM (BYODKIM). DKIM key replication is only supported for
+      identities using Easy DKIM.
+    - `REPLICATION_REPLICA_AS_PRIMARY_NOT_SUPPORTED` – The verification
       failed because the specified primary identity is a replica of another
       identity, and multi-level replication is not supported; the primary
       identity must be a non-replica identity.
-
-    - `REPLICATION_PRIMARY_INVALID_REGION` -- The verification failed due to
+    - `REPLICATION_PRIMARY_INVALID_REGION` – The verification failed due to
       an invalid primary region specified. Ensure you provide a valid Amazon
       Web Services region where Amazon SES is available and different from
       the replica region.
@@ -5413,8 +5284,8 @@ class VolumeStatistics(_SerdeShape):
     """The total number of emails that arrived in recipients' inboxes."""
     spam_raw_count: int | None = ...
     """
-    The total number of emails that arrived in recipients' spam or junk
-    mail folders.
+    The total number of emails that arrived in recipients' spam or junk mail
+    folders.
     """
     projected_inbox: int | None = ...
     """

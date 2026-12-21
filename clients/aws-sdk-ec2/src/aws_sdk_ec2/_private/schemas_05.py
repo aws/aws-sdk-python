@@ -81,7 +81,6 @@ _sMt = "statusMessage"
 _OA = "OutpostArn"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _ca = "cancelling"
 _FAILED = "FAILED"
 _sU = "smithy.api#Unit"
@@ -96,7 +95,6 @@ _gIr = "groupId"
 _IIm = "ImageId"
 _DI = "DeviceIndex"
 _dev = "device"
-_smith = "smithy.api#sensitive"
 _VIo = "VolumeId"
 _Dev = "Device"
 _ECI = "EbsCardIndex"
@@ -533,7 +531,7 @@ CANCEL_CAPACITY_RESERVATION_FLEETS_INPUT: StaticSchema = (
     (_DR, _CRFIa),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (CAPACITY_RESERVATION_FLEET_ID_SET, {_sN: _CRFI, _sO: None, _smi: None}),
+        (CAPACITY_RESERVATION_FLEET_ID_SET, {_sO: None, _sN: _CRFI, _smi: None}),
     ),
 )
 
@@ -663,7 +661,7 @@ CANCEL_CONVERSION_TASK_INPUT: StaticSchema = (
     (_DR, _CTI, _RM),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (CONVERSION_TASK_ID, {_aQN: _CTI, _sN: _cTI, _sO: None, _smi: None}),
+        (CONVERSION_TASK_ID, {_aQN: _CTI, _sO: None, _sN: _cTI, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _RM, _sN: _rM}),
     ),
 )
@@ -721,7 +719,7 @@ CANCEL_EXPORT_TASK_INPUT: StaticSchema = (
     _CETI,
     {_sSI: _cCETR, _sm: None},
     (_ETI,),
-    ((EXPORT_VM_TASK_ID, {_aQN: _ETI, _sN: _eTI, _sO: None, _smi: None}),),
+    ((EXPORT_VM_TASK_ID, {_aQN: _ETI, _sO: None, _sN: _eTI, _smi: None}),),
 )
 
 CANCEL_EXPORT_TASK_OUTPUT: StaticSchema = (18, n0, _CETO, {_sSI: _sU, _smit: None})
@@ -809,7 +807,7 @@ CANCEL_RESERVED_INSTANCES_LISTING_INPUT: StaticSchema = (
     (
         (
             RESERVED_INSTANCES_LISTING_ID,
-            {_aQN: _RILI, _sN: _rILI, _sO: None, _smi: None},
+            {_aQN: _RILI, _sO: None, _sN: _rILI, _smi: None},
         ),
     ),
 )
@@ -947,8 +945,8 @@ CANCEL_SPOT_FLEET_REQUESTS_INPUT: StaticSchema = (
     (_DR, _SFRIp, _TIe),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (SPOT_FLEET_REQUEST_ID_LIST, {_aQN: _SFRI, _sN: _sFRI, _sO: None, _smi: None}),
-        (lambda: schemas.BOOLEAN, {_aQN: _TIe, _sN: _tIe, _sO: None, _smi: None}),
+        (SPOT_FLEET_REQUEST_ID_LIST, {_aQN: _SFRI, _sO: None, _sN: _sFRI, _smi: None}),
+        (lambda: schemas.BOOLEAN, {_aQN: _TIe, _sO: None, _sN: _tIe, _smi: None}),
     ),
 )
 
@@ -1074,7 +1072,7 @@ CANCEL_SPOT_INSTANCE_REQUESTS_INPUT: StaticSchema = (
     (_DR, _SIRIp),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (SPOT_INSTANCE_REQUEST_ID_LIST, {_sN: _SIRI, _sO: None, _smi: None}),
+        (SPOT_INSTANCE_REQUEST_ID_LIST, {_sO: None, _sN: _SIRI, _smi: None}),
     ),
 )
 

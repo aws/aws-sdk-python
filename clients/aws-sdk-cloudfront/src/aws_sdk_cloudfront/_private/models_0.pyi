@@ -230,15 +230,13 @@ class AliasICPRecordal(_SerdeShape):
       distribution, and CNAMEs can correspond to different ICP recordals. To
       be marked as APPROVED, that is, valid to use with the China Regions, a
       CNAME must have one ICP recordal number associated with it.
-
     - **SUSPENDED** indicates that the associated CNAME does not have a
       valid ICP recordal number.
-
-    - **PENDING** indicates that CloudFront can't determine the ICP
-      recordal status of the CNAME associated with the distribution because
-      there was an error in trying to determine the status. You can try
-      again to see if the error is resolved in which case CloudFront returns
-      an APPROVED or SUSPENDED status.
+    - **PENDING** indicates that CloudFront can't determine the ICP recordal
+      status of the CNAME associated with the distribution because there was
+      an error in trying to determine the status. You can try again to see
+      if the error is resolved in which case CloudFront returns an APPROVED
+      or SUSPENDED status.
     """
 
 @dataclass(kw_only=True)
@@ -249,9 +247,7 @@ class AllowedMethods(_SerdeShape):
     choices:
 
     - CloudFront forwards only `GET` and `HEAD` requests.
-
     - CloudFront forwards only `GET`, `HEAD`, and `OPTIONS` requests.
-
     - CloudFront forwards `GET, HEAD, OPTIONS, PUT, PATCH, POST`, and
       `DELETE` requests.
 
@@ -279,7 +275,6 @@ class AllowedMethods(_SerdeShape):
     requests using the specified HTTP methods. There are two choices:
 
     - CloudFront caches responses to `GET` and `HEAD` requests.
-
     - CloudFront caches responses to `GET`, `HEAD`, and `OPTIONS` requests.
 
     If you pick the second choice for your Amazon S3 Origin, you may need to
@@ -308,7 +303,6 @@ class AllowedMethodsDict(TypedDict, total=False):
     requests using the specified HTTP methods. There are two choices:
 
     - CloudFront caches responses to `GET` and `HEAD` requests.
-
     - CloudFront caches responses to `GET`, `HEAD`, and `OPTIONS` requests.
 
     If you pick the second choice for your Amazon S3 Origin, you may need to
@@ -665,10 +659,10 @@ class CacheBehavior(_SerdeShape):
     you want to include in the updated distribution.
 
     Warning:
-        If your minimum TTL is greater than 0, CloudFront will cache content for
-        at least the duration specified in the cache policy's minimum TTL, even
-        if the `Cache-Control: no-cache`, `no-store`, or `private` directives
-        are present in the origin headers.
+        If your minimum TTL is greater than 0, CloudFront will cache content
+        for at least the duration specified in the cache policy's minimum
+        TTL, even if the `Cache-Control: no-cache`, `no-store`, or `private`
+        directives are present in the origin headers.
 
     For more information about cache behaviors, see [Cache Behavior
     Settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesCacheBehavior)
@@ -683,9 +677,9 @@ class CacheBehavior(_SerdeShape):
     cache behaviors are listed in the distribution.
 
     Note:
-        You can optionally include a slash (`/`) at the beginning of the path
-        pattern. For example, `/images/*.jpg`. CloudFront behavior is the same
-        with or without the leading `/`.
+        You can optionally include a slash (`/`) at the beginning of the
+        path pattern. For example, `/images/*.jpg`. CloudFront behavior is
+        the same with or without the leading `/`.
 
     The path pattern for the default cache behavior is `*` and cannot be
     changed. If the request for an object does not match the path pattern
@@ -705,11 +699,12 @@ class CacheBehavior(_SerdeShape):
     """
     Warning:
         We recommend using `TrustedKeyGroups` instead of `TrustedSigners`.
+
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A list of Amazon Web Services account IDs whose public keys CloudFront
@@ -718,10 +713,10 @@ class CacheBehavior(_SerdeShape):
     When a cache behavior contains trusted signers, CloudFront requires
     signed URLs or signed cookies for all requests that match the cache
     behavior. The URLs or cookies must be signed with the private key of a
-    CloudFront key pair in the trusted signer's Amazon Web Services
-    account. The signed URL or cookie contains information about which
-    public key CloudFront should use to verify the signature. For more
-    information, see [Serving private
+    CloudFront key pair in the trusted signer's Amazon Web Services account.
+    The signed URL or cookie contains information about which public key
+    CloudFront should use to verify the signature. For more information, see
+    [Serving private
     content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html)
     in the *Amazon CloudFront Developer Guide*.
     """
@@ -746,12 +741,10 @@ class CacheBehavior(_SerdeShape):
     `PathPattern`. You can specify the following options:
 
     - `allow-all`: Viewers can use HTTP or HTTPS.
-
     - `redirect-to-https`: If a viewer submits an HTTP request, CloudFront
       returns an HTTP status code of 301 (Moved Permanently) to the viewer
       along with the HTTPS URL. The viewer then resubmits the request using
       the new URL.
-
     - `https-only`: If a viewer sends an HTTP request, CloudFront returns an
       HTTP status code of 403 (Forbidden).
 
@@ -762,14 +755,14 @@ class CacheBehavior(_SerdeShape):
 
     Note:
         The only way to guarantee that viewers retrieve an object that was
-        fetched from the origin using HTTPS is never to use any other protocol
-        to fetch the object. If you have recently changed from HTTP to HTTPS, we
-        recommend that you clear your objects' cache because cached objects are
-        protocol agnostic. That means that an edge location will return an
-        object from the cache regardless of whether the current request protocol
-        matches the protocol used previously. For more information, see
-        [Managing Cache
-        Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
+        fetched from the origin using HTTPS is never to use any other
+        protocol to fetch the object. If you have recently changed from HTTP
+        to HTTPS, we recommend that you clear your objects' cache because
+        cached objects are protocol agnostic. That means that an edge
+        location will return an object from the cache regardless of whether
+        the current request protocol matches the protocol used previously.
+        For more information, see [Managing Cache
+    Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
         in the *Amazon CloudFront Developer Guide*.
     """
     allowed_methods: AllowedMethods | None = ...
@@ -779,9 +772,7 @@ class CacheBehavior(_SerdeShape):
     choices:
 
     - CloudFront forwards only `GET` and `HEAD` requests.
-
     - CloudFront forwards only `GET`, `HEAD`, and `OPTIONS` requests.
-
     - CloudFront forwards `GET, HEAD, OPTIONS, PUT, PATCH, POST`, and
       `DELETE` requests.
 
@@ -793,10 +784,10 @@ class CacheBehavior(_SerdeShape):
     smooth_streaming: bool | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     Indicates whether you want to distribute media files in the Microsoft
@@ -895,10 +886,10 @@ class CacheBehavior(_SerdeShape):
     min_ttl: int | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `MinTTL` field
@@ -923,10 +914,10 @@ class CacheBehavior(_SerdeShape):
     default_ttl: int | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `DefaultTTL`
@@ -950,10 +941,10 @@ class CacheBehavior(_SerdeShape):
     max_ttl: int | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `MaxTTL` field
@@ -986,9 +977,9 @@ class CacheBehaviorDict(TypedDict, total=False):
     cache behaviors are listed in the distribution.
 
     Note:
-        You can optionally include a slash (`/`) at the beginning of the path
-        pattern. For example, `/images/*.jpg`. CloudFront behavior is the same
-        with or without the leading `/`.
+        You can optionally include a slash (`/`) at the beginning of the
+        path pattern. For example, `/images/*.jpg`. CloudFront behavior is
+        the same with or without the leading `/`.
 
     The path pattern for the default cache behavior is `*` and cannot be
     changed. If the request for an object does not match the path pattern
@@ -1008,11 +999,12 @@ class CacheBehaviorDict(TypedDict, total=False):
     """
     Warning:
         We recommend using `TrustedKeyGroups` instead of `TrustedSigners`.
+
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A list of Amazon Web Services account IDs whose public keys CloudFront
@@ -1021,10 +1013,10 @@ class CacheBehaviorDict(TypedDict, total=False):
     When a cache behavior contains trusted signers, CloudFront requires
     signed URLs or signed cookies for all requests that match the cache
     behavior. The URLs or cookies must be signed with the private key of a
-    CloudFront key pair in the trusted signer's Amazon Web Services
-    account. The signed URL or cookie contains information about which
-    public key CloudFront should use to verify the signature. For more
-    information, see [Serving private
+    CloudFront key pair in the trusted signer's Amazon Web Services account.
+    The signed URL or cookie contains information about which public key
+    CloudFront should use to verify the signature. For more information, see
+    [Serving private
     content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html)
     in the *Amazon CloudFront Developer Guide*.
     """
@@ -1049,12 +1041,10 @@ class CacheBehaviorDict(TypedDict, total=False):
     `PathPattern`. You can specify the following options:
 
     - `allow-all`: Viewers can use HTTP or HTTPS.
-
     - `redirect-to-https`: If a viewer submits an HTTP request, CloudFront
       returns an HTTP status code of 301 (Moved Permanently) to the viewer
       along with the HTTPS URL. The viewer then resubmits the request using
       the new URL.
-
     - `https-only`: If a viewer sends an HTTP request, CloudFront returns an
       HTTP status code of 403 (Forbidden).
 
@@ -1065,14 +1055,14 @@ class CacheBehaviorDict(TypedDict, total=False):
 
     Note:
         The only way to guarantee that viewers retrieve an object that was
-        fetched from the origin using HTTPS is never to use any other protocol
-        to fetch the object. If you have recently changed from HTTP to HTTPS, we
-        recommend that you clear your objects' cache because cached objects are
-        protocol agnostic. That means that an edge location will return an
-        object from the cache regardless of whether the current request protocol
-        matches the protocol used previously. For more information, see
-        [Managing Cache
-        Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
+        fetched from the origin using HTTPS is never to use any other
+        protocol to fetch the object. If you have recently changed from HTTP
+        to HTTPS, we recommend that you clear your objects' cache because
+        cached objects are protocol agnostic. That means that an edge
+        location will return an object from the cache regardless of whether
+        the current request protocol matches the protocol used previously.
+        For more information, see [Managing Cache
+    Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
         in the *Amazon CloudFront Developer Guide*.
     """
     allowed_methods: AllowedMethods | AllowedMethodsDict | None
@@ -1082,9 +1072,7 @@ class CacheBehaviorDict(TypedDict, total=False):
     choices:
 
     - CloudFront forwards only `GET` and `HEAD` requests.
-
     - CloudFront forwards only `GET`, `HEAD`, and `OPTIONS` requests.
-
     - CloudFront forwards `GET, HEAD, OPTIONS, PUT, PATCH, POST`, and
       `DELETE` requests.
 
@@ -1096,10 +1084,10 @@ class CacheBehaviorDict(TypedDict, total=False):
     smooth_streaming: bool | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     Indicates whether you want to distribute media files in the Microsoft
@@ -1200,10 +1188,10 @@ class CacheBehaviorDict(TypedDict, total=False):
     min_ttl: int | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `MinTTL` field
@@ -1228,10 +1216,10 @@ class CacheBehaviorDict(TypedDict, total=False):
     default_ttl: int | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `DefaultTTL`
@@ -1255,10 +1243,10 @@ class CacheBehaviorDict(TypedDict, total=False):
     max_ttl: int | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `MaxTTL` field
@@ -1310,7 +1298,6 @@ class CachedMethods(_SerdeShape):
     requests using the specified HTTP methods. There are two choices:
 
     - CloudFront caches responses to `GET` and `HEAD` requests.
-
     - CloudFront caches responses to `GET`, `HEAD`, and `OPTIONS` requests.
 
     If you pick the second choice for your Amazon S3 Origin, you may need to
@@ -1363,7 +1350,6 @@ class CachePolicy(_SerdeShape):
       include HTTP headers, cookies, and URL query strings. CloudFront uses
       the cache key to find an object in its cache that it can return to the
       viewer.
-
     - The default, minimum, and maximum time to live (TTL) values that you
       want objects to stay in the CloudFront cache.
 
@@ -1413,10 +1399,10 @@ class CachePolicyConfig(_SerdeShape):
       want objects to stay in the CloudFront cache.
 
       Warning:
-        If your minimum TTL is greater than 0, CloudFront will cache content
-        for at least the duration specified in the cache policy's minimum
-        TTL, even if the `Cache-Control: no-cache`, `no-store`, or `private`
-        directives are present in the origin headers.
+          If your minimum TTL is greater than 0, CloudFront will cache
+          content for at least the duration specified in the cache policy's
+          minimum TTL, even if the `Cache-Control: no-cache`, `no-store`, or
+          `private` directives are present in the origin headers.
 
     The headers, cookies, and query strings that are included in the cache
     key are also included in requests that CloudFront sends to the origin.
@@ -1563,21 +1549,18 @@ class CachePolicyCookiesConfig(_SerdeShape):
     cache key and in requests that CloudFront sends to the origin. Valid
     values are:
 
-    - `none` -- No cookies in viewer requests are included in the cache key
+    - `none` – No cookies in viewer requests are included in the cache key
       or in requests that CloudFront sends to the origin. Even when this
       field is set to `none`, any cookies that are listed in an
       `OriginRequestPolicy` *are* included in origin requests.
-
-    - `whitelist` -- Only the cookies in viewer requests that are listed in
+    - `whitelist` – Only the cookies in viewer requests that are listed in
       the `CookieNames` type are included in the cache key and in requests
       that CloudFront sends to the origin.
-
-    - `allExcept` -- All cookies in viewer requests are included in the
-      cache key and in requests that CloudFront sends to the origin,
-      ***except*** for those that are listed in the `CookieNames` type,
-      which are not included.
-
-    - `all` -- All cookies in viewer requests are included in the cache key
+    - `allExcept` – All cookies in viewer requests are included in the cache
+      key and in requests that CloudFront sends to the origin, ***except***
+      for those that are listed in the `CookieNames` type, which are not
+      included.
+    - `all` – All cookies in viewer requests are included in the cache key
       and in requests that CloudFront sends to the origin.
     """
     cookies: CookieNames | None = ...
@@ -1592,21 +1575,18 @@ class CachePolicyCookiesConfigDict(TypedDict, total=False):
     cache key and in requests that CloudFront sends to the origin. Valid
     values are:
 
-    - `none` -- No cookies in viewer requests are included in the cache key
+    - `none` – No cookies in viewer requests are included in the cache key
       or in requests that CloudFront sends to the origin. Even when this
       field is set to `none`, any cookies that are listed in an
       `OriginRequestPolicy` *are* included in origin requests.
-
-    - `whitelist` -- Only the cookies in viewer requests that are listed in
+    - `whitelist` – Only the cookies in viewer requests that are listed in
       the `CookieNames` type are included in the cache key and in requests
       that CloudFront sends to the origin.
-
-    - `allExcept` -- All cookies in viewer requests are included in the
-      cache key and in requests that CloudFront sends to the origin,
-      ***except*** for those that are listed in the `CookieNames` type,
-      which are not included.
-
-    - `all` -- All cookies in viewer requests are included in the cache key
+    - `allExcept` – All cookies in viewer requests are included in the cache
+      key and in requests that CloudFront sends to the origin, ***except***
+      for those that are listed in the `CookieNames` type, which are not
+      included.
+    - `all` – All cookies in viewer requests are included in the cache key
       and in requests that CloudFront sends to the origin.
     """
     cookies: CookieNames | CookieNamesDict | None
@@ -1629,12 +1609,11 @@ class CachePolicyHeadersConfig(_SerdeShape):
     Determines whether any HTTP headers are included in the cache key and in
     requests that CloudFront sends to the origin. Valid values are:
 
-    - `none` -- No HTTP headers are included in the cache key or in requests
+    - `none` – No HTTP headers are included in the cache key or in requests
       that CloudFront sends to the origin. Even when this field is set to
       `none`, any headers that are listed in an `OriginRequestPolicy` *are*
       included in origin requests.
-
-    - `whitelist` -- Only the HTTP headers that are listed in the `Headers`
+    - `whitelist` – Only the HTTP headers that are listed in the `Headers`
       type are included in the cache key and in requests that CloudFront
       sends to the origin.
     """
@@ -1649,12 +1628,11 @@ class CachePolicyHeadersConfigDict(TypedDict, total=False):
     Determines whether any HTTP headers are included in the cache key and in
     requests that CloudFront sends to the origin. Valid values are:
 
-    - `none` -- No HTTP headers are included in the cache key or in requests
+    - `none` – No HTTP headers are included in the cache key or in requests
       that CloudFront sends to the origin. Even when this field is set to
       `none`, any headers that are listed in an `OriginRequestPolicy` *are*
       included in origin requests.
-
-    - `whitelist` -- Only the HTTP headers that are listed in the `Headers`
+    - `whitelist` – Only the HTTP headers that are listed in the `Headers`
       type are included in the cache key and in requests that CloudFront
       sends to the origin.
     """
@@ -1714,22 +1692,19 @@ class CachePolicyQueryStringsConfig(_SerdeShape):
     in the cache key and in requests that CloudFront sends to the origin.
     Valid values are:
 
-    - `none` -- No query strings in viewer requests are included in the
-      cache key or in requests that CloudFront sends to the origin. Even
-      when this field is set to `none`, any query strings that are listed in
-      an `OriginRequestPolicy` *are* included in origin requests.
-
-    - `whitelist` -- Only the query strings in viewer requests that are
+    - `none` – No query strings in viewer requests are included in the cache
+      key or in requests that CloudFront sends to the origin. Even when this
+      field is set to `none`, any query strings that are listed in an
+      `OriginRequestPolicy` *are* included in origin requests.
+    - `whitelist` – Only the query strings in viewer requests that are
       listed in the `QueryStringNames` type are included in the cache key
       and in requests that CloudFront sends to the origin.
-
-    - `allExcept` -- All query strings in viewer requests are included in
-      the cache key and in requests that CloudFront sends to the origin,
+    - `allExcept` – All query strings in viewer requests are included in the
+      cache key and in requests that CloudFront sends to the origin,
       ***except*** those that are listed in the `QueryStringNames` type,
       which are not included.
-
-    - `all` -- All query strings in viewer requests are included in the
-      cache key and in requests that CloudFront sends to the origin.
+    - `all` – All query strings in viewer requests are included in the cache
+      key and in requests that CloudFront sends to the origin.
     """
     query_strings: QueryStringNames | None = ...
     """
@@ -1751,22 +1726,19 @@ class CachePolicyQueryStringsConfigDict(TypedDict, total=False):
     in the cache key and in requests that CloudFront sends to the origin.
     Valid values are:
 
-    - `none` -- No query strings in viewer requests are included in the
-      cache key or in requests that CloudFront sends to the origin. Even
-      when this field is set to `none`, any query strings that are listed in
-      an `OriginRequestPolicy` *are* included in origin requests.
-
-    - `whitelist` -- Only the query strings in viewer requests that are
+    - `none` – No query strings in viewer requests are included in the cache
+      key or in requests that CloudFront sends to the origin. Even when this
+      field is set to `none`, any query strings that are listed in an
+      `OriginRequestPolicy` *are* included in origin requests.
+    - `whitelist` – Only the query strings in viewer requests that are
       listed in the `QueryStringNames` type are included in the cache key
       and in requests that CloudFront sends to the origin.
-
-    - `allExcept` -- All query strings in viewer requests are included in
-      the cache key and in requests that CloudFront sends to the origin,
+    - `allExcept` – All query strings in viewer requests are included in the
+      cache key and in requests that CloudFront sends to the origin,
       ***except*** those that are listed in the `QueryStringNames` type,
       which are not included.
-
-    - `all` -- All query strings in viewer requests are included in the
-      cache key and in requests that CloudFront sends to the origin.
+    - `all` – All query strings in viewer requests are included in the cache
+      key and in requests that CloudFront sends to the origin.
     """
     query_strings: QueryStringNames | QueryStringNamesDict | None
     """
@@ -1925,7 +1897,7 @@ class CloudFrontOriginAccessIdentityAlreadyExists(ServiceError, _SerdeShape):
 class CloudFrontOriginAccessIdentityConfig(_SerdeShape):
     """
     Origin access identity configuration. Send a `GET` request to the
-    `/`*`CloudFront API version`*`/CloudFront/identity ID/config` resource.
+    `/CloudFront API version/CloudFront/identity ID/config` resource.
     """
 
     caller_reference: str
@@ -1999,7 +1971,7 @@ class CloudFrontOriginAccessIdentityInUse(ServiceError, _SerdeShape):
 class CloudFrontOriginAccessIdentityList(_SerdeShape):
     """
     Lists the origin access identities for CloudFront.Send a `GET` request
-    to the `/`*`CloudFront API version`*`/origin-access-identity/cloudfront`
+    to the `/CloudFront API version/origin-access-identity/cloudfront`
     resource. The response includes a `CloudFrontOriginAccessIdentityList`
     element with zero or more `CloudFrontOriginAccessIdentitySummary` child
     elements. By default, your entire list of origin access identities is
@@ -2178,9 +2150,8 @@ class ConnectionGroup(_SerdeShape):
     The connection group for your distribution tenants. When you first
     create a distribution tenant and you don't specify a connection group,
     CloudFront will automatically create a default connection group for you.
-    When you create a new distribution tenant and don't specify a
-    connection group, the default one will be associated with your
-    distribution tenant.
+    When you create a new distribution tenant and don't specify a connection
+    group, the default one will be associated with your distribution tenant.
     """
 
     id: str | None = ...
@@ -2602,9 +2573,8 @@ class CookiePreference(_SerdeShape):
     behavior: all, none, or the list of cookies specified in the
     `WhitelistedNames` complex type.
 
-    Amazon S3 doesn't process cookies. When the cache behavior is
-    forwarding requests to an Amazon S3 origin, specify none for the
-    `Forward` element.
+    Amazon S3 doesn't process cookies. When the cache behavior is forwarding
+    requests to an Amazon S3 origin, specify none for the `Forward` element.
     """
     whitelisted_names: CookieNames | None = ...
     """
@@ -2662,9 +2632,8 @@ class CookiePreferenceDict(TypedDict, total=False):
     behavior: all, none, or the list of cookies specified in the
     `WhitelistedNames` complex type.
 
-    Amazon S3 doesn't process cookies. When the cache behavior is
-    forwarding requests to an Amazon S3 origin, specify none for the
-    `Forward` element.
+    Amazon S3 doesn't process cookies. When the cache behavior is forwarding
+    requests to an Amazon S3 origin, specify none for the `Forward` element.
     """
     whitelisted_names: CookieNames | CookieNamesDict | None
     """
@@ -2815,9 +2784,7 @@ class CreateAnycastIpListInput(_SerdeShape):
     of the following options:
 
     - `ipv4` only
-
     - `ipv6` only
-
     - `dualstack` - Allocate a list of both IPv4 and IPv6 addresses
     """
     ipam_cidr_configs: list[IpamCidrConfig] | None = ...
@@ -2844,9 +2811,7 @@ class CreateAnycastIpListInputDict(TypedDict, total=False):
     of the following options:
 
     - `ipv4` only
-
     - `ipv6` only
-
     - `dualstack` - Allocate a list of both IPv4 and IPv6 addresses
     """
     ipam_cidr_configs: Sequence[IpamCidrConfig | IpamCidrConfigDict] | None
@@ -3195,10 +3160,9 @@ class CreateDistributionTenantInput(_SerdeShape):
     distribution tenant when the domain is already associated with another
     standard distribution or distribution tenant. Valid values are:
 
-    - `allow` -- CloudFront moves the domain to this distribution tenant
-      when the domain's DNS points to this distribution tenant.
-
-    - `reject` -- CloudFront doesn't move the domain, and the request fails
+    - `allow` – CloudFront moves the domain to this distribution tenant when
+      the domain's DNS points to this distribution tenant.
+    - `reject` – CloudFront doesn't move the domain, and the request fails
       if the domain is associated with another resource. This is the default
       if you don't specify a value.
     """
@@ -3260,10 +3224,9 @@ class CreateDistributionTenantInputDict(TypedDict, total=False):
     distribution tenant when the domain is already associated with another
     standard distribution or distribution tenant. Valid values are:
 
-    - `allow` -- CloudFront moves the domain to this distribution tenant
-      when the domain's DNS points to this distribution tenant.
-
-    - `reject` -- CloudFront doesn't move the domain, and the request fails
+    - `allow` – CloudFront moves the domain to this distribution tenant when
+      the domain's DNS points to this distribution tenant.
+    - `reject` – CloudFront doesn't move the domain, and the request fails
       if the domain is associated with another resource. This is the default
       if you don't specify a value.
     """
@@ -4034,7 +3997,6 @@ class CustomErrorResponse(_SerdeShape):
     - Whether CloudFront replaces HTTP status codes in the 4xx and 5xx range
       with custom error messages before returning the response to the
       viewer.
-
     - How long CloudFront caches HTTP status codes in the 4xx and 5xx range.
 
     For more information about custom error pages, see [Customizing Error
@@ -4062,7 +4024,6 @@ class CustomErrorResponse(_SerdeShape):
       distribution must include a cache behavior for which the path pattern
       routes requests for your custom error pages to that location, for
       example, `/4xx-errors/*`.
-
     - The value of `TargetOriginId` specifies the value of the `ID` element
       for the origin that contains your custom error pages.
 
@@ -4085,11 +4046,9 @@ class CustomErrorResponse(_SerdeShape):
       example) intercept HTTP 4xx and 5xx and prevent the response from
       being returned to the viewer. If you substitute `200`, the response
       typically won't be intercepted.
-
     - If you don't care about distinguishing among different client errors
       or server errors, you can specify `400` or `500` as the `ResponseCode`
       for all 4xx or 5xx errors.
-
     - You might want to return a `200` status code (OK) and static website
       so your customers don't know that your website is down.
 
@@ -4132,7 +4091,6 @@ class CustomErrorResponseDict(TypedDict, total=False):
       distribution must include a cache behavior for which the path pattern
       routes requests for your custom error pages to that location, for
       example, `/4xx-errors/*`.
-
     - The value of `TargetOriginId` specifies the value of the `ID` element
       for the origin that contains your custom error pages.
 
@@ -4155,11 +4113,9 @@ class CustomErrorResponseDict(TypedDict, total=False):
       example) intercept HTTP 4xx and 5xx and prevent the response from
       being returned to the viewer. If you substitute `200`, the response
       typically won't be intercepted.
-
     - If you don't care about distinguishing among different client errors
       or server errors, you can specify `400` or `500` as the `ResponseCode`
       for all 4xx or 5xx errors.
-
     - You might want to return a `200` status code (OK) and static website
       so your customers don't know that your website is down.
 
@@ -4187,7 +4143,6 @@ class CustomErrorResponses(_SerdeShape):
     - Whether CloudFront replaces HTTP status codes in the 4xx and 5xx range
       with custom error messages before returning the response to the
       viewer.
-
     - How long CloudFront caches HTTP status codes in the 4xx and 5xx range.
 
     For more information about custom error pages, see [Customizing Error
@@ -4307,12 +4262,10 @@ class CustomOriginConfig(_SerdeShape):
     Specifies the protocol (HTTP or HTTPS) that CloudFront uses to connect
     to the origin. Valid values are:
 
-    - `http-only` -- CloudFront always uses HTTP to connect to the origin.
-
-    - `match-viewer` -- CloudFront connects to the origin using the same
+    - `http-only` – CloudFront always uses HTTP to connect to the origin.
+    - `match-viewer` – CloudFront connects to the origin using the same
       protocol that the viewer used to connect to CloudFront.
-
-    - `https-only` -- CloudFront always uses HTTPS to connect to the origin.
+    - `https-only` – CloudFront always uses HTTPS to connect to the origin.
     """
     origin_ssl_protocols: OriginSslProtocols | None = ...
     """
@@ -4394,12 +4347,10 @@ class CustomOriginConfigDict(TypedDict, total=False):
     Specifies the protocol (HTTP or HTTPS) that CloudFront uses to connect
     to the origin. Valid values are:
 
-    - `http-only` -- CloudFront always uses HTTP to connect to the origin.
-
-    - `match-viewer` -- CloudFront connects to the origin using the same
+    - `http-only` – CloudFront always uses HTTP to connect to the origin.
+    - `match-viewer` – CloudFront connects to the origin using the same
       protocol that the viewer used to connect to CloudFront.
-
-    - `https-only` -- CloudFront always uses HTTPS to connect to the origin.
+    - `https-only` – CloudFront always uses HTTPS to connect to the origin.
     """
     origin_ssl_protocols: OriginSslProtocols | OriginSslProtocolsDict | None
     """
@@ -4472,10 +4423,10 @@ class DefaultCacheBehavior(_SerdeShape):
     exactly one default cache behavior.
 
     Warning:
-        If your minimum TTL is greater than 0, CloudFront will cache content for
-        at least the duration specified in the cache policy's minimum TTL, even
-        if the `Cache-Control: no-cache`, `no-store`, or `private` directives
-        are present in the origin headers.
+        If your minimum TTL is greater than 0, CloudFront will cache content
+        for at least the duration specified in the cache policy's minimum
+        TTL, even if the `Cache-Control: no-cache`, `no-store`, or `private`
+        directives are present in the origin headers.
     """
 
     target_origin_id: str
@@ -4487,11 +4438,12 @@ class DefaultCacheBehavior(_SerdeShape):
     """
     Warning:
         We recommend using `TrustedKeyGroups` instead of `TrustedSigners`.
+
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A list of Amazon Web Services account IDs whose public keys CloudFront
@@ -4528,12 +4480,10 @@ class DefaultCacheBehavior(_SerdeShape):
     `PathPattern`. You can specify the following options:
 
     - `allow-all`: Viewers can use HTTP or HTTPS.
-
     - `redirect-to-https`: If a viewer submits an HTTP request, CloudFront
       returns an HTTP status code of 301 (Moved Permanently) to the viewer
       along with the HTTPS URL. The viewer then resubmits the request using
       the new URL.
-
     - `https-only`: If a viewer sends an HTTP request, CloudFront returns an
       HTTP status code of 403 (Forbidden).
 
@@ -4544,14 +4494,14 @@ class DefaultCacheBehavior(_SerdeShape):
 
     Note:
         The only way to guarantee that viewers retrieve an object that was
-        fetched from the origin using HTTPS is never to use any other protocol
-        to fetch the object. If you have recently changed from HTTP to HTTPS, we
-        recommend that you clear your objects' cache because cached objects are
-        protocol agnostic. That means that an edge location will return an
-        object from the cache regardless of whether the current request protocol
-        matches the protocol used previously. For more information, see
-        [Managing Cache
-        Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
+        fetched from the origin using HTTPS is never to use any other
+        protocol to fetch the object. If you have recently changed from HTTP
+        to HTTPS, we recommend that you clear your objects' cache because
+        cached objects are protocol agnostic. That means that an edge
+        location will return an object from the cache regardless of whether
+        the current request protocol matches the protocol used previously.
+        For more information, see [Managing Cache
+    Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
         in the *Amazon CloudFront Developer Guide*.
     """
     allowed_methods: AllowedMethods | None = ...
@@ -4561,9 +4511,7 @@ class DefaultCacheBehavior(_SerdeShape):
     choices:
 
     - CloudFront forwards only `GET` and `HEAD` requests.
-
     - CloudFront forwards only `GET`, `HEAD`, and `OPTIONS` requests.
-
     - CloudFront forwards `GET, HEAD, OPTIONS, PUT, PATCH, POST`, and
       `DELETE` requests.
 
@@ -4575,10 +4523,10 @@ class DefaultCacheBehavior(_SerdeShape):
     smooth_streaming: bool | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     Indicates whether you want to distribute media files in the Microsoft
@@ -4678,10 +4626,10 @@ class DefaultCacheBehavior(_SerdeShape):
     min_ttl: int | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `MinTTL` field
@@ -4706,10 +4654,10 @@ class DefaultCacheBehavior(_SerdeShape):
     default_ttl: int | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `DefaultTTL`
@@ -4733,10 +4681,10 @@ class DefaultCacheBehavior(_SerdeShape):
     max_ttl: int | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `MaxTTL` field
@@ -4770,11 +4718,12 @@ class DefaultCacheBehaviorDict(TypedDict, total=False):
     """
     Warning:
         We recommend using `TrustedKeyGroups` instead of `TrustedSigners`.
+
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A list of Amazon Web Services account IDs whose public keys CloudFront
@@ -4811,12 +4760,10 @@ class DefaultCacheBehaviorDict(TypedDict, total=False):
     `PathPattern`. You can specify the following options:
 
     - `allow-all`: Viewers can use HTTP or HTTPS.
-
     - `redirect-to-https`: If a viewer submits an HTTP request, CloudFront
       returns an HTTP status code of 301 (Moved Permanently) to the viewer
       along with the HTTPS URL. The viewer then resubmits the request using
       the new URL.
-
     - `https-only`: If a viewer sends an HTTP request, CloudFront returns an
       HTTP status code of 403 (Forbidden).
 
@@ -4827,14 +4774,14 @@ class DefaultCacheBehaviorDict(TypedDict, total=False):
 
     Note:
         The only way to guarantee that viewers retrieve an object that was
-        fetched from the origin using HTTPS is never to use any other protocol
-        to fetch the object. If you have recently changed from HTTP to HTTPS, we
-        recommend that you clear your objects' cache because cached objects are
-        protocol agnostic. That means that an edge location will return an
-        object from the cache regardless of whether the current request protocol
-        matches the protocol used previously. For more information, see
-        [Managing Cache
-        Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
+        fetched from the origin using HTTPS is never to use any other
+        protocol to fetch the object. If you have recently changed from HTTP
+        to HTTPS, we recommend that you clear your objects' cache because
+        cached objects are protocol agnostic. That means that an edge
+        location will return an object from the cache regardless of whether
+        the current request protocol matches the protocol used previously.
+        For more information, see [Managing Cache
+    Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html)
         in the *Amazon CloudFront Developer Guide*.
     """
     allowed_methods: AllowedMethods | AllowedMethodsDict | None
@@ -4844,9 +4791,7 @@ class DefaultCacheBehaviorDict(TypedDict, total=False):
     choices:
 
     - CloudFront forwards only `GET` and `HEAD` requests.
-
     - CloudFront forwards only `GET`, `HEAD`, and `OPTIONS` requests.
-
     - CloudFront forwards `GET, HEAD, OPTIONS, PUT, PATCH, POST`, and
       `DELETE` requests.
 
@@ -4858,10 +4803,10 @@ class DefaultCacheBehaviorDict(TypedDict, total=False):
     smooth_streaming: bool | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     Indicates whether you want to distribute media files in the Microsoft
@@ -4963,10 +4908,10 @@ class DefaultCacheBehaviorDict(TypedDict, total=False):
     min_ttl: int | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `MinTTL` field
@@ -4991,10 +4936,10 @@ class DefaultCacheBehaviorDict(TypedDict, total=False):
     default_ttl: int | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `DefaultTTL`
@@ -5018,10 +4963,10 @@ class DefaultCacheBehaviorDict(TypedDict, total=False):
     max_ttl: int | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use the `MaxTTL` field
@@ -5275,36 +5220,29 @@ class DeleteDistributionInput(_SerdeShape):
 
     **To delete a web distribution using the CloudFront API:**
 
-    1.  Disable the web distribution
-
-    2.  Submit a `GET Distribution Config` request to get the current
-        configuration and the `Etag` header for the distribution.
-
-    3.  Update the XML document that was returned in the response to your
-        `GET Distribution Config` request to change the value of `Enabled`
-        to `false`.
-
-    4.  Submit a `PUT Distribution Config` request to update the
-        configuration for your distribution. In the request body, include
-        the XML document that you updated in Step 3. Set the value of the
-        HTTP `If-Match` header to the value of the `ETag` header that
-        CloudFront returned when you submitted the `GET Distribution Config`
-        request in Step 2.
-
-    5.  Review the response to the `PUT Distribution Config` request to
-        confirm that the distribution was successfully disabled.
-
-    6.  Submit a `GET Distribution` request to confirm that your changes
-        have propagated. When propagation is complete, the value of `Status`
-        is `Deployed`.
-
-    7.  Submit a `DELETE Distribution` request. Set the value of the HTTP
-        `If-Match` header to the value of the `ETag` header that CloudFront
-        returned when you submitted the `GET Distribution Config` request in
-        Step 6.
-
-    8.  Review the response to your `DELETE Distribution` request to confirm
-        that the distribution was successfully deleted.
+    1. Disable the web distribution
+    2. Submit a `GET Distribution Config` request to get the current
+       configuration and the `Etag` header for the distribution.
+    3. Update the XML document that was returned in the response to your
+       `GET Distribution Config` request to change the value of `Enabled` to
+       `false`.
+    4. Submit a `PUT Distribution Config` request to update the
+       configuration for your distribution. In the request body, include the
+       XML document that you updated in Step 3. Set the value of the HTTP
+       `If-Match` header to the value of the `ETag` header that CloudFront
+       returned when you submitted the `GET Distribution Config` request in
+       Step 2.
+    5. Review the response to the `PUT Distribution Config` request to
+       confirm that the distribution was successfully disabled.
+    6. Submit a `GET Distribution` request to confirm that your changes have
+       propagated. When propagation is complete, the value of `Status` is
+       `Deployed`.
+    7. Submit a `DELETE Distribution` request. Set the value of the HTTP
+       `If-Match` header to the value of the `ETag` header that CloudFront
+       returned when you submitted the `GET Distribution Config` request in
+       Step 6.
+    8. Review the response to your `DELETE Distribution` request to confirm
+       that the distribution was successfully deleted.
 
     For information about deleting a distribution using the CloudFront
     console, see [Deleting a
@@ -5785,9 +5723,9 @@ class DeleteResponseHeadersPolicyInput(_SerdeShape):
     """
     The version of the response headers policy that you are deleting.
 
-    The version is the response headers policy's `ETag` value, which you
-    can get using `ListResponseHeadersPolicies`, `GetResponseHeadersPolicy`,
-    or `GetResponseHeadersPolicyConfig`.
+    The version is the response headers policy's `ETag` value, which you can
+    get using `ListResponseHeadersPolicies`, `GetResponseHeadersPolicy`, or
+    `GetResponseHeadersPolicyConfig`.
     """
 
 class DeleteResponseHeadersPolicyInputDict(TypedDict, total=False):
@@ -5803,9 +5741,9 @@ class DeleteResponseHeadersPolicyInputDict(TypedDict, total=False):
     """
     The version of the response headers policy that you are deleting.
 
-    The version is the response headers policy's `ETag` value, which you
-    can get using `ListResponseHeadersPolicies`, `GetResponseHeadersPolicy`,
-    or `GetResponseHeadersPolicyConfig`.
+    The version is the response headers policy's `ETag` value, which you can
+    get using `ListResponseHeadersPolicies`, `GetResponseHeadersPolicy`, or
+    `GetResponseHeadersPolicyConfig`.
     """
 
 @dataclass(kw_only=True)
@@ -6197,10 +6135,10 @@ class DistributionConfig(_SerdeShape):
     aliases: Aliases | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A complex type that contains information about CNAMEs (alternate domain
@@ -6263,7 +6201,6 @@ class DistributionConfig(_SerdeShape):
     - Whether CloudFront replaces HTTP status codes in the 4xx and 5xx range
       with custom error messages before returning the response to the
       viewer.
-
     - How long CloudFront caches HTTP status codes in the 4xx and 5xx range.
 
     For more information about custom error pages, see [Customizing Error
@@ -6287,10 +6224,10 @@ class DistributionConfig(_SerdeShape):
     price_class: str | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     The price class that corresponds with the maximum price that you want to
@@ -6371,7 +6308,7 @@ class DistributionConfig(_SerdeShape):
     Note:
         To use this field for a multi-tenant distribution, use a connection
         group instead. For more information, see
-        [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
+    [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
 
     If you want CloudFront to respond to IPv6 DNS requests with an IPv6
     address for your distribution, specify `true`. If you specify `false`,
@@ -6380,32 +6317,31 @@ class DistributionConfig(_SerdeShape):
     second request, for an IPv4 address for your distribution.
 
     In general, you should enable IPv6 if you have users on IPv6 networks
-    who want to access your content. However, if you're using signed URLs
-    or signed cookies to restrict access to your content, and if you're
-    using a custom policy that includes the `IpAddress` parameter to
-    restrict the IP addresses that can access your content, don't enable
-    IPv6. If you want to restrict access to some content by IP address and
-    not restrict access to other content (or restrict access but not by IP
-    address), you can create two distributions. For more information, see
-    [Creating a Signed URL Using a Custom
+    who want to access your content. However, if you're using signed URLs or
+    signed cookies to restrict access to your content, and if you're using a
+    custom policy that includes the `IpAddress` parameter to restrict the IP
+    addresses that can access your content, don't enable IPv6. If you want
+    to restrict access to some content by IP address and not restrict access
+    to other content (or restrict access but not by IP address), you can
+    create two distributions. For more information, see [Creating a Signed
+    URL Using a Custom
     Policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-custom-policy.html)
     in the *Amazon CloudFront Developer Guide*.
 
-    If you're using an Route 53 Amazon Web Services Integration alias
+    If you're using an Route 53 Amazon Web Services Integration alias
     resource record set to route traffic to your CloudFront distribution,
     you need to create a second alias resource record set when both of the
     following are true:
 
     - You enable IPv6 for the distribution
-
     - You're using alternate domain names in the URLs for your objects
 
     For more information, see [Routing Traffic to an Amazon CloudFront Web
     Distribution by Using Your Domain
     Name](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html)
-    in the *Route 53 Amazon Web Services Integration Developer Guide*.
+    in the *Route 53 Amazon Web Services Integration Developer Guide*.
 
-    If you created a CNAME resource record set, either with Route 53 Amazon
+    If you created a CNAME resource record set, either with Route 53 Amazon
     Web Services Integration or with another DNS service, you don't need to
     make any changes. A CNAME record will route traffic to your distribution
     regardless of the IP address format of the viewer request.
@@ -6413,10 +6349,10 @@ class DistributionConfig(_SerdeShape):
     continuous_deployment_policy_id: str | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     The identifier of a continuous deployment policy. For more information,
@@ -6425,10 +6361,10 @@ class DistributionConfig(_SerdeShape):
     staging: bool | None = ...
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A Boolean that indicates whether this is a staging distribution. When
@@ -6440,7 +6376,7 @@ class DistributionConfig(_SerdeShape):
     Note:
         To use this field for a multi-tenant distribution, use a connection
         group instead. For more information, see
-        [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
+    [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
 
     ID of the Anycast static IP list that is associated with the
     distribution.
@@ -6448,10 +6384,10 @@ class DistributionConfig(_SerdeShape):
     tenant_config: TenantConfig | None = ...
     """
     Note:
-        This field only supports multi-tenant distributions. You can't specify
-        this field for standard distributions. For more information, see
-        [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+        This field only supports multi-tenant distributions. You can't
+        specify this field for standard distributions. For more information,
+        see [Unsupported features for SaaS Manager for Amazon
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A distribution tenant configuration.
@@ -6480,10 +6416,11 @@ class DistributionConfig(_SerdeShape):
 
     Note:
         Changing the `HeaderName` on an existing distribution does not
-        retroactively affect previously cached objects. Tag-based invalidations
-        will not apply to objects already cached using a previous header. To
-        ensure tag invalidations function after updating the header name, use
-        path-based invalidations to recache all objects that use cache tags.
+        retroactively affect previously cached objects. Tag-based
+        invalidations will not apply to objects already cached using a
+        previous header. To ensure tag invalidations function after updating
+        the header name, use path-based invalidations to recache all objects
+        that use cache tags.
     """
 
 class DistributionConfigDict(TypedDict, total=False):
@@ -6504,10 +6441,10 @@ class DistributionConfigDict(TypedDict, total=False):
     aliases: Aliases | AliasesDict | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A complex type that contains information about CNAMEs (alternate domain
@@ -6570,7 +6507,6 @@ class DistributionConfigDict(TypedDict, total=False):
     - Whether CloudFront replaces HTTP status codes in the 4xx and 5xx range
       with custom error messages before returning the response to the
       viewer.
-
     - How long CloudFront caches HTTP status codes in the 4xx and 5xx range.
 
     For more information about custom error pages, see [Customizing Error
@@ -6594,10 +6530,10 @@ class DistributionConfigDict(TypedDict, total=False):
     price_class: str | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     The price class that corresponds with the maximum price that you want to
@@ -6678,7 +6614,7 @@ class DistributionConfigDict(TypedDict, total=False):
     Note:
         To use this field for a multi-tenant distribution, use a connection
         group instead. For more information, see
-        [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
+    [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
 
     If you want CloudFront to respond to IPv6 DNS requests with an IPv6
     address for your distribution, specify `true`. If you specify `false`,
@@ -6687,32 +6623,31 @@ class DistributionConfigDict(TypedDict, total=False):
     second request, for an IPv4 address for your distribution.
 
     In general, you should enable IPv6 if you have users on IPv6 networks
-    who want to access your content. However, if you're using signed URLs
-    or signed cookies to restrict access to your content, and if you're
-    using a custom policy that includes the `IpAddress` parameter to
-    restrict the IP addresses that can access your content, don't enable
-    IPv6. If you want to restrict access to some content by IP address and
-    not restrict access to other content (or restrict access but not by IP
-    address), you can create two distributions. For more information, see
-    [Creating a Signed URL Using a Custom
+    who want to access your content. However, if you're using signed URLs or
+    signed cookies to restrict access to your content, and if you're using a
+    custom policy that includes the `IpAddress` parameter to restrict the IP
+    addresses that can access your content, don't enable IPv6. If you want
+    to restrict access to some content by IP address and not restrict access
+    to other content (or restrict access but not by IP address), you can
+    create two distributions. For more information, see [Creating a Signed
+    URL Using a Custom
     Policy](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-custom-policy.html)
     in the *Amazon CloudFront Developer Guide*.
 
-    If you're using an Route 53 Amazon Web Services Integration alias
+    If you're using an Route 53 Amazon Web Services Integration alias
     resource record set to route traffic to your CloudFront distribution,
     you need to create a second alias resource record set when both of the
     following are true:
 
     - You enable IPv6 for the distribution
-
     - You're using alternate domain names in the URLs for your objects
 
     For more information, see [Routing Traffic to an Amazon CloudFront Web
     Distribution by Using Your Domain
     Name](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html)
-    in the *Route 53 Amazon Web Services Integration Developer Guide*.
+    in the *Route 53 Amazon Web Services Integration Developer Guide*.
 
-    If you created a CNAME resource record set, either with Route 53 Amazon
+    If you created a CNAME resource record set, either with Route 53 Amazon
     Web Services Integration or with another DNS service, you don't need to
     make any changes. A CNAME record will route traffic to your distribution
     regardless of the IP address format of the viewer request.
@@ -6720,10 +6655,10 @@ class DistributionConfigDict(TypedDict, total=False):
     continuous_deployment_policy_id: str | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     The identifier of a continuous deployment policy. For more information,
@@ -6732,10 +6667,10 @@ class DistributionConfigDict(TypedDict, total=False):
     staging: bool | None
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A Boolean that indicates whether this is a staging distribution. When
@@ -6747,7 +6682,7 @@ class DistributionConfigDict(TypedDict, total=False):
     Note:
         To use this field for a multi-tenant distribution, use a connection
         group instead. For more information, see
-        [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
+    [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
 
     ID of the Anycast static IP list that is associated with the
     distribution.
@@ -6755,10 +6690,10 @@ class DistributionConfigDict(TypedDict, total=False):
     tenant_config: TenantConfig | TenantConfigDict | None
     """
     Note:
-        This field only supports multi-tenant distributions. You can't specify
-        this field for standard distributions. For more information, see
-        [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+        This field only supports multi-tenant distributions. You can't
+        specify this field for standard distributions. For more information,
+        see [Unsupported features for SaaS Manager for Amazon
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A distribution tenant configuration.
@@ -6789,10 +6724,11 @@ class DistributionConfigDict(TypedDict, total=False):
 
     Note:
         Changing the `HeaderName` on an existing distribution does not
-        retroactively affect previously cached objects. Tag-based invalidations
-        will not apply to objects already cached using a previous header. To
-        ensure tag invalidations function after updating the header name, use
-        path-based invalidations to recache all objects that use cache tags.
+        retroactively affect previously cached objects. Tag-based
+        invalidations will not apply to objects already cached using a
+        previous header. To ensure tag invalidations function after updating
+        the header name, use path-based invalidations to recache all objects
+        that use cache tags.
     """
 
 @dataclass(kw_only=True)
@@ -7021,10 +6957,10 @@ class DistributionSummary(_SerdeShape):
     price_class: str
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     A complex type that contains information about price class for this
@@ -7123,9 +7059,9 @@ class DistributionTenant(_SerdeShape):
     """
     connection_group_id: str | None = ...
     """
-    The ID of the connection group for the distribution tenant. If you
-    don't specify a connection group, CloudFront uses the default
-    connection group.
+    The ID of the connection group for the distribution tenant. If you don't
+    specify a connection group, CloudFront uses the default connection
+    group.
     """
     created_time: datetime | None = ...
     """The date and time when the distribution tenant was created."""
@@ -7188,8 +7124,8 @@ class DistributionTenantSummary(_SerdeShape):
     connection_group_id: str | None = ...
     """
     The ID of the connection group ID for the distribution tenant. If you
-    don't specify a connection group, CloudFront uses the default
-    connection group.
+    don't specify a connection group, CloudFront uses the default connection
+    group.
     """
     customizations: Customizations | None = ...
     """
@@ -7225,11 +7161,9 @@ class DnsConfiguration(_SerdeShape):
 
     - `valid-configuration`: The domain name is correctly configured and
       points to the correct routing endpoint of the connection group.
-
     - `invalid-configuration`: There is either a missing DNS record or the
-      DNS record exists but it's using an incorrect routing endpoint.
-      Update the DNS record to point to the correct routing endpoint.
-
+      DNS record exists but it's using an incorrect routing endpoint. Update
+      the DNS record to point to the correct routing endpoint.
     - `unknown-configuration`: CloudFront can't validate your DNS
       configuration. This status can appear if CloudFront can't verify the
       DNS record, or the DNS lookup request failed or timed out.
@@ -7270,12 +7204,11 @@ class DomainItem(_SerdeShape):
     Specifies which requests for this domain CloudFront routes to the
     distribution tenant. Valid values are:
 
-    - `any` -- CloudFront routes requests for this domain to the
-      distribution tenant regardless of the IP address that they arrive on.
-      This is the default if you don't specify a value.
-
-    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
-      to the distribution tenant only when they arrive on the Anycast static
+    - `any` – CloudFront routes requests for this domain to the distribution
+      tenant regardless of the IP address that they arrive on. This is the
+      default if you don't specify a value.
+    - `anycast-ip-list-only` – CloudFront routes requests for this domain to
+      the distribution tenant only when they arrive on the Anycast static
       IPs of the distribution tenant's connection group. CloudFront treats
       requests that arrive on other IP addresses as requests for an unknown
       domain.
@@ -7291,12 +7224,11 @@ class DomainItemDict(TypedDict, total=False):
     Specifies which requests for this domain CloudFront routes to the
     distribution tenant. Valid values are:
 
-    - `any` -- CloudFront routes requests for this domain to the
-      distribution tenant regardless of the IP address that they arrive on.
-      This is the default if you don't specify a value.
-
-    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
-      to the distribution tenant only when they arrive on the Anycast static
+    - `any` – CloudFront routes requests for this domain to the distribution
+      tenant regardless of the IP address that they arrive on. This is the
+      default if you don't specify a value.
+    - `anycast-ip-list-only` – CloudFront routes requests for this domain to
+      the distribution tenant only when they arrive on the Anycast static
       IPs of the distribution tenant's connection group. CloudFront treats
       requests that arrive on other IP addresses as requests for an unknown
       domain.
@@ -7315,12 +7247,11 @@ class DomainResult(_SerdeShape):
     Specifies which requests for this domain CloudFront routes to the
     distribution tenant. Valid values are:
 
-    - `any` -- CloudFront routes requests for this domain to the
-      distribution tenant regardless of the IP address that they arrive on.
-      This is the default if you don't specify a value.
-
-    - `anycast-ip-list-only` -- CloudFront routes requests for this domain
-      to the distribution tenant only when they arrive on the Anycast static
+    - `any` – CloudFront routes requests for this domain to the distribution
+      tenant regardless of the IP address that they arrive on. This is the
+      default if you don't specify a value.
+    - `anycast-ip-list-only` – CloudFront routes requests for this domain to
+      the distribution tenant only when they arrive on the Anycast static
       IPs of the distribution tenant's connection group. CloudFront treats
       requests that arrive on other IP addresses as requests for an unknown
       domain.
@@ -7384,9 +7315,9 @@ class EncryptionEntity(_SerdeShape):
     """
     Field patterns in a field-level encryption content type profile specify
     the fields that you want to be encrypted. You can provide the full field
-    name, or any beginning characters followed by a wildcard (*). You
-    can't overlap field patterns. For example, you can't have both ABC*
-    and AB*. Note that field patterns are case-sensitive.
+    name, or any beginning characters followed by a wildcard (*). You can't
+    overlap field patterns. For example, you can't have both ABC* and AB*.
+    Note that field patterns are case-sensitive.
     """
 
 class EncryptionEntityDict(TypedDict, total=False):
@@ -7407,9 +7338,9 @@ class EncryptionEntityDict(TypedDict, total=False):
     """
     Field patterns in a field-level encryption content type profile specify
     the fields that you want to be encrypted. You can provide the full field
-    name, or any beginning characters followed by a wildcard (*). You
-    can't overlap field patterns. For example, you can't have both ABC*
-    and AB*. Note that field patterns are case-sensitive.
+    name, or any beginning characters followed by a wildcard (*). You can't
+    overlap field patterns. For example, you can't have both ABC* and AB*.
+    Note that field patterns are case-sensitive.
     """
 
 @dataclass(kw_only=True)
@@ -7798,10 +7729,10 @@ class Format(UnknownEnumMixin, StrEnum):
 class ForwardedValues(_SerdeShape):
     """
     Note:
-        This field only supports standard distributions. You can't specify this
-        field for multi-tenant distributions. For more information, see
+        This field only supports standard distributions. You can't specify
+        this field for multi-tenant distributions. For more information, see
         [Unsupported features for SaaS Manager for Amazon
-        CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
+    CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas)
         in the *Amazon CloudFront Developer Guide*.
 
     This field is deprecated. We recommend that you use a cache policy or an
@@ -8263,10 +8194,8 @@ class GeoRestriction(_SerdeShape):
 
     - `none`: No geo restriction is enabled, meaning access to content is
       not restricted by client geo location.
-
     - `blacklist`: The `Location` elements specify the countries in which
       you don't want CloudFront to distribute your content.
-
     - `whitelist`: The `Location` elements specify the countries in which
       you want CloudFront to distribute your content.
     """
@@ -8303,10 +8232,8 @@ class GeoRestrictionDict(TypedDict, total=False):
 
     - `none`: No geo restriction is enabled, meaning access to content is
       not restricted by client geo location.
-
     - `blacklist`: The `Location` elements specify the countries in which
       you don't want CloudFront to distribute your content.
-
     - `whitelist`: The `Location` elements specify the countries in which
       you want CloudFront to distribute your content.
     """
@@ -8347,10 +8274,8 @@ class GeoRestrictionCustomization(_SerdeShape):
 
     - `none`: No geographic restriction is enabled, meaning access to
       content is not restricted by client geo location.
-
     - `blacklist`: The `Location` elements specify the countries in which
       you don't want CloudFront to distribute your content.
-
     - `whitelist`: The `Location` elements specify the countries in which
       you want CloudFront to distribute your content.
     """
@@ -8367,10 +8292,8 @@ class GeoRestrictionCustomizationDict(TypedDict, total=False):
 
     - `none`: No geographic restriction is enabled, meaning access to
       content is not restricted by client geo location.
-
     - `blacklist`: The `Location` elements specify the countries in which
       you don't want CloudFront to distribute your content.
-
     - `whitelist`: The `Location` elements specify the countries in which
       you want CloudFront to distribute your content.
     """

@@ -344,11 +344,12 @@ class CreateTrainingJobInput(_SerdeShape):
 
     Warning:
         Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any hyperparameter fields. As part of
-        the shared responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data if
-        caused by any security-sensitive information included in the request
-        hyperparameter variable or plain text fields.
+        access IDs, secrets, or tokens in any hyperparameter fields. As part
+        of the shared responsibility model, you are responsible for any
+        potential exposure, unauthorized access, or compromise of your
+        sensitive data if caused by any security-sensitive information
+        included in the request hyperparameter variable or plain text
+        fields.
     """
     algorithm_specification: AlgorithmSpecification | None = ...
     """
@@ -374,8 +375,8 @@ class CreateTrainingJobInput(_SerdeShape):
     Roles](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html).
 
     Note:
-        To be able to pass this role to SageMaker, the caller of this API must
-        have the `iam:PassRole` permission.
+        To be able to pass this role to SageMaker, the caller of this API
+        must have the `iam:PassRole` permission.
     """
     input_data_config: list[Channel] | None = ...
     """
@@ -448,10 +449,10 @@ class CreateTrainingJobInput(_SerdeShape):
     Warning:
         Do not include any security-sensitive information including account
         access IDs, secrets, or tokens in any tags. As part of the shared
-        responsibility model, you are responsible for any potential exposure,
-        unauthorized access, or compromise of your sensitive data if caused by
-        any security-sensitive information included in the request tag variable
-        or plain text fields.
+        responsibility model, you are responsible for any potential
+        exposure, unauthorized access, or compromise of your sensitive data
+        if caused by any security-sensitive information included in the
+        request tag variable or plain text fields.
     """
     enable_network_isolation: bool | None = ...
     """
@@ -516,11 +517,12 @@ class CreateTrainingJobInput(_SerdeShape):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
     profiler_config: ProfilerConfig | None = ...
     """
@@ -538,11 +540,11 @@ class CreateTrainingJobInput(_SerdeShape):
 
     Warning:
         Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any environment fields. As part of the
-        shared responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data if
-        caused by security-sensitive information included in the request
-        environment variable or plain text fields.
+        access IDs, secrets, or tokens in any environment fields. As part of
+        the shared responsibility model, you are responsible for any
+        potential exposure, unauthorized access, or compromise of your
+        sensitive data if caused by security-sensitive information included
+        in the request environment variable or plain text fields.
     """
     retry_strategy: RetryStrategy | None = ...
     """
@@ -602,11 +604,12 @@ class CreateTrainingJobInputDict(TypedDict, total=False):
 
     Warning:
         Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any hyperparameter fields. As part of
-        the shared responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data if
-        caused by any security-sensitive information included in the request
-        hyperparameter variable or plain text fields.
+        access IDs, secrets, or tokens in any hyperparameter fields. As part
+        of the shared responsibility model, you are responsible for any
+        potential exposure, unauthorized access, or compromise of your
+        sensitive data if caused by any security-sensitive information
+        included in the request hyperparameter variable or plain text
+        fields.
     """
     algorithm_specification: AlgorithmSpecification | AlgorithmSpecificationDict | None
     """
@@ -632,8 +635,8 @@ class CreateTrainingJobInputDict(TypedDict, total=False):
     Roles](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html).
 
     Note:
-        To be able to pass this role to SageMaker, the caller of this API must
-        have the `iam:PassRole` permission.
+        To be able to pass this role to SageMaker, the caller of this API
+        must have the `iam:PassRole` permission.
     """
     input_data_config: Sequence[Channel | ChannelDict] | None
     """
@@ -706,10 +709,10 @@ class CreateTrainingJobInputDict(TypedDict, total=False):
     Warning:
         Do not include any security-sensitive information including account
         access IDs, secrets, or tokens in any tags. As part of the shared
-        responsibility model, you are responsible for any potential exposure,
-        unauthorized access, or compromise of your sensitive data if caused by
-        any security-sensitive information included in the request tag variable
-        or plain text fields.
+        responsibility model, you are responsible for any potential
+        exposure, unauthorized access, or compromise of your sensitive data
+        if caused by any security-sensitive information included in the
+        request tag variable or plain text fields.
     """
     enable_network_isolation: bool | None
     """
@@ -778,11 +781,12 @@ class CreateTrainingJobInputDict(TypedDict, total=False):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
     profiler_config: ProfilerConfig | ProfilerConfigDict | None
     """
@@ -802,11 +806,11 @@ class CreateTrainingJobInputDict(TypedDict, total=False):
 
     Warning:
         Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any environment fields. As part of the
-        shared responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data if
-        caused by security-sensitive information included in the request
-        environment variable or plain text fields.
+        access IDs, secrets, or tokens in any environment fields. As part of
+        the shared responsibility model, you are responsible for any
+        potential exposure, unauthorized access, or compromise of your
+        sensitive data if caused by security-sensitive information included
+        in the request environment variable or plain text fields.
     """
     retry_strategy: RetryStrategy | RetryStrategyDict | None
     """
@@ -1124,11 +1128,12 @@ class CreateTransformJobInput(_SerdeShape):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
 
 class CreateTransformJobInputDict(TypedDict, total=False):
@@ -1240,11 +1245,12 @@ class CreateTransformJobInputDict(TypedDict, total=False):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
 
 @dataclass(kw_only=True)
@@ -1281,9 +1287,7 @@ class CreateTrialComponentInput(_SerdeShape):
     The status of the component. States include:
 
     - InProgress
-
     - Completed
-
     - Failed
     """
     start_time: datetime | None = ...
@@ -1330,9 +1334,7 @@ class CreateTrialComponentInputDict(TypedDict, total=False):
     The status of the component. States include:
 
     - InProgress
-
     - Completed
-
     - Failed
     """
     start_time: datetime | None
@@ -1455,10 +1457,9 @@ class CreateUserProfileInput(_SerdeShape):
     single_sign_on_user_identifier: str | None = ...
     """
     A specifier for the type of value specified in SingleSignOnUserValue.
-    Currently, the only supported value is \"UserName\". If the Domain's
-    AuthMode is IAM Identity Center, this field is required. If the
-    Domain's AuthMode is not IAM Identity Center, this field cannot be
-    specified.
+    Currently, the only supported value is "UserName". If the Domain's
+    AuthMode is IAM Identity Center, this field is required. If the Domain's
+    AuthMode is not IAM Identity Center, this field cannot be specified.
     """
     single_sign_on_user_value: str | None = ...
     """
@@ -1489,10 +1490,9 @@ class CreateUserProfileInputDict(TypedDict, total=False):
     single_sign_on_user_identifier: str | None
     """
     A specifier for the type of value specified in SingleSignOnUserValue.
-    Currently, the only supported value is \"UserName\". If the Domain's
-    AuthMode is IAM Identity Center, this field is required. If the
-    Domain's AuthMode is not IAM Identity Center, this field cannot be
-    specified.
+    Currently, the only supported value is "UserName". If the Domain's
+    AuthMode is IAM Identity Center, this field is required. If the Domain's
+    AuthMode is not IAM Identity Center, this field cannot be specified.
     """
     single_sign_on_user_value: str | None
     """
@@ -1656,7 +1656,7 @@ class CreateWorkteamInput(_SerdeShape):
     create a workforce. All of the `CognitoMemberDefinition` objects that
     make up the member definition must have the same `ClientId` and
     `UserPool` values. To add a Amazon Cognito user group to an existing
-    worker pool, see [Adding groups to a User Pool](). For more information
+    worker pool, see Adding groups to a User Pool. For more information
     about user pools, see [Amazon Cognito User
     Pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html).
 
@@ -1712,7 +1712,7 @@ class CreateWorkteamInputDict(TypedDict, total=False):
     create a workforce. All of the `CognitoMemberDefinition` objects that
     make up the member definition must have the same `ClientId` and
     `UserPool` values. To add a Amazon Cognito user group to an existing
-    worker pool, see [Adding groups to a User Pool](). For more information
+    worker pool, see Adding groups to a User Pool. For more information
     about user pools, see [Amazon Cognito User
     Pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html).
 
@@ -2025,11 +2025,9 @@ class DatabaseConfigurationMetadata(_SerdeShape):
     - `NotApplicable`: The change failed before HyperPod modified the
       cluster, for example because the database could not be reached or
       rejected the credentials, so there was nothing to restore.
-
     - `Reverted`: The change failed after it was applied, and HyperPod
       restored the previous configuration. The cluster continues to use the
       previous accounting database.
-
     - `RevertFailed`: The change failed and HyperPod could not restore the
       previous configuration, so Slurm accounting on the cluster might not
       be working.
@@ -2077,12 +2075,9 @@ class DataCaptureConfig(_SerdeShape):
     The KmsKeyId can be any of the following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
     """
@@ -2122,12 +2117,9 @@ class DataCaptureConfigDict(TypedDict, total=False):
     The KmsKeyId can be any of the following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
     """
@@ -2220,8 +2212,8 @@ class DataProcessing(_SerdeShape):
     expression used to select a portion of the joined dataset to save in the
     output file for a batch transform job. If you want SageMaker to store
     the entire input dataset in the output file, leave the default value,
-    `$`. If you specify indexes that aren't within the dimension size of
-    the joined dataset, you get an error.
+    `$`. If you specify indexes that aren't within the dimension size of the
+    joined dataset, you get an error.
 
     Examples: `"$"`, `"$[0,5:]"`, `"$['id','SageMakerOutput']"`
     """
@@ -2274,8 +2266,8 @@ class DataProcessingDict(TypedDict, total=False):
     expression used to select a portion of the joined dataset to save in the
     output file for a batch transform job. If you want SageMaker to store
     the entire input dataset in the output file, leave the default value,
-    `$`. If you specify indexes that aren't within the dimension size of
-    the joined dataset, you get an error.
+    `$`. If you specify indexes that aren't within the dimension size of the
+    joined dataset, you get an error.
 
     Examples: `"$"`, `"$[0,5:]"`, `"$['id','SageMakerOutput']"`
     """
@@ -2539,9 +2531,7 @@ class DcgmMetrics(_SerdeShape):
     The level of NVIDIA GPU metrics to collect. Valid values:
 
     - `DISABLED`: Don't collect NVIDIA GPU metrics.
-
     - `BASIC`: Collect the basic set of NVIDIA GPU metrics.
-
     - `ADVANCED`: Collect the basic set and additional NVIDIA GPU metrics.
     """
 
@@ -2553,9 +2543,7 @@ class DcgmMetricsDict(TypedDict, total=False):
     The level of NVIDIA GPU metrics to collect. Valid values:
 
     - `DISABLED`: Don't collect NVIDIA GPU metrics.
-
     - `BASIC`: Collect the basic set of NVIDIA GPU metrics.
-
     - `ADVANCED`: Collect the basic set and additional NVIDIA GPU metrics.
     """
 
@@ -2729,8 +2717,8 @@ class DefaultSpaceSettings(_SerdeShape):
     """
     The default settings for shared spaces that users create in the domain.
 
-    SageMaker applies these settings only to shared spaces. It doesn't
-    apply them to private spaces.
+    SageMaker applies these settings only to shared spaces. It doesn't apply
+    them to private spaces.
     """
 
     execution_role: str | None = ...
@@ -4181,7 +4169,6 @@ class DeleteModelMonitorConfigInput(_SerdeShape):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
 
@@ -4194,7 +4181,6 @@ class DeleteModelMonitorConfigInputDict(TypedDict, total=False):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
 
@@ -5468,11 +5454,11 @@ class DescribeAppOutput(_SerdeShape):
 
     Note:
         After an application has been shut down for 24 hours, SageMaker AI
-        deletes all metadata for the application. To be considered an update and
-        retain application metadata, applications must be restarted within 24
-        hours after the previous application has been shut down. After this time
-        window, creation of an application is considered a new application
-        rather than an update of the previous application.
+        deletes all metadata for the application. To be considered an update
+        and retain application metadata, applications must be restarted
+        within 24 hours after the previous application has been shut down.
+        After this time window, creation of an application is considered a
+        new application rather than an update of the previous application.
     """
     failure_reason: str | None = ...
     """The failure reason."""

@@ -15,15 +15,14 @@ _sV = "smithy.api#enumValue"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _tARN = "tableARN"
-_smi = "smithy.api#required"
 _sQ = "smithy.api#httpQuery"
+_smi = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
 _se = "server"
 _smith = "smithy.api#http"
 _me = "member"
 _tBARN = "tableBucketARN"
-_sL = "smithy.api#httpLabel"
 _n = "namespace"
 _na = "name"
 _v = "value"
@@ -74,6 +73,7 @@ _dM = "dataMigration"
 _mO = "migrationOutput"
 _cT = "continuationToken"
 _nT = "nextToken"
+_TBSL = "TableBucketSummaryList"
 _LTML = "ListTableMigrationsLimit"
 _LTMI = "ListTableMigrationsInput"
 _cLTMR = "com.amazonaws.s3tables#ListTableMigrationsRequest"
@@ -111,7 +111,6 @@ _AVRO = "AVRO"
 _PRI = "PutRowsInput"
 _cPRR = "com.amazonaws.s3tables#PutRowsRequest"
 _pay = "payload"
-_sPm = "smithy.api#httpPayload"
 _pF = "payloadFormat"
 _sH = "smithy.api#httpHeader"
 _xapf = "x-amz-payload-format"
@@ -123,7 +122,6 @@ _aR = "acceptedRows"
 _SUE = "ServiceUnavailableException"
 _smithya = "smithy.api#retryable"
 _PRu = "PutRows"
-_aP = "aws.auth#unsignedPayload"
 _aC = "aws.protocols#httpChecksum"
 _PSLCI = "PutStorageLensConfigurationInput"
 _cPSLCR = "com.amazonaws.s3tables#PutStorageLensConfigurationRequest"
@@ -218,10 +216,17 @@ _URO = "UntagResourceOutput"
 _cURRo = "com.amazonaws.s3tables#UntagResourceResponse"
 _UR = "UntagResource"
 _STB = "S3TableBuckets"
-_awsa = "aws.auth#sigv4"
-_awsap = "aws.api#service"
+_awsa = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-_smithyap = "smithy.api#cors"
+
+TABLE_BUCKET_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _TBSL,
+    0,
+    (_me,),
+    ((lambda: schemas.TABLE_BUCKET_SUMMARY, 0),),
+)
 
 LIST_TABLE_MIGRATIONS_LIMIT: StaticSchema = (7, n0, _LTML, 0)
 
@@ -456,7 +461,7 @@ PUT_ROWS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.TABLE_ARN,
-            {_sP: MappingProxyType({"name": "TableResourceArn"}), _sQ: _tA, _smi: None},
+            {_sQ: _tA, _sP: MappingProxyType({"name": "TableResourceArn"}), _smi: None},
         ),
         (lambda: schemas.CHANNEL_ID, {_smithy: _def, _sQ: _cI}),
         (1, 17),
@@ -479,18 +484,17 @@ PUT_ROWS: StaticOperationSchema = (
     n0,
     _PRu,
     {
-        _aP: None,
         _aC: MappingProxyType(
             {
                 "requestChecksumRequired": True,
                 "requestAlgorithmMember": "checksumAlgorithm",
             }
         ),
-        _sCP: MappingProxyType(
-            {"IsPutRowsEndpoint": MappingProxyType({"value": True})}
-        ),
         _smith: MappingProxyType(
             {"uri": "/tables/rows", "method": "POST", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"IsPutRowsEndpoint": MappingProxyType({"value": True})}
         ),
     },
     PUT_ROWS_INPUT,
@@ -1330,8 +1334,7 @@ S3_TABLE_BUCKETS: StaticSchema = (
     n0,
     _STB,
     {
-        _awsa: MappingProxyType({"name": "s3tables"}),
-        _awsap: MappingProxyType(
+        _awsa: MappingProxyType(
             {
                 "sdkId": "S3Tables",
                 "arnNamespace": "s3tables",
@@ -1339,6 +1342,5 @@ S3_TABLE_BUCKETS: StaticSchema = (
             }
         ),
         _aJ: None,
-        _smithyap: None,
     },
 )

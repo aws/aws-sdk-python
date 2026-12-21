@@ -24,7 +24,6 @@ _M = "Message"
 _c = "client"
 _smith = "smithy.api#http"
 _SN = "StatementName"
-_sL = "smithy.api#httpLabel"
 _QSu = "QueryStatement"
 _QEI = "QueryExecutionId"
 _ECn = "EngineConfiguration"
@@ -45,7 +44,6 @@ _Ta = "Tags"
 _Ty = "Type"
 _Pa = "Parameters"
 _CRT = "ClientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _NI = "NotebookId"
 _SI = "SessionId"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -194,8 +192,7 @@ _QRS = "QueryRuntimeStatistics"
 _Tim = "Timeline"
 _OS = "OutputStage"
 _AA = "AmazonAthena"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 TABLE_ATTRIBUTES: StaticSchema = (
@@ -1149,8 +1146,7 @@ AMAZON_ATHENA: StaticSchema = (
     n0,
     _AA,
     {
-        _a: MappingProxyType({"name": "athena"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Athena",
                 "arnNamespace": "athena",

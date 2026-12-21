@@ -23,7 +23,6 @@ _sm = "smithy.api#input"
 _smi = "smithy.api#output"
 _DN = "DisplayName"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _Na = "Name"
 _Ar = "Arn"
 _HCA = "HubContentArn"
@@ -336,9 +335,8 @@ _UWp = "UpdateWorkteam"
 _SEu = "SubExpressions"
 _SEL = "SearchExpressionList"
 _SMa = "SageMaker"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 UPDATE_HUB_CONTENT_INPUT: StaticSchema = (
@@ -1494,9 +1492,7 @@ SAGE_MAKER: StaticSchema = (
     n0,
     _SMa,
     {
-        _aw: MappingProxyType({"name": "sagemaker"}),
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "SageMaker",
                 "arnNamespace": "sagemaker",
@@ -1505,6 +1501,7 @@ SAGE_MAKER: StaticSchema = (
                 "endpointPrefix": "api.sagemaker",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://sagemaker.amazonaws.com/doc/2017-05-13/"}
         ),

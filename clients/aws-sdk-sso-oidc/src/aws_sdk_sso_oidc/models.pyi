@@ -12,6 +12,39 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "AccessDeniedExceptionReason",
+    "AuthorizationPendingException",
+    "AwsAdditionalDetails",
+    "CREATE_TOKEN",
+    "CREATE_TOKEN_WITH_IAM",
+    "CreateTokenInput",
+    "CreateTokenOutput",
+    "CreateTokenWithIAMInput",
+    "CreateTokenWithIAMOutput",
+    "ExpiredTokenException",
+    "InternalServerException",
+    "InvalidClientException",
+    "InvalidClientMetadataException",
+    "InvalidGrantException",
+    "InvalidRedirectUriException",
+    "InvalidRequestException",
+    "InvalidRequestExceptionReason",
+    "InvalidRequestRegionException",
+    "InvalidScopeException",
+    "REGISTER_CLIENT",
+    "RegisterClientInput",
+    "RegisterClientOutput",
+    "START_DEVICE_AUTHORIZATION",
+    "ServiceError",
+    "SlowDownException",
+    "StartDeviceAuthorizationInput",
+    "StartDeviceAuthorizationOutput",
+    "UnauthorizedClientException",
+    "UnsupportedGrantTypeException",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...

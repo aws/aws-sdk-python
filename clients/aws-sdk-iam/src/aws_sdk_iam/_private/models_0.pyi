@@ -106,7 +106,7 @@ class AccessDetail(_SerdeShape):
     service prefix. For example, `(service prefix: a4b)`. For more
     information about service namespaces, see [Amazon Web Services service
     namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#genref-aws-service-namespaces)
-    in the *Amazon Web Services General Reference*.
+    in the *Amazon Web Services General Reference*.
     """
     region: str | None = ...
     """
@@ -130,7 +130,7 @@ class AccessDetail(_SerdeShape):
     """
     last_authenticated_time: datetime | None = ...
     """
-    The date and time, in [ISO 8601 date-time
+    The date and time, in [ISO 8601 date-time
     format](http://www.iso.org/iso/iso8601), when an authenticated principal
     most recently attempted to access the service. Amazon Web Services does
     not report unauthenticated requests.
@@ -159,7 +159,7 @@ class AccessKey(_SerdeShape):
 
     Note:
         The `SecretAccessKey` value is returned only in response to
-        [CreateAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html).
+    [CreateAccessKey](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html).
         You can get a secret access key only when you first create an access
         key; you cannot recover the secret access key later. If you lose a
         secret access key, you must create a new access key.
@@ -198,35 +198,29 @@ class AccessKeyLastUsed(_SerdeShape):
     recently used. This field is null in the following situations:
 
     - The user does not have an access key.
-
     - An access key exists but has not been used since IAM began tracking
       this information.
-
     - There is no sign-in data associated with the user.
     """
     service_name: str
     """
     The name of the Amazon Web Services service with which this access key
-    was most recently used. The value of this field is \"N/A\" in the
+    was most recently used. The value of this field is "N/A" in the
     following situations:
 
     - The user does not have an access key.
-
     - An access key exists but has not been used since IAM started tracking
       this information.
-
     - There is no sign-in data associated with the user.
     """
     region: str
     """
     The Amazon Web Services Region where this access key was most recently
-    used. The value for this field is \"N/A\" in the following situations:
+    used. The value for this field is "N/A" in the following situations:
 
     - The user does not have an access key.
-
     - An access key exists but has not been used since IAM began tracking
       this information.
-
     - There is no sign-in data associated with the user.
 
     For more information about Amazon Web Services Regions, see [Regions and
@@ -1367,7 +1361,7 @@ class CreateGroupInput(_SerdeShape):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
 
 class CreateGroupInputDict(TypedDict, total=False):
@@ -1396,7 +1390,7 @@ class CreateGroupInputDict(TypedDict, total=False):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
 
 @dataclass(kw_only=True)
@@ -1457,9 +1451,9 @@ class CreateInstanceProfileInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 class CreateInstanceProfileInputDict(TypedDict, total=False):
@@ -1501,9 +1495,9 @@ class CreateInstanceProfileInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 @dataclass(kw_only=True)
@@ -1668,8 +1662,8 @@ class CreateOpenIDConnectProviderInput(_SerdeShape):
     url: str | None = ...
     """
     The URL of the identity provider. The URL must begin with `https://` and
-    should correspond to the `iss` claim in the provider's OpenID Connect
-    ID tokens. Per the OIDC standard, path components are allowed but query
+    should correspond to the `iss` claim in the provider's OpenID Connect ID
+    tokens. Per the OIDC standard, path components are allowed but query
     parameters are not. Typically the URL consists of only a hostname, like
     `https://server.example.org` or `https://example.com`. The URL should
     not contain a port number.
@@ -1736,9 +1730,9 @@ class CreateOpenIDConnectProviderInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
     context_provider: ContextProvider | None = ...
     """
@@ -1767,8 +1761,8 @@ class CreateOpenIDConnectProviderInputDict(TypedDict, total=False):
     url: Required[str]
     """
     The URL of the identity provider. The URL must begin with `https://` and
-    should correspond to the `iss` claim in the provider's OpenID Connect
-    ID tokens. Per the OIDC standard, path components are allowed but query
+    should correspond to the `iss` claim in the provider's OpenID Connect ID
+    tokens. Per the OIDC standard, path components are allowed but query
     parameters are not. Typically the URL consists of only a hostname, like
     `https://server.example.org` or `https://example.com`. The URL should
     not contain a port number.
@@ -1835,9 +1829,9 @@ class CreateOpenIDConnectProviderInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
     context_provider: ContextProvider | ContextProviderDict | None
     """
@@ -1900,7 +1894,7 @@ class CreatePolicyInput(_SerdeShape):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
     path: str | None = ...
     """
@@ -1950,10 +1944,8 @@ class CreatePolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -1962,7 +1954,7 @@ class CreatePolicyInput(_SerdeShape):
     A friendly description of the policy.
 
     Typically used to store information about the permissions defined in the
-    policy. For example, \"Grants access to production DynamoDB tables.\"
+    policy. For example, "Grants access to production DynamoDB tables."
 
     The policy description is immutable. After a value is assigned, it
     cannot be changed.
@@ -1976,9 +1968,9 @@ class CreatePolicyInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 class CreatePolicyInputDict(TypedDict, total=False):
@@ -1990,7 +1982,7 @@ class CreatePolicyInputDict(TypedDict, total=False):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
     path: str | None
     """
@@ -2040,10 +2032,8 @@ class CreatePolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2052,7 +2042,7 @@ class CreatePolicyInputDict(TypedDict, total=False):
     A friendly description of the policy.
 
     Typically used to store information about the permissions defined in the
-    policy. For example, \"Grants access to production DynamoDB tables.\"
+    policy. For example, "Grants access to production DynamoDB tables."
 
     The policy description is immutable. After a value is assigned, it
     cannot be changed.
@@ -2066,9 +2056,9 @@ class CreatePolicyInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 @dataclass(kw_only=True)
@@ -2123,10 +2113,8 @@ class CreatePolicyVersionInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2177,10 +2165,8 @@ class CreatePolicyVersionInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -2243,7 +2229,7 @@ class CreateRoleInput(_SerdeShape):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
 
     This parameter allows (through its [regex
     pattern](http://wikipedia.org/wiki/regex)) a string of characters
@@ -2265,10 +2251,8 @@ class CreateRoleInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
 
@@ -2334,9 +2318,9 @@ class CreateRoleInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 class CreateRoleInputDict(TypedDict, total=False):
@@ -2365,7 +2349,7 @@ class CreateRoleInputDict(TypedDict, total=False):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
 
     This parameter allows (through its [regex
     pattern](http://wikipedia.org/wiki/regex)) a string of characters
@@ -2387,10 +2371,8 @@ class CreateRoleInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
 
@@ -2456,9 +2438,9 @@ class CreateRoleInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 @dataclass(kw_only=True)
@@ -2514,9 +2496,9 @@ class CreateSAMLProviderInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
     assertion_encryption_mode: str | None = ...
     """Specifies the encryption setting for the SAML provider."""
@@ -2580,9 +2562,9 @@ class CreateSAMLProviderInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
     assertion_encryption_mode: str | None
     """Specifies the encryption setting for the SAML provider."""
@@ -2803,7 +2785,7 @@ class CreateServiceSpecificCredentialOutput(_SerdeShape):
         This is the only time that the password for this credential set is
         available. It cannot be recovered later. Instead, you must reset the
         password with
-        [ResetServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ResetServiceSpecificCredential.html).
+    [ResetServiceSpecificCredential](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ResetServiceSpecificCredential.html).
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2840,7 +2822,7 @@ class CreateUserInput(_SerdeShape):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
     permissions_boundary: str | None = ...
     """
@@ -2868,9 +2850,9 @@ class CreateUserInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 class CreateUserInputDict(TypedDict, total=False):
@@ -2899,7 +2881,7 @@ class CreateUserInputDict(TypedDict, total=False):
 
     IAM user, group, role, and policy names must be unique within the
     account. Names are not distinguished by case. For example, you cannot
-    create resources named both \"MyResource\" and \"myresource\".
+    create resources named both "MyResource" and "myresource".
     """
     permissions_boundary: str | None
     """
@@ -2927,9 +2909,9 @@ class CreateUserInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 @dataclass(kw_only=True)
@@ -2991,9 +2973,9 @@ class CreateVirtualMFADeviceInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 class CreateVirtualMFADeviceInputDict(TypedDict, total=False):
@@ -3036,9 +3018,9 @@ class CreateVirtualMFADeviceInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 @dataclass(kw_only=True)
@@ -3078,12 +3060,11 @@ class CreateWorkloadIdentityProviderInput(_SerdeShape):
     """
     The naming scheme of the identifiers minted under the provider.
 
-    - `SPIFFE` -- Renders the identifier in the form defined by SPIFFE
+    - `SPIFFE` – Renders the identifier in the form defined by SPIFFE
       (Secure Production Identity Framework For Everyone), an open standard
       for workload identity, rooted at the provider's
       `WorkloadIdentityDomain`.
-
-    - `NONE` -- Renders the path alone, with neither the `spiffe://` prefix
+    - `NONE` – Renders the path alone, with neither the `spiffe://` prefix
       nor the domain.
     """
     workload_identity_domain: str | None = ...
@@ -3113,9 +3094,9 @@ class CreateWorkloadIdentityProviderInput(_SerdeShape):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 class CreateWorkloadIdentityProviderInputDict(TypedDict, total=False):
@@ -3136,12 +3117,11 @@ class CreateWorkloadIdentityProviderInputDict(TypedDict, total=False):
     """
     The naming scheme of the identifiers minted under the provider.
 
-    - `SPIFFE` -- Renders the identifier in the form defined by SPIFFE
+    - `SPIFFE` – Renders the identifier in the form defined by SPIFFE
       (Secure Production Identity Framework For Everyone), an open standard
       for workload identity, rooted at the provider's
       `WorkloadIdentityDomain`.
-
-    - `NONE` -- Renders the path alone, with neither the `spiffe://` prefix
+    - `NONE` – Renders the path alone, with neither the `spiffe://` prefix
       nor the domain.
     """
     workload_identity_domain: str | None
@@ -3171,9 +3151,9 @@ class CreateWorkloadIdentityProviderInputDict(TypedDict, total=False):
     in the *IAM User Guide*.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
 
 @dataclass(kw_only=True)
@@ -3383,9 +3363,9 @@ class CreateWorkloadIdentityTemplateInput(_SerdeShape):
     tags of its own.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
     template_definition: WorkloadIdentityTemplateDefinitionType | None = ...
     """
@@ -3478,9 +3458,9 @@ class CreateWorkloadIdentityTemplateInputDict(TypedDict, total=False):
     tags of its own.
 
     Note:
-        If any one of the tags is invalid or if you exceed the allowed maximum
-        number of tags, then the entire request fails and the resource is not
-        created.
+        If any one of the tags is invalid or if you exceed the allowed
+        maximum number of tags, then the entire request fails and the
+        resource is not created.
     """
     template_definition: (
         WorkloadIdentityTemplateDefinitionType
@@ -3512,10 +3492,10 @@ class CreateWorkloadIdentityTemplateOutput(_SerdeShape):
     """
     template_id: str
     """
-    The template's immutable identifier, which is distinct from its ARN.
-    IAM prefixes it with `AWTA` for an account-scoped template and `AWTO`
-    for an organization-scoped template. A template that is deleted and
-    recreated under the same name keeps the ARN but gets a new identifier.
+    The template's immutable identifier, which is distinct from its ARN. IAM
+    prefixes it with `AWTA` for an account-scoped template and `AWTO` for an
+    organization-scoped template. A template that is deleted and recreated
+    under the same name keeps the ARN but gets a new identifier.
     """
     description: str | None = ...
     """The description of the template. Omitted when none was supplied."""
@@ -3702,7 +3682,7 @@ class DelegationPermission(_SerdeShape):
     policy_template_arn: str | None = ...
     """
     This ARN maps to a pre-registered policy content for this partner. See
-    the [partner onboarding documentation]() to understand how to create a
+    the partner onboarding documentation to understand how to create a
     delegation template.
     """
     parameters: list[PolicyParameter] | None = ...
@@ -3717,7 +3697,7 @@ class DelegationPermissionDict(TypedDict, total=False):
     policy_template_arn: str | None
     """
     This ARN maps to a pre-registered policy content for this partner. See
-    the [partner onboarding documentation]() to understand how to create a
+    the partner onboarding documentation to understand how to create a
     delegation template.
     """
     parameters: Sequence[PolicyParameter | PolicyParameterDict] | None
@@ -4249,9 +4229,8 @@ class DeletePolicyVersionInput(_SerdeShape):
 
     This parameter allows (through its [regex
     pattern](http://wikipedia.org/wiki/regex)) a string of characters that
-    consists of the lowercase letter 'v' followed by one or two digits,
-    and optionally followed by a period '.' and a string of letters and
-    digits.
+    consists of the lowercase letter 'v' followed by one or two digits, and
+    optionally followed by a period '.' and a string of letters and digits.
 
     For more information about managed policy versions, see [Versioning for
     managed
@@ -4277,9 +4256,8 @@ class DeletePolicyVersionInputDict(TypedDict, total=False):
 
     This parameter allows (through its [regex
     pattern](http://wikipedia.org/wiki/regex)) a string of characters that
-    consists of the lowercase letter 'v' followed by one or two digits,
-    and optionally followed by a period '.' and a string of letters and
-    digits.
+    consists of the lowercase letter 'v' followed by one or two digits, and
+    optionally followed by a period '.' and a string of letters and digits.
 
     For more information about managed policy versions, see [Versioning for
     managed
@@ -5006,7 +4984,10 @@ class DeleteWorkloadIdentityTemplateAttestationPolicyInput(_SerdeShape):
     """The Amazon Resource Name (ARN) of the template whose policy is removed."""
 
 class DeleteWorkloadIdentityTemplateAttestationPolicyInputDict(TypedDict, total=False):
-    """Dictionary form of `DeleteWorkloadIdentityTemplateAttestationPolicyInput`."""
+    """
+    Dictionary form of
+    `DeleteWorkloadIdentityTemplateAttestationPolicyInput`.
+    """
 
     workload_identity_template_arn: Required[str]
     """The Amazon Resource Name (ARN) of the template whose policy is removed."""
@@ -5473,12 +5454,12 @@ class EnableMFADeviceInput(_SerdeShape):
 
     Warning:
         Submit your request immediately after generating the authentication
-        codes. If you generate the codes and then wait too long to submit the
-        request, the MFA device successfully associates with the user but the
-        MFA device becomes out of sync. This happens because time-based one-time
-        passwords (TOTP) expire after a short period of time. If this happens,
-        you can [resync the
-        device](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html).
+        codes. If you generate the codes and then wait too long to submit
+        the request, the MFA device successfully associates with the user
+        but the MFA device becomes out of sync. This happens because
+        time-based one-time passwords (TOTP) expire after a short period of
+        time. If this happens, you can [resync the
+    device](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html).
     """
     authentication_code2: str | None = ...
     """
@@ -5488,12 +5469,12 @@ class EnableMFADeviceInput(_SerdeShape):
 
     Warning:
         Submit your request immediately after generating the authentication
-        codes. If you generate the codes and then wait too long to submit the
-        request, the MFA device successfully associates with the user but the
-        MFA device becomes out of sync. This happens because time-based one-time
-        passwords (TOTP) expire after a short period of time. If this happens,
-        you can [resync the
-        device](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html).
+        codes. If you generate the codes and then wait too long to submit
+        the request, the MFA device successfully associates with the user
+        but the MFA device becomes out of sync. This happens because
+        time-based one-time passwords (TOTP) expire after a short period of
+        time. If this happens, you can [resync the
+    device](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html).
     """
 
 class EnableMFADeviceInputDict(TypedDict, total=False):
@@ -5526,12 +5507,12 @@ class EnableMFADeviceInputDict(TypedDict, total=False):
 
     Warning:
         Submit your request immediately after generating the authentication
-        codes. If you generate the codes and then wait too long to submit the
-        request, the MFA device successfully associates with the user but the
-        MFA device becomes out of sync. This happens because time-based one-time
-        passwords (TOTP) expire after a short period of time. If this happens,
-        you can [resync the
-        device](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html).
+        codes. If you generate the codes and then wait too long to submit
+        the request, the MFA device successfully associates with the user
+        but the MFA device becomes out of sync. This happens because
+        time-based one-time passwords (TOTP) expire after a short period of
+        time. If this happens, you can [resync the
+    device](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html).
     """
     authentication_code2: Required[str]
     """
@@ -5541,12 +5522,12 @@ class EnableMFADeviceInputDict(TypedDict, total=False):
 
     Warning:
         Submit your request immediately after generating the authentication
-        codes. If you generate the codes and then wait too long to submit the
-        request, the MFA device successfully associates with the user but the
-        MFA device becomes out of sync. This happens because time-based one-time
-        passwords (TOTP) expire after a short period of time. If this happens,
-        you can [resync the
-        device](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html).
+        codes. If you generate the codes and then wait too long to submit
+        the request, the MFA device successfully associates with the user
+        but the MFA device becomes out of sync. This happens because
+        time-based one-time passwords (TOTP) expire after a short period of
+        time. If this happens, you can [resync the
+    device](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_sync.html).
     """
 
 @dataclass(kw_only=True)
@@ -5758,12 +5739,12 @@ class EntityDetails(_SerdeShape):
 
     entity_info: EntityInfo
     """
-    The `EntityInfo` object that contains details about the entity (user or
+    The `EntityInfo` object that contains details about the entity (user or
     role).
     """
     last_authenticated: datetime | None = ...
     """
-    The date and time, in [ISO 8601 date-time
+    The date and time, in [ISO 8601 date-time
     format](http://www.iso.org/iso/iso8601), when the authenticated entity
     last attempted to access Amazon Web Services. Amazon Web Services does
     not report unauthenticated requests.
@@ -5855,25 +5836,25 @@ class EvaluationResult(_SerdeShape):
     Contains the results of a simulation.
 
     This data type is used by the return parameter of
-    ` `[`SimulateCustomPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_SimulateCustomPolicy.html)` `
-    and
-    ` `[`SimulatePrincipalPolicy`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_SimulatePrincipalPolicy.html)` `.
+    ` SimulateCustomPolicy ` and ` SimulatePrincipalPolicy `.
 
     Warning:
         The simulator now returns a single `EvaluationResult` per action,
         regardless of how many resource ARNs are provided. Previously,
-        simulating one action against N resources returned N evaluation results,
-        each containing the same aggregate decision. The top-level fields
-        (`EvalDecision`, `MatchedStatements`, `MissingContextValues`,
-        `EvalDecisionDetails`) now represent the *aggregate* decision across all
-        requested resources. The top-level `EvalDecision` reflects the most
-        restrictive decision across all resources (for example, if any resource
-        produces `explicitDeny`, the top-level decision is `explicitDeny`).
+        simulating one action against N resources returned N evaluation
+        results, each containing the same aggregate decision. The top-level
+        fields (`EvalDecision`, `MatchedStatements`, `MissingContextValues`,
+        `EvalDecisionDetails`) now represent the *aggregate* decision across
+        all requested resources. The top-level `EvalDecision` reflects the
+        most restrictive decision across all resources (for example, if any
+        resource produces `explicitDeny`, the top-level decision is
+        `explicitDeny`).
 
         To see the decision for each individual resource, use
-        `ResourceSpecificResults`. If your application parses evaluation results
-        per resource ARN, update your code to read per-resource decisions from
-        `ResourceSpecificResults` rather than from the top-level result.
+        `ResourceSpecificResults`. If your application parses evaluation
+        results per resource ARN, update your code to read per-resource
+        decisions from `ResourceSpecificResults` rather than from the
+        top-level result.
     """
 
     eval_action_name: str
@@ -5913,7 +5894,7 @@ class EvaluationResult(_SerdeShape):
     """
     A list of context keys that are required by the included input policies
     but that were not provided by one of the input parameters. This list is
-    used when the resource in a simulation is \"*\", either explicitly, or
+    used when the resource in a simulation is "*", either explicitly, or
     when the `ResourceArns` parameter blank. If you include a list of
     resources, then any missing context values are instead included under
     the `ResourceSpecificResults` section. To discover the context keys used
@@ -6389,7 +6370,7 @@ class GetAccountSummaryOutput(_SerdeShape):
 
     summary_map: dict[str, int] | None = ...
     """
-    A set of key--value pairs containing information about IAM entity usage
+    A set of key–value pairs containing information about IAM entity usage
     and IAM quotas.
     """
     response_metadata: ResponseMetadata = ...
@@ -6415,10 +6396,8 @@ class GetContextKeysForCustomPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6437,10 +6416,8 @@ class GetContextKeysForCustomPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6494,10 +6471,8 @@ class GetContextKeysForPrincipalPolicyInput(_SerdeShape):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6530,10 +6505,8 @@ class GetContextKeysForPrincipalPolicyInputDict(TypedDict, total=False):
 
     - Any printable ASCII character ranging from the space character
       (`\\u0020`) through the end of the ASCII character range
-
     - The printable characters in the Basic Latin and Latin-1 Supplement
       character set (through `\\u00FF`)
-
     - The special characters tab (`\\u0009`), line feed (`\\u000A`), and
       carriage return (`\\u000D`)
     """
@@ -6645,10 +6618,8 @@ class GetDelegationRequestOutput(_SerdeShape):
     three potential values:
 
     - `IN_PROGRESS` : The permission check process has started.
-
     - `COMPLETED` : The permission check process has completed. The
       `PermissionCheckResult` will include the result.
-
     - `FAILED` : The permission check process has failed.
     """
     permission_check_result: str | None = ...
@@ -6659,10 +6630,8 @@ class GetDelegationRequestOutput(_SerdeShape):
 
     - `ALLOWED` : The caller has sufficient permissions cover all the
       requested permissions.
-
     - `DENIED` : The caller does not have sufficient permissions to cover
       all the requested permissions.
-
     - `UNSURE` : It is not possible to determine whether the caller has all
       the permissions needed. This output is most likely for cases when the
       caller has permissions with conditions.
@@ -6864,8 +6833,7 @@ class GetHumanReadableSummaryInput(_SerdeShape):
     A string representing the locale to use for the summary generation. The
     supported locale strings are based on the [Supported languages of the
     Amazon Web Services Management
-    Console](/awsconsolehelpdocs/latest/gsg/change-language.html#supported-languages)
-    .
+    Console](/awsconsolehelpdocs/latest/gsg/change-language.html#supported-languages).
     """
 
 class GetHumanReadableSummaryInputDict(TypedDict, total=False):
@@ -6881,8 +6849,7 @@ class GetHumanReadableSummaryInputDict(TypedDict, total=False):
     A string representing the locale to use for the summary generation. The
     supported locale strings are based on the [Supported languages of the
     Amazon Web Services Management
-    Console](/awsconsolehelpdocs/latest/gsg/change-language.html#supported-languages)
-    .
+    Console](/awsconsolehelpdocs/latest/gsg/change-language.html#supported-languages).
     """
 
 @dataclass(kw_only=True)
@@ -7426,9 +7393,8 @@ class GetPolicyVersionInput(_SerdeShape):
 
     This parameter allows (through its [regex
     pattern](http://wikipedia.org/wiki/regex)) a string of characters that
-    consists of the lowercase letter 'v' followed by one or two digits,
-    and optionally followed by a period '.' and a string of letters and
-    digits.
+    consists of the lowercase letter 'v' followed by one or two digits, and
+    optionally followed by a period '.' and a string of letters and digits.
     """
 
 class GetPolicyVersionInputDict(TypedDict, total=False):
@@ -7449,9 +7415,8 @@ class GetPolicyVersionInputDict(TypedDict, total=False):
 
     This parameter allows (through its [regex
     pattern](http://wikipedia.org/wiki/regex)) a string of characters that
-    consists of the lowercase letter 'v' followed by one or two digits,
-    and optionally followed by a period '.' and a string of letters and
-    digits.
+    consists of the lowercase letter 'v' followed by one or two digits, and
+    optionally followed by a period '.' and a string of letters and digits.
     """
 
 @dataclass(kw_only=True)
@@ -8217,24 +8182,26 @@ class GetUserOutput(_SerdeShape):
 
     Warning:
         Due to a service issue, password last used data does not include
-        password use from May 3, 2018 22:50 PDT to May 23, 2018 14:08 PDT. This
-        affects [last
-        sign-in](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_finding-unused.html)
-        dates shown in the IAM console and password last used dates in the [IAM
-        credential
-        report](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html),
-        and returned by this operation. If users signed in during the affected
-        time, the password last used date that is returned is the date the user
-        last signed in before May 3, 2018. For users that signed in after May
-        23, 2018 14:08 PDT, the returned password last used date is accurate.
+        password use from May 3, 2018 22:50 PDT to May 23, 2018 14:08 PDT.
+        This affects [last
+    sign-in](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_finding-unused.html)
+        dates shown in the IAM console and password last used dates in the
+        [IAM credential
+    report](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html),
+        and returned by this operation. If users signed in during the
+        affected time, the password last used date that is returned is the
+        date the user last signed in before May 3, 2018. For users that
+        signed in after May 23, 2018 14:08 PDT, the returned password last
+        used date is accurate.
 
         You can use password last used information to identify unused
-        credentials for deletion. For example, you might delete users who did
-        not sign in to Amazon Web Services in the last 90 days. In cases like
-        this, we recommend that you adjust your evaluation window to include
-        dates after May 23, 2018. Alternatively, if your users use access keys
-        to access Amazon Web Services programmatically you can refer to access
-        key last used information because it is accurate for all dates.
+        credentials for deletion. For example, you might delete users who
+        did not sign in to Amazon Web Services in the last 90 days. In cases
+        like this, we recommend that you adjust your evaluation window to
+        include dates after May 23, 2018. Alternatively, if your users use
+        access keys to access Amazon Web Services programmatically you can
+        refer to access key last used information because it is accurate for
+        all dates.
     """
     response_metadata: ResponseMetadata = ...
     """

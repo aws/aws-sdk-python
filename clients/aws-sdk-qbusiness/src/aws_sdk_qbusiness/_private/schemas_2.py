@@ -9,7 +9,6 @@ from . import schemas
 
 n0 = "com.amazonaws.qbusiness"
 _sV = "smithy.api#enumValue"
-_s = "smithy.api#required"
 _m = "member"
 _v = "value"
 _k = "key"
@@ -34,14 +33,12 @@ _rA = "roleArn"
 _iCIA = "identityCenterInstanceArn"
 _ta = "tags"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _aCt = "attachmentsConfiguration"
 _qAC = "qAppsConfiguration"
 _pC = "personalizationConfiguration"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _iAA = "idcApplicationArn"
-_sL = "smithy.api#httpLabel"
 _nT = "nextToken"
 _sQ = "smithy.api#httpQuery"
 _mRa = "maxResults"
@@ -49,6 +46,7 @@ _aSC = "autoSubscriptionConfiguration"
 _cC = "capacityConfiguration"
 _iI = "indexId"
 _con = "configuration"
+_ITB = "IndexedTextBytes"
 _ITD = "IndexedTextDocument"
 _TDS = "TextDocumentStatistics"
 _iTB = "indexedTextBytes"
@@ -227,6 +225,8 @@ _UA = "UpdateApplication"
 _BE = "BrowserExtension"
 _BEL = "BrowserExtensionList"
 
+INDEXED_TEXT_BYTES: StaticSchema = (8, n0, _ITB, 0)
+
 INDEXED_TEXT_DOCUMENT: StaticSchema = (7, n0, _ITD, 0)
 
 TEXT_DOCUMENT_STATISTICS: StaticSchema = (
@@ -235,7 +235,7 @@ TEXT_DOCUMENT_STATISTICS: StaticSchema = (
     _TDS,
     0,
     (_iTB, _iTDC),
-    ((lambda: schemas.INDEXED_TEXT_BYTES, 0), (INDEXED_TEXT_DOCUMENT, 0)),
+    ((INDEXED_TEXT_BYTES, 0), (INDEXED_TEXT_DOCUMENT, 0)),
 )
 
 INDEX_STATISTICS: StaticSchema = (

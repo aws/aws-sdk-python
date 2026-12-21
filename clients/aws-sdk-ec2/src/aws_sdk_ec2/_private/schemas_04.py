@@ -36,6 +36,8 @@ _ass = "associated"
 _di = "disassociating"
 _dis = "disassociated"
 _fa = "failed"
+_OIw = "OwnerId"
+_oI = "ownerId"
 _en = "enabled"
 _fai = "failing"
 _C = "Code"
@@ -79,19 +81,18 @@ _AIs = "AssociationId"
 _aIs = "associationId"
 _NBG = "NetworkBorderGroup"
 _nBG = "networkBorderGroup"
+_AF = "AddressFamily"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _desc = "description"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _ATl = "AllocationType"
 _us = "used"
 _fut = "future"
 _ca = "cancelling"
 _sU = "smithy.api#Unit"
 _sco = "scope"
-_RGI = "RouteGatewayId"
 _GIr = "GroupId"
 _IIPI = "Ipv6IpamPoolId"
 _INL = "Ipv6NetmaskLength"
@@ -239,7 +240,6 @@ _CIl = "ClientId"
 _cIl = "clientId"
 _Sc = "Scope"
 _CST = "ClientSecretType"
-_smith = "smithy.api#sensitive"
 _OO = "OidcOptions"
 _CSl = "ClientSecret"
 _cSl = "clientSecret"
@@ -438,13 +438,27 @@ _DTe = "DeletionTime"
 _dT = "deletionTime"
 _BL = "BoxedLong"
 _eO = "ebsOptimized"
+_Ve = "Version"
+_ver = "version"
 _bDM = "blockDeviceMapping"
+_aF = "addressFamily"
+_IPLRTI = "IpamPrefixListResolverTargetId"
+_iPLRTI = "ipamPrefixListResolverTargetId"
 _gS = "groupSet"
 _dAT = "disableApiTermination"
 _iISB = "instanceInitiatedShutdownBehavior"
 _uDs = "userData"
 _eOn = "enclaveOptions"
 _dASi = "disableApiStop"
+_PLN = "PrefixListName"
+_ME = "MaxEntries"
+_MPL = "ManagedPrefixList"
+_PLA = "PrefixListArn"
+_pLA = "prefixListArn"
+_pLN = "prefixListName"
+_mE = "maxEntries"
+_IPLRSE = "IpamPrefixListResolverSyncEnabled"
+_iPLRSE = "ipamPrefixListResolverSyncEnabled"
 _sDC = "sourceDestCheck"
 _VASSRe = "VerifiedAccessSseSpecificationRequest"
 _VAGI = "VerifiedAccessGroupId"
@@ -470,7 +484,7 @@ _cri = "critical"
 _eSna = "enaSupport"
 _rDN = "rootDeviceName"
 _IANn = "InstanceAttributeName"
-_PLMR = "PrefixListMaxResults"
+_ABV = "AttributeBooleanValue"
 _SGRIL = "SecurityGroupRuleIdList"
 
 ALLOCATION_TYPE: StaticSchema = (
@@ -481,8 +495,6 @@ ALLOCATION_TYPE: StaticSchema = (
     (_us, _fut, _ca),
     ((-1, {_sV: _us}), (-1, {_sV: _fut}), (-1, {_sV: _ca})),
 )
-
-ROUTE_GATEWAY_ID: StaticSchema = (3, n0, _RGI, 0)
 
 ASSOCIATE_TRUNK_INTERFACE_INPUT: StaticSchema = (
     18,
@@ -563,7 +575,7 @@ ASSOCIATE_VPC_CIDR_BLOCK_INPUT: StaticSchema = (
         (lambda: schemas.NETMASK_LENGTH, 0),
         (lambda: schemas.IPAM_POOL_ID, 0),
         (lambda: schemas.NETMASK_LENGTH, 0),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
         (lambda: schemas.BOOLEAN, {_aQN: _APICB, _sN: _aPICB}),
     ),
 )
@@ -657,9 +669,9 @@ ATTACH_CLASSIC_LINK_VPC_INPUT: StaticSchema = (
     (_DR, _II, _VI, _G),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
-        (lambda: schemas.GROUP_ID_STRING_LIST, {_sN: _SGI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
+        (lambda: schemas.GROUP_ID_STRING_LIST, {_sO: None, _sN: _SGI, _smi: None}),
     ),
 )
 
@@ -728,9 +740,9 @@ ATTACH_INTERNET_GATEWAY_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.INTERNET_GATEWAY_ID,
-            {_aQN: _IGI, _sN: _iGI, _sO: None, _smi: None},
+            {_aQN: _IGI, _sO: None, _sN: _iGI, _smi: None},
         ),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
     ),
 )
 
@@ -777,10 +789,10 @@ ATTACH_NETWORK_INTERFACE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
-        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sN: _iI, _sO: None, _smi: None}),
-        (lambda: schemas.INTEGER, {_aQN: _DI, _sN: _dI, _sO: None, _smi: None}),
+        (lambda: schemas.INSTANCE_ID, {_aQN: _II, _sO: None, _sN: _iI, _smi: None}),
+        (lambda: schemas.INTEGER, {_aQN: _DI, _sO: None, _sN: _dI, _smi: None}),
     ),
 )
 
@@ -1265,7 +1277,7 @@ AUTHORIZE_SECURITY_GROUP_EGRESS_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.SECURITY_GROUP_ID,
-            {_aQN: _GIr, _sN: _gIr, _sO: None, _smi: None},
+            {_aQN: _GIr, _sO: None, _sN: _gIr, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _SSGN, _sN: _sSGN}),
         (lambda: schemas.STRING, {_aQN: _SSGOI, _sN: _sSGOI}),
@@ -1615,6 +1627,28 @@ ATTRIBUTE_VALUE: StaticSchema = (
     ((lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),),
 )
 
+MANAGED_PREFIX_LIST: StaticSchema = (
+    18,
+    n0,
+    _MPL,
+    0,
+    (_PLI, _AF, _St, _SMta, _PLA, _PLN, _ME, _Ve, _Tag, _OIw, _IPLRTI, _IPLRSE),
+    (
+        (PREFIX_LIST_RESOURCE_ID, {_aQN: _PLI, _sN: _pLI}),
+        (lambda: schemas.STRING, {_aQN: _AF, _sN: _aF}),
+        (lambda: schemas.PREFIX_LIST_STATE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.STRING, {_aQN: _SMta, _sN: _sMta}),
+        (lambda: schemas.RESOURCE_ARN, {_aQN: _PLA, _sN: _pLA}),
+        (lambda: schemas.STRING, {_aQN: _PLN, _sN: _pLN}),
+        (lambda: schemas.INTEGER, {_aQN: _ME, _sN: _mE}),
+        (lambda: schemas.LONG, {_aQN: _Ve, _sN: _ver}),
+        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
+        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
+        (lambda: schemas.STRING, {_aQN: _IPLRTI, _sN: _iPLRTI}),
+        (lambda: schemas.BOOLEAN, {_aQN: _IPLRSE, _sN: _iPLRSE}),
+    ),
+)
+
 VERIFIED_ACCESS_SSE_SPECIFICATION_REQUEST: StaticSchema = (
     18,
     n0,
@@ -1717,7 +1751,14 @@ INSTANCE_ATTRIBUTE_NAME: StaticSchema = (
     ),
 )
 
-PREFIX_LIST_MAX_RESULTS: StaticSchema = (7, n0, _PLMR, 0)
+ATTRIBUTE_BOOLEAN_VALUE: StaticSchema = (
+    18,
+    n0,
+    _ABV,
+    0,
+    (_Va,),
+    ((lambda: schemas.BOOLEAN, {_aQN: _Va, _sN: _va}),),
+)
 
 SECURITY_GROUP_RULE_ID_LIST: StaticSchema = (
     16,

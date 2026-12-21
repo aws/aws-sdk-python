@@ -802,11 +802,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         turned on, the following capabilities are blocked:
 
         - Creating a public cluster
-
         - Restoring a public cluster
-
         - Modifying a private cluster to be public
-
         - Adding a subnet with VPC BPA turned on to the subnet group when
           there's at least one public cluster within the group
 
@@ -1758,8 +1755,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         *FinalClusterSnapshotIdentifier*. You can later restore this snapshot to
         resume using the cluster. If a final cluster snapshot is requested, the
         status of the cluster will be \"final-snapshot\" while the snapshot is
-        being taken, then it's \"deleting\" once Amazon Redshift begins
-        deleting the cluster.
+        being taken, then it's \"deleting\" once Amazon Redshift begins deleting
+        the cluster.
 
         For more information about managing clusters, go to [Amazon Redshift
         Clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html)
@@ -1808,7 +1805,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         Deletes a specified Amazon Redshift parameter group.
 
         Note:
-            You cannot delete a parameter group if it is associated with a cluster.
+            You cannot delete a parameter group if it is associated with a
+            cluster.
 
         Args:
             plugins:
@@ -1853,8 +1851,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         Deletes an Amazon Redshift security group.
 
         Note:
-            You cannot delete a security group that is associated with any clusters.
-            You cannot delete the default security group.
+            You cannot delete a security group that is associated with any
+            clusters. You cannot delete the default security group.
 
         For information about managing security groups, go to [Amazon Redshift
         Cluster Security
@@ -4008,8 +4006,9 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         """
         Returns descriptions of the available Amazon Redshift cluster versions.
         You can call this operation even before creating any clusters to learn
-        more about the Amazon Redshift versions. For more information about
-        managing clusters, go to [Amazon Redshift
+        more about the Amazon Redshift versions.
+
+        For more information about managing clusters, go to [Amazon Redshift
         Clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html)
         in the *Amazon Redshift Cluster Management Guide*.
 
@@ -6971,8 +6970,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
     ) -> DescribeTableRestoreStatusOutput:
         """
         Lists the status of one or more table restore requests made using the
-        RestoreTableFromClusterSnapshot API action. If you don't specify a
-        value for the `TableRestoreRequestId` parameter, then
+        RestoreTableFromClusterSnapshot API action. If you don't specify a value
+        for the `TableRestoreRequestId` parameter, then
         `DescribeTableRestoreStatus` returns the status of all table restore
         requests ordered by the date and time of the request in ascending order.
         Otherwise `DescribeTableRestoreStatus` returns the status of the table
@@ -7093,10 +7092,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
 
         - You cannot specify an ARN and a resource-type value together in the
           same request.
-
         - You cannot use the `MaxRecords` and `Marker` parameters together with
           the ARN parameter.
-
         - The `MaxRecords` parameter can be a range from 10 to 50 results to
           return in a request.
 
@@ -7218,13 +7215,10 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         - If usage limit identifier, cluster identifier, and feature type are
           not provided, then all usage limit objects for the current account in
           the current region are returned.
-
         - If usage limit identifier is provided, then the corresponding usage
           limit object is returned.
-
         - If cluster identifier is provided, then all usage limit objects for
           the specified cluster are returned.
-
         - If cluster identifier and feature type are provided, then all usage
           limit objects for the combination of cluster and feature are returned.
 
@@ -7713,11 +7707,11 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         **kwargs: _Unpack[_models.GetIdentityCenterAuthTokenInputDict],
     ) -> GetIdentityCenterAuthTokenOutput:
         """
-        Generates an encrypted authentication token that propagates the
-        caller's Amazon Web Services IAM Identity Center identity to Amazon
-        Redshift clusters. This API extracts the Amazon Web Services IAM
-        Identity Center identity from enhanced credentials and creates a secure
-        token that Amazon Redshift drivers can use for authentication.
+        Generates an encrypted authentication token that propagates the caller's
+        Amazon Web Services IAM Identity Center identity to Amazon Redshift
+        clusters. This API extracts the Amazon Web Services IAM Identity Center
+        identity from enhanced credentials and creates a secure token that
+        Amazon Redshift drivers can use for authentication.
 
         The token is encrypted using Key Management Service (KMS) and can only
         be decrypted by the specified Amazon Redshift clusters. The token
@@ -8307,11 +8301,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         turned on, the following capabilities are blocked:
 
         - Creating a public cluster
-
         - Restoring a public cluster
-
         - Modifying a private cluster to be public
-
         - Adding a subnet with VPC BPA turned on to the subnet group when
           there's at least one public cluster within the group
 
@@ -8638,11 +8629,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         turned on, the following capabilities are blocked:
 
         - Creating a public cluster
-
         - Restoring a public cluster
-
         - Modifying a private cluster to be public
-
         - Adding a subnet with VPC BPA turned on to the subnet group when
           there's at least one public cluster within the group
 
@@ -9487,23 +9475,14 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         - You can only resize clusters of the following types:
 
           - dc2.large
-
           - dc2.8xlarge
-
           - rg.large
-
           - rg.xlarge
-
           - rg.4xlarge
-
           - rg.12xlarge
-
           - ra3.large
-
           - ra3.xlplus
-
           - ra3.4xlarge
-
           - ra3.16xlarge
 
         - The type of nodes that you add must match the node type for the
@@ -9569,11 +9548,8 @@ class AsyncRedshiftClient(AsyncAwsClient[AsyncRedshiftConfig]):
         turned on, the following capabilities are blocked:
 
         - Creating a public cluster
-
         - Restoring a public cluster
-
         - Modifying a private cluster to be public
-
         - Adding a subnet with VPC BPA turned on to the subnet group when
           there's at least one public cluster within the group
 

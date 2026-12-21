@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -94,22 +92,22 @@ _registry = ModelRegistry(
         "EntityAggregate": "ENTITY_AGGREGATE",
         "EntityAggregateFilter": "ENTITY_AGGREGATE_FILTER",
         "EntityFilter": "ENTITY_FILTER",
-        "entityStatusCode": "ENTITY_STATUS_CODE",
+        "EntityStatusCode": "ENTITY_STATUS_CODE",
         "Event": "EVENT",
         "EventAccountFilter": "EVENT_ACCOUNT_FILTER",
         "EventActionability": "EVENT_ACTIONABILITY",
         "EventAggregate": "EVENT_AGGREGATE",
-        "eventAggregateField": "EVENT_AGGREGATE_FIELD",
+        "EventAggregateField": "EVENT_AGGREGATE_FIELD",
         "EventDescription": "EVENT_DESCRIPTION",
         "EventDetails": "EVENT_DETAILS",
         "EventDetailsErrorItem": "EVENT_DETAILS_ERROR_ITEM",
         "EventFilter": "EVENT_FILTER",
         "EventPersona": "EVENT_PERSONA",
-        "eventScopeCode": "EVENT_SCOPE_CODE",
-        "eventStatusCode": "EVENT_STATUS_CODE",
+        "EventScopeCode": "EVENT_SCOPE_CODE",
+        "EventStatusCode": "EVENT_STATUS_CODE",
         "EventType": "EVENT_TYPE",
         "EventTypeActionability": "EVENT_TYPE_ACTIONABILITY",
-        "eventTypeCategory": "EVENT_TYPE_CATEGORY",
+        "EventTypeCategory": "EVENT_TYPE_CATEGORY",
         "EventTypeFilter": "EVENT_TYPE_FILTER",
         "EventTypePersona": "EVENT_TYPE_PERSONA",
         "InvalidPaginationToken": "INVALID_PAGINATION_TOKEN",
@@ -132,6 +130,13 @@ _registry = ModelRegistry(
         "TagsOnboardingStatus": "TAGS_ONBOARDING_STATUS",
         "TagsOnboardingStatusForOrganization": "TAGS_ONBOARDING_STATUS_FOR_ORGANIZATION",
         "UnsupportedLocale": "UNSUPPORTED_LOCALE",
+    },
+    target_names={
+        "com.amazonaws.health#entityStatusCode": "EntityStatusCode",
+        "com.amazonaws.health#eventAggregateField": "EventAggregateField",
+        "com.amazonaws.health#eventScopeCode": "EventScopeCode",
+        "com.amazonaws.health#eventStatusCode": "EventStatusCode",
+        "com.amazonaws.health#eventTypeCategory": "EventTypeCategory",
     },
     shape_names=frozenset(
         {
@@ -203,17 +208,22 @@ _registry = ModelRegistry(
             "EntityAggregate",
             "EntityAggregateFilter",
             "EntityFilter",
+            "EntityStatusCode",
             "Event",
             "EventAccountFilter",
             "EventActionability",
             "EventAggregate",
+            "EventAggregateField",
             "EventDescription",
             "EventDetails",
             "EventDetailsErrorItem",
             "EventFilter",
             "EventPersona",
+            "EventScopeCode",
+            "EventStatusCode",
             "EventType",
             "EventTypeActionability",
+            "EventTypeCategory",
             "EventTypeFilter",
             "EventTypePersona",
             "InvalidPaginationToken",
@@ -236,17 +246,13 @@ _registry = ModelRegistry(
             "TagsOnboardingStatus",
             "TagsOnboardingStatusForOrganization",
             "UnsupportedLocale",
-            "entityStatusCode",
-            "eventAggregateField",
-            "eventScopeCode",
-            "eventStatusCode",
-            "eventTypeCategory",
         }
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "CONFIGURE_TAGS",
     "CONFIGURE_TAGS_FOR_ORGANIZATION",
@@ -276,28 +282,130 @@ _operation_names = (
     "ENABLE_TAGS",
     "ENABLE_TAGS_FOR_ORGANIZATION",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccountEntity",
+    "AccountEntityAggregate",
+    "AccountTag",
+    "AccountTagType",
+    "AffectedAccountFilter",
+    "AffectedEntity",
+    "ConcurrentModificationException",
+    "ConfigureTagsForOrganizationInput",
+    "ConfigureTagsForOrganizationOutput",
+    "ConfigureTagsInput",
+    "ConfigureTagsOutput",
+    "ConfigureTagsTagKey",
+    "DateTimeRange",
+    "DescribeAffectedAccountsForOrganizationInput",
+    "DescribeAffectedAccountsForOrganizationOutput",
+    "DescribeAffectedEntitiesForOrganizationInput",
+    "DescribeAffectedEntitiesForOrganizationOutput",
+    "DescribeAffectedEntitiesInput",
+    "DescribeAffectedEntitiesOutput",
+    "DescribeEntityAggregatesForOrganizationInput",
+    "DescribeEntityAggregatesForOrganizationOutput",
+    "DescribeEntityAggregatesInput",
+    "DescribeEntityAggregatesOutput",
+    "DescribeEventAggregatesInput",
+    "DescribeEventAggregatesOutput",
+    "DescribeEventDetailsForOrganizationInput",
+    "DescribeEventDetailsForOrganizationOutput",
+    "DescribeEventDetailsInput",
+    "DescribeEventDetailsOutput",
+    "DescribeEventsForOrganizationInput",
+    "DescribeEventsForOrganizationOutput",
+    "DescribeEventsInput",
+    "DescribeEventsOutput",
+    "DescribeEventTypesInput",
+    "DescribeEventTypesOutput",
+    "DescribeHealthServiceStatusForOrganizationInput",
+    "DescribeHealthServiceStatusForOrganizationOutput",
+    "DescribeServiceLifecycleInput",
+    "DescribeServiceLifecycleOutput",
+    "DescribeTagKeysForOrganizationInput",
+    "DescribeTagKeysForOrganizationOutput",
+    "DescribeTagKeysInput",
+    "DescribeTagKeysOutput",
+    "DescribeTagsForOrganizationFilter",
+    "DescribeTagsForOrganizationInput",
+    "DescribeTagsForOrganizationOutput",
+    "DescribeTagsInput",
+    "DescribeTagsOnboardingStatusForOrganizationInput",
+    "DescribeTagsOnboardingStatusForOrganizationOutput",
+    "DescribeTagsOnboardingStatusInput",
+    "DescribeTagsOnboardingStatusOutput",
+    "DescribeTagsOutput",
+    "DisableHealthServiceAccessForOrganizationInput",
+    "DisableHealthServiceAccessForOrganizationOutput",
+    "DisableTagsForOrganizationInput",
+    "DisableTagsForOrganizationOutput",
+    "DisableTagsInput",
+    "DisableTagsOutput",
+    "EnableHealthServiceAccessForOrganizationInput",
+    "EnableHealthServiceAccessForOrganizationOutput",
+    "EnableTagsForOrganizationInput",
+    "EnableTagsForOrganizationOutput",
+    "EnableTagsInput",
+    "EnableTagsOutput",
+    "EntityAccountFilter",
+    "EntityAggregate",
+    "EntityAggregateFilter",
+    "EntityFilter",
+    "EntityStatusCode",
+    "Event",
+    "EventAccountFilter",
+    "EventActionability",
+    "EventAggregate",
+    "EventAggregateField",
+    "EventDescription",
+    "EventDetails",
+    "EventDetailsErrorItem",
+    "EventFilter",
+    "EventPersona",
+    "EventScopeCode",
+    "EventStatusCode",
+    "EventType",
+    "EventTypeActionability",
+    "EventTypeCategory",
+    "EventTypeFilter",
+    "EventTypePersona",
+    "InvalidPaginationToken",
+    "LifecycleEvent",
+    "OrganizationAffectedEntitiesErrorItem",
+    "OrganizationEntityAggregate",
+    "OrganizationEntityAggregateFilter",
+    "OrganizationEvent",
+    "OrganizationEventDetails",
+    "OrganizationEventDetailsErrorItem",
+    "OrganizationEventFilter",
+    "OrganizationTag",
+    "OrganizationTagKey",
+    "OrganizationTagType",
+    "ResourceTagKey",
+    "ServiceLifecycle",
+    "ServiceLifecycleFilter",
+    "TagKeyForOrganization",
+    "TagKeyStatus",
+    "TagsOnboardingStatus",
+    "TagsOnboardingStatusForOrganization",
+    "UnsupportedLocale",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["CONFIGURE_TAGS"] = ("CONFIGURE_TAGS", (), ("aws.auth#sigv4",))

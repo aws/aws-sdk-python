@@ -109,7 +109,10 @@ class AccountEnforcedGuardrailInferenceInputConfiguration(_SerdeShape):
     """
 
 class AccountEnforcedGuardrailInferenceInputConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `AccountEnforcedGuardrailInferenceInputConfiguration`."""
+    """
+    Dictionary form of
+    `AccountEnforcedGuardrailInferenceInputConfiguration`.
+    """
 
     guardrail_identifier: Required[str]
     """Identifier for the guardrail, could be the ID or the ARN."""
@@ -835,7 +838,10 @@ class AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation(_SerdeShape):
 class AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotationDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation`."""
+    """
+    Dictionary form of
+    `AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation`.
+    """
 
     natural_language: Required[str]
     """
@@ -1357,8 +1363,8 @@ AutomatedReasoningPolicyAnnotationDict = Union[
     | AutomatedReasoningPolicyAnnotationIngestContentDict
 ]
 """
-Dictionary form of `AutomatedReasoningPolicyAnnotation`, setting
-exactly one variant.
+Dictionary form of `AutomatedReasoningPolicyAnnotation`, setting exactly
+one variant.
 """
 
 class AutomatedReasoningPolicyAnnotationStatus(UnknownEnumMixin, StrEnum):
@@ -2337,18 +2343,15 @@ class AutomatedReasoningPolicyGeneratedTestCase(_SerdeShape):
       policy and premises, it is not possible for these claims to be false.
       In other words, there are no alternative answers that are true that
       contradict the claims.
-
     - `INVALID` - The claims are false. The claims are not implied by the
       premises and Automated Reasoning policy. Furthermore, there exists
       different claims that are consistent with the premises and Automated
       Reasoning policy.
-
     - `SATISFIABLE` - The claims can be true or false. It depends on what
       assumptions are made for the claim to be implied from the premises and
       Automated Reasoning policy rules. In this situation, different
       assumptions can make input claims false and alternative claims true.
-
-    - `IMPOSSIBLE` - Automated Reasoning can't make a statement about the
+    - `IMPOSSIBLE` - Automated Reasoning can’t make a statement about the
       claims. This can happen if the premises are logically incorrect, or if
       there is a conflict within the Automated Reasoning policy itself.
     """
@@ -2414,8 +2417,8 @@ AutomatedReasoningPolicyGenerateFidelityReportContentDict = Union[
 ]
 """
 Dictionary form of
-`AutomatedReasoningPolicyGenerateFidelityReportContent`, setting
-exactly one variant.
+`AutomatedReasoningPolicyGenerateFidelityReportContent`, setting exactly
+one variant.
 """
 
 @dataclass(kw_only=True)
@@ -2912,7 +2915,10 @@ class AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotation(_SerdeShape):
 class AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotationDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotation`."""
+    """
+    Dictionary form of
+    `AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotation`.
+    """
 
     rule_ids: Sequence[str] | None
     """The list of rule identifiers that the feedback applies to."""
@@ -2948,7 +2954,10 @@ class AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation(_SerdeShape):
 class AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotationDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation`."""
+    """
+    Dictionary form of
+    `AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation`.
+    """
 
     rule_ids: Sequence[str] | None
     """
@@ -3394,7 +3403,7 @@ class BatchDeleteEvaluationJobInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class BatchDeleteEvaluationJobItem(_SerdeShape):
-    """An evaluation job for deletion, and it's current status."""
+    """An evaluation job for deletion, and it’s current status."""
 
     job_identifier: str
     """The Amazon Resource Name (ARN) of the evaluation job for deletion."""
@@ -3811,29 +3820,23 @@ class CreateAutomatedReasoningPolicyTestCaseInput(_SerdeShape):
       policy and premises, it is not possible for these claims to be false.
       In other words, there are no alternative answers that are true that
       contradict the claims.
-
     - `INVALID` - The claims are false. The claims are not implied by the
       premises and Automated Reasoning policy. Furthermore, there exists
       different claims that are consistent with the premises and Automated
       Reasoning policy.
-
     - `SATISFIABLE` - The claims can be true or false. It depends on what
       assumptions are made for the claim to be implied from the premises and
       Automated Reasoning policy rules. In this situation, different
       assumptions can make input claims false and alternative claims true.
-
-    - `IMPOSSIBLE` - Automated Reasoning can't make a statement about the
+    - `IMPOSSIBLE` - Automated Reasoning can’t make a statement about the
       claims. This can happen if the premises are logically incorrect, or if
       there is a conflict within the Automated Reasoning policy itself.
-
     - `TRANSLATION_AMBIGUOUS` - Detected an ambiguity in the translation
       meant it would be unsound to continue with validity checking.
       Additional context or follow-up questions might be needed to get
       translation to succeed.
-
     - `TOO_COMPLEX` - The input contains too much information for Automated
       Reasoning to process within its latency limits.
-
     - `NO_TRANSLATIONS` - Identifies that some or all of the input prompt
       wasn't translated into logic. This can happen if the input isn't
       relevant to the Automated Reasoning policy, or if the policy doesn't
@@ -3887,29 +3890,23 @@ class CreateAutomatedReasoningPolicyTestCaseInputDict(TypedDict, total=False):
       policy and premises, it is not possible for these claims to be false.
       In other words, there are no alternative answers that are true that
       contradict the claims.
-
     - `INVALID` - The claims are false. The claims are not implied by the
       premises and Automated Reasoning policy. Furthermore, there exists
       different claims that are consistent with the premises and Automated
       Reasoning policy.
-
     - `SATISFIABLE` - The claims can be true or false. It depends on what
       assumptions are made for the claim to be implied from the premises and
       Automated Reasoning policy rules. In this situation, different
       assumptions can make input claims false and alternative claims true.
-
-    - `IMPOSSIBLE` - Automated Reasoning can't make a statement about the
+    - `IMPOSSIBLE` - Automated Reasoning can’t make a statement about the
       claims. This can happen if the premises are logically incorrect, or if
       there is a conflict within the Automated Reasoning policy itself.
-
     - `TRANSLATION_AMBIGUOUS` - Detected an ambiguity in the translation
       meant it would be unsound to continue with validity checking.
       Additional context or follow-up questions might be needed to get
       translation to succeed.
-
     - `TOO_COMPLEX` - The input contains too much information for Automated
       Reasoning to process within its latency limits.
-
     - `NO_TRANSLATIONS` - Identifies that some or all of the input prompt
       wasn't translated into logic. This can happen if the input isn't
       relevant to the Automated Reasoning policy, or if the policy doesn't
@@ -4142,9 +4139,8 @@ class CreateCustomModelInput(_SerdeShape):
     model_kms_key_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the customer managed KMS key to
-    encrypt the custom model. If you don't provide a KMS key, Amazon
-    Bedrock uses an Amazon Web Services-managed KMS key to encrypt the
-    model.
+    encrypt the custom model. If you don't provide a KMS key, Amazon Bedrock
+    uses an Amazon Web Services-managed KMS key to encrypt the model.
 
     If you provide a customer managed KMS key, your Amazon Bedrock service
     role must have permissions to use it. For more information see
@@ -4211,9 +4207,8 @@ class CreateCustomModelInputDict(TypedDict, total=False):
     model_kms_key_arn: str | None
     """
     The Amazon Resource Name (ARN) of the customer managed KMS key to
-    encrypt the custom model. If you don't provide a KMS key, Amazon
-    Bedrock uses an Amazon Web Services-managed KMS key to encrypt the
-    model.
+    encrypt the custom model. If you don't provide a KMS key, Amazon Bedrock
+    uses an Amazon Web Services-managed KMS key to encrypt the model.
 
     If you provide a customer managed KMS key, your Amazon Bedrock service
     role must have permissions to use it. For more information see
@@ -5737,7 +5732,7 @@ CustomModelDataSource = Union[
 The data source for a custom model. This is a union type that supports
 the following member:
 
-- `modelPackageArnDataSource` --- Specifies a SageMaker AI model package
+- `modelPackageArnDataSource` — Specifies a SageMaker AI model package
   as the data source.
 """
 
@@ -5755,10 +5750,7 @@ class CustomModelDataSourceModelPackageArnDataSourceDict(TypedDict):
     """
 
 CustomModelDataSourceDict = Union[CustomModelDataSourceModelPackageArnDataSourceDict]
-"""
-Dictionary form of `CustomModelDataSource`, setting exactly one
-variant.
-"""
+"""Dictionary form of `CustomModelDataSource`, setting exactly one variant."""
 
 class CustomModelDeploymentStatus(UnknownEnumMixin, StrEnum):
     CREATING = "Creating"
@@ -5840,10 +5832,8 @@ class CustomModelSummary(_SerdeShape):
     The current status of the custom model. Possible values include:
 
     - `Creating` - The model is being created and validated.
-
     - `Active` - The model has been successfully created and is ready for
       use.
-
     - `Failed` - The model creation process failed.
     """
 
@@ -5888,17 +5878,13 @@ class DataRetentionMode(UnknownEnumMixin, StrEnum):
     """
     The data retention mode for the account. Valid values are:
 
-    - `default` -- The standard data handling for the model applies.
-
-    - `none` -- Zero data retention.
-
-    - `aws_review` -- Amazon Web Services may review the request data. The
+    - `default` – The standard data handling for the model applies.
+    - `none` – Zero data retention.
+    - `aws_review` – Amazon Web Services may review the request data. The
       data is not shared with the model provider. A model must support this
       mode to be invoked under it.
-
-    - `provider_data_share` -- Data may be shared with the model provider.
-
-    - `inherit` -- No data retention mode is set at this scope.
+    - `provider_data_share` – Data may be shared with the model provider.
+    - `inherit` – No data retention mode is set at this scope.
     """
 
     DEFAULT = "default"
@@ -5933,8 +5919,8 @@ class DataRetentionStorageConfiguration(_SerdeShape):
     The key policy must permit `kms:GenerateDataKey` and `kms:Decrypt` for
     both uses of the key: direct use by Amazon Bedrock with the scope
     conditions, and use through Amazon S3 with a `kms:ViaService` condition
-    for the bucket's Region and `kms:EncryptionContext:aws:s3:arn` scoped
-    to the bucket.
+    for the bucket's Region and `kms:EncryptionContext:aws:s3:arn` scoped to
+    the bucket.
     """
 
     kms_key_arn: str
@@ -6886,27 +6872,25 @@ class EvaluationDatasetMetricConfig(_SerdeShape):
     The names of the metrics you want to use for your evaluation job.
 
     For knowledge base evaluation jobs that evaluate retrieval only, valid
-    values are \"`Builtin.ContextRelevance`\",
-    \"`Builtin.ContextCoverage`\".
+    values are "`Builtin.ContextRelevance`", "`Builtin.ContextCoverage`".
 
     For knowledge base evaluation jobs that evaluate retrieval with response
-    generation, valid values are \"`Builtin.Correctness`\",
-    \"`Builtin.Completeness`\", \"`Builtin.Helpfulness`\",
-    \"`Builtin.LogicalCoherence`\", \"`Builtin.Faithfulness`\",
-    \"`Builtin.Harmfulness`\", \"`Builtin.Stereotyping`\",
-    \"`Builtin.Refusal`\".
+    generation, valid values are "`Builtin.Correctness`",
+    "`Builtin.Completeness`", "`Builtin.Helpfulness`",
+    "`Builtin.LogicalCoherence`", "`Builtin.Faithfulness`",
+    "`Builtin.Harmfulness`", "`Builtin.Stereotyping`", "`Builtin.Refusal`".
 
     For automated model evaluation jobs, valid values are
-    \"`Builtin.Accuracy`\", \"`Builtin.Robustness`\", and
-    \"`Builtin.Toxicity`\". In model evaluation jobs that use a LLM as judge
-    you can specify \"`Builtin.Correctness`\", \"`Builtin.Completeness"`,
-    \"`Builtin.Faithfulness"`, \"`Builtin.Helpfulness`\",
-    \"`Builtin.Coherence`\", \"`Builtin.Relevance`\",
-    \"`Builtin.FollowingInstructions`\",
-    \"`Builtin.ProfessionalStyleAndTone`\", You can also specify the
-    following responsible AI related metrics only for model evaluation job
-    that use a LLM as judge \"`Builtin.Harmfulness`\",
-    \"`Builtin.Stereotyping`\", and \"`Builtin.Refusal`\".
+    "`Builtin.Accuracy`", "`Builtin.Robustness`", and "`Builtin.Toxicity`".
+    In model evaluation jobs that use a LLM as judge you can specify
+    "`Builtin.Correctness`", "`Builtin.Completeness"`,
+    "`Builtin.Faithfulness"`, "`Builtin.Helpfulness`",
+    "`Builtin.Coherence`", "`Builtin.Relevance`",
+    "`Builtin.FollowingInstructions`", "`Builtin.ProfessionalStyleAndTone`",
+    You can also specify the following responsible AI related metrics only
+    for model evaluation job that use a LLM as judge
+    "`Builtin.Harmfulness`", "`Builtin.Stereotyping`", and
+    "`Builtin.Refusal`".
 
     For human-based model evaluation jobs, the list of strings must match
     the `name` parameter specified in `HumanEvaluationCustomMetric`.
@@ -6928,27 +6912,25 @@ class EvaluationDatasetMetricConfigDict(TypedDict, total=False):
     The names of the metrics you want to use for your evaluation job.
 
     For knowledge base evaluation jobs that evaluate retrieval only, valid
-    values are \"`Builtin.ContextRelevance`\",
-    \"`Builtin.ContextCoverage`\".
+    values are "`Builtin.ContextRelevance`", "`Builtin.ContextCoverage`".
 
     For knowledge base evaluation jobs that evaluate retrieval with response
-    generation, valid values are \"`Builtin.Correctness`\",
-    \"`Builtin.Completeness`\", \"`Builtin.Helpfulness`\",
-    \"`Builtin.LogicalCoherence`\", \"`Builtin.Faithfulness`\",
-    \"`Builtin.Harmfulness`\", \"`Builtin.Stereotyping`\",
-    \"`Builtin.Refusal`\".
+    generation, valid values are "`Builtin.Correctness`",
+    "`Builtin.Completeness`", "`Builtin.Helpfulness`",
+    "`Builtin.LogicalCoherence`", "`Builtin.Faithfulness`",
+    "`Builtin.Harmfulness`", "`Builtin.Stereotyping`", "`Builtin.Refusal`".
 
     For automated model evaluation jobs, valid values are
-    \"`Builtin.Accuracy`\", \"`Builtin.Robustness`\", and
-    \"`Builtin.Toxicity`\". In model evaluation jobs that use a LLM as judge
-    you can specify \"`Builtin.Correctness`\", \"`Builtin.Completeness"`,
-    \"`Builtin.Faithfulness"`, \"`Builtin.Helpfulness`\",
-    \"`Builtin.Coherence`\", \"`Builtin.Relevance`\",
-    \"`Builtin.FollowingInstructions`\",
-    \"`Builtin.ProfessionalStyleAndTone`\", You can also specify the
-    following responsible AI related metrics only for model evaluation job
-    that use a LLM as judge \"`Builtin.Harmfulness`\",
-    \"`Builtin.Stereotyping`\", and \"`Builtin.Refusal`\".
+    "`Builtin.Accuracy`", "`Builtin.Robustness`", and "`Builtin.Toxicity`".
+    In model evaluation jobs that use a LLM as judge you can specify
+    "`Builtin.Correctness`", "`Builtin.Completeness"`,
+    "`Builtin.Faithfulness"`, "`Builtin.Helpfulness`",
+    "`Builtin.Coherence`", "`Builtin.Relevance`",
+    "`Builtin.FollowingInstructions`", "`Builtin.ProfessionalStyleAndTone`",
+    You can also specify the following responsible AI related metrics only
+    for model evaluation job that use a LLM as judge
+    "`Builtin.Harmfulness`", "`Builtin.Stereotyping`", and
+    "`Builtin.Refusal`".
 
     For human-based model evaluation jobs, the list of strings must match
     the `name` parameter specified in `HumanEvaluationCustomMetric`.
@@ -7111,10 +7093,7 @@ EvaluationModelConfigDict = Union[
     EvaluationModelConfigBedrockModelDict
     | EvaluationModelConfigPrecomputedInferenceSourceDict
 ]
-"""
-Dictionary form of `EvaluationModelConfig`, setting exactly one
-variant.
-"""
+"""Dictionary form of `EvaluationModelConfig`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class EvaluationModelConfigSummary(_SerdeShape):
@@ -7263,7 +7242,10 @@ class EvaluationPrecomputedRetrieveAndGenerateSourceConfig(_SerdeShape):
     """
 
 class EvaluationPrecomputedRetrieveAndGenerateSourceConfigDict(TypedDict, total=False):
-    """Dictionary form of `EvaluationPrecomputedRetrieveAndGenerateSourceConfig`."""
+    """
+    Dictionary form of
+    `EvaluationPrecomputedRetrieveAndGenerateSourceConfig`.
+    """
 
     rag_source_identifier: Required[str]
     """
@@ -7415,10 +7397,7 @@ class EvaluatorModelConfigBedrockEvaluatorModelsDict(TypedDict):
     """
 
 EvaluatorModelConfigDict = Union[EvaluatorModelConfigBedrockEvaluatorModelsDict]
-"""
-Dictionary form of `EvaluatorModelConfig`, setting exactly one
-variant.
-"""
+"""Dictionary form of `EvaluatorModelConfig`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class ExportAutomatedReasoningPolicyVersionInput(_SerdeShape):

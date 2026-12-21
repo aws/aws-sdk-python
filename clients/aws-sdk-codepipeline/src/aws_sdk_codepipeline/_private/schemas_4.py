@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.codepipeline"
 _sm = "smithy.api#input"
 _jI = "jobId"
-_smi = "smithy.api#required"
 _n = "nonce"
 _sV = "smithy.api#enumValue"
 _smit = "smithy.api#output"
@@ -56,6 +55,7 @@ _SPE = "StartPipelineExecution"
 _PAR = "PutActionRevision"
 _sR = "sourceRevisions"
 _rAe = "resourceArn"
+_WEM = "WebhookErrorMessage"
 _WLT = "WebhookLastTriggered"
 _WU = "WebhookUrl"
 _LWIi = "ListWebhookItem"
@@ -163,7 +163,6 @@ _PVi = "PipelineVariable"
 _PVL = "PipelineVariableList"
 _SPEI = "StartPipelineExecutionInput"
 _cRT = "clientRequestToken"
-_sTm = "smithy.api#idempotencyToken"
 _SPEO = "StartPipelineExecutionOutput"
 _DSRE = "DuplicatedStopRequestException"
 _PENSE = "PipelineExecutionNotStoppableException"
@@ -187,11 +186,12 @@ _UPI = "UpdatePipelineInput"
 _UPO = "UpdatePipelineOutput"
 _UP = "UpdatePipeline"
 _C_ = "CodePipeline_20150709"
-_aw = "aws.auth#sigv4"
-_sC = "smithy.protocols#rpcv2Cbor"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
+_sC = "smithy.protocols#rpcv2Cbor"
+
+WEBHOOK_ERROR_MESSAGE: StaticSchema = (3, n0, _WEM, 0)
 
 WEBHOOK_LAST_TRIGGERED: StaticSchema = (4, n0, _WLT, 0)
 
@@ -206,7 +206,7 @@ LIST_WEBHOOK_ITEM: StaticSchema = (
     (
         (lambda: schemas.WEBHOOK_DEFINITION, 1),
         (WEBHOOK_URL, 1),
-        (lambda: schemas.WEBHOOK_ERROR_MESSAGE, 0),
+        (WEBHOOK_ERROR_MESSAGE, 0),
         (lambda: schemas.WEBHOOK_ERROR_CODE, 0),
         (WEBHOOK_LAST_TRIGGERED, 0),
         (lambda: schemas.WEBHOOK_ARN, 0),
@@ -1167,10 +1167,7 @@ CODE_PIPELINE_20150709: StaticSchema = (
     n0,
     _C_,
     {
-        _aw: MappingProxyType({"name": "codepipeline"}),
-        _sC: None,
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "CodePipeline",
                 "arnNamespace": "codepipeline",
@@ -1179,8 +1176,10 @@ CODE_PIPELINE_20150709: StaticSchema = (
                 "endpointPrefix": "codepipeline",
             }
         ),
+        _a_: None,
         _sNm: MappingProxyType(
             {"uri": "http://codepipeline.amazonaws.com/doc/2015-07-09/"}
         ),
+        _sC: None,
     },
 )

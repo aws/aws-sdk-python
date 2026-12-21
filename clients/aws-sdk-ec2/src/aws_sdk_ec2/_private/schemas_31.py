@@ -47,8 +47,6 @@ _aZI = "availabilityZoneId"
 _In = "Instance"
 _II = "InstanceId"
 _iI = "instanceId"
-_AIt = "AttachmentId"
-_aIt = "attachmentId"
 _SGe = "SecurityGroups"
 _IT = "InstanceType"
 _iT = "instanceType"
@@ -74,19 +72,10 @@ _IIP = "IamInstanceProfile"
 _iIP = "iamInstanceProfile"
 _G = "Groups"
 _IIm = "ImageId"
-_NCI = "NetworkCardIndex"
-_EQC = "EnaQueueCount"
-_DI = "DeviceIndex"
-_dI = "deviceIndex"
-_nCI = "networkCardIndex"
 _LUTa = "LastUpdatedTime"
 _lUTa = "lastUpdatedTime"
 _ECI = "EbsCardIndex"
-_DOT = "DeleteOnTermination"
-_dOT = "deleteOnTermination"
 _eCI = "ebsCardIndex"
-_ATtt = "AttachTime"
-_aTtt = "attachTime"
 _At = "Attachment"
 _atta = "attachment"
 _GN = "GroupName"
@@ -109,12 +98,6 @@ _REQUIRED = "REQUIRED"
 _DN = "DnsName"
 _dN = "dnsName"
 _iApd = "ipAddress"
-_HT = "HostnameType"
-_hT = "hostnameType"
-_ERNDAR = "EnableResourceNameDnsARecord"
-_eRNDAR = "enableResourceNameDnsARecord"
-_ERNDAAAAR = "EnableResourceNameDnsAAAARecord"
-_eRNDAAAAR = "enableResourceNameDnsAAAARecord"
 _BDM = "BlockDeviceMapping"
 _Pl = "Placement"
 _KN = "KeyName"
@@ -148,7 +131,6 @@ _iApv = "ipv6Address"
 _GS = "GroupSet"
 _gS = "groupSet"
 _iTnt = "interfaceType"
-_eQC = "enaQueueCount"
 _sSIe = "secondarySubnetId"
 _IASp = "Ipv6AddressSet"
 _iASp = "ipv6AddressSet"
@@ -224,6 +206,7 @@ _tSp = "tpmSupport"
 _SNSr = "SriovNetSupport"
 _BMo = "BootMode"
 _TSp = "TpmSupport"
+_xen = "xen"
 _inv = "invalid"
 _VTi = "VirtualizationType"
 _PDl = "PlatformDetails"
@@ -247,9 +230,6 @@ _LTa = "LaunchTime"
 _lTa = "launchTime"
 _iSnst = "instanceState"
 _IMR = "IncludeManagedResources"
-_PDNOR = "PrivateDnsNameOptionsResponse"
-_ISIA = "InstanceSecondaryInterfaceAttachment"
-_ISIIA = "InstanceSecondaryInterfaceIpv6Address"
 _ISIIAL = "InstanceSecondaryInterfaceIpv6AddressList"
 _ISIPIA = "InstanceSecondaryInterfacePrivateIpAddress"
 _ISIPIAL = "InstanceSecondaryInterfacePrivateIpAddressList"
@@ -465,6 +445,24 @@ _GDMI = "GpuDeviceMemoryInfo"
 _GDN = "GpuDeviceName"
 _Wo = "Workload"
 _WL = "WorkloadsList"
+_GDI = "GpuDeviceInfo"
+_lGC = "logicalGpuCount"
+_gPS = "gpuPartitionSize"
+_Wor = "Workloads"
+_WSo = "WorkloadSet"
+_wS = "workloadSet"
+_GDIL = "GpuDeviceInfoList"
+_tGM = "totalGpuMemory"
+_GIp = "GpuInfo"
+_Gp = "Gpus"
+_gpu = "gpus"
+_TGMIMB = "TotalGpuMemoryInMiB"
+_tGMIMB = "totalGpuMemoryInMiB"
+_HF = "HibernationFlag"
+_ITH = "InstanceTypeHypervisor"
+_NITRO = "NITRO"
+_nit = "nitro"
+_XEN = "XEN"
 _DITOes = "DescribeInstanceTypesOutput"
 _cDITRoma = "com.amazonaws.ec2#DescribeInstanceTypesResult"
 _ITSns = "InstanceTypeSet"
@@ -472,52 +470,13 @@ _iTSns = "instanceTypeSet"
 _DITe = "DescribeInstanceTypes"
 _IIUSL = "InstanceIdUpdateStringList"
 
-PRIVATE_DNS_NAME_OPTIONS_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _PDNOR,
-    0,
-    (_HT, _ERNDAR, _ERNDAAAAR),
-    (
-        (lambda: schemas.HOSTNAME_TYPE, {_aQN: _HT, _sN: _hT}),
-        (lambda: schemas.BOOLEAN, {_aQN: _ERNDAR, _sN: _eRNDAR}),
-        (lambda: schemas.BOOLEAN, {_aQN: _ERNDAAAAR, _sN: _eRNDAAAAR}),
-    ),
-)
-
-INSTANCE_SECONDARY_INTERFACE_ATTACHMENT: StaticSchema = (
-    18,
-    n0,
-    _ISIA,
-    0,
-    (_ATtt, _AIt, _DOT, _DI, _Sta, _NCI, _EQC),
-    (
-        (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _ATtt, _sN: _aTtt}),
-        (lambda: schemas.STRING, {_aQN: _AIt, _sN: _aIt}),
-        (lambda: schemas.BOOLEAN, {_aQN: _DOT, _sN: _dOT}),
-        (lambda: schemas.INTEGER, {_aQN: _DI, _sN: _dI}),
-        (lambda: schemas.ATTACHMENT_STATUS, {_aQN: _Sta, _sN: _sta}),
-        (lambda: schemas.INTEGER, {_aQN: _NCI, _sN: _nCI}),
-        (lambda: schemas.INTEGER, {_aQN: _EQC, _sN: _eQC}),
-    ),
-)
-
-INSTANCE_SECONDARY_INTERFACE_IPV6_ADDRESS: StaticSchema = (
-    18,
-    n0,
-    _ISIIA,
-    0,
-    (_IApv,),
-    ((lambda: schemas.STRING, {_aQN: _IApv, _sN: _iApv}),),
-)
-
 INSTANCE_SECONDARY_INTERFACE_IPV6_ADDRESS_LIST: StaticSchema = (
     16,
     n0,
     _ISIIAL,
     0,
     (_me,),
-    ((INSTANCE_SECONDARY_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
+    ((lambda: schemas.INSTANCE_SECONDARY_INTERFACE_IPV6_ADDRESS, {_sN: _i}),),
 )
 
 INSTANCE_SECONDARY_INTERFACE_PRIVATE_IP_ADDRESS: StaticSchema = (
@@ -545,7 +504,10 @@ INSTANCE_SECONDARY_INTERFACE: StaticSchema = (
     0,
     (_At, _MAa, _SIIe, _OIw, _PIAri, _SDC, _Sta, _SSIe, _SNI, _ITnte, _IAp, _VM),
     (
-        (INSTANCE_SECONDARY_INTERFACE_ATTACHMENT, {_aQN: _At, _sN: _atta}),
+        (
+            lambda: schemas.INSTANCE_SECONDARY_INTERFACE_ATTACHMENT,
+            {_aQN: _At, _sN: _atta},
+        ),
         (lambda: schemas.STRING, {_aQN: _MAa, _sN: _mAa}),
         (lambda: schemas.SECONDARY_INTERFACE_ID, {_aQN: _SIIe, _sN: _sII}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
@@ -680,7 +642,7 @@ INSTANCE: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _PDl, _sN: _pDl}),
         (lambda: schemas.STRING, {_aQN: _UO, _sN: _uO}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _UOUT, _sN: _uOUT}),
-        (PRIVATE_DNS_NAME_OPTIONS_RESPONSE, {_aQN: _PDNO, _sN: _pDNO}),
+        (lambda: schemas.PRIVATE_DNS_NAME_OPTIONS_RESPONSE, {_aQN: _PDNO, _sN: _pDNO}),
         (lambda: schemas.STRING, {_aQN: _IApv, _sN: _iApv}),
         (lambda: schemas.STRING, {_aQN: _TSp, _sN: _tSp}),
         (lambda: schemas.INSTANCE_MAINTENANCE_OPTIONS, {_aQN: _MOa, _sN: _mOa}),
@@ -1567,6 +1529,57 @@ GPU_DEVICE_NAME: StaticSchema = (3, n0, _GDN, 0)
 WORKLOAD: StaticSchema = (3, n0, _Wo, 0)
 
 WORKLOADS_LIST: StaticSchema = (16, n0, _WL, 0, (_me,), ((WORKLOAD, {_sN: _i}),))
+
+GPU_DEVICE_INFO: StaticSchema = (
+    18,
+    n0,
+    _GDI,
+    0,
+    (_N, _Manu, _Cou, _LGC, _GPS, _Wor, _MIe),
+    (
+        (GPU_DEVICE_NAME, {_aQN: _N, _sN: _nam}),
+        (GPU_DEVICE_MANUFACTURER_NAME, {_aQN: _Manu, _sN: _manu}),
+        (GPU_DEVICE_COUNT, {_aQN: _Cou, _sN: _cou}),
+        (LOGICAL_GPU_COUNT, {_aQN: _LGC, _sN: _lGC}),
+        (GPU_PARTITION_SIZE, {_aQN: _GPS, _sN: _gPS}),
+        (WORKLOADS_LIST, {_aQN: _WSo, _sN: _wS}),
+        (GPU_DEVICE_MEMORY_INFO, {_aQN: _MIe, _sN: _mIe}),
+    ),
+)
+
+GPU_DEVICE_INFO_LIST: StaticSchema = (
+    16,
+    n0,
+    _GDIL,
+    0,
+    (_me,),
+    ((GPU_DEVICE_INFO, {_sN: _i}),),
+)
+
+TOTAL_GPU_MEMORY: StaticSchema = (7, n0, _tGM, 0)
+
+GPU_INFO: StaticSchema = (
+    18,
+    n0,
+    _GIp,
+    0,
+    (_Gp, _TGMIMB),
+    (
+        (GPU_DEVICE_INFO_LIST, {_aQN: _Gp, _sN: _gpu}),
+        (TOTAL_GPU_MEMORY, {_aQN: _TGMIMB, _sN: _tGMIMB}),
+    ),
+)
+
+HIBERNATION_FLAG: StaticSchema = (2, n0, _HF, 0)
+
+INSTANCE_TYPE_HYPERVISOR: StaticSchema = (
+    14,
+    n0,
+    _ITH,
+    0,
+    (_NITRO, _XEN),
+    ((-1, {_sV: _nit}), (-1, {_sV: _xen})),
+)
 
 INSTANCE_ID_UPDATE_STRING_LIST: StaticSchema = (
     16,

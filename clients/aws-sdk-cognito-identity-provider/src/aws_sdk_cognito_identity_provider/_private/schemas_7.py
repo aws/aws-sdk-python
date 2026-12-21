@@ -7,7 +7,6 @@ from . import schemas
 
 n0 = "com.amazonaws.cognitoidentityprovider"
 _sV = "smithy.api#enumValue"
-_sm = "smithy.api#required"
 _me = "member"
 _smi = "smithy.api#default"
 _S = "Subject"

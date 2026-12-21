@@ -51,14 +51,15 @@ class STSClient(AwsClient[STSConfig]):
     in the *IAM User Guide*.
 
     Note:
-        As an alternative to using the API, you can use one of the Amazon Web
-        Services SDKs, which consist of libraries and sample code for various
-        programming languages and platforms such as Java, Ruby, .NET, iOS,
-        Android, and others. The SDKs provide a convenient way to create
-        programmatic access to STS. For example, the SDKs can cryptographically
-        sign requests, manage errors, and retry requests automatically. For
-        information about the Amazon Web Services SDKs, see [Tools to Build on
-        Amazon Web Services](http://aws.amazon.com/tools/).
+        As an alternative to using the API, you can use one of the Amazon
+        Web Services SDKs, which consist of libraries and sample code for
+        various programming languages and platforms such as Java, Ruby,
+        .NET, iOS, Android, and others. The SDKs provide a convenient way to
+        create programmatic access to STS. For example, the SDKs can
+        cryptographically sign requests, manage errors, and retry requests
+        automatically. For information about the Amazon Web Services SDKs,
+        see [Tools to Build on Amazon Web
+        Services](http://aws.amazon.com/tools/).
 
     For information about setting up signatures and authorization through
     the API, see [Signing Amazon Web Services API
@@ -133,12 +134,12 @@ class STSClient(AwsClient[STSConfig]):
         plaintext that you use for both inline and managed session policies
         can't exceed 2,048 characters. Passing policies to this operation
         returns new temporary credentials. The resulting session's permissions
-        are the intersection of the role's identity-based policy and the
-        session policies. You can use the role's temporary credentials in
-        subsequent Amazon Web Services API calls to access resources in the
-        account that owns the role. You cannot use session policies to grant
-        more permissions than those allowed by the identity-based policy of the
-        role that is being assumed. For more information, see [Session
+        are the intersection of the role's identity-based policy and the session
+        policies. You can use the role's temporary credentials in subsequent
+        Amazon Web Services API calls to access resources in the account that
+        owns the role. You cannot use session policies to grant more permissions
+        than those allowed by the identity-based policy of the role that is
+        being assumed. For more information, see [Session
         Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session)
         in the *IAM User Guide*.
 
@@ -163,10 +164,9 @@ class STSClient(AwsClient[STSConfig]):
 
         - Attach a policy to the user that allows the user to call `AssumeRole`
           (as long as the role's trust policy trusts the account).
-
         - Add the user as a principal directly in the role's trust policy.
 
-        You can do either because the role's trust policy acts as an IAM
+        You can do either because the role’s trust policy acts as an IAM
         resource-based policy. When a resource-based policy grants access to a
         principal in the same account, no additional identity-based policy is
         required. For more information about trust policies and resource-based
@@ -207,7 +207,7 @@ class STSClient(AwsClient[STSConfig]):
         policy that tests for MFA authentication might look like the following
         example.
 
-        `"Condition": {"Bool": {"aws:MultiFactorAuthPresent": true}}`
+        `\"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": true}}`
 
         For more information, see [Configuring MFA-Protected API
         Access](https://docs.aws.amazon.com/IAM/latest/UserGuide/MFAProtectedAPI.html)
@@ -275,8 +275,8 @@ class STSClient(AwsClient[STSConfig]):
         to Amazon Web Services services.
 
         Note:
-            AssumeRoleWithSAML will not work on IAM Identity Center managed roles.
-            These roles' names start with `AWSReservedSSO_`.
+            AssumeRoleWithSAML will not work on IAM Identity Center managed
+            roles. These roles' names start with `AWSReservedSSO_`.
 
         **Session Duration**
 
@@ -300,15 +300,15 @@ class STSClient(AwsClient[STSConfig]):
 
         Note:
             [Role
-            chaining](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-role-chaining)
-            limits your CLI or Amazon Web Services API role session to a maximum of
-            one hour. When you use the `AssumeRole` API operation to assume a role,
-            you can specify the duration of your role session with the
-            `DurationSeconds` parameter. You can specify a parameter value of up to
-            43200 seconds (12 hours), depending on the maximum session duration
-            setting for your role. However, if you assume a role using role chaining
-            and provide a `DurationSeconds` parameter value greater than one hour,
-            the operation fails.
+        chaining](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-role-chaining)
+            limits your CLI or Amazon Web Services API role session to a maximum
+            of one hour. When you use the `AssumeRole` API operation to assume a
+            role, you can specify the duration of your role session with the
+            `DurationSeconds` parameter. You can specify a parameter value of up
+            to 43200 seconds (12 hours), depending on the maximum session
+            duration setting for your role. However, if you assume a role using
+            role chaining and provide a `DurationSeconds` parameter value
+            greater than one hour, the operation fails.
 
         **Permissions**
 
@@ -325,12 +325,12 @@ class STSClient(AwsClient[STSConfig]):
         plaintext that you use for both inline and managed session policies
         can't exceed 2,048 characters. Passing policies to this operation
         returns new temporary credentials. The resulting session's permissions
-        are the intersection of the role's identity-based policy and the
-        session policies. You can use the role's temporary credentials in
-        subsequent Amazon Web Services API calls to access resources in the
-        account that owns the role. You cannot use session policies to grant
-        more permissions than those allowed by the identity-based policy of the
-        role that is being assumed. For more information, see [Session
+        are the intersection of the role's identity-based policy and the session
+        policies. You can use the role's temporary credentials in subsequent
+        Amazon Web Services API calls to access resources in the account that
+        owns the role. You cannot use session policies to grant more permissions
+        than those allowed by the identity-based policy of the role that is
+        being assumed. For more information, see [Session
         Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session)
         in the *IAM User Guide*.
 
@@ -340,12 +340,12 @@ class STSClient(AwsClient[STSConfig]):
         provider entity for your identity provider.
 
         Warning:
-            Calling `AssumeRoleWithSAML` can result in an entry in your CloudTrail
-            logs. The entry includes the value in the `NameID` element of the SAML
-            assertion. We recommend that you use a `NameIDType` that is not
-            associated with any personally identifiable information (PII). For
-            example, you could instead use the persistent identifier
-            (`urn:oasis:names:tc:SAML:2.0:nameid-format:persistent`).
+            Calling `AssumeRoleWithSAML` can result in an entry in your
+            CloudTrail logs. The entry includes the value in the `NameID`
+            element of the SAML assertion. We recommend that you use a
+            `NameIDType` that is not associated with any personally identifiable
+            information (PII). For example, you could instead use the persistent
+            identifier (`urn:oasis:names:tc:SAML:2.0:nameid-format:persistent`).
 
         **Tags**
 
@@ -356,15 +356,15 @@ class STSClient(AwsClient[STSConfig]):
         STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html)
         in the *IAM User Guide*.
 
-        You can pass up to 50 session tags. The plaintext session tag keys can't
-        exceed 128 characters and the values can't exceed 256 characters. For
+        You can pass up to 50 session tags. The plaintext session tag keys can’t
+        exceed 128 characters and the values can’t exceed 256 characters. For
         these and additional limits, see [IAM and STS Character
         Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
         in the *IAM User Guide*.
 
         You can pass a session tag with the same key as a tag that is attached
-        to the role. When you do, session tags override the role's tags with
-        the same key.
+        to the role. When you do, session tags override the role's tags with the
+        same key.
 
         An administrator must grant you the permissions necessary to pass
         session tags. The administrator can also create granular permissions to
@@ -392,19 +392,16 @@ class STSClient(AwsClient[STSConfig]):
         For more information, see the following resources:
 
         - [About SAML 2.0-based
-          Federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html)
+        Federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html)
           in the *IAM User Guide*.
-
         - [Creating SAML Identity
-          Providers](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml.html)
+        Providers](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml.html)
           in the *IAM User Guide*.
-
         - [Configuring a Relying Party and
-          Claims](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_relying-party.html)
+        Claims](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_saml_relying-party.html)
           in the *IAM User Guide*.
-
         - [Creating a Role for SAML 2.0
-          Federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_saml.html)
+        Federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_saml.html)
           in the *IAM User Guide*.
 
         Args:
@@ -455,16 +452,16 @@ class STSClient(AwsClient[STSConfig]):
         identities](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html).
 
         Note:
-            For mobile applications, we recommend that you use Amazon Cognito. You
-            can use Amazon Cognito with the [Amazon Web Services SDK for iOS
-            Developer Guide](http://aws.amazon.com/sdkforios/) and the [Amazon Web
-            Services SDK for Android Developer
+            For mobile applications, we recommend that you use Amazon Cognito.
+            You can use Amazon Cognito with the [Amazon Web Services SDK for iOS
+            Developer Guide](http://aws.amazon.com/sdkforios/) and the [Amazon
+            Web Services SDK for Android Developer
             Guide](http://aws.amazon.com/sdkforandroid/) to uniquely identify a
-            user. You can also supply the user with a consistent identity throughout
-            the lifetime of an application.
+            user. You can also supply the user with a consistent identity
+            throughout the lifetime of an application.
 
             To learn more about Amazon Cognito, see [Amazon Cognito identity
-            pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html)
+        pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html)
             in *Amazon Cognito Developer Guide*.
 
         Calling `AssumeRoleWithWebIdentity` does not require the use of Amazon
@@ -519,12 +516,12 @@ class STSClient(AwsClient[STSConfig]):
         plaintext that you use for both inline and managed session policies
         can't exceed 2,048 characters. Passing policies to this operation
         returns new temporary credentials. The resulting session's permissions
-        are the intersection of the role's identity-based policy and the
-        session policies. You can use the role's temporary credentials in
-        subsequent Amazon Web Services API calls to access resources in the
-        account that owns the role. You cannot use session policies to grant
-        more permissions than those allowed by the identity-based policy of the
-        role that is being assumed. For more information, see [Session
+        are the intersection of the role's identity-based policy and the session
+        policies. You can use the role's temporary credentials in subsequent
+        Amazon Web Services API calls to access resources in the account that
+        owns the role. You cannot use session policies to grant more permissions
+        than those allowed by the identity-based policy of the role that is
+        being assumed. For more information, see [Session
         Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session)
         in the *IAM User Guide*.
 
@@ -537,8 +534,8 @@ class STSClient(AwsClient[STSConfig]):
         AssumeRoleWithWebIdentity](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html#id_session-tags_adding-assume-role-idp)
         in the *IAM User Guide*.
 
-        You can pass up to 50 session tags. The plaintext session tag keys can't
-        exceed 128 characters and the values can't exceed 256 characters. For
+        You can pass up to 50 session tags. The plaintext session tag keys can’t
+        exceed 128 characters and the values can’t exceed 256 characters. For
         these and additional limits, see [IAM and STS Character
         Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-limits.html#reference_iam-limits-entity-length)
         in the *IAM User Guide*.
@@ -572,21 +569,20 @@ class STSClient(AwsClient[STSConfig]):
         Warning:
             Calling `AssumeRoleWithWebIdentity` can result in an entry in your
             CloudTrail logs. The entry includes the
-            [Subject](http://openid.net/specs/openid-connect-core-1_0.html#Claims)
-            of the provided web identity token. We recommend that you avoid using
-            any personally identifiable information (PII) in this field. For
-            example, you could instead use a GUID or a pairwise identifier, as
-            [suggested in the OIDC
-            specification](http://openid.net/specs/openid-connect-core-1_0.html#SubjectIDTypes).
+        [Subject](http://openid.net/specs/openid-connect-core-1_0.html#Claims)
+            of the provided web identity token. We recommend that you avoid
+            using any personally identifiable information (PII) in this field.
+            For example, you could instead use a GUID or a pairwise identifier,
+            as [suggested in the OIDC
+        specification](http://openid.net/specs/openid-connect-core-1_0.html#SubjectIDTypes).
 
         For more information about how to use OIDC federation and the
         `AssumeRoleWithWebIdentity` API, see the following resources:
 
         - [Using Web Identity Federation API Operations for Mobile
-          Apps](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_manual.html)
+        Apps](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_manual.html)
           and [Federation Through a Web-based Identity
-          Provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html#api_assumerolewithwebidentity).
-
+        Provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html#api_assumerolewithwebidentity).
         - [Amazon Web Services SDK for iOS Developer
           Guide](http://aws.amazon.com/sdkforios/) and [Amazon Web Services SDK
           for Android Developer Guide](http://aws.amazon.com/sdkforandroid/).
@@ -646,9 +642,10 @@ class STSClient(AwsClient[STSConfig]):
         in the *IAM User Guide*.
 
         Note:
-            The STS global endpoint is not supported for AssumeRoot. You must send
-            this request to a Regional STS endpoint. For more information, see
-            [Endpoints](https://docs.aws.amazon.com/STS/latest/APIReference/welcome.html#sts-endpoints).
+            The STS global endpoint is not supported for AssumeRoot. You must
+            send this request to a Regional STS endpoint. For more information,
+            see
+        [Endpoints](https://docs.aws.amazon.com/STS/latest/APIReference/welcome.html#sts-endpoints).
 
         You can track AssumeRoot in CloudTrail logs to determine what actions
         were performed in a session. For more information, see [Track privileged
@@ -720,8 +717,8 @@ class STSClient(AwsClient[STSConfig]):
         Note:
             Only certain Amazon Web Services operations return an encoded
             authorization message. The documentation for an individual operation
-            indicates whether that operation returns an encoded message in addition
-            to returning an HTTP code.
+            indicates whether that operation returns an encoded message in
+            addition to returning an HTTP code.
 
         The message is encoded because the details of the authorization status
         can contain privileged information that the user who requested the
@@ -736,15 +733,11 @@ class STSClient(AwsClient[STSConfig]):
         - Whether the request was denied due to an explicit deny or due to the
           absence of an explicit allow. For more information, see [Determining
           Whether a Request is Allowed or
-          Denied](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-denyallow)
+        Denied](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html#policy-eval-denyallow)
           in the *IAM User Guide*.
-
         - The principal who made the request.
-
         - The requested action.
-
         - The requested resource.
-
         - The values of condition keys in the context of the user's request.
 
         Args:
@@ -859,12 +852,12 @@ class STSClient(AwsClient[STSConfig]):
 
         Note:
             No permissions are required to perform this operation. If an
-            administrator attaches a policy to your identity that explicitly denies
-            access to the `sts:GetCallerIdentity` action, you can still perform this
-            operation. Permissions are not required because the same information is
-            returned when access is denied. To view an example response, see [I Am
-            Not Authorized to Perform:
-            iam:DeleteVirtualMFADevice](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_access-denied-delete-mfa)
+            administrator attaches a policy to your identity that explicitly
+            denies access to the `sts:GetCallerIdentity` action, you can still
+            perform this operation. Permissions are not required because the
+            same information is returned when access is denied. To view an
+            example response, see [I Am Not Authorized to Perform:
+        iam:DeleteVirtualMFADevice](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_access-denied-delete-mfa)
             in the *IAM User Guide*.
 
         Args:
@@ -946,8 +939,9 @@ class STSClient(AwsClient[STSConfig]):
         Private CA in that account.
 
         Note:
-            The `GetCertificate` API is not available on the STS global endpoint.
-            Send requests to an STS endpoint in an Amazon Web Services Region.
+            The `GetCertificate` API is not available on the STS global
+            endpoint. Send requests to an STS endpoint in an Amazon Web Services
+            Region.
 
         Args:
             plugins:
@@ -1059,13 +1053,14 @@ class STSClient(AwsClient[STSConfig]):
         in the *IAM User Guide*.
 
         Note:
-            You can create a mobile-based or browser-based app that can authenticate
-            users using a web identity provider like Login with Amazon, Facebook,
-            Google, or an OpenID Connect-compatible identity provider. In this case,
-            we recommend that you use [Amazon
-            Cognito](http://aws.amazon.com/cognito/) or `AssumeRoleWithWebIdentity`.
-            For more information, see [Federation Through a Web-based Identity
-            Provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html#api_assumerolewithwebidentity)
+            You can create a mobile-based or browser-based app that can
+            authenticate users using a web identity provider like Login with
+            Amazon, Facebook, Google, or an OpenID Connect-compatible identity
+            provider. In this case, we recommend that you use [Amazon
+            Cognito](http://aws.amazon.com/cognito/) or
+            `AssumeRoleWithWebIdentity`. For more information, see [Federation
+            Through a Web-based Identity
+        Provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html#api_assumerolewithwebidentity)
             in the *IAM User Guide*.
 
         **Session duration**
@@ -1083,7 +1078,6 @@ class STSClient(AwsClient[STSConfig]):
 
         - You cannot call any IAM operations using the CLI or the Amazon Web
           Services API. This limitation does not apply to console sessions.
-
         - You cannot call any STS operations except `GetCallerIdentity`,
           `GetScopedCredentials`, or `GetDelegatedAccessToken`.
 
@@ -1109,7 +1103,7 @@ class STSClient(AwsClient[STSConfig]):
         Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session)
         in the *IAM User Guide*. For information about using
         `GetFederationToken` to create temporary security credentials, see
-        [GetFederationToken---Federation Through a Custom Identity
+        [GetFederationToken—Federation Through a Custom Identity
         Broker](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html#api_getfederationtoken).
 
         You can use the credentials to access a resource that has a
@@ -1127,13 +1121,14 @@ class STSClient(AwsClient[STSConfig]):
         in the *IAM User Guide*.
 
         Note:
-            You can create a mobile-based or browser-based app that can authenticate
-            users using a web identity provider like Login with Amazon, Facebook,
-            Google, or an OpenID Connect-compatible identity provider. In this case,
-            we recommend that you use [Amazon
-            Cognito](http://aws.amazon.com/cognito/) or `AssumeRoleWithWebIdentity`.
-            For more information, see [Federation Through a Web-based Identity
-            Provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html#api_assumerolewithwebidentity)
+            You can create a mobile-based or browser-based app that can
+            authenticate users using a web identity provider like Login with
+            Amazon, Facebook, Google, or an OpenID Connect-compatible identity
+            provider. In this case, we recommend that you use [Amazon
+            Cognito](http://aws.amazon.com/cognito/) or
+            `AssumeRoleWithWebIdentity`. For more information, see [Federation
+            Through a Web-based Identity
+        Provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html#api_assumerolewithwebidentity)
             in the *IAM User Guide*.
 
         An administrator must grant you the permissions necessary to pass
@@ -1143,7 +1138,7 @@ class STSClient(AwsClient[STSConfig]):
         Control](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html)
         in the *IAM User Guide*.
 
-        Tag key--value pairs are not case sensitive, but case is preserved. This
+        Tag key–value pairs are not case sensitive, but case is preserved. This
         means that you cannot have separate `Department` and `department` tag
         keys. Assume that the user that you are federating has the
         `Department`=`Marketing` tag and you pass the `department`=`engineering`
@@ -1277,10 +1272,11 @@ class STSClient(AwsClient[STSConfig]):
 
         Note:
             No permissions are required for users to perform this operation. The
-            purpose of the `sts:GetSessionToken` operation is to authenticate the
-            user using MFA. You cannot use policies to control authentication
-            operations. For more information, see [Permissions for
-            GetSessionToken](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_getsessiontoken.html)
+            purpose of the `sts:GetSessionToken` operation is to authenticate
+            the user using MFA. You cannot use policies to control
+            authentication operations. For more information, see [Permissions
+            for
+        GetSessionToken](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_getsessiontoken.html)
             in the *IAM User Guide*.
 
         **Session Duration**
@@ -1302,7 +1298,6 @@ class STSClient(AwsClient[STSConfig]):
 
         - You cannot call any IAM API operations unless MFA authentication
           information is included in the request.
-
         - You cannot call any STS API *except* `AssumeRole`,
           `GetCallerIdentity`, `GetScopedCredentials`, `GetWebIdentityToken`, or
           `GetDelegatedAccessToken`.
@@ -1314,12 +1309,12 @@ class STSClient(AwsClient[STSConfig]):
 
         Note:
             Although it is possible to call `GetSessionToken` using the security
-            credentials of an Amazon Web Services account root user rather than an
-            IAM user, we do not recommend it. If `GetSessionToken` is called using
-            root user credentials, the temporary credentials have root user
-            permissions. For more information, see [Safeguard your root user
-            credentials and don't use them for everyday
-            tasks](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#lock-away-credentials)
+            credentials of an Amazon Web Services account root user rather than
+            an IAM user, we do not recommend it. If `GetSessionToken` is called
+            using root user credentials, the temporary credentials have root
+            user permissions. For more information, see [Safeguard your root
+            user credentials and don't use them for everyday
+        tasks](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#lock-away-credentials)
             in the *IAM User Guide*
 
         For more information about using `GetSessionToken` to create temporary
@@ -1382,8 +1377,8 @@ class STSClient(AwsClient[STSConfig]):
 
         You can get the trust bundles for a provider that your account owns. For
         a provider that an organization owns, you can get its trust bundles from
-        any account in that organization. If you specify a provider that
-        doesn't exist or that is outside that scope, the request fails with
+        any account in that organization. If you specify a provider that doesn't
+        exist or that is outside that scope, the request fails with
         `ResourceNotFoundException`.
 
         You can call `GetTrustBundles` with long-term or temporary credentials.
@@ -1391,8 +1386,9 @@ class STSClient(AwsClient[STSConfig]):
         action doesn't support resource-level permissions.
 
         Note:
-            The `GetTrustBundles` API is not available on the STS global endpoint.
-            Send requests to an STS endpoint in an Amazon Web Services Region.
+            The `GetTrustBundles` API is not available on the STS global
+            endpoint. Send requests to an STS endpoint in an Amazon Web Services
+            Region.
 
         Args:
             plugins:
@@ -1543,9 +1539,8 @@ class STSClient(AwsClient[STSConfig]):
         attestation policy, and that policy allows the calling service to issue
         it for the attested values. The attestation policy sees each attested
         value as a condition key whose name begins with
-        `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the
-        request, or the template doesn't exist, the request fails with
-        `AccessDenied`.
+        `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the request,
+        or the template doesn't exist, the request fails with `AccessDenied`.
 
         A context can be redeemed only by the service that requested it, with
         the same source account and source ARN, only for the role in
@@ -1556,8 +1551,9 @@ class STSClient(AwsClient[STSConfig]):
 
         Note:
             The `IssueWorkloadIdentityContext` API is not available on the STS
-            global endpoint or in every partition. Send requests to an STS endpoint
-            in an Amazon Web Services Region where the API is available.
+            global endpoint or in every partition. Send requests to an STS
+            endpoint in an Amazon Web Services Region where the API is
+            available.
 
         Args:
             plugins:

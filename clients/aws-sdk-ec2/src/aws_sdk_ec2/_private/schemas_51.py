@@ -62,7 +62,6 @@ _Des = "Description"
 _COIP = "CustomerOwnedIpv4Pool"
 _desc = "description"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _SIn = "SnapshotId"
 _VAII = "VerifiedAccessInstanceId"
@@ -439,7 +438,7 @@ MODIFY_SPOT_FLEET_REQUEST_INPUT: StaticSchema = (
         (lambda: schemas.STRING, 0),
         (
             lambda: schemas.SPOT_FLEET_REQUEST_ID,
-            {_aQN: _SFRI, _sN: _sFRI, _sO: None, _smi: None},
+            {_aQN: _SFRI, _sO: None, _sN: _sFRI, _smi: None},
         ),
         (lambda: schemas.INTEGER, {_aQN: _TCar, _sN: _tCar}),
         (lambda: schemas.EXCESS_CAPACITY_TERMINATION_POLICY, {_aQN: _ECTP, _sN: _eCTP}),
@@ -486,7 +485,7 @@ MODIFY_SUBNET_ATTRIBUTE_INPUT: StaticSchema = (
     (
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
-        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI, _sO: None, _smi: None}),
+        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sO: None, _sN: _sI, _smi: None}),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),
         (lambda: schemas.COIP_POOL_ID, 0),
         (lambda: schemas.ATTRIBUTE_BOOLEAN_VALUE, 0),

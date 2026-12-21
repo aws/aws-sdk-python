@@ -16,10 +16,10 @@ _V = "Value"
 _m = "member"
 _s = "smithy.api#input"
 _sm = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smi = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _sO = "smithy.api#clientOptional"
 _smit = "smithy.api#required"
@@ -38,7 +38,6 @@ _LRI = "LogicalResourceId"
 _PRI = "PhysicalResourceId"
 _SRDS = "StackResourceDriftStatus"
 _RT = "ResourceType"
-_Ac = "Action"
 _TT = "TargetType"
 _IPn = "InvocationPoint"
 _FM = "FailureMode"
@@ -66,7 +65,6 @@ _OI = "OperationId"
 _OUIr = "OrganizationalUnitIds"
 _SSN = "StackSetName"
 _OP = "OperationPreferences"
-_sT = "smithy.api#idempotencyToken"
 _NT = "NextToken"
 _HSR = "HookStatusReason"
 _ST = "StartTime"
@@ -84,12 +82,8 @@ _PDro = "PropertyDifferences"
 _EN = "ExportName"
 _LRIo = "LogicalResourceIds"
 _HRI = "HookResultId"
-_HTo = "HookTarget"
-_TTN = "TargetTypeName"
 _TI = "TargetId"
-_HTAo = "HookTypeArn"
 _IAn = "InvokedAt"
-_HRNFE = "HookResultNotFoundException"
 _GSPI = "GetStackPolicyInput"
 _GSPO = "GetStackPolicyOutput"
 _GSP = "GetStackPolicy"
@@ -199,37 +193,9 @@ _LRS = "ListResourceScans"
 _LSIRDI = "ListStackInstanceResourceDriftsInput"
 _SIRDS = "StackInstanceResourceDriftStatuses"
 _SIRDSt = "StackInstanceResourceDriftsSummary"
+_SIRDSta = "StackInstanceResourceDriftsSummaries"
 _LSIRDO = "ListStackInstanceResourceDriftsOutput"
 _LSIRD = "ListStackInstanceResourceDrifts"
-
-HOOK_TARGET: StaticSchema = (
-    18,
-    n0,
-    _HTo,
-    0,
-    (_TT, _TTN, _TI, _Ac),
-    (
-        (lambda: schemas.HOOK_TARGET_TYPE, {_sO: None, _smit: None}),
-        (lambda: schemas.HOOK_TARGET_TYPE_NAME, {_sO: None, _smit: None}),
-        (lambda: schemas.HOOK_TARGET_ID, {_sO: None, _smit: None}),
-        (lambda: schemas.HOOK_TARGET_ACTION, {_sO: None, _smit: None}),
-    ),
-)
-
-HOOK_TYPE_ARN: StaticSchema = (3, n0, _HTAo, 0)
-
-HOOK_RESULT_NOT_FOUND_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _HRNFE,
-    {
-        _smi: _c,
-        _sE: 404,
-        _aQE: MappingProxyType({"code": "HookResultNotFound", "httpResponseCode": 404}),
-    },
-    (_M,),
-    ((lambda: schemas.ERROR_MESSAGE, 0),),
-)
 
 GET_STACK_POLICY_INPUT: StaticSchema = (
     18,
@@ -492,11 +458,11 @@ TYPE_POLICY_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _TPNFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "TypePolicyNotFoundException", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -555,11 +521,11 @@ STACK_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _SNFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "StackNotFoundException", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -724,7 +690,7 @@ LIST_HOOK_RESULTS_INPUT: StaticSchema = (
     (
         (LIST_HOOK_RESULTS_TARGET_TYPE, 0),
         (HOOK_RESULT_ID, 0),
-        (HOOK_TYPE_ARN, 0),
+        (lambda: schemas.HOOK_TYPE_ARN, 0),
         (lambda: schemas.HOOK_STATUS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
         (HOOK_CATEGORY, 0),
@@ -752,7 +718,7 @@ LIST_HOOK_RESULTS: StaticOperationSchema = (
     0,
     LIST_HOOK_RESULTS_INPUT,
     LIST_HOOK_RESULTS_OUTPUT,
-    (HOOK_RESULT_NOT_FOUND_EXCEPTION,),
+    (lambda: schemas.HOOK_RESULT_NOT_FOUND_EXCEPTION,),
 )
 
 HOOK_RESULT_SUMMARY: StaticSchema = (
@@ -773,7 +739,7 @@ HOOK_RESULT_SUMMARY: StaticSchema = (
         (lambda: schemas.TIMESTAMP, 0),
         (LIST_HOOK_RESULTS_TARGET_TYPE, 0),
         (HOOK_RESULT_ID, 0),
-        (HOOK_TYPE_ARN, 0),
+        (lambda: schemas.HOOK_TYPE_ARN, 0),
         (HOOK_RESULT_ID, 0),
         (HOOK_CATEGORY, 0),
     ),
@@ -1050,7 +1016,7 @@ LIST_STACK_INSTANCE_RESOURCE_DRIFTS_OUTPUT: StaticSchema = (
     {_sm: None},
     (_Su, _NT),
     (
-        (lambda: schemas.STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARIES, 0),
+        (lambda: STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARIES, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -1085,4 +1051,13 @@ STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARY: StaticSchema = (
         (lambda: schemas.STACK_RESOURCE_DRIFT_STATUS, {_sO: None, _smit: None}),
         (lambda: schemas.TIMESTAMP, {_sO: None, _smit: None}),
     ),
+)
+
+STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _SIRDSta,
+    0,
+    (_m,),
+    ((STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARY, 0),),
 )

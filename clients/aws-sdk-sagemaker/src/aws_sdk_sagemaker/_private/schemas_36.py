@@ -216,6 +216,9 @@ _MASonit = "MonitoringAlertSummaries"
 _PJ = "ProcessingJob"
 _TJra = "TransformJob"
 _PPi = "PipelineParameters"
+_TJSrans = "TransformJobSummaries"
+_TCKri = "TrialComponentKey256"
+_LTCK = "ListTrialComponentKey256"
 _STCB = "SortTrialComponentsBy"
 _LTCI = "ListTrialComponentsInput"
 _cLTCR = "com.amazonaws.sagemaker#ListTrialComponentsRequest"
@@ -316,6 +319,26 @@ _cPEPR = "com.amazonaws.sagemaker#PutEndpointPolicyRequest"
 _PEPO = "PutEndpointPolicyOutput"
 _cPEPRo = "com.amazonaws.sagemaker#PutEndpointPolicyResponse"
 _PEP = "PutEndpointPolicy"
+
+TRANSFORM_JOB_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _TJSrans,
+    0,
+    (_me,),
+    ((lambda: schemas.TRANSFORM_JOB_SUMMARY, 0),),
+)
+
+TRIAL_COMPONENT_KEY256: StaticSchema = (3, n0, _TCKri, 0)
+
+LIST_TRIAL_COMPONENT_KEY256: StaticSchema = (
+    16,
+    n0,
+    _LTCK,
+    0,
+    (_me,),
+    ((TRIAL_COMPONENT_KEY256, 0),),
+)
 
 SORT_TRIAL_COMPONENTS_BY: StaticSchema = (
     14,

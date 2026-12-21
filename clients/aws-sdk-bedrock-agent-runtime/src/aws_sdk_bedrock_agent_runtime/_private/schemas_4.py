@@ -9,12 +9,10 @@ from . import schemas
 
 n0 = "com.amazonaws.bedrockagentruntime"
 _sV = "smithy.api#enumValue"
-_sm = "smithy.api#sensitive"
 _t = "type"
 _me = "member"
 _co = "content"
 _te = "text"
-_smi = "smithy.api#required"
 _so = "source"
 _TEXT = "TEXT"
 _dI = "documentId"
@@ -36,12 +34,10 @@ _dFE = "dependencyFailedException"
 _bGE = "badGatewayException"
 _sSI = "smithy.synthetic#originalShapeId"
 _smithy = "smithy.api#output"
-_sP = "smithy.api#httpPayload"
 _KB = "KNOWLEDGE_BASE"
 _kBI = "knowledgeBaseId"
 _tra = "trace"
 _smithya = "smithy.api#input"
-_sLm = "smithy.api#httpLabel"
 _dSI = "dataSourceId"
 _uC = "userContext"
 _smithyap = "smithy.api#http"
@@ -69,6 +65,9 @@ _eCx = "executionChain"
 _iFN = "inputFieldName"
 _ne = "next"
 _fOE = "flowOutputEvent"
+_FESlo = "FlowExecutionSummaries"
+_FEN = "FlowExecutionName"
+_FIC = "FlowInputContent"
 _FIl = "FlowInput"
 _nON = "nodeOutputName"
 _nIN = "nodeInputName"
@@ -239,6 +238,19 @@ _Mes = "Messages"
 _CH = "ConversationHistory"
 _mes = "messages"
 
+FLOW_EXECUTION_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _FESlo,
+    0,
+    (_me,),
+    ((lambda: schemas.FLOW_EXECUTION_SUMMARY, 0),),
+)
+
+FLOW_EXECUTION_NAME: StaticSchema = (3, n0, _FEN, 0)
+
+FLOW_INPUT_CONTENT: StaticSchema = (19, n0, _FIC, 4, (_doc,), ((13, 0),))
+
 FLOW_INPUT: StaticSchema = (
     18,
     n0,
@@ -248,7 +260,7 @@ FLOW_INPUT: StaticSchema = (
     (
         (lambda: schemas.NODE_NAME, 1),
         (lambda: schemas.NODE_OUTPUT_NAME, 0),
-        (lambda: schemas.FLOW_INPUT_CONTENT, 1),
+        (FLOW_INPUT_CONTENT, 1),
         (lambda: schemas.NODE_INPUT_NAME, 0),
     ),
 )
@@ -291,7 +303,7 @@ START_FLOW_EXECUTION_INPUT: StaticSchema = (
     (
         (lambda: schemas.FLOW_IDENTIFIER, 9),
         (lambda: schemas.FLOW_ALIAS_IDENTIFIER, 9),
-        (lambda: schemas.FLOW_EXECUTION_NAME, 0),
+        (FLOW_EXECUTION_NAME, 0),
         (FLOW_INPUTS, 1),
         (MODEL_PERFORMANCE_CONFIGURATION, 0),
     ),

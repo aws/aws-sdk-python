@@ -13,7 +13,6 @@ _m = "member"
 _C = "Condition"
 _E = "Expression"
 _CI = "CatalogId"
-_s = "smithy.api#required"
 _N = "Name"
 _TCI = "TableCatalogId"
 _DN = "DatabaseName"
@@ -43,7 +42,6 @@ _U = "Uri"
 _ET = "ETag"
 _S = "Size"
 _PV = "PartitionValues"
-_RAo = "RoleArn"
 _DSu = "DurationSeconds"
 _Ex = "Expiration"
 _ASTVL = "AuthorizedSessionTagValueList"
@@ -56,19 +54,9 @@ _De = "Description"
 _ACt = "AttachmentColumns"
 _O = "Objects"
 _RS = "ResourceShare"
-_LMT = "LastModifiedTimestamp"
-_VSer = "VerificationStatus"
-_VERIFIED = "VERIFIED"
-_VF = "VERIFICATION_FAILED"
-_NV = "NOT_VERIFIED"
-_RI = "ResourceInfo"
-_LM = "LastModified"
-_WF = "WithFederation"
-_HAE = "HybridAccessEnabled"
-_WPA = "WithPrivilegedAccess"
-_EROA = "ExpectedResourceOwnerAccount"
 _DTI = "DescribeTransactionInput"
 _cDTR = "com.amazonaws.lakeformation#DescribeTransactionRequest"
+_Ti = "Timestamp"
 _TDr = "TransactionDescription"
 _TST = "TransactionStartTime"
 _TET = "TransactionEndTime"
@@ -174,6 +162,7 @@ _cGQSRo = "com.amazonaws.lakeformation#GetQueryStateResponse"
 _Sta = "State"
 _GQS = "GetQueryState"
 _smithya = "smithy.api#endpoint"
+_EE = "ExpiredException"
 _GQSRQISe = "GetQueryStatisticsRequestQueryIdString"
 _GQSIe = "GetQueryStatisticsInput"
 _cGQSRom = "com.amazonaws.lakeformation#GetQueryStatisticsRequest"
@@ -196,6 +185,8 @@ _GQSOe = "GetQueryStatisticsOutput"
 _cGQSRoma = "com.amazonaws.lakeformation#GetQueryStatisticsResponse"
 _QST = "QuerySubmissionTime"
 _SNRYE = "StatisticsNotReadyYetException"
+_TEh = "ThrottledException"
+_smithyap = "smithy.api#retryable"
 _GQSe = "GetQueryStatistics"
 _BN = "BooleanNullable"
 _GRLFTI = "GetResourceLFTagsInput"
@@ -234,35 +225,11 @@ _GTOO = "GetTableObjectsOutput"
 _cGTORo = "com.amazonaws.lakeformation#GetTableObjectsResponse"
 _GTO = "GetTableObjects"
 _CE = "ConflictException"
-
-LAST_MODIFIED_TIMESTAMP: StaticSchema = (4, n0, _LMT, 0)
-
-VERIFICATION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _VSer,
-    0,
-    (_VERIFIED, _VF, _NV),
-    ((-1, {_sV: _VERIFIED}), (-1, {_sV: _VF}), (-1, {_sV: _NV})),
-)
-
-RESOURCE_INFO: StaticSchema = (
-    18,
-    n0,
-    _RI,
-    0,
-    (_RA, _RAo, _LM, _WF, _HAE, _WPA, _VSer, _EROA),
-    (
-        (lambda: schemas.RESOURCE_ARN_STRING, 0),
-        (lambda: schemas.IAM_ROLE_ARN, 0),
-        (LAST_MODIFIED_TIMESTAMP, 0),
-        (lambda: schemas.NULLABLE_BOOLEAN, 0),
-        (lambda: schemas.NULLABLE_BOOLEAN, 0),
-        (lambda: schemas.NULLABLE_BOOLEAN, 0),
-        (VERIFICATION_STATUS, 0),
-        (lambda: schemas.ACCOUNT_ID_STRING, 0),
-    ),
-)
+_CS = "CredentialsScope"
+_READ = "READ"
+_READWRITE = "READWRITE"
+_PSat = "PathString"
+_QIS = "QueryIdString"
 
 DESCRIBE_TRANSACTION_INPUT: StaticSchema = (
     18,
@@ -301,6 +268,8 @@ DESCRIBE_TRANSACTION: StaticOperationSchema = (
     ),
 )
 
+TIMESTAMP: StaticSchema = (4, n0, _Ti, 0)
+
 TRANSACTION_DESCRIPTION: StaticSchema = (
     18,
     n0,
@@ -310,8 +279,8 @@ TRANSACTION_DESCRIPTION: StaticSchema = (
     (
         (lambda: schemas.TRANSACTION_ID_STRING, 0),
         (lambda: schemas.TRANSACTION_STATUS, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
+        (TIMESTAMP, 0),
+        (TIMESTAMP, 0),
     ),
 )
 
@@ -655,7 +624,7 @@ PRINCIPAL_RESOURCE_PERMISSIONS: StaticSchema = (
         (lambda: schemas.PERMISSION_LIST, 0),
         (lambda: schemas.PERMISSION_LIST, 0),
         (DETAILS_MAP, 0),
-        (LAST_MODIFIED_TIMESTAMP, 0),
+        (lambda: schemas.LAST_MODIFIED_TIMESTAMP, 0),
         (lambda: schemas.NAME_STRING, 0),
     ),
 )
@@ -857,6 +826,15 @@ QUERY_STATE_STRING: StaticSchema = (
     ),
 )
 
+EXPIRED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _EE,
+    {_smi: _c, _sE: 410},
+    (_M,),
+    ((lambda: schemas.MESSAGE_STRING, 0),),
+)
+
 GET_QUERY_STATISTICS_REQUEST_QUERY_ID_STRING: StaticSchema = (3, n0, _GQSRQISe, 0)
 
 GET_QUERY_STATISTICS_INPUT: StaticSchema = (
@@ -895,11 +873,11 @@ GET_QUERY_STATISTICS: StaticOperationSchema = (
     GET_QUERY_STATISTICS_OUTPUT,
     (
         lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.EXPIRED_EXCEPTION,
+        EXPIRED_EXCEPTION,
         lambda: schemas.INTERNAL_SERVICE_EXCEPTION,
         lambda: schemas.INVALID_INPUT_EXCEPTION,
         lambda: STATISTICS_NOT_READY_YET_EXCEPTION,
-        lambda: schemas.THROTTLED_EXCEPTION,
+        lambda: THROTTLED_EXCEPTION,
     ),
 )
 
@@ -943,6 +921,15 @@ STATISTICS_NOT_READY_YET_EXCEPTION: StaticSchema = (
     n0,
     _SNRYE,
     {_smi: _c, _sE: 420},
+    (_M,),
+    ((lambda: schemas.MESSAGE_STRING, 0),),
+)
+
+THROTTLED_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _TEh,
+    {_smi: _c, _sE: 429, _smithyap: MappingProxyType({"throttling": True})},
     (_M,),
     ((lambda: schemas.MESSAGE_STRING, 0),),
 )
@@ -1092,7 +1079,7 @@ GET_TABLE_OBJECTS_INPUT: StaticSchema = (
         (lambda: schemas.NAME_STRING, 1),
         (lambda: schemas.NAME_STRING, 1),
         (lambda: schemas.TRANSACTION_ID_STRING, 0),
-        (lambda: schemas.TIMESTAMP, 0),
+        (TIMESTAMP, 0),
         (lambda: schemas.PREDICATE_STRING, 0),
         (PAGE_SIZE, 0),
         (TOKEN_STRING, 0),
@@ -1171,3 +1158,16 @@ CONFLICT_EXCEPTION: StaticSchema = (
     (_M,),
     ((lambda: schemas.MESSAGE_STRING, 0),),
 )
+
+CREDENTIALS_SCOPE: StaticSchema = (
+    14,
+    n0,
+    _CS,
+    0,
+    (_READ, _READWRITE),
+    ((-1, {_sV: _READ}), (-1, {_sV: _READWRITE})),
+)
+
+PATH_STRING: StaticSchema = (3, n0, _PSat, 0)
+
+QUERY_ID_STRING: StaticSchema = (3, n0, _QIS, 0)

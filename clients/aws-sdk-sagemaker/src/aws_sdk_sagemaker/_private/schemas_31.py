@@ -14,6 +14,7 @@ _me = "member"
 _S = "Status"
 _SU = "SourceUri"
 _ST = "SourceType"
+_SI = "SourceId"
 _AT = "ActionType"
 _CT = "CreationTime"
 _LMT = "LastModifiedTime"
@@ -26,7 +27,11 @@ _SAo = "SourceArn"
 _DA = "DestinationArn"
 _ATs = "AssociationType"
 _smi = "smithy.api#output"
+_DAa = "DatasetArn"
+_ECA = "EvalCriteriaArn"
 _CN = "CriterionName"
+_Met = "Metrics"
+_RAe = "RecordedAt"
 _LA = "LeaderboardArn"
 _DN = "DisplayName"
 _L = "Labels"
@@ -57,6 +62,7 @@ _ASCENDING = "ASCENDING"
 _As = "Ascending"
 _DESCENDING = "DESCENDING"
 _Des = "Descending"
+_OPu = "OutputParameters"
 _RT = "ResourceType"
 _CRSap = "CapacityReservationSummaries"
 _OI = "OperationId"
@@ -75,8 +81,11 @@ _Alia = "Alias"
 _LGAi = "LineageGroupArn"
 _Art = "Artifact"
 _LGN = "LineageGroupName"
-_String___ = "String3072"
-_CA__ = "CLUSTER_ARN"
+_LJSL = "LabelingJobSummaryList"
+_LSM = "LambdaStepMetadata"
+_LCER = "LeaderboardCandidateEvaluationResult"
+_LCERL = "LeaderboardCandidateEvaluationResultList"
+_LCF = "LeaderboardCandidateFilters"
 _LCS = "LeaderboardCandidateSummary"
 _LCSL = "LeaderboardCandidateSummaryList"
 _LMRe = "LeaderboardMaxResults"
@@ -256,15 +265,59 @@ _cLCJR = "com.amazonaws.sagemaker#ListCompilationJobsRequest"
 _LCJO = "ListCompilationJobsOutput"
 _cLCJRo = "com.amazonaws.sagemaker#ListCompilationJobsResponse"
 _LCJ = "ListCompilationJobs"
-_SQB = "SortQuotaBy"
-_LCQI = "ListComputeQuotasInput"
-_cLCQR = "com.amazonaws.sagemaker#ListComputeQuotasRequest"
-_LCQO = "ListComputeQuotasOutput"
-_cLCQRo = "com.amazonaws.sagemaker#ListComputeQuotasResponse"
-_CQSo = "ComputeQuotaSummaries"
-_LCQ = "ListComputeQuotas"
 
-STRING3072: StaticSchema = (3, n0, _String___, 0)
+LABELING_JOB_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _LJSL,
+    0,
+    (_me,),
+    ((lambda: schemas.LABELING_JOB_SUMMARY, 0),),
+)
+
+LAMBDA_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _LSM,
+    0,
+    (_Ar, _OPu),
+    ((lambda: schemas.STRING256, 0), (lambda: schemas.OUTPUT_PARAMETER_LIST, 0)),
+)
+
+LEADERBOARD_CANDIDATE_EVALUATION_RESULT: StaticSchema = (
+    18,
+    n0,
+    _LCER,
+    0,
+    (_CN, _Met, _SI, _RAe),
+    (
+        (lambda: schemas.LEADERBOARD_CRITERION_NAME, 0),
+        (lambda: schemas.LEADERBOARD_METRIC_MAP, 0),
+        (lambda: schemas.LEADERBOARD_SOURCE_ID, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+LEADERBOARD_CANDIDATE_EVALUATION_RESULT_LIST: StaticSchema = (
+    16,
+    n0,
+    _LCERL,
+    0,
+    (_me,),
+    ((LEADERBOARD_CANDIDATE_EVALUATION_RESULT, 0),),
+)
+
+LEADERBOARD_CANDIDATE_FILTERS: StaticSchema = (
+    18,
+    n0,
+    _LCF,
+    0,
+    (_DAa, _ECA),
+    (
+        (lambda: schemas.LEADERBOARD_DATASET_ARN, 0),
+        (lambda: schemas.LEADERBOARD_EVAL_CRITERIA_ARN, 0),
+    ),
+)
 
 LEADERBOARD_CANDIDATE_SUMMARY: StaticSchema = (
     18,
@@ -277,7 +330,7 @@ LEADERBOARD_CANDIDATE_SUMMARY: StaticSchema = (
         (lambda: schemas.LEADERBOARD_CANDIDATE_DISPLAY_NAME, 0),
         (lambda: schemas.LEADERBOARD_LABEL_MAP, 0),
         (lambda: schemas.LEADERBOARD_CANDIDATE_CONFIG, 0),
-        (lambda: schemas.LEADERBOARD_CANDIDATE_EVALUATION_RESULT_LIST, 0),
+        (LEADERBOARD_CANDIDATE_EVALUATION_RESULT_LIST, 0),
     ),
 )
 
@@ -898,7 +951,7 @@ LIST_CANDIDATES_INPUT: StaticSchema = (
     (_LA, _Filte, _SBo, _SMo, _SOo, _MRa, _NTe),
     (
         (lambda: schemas.LEADERBOARD_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.LEADERBOARD_CANDIDATE_FILTERS, 0),
+        (LEADERBOARD_CANDIDATE_FILTERS, 0),
         (LEADERBOARD_SORT_BY, 0),
         (LEADERBOARD_SORT_METRIC, 0),
         (LEADERBOARD_SORT_ORDER, 0),
@@ -1370,53 +1423,6 @@ LIST_COMPILATION_JOBS: StaticOperationSchema = (
     0,
     LIST_COMPILATION_JOBS_INPUT,
     LIST_COMPILATION_JOBS_OUTPUT,
-    (),
-)
-
-SORT_QUOTA_BY: StaticSchema = (
-    14,
-    n0,
-    _SQB,
-    0,
-    (_NAME, _CT__, _STATUS, _CA__),
-    ((-1, {_sV: _Na}), (-1, {_sV: _CT}), (-1, {_sV: _S}), (-1, {_sV: _CA})),
-)
-
-LIST_COMPUTE_QUOTAS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCQI,
-    {_sSI: _cLCQR, _sm: None},
-    (_CAreated, _CBr, _NCa, _S, _CA, _SBo, _SOo, _NTe, _MRa),
-    (
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.ENTITY_NAME, 0),
-        (lambda: schemas.SCHEDULER_RESOURCE_STATUS, 0),
-        (lambda: schemas.CLUSTER_ARN, 0),
-        (SORT_QUOTA_BY, 0),
-        (SORT_ORDER, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-    ),
-)
-
-LIST_COMPUTE_QUOTAS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCQO,
-    {_sSI: _cLCQRo, _smi: None},
-    (_CQSo, _NTe),
-    ((lambda: schemas.COMPUTE_QUOTA_SUMMARY_LIST, 0), (lambda: schemas.NEXT_TOKEN, 0)),
-)
-
-LIST_COMPUTE_QUOTAS: StaticOperationSchema = (
-    23,
-    n0,
-    _LCQ,
-    0,
-    LIST_COMPUTE_QUOTAS_INPUT,
-    LIST_COMPUTE_QUOTAS_OUTPUT,
     (),
 )
 

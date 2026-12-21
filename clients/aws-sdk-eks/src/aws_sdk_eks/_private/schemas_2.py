@@ -25,10 +25,7 @@ _cl = "cluster"
 _na = "namespace"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _cRT = "clientRequestToken"
-_sT = "smithy.api#idempotencyToken"
 _FAILED = "FAILED"
 _DELETING = "DELETING"
 _i = "id"
@@ -86,8 +83,19 @@ _cPIT = "controlPlaneInstanceType"
 _cPP = "controlPlanePlacement"
 _eIT = "etcdInstanceType"
 _ePt = "etcdPlacement"
+_RNN = "RemoteNodeNetwork"
+_ci = "cidrs"
+_RNNL = "RemoteNodeNetworkList"
+_RPN = "RemotePodNetwork"
+_RPNL = "RemotePodNetworkList"
+_RNCR = "RemoteNetworkConfigRequest"
 _rNN = "remoteNodeNetworks"
 _rPN = "remotePodNetworks"
+_CPEMT = "ControlPlaneEgressModeType"
+_AM__ = "AWS_MANAGED"
+_CR = "CUSTOMER_ROUTED"
+_CI_ = "CUSTOMER_ISOLATED"
+_VCR = "VpcConfigRequest"
 _sIu = "subnetIds"
 _sGI = "securityGroupIds"
 _ePA = "endpointPublicAccess"
@@ -295,25 +303,76 @@ _WPC = "WarmPoolConfig"
 _mGPC = "maxGroupPreparedCapacity"
 _pS = "poolState"
 _rOSI = "reuseOnScaleIn"
-_CNI = "CreateNodegroupInput"
-_cCNR = "com.amazonaws.eks#CreateNodegroupRequest"
-_sCc = "scalingConfig"
-_dSis = "diskSize"
-_iT = "instanceTypes"
-_aT = "amiType"
-_rAem = "remoteAccess"
-_nR = "nodeRole"
-_ta = "taints"
-_lTa = "launchTemplate"
-_uCp = "updateConfig"
-_nRC = "nodeRepairConfig"
-_cTa = "capacityType"
-_rV = "releaseVersion"
-_wPC = "warmPoolConfig"
-_CNO = "CreateNodegroupOutput"
-_cCNRo = "com.amazonaws.eks#CreateNodegroupResponse"
-_no = "nodegroup"
-_CNr = "CreateNodegroup"
+
+REMOTE_NODE_NETWORK: StaticSchema = (
+    18,
+    n0,
+    _RNN,
+    0,
+    (_ci,),
+    ((lambda: schemas.STRING_LIST, 0),),
+)
+
+REMOTE_NODE_NETWORK_LIST: StaticSchema = (
+    16,
+    n0,
+    _RNNL,
+    0,
+    (_me,),
+    ((REMOTE_NODE_NETWORK, 0),),
+)
+
+REMOTE_POD_NETWORK: StaticSchema = (
+    18,
+    n0,
+    _RPN,
+    0,
+    (_ci,),
+    ((lambda: schemas.STRING_LIST, 0),),
+)
+
+REMOTE_POD_NETWORK_LIST: StaticSchema = (
+    16,
+    n0,
+    _RPNL,
+    0,
+    (_me,),
+    ((REMOTE_POD_NETWORK, 0),),
+)
+
+REMOTE_NETWORK_CONFIG_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _RNCR,
+    0,
+    (_rNN, _rPN),
+    ((REMOTE_NODE_NETWORK_LIST, 0), (REMOTE_POD_NETWORK_LIST, 0)),
+)
+
+CONTROL_PLANE_EGRESS_MODE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CPEMT,
+    0,
+    (_AM__, _CR, _CI_),
+    ((-1, {_sV: _AM__}), (-1, {_sV: _CR}), (-1, {_sV: _CI_})),
+)
+
+VPC_CONFIG_REQUEST: StaticSchema = (
+    18,
+    n0,
+    _VCR,
+    0,
+    (_sIu, _sGI, _ePA, _ePAn, _pAC, _cPEM),
+    (
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (lambda: schemas.BOXED_BOOLEAN, 0),
+        (lambda: schemas.BOXED_BOOLEAN, 0),
+        (lambda: schemas.STRING_LIST, 0),
+        (CONTROL_PLANE_EGRESS_MODE_TYPE, 0),
+    ),
+)
 
 BLOCK_STORAGE: StaticSchema = (
     18,
@@ -379,7 +438,7 @@ CREATE_CLUSTER_INPUT: StaticSchema = (
         (lambda: schemas.CLUSTER_NAME, 1),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, 1),
-        (lambda: schemas.VPC_CONFIG_REQUEST, 1),
+        (VPC_CONFIG_REQUEST, 1),
         (lambda: schemas.KUBERNETES_NETWORK_CONFIG_REQUEST, 0),
         (lambda: schemas.LOGGING, 0),
         (lambda: schemas.STRING, 2),
@@ -390,7 +449,7 @@ CREATE_CLUSTER_INPUT: StaticSchema = (
         (lambda: schemas.BOXED_BOOLEAN, 0),
         (UPGRADE_POLICY_REQUEST, 0),
         (ZONAL_SHIFT_CONFIG_REQUEST, 0),
-        (lambda: schemas.REMOTE_NETWORK_CONFIG_REQUEST, 0),
+        (REMOTE_NETWORK_CONFIG_REQUEST, 0),
         (lambda: schemas.COMPUTE_CONFIG_REQUEST, 0),
         (STORAGE_CONFIG_REQUEST, 0),
         (lambda: schemas.BOXED_BOOLEAN, 0),
@@ -636,10 +695,7 @@ REMOTE_NETWORK_CONFIG_RESPONSE: StaticSchema = (
     _RNCRe,
     0,
     (_rNN, _rPN),
-    (
-        (lambda: schemas.REMOTE_NODE_NETWORK_LIST, 0),
-        (lambda: schemas.REMOTE_POD_NETWORK_LIST, 0),
-    ),
+    ((REMOTE_NODE_NETWORK_LIST, 0), (REMOTE_POD_NETWORK_LIST, 0)),
 )
 
 VPC_CONFIG_RESPONSE: StaticSchema = (
@@ -656,7 +712,7 @@ VPC_CONFIG_RESPONSE: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_smithy: False}),
         (lambda: schemas.BOOLEAN, {_smithy: False}),
         (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.CONTROL_PLANE_EGRESS_MODE_TYPE, 0),
+        (CONTROL_PLANE_EGRESS_MODE_TYPE, 0),
     ),
 )
 
@@ -1211,91 +1267,5 @@ WARM_POOL_CONFIG: StaticSchema = (
         (lambda: schemas.BOXED_INTEGER, 0),
         (WARM_POOL_STATE, 0),
         (lambda: schemas.BOXED_BOOLEAN, 0),
-    ),
-)
-
-CREATE_NODEGROUP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CNI,
-    {_sSI: _cCNR, _sm: None},
-    (
-        _cN,
-        _nN,
-        _sCc,
-        _dSis,
-        _sub,
-        _iT,
-        _aT,
-        _rAem,
-        _nR,
-        _la,
-        _ta,
-        _t,
-        _cRT,
-        _lTa,
-        _uCp,
-        _nRC,
-        _cTa,
-        _ve,
-        _rV,
-        _wPC,
-    ),
-    (
-        (lambda: schemas.STRING, 9),
-        (lambda: schemas.STRING, 1),
-        (NODEGROUP_SCALING_CONFIG, 0),
-        (lambda: schemas.BOXED_INTEGER, 0),
-        (lambda: schemas.STRING_LIST, 1),
-        (lambda: schemas.STRING_LIST, 0),
-        (lambda: schemas.AMI_TYPES, 0),
-        (REMOTE_ACCESS_CONFIG, 0),
-        (lambda: schemas.STRING, 1),
-        (LABELS_MAP, 0),
-        (TAINTS_LIST, 0),
-        (lambda: schemas.TAG_MAP, 0),
-        (lambda: schemas.STRING, 2),
-        (lambda: schemas.LAUNCH_TEMPLATE_SPECIFICATION, 0),
-        (NODEGROUP_UPDATE_CONFIG, 0),
-        (NODE_REPAIR_CONFIG, 0),
-        (CAPACITY_TYPES, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-        (WARM_POOL_CONFIG, 0),
-    ),
-)
-
-CREATE_NODEGROUP_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CNO,
-    {_sSI: _cCNRo, _smit: None},
-    (_no,),
-    ((lambda: schemas.NODEGROUP, 0),),
-)
-
-CREATE_NODEGROUP: StaticOperationSchema = (
-    23,
-    n0,
-    _CNr,
-    {
-        _smith: MappingProxyType(
-            {
-                "method": "POST",
-                "uri": "/clusters/{clusterName}/node-groups",
-                "code": 200,
-            }
-        )
-    },
-    CREATE_NODEGROUP_INPUT,
-    CREATE_NODEGROUP_OUTPUT,
-    (
-        lambda: schemas.CLIENT_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.INVALID_REQUEST_EXCEPTION,
-        lambda: schemas.RESOURCE_IN_USE_EXCEPTION,
-        lambda: schemas.RESOURCE_LIMIT_EXCEEDED_EXCEPTION,
-        lambda: schemas.SERVER_EXCEPTION,
-        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
     ),
 )

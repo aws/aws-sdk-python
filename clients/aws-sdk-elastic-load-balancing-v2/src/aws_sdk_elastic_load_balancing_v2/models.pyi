@@ -13,6 +13,311 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ADD_LISTENER_CERTIFICATES",
+    "ADD_TAGS",
+    "ADD_TRUST_STORE_REVOCATIONS",
+    "ALPNPolicyNotSupportedException",
+    "Action",
+    "ActionTypeEnum",
+    "AddListenerCertificatesInput",
+    "AddListenerCertificatesOutput",
+    "AddTagsInput",
+    "AddTagsOutput",
+    "AddTrustStoreRevocationsInput",
+    "AddTrustStoreRevocationsOutput",
+    "AdministrativeOverride",
+    "AdvertiseTrustStoreCaNamesEnum",
+    "AllocationIdNotFoundException",
+    "AnomalyDetection",
+    "AnomalyResultEnum",
+    "AuthenticateCognitoActionConditionalBehaviorEnum",
+    "AuthenticateCognitoActionConfig",
+    "AuthenticateOidcActionConditionalBehaviorEnum",
+    "AuthenticateOidcActionConfig",
+    "AvailabilityZone",
+    "AvailabilityZoneNotSupportedException",
+    "CREATE_LISTENER",
+    "CREATE_LOAD_BALANCER",
+    "CREATE_RULE",
+    "CREATE_TARGET_GROUP",
+    "CREATE_TRUST_STORE",
+    "CaCertificatesBundleNotFoundException",
+    "CapacityDecreaseRequestsLimitExceededException",
+    "CapacityReservationPendingException",
+    "CapacityReservationStateEnum",
+    "CapacityReservationStatus",
+    "CapacityUnitsLimitExceededException",
+    "Certificate",
+    "CertificateNotFoundException",
+    "Cipher",
+    "ClientCertificateIdentityFilter",
+    "ClientCertificateIdentityFilterAction",
+    "ClientCertificateIdentityFilterField",
+    "ClientCertificateIdentityFilterMatchType",
+    "CreateListenerInput",
+    "CreateListenerOutput",
+    "CreateLoadBalancerInput",
+    "CreateLoadBalancerOutput",
+    "CreateRuleInput",
+    "CreateRuleOutput",
+    "CreateTargetGroupInput",
+    "CreateTargetGroupOutput",
+    "CreateTrustStoreInput",
+    "CreateTrustStoreOutput",
+    "DELETE_LISTENER",
+    "DELETE_LOAD_BALANCER",
+    "DELETE_RULE",
+    "DELETE_SHARED_TRUST_STORE_ASSOCIATION",
+    "DELETE_TARGET_GROUP",
+    "DELETE_TRUST_STORE",
+    "DEREGISTER_TARGETS",
+    "DESCRIBE_ACCOUNT_LIMITS",
+    "DESCRIBE_CAPACITY_RESERVATION",
+    "DESCRIBE_LISTENERS",
+    "DESCRIBE_LISTENER_ATTRIBUTES",
+    "DESCRIBE_LISTENER_CERTIFICATES",
+    "DESCRIBE_LOAD_BALANCERS",
+    "DESCRIBE_LOAD_BALANCER_ATTRIBUTES",
+    "DESCRIBE_RULES",
+    "DESCRIBE_SSL_POLICIES",
+    "DESCRIBE_TAGS",
+    "DESCRIBE_TARGET_GROUPS",
+    "DESCRIBE_TARGET_GROUP_ATTRIBUTES",
+    "DESCRIBE_TARGET_HEALTH",
+    "DESCRIBE_TRUST_STORES",
+    "DESCRIBE_TRUST_STORE_ASSOCIATIONS",
+    "DESCRIBE_TRUST_STORE_REVOCATIONS",
+    "DeleteAssociationSameAccountException",
+    "DeleteListenerInput",
+    "DeleteListenerOutput",
+    "DeleteLoadBalancerInput",
+    "DeleteLoadBalancerOutput",
+    "DeleteRuleInput",
+    "DeleteRuleOutput",
+    "DeleteSharedTrustStoreAssociationInput",
+    "DeleteSharedTrustStoreAssociationOutput",
+    "DeleteTargetGroupInput",
+    "DeleteTargetGroupOutput",
+    "DeleteTrustStoreInput",
+    "DeleteTrustStoreOutput",
+    "DeregisterTargetsInput",
+    "DeregisterTargetsOutput",
+    "DescribeAccountLimitsInput",
+    "DescribeAccountLimitsOutput",
+    "DescribeCapacityReservationInput",
+    "DescribeCapacityReservationOutput",
+    "DescribeListenerAttributesInput",
+    "DescribeListenerAttributesOutput",
+    "DescribeListenerCertificatesInput",
+    "DescribeListenerCertificatesOutput",
+    "DescribeListenersInput",
+    "DescribeListenersOutput",
+    "DescribeLoadBalancerAttributesInput",
+    "DescribeLoadBalancerAttributesOutput",
+    "DescribeLoadBalancersInput",
+    "DescribeLoadBalancersOutput",
+    "DescribeRulesInput",
+    "DescribeRulesOutput",
+    "DescribeSSLPoliciesInput",
+    "DescribeSSLPoliciesOutput",
+    "DescribeTagsInput",
+    "DescribeTagsOutput",
+    "DescribeTargetGroupAttributesInput",
+    "DescribeTargetGroupAttributesOutput",
+    "DescribeTargetGroupsInput",
+    "DescribeTargetGroupsOutput",
+    "DescribeTargetHealthInput",
+    "DescribeTargetHealthInputIncludeEnum",
+    "DescribeTargetHealthOutput",
+    "DescribeTrustStoreAssociationsInput",
+    "DescribeTrustStoreAssociationsOutput",
+    "DescribeTrustStoreRevocation",
+    "DescribeTrustStoreRevocationsInput",
+    "DescribeTrustStoreRevocationsOutput",
+    "DescribeTrustStoresInput",
+    "DescribeTrustStoresOutput",
+    "DuplicateListenerException",
+    "DuplicateLoadBalancerNameException",
+    "DuplicateTagKeysException",
+    "DuplicateTargetGroupNameException",
+    "DuplicateTrustStoreNameException",
+    "EnablePrefixForIpv6SourceNatEnum",
+    "EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum",
+    "FixedResponseActionConfig",
+    "ForwardActionConfig",
+    "GET_RESOURCE_POLICY",
+    "GET_TRUST_STORE_CA_CERTIFICATES_BUNDLE",
+    "GET_TRUST_STORE_REVOCATION_CONTENT",
+    "GetResourcePolicyInput",
+    "GetResourcePolicyOutput",
+    "GetTrustStoreCaCertificatesBundleInput",
+    "GetTrustStoreCaCertificatesBundleOutput",
+    "GetTrustStoreRevocationContentInput",
+    "GetTrustStoreRevocationContentOutput",
+    "HealthUnavailableException",
+    "HostHeaderConditionConfig",
+    "HostHeaderRewriteConfig",
+    "HttpHeaderConditionConfig",
+    "HttpRequestMethodConditionConfig",
+    "IncompatibleProtocolsException",
+    "InsufficientCapacityException",
+    "InvalidCaCertificatesBundleException",
+    "InvalidConfigurationRequestException",
+    "InvalidLoadBalancerActionException",
+    "InvalidRevocationContentException",
+    "InvalidSchemeException",
+    "InvalidSecurityGroupException",
+    "InvalidSubnetException",
+    "InvalidTargetException",
+    "IpAddressType",
+    "IpamPools",
+    "JwtValidationActionAdditionalClaim",
+    "JwtValidationActionAdditionalClaimFormatEnum",
+    "JwtValidationActionConfig",
+    "Limit",
+    "Listener",
+    "ListenerAttribute",
+    "ListenerNotFoundException",
+    "LoadBalancer",
+    "LoadBalancerAddress",
+    "LoadBalancerAttribute",
+    "LoadBalancerNotFoundException",
+    "LoadBalancerSchemeEnum",
+    "LoadBalancerState",
+    "LoadBalancerStateEnum",
+    "LoadBalancerTypeEnum",
+    "MODIFY_CAPACITY_RESERVATION",
+    "MODIFY_IP_POOLS",
+    "MODIFY_LISTENER",
+    "MODIFY_LISTENER_ATTRIBUTES",
+    "MODIFY_LOAD_BALANCER_ATTRIBUTES",
+    "MODIFY_RULE",
+    "MODIFY_TARGET_GROUP",
+    "MODIFY_TARGET_GROUP_ATTRIBUTES",
+    "MODIFY_TRUST_STORE",
+    "Matcher",
+    "MinimumLoadBalancerCapacity",
+    "MitigationInEffectEnum",
+    "ModifyCapacityReservationInput",
+    "ModifyCapacityReservationOutput",
+    "ModifyIpPoolsInput",
+    "ModifyIpPoolsOutput",
+    "ModifyListenerAttributesInput",
+    "ModifyListenerAttributesOutput",
+    "ModifyListenerInput",
+    "ModifyListenerOutput",
+    "ModifyLoadBalancerAttributesInput",
+    "ModifyLoadBalancerAttributesOutput",
+    "ModifyRuleInput",
+    "ModifyRuleOutput",
+    "ModifyTargetGroupAttributesInput",
+    "ModifyTargetGroupAttributesOutput",
+    "ModifyTargetGroupInput",
+    "ModifyTargetGroupOutput",
+    "ModifyTrustStoreInput",
+    "ModifyTrustStoreOutput",
+    "MutualAuthenticationAttributes",
+    "OperationNotPermittedException",
+    "PathPatternConditionConfig",
+    "PriorRequestNotCompleteException",
+    "PriorityInUseException",
+    "ProtocolEnum",
+    "QueryStringConditionConfig",
+    "QueryStringKeyValuePair",
+    "QuicCidEncryption",
+    "QuicCidEncryptionSecretReasonEnum",
+    "QuicCidEncryptionSecretStatusEnum",
+    "REGISTER_TARGETS",
+    "REMOVE_LISTENER_CERTIFICATES",
+    "REMOVE_TAGS",
+    "REMOVE_TRUST_STORE_REVOCATIONS",
+    "RedirectActionConfig",
+    "RedirectActionStatusCodeEnum",
+    "RegisterTargetsInput",
+    "RegisterTargetsOutput",
+    "RemoveIpamPoolEnum",
+    "RemoveListenerCertificatesInput",
+    "RemoveListenerCertificatesOutput",
+    "RemoveTagsInput",
+    "RemoveTagsOutput",
+    "RemoveTrustStoreRevocationsInput",
+    "RemoveTrustStoreRevocationsOutput",
+    "ResourceInUseException",
+    "ResourceNotFoundException",
+    "RevocationContent",
+    "RevocationContentNotFoundException",
+    "RevocationIdNotFoundException",
+    "RevocationType",
+    "RewriteConfig",
+    "Rule",
+    "RuleCondition",
+    "RuleNotFoundException",
+    "RulePriorityPair",
+    "RuleTransform",
+    "SET_IP_ADDRESS_TYPE",
+    "SET_RULE_PRIORITIES",
+    "SET_SECURITY_GROUPS",
+    "SET_SUBNETS",
+    "SSLPolicyNotFoundException",
+    "ServiceError",
+    "SetIpAddressTypeInput",
+    "SetIpAddressTypeOutput",
+    "SetRulePrioritiesInput",
+    "SetRulePrioritiesOutput",
+    "SetSecurityGroupsInput",
+    "SetSecurityGroupsOutput",
+    "SetSubnetsInput",
+    "SetSubnetsOutput",
+    "SourceIpAddressTypeEnum",
+    "SourceIpConditionConfig",
+    "SslPolicy",
+    "SubnetMapping",
+    "SubnetNotFoundException",
+    "Tag",
+    "TagDescription",
+    "TargetAdministrativeOverrideReasonEnum",
+    "TargetAdministrativeOverrideStateEnum",
+    "TargetDescription",
+    "TargetGroup",
+    "TargetGroupAssociationLimitException",
+    "TargetGroupAttribute",
+    "TargetGroupIpAddressTypeEnum",
+    "TargetGroupNotFoundException",
+    "TargetGroupStickinessConfig",
+    "TargetGroupTuple",
+    "TargetHealth",
+    "TargetHealthDescription",
+    "TargetHealthReasonEnum",
+    "TargetHealthStateEnum",
+    "TargetTypeEnum",
+    "TooManyActionsException",
+    "TooManyCertificatesException",
+    "TooManyListenersException",
+    "TooManyLoadBalancersException",
+    "TooManyRegistrationsForTargetIdException",
+    "TooManyRulesException",
+    "TooManyTagsException",
+    "TooManyTargetGroupsException",
+    "TooManyTargetsException",
+    "TooManyTrustStoreRevocationEntriesException",
+    "TooManyTrustStoresException",
+    "TooManyUniqueTargetGroupsPerLoadBalancerException",
+    "TransformTypeEnum",
+    "TrustStore",
+    "TrustStoreAssociation",
+    "TrustStoreAssociationNotFoundException",
+    "TrustStoreAssociationStatusEnum",
+    "TrustStoreInUseException",
+    "TrustStoreNotFoundException",
+    "TrustStoreNotReadyException",
+    "TrustStoreRevocation",
+    "TrustStoreStatus",
+    "UnsupportedProtocolException",
+    "UrlRewriteConfig",
+    "ZonalCapacityReservationState",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -67,8 +372,8 @@ class Action(_SerdeShape):
     """
     redirect_config: RedirectActionConfig | None = ...
     """
-    [Application Load Balancer] Information for creating a redirect
-    action. Specify only when `Type` is `redirect`.
+    [Application Load Balancer] Information for creating a redirect action.
+    Specify only when `Type` is `redirect`.
     """
     fixed_response_config: FixedResponseActionConfig | None = ...
     """
@@ -87,8 +392,8 @@ class Action(_SerdeShape):
     """
     jwt_validation_config: JwtValidationActionConfig | None = ...
     """
-    [HTTPS listeners] Information for validating JWT access tokens in
-    client requests. Specify only when `Type` is `jwt-validation`.
+    [HTTPS listeners] Information for validating JWT access tokens in client
+    requests. Specify only when `Type` is `jwt-validation`.
     """
 
 class ActionDict(TypedDict, total=False):
@@ -124,8 +429,8 @@ class ActionDict(TypedDict, total=False):
     """
     redirect_config: RedirectActionConfig | RedirectActionConfigDict | None
     """
-    [Application Load Balancer] Information for creating a redirect
-    action. Specify only when `Type` is `redirect`.
+    [Application Load Balancer] Information for creating a redirect action.
+    Specify only when `Type` is `redirect`.
     """
     fixed_response_config: (
         FixedResponseActionConfig | FixedResponseActionConfigDict | None
@@ -148,8 +453,8 @@ class ActionDict(TypedDict, total=False):
         JwtValidationActionConfig | JwtValidationActionConfigDict | None
     )
     """
-    [HTTPS listeners] Information for validating JWT access tokens in
-    client requests. Specify only when `Type` is `jwt-validation`.
+    [HTTPS listeners] Information for validating JWT access tokens in client
+    requests. Specify only when `Type` is `jwt-validation`.
     """
 
 class ActionTypeEnum(UnknownEnumMixin, StrEnum):
@@ -359,9 +664,7 @@ class AuthenticateCognitoActionConfig(_SerdeShape):
     possible values:
 
     - deny - Return an HTTP 401 Unauthorized error.
-
     - allow - Allow the request to be forwarded to the target.
-
     - authenticate - Redirect the request to the IdP authorization endpoint.
       This is the default value.
     """
@@ -407,9 +710,7 @@ class AuthenticateCognitoActionConfigDict(TypedDict, total=False):
     possible values:
 
     - deny - Return an HTTP 401 Unauthorized error.
-
     - allow - Allow the request to be forwarded to the target.
-
     - authenticate - Redirect the request to the IdP authorization endpoint.
       This is the default value.
     """
@@ -483,9 +784,7 @@ class AuthenticateOidcActionConfig(_SerdeShape):
     possible values:
 
     - deny - Return an HTTP 401 Unauthorized error.
-
     - allow - Allow the request to be forwarded to the target.
-
     - authenticate - Redirect the request to the IdP authorization endpoint.
       This is the default value.
     """
@@ -556,9 +855,7 @@ class AuthenticateOidcActionConfigDict(TypedDict, total=False):
     possible values:
 
     - deny - Return an HTTP 401 Unauthorized error.
-
     - allow - Allow the request to be forwarded to the target.
-
     - authenticate - Redirect the request to the IdP authorization endpoint.
       This is the default value.
     """
@@ -589,10 +886,10 @@ class AvailabilityZone(_SerdeShape):
     """
     source_nat_ipv6_prefixes: list[str] | None = ...
     """
-    [Network Load Balancers with UDP listeners] The IPv6 prefixes to use
-    for source NAT. For each subnet, specify an IPv6 prefix (/80 netmask)
-    from the subnet CIDR block or `auto_assigned` to use an IPv6 prefix
-    selected at random from the subnet CIDR block.
+    [Network Load Balancers with UDP listeners] The IPv6 prefixes to use for
+    source NAT. For each subnet, specify an IPv6 prefix (/80 netmask) from
+    the subnet CIDR block or `auto_assigned` to use an IPv6 prefix selected
+    at random from the subnet CIDR block.
     """
 
 @dataclass(kw_only=True)
@@ -726,17 +1023,14 @@ class ClientCertificateIdentityFilter(_SerdeShape):
     """
     The client certificate field to match. The possible values are:
 
-    - `subject-cn` -- The common name in the certificate subject.
+    - `subject-cn` – The common name in the certificate subject.
+    - `subject-ou` – The organizational unit in the certificate subject.
+    - `san-dns` – A DNS name in the subject alternative name (SAN).
+    - `san-uri` – A URI in the subject alternative name (SAN).
 
-    - `subject-ou` -- The organizational unit in the certificate subject.
-
-    - `san-dns` -- A DNS name in the subject alternative name (SAN).
-
-    - `san-uri` -- A URI in the subject alternative name (SAN).
-
-    If the client certificate doesn't contain the field, the filter
-    doesn't match. If the field has multiple values, the filter matches if
-    it matches any one of the values.
+    If the client certificate doesn't contain the field, the filter doesn't
+    match. If the field has multiple values, the filter matches if it
+    matches any one of the values.
     """
     action: str | None = ...
     """
@@ -754,7 +1048,7 @@ class ClientCertificateIdentityFilter(_SerdeShape):
     """
     value: str | None = ...
     """
-    The value to match. The value must be 1--256 printable ASCII characters.
+    The value to match. The value must be 1–256 printable ASCII characters.
 
     If the field is `san-uri`, the value must begin with a letter. Before
     the first colon, the value can contain only letters, digits, plus signs
@@ -770,17 +1064,14 @@ class ClientCertificateIdentityFilterDict(TypedDict, total=False):
     """
     The client certificate field to match. The possible values are:
 
-    - `subject-cn` -- The common name in the certificate subject.
+    - `subject-cn` – The common name in the certificate subject.
+    - `subject-ou` – The organizational unit in the certificate subject.
+    - `san-dns` – A DNS name in the subject alternative name (SAN).
+    - `san-uri` – A URI in the subject alternative name (SAN).
 
-    - `subject-ou` -- The organizational unit in the certificate subject.
-
-    - `san-dns` -- A DNS name in the subject alternative name (SAN).
-
-    - `san-uri` -- A URI in the subject alternative name (SAN).
-
-    If the client certificate doesn't contain the field, the filter
-    doesn't match. If the field has multiple values, the filter matches if
-    it matches any one of the values.
+    If the client certificate doesn't contain the field, the filter doesn't
+    match. If the field has multiple values, the filter matches if it
+    matches any one of the values.
     """
     action: str | None
     """
@@ -798,7 +1089,7 @@ class ClientCertificateIdentityFilterDict(TypedDict, total=False):
     """
     value: str | None
     """
-    The value to match. The value must be 1--256 printable ASCII characters.
+    The value to match. The value must be 1–256 printable ASCII characters.
 
     If the field is `san-uri`, the value must begin with a letter. Before
     the first colon, the value can contain only letters, digits, plus signs
@@ -831,7 +1122,7 @@ class CreateListenerInput(_SerdeShape):
     The protocol for connections from clients to the load balancer. For
     Application Load Balancers, the supported protocols are HTTP and HTTPS.
     For Network Load Balancers, the supported protocols are TCP, TLS, UDP,
-    TCP_UDP, QUIC, and TCP_QUIC. You can't specify the UDP, TCP_UDP, QUIC,
+    TCP_UDP, QUIC, and TCP_QUIC. You can’t specify the UDP, TCP_UDP, QUIC,
     or TCP_QUIC protocol if dual-stack mode is enabled. You can't specify a
     protocol for a Gateway Load Balancer.
     """
@@ -854,7 +1145,6 @@ class CreateListenerInput(_SerdeShape):
 
     - If you need a FIPS security policy, we recommend
       `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
-
     - [Application Load Balancers] If you need a CNSA 2.0 security policy,
       we recommend
       `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
@@ -867,8 +1157,8 @@ class CreateListenerInput(_SerdeShape):
     """
     certificates: list[Certificate] | None = ...
     """
-    [HTTPS and TLS listeners] The default certificate for the listener.
-    You must provide exactly one certificate. Set `CertificateArn` to the
+    [HTTPS and TLS listeners] The default certificate for the listener. You
+    must provide exactly one certificate. Set `CertificateArn` to the
     certificate ARN but do not set `IsDefault`.
     """
     default_actions: list[Action] | None = ...
@@ -880,13 +1170,9 @@ class CreateListenerInput(_SerdeShape):
     possible values:
 
     - `HTTP1Only`
-
     - `HTTP2Only`
-
     - `HTTP2Optional`
-
     - `HTTP2Preferred`
-
     - `None`
 
     For more information, see [ALPN
@@ -911,7 +1197,7 @@ class CreateListenerInputDict(TypedDict, total=False):
     The protocol for connections from clients to the load balancer. For
     Application Load Balancers, the supported protocols are HTTP and HTTPS.
     For Network Load Balancers, the supported protocols are TCP, TLS, UDP,
-    TCP_UDP, QUIC, and TCP_QUIC. You can't specify the UDP, TCP_UDP, QUIC,
+    TCP_UDP, QUIC, and TCP_QUIC. You can’t specify the UDP, TCP_UDP, QUIC,
     or TCP_QUIC protocol if dual-stack mode is enabled. You can't specify a
     protocol for a Gateway Load Balancer.
     """
@@ -934,7 +1220,6 @@ class CreateListenerInputDict(TypedDict, total=False):
 
     - If you need a FIPS security policy, we recommend
       `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
-
     - [Application Load Balancers] If you need a CNSA 2.0 security policy,
       we recommend
       `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
@@ -947,8 +1232,8 @@ class CreateListenerInputDict(TypedDict, total=False):
     """
     certificates: Sequence[Certificate | CertificateDict] | None
     """
-    [HTTPS and TLS listeners] The default certificate for the listener.
-    You must provide exactly one certificate. Set `CertificateArn` to the
+    [HTTPS and TLS listeners] The default certificate for the listener. You
+    must provide exactly one certificate. Set `CertificateArn` to the
     certificate ARN but do not set `IsDefault`.
     """
     default_actions: Sequence[Action | ActionDict] | None
@@ -960,13 +1245,9 @@ class CreateListenerInputDict(TypedDict, total=False):
     possible values:
 
     - `HTTP1Only`
-
     - `HTTP2Only`
-
     - `HTTP2Optional`
-
     - `HTTP2Preferred`
-
     - `None`
 
     For more information, see [ALPN
@@ -1008,7 +1289,7 @@ class CreateLoadBalancerInput(_SerdeShape):
     This name must be unique per region per account, can have a maximum of
     32 characters, must contain only alphanumeric characters or hyphens,
     must not begin or end with a hyphen, and must not begin with
-    \"internal-\".
+    "internal-".
     """
     subnets: list[str] | None = ...
     """
@@ -1017,14 +1298,14 @@ class CreateLoadBalancerInput(_SerdeShape):
     To specify an Elastic IP address, specify subnet mappings instead of
     subnets.
 
-    [Application Load Balancers] You must specify subnets from at least
-    two Availability Zones.
+    [Application Load Balancers] You must specify subnets from at least two
+    Availability Zones.
 
     [Application Load Balancers on Outposts] You must specify one Outpost
     subnet.
 
-    [Application Load Balancers on Local Zones] You can specify subnets
-    from one or more Local Zones.
+    [Application Load Balancers on Local Zones] You can specify subnets from
+    one or more Local Zones.
 
     [Network Load Balancers and Gateway Load Balancers] You can specify
     subnets from one or more Availability Zones.
@@ -1034,15 +1315,15 @@ class CreateLoadBalancerInput(_SerdeShape):
     The IDs of the subnets. You can specify only one subnet per Availability
     Zone. You must specify either subnets or subnet mappings, but not both.
 
-    [Application Load Balancers] You must specify subnets from at least
-    two Availability Zones. You can't specify Elastic IP addresses for your
+    [Application Load Balancers] You must specify subnets from at least two
+    Availability Zones. You can't specify Elastic IP addresses for your
     subnets.
 
     [Application Load Balancers on Outposts] You must specify one Outpost
     subnet.
 
-    [Application Load Balancers on Local Zones] You can specify subnets
-    from one or more Local Zones.
+    [Application Load Balancers on Local Zones] You can specify subnets from
+    one or more Local Zones.
 
     [Network Load Balancers] You can specify subnets from one or more
     Availability Zones. You can specify one Elastic IP address per subnet if
@@ -1090,9 +1371,8 @@ class CreateLoadBalancerInput(_SerdeShape):
     `dualstack-without-public-ipv4` (public IPv6 addresses and private IPv4
     and IPv6 addresses).
 
-    [Network Load Balancers and Gateway Load Balancers] The possible
-    values are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6
-    addresses).
+    [Network Load Balancers and Gateway Load Balancers] The possible values
+    are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6 addresses).
     """
     customer_owned_ipv4_pool: str | None = ...
     """
@@ -1101,9 +1381,9 @@ class CreateLoadBalancerInput(_SerdeShape):
     """
     enable_prefix_for_ipv6_source_nat: str | None = ...
     """
-    [Network Load Balancers with UDP listeners] Indicates whether to use
-    an IPv6 prefix from each subnet for source NAT. The IP address type must
-    be `dualstack`. The default value is `off`.
+    [Network Load Balancers with UDP listeners] Indicates whether to use an
+    IPv6 prefix from each subnet for source NAT. The IP address type must be
+    `dualstack`. The default value is `off`.
     """
     ipam_pools: IpamPools | None = ...
     """
@@ -1121,7 +1401,7 @@ class CreateLoadBalancerInputDict(TypedDict, total=False):
     This name must be unique per region per account, can have a maximum of
     32 characters, must contain only alphanumeric characters or hyphens,
     must not begin or end with a hyphen, and must not begin with
-    \"internal-\".
+    "internal-".
     """
     subnets: Sequence[str] | None
     """
@@ -1130,14 +1410,14 @@ class CreateLoadBalancerInputDict(TypedDict, total=False):
     To specify an Elastic IP address, specify subnet mappings instead of
     subnets.
 
-    [Application Load Balancers] You must specify subnets from at least
-    two Availability Zones.
+    [Application Load Balancers] You must specify subnets from at least two
+    Availability Zones.
 
     [Application Load Balancers on Outposts] You must specify one Outpost
     subnet.
 
-    [Application Load Balancers on Local Zones] You can specify subnets
-    from one or more Local Zones.
+    [Application Load Balancers on Local Zones] You can specify subnets from
+    one or more Local Zones.
 
     [Network Load Balancers and Gateway Load Balancers] You can specify
     subnets from one or more Availability Zones.
@@ -1147,15 +1427,15 @@ class CreateLoadBalancerInputDict(TypedDict, total=False):
     The IDs of the subnets. You can specify only one subnet per Availability
     Zone. You must specify either subnets or subnet mappings, but not both.
 
-    [Application Load Balancers] You must specify subnets from at least
-    two Availability Zones. You can't specify Elastic IP addresses for your
+    [Application Load Balancers] You must specify subnets from at least two
+    Availability Zones. You can't specify Elastic IP addresses for your
     subnets.
 
     [Application Load Balancers on Outposts] You must specify one Outpost
     subnet.
 
-    [Application Load Balancers on Local Zones] You can specify subnets
-    from one or more Local Zones.
+    [Application Load Balancers on Local Zones] You can specify subnets from
+    one or more Local Zones.
 
     [Network Load Balancers] You can specify subnets from one or more
     Availability Zones. You can specify one Elastic IP address per subnet if
@@ -1203,9 +1483,8 @@ class CreateLoadBalancerInputDict(TypedDict, total=False):
     `dualstack-without-public-ipv4` (public IPv6 addresses and private IPv4
     and IPv6 addresses).
 
-    [Network Load Balancers and Gateway Load Balancers] The possible
-    values are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6
-    addresses).
+    [Network Load Balancers and Gateway Load Balancers] The possible values
+    are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6 addresses).
     """
     customer_owned_ipv4_pool: str | None
     """
@@ -1214,9 +1493,9 @@ class CreateLoadBalancerInputDict(TypedDict, total=False):
     """
     enable_prefix_for_ipv6_source_nat: str | None
     """
-    [Network Load Balancers with UDP listeners] Indicates whether to use
-    an IPv6 prefix from each subnet for source NAT. The IP address type must
-    be `dualstack`. The default value is `off`.
+    [Network Load Balancers with UDP listeners] Indicates whether to use an
+    IPv6 prefix from each subnet for source NAT. The IP address type must be
+    `dualstack`. The default value is `off`.
     """
     ipam_pools: IpamPools | IpamPoolsDict | None
     """
@@ -1386,7 +1665,7 @@ class CreateTargetGroupInput(_SerdeShape):
     health_check_timeout_seconds: int | None = ...
     """
     The amount of time, in seconds, during which no response from a target
-    means a failed health check. The range is 2--120 seconds. For target
+    means a failed health check. The range is 2–120 seconds. For target
     groups with a protocol of HTTP, the default is 6 seconds. For target
     groups with a protocol of TCP, TLS or HTTPS, the default is 10 seconds.
     For target groups with a protocol of GENEVE, the default is 5 seconds.
@@ -1425,15 +1704,12 @@ class CreateTargetGroupInput(_SerdeShape):
 
     - `instance` - Register targets by instance ID. This is the default
       value.
-
     - `ip` - Register targets by IP address. You can specify IP addresses
       from the subnets of the virtual private cloud (VPC) for the target
       group, the RFC 1918 range (10.0.0.0/8, 172.16.0.0/12, and
       192.168.0.0/16), and the RFC 6598 range (100.64.0.0/10). You can't
       specify publicly routable IP addresses.
-
     - `lambda` - Register a single Lambda function as a target.
-
     - `alb` - Register a single Application Load Balancer as a target.
     """
     tags: list[Tag] | None = ...
@@ -1550,7 +1826,7 @@ class CreateTargetGroupInputDict(TypedDict, total=False):
     health_check_timeout_seconds: int | None
     """
     The amount of time, in seconds, during which no response from a target
-    means a failed health check. The range is 2--120 seconds. For target
+    means a failed health check. The range is 2–120 seconds. For target
     groups with a protocol of HTTP, the default is 6 seconds. For target
     groups with a protocol of TCP, TLS or HTTPS, the default is 10 seconds.
     For target groups with a protocol of GENEVE, the default is 5 seconds.
@@ -1589,15 +1865,12 @@ class CreateTargetGroupInputDict(TypedDict, total=False):
 
     - `instance` - Register targets by instance ID. This is the default
       value.
-
     - `ip` - Register targets by IP address. You can specify IP addresses
       from the subnets of the virtual private cloud (VPC) for the target
       group, the RFC 1918 range (10.0.0.0/8, 172.16.0.0/12, and
       192.168.0.0/16), and the RFC 6598 range (100.64.0.0/10). You can't
       specify publicly routable IP addresses.
-
     - `lambda` - Register a single Lambda function as a target.
-
     - `alb` - Register a single Application Load Balancer as a target.
     """
     tags: Sequence[Tag | TagDict] | None
@@ -1648,8 +1921,7 @@ class CreateTrustStoreInput(_SerdeShape):
     """
     The name of the trust store.
 
-    This name must be unique per region and can't be changed after
-    creation.
+    This name must be unique per region and can't be changed after creation.
     """
     ca_certificates_bundle_s3_bucket: str | None = ...
     """The Amazon S3 bucket for the ca certificates bundle."""
@@ -1670,8 +1942,7 @@ class CreateTrustStoreInputDict(TypedDict, total=False):
     """
     The name of the trust store.
 
-    This name must be unique per region and can't be changed after
-    creation.
+    This name must be unique per region and can't be changed after creation.
     """
     ca_certificates_bundle_s3_bucket: str | None
     """The Amazon S3 bucket for the ca certificates bundle."""
@@ -2683,8 +2954,8 @@ class FixedResponseActionConfig(_SerdeShape):
     """
     The content type.
 
-    Valid Values: text/plain | text/css | text/html |
-    application/javascript | application/json
+    Valid Values: text/plain | text/css | text/html | application/javascript
+    | application/json
     """
 
 class FixedResponseActionConfigDict(TypedDict, total=False):
@@ -2698,8 +2969,8 @@ class FixedResponseActionConfigDict(TypedDict, total=False):
     """
     The content type.
 
-    Valid Values: text/plain | text/css | text/html |
-    application/javascript | application/json
+    Valid Values: text/plain | text/css | text/html | application/javascript
+    | application/json
     """
 
 @dataclass(kw_only=True)
@@ -2830,8 +3101,8 @@ class HostHeaderConditionConfig(_SerdeShape):
     The host names. The maximum length of each string is 128 characters. The
     comparison is case insensitive. The following wildcard characters are
     supported: * (matches 0 or more characters) and ? (matches exactly 1
-    character). You must include at least one \".\" character. You can
-    include only alphabetical characters after the final \".\" character.
+    character). You must include at least one "." character. You can include
+    only alphabetical characters after the final "." character.
 
     If you specify multiple strings, the condition is satisfied if one of
     the strings matches the host name.
@@ -2850,8 +3121,8 @@ class HostHeaderConditionConfigDict(TypedDict, total=False):
     The host names. The maximum length of each string is 128 characters. The
     comparison is case insensitive. The following wildcard characters are
     supported: * (matches 0 or more characters) and ? (matches exactly 1
-    character). You must include at least one \".\" character. You can
-    include only alphabetical characters after the final \".\" character.
+    character). You must include at least one "." character. You can include
+    only alphabetical characters after the final "." character.
 
     If you specify multiple strings, the condition is satisfied if one of
     the strings matches the host name.
@@ -2908,8 +3179,8 @@ class HttpHeaderConditionConfig(_SerdeShape):
     """
     The strings to compare against the value of the HTTP header. The maximum
     length of each string is 128 characters. The comparison strings are case
-    insensitive. The following wildcard characters are supported: *
-    (matches 0 or more characters) and ? (matches exactly 1 character).
+    insensitive. The following wildcard characters are supported: * (matches
+    0 or more characters) and ? (matches exactly 1 character).
 
     If the same header appears multiple times in the request, we search them
     in order until a match is found.
@@ -2941,8 +3212,8 @@ class HttpHeaderConditionConfigDict(TypedDict, total=False):
     """
     The strings to compare against the value of the HTTP header. The maximum
     length of each string is 128 characters. The comparison strings are case
-    insensitive. The following wildcard characters are supported: *
-    (matches 0 or more characters) and ? (matches exactly 1 character).
+    insensitive. The following wildcard characters are supported: * (matches
+    0 or more characters) and ? (matches exactly 1 character).
 
     If the same header appears multiple times in the request, we search them
     in order until a match is found.
@@ -3238,13 +3509,11 @@ class Limit(_SerdeShape):
     For more information, see the following:
 
     - [Quotas for your Application Load
-      Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-limits.html)
-
+    Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-limits.html)
     - [Quotas for your Network Load
-      Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-limits.html)
-
+    Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-limits.html)
     - [Quotas for your Gateway Load
-      Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/quotas-limits.html)
+    Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/quotas-limits.html)
     """
 
     name: str | None = ...
@@ -3268,8 +3537,8 @@ class Listener(_SerdeShape):
     """[HTTPS or TLS listener] The default certificate for the listener."""
     ssl_policy: str | None = ...
     """
-    [HTTPS or TLS listener] The security policy that defines which
-    protocols and ciphers are supported.
+    [HTTPS or TLS listener] The security policy that defines which protocols
+    and ciphers are supported.
     """
     default_actions: list[Action] | None = ...
     """The default actions for the listener."""
@@ -3297,7 +3566,7 @@ class ListenerAttribute(_SerdeShape):
 
     The following attribute is only supported by Gateway Load Balancers:
 
-    - `send_tcp_reset.on_idle_timeout.enabled` -- Specifies whether the
+    - `send_tcp_reset.on_idle_timeout.enabled` – Specifies whether the
       Gateway Load Balancer sends a TCP Reset to the sender of traffic when
       a TCP flow's idle timeout expires. This attribute also applies to
       non-SYN TCP packets received for flows that are not in the flow table.
@@ -3306,75 +3575,58 @@ class ListenerAttribute(_SerdeShape):
     The following attributes are only supported by Application Load
     Balancers.
 
-    - `routing.http.request.x_amzn_mtls_clientcert_serial_number.header_name` -
-      Enables you to modify the header name of the
+    -
+    `routing.http.request.x_amzn_mtls_clientcert_serial_number.header_name`
+    - Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Serial-Number** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert_issuer.header_name` -
       Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Issuer** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert_subject.header_name` -
       Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Subject** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert_validity.header_name` -
       Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Validity** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert_leaf.header_name` -
       Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Leaf** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert.header_name` - Enables
       you to modify the header name of the **X-Amzn-Mtls-Clientcert** HTTP
       request header.
-
     - `routing.http.request.x_amzn_tls_version.header_name` - Enables you to
       modify the header name of the **X-Amzn-Tls-Version** HTTP request
       header.
-
     - `routing.http.request.x_amzn_tls_cipher_suite.header_name` - Enables
       you to modify the header name of the **X-Amzn-Tls-Cipher-Suite** HTTP
       request header.
-
     - `routing.http.response.server.enabled` - Enables you to allow or
       remove the HTTP response server header.
-
     - `routing.http.response.strict_transport_security.header_value` -
       Informs browsers that the site should only be accessed using HTTPS,
       and that any future attempts to access it using HTTP should
       automatically be converted to HTTPS.
-
     - `routing.http.response.access_control_allow_origin.header_value` -
       Specifies which origins are allowed to access the server.
-
     - `routing.http.response.access_control_allow_methods.header_value` -
       Returns which HTTP methods are allowed when accessing the server from
       a different origin.
-
     - `routing.http.response.access_control_allow_headers.header_value` -
       Specifies which headers can be used during the request.
-
-    - `routing.http.response.access_control_allow_credentials.header_value` -
-      Indicates whether the browser should include credentials such as
+    - `routing.http.response.access_control_allow_credentials.header_value`
+    - Indicates whether the browser should include credentials such as
       cookies or authentication when making requests.
-
     - `routing.http.response.access_control_expose_headers.header_value` -
       Returns which headers the browser can expose to the requesting client.
-
     - `routing.http.response.access_control_max_age.header_value` -
       Specifies how long the results of a preflight request can be cached,
       in seconds.
-
     - `routing.http.response.content_security_policy.header_value` -
       Specifies restrictions enforced by the browser to help minimize the
       risk of certain types of security threats.
-
     - `routing.http.response.x_content_type_options.header_value` -
       Indicates whether the MIME types advertised in the **Content-Type**
       headers should be followed and not be changed.
-
     - `routing.http.response.x_frame_options.header_value` - Indicates
       whether the browser is allowed to render a page in a **frame**,
       **iframe**, **embed** or **object**.
@@ -3397,7 +3649,7 @@ class ListenerAttributeDict(TypedDict, total=False):
 
     The following attribute is only supported by Gateway Load Balancers:
 
-    - `send_tcp_reset.on_idle_timeout.enabled` -- Specifies whether the
+    - `send_tcp_reset.on_idle_timeout.enabled` – Specifies whether the
       Gateway Load Balancer sends a TCP Reset to the sender of traffic when
       a TCP flow's idle timeout expires. This attribute also applies to
       non-SYN TCP packets received for flows that are not in the flow table.
@@ -3406,75 +3658,58 @@ class ListenerAttributeDict(TypedDict, total=False):
     The following attributes are only supported by Application Load
     Balancers.
 
-    - `routing.http.request.x_amzn_mtls_clientcert_serial_number.header_name` -
-      Enables you to modify the header name of the
+    -
+    `routing.http.request.x_amzn_mtls_clientcert_serial_number.header_name`
+    - Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Serial-Number** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert_issuer.header_name` -
       Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Issuer** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert_subject.header_name` -
       Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Subject** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert_validity.header_name` -
       Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Validity** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert_leaf.header_name` -
       Enables you to modify the header name of the
       **X-Amzn-Mtls-Clientcert-Leaf** HTTP request header.
-
     - `routing.http.request.x_amzn_mtls_clientcert.header_name` - Enables
       you to modify the header name of the **X-Amzn-Mtls-Clientcert** HTTP
       request header.
-
     - `routing.http.request.x_amzn_tls_version.header_name` - Enables you to
       modify the header name of the **X-Amzn-Tls-Version** HTTP request
       header.
-
     - `routing.http.request.x_amzn_tls_cipher_suite.header_name` - Enables
       you to modify the header name of the **X-Amzn-Tls-Cipher-Suite** HTTP
       request header.
-
     - `routing.http.response.server.enabled` - Enables you to allow or
       remove the HTTP response server header.
-
     - `routing.http.response.strict_transport_security.header_value` -
       Informs browsers that the site should only be accessed using HTTPS,
       and that any future attempts to access it using HTTP should
       automatically be converted to HTTPS.
-
     - `routing.http.response.access_control_allow_origin.header_value` -
       Specifies which origins are allowed to access the server.
-
     - `routing.http.response.access_control_allow_methods.header_value` -
       Returns which HTTP methods are allowed when accessing the server from
       a different origin.
-
     - `routing.http.response.access_control_allow_headers.header_value` -
       Specifies which headers can be used during the request.
-
-    - `routing.http.response.access_control_allow_credentials.header_value` -
-      Indicates whether the browser should include credentials such as
+    - `routing.http.response.access_control_allow_credentials.header_value`
+    - Indicates whether the browser should include credentials such as
       cookies or authentication when making requests.
-
     - `routing.http.response.access_control_expose_headers.header_value` -
       Returns which headers the browser can expose to the requesting client.
-
     - `routing.http.response.access_control_max_age.header_value` -
       Specifies how long the results of a preflight request can be cached,
       in seconds.
-
     - `routing.http.response.content_security_policy.header_value` -
       Specifies restrictions enforced by the browser to help minimize the
       risk of certain types of security threats.
-
     - `routing.http.response.x_content_type_options.header_value` -
       Indicates whether the MIME types advertised in the **Content-Type**
       headers should be followed and not be changed.
-
     - `routing.http.response.x_frame_options.header_value` - Indicates
       whether the browser is allowed to render a page in a **frame**,
       **iframe**, **embed** or **object**.
@@ -3544,9 +3779,8 @@ class LoadBalancer(_SerdeShape):
     `dualstack-without-public-ipv4` (public IPv6 addresses and private IPv4
     and IPv6 addresses).
 
-    [Network Load Balancers and Gateway Load Balancers] The possible
-    values are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6
-    addresses).
+    [Network Load Balancers and Gateway Load Balancers] The possible values
+    are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6 addresses).
     """
     customer_owned_ipv4_pool: str | None = ...
     """
@@ -3560,14 +3794,14 @@ class LoadBalancer(_SerdeShape):
     """
     enable_prefix_for_ipv6_source_nat: str | None = ...
     """
-    [Network Load Balancers with UDP listeners] Indicates whether to use
-    an IPv6 prefix from each subnet for source NAT. The IP address type must
-    be `dualstack`. The default value is `off`.
+    [Network Load Balancers with UDP listeners] Indicates whether to use an
+    IPv6 prefix from each subnet for source NAT. The IP address type must be
+    `dualstack`. The default value is `off`.
     """
     ipam_pools: IpamPools | None = ...
     """
-    [Application Load Balancers] The IPAM pool in use by the load
-    balancer, if configured.
+    [Application Load Balancers] The IPAM pool in use by the load balancer,
+    if configured.
     """
 
 @dataclass(kw_only=True)
@@ -3578,8 +3812,8 @@ class LoadBalancerAddress(_SerdeShape):
     """The static IP address."""
     allocation_id: str | None = ...
     """
-    [Network Load Balancers] The allocation ID of the Elastic IP address
-    for an internal-facing load balancer.
+    [Network Load Balancers] The allocation ID of the Elastic IP address for
+    an internal-facing load balancer.
     """
     private_i_pv4_address: str | None = ...
     """
@@ -3601,7 +3835,6 @@ class LoadBalancerAttribute(_SerdeShape):
 
     - `deletion_protection.enabled` - Indicates whether deletion protection
       is enabled. The value is `true` or `false`. The default is `false`.
-
     - `load_balancing.cross_zone.enabled` - Indicates whether cross-zone
       load balancing is enabled. The possible values are `true` and `false`.
       The default for Network Load Balancers and Gateway Load Balancers is
@@ -3613,22 +3846,18 @@ class LoadBalancerAttribute(_SerdeShape):
 
     - `access_logs.s3.enabled` - Indicates whether access logs are enabled.
       The value is `true` or `false`. The default is `false`.
-
     - `access_logs.s3.bucket` - The name of the S3 bucket for the access
       logs. This attribute is required if access logs are enabled. The
       bucket must exist in the same region as the load balancer and have a
       bucket policy that grants Elastic Load Balancing permissions to write
       to the bucket.
-
     - `access_logs.s3.prefix` - The prefix for the location in the S3 bucket
       for the access logs.
-
     - `ipv6.deny_all_igw_traffic` - Blocks internet gateway (IGW) access to
       the load balancer. It is set to `false` for internet-facing load
       balancers and `true` for internal load balancers, preventing
       unintended access to your internal load balancer through an internet
       gateway.
-
     - `zonal_shift.config.enabled` - Indicates whether zonal shift is
       enabled. The possible values are `true` and `false`. The default is
       `false`.
@@ -3713,11 +3942,9 @@ class LoadBalancerAttribute(_SerdeShape):
       - If the value is `append`, the Application Load Balancer adds the
         client IP address (of the last hop) to the `X-Forwarded-For` header
         in the HTTP request before it sends it to targets.
-
       - If the value is `preserve` the Application Load Balancer preserves
         the `X-Forwarded-For` header in the HTTP request, and sends it to
         targets without any change.
-
       - If the value is `remove`, the Application Load Balancer removes the
         `X-Forwarded-For` header in the HTTP request before it sends it to
         targets.
@@ -3741,7 +3968,6 @@ class LoadBalancerAttribute(_SerdeShape):
       values are `availability_zone_affinity` with 100 percent zonal
       affinity, `partial_availability_zone_affinity` with 85 percent zonal
       affinity, and `any_availability_zone` with 0 percent zonal affinity.
-
     - `secondary_ips.auto_assigned.per_subnet` - The number of secondary IP
       addresses to configure for your load balancer nodes. Use to address
       port allocation errors if you can't add targets. The valid range is 0
@@ -3762,7 +3988,6 @@ class LoadBalancerAttributeDict(TypedDict, total=False):
 
     - `deletion_protection.enabled` - Indicates whether deletion protection
       is enabled. The value is `true` or `false`. The default is `false`.
-
     - `load_balancing.cross_zone.enabled` - Indicates whether cross-zone
       load balancing is enabled. The possible values are `true` and `false`.
       The default for Network Load Balancers and Gateway Load Balancers is
@@ -3774,22 +3999,18 @@ class LoadBalancerAttributeDict(TypedDict, total=False):
 
     - `access_logs.s3.enabled` - Indicates whether access logs are enabled.
       The value is `true` or `false`. The default is `false`.
-
     - `access_logs.s3.bucket` - The name of the S3 bucket for the access
       logs. This attribute is required if access logs are enabled. The
       bucket must exist in the same region as the load balancer and have a
       bucket policy that grants Elastic Load Balancing permissions to write
       to the bucket.
-
     - `access_logs.s3.prefix` - The prefix for the location in the S3 bucket
       for the access logs.
-
     - `ipv6.deny_all_igw_traffic` - Blocks internet gateway (IGW) access to
       the load balancer. It is set to `false` for internet-facing load
       balancers and `true` for internal load balancers, preventing
       unintended access to your internal load balancer through an internet
       gateway.
-
     - `zonal_shift.config.enabled` - Indicates whether zonal shift is
       enabled. The possible values are `true` and `false`. The default is
       `false`.
@@ -3874,11 +4095,9 @@ class LoadBalancerAttributeDict(TypedDict, total=False):
       - If the value is `append`, the Application Load Balancer adds the
         client IP address (of the last hop) to the `X-Forwarded-For` header
         in the HTTP request before it sends it to targets.
-
       - If the value is `preserve` the Application Load Balancer preserves
         the `X-Forwarded-For` header in the HTTP request, and sends it to
         targets without any change.
-
       - If the value is `remove`, the Application Load Balancer removes the
         `X-Forwarded-For` header in the HTTP request before it sends it to
         targets.
@@ -3902,7 +4121,6 @@ class LoadBalancerAttributeDict(TypedDict, total=False):
       values are `availability_zone_affinity` with 100 percent zonal
       affinity, `partial_availability_zone_affinity` with 85 percent zonal
       affinity, and `any_availability_zone` with 0 percent zonal affinity.
-
     - `secondary_ips.auto_assigned.per_subnet` - The number of secondary IP
       addresses to configure for your load balancer nodes. Use to address
       port allocation errors if you can't add targets. The valid range is 0
@@ -3967,15 +4185,13 @@ class Matcher(_SerdeShape):
     """
     For Application Load Balancers, you can specify values between 200 and
     499, with the default value being 200. You can specify multiple values
-    (for example, \"200,202\") or a range of values (for example,
-    \"200-299\").
+    (for example, "200,202") or a range of values (for example, "200-299").
 
     For Network Load Balancers, you can specify values between 200 and 599,
     with the default value being 200-399. You can specify multiple values
-    (for example, \"200,202\") or a range of values (for example,
-    \"200-299\").
+    (for example, "200,202") or a range of values (for example, "200-299").
 
-    For Gateway Load Balancers, this must be \"200--399\".
+    For Gateway Load Balancers, this must be "200–399".
 
     Note that when using shorthand syntax, some values such as commas need
     to be escaped.
@@ -3983,7 +4199,7 @@ class Matcher(_SerdeShape):
     grpc_code: str | None = ...
     """
     You can specify values between 0 and 99. You can specify multiple values
-    (for example, \"0,1\") or a range of values (for example, \"0-5\"). The
+    (for example, "0,1") or a range of values (for example, "0-5"). The
     default value is 12.
     """
 
@@ -3994,15 +4210,13 @@ class MatcherDict(TypedDict, total=False):
     """
     For Application Load Balancers, you can specify values between 200 and
     499, with the default value being 200. You can specify multiple values
-    (for example, \"200,202\") or a range of values (for example,
-    \"200-299\").
+    (for example, "200,202") or a range of values (for example, "200-299").
 
     For Network Load Balancers, you can specify values between 200 and 599,
     with the default value being 200-399. You can specify multiple values
-    (for example, \"200,202\") or a range of values (for example,
-    \"200-299\").
+    (for example, "200,202") or a range of values (for example, "200-299").
 
-    For Gateway Load Balancers, this must be \"200--399\".
+    For Gateway Load Balancers, this must be "200–399".
 
     Note that when using shorthand syntax, some values such as commas need
     to be escaped.
@@ -4010,7 +4224,7 @@ class MatcherDict(TypedDict, total=False):
     grpc_code: str | None
     """
     You can specify values between 0 and 99. You can specify multiple values
-    (for example, \"0,1\") or a range of values (for example, \"0-5\"). The
+    (for example, "0,1") or a range of values (for example, "0-5"). The
     default value is 12.
     """
 
@@ -4156,9 +4370,9 @@ class ModifyListenerInput(_SerdeShape):
     The protocol for connections from clients to the load balancer.
     Application Load Balancers support the HTTP and HTTPS protocols. Network
     Load Balancers support the TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC
-    protocols. You can't change the protocol to UDP, TCP_UDP, QUIC, or
-    TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol
-    for a Gateway Load Balancer.
+    protocols. You can’t change the protocol to UDP, TCP_UDP, QUIC, or
+    TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol for
+    a Gateway Load Balancer.
     """
     ssl_policy: str | None = ...
     """
@@ -4174,7 +4388,6 @@ class ModifyListenerInput(_SerdeShape):
 
     - If you need a FIPS security policy, we recommend
       `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
-
     - [Application Load Balancers] If you need a CNSA 2.0 security policy,
       we recommend
       `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
@@ -4187,8 +4400,8 @@ class ModifyListenerInput(_SerdeShape):
     """
     certificates: list[Certificate] | None = ...
     """
-    [HTTPS and TLS listeners] The default certificate for the listener.
-    You must provide exactly one certificate. Set `CertificateArn` to the
+    [HTTPS and TLS listeners] The default certificate for the listener. You
+    must provide exactly one certificate. Set `CertificateArn` to the
     certificate ARN but do not set `IsDefault`.
     """
     default_actions: list[Action] | None = ...
@@ -4200,13 +4413,9 @@ class ModifyListenerInput(_SerdeShape):
     possible values:
 
     - `HTTP1Only`
-
     - `HTTP2Only`
-
     - `HTTP2Optional`
-
     - `HTTP2Preferred`
-
     - `None`
 
     For more information, see [ALPN
@@ -4234,9 +4443,9 @@ class ModifyListenerInputDict(TypedDict, total=False):
     The protocol for connections from clients to the load balancer.
     Application Load Balancers support the HTTP and HTTPS protocols. Network
     Load Balancers support the TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC
-    protocols. You can't change the protocol to UDP, TCP_UDP, QUIC, or
-    TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol
-    for a Gateway Load Balancer.
+    protocols. You can’t change the protocol to UDP, TCP_UDP, QUIC, or
+    TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol for
+    a Gateway Load Balancer.
     """
     ssl_policy: str | None
     """
@@ -4252,7 +4461,6 @@ class ModifyListenerInputDict(TypedDict, total=False):
 
     - If you need a FIPS security policy, we recommend
       `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
-
     - [Application Load Balancers] If you need a CNSA 2.0 security policy,
       we recommend
       `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
@@ -4265,8 +4473,8 @@ class ModifyListenerInputDict(TypedDict, total=False):
     """
     certificates: Sequence[Certificate | CertificateDict] | None
     """
-    [HTTPS and TLS listeners] The default certificate for the listener.
-    You must provide exactly one certificate. Set `CertificateArn` to the
+    [HTTPS and TLS listeners] The default certificate for the listener. You
+    must provide exactly one certificate. Set `CertificateArn` to the
     certificate ARN but do not set `IsDefault`.
     """
     default_actions: Sequence[Action | ActionDict] | None
@@ -4278,13 +4486,9 @@ class ModifyListenerInputDict(TypedDict, total=False):
     possible values:
 
     - `HTTP1Only`
-
     - `HTTP2Only`
-
     - `HTTP2Optional`
-
     - `HTTP2Preferred`
-
     - `None`
 
     For more information, see [ALPN
@@ -4479,8 +4683,8 @@ class ModifyTargetGroupInput(_SerdeShape):
     """
     health_check_timeout_seconds: int | None = ...
     """
-    [HTTP/HTTPS health checks] The amount of time, in seconds, during
-    which no response means a failed health check.
+    [HTTP/HTTPS health checks] The amount of time, in seconds, during which
+    no response means a failed health check.
     """
     healthy_threshold_count: int | None = ...
     """
@@ -4547,8 +4751,8 @@ class ModifyTargetGroupInputDict(TypedDict, total=False):
     """
     health_check_timeout_seconds: int | None
     """
-    [HTTP/HTTPS health checks] The amount of time, in seconds, during
-    which no response means a failed health check.
+    [HTTP/HTTPS health checks] The amount of time, in seconds, during which
+    no response means a failed health check.
     """
     healthy_threshold_count: int | None
     """
@@ -4655,9 +4859,9 @@ class MutualAuthenticationAttributes(_SerdeShape):
     """
     [Network Load Balancers] The client certificate identity filters. The
     load balancer admits a connection only if the client certificate matches
-    at least one filter. If you don't specify any filters, the load
-    balancer admits every client certificate that passes trust store
-    validation and revocation checks.
+    at least one filter. If you don't specify any filters, the load balancer
+    admits every client certificate that passes trust store validation and
+    revocation checks.
 
     You can specify filters only when the mode is `verify`. You can specify
     up to 100 filters per listener.
@@ -4690,9 +4894,9 @@ class MutualAuthenticationAttributesDict(TypedDict, total=False):
     """
     [Network Load Balancers] The client certificate identity filters. The
     load balancer admits a connection only if the client certificate matches
-    at least one filter. If you don't specify any filters, the load
-    balancer admits every client certificate that passes trust store
-    validation and revocation checks.
+    at least one filter. If you don't specify any filters, the load balancer
+    admits every client certificate that passes trust store validation and
+    revocation checks.
 
     You can specify filters only when the mode is `verify`. You can specify
     up to 100 filters per listener.
@@ -4798,10 +5002,10 @@ class QueryStringConditionConfig(_SerdeShape):
     """
     Information about a query string condition.
 
-    The query string component of a URI starts after the first '?'
-    character and is terminated by either a '#' character or the end of
-    the URI. A typical query string contains key/value pairs separated by
-    '&' characters. The allowed characters are specified by RFC 3986. Any
+    The query string component of a URI starts after the first '?' character
+    and is terminated by either a '#' character or the end of the URI. A
+    typical query string contains key/value pairs separated by '&'
+    characters. The allowed characters are specified by RFC 3986. Any
     character can be percentage encoded.
     """
 
@@ -4809,10 +5013,10 @@ class QueryStringConditionConfig(_SerdeShape):
     """
     The key/value pairs or values to find in the query string. The maximum
     length of each string is 128 characters. The comparison is case
-    insensitive. The following wildcard characters are supported: *
-    (matches 0 or more characters) and ? (matches exactly 1 character). To
-    search for a literal '*' or '?' character in a query string, you
-    must escape these characters in `Values` using a '\\' character.
+    insensitive. The following wildcard characters are supported: * (matches
+    0 or more characters) and ? (matches exactly 1 character). To search for
+    a literal '*' or '?' character in a query string, you must escape these
+    characters in `Values` using a '\\' character.
 
     If you specify multiple key/value pairs or values, the condition is
     satisfied if one of them is found in the query string.
@@ -4825,10 +5029,10 @@ class QueryStringConditionConfigDict(TypedDict, total=False):
     """
     The key/value pairs or values to find in the query string. The maximum
     length of each string is 128 characters. The comparison is case
-    insensitive. The following wildcard characters are supported: *
-    (matches 0 or more characters) and ? (matches exactly 1 character). To
-    search for a literal '*' or '?' character in a query string, you
-    must escape these characters in `Values` using a '\\' character.
+    insensitive. The following wildcard characters are supported: * (matches
+    0 or more characters) and ? (matches exactly 1 character). To search for
+    a literal '*' or '?' character in a query string, you must escape these
+    characters in `Values` using a '\\' character.
 
     If you specify multiple key/value pairs or values, the condition is
     satisfied if one of them is found in the query string.
@@ -4869,24 +5073,22 @@ class QuicCidEncryption(_SerdeShape):
     """
     The status of the secret. The possible values are:
 
-    - `active` -- The secret is available for normal use and rotation.
-
-    - `impaired` -- The load balancer can't rotate the secret. For the
-      cause, see `Reason`.
+    - `active` – The secret is available for normal use and rotation.
+    - `impaired` – The load balancer can't rotate the secret. For the cause,
+      see `Reason`.
     """
     reason: str | None = ...
     """
     The reason that the secret status is `impaired`. The possible values
     are:
 
-    - `Secret.AccessDenied` -- Your keys are still readable and your
+    - `Secret.AccessDenied` – Your keys are still readable and your
       connections are unaffected, but the load balancer can't rotate the
       secret. Restore access to the secret for Elastic Load Balancing.
-
-    - `Secret.Deleted` -- The secret no longer exists, so your targets
-      can't read keys. If the secret is still in its recovery window,
-      restore it and then set a rotation schedule in Secrets Manager.
-      Otherwise, create a new target group.
+    - `Secret.Deleted` – The secret no longer exists, so your targets can't
+      read keys. If the secret is still in its recovery window, restore it
+      and then set a rotation schedule in Secrets Manager. Otherwise, create
+      a new target group.
 
     After you correct the condition, the status stays `impaired` until the
     next rotation.
@@ -4914,17 +5116,13 @@ class RedirectActionConfig(_SerdeShape):
     You can reuse URI components using the following reserved keywords:
 
     - #{protocol}
-
     - #{host}
-
     - #{port}
-
-    - #{path} (the leading \"/\" is removed)
-
+    - #{path} (the leading "/" is removed)
     - #{query}
 
-    For example, you can change the path to \"/new/#{path}\", the hostname
-    to \"example.#{host}\", or the query to \"#{query}&value=xyz\".
+    For example, you can change the path to "/new/#{path}", the hostname to
+    "example.#{host}", or the query to "#{query}&value=xyz".
     """
 
     protocol: str | None = ...
@@ -4942,14 +5140,14 @@ class RedirectActionConfig(_SerdeShape):
     """
     path: str | None = ...
     """
-    The absolute path, starting with the leading \"/\". This component is
-    not percent-encoded. The path can contain #{host}, #{path}, and #{port}.
+    The absolute path, starting with the leading "/". This component is not
+    percent-encoded. The path can contain #{host}, #{path}, and #{port}.
     """
     query: str | None = ...
     """
     The query parameters, URL-encoded when necessary, but not
-    percent-encoded. Do not include the leading \"?\", as it is
-    automatically added. You can specify any of the reserved keywords.
+    percent-encoded. Do not include the leading "?", as it is automatically
+    added. You can specify any of the reserved keywords.
     """
     status_code: str | None = ...
     """
@@ -4975,14 +5173,14 @@ class RedirectActionConfigDict(TypedDict, total=False):
     """
     path: str | None
     """
-    The absolute path, starting with the leading \"/\". This component is
-    not percent-encoded. The path can contain #{host}, #{path}, and #{port}.
+    The absolute path, starting with the leading "/". This component is not
+    percent-encoded. The path can contain #{host}, #{path}, and #{port}.
     """
     query: str | None
     """
     The query parameters, URL-encoded when necessary, but not
-    percent-encoded. Do not include the leading \"?\", as it is
-    automatically added. You can specify any of the reserved keywords.
+    percent-encoded. Do not include the leading "?", as it is automatically
+    added. You can specify any of the reserved keywords.
     """
     status_code: str | None
     """
@@ -5278,17 +5476,12 @@ class RuleCondition(_SerdeShape):
     """
     The name of the field. The possible values are:
 
-    - `http-header` -- [ALB] Matches on an HTTP header field.
-
-    - `http-request-method` -- [ALB] Matches on the HTTP request method.
-
-    - `host-header` -- [ALB] Matches on the host header.
-
-    - `path-pattern` -- [ALB] Matches on the URL path of the request.
-
-    - `query-string` -- [ALB] Matches on a query string parameter.
-
-    - `source-ip` -- [ALB, NLB] Matches on the source IP address. For ALB,
+    - `http-header` – [ALB] Matches on an HTTP header field.
+    - `http-request-method` – [ALB] Matches on the HTTP request method.
+    - `host-header` – [ALB] Matches on the host header.
+    - `path-pattern` – [ALB] Matches on the URL path of the request.
+    - `query-string` – [ALB] Matches on a query string parameter.
+    - `source-ip` – [ALB, NLB] Matches on the source IP address. For ALB,
       use `SourceIpConfig` with `Values` to specify CIDR ranges. For NLB,
       use `SourceIpConfig` with `IpAddressType` to match the IP address type
       (`ipv4` or `ipv6`).
@@ -5305,26 +5498,19 @@ class RuleCondition(_SerdeShape):
     in length, and can contain any of the following characters.
 
     - A-Z, a-z, 0-9
-
-    - \\- .
-
+    - - .
     - * (matches 0 or more characters)
-
     - ? (matches exactly 1 character)
 
     If `Field` is `path-pattern` and you are not using `PathPatternConfig`,
-    you can specify a single path pattern (for example, /img/*) in
-    `Values`. A path pattern is case-sensitive, can be up to 128 characters
-    in length, and can contain any of the following characters.
+    you can specify a single path pattern (for example, /img/*) in `Values`.
+    A path pattern is case-sensitive, can be up to 128 characters in length,
+    and can contain any of the following characters.
 
     - A-Z, a-z, 0-9
-
-    - _ - . $ / ~ \" ' @ : +
-
+    - _ - . $ / ~ " ' @ : +
     - & (using &)
-
     - * (matches 0 or more characters)
-
     - ? (matches exactly 1 character)
     """
     host_header_config: HostHeaderConditionConfig | None = ...
@@ -5371,17 +5557,12 @@ class RuleConditionDict(TypedDict, total=False):
     """
     The name of the field. The possible values are:
 
-    - `http-header` -- [ALB] Matches on an HTTP header field.
-
-    - `http-request-method` -- [ALB] Matches on the HTTP request method.
-
-    - `host-header` -- [ALB] Matches on the host header.
-
-    - `path-pattern` -- [ALB] Matches on the URL path of the request.
-
-    - `query-string` -- [ALB] Matches on a query string parameter.
-
-    - `source-ip` -- [ALB, NLB] Matches on the source IP address. For ALB,
+    - `http-header` – [ALB] Matches on an HTTP header field.
+    - `http-request-method` – [ALB] Matches on the HTTP request method.
+    - `host-header` – [ALB] Matches on the host header.
+    - `path-pattern` – [ALB] Matches on the URL path of the request.
+    - `query-string` – [ALB] Matches on a query string parameter.
+    - `source-ip` – [ALB, NLB] Matches on the source IP address. For ALB,
       use `SourceIpConfig` with `Values` to specify CIDR ranges. For NLB,
       use `SourceIpConfig` with `IpAddressType` to match the IP address type
       (`ipv4` or `ipv6`).
@@ -5398,26 +5579,19 @@ class RuleConditionDict(TypedDict, total=False):
     in length, and can contain any of the following characters.
 
     - A-Z, a-z, 0-9
-
-    - \\- .
-
+    - - .
     - * (matches 0 or more characters)
-
     - ? (matches exactly 1 character)
 
     If `Field` is `path-pattern` and you are not using `PathPatternConfig`,
-    you can specify a single path pattern (for example, /img/*) in
-    `Values`. A path pattern is case-sensitive, can be up to 128 characters
-    in length, and can contain any of the following characters.
+    you can specify a single path pattern (for example, /img/*) in `Values`.
+    A path pattern is case-sensitive, can be up to 128 characters in length,
+    and can contain any of the following characters.
 
     - A-Z, a-z, 0-9
-
-    - _ - . $ / ~ \" ' @ : +
-
+    - _ - . $ / ~ " ' @ : +
     - & (using &)
-
     - * (matches 0 or more characters)
-
     - ? (matches exactly 1 character)
     """
     host_header_config: HostHeaderConditionConfig | HostHeaderConditionConfigDict | None
@@ -5504,7 +5678,6 @@ class RuleTransform(_SerdeShape):
     The type of transform.
 
     - `host-header-rewrite` - Rewrite the host header.
-
     - `url-rewrite` - Rewrite the request URL.
     """
     host_header_rewrite_config: HostHeaderRewriteConfig | None = ...
@@ -5527,7 +5700,6 @@ class RuleTransformDict(TypedDict, total=False):
     The type of transform.
 
     - `host-header-rewrite` - Rewrite the host header.
-
     - `url-rewrite` - Rewrite the request URL.
     """
     host_header_rewrite_config: (
@@ -5561,12 +5733,11 @@ class SetIpAddressTypeInput(_SerdeShape):
 
     Application Load Balancer authentication supports IPv4 addresses only
     when connecting to an Identity Provider (IdP) or Amazon Cognito
-    endpoint. Without a public IPv4 address the load balancer can't
-    complete the authentication process, resulting in HTTP 500 errors.
+    endpoint. Without a public IPv4 address the load balancer can't complete
+    the authentication process, resulting in HTTP 500 errors.
 
-    [Network Load Balancers and Gateway Load Balancers] The possible
-    values are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6
-    addresses).
+    [Network Load Balancers and Gateway Load Balancers] The possible values
+    are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6 addresses).
     """
 
 class SetIpAddressTypeInputDict(TypedDict, total=False):
@@ -5585,12 +5756,11 @@ class SetIpAddressTypeInputDict(TypedDict, total=False):
 
     Application Load Balancer authentication supports IPv4 addresses only
     when connecting to an Identity Provider (IdP) or Amazon Cognito
-    endpoint. Without a public IPv4 address the load balancer can't
-    complete the authentication process, resulting in HTTP 500 errors.
+    endpoint. Without a public IPv4 address the load balancer can't complete
+    the authentication process, resulting in HTTP 500 errors.
 
-    [Network Load Balancers and Gateway Load Balancers] The possible
-    values are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6
-    addresses).
+    [Network Load Balancers and Gateway Load Balancers] The possible values
+    are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6 addresses).
     """
 
 @dataclass(kw_only=True)
@@ -5695,14 +5865,14 @@ class SetSubnetsInput(_SerdeShape):
     The IDs of the public subnets. You can specify only one subnet per
     Availability Zone. You must specify either subnets or subnet mappings.
 
-    [Application Load Balancers] You must specify subnets from at least
-    two Availability Zones.
+    [Application Load Balancers] You must specify subnets from at least two
+    Availability Zones.
 
     [Application Load Balancers on Outposts] You must specify one Outpost
     subnet.
 
-    [Application Load Balancers on Local Zones] You can specify subnets
-    from one or more Local Zones.
+    [Application Load Balancers on Local Zones] You can specify subnets from
+    one or more Local Zones.
 
     [Network Load Balancers] You can specify subnets from one or more
     Availability Zones.
@@ -5717,15 +5887,15 @@ class SetSubnetsInput(_SerdeShape):
     The IDs of the public subnets. You can specify only one subnet per
     Availability Zone. You must specify either subnets or subnet mappings.
 
-    [Application Load Balancers] You must specify subnets from at least
-    two Availability Zones. You can't specify Elastic IP addresses for your
+    [Application Load Balancers] You must specify subnets from at least two
+    Availability Zones. You can't specify Elastic IP addresses for your
     subnets.
 
     [Application Load Balancers on Outposts] You must specify one Outpost
     subnet.
 
-    [Application Load Balancers on Local Zones] You can specify subnets
-    from one or more Local Zones.
+    [Application Load Balancers on Local Zones] You can specify subnets from
+    one or more Local Zones.
 
     [Network Load Balancers] You can specify subnets from one or more
     Availability Zones. You can specify one Elastic IP address per subnet if
@@ -5746,15 +5916,14 @@ class SetSubnetsInput(_SerdeShape):
     `dualstack-without-public-ipv4` (public IPv6 addresses and private IPv4
     and IPv6 addresses).
 
-    [Network Load Balancers and Gateway Load Balancers] The possible
-    values are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6
-    addresses).
+    [Network Load Balancers and Gateway Load Balancers] The possible values
+    are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6 addresses).
     """
     enable_prefix_for_ipv6_source_nat: str | None = ...
     """
-    [Network Load Balancers with UDP listeners] Indicates whether to use
-    an IPv6 prefix from each subnet for source NAT. The IP address type must
-    be `dualstack`. The default value is `off`.
+    [Network Load Balancers with UDP listeners] Indicates whether to use an
+    IPv6 prefix from each subnet for source NAT. The IP address type must be
+    `dualstack`. The default value is `off`.
     """
 
 class SetSubnetsInputDict(TypedDict, total=False):
@@ -5767,14 +5936,14 @@ class SetSubnetsInputDict(TypedDict, total=False):
     The IDs of the public subnets. You can specify only one subnet per
     Availability Zone. You must specify either subnets or subnet mappings.
 
-    [Application Load Balancers] You must specify subnets from at least
-    two Availability Zones.
+    [Application Load Balancers] You must specify subnets from at least two
+    Availability Zones.
 
     [Application Load Balancers on Outposts] You must specify one Outpost
     subnet.
 
-    [Application Load Balancers on Local Zones] You can specify subnets
-    from one or more Local Zones.
+    [Application Load Balancers on Local Zones] You can specify subnets from
+    one or more Local Zones.
 
     [Network Load Balancers] You can specify subnets from one or more
     Availability Zones.
@@ -5789,15 +5958,15 @@ class SetSubnetsInputDict(TypedDict, total=False):
     The IDs of the public subnets. You can specify only one subnet per
     Availability Zone. You must specify either subnets or subnet mappings.
 
-    [Application Load Balancers] You must specify subnets from at least
-    two Availability Zones. You can't specify Elastic IP addresses for your
+    [Application Load Balancers] You must specify subnets from at least two
+    Availability Zones. You can't specify Elastic IP addresses for your
     subnets.
 
     [Application Load Balancers on Outposts] You must specify one Outpost
     subnet.
 
-    [Application Load Balancers on Local Zones] You can specify subnets
-    from one or more Local Zones.
+    [Application Load Balancers on Local Zones] You can specify subnets from
+    one or more Local Zones.
 
     [Network Load Balancers] You can specify subnets from one or more
     Availability Zones. You can specify one Elastic IP address per subnet if
@@ -5818,15 +5987,14 @@ class SetSubnetsInputDict(TypedDict, total=False):
     `dualstack-without-public-ipv4` (public IPv6 addresses and private IPv4
     and IPv6 addresses).
 
-    [Network Load Balancers and Gateway Load Balancers] The possible
-    values are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6
-    addresses).
+    [Network Load Balancers and Gateway Load Balancers] The possible values
+    are `ipv4` (IPv4 addresses) and `dualstack` (IPv4 and IPv6 addresses).
     """
     enable_prefix_for_ipv6_source_nat: str | None
     """
-    [Network Load Balancers with UDP listeners] Indicates whether to use
-    an IPv6 prefix from each subnet for source NAT. The IP address type must
-    be `dualstack`. The default value is `off`.
+    [Network Load Balancers with UDP listeners] Indicates whether to use an
+    IPv6 prefix from each subnet for source NAT. The IP address type must be
+    `dualstack`. The default value is `off`.
     """
 
 @dataclass(kw_only=True)
@@ -5889,9 +6057,8 @@ class SourceIpConditionConfig(_SerdeShape):
 
     The valid values are:
 
-    - `ipv4` -- IPv4 addresses only.
-
-    - `ipv6` -- IPv6 addresses only.
+    - `ipv4` – IPv4 addresses only.
+    - `ipv6` – IPv6 addresses only.
     """
 
 class SourceIpConditionConfigDict(TypedDict, total=False):
@@ -5917,9 +6084,8 @@ class SourceIpConditionConfigDict(TypedDict, total=False):
 
     The valid values are:
 
-    - `ipv4` -- IPv4 addresses only.
-
-    - `ipv6` -- IPv6 addresses only.
+    - `ipv4` – IPv4 addresses only.
+    - `ipv6` – IPv6 addresses only.
     """
 
 @dataclass(kw_only=True)
@@ -5955,8 +6121,8 @@ class SubnetMapping(_SerdeShape):
     """The ID of the subnet."""
     allocation_id: str | None = ...
     """
-    [Network Load Balancers] The allocation ID of the Elastic IP address
-    for an internet-facing load balancer.
+    [Network Load Balancers] The allocation ID of the Elastic IP address for
+    an internet-facing load balancer.
     """
     private_i_pv4_address: str | None = ...
     """
@@ -5980,8 +6146,8 @@ class SubnetMappingDict(TypedDict, total=False):
     """The ID of the subnet."""
     allocation_id: str | None
     """
-    [Network Load Balancers] The allocation ID of the Elastic IP address
-    for an internet-facing load balancer.
+    [Network Load Balancers] The allocation ID of the Elastic IP address for
+    an internet-facing load balancer.
     """
     private_i_pv4_address: str | None
     """
@@ -6289,9 +6455,7 @@ class TargetGroupAttribute(_SerdeShape):
       values are:
 
       - `lb_cookie` and `app_cookie` for Application Load Balancers.
-
       - `source_ip` for Network Load Balancers.
-
       - `source_ip_dest_ip` and `source_ip_dest_ip_proto` for Gateway Load
         Balancers.
 
@@ -6302,29 +6466,27 @@ class TargetGroupAttribute(_SerdeShape):
       load balancing is enabled. The value is `true`, `false` or
       `use_load_balancer_configuration`. The default is
       `use_load_balancer_configuration`.
-
     - `target_group_health.dns_failover.minimum_healthy_targets.count` - The
       minimum number of targets that must be healthy. If the number of
       healthy targets is below this value, mark the zone as unhealthy in
       DNS, so that traffic is routed only to healthy zones. The possible
       values are `off` or an integer from 1 to the maximum number of
       targets. The default is 1.
-
-    - `target_group_health.dns_failover.minimum_healthy_targets.percentage` -
-      The minimum percentage of targets that must be healthy. If the
+    - `target_group_health.dns_failover.minimum_healthy_targets.percentage`
+    - The minimum percentage of targets that must be healthy. If the
       percentage of healthy targets is below this value, mark the zone as
       unhealthy in DNS, so that traffic is routed only to healthy zones. The
       possible values are `off` or an integer from 1 to 100. The default is
       `off`.
-
-    - `target_group_health.unhealthy_state_routing.minimum_healthy_targets.count` -
-      The minimum number of targets that must be healthy. If the number of
+    -
+    `target_group_health.unhealthy_state_routing.minimum_healthy_targets.count`
+    - The minimum number of targets that must be healthy. If the number of
       healthy targets is below this value, send traffic to all targets,
       including unhealthy targets. The possible values are 1 to the maximum
       number of targets. The default is 1.
-
-    - `target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage` -
-      The minimum percentage of targets that must be healthy. If the
+    -
+    `target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage`
+    - The minimum percentage of targets that must be healthy. If the
       percentage of healthy targets is below this value, send traffic to all
       targets, including unhealthy targets. The possible values are `off` or
       an integer from 1 to 100. The default is `off`.
@@ -6366,18 +6528,17 @@ class TargetGroupAttribute(_SerdeShape):
       cookie is considered stale. The range is 1 second to 1 week (604800
       seconds). The default value is 1 day (86400 seconds).
 
-    - `waf.http2.traffic_inspection_behavior` -- Specifies when Amazon Web
+    - `waf.http2.traffic_inspection_behavior` – Specifies when Amazon Web
       Services WAF inspects HTTP/2 requests. This attribute applies only to
       target groups that use the `HTTP2` protocol version. The possible
       values are:
 
-      - `inspect_immediately` -- Inspects each request as soon as data is
+      - `inspect_immediately` – Inspects each request as soon as data is
         available. This is the default.
-
-      - `inspect_after_sufficient_data` -- Accumulates HTTP/2 data frames
+      - `inspect_after_sufficient_data` – Accumulates HTTP/2 data frames
         before inspection.
 
-    - `routing.http2.rst_stream_error_forwarding.enabled` -- Specifies
+    - `routing.http2.rst_stream_error_forwarding.enabled` – Specifies
       whether the load balancer forwards an HTTP/2 or gRPC target's
       `RST_STREAM` error code to the client, instead of returning an HTTP
       502 (Bad Gateway) response. This attribute applies only to target
@@ -6436,7 +6597,6 @@ class TargetGroupAttribute(_SerdeShape):
       (`target_failover.on_deregistration` and
       `target_failover.on_unhealthy`) can't be set independently. The value
       you set for both attributes must be the same.
-
     - `target_failover.on_unhealthy` - Indicates how the Gateway Load
       Balancer handles existing flows when a target is unhealthy. The
       possible values are `rebalance` and `no_rebalance`. The default is
@@ -6444,8 +6604,7 @@ class TargetGroupAttribute(_SerdeShape):
       (`target_failover.on_deregistration` and
       `target_failover.on_unhealthy`) can't be set independently. The value
       you set for both attributes must be the same.
-
-    - `send_tcp_reset.on_unhealthy.enabled` -- Specifies whether the Gateway
+    - `send_tcp_reset.on_unhealthy.enabled` – Specifies whether the Gateway
       Load Balancer sends a TCP Reset to the sender of traffic when a target
       becomes unhealthy. After sending the reset, the Gateway Load Balancer
       removes the flow entry from its flow table. The value is `true` or
@@ -6453,8 +6612,7 @@ class TargetGroupAttribute(_SerdeShape):
       `target_failover.on_unhealthy` is set to `rebalance`. This feature
       requires 5-tuple flow stickiness, which the target group uses by
       default when `stickiness.enabled` is set to `false`.
-
-    - `send_tcp_reset.on_deregistration.enabled` -- Specifies whether the
+    - `send_tcp_reset.on_deregistration.enabled` – Specifies whether the
       Gateway Load Balancer sends a TCP Reset to the sender of traffic when
       a target is deregistered. The reset occurs after the connection drain
       time has elapsed. The value is `true` or `false`. The default is
@@ -6488,9 +6646,7 @@ class TargetGroupAttributeDict(TypedDict, total=False):
       values are:
 
       - `lb_cookie` and `app_cookie` for Application Load Balancers.
-
       - `source_ip` for Network Load Balancers.
-
       - `source_ip_dest_ip` and `source_ip_dest_ip_proto` for Gateway Load
         Balancers.
 
@@ -6501,29 +6657,27 @@ class TargetGroupAttributeDict(TypedDict, total=False):
       load balancing is enabled. The value is `true`, `false` or
       `use_load_balancer_configuration`. The default is
       `use_load_balancer_configuration`.
-
     - `target_group_health.dns_failover.minimum_healthy_targets.count` - The
       minimum number of targets that must be healthy. If the number of
       healthy targets is below this value, mark the zone as unhealthy in
       DNS, so that traffic is routed only to healthy zones. The possible
       values are `off` or an integer from 1 to the maximum number of
       targets. The default is 1.
-
-    - `target_group_health.dns_failover.minimum_healthy_targets.percentage` -
-      The minimum percentage of targets that must be healthy. If the
+    - `target_group_health.dns_failover.minimum_healthy_targets.percentage`
+    - The minimum percentage of targets that must be healthy. If the
       percentage of healthy targets is below this value, mark the zone as
       unhealthy in DNS, so that traffic is routed only to healthy zones. The
       possible values are `off` or an integer from 1 to 100. The default is
       `off`.
-
-    - `target_group_health.unhealthy_state_routing.minimum_healthy_targets.count` -
-      The minimum number of targets that must be healthy. If the number of
+    -
+    `target_group_health.unhealthy_state_routing.minimum_healthy_targets.count`
+    - The minimum number of targets that must be healthy. If the number of
       healthy targets is below this value, send traffic to all targets,
       including unhealthy targets. The possible values are 1 to the maximum
       number of targets. The default is 1.
-
-    - `target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage` -
-      The minimum percentage of targets that must be healthy. If the
+    -
+    `target_group_health.unhealthy_state_routing.minimum_healthy_targets.percentage`
+    - The minimum percentage of targets that must be healthy. If the
       percentage of healthy targets is below this value, send traffic to all
       targets, including unhealthy targets. The possible values are `off` or
       an integer from 1 to 100. The default is `off`.
@@ -6565,18 +6719,17 @@ class TargetGroupAttributeDict(TypedDict, total=False):
       cookie is considered stale. The range is 1 second to 1 week (604800
       seconds). The default value is 1 day (86400 seconds).
 
-    - `waf.http2.traffic_inspection_behavior` -- Specifies when Amazon Web
+    - `waf.http2.traffic_inspection_behavior` – Specifies when Amazon Web
       Services WAF inspects HTTP/2 requests. This attribute applies only to
       target groups that use the `HTTP2` protocol version. The possible
       values are:
 
-      - `inspect_immediately` -- Inspects each request as soon as data is
+      - `inspect_immediately` – Inspects each request as soon as data is
         available. This is the default.
-
-      - `inspect_after_sufficient_data` -- Accumulates HTTP/2 data frames
+      - `inspect_after_sufficient_data` – Accumulates HTTP/2 data frames
         before inspection.
 
-    - `routing.http2.rst_stream_error_forwarding.enabled` -- Specifies
+    - `routing.http2.rst_stream_error_forwarding.enabled` – Specifies
       whether the load balancer forwards an HTTP/2 or gRPC target's
       `RST_STREAM` error code to the client, instead of returning an HTTP
       502 (Bad Gateway) response. This attribute applies only to target
@@ -6635,7 +6788,6 @@ class TargetGroupAttributeDict(TypedDict, total=False):
       (`target_failover.on_deregistration` and
       `target_failover.on_unhealthy`) can't be set independently. The value
       you set for both attributes must be the same.
-
     - `target_failover.on_unhealthy` - Indicates how the Gateway Load
       Balancer handles existing flows when a target is unhealthy. The
       possible values are `rebalance` and `no_rebalance`. The default is
@@ -6643,8 +6795,7 @@ class TargetGroupAttributeDict(TypedDict, total=False):
       (`target_failover.on_deregistration` and
       `target_failover.on_unhealthy`) can't be set independently. The value
       you set for both attributes must be the same.
-
-    - `send_tcp_reset.on_unhealthy.enabled` -- Specifies whether the Gateway
+    - `send_tcp_reset.on_unhealthy.enabled` – Specifies whether the Gateway
       Load Balancer sends a TCP Reset to the sender of traffic when a target
       becomes unhealthy. After sending the reset, the Gateway Load Balancer
       removes the flow entry from its flow table. The value is `true` or
@@ -6652,8 +6803,7 @@ class TargetGroupAttributeDict(TypedDict, total=False):
       `target_failover.on_unhealthy` is set to `rebalance`. This feature
       requires 5-tuple flow stickiness, which the target group uses by
       default when `stickiness.enabled` is set to `false`.
-
-    - `send_tcp_reset.on_deregistration.enabled` -- Specifies whether the
+    - `send_tcp_reset.on_deregistration.enabled` – Specifies whether the
       Gateway Load Balancer sends a TCP Reset to the sender of traffic when
       a target is deregistered. The reset occurs after the connection drain
       time has elapsed. The value is `true` or `false`. The default is
@@ -6745,7 +6895,6 @@ class TargetHealth(_SerdeShape):
 
     - `Elb.RegistrationInProgress` - The target is in the process of being
       registered with the load balancer.
-
     - `Elb.InitialHealthChecking` - The load balancer is still sending the
       target the minimum number of health checks required to determine its
       health status.
@@ -6755,13 +6904,10 @@ class TargetHealth(_SerdeShape):
 
     - `Target.ResponseCodeMismatch` - The health checks did not return an
       expected HTTP code.
-
     - `Target.Timeout` - The health check requests timed out.
-
     - `Target.FailedHealthChecks` - The load balancer received an error
       while establishing a connection to the target or the target response
       was malformed.
-
     - `Elb.InternalError` - The health checks failed due to an internal
       error.
 
@@ -6770,14 +6916,11 @@ class TargetHealth(_SerdeShape):
 
     - `Target.NotRegistered` - The target is not registered with the target
       group.
-
     - `Target.NotInUse` - The target group is not used by any load balancer
       or the target is in an Availability Zone that is not enabled for its
       load balancer.
-
     - `Target.InvalidState` - The target is in the stopped or terminated
       state.
-
     - `Target.IpUnusable` - The target IP address is reserved for use by a
       load balancer.
 
@@ -6793,7 +6936,6 @@ class TargetHealth(_SerdeShape):
 
     - `Target.HealthCheckDisabled` - Health checks are disabled for the
       target group.
-
     - `Elb.InternalError` - Target health is unavailable due to an internal
       error.
     """
@@ -6895,8 +7037,8 @@ class TooManyListenersException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class TooManyLoadBalancersException(ServiceError, _SerdeShape):
     """
-    You've reached the limit on the number of load balancers for your
-    Amazon Web Services account.
+    You've reached the limit on the number of load balancers for your Amazon
+    Web Services account.
     """
 
     response_metadata: ErrorResponseMetadata = ...

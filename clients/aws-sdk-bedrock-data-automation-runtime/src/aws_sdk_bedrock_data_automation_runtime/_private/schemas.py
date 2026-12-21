@@ -18,8 +18,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cGDASR = "com.amazonaws.bedrockdataautomationruntime#GetDataAutomationStatusRequest"
 _sm = "smithy.api#input"
 _iA = "invocationArn"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _SU = "S3Uri"
 _OC = "OutputConfiguration"
 _sU = "s3Uri"
@@ -101,7 +99,6 @@ _TL = "TagList"
 _IDAAI = "InvokeDataAutomationAsyncInput"
 _cIDAAR = "com.amazonaws.bedrockdataautomationruntime#InvokeDataAutomationAsyncRequest"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _iC = "inputConfiguration"
 _dAC = "dataAutomationConfiguration"
 _eC = "encryptionConfiguration"
@@ -159,9 +156,8 @@ _URO = "UntagResourceOutput"
 _cURRo = "com.amazonaws.bedrockdataautomationruntime#UntagResourceResponse"
 _UR = "UntagResource"
 _ABKRS = "AmazonBedrockKeystoneRuntimeService"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 
 NON_BLANK_STRING: StaticSchema = (3, n0, _NBS, 0)
 
@@ -650,9 +646,7 @@ AMAZON_BEDROCK_KEYSTONE_RUNTIME_SERVICE: StaticSchema = (
     n0,
     _ABKRS,
     {
-        _a: MappingProxyType({"name": "bedrock"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Bedrock Data Automation Runtime",
                 "arnNamespace": "bedrock",
@@ -660,5 +654,6 @@ AMAZON_BEDROCK_KEYSTONE_RUNTIME_SERVICE: StaticSchema = (
                 "cloudTrailEventSource": "bedrock.amazonaws.com",
             }
         ),
+        _a_: None,
     },
 )

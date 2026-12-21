@@ -89,7 +89,6 @@ _RTIo = "RouteTableId"
 _rTIo = "routeTableId"
 _GIr = "GroupId"
 _gIr = "groupId"
-_smith = "smithy.api#sensitive"
 _GN = "GroupName"
 _gN = "groupName"
 _Pre = "Prefix"
@@ -746,7 +745,7 @@ GET_RESERVED_INSTANCES_EXCHANGE_QUOTE_INPUT: StaticSchema = (
     (_DR, _RIIe, _TC),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.RESERVED_INSTANCE_ID_SET, {_sN: _RII, _sO: None, _smi: None}),
+        (lambda: schemas.RESERVED_INSTANCE_ID_SET, {_sO: None, _sN: _RII, _smi: None}),
         (lambda: schemas.TARGET_CONFIGURATION_REQUEST_SET, {_sN: _TCa}),
     ),
 )

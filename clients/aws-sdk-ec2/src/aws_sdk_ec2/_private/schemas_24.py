@@ -42,6 +42,8 @@ _vPCI = "vpcPeeringConnectionId"
 _ICB = "Ipv6CidrBlock"
 _Ci = "Cidr"
 _ci = "cidr"
+_ANt = "AttributeName"
+_aN = "attributeName"
 _Asn = "Asn"
 _asn = "asn"
 _SMt = "StatusMessage"
@@ -64,7 +66,6 @@ _bC = "byoipCidr"
 _CTl = "ClientToken"
 _cTl = "clientToken"
 _NL = "NetmaskLength"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _IIp = "IpamId"
 _iIp = "ipamId"
@@ -87,9 +88,6 @@ _VEC = "VpcEncryptionControl"
 _NIIe = "NetworkInterfaceIds"
 _succe = "success"
 _ICBp = "Ipv4CidrBlock"
-_TGRTAI = "TransitGatewayRouteTableAnnouncementId"
-_TGRTA = "TransitGatewayRouteTableAnnouncement"
-_tGRTA = "transitGatewayRouteTableAnnouncement"
 _VAGI = "VerifiedAccessGroupId"
 _VAE = "VerifiedAccessEndpoint"
 _VAEI = "VerifiedAccessEndpointId"
@@ -124,11 +122,6 @@ _VCI = "VpnConcentratorId"
 _VCIp = "VpnConnectionId"
 _RCe = "ReturnCode"
 _rC = "returnCode"
-_DTGRTAI = "DeleteTransitGatewayRouteTableAnnouncementInput"
-_cDTGRTAR = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableAnnouncementRequest"
-_DTGRTAO = "DeleteTransitGatewayRouteTableAnnouncementOutput"
-_cDTGRTARo = "com.amazonaws.ec2#DeleteTransitGatewayRouteTableAnnouncementResult"
-_DTGRTA = "DeleteTransitGatewayRouteTableAnnouncement"
 _DTGVAI = "DeleteTransitGatewayVpcAttachmentInput"
 _cDTGVAR = "com.amazonaws.ec2#DeleteTransitGatewayVpcAttachmentRequest"
 _DTGVAO = "DeleteTransitGatewayVpcAttachmentOutput"
@@ -346,50 +339,21 @@ _dMGM = "deregisteredMulticastGroupMembers"
 _DTGMGM = "DeregisterTransitGatewayMulticastGroupMembers"
 _DTGMGSI = "DeregisterTransitGatewayMulticastGroupSourcesInput"
 _cDTGMGSR = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupSourcesRequest"
+_TGMDGS = "TransitGatewayMulticastDeregisteredGroupSources"
 _DTGMGSO = "DeregisterTransitGatewayMulticastGroupSourcesOutput"
 _cDTGMGSRo = "com.amazonaws.ec2#DeregisterTransitGatewayMulticastGroupSourcesResult"
 _DMGS = "DeregisteredMulticastGroupSources"
 _dMGS = "deregisteredMulticastGroupSources"
 _DTGMGS = "DeregisterTransitGatewayMulticastGroupSources"
-
-DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTGRTAI,
-    {_sSI: _cDTGRTAR, _sm: None},
-    (_TGRTAI, _DR),
-    (
-        (
-            lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_ID,
-            {_sO: None, _smi: None},
-        ),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DTGRTAO,
-    {_sSI: _cDTGRTARo, _smit: None},
-    (_TGRTA,),
-    (
-        (
-            lambda: schemas.TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT,
-            {_aQN: _TGRTA, _sN: _tGRTA},
-        ),
-    ),
-)
-
-DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT: StaticOperationSchema = (
-    23,
-    n0,
-    _DTGRTA,
-    0,
-    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_INPUT,
-    DELETE_TRANSIT_GATEWAY_ROUTE_TABLE_ANNOUNCEMENT_OUTPUT,
-    (),
-)
+_DAAI = "DescribeAccountAttributesInput"
+_cDAAR = "com.amazonaws.ec2#DescribeAccountAttributesRequest"
+_ANtt = "AttributeNames"
+_DAAO = "DescribeAccountAttributesOutput"
+_cDAARo = "com.amazonaws.ec2#DescribeAccountAttributesResult"
+_AAc = "AccountAttributes"
+_AASc = "AccountAttributeSet"
+_aASc = "accountAttributeSet"
+_DAA = "DescribeAccountAttributes"
 
 DELETE_TRANSIT_GATEWAY_VPC_ATTACHMENT_INPUT: StaticSchema = (
     18,
@@ -925,7 +889,7 @@ DELETE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS_INPUT: StaticSchema = (
     (_DR, _CNIon),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (CONNECTION_NOTIFICATION_IDS_LIST, {_sN: _CNIo, _sO: None, _smi: None}),
+        (CONNECTION_NOTIFICATION_IDS_LIST, {_sO: None, _sN: _CNIo, _smi: None}),
     ),
 )
 
@@ -956,7 +920,7 @@ DELETE_VPC_ENDPOINTS_INPUT: StaticSchema = (
     (_DR, _VEIp),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sN: _VEI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sO: None, _sN: _VEI, _smi: None}),
     ),
 )
 
@@ -996,7 +960,7 @@ DELETE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS_INPUT: StaticSchema = (
     (_DR, _SIer),
     (
         (lambda: schemas.BOOLEAN, 0),
-        (VPC_ENDPOINT_SERVICE_ID_LIST, {_sN: _SIe, _sO: None, _smi: None}),
+        (VPC_ENDPOINT_SERVICE_ID_LIST, {_sO: None, _sN: _SIe, _smi: None}),
     ),
 )
 
@@ -1029,7 +993,7 @@ DELETE_VPC_PEERING_CONNECTION_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.VPC_PEERING_CONNECTION_ID,
-            {_aQN: _VPCI, _sN: _vPCI, _sO: None, _smi: None},
+            {_aQN: _VPCI, _sO: None, _sN: _vPCI, _smi: None},
         ),
     ),
 )
@@ -1597,7 +1561,7 @@ DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_OUTPUT: StaticSchema = (
     (_DMGS,),
     (
         (
-            lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_SOURCES,
+            lambda: TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_SOURCES,
             {_aQN: _DMGS, _sN: _dMGS},
         ),
     ),
@@ -1610,5 +1574,49 @@ DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES: StaticOperationSchema = (
     0,
     DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_INPUT,
     DEREGISTER_TRANSIT_GATEWAY_MULTICAST_GROUP_SOURCES_OUTPUT,
+    (),
+)
+
+TRANSIT_GATEWAY_MULTICAST_DEREGISTERED_GROUP_SOURCES: StaticSchema = (
+    18,
+    n0,
+    _TGMDGS,
+    0,
+    (_TGMDI, _DNIIe, _GIA),
+    (
+        (lambda: schemas.STRING, {_aQN: _TGMDI, _sN: _tGMDI}),
+        (lambda: schemas.VALUE_STRING_LIST, {_aQN: _DNIIe, _sN: _dNII}),
+        (lambda: schemas.STRING, {_aQN: _GIA, _sN: _gIA}),
+    ),
+)
+
+DESCRIBE_ACCOUNT_ATTRIBUTES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DAAI,
+    {_sSI: _cDAAR, _sm: None},
+    (_DR, _ANtt),
+    (
+        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
+        (lambda: schemas.ACCOUNT_ATTRIBUTE_NAME_STRING_LIST, {_aQN: _ANt, _sN: _aN}),
+    ),
+)
+
+DESCRIBE_ACCOUNT_ATTRIBUTES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DAAO,
+    {_sSI: _cDAARo, _smit: None},
+    (_AAc,),
+    ((lambda: schemas.ACCOUNT_ATTRIBUTE_LIST, {_aQN: _AASc, _sN: _aASc}),),
+)
+
+DESCRIBE_ACCOUNT_ATTRIBUTES: StaticOperationSchema = (
+    23,
+    n0,
+    _DAA,
+    0,
+    DESCRIBE_ACCOUNT_ATTRIBUTES_INPUT,
+    DESCRIBE_ACCOUNT_ATTRIBUTES_OUTPUT,
     (),
 )

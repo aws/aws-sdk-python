@@ -659,7 +659,10 @@ class GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInput(_SerdeShape):
 class GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInput`."""
+    """
+    Dictionary form of
+    `GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInput`.
+    """
 
     policy_arn: Required[str]
     """
@@ -941,10 +944,8 @@ class GetCustomModelDeploymentOutput(_SerdeShape):
 
     - `CREATING` - The deployment is being set up and prepared for
       inference.
-
     - `ACTIVE` - The deployment is ready and available for inference
       requests.
-
     - `FAILED` - The deployment failed to be created or became unavailable.
     """
     description: str | None = ...
@@ -1030,10 +1031,8 @@ class GetCustomModelOutput(_SerdeShape):
     The current status of the custom model. Possible values include:
 
     - `Creating` - The model is being created and validated.
-
     - `Active` - The model has been successfully created and is ready for
       use.
-
     - `Failed` - The model creation process failed. Check the
       `failureMessage` field for details.
     """
@@ -1429,13 +1428,12 @@ class GetInferenceProfileOutput(_SerdeShape):
     """
     The type of the inference profile. The following types are possible:
 
-    - `SYSTEM_DEFINED` -- The inference profile is defined by Amazon
-      Bedrock. You can route inference requests across regions with these
-      inference profiles.
-
-    - `APPLICATION` -- The inference profile was created by a user. This
-      type of inference profile can track metrics and costs when invoking
-      the model in it. The inference profile may route requests to one or
+    - `SYSTEM_DEFINED` – The inference profile is defined by Amazon Bedrock.
+      You can route inference requests across regions with these inference
+      profiles.
+    - `APPLICATION` – The inference profile was created by a user. This type
+      of inference profile can track metrics and costs when invoking the
+      model in it. The inference profile may route requests to one or
       multiple regions.
     """
     response_metadata: ResponseMetadata = ...
@@ -1717,48 +1715,46 @@ class GetModelInvocationJobOutput(_SerdeShape):
 
     The following statuses are possible:
 
-    - Submitted -- This job has been submitted to a queue for validation.
+    - Submitted – This job has been submitted to a queue for validation.
 
-    - Validating -- This job is being validated for the requirements
+    - Validating – This job is being validated for the requirements
       described in [Format and upload your batch inference
-      data](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html).
+    data](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html).
       The criteria include the following:
 
       - Your IAM service role has access to the Amazon S3 buckets containing
         your files.
-
       - Your files are .jsonl files and each individual record is a JSON
         object in the correct format. Note that validation doesn't check if
         the `modelInput` value matches the request body for the model.
-
       - Your files fulfill the requirements for file size and number of
         records. For more information, see [Quotas for Amazon
-        Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html).
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html).
 
-    - Scheduled -- This job has been validated and is now in a queue. The
-      job will automatically start when it reaches its turn.
+    - Scheduled – This job has been validated and is now in a queue. The job
+      will automatically start when it reaches its turn.
 
-    - Expired -- This job timed out because it was scheduled but didn't
-      begin before the set timeout duration. Submit a new job request.
+    - Expired – This job timed out because it was scheduled but didn't begin
+      before the set timeout duration. Submit a new job request.
 
-    - InProgress -- This job has begun. You can start viewing the results in
+    - InProgress – This job has begun. You can start viewing the results in
       the output S3 location.
 
-    - Completed -- This job has successfully completed. View the output
-      files in the output S3 location.
+    - Completed – This job has successfully completed. View the output files
+      in the output S3 location.
 
-    - PartiallyCompleted -- This job has partially completed. Not all of
-      your records could be processed in time. View the output files in the
+    - PartiallyCompleted – This job has partially completed. Not all of your
+      records could be processed in time. View the output files in the
       output S3 location.
 
-    - Failed -- This job has failed. Check the failure message for any
+    - Failed – This job has failed. Check the failure message for any
       further details. For further assistance, reach out to the [Amazon Web
       Services Support
       Center](https://console.aws.amazon.com/support/home/).
 
-    - Stopped -- This job was stopped by a user.
+    - Stopped – This job was stopped by a user.
 
-    - Stopping -- This job is being stopped by a user.
+    - Stopping – This job is being stopped by a user.
     """
     message: str | None = ...
     """
@@ -2281,8 +2277,8 @@ class GetTrustedAccessProgramOrganizationEnrollmentOutput(_SerdeShape):
 @dataclass(kw_only=True)
 class GetTrustedAccessProgramOutput(_SerdeShape):
     """
-    The program's details and participation resolved for the calling
-    account or requested project.
+    The program's details and participation resolved for the calling account
+    or requested project.
     """
 
     program_id: str
@@ -2539,20 +2535,17 @@ class GuardrailContentFilter(_SerdeShape):
     following content filters to detect and filter harmful user inputs and
     FM-generated outputs.
 
-    - **Hate** -- Describes language or a statement that discriminates,
+    - **Hate** – Describes language or a statement that discriminates,
       criticizes, insults, denounces, or dehumanizes a person or group on
       the basis of an identity (such as race, ethnicity, gender, religion,
       sexual orientation, ability, and national origin).
-
-    - **Insults** -- Describes language or a statement that includes
+    - **Insults** – Describes language or a statement that includes
       demeaning, humiliating, mocking, insulting, or belittling language.
       This type of language is also labeled as bullying.
-
-    - **Sexual** -- Describes language or a statement that indicates sexual
+    - **Sexual** – Describes language or a statement that indicates sexual
       interest, activity, or arousal using direct or indirect references to
       body parts, physical traits, or sex.
-
-    - **Violence** -- Describes language or a statement that includes
+    - **Violence** – Describes language or a statement that includes
       glorification of or threats to inflict physical pain, hurt, or injury
       toward a person, group or thing.
 
@@ -2574,7 +2567,7 @@ class GuardrailContentFilter(_SerdeShape):
     This data type is used in the following API operations:
 
     - [GetGuardrail response
-      body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetGuardrail.html#API_GetGuardrail_ResponseSyntax)
+    body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetGuardrail.html#API_GetGuardrail_ResponseSyntax)
     """
 
     type: str
@@ -2602,9 +2595,8 @@ class GuardrailContentFilter(_SerdeShape):
     The action to take when harmful content is detected in the input.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -2612,22 +2604,21 @@ class GuardrailContentFilter(_SerdeShape):
     The action to take when harmful content is detected in the output.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailContentFilterAction(UnknownEnumMixin, StrEnum):
@@ -2641,20 +2632,17 @@ class GuardrailContentFilterConfig(_SerdeShape):
     following content filters to detect and filter harmful user inputs and
     FM-generated outputs.
 
-    - **Hate** -- Describes language or a statement that discriminates,
+    - **Hate** – Describes language or a statement that discriminates,
       criticizes, insults, denounces, or dehumanizes a person or group on
       the basis of an identity (such as race, ethnicity, gender, religion,
       sexual orientation, ability, and national origin).
-
-    - **Insults** -- Describes language or a statement that includes
+    - **Insults** – Describes language or a statement that includes
       demeaning, humiliating, mocking, insulting, or belittling language.
       This type of language is also labeled as bullying.
-
-    - **Sexual** -- Describes language or a statement that indicates sexual
+    - **Sexual** – Describes language or a statement that indicates sexual
       interest, activity, or arousal using direct or indirect references to
       body parts, physical traits, or sex.
-
-    - **Violence** -- Describes language or a statement that includes
+    - **Violence** – Describes language or a statement that includes
       glorification of or threats to inflict physical pain, hurt, or injury
       toward a person, group or thing.
 
@@ -2705,9 +2693,8 @@ class GuardrailContentFilterConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected. Supported
     values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -2715,22 +2702,21 @@ class GuardrailContentFilterConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailContentFilterConfigDict(TypedDict, total=False):
@@ -2767,9 +2753,8 @@ class GuardrailContentFilterConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected. Supported
     values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None
@@ -2777,22 +2762,21 @@ class GuardrailContentFilterConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 @dataclass(kw_only=True)
@@ -2804,13 +2788,12 @@ class GuardrailContentFiltersTier(_SerdeShape):
     The tier that your guardrail uses for content filters. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established guardrails functionality
+    - `CLASSIC` tier – Provides established guardrails functionality
       supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier and has more comprehensive language support. This tier requires
       that your guardrail use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 @dataclass(kw_only=True)
@@ -2826,13 +2809,12 @@ class GuardrailContentFiltersTierConfig(_SerdeShape):
     The tier that your guardrail uses for content filters. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established guardrails functionality
+    - `CLASSIC` tier – Provides established guardrails functionality
       supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier and has more comprehensive language support. This tier requires
       that your guardrail use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 class GuardrailContentFiltersTierConfigDict(TypedDict, total=False):
@@ -2843,13 +2825,12 @@ class GuardrailContentFiltersTierConfigDict(TypedDict, total=False):
     The tier that your guardrail uses for content filters. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established guardrails functionality
+    - `CLASSIC` tier – Provides established guardrails functionality
       supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier and has more comprehensive language support. This tier requires
       that your guardrail use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 class GuardrailContentFiltersTierName(UnknownEnumMixin, StrEnum):
@@ -2872,7 +2853,7 @@ class GuardrailContentPolicy(_SerdeShape):
     This data type is used in the following API operations:
 
     - [GetGuardrail response
-      body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetGuardrail.html#API_GetGuardrail_ResponseSyntax)
+    body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetGuardrail.html#API_GetGuardrail_ResponseSyntax)
     """
 
     filters: list[GuardrailContentFilter] | None = ...
@@ -2927,16 +2908,15 @@ class GuardrailContextualGroundingFilter(_SerdeShape):
     The action to take when content fails the contextual grounding
     evaluation. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     enabled: bool | None = ...
     """
     Indicates whether contextual grounding is enabled for evaluation. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 @dataclass(kw_only=True)
@@ -2955,16 +2935,15 @@ class GuardrailContextualGroundingFilterConfig(_SerdeShape):
     Specifies the action to take when content fails the contextual grounding
     evaluation. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     enabled: bool | None = ...
     """
     Specifies whether to enable contextual grounding evaluation. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailContextualGroundingFilterConfigDict(TypedDict, total=False):
@@ -2979,16 +2958,15 @@ class GuardrailContextualGroundingFilterConfigDict(TypedDict, total=False):
     Specifies the action to take when content fails the contextual grounding
     evaluation. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     enabled: bool | None
     """
     Specifies whether to enable contextual grounding evaluation. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailContextualGroundingFilterType(UnknownEnumMixin, StrEnum):
@@ -3051,14 +3029,13 @@ class GuardrailContextualGroundingTier(_SerdeShape):
     The tier that your guardrail uses for contextual grounding. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established contextual grounding
+    - `CLASSIC` tier – Provides established contextual grounding
       functionality supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier, with support for reasoning, conversational content and more
       comprehensive language support. This tier requires that your guardrail
       use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 @dataclass(kw_only=True)
@@ -3073,14 +3050,13 @@ class GuardrailContextualGroundingTierConfig(_SerdeShape):
     The tier that your guardrail uses for contextual grounding. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established contextual grounding
+    - `CLASSIC` tier – Provides established contextual grounding
       functionality supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier, with support for reasoning, conversational content and more
       comprehensive language support. This tier requires that your guardrail
       use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 class GuardrailContextualGroundingTierConfigDict(TypedDict, total=False):
@@ -3091,14 +3067,13 @@ class GuardrailContextualGroundingTierConfigDict(TypedDict, total=False):
     The tier that your guardrail uses for contextual grounding. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established contextual grounding
+    - `CLASSIC` tier – Provides established contextual grounding
       functionality supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier, with support for reasoning, conversational content and more
       comprehensive language support. This tier requires that your guardrail
       use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 class GuardrailContextualGroundingTierName(UnknownEnumMixin, StrEnum):
@@ -3185,9 +3160,8 @@ class GuardrailManagedWords(_SerdeShape):
     The action to take when harmful content is detected in the input.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -3195,22 +3169,21 @@ class GuardrailManagedWords(_SerdeShape):
     The action to take when harmful content is detected in the output.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 @dataclass(kw_only=True)
@@ -3224,9 +3197,8 @@ class GuardrailManagedWordsConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -3234,22 +3206,21 @@ class GuardrailManagedWordsConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailManagedWordsConfigDict(TypedDict, total=False):
@@ -3262,9 +3233,8 @@ class GuardrailManagedWordsConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None
@@ -3272,22 +3242,21 @@ class GuardrailManagedWordsConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailManagedWordsType(UnknownEnumMixin, StrEnum):
@@ -3310,11 +3279,9 @@ class GuardrailPiiEntity(_SerdeShape):
     The action to take when harmful content is detected in the input.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `ANONYMIZE` -- Mask the content and replace it with identifier tags.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `ANONYMIZE` – Mask the content and replace it with identifier tags.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -3322,24 +3289,22 @@ class GuardrailPiiEntity(_SerdeShape):
     The action to take when harmful content is detected in the output.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `ANONYMIZE` -- Mask the content and replace it with identifier tags.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `ANONYMIZE` – Mask the content and replace it with identifier tags.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 @dataclass(kw_only=True)
@@ -3356,25 +3321,24 @@ class GuardrailPiiEntityConfig(_SerdeShape):
 
       - **ADDRESS**
 
-        A physical address, such as \"100 Main Street, Anytown, USA\" or
-        \"Suite #12, Building 123\". An address can include information such
+        A physical address, such as "100 Main Street, Anytown, USA" or
+        "Suite #12, Building 123". An address can include information such
         as the street, building, location, city, state, country, county, zip
         code, precinct, and neighborhood.
 
       - **AGE**
 
         An individual's age, including the quantity and unit of time. For
-        example, in the phrase \"I am 40 years old,\" Guardrails recognizes
-        \"40 years\" as an age.
+        example, in the phrase "I am 40 years old," Guardrails recognizes
+        "40 years" as an age.
 
       - **NAME**
 
-        An individual's name. This entity type does not include titles,
-        such as Dr., Mr., Mrs., or Miss. guardrails doesn't apply this
-        entity type to names that are part of organizations or addresses.
-        For example, guardrails recognizes the \"John Doe Organization\" as
-        an organization, and it recognizes \"Jane Doe Street\" as an
-        address.
+        An individual's name. This entity type does not include titles, such
+        as Dr., Mr., Mrs., or Miss. guardrails doesn't apply this entity
+        type to names that are part of organizations or addresses. For
+        example, guardrails recognizes the "John Doe Organization" as an
+        organization, and it recognizes "Jane Doe Street" as an address.
 
       - **EMAIL**
 
@@ -3393,7 +3357,7 @@ class GuardrailPiiEntityConfig(_SerdeShape):
       - **PASSWORD**
 
         An alphanumeric string that is used as a password, such as
-        \"**very20special#pass**\".
+        "**very20special#pass**".
 
       - **DRIVER_ID**
 
@@ -3500,9 +3464,9 @@ class GuardrailPiiEntityConfig(_SerdeShape):
       - **US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER**
 
         A US Individual Taxpayer Identification Number (ITIN) is a
-        nine-digit number that starts with a \"9\" and contain a \"7\" or
-        \"8\" as the fourth digit. An ITIN can be formatted with a space or
-        a dash after the third and forth digits.
+        nine-digit number that starts with a "9" and contain a "7" or "8" as
+        the fourth digit. An ITIN can be formatted with a space or a dash
+        after the third and forth digits.
 
       - **US_PASSPORT_NUMBER**
 
@@ -3571,11 +3535,9 @@ class GuardrailPiiEntityConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `ANONYMIZE` -- Mask the content and replace it with identifier tags.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `ANONYMIZE` – Mask the content and replace it with identifier tags.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -3583,24 +3545,22 @@ class GuardrailPiiEntityConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `ANONYMIZE` -- Mask the content and replace it with identifier tags.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `ANONYMIZE` – Mask the content and replace it with identifier tags.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailPiiEntityConfigDict(TypedDict, total=False):
@@ -3616,25 +3576,24 @@ class GuardrailPiiEntityConfigDict(TypedDict, total=False):
 
       - **ADDRESS**
 
-        A physical address, such as \"100 Main Street, Anytown, USA\" or
-        \"Suite #12, Building 123\". An address can include information such
+        A physical address, such as "100 Main Street, Anytown, USA" or
+        "Suite #12, Building 123". An address can include information such
         as the street, building, location, city, state, country, county, zip
         code, precinct, and neighborhood.
 
       - **AGE**
 
         An individual's age, including the quantity and unit of time. For
-        example, in the phrase \"I am 40 years old,\" Guardrails recognizes
-        \"40 years\" as an age.
+        example, in the phrase "I am 40 years old," Guardrails recognizes
+        "40 years" as an age.
 
       - **NAME**
 
-        An individual's name. This entity type does not include titles,
-        such as Dr., Mr., Mrs., or Miss. guardrails doesn't apply this
-        entity type to names that are part of organizations or addresses.
-        For example, guardrails recognizes the \"John Doe Organization\" as
-        an organization, and it recognizes \"Jane Doe Street\" as an
-        address.
+        An individual's name. This entity type does not include titles, such
+        as Dr., Mr., Mrs., or Miss. guardrails doesn't apply this entity
+        type to names that are part of organizations or addresses. For
+        example, guardrails recognizes the "John Doe Organization" as an
+        organization, and it recognizes "Jane Doe Street" as an address.
 
       - **EMAIL**
 
@@ -3653,7 +3612,7 @@ class GuardrailPiiEntityConfigDict(TypedDict, total=False):
       - **PASSWORD**
 
         An alphanumeric string that is used as a password, such as
-        \"**very20special#pass**\".
+        "**very20special#pass**".
 
       - **DRIVER_ID**
 
@@ -3760,9 +3719,9 @@ class GuardrailPiiEntityConfigDict(TypedDict, total=False):
       - **US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER**
 
         A US Individual Taxpayer Identification Number (ITIN) is a
-        nine-digit number that starts with a \"9\" and contain a \"7\" or
-        \"8\" as the fourth digit. An ITIN can be formatted with a space or
-        a dash after the third and forth digits.
+        nine-digit number that starts with a "9" and contain a "7" or "8" as
+        the fourth digit. An ITIN can be formatted with a space or a dash
+        after the third and forth digits.
 
       - **US_PASSPORT_NUMBER**
 
@@ -3831,11 +3790,9 @@ class GuardrailPiiEntityConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `ANONYMIZE` -- Mask the content and replace it with identifier tags.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `ANONYMIZE` – Mask the content and replace it with identifier tags.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None
@@ -3843,24 +3800,22 @@ class GuardrailPiiEntityConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `ANONYMIZE` -- Mask the content and replace it with identifier tags.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `ANONYMIZE` – Mask the content and replace it with identifier tags.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailPiiEntityType(UnknownEnumMixin, StrEnum):
@@ -3913,9 +3868,8 @@ class GuardrailRegex(_SerdeShape):
     The action to take when harmful content is detected in the input.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -3923,22 +3877,21 @@ class GuardrailRegex(_SerdeShape):
     The action to take when harmful content is detected in the output.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 @dataclass(kw_only=True)
@@ -3964,9 +3917,8 @@ class GuardrailRegexConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -3974,22 +3926,21 @@ class GuardrailRegexConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailRegexConfigDict(TypedDict, total=False):
@@ -4014,9 +3965,8 @@ class GuardrailRegexConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None
@@ -4024,22 +3974,21 @@ class GuardrailRegexConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailSensitiveInformationAction(UnknownEnumMixin, StrEnum):
@@ -4097,7 +4046,7 @@ class GuardrailSummary(_SerdeShape):
     This data type is used in the following API operations:
 
     - [ListGuardrails response
-      body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListGuardrails.html#API_ListGuardrails_ResponseSyntax)
+    body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListGuardrails.html#API_ListGuardrails_ResponseSyntax)
     """
 
     id: str
@@ -4131,7 +4080,7 @@ class GuardrailTopic(_SerdeShape):
     This data type is used in the following API operations:
 
     - [GetGuardrail response
-      body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetGuardrail.html#API_GetGuardrail_ResponseSyntax)
+    body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetGuardrail.html#API_GetGuardrail_ResponseSyntax)
     """
 
     name: str
@@ -4150,9 +4099,8 @@ class GuardrailTopic(_SerdeShape):
     The action to take when harmful content is detected in the input.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -4160,22 +4108,21 @@ class GuardrailTopic(_SerdeShape):
     The action to take when harmful content is detected in the output.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailTopicAction(UnknownEnumMixin, StrEnum):
@@ -4202,9 +4149,8 @@ class GuardrailTopicConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -4212,22 +4158,21 @@ class GuardrailTopicConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailTopicConfigDict(TypedDict, total=False):
@@ -4249,9 +4194,8 @@ class GuardrailTopicConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None
@@ -4259,22 +4203,21 @@ class GuardrailTopicConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 @dataclass(kw_only=True)
@@ -4286,7 +4229,7 @@ class GuardrailTopicPolicy(_SerdeShape):
     This data type is used in the following API operations:
 
     - [GetGuardrail response
-      body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetGuardrail.html#API_GetGuardrail_ResponseSyntax)
+    body](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetGuardrail.html#API_GetGuardrail_ResponseSyntax)
     """
 
     topics: list[GuardrailTopic]
@@ -4323,13 +4266,12 @@ class GuardrailTopicsTier(_SerdeShape):
     The tier that your guardrail uses for denied topic filters. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established guardrails functionality
+    - `CLASSIC` tier – Provides established guardrails functionality
       supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier and has more comprehensive language support. This tier requires
       that your guardrail use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 @dataclass(kw_only=True)
@@ -4345,13 +4287,12 @@ class GuardrailTopicsTierConfig(_SerdeShape):
     The tier that your guardrail uses for denied topic filters. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established guardrails functionality
+    - `CLASSIC` tier – Provides established guardrails functionality
       supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier and has more comprehensive language support. This tier requires
       that your guardrail use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 class GuardrailTopicsTierConfigDict(TypedDict, total=False):
@@ -4362,13 +4303,12 @@ class GuardrailTopicsTierConfigDict(TypedDict, total=False):
     The tier that your guardrail uses for denied topic filters. Valid values
     include:
 
-    - `CLASSIC` tier -- Provides established guardrails functionality
+    - `CLASSIC` tier – Provides established guardrails functionality
       supporting English, French, and Spanish languages.
-
-    - `STANDARD` tier -- Provides a more robust solution than the `CLASSIC`
+    - `STANDARD` tier – Provides a more robust solution than the `CLASSIC`
       tier and has more comprehensive language support. This tier requires
       that your guardrail use [cross-Region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html).
     """
 
 class GuardrailTopicsTierName(UnknownEnumMixin, StrEnum):
@@ -4389,9 +4329,8 @@ class GuardrailWord(_SerdeShape):
     The action to take when harmful content is detected in the input.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -4399,22 +4338,21 @@ class GuardrailWord(_SerdeShape):
     The action to take when harmful content is detected in the output.
     Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the input. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Indicates whether guardrail evaluation is enabled on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailWordAction(UnknownEnumMixin, StrEnum):
@@ -4432,9 +4370,8 @@ class GuardrailWordConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None = ...
@@ -4442,22 +4379,21 @@ class GuardrailWordConfig(_SerdeShape):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the intput. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None = ...
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 class GuardrailWordConfigDict(TypedDict, total=False):
@@ -4470,9 +4406,8 @@ class GuardrailWordConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     input. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     output_action: str | None
@@ -4480,22 +4415,21 @@ class GuardrailWordConfigDict(TypedDict, total=False):
     Specifies the action to take when harmful content is detected in the
     output. Supported values include:
 
-    - `BLOCK` -- Block the content and replace it with blocked messaging.
-
-    - `NONE` -- Take no action but return detection information in the trace
+    - `BLOCK` – Block the content and replace it with blocked messaging.
+    - `NONE` – Take no action but return detection information in the trace
       response.
     """
     input_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the intput. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
     output_enabled: bool | None
     """
     Specifies whether to enable guardrail evaluation on the output. When
-    disabled, you aren't charged for the evaluation. The evaluation
-    doesn't appear in the response.
+    disabled, you aren't charged for the evaluation. The evaluation doesn't
+    appear in the response.
     """
 
 @dataclass(kw_only=True)
@@ -4847,13 +4781,12 @@ class InferenceProfileSummary(_SerdeShape):
     """
     The type of the inference profile. The following types are possible:
 
-    - `SYSTEM_DEFINED` -- The inference profile is defined by Amazon
-      Bedrock. You can route inference requests across regions with these
-      inference profiles.
-
-    - `APPLICATION` -- The inference profile was created by a user. This
-      type of inference profile can track metrics and costs when invoking
-      the model in it. The inference profile may route requests to one or
+    - `SYSTEM_DEFINED` – The inference profile is defined by Amazon Bedrock.
+      You can route inference requests across regions with these inference
+      profiles.
+    - `APPLICATION` – The inference profile was created by a user. This type
+      of inference profile can track metrics and costs when invoking the
+      model in it. The inference profile may route requests to one or
       multiple regions.
     """
 
@@ -5656,10 +5589,8 @@ class ListCustomModelsInput(_SerdeShape):
 
     - `Creating` - Include only models that are currently being created and
       validated.
-
     - `Active` - Include only models that have been successfully created and
       are ready for use.
-
     - `Failed` - Include only models where the creation process failed.
 
     If you don't specify a status, the API returns models in all states.
@@ -5712,10 +5643,8 @@ class ListCustomModelsInputDict(TypedDict, total=False):
 
     - `Creating` - Include only models that are currently being created and
       validated.
-
     - `Active` - Include only models that have been successfully created and
       are ready for use.
-
     - `Failed` - Include only models where the creation process failed.
 
     If you don't specify a status, the API returns models in all states.
@@ -6129,13 +6058,12 @@ class ListInferenceProfilesInput(_SerdeShape):
     """
     Filters for inference profiles that match the type you specify.
 
-    - `SYSTEM_DEFINED` -- The inference profile is defined by Amazon
-      Bedrock. You can route inference requests across regions with these
-      inference profiles.
-
-    - `APPLICATION` -- The inference profile was created by a user. This
-      type of inference profile can track metrics and costs when invoking
-      the model in it. The inference profile may route requests to one or
+    - `SYSTEM_DEFINED` – The inference profile is defined by Amazon Bedrock.
+      You can route inference requests across regions with these inference
+      profiles.
+    - `APPLICATION` – The inference profile was created by a user. This type
+      of inference profile can track metrics and costs when invoking the
+      model in it. The inference profile may route requests to one or
       multiple regions.
     """
     project_identifier: str | None = ...
@@ -6176,13 +6104,12 @@ class ListInferenceProfilesInputDict(TypedDict, total=False):
     """
     Filters for inference profiles that match the type you specify.
 
-    - `SYSTEM_DEFINED` -- The inference profile is defined by Amazon
-      Bedrock. You can route inference requests across regions with these
-      inference profiles.
-
-    - `APPLICATION` -- The inference profile was created by a user. This
-      type of inference profile can track metrics and costs when invoking
-      the model in it. The inference profile may route requests to one or
+    - `SYSTEM_DEFINED` – The inference profile is defined by Amazon Bedrock.
+      You can route inference requests across regions with these inference
+      profiles.
+    - `APPLICATION` – The inference profile was created by a user. This type
+      of inference profile can track metrics and costs when invoking the
+      model in it. The inference profile may route requests to one or
       multiple regions.
     """
     project_identifier: str | None
@@ -6577,48 +6504,46 @@ class ListModelInvocationJobsInput(_SerdeShape):
 
     The following statuses are possible:
 
-    - Submitted -- This job has been submitted to a queue for validation.
+    - Submitted – This job has been submitted to a queue for validation.
 
-    - Validating -- This job is being validated for the requirements
+    - Validating – This job is being validated for the requirements
       described in [Format and upload your batch inference
-      data](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html).
+    data](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html).
       The criteria include the following:
 
       - Your IAM service role has access to the Amazon S3 buckets containing
         your files.
-
       - Your files are .jsonl files and each individual record is a JSON
         object in the correct format. Note that validation doesn't check if
         the `modelInput` value matches the request body for the model.
-
       - Your files fulfill the requirements for file size and number of
         records. For more information, see [Quotas for Amazon
-        Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html).
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html).
 
-    - Scheduled -- This job has been validated and is now in a queue. The
-      job will automatically start when it reaches its turn.
+    - Scheduled – This job has been validated and is now in a queue. The job
+      will automatically start when it reaches its turn.
 
-    - Expired -- This job timed out because it was scheduled but didn't
-      begin before the set timeout duration. Submit a new job request.
+    - Expired – This job timed out because it was scheduled but didn't begin
+      before the set timeout duration. Submit a new job request.
 
-    - InProgress -- This job has begun. You can start viewing the results in
+    - InProgress – This job has begun. You can start viewing the results in
       the output S3 location.
 
-    - Completed -- This job has successfully completed. View the output
-      files in the output S3 location.
+    - Completed – This job has successfully completed. View the output files
+      in the output S3 location.
 
-    - PartiallyCompleted -- This job has partially completed. Not all of
-      your records could be processed in time. View the output files in the
+    - PartiallyCompleted – This job has partially completed. Not all of your
+      records could be processed in time. View the output files in the
       output S3 location.
 
-    - Failed -- This job has failed. Check the failure message for any
+    - Failed – This job has failed. Check the failure message for any
       further details. For further assistance, reach out to the [Amazon Web
       Services Support
       Center](https://console.aws.amazon.com/support/home/).
 
-    - Stopped -- This job was stopped by a user.
+    - Stopped – This job was stopped by a user.
 
-    - Stopping -- This job is being stopped by a user.
+    - Stopping – This job is being stopped by a user.
     """
     name_contains: str | None = ...
     """
@@ -6663,48 +6588,46 @@ class ListModelInvocationJobsInputDict(TypedDict, total=False):
 
     The following statuses are possible:
 
-    - Submitted -- This job has been submitted to a queue for validation.
+    - Submitted – This job has been submitted to a queue for validation.
 
-    - Validating -- This job is being validated for the requirements
+    - Validating – This job is being validated for the requirements
       described in [Format and upload your batch inference
-      data](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html).
+    data](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html).
       The criteria include the following:
 
       - Your IAM service role has access to the Amazon S3 buckets containing
         your files.
-
       - Your files are .jsonl files and each individual record is a JSON
         object in the correct format. Note that validation doesn't check if
         the `modelInput` value matches the request body for the model.
-
       - Your files fulfill the requirements for file size and number of
         records. For more information, see [Quotas for Amazon
-        Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html).
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html).
 
-    - Scheduled -- This job has been validated and is now in a queue. The
-      job will automatically start when it reaches its turn.
+    - Scheduled – This job has been validated and is now in a queue. The job
+      will automatically start when it reaches its turn.
 
-    - Expired -- This job timed out because it was scheduled but didn't
-      begin before the set timeout duration. Submit a new job request.
+    - Expired – This job timed out because it was scheduled but didn't begin
+      before the set timeout duration. Submit a new job request.
 
-    - InProgress -- This job has begun. You can start viewing the results in
+    - InProgress – This job has begun. You can start viewing the results in
       the output S3 location.
 
-    - Completed -- This job has successfully completed. View the output
-      files in the output S3 location.
+    - Completed – This job has successfully completed. View the output files
+      in the output S3 location.
 
-    - PartiallyCompleted -- This job has partially completed. Not all of
-      your records could be processed in time. View the output files in the
+    - PartiallyCompleted – This job has partially completed. Not all of your
+      records could be processed in time. View the output files in the
       output S3 location.
 
-    - Failed -- This job has failed. Check the failure message for any
+    - Failed – This job has failed. Check the failure message for any
       further details. For further assistance, reach out to the [Amazon Web
       Services Support
       Center](https://console.aws.amazon.com/support/home/).
 
-    - Stopped -- This job was stopped by a user.
+    - Stopped – This job was stopped by a user.
 
-    - Stopping -- This job is being stopped by a user.
+    - Stopping – This job is being stopped by a user.
     """
     name_contains: str | None
     """
@@ -7282,15 +7205,13 @@ class ModelConfiguration(_SerdeShape):
 
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs, see [Models at a
-      glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html)
+    glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a cross-Region (system-defined) inference profile, specify
       the inference profile ID or its ARN. For a list of inference profile
       IDs, see [Supported Regions and models for inference
-      profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an application inference profile, specify its full ARN,
       including the account ID and Region.
     """
@@ -7316,15 +7237,13 @@ class ModelConfigurationDict(TypedDict, total=False):
 
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs, see [Models at a
-      glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html)
+    glance](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a cross-Region (system-defined) inference profile, specify
       the inference profile ID or its ARN. For a list of inference profile
       IDs, see [Supported Regions and models for inference
-      profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an application inference profile, specify its full ARN,
       including the account ID and Region.
     """
@@ -7353,7 +7272,7 @@ class ModelCopyJobSummary(_SerdeShape):
     This data type is used in the following API operations:
 
     - [ListModelCopyJobs
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListModelCopyJobs.html#API_ListModelCopyJobs_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListModelCopyJobs.html#API_ListModelCopyJobs_ResponseSyntax)
     """
 
     job_arn: str
@@ -7540,8 +7459,8 @@ ModelInvocationJobInputDataConfigDict = Union[
     ModelInvocationJobInputDataConfigS3InputDataConfigDict
 ]
 """
-Dictionary form of `ModelInvocationJobInputDataConfig`, setting
-exactly one variant.
+Dictionary form of `ModelInvocationJobInputDataConfig`, setting exactly
+one variant.
 """
 
 @dataclass
@@ -7581,8 +7500,8 @@ ModelInvocationJobOutputDataConfigDict = Union[
     ModelInvocationJobOutputDataConfigS3OutputDataConfigDict
 ]
 """
-Dictionary form of `ModelInvocationJobOutputDataConfig`, setting
-exactly one variant.
+Dictionary form of `ModelInvocationJobOutputDataConfig`, setting exactly
+one variant.
 """
 
 @dataclass(kw_only=True)
@@ -7689,48 +7608,46 @@ class ModelInvocationJobSummary(_SerdeShape):
 
     The following statuses are possible:
 
-    - Submitted -- This job has been submitted to a queue for validation.
+    - Submitted – This job has been submitted to a queue for validation.
 
-    - Validating -- This job is being validated for the requirements
+    - Validating – This job is being validated for the requirements
       described in [Format and upload your batch inference
-      data](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html).
+    data](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html).
       The criteria include the following:
 
       - Your IAM service role has access to the Amazon S3 buckets containing
         your files.
-
       - Your files are .jsonl files and each individual record is a JSON
         object in the correct format. Note that validation doesn't check if
         the `modelInput` value matches the request body for the model.
-
       - Your files fulfill the requirements for file size and number of
         records. For more information, see [Quotas for Amazon
-        Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html).
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html).
 
-    - Scheduled -- This job has been validated and is now in a queue. The
-      job will automatically start when it reaches its turn.
+    - Scheduled – This job has been validated and is now in a queue. The job
+      will automatically start when it reaches its turn.
 
-    - Expired -- This job timed out because it was scheduled but didn't
-      begin before the set timeout duration. Submit a new job request.
+    - Expired – This job timed out because it was scheduled but didn't begin
+      before the set timeout duration. Submit a new job request.
 
-    - InProgress -- This job has begun. You can start viewing the results in
+    - InProgress – This job has begun. You can start viewing the results in
       the output S3 location.
 
-    - Completed -- This job has successfully completed. View the output
-      files in the output S3 location.
+    - Completed – This job has successfully completed. View the output files
+      in the output S3 location.
 
-    - PartiallyCompleted -- This job has partially completed. Not all of
-      your records could be processed in time. View the output files in the
+    - PartiallyCompleted – This job has partially completed. Not all of your
+      records could be processed in time. View the output files in the
       output S3 location.
 
-    - Failed -- This job has failed. Check the failure message for any
+    - Failed – This job has failed. Check the failure message for any
       further details. For further assistance, reach out to the [Amazon Web
       Services Support
       Center](https://console.aws.amazon.com/support/home/).
 
-    - Stopped -- This job was stopped by a user.
+    - Stopped – This job was stopped by a user.
 
-    - Stopping -- This job is being stopped by a user.
+    - Stopping – This job is being stopped by a user.
     """
     message: str | None = ...
     """
@@ -7901,17 +7818,17 @@ class PricingTerm(_SerdeShape):
 @dataclass(kw_only=True)
 class ProjectDataRetention(_SerdeShape):
     """
-    A project's data-retention setting: the project-scope mode, which may
-    be `inherit` to defer to the account scope or the model default. Uses
-    the same mode space as the account-level data-retention operations; the
+    A project's data-retention setting: the project-scope mode, which may be
+    `inherit` to defer to the account scope or the model default. Uses the
+    same mode space as the account-level data-retention operations; the
     effective mode for a request resolves project, then account, then model
     default.
     """
 
     mode: str
     """
-    The project's data retention mode. Use `inherit` to defer to the
-    account setting or model default.
+    The project's data retention mode. Use `inherit` to defer to the account
+    setting or model default.
     """
 
 class ProjectDataRetentionDict(TypedDict, total=False):
@@ -7919,8 +7836,8 @@ class ProjectDataRetentionDict(TypedDict, total=False):
 
     mode: Required[str]
     """
-    The project's data retention mode. Use `inherit` to defer to the
-    account setting or model default.
+    The project's data retention mode. Use `inherit` to defer to the account
+    setting or model default.
     """
 
 class ProjectStatus(UnknownEnumMixin, StrEnum):
@@ -8064,7 +7981,7 @@ class ProvisionedModelSummary(_SerdeShape):
     This data type is used in the following API operations:
 
     - [ListProvisionedThroughputs
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListProvisionedModelThroughputs.html#API_ListProvisionedModelThroughputs_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListProvisionedModelThroughputs.html#API_ListProvisionedModelThroughputs_ResponseSyntax)
     """
 
     provisioned_model_name: str

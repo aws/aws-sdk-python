@@ -135,8 +135,6 @@ _GNr = "GroupNames"
 _PLre = "PrefixLists"
 _PLSr = "PrefixListSet"
 _pLSr = "prefixListSet"
-_MCL = "MetricCategoryList"
-_DMAMR = "DescribeMovingAddressesMaxResults"
 _DMAI = "DescribeMovingAddressesInput"
 _cDMAR = "com.amazonaws.ec2#DescribeMovingAddressesRequest"
 _MSov = "MoveStatus"
@@ -393,17 +391,6 @@ _PIPu = "PublicIpv4Pools"
 _pIPS = "publicIpv4PoolSet"
 _DPIPe = "DescribePublicIpv4Pools"
 
-METRIC_CATEGORY_LIST: StaticSchema = (
-    16,
-    n0,
-    _MCL,
-    0,
-    (_me,),
-    ((lambda: schemas.METRIC_CATEGORY, {_sN: _i}),),
-)
-
-DESCRIBE_MOVING_ADDRESSES_MAX_RESULTS: StaticSchema = (7, n0, _DMAMR, 0)
-
 DESCRIBE_MOVING_ADDRESSES_INPUT: StaticSchema = (
     18,
     n0,
@@ -415,7 +402,7 @@ DESCRIBE_MOVING_ADDRESSES_INPUT: StaticSchema = (
         (lambda: schemas.VALUE_STRING_LIST, {_aQN: _PI, _sN: _pI}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
         (lambda: schemas.FILTER_LIST, {_aQN: _Fi, _sN: _filt}),
-        (DESCRIBE_MOVING_ADDRESSES_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.DESCRIBE_MOVING_ADDRESSES_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
     ),
 )
 
@@ -1196,7 +1183,7 @@ DESCRIBE_NETWORK_INTERFACE_ATTRIBUTE_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.NETWORK_INTERFACE_ID,
-            {_aQN: _NII, _sN: _nII, _sO: None, _smi: None},
+            {_aQN: _NII, _sO: None, _sN: _nII, _smi: None},
         ),
         (NETWORK_INTERFACE_ATTRIBUTE, {_aQN: _Attr, _sN: _attr}),
     ),

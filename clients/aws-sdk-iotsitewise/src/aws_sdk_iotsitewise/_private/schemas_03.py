@@ -9,7 +9,6 @@ from . import schemas
 
 n0 = "com.amazonaws.iotsitewise"
 _m = "message"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _cMI = "computationModelId"
@@ -17,6 +16,7 @@ _v = "value"
 _CREATING = "CREATING"
 _ACTIVE = "ACTIVE"
 _DELETING = "DELETING"
+_n = "name"
 _st = "status"
 _cA = "createdAt"
 _wN = "workspaceName"
@@ -34,9 +34,7 @@ _er = "error"
 _ve = "version"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#endpoint"
 _smithya = "smithy.api#http"
@@ -195,7 +193,6 @@ _CNNL = "ComputeNodeNameList"
 _EVN = "EnvironmentVariableName"
 _EVV = "EnvironmentVariableValue"
 _EVM = "EnvironmentVariablesMap"
-_smithyap = "smithy.api#sensitive"
 _CNom = "ComputeNode"
 _cNN = "computeNodeName"
 _tN = "taskName"
@@ -282,6 +279,11 @@ _MS = "MountSource"
 _sAP = "s3AccessPoint"
 _MST = "MountStorageType"
 _SS = "SHARED_STORAGE"
+_Mo = "Mount"
+_rPe = "relativePath"
+_so = "source"
+_sTto = "storageType"
+_ML = "MountList"
 _CCMI = "CreateComputationModelInput"
 _cCCMRo = "com.amazonaws.iotsitewise#CreateComputationModelRequest"
 _cMN = "computationModelName"
@@ -1250,3 +1252,19 @@ S3_ACCESS_POINT_SOURCE: StaticSchema = (
 MOUNT_SOURCE: StaticSchema = (19, n0, _MS, 0, (_sAP,), ((S3_ACCESS_POINT_SOURCE, 0),))
 
 MOUNT_STORAGE_TYPE: StaticSchema = (14, n0, _MST, 0, (_SS,), ((-1, {_sV: _SS}),))
+
+MOUNT: StaticSchema = (
+    18,
+    n0,
+    _Mo,
+    0,
+    (_n, _rPe, _so, _sTto),
+    (
+        (lambda: schemas.RESOURCE_NAME, 1),
+        (MOUNT_RELATIVE_PATH, 1),
+        (MOUNT_SOURCE, 1),
+        (MOUNT_STORAGE_TYPE, 1),
+    ),
+)
+
+MOUNT_LIST: StaticSchema = (16, n0, _ML, 0, (_me,), ((MOUNT, 0),))

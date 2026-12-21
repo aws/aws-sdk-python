@@ -911,7 +911,6 @@ class EnableFastSnapshotRestoreSuccessItem(_SerdeShape):
 
     - `Client.UserInitiated` - The state successfully transitioned to
       `enabling` or `disabling`.
-
     - `Client.UserInitiated - Lifecycle state transition` - The state
       successfully transitioned to `optimizing`, `enabled`, or `disabled`.
     """
@@ -1000,7 +999,7 @@ class EnableImageDeprecationInput(_SerdeShape):
     *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z. If you specify a value for seconds,
     Amazon EC2 rounds the seconds to the nearest minute.
 
-    You can't specify a date in the past. The upper limit for `DeprecateAt`
+    You can’t specify a date in the past. The upper limit for `DeprecateAt`
     is 10 years from now, except for public AMIs, where the upper limit is 2
     years from the creation date.
     """
@@ -1023,7 +1022,7 @@ class EnableImageDeprecationInputDict(TypedDict, total=False):
     *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z. If you specify a value for seconds,
     Amazon EC2 rounds the seconds to the nearest minute.
 
-    You can't specify a date in the past. The upper limit for `DeprecateAt`
+    You can’t specify a date in the past. The upper limit for `DeprecateAt`
     is 10 years from now, except for public AMIs, where the upper limit is 2
     years from the creation date.
     """
@@ -1567,7 +1566,6 @@ class EnableSnapshotBlockPublicAccessInput(_SerdeShape):
       public sharing. Additionally, snapshots that are already publicly
       shared are treated as private and they are no longer publicly
       available.
-
     - `block-new-sharing` - Prevents only new public sharing of snapshots in
       the Region. Users in the account will no longer be able to request new
       public sharing. However, snapshots that are already publicly shared,
@@ -1597,7 +1595,6 @@ class EnableSnapshotBlockPublicAccessInputDict(TypedDict, total=False):
       public sharing. Additionally, snapshots that are already publicly
       shared are treated as private and they are no longer publicly
       available.
-
     - `block-new-sharing` - Prevents only new public sharing of snapshots in
       the Region. Users in the account will no longer be able to request new
       public sharing. However, snapshots that are already publicly shared,
@@ -2062,14 +2059,11 @@ class EventInformation(_SerdeShape):
 
     - `iamFleetRoleInvalid` - The EC2 Fleet or Spot Fleet does not have the
       required permissions either to launch or terminate an instance.
-
     - `allLaunchSpecsTemporarilyBlacklisted` - None of the configurations
       are valid, and several attempts to launch instances have failed. For
       more information, see the description of the event.
-
     - `spotInstanceCountLimitExceeded` - You've reached the limit on the
       number of Spot Instances that you can launch.
-
     - `spotFleetRequestConfigurationInvalid` - The configuration is not
       valid. For more information, see the description of the event.
 
@@ -2078,46 +2072,36 @@ class EventInformation(_SerdeShape):
     - `active` - The EC2 Fleet or Spot Fleet request has been validated and
       Amazon EC2 is attempting to maintain the target number of running
       instances.
-
     - `deleted` (EC2 Fleet) / `cancelled` (Spot Fleet) - The EC2 Fleet is
       deleted or the Spot Fleet request is canceled and has no running
       instances. The EC2 Fleet or Spot Fleet will be deleted two days after
       its instances are terminated.
-
     - `deleted_running` (EC2 Fleet) / `cancelled_running` (Spot Fleet) - The
       EC2 Fleet is deleted or the Spot Fleet request is canceled and does
       not launch additional instances. Its existing instances continue to
       run until they are interrupted or terminated. The request remains in
       this state until all instances are interrupted or terminated.
-
     - `deleted_terminating` (EC2 Fleet) / `cancelled_terminating` (Spot
       Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is
       canceled and its instances are terminating. The request remains in
       this state until all instances are terminated.
-
     - `expired` - The EC2 Fleet or Spot Fleet request has expired. If the
       request was created with `TerminateInstancesWithExpiration` set, a
       subsequent `terminated` event indicates that the instances are
       terminated.
-
     - `modify_in_progress` - The EC2 Fleet or Spot Fleet request is being
       modified. The request remains in this state until the modification is
       fully processed.
-
     - `modify_succeeded` - The EC2 Fleet or Spot Fleet request was modified.
-
     - `submitted` - The EC2 Fleet or Spot Fleet request is being evaluated
       and Amazon EC2 is preparing to launch the target number of instances.
-
     - `progress` - The EC2 Fleet or Spot Fleet request is in the process of
       being fulfilled.
 
     `instanceChange` events:
 
     - `launched` - A new instance was launched.
-
     - `terminated` - An instance was terminated by the user.
-
     - `termination_notified` - An instance termination notification was sent
       when a Spot Instance was terminated by Amazon EC2 during scale-down,
       when the target capacity of the fleet was modified down, for example,
@@ -2200,7 +2184,6 @@ class Explanation(_SerdeShape):
     The direction. The following are the possible values:
 
     - egress
-
     - ingress
     """
     explanation_code: str | None = ...
@@ -2310,7 +2293,10 @@ class ExportClientVpnClientCertificateRevocationListInput(_SerdeShape):
     """
 
 class ExportClientVpnClientCertificateRevocationListInputDict(TypedDict, total=False):
-    """Dictionary form of `ExportClientVpnClientCertificateRevocationListInput`."""
+    """
+    Dictionary form of
+    `ExportClientVpnClientCertificateRevocationListInput`.
+    """
 
     client_vpn_endpoint_id: str | None
     """The ID of the Client VPN endpoint."""
@@ -2667,27 +2653,19 @@ class ExportTransitGatewayRoutesInput(_SerdeShape):
 
     - `attachment.transit-gateway-attachment-id` - The id of the transit
       gateway attachment.
-
     - `attachment.resource-id` - The resource id of the transit gateway
       attachment.
-
     - `route-search.exact-match` - The exact match of the specified filter.
-
     - `route-search.longest-prefix-match` - The longest prefix that matches
       the route.
-
     - `route-search.subnet-of-match` - The routes with a subnet that match
       the specified CIDR filter.
-
     - `route-search.supernet-of-match` - The routes with a CIDR that
       encompass the CIDR filter. For example, if you have 10.0.1.0/29 and
       10.0.1.0/31 routes in your route table and you specify
       supernet-of-match as 10.0.1.0/30, then the result returns 10.0.1.0/29.
-
     - `state` - The state of the route (`active` | `blackhole`).
-
     - `transit-gateway-route-destination-cidr-block` - The CIDR range.
-
     - `type` - The type of route (`propagated` | `static`).
     """
     s3_bucket: str | None = ...
@@ -2711,27 +2689,19 @@ class ExportTransitGatewayRoutesInputDict(TypedDict, total=False):
 
     - `attachment.transit-gateway-attachment-id` - The id of the transit
       gateway attachment.
-
     - `attachment.resource-id` - The resource id of the transit gateway
       attachment.
-
     - `route-search.exact-match` - The exact match of the specified filter.
-
     - `route-search.longest-prefix-match` - The longest prefix that matches
       the route.
-
     - `route-search.subnet-of-match` - The routes with a subnet that match
       the specified CIDR filter.
-
     - `route-search.supernet-of-match` - The routes with a CIDR that
       encompass the CIDR filter. For example, if you have 10.0.1.0/29 and
       10.0.1.0/31 routes in your route table and you specify
       supernet-of-match as 10.0.1.0/30, then the result returns 10.0.1.0/29.
-
     - `state` - The state of the route (`active` | `blackhole`).
-
     - `transit-gateway-route-destination-cidr-block` - The CIDR range.
-
     - `type` - The type of route (`propagated` | `static`).
     """
     s3_bucket: str | None
@@ -2779,7 +2749,10 @@ class ExportVerifiedAccessInstanceClientConfigurationInput(_SerdeShape):
     """
 
 class ExportVerifiedAccessInstanceClientConfigurationInputDict(TypedDict, total=False):
-    """Dictionary form of `ExportVerifiedAccessInstanceClientConfigurationInput`."""
+    """
+    Dictionary form of
+    `ExportVerifiedAccessInstanceClientConfigurationInput`.
+    """
 
     verified_access_instance_id: str | None
     """The ID of the Verified Access instance."""
@@ -2841,8 +2814,7 @@ class ExternalAuthorityConfiguration(_SerdeShape):
     """
     The identifier for the external resource managing this scope. For
     Infoblox integrations, this is the Infoblox resource identifier in the
-    format
-    `<version>`{=html}`.identity.account.``<entity_realm>`{=html}`.``<entity_id>`{=html}.
+    format `<version>.identity.account.<entity_realm>.<entity_id>`.
     """
 
 class ExternalAuthorityConfigurationDict(TypedDict, total=False):
@@ -2854,8 +2826,7 @@ class ExternalAuthorityConfigurationDict(TypedDict, total=False):
     """
     The identifier for the external resource managing this scope. For
     Infoblox integrations, this is the Infoblox resource identifier in the
-    format
-    `<version>`{=html}`.identity.account.``<entity_realm>`{=html}`.``<entity_id>`{=html}.
+    format `<version>.identity.account.<entity_realm>.<entity_id>`.
     """
 
 @dataclass(kw_only=True)
@@ -2898,8 +2869,8 @@ class FailoverVolumesInput(_SerdeShape):
 
     volume_id: str | None = ...
     """
-    The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's
-    active replica must be in the Availability Zone specified by
+    The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's active
+    replica must be in the Availability Zone specified by
     `SourceActiveAvailabilityZone` or `SourceActiveAvailabilityZoneId`.
 
     Either `VolumeId` or `InstanceId` must be specified, but not both.
@@ -2943,8 +2914,8 @@ class FailoverVolumesInputDict(TypedDict, total=False):
 
     volume_id: str | None
     """
-    The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's
-    active replica must be in the Availability Zone specified by
+    The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's active
+    replica must be in the Availability Zone specified by
     `SourceActiveAvailabilityZone` or `SourceActiveAvailabilityZoneId`.
 
     Either `VolumeId` or `InstanceId` must be specified, but not both.
@@ -3298,16 +3269,13 @@ class FleetBlockDeviceMappingRequest(_SerdeShape):
 
     - Specify the exact same `DeviceName` here as specified in the launch
       template.
-
     - Only specify the parameters you want to change.
-
     - Any parameters you don't specify here will keep their original launch
       template values.
 
     To add a new block device mapping:
 
     - Specify a `DeviceName` that doesn't exist in the launch template.
-
     - Specify all desired parameters here.
     """
 
@@ -3623,17 +3591,14 @@ class FleetEbsBlockDeviceRequest(_SerdeShape):
       volume**, you can include this parameter, and specify either `true`
       for an encrypted volume, or `false` for an unencrypted volume. If you
       omit this parameter, it defaults to `false` (unencrypted).
-
     - If you are creating a block device mapping from an **existing
       encrypted or unencrypted snapshot**, you must omit this parameter. If
       you include this parameter, the request will fail, regardless of the
       value that you specify.
-
     - If you are creating a block device mapping from an **existing
       unencrypted volume**, you can include this parameter, but you must
       specify `false`. If you specify `true`, the request will fail. In this
       case, we recommend that you omit the parameter.
-
     - If you are creating a block device mapping from an **existing
       encrypted volume**, you can include this parameter, and specify either
       `true` or `false`. However, if you specify `false`, the parameter is
@@ -3658,13 +3623,9 @@ class FleetEbsBlockDeviceRequest(_SerdeShape):
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
-
     - `gp3a`: 1,000 - 80,000 IOPS
-
     - `io1`: 100 - 64,000 IOPS
-
     - `io2`: 100 - 256,000 IOPS
-
     - `io2a`: 100 - 256,000 IOPS
 
     For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
@@ -3707,19 +3668,12 @@ class FleetEbsBlockDeviceRequest(_SerdeShape):
     The following are the supported sizes for each volume type:
 
     - `gp2`: 1 - 16,384 GiB
-
     - `gp3`: 1 - 65,536 GiB
-
     - `gp3a`: 1 - 65,536 GiB
-
     - `io1`: 4 - 16,384 GiB
-
     - `io2`: 4 - 65,536 GiB
-
     - `io2a`: 4 - 65,536 GiB
-
     - `st1` and `sc1`: 125 - 16,384 GiB
-
     - `standard`: 1 - 1024 GiB
     """
     volume_type: str | None = ...
@@ -3770,17 +3724,14 @@ class FleetEbsBlockDeviceRequestDict(TypedDict, total=False):
       volume**, you can include this parameter, and specify either `true`
       for an encrypted volume, or `false` for an unencrypted volume. If you
       omit this parameter, it defaults to `false` (unencrypted).
-
     - If you are creating a block device mapping from an **existing
       encrypted or unencrypted snapshot**, you must omit this parameter. If
       you include this parameter, the request will fail, regardless of the
       value that you specify.
-
     - If you are creating a block device mapping from an **existing
       unencrypted volume**, you can include this parameter, but you must
       specify `false`. If you specify `true`, the request will fail. In this
       case, we recommend that you omit the parameter.
-
     - If you are creating a block device mapping from an **existing
       encrypted volume**, you can include this parameter, and specify either
       `true` or `false`. However, if you specify `false`, the parameter is
@@ -3805,13 +3756,9 @@ class FleetEbsBlockDeviceRequestDict(TypedDict, total=False):
     The following are the supported values for each volume type:
 
     - `gp3`: 3,000 - 80,000 IOPS
-
     - `gp3a`: 1,000 - 80,000 IOPS
-
     - `io1`: 100 - 64,000 IOPS
-
     - `io2`: 100 - 256,000 IOPS
-
     - `io2a`: 100 - 256,000 IOPS
 
     For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
@@ -3854,19 +3801,12 @@ class FleetEbsBlockDeviceRequestDict(TypedDict, total=False):
     The following are the supported sizes for each volume type:
 
     - `gp2`: 1 - 16,384 GiB
-
     - `gp3`: 1 - 65,536 GiB
-
     - `gp3a`: 1 - 65,536 GiB
-
     - `io1`: 4 - 16,384 GiB
-
     - `io2`: 4 - 65,536 GiB
-
     - `io2a`: 4 - 65,536 GiB
-
     - `st1` and `sc1`: 125 - 16,384 GiB
-
     - `standard`: 1 - 1024 GiB
     """
     volume_type: str | None
@@ -3939,7 +3879,6 @@ class FleetInstanceMetadataOptionsRequest(_SerdeShape):
 
     - `optional` - IMDSv2 is optional, which means that you can use either
       IMDSv2 or IMDSv1.
-
     - `required` - IMDSv2 is required, which means that IMDSv1 is disabled,
       and you must use IMDSv2.
     """
@@ -3958,7 +3897,6 @@ class FleetInstanceMetadataOptionsRequest(_SerdeShape):
     Enables or disables the HTTP metadata endpoint on your instances.
 
     - `enabled` - The HTTP metadata endpoint is enabled.
-
     - `disabled` - The HTTP metadata endpoint is disabled.
     """
 
@@ -3971,7 +3909,6 @@ class FleetInstanceMetadataOptionsRequestDict(TypedDict, total=False):
 
     - `optional` - IMDSv2 is optional, which means that you can use either
       IMDSv2 or IMDSv1.
-
     - `required` - IMDSv2 is required, which means that IMDSv1 is disabled,
       and you must use IMDSv2.
     """
@@ -3990,7 +3927,6 @@ class FleetInstanceMetadataOptionsRequestDict(TypedDict, total=False):
     Enables or disables the HTTP metadata endpoint on your instances.
 
     - `enabled` - The HTTP metadata endpoint is enabled.
-
     - `disabled` - The HTTP metadata endpoint is disabled.
     """
 
@@ -4073,8 +4009,8 @@ class FleetLaunchTemplateOverrides(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
 
         If you specify a maximum price, it must be more than USD $0.001.
         Specifying a value below USD $0.001 will result in an
@@ -4104,10 +4040,10 @@ class FleetLaunchTemplateOverrides(_SerdeShape):
     Note:
         When specifying weights, the price used in the `lowest-price` and
         `price-capacity-optimized` allocation strategies is per *unit* hour
-        (where the instance price is divided by the specified weight). However,
-        if all the specified weights are above the requested `TargetCapacity`,
-        resulting in only 1 instance being launched, the price used is per
-        *instance* hour.
+        (where the instance price is divided by the specified weight).
+        However, if all the specified weights are above the requested
+        `TargetCapacity`, resulting in only 1 instance being launched, the
+        price used is per *instance* hour.
     """
     priority: float | None = ...
     """
@@ -4150,24 +4086,20 @@ class FleetLaunchTemplateOverrides(_SerdeShape):
 
     To reference a public parameter:
 
-    - `resolve:ssm:`*`public-parameter`*` `
+    - `resolve:ssm:public-parameter `
 
     To reference a parameter stored in the same account:
 
-    - `resolve:ssm:`*`parameter-name`*` `
-
-    - `resolve:ssm:`*`parameter-name:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-name:label`*` `
+    - `resolve:ssm:parameter-name `
+    - `resolve:ssm:parameter-name:version-number `
+    - `resolve:ssm:parameter-name:label `
 
     To reference a parameter shared from another Amazon Web Services
     account:
 
-    - `resolve:ssm:`*`parameter-ARN`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:label`*` `
+    - `resolve:ssm:parameter-ARN `
+    - `resolve:ssm:parameter-ARN:version-number `
+    - `resolve:ssm:parameter-ARN:label `
 
     For more information, see [Use a Systems Manager parameter instead of an
     AMI
@@ -4176,8 +4108,8 @@ class FleetLaunchTemplateOverrides(_SerdeShape):
 
     Note:
         This parameter is only available for fleets of type `instant`. For
-        fleets of type `maintain` and `request`, you must specify the AMI ID in
-        the launch template.
+        fleets of type `maintain` and `request`, you must specify the AMI ID
+        in the launch template.
     """
     block_device_mappings: list[BlockDeviceMappingResponse] | None = ...
     """
@@ -4222,8 +4154,8 @@ class FleetLaunchTemplateOverridesRequest(_SerdeShape):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
 
         If you specify a maximum price, it must be more than USD $0.001.
         Specifying a value below USD $0.001 will result in an
@@ -4258,10 +4190,10 @@ class FleetLaunchTemplateOverridesRequest(_SerdeShape):
     Note:
         When specifying weights, the price used in the `lowest-price` and
         `price-capacity-optimized` allocation strategies is per *unit* hour
-        (where the instance price is divided by the specified weight). However,
-        if all the specified weights are above the requested `TargetCapacity`,
-        resulting in only 1 instance being launched, the price used is per
-        *instance* hour.
+        (where the instance price is divided by the specified weight).
+        However, if all the specified weights are above the requested
+        `TargetCapacity`, resulting in only 1 instance being launched, the
+        price used is per *instance* hour.
     """
     priority: float | None = ...
     """
@@ -4346,24 +4278,20 @@ class FleetLaunchTemplateOverridesRequest(_SerdeShape):
 
     To reference a public parameter:
 
-    - `resolve:ssm:`*`public-parameter`*` `
+    - `resolve:ssm:public-parameter `
 
     To reference a parameter stored in the same account:
 
-    - `resolve:ssm:`*`parameter-name`*` `
-
-    - `resolve:ssm:`*`parameter-name:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-name:label`*` `
+    - `resolve:ssm:parameter-name `
+    - `resolve:ssm:parameter-name:version-number `
+    - `resolve:ssm:parameter-name:label `
 
     To reference a parameter shared from another Amazon Web Services
     account:
 
-    - `resolve:ssm:`*`parameter-ARN`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:label`*` `
+    - `resolve:ssm:parameter-ARN `
+    - `resolve:ssm:parameter-ARN:version-number `
+    - `resolve:ssm:parameter-ARN:label `
 
     For more information, see [Use a Systems Manager parameter instead of an
     AMI
@@ -4372,8 +4300,8 @@ class FleetLaunchTemplateOverridesRequest(_SerdeShape):
 
     Note:
         This parameter is only available for fleets of type `instant`. For
-        fleets of type `maintain` and `request`, you must specify the AMI ID in
-        the launch template.
+        fleets of type `maintain` and `request`, you must specify the AMI ID
+        in the launch template.
     """
     availability_zone_id: str | None = ...
     """
@@ -4405,8 +4333,8 @@ class FleetLaunchTemplateOverridesRequestDict(TypedDict, total=False):
     will pay the current Spot price.
 
     Warning:
-        If you specify a maximum price, your instances will be interrupted more
-        frequently than if you do not specify this parameter.
+        If you specify a maximum price, your instances will be interrupted
+        more frequently than if you do not specify this parameter.
 
         If you specify a maximum price, it must be more than USD $0.001.
         Specifying a value below USD $0.001 will result in an
@@ -4441,10 +4369,10 @@ class FleetLaunchTemplateOverridesRequestDict(TypedDict, total=False):
     Note:
         When specifying weights, the price used in the `lowest-price` and
         `price-capacity-optimized` allocation strategies is per *unit* hour
-        (where the instance price is divided by the specified weight). However,
-        if all the specified weights are above the requested `TargetCapacity`,
-        resulting in only 1 instance being launched, the price used is per
-        *instance* hour.
+        (where the instance price is divided by the specified weight).
+        However, if all the specified weights are above the requested
+        `TargetCapacity`, resulting in only 1 instance being launched, the
+        price used is per *instance* hour.
     """
     priority: float | None
     """
@@ -4542,24 +4470,20 @@ class FleetLaunchTemplateOverridesRequestDict(TypedDict, total=False):
 
     To reference a public parameter:
 
-    - `resolve:ssm:`*`public-parameter`*` `
+    - `resolve:ssm:public-parameter `
 
     To reference a parameter stored in the same account:
 
-    - `resolve:ssm:`*`parameter-name`*` `
-
-    - `resolve:ssm:`*`parameter-name:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-name:label`*` `
+    - `resolve:ssm:parameter-name `
+    - `resolve:ssm:parameter-name:version-number `
+    - `resolve:ssm:parameter-name:label `
 
     To reference a parameter shared from another Amazon Web Services
     account:
 
-    - `resolve:ssm:`*`parameter-ARN`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:version-number`*` `
-
-    - `resolve:ssm:`*`parameter-ARN:label`*` `
+    - `resolve:ssm:parameter-ARN `
+    - `resolve:ssm:parameter-ARN:version-number `
+    - `resolve:ssm:parameter-ARN:label `
 
     For more information, see [Use a Systems Manager parameter instead of an
     AMI
@@ -4568,8 +4492,8 @@ class FleetLaunchTemplateOverridesRequestDict(TypedDict, total=False):
 
     Note:
         This parameter is only available for fleets of type `instant`. For
-        fleets of type `maintain` and `request`, you must specify the AMI ID in
-        the launch template.
+        fleets of type `maintain` and `request`, you must specify the AMI ID
+        in the launch template.
     """
     availability_zone_id: str | None
     """
@@ -4913,7 +4837,6 @@ class FlexCostAllocationAssociationMode(UnknownEnumMixin, StrEnum):
 
     - `direct` - The policy is associated with specific resources by
       resource ID.
-
     - `scope` - The policy is associated with a scope of resources.
     """
 
@@ -5060,21 +4983,17 @@ class FlexCostAllocationOperationFailure(_SerdeShape):
 
     - `ResourceNotFound` - (`DeleteNetworkingFlexCostAllocationPolicies`)
       The policy doesn't exist or isn't owned by your account.
-
     - `InvalidResourceState` -
       (`DeleteNetworkingFlexCostAllocationPolicies`) The policy has active
       associations.
-
     - `InvalidResource` - (`AssociateNetworkingFlexCostAllocationPolicy`)
       The resource ID is malformed, the resource type doesn't match the
       policy, or the scope is an account other than yours.
       (`DisassociateNetworkingFlexCostAllocationPolicy`) The association
       doesn't exist or was already removed.
-
     - `ResourceAlreadyAssociated` -
       (`AssociateNetworkingFlexCostAllocationPolicy`) The resource already
       has an active association.
-
     - `InternalError` - An internal error occurred. Retry the request.
     """
     failure_reason: str | None = ...
@@ -5108,7 +5027,6 @@ class FlexCostAllocationPolicyAssociationDescription(_SerdeShape):
 
     - `direct` - The policy is associated with specific resources by
       resource ID.
-
     - `scope` - The policy is associated with a scope of resources in an
       account, Amazon VPC, or subnet.
     """
@@ -5117,7 +5035,6 @@ class FlexCostAllocationPolicyAssociationDescription(_SerdeShape):
     The entity that manages the association. Valid values are:
 
     - `account` - The account that owns the association created it.
-
     - `declarative-policy` - An Amazon Web Services Organizations
       declarative policy created the association. You can't remove the
       association.
@@ -5165,7 +5082,6 @@ class FlexCostAllocationPolicyDescription(_SerdeShape):
     The entity that manages the policy. Valid values are:
 
     - `account` - The account that owns the policy created it.
-
     - `declarative-policy` - An Amazon Web Services Organizations
       declarative policy created the policy. You can't modify or delete the
       policy.
@@ -5239,8 +5155,8 @@ class FlowLog(_SerdeShape):
     """
     Information about the error that occurred. `Rate limited` indicates that
     CloudWatch Logs throttling has been applied for one or more network
-    interfaces, or that you've reached the limit on the number of log
-    groups that you can create. `Access error` indicates that the IAM role
+    interfaces, or that you've reached the limit on the number of log groups
+    that you can create. `Access error` indicates that the IAM role
     associated with the flow log does not have sufficient permissions to
     publish to CloudWatch Logs. `Unknown error` indicates an internal error.
     """
@@ -5401,11 +5317,8 @@ class FpgaImageState(_SerdeShape):
     The state. The following are the possible values:
 
     - `pending` - AFI bitstream generation is in progress.
-
     - `available` - The AFI is available for use.
-
     - `failed` - AFI bitstream generation failed.
-
     - `unavailable` - The AFI is no longer available for use.
     """
     message: str | None = ...
@@ -5523,11 +5436,9 @@ class GetAllowedImagesSettingsOutput(_SerdeShape):
     Possible values:
 
     - `disabled`: All AMIs are allowed.
-
     - `audit-mode`: All AMIs are allowed, but the `ImageAllowed` field is
       set to `true` if the AMI would be allowed with the current list of
       criteria if allowed AMIs was enabled.
-
     - `enabled`: Only AMIs matching the image criteria are discoverable and
       available for use.
     """
@@ -5542,7 +5453,6 @@ class GetAllowedImagesSettingsOutput(_SerdeShape):
     include:
 
     - `account` - The Allowed AMIs settings is managed by the account.
-
     - `declarative-policy` - The Allowed AMIs settings is managed by a
       declarative policy and can't be modified by the account.
     """
@@ -6361,45 +6271,34 @@ class GetCapacityReservationUsageOutput(_SerdeShape):
     can be in one of the following states:
 
     - `active` - The capacity is available for use.
-
     - `expired` - The Capacity Reservation expired automatically at the date
       and time specified in your reservation request. The reserved capacity
       is no longer available for your use.
-
     - `cancelled` - The Capacity Reservation was canceled. The reserved
       capacity is no longer available for your use.
-
     - `pending` - The Capacity Reservation request was successful but the
       capacity provisioning is still pending.
-
     - `failed` - The Capacity Reservation request has failed. A request can
       fail due to request parameters that are not valid, capacity
       constraints, or instance limit constraints. You can view a failed
       request for 60 minutes.
-
     - `scheduled` - (*Future-dated Capacity Reservations*) The future-dated
       Capacity Reservation request was approved and the Capacity Reservation
       is scheduled for delivery on the requested start date.
-
     - `payment-pending` - (*Capacity Blocks*) The upfront payment has not
       been processed yet.
-
     - `payment-failed` - (*Capacity Blocks*) The upfront payment was not
       processed in the 12-hour time frame. Your Capacity Block was released.
-
     - `assessing` - (*Future-dated Capacity Reservations*) Amazon EC2 is
       assessing your request for a future-dated Capacity Reservation.
-
     - `delayed` - (*Future-dated Capacity Reservations*) Amazon EC2
       encountered a delay in provisioning the requested future-dated
       Capacity Reservation. Amazon EC2 is unable to deliver the requested
       capacity by the requested start date and time.
-
     - `unsupported` - (*Future-dated Capacity Reservations*) Amazon EC2
       can't support the future-dated Capacity Reservation request due to
       capacity constraints. You can view unsupported requests for 30 days.
       The Capacity Reservation will not be delivered.
-
     - `cancelling` - (*Future-dated Capacity Reservations*) The Capacity
       Reservation is being cancelled. Capacity has been released but charges
       continue for the commitment wind-down period. The reservation
@@ -6474,7 +6373,6 @@ class GetClientVpnEndpointAuthorizationPolicyOutput(_SerdeShape):
 
     - `enabled` - The authorization policy is evaluated and the results are
       logged, but access is not enforced.
-
     - `disabled` - The authorization policy is enforced.
     """
     status: str | None = ...
@@ -6498,13 +6396,10 @@ class GetCoipPoolUsageInput(_SerdeShape):
     One or more filters.
 
     - `coip-address-usage.allocation-id` - The allocation ID of the address.
-
     - `coip-address-usage.aws-account-id` - The ID of the Amazon Web
       Services account that is using the customer-owned IP address.
-
     - `coip-address-usage.aws-service` - The Amazon Web Services service
       that is using the customer-owned IP address.
-
     - `coip-address-usage.co-ip` - The customer-owned IP address.
     """
     max_results: int | None = ...
@@ -6533,13 +6428,10 @@ class GetCoipPoolUsageInputDict(TypedDict, total=False):
     One or more filters.
 
     - `coip-address-usage.allocation-id` - The allocation ID of the address.
-
     - `coip-address-usage.aws-account-id` - The ID of the Amazon Web
       Services account that is using the customer-owned IP address.
-
     - `coip-address-usage.aws-service` - The Amazon Web Services service
       that is using the customer-owned IP address.
-
     - `coip-address-usage.co-ip` - The customer-owned IP address.
     """
     max_results: int | None
@@ -6657,7 +6549,7 @@ class GetConsoleScreenshotInput(_SerdeShape):
     wake_up: bool | None = ...
     """
     When set to `true`, acts as keystroke input and wakes up an instance
-    that's in standby or \"sleep\" mode.
+    that's in standby or "sleep" mode.
     """
 
 class GetConsoleScreenshotInputDict(TypedDict, total=False):
@@ -6675,7 +6567,7 @@ class GetConsoleScreenshotInputDict(TypedDict, total=False):
     wake_up: bool | None
     """
     When set to `true`, acts as keystroke input and wakes up an instance
-    that's in standby or \"sleep\" mode.
+    that's in standby or "sleep" mode.
     """
 
 @dataclass(kw_only=True)
@@ -6738,9 +6630,7 @@ class GetDeclarativePoliciesReportSummaryOutput(_SerdeShape):
     Format:
 
     - For root: `r-ab12`
-
     - For OU: `ou-ab12-cdef1234`
-
     - For account: `123456789012`
     """
     start_time: datetime | None = ...
@@ -7179,7 +7069,6 @@ class GetImageBlockPublicAccessStateOutput(_SerdeShape):
 
     - `block-new-sharing` - Any attempt to publicly share your AMIs in the
       specified Region is blocked.
-
     - `unblocked` - Your AMIs in the specified Region can be publicly
       shared.
     """
@@ -7189,7 +7078,6 @@ class GetImageBlockPublicAccessStateOutput(_SerdeShape):
     Possible values include:
 
     - `account` - The state is managed by the account.
-
     - `declarative-policy` - The state is managed by a declarative policy
       and can't be modified by the account.
     """

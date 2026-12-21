@@ -45,8 +45,7 @@ class StepAdjustment(_SerdeShape):
 
     - To trigger the adjustment when the metric is greater than or equal to
       50 and less than 60, specify a lower bound of 0 and an upper bound of
-      10.
-
+    10.
     - To trigger the adjustment when the metric is greater than 40 and less
       than or equal to 50, specify a lower bound of -10 and an upper bound
       of 0.
@@ -54,15 +53,12 @@ class StepAdjustment(_SerdeShape):
     There are a few rules for the step adjustments for your step policy:
 
     - The ranges of your step adjustments can't overlap or have a gap.
-
     - At most, one step adjustment can have a null lower bound. If one step
       adjustment has a negative lower bound, then there must be a step
       adjustment with a null lower bound.
-
     - At most, one step adjustment can have a null upper bound. If one step
       adjustment has a positive upper bound, then there must be a step
       adjustment with a null upper bound.
-
     - The upper and lower bound can't be null in the same step adjustment.
 
     For more information, see [Step
@@ -155,21 +151,13 @@ class SuspendProcessesInput(_SerdeShape):
     One or more of the following processes:
 
     - `Launch`
-
     - `Terminate`
-
     - `AddToLoadBalancer`
-
     - `AlarmNotification`
-
     - `AZRebalance`
-
     - `HealthCheck`
-
     - `InstanceRefresh`
-
     - `ReplaceUnhealthy`
-
     - `ScheduledActions`
 
     If you omit this property, all processes are specified.
@@ -185,21 +173,13 @@ class SuspendProcessesInputDict(TypedDict, total=False):
     One or more of the following processes:
 
     - `Launch`
-
     - `Terminate`
-
     - `AddToLoadBalancer`
-
     - `AlarmNotification`
-
     - `AZRebalance`
-
     - `HealthCheck`
-
     - `InstanceRefresh`
-
     - `ReplaceUnhealthy`
-
     - `ScheduledActions`
 
     If you omit this property, all processes are specified.
@@ -298,11 +278,12 @@ class TargetTrackingConfiguration(_SerdeShape):
     The target value for the metric.
 
     Note:
-        Some metrics are based on a count instead of a percentage, such as the
-        request count for an Application Load Balancer or the number of messages
-        in an SQS queue. If the scaling policy specifies one of these metrics,
-        specify the target utilization as the optimal average request or message
-        count per instance during any one-minute interval.
+        Some metrics are based on a count instead of a percentage, such as
+        the request count for an Application Load Balancer or the number of
+        messages in an SQS queue. If the scaling policy specifies one of
+        these metrics, specify the target utilization as the optimal average
+        request or message count per instance during any one-minute
+        interval.
     """
     disable_scale_in: bool | None = ...
     """
@@ -335,11 +316,12 @@ class TargetTrackingConfigurationDict(TypedDict, total=False):
     The target value for the metric.
 
     Note:
-        Some metrics are based on a count instead of a percentage, such as the
-        request count for an Application Load Balancer or the number of messages
-        in an SQS queue. If the scaling policy specifies one of these metrics,
-        specify the target utilization as the optimal average request or message
-        count per instance during any one-minute interval.
+        Some metrics are based on a count instead of a percentage, such as
+        the request count for an Application Load Balancer or the number of
+        messages in an SQS queue. If the scaling policy specifies one of
+        these metrics, specify the target utilization as the optimal average
+        request or message count per instance during any one-minute
+        interval.
     """
     disable_scale_in: bool | None
     """
@@ -641,12 +623,10 @@ class TrafficSourceIdentifier(_SerdeShape):
     For example:
 
     - Application Load Balancer ARN:
-      `arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/my-targets/1234567890123456`
-
+    `arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/my-targets/1234567890123456`
     - Classic Load Balancer name: `my-classic-load-balancer`
-
     - VPC Lattice ARN:
-      `arn:aws:vpc-lattice:us-west-2:123456789012:targetgroup/tg-1234567890123456`
+    `arn:aws:vpc-lattice:us-west-2:123456789012:targetgroup/tg-1234567890123456`
 
     To get the ARN of a target group for a Application Load Balancer,
     Gateway Load Balancer, or Network Load Balancer, or the name of a
@@ -667,10 +647,8 @@ class TrafficSourceIdentifier(_SerdeShape):
     The following lists the valid values:
 
     - `elb` if `Identifier` is the name of a Classic Load Balancer.
-
     - `elbv2` if `Identifier` is the ARN of an Application Load Balancer,
       Gateway Load Balancer, or Network Load Balancer target group.
-
     - `vpc-lattice` if `Identifier` is the ARN of a VPC Lattice target
       group.
 
@@ -693,12 +671,10 @@ class TrafficSourceIdentifierDict(TypedDict, total=False):
     For example:
 
     - Application Load Balancer ARN:
-      `arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/my-targets/1234567890123456`
-
+    `arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/my-targets/1234567890123456`
     - Classic Load Balancer name: `my-classic-load-balancer`
-
     - VPC Lattice ARN:
-      `arn:aws:vpc-lattice:us-west-2:123456789012:targetgroup/tg-1234567890123456`
+    `arn:aws:vpc-lattice:us-west-2:123456789012:targetgroup/tg-1234567890123456`
 
     To get the ARN of a target group for a Application Load Balancer,
     Gateway Load Balancer, or Network Load Balancer, or the name of a
@@ -719,10 +695,8 @@ class TrafficSourceIdentifierDict(TypedDict, total=False):
     The following lists the valid values:
 
     - `elb` if `Identifier` is the name of a Classic Load Balancer.
-
     - `elbv2` if `Identifier` is the ARN of an Application Load Balancer,
       Gateway Load Balancer, or Network Load Balancer target group.
-
     - `vpc-lattice` if `Identifier` is the ARN of a VPC Lattice target
       group.
 
@@ -743,21 +717,17 @@ class TrafficSourceState(_SerdeShape):
 
     - `Adding` - The Auto Scaling instances are being registered with the
       load balancer or target group.
-
     - `Added` - All Auto Scaling instances are registered with the load
       balancer or target group.
-
     - `InService` - For an Elastic Load Balancing load balancer or target
       group, at least one Auto Scaling instance passed an `ELB` health
       check. For VPC Lattice, at least one Auto Scaling instance passed an
       `VPC_LATTICE` health check.
-
     - `Removing` - The Auto Scaling instances are being deregistered from
       the load balancer or target group. If connection draining
       (deregistration delay) is enabled, Elastic Load Balancing or VPC
       Lattice waits for in-flight requests to complete before deregistering
       the instances.
-
     - `Removed` - All Auto Scaling instances are deregistered from the load
       balancer or target group.
     """
@@ -770,10 +740,8 @@ class TrafficSourceState(_SerdeShape):
     The following lists the valid values:
 
     - `elb` if `Identifier` is the name of a Classic Load Balancer.
-
     - `elbv2` if `Identifier` is the ARN of an Application Load Balancer,
       Gateway Load Balancer, or Network Load Balancer target group.
-
     - `vpc-lattice` if `Identifier` is the ARN of a VPC Lattice target
       group.
 
@@ -817,12 +785,12 @@ class UpdateAutoScalingGroupInput(_SerdeShape):
     The maximum size of the Auto Scaling group.
 
     Note:
-        With a mixed instances policy that uses instance weighting, Amazon EC2
-        Auto Scaling may need to go above `MaxSize` to meet your capacity
-        requirements. In this event, Amazon EC2 Auto Scaling will never go above
-        `MaxSize` by more than your largest instance weight (weights that define
-        how many units each instance contributes to the desired capacity of the
-        group).
+        With a mixed instances policy that uses instance weighting, Amazon
+        EC2 Auto Scaling may need to go above `MaxSize` to meet your
+        capacity requirements. In this event, Amazon EC2 Auto Scaling will
+        never go above `MaxSize` by more than your largest instance weight
+        (weights that define how many units each instance contributes to the
+        desired capacity of the group).
     """
     desired_capacity: int | None = ...
     """
@@ -882,9 +850,9 @@ class UpdateAutoScalingGroupInput(_SerdeShape):
     in the *Amazon EC2 User Guide*.
 
     Note:
-        A *cluster* placement group is a logical grouping of instances within a
-        single Availability Zone. You cannot specify multiple Availability Zones
-        and a cluster placement group.
+        A *cluster* placement group is a logical grouping of instances
+        within a single Availability Zone. You cannot specify multiple
+        Availability Zones and a cluster placement group.
     """
     vpc_zone_identifier: str | None = ...
     """
@@ -944,7 +912,7 @@ class UpdateAutoScalingGroupInput(_SerdeShape):
 
     Note:
         To suspend rebalancing across Availability Zones, use the
-        [SuspendProcesses](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SuspendedProcess.html)
+    [SuspendProcesses](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SuspendedProcess.html)
         API.
     """
     context: str | None = ...
@@ -980,12 +948,12 @@ class UpdateAutoScalingGroupInput(_SerdeShape):
     in the *Amazon EC2 Auto Scaling User Guide*.
 
     Warning:
-        To manage various warm-up settings at the group level, we recommend that
-        you set the default instance warmup, *even if it is set to 0 seconds*.
-        To remove a value that you previously set, include the property but
-        specify `-1` for the value. However, we strongly recommend keeping the
-        default instance warmup enabled by specifying a value of `0` or other
-        nominal value.
+        To manage various warm-up settings at the group level, we recommend
+        that you set the default instance warmup, *even if it is set to 0
+        seconds*. To remove a value that you previously set, include the
+        property but specify `-1` for the value. However, we strongly
+        recommend keeping the default instance warmup enabled by specifying
+        a value of `0` or other nominal value.
     """
     instance_maintenance_policy: InstanceMaintenancePolicy | None = ...
     """
@@ -1079,12 +1047,12 @@ class UpdateAutoScalingGroupInputDict(TypedDict, total=False):
     The maximum size of the Auto Scaling group.
 
     Note:
-        With a mixed instances policy that uses instance weighting, Amazon EC2
-        Auto Scaling may need to go above `MaxSize` to meet your capacity
-        requirements. In this event, Amazon EC2 Auto Scaling will never go above
-        `MaxSize` by more than your largest instance weight (weights that define
-        how many units each instance contributes to the desired capacity of the
-        group).
+        With a mixed instances policy that uses instance weighting, Amazon
+        EC2 Auto Scaling may need to go above `MaxSize` to meet your
+        capacity requirements. In this event, Amazon EC2 Auto Scaling will
+        never go above `MaxSize` by more than your largest instance weight
+        (weights that define how many units each instance contributes to the
+        desired capacity of the group).
     """
     desired_capacity: int | None
     """
@@ -1144,9 +1112,9 @@ class UpdateAutoScalingGroupInputDict(TypedDict, total=False):
     in the *Amazon EC2 User Guide*.
 
     Note:
-        A *cluster* placement group is a logical grouping of instances within a
-        single Availability Zone. You cannot specify multiple Availability Zones
-        and a cluster placement group.
+        A *cluster* placement group is a logical grouping of instances
+        within a single Availability Zone. You cannot specify multiple
+        Availability Zones and a cluster placement group.
     """
     vpc_zone_identifier: str | None
     """
@@ -1206,7 +1174,7 @@ class UpdateAutoScalingGroupInputDict(TypedDict, total=False):
 
     Note:
         To suspend rebalancing across Availability Zones, use the
-        [SuspendProcesses](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SuspendedProcess.html)
+    [SuspendProcesses](https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_SuspendedProcess.html)
         API.
     """
     context: str | None
@@ -1242,12 +1210,12 @@ class UpdateAutoScalingGroupInputDict(TypedDict, total=False):
     in the *Amazon EC2 Auto Scaling User Guide*.
 
     Warning:
-        To manage various warm-up settings at the group level, we recommend that
-        you set the default instance warmup, *even if it is set to 0 seconds*.
-        To remove a value that you previously set, include the property but
-        specify `-1` for the value. However, we strongly recommend keeping the
-        default instance warmup enabled by specifying a value of `0` or other
-        nominal value.
+        To manage various warm-up settings at the group level, we recommend
+        that you set the default instance warmup, *even if it is set to 0
+        seconds*. To remove a value that you previously set, include the
+        property but specify `-1` for the value. However, we strongly
+        recommend keeping the default instance warmup enabled by specifying
+        a value of `0` or other nominal value.
     """
     instance_maintenance_policy: (
         InstanceMaintenancePolicy | InstanceMaintenancePolicyDict | None

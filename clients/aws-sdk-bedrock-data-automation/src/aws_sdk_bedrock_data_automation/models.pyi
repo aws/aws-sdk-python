@@ -13,6 +13,211 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "AudioExtractionCategory",
+    "AudioExtractionCategoryType",
+    "AudioExtractionCategoryTypeConfiguration",
+    "AudioGenerativeOutputLanguage",
+    "AudioLanguageConfiguration",
+    "AudioOverrideConfiguration",
+    "AudioStandardExtraction",
+    "AudioStandardGenerativeField",
+    "AudioStandardGenerativeFieldType",
+    "AudioStandardOutputConfiguration",
+    "Blueprint",
+    "BlueprintFilter",
+    "BlueprintItem",
+    "BlueprintOptimizationJobStatus",
+    "BlueprintOptimizationObject",
+    "BlueprintOptimizationOutputConfiguration",
+    "BlueprintOptimizationSample",
+    "BlueprintStage",
+    "BlueprintStageFilter",
+    "BlueprintSummary",
+    "COPY_BLUEPRINT_STAGE",
+    "CREATE_BLUEPRINT",
+    "CREATE_BLUEPRINT_VERSION",
+    "CREATE_DATA_AUTOMATION_LIBRARY",
+    "CREATE_DATA_AUTOMATION_PROJECT",
+    "ChannelLabelingConfiguration",
+    "ConflictException",
+    "CopyBlueprintStageInput",
+    "CopyBlueprintStageOutput",
+    "CreateBlueprintInput",
+    "CreateBlueprintOutput",
+    "CreateBlueprintVersionInput",
+    "CreateBlueprintVersionOutput",
+    "CreateDataAutomationLibraryInput",
+    "CreateDataAutomationLibraryOutput",
+    "CreateDataAutomationProjectInput",
+    "CreateDataAutomationProjectOutput",
+    "CustomOutputConfiguration",
+    "DELETE_BLUEPRINT",
+    "DELETE_DATA_AUTOMATION_LIBRARY",
+    "DELETE_DATA_AUTOMATION_PROJECT",
+    "DataAutomationLibrary",
+    "DataAutomationLibraryConfiguration",
+    "DataAutomationLibraryEntitySummary",
+    "DataAutomationLibraryEntitySummaryUnknown",
+    "DataAutomationLibraryEntitySummaryVocabulary",
+    "DataAutomationLibraryFilter",
+    "DataAutomationLibraryIngestionJob",
+    "DataAutomationLibraryIngestionJobSummary",
+    "DataAutomationLibraryItem",
+    "DataAutomationLibraryStatus",
+    "DataAutomationLibrarySummary",
+    "DataAutomationProject",
+    "DataAutomationProjectFilter",
+    "DataAutomationProjectStage",
+    "DataAutomationProjectStageFilter",
+    "DataAutomationProjectStatus",
+    "DataAutomationProjectSummary",
+    "DataAutomationProjectType",
+    "DeleteBlueprintInput",
+    "DeleteBlueprintOutput",
+    "DeleteDataAutomationLibraryInput",
+    "DeleteDataAutomationLibraryOutput",
+    "DeleteDataAutomationProjectInput",
+    "DeleteDataAutomationProjectOutput",
+    "DeleteEntitiesInfo",
+    "DesiredModality",
+    "DocumentBoundingBox",
+    "DocumentCustomOutputConfiguration",
+    "DocumentExtractionGranularity",
+    "DocumentExtractionGranularityType",
+    "DocumentOutputAdditionalFileFormat",
+    "DocumentOutputFormat",
+    "DocumentOutputTextFormat",
+    "DocumentOutputTextFormatType",
+    "DocumentOverrideConfiguration",
+    "DocumentStandardExtraction",
+    "DocumentStandardGenerativeField",
+    "DocumentStandardOutputConfiguration",
+    "EncryptionConfiguration",
+    "EntityDetails",
+    "EntityDetailsUnknown",
+    "EntityDetailsVocabulary",
+    "EntityType",
+    "EntityTypeInfo",
+    "EventBridgeConfiguration",
+    "GET_BLUEPRINT",
+    "GET_BLUEPRINT_OPTIMIZATION_STATUS",
+    "GET_DATA_AUTOMATION_LIBRARY",
+    "GET_DATA_AUTOMATION_LIBRARY_ENTITY",
+    "GET_DATA_AUTOMATION_LIBRARY_INGESTION_JOB",
+    "GET_DATA_AUTOMATION_PROJECT",
+    "GetBlueprintInput",
+    "GetBlueprintOptimizationStatusInput",
+    "GetBlueprintOptimizationStatusOutput",
+    "GetBlueprintOutput",
+    "GetDataAutomationLibraryEntityInput",
+    "GetDataAutomationLibraryEntityOutput",
+    "GetDataAutomationLibraryIngestionJobInput",
+    "GetDataAutomationLibraryIngestionJobOutput",
+    "GetDataAutomationLibraryInput",
+    "GetDataAutomationLibraryOutput",
+    "GetDataAutomationProjectInput",
+    "GetDataAutomationProjectOutput",
+    "INVOKE_BLUEPRINT_OPTIMIZATION_ASYNC",
+    "INVOKE_DATA_AUTOMATION_LIBRARY_INGESTION_JOB",
+    "ImageBoundingBox",
+    "ImageExtractionCategory",
+    "ImageExtractionCategoryType",
+    "ImageOverrideConfiguration",
+    "ImageStandardExtraction",
+    "ImageStandardGenerativeField",
+    "ImageStandardGenerativeFieldType",
+    "ImageStandardOutputConfiguration",
+    "InlinePayload",
+    "InlinePayloadDeleteEntitiesInfo",
+    "InlinePayloadUnknown",
+    "InlinePayloadUpsertEntitiesInfo",
+    "InputConfiguration",
+    "InternalServerException",
+    "InvokeBlueprintOptimizationAsyncInput",
+    "InvokeBlueprintOptimizationAsyncOutput",
+    "InvokeDataAutomationLibraryIngestionJobInput",
+    "InvokeDataAutomationLibraryIngestionJobOutput",
+    "LIST_BLUEPRINTS",
+    "LIST_DATA_AUTOMATION_LIBRARIES",
+    "LIST_DATA_AUTOMATION_LIBRARY_ENTITIES",
+    "LIST_DATA_AUTOMATION_LIBRARY_INGESTION_JOBS",
+    "LIST_DATA_AUTOMATION_PROJECTS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "Language",
+    "LibraryIngestionJobOperationType",
+    "LibraryIngestionJobStatus",
+    "ListBlueprintsInput",
+    "ListBlueprintsOutput",
+    "ListDataAutomationLibrariesInput",
+    "ListDataAutomationLibrariesOutput",
+    "ListDataAutomationLibraryEntitiesInput",
+    "ListDataAutomationLibraryEntitiesOutput",
+    "ListDataAutomationLibraryIngestionJobsInput",
+    "ListDataAutomationLibraryIngestionJobsOutput",
+    "ListDataAutomationProjectsInput",
+    "ListDataAutomationProjectsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ModalityProcessingConfiguration",
+    "ModalityRoutingConfiguration",
+    "NotificationConfiguration",
+    "OutputConfiguration",
+    "OverrideConfiguration",
+    "PIIEntitiesConfiguration",
+    "PIIEntityType",
+    "PIIRedactionMaskMode",
+    "Phrase",
+    "ResourceNotFoundException",
+    "ResourceOwner",
+    "S3Object",
+    "SensitiveDataConfiguration",
+    "SensitiveDataDetectionMode",
+    "SensitiveDataDetectionScopeType",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "SpeakerLabelingConfiguration",
+    "SplitterConfiguration",
+    "StandardOutputConfiguration",
+    "State",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "ThrottlingException",
+    "TranscriptConfiguration",
+    "Type",
+    "UNTAG_RESOURCE",
+    "UPDATE_BLUEPRINT",
+    "UPDATE_DATA_AUTOMATION_LIBRARY",
+    "UPDATE_DATA_AUTOMATION_PROJECT",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateBlueprintInput",
+    "UpdateBlueprintOutput",
+    "UpdateDataAutomationLibraryInput",
+    "UpdateDataAutomationLibraryOutput",
+    "UpdateDataAutomationProjectInput",
+    "UpdateDataAutomationProjectOutput",
+    "UpsertEntityInfo",
+    "UpsertEntityInfoUnknown",
+    "UpsertEntityInfoVocabulary",
+    "ValidationException",
+    "ValidationExceptionField",
+    "VideoBoundingBox",
+    "VideoExtractionCategory",
+    "VideoExtractionCategoryType",
+    "VideoOverrideConfiguration",
+    "VideoStandardExtraction",
+    "VideoStandardGenerativeField",
+    "VideoStandardGenerativeFieldType",
+    "VideoStandardOutputConfiguration",
+    "VocabularyEntity",
+    "VocabularyEntityInfo",
+    "VocabularyEntitySummary",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -387,8 +592,9 @@ class CopyBlueprintStageInput(_SerdeShape):
     """Target stage to copy to"""
     client_token: str | None = ...
     """
-    Client token for idempotency This field is autopopulated if not
-    provided.
+    Client token for idempotency
+
+    This field is autopopulated if not provided.
     """
 
 class CopyBlueprintStageInputDict(TypedDict, total=False):
@@ -402,8 +608,9 @@ class CopyBlueprintStageInputDict(TypedDict, total=False):
     """Target stage to copy to"""
     client_token: str | None
     """
-    Client token for idempotency This field is autopopulated if not
-    provided.
+    Client token for idempotency
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
@@ -432,8 +639,9 @@ class CreateBlueprintInput(_SerdeShape):
     """Schema of the blueprint"""
     client_token: str | None = ...
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
     encryption_configuration: EncryptionConfiguration | None = ...
     """KMS Encryption Configuration"""
@@ -453,8 +661,9 @@ class CreateBlueprintInputDict(TypedDict, total=False):
     """Schema of the blueprint"""
     client_token: str | None
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
     encryption_configuration: (
         EncryptionConfiguration | EncryptionConfigurationDict | None
@@ -485,8 +694,9 @@ class CreateBlueprintVersionInput(_SerdeShape):
     """ARN generated at the server side when a Blueprint is created"""
     client_token: str | None = ...
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
 
 class CreateBlueprintVersionInputDict(TypedDict, total=False):
@@ -496,8 +706,9 @@ class CreateBlueprintVersionInputDict(TypedDict, total=False):
     """ARN generated at the server side when a Blueprint is created"""
     client_token: str | None
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)
@@ -524,8 +735,9 @@ class CreateDataAutomationLibraryInput(_SerdeShape):
     """Description of the DataAutomationLibrary"""
     client_token: str | None = ...
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
     encryption_configuration: EncryptionConfiguration | None = ...
     """KMS Encryption Configuration"""
@@ -541,8 +753,9 @@ class CreateDataAutomationLibraryInputDict(TypedDict, total=False):
     """Description of the DataAutomationLibrary"""
     client_token: str | None
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
     encryption_configuration: (
         EncryptionConfiguration | EncryptionConfigurationDict | None
@@ -591,8 +804,9 @@ class CreateDataAutomationProjectInput(_SerdeShape):
     """DataAutomation Library configuration"""
     client_token: str | None = ...
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
     encryption_configuration: EncryptionConfiguration | None = ...
     """KMS Encryption Configuration"""
@@ -628,8 +842,9 @@ class CreateDataAutomationProjectInputDict(TypedDict, total=False):
     """DataAutomation Library configuration"""
     client_token: str | None
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
     encryption_configuration: (
         EncryptionConfiguration | EncryptionConfigurationDict | None
@@ -1714,7 +1929,11 @@ class InvokeDataAutomationLibraryIngestionJobInput(_SerdeShape):
     library_arn: str | None = ...
     """ARN generated at the server side when a DataAutomationLibrary is created"""
     client_token: str | None = ...
-    """Idempotency token This field is autopopulated if not provided."""
+    """
+    Idempotency token
+
+    This field is autopopulated if not provided.
+    """
     input_configuration: InputConfiguration | None = ...
     """Input configuration of DataAutomationLibraryIngestionJob request"""
     entity_type: str | None = ...
@@ -1734,7 +1953,11 @@ class InvokeDataAutomationLibraryIngestionJobInputDict(TypedDict, total=False):
     library_arn: Required[str]
     """ARN generated at the server side when a DataAutomationLibrary is created"""
     client_token: str | None
-    """Idempotency token This field is autopopulated if not provided."""
+    """
+    Idempotency token
+
+    This field is autopopulated if not provided.
+    """
     input_configuration: Required[InputConfiguration | InputConfigurationDict]
     """Input configuration of DataAutomationLibraryIngestionJob request"""
     entity_type: Required[str]
@@ -2443,8 +2666,8 @@ class Tag(_SerdeShape):
     """Defines the context of the tag."""
     value: str
     """
-    Defines the value within the context. e.g.
-    `<key=reason, value="training">`{=html}.
+    Defines the value within the context. e.g. `<key=reason,
+    value=training>`.
     """
 
 class TagDict(TypedDict, total=False):
@@ -2454,8 +2677,8 @@ class TagDict(TypedDict, total=False):
     """Defines the context of the tag."""
     value: Required[str]
     """
-    Defines the value within the context. e.g.
-    `<key=reason, value="training">`{=html}.
+    Defines the value within the context. e.g. `<key=reason,
+    value=training>`.
     """
 
 @dataclass(kw_only=True)
@@ -2608,8 +2831,9 @@ class UpdateDataAutomationLibraryInput(_SerdeShape):
     """Description of the DataAutomationLibrary"""
     client_token: str | None = ...
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
 
 class UpdateDataAutomationLibraryInputDict(TypedDict, total=False):
@@ -2621,8 +2845,9 @@ class UpdateDataAutomationLibraryInputDict(TypedDict, total=False):
     """Description of the DataAutomationLibrary"""
     client_token: str | None
     """
-    Client specified token used for idempotency checks This field is
-    autopopulated if not provided.
+    Client specified token used for idempotency checks
+
+    This field is autopopulated if not provided.
     """
 
 @dataclass(kw_only=True)

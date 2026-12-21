@@ -7,7 +7,6 @@ n0 = "com.amazonaws.kinesisanalyticsv2"
 _AN = "ApplicationName"
 _LSARN = "LogStreamARN"
 _CWLO = "CloudWatchLoggingOption"
-_s = "smithy.api#required"
 _CT = "ConditionalToken"
 _AVI = "ApplicationVersionId"
 _AACWLOI = "AddApplicationCloudWatchLoggingOptionInput"
@@ -148,8 +147,8 @@ _AAVCO = "AddApplicationVpcConfigurationOutput"
 _cAAVCRo = "com.amazonaws.kinesisanalyticsv2#AddApplicationVpcConfigurationResponse"
 _AAVC = "AddApplicationVpcConfiguration"
 _OV = "ObjectVersion"
+_SCL = "S3ContentLocation"
 _BO = "BooleanObject"
-_SA = "SnapshotArn"
 
 APPLICATION_NAME: StaticSchema = (3, n0, _AN, 0)
 
@@ -867,6 +866,13 @@ VPC_CONFIGURATION_DESCRIPTION: StaticSchema = (
 
 OBJECT_VERSION: StaticSchema = (3, n0, _OV, 0)
 
-BOOLEAN_OBJECT: StaticSchema = (2, n0, _BO, 0)
+S3_CONTENT_LOCATION: StaticSchema = (
+    18,
+    n0,
+    _SCL,
+    0,
+    (_BARN, _FK, _OV),
+    ((BUCKET_ARN, 1), (FILE_KEY, 1), (OBJECT_VERSION, 0)),
+)
 
-SNAPSHOT_ARN: StaticSchema = (3, n0, _SA, 0)
+BOOLEAN_OBJECT: StaticSchema = (2, n0, _BO, 0)

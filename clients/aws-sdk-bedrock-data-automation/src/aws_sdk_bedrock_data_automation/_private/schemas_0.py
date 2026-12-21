@@ -18,8 +18,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cGBOSR = "com.amazonaws.bedrockdataautomation#GetBlueprintOptimizationStatusRequest"
 _sm = "smithy.api#input"
 _iA = "invocationArn"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _SU = "S3Uri"
 _SOV = "S3ObjectVersion"
 _SO = "S3Object"
@@ -98,7 +96,6 @@ _SQEE = "ServiceQuotaExceededException"
 _IBOA = "InvokeBlueprintOptimizationAsync"
 _CEo = "ConflictException"
 _BN = "BlueprintName"
-_smithy = "smithy.api#sensitive"
 _CT = "ClientToken"
 _BSl = "BlueprintSchema"
 _Ty = "Type"
@@ -113,7 +110,6 @@ _ty = "type"
 _bS = "blueprintStage"
 _sc = "schema"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _BV = "BlueprintVersion"
 _DT = "DateTimestamp"
 _sF = "smithy.api#timestampFormat"
@@ -239,6 +235,7 @@ _l = "language"
 _p = "phrases"
 _UEI = "UpsertEntityInfo"
 _vo = "vocabulary"
+_UEIp = "UpsertEntitiesInfo"
 
 NON_BLANK_STRING: StaticSchema = (3, n0, _NBS, 0)
 
@@ -1072,4 +1069,13 @@ UPSERT_ENTITY_INFO: StaticSchema = (
     0,
     (_vo,),
     ((VOCABULARY_ENTITY_INFO, 0),),
+)
+
+UPSERT_ENTITIES_INFO: StaticSchema = (
+    16,
+    n0,
+    _UEIp,
+    0,
+    (_me,),
+    ((UPSERT_ENTITY_INFO, 0),),
 )

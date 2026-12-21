@@ -734,9 +734,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DESCRIBE_DB_INSTANCES_INPUT",
         "DESCRIBE_DB_INSTANCES_OUTPUT",
         "DESCRIBE_DB_INSTANCES",
-        "DB_INSTANCE_LIST",
     ),
     (
+        "DB_INSTANCE_LIST",
         "DB_INSTANCE_NOT_READY_FAULT",
         "DESCRIBE_DB_LOG_FILES_INPUT",
         "DESCRIBE_DB_LOG_FILES_OUTPUT",

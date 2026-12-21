@@ -95,7 +95,6 @@ _TCi = "TimeCreated"
 _LPV = "LatestPublicVersion"
 _Su = "Summaries"
 _STACK = "STACK"
-_SIRDSta = "StackInstanceResourceDriftsSummaries"
 _SIFN = "StackInstanceFilterName"
 _DS___ = "DETAILED_STATUS"
 _LOI_ = "LAST_OPERATION_ID"
@@ -194,15 +193,6 @@ _TVS = "TypeVersionSummary"
 _TVSy = "TypeVersionSummaries"
 _LTVO = "ListTypeVersionsOutput"
 _LTV = "ListTypeVersions"
-
-STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _SIRDSta,
-    0,
-    (_m,),
-    ((lambda: schemas.STACK_INSTANCE_RESOURCE_DRIFTS_SUMMARY, 0),),
-)
 
 STACK_INSTANCE_FILTER_NAME: StaticSchema = (
     14,

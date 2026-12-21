@@ -15,13 +15,10 @@ _mem = "member"
 _sVm = "smithy.api#enumValue"
 _mo = "mode"
 _smi = "smithy.api#default"
-_smit = "smithy.api#sensitive"
 _NONE = "NONE"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
 _DELETING = "DELETING"
@@ -46,11 +43,6 @@ _wITA = "workloadIdentityTemplateArn"
 _wID = "workloadIdentityDetails"
 _FAILED = "FAILED"
 _ins = "instructions"
-_LEi = "LimitEntry"
-_di = "dimensions"
-_req = "requests"
-_tok = "tokens"
-_conn = "connections"
 _LEim = "LimitEntries"
 _GRLI = "GatewayRateLimitId"
 _BPLE = "BatchPutLimitEntry"
@@ -228,21 +220,14 @@ _UGO = "UpdateGatewayOutput"
 _cUGRo = "com.amazonaws.bedrockagentcorecontrol#UpdateGatewayResponse"
 _UG = "UpdateGateway"
 
-LIMIT_ENTRY: StaticSchema = (
-    18,
+LIMIT_ENTRIES: StaticSchema = (
+    16,
     n0,
-    _LEi,
+    _LEim,
     0,
-    (_di, _req, _tok, _conn),
-    (
-        (lambda: schemas.DIMENSIONS, 1),
-        (lambda: schemas.RATE_CONFIGS, 0),
-        (lambda: schemas.RATE_CONFIGS, 0),
-        (lambda: schemas.RATE_CONFIGS, 0),
-    ),
+    (_mem,),
+    ((lambda: schemas.LIMIT_ENTRY, 0),),
 )
-
-LIMIT_ENTRIES: StaticSchema = (16, n0, _LEim, 0, (_mem,), ((LIMIT_ENTRY, 0),))
 
 GATEWAY_RATE_LIMIT_ID: StaticSchema = (3, n0, _GRLI, 0)
 

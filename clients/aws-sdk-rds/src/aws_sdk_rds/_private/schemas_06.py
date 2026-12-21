@@ -17,10 +17,10 @@ _sm = "smithy.api#input"
 _smi = "smithy.api#required"
 _DBCI = "DBClusterIdentifier"
 _smit = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smith = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sO = "smithy.api#clientOptional"
 _DBII = "DBInstanceIdentifier"
@@ -107,7 +107,6 @@ _DBCGSI = "DBClusterGroupSnapshotIdentifier"
 _DBCRIl = "DBClusterResourceId"
 _DBCGSl = "DBClusterGroupSnapshot"
 _DBIABA = "DBInstanceAutomatedBackupsArn"
-_DBI = "DBInstance"
 _RWe = "RestoreWindow"
 _DBCAB = "DBClusterAutomatedBackup"
 _DBCABA = "DBClusterAutomatedBackupsArn"
@@ -306,7 +305,6 @@ _DBIABn = "DBInstanceAutomatedBackups"
 _DDBIABe = "DescribeDBInstanceAutomatedBackups"
 _DDBIIe = "DescribeDBInstancesInput"
 _cDDBIMo = "com.amazonaws.rds#DescribeDBInstancesMessage"
-_DBIL = "DBInstanceList"
 _DDBIOe = "DescribeDBInstancesOutput"
 _cDBIM = "com.amazonaws.rds#DBInstanceMessage"
 _DBIn = "DBInstances"
@@ -576,11 +574,11 @@ DATA_GROUP_RESTORE_WINDOW_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DGRWNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DataGroupRestoreWindowNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -897,11 +895,11 @@ DB_CLUSTER_BACKTRACK_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCBNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterBacktrackNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1662,11 +1660,11 @@ DB_CLUSTER_SNAPSHOT_DATA_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _DBCSDGNFF,
     {
-        _smith: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "DBClusterSnapshotDataGroupNotFoundFault", "httpResponseCode": 404}
         ),
+        _smith: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -2188,7 +2186,7 @@ DESCRIBE_DB_INSTANCES_OUTPUT: StaticSchema = (
     _DDBIOe,
     {_sSI: _cDBIM, _smit: None},
     (_Mar, _DBIn),
-    ((lambda: schemas.STRING, 0), (lambda: DB_INSTANCE_LIST, 0)),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.DB_INSTANCE_LIST, 0)),
 )
 
 DESCRIBE_DB_INSTANCES: StaticOperationSchema = (
@@ -2404,13 +2402,4 @@ DESCRIBE_DB_INSTANCES: StaticOperationSchema = (
     DESCRIBE_DB_INSTANCES_INPUT,
     DESCRIBE_DB_INSTANCES_OUTPUT,
     (lambda: schemas.DB_INSTANCE_NOT_FOUND_FAULT,),
-)
-
-DB_INSTANCE_LIST: StaticSchema = (
-    16,
-    n0,
-    _DBIL,
-    0,
-    (_m,),
-    ((lambda: schemas.DB_INSTANCE, {_sN: _DBI}),),
 )

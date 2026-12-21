@@ -27,7 +27,6 @@ _LMT = "LastModifiedTime"
 _ET = "ETag"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _sH = "smithy.api#httpHeader"
@@ -263,7 +262,7 @@ CREATE_MONITORING_SUBSCRIPTION_INPUT: StaticSchema = (
     (_DI, _MS),
     (
         (lambda: schemas.STRING, 9),
-        (MONITORING_SUBSCRIPTION, {_sN: _MS, _smi: None, _sP: None}),
+        (MONITORING_SUBSCRIPTION, {_sN: _MS, _sP: None, _smi: None}),
     ),
 )
 
@@ -356,7 +355,7 @@ CREATE_ORIGIN_ACCESS_CONTROL_INPUT: StaticSchema = (
     _COACI,
     {_sSI: _cCOACR, _smit: None},
     (_OACC,),
-    ((ORIGIN_ACCESS_CONTROL_CONFIG, {_sN: _OACC, _smi: None, _sP: None}),),
+    ((ORIGIN_ACCESS_CONTROL_CONFIG, {_sN: _OACC, _sP: None, _smi: None}),),
 )
 
 CREATE_ORIGIN_ACCESS_CONTROL_OUTPUT: StaticSchema = (
@@ -501,7 +500,7 @@ CREATE_ORIGIN_REQUEST_POLICY_INPUT: StaticSchema = (
     _CORPI,
     {_sSI: _cCORPR, _smit: None},
     (_ORPC,),
-    ((ORIGIN_REQUEST_POLICY_CONFIG, {_sN: _ORPC, _smi: None, _sP: None}),),
+    ((ORIGIN_REQUEST_POLICY_CONFIG, {_sN: _ORPC, _sP: None, _smi: None}),),
 )
 
 CREATE_ORIGIN_REQUEST_POLICY_OUTPUT: StaticSchema = (
@@ -604,7 +603,7 @@ CREATE_PUBLIC_KEY_INPUT: StaticSchema = (
     _CPKI,
     {_sSI: _cCPKR, _smit: None},
     (_PKC,),
-    ((lambda: schemas.PUBLIC_KEY_CONFIG, {_sN: _PKC, _smi: None, _sP: None}),),
+    ((lambda: schemas.PUBLIC_KEY_CONFIG, {_sN: _PKC, _sP: None, _smi: None}),),
 )
 
 CREATE_PUBLIC_KEY_OUTPUT: StaticSchema = (
@@ -1024,7 +1023,7 @@ CREATE_RESPONSE_HEADERS_POLICY_INPUT: StaticSchema = (
     _CRHPI,
     {_sSI: _cCRHPR, _smit: None},
     (_RHPC,),
-    ((RESPONSE_HEADERS_POLICY_CONFIG, {_sN: _RHPC, _smi: None, _sP: None}),),
+    ((RESPONSE_HEADERS_POLICY_CONFIG, {_sN: _RHPC, _sP: None, _smi: None}),),
 )
 
 CREATE_RESPONSE_HEADERS_POLICY_OUTPUT: StaticSchema = (
@@ -1162,7 +1161,7 @@ CREATE_STREAMING_DISTRIBUTION_INPUT: StaticSchema = (
     _CSDI,
     {_sSI: _cCSDR, _smit: None},
     (_SDC,),
-    ((STREAMING_DISTRIBUTION_CONFIG, {_sN: _SDC, _smi: None, _sP: None}),),
+    ((STREAMING_DISTRIBUTION_CONFIG, {_sN: _SDC, _sP: None, _smi: None}),),
 )
 
 CREATE_STREAMING_DISTRIBUTION_OUTPUT: StaticSchema = (

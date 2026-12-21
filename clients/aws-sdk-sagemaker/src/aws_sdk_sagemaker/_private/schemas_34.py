@@ -13,12 +13,6 @@ _s = "smithy.api#required"
 _IT = "InstanceType"
 _me = "member"
 _S = "Status"
-_FAILED = "FAILED"
-_F = "Failed"
-_STOPPING = "STOPPING"
-_Sto = "Stopping"
-_STOPPED = "STOPPED"
-_Stop = "Stopped"
 _CT = "CreationTime"
 _LMT = "LastModifiedTime"
 _E = "Enabled"
@@ -34,9 +28,6 @@ _OT = "OptimizationType"
 _NAME = "NAME"
 _CT__ = "CREATION_TIME"
 _PVA = "PipelineVersionAlias"
-_Suc = "Succeeded"
-_STARTING = "STARTING"
-_Star = "Starting"
 _STATUS = "STATUS"
 _ASCENDING = "ASCENDING"
 _As = "Ascending"
@@ -58,8 +49,6 @@ _VRi = "ViolationReport"
 _CJA = "CheckJobArn"
 _SCk = "SkipCheck"
 _RNB = "RegisterNewBaseline"
-_SNt = "StepName"
-_SUCCEEDED = "SUCCEEDED"
 _LMT_ = "LAST_MODIFIED_TIME"
 _MPN = "ModelPackageName"
 _ENn = "EndpointName"
@@ -87,8 +76,6 @@ _DITe = "DeploymentInstanceType"
 _OJA = "OptimizationJobArn"
 _PNi = "PipelineName"
 _PVAi = "PipelineVersionAliases"
-_EXECUTING = "EXECUTING"
-_Exe = "Executing"
 _STch = "ScheduledTime"
 _MSSo = "MonitoringScheduleStatus"
 _NIS = "NotebookInstanceStatus"
@@ -99,6 +86,7 @@ _PEFR = "PipelineExecutionFailureReason"
 _PED = "PipelineExecutionDescription"
 _PES = "PipelineExecutionStatus"
 _PEDN = "PipelineExecutionDisplayName"
+_String___ = "String3072"
 _TJr = "TrainingJob"
 _Jo = "Job"
 _HCu = "HubContent"
@@ -114,8 +102,12 @@ _LMTB = "LastModifiedTimeBefore"
 _JDS = "JobDefinitionSummaries"
 _MNCo = "ModelNameContains"
 _Sum = "Summaries"
+_MPTo = "ModelPackageType"
+_LMPI = "ListModelPackagesInput"
 _MPSod = "ModelPackageSummary"
 _MPSL = "ModelPackageSummaryList"
+_LMPO = "ListModelPackagesOutput"
+_LMP = "ListModelPackages"
 _LMQJDI = "ListModelQualityJobDefinitionsInput"
 _cLMQJDR = "com.amazonaws.sagemaker#ListModelQualityJobDefinitionsRequest"
 _LMQJDO = "ListModelQualityJobDefinitionsOutput"
@@ -262,13 +254,54 @@ _At = "Athena"
 _Cle = "Cleanup"
 _FEo = "ForEach"
 _SER = "SelectiveExecutionResult"
-_SDte = "StepDescription"
-_SDNt = "StepDisplayName"
-_SSte = "StepStatus"
 _LPESO = "ListPipelineExecutionStepsOutput"
 _cLPESRo = "com.amazonaws.sagemaker#ListPipelineExecutionStepsResponse"
 _PESipel = "PipelineExecutionSteps"
 _LPES = "ListPipelineExecutionSteps"
+
+STRING3072: StaticSchema = (3, n0, _String___, 0)
+
+LIST_MODEL_PACKAGES_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LMPI,
+    {_sm: None},
+    (_CTA, _CTB, _MRa, _NCa, _MAS, _MPGN, _MPTo, _NTe, _SBo, _SOo),
+    (
+        (lambda: schemas.CREATION_TIME, 0),
+        (lambda: schemas.CREATION_TIME, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+        (lambda: schemas.NAME_CONTAINS, 0),
+        (lambda: schemas.MODEL_APPROVAL_STATUS, 0),
+        (lambda: schemas.ARN_OR_NAME, 0),
+        (lambda: schemas.MODEL_PACKAGE_TYPE, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MODEL_PACKAGE_SORT_BY, 0),
+        (lambda: schemas.SORT_ORDER, 0),
+    ),
+)
+
+LIST_MODEL_PACKAGES_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LMPO,
+    {_smi: None},
+    (_MPSL, _NTe),
+    (
+        (lambda: MODEL_PACKAGE_SUMMARY_LIST, {_sO: None, _s: None}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_MODEL_PACKAGES: StaticOperationSchema = (
+    23,
+    n0,
+    _LMP,
+    0,
+    LIST_MODEL_PACKAGES_INPUT,
+    LIST_MODEL_PACKAGES_OUTPUT,
+    (),
+)
 
 MODEL_PACKAGE_SUMMARY: StaticSchema = (
     18,
@@ -1117,7 +1150,7 @@ PIPELINE_EXECUTION_SUMMARY: StaticSchema = (
         (lambda: schemas.PIPELINE_EXECUTION_STATUS, 0),
         (lambda: schemas.PIPELINE_EXECUTION_DESCRIPTION, 0),
         (lambda: schemas.PIPELINE_EXECUTION_NAME, 0),
-        (lambda: schemas.STRING3072, 0),
+        (STRING3072, 0),
         (lambda: schemas.PIPELINE_VERSION_ALIAS_LIST, 0),
     ),
 )
@@ -1315,26 +1348,4 @@ SELECTIVE_EXECUTION_RESULT: StaticSchema = (
     0,
     (_SPEA,),
     ((lambda: schemas.PIPELINE_EXECUTION_ARN, 0),),
-)
-
-STEP_DESCRIPTION: StaticSchema = (3, n0, _SDte, 0)
-
-STEP_DISPLAY_NAME: StaticSchema = (3, n0, _SDNt, 0)
-
-STEP_NAME: StaticSchema = (3, n0, _SNt, 0)
-
-STEP_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SSte,
-    0,
-    (_STARTING, _EXECUTING, _STOPPING, _STOPPED, _FAILED, _SUCCEEDED),
-    (
-        (-1, {_sV: _Star}),
-        (-1, {_sV: _Exe}),
-        (-1, {_sV: _Sto}),
-        (-1, {_sV: _Stop}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _Suc}),
-    ),
 )

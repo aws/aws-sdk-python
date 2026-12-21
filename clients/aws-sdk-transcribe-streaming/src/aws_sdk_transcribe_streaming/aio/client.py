@@ -53,16 +53,13 @@ class AsyncTranscribeStreamingClient(AsyncAwsClient[AsyncTranscribeStreamingConf
 
     - **Standard transcriptions** are the most common option. Refer to for
       details.
-
     - **Medical transcriptions** are tailored to medical professionals and
       incorporate medical terms. A common use case for this service is
       transcribing doctor-patient dialogue in real time, so doctors can
       focus on their patient instead of taking notes. Refer to for details.
-
     - **Call Analytics transcriptions** are designed for use with call
       center audio on two different channels; if you're looking for insight
       into customer service calls, use this option. Refer to for details.
-
     - **HealthScribe transcriptions** are designed to automatically create
       clinical notes from patient-clinician conversations using generative
       AI. Refer to [here] for details.
@@ -158,9 +155,7 @@ class AsyncTranscribeStreamingClient(AsyncAwsClient[AsyncTranscribeStreamingConf
         The following parameters are required:
 
         - `language-code` or `identify-language`
-
         - `media-encoding`
-
         - `sample-rate`
 
         For more information on streaming with Amazon Transcribe, see
@@ -256,9 +251,7 @@ class AsyncTranscribeStreamingClient(AsyncAwsClient[AsyncTranscribeStreamingConf
         The following parameters are required:
 
         - `language-code`
-
         - `media-encoding`
-
         - `media-sample-rate-hertz`
 
         For more information on streaming with Amazon Web Services HealthScribe,
@@ -330,9 +323,7 @@ class AsyncTranscribeStreamingClient(AsyncAwsClient[AsyncTranscribeStreamingConf
         The following parameters are required:
 
         - `language-code`
-
         - `media-encoding`
-
         - `sample-rate`
 
         For more information on streaming with Amazon Transcribe Medical, see
@@ -402,9 +393,7 @@ class AsyncTranscribeStreamingClient(AsyncAwsClient[AsyncTranscribeStreamingConf
         The following parameters are required:
 
         - `language-code` or `identify-language` or `identify-multiple-language`
-
         - `media-encoding`
-
         - `sample-rate`
 
         For more information on streaming with Amazon Transcribe, see

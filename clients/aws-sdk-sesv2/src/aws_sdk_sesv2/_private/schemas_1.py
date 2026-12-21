@@ -21,7 +21,6 @@ _AO = "ArchivingOptions"
 _EA = "EmailAddress"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _ADt = "AttributesData"
@@ -43,9 +42,9 @@ _TNe = "TemplateName"
 _TC = "TemplateContent"
 _He = "Headers"
 _At = "Attachments"
-_sL = "smithy.api#httpLabel"
 _CWD = "CloudWatchDestination"
 _CSN = "ConfigurationSetName"
+_CSNL = "ConfigurationSetNameList"
 _SS = "SubscriptionStatus"
 _OI = "OPT_IN"
 _OO = "OPT_OUT"
@@ -211,6 +210,15 @@ _DOMAIN = "DOMAIN"
 _MD_ = "MANAGED_DOMAIN"
 _SVA = "SuppressionValidationAttributes"
 
+CONFIGURATION_SET_NAME_LIST: StaticSchema = (
+    16,
+    n0,
+    _CSNL,
+    0,
+    (_m,),
+    ((lambda: schemas.CONFIGURATION_SET_NAME, 0),),
+)
+
 SUBSCRIPTION_STATUS: StaticSchema = (
     14,
     n0,
@@ -281,8 +289,6 @@ CONTACT_LIST_DESTINATION: StaticSchema = (
 
 MAX_DELIVERY_SECONDS: StaticSchema = (8, n0, _MDS, 0)
 
-POOL_NAME: StaticSchema = (3, n0, _PN, 0)
-
 SHARED_POOL_DELIVERY_MODE: StaticSchema = (
     14,
     n0,
@@ -309,7 +315,7 @@ DELIVERY_OPTIONS: StaticSchema = (
     (_TPl, _SPN, _MDS, _SPDM),
     (
         (TLS_POLICY, 0),
-        (POOL_NAME, 0),
+        (lambda: schemas.POOL_NAME, 0),
         (MAX_DELIVERY_SECONDS, 0),
         (SHARED_POOL_DELIVERY_MODE, 0),
     ),
@@ -874,7 +880,7 @@ CREATE_DEDICATED_IP_POOL_INPUT: StaticSchema = (
     _CDIPI,
     {_sSI: _cCDIPR, _smi: None},
     (_PN, _Tag, _SM),
-    ((POOL_NAME, 1), (TAG_LIST, 0), (SCALING_MODE, 0)),
+    ((lambda: schemas.POOL_NAME, 1), (TAG_LIST, 0), (SCALING_MODE, 0)),
 )
 
 CREATE_DEDICATED_IP_POOL_OUTPUT: StaticSchema = (

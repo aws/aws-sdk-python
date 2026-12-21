@@ -6,13 +6,6 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
 
 n0 = "com.amazonaws.appconfig"
-_B = "Boolean"
-_s = "smithy.api#default"
-_DPD = "DeletionProtectionDuration"
-_DPS = "DeletionProtectionSettings"
-_E = "Enabled"
-_PPIM = "ProtectionPeriodInMinutes"
-_VMS = "VendedMetricsSettings"
 _D = "Description"
 _N = "Name"
 _A = "Arn"
@@ -56,7 +49,7 @@ _IC = "InvalidConfiguration"
 _BRR = "BadRequestReason"
 _IC_ = "INVALID_CONFIGURATION"
 _BRE = "BadRequestException"
-_sm = "smithy.api#error"
+_s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
 _M = "Message"
@@ -67,22 +60,21 @@ _TM = "TagMap"
 _CAI = "CreateApplicationInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cCAR = "com.amazonaws.appconfig#CreateApplicationRequest"
-_smi = "smithy.api#input"
-_smit = "smithy.api#required"
+_sm = "smithy.api#input"
+_smi = "smithy.api#required"
 _Ta = "Tags"
 _CAO = "CreateApplicationOutput"
 _cA = "com.amazonaws.appconfig#Application"
-_smith = "smithy.api#output"
+_smit = "smithy.api#output"
 _ISE = "InternalServerException"
 _se = "server"
 _SQEE = "ServiceQuotaExceededException"
 _CA = "CreateApplication"
-_smithy = "smithy.api#http"
+_smith = "smithy.api#http"
 _KKI = "KmsKeyIdentifier"
 _LN = "LongName"
 _CPT = "ConfigurationProfileType"
 _SWLBA = "StringWithLengthBetween0And32768"
-_smithya = "smithy.api#sensitive"
 _VT = "ValidatorType"
 _JS = "JSON_SCHEMA"
 _LAMBDA = "LAMBDA"
@@ -103,6 +95,7 @@ _RNFE = "ResourceNotFoundException"
 _RN = "ResourceName"
 _CCP = "CreateConfigurationProfile"
 _MBAH = "MinutesBetween0And24Hours"
+_smithya = "smithy.api#default"
 _GF = "GrowthFactor"
 _GT = "GrowthType"
 _LINEAR = "LINEAR"
@@ -139,6 +132,7 @@ _CE = "CreateEnvironment"
 _CEo = "ConflictException"
 _Ru = "Rule"
 _AK = "AttributeKey"
+_B = "Boolean"
 _Do = "Double"
 _NL = "NumberList"
 _AS = "AttributeString"
@@ -151,6 +145,7 @@ _SA = "StringArray"
 _NA = "NumberArray"
 _AVM = "AttributeValueMap"
 _FV = "FlagValue"
+_E = "Enabled"
 _AVt = "AttributeValues"
 _W = "Weight"
 _TI = "TreatmentInput"
@@ -219,7 +214,6 @@ _SWLBAtr = "StringWithLengthBetween1And255"
 _VLe = "VersionLabel"
 _CHCVI = "CreateHostedConfigurationVersionInput"
 _cCHCVR = "com.amazonaws.appconfig#CreateHostedConfigurationVersionRequest"
-_sP = "smithy.api#httpPayload"
 _CT = "ContentType"
 _CT_ = "Content-Type"
 _CHCVO = "CreateHostedConfigurationVersionOutput"
@@ -282,28 +276,7 @@ _DHCVI = "DeleteHostedConfigurationVersionInput"
 _cDHCVR = "com.amazonaws.appconfig#DeleteHostedConfigurationVersionRequest"
 _DHCVO = "DeleteHostedConfigurationVersionOutput"
 _DHCV = "DeleteHostedConfigurationVersion"
-
-BOOLEAN: StaticSchema = (2, n0, _B, {_s: False})
-
-DELETION_PROTECTION_DURATION: StaticSchema = (7, n0, _DPD, 0)
-
-DELETION_PROTECTION_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _DPS,
-    0,
-    (_E, _PPIM),
-    ((BOOLEAN, {_s: None}), (DELETION_PROTECTION_DURATION, 0)),
-)
-
-VENDED_METRICS_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _VMS,
-    0,
-    (_E,),
-    ((BOOLEAN, {_s: None}),),
-)
+_Ve = "Version"
 
 DESCRIPTION: StaticSchema = (3, n0, _D, 0)
 
@@ -401,7 +374,7 @@ BAD_REQUEST_EXCEPTION: StaticSchema = (
     18,
     n0,
     _BRE,
-    {_sm: _c, _sE: 400},
+    {_s: _c, _sE: 400},
     (_M, _R, _De),
     ((STRING, 0), (BAD_REQUEST_REASON, 0), (BAD_REQUEST_DETAILS, 0)),
 )
@@ -416,7 +389,7 @@ CREATE_APPLICATION_INPUT: StaticSchema = (
     18,
     n0,
     _CAI,
-    {_sSI: _cCAR, _smi: None},
+    {_sSI: _cCAR, _sm: None},
     (_N, _D, _Ta),
     ((NAME, 1), (DESCRIPTION, 0), (TAG_MAP, 0)),
 )
@@ -425,7 +398,7 @@ CREATE_APPLICATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _CAO,
-    {_sSI: _cA, _smith: None},
+    {_sSI: _cA, _smit: None},
     (_Id, _N, _D),
     ((ID, 0), (NAME, 0), (DESCRIPTION, 0)),
 )
@@ -434,11 +407,7 @@ CREATE_APPLICATION: StaticOperationSchema = (
     23,
     n0,
     _CA,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/applications", "code": 201}
-        )
-    },
+    {_smith: MappingProxyType({"method": "POST", "uri": "/applications", "code": 201})},
     CREATE_APPLICATION_INPUT,
     CREATE_APPLICATION_OUTPUT,
     (
@@ -452,7 +421,7 @@ INTERNAL_SERVER_EXCEPTION: StaticSchema = (
     18,
     n0,
     _ISE,
-    {_sm: _se, _sE: 500},
+    {_s: _se, _sE: 500},
     (_M,),
     ((STRING, 0),),
 )
@@ -461,7 +430,7 @@ SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
     18,
     n0,
     _SQEE,
-    {_sm: _c, _sE: 402},
+    {_s: _c, _sE: 402},
     (_M,),
     ((STRING, 0),),
 )
@@ -500,7 +469,7 @@ CREATE_CONFIGURATION_PROFILE_INPUT: StaticSchema = (
     18,
     n0,
     _CCPI,
-    {_sSI: _cCCPR, _smi: None},
+    {_sSI: _cCCPR, _sm: None},
     (_AIp, _N, _D, _LU, _RRA, _Val, _Ta, _T, _KKI),
     (
         (NAME, 9),
@@ -519,7 +488,7 @@ CREATE_CONFIGURATION_PROFILE_OUTPUT: StaticSchema = (
     18,
     n0,
     _CCPO,
-    {_sSI: _cCP, _smith: None},
+    {_sSI: _cCP, _smit: None},
     (_AIp, _Id, _N, _D, _LU, _RRA, _Val, _T, _KKA, _KKI),
     (
         (ID, 0),
@@ -540,7 +509,7 @@ CREATE_CONFIGURATION_PROFILE: StaticOperationSchema = (
     n0,
     _CCP,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/applications/{ApplicationId}/configurationprofiles",
@@ -562,12 +531,12 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     18,
     n0,
     _RNFE,
-    {_sm: _c, _sE: 404},
+    {_s: _c, _sE: 404},
     (_M, _RN),
     ((STRING, 0), (STRING, 0)),
 )
 
-MINUTES_BETWEEN0_AND24_HOURS: StaticSchema = (7, n0, _MBAH, {_s: 0})
+MINUTES_BETWEEN0_AND24_HOURS: StaticSchema = (7, n0, _MBAH, {_smithya: 0})
 
 GROWTH_FACTOR: StaticSchema = (9, n0, _GF, 0)
 
@@ -593,13 +562,13 @@ CREATE_DEPLOYMENT_STRATEGY_INPUT: StaticSchema = (
     18,
     n0,
     _CDSI,
-    {_sSI: _cCDSR, _smi: None},
+    {_sSI: _cCDSR, _sm: None},
     (_N, _D, _DDIM, _FBTIM, _GF, _GT, _RT, _Ta),
     (
         (NAME, 1),
         (DESCRIPTION, 0),
-        (MINUTES_BETWEEN0_AND24_HOURS, {_s: None, _smit: None}),
-        (MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (MINUTES_BETWEEN0_AND24_HOURS, {_smithya: None, _smi: None}),
+        (MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (GROWTH_FACTOR, 1),
         (GROWTH_TYPE, 0),
         (REPLICATE_TO, 0),
@@ -611,16 +580,16 @@ CREATE_DEPLOYMENT_STRATEGY_OUTPUT: StaticSchema = (
     18,
     n0,
     _CDSO,
-    {_sSI: _cDS, _smith: None},
+    {_sSI: _cDS, _smit: None},
     (_Id, _N, _D, _DDIM, _GT, _GF, _FBTIM, _RT),
     (
         (ID, 0),
         (NAME, 0),
         (DESCRIPTION, 0),
-        (MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (GROWTH_TYPE, 0),
         (lambda: PERCENTAGE, 0),
-        (MINUTES_BETWEEN0_AND24_HOURS, {_s: 0}),
+        (MINUTES_BETWEEN0_AND24_HOURS, {_smithya: 0}),
         (REPLICATE_TO, 0),
     ),
 )
@@ -630,7 +599,7 @@ CREATE_DEPLOYMENT_STRATEGY: StaticOperationSchema = (
     n0,
     _CDS,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {"method": "POST", "uri": "/deploymentstrategies", "code": 201}
         )
     },
@@ -662,7 +631,7 @@ CREATE_ENVIRONMENT_INPUT: StaticSchema = (
     18,
     n0,
     _CEI,
-    {_sSI: _cCER, _smi: None},
+    {_sSI: _cCER, _sm: None},
     (_AIp, _N, _D, _Mon, _Ta),
     ((NAME, 9), (NAME, 1), (DESCRIPTION, 0), (MONITOR_LIST, 0), (TAG_MAP, 0)),
 )
@@ -671,7 +640,7 @@ CREATE_ENVIRONMENT_OUTPUT: StaticSchema = (
     18,
     n0,
     _CEO,
-    {_sSI: _cE, _smith: None},
+    {_sSI: _cE, _smit: None},
     (_AIp, _Id, _N, _D, _St, _Mon),
     (
         (ID, 0),
@@ -688,7 +657,7 @@ CREATE_ENVIRONMENT: StaticOperationSchema = (
     n0,
     _CE,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/applications/{ApplicationId}/environments",
@@ -725,7 +694,7 @@ CONFLICT_EXCEPTION: StaticSchema = (
     18,
     n0,
     _CEo,
-    {_sm: _c, _sE: 409},
+    {_s: _c, _sE: 409},
     (_M,),
     ((STRING, 0),),
 )
@@ -734,7 +703,9 @@ RULE: StaticSchema = (3, n0, _Ru, 0)
 
 ATTRIBUTE_KEY: StaticSchema = (3, n0, _AK, 0)
 
-DOUBLE: StaticSchema = (10, n0, _Do, {_s: 0})
+BOOLEAN: StaticSchema = (2, n0, _B, {_smithya: False})
+
+DOUBLE: StaticSchema = (10, n0, _Do, {_smithya: 0})
 
 NUMBER_LIST: StaticSchema = (16, n0, _NL, 0, (_m,), ((DOUBLE, 0),))
 
@@ -772,10 +743,10 @@ FLAG_VALUE: StaticSchema = (
     _FV,
     0,
     (_E, _AVt),
-    ((BOOLEAN, {_s: False, _smit: None}), (ATTRIBUTE_VALUE_MAP, 0)),
+    ((BOOLEAN, {_smithya: False, _smi: None}), (ATTRIBUTE_VALUE_MAP, 0)),
 )
 
-WEIGHT: StaticSchema = (9, n0, _W, {_s: 0})
+WEIGHT: StaticSchema = (9, n0, _W, {_smithya: 0})
 
 TREATMENT_INPUT: StaticSchema = (
     18,
@@ -783,7 +754,7 @@ TREATMENT_INPUT: StaticSchema = (
     _TI,
     0,
     (_W, _D, _FV),
-    ((WEIGHT, {_s: 0, _smit: None}), (DESCRIPTION, 0), (FLAG_VALUE, 1)),
+    ((WEIGHT, {_smithya: 0, _smi: None}), (DESCRIPTION, 0), (FLAG_VALUE, 1)),
 )
 
 FLAG_KEY: StaticSchema = (3, n0, _FK, 0)
@@ -796,7 +767,7 @@ CREATE_EXPERIMENT_DEFINITION_INPUT: StaticSchema = (
     18,
     n0,
     _CEDI,
-    {_sSI: _cCEDR, _smi: None},
+    {_sSI: _cCEDR, _sm: None},
     (_AIpp, _N, _CPI, _EIn, _FK, _Tr, _Con, _AR, _H, _AD, _LC, _Ta),
     (
         (IDENTIFIER, 9),
@@ -818,7 +789,7 @@ CREATE_EXPERIMENT_DEFINITION_OUTPUT: StaticSchema = (
     18,
     n0,
     _CEDO,
-    {_sSI: _cED, _smith: None},
+    {_sSI: _cED, _smit: None},
     (
         _AIp,
         _Id,
@@ -862,7 +833,7 @@ CREATE_EXPERIMENT_DEFINITION: StaticOperationSchema = (
     n0,
     _CED,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/applications/{ApplicationIdentifier}/experimentdefinitions",
@@ -891,7 +862,7 @@ TREATMENT: StaticSchema = (
     (_K, _W, _D, _FV),
     (
         (TREATMENT_KEY, 0),
-        (WEIGHT, {_s: 0, _smit: None}),
+        (WEIGHT, {_smithya: 0, _smi: None}),
         (DESCRIPTION, 0),
         (FLAG_VALUE, 1),
     ),
@@ -910,7 +881,7 @@ EXPERIMENT_DEFINITION_STATUS: StaticSchema = (
 
 TREATMENT_LIST: StaticSchema = (16, n0, _TL, 0, (_m,), ((TREATMENT, 0),))
 
-INTEGER: StaticSchema = (7, n0, _In, {_s: 0})
+INTEGER: StaticSchema = (7, n0, _In, {_smithya: 0})
 
 EXTENSION_OR_PARAMETER_NAME: StaticSchema = (3, n0, _EOPN, 0)
 
@@ -920,7 +891,7 @@ PARAMETER: StaticSchema = (
     _Pa,
     0,
     (_D, _Re, _Dy),
-    ((DESCRIPTION, 0), (BOOLEAN, {_s: False}), (BOOLEAN, {_s: False})),
+    ((DESCRIPTION, 0), (BOOLEAN, {_smithya: False}), (BOOLEAN, {_smithya: False})),
 )
 
 PARAMETER_MAP: StaticSchema = (
@@ -936,7 +907,7 @@ CREATE_EXTENSION_INPUT: StaticSchema = (
     18,
     n0,
     _CEIr,
-    {_sSI: _cCERo, _smi: None},
+    {_sSI: _cCERo, _sm: None},
     (_N, _D, _Act, _Par, _Ta, _LVN),
     (
         (EXTENSION_OR_PARAMETER_NAME, 1),
@@ -944,7 +915,7 @@ CREATE_EXTENSION_INPUT: StaticSchema = (
         (ACTIONS_MAP, 1),
         (PARAMETER_MAP, 0),
         (TAG_MAP, 0),
-        (INTEGER, {_s: None, _sH: _LVN_}),
+        (INTEGER, {_smithya: None, _sH: _LVN_}),
     ),
 )
 
@@ -952,12 +923,12 @@ CREATE_EXTENSION_OUTPUT: StaticSchema = (
     18,
     n0,
     _CEOr,
-    {_sSI: _cEo, _smith: None},
+    {_sSI: _cEo, _smit: None},
     (_Id, _N, _VN, _A, _D, _Act, _Par),
     (
         (ID, 0),
         (NAME, 0),
-        (INTEGER, {_s: 0}),
+        (INTEGER, {_smithya: 0}),
         (ARN, 0),
         (DESCRIPTION, 0),
         (ACTIONS_MAP, 0),
@@ -969,7 +940,7 @@ CREATE_EXTENSION: StaticOperationSchema = (
     23,
     n0,
     _CEr,
-    {_smithy: MappingProxyType({"method": "POST", "uri": "/extensions", "code": 201})},
+    {_smith: MappingProxyType({"method": "POST", "uri": "/extensions", "code": 201})},
     CREATE_EXTENSION_INPUT,
     CREATE_EXTENSION_OUTPUT,
     (
@@ -993,11 +964,11 @@ CREATE_EXTENSION_ASSOCIATION_INPUT: StaticSchema = (
     18,
     n0,
     _CEAI,
-    {_sSI: _cCEAR, _smi: None},
+    {_sSI: _cCEAR, _sm: None},
     (_EI, _EVN, _RI, _Par, _Ta),
     (
         (IDENTIFIER, 1),
-        (INTEGER, {_s: None}),
+        (INTEGER, {_smithya: None}),
         (IDENTIFIER, 1),
         (PARAMETER_VALUE_MAP, 0),
         (TAG_MAP, 0),
@@ -1008,7 +979,7 @@ CREATE_EXTENSION_ASSOCIATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _CEAO,
-    {_sSI: _cEA, _smith: None},
+    {_sSI: _cEA, _smit: None},
     (_Id, _EA, _RAe, _A, _Par, _EVN),
     (
         (IDENTIFIER, 0),
@@ -1016,7 +987,7 @@ CREATE_EXTENSION_ASSOCIATION_OUTPUT: StaticSchema = (
         (ARN, 0),
         (ARN, 0),
         (PARAMETER_VALUE_MAP, 0),
-        (INTEGER, {_s: 0}),
+        (INTEGER, {_smithya: 0}),
     ),
 )
 
@@ -1025,7 +996,7 @@ CREATE_EXTENSION_ASSOCIATION: StaticOperationSchema = (
     n0,
     _CEA,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {"method": "POST", "uri": "/extensionassociations", "code": 201}
         )
     },
@@ -1049,15 +1020,15 @@ CREATE_HOSTED_CONFIGURATION_VERSION_INPUT: StaticSchema = (
     18,
     n0,
     _CHCVI,
-    {_sSI: _cCHCVR, _smi: None},
+    {_sSI: _cCHCVR, _sm: None},
     (_AIp, _CPIo, _D, _Co, _CT, _LVN, _VLe),
     (
         (NAME, 9),
         (LONG_NAME, 9),
         (DESCRIPTION, {_sH: _D}),
         (BLOB, 17),
-        (STRING_WITH_LENGTH_BETWEEN1_AND255, {_sH: _CT_, _smit: None}),
-        (INTEGER, {_s: None, _sH: _LVN_}),
+        (STRING_WITH_LENGTH_BETWEEN1_AND255, {_sH: _CT_, _smi: None}),
+        (INTEGER, {_smithya: None, _sH: _LVN_}),
         (VERSION_LABEL, {_sH: _VLe}),
     ),
 )
@@ -1066,12 +1037,12 @@ CREATE_HOSTED_CONFIGURATION_VERSION_OUTPUT: StaticSchema = (
     18,
     n0,
     _CHCVO,
-    {_sSI: _cHCV, _smith: None},
+    {_sSI: _cHCV, _smit: None},
     (_AIp, _CPIo, _VN, _D, _Co, _CT, _VLe, _KKA),
     (
         (ID, {_sH: _AI_}),
         (ID, {_sH: _CPI_}),
-        (INTEGER, {_s: 0, _sH: _VN_}),
+        (INTEGER, {_smithya: 0, _sH: _VN_}),
         (DESCRIPTION, {_sH: _D}),
         (BLOB, 16),
         (STRING_WITH_LENGTH_BETWEEN1_AND255, {_sH: _CT_}),
@@ -1085,7 +1056,7 @@ CREATE_HOSTED_CONFIGURATION_VERSION: StaticOperationSchema = (
     n0,
     _CHCV,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "POST",
                 "uri": "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions",
@@ -1105,7 +1076,7 @@ CREATE_HOSTED_CONFIGURATION_VERSION: StaticOperationSchema = (
     ),
 )
 
-FLOAT: StaticSchema = (9, n0, _F, {_s: 0})
+FLOAT: StaticSchema = (9, n0, _F, {_smithya: 0})
 
 BYTES_MEASURE: StaticSchema = (
     14,
@@ -1120,28 +1091,28 @@ PAYLOAD_TOO_LARGE_EXCEPTION: StaticSchema = (
     18,
     n0,
     _PTLE,
-    {_sm: _c, _sE: 413},
+    {_s: _c, _sE: 413},
     (_M, _Me, _Li, _Si),
-    ((STRING, 0), (BYTES_MEASURE, 0), (FLOAT, {_s: 0}), (FLOAT, {_s: 0})),
+    ((STRING, 0), (BYTES_MEASURE, 0), (FLOAT, {_smithya: 0}), (FLOAT, {_smithya: 0})),
 )
 
 DELETE_APPLICATION_INPUT: StaticSchema = (
     18,
     n0,
     _DAI,
-    {_sSI: _cDAR, _smi: None},
+    {_sSI: _cDAR, _sm: None},
     (_AIp,),
     ((NAME, 9),),
 )
 
-DELETE_APPLICATION_OUTPUT: StaticSchema = (18, n0, _DAO, {_sSI: _sU, _smith: None})
+DELETE_APPLICATION_OUTPUT: StaticSchema = (18, n0, _DAO, {_sSI: _sU, _smit: None})
 
 DELETE_APPLICATION: StaticOperationSchema = (
     23,
     n0,
     _DA,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {"method": "DELETE", "uri": "/applications/{ApplicationId}", "code": 204}
         )
     },
@@ -1163,7 +1134,7 @@ DELETE_CONFIGURATION_PROFILE_INPUT: StaticSchema = (
     18,
     n0,
     _DCPI,
-    {_sSI: _cDCPR, _smi: None},
+    {_sSI: _cDCPR, _sm: None},
     (_AIp, _CPIo, _DPC),
     ((NAME, 9), (LONG_NAME, 9), (DELETION_PROTECTION_CHECK, {_sH: _xadpc})),
 )
@@ -1172,7 +1143,7 @@ DELETE_CONFIGURATION_PROFILE_OUTPUT: StaticSchema = (
     18,
     n0,
     _DCPO,
-    {_sSI: _sU, _smith: None},
+    {_sSI: _sU, _smit: None},
 )
 
 DELETE_CONFIGURATION_PROFILE: StaticOperationSchema = (
@@ -1180,7 +1151,7 @@ DELETE_CONFIGURATION_PROFILE: StaticOperationSchema = (
     n0,
     _DCP,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}",
@@ -1204,7 +1175,7 @@ DELETE_DEPLOYMENT_STRATEGY_INPUT: StaticSchema = (
     18,
     n0,
     _DDSI,
-    {_sSI: _cDDSR, _smi: None},
+    {_sSI: _cDDSR, _sm: None},
     (_DSI,),
     ((DEPLOYMENT_STRATEGY_ID, 9),),
 )
@@ -1213,7 +1184,7 @@ DELETE_DEPLOYMENT_STRATEGY_OUTPUT: StaticSchema = (
     18,
     n0,
     _DDSO,
-    {_sSI: _sU, _smith: None},
+    {_sSI: _sU, _smit: None},
 )
 
 DELETE_DEPLOYMENT_STRATEGY: StaticOperationSchema = (
@@ -1221,7 +1192,7 @@ DELETE_DEPLOYMENT_STRATEGY: StaticOperationSchema = (
     n0,
     _DDS,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/deployementstrategies/{DeploymentStrategyId}",
@@ -1238,19 +1209,19 @@ DELETE_ENVIRONMENT_INPUT: StaticSchema = (
     18,
     n0,
     _DEI,
-    {_sSI: _cDER, _smi: None},
+    {_sSI: _cDER, _sm: None},
     (_EInv, _AIp, _DPC),
     ((NAME, 9), (NAME, 9), (DELETION_PROTECTION_CHECK, {_sH: _xadpc})),
 )
 
-DELETE_ENVIRONMENT_OUTPUT: StaticSchema = (18, n0, _DEO, {_sSI: _sU, _smith: None})
+DELETE_ENVIRONMENT_OUTPUT: StaticSchema = (18, n0, _DEO, {_sSI: _sU, _smit: None})
 
 DELETE_ENVIRONMENT: StaticOperationSchema = (
     23,
     n0,
     _DE,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/applications/{ApplicationId}/environments/{EnvironmentId}",
@@ -1281,7 +1252,7 @@ DELETE_EXPERIMENT_DEFINITION_INPUT: StaticSchema = (
     18,
     n0,
     _DEDI,
-    {_sSI: _cDEDR, _smi: None},
+    {_sSI: _cDEDR, _sm: None},
     (_AIpp, _EDI, _DT),
     ((IDENTIFIER, 9), (IDENTIFIER, 9), (DELETE_TYPE, {_sQ: _dt_})),
 )
@@ -1290,7 +1261,7 @@ DELETE_EXPERIMENT_DEFINITION_OUTPUT: StaticSchema = (
     18,
     n0,
     _DEDO,
-    {_sSI: _sU, _smith: None},
+    {_sSI: _sU, _smit: None},
 )
 
 DELETE_EXPERIMENT_DEFINITION: StaticOperationSchema = (
@@ -1298,7 +1269,7 @@ DELETE_EXPERIMENT_DEFINITION: StaticOperationSchema = (
     n0,
     _DED,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}",
@@ -1320,19 +1291,19 @@ DELETE_EXTENSION_INPUT: StaticSchema = (
     18,
     n0,
     _DEIe,
-    {_sSI: _cDERo, _smi: None},
+    {_sSI: _cDERo, _sm: None},
     (_EI, _VN),
-    ((IDENTIFIER, 9), (INTEGER, {_s: None, _sQ: _ve})),
+    ((IDENTIFIER, 9), (INTEGER, {_smithya: None, _sQ: _ve})),
 )
 
-DELETE_EXTENSION_OUTPUT: StaticSchema = (18, n0, _DEOe, {_sSI: _sU, _smith: None})
+DELETE_EXTENSION_OUTPUT: StaticSchema = (18, n0, _DEOe, {_sSI: _sU, _smit: None})
 
 DELETE_EXTENSION: StaticOperationSchema = (
     23,
     n0,
     _DEe,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/extensions/{ExtensionIdentifier}",
@@ -1349,7 +1320,7 @@ DELETE_EXTENSION_ASSOCIATION_INPUT: StaticSchema = (
     18,
     n0,
     _DEAI,
-    {_sSI: _cDEAR, _smi: None},
+    {_sSI: _cDEAR, _sm: None},
     (_EAI,),
     ((ID, 9),),
 )
@@ -1358,7 +1329,7 @@ DELETE_EXTENSION_ASSOCIATION_OUTPUT: StaticSchema = (
     18,
     n0,
     _DEAO,
-    {_sSI: _sU, _smith: None},
+    {_sSI: _sU, _smit: None},
 )
 
 DELETE_EXTENSION_ASSOCIATION: StaticOperationSchema = (
@@ -1366,7 +1337,7 @@ DELETE_EXTENSION_ASSOCIATION: StaticOperationSchema = (
     n0,
     _DEA,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/extensionassociations/{ExtensionAssociationId}",
@@ -1383,16 +1354,16 @@ DELETE_HOSTED_CONFIGURATION_VERSION_INPUT: StaticSchema = (
     18,
     n0,
     _DHCVI,
-    {_sSI: _cDHCVR, _smi: None},
+    {_sSI: _cDHCVR, _sm: None},
     (_AIp, _CPIo, _VN),
-    ((NAME, 9), (LONG_NAME, 9), (INTEGER, {_s: None, _smit: None, _sL: None})),
+    ((NAME, 9), (LONG_NAME, 9), (INTEGER, {_smithya: None, _sL: None, _smi: None})),
 )
 
 DELETE_HOSTED_CONFIGURATION_VERSION_OUTPUT: StaticSchema = (
     18,
     n0,
     _DHCVO,
-    {_sSI: _sU, _smith: None},
+    {_sSI: _sU, _smit: None},
 )
 
 DELETE_HOSTED_CONFIGURATION_VERSION: StaticOperationSchema = (
@@ -1400,7 +1371,7 @@ DELETE_HOSTED_CONFIGURATION_VERSION: StaticOperationSchema = (
     n0,
     _DHCV,
     {
-        _smithy: MappingProxyType(
+        _smith: MappingProxyType(
             {
                 "method": "DELETE",
                 "uri": "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions/{VersionNumber}",
@@ -1412,3 +1383,5 @@ DELETE_HOSTED_CONFIGURATION_VERSION: StaticOperationSchema = (
     DELETE_HOSTED_CONFIGURATION_VERSION_OUTPUT,
     (BAD_REQUEST_EXCEPTION, INTERNAL_SERVER_EXCEPTION, RESOURCE_NOT_FOUND_EXCEPTION),
 )
+
+VERSION: StaticSchema = (3, n0, _Ve, 0)

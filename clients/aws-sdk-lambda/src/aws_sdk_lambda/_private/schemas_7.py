@@ -48,11 +48,9 @@ _MI = "MaxItems"
 _NM = "NextMarker"
 _sU = "smithy.api#Unit"
 _RAe = "ResourceArn"
-_smithya = "smithy.api#sensitive"
 _CIa = "CallbackId"
 _Re = "Result"
 _Stat = "Status"
-_sP = "smithy.api#httpPayload"
 _DCe = "DestinationConfig"
 _MRA = "MaximumRetryAttempts"
 _SB = "S3Bucket"
@@ -81,6 +79,7 @@ _SRt = "StatusReason"
 _MEAIS = "MaximumEventAgeInSeconds"
 _cFEIC = "com.amazonaws.lambda#FunctionEventInvokeConfig"
 _LAa = "LayerArn"
+_MLLI = "MaxLayerListItems"
 _LSF = "LayerStateFilter"
 _LSFa = "LayerStateFilters"
 _LLI = "ListLayersInput"
@@ -223,8 +222,9 @@ _UFEICO = "UpdateFunctionEventInvokeConfigOutput"
 _UFEIC = "UpdateFunctionEventInvokeConfig"
 _AWSGAS = "AWSGirApiService"
 _aw = "aws.api#service"
-_aws = "aws.auth#sigv4"
 _aJ = "aws.protocols#restJson1"
+
+MAX_LAYER_LIST_ITEMS: StaticSchema = (7, n0, _MLLI, 0)
 
 LAYER_STATE_FILTER: StaticSchema = (
     14,
@@ -260,7 +260,7 @@ LIST_LAYERS_INPUT: StaticSchema = (
         (lambda: schemas.ARCHITECTURE, {_sQ: _CAo}),
         (lambda: schemas.RUNTIME, {_sQ: _CR}),
         (lambda: schemas.STRING, {_sQ: _Mar}),
-        (lambda: schemas.MAX_LAYER_LIST_ITEMS, {_sQ: _MI}),
+        (MAX_LAYER_LIST_ITEMS, {_sQ: _MI}),
         (LAYER_STATE_FILTERS, {_sQ: _State}),
     ),
 )
@@ -403,7 +403,7 @@ DELETE_LAYER_VERSION_INPUT: StaticSchema = (
     (_LN, _VN),
     (
         (lambda: schemas.LAYER_NAME_OR_ARN, 9),
-        (lambda: schemas.LAYER_VERSION_NUMBER, {_sm: None, _s: None, _sL: None}),
+        (lambda: schemas.LAYER_VERSION_NUMBER, {_sm: None, _sL: None, _s: None}),
     ),
 )
 
@@ -440,7 +440,7 @@ GET_LAYER_VERSION_INPUT: StaticSchema = (
     (_LN, _VN),
     (
         (lambda: schemas.LAYER_NAME_OR_ARN, 9),
-        (lambda: schemas.LAYER_VERSION_NUMBER, {_sm: None, _s: None, _sL: None}),
+        (lambda: schemas.LAYER_VERSION_NUMBER, {_sm: None, _sL: None, _s: None}),
     ),
 )
 
@@ -561,7 +561,7 @@ GET_LAYER_VERSION_POLICY_INPUT: StaticSchema = (
     (_LN, _VN),
     (
         (lambda: schemas.LAYER_NAME_OR_ARN, 9),
-        (lambda: schemas.LAYER_VERSION_NUMBER, {_sm: None, _s: None, _sL: None}),
+        (lambda: schemas.LAYER_VERSION_NUMBER, {_sm: None, _sL: None, _s: None}),
     ),
 )
 
@@ -608,7 +608,7 @@ LIST_LAYER_VERSIONS_INPUT: StaticSchema = (
         (lambda: schemas.RUNTIME, {_sQ: _CR}),
         (lambda: schemas.LAYER_NAME_OR_ARN, 9),
         (lambda: schemas.STRING, {_sQ: _Mar}),
-        (lambda: schemas.MAX_LAYER_LIST_ITEMS, {_sQ: _MI}),
+        (MAX_LAYER_LIST_ITEMS, {_sQ: _MI}),
     ),
 )
 
@@ -735,7 +735,7 @@ REMOVE_LAYER_VERSION_PERMISSION_INPUT: StaticSchema = (
     (_LN, _VN, _SI, _RI),
     (
         (lambda: schemas.LAYER_NAME_OR_ARN, 9),
-        (lambda: schemas.LAYER_VERSION_NUMBER, {_sm: None, _s: None, _sL: None}),
+        (lambda: schemas.LAYER_VERSION_NUMBER, {_sm: None, _sL: None, _s: None}),
         (lambda: schemas.STATEMENT_ID, 9),
         (lambda: schemas.STRING, {_sQ: _RI}),
     ),
@@ -1458,7 +1458,6 @@ AWS_GIR_API_SERVICE: StaticSchema = (
                 "endpointPrefix": "lambda",
             }
         ),
-        _aws: MappingProxyType({"name": "lambda"}),
         _aJ: None,
     },
 )

@@ -87,7 +87,6 @@ _ipv_ = "ipv6"
 _OA = "OutpostArn"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _SGIe = "SecurityGroupIds"
 _IPp = "Ipv6Prefixes"
 _IPpvr = "Ipv4Prefixes"
@@ -188,41 +187,22 @@ _dip___ = "disable_in_progress"
 _dip____ = "disable-in-progress"
 _dc___ = "disable_complete"
 _dc____ = "disable-complete"
-_SSIe = "SecondarySubnetId"
 _GS = "GroupSet"
 _gS = "groupSet"
 _IPSpv = "Ipv4PrefixSet"
 _iPS = "ipv4PrefixSet"
 _IPSpvr = "Ipv6PrefixSet"
 _iPSp = "ipv6PrefixSet"
-_sSIe = "secondarySubnetId"
-_SRt = "StateReason"
-_sRt = "stateReason"
 _vEI = "vpcEndpointId"
 _PDNr = "PrivateDnsName"
 _pDNr = "privateDnsName"
 _RMe = "RequesterManaged"
 _rMe = "requesterManaged"
-_ASA = "AmazonSideAsn"
-_aSA = "amazonSideAsn"
-_RSE = "RouteServerEndpoint"
-_rSE = "routeServerEndpoint"
-_BO = "BgpOptions"
-_bO = "bgpOptions"
 _NLBA = "NetworkLoadBalancerArn"
 _PRee = "PeerRegion"
 _PDo = "PolicyDocument"
 _SISu = "SubnetIdSet"
 _sISu = "subnetIdSet"
-_IPAR = "Ipv4PeerAddressRange"
-_IPARp = "Ipv6PeerAddressRange"
-_VENRSPI = "VirtualEdgeNetworkRouteServerPeerId"
-_VENRSP = "VirtualEdgeNetworkRouteServerPeer"
-_vENRSPI = "virtualEdgeNetworkRouteServerPeerId"
-_VENRSPA = "VirtualEdgeNetworkRouteServerPeerArn"
-_vENRSPA = "virtualEdgeNetworkRouteServerPeerArn"
-_iPAR = "ipv4PeerAddressRange"
-_iPARp = "ipv6PeerAddressRange"
 _CVIr = "CreateVolumeInput"
 _cCVRom = "com.amazonaws.ec2#CreateVolumeRequest"
 _CVOr = "CreateVolumeOutput"
@@ -448,56 +428,6 @@ _CVCO = "CreateVpnConcentratorOutput"
 _cCVCRo = "com.amazonaws.ec2#CreateVpnConcentratorResult"
 _vCp = "vpnConcentrator"
 _CVC = "CreateVpnConcentrator"
-
-VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID: StaticSchema = (3, n0, _VENRSPI, 0)
-
-VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER: StaticSchema = (
-    18,
-    n0,
-    _VENRSP,
-    0,
-    (
-        _VENRSPI,
-        _VENRSPA,
-        _SSIe,
-        _OIw,
-        _AZI,
-        _AZ,
-        _ASA,
-        _IPAR,
-        _IPARp,
-        _BO,
-        _St,
-        _SRt,
-        _Tag,
-        _RSE,
-    ),
-    (
-        (VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ID, {_aQN: _VENRSPI, _sN: _vENRSPI}),
-        (lambda: schemas.STRING, {_aQN: _VENRSPA, _sN: _vENRSPA}),
-        (lambda: schemas.SECONDARY_SUBNET_ID, {_aQN: _SSIe, _sN: _sSIe}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (lambda: schemas.STRING, {_aQN: _AZI, _sN: _aZI}),
-        (lambda: schemas.STRING, {_aQN: _AZ, _sN: _aZ}),
-        (lambda: schemas.LONG, {_aQN: _ASA, _sN: _aSA}),
-        (lambda: schemas.STRING, {_aQN: _IPAR, _sN: _iPAR}),
-        (lambda: schemas.STRING, {_aQN: _IPARp, _sN: _iPARp}),
-        (
-            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_BGP_OPTIONS,
-            {_aQN: _BO, _sN: _bO},
-        ),
-        (
-            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_STATE,
-            {_aQN: _St, _sN: _st},
-        ),
-        (lambda: schemas.STRING, {_aQN: _SRt, _sN: _sRt}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-        (
-            lambda: schemas.VIRTUAL_EDGE_NETWORK_ROUTE_SERVER_PEER_ENDPOINT,
-            {_aQN: _RSE, _sN: _rSE},
-        ),
-    ),
-)
 
 CREATE_VOLUME_INPUT: StaticSchema = (
     18,
@@ -1487,7 +1417,7 @@ CREATE_VPC_PEERING_CONNECTION_INPUT: StaticSchema = (
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
         (CREATE_PEERING_CONNECTION_OPTIONS_REQUEST, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _PVI, _sN: _pVI}),
         (lambda: schemas.STRING, {_aQN: _POI, _sN: _pOI}),
     ),

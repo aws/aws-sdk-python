@@ -20,9 +20,9 @@ _QU = "QueueUrl"
 _sm = "smithy.api#required"
 _L = "Label"
 _AWSAI = "AWSAccountIds"
+_sF = "smithy.api#xmlFlattened"
 _sN = "smithy.api#xmlName"
 _AWSAIc = "AWSAccountId"
-_sF = "smithy.api#xmlFlattened"
 _A = "Actions"
 _AN = "ActionName"
 _APO = "AddPermissionOutput"
@@ -30,10 +30,10 @@ _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
 _EM = "ExceptionMessage"
 _IA = "InvalidAddress"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _IS = "InvalidSecurity"
 _OL = "OverLimit"
@@ -197,8 +197,8 @@ ADD_PERMISSION_INPUT: StaticSchema = (
     (
         (STRING, 1),
         (STRING, 1),
-        (AWS_ACCOUNT_ID_LIST, {_sN: _AWSAIc, _sF: None, _sm: None}),
-        (ACTION_NAME_LIST, {_sN: _AN, _sF: None, _sm: None}),
+        (AWS_ACCOUNT_ID_LIST, {_sF: None, _sN: _AWSAIc, _sm: None}),
+        (ACTION_NAME_LIST, {_sF: None, _sN: _AN, _sm: None}),
     ),
 )
 
@@ -228,9 +228,9 @@ INVALID_ADDRESS: StaticSchema = (
     n0,
     _IA,
     {
+        _aQE: MappingProxyType({"code": "InvalidAddress", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "InvalidAddress", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -241,9 +241,9 @@ INVALID_SECURITY: StaticSchema = (
     n0,
     _IS,
     {
+        _aQE: MappingProxyType({"code": "InvalidSecurity", "httpResponseCode": 403}),
         _smit: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "InvalidSecurity", "httpResponseCode": 403}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -254,9 +254,9 @@ OVER_LIMIT: StaticSchema = (
     n0,
     _OL,
     {
+        _aQE: MappingProxyType({"code": "OverLimit", "httpResponseCode": 403}),
         _smit: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "OverLimit", "httpResponseCode": 403}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -267,11 +267,11 @@ QUEUE_DOES_NOT_EXIST: StaticSchema = (
     n0,
     _QDNE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AWS.SimpleQueueService.NonExistentQueue", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -282,9 +282,9 @@ REQUEST_THROTTLED: StaticSchema = (
     n0,
     _RT,
     {
+        _aQE: MappingProxyType({"code": "RequestThrottled", "httpResponseCode": 403}),
         _smit: _c,
         _sE: 403,
-        _aQE: MappingProxyType({"code": "RequestThrottled", "httpResponseCode": 403}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -295,14 +295,14 @@ UNSUPPORTED_OPERATION: StaticSchema = (
     n0,
     _UO,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.UnsupportedOperation",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -349,11 +349,11 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RNFE,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ResourceNotFoundException", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -400,14 +400,14 @@ MESSAGE_NOT_INFLIGHT: StaticSchema = (
     n0,
     _MNI,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.MessageNotInflight",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
 )
 
@@ -416,11 +416,11 @@ RECEIPT_HANDLE_IS_INVALID: StaticSchema = (
     n0,
     _RHII,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReceiptHandleIsInvalid", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -431,14 +431,14 @@ BATCH_ENTRY_IDS_NOT_DISTINCT: StaticSchema = (
     n0,
     _BEIND,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.BatchEntryIdsNotDistinct",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -472,7 +472,7 @@ CHANGE_MESSAGE_VISIBILITY_BATCH_INPUT: StaticSchema = (
         (STRING, 1),
         (
             CHANGE_MESSAGE_VISIBILITY_BATCH_REQUEST_ENTRY_LIST,
-            {_sN: _CMVBRE, _sF: None, _sm: None},
+            {_sF: None, _sN: _CMVBRE, _sm: None},
         ),
     ),
 )
@@ -486,9 +486,9 @@ CHANGE_MESSAGE_VISIBILITY_BATCH_OUTPUT: StaticSchema = (
     (
         (
             lambda: CHANGE_MESSAGE_VISIBILITY_BATCH_RESULT_ENTRY_LIST,
-            {_sN: _CMVBREh, _sF: None, _sm: None},
+            {_sF: None, _sN: _CMVBREh, _sm: None},
         ),
-        (lambda: BATCH_RESULT_ERROR_ENTRY_LIST, {_sN: _BREE, _sF: None, _sm: None}),
+        (lambda: BATCH_RESULT_ERROR_ENTRY_LIST, {_sF: None, _sN: _BREE, _sm: None}),
     ),
 )
 
@@ -555,14 +555,14 @@ EMPTY_BATCH_REQUEST: StaticSchema = (
     n0,
     _EBR,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.EmptyBatchRequest",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -573,14 +573,14 @@ INVALID_BATCH_ENTRY_ID: StaticSchema = (
     n0,
     _IBEI,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.InvalidBatchEntryId",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -591,14 +591,14 @@ TOO_MANY_ENTRIES_IN_BATCH_REQUEST: StaticSchema = (
     n0,
     _TMEIBR,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.TooManyEntriesInBatchRequest",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -689,8 +689,8 @@ CREATE_QUEUE_INPUT: StaticSchema = (
     (_QN, _At, _t),
     (
         (STRING, 1),
-        (QUEUE_ATTRIBUTE_MAP, {_sN: _Att, _sF: None}),
-        (TAG_MAP, {_sN: _T, _sF: None}),
+        (QUEUE_ATTRIBUTE_MAP, {_sF: None, _sN: _Att}),
+        (TAG_MAP, {_sF: None, _sN: _T}),
     ),
 )
 
@@ -745,14 +745,14 @@ QUEUE_DELETED_RECENTLY: StaticSchema = (
     n0,
     _QDR,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "AWS.SimpleQueueService.QueueDeletedRecently",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -763,9 +763,9 @@ QUEUE_NAME_EXISTS: StaticSchema = (
     n0,
     _QNE,
     {
+        _aQE: MappingProxyType({"code": "QueueAlreadyExists", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "QueueAlreadyExists", "httpResponseCode": 400}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -828,7 +828,7 @@ DELETE_MESSAGE_BATCH_INPUT: StaticSchema = (
     (_QU, _E),
     (
         (STRING, 1),
-        (DELETE_MESSAGE_BATCH_REQUEST_ENTRY_LIST, {_sN: _DMBRE, _sF: None, _sm: None}),
+        (DELETE_MESSAGE_BATCH_REQUEST_ENTRY_LIST, {_sF: None, _sN: _DMBRE, _sm: None}),
     ),
 )
 
@@ -841,9 +841,9 @@ DELETE_MESSAGE_BATCH_OUTPUT: StaticSchema = (
     (
         (
             lambda: DELETE_MESSAGE_BATCH_RESULT_ENTRY_LIST,
-            {_sN: _DMBREe, _sF: None, _sm: None},
+            {_sF: None, _sN: _DMBREe, _sm: None},
         ),
-        (BATCH_RESULT_ERROR_ENTRY_LIST, {_sN: _BREE, _sF: None, _sm: None}),
+        (BATCH_RESULT_ERROR_ENTRY_LIST, {_sF: None, _sN: _BREE, _sm: None}),
     ),
 )
 
@@ -927,7 +927,7 @@ GET_QUEUE_ATTRIBUTES_INPUT: StaticSchema = (
     _GQAI,
     {_sSI: _cGQAR, _s: None},
     (_QU, _ANt),
-    ((STRING, 1), (ATTRIBUTE_NAME_LIST, {_sN: _ANtt, _sF: None})),
+    ((STRING, 1), (ATTRIBUTE_NAME_LIST, {_sF: None, _sN: _ANtt})),
 )
 
 GET_QUEUE_ATTRIBUTES_OUTPUT: StaticSchema = (
@@ -936,7 +936,7 @@ GET_QUEUE_ATTRIBUTES_OUTPUT: StaticSchema = (
     _GQAO,
     {_sSI: _cGQARo, _smi: None},
     (_At,),
-    ((QUEUE_ATTRIBUTE_MAP, {_sN: _Att, _sF: None}),),
+    ((QUEUE_ATTRIBUTE_MAP, {_sF: None, _sN: _Att}),),
 )
 
 GET_QUEUE_ATTRIBUTES: StaticOperationSchema = (
@@ -1009,7 +1009,7 @@ LIST_DEAD_LETTER_SOURCE_QUEUES_OUTPUT: StaticSchema = (
     _LDLSQO,
     {_sSI: _cLDLSQRo, _smi: None},
     (_qU, _NT),
-    ((lambda: QUEUE_URL_LIST, {_sN: _QU, _sF: None, _sm: None}), (TOKEN, 0)),
+    ((lambda: QUEUE_URL_LIST, {_sF: None, _sN: _QU, _sm: None}), (TOKEN, 0)),
 )
 
 LIST_DEAD_LETTER_SOURCE_QUEUES: StaticOperationSchema = (
@@ -1048,7 +1048,7 @@ LIST_MESSAGE_MOVE_TASKS_OUTPUT: StaticSchema = (
     (
         (
             lambda: schemas.LIST_MESSAGE_MOVE_TASKS_RESULT_ENTRY_LIST,
-            {_sN: _LMMTRE, _sF: None},
+            {_sF: None, _sN: _LMMTRE},
         ),
     ),
 )

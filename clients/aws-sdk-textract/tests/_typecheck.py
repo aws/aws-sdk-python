@@ -223,7 +223,7 @@ from aws_sdk_textract.models import (
     UpdateProjectInput,
     UpdateProjectInputDict,
     UpdateProjectOutput,
-    Warning,
+    Warning as _aws_sdk_textract_models_Warning,
 )
 
 
@@ -384,7 +384,7 @@ UpdateBlueprintInput()
 UpdateBlueprintOutput(blueprint_arn=_)
 UpdateProjectInput()
 UpdateProjectOutput(project_arn=_)
-Warning()
+_aws_sdk_textract_models_Warning()
 _params_0: AdapterDict = {"adapter_id": _, "version": _}
 _params_1: AdaptersConfigDict = {"adapters": _}
 _params_2: AdapterVersionDatasetConfigDict = {}

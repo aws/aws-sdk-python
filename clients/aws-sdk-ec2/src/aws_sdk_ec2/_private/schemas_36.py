@@ -1971,7 +1971,7 @@ DESCRIBE_SPOT_FLEET_INSTANCES_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.SPOT_FLEET_REQUEST_ID,
-            {_aQN: _SFRI, _sN: _sFRI, _sO: None, _smi: None},
+            {_aQN: _SFRI, _sO: None, _sN: _sFRI, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
         (DESCRIBE_SPOT_FLEET_INSTANCES_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
@@ -2022,10 +2022,10 @@ DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             lambda: schemas.SPOT_FLEET_REQUEST_ID,
-            {_aQN: _SFRI, _sN: _sFRI, _sO: None, _smi: None},
+            {_aQN: _SFRI, _sO: None, _sN: _sFRI, _smi: None},
         ),
         (EVENT_TYPE, {_aQN: _ETv, _sN: _eTv}),
-        (lambda: schemas.DATE_TIME, {_aQN: _ST, _sN: _sTt, _sO: None, _smi: None}),
+        (lambda: schemas.DATE_TIME, {_aQN: _ST, _sO: None, _sN: _sTt, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
         (DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
     ),

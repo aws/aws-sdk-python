@@ -807,8 +807,9 @@ class CognitoIdentityProviderConfig(AwsConfig):
 
     def set_auth_scheme(self, scheme: AuthScheme[Any, Any, Any, Any]) -> None:
         """
-        Set an auth scheme implementation using its scheme ID. :param scheme:
-        The auth scheme to add or replace.
+        Set an auth scheme implementation using its scheme ID.
+
+        :param scheme: The auth scheme to add or replace.
         """
         auth_schemes = dict(self.auth_schemes or {})
         auth_schemes[scheme.scheme_id] = scheme

@@ -330,15 +330,10 @@ class GetIpamPolicyAllocationRulesInput(_SerdeShape):
     include:
 
     - Elastic IP addresses
-
     - Application Load Balancers
-
     - Amazon RDS
-
     - NAT gateways in regional availability mode
-
     - Lambda Network Connector
-
     - Automated Internet Firewall
     """
     max_results: int | None = ...
@@ -371,15 +366,10 @@ class GetIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
     include:
 
     - Elastic IP addresses
-
     - Application Load Balancers
-
     - Amazon RDS
-
     - NAT gateways in regional availability mode
-
     - Lambda Network Connector
-
     - Automated Internet Firewall
     """
     max_results: int | None
@@ -1907,13 +1897,9 @@ class GetSecurityGroupsForVpcInput(_SerdeShape):
     groups which match all filters.
 
     - `group-id`: The security group ID.
-
     - `description`: The security group's description.
-
     - `group-name`: The security group name.
-
     - `owner-id`: The security group owner ID.
-
     - `primary-vpc-id`: The VPC ID in which the security group was created.
     """
     dry_run: bool | None = ...
@@ -1947,13 +1933,9 @@ class GetSecurityGroupsForVpcInputDict(TypedDict, total=False):
     groups which match all filters.
 
     - `group-id`: The security group ID.
-
     - `description`: The security group's description.
-
     - `group-name`: The security group name.
-
     - `owner-id`: The security group owner ID.
-
     - `primary-vpc-id`: The VPC ID in which the security group was created.
     """
     dry_run: bool | None
@@ -2022,7 +2004,6 @@ class GetSerialConsoleAccessStatusOutput(_SerdeShape):
     include:
 
     - `account` - Access is managed by the account.
-
     - `declarative-policy` - Access is managed by a declarative policy and
       can't be modified by the account.
     """
@@ -2070,12 +2051,10 @@ class GetSnapshotBlockPublicAccessStateOutput(_SerdeShape):
       Users in the account can't request new public sharing. Additionally,
       snapshots that were already publicly shared are treated as private and
       are not publicly available.
-
     - `block-new-sharing` - Only new public sharing of snapshots is blocked.
       Users in the account can't request new public sharing. However,
       snapshots that were already publicly shared, remain publicly
       available.
-
     - `unblocked` - Public sharing is not blocked. Users can publicly share
       snapshots.
     """
@@ -2085,7 +2064,6 @@ class GetSnapshotBlockPublicAccessStateOutput(_SerdeShape):
     Possible values include:
 
     - `account` - The state is managed by the account.
-
     - `declarative-policy` - The state is managed by a declarative policy
       and can't be modified by the account.
     """
@@ -2249,9 +2227,9 @@ class GetSpotPlacementScoresOutput(_SerdeShape):
     spot_placement_scores: list[SpotPlacementScore] | None = ...
     """
     The Spot placement score for the top 10 Regions or Availability Zones,
-    scored on a scale from 1 to 10. Each score  reflects how likely it is
+    scored on a scale from 1 to 10. Each score reflects how likely it is
     that each Region or Availability Zone will succeed at fulfilling the
-    specified target capacity  *at the time of the Spot placement score
+    specified target capacity *at the time of the Spot placement score
     request*. A score of `10` means that your Spot capacity request is
     highly likely to succeed in that Region or Availability Zone.
 
@@ -2262,11 +2240,12 @@ class GetSpotPlacementScoresOutput(_SerdeShape):
     fleet request will be configured to use a single Availability Zone and
     the `capacity-optimized` allocation strategy.
 
-    Different  Regions or Availability Zones might return the same score.
+    Different Regions or Availability Zones might return the same score.
 
     Note:
         The Spot placement score serves as a recommendation only. No score
-        guarantees that your Spot request will be fully or partially fulfilled.
+        guarantees that your Spot request will be fully or partially
+        fulfilled.
     """
     next_token: str | None = ...
     """
@@ -2290,15 +2269,12 @@ class GetSubnetCidrReservationsInput(_SerdeShape):
     One or more filters.
 
     - `reservationType` - The type of reservation (`prefix` | `explicit`).
-
     - `subnet-id` - The ID of the subnet.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -2329,15 +2305,12 @@ class GetSubnetCidrReservationsInputDict(TypedDict, total=False):
     One or more filters.
 
     - `reservationType` - The type of reservation (`prefix` | `explicit`).
-
     - `subnet-id` - The ID of the subnet.
-
-    - `tag`:`<key>`{=html} - The key/value combination of a tag assigned to
-      the resource. Use the tag key in the filter name and the tag value as
-      the filter value. For example, to find all resources that have a tag
-      with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
-      the filter name and `TeamA` for the filter value.
-
+    - `tag`:`<key>` - The key/value combination of a tag assigned to the
+      resource. Use the tag key in the filter name and the tag value as the
+      filter value. For example, to find all resources that have a tag with
+      the key `Owner` and the value `TeamA`, specify `tag:Owner` for the
+      filter name and `TeamA` for the filter value.
     - `tag-key` - The key of a tag assigned to the resource. Use this filter
       to find all resources assigned a tag with a specific key, regardless
       of the tag value.
@@ -2597,14 +2570,10 @@ class GetTransitGatewayMulticastDomainAssociationsInput(_SerdeShape):
     One or more filters. The possible values are:
 
     - `resource-id` - The ID of the resource.
-
     - `resource-type` - The type of resource. The valid value is: `vpc`.
-
     - `state` - The state of the subnet association. Valid values are
       `associated` | `associating` | `disassociated` | `disassociating`.
-
     - `subnet-id` - The ID of the subnet.
-
     - `transit-gateway-attachment-id` - The id of the transit gateway
       attachment.
     """
@@ -2634,14 +2603,10 @@ class GetTransitGatewayMulticastDomainAssociationsInputDict(TypedDict, total=Fal
     One or more filters. The possible values are:
 
     - `resource-id` - The ID of the resource.
-
     - `resource-type` - The type of resource. The valid value is: `vpc`.
-
     - `state` - The state of the subnet association. Valid values are
       `associated` | `associating` | `disassociated` | `disassociating`.
-
     - `subnet-id` - The ID of the subnet.
-
     - `transit-gateway-attachment-id` - The id of the transit gateway
       attachment.
     """
@@ -2760,24 +2725,16 @@ class GetTransitGatewayPolicyTableEntriesInput(_SerdeShape):
 
     - `policy-rule-number` - The rule number for the transit gateway policy
       table entry.
-
     - `target-route-table-id` - The ID of the target route table.
-
     - `policy-rule.source-ip` - The source CIDR block for the policy rule.
-
     - `policy-rule.destination-ip` - The destination CIDR block for the
       policy rule.
-
     - `policy-rule.source-port` - The source port or port range for the
       policy rule.
-
     - `policy-rule.destination-port` - The destination port or port range
       for the policy rule.
-
     - `policy-rule.protocol` - The protocol for the policy rule.
-
     - `policy-rule.meta-data.key` - The metadata key for the policy rule.
-
     - `policy-rule.meta-data.value` - The metadata value for the policy
       rule.
     """
@@ -2808,24 +2765,16 @@ class GetTransitGatewayPolicyTableEntriesInputDict(TypedDict, total=False):
 
     - `policy-rule-number` - The rule number for the transit gateway policy
       table entry.
-
     - `target-route-table-id` - The ID of the target route table.
-
     - `policy-rule.source-ip` - The source CIDR block for the policy rule.
-
     - `policy-rule.destination-ip` - The destination CIDR block for the
       policy rule.
-
     - `policy-rule.source-port` - The source port or port range for the
       policy rule.
-
     - `policy-rule.destination-port` - The destination port or port range
       for the policy rule.
-
     - `policy-rule.protocol` - The protocol for the policy rule.
-
     - `policy-rule.meta-data.key` - The metadata key for the policy rule.
-
     - `policy-rule.meta-data.value` - The metadata value for the policy
       rule.
     """
@@ -2877,20 +2826,13 @@ class GetTransitGatewayPrefixListReferencesInput(_SerdeShape):
     One or more filters. The possible values are:
 
     - `attachment.resource-id` - The ID of the resource for the attachment.
-
     - `attachment.resource-type` - The type of resource for the attachment.
-      Valid values are `vpc` | `vpn` | `direct-connect-gateway` |
-      `peering`.
-
+      Valid values are `vpc` | `vpn` | `direct-connect-gateway` | `peering`.
     - `attachment.transit-gateway-attachment-id` - The ID of the attachment.
-
     - `is-blackhole` - Whether traffic matching the route is blocked (`true`
       | `false`).
-
     - `prefix-list-id` - The ID of the prefix list.
-
     - `prefix-list-owner-id` - The ID of the owner of the prefix list.
-
     - `state` - The state of the prefix list reference (`pending` |
       `available` | `modifying` | `deleting`).
     """
@@ -2920,20 +2862,13 @@ class GetTransitGatewayPrefixListReferencesInputDict(TypedDict, total=False):
     One or more filters. The possible values are:
 
     - `attachment.resource-id` - The ID of the resource for the attachment.
-
     - `attachment.resource-type` - The type of resource for the attachment.
-      Valid values are `vpc` | `vpn` | `direct-connect-gateway` |
-      `peering`.
-
+      Valid values are `vpc` | `vpn` | `direct-connect-gateway` | `peering`.
     - `attachment.transit-gateway-attachment-id` - The ID of the attachment.
-
     - `is-blackhole` - Whether traffic matching the route is blocked (`true`
       | `false`).
-
     - `prefix-list-id` - The ID of the prefix list.
-
     - `prefix-list-owner-id` - The ID of the owner of the prefix list.
-
     - `state` - The state of the prefix list reference (`pending` |
       `available` | `modifying` | `deleting`).
     """
@@ -2985,10 +2920,8 @@ class GetTransitGatewayRouteTableAssociationsInput(_SerdeShape):
     One or more filters. The possible values are:
 
     - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
-      | `direct-connect-gateway` | `peering` | `connect`.
-
+    - `resource-type` - The resource type. Valid values are `vpc` | `vpn` |
+      `direct-connect-gateway` | `peering` | `connect`.
     - `transit-gateway-attachment-id` - The ID of the attachment.
     """
     max_results: int | None = ...
@@ -3017,10 +2950,8 @@ class GetTransitGatewayRouteTableAssociationsInputDict(TypedDict, total=False):
     One or more filters. The possible values are:
 
     - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
-      | `direct-connect-gateway` | `peering` | `connect`.
-
+    - `resource-type` - The resource type. Valid values are `vpc` | `vpn` |
+      `direct-connect-gateway` | `peering` | `connect`.
     - `transit-gateway-attachment-id` - The ID of the attachment.
     """
     max_results: int | None
@@ -3069,10 +3000,8 @@ class GetTransitGatewayRouteTablePropagationsInput(_SerdeShape):
     One or more filters. The possible values are:
 
     - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
-      | `direct-connect-gateway` | `peering` | `connect`.
-
+    - `resource-type` - The resource type. Valid values are `vpc` | `vpn` |
+      `direct-connect-gateway` | `peering` | `connect`.
     - `transit-gateway-attachment-id` - The ID of the attachment.
     """
     max_results: int | None = ...
@@ -3101,10 +3030,8 @@ class GetTransitGatewayRouteTablePropagationsInputDict(TypedDict, total=False):
     One or more filters. The possible values are:
 
     - `resource-id` - The ID of the resource.
-
-    - `resource-type` - The resource type. Valid values are `vpc` | `vpn`
-      | `direct-connect-gateway` | `peering` | `connect`.
-
+    - `resource-type` - The resource type. Valid values are `vpc` | `vpn` |
+      `direct-connect-gateway` | `peering` | `connect`.
     - `transit-gateway-attachment-id` - The ID of the attachment.
     """
     max_results: int | None
@@ -3394,7 +3321,7 @@ class GetVpnConnectionDeviceSampleConfigurationInput(_SerdeShape):
     sample_type: str | None = ...
     """
     The type of sample configuration to generate. Valid values are
-    \"compatibility\" (includes IKEv1) or \"recommended\" (throws
+    "compatibility" (includes IKEv1) or "recommended" (throws
     UnsupportedOperationException for IKEv1).
     """
     dry_run: bool | None = ...
@@ -3424,7 +3351,7 @@ class GetVpnConnectionDeviceSampleConfigurationInputDict(TypedDict, total=False)
     sample_type: str | None
     """
     The type of sample configuration to generate. Valid values are
-    \"compatibility\" (includes IKEv1) or \"recommended\" (throws
+    "compatibility" (includes IKEv1) or "recommended" (throws
     UnsupportedOperationException for IKEv1).
     """
     dry_run: bool | None
@@ -3805,12 +3732,11 @@ class HibernationOptionsRequest(_SerdeShape):
 
     For Spot Instances, if you set `Configured` to `true`, either omit the
     `InstanceInterruptionBehavior` parameter (for
-    [`SpotMarketOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotMarketOptions.html)
-    ), or set it to `hibernate`. When `Configured` is true:
+    [`SpotMarketOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotMarketOptions.html)),
+    or set it to `hibernate`. When `Configured` is true:
 
     - If you omit `InstanceInterruptionBehavior`, it defaults to
       `hibernate`.
-
     - If you set `InstanceInterruptionBehavior` to a value other than
       `hibernate`, you'll get an error.
 
@@ -3826,12 +3752,11 @@ class HibernationOptionsRequestDict(TypedDict, total=False):
 
     For Spot Instances, if you set `Configured` to `true`, either omit the
     `InstanceInterruptionBehavior` parameter (for
-    [`SpotMarketOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotMarketOptions.html)
-    ), or set it to `hibernate`. When `Configured` is true:
+    [`SpotMarketOptions`](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotMarketOptions.html)),
+    or set it to `hibernate`. When `Configured` is true:
 
     - If you omit `InstanceInterruptionBehavior`, it defaults to
       `hibernate`.
-
     - If you set `InstanceInterruptionBehavior` to a value other than
       `hibernate`, you'll get an error.
 
@@ -3849,12 +3774,9 @@ class HistoryRecord(_SerdeShape):
     The event type.
 
     - `error` - An error with the Spot Fleet request.
-
     - `fleetRequestChange` - A change in the status or configuration of the
       Spot Fleet request.
-
     - `instanceChange` - An instance was launched or terminated.
-
     - `Information` - An informational event.
     """
     timestamp: datetime | None = ...
@@ -4395,7 +4317,6 @@ class Image(_SerdeShape):
 
     - If `true`, the AMI is eligible for Free Tier and can be used to launch
       instances under the Free Tier limits.
-
     - If `false`, the AMI is not eligible for Free Tier.
     """
     public_ssm_parameter_name: str | None = ...
@@ -4485,8 +4406,8 @@ class ImageAncestryEntry(_SerdeShape):
     """The ID of this AMI."""
     image_owner_alias: str | None = ...
     """
-    The owner alias (`amazon` | `aws-backup-vault` | `aws-marketplace` )
-    of this AMI, if one is assigned. Otherwise, the value is `null`.
+    The owner alias (`amazon` | `aws-backup-vault` | `aws-marketplace` ) of
+    this AMI, if one is assigned. Otherwise, the value is `null`.
     """
     source_image_id: str | None = ...
     """The ID of the parent AMI."""
@@ -4532,24 +4453,19 @@ class ImageCriterion(_SerdeShape):
     Possible values:
 
     - `amazon`: Allow AMIs created by Amazon or verified providers.
-
     - `aws-marketplace`: Allow AMIs created by verified providers in the
       Amazon Web Services Marketplace.
-
     - `aws-backup-vault`: Allow AMIs created by Amazon Web Services Backup.
-
     - 12-digit account ID: Allow AMIs created by this account. One or more
       account IDs can be specified.
-
     - Organization path: Allow AMIs whose owning account is in the specified
       organization or organizational unit (OU). Use the format of the
       `aws:PrincipalOrgPaths` condition key, for example `o-123/*` for an
       organization or `o-123/r-xxx/ou-def/` for an OU. An AMI matches only
       if it has an organization path. For more information, see [Allow AMIs
       by organization
-      path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
+    path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
       in the *Amazon EC2 User Guide*.
-
     - `none`: Allow AMIs created by your own account only.
 
     Maximum: 200 values
@@ -4568,16 +4484,13 @@ class ImageCriterion(_SerdeShape):
     """
     The names of allowed images. Names can include wildcards (`?` and `*`).
 
-    Length: 1--128 characters. With `?`, the minimum is 3 characters.
+    Length: 1–128 characters. With `?`, the minimum is 3 characters.
 
     Valid characters:
 
     - Letters: `A–Z, a–z`
-
     - Numbers: `0–9`
-
     - Special characters: `( ) [ ] . / - ' @ _ * ?`
-
     - Spaces
 
     Maximum: 50 values
@@ -4617,11 +4530,8 @@ class ImageCriterionRequest(_SerdeShape):
     Each `ImageCriterion` can include up to:
 
     - 200 values for `ImageProviders`
-
     - 50 values for `ImageNames`
-
     - 50 values for `MarketplaceProductCodes`
-
     - 50 values for `ImageWatermarks`
 
     For more information, see [How Allowed AMIs
@@ -4636,24 +4546,19 @@ class ImageCriterionRequest(_SerdeShape):
     Possible values:
 
     - `amazon`: Allow AMIs created by Amazon or verified providers.
-
     - `aws-marketplace`: Allow AMIs created by verified providers in the
       Amazon Web Services Marketplace.
-
     - `aws-backup-vault`: Allow AMIs created by Amazon Web Services Backup.
-
     - 12-digit account ID: Allow AMIs created by the specified accounts. One
       or more account IDs can be specified.
-
     - Organization path: Allow AMIs whose owning account is in the specified
       organization or organizational unit (OU). Use the format of the
       `aws:PrincipalOrgPaths` condition key, for example `o-123/*` for an
       organization or `o-123/r-xxx/ou-def/` for an OU. An AMI matches only
       if it has an organization path. For more information, see [Allow AMIs
       by organization
-      path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
+    path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
       in the *Amazon EC2 User Guide*.
-
     - `none`: Allow AMIs created by your own account only. When `none` is
       specified, no other values can be specified.
 
@@ -4673,16 +4578,13 @@ class ImageCriterionRequest(_SerdeShape):
     """
     The names of allowed images. Names can include wildcards (`?` and `*`).
 
-    Length: 1--128 characters. With `?`, the minimum is 3 characters.
+    Length: 1–128 characters. With `?`, the minimum is 3 characters.
 
     Valid characters:
 
     - Letters: `A–Z, a–z`
-
     - Numbers: `0–9`
-
     - Special characters: `( ) [ ] . / - ' @ _ * ?`
-
     - Spaces
 
     Maximum: 50 values
@@ -4719,24 +4621,19 @@ class ImageCriterionRequestDict(TypedDict, total=False):
     Possible values:
 
     - `amazon`: Allow AMIs created by Amazon or verified providers.
-
     - `aws-marketplace`: Allow AMIs created by verified providers in the
       Amazon Web Services Marketplace.
-
     - `aws-backup-vault`: Allow AMIs created by Amazon Web Services Backup.
-
     - 12-digit account ID: Allow AMIs created by the specified accounts. One
       or more account IDs can be specified.
-
     - Organization path: Allow AMIs whose owning account is in the specified
       organization or organizational unit (OU). Use the format of the
       `aws:PrincipalOrgPaths` condition key, for example `o-123/*` for an
       organization or `o-123/r-xxx/ou-def/` for an OU. An AMI matches only
       if it has an organization path. For more information, see [Allow AMIs
       by organization
-      path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
+    path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis)
       in the *Amazon EC2 User Guide*.
-
     - `none`: Allow AMIs created by your own account only. When `none` is
       specified, no other values can be specified.
 
@@ -4756,16 +4653,13 @@ class ImageCriterionRequestDict(TypedDict, total=False):
     """
     The names of allowed images. Names can include wildcards (`?` and `*`).
 
-    Length: 1--128 characters. With `?`, the minimum is 3 characters.
+    Length: 1–128 characters. With `?`, the minimum is 3 characters.
 
     Valid characters:
 
     - Letters: `A–Z, a–z`
-
     - Numbers: `0–9`
-
     - Special characters: `( ) [ ] . / - ' @ _ * ?`
-
     - Spaces
 
     Maximum: 50 values
@@ -4886,13 +4780,9 @@ class ImageFinding(_SerdeShape):
     which correspond to CVSS score ranges:
 
     - `informational` - CVSS score of 0.
-
     - `low` - CVSS score of 0.1 to 3.9.
-
     - `medium` - CVSS score of 4.0 to 6.9.
-
     - `high` - CVSS score of 7.0 to 8.9.
-
     - `critical` - CVSS score of 9.0 to 10.0.
 
     For more information, see [Software package vulnerability
@@ -5029,9 +4919,7 @@ class ImageUsageReport(_SerdeShape):
     The current state of the report. Possible values:
 
     - `available` - The report is available to view.
-
     - `pending` - The report is being created and not available to view.
-
     - `error` - The report could not be created.
     """
     state_reason: str | None = ...
@@ -5324,7 +5212,10 @@ class ImportClientVpnClientCertificateRevocationListInput(_SerdeShape):
     """
 
 class ImportClientVpnClientCertificateRevocationListInputDict(TypedDict, total=False):
-    """Dictionary form of `ImportClientVpnClientCertificateRevocationListInput`."""
+    """
+    Dictionary form of
+    `ImportClientVpnClientCertificateRevocationListInput`.
+    """
 
     client_vpn_endpoint_id: str | None
     """
@@ -5414,15 +5305,12 @@ class ImportImageInput(_SerdeShape):
     The KMS key identifier may be provided in any of the following formats:
 
     - Key ID
-
     - Key alias
-
     - ARN using key ID. The ID ARN contains the `arn:aws:kms` namespace,
       followed by the Region of the key, the Amazon Web Services account ID
       of the key owner, the `key` namespace, and then the key ID. For
       example,
-      arn:aws:kms:*us-east-1*:*012345678910*:key/*abcd1234-a123-456a-a12b-a123b4cd56ef*.
-
+    arn:aws:kms:*us-east-1*:*012345678910*:key/*abcd1234-a123-456a-a12b-a123b4cd56ef*.
     - ARN using key alias. The alias ARN contains the `arn:aws:kms`
       namespace, followed by the Region of the key, the Amazon Web Services
       account ID of the key owner, the `alias` namespace, and then the key
@@ -5465,10 +5353,7 @@ class ImportImageInput(_SerdeShape):
     Valid values: `Windows` | `Linux`
     """
     role_name: str | None = ...
-    """
-    The name of the role to use when not using the default role,
-    'vmimport'.
-    """
+    """The name of the role to use when not using the default role, 'vmimport'."""
     license_specifications: list[ImportImageLicenseConfigurationRequest] | None = ...
     """The ARNs of the license configurations."""
     tag_specifications: list[TagSpecification] | None = ...
@@ -5486,7 +5371,7 @@ class ImportImageInput(_SerdeShape):
     Note:
         The `uefi-preferred` boot mode isn't supported for importing images.
         For more information, see [Boot
-        modes](https://docs.aws.amazon.com/vm-import/latest/userguide/prerequisites.html#vmimport-boot-modes)
+    modes](https://docs.aws.amazon.com/vm-import/latest/userguide/prerequisites.html#vmimport-boot-modes)
         in the *VM Import/Export User Guide*.
     """
 
@@ -5540,15 +5425,12 @@ class ImportImageInputDict(TypedDict, total=False):
     The KMS key identifier may be provided in any of the following formats:
 
     - Key ID
-
     - Key alias
-
     - ARN using key ID. The ID ARN contains the `arn:aws:kms` namespace,
       followed by the Region of the key, the Amazon Web Services account ID
       of the key owner, the `key` namespace, and then the key ID. For
       example,
-      arn:aws:kms:*us-east-1*:*012345678910*:key/*abcd1234-a123-456a-a12b-a123b4cd56ef*.
-
+    arn:aws:kms:*us-east-1*:*012345678910*:key/*abcd1234-a123-456a-a12b-a123b4cd56ef*.
     - ARN using key alias. The alias ARN contains the `arn:aws:kms`
       namespace, followed by the Region of the key, the Amazon Web Services
       account ID of the key owner, the `alias` namespace, and then the key
@@ -5591,10 +5473,7 @@ class ImportImageInputDict(TypedDict, total=False):
     Valid values: `Windows` | `Linux`
     """
     role_name: str | None
-    """
-    The name of the role to use when not using the default role,
-    'vmimport'.
-    """
+    """The name of the role to use when not using the default role, 'vmimport'."""
     license_specifications: (
         Sequence[
             ImportImageLicenseConfigurationRequest
@@ -5618,7 +5497,7 @@ class ImportImageInputDict(TypedDict, total=False):
     Note:
         The `uefi-preferred` boot mode isn't supported for importing images.
         For more information, see [Boot
-        modes](https://docs.aws.amazon.com/vm-import/latest/userguide/prerequisites.html#vmimport-boot-modes)
+    modes](https://docs.aws.amazon.com/vm-import/latest/userguide/prerequisites.html#vmimport-boot-modes)
         in the *VM Import/Export User Guide*.
     """
 
@@ -5957,7 +5836,6 @@ class ImportKeyPairOutput(_SerdeShape):
     """
     - For RSA key pairs, the key fingerprint is the MD5 public key
       fingerprint as specified in section 4 of RFC 4716.
-
     - For ED25519 key pairs, the key fingerprint is the base64-encoded
       SHA-256 digest, which is the default for OpenSSH, starting with
       [OpenSSH 6.8](http://www.openssh.com/txt/release-6.8).
@@ -6015,15 +5893,12 @@ class ImportSnapshotInput(_SerdeShape):
     The KMS key identifier may be provided in any of the following formats:
 
     - Key ID
-
     - Key alias
-
     - ARN using key ID. The ID ARN contains the `arn:aws:kms` namespace,
       followed by the Region of the key, the Amazon Web Services account ID
       of the key owner, the `key` namespace, and then the key ID. For
       example,
-      arn:aws:kms:*us-east-1*:*012345678910*:key/*abcd1234-a123-456a-a12b-a123b4cd56ef*.
-
+    arn:aws:kms:*us-east-1*:*012345678910*:key/*abcd1234-a123-456a-a12b-a123b4cd56ef*.
     - ARN using key alias. The alias ARN contains the `arn:aws:kms`
       namespace, followed by the Region of the key, the Amazon Web Services
       account ID of the key owner, the `alias` namespace, and then the key
@@ -6040,10 +5915,7 @@ class ImportSnapshotInput(_SerdeShape):
     Amazon EBS does not support asymmetric KMS keys.
     """
     role_name: str | None = ...
-    """
-    The name of the role to use when not using the default role,
-    'vmimport'.
-    """
+    """The name of the role to use when not using the default role, 'vmimport'."""
     tag_specifications: list[TagSpecification] | None = ...
     """The tags to apply to the import snapshot task during creation."""
 
@@ -6085,15 +5957,12 @@ class ImportSnapshotInputDict(TypedDict, total=False):
     The KMS key identifier may be provided in any of the following formats:
 
     - Key ID
-
     - Key alias
-
     - ARN using key ID. The ID ARN contains the `arn:aws:kms` namespace,
       followed by the Region of the key, the Amazon Web Services account ID
       of the key owner, the `key` namespace, and then the key ID. For
       example,
-      arn:aws:kms:*us-east-1*:*012345678910*:key/*abcd1234-a123-456a-a12b-a123b4cd56ef*.
-
+    arn:aws:kms:*us-east-1*:*012345678910*:key/*abcd1234-a123-456a-a12b-a123b4cd56ef*.
     - ARN using key alias. The alias ARN contains the `arn:aws:kms`
       namespace, followed by the Region of the key, the Amazon Web Services
       account ID of the key owner, the `alias` namespace, and then the key
@@ -6110,10 +5979,7 @@ class ImportSnapshotInputDict(TypedDict, total=False):
     Amazon EBS does not support asymmetric KMS keys.
     """
     role_name: str | None
-    """
-    The name of the role to use when not using the default role,
-    'vmimport'.
-    """
+    """The name of the role to use when not using the default role, 'vmimport'."""
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
     """The tags to apply to the import snapshot task during creation."""
 
@@ -6310,10 +6176,8 @@ class InitializationStatusDetails(_SerdeShape):
 
     - `default` - Volume initialized using the default volume initialization
       rate or fast snapshot restore.
-
     - `provisioned-rate` - Volume initialized using an Amazon EBS
       Provisioned Rate for Volume Initialization.
-
     - `volume-copy` - Volume copy initialized at the rate for volume copies.
     """
     progress: int | None = ...
@@ -6418,8 +6282,9 @@ class Instance(_SerdeShape):
     The ID of the Capacity Block.
 
     Note:
-        For P5 instances, a Capacity Block ID refers to a group of instances.
-        For Trn2u instances, a capacity block ID refers to an EC2 UltraServer.
+        For P5 instances, a Capacity Block ID refers to a group of
+        instances. For Trn2u instances, a capacity block ID refers to an EC2
+        UltraServer.
     """
     capacity_reservation_id: str | None = ...
     """The ID of the Capacity Reservation."""
@@ -6446,8 +6311,8 @@ class Instance(_SerdeShape):
     boot the instance at launch or start.
 
     Note:
-        The operating system contained in the AMI must be configured to support
-        the specified boot mode.
+        The operating system contained in the AMI must be configured to
+        support the specified boot mode.
 
     For more information, see [Boot
     modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html)
@@ -6506,9 +6371,9 @@ class Instance(_SerdeShape):
     """The current state of the instance."""
     private_dns_name: str | None = ...
     """
-    [IPv4 only] The private DNS hostname name assigned to the instance.
-    This DNS hostname can only be used inside the Amazon EC2 network. This
-    name is not available until the instance enters the `running` state.
+    [IPv4 only] The private DNS hostname name assigned to the instance. This
+    DNS hostname can only be used inside the Amazon EC2 network. This name
+    is not available until the instance enters the `running` state.
 
     The Amazon-provided DNS server resolves Amazon-provided private DNS
     hostnames if you've enabled DNS resolution and DNS hostnames in your
@@ -6864,10 +6729,10 @@ class InstanceEventWindowAssociationRequest(_SerdeShape):
     The instance tags to associate with the event window. Any instances
     associated with the tags will be associated with the event window.
 
-    Note that while you can't create tag keys beginning with `aws:`, you
-    can specify existing Amazon Web Services managed tag keys (with the
-    `aws:` prefix) when specifying them as targets to associate with the
-    event window.
+    Note that while you can't create tag keys beginning with `aws:`, you can
+    specify existing Amazon Web Services managed tag keys (with the `aws:`
+    prefix) when specifying them as targets to associate with the event
+    window.
     """
     dedicated_host_ids: list[str] | None = ...
     """The IDs of the Dedicated Hosts to associate with the event window."""
@@ -6886,10 +6751,10 @@ class InstanceEventWindowAssociationRequestDict(TypedDict, total=False):
     The instance tags to associate with the event window. Any instances
     associated with the tags will be associated with the event window.
 
-    Note that while you can't create tag keys beginning with `aws:`, you
-    can specify existing Amazon Web Services managed tag keys (with the
-    `aws:` prefix) when specifying them as targets to associate with the
-    event window.
+    Note that while you can't create tag keys beginning with `aws:`, you can
+    specify existing Amazon Web Services managed tag keys (with the `aws:`
+    prefix) when specifying them as targets to associate with the event
+    window.
     """
     dedicated_host_ids: Sequence[str] | None
     """The IDs of the Dedicated Hosts to associate with the event window."""
@@ -6905,10 +6770,10 @@ class InstanceEventWindowAssociationTarget(_SerdeShape):
     The instance tags associated with the event window. Any instances
     associated with the tags will be associated with the event window.
 
-    Note that while you can't create tag keys beginning with `aws:`, you
-    can specify existing Amazon Web Services managed tag keys (with the
-    `aws:` prefix) when specifying them as targets to associate with the
-    event window.
+    Note that while you can't create tag keys beginning with `aws:`, you can
+    specify existing Amazon Web Services managed tag keys (with the `aws:`
+    prefix) when specifying them as targets to associate with the event
+    window.
     """
     dedicated_host_ids: list[str] | None = ...
     """The IDs of the Dedicated Hosts associated with the event window."""
@@ -7194,7 +7059,6 @@ class InstanceMaintenanceOptions(_SerdeShape):
       hardware (reboot migration). If successful, the `system-reboot` event
       is cleared. If unsuccessful, an in-place reboot occurs and the event
       remains scheduled.
-
     - `disabled` - Amazon EC2 keeps the instance on the same hardware
       (in-place reboot). The `system-reboot` event remains scheduled.
 
@@ -7250,17 +7114,16 @@ class InstanceMatchCriteria(UnknownEnumMixin, StrEnum):
 class InstanceMetadataDefaultsResponse(_SerdeShape):
     """
     The default instance metadata service (IMDS) settings that were set at
-    the account level in the specified Amazon Web Services  Region.
+    the account level in the specified Amazon Web Services Region.
     """
 
     http_tokens: str | None = ...
     """
     Indicates whether IMDSv2 is required.
 
-    - `optional` -- IMDSv2 is optional, which means that you can use either
+    - `optional` – IMDSv2 is optional, which means that you can use either
       IMDSv2 or IMDSv1.
-
-    - `required` -- IMDSv2 is required, which means that IMDSv1 is disabled,
+    - `required` – IMDSv2 is required, which means that IMDSv1 is disabled,
       and you must use IMDSv2.
     """
     http_put_response_hop_limit: int | None = ...
@@ -7284,7 +7147,6 @@ class InstanceMetadataDefaultsResponse(_SerdeShape):
     include:
 
     - `account` - The IMDS default settings are managed by the account.
-
     - `declarative-policy` - The IMDS default settings are managed by a
       declarative policy and can't be modified by the account.
     """
@@ -7314,7 +7176,6 @@ class InstanceMetadataOptionsRequest(_SerdeShape):
 
     - `optional` - IMDSv2 is optional, which means that you can use either
       IMDSv2 or IMDSv1.
-
     - `required` - IMDSv2 is required, which means that IMDSv1 is disabled,
       and you must use IMDSv2.
 
@@ -7323,7 +7184,6 @@ class InstanceMetadataOptionsRequest(_SerdeShape):
     - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
       your instance is `v2.0` and the account level default is set to
       `no-preference`, the default is `required`.
-
     - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
       your instance is `v2.0`, but the account level default is set to
       `V1 or V2`, the default is `optional`.
@@ -7375,7 +7235,6 @@ class InstanceMetadataOptionsRequestDict(TypedDict, total=False):
 
     - `optional` - IMDSv2 is optional, which means that you can use either
       IMDSv2 or IMDSv1.
-
     - `required` - IMDSv2 is required, which means that IMDSv1 is disabled,
       and you must use IMDSv2.
 
@@ -7384,7 +7243,6 @@ class InstanceMetadataOptionsRequestDict(TypedDict, total=False):
     - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
       your instance is `v2.0` and the account level default is set to
       `no-preference`, the default is `required`.
-
     - If the value of `ImdsSupport` for the Amazon Machine Image (AMI) for
       your instance is `v2.0`, but the account level default is set to
       `V1 or V2`, the default is `optional`.
@@ -7447,7 +7305,6 @@ class InstanceMetadataOptionsResponse(_SerdeShape):
 
     - `optional` - IMDSv2 is optional, which means that you can use either
       IMDSv2 or IMDSv1.
-
     - `required` - IMDSv2 is required, which means that IMDSv1 is disabled,
       and you must use IMDSv2.
     """
@@ -7672,7 +7529,7 @@ class InstanceNetworkInterfaceSpecification(_SerdeShape):
     """
     The ID of the network interface.
 
-    If you are creating a Spot Fleet, omit this parameter because you can't
+    If you are creating a Spot Fleet, omit this parameter because you can’t
     specify a network interface ID in a launch specification.
     """
     private_ip_address: str | None = ...
@@ -7693,7 +7550,7 @@ class InstanceNetworkInterfaceSpecification(_SerdeShape):
     """
     secondary_private_ip_address_count: int | None = ...
     """
-    The number of secondary private IPv4 addresses. You can't specify this
+    The number of secondary private IPv4 addresses. You can’t specify this
     parameter and also specify a secondary private IP address using the
     `PrivateIpAddress` parameter.
     """
@@ -7730,7 +7587,7 @@ class InstanceNetworkInterfaceSpecification(_SerdeShape):
 
     If you are using
     [RequestSpotInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html)
-    to create Spot Instances, omit this parameter because you can't specify
+    to create Spot Instances, omit this parameter because you can’t specify
     the network card index when using this API. To specify the network card
     index, use
     [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html).
@@ -7844,7 +7701,7 @@ class InstanceNetworkInterfaceSpecificationDict(TypedDict, total=False):
     """
     The ID of the network interface.
 
-    If you are creating a Spot Fleet, omit this parameter because you can't
+    If you are creating a Spot Fleet, omit this parameter because you can’t
     specify a network interface ID in a launch specification.
     """
     private_ip_address: str | None
@@ -7868,7 +7725,7 @@ class InstanceNetworkInterfaceSpecificationDict(TypedDict, total=False):
     """
     secondary_private_ip_address_count: int | None
     """
-    The number of secondary private IPv4 addresses. You can't specify this
+    The number of secondary private IPv4 addresses. You can’t specify this
     parameter and also specify a secondary private IP address using the
     `PrivateIpAddress` parameter.
     """
@@ -7905,7 +7762,7 @@ class InstanceNetworkInterfaceSpecificationDict(TypedDict, total=False):
 
     If you are using
     [RequestSpotInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html)
-    to create Spot Instances, omit this parameter because you can't specify
+    to create Spot Instances, omit this parameter because you can’t specify
     the network card index when using this API. To specify the network card
     index, use
     [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html).
@@ -8083,7 +7940,6 @@ class InstanceRequirements(_SerdeShape):
     - `AllowedInstanceTypes` - The instance types to include in the list.
       All other instance types are ignored, even if they match your
       specified attributes.
-
     - `ExcludedInstanceTypes` - The instance types to exclude from the list,
       even if they match your specified attributes.
 
@@ -8092,11 +7948,11 @@ class InstanceRequirements(_SerdeShape):
         `InstanceType`.
 
         Attribute-based instance type selection is only supported when using
-        Auto Scaling groups, EC2 Fleet, and Spot Fleet to launch instances. If
-        you plan to use the launch template in the [launch instance
-        wizard](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html)
+        Auto Scaling groups, EC2 Fleet, and Spot Fleet to launch instances.
+        If you plan to use the launch template in the [launch instance
+    wizard](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html)
         or with the [RunInstances
-        API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html),
+    API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html),
         you can't specify `InstanceRequirements`.
 
     For more information, see [Create mixed instances group using
@@ -8119,18 +7975,16 @@ class InstanceRequirements(_SerdeShape):
     The CPU manufacturers to include.
 
     - For instance types with Intel CPUs, specify `intel`.
-
     - For instance types with AMD CPUs, specify `amd`.
-
     - For instance types with Amazon Web Services CPUs, specify
       `amazon-web-services`.
-
     - For instance types with Apple CPUs, specify `apple`.
 
     Note:
-        Don't confuse the CPU manufacturer with the CPU architecture. Instances
-        will be launched with a compatible CPU architecture based on the Amazon
-        Machine Image (AMI) that you specify in your launch template.
+        Don't confuse the CPU manufacturer with the CPU architecture.
+        Instances will be launched with a compatible CPU architecture based
+        on the Amazon Machine Image (AMI) that you specify in your launch
+        template.
 
     Default: Any manufacturer
     """
@@ -8176,16 +8030,16 @@ class InstanceRequirements(_SerdeShape):
     """
     spot_max_price_percentage_over_lowest_price: int | None = ...
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage higher than an identified Spot price. The identified
-    Spot price is the Spot price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified Spot price is from the lowest priced current generation
-    instance types, and failing that, from the lowest priced previous
-    generation instance types that match your attributes. When Amazon EC2
-    selects instance types with your attributes, it will exclude instance
-    types whose Spot price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage higher than an identified Spot price. The identified Spot
+    price is the Spot price of the lowest priced current generation C, M, or
+    R instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    Spot price is from the lowest priced current generation instance types,
+    and failing that, from the lowest priced previous generation instance
+    types that match your attributes. When Amazon EC2 selects instance types
+    with your attributes, it will exclude instance types whose Spot price
+    exceeds your specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 interprets as a
     percentage.
@@ -8201,13 +8055,13 @@ class InstanceRequirements(_SerdeShape):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 will automatically apply optimal
-        price protection to consistently select from a wide range of instance
-        types. To indicate no price protection threshold for Spot Instances,
-        meaning you want to consider all instance types that match your
-        attributes, include one of these parameters and specify a high value,
-        such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 will automatically apply
+        optimal price protection to consistently select from a wide range of
+        instance types. To indicate no price protection threshold for Spot
+        Instances, meaning you want to consider all instance types that
+        match your attributes, include one of these parameters and specify a
+        high value, such as `999999`.
 
     Default: `100`
     """
@@ -8231,9 +8085,9 @@ class InstanceRequirements(_SerdeShape):
     [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html).
 
     Note:
-        If you set `TargetCapacityUnitType` to `vcpu` or `memory-mib`, the price
-        protection threshold is applied based on the per-vCPU or per-memory
-        price instead of the per-instance price.
+        If you set `TargetCapacityUnitType` to `vcpu` or `memory-mib`, the
+        price protection threshold is applied based on the per-vCPU or
+        per-memory price instead of the per-instance price.
 
     Default: `20`
     """
@@ -8243,9 +8097,7 @@ class InstanceRequirements(_SerdeShape):
     or required.
 
     - To include bare metal instance types, specify `included`.
-
     - To require only bare metal instance types, specify `required`.
-
     - To exclude bare metal instance types, specify `excluded`.
 
     Default: `excluded`
@@ -8257,10 +8109,8 @@ class InstanceRequirements(_SerdeShape):
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html).
 
     - To include burstable performance instance types, specify `included`.
-
     - To require only burstable performance instance types, specify
       `required`.
-
     - To exclude burstable performance instance types, specify `excluded`.
 
     Default: `excluded`
@@ -8291,10 +8141,8 @@ class InstanceRequirements(_SerdeShape):
 
     - To include instance types with instance store volumes, specify
       `included`.
-
     - To require only instance types with instance store volumes, specify
       `required`.
-
     - To exclude instance types with instance store volumes, specify
       `excluded`.
 
@@ -8305,7 +8153,6 @@ class InstanceRequirements(_SerdeShape):
     The type of local storage that is required.
 
     - For instance types with hard disk drive (HDD) storage, specify `hdd`.
-
     - For instance types with solid state drive (SSD) storage, specify
       `ssd`.
 
@@ -8320,7 +8167,7 @@ class InstanceRequirements(_SerdeShape):
     baseline_ebs_bandwidth_mbps: BaselineEbsBandwidthMbps | None = ...
     """
     The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For
-    more information, see [Amazon EBS--optimized
+    more information, see [Amazon EBS–optimized
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
     in the *Amazon EC2 User Guide*.
 
@@ -8331,11 +8178,8 @@ class InstanceRequirements(_SerdeShape):
     The accelerator types that must be on the instance type.
 
     - For instance types with FPGA accelerators, specify `fpga`.
-
     - For instance types with GPU accelerators, specify `gpu`.
-
     - For instance types with Inference accelerators, specify `inference`.
-
     - For instance types with Media accelerators, specify `media`.
 
     Default: Any accelerator type
@@ -8356,13 +8200,9 @@ class InstanceRequirements(_SerdeShape):
 
     - For instance types with Amazon Web Services devices, specify
       `amazon-web-services`.
-
     - For instance types with AMD devices, specify `amd`.
-
     - For instance types with Habana devices, specify `habana`.
-
     - For instance types with NVIDIA devices, specify `nvidia`.
-
     - For instance types with Xilinx devices, specify `xilinx`.
 
     Default: Any manufacturer
@@ -8372,47 +8212,29 @@ class InstanceRequirements(_SerdeShape):
     The accelerators that must be on the instance type.
 
     - For instance types with NVIDIA A10G GPUs, specify `a10g`.
-
     - For instance types with NVIDIA A100 GPUs, specify `a100`.
-
     - For instance types with NVIDIA H100 GPUs, specify `h100`.
-
     - For instance types with Amazon Web Services Inferentia chips, specify
       `inferentia`.
-
     - For instance types with Amazon Web Services Inferentia2 chips, specify
       `inferentia2`.
-
     - For instance types with Habana Gaudi HL-205 GPUs, specify
       `gaudi-hl-205`.
-
     - For instance types with NVIDIA GRID K520 GPUs, specify `k520`.
-
     - For instance types with NVIDIA K80 GPUs, specify `k80`.
-
     - For instance types with NVIDIA L4 GPUs, specify `l4`.
-
     - For instance types with NVIDIA L40S GPUs, specify `l40s`.
-
     - For instance types with NVIDIA M60 GPUs, specify `m60`.
-
     - For instance types with AMD Radeon Pro V520 GPUs, specify
       `radeon-pro-v520`.
-
     - For instance types with Amazon Web Services Trainium chips, specify
       `trainium`.
-
     - For instance types with Amazon Web Services Trainium2 chips, specify
       `trainium2`.
-
     - For instance types with NVIDIA T4 GPUs, specify `t4`.
-
     - For instance types with NVIDIA T4G GPUs, specify `t4g`.
-
     - For instance types with Xilinx U30 cards, specify `u30`.
-
     - For instance types with Xilinx VU9P FPGAs, specify `vu9p`.
-
     - For instance types with NVIDIA V100 GPUs, specify `v100`.
 
     Default: Any accelerator
@@ -8453,16 +8275,16 @@ class InstanceRequirements(_SerdeShape):
     """
     max_spot_price_as_percentage_of_optimal_on_demand_price: int | None = ...
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage of an identified On-Demand price. The identified
-    On-Demand price is the price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified price is from the lowest priced current generation instance
-    types, and failing that, from the lowest priced previous generation
-    instance types that match your attributes. When Amazon EC2 selects
-    instance types with your attributes, it will exclude instance types
-    whose price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage of an identified On-Demand price. The identified On-Demand
+    price is the price of the lowest priced current generation C, M, or R
+    instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    price is from the lowest priced current generation instance types, and
+    failing that, from the lowest priced previous generation instance types
+    that match your attributes. When Amazon EC2 selects instance types with
+    your attributes, it will exclude instance types whose price exceeds your
+    specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 interprets as a
     percentage.
@@ -8473,13 +8295,13 @@ class InstanceRequirements(_SerdeShape):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 will automatically apply optimal
-        price protection to consistently select from a wide range of instance
-        types. To indicate no price protection threshold for Spot Instances,
-        meaning you want to consider all instance types that match your
-        attributes, include one of these parameters and specify a high value,
-        such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 will automatically apply
+        optimal price protection to consistently select from a wide range of
+        instance types. To indicate no price protection threshold for Spot
+        Instances, meaning you want to consider all instance types that
+        match your attributes, include one of these parameters and specify a
+        high value, such as `999999`.
     """
     baseline_performance_factors: BaselinePerformanceFactors | None = ...
     """
@@ -8516,18 +8338,16 @@ class InstanceRequirementsDict(TypedDict, total=False):
     The CPU manufacturers to include.
 
     - For instance types with Intel CPUs, specify `intel`.
-
     - For instance types with AMD CPUs, specify `amd`.
-
     - For instance types with Amazon Web Services CPUs, specify
       `amazon-web-services`.
-
     - For instance types with Apple CPUs, specify `apple`.
 
     Note:
-        Don't confuse the CPU manufacturer with the CPU architecture. Instances
-        will be launched with a compatible CPU architecture based on the Amazon
-        Machine Image (AMI) that you specify in your launch template.
+        Don't confuse the CPU manufacturer with the CPU architecture.
+        Instances will be launched with a compatible CPU architecture based
+        on the Amazon Machine Image (AMI) that you specify in your launch
+        template.
 
     Default: Any manufacturer
     """
@@ -8573,16 +8393,16 @@ class InstanceRequirementsDict(TypedDict, total=False):
     """
     spot_max_price_percentage_over_lowest_price: int | None
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage higher than an identified Spot price. The identified
-    Spot price is the Spot price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified Spot price is from the lowest priced current generation
-    instance types, and failing that, from the lowest priced previous
-    generation instance types that match your attributes. When Amazon EC2
-    selects instance types with your attributes, it will exclude instance
-    types whose Spot price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage higher than an identified Spot price. The identified Spot
+    price is the Spot price of the lowest priced current generation C, M, or
+    R instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    Spot price is from the lowest priced current generation instance types,
+    and failing that, from the lowest priced previous generation instance
+    types that match your attributes. When Amazon EC2 selects instance types
+    with your attributes, it will exclude instance types whose Spot price
+    exceeds your specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 interprets as a
     percentage.
@@ -8598,13 +8418,13 @@ class InstanceRequirementsDict(TypedDict, total=False):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 will automatically apply optimal
-        price protection to consistently select from a wide range of instance
-        types. To indicate no price protection threshold for Spot Instances,
-        meaning you want to consider all instance types that match your
-        attributes, include one of these parameters and specify a high value,
-        such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 will automatically apply
+        optimal price protection to consistently select from a wide range of
+        instance types. To indicate no price protection threshold for Spot
+        Instances, meaning you want to consider all instance types that
+        match your attributes, include one of these parameters and specify a
+        high value, such as `999999`.
 
     Default: `100`
     """
@@ -8628,9 +8448,9 @@ class InstanceRequirementsDict(TypedDict, total=False):
     [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html).
 
     Note:
-        If you set `TargetCapacityUnitType` to `vcpu` or `memory-mib`, the price
-        protection threshold is applied based on the per-vCPU or per-memory
-        price instead of the per-instance price.
+        If you set `TargetCapacityUnitType` to `vcpu` or `memory-mib`, the
+        price protection threshold is applied based on the per-vCPU or
+        per-memory price instead of the per-instance price.
 
     Default: `20`
     """
@@ -8640,9 +8460,7 @@ class InstanceRequirementsDict(TypedDict, total=False):
     or required.
 
     - To include bare metal instance types, specify `included`.
-
     - To require only bare metal instance types, specify `required`.
-
     - To exclude bare metal instance types, specify `excluded`.
 
     Default: `excluded`
@@ -8654,10 +8472,8 @@ class InstanceRequirementsDict(TypedDict, total=False):
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html).
 
     - To include burstable performance instance types, specify `included`.
-
     - To require only burstable performance instance types, specify
       `required`.
-
     - To exclude burstable performance instance types, specify `excluded`.
 
     Default: `excluded`
@@ -8688,10 +8504,8 @@ class InstanceRequirementsDict(TypedDict, total=False):
 
     - To include instance types with instance store volumes, specify
       `included`.
-
     - To require only instance types with instance store volumes, specify
       `required`.
-
     - To exclude instance types with instance store volumes, specify
       `excluded`.
 
@@ -8702,7 +8516,6 @@ class InstanceRequirementsDict(TypedDict, total=False):
     The type of local storage that is required.
 
     - For instance types with hard disk drive (HDD) storage, specify `hdd`.
-
     - For instance types with solid state drive (SSD) storage, specify
       `ssd`.
 
@@ -8719,7 +8532,7 @@ class InstanceRequirementsDict(TypedDict, total=False):
     )
     """
     The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For
-    more information, see [Amazon EBS--optimized
+    more information, see [Amazon EBS–optimized
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
     in the *Amazon EC2 User Guide*.
 
@@ -8730,11 +8543,8 @@ class InstanceRequirementsDict(TypedDict, total=False):
     The accelerator types that must be on the instance type.
 
     - For instance types with FPGA accelerators, specify `fpga`.
-
     - For instance types with GPU accelerators, specify `gpu`.
-
     - For instance types with Inference accelerators, specify `inference`.
-
     - For instance types with Media accelerators, specify `media`.
 
     Default: Any accelerator type
@@ -8755,13 +8565,9 @@ class InstanceRequirementsDict(TypedDict, total=False):
 
     - For instance types with Amazon Web Services devices, specify
       `amazon-web-services`.
-
     - For instance types with AMD devices, specify `amd`.
-
     - For instance types with Habana devices, specify `habana`.
-
     - For instance types with NVIDIA devices, specify `nvidia`.
-
     - For instance types with Xilinx devices, specify `xilinx`.
 
     Default: Any manufacturer
@@ -8771,47 +8577,29 @@ class InstanceRequirementsDict(TypedDict, total=False):
     The accelerators that must be on the instance type.
 
     - For instance types with NVIDIA A10G GPUs, specify `a10g`.
-
     - For instance types with NVIDIA A100 GPUs, specify `a100`.
-
     - For instance types with NVIDIA H100 GPUs, specify `h100`.
-
     - For instance types with Amazon Web Services Inferentia chips, specify
       `inferentia`.
-
     - For instance types with Amazon Web Services Inferentia2 chips, specify
       `inferentia2`.
-
     - For instance types with Habana Gaudi HL-205 GPUs, specify
       `gaudi-hl-205`.
-
     - For instance types with NVIDIA GRID K520 GPUs, specify `k520`.
-
     - For instance types with NVIDIA K80 GPUs, specify `k80`.
-
     - For instance types with NVIDIA L4 GPUs, specify `l4`.
-
     - For instance types with NVIDIA L40S GPUs, specify `l40s`.
-
     - For instance types with NVIDIA M60 GPUs, specify `m60`.
-
     - For instance types with AMD Radeon Pro V520 GPUs, specify
       `radeon-pro-v520`.
-
     - For instance types with Amazon Web Services Trainium chips, specify
       `trainium`.
-
     - For instance types with Amazon Web Services Trainium2 chips, specify
       `trainium2`.
-
     - For instance types with NVIDIA T4 GPUs, specify `t4`.
-
     - For instance types with NVIDIA T4G GPUs, specify `t4g`.
-
     - For instance types with Xilinx U30 cards, specify `u30`.
-
     - For instance types with Xilinx VU9P FPGAs, specify `vu9p`.
-
     - For instance types with NVIDIA V100 GPUs, specify `v100`.
 
     Default: Any accelerator
@@ -8854,16 +8642,16 @@ class InstanceRequirementsDict(TypedDict, total=False):
     """
     max_spot_price_as_percentage_of_optimal_on_demand_price: int | None
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage of an identified On-Demand price. The identified
-    On-Demand price is the price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified price is from the lowest priced current generation instance
-    types, and failing that, from the lowest priced previous generation
-    instance types that match your attributes. When Amazon EC2 selects
-    instance types with your attributes, it will exclude instance types
-    whose price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage of an identified On-Demand price. The identified On-Demand
+    price is the price of the lowest priced current generation C, M, or R
+    instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    price is from the lowest priced current generation instance types, and
+    failing that, from the lowest priced previous generation instance types
+    that match your attributes. When Amazon EC2 selects instance types with
+    your attributes, it will exclude instance types whose price exceeds your
+    specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 interprets as a
     percentage.
@@ -8874,13 +8662,13 @@ class InstanceRequirementsDict(TypedDict, total=False):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 will automatically apply optimal
-        price protection to consistently select from a wide range of instance
-        types. To indicate no price protection threshold for Spot Instances,
-        meaning you want to consider all instance types that match your
-        attributes, include one of these parameters and specify a high value,
-        such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 will automatically apply
+        optimal price protection to consistently select from a wide range of
+        instance types. To indicate no price protection threshold for Spot
+        Instances, meaning you want to consider all instance types that
+        match your attributes, include one of these parameters and specify a
+        high value, such as `999999`.
     """
     baseline_performance_factors: (
         BaselinePerformanceFactors | BaselinePerformanceFactorsDict | None
@@ -8929,7 +8717,6 @@ class InstanceRequirementsRequest(_SerdeShape):
     - `AllowedInstanceTypes` - The instance types to include in the list.
       All other instance types are ignored, even if they match your
       specified attributes.
-
     - `ExcludedInstanceTypes` - The instance types to exclude from the list,
       even if they match your specified attributes.
 
@@ -8938,13 +8725,13 @@ class InstanceRequirementsRequest(_SerdeShape):
         `InstanceType`.
 
         Attribute-based instance type selection is only supported when using
-        Auto Scaling groups, EC2 Fleet, and Spot Fleet to launch instances. If
-        you plan to use the launch template in the [launch instance
-        wizard](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html),
+        Auto Scaling groups, EC2 Fleet, and Spot Fleet to launch instances.
+        If you plan to use the launch template in the [launch instance
+    wizard](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html),
         or with the
-        [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html)
+    [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html)
         API or
-        [AWS::EC2::Instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html)
+    [AWS::EC2::Instance](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html)
         Amazon Web Services CloudFormation resource, you can't specify
         `InstanceRequirements`.
 
@@ -8965,18 +8752,16 @@ class InstanceRequirementsRequest(_SerdeShape):
     The CPU manufacturers to include.
 
     - For instance types with Intel CPUs, specify `intel`.
-
     - For instance types with AMD CPUs, specify `amd`.
-
     - For instance types with Amazon Web Services CPUs, specify
       `amazon-web-services`.
-
     - For instance types with Apple CPUs, specify `apple`.
 
     Note:
-        Don't confuse the CPU manufacturer with the CPU architecture. Instances
-        will be launched with a compatible CPU architecture based on the Amazon
-        Machine Image (AMI) that you specify in your launch template.
+        Don't confuse the CPU manufacturer with the CPU architecture.
+        Instances will be launched with a compatible CPU architecture based
+        on the Amazon Machine Image (AMI) that you specify in your launch
+        template.
 
     Default: Any manufacturer
     """
@@ -9023,16 +8808,16 @@ class InstanceRequirementsRequest(_SerdeShape):
     """
     spot_max_price_percentage_over_lowest_price: int | None = ...
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage higher than an identified Spot price. The identified
-    Spot price is the Spot price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified Spot price is from the lowest priced current generation
-    instance types, and failing that, from the lowest priced previous
-    generation instance types that match your attributes. When Amazon EC2
-    selects instance types with your attributes, it will exclude instance
-    types whose Spot price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage higher than an identified Spot price. The identified Spot
+    price is the Spot price of the lowest priced current generation C, M, or
+    R instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    Spot price is from the lowest priced current generation instance types,
+    and failing that, from the lowest priced previous generation instance
+    types that match your attributes. When Amazon EC2 selects instance types
+    with your attributes, it will exclude instance types whose Spot price
+    exceeds your specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 interprets as a
     percentage.
@@ -9048,13 +8833,13 @@ class InstanceRequirementsRequest(_SerdeShape):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 will automatically apply optimal
-        price protection to consistently select from a wide range of instance
-        types. To indicate no price protection threshold for Spot Instances,
-        meaning you want to consider all instance types that match your
-        attributes, include one of these parameters and specify a high value,
-        such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 will automatically apply
+        optimal price protection to consistently select from a wide range of
+        instance types. To indicate no price protection threshold for Spot
+        Instances, meaning you want to consider all instance types that
+        match your attributes, include one of these parameters and specify a
+        high value, such as `999999`.
 
     Default: `100`
     """
@@ -9079,9 +8864,9 @@ class InstanceRequirementsRequest(_SerdeShape):
     [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html).
 
     Note:
-        If you set `TargetCapacityUnitType` to `vcpu` or `memory-mib`, the price
-        protection threshold is applied based on the per-vCPU or per-memory
-        price instead of the per-instance price.
+        If you set `TargetCapacityUnitType` to `vcpu` or `memory-mib`, the
+        price protection threshold is applied based on the per-vCPU or
+        per-memory price instead of the per-instance price.
 
     Default: `20`
     """
@@ -9091,9 +8876,7 @@ class InstanceRequirementsRequest(_SerdeShape):
     or required.
 
     - To include bare metal instance types, specify `included`.
-
     - To require only bare metal instance types, specify `required`.
-
     - To exclude bare metal instance types, specify `excluded`.
 
     Default: `excluded`
@@ -9105,10 +8888,8 @@ class InstanceRequirementsRequest(_SerdeShape):
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html).
 
     - To include burstable performance instance types, specify `included`.
-
     - To require only burstable performance instance types, specify
       `required`.
-
     - To exclude burstable performance instance types, specify `excluded`.
 
     Default: `excluded`
@@ -9139,10 +8920,8 @@ class InstanceRequirementsRequest(_SerdeShape):
 
     - To include instance types with instance store volumes, specify
       `included`.
-
     - To require only instance types with instance store volumes, specify
       `required`.
-
     - To exclude instance types with instance store volumes, specify
       `excluded`.
 
@@ -9153,7 +8932,6 @@ class InstanceRequirementsRequest(_SerdeShape):
     The type of local storage that is required.
 
     - For instance types with hard disk drive (HDD) storage, specify `hdd`.
-
     - For instance types with solid state drive (SSD) storage, specify
       `ssd`.
 
@@ -9168,7 +8946,7 @@ class InstanceRequirementsRequest(_SerdeShape):
     baseline_ebs_bandwidth_mbps: BaselineEbsBandwidthMbpsRequest | None = ...
     """
     The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For
-    more information, see [Amazon EBS--optimized
+    more information, see [Amazon EBS–optimized
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
     in the *Amazon EC2 User Guide*.
 
@@ -9179,11 +8957,8 @@ class InstanceRequirementsRequest(_SerdeShape):
     The accelerator types that must be on the instance type.
 
     - For instance types with FPGA accelerators, specify `fpga`.
-
     - For instance types with GPU accelerators, specify `gpu`.
-
     - For instance types with Inference accelerators, specify `inference`.
-
     - For instance types with Media accelerators, specify `media`.
 
     Default: Any accelerator type
@@ -9204,13 +8979,9 @@ class InstanceRequirementsRequest(_SerdeShape):
 
     - For instance types with Amazon Web Services devices, specify
       `amazon-web-services`.
-
     - For instance types with AMD devices, specify `amd`.
-
     - For instance types with Habana devices, specify `habana`.
-
     - For instance types with NVIDIA devices, specify `nvidia`.
-
     - For instance types with Xilinx devices, specify `xilinx`.
 
     Default: Any manufacturer
@@ -9220,47 +8991,29 @@ class InstanceRequirementsRequest(_SerdeShape):
     The accelerators that must be on the instance type.
 
     - For instance types with NVIDIA A10G GPUs, specify `a10g`.
-
     - For instance types with NVIDIA A100 GPUs, specify `a100`.
-
     - For instance types with NVIDIA H100 GPUs, specify `h100`.
-
     - For instance types with Amazon Web Services Inferentia chips, specify
       `inferentia`.
-
     - For instance types with Amazon Web Services Inferentia2 chips, specify
       `inferentia2`.
-
     - For instance types with Habana Gaudi HL-205 GPUs, specify
       `gaudi-hl-205`.
-
     - For instance types with NVIDIA GRID K520 GPUs, specify `k520`.
-
     - For instance types with NVIDIA K80 GPUs, specify `k80`.
-
     - For instance types with NVIDIA L4 GPUs, specify `l4`.
-
     - For instance types with NVIDIA L40S GPUs, specify `l40s`.
-
     - For instance types with NVIDIA M60 GPUs, specify `m60`.
-
     - For instance types with AMD Radeon Pro V520 GPUs, specify
       `radeon-pro-v520`.
-
     - For instance types with Amazon Web Services Trainium chips, specify
       `trainium`.
-
     - For instance types with Amazon Web Services Trainium2 chips, specify
       `trainium2`.
-
     - For instance types with NVIDIA T4 GPUs, specify `t4`.
-
     - For instance types with NVIDIA T4G GPUs, specify `t4g`.
-
     - For instance types with Xilinx U30 cards, specify `u30`.
-
     - For instance types with Xilinx VU9P FPGAs, specify `vu9p`.
-
     - For instance types with NVIDIA V100 GPUs, specify `v100`.
 
     Default: Any accelerator
@@ -9304,16 +9057,16 @@ class InstanceRequirementsRequest(_SerdeShape):
     """
     max_spot_price_as_percentage_of_optimal_on_demand_price: int | None = ...
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage of an identified On-Demand price. The identified
-    On-Demand price is the price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified price is from the lowest priced current generation instance
-    types, and failing that, from the lowest priced previous generation
-    instance types that match your attributes. When Amazon EC2 selects
-    instance types with your attributes, it will exclude instance types
-    whose price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage of an identified On-Demand price. The identified On-Demand
+    price is the price of the lowest priced current generation C, M, or R
+    instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    price is from the lowest priced current generation instance types, and
+    failing that, from the lowest priced previous generation instance types
+    that match your attributes. When Amazon EC2 selects instance types with
+    your attributes, it will exclude instance types whose price exceeds your
+    specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 interprets as a
     percentage.
@@ -9324,13 +9077,13 @@ class InstanceRequirementsRequest(_SerdeShape):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 will automatically apply optimal
-        price protection to consistently select from a wide range of instance
-        types. To indicate no price protection threshold for Spot Instances,
-        meaning you want to consider all instance types that match your
-        attributes, include one of these parameters and specify a high value,
-        such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 will automatically apply
+        optimal price protection to consistently select from a wide range of
+        instance types. To indicate no price protection threshold for Spot
+        Instances, meaning you want to consider all instance types that
+        match your attributes, include one of these parameters and specify a
+        high value, such as `999999`.
     """
     baseline_performance_factors: BaselinePerformanceFactorsRequest | None = ...
     """
@@ -9367,18 +9120,16 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     The CPU manufacturers to include.
 
     - For instance types with Intel CPUs, specify `intel`.
-
     - For instance types with AMD CPUs, specify `amd`.
-
     - For instance types with Amazon Web Services CPUs, specify
       `amazon-web-services`.
-
     - For instance types with Apple CPUs, specify `apple`.
 
     Note:
-        Don't confuse the CPU manufacturer with the CPU architecture. Instances
-        will be launched with a compatible CPU architecture based on the Amazon
-        Machine Image (AMI) that you specify in your launch template.
+        Don't confuse the CPU manufacturer with the CPU architecture.
+        Instances will be launched with a compatible CPU architecture based
+        on the Amazon Machine Image (AMI) that you specify in your launch
+        template.
 
     Default: Any manufacturer
     """
@@ -9425,16 +9176,16 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     """
     spot_max_price_percentage_over_lowest_price: int | None
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage higher than an identified Spot price. The identified
-    Spot price is the Spot price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified Spot price is from the lowest priced current generation
-    instance types, and failing that, from the lowest priced previous
-    generation instance types that match your attributes. When Amazon EC2
-    selects instance types with your attributes, it will exclude instance
-    types whose Spot price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage higher than an identified Spot price. The identified Spot
+    price is the Spot price of the lowest priced current generation C, M, or
+    R instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    Spot price is from the lowest priced current generation instance types,
+    and failing that, from the lowest priced previous generation instance
+    types that match your attributes. When Amazon EC2 selects instance types
+    with your attributes, it will exclude instance types whose Spot price
+    exceeds your specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 interprets as a
     percentage.
@@ -9450,13 +9201,13 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 will automatically apply optimal
-        price protection to consistently select from a wide range of instance
-        types. To indicate no price protection threshold for Spot Instances,
-        meaning you want to consider all instance types that match your
-        attributes, include one of these parameters and specify a high value,
-        such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 will automatically apply
+        optimal price protection to consistently select from a wide range of
+        instance types. To indicate no price protection threshold for Spot
+        Instances, meaning you want to consider all instance types that
+        match your attributes, include one of these parameters and specify a
+        high value, such as `999999`.
 
     Default: `100`
     """
@@ -9481,9 +9232,9 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     [GetInstanceTypesFromInstanceRequirements](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html).
 
     Note:
-        If you set `TargetCapacityUnitType` to `vcpu` or `memory-mib`, the price
-        protection threshold is applied based on the per-vCPU or per-memory
-        price instead of the per-instance price.
+        If you set `TargetCapacityUnitType` to `vcpu` or `memory-mib`, the
+        price protection threshold is applied based on the per-vCPU or
+        per-memory price instead of the per-instance price.
 
     Default: `20`
     """
@@ -9493,9 +9244,7 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     or required.
 
     - To include bare metal instance types, specify `included`.
-
     - To require only bare metal instance types, specify `required`.
-
     - To exclude bare metal instance types, specify `excluded`.
 
     Default: `excluded`
@@ -9507,10 +9256,8 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html).
 
     - To include burstable performance instance types, specify `included`.
-
     - To require only burstable performance instance types, specify
       `required`.
-
     - To exclude burstable performance instance types, specify `excluded`.
 
     Default: `excluded`
@@ -9543,10 +9290,8 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
 
     - To include instance types with instance store volumes, specify
       `included`.
-
     - To require only instance types with instance store volumes, specify
       `required`.
-
     - To exclude instance types with instance store volumes, specify
       `excluded`.
 
@@ -9557,7 +9302,6 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     The type of local storage that is required.
 
     - For instance types with hard disk drive (HDD) storage, specify `hdd`.
-
     - For instance types with solid state drive (SSD) storage, specify
       `ssd`.
 
@@ -9576,7 +9320,7 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     )
     """
     The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For
-    more information, see [Amazon EBS--optimized
+    more information, see [Amazon EBS–optimized
     instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html)
     in the *Amazon EC2 User Guide*.
 
@@ -9587,11 +9331,8 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     The accelerator types that must be on the instance type.
 
     - For instance types with FPGA accelerators, specify `fpga`.
-
     - For instance types with GPU accelerators, specify `gpu`.
-
     - For instance types with Inference accelerators, specify `inference`.
-
     - For instance types with Media accelerators, specify `media`.
 
     Default: Any accelerator type
@@ -9612,13 +9353,9 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
 
     - For instance types with Amazon Web Services devices, specify
       `amazon-web-services`.
-
     - For instance types with AMD devices, specify `amd`.
-
     - For instance types with Habana devices, specify `habana`.
-
     - For instance types with NVIDIA devices, specify `nvidia`.
-
     - For instance types with Xilinx devices, specify `xilinx`.
 
     Default: Any manufacturer
@@ -9628,47 +9365,29 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     The accelerators that must be on the instance type.
 
     - For instance types with NVIDIA A10G GPUs, specify `a10g`.
-
     - For instance types with NVIDIA A100 GPUs, specify `a100`.
-
     - For instance types with NVIDIA H100 GPUs, specify `h100`.
-
     - For instance types with Amazon Web Services Inferentia chips, specify
       `inferentia`.
-
     - For instance types with Amazon Web Services Inferentia2 chips, specify
       `inferentia2`.
-
     - For instance types with Habana Gaudi HL-205 GPUs, specify
       `gaudi-hl-205`.
-
     - For instance types with NVIDIA GRID K520 GPUs, specify `k520`.
-
     - For instance types with NVIDIA K80 GPUs, specify `k80`.
-
     - For instance types with NVIDIA L4 GPUs, specify `l4`.
-
     - For instance types with NVIDIA L40S GPUs, specify `l40s`.
-
     - For instance types with NVIDIA M60 GPUs, specify `m60`.
-
     - For instance types with AMD Radeon Pro V520 GPUs, specify
       `radeon-pro-v520`.
-
     - For instance types with Amazon Web Services Trainium chips, specify
       `trainium`.
-
     - For instance types with Amazon Web Services Trainium2 chips, specify
       `trainium2`.
-
     - For instance types with NVIDIA T4 GPUs, specify `t4`.
-
     - For instance types with NVIDIA T4G GPUs, specify `t4g`.
-
     - For instance types with Xilinx U30 cards, specify `u30`.
-
     - For instance types with Xilinx VU9P FPGAs, specify `vu9p`.
-
     - For instance types with NVIDIA V100 GPUs, specify `v100`.
 
     Default: Any accelerator
@@ -9716,16 +9435,16 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
     """
     max_spot_price_as_percentage_of_optimal_on_demand_price: int | None
     """
-    [Price protection] The price protection threshold for Spot Instances,
-    as a percentage of an identified On-Demand price. The identified
-    On-Demand price is the price of the lowest priced current generation C,
-    M, or R instance type with your specified attributes. If no current
-    generation C, M, or R instance type matches your attributes, then the
-    identified price is from the lowest priced current generation instance
-    types, and failing that, from the lowest priced previous generation
-    instance types that match your attributes. When Amazon EC2 selects
-    instance types with your attributes, it will exclude instance types
-    whose price exceeds your specified threshold.
+    [Price protection] The price protection threshold for Spot Instances, as
+    a percentage of an identified On-Demand price. The identified On-Demand
+    price is the price of the lowest priced current generation C, M, or R
+    instance type with your specified attributes. If no current generation
+    C, M, or R instance type matches your attributes, then the identified
+    price is from the lowest priced current generation instance types, and
+    failing that, from the lowest priced previous generation instance types
+    that match your attributes. When Amazon EC2 selects instance types with
+    your attributes, it will exclude instance types whose price exceeds your
+    specified threshold.
 
     The parameter accepts an integer, which Amazon EC2 interprets as a
     percentage.
@@ -9736,13 +9455,13 @@ class InstanceRequirementsRequestDict(TypedDict, total=False):
 
     Note:
         Only one of `SpotMaxPricePercentageOverLowestPrice` or
-        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified. If
-        you don't specify either, Amazon EC2 will automatically apply optimal
-        price protection to consistently select from a wide range of instance
-        types. To indicate no price protection threshold for Spot Instances,
-        meaning you want to consider all instance types that match your
-        attributes, include one of these parameters and specify a high value,
-        such as `999999`.
+        `MaxSpotPriceAsPercentageOfOptimalOnDemandPrice` can be specified.
+        If you don't specify either, Amazon EC2 will automatically apply
+        optimal price protection to consistently select from a wide range of
+        instance types. To indicate no price protection threshold for Spot
+        Instances, meaning you want to consider all instance types that
+        match your attributes, include one of these parameters and specify a
+        high value, such as `999999`.
     """
     baseline_performance_factors: (
         BaselinePerformanceFactorsRequest | BaselinePerformanceFactorsRequestDict | None

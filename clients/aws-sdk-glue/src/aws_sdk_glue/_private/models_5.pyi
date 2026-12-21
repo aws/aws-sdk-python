@@ -1428,7 +1428,7 @@ class UpdateIntegrationResourcePropertyOutput(_SerdeShape):
     """
     The resource ARN created through this create API. The format is
     something like
-    arn:aws:glue:`<region>`{=html}:`<account_id>`{=html}:integrationresourceproperty/*
+    arn:aws:glue:`<region>`:`<account_id>`:integrationresourceproperty/*
     """
     source_processing_properties: SourceProcessingProperties | None = ...
     """The resource properties associated with the integration source."""
@@ -1497,7 +1497,7 @@ class UpdateJobFromSourceControlInput(_SerdeShape):
     """
     The name of the remote repository that contains the job artifacts. For
     BitBucket providers, `RepositoryName` should include `WorkspaceName`.
-    Use the format `<workspacename>`{=html}`/``<repositoryname>`{=html}.
+    Use the format `<WorkspaceName>/<RepositoryName>`.
     """
     repository_owner: str | None = ...
     """The owner of the remote repository that contains the job artifacts."""
@@ -1532,7 +1532,7 @@ class UpdateJobFromSourceControlInputDict(TypedDict, total=False):
     """
     The name of the remote repository that contains the job artifacts. For
     BitBucket providers, `RepositoryName` should include `WorkspaceName`.
-    Use the format `<workspacename>`{=html}`/``<repositoryname>`{=html}.
+    Use the format `<WorkspaceName>/<RepositoryName>`.
     """
     repository_owner: str | None
     """The owner of the remote repository that contains the job artifacts."""
@@ -1676,10 +1676,8 @@ class UpdateMLTransformInput(_SerdeShape):
 
     - For the `Standard` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 50GB disk, and 2 executors per worker.
-
     - For the `G.1X` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 64GB disk, and 1 executor per worker.
-
     - For the `G.2X` worker type, each worker provides 8 vCPU, 32 GB of
       memory and a 128GB disk, and 1 executor per worker.
     """
@@ -1748,10 +1746,8 @@ class UpdateMLTransformInputDict(TypedDict, total=False):
 
     - For the `Standard` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 50GB disk, and 2 executors per worker.
-
     - For the `G.1X` worker type, each worker provides 4 vCPU, 16 GB of
       memory and a 64GB disk, and 1 executor per worker.
-
     - For the `G.2X` worker type, each worker provides 8 vCPU, 32 GB of
       memory and a 128GB disk, and 1 executor per worker.
     """
@@ -1925,7 +1921,6 @@ class UpdateSchemaInput(_SerdeShape):
 
     - SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. One
       of `SchemaArn` or `SchemaName` has to be provided.
-
     - SchemaId$SchemaName: The name of the schema. One of `SchemaArn` or
       `SchemaName` has to be provided.
     """
@@ -1949,7 +1944,6 @@ class UpdateSchemaInputDict(TypedDict, total=False):
 
     - SchemaId$SchemaArn: The Amazon Resource Name (ARN) of the schema. One
       of `SchemaArn` or `SchemaName` has to be provided.
-
     - SchemaId$SchemaName: The name of the schema. One of `SchemaArn` or
       `SchemaName` has to be provided.
     """
@@ -1999,7 +1993,7 @@ class UpdateSourceControlFromJobInput(_SerdeShape):
     """
     The name of the remote repository that contains the job artifacts. For
     BitBucket providers, `RepositoryName` should include `WorkspaceName`.
-    Use the format `<workspacename>`{=html}`/``<repositoryname>`{=html}.
+    Use the format `<WorkspaceName>/<RepositoryName>`.
     """
     repository_owner: str | None = ...
     """The owner of the remote repository that contains the job artifacts."""
@@ -2034,7 +2028,7 @@ class UpdateSourceControlFromJobInputDict(TypedDict, total=False):
     """
     The name of the remote repository that contains the job artifacts. For
     BitBucket providers, `RepositoryName` should include `WorkspaceName`.
-    Use the format `<workspacename>`{=html}`/``<repositoryname>`{=html}.
+    Use the format `<WorkspaceName>/<RepositoryName>`.
     """
     repository_owner: str | None
     """The owner of the remote repository that contains the job artifacts."""
@@ -2083,8 +2077,8 @@ class UpdateSystemTableInput(_SerdeShape):
     encryption_configuration: SystemTableEncryptionConfiguration | None = ...
     """
     The encryption configuration to apply to the system table. This field is
-    valid only when `Action` is `ENABLE`. If you don't specify it, the
-    table is encrypted using `SSE_S3`.
+    valid only when `Action` is `ENABLE`. If you don't specify it, the table
+    is encrypted using `SSE_S3`.
     """
     additional_configuration: dict[str, str] | None = ...
     """
@@ -2112,8 +2106,8 @@ class UpdateSystemTableInputDict(TypedDict, total=False):
     )
     """
     The encryption configuration to apply to the system table. This field is
-    valid only when `Action` is `ENABLE`. If you don't specify it, the
-    table is encrypted using `SSE_S3`.
+    valid only when `Action` is `ENABLE`. If you don't specify it, the table
+    is encrypted using `SSE_S3`.
     """
     additional_configuration: Mapping[str, str] | None
     """
@@ -2501,8 +2495,8 @@ class UpdateXMLClassifierRequest(_SerdeShape):
     document being parsed. This cannot identify a self-closing element
     (closed by `/>`). An empty row element that contains only attributes can
     be parsed as long as it ends with a closing tag (for example,
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is okay, but
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is not).
+    `<row item_a="A" item_b="B"></row>` is okay, but
+    `<row item_a="A" item_b="B" />` is not).
     """
 
 class UpdateXMLClassifierRequestDict(TypedDict, total=False):
@@ -2518,8 +2512,8 @@ class UpdateXMLClassifierRequestDict(TypedDict, total=False):
     document being parsed. This cannot identify a self-closing element
     (closed by `/>`). An empty row element that contains only attributes can
     be parsed as long as it ends with a closing tag (for example,
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is okay, but
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is not).
+    `<row item_a="A" item_b="B"></row>` is okay, but
+    `<row item_a="A" item_b="B" />` is not).
     """
 
 class UpgradeConsent(UnknownEnumMixin, StrEnum):
@@ -2636,13 +2630,10 @@ class UserDefinedFunctionInput(_SerdeShape):
 
     - You must be a data lake administrator or have all permissions on the
       Data Catalog with the grant option.
-
     - You must have the `DATA_LOCATION_ACCESS` permission on the
       `ArtifactLocation`, unless you're a data lake administrator.
-
     - You must specify from 1 to 10 resource URIs, each under the
       `ArtifactLocation`.
-
     - You can't rename the function.
     """
 
@@ -2679,13 +2670,10 @@ class UserDefinedFunctionInputDict(TypedDict, total=False):
 
     - You must be a data lake administrator or have all permissions on the
       Data Catalog with the grant option.
-
     - You must have the `DATA_LOCATION_ACCESS` permission on the
       `ArtifactLocation`, unless you're a data lake administrator.
-
     - You must specify from 1 to 10 resource URIs, each under the
       `ArtifactLocation`.
-
     - You can't rename the function.
     """
 
@@ -3118,7 +3106,7 @@ class WorkflowRun(_SerdeShape):
     """
     This error message describes any error that may have occurred in
     starting the workflow run. Currently the only error message is
-    \"Concurrent runs exceeded for workflow: `foo`.\"
+    "Concurrent runs exceeded for workflow: `foo`."
     """
     statistics: WorkflowRunStatistics | None = ...
     """The statistics of the run."""
@@ -3178,6 +3166,6 @@ class XMLClassifier(_SerdeShape):
     document being parsed. This can't identify a self-closing element
     (closed by `/>`). An empty row element that contains only attributes can
     be parsed as long as it ends with a closing tag (for example,
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is okay, but
-    `<row item_a="A" item_b="B">`{=html}`</row>`{=html} is not).
+    `<row item_a="A" item_b="B"></row>` is okay, but
+    `<row item_a="A" item_b="B" />` is not).
     """

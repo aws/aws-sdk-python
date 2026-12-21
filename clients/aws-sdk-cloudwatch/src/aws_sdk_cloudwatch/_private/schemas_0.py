@@ -815,11 +815,11 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RNFE,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ResourceNotFoundException", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_RT, _RI, _Mes),
     ((RESOURCE_TYPE, 0), (RESOURCE_ID, 0), (FAULT_DESCRIPTION, 0)),
@@ -892,9 +892,9 @@ RESOURCE_NOT_FOUND: StaticSchema = (
     n0,
     _RNF,
     {
+        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ResourceNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((ERROR_MESSAGE, 0),),

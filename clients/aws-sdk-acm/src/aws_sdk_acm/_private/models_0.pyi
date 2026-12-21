@@ -1136,10 +1136,7 @@ class CertificateAuthorityPublicCertificateAuthorityDict(TypedDict):
     """Configuration for using a public certificate authority."""
 
 CertificateAuthorityDict = Union[CertificateAuthorityPublicCertificateAuthorityDict]
-"""
-Dictionary form of `CertificateAuthority`, setting exactly one
-variant.
-"""
+"""Dictionary form of `CertificateAuthority`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class CertificateDetail(_SerdeShape):
@@ -1789,10 +1786,9 @@ class CertificateUsage(UnknownEnumMixin, StrEnum):
     The Extended Key Usage profile of an Amazon N2 certificate. Valid
     values:
 
-    - `CLIENT_AND_SERVER_AUTH` -- Authenticates both the client and the
+    - `CLIENT_AND_SERVER_AUTH` – Authenticates both the client and the
       server.
-
-    - `CLIENT_AUTH_ONLY` -- Authenticates only the client.
+    - `CLIENT_AUTH_ONLY` – Authenticates only the client.
     """
 
     CLIENT_AND_SERVER_AUTH = "CLIENT_AND_SERVER_AUTH"
@@ -2494,11 +2490,11 @@ class DomainPredicate(_SerdeShape):
     """
     A domain name and how to match it. - EQUALS matches the name exactly. -
     IN_DOMAIN matches the name and every name under it, at label boundaries.
-    For example, example.com matches www.example.com but not
-    notexample.com. - CONTAINS matches every name that contains the value
-    anywhere. For example, example matches www.example.com and
-    notexample.org. An asterisk is always matched literally. For example,
-    *.example.com does not match www.example.com.
+    For example, example.com matches www.example.com but not notexample.com.
+    - CONTAINS matches every name that contains the value anywhere. For
+    example, example matches www.example.com and notexample.org. An asterisk
+    is always matched literally. For example, *.example.com does not match
+    www.example.com.
     """
 
     value: str
@@ -2577,9 +2573,7 @@ class DomainValidation(_SerdeShape):
     following values:
 
     - `PENDING_VALIDATION`
-
     - SUCCESS
-
     - FAILED
     """
     resource_record: ResourceRecord | None = ...
@@ -2589,9 +2583,9 @@ class DomainValidation(_SerdeShape):
     Ownership](https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate-dns.html).
 
     Note:
-        The CNAME information that you need does not include the name of your
-        domain. If you include your domain name in the DNS database CNAME
-        record, validation fails. For example, if the name is
+        The CNAME information that you need does not include the name of
+        your domain. If you include your domain name in the DNS database
+        CNAME record, validation fails. For example, if the name is
         `_a79865eb4cd1a6ab990a45779b4e0b96.yourdomain.com`, only
         `_a79865eb4cd1a6ab990a45779b4e0b96` must be used.
     """
@@ -2638,13 +2632,9 @@ class DomainValidationOption(_SerdeShape):
     addresses:
 
     - admin@example.com
-
     - administrator@example.com
-
     - hostmaster@example.com
-
     - postmaster@example.com
-
     - webmaster@example.com
     """
 
@@ -2664,13 +2654,9 @@ class DomainValidationOptionDict(TypedDict, total=False):
     addresses:
 
     - admin@example.com
-
     - administrator@example.com
-
     - hostmaster@example.com
-
     - postmaster@example.com
-
     - webmaster@example.com
     """
 
@@ -2773,8 +2759,8 @@ class ExportCertificateInput(_SerdeShape):
     Passphrase to associate with the encrypted exported private key.
 
     Note:
-        When creating your passphrase, you can use any ASCII character except #,
-        $, or %.
+        When creating your passphrase, you can use any ASCII character
+        except #, $, or %.
 
     If you want to later decrypt the private key, you must have the
     passphrase. You can use the following OpenSSL command to decrypt a
@@ -2799,8 +2785,8 @@ class ExportCertificateInputDict(TypedDict, total=False):
     Passphrase to associate with the encrypted exported private key.
 
     Note:
-        When creating your passphrase, you can use any ASCII character except #,
-        $, or %.
+        When creating your passphrase, you can use any ASCII character
+        except #, $, or %.
 
     If you want to later decrypt the private key, you must have the
     passphrase. You can use the following OpenSSL command to decrypt a
@@ -2852,21 +2838,13 @@ class ExtendedKeyUsage(_SerdeShape):
     and RFC 5280.
 
     - `1.3.6.1.5.5.7.3.1 (TLS_WEB_SERVER_AUTHENTICATION)`
-
     - `1.3.6.1.5.5.7.3.2 (TLS_WEB_CLIENT_AUTHENTICATION)`
-
     - `1.3.6.1.5.5.7.3.3 (CODE_SIGNING)`
-
     - `1.3.6.1.5.5.7.3.4 (EMAIL_PROTECTION)`
-
     - `1.3.6.1.5.5.7.3.8 (TIME_STAMPING)`
-
     - `1.3.6.1.5.5.7.3.9 (OCSP_SIGNING)`
-
     - `1.3.6.1.5.5.7.3.5 (IPSEC_END_SYSTEM)`
-
     - `1.3.6.1.5.5.7.3.6 (IPSEC_TUNNEL)`
-
     - `1.3.6.1.5.5.7.3.7 (IPSEC_USER)`
     """
 
@@ -3548,8 +3526,8 @@ class InventoryAggregate(UnknownEnumMixin, StrEnum):
     """Groups certificates by Region code."""
     IN_USE = "IN_USE"
     """
-    Groups certificates by usage presence. Value is \"true\" for
-    certificates with at least one observed usage, and \"false\" for
+    Groups certificates by usage presence. Value is "true" for
+    certificates with at least one observed usage, and "false" for
     certificates with none.
     """
     KEY_ALGORITHM = "KEY_ALGORITHM"
@@ -3578,7 +3556,7 @@ class InventoryAggregateGroup(_SerdeShape):
     value: str | None = ...
     """
     The group key for a ranked aggregate: - ISSUANCE_TYPE: the IssuanceType
-    value. - REGION: the Region code. - IN_USE: \"true\" or \"false\". -
+    value. - REGION: the Region code. - IN_USE: "true" or "false". -
     KEY_ALGORITHM: the InventoryKeyAlgorithm value. -
     HIGHEST_FINDING_SEVERITY: the CertificateHealthSeverity value. Absent
     for EXPIRY_WINDOW. Clients must accept values they do not know. 1 to 256
@@ -5759,10 +5737,7 @@ class PrevalidationOptionsDnsPrevalidationDict(TypedDict):
     """DNS-based prevalidation options."""
 
 PrevalidationOptionsDict = Union[PrevalidationOptionsDnsPrevalidationDict]
-"""
-Dictionary form of `PrevalidationOptions`, setting exactly one
-variant.
-"""
+"""Dictionary form of `PrevalidationOptions`, setting exactly one variant."""
 
 class PrevalidationType(UnknownEnumMixin, StrEnum):
     DNS_PREVALIDATION = "DNS_PREVALIDATION"
@@ -5924,7 +5899,10 @@ class PrivateCaCrlDistributionPointExtensionConfiguration(_SerdeShape):
     """
 
 class PrivateCaCrlDistributionPointExtensionConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `PrivateCaCrlDistributionPointExtensionConfiguration`."""
+    """
+    Dictionary form of
+    `PrivateCaCrlDistributionPointExtensionConfiguration`.
+    """
 
     omit_extension: Required[bool]
     """

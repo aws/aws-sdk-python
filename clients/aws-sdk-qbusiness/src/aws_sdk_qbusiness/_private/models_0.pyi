@@ -7,7 +7,7 @@ from enum import StrEnum
 from typing import Required, TypedDict, Union
 
 from smithy_core.deserializers import ShapeDeserializer
-from smithy_core.documents import Document as _Document
+from smithy_core.documents import Document as _smithy_core_documents_Document
 from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
@@ -212,13 +212,13 @@ class ActionExecutionEvent(_SerdeShape):
 class ActionExecutionPayloadField(_SerdeShape):
     """A user input field in an plugin action execution payload."""
 
-    value: _Document
+    value: _smithy_core_documents_Document
     """The content of a user input field in an plugin action execution payload."""
 
 class ActionExecutionPayloadFieldDict(TypedDict, total=False):
     """Dictionary form of `ActionExecutionPayloadField`."""
 
-    value: Required[_Document]
+    value: Required[_smithy_core_documents_Document]
     """The content of a user input field in an plugin action execution payload."""
 
 @dataclass(kw_only=True)
@@ -326,7 +326,7 @@ class ActionReviewPayloadField(_SerdeShape):
     """
     type: str | None = ...
     """The type of field."""
-    value: _Document | None = ...
+    value: _smithy_core_documents_Document | None = ...
     """The field value."""
     allowed_values: list[ActionReviewPayloadFieldAllowedValue] | None = ...
     """
@@ -340,7 +340,7 @@ class ActionReviewPayloadField(_SerdeShape):
     example, in PTO request, `from` and `to` would be of `datetime` allowed
     format.
     """
-    array_item_json_schema: _Document | None = ...
+    array_item_json_schema: _smithy_core_documents_Document | None = ...
     """
     Use to create a custom form with array fields (fields with nested
     objects inside an array).
@@ -356,9 +356,9 @@ class ActionReviewPayloadFieldAllowedValue(_SerdeShape):
     plugin action.
     """
 
-    value: _Document | None = ...
+    value: _smithy_core_documents_Document | None = ...
     """The field value."""
-    display_value: _Document | None = ...
+    display_value: _smithy_core_documents_Document | None = ...
     """The name of the field."""
 
 @dataclass(kw_only=True)
@@ -379,7 +379,6 @@ class ActionSummary(_SerdeShape):
     an action. For example:
 
     - Create a Jira task
-
     - Create a chat assistant task to find the root cause of a specific
       incident
     """
@@ -1118,9 +1117,9 @@ class BatchPutDocumentInput(_SerdeShape):
     One or more documents to add to the index.
 
     Warning:
-        Ensure that the name of your document doesn't contain any confidential
-        information. Amazon Q Business returns document names in chat responses
-        and citations when relevant.
+        Ensure that the name of your document doesn't contain any
+        confidential information. Amazon Q Business returns document names
+        in chat responses and citations when relevant.
     """
     role_arn: str | None = ...
     """
@@ -1145,9 +1144,9 @@ class BatchPutDocumentInputDict(TypedDict, total=False):
     One or more documents to add to the index.
 
     Warning:
-        Ensure that the name of your document doesn't contain any confidential
-        information. Amazon Q Business returns document names in chat responses
-        and citations when relevant.
+        Ensure that the name of your document doesn't contain any
+        confidential information. Amazon Q Business returns document names
+        in chat responses and citations when relevant.
     """
     role_arn: str | None
     """
@@ -1191,8 +1190,8 @@ class BlockedPhrasesConfiguration(_SerdeShape):
     A list of phrases blocked from a Amazon Q Business web experience chat.
 
     Note:
-        Each phrase can contain a maximum of 36 characters. The list can contain
-        a maximum of 20 phrases.
+        Each phrase can contain a maximum of 36 characters. The list can
+        contain a maximum of 20 phrases.
     """
     system_message_override: str | None = ...
     """
@@ -1253,12 +1252,10 @@ class BrowserExtensionConfiguration(_SerdeShape):
     """
     Specify the browser extensions allowed for your Amazon Q web experience.
 
-    - `CHROME` --- Enables the extension for Chromium-based browsers (Google
+    - `CHROME` — Enables the extension for Chromium-based browsers (Google
       Chrome, Microsoft Edge, Opera, etc.).
-
-    - `FIREFOX` --- Enables the extension for Mozilla Firefox.
-
-    - `CHROME` and `FIREFOX` --- Enable the extension for Chromium-based
+    - `FIREFOX` — Enables the extension for Mozilla Firefox.
+    - `CHROME` and `FIREFOX` — Enable the extension for Chromium-based
       browsers and Mozilla Firefox.
     """
 
@@ -1269,12 +1266,10 @@ class BrowserExtensionConfigurationDict(TypedDict, total=False):
     """
     Specify the browser extensions allowed for your Amazon Q web experience.
 
-    - `CHROME` --- Enables the extension for Chromium-based browsers (Google
+    - `CHROME` — Enables the extension for Chromium-based browsers (Google
       Chrome, Microsoft Edge, Opera, etc.).
-
-    - `FIREFOX` --- Enables the extension for Mozilla Firefox.
-
-    - `CHROME` and `FIREFOX` --- Enable the extension for Chromium-based
+    - `FIREFOX` — Enables the extension for Mozilla Firefox.
+    - `CHROME` and `FIREFOX` — Enable the extension for Chromium-based
       browsers and Mozilla Firefox.
     """
 
@@ -1488,10 +1483,7 @@ class ChatModeConfigurationPluginConfigurationDict(TypedDict):
     """Configuration information required to invoke chat in `PLUGIN_MODE`."""
 
 ChatModeConfigurationDict = Union[ChatModeConfigurationPluginConfigurationDict]
-"""
-Dictionary form of `ChatModeConfiguration`, setting exactly one
-variant.
-"""
+"""Dictionary form of `ChatModeConfiguration`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class ChatOutput(_SerdeShape):
@@ -1711,23 +1703,21 @@ class ChatSyncInput(_SerdeShape):
     - `RETRIEVAL_MODE` - If you choose this mode, Amazon Q generates
       responses solely from the data sources connected and indexed by the
       application. If an answer is not found in the data sources or there
-      are no data sources available, Amazon Q will respond with a \"*No
-      Answer Found*\" message, unless LLM knowledge has been enabled. In
-      that case, Amazon Q will generate a response from the LLM knowledge
-
+      are no data sources available, Amazon Q will respond with a "*No
+      Answer Found*" message, unless LLM knowledge has been enabled. In that
+      case, Amazon Q will generate a response from the LLM knowledge
     - `CREATOR_MODE` - By selecting this mode, you can choose to generate
       responses only from the LLM knowledge. You can also attach files and
       have Amazon Q generate a response based on the data in those files. If
       the attached files do not contain an answer for the query, Amazon Q
       will automatically fall back to generating a response from the LLM
       knowledge.
-
     - `PLUGIN_MODE` - By selecting this mode, users can choose to use
       plugins in chat to get their responses.
 
     Note:
-        If none of the modes are selected, Amazon Q will only respond using the
-        information from the attached files.
+        If none of the modes are selected, Amazon Q will only respond using
+        the information from the attached files.
 
     For more information, see [Admin controls and
     guardrails](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/guardrails.html),
@@ -1790,23 +1780,21 @@ class ChatSyncInputDict(TypedDict, total=False):
     - `RETRIEVAL_MODE` - If you choose this mode, Amazon Q generates
       responses solely from the data sources connected and indexed by the
       application. If an answer is not found in the data sources or there
-      are no data sources available, Amazon Q will respond with a \"*No
-      Answer Found*\" message, unless LLM knowledge has been enabled. In
-      that case, Amazon Q will generate a response from the LLM knowledge
-
+      are no data sources available, Amazon Q will respond with a "*No
+      Answer Found*" message, unless LLM knowledge has been enabled. In that
+      case, Amazon Q will generate a response from the LLM knowledge
     - `CREATOR_MODE` - By selecting this mode, you can choose to generate
       responses only from the LLM knowledge. You can also attach files and
       have Amazon Q generate a response based on the data in those files. If
       the attached files do not contain an answer for the query, Amazon Q
       will automatically fall back to generating a response from the LLM
       knowledge.
-
     - `PLUGIN_MODE` - By selecting this mode, users can choose to use
       plugins in chat to get their responses.
 
     Note:
-        If none of the modes are selected, Amazon Q will only respond using the
-        information from the attached files.
+        If none of the modes are selected, Amazon Q will only respond using
+        the information from the attached files.
 
     For more information, see [Admin controls and
     guardrails](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/guardrails.html),
@@ -1885,8 +1873,8 @@ class CheckDocumentAccessInput(_SerdeShape):
     """
     document_id: str | None = ...
     """
-    The unique identifier of the document. Specifies which document's
-    access permissions are being checked.
+    The unique identifier of the document. Specifies which document's access
+    permissions are being checked.
     """
     data_source_id: str | None = ...
     """
@@ -1917,8 +1905,8 @@ class CheckDocumentAccessInputDict(TypedDict, total=False):
     """
     document_id: Required[str]
     """
-    The unique identifier of the document. Specifies which document's
-    access permissions are being checked.
+    The unique identifier of the document. Specifies which document's access
+    permissions are being checked.
     """
     data_source_id: str | None
     """
@@ -1976,11 +1964,9 @@ class ConfigurationEvent(_SerdeShape):
       application. When this mode is enabled, Amazon Q Business generates
       responses only from data sources connected to an Amazon Q Business
       application.
-
     - `CREATOR_MODE` - By selecting this mode, users can choose to generate
       responses only from the LLM knowledge, without consulting connected
       data sources, for a chat request.
-
     - `PLUGIN_MODE` - By selecting this mode, users can choose to use
       plugins in chat.
 
@@ -2216,8 +2202,8 @@ class CreateAnonymousWebExperienceUrlOutput(_SerdeShape):
     The unique URL for accessing the web experience.
 
     Warning:
-        This URL can only be used once and must be used within 5 minutes after
-        it's generated.
+        This URL can only be used once and must be used within 5 minutes
+        after it's generated.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2251,7 +2237,7 @@ class CreateApplicationInput(_SerdeShape):
     identity_center_instance_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of the IAM Identity Center instance you
-    are either creating for---or connecting to---your Amazon Q Business
+    are either creating for—or connecting to—your Amazon Q Business
     application.
     """
     client_ids_for_oidc: list[str] | None = ...
@@ -2323,7 +2309,7 @@ class CreateApplicationInputDict(TypedDict, total=False):
     identity_center_instance_arn: str | None
     """
     The Amazon Resource Name (ARN) of the IAM Identity Center instance you
-    are either creating for---or connecting to---your Amazon Q Business
+    are either creating for—or connecting to—your Amazon Q Business
     application.
     """
     client_ids_for_oidc: Sequence[str] | None
@@ -2598,7 +2584,7 @@ class CreateDataSourceInput(_SerdeShape):
     """
     display_name: str | None = ...
     """A name for the data source connector."""
-    configuration: _Document | None = ...
+    configuration: _smithy_core_documents_Document | None = ...
     """
     Configuration information to connect your data source repository to
     Amazon Q Business. Use this parameter to provide a JSON schema with
@@ -2609,22 +2595,20 @@ class CreateDataSourceInput(_SerdeShape):
     require the following JSON schemas:
 
     - [Amazon S3 JSON
-      schema](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/s3-api.html)
-
+    schema](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/s3-api.html)
     - [Web Crawler JSON
-      schema](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/web-crawler-api.html)
+    schema](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/web-crawler-api.html)
 
     You can find configuration templates for your specific data source using
     the following steps:
 
-    1.  Navigate to the [Supported
-        connectors](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/connectors-list.html)
-        page in the Amazon Q Business User Guide, and select the data source
-        of your choice.
-
-    2.  Then, from your specific data source connector page, select **Using
-        the API**. You will find the JSON schema for your data source,
-        including parameter descriptions, in this section.
+    1. Navigate to the [Supported
+    connectors](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/connectors-list.html)
+       page in the Amazon Q Business User Guide, and select the data source
+       of your choice.
+    2. Then, from your specific data source connector page, select **Using
+       the API**. You will find the JSON schema for your data source,
+       including parameter descriptions, in this section.
     """
     vpc_configuration: DataSourceVpcConfiguration | None = ...
     """
@@ -2696,7 +2680,7 @@ class CreateDataSourceInputDict(TypedDict, total=False):
     """
     display_name: Required[str]
     """A name for the data source connector."""
-    configuration: Required[_Document]
+    configuration: Required[_smithy_core_documents_Document]
     """
     Configuration information to connect your data source repository to
     Amazon Q Business. Use this parameter to provide a JSON schema with
@@ -2707,22 +2691,20 @@ class CreateDataSourceInputDict(TypedDict, total=False):
     require the following JSON schemas:
 
     - [Amazon S3 JSON
-      schema](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/s3-api.html)
-
+    schema](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/s3-api.html)
     - [Web Crawler JSON
-      schema](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/web-crawler-api.html)
+    schema](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/web-crawler-api.html)
 
     You can find configuration templates for your specific data source using
     the following steps:
 
-    1.  Navigate to the [Supported
-        connectors](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/connectors-list.html)
-        page in the Amazon Q Business User Guide, and select the data source
-        of your choice.
-
-    2.  Then, from your specific data source connector page, select **Using
-        the API**. You will find the JSON schema for your data source,
-        including parameter descriptions, in this section.
+    1. Navigate to the [Supported
+    connectors](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/connectors-list.html)
+       page in the Amazon Q Business User Guide, and select the data source
+       of your choice.
+    2. Then, from your specific data source connector page, select **Using
+       the API**. You will find the JSON schema for your data source,
+       including parameter descriptions, in this section.
     """
     vpc_configuration: (
         DataSourceVpcConfiguration | DataSourceVpcConfigurationDict | None
@@ -3233,8 +3215,8 @@ class CreateWebExperienceInput(_SerdeShape):
 
     Note:
         The `roleArn` parameter is required when your Amazon Q Business
-        application is created with IAM Identity Center. It is not required for
-        SAML-based applications.
+        application is created with IAM Identity Center. It is not required
+        for SAML-based applications.
     """
     tags: list[Tag] | None = ...
     """
@@ -3261,11 +3243,12 @@ class CreateWebExperienceInput(_SerdeShape):
     experience.
 
     Note:
-        For Amazon Q Business application using external OIDC-compliant identity
-        providers (IdPs). The IdP administrator must add the browser extension
-        sign-in redirect URLs to the IdP application. For more information, see
-        [Configure external OIDC identity provider for your browser
-        extensions.](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html).
+        For Amazon Q Business application using external OIDC-compliant
+        identity providers (IdPs). The IdP administrator must add the
+        browser extension sign-in redirect URLs to the IdP application. For
+        more information, see [Configure external OIDC identity provider for
+        your browser
+    extensions.](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html).
     """
     customization_configuration: CustomizationConfiguration | None = ...
     """
@@ -3310,8 +3293,8 @@ class CreateWebExperienceInputDict(TypedDict, total=False):
 
     Note:
         The `roleArn` parameter is required when your Amazon Q Business
-        application is created with IAM Identity Center. It is not required for
-        SAML-based applications.
+        application is created with IAM Identity Center. It is not required
+        for SAML-based applications.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -3342,11 +3325,12 @@ class CreateWebExperienceInputDict(TypedDict, total=False):
     experience.
 
     Note:
-        For Amazon Q Business application using external OIDC-compliant identity
-        providers (IdPs). The IdP administrator must add the browser extension
-        sign-in redirect URLs to the IdP application. For more information, see
-        [Configure external OIDC identity provider for your browser
-        extensions.](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html).
+        For Amazon Q Business application using external OIDC-compliant
+        identity providers (IdPs). The IdP administrator must add the
+        browser extension sign-in redirect URLs to the IdP application. For
+        more information, see [Configure external OIDC identity provider for
+        your browser
+    extensions.](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/browser-extensions.html).
     """
     customization_configuration: (
         CustomizationConfiguration | CustomizationConfigurationDict | None
@@ -3587,7 +3571,6 @@ class DataAccessorAuthenticationDetail(_SerdeShape):
     - `AWS_IAM_IDC_TTI` - Authentication using IAM Identity Center Trusted
       Token Issuer (TTI). This authentication type allows the ISV to use a
       trusted token issuer to generate tokens for accessing the data.
-
     - `AWS_IAM_IDC_AUTH_CODE` - Authentication using IAM Identity Center
       authorization code flow. This authentication type uses the standard
       OAuth 2.0 authorization code flow for authentication.
@@ -3616,7 +3599,6 @@ class DataAccessorAuthenticationDetailDict(TypedDict, total=False):
     - `AWS_IAM_IDC_TTI` - Authentication using IAM Identity Center Trusted
       Token Issuer (TTI). This authentication type allows the ISV to use a
       trusted token issuer to generate tokens for accessing the data.
-
     - `AWS_IAM_IDC_AUTH_CODE` - Authentication using IAM Identity Center
       authorization code flow. This authentication type uses the standard
       OAuth 2.0 authorization code flow for authentication.
@@ -4134,12 +4116,12 @@ class DeleteGroupInput(_SerdeShape):
 
     A group can be tied to multiple data sources. You can delete a group
     from accessing documents in a certain data source. For example, the
-    groups \"Research\", \"Engineering\", and \"Sales and Marketing\" are
-    all tied to the company's documents stored in the data sources
-    Confluence and Salesforce. You want to delete \"Research\" and
-    \"Engineering\" groups from Salesforce, so that these groups cannot
-    access customer-related documents stored in Salesforce. Only \"Sales and
-    Marketing\" should access documents in the Salesforce data source.
+    groups "Research", "Engineering", and "Sales and Marketing" are all tied
+    to the company's documents stored in the data sources Confluence and
+    Salesforce. You want to delete "Research" and "Engineering" groups from
+    Salesforce, so that these groups cannot access customer-related
+    documents stored in Salesforce. Only "Sales and Marketing" should access
+    documents in the Salesforce data source.
     """
 
 class DeleteGroupInputDict(TypedDict, total=False):
@@ -4157,12 +4139,12 @@ class DeleteGroupInputDict(TypedDict, total=False):
 
     A group can be tied to multiple data sources. You can delete a group
     from accessing documents in a certain data source. For example, the
-    groups \"Research\", \"Engineering\", and \"Sales and Marketing\" are
-    all tied to the company's documents stored in the data sources
-    Confluence and Salesforce. You want to delete \"Research\" and
-    \"Engineering\" groups from Salesforce, so that these groups cannot
-    access customer-related documents stored in Salesforce. Only \"Sales and
-    Marketing\" should access documents in the Salesforce data source.
+    groups "Research", "Engineering", and "Sales and Marketing" are all tied
+    to the company's documents stored in the data sources Confluence and
+    Salesforce. You want to delete "Research" and "Engineering" groups from
+    Salesforce, so that these groups cannot access customer-related
+    documents stored in Salesforce. Only "Sales and Marketing" should access
+    documents in the Salesforce data source.
     """
 
 @dataclass(kw_only=True)
@@ -4495,8 +4477,8 @@ class DocumentAclGroup(_SerdeShape):
 @dataclass(kw_only=True)
 class DocumentAclMembership(_SerdeShape):
     """
-    Represents membership rules in the document's ACL, defining how users
-    or groups are associated with access permissions.
+    Represents membership rules in the document's ACL, defining how users or
+    groups are associated with access permissions.
     """
 
     member_relation: str | None = ...
@@ -4520,8 +4502,8 @@ class DocumentAclUser(_SerdeShape):
 
     id: str | None = ...
     """
-    The unique identifier of the user in the document's ACL. This is used
-    to identify the user when applying access rules.
+    The unique identifier of the user in the document's ACL. This is used to
+    identify the user when applying access rules.
     """
     type: str | None = ...
     """
@@ -4621,14 +4603,15 @@ boosted attributes. This allows for more precise control over how
 different attributes influence search results.
 
 Note:
-    For `STRING` and `STRING_LIST` type document attributes to be used for
-    boosting on the console and the API, they must be enabled for search
-    using the
-    [DocumentAttributeConfiguration](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeConfiguration.html)
+    For `STRING` and `STRING_LIST` type document attributes to be used
+    for boosting on the console and the API, they must be enabled for
+    search using the
+[DocumentAttributeConfiguration](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeConfiguration.html)
     object of the
-    [UpdateIndex](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UpdateIndex.html)
+[UpdateIndex](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UpdateIndex.html)
     API. If you haven't enabled searching on these attributes, you can't
-    boost attributes of these data types on either the console or the API.
+    boost attributes of these data types on either the console or the
+    API.
 
 For more information on how boosting document attributes work in Amazon
 Q Business, see [Boosting using document
@@ -4718,15 +4701,15 @@ class DocumentAttributeCondition(_SerdeShape):
     For example, you can create the 'Department' target field and have it
     prefill department names associated with the documents based on
     information in the 'Source_URI' field. Set the condition that if the
-    'Source_URI' field contains 'financial' in its URI value, then
-    prefill the target field 'Department' with the target value
-    'Finance' for the document.
+    'Source_URI' field contains 'financial' in its URI value, then prefill
+    the target field 'Department' with the target value 'Finance' for the
+    document.
 
-    Amazon Q Business can't create a target field if it has not already
-    been created as an index field. After you create your index field, you
-    can create a document metadata field using `DocumentAttributeTarget`.
-    Amazon Q Business then will map your newly created metadata field to
-    your index field.
+    Amazon Q Business can't create a target field if it has not already been
+    created as an index field. After you create your index field, you can
+    create a document metadata field using `DocumentAttributeTarget`. Amazon
+    Q Business then will map your newly created metadata field to your index
+    field.
     """
 
     key: str
@@ -4826,28 +4809,27 @@ class DocumentAttributeTarget(_SerdeShape):
 
     For example, you can delete all customer identification numbers
     associated with the documents, stored in the document metadata field
-    called 'Customer_ID' by setting the target key as 'Customer_ID' and
-    the deletion flag to `TRUE`. This removes all customer ID values in the
+    called 'Customer_ID' by setting the target key as 'Customer_ID' and the
+    deletion flag to `TRUE`. This removes all customer ID values in the
     field 'Customer_ID'. This would scrub personally identifiable
     information from each document's metadata.
 
-    Amazon Q Business can't create a target field if it has not already
-    been created as an index field. After you create your index field, you
-    can create a document metadata field using
-    [`DocumentAttributeTarget`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeTarget.html)
-    . Amazon Q Business will then map your newly created document attribute
-    to your index field.
+    Amazon Q Business can't create a target field if it has not already been
+    created as an index field. After you create your index field, you can
+    create a document metadata field using
+    [`DocumentAttributeTarget`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeTarget.html).
+    Amazon Q Business will then map your newly created document attribute to
+    your index field.
 
     You can also use this with
-    [`DocumentAttributeCondition`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeCondition.html)
-    .
+    [`DocumentAttributeCondition`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeCondition.html).
     """
 
     key: str
     """
     The identifier of the target document attribute or metadata field. For
-    example, 'Department' could be an identifier for the target attribute
-    or metadata field that includes the department names associated with the
+    example, 'Department' could be an identifier for the target attribute or
+    metadata field that includes the department names associated with the
     documents.
     """
     value: DocumentAttributeValue | None = ...
@@ -4867,8 +4849,8 @@ class DocumentAttributeTargetDict(TypedDict, total=False):
     key: Required[str]
     """
     The identifier of the target document attribute or metadata field. For
-    example, 'Department' could be an identifier for the target attribute
-    or metadata field that includes the department names associated with the
+    example, 'Department' could be an identifier for the target attribute or
+    metadata field that includes the department names associated with the
     documents.
     """
     value: DocumentAttributeValue | DocumentAttributeValueDict | None
@@ -5009,11 +4991,11 @@ DocumentContent = Union[
 The contents of a document.
 
 Note:
-    Documents have size limitations. The maximum file size for a document is
-    50 MB. The maximum amount of text that can be extracted from a single
-    document is 5 MB. For more information, see [Supported document formats
-    in Amazon Q
-    Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/doc-types.html).
+    Documents have size limitations. The maximum file size for a
+    document is 50 MB. The maximum amount of text that can be extracted
+    from a single document is 5 MB. For more information, see [Supported
+    document formats in Amazon Q
+Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/doc-types.html).
 """
 
 class _DocumentContentDeserializer:
@@ -5460,10 +5442,10 @@ class GetChatControlsConfigurationOutput(_SerdeShape):
     The chat response orchestration settings for your application.
 
     Note:
-        Chat orchestration is optimized to work for English language content.
-        For more details on language support in Amazon Q Business, see
-        [Supported
-        languages](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/supported-languages.html).
+        Chat orchestration is optimized to work for English language
+        content. For more details on language support in Amazon Q Business,
+        see [Supported
+    languages](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/supported-languages.html).
     """
     blocked_phrases: BlockedPhrasesConfiguration | None = ...
     """The phrases blocked from chat by your chat control configuration."""
@@ -5664,7 +5646,7 @@ class GetDataSourceOutput(_SerdeShape):
     """The name for the data source connector."""
     type: str | None = ...
     """The type of the data source connector. For example, `S3`."""
-    configuration: _Document | None = ...
+    configuration: _smithy_core_documents_Document | None = ...
     """The details of how the data source connector is configured."""
     vpc_configuration: DataSourceVpcConfiguration | None = ...
     """
@@ -5735,7 +5717,7 @@ class GetDocumentContentInput(_SerdeShape):
     This field is not present if the document is ingested by directly
     calling the BatchPutDocument API. If the document is from a file-upload
     data source, the datasource will be
-    \"uploaded-docs-file-stat-datasourceid\".
+    "uploaded-docs-file-stat-datasourceid".
     """
     document_id: str | None = ...
     """
@@ -5763,7 +5745,7 @@ class GetDocumentContentInputDict(TypedDict, total=False):
     This field is not present if the document is ingested by directly
     calling the BatchPutDocument API. If the document is from a file-upload
     data source, the datasource will be
-    \"uploaded-docs-file-stat-datasourceid\".
+    "uploaded-docs-file-stat-datasourceid".
     """
     document_id: Required[str]
     """
@@ -5788,8 +5770,8 @@ class GetDocumentContentOutput(_SerdeShape):
     mime_type: str
     """
     The MIME type of the document content. When outputFormat is RAW, this
-    corresponds to the original document's MIME type (e.g.,
-    application/pdf, text/plain,
+    corresponds to the original document's MIME type (e.g., application/pdf,
+    text/plain,
     application/vnd.openxmlformats-officedocument.wordprocessingml.document).
     When outputFormat is EXTRACTED, the MIME type is always
     application/json.
@@ -6272,13 +6254,13 @@ class GroupMembers(_SerdeShape):
     member_groups: list[MemberGroup] | None = ...
     """
     A list of sub groups that belong to a group. For example, the sub groups
-    \"Research\", \"Engineering\", and \"Sales and Marketing\" all belong to
-    the group \"Company\".
+    "Research", "Engineering", and "Sales and Marketing" all belong to the
+    group "Company".
     """
     member_users: list[MemberUser] | None = ...
     """
     A list of users that belong to a group. For example, a list of interns
-    all belong to the \"Interns\" group.
+    all belong to the "Interns" group.
     """
     s3_path_for_group_members: S3 | None = ...
     """
@@ -6292,13 +6274,13 @@ class GroupMembersDict(TypedDict, total=False):
     member_groups: Sequence[MemberGroup | MemberGroupDict] | None
     """
     A list of sub groups that belong to a group. For example, the sub groups
-    \"Research\", \"Engineering\", and \"Sales and Marketing\" all belong to
-    the group \"Company\".
+    "Research", "Engineering", and "Sales and Marketing" all belong to the
+    group "Company".
     """
     member_users: Sequence[MemberUser | MemberUserDict] | None
     """
     A list of users that belong to a group. For example, a list of interns
-    all belong to the \"Interns\" group.
+    all belong to the "Interns" group.
     """
     s3_path_for_group_members: S3 | S3Dict | None
     """
@@ -6548,8 +6530,8 @@ IdentityProviderConfigurationDict = Union[
     | IdentityProviderConfigurationOpenIDConnectConfigurationDict
 ]
 """
-Dictionary form of `IdentityProviderConfiguration`, setting exactly
-one variant.
+Dictionary form of `IdentityProviderConfiguration`, setting exactly one
+variant.
 """
 
 class IdentityType(UnknownEnumMixin, StrEnum):
@@ -6654,8 +6636,7 @@ class InlineDocumentEnrichmentConfiguration(_SerdeShape):
 
     To apply advanced logic, to go beyond what you can do with basic logic,
     see
-    [`HookConfiguration`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_HookConfiguration.html)
-    .
+    [`HookConfiguration`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_HookConfiguration.html).
 
     For more information, see [Custom document
     enrichment](https://docs.aws.amazon.com/amazonq/latest/business-use-dg/custom-document-enrichment.html).
@@ -6671,15 +6652,15 @@ class InlineDocumentEnrichmentConfiguration(_SerdeShape):
     For example, you can create the 'Department' target field and have it
     prefill department names associated with the documents based on
     information in the 'Source_URI' field. Set the condition that if the
-    'Source_URI' field contains 'financial' in its URI value, then
-    prefill the target field 'Department' with the target value
-    'Finance' for the document.
+    'Source_URI' field contains 'financial' in its URI value, then prefill
+    the target field 'Department' with the target value 'Finance' for the
+    document.
 
-    Amazon Q Business can't create a target field if it has not already
-    been created as an index field. After you create your index field, you
-    can create a document metadata field using `DocumentAttributeTarget`.
-    Amazon Q Business then will map your newly created metadata field to
-    your index field.
+    Amazon Q Business can't create a target field if it has not already been
+    created as an index field. After you create your index field, you can
+    create a document metadata field using `DocumentAttributeTarget`. Amazon
+    Q Business then will map your newly created metadata field to your index
+    field.
     """
     target: DocumentAttributeTarget | None = ...
     """
@@ -6688,21 +6669,20 @@ class InlineDocumentEnrichmentConfiguration(_SerdeShape):
 
     For example, you can delete all customer identification numbers
     associated with the documents, stored in the document metadata field
-    called 'Customer_ID' by setting the target key as 'Customer_ID' and
-    the deletion flag to `TRUE`. This removes all customer ID values in the
+    called 'Customer_ID' by setting the target key as 'Customer_ID' and the
+    deletion flag to `TRUE`. This removes all customer ID values in the
     field 'Customer_ID'. This would scrub personally identifiable
     information from each document's metadata.
 
-    Amazon Q Business can't create a target field if it has not already
-    been created as an index field. After you create your index field, you
-    can create a document metadata field using
-    [`DocumentAttributeTarget`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeTarget.html)
-    . Amazon Q Business will then map your newly created document attribute
-    to your index field.
+    Amazon Q Business can't create a target field if it has not already been
+    created as an index field. After you create your index field, you can
+    create a document metadata field using
+    [`DocumentAttributeTarget`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeTarget.html).
+    Amazon Q Business will then map your newly created document attribute to
+    your index field.
 
     You can also use this with
-    [`DocumentAttributeCondition`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeCondition.html)
-    .
+    [`DocumentAttributeCondition`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeCondition.html).
     """
     document_content_operator: str | None = ...
     """
@@ -6723,15 +6703,15 @@ class InlineDocumentEnrichmentConfigurationDict(TypedDict, total=False):
     For example, you can create the 'Department' target field and have it
     prefill department names associated with the documents based on
     information in the 'Source_URI' field. Set the condition that if the
-    'Source_URI' field contains 'financial' in its URI value, then
-    prefill the target field 'Department' with the target value
-    'Finance' for the document.
+    'Source_URI' field contains 'financial' in its URI value, then prefill
+    the target field 'Department' with the target value 'Finance' for the
+    document.
 
-    Amazon Q Business can't create a target field if it has not already
-    been created as an index field. After you create your index field, you
-    can create a document metadata field using `DocumentAttributeTarget`.
-    Amazon Q Business then will map your newly created metadata field to
-    your index field.
+    Amazon Q Business can't create a target field if it has not already been
+    created as an index field. After you create your index field, you can
+    create a document metadata field using `DocumentAttributeTarget`. Amazon
+    Q Business then will map your newly created metadata field to your index
+    field.
     """
     target: DocumentAttributeTarget | DocumentAttributeTargetDict | None
     """
@@ -6740,21 +6720,20 @@ class InlineDocumentEnrichmentConfigurationDict(TypedDict, total=False):
 
     For example, you can delete all customer identification numbers
     associated with the documents, stored in the document metadata field
-    called 'Customer_ID' by setting the target key as 'Customer_ID' and
-    the deletion flag to `TRUE`. This removes all customer ID values in the
+    called 'Customer_ID' by setting the target key as 'Customer_ID' and the
+    deletion flag to `TRUE`. This removes all customer ID values in the
     field 'Customer_ID'. This would scrub personally identifiable
     information from each document's metadata.
 
-    Amazon Q Business can't create a target field if it has not already
-    been created as an index field. After you create your index field, you
-    can create a document metadata field using
-    [`DocumentAttributeTarget`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeTarget.html)
-    . Amazon Q Business will then map your newly created document attribute
-    to your index field.
+    Amazon Q Business can't create a target field if it has not already been
+    created as an index field. After you create your index field, you can
+    create a document metadata field using
+    [`DocumentAttributeTarget`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeTarget.html).
+    Amazon Q Business will then map your newly created document attribute to
+    your index field.
 
     You can also use this with
-    [`DocumentAttributeCondition`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeCondition.html)
-    .
+    [`DocumentAttributeCondition`](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_DocumentAttributeCondition.html).
     """
     document_content_operator: str | None
     """
@@ -6911,8 +6890,8 @@ class KendraIndexConfigurationDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class LicenseNotFoundException(ServiceError, _SerdeShape):
     """
-    You don't have permissions to perform the action because your license
-    is inactive. Ask your admin to activate your license and try again after
+    You don't have permissions to perform the action because your license is
+    inactive. Ask your admin to activate your license and try again after
     your licence is active.
     """
 

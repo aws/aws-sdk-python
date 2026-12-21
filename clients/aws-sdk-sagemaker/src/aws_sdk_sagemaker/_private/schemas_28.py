@@ -52,6 +52,7 @@ _SGIe = "SecurityGroupIds"
 _MN = "MetricName"
 _DELETING = "DELETING"
 _Del = "Deleting"
+_TPA = "TrainingPlanArn"
 _BS = "BatchStrategy"
 _MCTa = "MaxConcurrentTransforms"
 _MPIMB = "MaxPayloadInMB"
@@ -74,6 +75,8 @@ _ATt = "AttachTime"
 _DNev = "DeviceName"
 _AREP = "AuthenticationRequestExtraParams"
 _AMLJA = "AutoMLJobArn"
+_AZv = "AvailabilityZone"
+_AZI = "AvailabilityZoneId"
 _BTU = "BillableTokenUsage"
 _Act = "Active"
 _STt = "StartTime"
@@ -84,7 +87,6 @@ _Up = "Updating"
 _DRS = "DefaultResourceSpec"
 _CCog = "CognitoConfig"
 _INPROGRESS = "INPROGRESS"
-_CJN = "CompilationJobName"
 _MPe = "MetadataProperties"
 _DFN = "DeviceFleetName"
 _Mod = "Models"
@@ -100,7 +102,6 @@ _USS = "UnifiedStudioSettings"
 _IAT = "IpAddressType"
 _VIp = "VpcId"
 _DAo = "DomainArn"
-_EPJN = "EdgePackagingJobName"
 _SNta = "StageName"
 _EDPN = "EdgeDeploymentPlanName"
 _EDPA = "EdgeDeploymentPlanArn"
@@ -112,6 +113,8 @@ _PCro = "ProvisionedConcurrency"
 _VN = "VariantName"
 _ENxp = "ExperimentName"
 _WA = "WorkteamArn"
+_MRa = "MaxResults"
+_NTe = "NextToken"
 _LJA = "LabelingJobArn"
 _MPGA = "ModelPackageGroupArn"
 _ECxp = "ExperimentConfig"
@@ -143,6 +146,7 @@ _MDemb = "MemberDefinitions"
 _NCo = "NotificationConfiguration"
 _WAC = "WorkerAccessConfiguration"
 _WNo = "WorkteamName"
+_CCur = "CurrencyCode"
 _RTD = "ReadyToDeploy"
 _READYTODEPLOY = "READYTODEPLOY"
 _Dep = "Deployed"
@@ -157,14 +161,27 @@ _DFA = "DeviceFleetArn"
 _EDSd = "EdgeDeploymentSuccess"
 _EDP = "EdgeDeploymentPending"
 _EDF = "EdgeDeploymentFailed"
-_EPJA = "EdgePackagingJobArn"
-_EPJS = "EdgePackagingJobStatus"
 _DWes = "DesiredWeight"
 _DICes = "DesiredInstanceCount"
 _smithy = "smithy.waiters#waitable"
 _INITIALIZING = "INITIALIZING"
 _Ini = "Initializing"
+_DHu = "DurationHours"
 _HEFSU = "HomeEfsFileSystemUid"
+_UFpf = "UpfrontFee"
+_DTPEHI = "DescribeTrainingPlanExtensionHistoryInput"
+_cDTPEHR = "com.amazonaws.sagemaker#DescribeTrainingPlanExtensionHistoryRequest"
+_TPEDH = "TrainingPlanExtensionDurationHours"
+_TPEOI = "TrainingPlanExtensionOfferingId"
+_TPE = "TrainingPlanExtension"
+_EAxt = "ExtendedAt"
+_SDtar = "StartDate"
+_EDn = "EndDate"
+_PSay = "PaymentStatus"
+_TPEr = "TrainingPlanExtensions"
+_DTPEHO = "DescribeTrainingPlanExtensionHistoryOutput"
+_cDTPEHRo = "com.amazonaws.sagemaker#DescribeTrainingPlanExtensionHistoryResponse"
+_DTPEH = "DescribeTrainingPlanExtensionHistory"
 _DTSIe = "DescribeTrainingSessionInput"
 _cDTSRom = "com.amazonaws.sagemaker#DescribeTrainingSessionRequest"
 _JI = "JavaInteger"
@@ -306,19 +323,77 @@ _EMSdg = "EdgeModelStat"
 _ODCf = "OfflineDeviceCount"
 _ADC = "ActiveDeviceCount"
 _SDC = "SamplingDeviceCount"
-_EMSdge = "EdgeModelStats"
-_EPJSd = "EdgePackagingJobSummary"
-_EPJSdg = "EdgePackagingJobSummaries"
-_Edg = "Edges"
-_EMRSAI = "EMRServerlessApplicationId"
-_EMRSJRI = "EMRServerlessJobRunId"
-_EMRSSM = "EMRServerlessStepMetadata"
-_AIp = "ApplicationId"
-_JRI = "JobRunId"
-_JRN = "JobRunName"
-_LFP = "LogFilePath"
 
 SOURCE_TYPE: StaticSchema = (3, n0, _ST, 0)
+
+DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTPEHI,
+    {_sSI: _cDTPEHR, _sm: None},
+    (_TPA, _NTe, _MRa),
+    (
+        (lambda: schemas.TRAINING_PLAN_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+    ),
+)
+
+DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTPEHO,
+    {_sSI: _cDTPEHRo, _smi: None},
+    (_TPEr, _NTe),
+    (
+        (lambda: TRAINING_PLAN_EXTENSIONS, {_sO: None, _s: None}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY: StaticOperationSchema = (
+    23,
+    n0,
+    _DTPEH,
+    0,
+    DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_INPUT,
+    DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+TRAINING_PLAN_EXTENSION_DURATION_HOURS: StaticSchema = (7, n0, _TPEDH, 0)
+
+TRAINING_PLAN_EXTENSION_OFFERING_ID: StaticSchema = (3, n0, _TPEOI, 0)
+
+TRAINING_PLAN_EXTENSION: StaticSchema = (
+    18,
+    n0,
+    _TPE,
+    0,
+    (_TPEOI, _EAxt, _SDtar, _EDn, _S, _PSay, _AZv, _AZI, _DHu, _UFpf, _CCur),
+    (
+        (TRAINING_PLAN_EXTENSION_OFFERING_ID, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
+        (TRAINING_PLAN_EXTENSION_DURATION_HOURS, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.CURRENCY_CODE, 0),
+    ),
+)
+
+TRAINING_PLAN_EXTENSIONS: StaticSchema = (
+    16,
+    n0,
+    _TPEr,
+    0,
+    (_me,),
+    ((TRAINING_PLAN_EXTENSION, 0),),
+)
 
 DESCRIBE_TRAINING_SESSION_INPUT: StaticSchema = (
     18,
@@ -1351,54 +1426,5 @@ EDGE_MODEL_STAT: StaticSchema = (
         (lambda: schemas.LONG, {_sO: None, _s: None}),
         (lambda: schemas.LONG, {_sO: None, _s: None}),
         (lambda: schemas.LONG, {_sO: None, _s: None}),
-    ),
-)
-
-EDGE_MODEL_STATS: StaticSchema = (16, n0, _EMSdge, 0, (_me,), ((EDGE_MODEL_STAT, 0),))
-
-EDGE_PACKAGING_JOB_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _EPJSd,
-    0,
-    (_EPJA, _EPJN, _EPJS, _CJN, _MNod, _MVo, _CT, _LMT),
-    (
-        (lambda: schemas.EDGE_PACKAGING_JOB_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.EDGE_PACKAGING_JOB_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.ENTITY_NAME, 0),
-        (lambda: schemas.ENTITY_NAME, 0),
-        (lambda: schemas.EDGE_VERSION, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-EDGE_PACKAGING_JOB_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _EPJSdg,
-    0,
-    (_me,),
-    ((EDGE_PACKAGING_JOB_SUMMARY, 0),),
-)
-
-EDGES: StaticSchema = (16, n0, _Edg, 0, (_me,), ((EDGE, 0),))
-
-EMR_SERVERLESS_APPLICATION_ID: StaticSchema = (3, n0, _EMRSAI, 0)
-
-EMR_SERVERLESS_JOB_RUN_ID: StaticSchema = (3, n0, _EMRSJRI, 0)
-
-EMR_SERVERLESS_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _EMRSSM,
-    0,
-    (_AIp, _JRI, _JRN, _LFP),
-    (
-        (EMR_SERVERLESS_APPLICATION_ID, 0),
-        (EMR_SERVERLESS_JOB_RUN_ID, 0),
-        (lambda: schemas.STRING256, 0),
-        (lambda: schemas.STRING1024, 0),
     ),
 )

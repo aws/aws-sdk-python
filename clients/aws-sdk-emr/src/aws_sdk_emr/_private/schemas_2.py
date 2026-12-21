@@ -8,10 +8,10 @@ from . import schemas
 
 
 n0 = "com.amazonaws.emr"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _AOF = "ActionOnFailure"
 _sV = "smithy.api#enumValue"
@@ -83,7 +83,6 @@ _ITde = "IdentityType"
 _II = "IdentityId"
 _IN = "IdentityName"
 _SPA = "SessionPolicyArn"
-_smith = "smithy.api#sensitive"
 _Cr = "Credentials"
 _COMPLETED = "COMPLETED"
 _SDT = "StartDateTime"
@@ -1377,11 +1376,11 @@ THROTTLING_EXCEPTION: StaticSchema = (
     n0,
     _TE,
     {
-        _s: _c,
-        _sE: 429,
         _aQE: MappingProxyType(
             {"code": "ThrottlingException", "httpResponseCode": 429}
         ),
+        _s: _c,
+        _sE: 429,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1392,11 +1391,11 @@ VALIDATION_EXCEPTION: StaticSchema = (
     n0,
     _VEa,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ValidationException", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),

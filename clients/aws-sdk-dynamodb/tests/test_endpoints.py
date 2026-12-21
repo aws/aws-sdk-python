@@ -16,7 +16,6 @@ from smithy_test.aio import check_client_case_async
 
 from aws_sdk_dynamodb.aio.client import AsyncDynamoDBClient
 from aws_sdk_dynamodb.aio.config import AsyncDynamoDBConfig
-from aws_sdk_dynamodb.models import AttributeValueN, AttributeValueS, KeysAndAttributes
 
 
 # Endpoint tests from the endpointTests trait of com.amazonaws.dynamodb#DynamoDB_20120810.
@@ -6064,9 +6063,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6094,9 +6093,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6170,9 +6169,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6224,9 +6223,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb-fips.us-east-1.amazonaws.com"}},
@@ -6273,9 +6272,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb-fips.us-east-1.api.aws"}},
@@ -6365,9 +6364,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb.us-east-1.amazonaws.com"}},
@@ -6390,9 +6389,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb.us-east-1.amazonaws.com"}},
@@ -6451,9 +6450,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb.us-east-1.api.aws"}},
@@ -6500,9 +6499,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb-fips.us-east-1.amazonaws.com"}},
@@ -6549,9 +6548,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb-fips.us-east-1.api.aws"}},
@@ -6655,9 +6654,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6685,9 +6684,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6763,9 +6762,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6821,9 +6820,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6876,9 +6875,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws:dynamodb:us-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6937,9 +6936,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-cn:dynamodb:cn-north-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-cn:dynamodb:cn-north-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -6991,9 +6990,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-cn:dynamodb:cn-north-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-cn:dynamodb:cn-north-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb.cn-north-1.amazonaws.com.cn"}},
@@ -7050,9 +7049,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-cn:dynamodb:cn-north-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-cn:dynamodb:cn-north-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -7116,9 +7115,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-us-gov:dynamodb:us-gov-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-us-gov:dynamodb:us-gov-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -7172,9 +7171,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-us-gov:dynamodb:us-gov-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-us-gov:dynamodb:us-gov-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb.us-gov-east-1.amazonaws.com"}},
@@ -7233,9 +7232,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-us-gov:dynamodb:us-gov-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-us-gov:dynamodb:us-gov-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -7289,9 +7288,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-iso:dynamodb:us-iso-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-iso:dynamodb:us-iso-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb.us-iso-east-1.c2s.ic.gov"}},
@@ -7340,9 +7339,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-iso:dynamodb:us-iso-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-iso:dynamodb:us-iso-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {"endpoint": {"url": "https://dynamodb.us-iso-east-1.c2s.ic.gov"}},
@@ -7395,9 +7394,9 @@ CLIENT_CASES = [
         AsyncDynamoDBClient.batch_get_item,
         {
             "request_items": {
-                "arn:aws-iso:dynamodb:us-iso-east-1:333333333333:table/table_name": KeysAndAttributes(
-                    keys=[{"pk": AttributeValueS(value="value")}]
-                )
+                "arn:aws-iso:dynamodb:us-iso-east-1:333333333333:table/table_name": {
+                    "keys": [{"pk": {"s": "value"}}]
+                }
             }
         },
         {
@@ -7424,11 +7423,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://example.com"}},
@@ -7453,11 +7448,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7484,11 +7475,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"error": "Invalid Configuration: FIPS and custom endpoint are not supported"},
@@ -7513,11 +7500,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"error": "Invalid Configuration: FIPS and custom endpoint are not supported"},
@@ -7542,11 +7525,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://example.com"}},
@@ -7571,11 +7550,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7602,11 +7577,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"error": "Invalid Configuration: FIPS and custom endpoint are not supported"},
@@ -7631,11 +7602,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"error": "Invalid Configuration: FIPS and custom endpoint are not supported"},
@@ -7660,11 +7627,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://example.com"}},
@@ -7689,11 +7652,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7720,11 +7679,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"error": "Invalid Configuration: FIPS and custom endpoint are not supported"},
@@ -7749,11 +7704,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"error": "Invalid Configuration: FIPS and custom endpoint are not supported"},
@@ -7769,11 +7720,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7791,11 +7738,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7813,11 +7756,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7835,11 +7774,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://111111111111.ddb.us-east-1.api.aws"}},
@@ -7855,11 +7790,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7879,11 +7810,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7901,11 +7828,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7923,11 +7846,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7953,11 +7872,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -7994,11 +7909,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8035,11 +7946,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8069,11 +7976,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:not_an_account:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8090,11 +7993,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8118,11 +8017,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8151,11 +8046,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"error": "Credentials-sourced account ID parameter is invalid"},
@@ -8172,11 +8063,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8198,11 +8085,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:af-south-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8219,11 +8102,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:s3:us-east-1:222222222222:stream/testStream",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8240,11 +8119,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:s3:af-south-1:222222222222:stream/testStream",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8268,11 +8143,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8294,11 +8165,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8327,11 +8194,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb-fips.us-east-1.amazonaws.com"}},
@@ -8348,11 +8211,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb-fips.us-east-1.amazonaws.com"}},
@@ -8376,11 +8235,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb-fips.us-east-1.api.aws"}},
@@ -8397,11 +8252,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb-fips.us-east-1.api.aws"}},
@@ -8418,11 +8269,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8446,11 +8293,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8474,11 +8317,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8495,11 +8334,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8516,11 +8351,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:af-south-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8537,11 +8368,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:s3:us-east-1:222222222222:stream/testStream",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8558,11 +8385,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:s3:af-south-1:222222222222:stream/testStream",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.amazonaws.com"}},
@@ -8586,11 +8409,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.api.aws"}},
@@ -8607,11 +8426,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-east-1.api.aws"}},
@@ -8635,11 +8450,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb-fips.us-east-1.amazonaws.com"}},
@@ -8656,11 +8467,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb-fips.us-east-1.amazonaws.com"}},
@@ -8684,11 +8491,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb-fips.us-east-1.api.aws"}},
@@ -8705,11 +8508,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb-fips.us-east-1.api.aws"}},
@@ -8726,11 +8525,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8756,11 +8551,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8789,11 +8580,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"error": "Credentials-sourced account ID parameter is invalid"},
@@ -8810,11 +8597,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8836,11 +8619,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:af-south-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8859,11 +8638,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:s3:us-east-1:222222222222:stream/testStream",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8882,11 +8657,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:s3:af-south-1:222222222222:stream/testStream",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8912,11 +8683,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8938,11 +8705,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8971,11 +8734,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -8994,11 +8753,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9024,11 +8779,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9047,11 +8798,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws:dynamodb:us-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9077,11 +8824,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9110,11 +8853,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9136,11 +8875,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-cn:dynamodb:cn-north-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9169,11 +8904,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.cn-north-1.amazonaws.com.cn"}},
@@ -9190,11 +8921,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-cn:dynamodb:cn-north-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.cn-north-1.amazonaws.com.cn"}},
@@ -9218,11 +8945,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9244,11 +8967,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-cn:dynamodb:cn-north-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9277,11 +8996,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.cn-new-1.amazonaws.com.cn"}},
@@ -9305,11 +9020,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9331,11 +9042,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-us-gov:dynamodb:us-gov-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9364,11 +9071,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-gov-east-1.amazonaws.com"}},
@@ -9385,11 +9088,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-us-gov:dynamodb:us-gov-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-gov-east-1.amazonaws.com"}},
@@ -9413,11 +9112,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9439,11 +9134,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-us-gov:dynamodb:us-gov-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9472,11 +9163,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-gov-new-1.amazonaws.com"}},
@@ -9500,11 +9187,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-iso-east-1.c2s.ic.gov"}},
@@ -9521,11 +9204,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-iso:dynamodb:us-iso-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-iso-east-1.c2s.ic.gov"}},
@@ -9549,11 +9228,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-iso-east-1.c2s.ic.gov"}},
@@ -9570,11 +9245,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-iso:dynamodb:us-iso-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-iso-east-1.c2s.ic.gov"}},
@@ -9598,11 +9269,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9621,11 +9288,7 @@ CLIENT_CASES = [
         {
             "table_name": "arn:aws-iso:dynamodb:us-iso-east-1:222222222222:table/table_name",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {
@@ -9651,11 +9314,7 @@ CLIENT_CASES = [
         {
             "table_name": "test-table",
             "index_name": "test-index",
-            "search_vector": [
-                AttributeValueN(value="1.0"),
-                AttributeValueN(value="2.0"),
-                AttributeValueN(value="3.0"),
-            ],
+            "search_vector": [{"n": "1.0"}, {"n": "2.0"}, {"n": "3.0"}],
             "top_k": 10,
         },
         {"endpoint": {"url": "https://search-dynamodb.us-iso-new-1.c2s.ic.gov"}},

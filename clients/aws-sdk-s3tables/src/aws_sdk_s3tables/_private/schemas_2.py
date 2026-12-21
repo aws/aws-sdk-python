@@ -16,13 +16,12 @@ _sV = "smithy.api#enumValue"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _tARN = "tableARN"
-_smi = "smithy.api#required"
 _sQ = "smithy.api#httpQuery"
+_smi = "smithy.api#required"
 _smit = "smithy.api#output"
 _smith = "smithy.api#http"
 _me = "member"
 _tBARN = "tableBucketARN"
-_sL = "smithy.api#httpLabel"
 _n = "namespace"
 _na = "name"
 _k = "key"
@@ -271,7 +270,6 @@ _LTBI = "ListTableBucketsInput"
 _cLTBR = "com.amazonaws.s3tables#ListTableBucketsRequest"
 _mBa = "maxBuckets"
 _TBS = "TableBucketSummary"
-_TBSL = "TableBucketSummaryList"
 _LTBO = "ListTableBucketsOutput"
 _cLTBRo = "com.amazonaws.s3tables#ListTableBucketsResponse"
 _LTBi = "ListTableBuckets"
@@ -1209,7 +1207,7 @@ LIST_TABLE_BUCKETS_OUTPUT: StaticSchema = (
     _LTBO,
     {_sSI: _cLTBRo, _smit: None},
     (_tB, _cT),
-    ((lambda: TABLE_BUCKET_SUMMARY_LIST, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+    ((lambda: schemas.TABLE_BUCKET_SUMMARY_LIST, 1), (lambda: schemas.NEXT_TOKEN, 0)),
 )
 
 LIST_TABLE_BUCKETS: StaticOperationSchema = (
@@ -1244,13 +1242,4 @@ TABLE_BUCKET_SUMMARY: StaticSchema = (
         (lambda: schemas.TABLE_BUCKET_ID, 0),
         (lambda: schemas.TABLE_BUCKET_TYPE, 0),
     ),
-)
-
-TABLE_BUCKET_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _TBSL,
-    0,
-    (_me,),
-    ((TABLE_BUCKET_SUMMARY, 0),),
 )

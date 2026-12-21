@@ -28,7 +28,6 @@ _LMT = "LastModifiedTime"
 _ET = "ETag"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
 _sH = "smithy.api#httpHeader"
@@ -38,6 +37,7 @@ _Ce = "Certificate"
 _CTLP = "CertificateTransparencyLoggingPreference"
 _CR = "CallerReference"
 _L = "Location"
+_RT = "RestrictionType"
 _DC = "DistributionConfig"
 _Dis = "Distribution"
 _sP = "smithy.api#httpPayload"
@@ -47,6 +47,13 @@ _FCu = "FunctionConfig"
 _Stag = "Stage"
 _CTr = "CreatedTime"
 _DI = "DistributionId"
+_GRC = "GeoRestrictionCustomization"
+_Loc = "Locations"
+_CAT = "CustomizationActionType"
+_ov = "override"
+_dis = "disable"
+_WAC = "WebAclCustomization"
+_Ac = "Action"
 _Cu = "Customizations"
 _WA = "WebAcl"
 _GRe = "GeoRestrictions"
@@ -187,6 +194,33 @@ _CKVSO = "CreateKeyValueStoreOutput"
 _cCKVSRo = "com.amazonaws.cloudfront#CreateKeyValueStoreResult"
 _CKVS = "CreateKeyValueStore"
 
+GEO_RESTRICTION_CUSTOMIZATION: StaticSchema = (
+    18,
+    n0,
+    _GRC,
+    0,
+    (_RT, _Loc),
+    ((lambda: schemas.GEO_RESTRICTION_TYPE, 1), (lambda: schemas.LOCATION_LIST, 0)),
+)
+
+CUSTOMIZATION_ACTION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CAT,
+    0,
+    (_ov, _dis),
+    ((-1, {_sV: _ov}), (-1, {_sV: _dis})),
+)
+
+WEB_ACL_CUSTOMIZATION: StaticSchema = (
+    18,
+    n0,
+    _WAC,
+    0,
+    (_Ac, _Ar),
+    ((CUSTOMIZATION_ACTION_TYPE, 1), (lambda: schemas.STRING, 0)),
+)
+
 CUSTOMIZATIONS: StaticSchema = (
     18,
     n0,
@@ -194,9 +228,9 @@ CUSTOMIZATIONS: StaticSchema = (
     0,
     (_WA, _Ce, _GRe),
     (
-        (lambda: schemas.WEB_ACL_CUSTOMIZATION, 0),
+        (WEB_ACL_CUSTOMIZATION, 0),
         (lambda: schemas.CERTIFICATE, 0),
-        (lambda: schemas.GEO_RESTRICTION_CUSTOMIZATION, 0),
+        (GEO_RESTRICTION_CUSTOMIZATION, 0),
     ),
 )
 
@@ -363,7 +397,7 @@ CREATE_DISTRIBUTION_WITH_TAGS_INPUT: StaticSchema = (
     _CDWTI,
     {_sSI: _cCDWTR, _smit: None},
     (_DCWT,),
-    ((DISTRIBUTION_CONFIG_WITH_TAGS, {_sN: _DCWT, _smi: None, _sP: None}),),
+    ((DISTRIBUTION_CONFIG_WITH_TAGS, {_sN: _DCWT, _sP: None, _smi: None}),),
 )
 
 CREATE_DISTRIBUTION_WITH_TAGS_OUTPUT: StaticSchema = (
@@ -559,7 +593,7 @@ CREATE_FIELD_LEVEL_ENCRYPTION_CONFIG_INPUT: StaticSchema = (
     _CFLECI,
     {_sSI: _cCFLECR, _smit: None},
     (_FLEC,),
-    ((FIELD_LEVEL_ENCRYPTION_CONFIG, {_sN: _FLEC, _smi: None, _sP: None}),),
+    ((FIELD_LEVEL_ENCRYPTION_CONFIG, {_sN: _FLEC, _sP: None, _smi: None}),),
 )
 
 CREATE_FIELD_LEVEL_ENCRYPTION_CONFIG_OUTPUT: StaticSchema = (
@@ -721,7 +755,7 @@ CREATE_FIELD_LEVEL_ENCRYPTION_PROFILE_INPUT: StaticSchema = (
     _CFLEPI,
     {_sSI: _cCFLEPR, _smit: None},
     (_FLEPC,),
-    ((FIELD_LEVEL_ENCRYPTION_PROFILE_CONFIG, {_sN: _FLEPC, _smi: None, _sP: None}),),
+    ((FIELD_LEVEL_ENCRYPTION_PROFILE_CONFIG, {_sN: _FLEPC, _sP: None, _smi: None}),),
 )
 
 CREATE_FIELD_LEVEL_ENCRYPTION_PROFILE_OUTPUT: StaticSchema = (
@@ -959,7 +993,7 @@ CREATE_INVALIDATION_INPUT: StaticSchema = (
     (_DI, _IBn),
     (
         (lambda: schemas.STRING, 9),
-        (INVALIDATION_BATCH, {_sN: _IBn, _smi: None, _sP: None}),
+        (INVALIDATION_BATCH, {_sN: _IBn, _sP: None, _smi: None}),
     ),
 )
 
@@ -1029,7 +1063,7 @@ CREATE_INVALIDATION_FOR_DISTRIBUTION_TENANT_INPUT: StaticSchema = (
     (_Id, _IBn),
     (
         (lambda: schemas.STRING, 9),
-        (INVALIDATION_BATCH, {_sN: _IBn, _smi: None, _sP: None}),
+        (INVALIDATION_BATCH, {_sN: _IBn, _sP: None, _smi: None}),
     ),
 )
 
@@ -1092,7 +1126,7 @@ CREATE_KEY_GROUP_INPUT: StaticSchema = (
     _CKGI,
     {_sSI: _cCKGR, _smit: None},
     (_KGC,),
-    ((KEY_GROUP_CONFIG, {_sN: _KGC, _smi: None, _sP: None}),),
+    ((KEY_GROUP_CONFIG, {_sN: _KGC, _sP: None, _smi: None}),),
 )
 
 CREATE_KEY_GROUP_OUTPUT: StaticSchema = (

@@ -1,0 +1,30 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "06adc53400ccfa3186e8df61de5a5a10c84c56910507207b8daf1fb9aa11543c",
+    "pyproject.toml": "5fe0a2edbd052136ee492cdcdbb6b257d930f34f0f3f845d6b2fb742a9775d43",
+    "src/aws_sdk_amplify/__init__.py": "a4d8b45ff61ca3517a5147c4cb5eddcb89f45adf822ff4a9b3c4a58a96f38a1b",
+    "src/aws_sdk_amplify/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_amplify/_private/endpoints.py": "d06ad92c83dacd59fc608743765ba6a386184dddfd2c3a8e4d59d4a5c5f561a4",
+    "src/aws_sdk_amplify/_private/schemas.py": "7ca7276568eafb911bc292b0eb75e2528ab512f9f7a128e89c6a5ab8a9cf94d4",
+    "src/aws_sdk_amplify/_private/schemas_0.py": "9ffdd49339dfa3b130b11e58be552fb9a788a0a492fbb3e184b3db0866312037",
+    "src/aws_sdk_amplify/_private/schemas_1.py": "e8b9b2f1a7909a2b11c15a8087208bfe749d498edea8eb918ff71fb91903db94",
+    "src/aws_sdk_amplify/_private/schemas_2.py": "749b49e11628aab2a7ee5e42f81cd1082a384626b016b545ddd616a3a55c9b42",
+    "src/aws_sdk_amplify/aio/__init__.py": "e27b068bb34c1a65ac80e832af4028f1653b281e55ec44b262f00f70423e97e1",
+    "src/aws_sdk_amplify/aio/client.py": "13c1d509ad7679ed99a5dc14bcce9f6314fa07c774693f14533ec37bcfc90605",
+    "src/aws_sdk_amplify/aio/config.py": "f1e68f55471506b7406bbf042c4a475183964c801d42774f0a4c15eee27ad685",
+    "src/aws_sdk_amplify/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_amplify/client.py": "989736554dd77edc844622561bf05fcb654ff4f4d58ef6e719707960e1e1a5d2",
+    "src/aws_sdk_amplify/config.py": "b768d072947cd5aa61ab2bf9fed6f17c9ea19b8762ac083edd6cf53ad85cde0f",
+    "src/aws_sdk_amplify/models.py": "c2f6f370c9538ecd02e6df41f6766075498518c90de9b29ac94e661ebf132206",
+    "src/aws_sdk_amplify/models.pyi": "36efc426eeaae778ce73a2126028d8f2cca1a3cbd85fa4e41beae33b1ffacff5",
+    "src/aws_sdk_amplify/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "3b5addc4e4efbbd2ad664747faaf266810d8f0e62a254ac1e8317aaa4383df74",
+    "tests/test_endpoints.py": "a445be65ce9d022166d137a7a19fa54cc9cd1599d23f55a5e4ce1a7d07d94d49",
+    "tests/test_model_conformance.py": "fcc35bc4d811fe7049da207bb994a515ae66dce5b530d407639e0fbb1b64166b",
+    "tests/test_restjson_protocol.py": "599b1772e0d45f0fc1751f4a27825b17a9b0fe193e9f98b194b1ccc97fcc475b"
+  },
+  "version": 1
+}

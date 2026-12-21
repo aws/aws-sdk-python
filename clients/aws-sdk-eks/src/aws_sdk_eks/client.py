@@ -145,15 +145,13 @@ class EKSClient(AwsClient[EKSConfig]):
         certificate authority for your cluster, completing a CA rotation.
 
         When you activate a successor CA, Amazon EKS promotes it to be the
-        cluster's signer (its `signingStatus` becomes `IN_USE`) and the
-        outgoing CA is retired (`NOT_USED`). The outgoing CA remains in the
-        cluster's trust bundle but no longer signs certificates. The successor
-        CA you activate must already be present on the cluster and fully
-        distributed (its `distributionStatus` must be `COMPLETE`). This is an
-        asynchronous operation that returns an `update` object you can track
-        with
-        [`DescribeUpdate`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeUpdate.html)
-        .
+        cluster's signer (its `signingStatus` becomes `IN_USE`) and the outgoing
+        CA is retired (`NOT_USED`). The outgoing CA remains in the cluster's
+        trust bundle but no longer signs certificates. The successor CA you
+        activate must already be present on the cluster and fully distributed
+        (its `distributionStatus` must be `COMPLETE`). This is an asynchronous
+        operation that returns an `update` object you can track with
+        [`DescribeUpdate`](https://docs.aws.amazon.com/eks/latest/APIReference/API_DescribeUpdate.html).
 
         Before you activate the successor CA, make sure the worker nodes you
         manage and your external clients have been updated to trust it, so they
@@ -568,12 +566,12 @@ class EKSClient(AwsClient[EKSConfig]):
         A cluster certificate authority is the root of trust for your cluster's
         control plane. It signs the certificates that secure communication
         between the Kubernetes API server and its clients, and its public
-        certificate is distributed to your cluster's trust bundle so that
-        worker nodes and clients can verify the API server's identity. Each
-        cluster can have at most two certificate authorities at a time: the
-        outgoing CA that's currently signing (its `signingStatus` is `IN_USE`)
-        and one successor CA (`signingStatus` of `NOT_USED`) that you can later
-        activate to complete the rotation.
+        certificate is distributed to your cluster's trust bundle so that worker
+        nodes and clients can verify the API server's identity. Each cluster can
+        have at most two certificate authorities at a time: the outgoing CA
+        that's currently signing (its `signingStatus` is `IN_USE`) and one
+        successor CA (`signingStatus` of `NOT_USED`) that you can later activate
+        to complete the rotation.
 
         Appending a successor CA adds its public certificate to the cluster's
         trust bundle so that the cluster trusts both CAs simultaneously (the
@@ -583,8 +581,8 @@ class EKSClient(AwsClient[EKSConfig]):
         `distributionStatus`. The successor CA can't be activated until its
         `distributionStatus` is `COMPLETE`. To activate it as the cluster's
         signer, use
-        [`ActivateCertificateAuthority`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ActivateCertificateAuthority.html)
-        . This is an asynchronous operation that returns an `update` object. If
+        [`ActivateCertificateAuthority`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ActivateCertificateAuthority.html).
+        This is an asynchronous operation that returns an `update` object. If
         you don't append a successor CA yourself, Amazon EKS appends one
         automatically before the outgoing CA approaches expiration.
 
@@ -648,8 +646,8 @@ class EKSClient(AwsClient[EKSConfig]):
         flows).
 
         Amazon EKS nodes run in your Amazon Web Services account and connect to
-        your cluster's control plane over the Kubernetes API server endpoint
-        and a certificate file that is created for your cluster.
+        your cluster's control plane over the Kubernetes API server endpoint and
+        a certificate file that is created for your cluster.
 
         You can use the `endpointPublicAccess` and `endpointPrivateAccess`
         parameters to enable or disable public and private access to your
@@ -658,14 +656,16 @@ class EKSClient(AwsClient[EKSConfig]):
         address family depends on the value of the `ipFamily` for the cluster.
         For more information, see [Amazon EKS Cluster Endpoint Access
         Control](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-        in the Amazon EKS User Guide .
+        in the **Amazon EKS User Guide** .
 
         You can use the `logging` parameter to enable or disable exporting the
         Kubernetes control plane logs for your cluster to CloudWatch Logs. By
         default, cluster control plane logs aren't exported to CloudWatch Logs.
         For more information, see [Amazon EKS Cluster Control Plane
         Logs](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html)
-        in the Amazon EKS User Guide .
+        in the
+
+        **Amazon EKS User Guide** .
 
         Note:
             CloudWatch Logs ingestion, archive storage, and data scanning rates
@@ -867,8 +867,8 @@ class EKSClient(AwsClient[EKSConfig]):
         in the *Amazon EKS User Guide*.
 
         Note:
-            Windows AMI types are only supported for commercial Amazon Web Services
-            Regions that support Windows on Amazon EKS.
+            Windows AMI types are only supported for commercial Amazon Web
+            Services Regions that support Windows on Amazon EKS.
 
         Args:
             plugins:
@@ -933,7 +933,7 @@ class EKSClient(AwsClient[EKSConfig]):
         associations are eventually consistent, and may take several seconds to
         be effective after the initial API call returns successfully. You must
         design your applications to account for these potential delays. We
-        recommend that you don't include association create/updates in the
+        recommend that you don’t include association create/updates in the
         critical, high-availability code paths of your application. Instead,
         make changes in a separate initialization or setup routine that you run
         less frequently.
@@ -1033,8 +1033,8 @@ class EKSClient(AwsClient[EKSConfig]):
         """
         Deletes an Amazon EKS add-on.
 
-        When you remove an add-on, it's deleted from the cluster. You can
-        always manually start an add-on on the cluster using the Kubernetes API.
+        When you remove an add-on, it's deleted from the cluster. You can always
+        manually start an add-on on the cluster using the Kubernetes API.
 
         Args:
             plugins:
@@ -1131,14 +1131,13 @@ class EKSClient(AwsClient[EKSConfig]):
         Deleting a certificate authority removes its public certificate from the
         cluster's trust bundle. You can't delete the certificate authority
         that's currently signing certificates for the cluster (its
-        `signingStatus` is `IN_USE`) --- to remove the outgoing CA, first
-        activate the successor CA with
-        [`ActivateCertificateAuthority`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ActivateCertificateAuthority.html)
-        . Amazon EKS also protects a successor CA from deletion in certain cases
-        to keep a valid rotation path --- for example, a successor that Amazon
-        EKS appended can't be deleted while it's the only successor on the
-        cluster. This is an asynchronous operation that returns an `update`
-        object.
+        `signingStatus` is `IN_USE`) — to remove the outgoing CA, first activate
+        the successor CA with
+        [`ActivateCertificateAuthority`](https://docs.aws.amazon.com/eks/latest/APIReference/API_ActivateCertificateAuthority.html).
+        Amazon EKS also protects a successor CA from deletion in certain cases
+        to keep a valid rotation path — for example, a successor that Amazon EKS
+        appended can't be deleted while it's the only successor on the cluster.
+        This is an asynchronous operation that returns an `update` object.
 
         Args:
             plugins:
@@ -1939,8 +1938,8 @@ class EKSClient(AwsClient[EKSConfig]):
         cluster](https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html).
 
         Note:
-            The API server endpoint and certificate authority data aren't available
-            until the cluster reaches the `ACTIVE` state.
+            The API server endpoint and certificate authority data aren't
+            available until the cluster reaches the `ACTIVE` state.
 
         Args:
             plugins:
@@ -4109,11 +4108,9 @@ class EKSClient(AwsClient[EKSConfig]):
         - `UPGRADE_READINESS`: Amazon EKS identifies issues that could impact
           your ability to upgrade to new versions of Kubernetes. These are
           called upgrade insights.
-
         - `MISCONFIGURATION`: Amazon EKS identifies misconfiguration in your EKS
           Hybrid Nodes setup that could impair functionality of your cluster or
           workloads. These are called configuration insights.
-
         - `CA_ROTATION`: Amazon EKS identifies issues that could impact your
           ability to complete a cluster certificate authority (CA) rotation.
           These are called CA rotation insights.
@@ -4914,20 +4911,25 @@ class EKSClient(AwsClient[EKSConfig]):
           Kubernetes control plane logs for your cluster to CloudWatch Logs. By
           default, cluster control plane logs aren't exported to CloudWatch
           Logs. For more information, see [Amazon EKS Cluster control plane
-          logs](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html)
-          in the Amazon EKS User Guide .
+        logs](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html)
+          in the
+
+          **Amazon EKS User Guide** .
 
           Note:
-            CloudWatch Logs ingestion, archive storage, and data scanning rates
-            apply to exported control plane logs. For more information, see
-            [CloudWatch Pricing](http://aws.amazon.com/cloudwatch/pricing/).
+              CloudWatch Logs ingestion, archive storage, and data scanning
+              rates apply to exported control plane logs. For more information,
+              see [CloudWatch
+              Pricing](http://aws.amazon.com/cloudwatch/pricing/).
 
         - You can also use this API operation to enable or disable public and
           private access to your cluster's Kubernetes API server endpoint. By
           default, public access is enabled, and private access is disabled. For
           more information, see [Cluster API server
-          endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
-          in the Amazon EKS User Guide .
+        endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)
+          in the
+
+          **Amazon EKS User Guide** .
 
         - You can also use this API operation to choose different subnets and
           security groups for the cluster. You must specify at least two subnets
@@ -4935,8 +4937,10 @@ class EKSClient(AwsClient[EKSConfig]):
           the subnets are from, the subnets must be in the same VPC as the
           subnets that the cluster was created with. For more information about
           the VPC requirements, see
-          <https://docs.aws.amazon.com/eks/latest/userguide/network_reqs.html>
-          in the Amazon EKS User Guide .
+        [https://docs.aws.amazon.com/eks/latest/userguide/network_reqs.html](https://docs.aws.amazon.com/eks/latest/userguide/network_reqs.html)
+          in the
+
+          **Amazon EKS User Guide** .
 
         - You can also use this API operation to enable or disable ARC zonal
           shift. If zonal shift is enabled, Amazon Web Services configures zonal
@@ -4947,7 +4951,8 @@ class EKSClient(AwsClient[EKSConfig]):
           configuration, use the `remoteNetworkConfig` key with an object
           containing both subkeys with empty arrays for each. Here is an inline
           example:
-          `"remoteNetworkConfig": { "remoteNodeNetworks": [], "remotePodNetworks": [] }`.
+          `\"remoteNetworkConfig\": { \"remoteNodeNetworks\": [],
+        \"remotePodNetworks\": [] }`.
 
         Cluster updates are asynchronous, and they should finish within a few
         minutes. During an update, the cluster status moves to `UPDATING` (this
@@ -5007,8 +5012,8 @@ class EKSClient(AwsClient[EKSConfig]):
         (either `Failed` or `Successful`), the cluster status moves to `Active`.
 
         If your cluster has managed node groups attached to it, all of your node
-        groups' Kubernetes versions must match the cluster's Kubernetes
-        version in order to update the cluster to a new Kubernetes version.
+        groups' Kubernetes versions must match the cluster's Kubernetes version
+        in order to update the cluster to a new Kubernetes version.
 
         Args:
             plugins:
@@ -5229,7 +5234,7 @@ class EKSClient(AwsClient[EKSConfig]):
         associations are eventually consistent, and may take several seconds to
         be effective after the initial API call returns successfully. You must
         design your applications to account for these potential delays. We
-        recommend that you don't include association create/updates in the
+        recommend that you don’t include association create/updates in the
         critical, high-availability code paths of your application. Instead,
         make changes in a separate initialization or setup routine that you run
         less frequently.

@@ -39,7 +39,6 @@ _cAPKR = "com.amazonaws.customerprofiles#AddProfileKeyRequest"
 _smi = "smithy.api#input"
 _PI = "ProfileId"
 _DN = "DomainName"
-_sL = "smithy.api#httpLabel"
 _APKO = "AddProfileKeyOutput"
 _cAPKRo = "com.amazonaws.customerprofiles#AddProfileKeyResponse"
 _smit = "smithy.api#output"
@@ -51,7 +50,6 @@ _TE = "ThrottlingException"
 _APKd = "AddProfileKey"
 _smith = "smithy.api#http"
 _A = "Address"
-_smithy = "smithy.api#sensitive"
 _Ad = "Address1"
 _Add = "Address2"
 _Addr = "Address3"
@@ -257,8 +255,7 @@ _LC = "LIST_CONTAINS"
 _LCA = "LIST_CONTAINS_ALL"
 _ADtt = "AttributeDimension"
 _FDT = "FilterDimensionType"
-_VL = "ValueList"
-_FAD = "FilterAttributeDimension"
+_aR = "awsRegion"
 _ID = "IntentDomain"
 _DEFAULT = "DEFAULT"
 _eDI = "expirationDaysInteger"
@@ -1264,16 +1261,7 @@ FILTER_DIMENSION_TYPE: StaticSchema = (
     ),
 )
 
-VALUE_LIST: StaticSchema = (16, n0, _VL, 0, (_me,), ((STRING1_TO255, 0),))
-
-FILTER_ATTRIBUTE_DIMENSION: StaticSchema = (
-    18,
-    n0,
-    _FAD,
-    0,
-    (_DT, _V),
-    ((FILTER_DIMENSION_TYPE, 1), (VALUE_LIST, 1)),
-)
+AWS_REGION: StaticSchema = (3, n0, _aR, 0)
 
 INTENT_DOMAIN: StaticSchema = (14, n0, _ID, 0, (_DEFAULT,), ((-1, {_sV: _DEFAULT}),))
 

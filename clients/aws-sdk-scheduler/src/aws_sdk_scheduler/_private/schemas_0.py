@@ -13,12 +13,10 @@ _s = "smithy.api#error"
 _se = "server"
 _sE = "smithy.api#httpError"
 _M = "Message"
-_sm = "smithy.api#required"
 _TRA = "TagResourceArn"
 _LTFRI = "ListTagsForResourceInput"
 _smi = "smithy.api#input"
 _RA = "ResourceArn"
-_sL = "smithy.api#httpLabel"
 _TK = "TagKey"
 _TV = "TagValue"
 _T = "Tag"
@@ -118,8 +116,6 @@ _SMPPa = "SageMakerPipelineParameters"
 _PPL = "PipelineParameterList"
 _MGI = "MessageGroupId"
 _SP = "SqsParameters"
-_Tar = "Target"
-_I = "Input"
 
 ACTION_AFTER_COMPLETION: StaticSchema = (3, n0, _AAC, 0)
 
@@ -485,25 +481,3 @@ SAGE_MAKER_PIPELINE_PARAMETERS: StaticSchema = (
 MESSAGE_GROUP_ID: StaticSchema = (3, n0, _MGI, 0)
 
 SQS_PARAMETERS: StaticSchema = (18, n0, _SP, 0, (_MGI,), ((MESSAGE_GROUP_ID, 0),))
-
-TARGET: StaticSchema = (
-    18,
-    n0,
-    _Tar,
-    0,
-    (_A, _RAo, _DLC, _RP, _I, _EP, _EBP, _EBPEVP, _EBPREP, _KP, _SMPPa, _SP),
-    (
-        (TARGET_ARN, 1),
-        (ROLE_ARN, 1),
-        (DEAD_LETTER_CONFIG, 0),
-        (RETRY_POLICY, 0),
-        (TARGET_INPUT, 0),
-        (ECS_PARAMETERS, 0),
-        (EVENT_BRIDGE_PARAMETERS, 0),
-        (EVENT_BRIDGE_PUT_EVENTS_V2_PARAMETERS, 0),
-        (EVENT_BRIDGE_PUT_RAW_EVENTS_PARAMETERS, 0),
-        (KINESIS_PARAMETERS, 0),
-        (SAGE_MAKER_PIPELINE_PARAMETERS, 0),
-        (SQS_PARAMETERS, 0),
-    ),
-)

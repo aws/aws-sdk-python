@@ -20,7 +20,6 @@ _e = "error"
 _r = "reason"
 _ed = "error_description"
 _AT = "AccessToken"
-_sm = "smithy.api#sensitive"
 _ATr = "ArnType"
 _A = "Assertion"
 _AC = "AuthCode"
@@ -43,7 +42,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cCTR = "com.amazonaws.ssooidc#CreateTokenRequest"
 _smi = "smithy.api#input"
 _cI = "clientId"
-_smit = "smithy.api#required"
 _cS = "clientSecret"
 _gT = "grantType"
 _dC = "deviceCode"
@@ -138,8 +136,7 @@ _vUC = "verificationUriComplete"
 _i = "interval"
 _SDA = "StartDeviceAuthorization"
 _AWSSSOOIDCS = "AWSSSOOIDCService"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 ERROR: StaticSchema = (3, n0, _E, 0)
@@ -582,8 +579,7 @@ AWSSSOOIDC_SERVICE: StaticSchema = (
     n0,
     _AWSSSOOIDCS,
     {
-        _aw: MappingProxyType({"name": "sso-oauth"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "SSO OIDC",
                 "arnNamespace": "sso-oauth",

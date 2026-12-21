@@ -12,7 +12,6 @@ _DI = "DetectorId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _sm = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
 _smi = "smithy.api#output"
@@ -170,6 +169,7 @@ _DRCS = "DetectionRuleConfigurationStatus"
 _PROCESSING = "PROCESSING"
 _EQUALS = "EQUALS"
 _SEVERITY = "SEVERITY"
+_DRFV = "DetectionRuleFilterValue"
 _DRFVe = "DetectionRuleFilterValues"
 _DRF = "DetectionRuleFilter"
 _cond = "condition"
@@ -454,13 +454,15 @@ DETECTION_RULE_CONFIGURATION_STATUS: StaticSchema = (
     ((-1, {_sV: _ACTIVE}), (-1, {_sV: _PROCESSING}), (-1, {_sV: _FAILED})),
 )
 
+DETECTION_RULE_FILTER_VALUE: StaticSchema = (3, n0, _DRFV, 0)
+
 DETECTION_RULE_FILTER_VALUES: StaticSchema = (
     16,
     n0,
     _DRFVe,
     0,
     (_me,),
-    ((lambda: schemas.DETECTION_RULE_FILTER_VALUE, 0),),
+    ((DETECTION_RULE_FILTER_VALUE, 0),),
 )
 
 DETECTION_RULE_FILTER: StaticSchema = (

@@ -100,60 +100,44 @@ class AddIpRoutesInput(_SerdeShape):
     update_security_group_for_directory_controllers: bool | None = ...
     """
     If set to true, updates the inbound and outbound rules of the security
-    group that has the description: \"Amazon Web Services created security
-    group for *directory ID* directory controllers.\" Following are the new
+    group that has the description: "Amazon Web Services created security
+    group for *directory ID* directory controllers." Following are the new
     rules:
 
     Inbound:
 
     - Type: Custom UDP Rule, Protocol: UDP, Range: 88, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 123, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 138, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 389, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 464, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 445, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 88, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 135, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 445, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 464, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 636, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 1024-65535, Source:
       Managed Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 3268-33269, Source:
       Managed Microsoft AD VPC IPv4 CIDR
-
     - Type: DNS (UDP), Protocol: UDP, Range: 53, Source: Managed Microsoft
       AD VPC IPv4 CIDR
-
     - Type: DNS (TCP), Protocol: TCP, Range: 53, Source: Managed Microsoft
       AD VPC IPv4 CIDR
-
     - Type: LDAP, Protocol: TCP, Range: 389, Source: Managed Microsoft AD
       VPC IPv4 CIDR
-
     - Type: All ICMP, Protocol: All, Range: N/A, Source: Managed Microsoft
       AD VPC IPv4 CIDR
 
@@ -179,60 +163,44 @@ class AddIpRoutesInputDict(TypedDict, total=False):
     update_security_group_for_directory_controllers: bool | None
     """
     If set to true, updates the inbound and outbound rules of the security
-    group that has the description: \"Amazon Web Services created security
-    group for *directory ID* directory controllers.\" Following are the new
+    group that has the description: "Amazon Web Services created security
+    group for *directory ID* directory controllers." Following are the new
     rules:
 
     Inbound:
 
     - Type: Custom UDP Rule, Protocol: UDP, Range: 88, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 123, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 138, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 389, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 464, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom UDP Rule, Protocol: UDP, Range: 445, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 88, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 135, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 445, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 464, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 636, Source: Managed
       Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 1024-65535, Source:
       Managed Microsoft AD VPC IPv4 CIDR
-
     - Type: Custom TCP Rule, Protocol: TCP, Range: 3268-33269, Source:
       Managed Microsoft AD VPC IPv4 CIDR
-
     - Type: DNS (UDP), Protocol: UDP, Range: 53, Source: Managed Microsoft
       AD VPC IPv4 CIDR
-
     - Type: DNS (TCP), Protocol: TCP, Range: 53, Source: Managed Microsoft
       AD VPC IPv4 CIDR
-
     - Type: LDAP, Protocol: TCP, Range: 389, Source: Managed Microsoft AD
       VPC IPv4 CIDR
-
     - Type: All ICMP, Protocol: All, Range: N/A, Source: Managed Microsoft
       AD VPC IPv4 CIDR
 
@@ -1128,20 +1096,16 @@ class CreateDirectoryInput(_SerdeShape):
     The regex pattern for this string is made up of the following
     conditions:
 
-    - Length (?=^.{8,64}$) -- Must be between 8 and 64 characters
+    - Length (?=^.{8,64}$) – Must be between 8 and 64 characters
 
     AND any 3 of the following password complexity rules required by Active
     Directory:
 
-    - Numbers and upper case and lowercase
-      (?=.*\\d)(?=.*[A-Z])(?=.*[a-z])
-
+    - Numbers and upper case and lowercase (?=.*\\d)(?=.*[A-Z])(?=.*[a-z])
     - Numbers and special characters and lower case
       (?=.*\\d)(?=.*[^A-Za-z0-9\\s])(?=.*[a-z])
-
     - Special characters and upper case and lower case
       (?=.*[^A-Za-z0-9\\s])(?=.*[A-Z])(?=.*[a-z])
-
     - Numbers and upper case and special characters
       (?=.*\\d)(?=.*[A-Z])(?=.*[^A-Za-z0-9\\s])
 
@@ -1186,20 +1150,16 @@ class CreateDirectoryInputDict(TypedDict, total=False):
     The regex pattern for this string is made up of the following
     conditions:
 
-    - Length (?=^.{8,64}$) -- Must be between 8 and 64 characters
+    - Length (?=^.{8,64}$) – Must be between 8 and 64 characters
 
     AND any 3 of the following password complexity rules required by Active
     Directory:
 
-    - Numbers and upper case and lowercase
-      (?=.*\\d)(?=.*[A-Z])(?=.*[a-z])
-
+    - Numbers and upper case and lowercase (?=.*\\d)(?=.*[A-Z])(?=.*[a-z])
     - Numbers and special characters and lower case
       (?=.*\\d)(?=.*[^A-Za-z0-9\\s])(?=.*[a-z])
-
     - Special characters and upper case and lower case
       (?=.*[^A-Za-z0-9\\s])(?=.*[A-Z])(?=.*[a-z])
-
     - Numbers and upper case and special characters
       (?=.*\\d)(?=.*[A-Z])(?=.*[^A-Za-z0-9\\s])
 
@@ -1361,8 +1321,8 @@ class CreateMicrosoftADInput(_SerdeShape):
     """
     short_name: str | None = ...
     """
-    The NetBIOS name for your domain, such as `CORP`. If you don't specify
-    a NetBIOS name, it will default to the first part of your directory DNS.
+    The NetBIOS name for your domain, such as `CORP`. If you don't specify a
+    NetBIOS name, it will default to the first part of your directory DNS.
     For example, `CORP` for the directory DNS `corp.example.com`.
     """
     password: str | None = ...
@@ -1407,8 +1367,8 @@ class CreateMicrosoftADInputDict(TypedDict, total=False):
     """
     short_name: str | None
     """
-    The NetBIOS name for your domain, such as `CORP`. If you don't specify
-    a NetBIOS name, it will default to the first part of your directory DNS.
+    The NetBIOS name for your domain, such as `CORP`. If you don't specify a
+    NetBIOS name, it will default to the first part of your directory DNS.
     For example, `CORP` for the directory DNS `corp.example.com`.
     """
     password: Required[str]
@@ -1916,17 +1876,12 @@ class DescribeCAEnrollmentPolicyOutput(_SerdeShape):
     Valid values:
 
     - `IN_PROGRESS` - The policy is being activated T
-
     - `SUCCESS` - The policy is active and automatic certificate enrollment
       is operational
-
     - `FAILED` - The policy activation or deactivation failed
-
     - `DISABLING` - The policy is being deactivated
-
     - `DISABLED` - The policy is inactive and automatic certificate
       enrollment is not available
-
     - `IMPAIRED` - Network connectivity is impaired.
     """
     last_updated_date_time: datetime | None = ...
@@ -2875,9 +2830,7 @@ class DirectoryConnectSettings(_SerdeShape):
     permissions:
 
     - Read users and groups
-
     - Create computer objects
-
     - Join computers to the domain
     """
 
@@ -2908,9 +2861,7 @@ class DirectoryConnectSettingsDict(TypedDict, total=False):
     permissions:
 
     - Read users and groups
-
     - Create computer objects
-
     - Join computers to the domain
     """
 
@@ -2954,9 +2905,9 @@ class DirectoryDescription(_SerdeShape):
     """
     access_url: str | None = ...
     """
-    The access URL for the directory, such as
-    `http://``<alias>`{=html}`.awsapps.com`. If no alias exists,
-    `<alias>`{=html} is the directory identifier, such as `d-XXXXXXXXXX`.
+    The access URL for the directory, such as `http://<alias>.awsapps.com`.
+    If no alias exists, `<alias>` is the directory identifier, such as
+    `d-XXXXXXXXXX`.
     """
     description: str | None = ...
     """The description for the directory."""
@@ -3554,7 +3505,7 @@ class EnableCAEnrollmentPolicyInput(_SerdeShape):
     connector must be properly configured and accessible from the directory.
 
     The ARN format is:
-    `arn:aws:pca-connector-ad:`*`region`*`:`*`account-id`*`:connector/`*`connector-id`*` `
+    `arn:aws:pca-connector-ad:region:account-id:connector/connector-id `
     """
 
 class EnableCAEnrollmentPolicyInputDict(TypedDict, total=False):
@@ -3572,7 +3523,7 @@ class EnableCAEnrollmentPolicyInputDict(TypedDict, total=False):
     connector must be properly configured and accessible from the directory.
 
     The ARN format is:
-    `arn:aws:pca-connector-ad:`*`region`*`:`*`account-id`*`:connector/`*`connector-id`*` `
+    `arn:aws:pca-connector-ad:region:account-id:connector/connector-id `
     """
 
 @dataclass(kw_only=True)
@@ -3905,7 +3856,9 @@ class HybridAdministratorAccountUpdate(_SerdeShape):
     user, and enables hybrid domain controllers to join the managed AD
     domain. For example:
 
-    ` {"customerAdAdminDomainUsername":"carlos_salazar","customerAdAdminDomainPassword":"ExamplePassword123!"}. `
+    `
+    {"customerAdAdminDomainUsername":"carlos_salazar","customerAdAdminDomainPassword":"ExamplePassword123!"}.
+    `
     """
 
 class HybridAdministratorAccountUpdateDict(TypedDict, total=False):
@@ -3918,7 +3871,9 @@ class HybridAdministratorAccountUpdateDict(TypedDict, total=False):
     user, and enables hybrid domain controllers to join the managed AD
     domain. For example:
 
-    ` {"customerAdAdminDomainUsername":"carlos_salazar","customerAdAdminDomainPassword":"ExamplePassword123!"}. `
+    `
+    {"customerAdAdminDomainUsername":"carlos_salazar","customerAdAdminDomainPassword":"ExamplePassword123!"}.
+    `
     """
 
 @dataclass(kw_only=True)
@@ -4710,9 +4665,9 @@ class OwnerDirectoryDescription(_SerdeShape):
     account_id: str | None = ...
     """Identifier of the directory owner account."""
     dns_ip_addrs: list[str] | None = ...
-    """IP address of the directory's domain controllers."""
+    """IP address of the directory’s domain controllers."""
     dns_ipv6_addrs: list[str] | None = ...
-    """IPv6 addresses of the directory's domain controllers."""
+    """IPv6 addresses of the directory’s domain controllers."""
     vpc_settings: DirectoryVpcSettingsDescription | None = ...
     """Information about the VPC settings for the directory."""
     radius_settings: RadiusSettings | None = ...
@@ -5620,8 +5575,8 @@ class StartSchemaExtensionInput(_SerdeShape):
     """
     The LDIF file represented as a string. To construct the LdifContent
     string, precede each line as it would be formatted in an ldif file with
-    \\n. See the example request below for more details. The file size can
-    be no larger than 1MB.
+    \\n. See the example request below for more details. The file size can be
+    no larger than 1MB.
     """
     description: str | None = ...
     """A description of the schema extension."""
@@ -5643,8 +5598,8 @@ class StartSchemaExtensionInputDict(TypedDict, total=False):
     """
     The LDIF file represented as a string. To construct the LdifContent
     string, precede each line as it would be formatted in an ldif file with
-    \\n. See the example request below for more details. The file size can
-    be no larger than 1MB.
+    \\n. See the example request below for more details. The file size can be
+    no larger than 1MB.
     """
     description: Required[str]
     """A description of the schema extension."""

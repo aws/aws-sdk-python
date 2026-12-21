@@ -10,17 +10,12 @@ from . import schemas
 n0 = "com.amazonaws.iam"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
 _sV = "smithy.api#enumValue"
-_SN = "ServiceName"
-_SNe = "ServiceNamespace"
-_TAE = "TotalAuthenticatedEntities"
 _ADc = "AccessDetails"
 _me = "member"
 _UN = "UserName"
-_S = "Status"
 _CD = "CreateDate"
 _M = "Message"
 _k = "key"
@@ -30,7 +25,6 @@ _P = "Policy"
 _K = "Key"
 _Va = "Value"
 _Ro = "Role"
-_Pa = "Path"
 _RN = "RoleName"
 _Ar = "Arn"
 _D = "Description"
@@ -38,6 +32,7 @@ _MSD = "MaxSessionDuration"
 _Ta = "Tags"
 _OIDCPA = "OpenIDConnectProviderArn"
 _IPN = "InstanceProfileName"
+_GN = "GroupName"
 _PN = "PolicyName"
 _PA = "PolicyArn"
 _smithy = "smithy.api#default"
@@ -58,10 +53,7 @@ _AEM = "AssertionEncryptionMode"
 _SAMLPA = "SAMLProviderArn"
 _SNer = "SerialNumber"
 _EDn = "EnableDate"
-_sCNT = "serverCertificateNameType"
 _SCN = "ServerCertificateName"
-_cIT = "certificateIdType"
-_CI = "CertificateId"
 _II = "IssuerIdentifier"
 _JI = "JobId"
 _MI = "MaxItems"
@@ -69,6 +61,11 @@ _Ma = "Marker"
 _ITs = "IsTruncated"
 _IP_ = "IN_PROGRESS"
 _FAILED = "FAILED"
+_GGPI = "GetGroupPolicyInput"
+_cGGPR = "com.amazonaws.iam#GetGroupPolicyRequest"
+_GGPO = "GetGroupPolicyOutput"
+_cGGPRo = "com.amazonaws.iam#GetGroupPolicyResponse"
+_GGP = "GetGroupPolicy"
 _lT = "localeType"
 _GHRSI = "GetHumanReadableSummaryInput"
 _cGHRSR = "com.amazonaws.iam#GetHumanReadableSummaryRequest"
@@ -235,12 +232,7 @@ _PKL = "PrivateKeyList"
 _GSAMLP = "GetSAMLProvider"
 _GSCI = "GetServerCertificateInput"
 _cGSCR = "com.amazonaws.iam#GetServerCertificateRequest"
-_cBT = "certificateBodyType"
-_cCT = "certificateChainType"
 _SCM = "ServerCertificateMetadata"
-_SCI = "ServerCertificateId"
-_UDp = "UploadDate"
-_Ex = "Expiration"
 _SCe = "ServerCertificate"
 _CB = "CertificateBody"
 _CC = "CertificateChain"
@@ -255,21 +247,47 @@ _LAE = "LastAccessedEntity"
 _LATa = "LastAccessedTime"
 _LAR = "LastAccessedRegion"
 _TALAr = "TrackedActionsLastAccessed"
-_SLA = "ServiceLastAccessed"
-_LA = "LastAuthenticated"
-_LAEa = "LastAuthenticatedEntity"
-_LARa = "LastAuthenticatedRegion"
 _SLAe = "ServicesLastAccessed"
 _GSLADOe = "GetServiceLastAccessedDetailsOutput"
 _cGSLADRoma = "com.amazonaws.iam#GetServiceLastAccessedDetailsResponse"
 _JT = "JobType"
 _Er = "Error"
 _GSLADe = "GetServiceLastAccessedDetails"
-_SCi = "SigningCertificate"
 
-SERVER_CERTIFICATE_NAME_TYPE: StaticSchema = (3, n0, _sCNT, 0)
+GET_GROUP_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GGPI,
+    {_sSI: _cGGPR, _s: None},
+    (_GN, _PN),
+    ((lambda: schemas.GROUP_NAME_TYPE, 1), (lambda: schemas.POLICY_NAME_TYPE, 1)),
+)
 
-CERTIFICATE_ID_TYPE: StaticSchema = (3, n0, _cIT, 0)
+GET_GROUP_POLICY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GGPO,
+    {_sSI: _cGGPRo, _smi: None},
+    (_GN, _PN, _PD),
+    (
+        (lambda: schemas.GROUP_NAME_TYPE, 1),
+        (lambda: schemas.POLICY_NAME_TYPE, 1),
+        (lambda: schemas.POLICY_DOCUMENT_TYPE, 1),
+    ),
+)
+
+GET_GROUP_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _GGP,
+    0,
+    GET_GROUP_POLICY_INPUT,
+    GET_GROUP_POLICY_OUTPUT,
+    (
+        lambda: schemas.NO_SUCH_ENTITY_EXCEPTION,
+        lambda: schemas.SERVICE_FAILURE_EXCEPTION,
+    ),
+)
 
 LOCALE_TYPE: StaticSchema = (3, n0, _lT, 0)
 
@@ -1068,7 +1086,7 @@ GET_SERVER_CERTIFICATE_INPUT: StaticSchema = (
     _GSCI,
     {_sSI: _cGSCR, _s: None},
     (_SCN,),
-    ((SERVER_CERTIFICATE_NAME_TYPE, 1),),
+    ((lambda: schemas.SERVER_CERTIFICATE_NAME_TYPE, 1),),
 )
 
 GET_SERVER_CERTIFICATE_OUTPUT: StaticSchema = (
@@ -1093,26 +1111,6 @@ GET_SERVER_CERTIFICATE: StaticOperationSchema = (
     ),
 )
 
-CERTIFICATE_BODY_TYPE: StaticSchema = (3, n0, _cBT, 0)
-
-CERTIFICATE_CHAIN_TYPE: StaticSchema = (3, n0, _cCT, 0)
-
-SERVER_CERTIFICATE_METADATA: StaticSchema = (
-    18,
-    n0,
-    _SCM,
-    0,
-    (_Pa, _SCN, _SCI, _Ar, _UDp, _Ex),
-    (
-        (lambda: schemas.PATH_TYPE, 1),
-        (SERVER_CERTIFICATE_NAME_TYPE, 1),
-        (lambda: schemas.ID_TYPE, 1),
-        (lambda: schemas.ARN_TYPE, 1),
-        (lambda: schemas.DATE_TYPE, 0),
-        (lambda: schemas.DATE_TYPE, 0),
-    ),
-)
-
 SERVER_CERTIFICATE: StaticSchema = (
     18,
     n0,
@@ -1120,9 +1118,9 @@ SERVER_CERTIFICATE: StaticSchema = (
     0,
     (_SCM, _CB, _CC, _Ta),
     (
-        (SERVER_CERTIFICATE_METADATA, 1),
-        (CERTIFICATE_BODY_TYPE, 1),
-        (CERTIFICATE_CHAIN_TYPE, 0),
+        (lambda: schemas.SERVER_CERTIFICATE_METADATA, 1),
+        (lambda: schemas.CERTIFICATE_BODY_TYPE, 1),
+        (lambda: schemas.CERTIFICATE_CHAIN_TYPE, 0),
         (lambda: schemas.TAG_LIST_TYPE, 0),
     ),
 )
@@ -1189,36 +1187,4 @@ TRACKED_ACTIONS_LAST_ACCESSED: StaticSchema = (
     0,
     (_me,),
     ((TRACKED_ACTION_LAST_ACCESSED, 0),),
-)
-
-SERVICE_LAST_ACCESSED: StaticSchema = (
-    18,
-    n0,
-    _SLA,
-    0,
-    (_SN, _LA, _SNe, _LAEa, _LARa, _TAE, _TALAr),
-    (
-        (lambda: schemas.SERVICE_NAME_TYPE, 1),
-        (lambda: schemas.DATE_TYPE, 0),
-        (lambda: schemas.SERVICE_NAMESPACE_TYPE, 1),
-        (lambda: schemas.ARN_TYPE, 0),
-        (lambda: schemas.STRING_TYPE, 0),
-        (lambda: schemas.INTEGER_TYPE, 0),
-        (TRACKED_ACTIONS_LAST_ACCESSED, 0),
-    ),
-)
-
-SIGNING_CERTIFICATE: StaticSchema = (
-    18,
-    n0,
-    _SCi,
-    0,
-    (_UN, _CI, _CB, _S, _UDp),
-    (
-        (lambda: schemas.USER_NAME_TYPE, 1),
-        (CERTIFICATE_ID_TYPE, 1),
-        (CERTIFICATE_BODY_TYPE, 1),
-        (lambda: schemas.STATUS_TYPE, 1),
-        (lambda: schemas.DATE_TYPE, 0),
-    ),
 )

@@ -12,6 +12,12 @@ _s = "smithy.api#required"
 _me = "member"
 _RA = "RoleArn"
 _S = "Status"
+_FAILED = "FAILED"
+_F = "Failed"
+_STOPPING = "STOPPING"
+_Sto = "Stopping"
+_STOPPED = "STOPPED"
+_Stop = "Stopped"
 _CT = "CreationTime"
 _LMT = "LastModifiedTime"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -31,6 +37,9 @@ _ATp = "AppType"
 _DI = "DomainId"
 _SLCA = "StudioLifecycleConfigArn"
 _SN = "SpaceName"
+_Suc = "Succeeded"
+_STARTING = "STARTING"
+_Star = "Starting"
 _STATUS = "STATUS"
 _ASCENDING = "ASCENDING"
 _As = "Ascending"
@@ -45,6 +54,7 @@ _STt = "StartTime"
 _IUIC = "InUseInstanceCount"
 _SM = "StatusMessage"
 _SNt = "StepName"
+_SUCCEEDED = "SUCCEEDED"
 _PIroj = "ProjectId"
 _PJN = "ProcessingJobName"
 _SSS = "SpaceStorageSettings"
@@ -78,6 +88,8 @@ _TJAr = "TransformJobArn"
 _CCur = "CurrencyCode"
 _TJS = "TrainingJobStatus"
 _TET = "TrainingEndTime"
+_EXECUTING = "EXECUTING"
+_Exe = "Executing"
 _SSe = "SecondaryStatus"
 _PVI = "PipelineVersionId"
 _PVD = "PipelineVersionDescription"
@@ -267,8 +279,28 @@ _TJSrans = "TransformJobSummaries"
 _LTJOi = "ListTransformJobsOutput"
 _cLTJRoma = "com.amazonaws.sagemaker#ListTransformJobsResponse"
 _LTJi = "ListTransformJobs"
-_TCKri = "TrialComponentKey256"
-_LTCK = "ListTrialComponentKey256"
+
+STEP_DESCRIPTION: StaticSchema = (3, n0, _SDte, 0)
+
+STEP_DISPLAY_NAME: StaticSchema = (3, n0, _SDNt, 0)
+
+STEP_NAME: StaticSchema = (3, n0, _SNt, 0)
+
+STEP_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SSte,
+    0,
+    (_STARTING, _EXECUTING, _STOPPING, _STOPPED, _FAILED, _SUCCEEDED),
+    (
+        (-1, {_sV: _Star}),
+        (-1, {_sV: _Exe}),
+        (-1, {_sV: _Sto}),
+        (-1, {_sV: _Stop}),
+        (-1, {_sV: _F}),
+        (-1, {_sV: _Suc}),
+    ),
+)
 
 PIPELINE_EXECUTION_STEP: StaticSchema = (
     18,
@@ -277,12 +309,12 @@ PIPELINE_EXECUTION_STEP: StaticSchema = (
     0,
     (_SNt, _SDNt, _SDte, _STt, _ETn, _SSte, _CHR, _FR, _Meta, _ACtt, _SER, _ICt),
     (
-        (lambda: schemas.STEP_NAME, 0),
-        (lambda: schemas.STEP_DISPLAY_NAME, 0),
-        (lambda: schemas.STEP_DESCRIPTION, 0),
+        (STEP_NAME, 0),
+        (STEP_DISPLAY_NAME, 0),
+        (STEP_DESCRIPTION, 0),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.STEP_STATUS, 0),
+        (STEP_STATUS, 0),
         (lambda: schemas.CACHE_HIT_RESULT, 0),
         (lambda: schemas.FAILURE_REASON, 0),
         (lambda: schemas.PIPELINE_EXECUTION_STEP_METADATA, 0),
@@ -1350,7 +1382,7 @@ LIST_TRANSFORM_JOBS_OUTPUT: StaticSchema = (
     {_sSI: _cLTJRoma, _smi: None},
     (_TJSrans, _NTe),
     (
-        (lambda: TRANSFORM_JOB_SUMMARIES, {_sO: None, _s: None}),
+        (lambda: schemas.TRANSFORM_JOB_SUMMARIES, {_sO: None, _s: None}),
         (lambda: schemas.NEXT_TOKEN, 0),
     ),
 )
@@ -1380,24 +1412,4 @@ TRANSFORM_JOB_SUMMARY: StaticSchema = (
         (lambda: schemas.TRANSFORM_JOB_STATUS, {_sO: None, _s: None}),
         (lambda: schemas.FAILURE_REASON, 0),
     ),
-)
-
-TRANSFORM_JOB_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _TJSrans,
-    0,
-    (_me,),
-    ((TRANSFORM_JOB_SUMMARY, 0),),
-)
-
-TRIAL_COMPONENT_KEY256: StaticSchema = (3, n0, _TCKri, 0)
-
-LIST_TRIAL_COMPONENT_KEY256: StaticSchema = (
-    16,
-    n0,
-    _LTCK,
-    0,
-    (_me,),
-    ((TRIAL_COMPONENT_KEY256, 0),),
 )

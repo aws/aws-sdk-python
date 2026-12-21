@@ -32,6 +32,8 @@ _cT = "creationTime"
 _fa = "failed"
 _OIw = "OwnerId"
 _oI = "ownerId"
+_Sta = "Status"
+_sta = "status"
 _TSag = "TagSet"
 _tS = "tagSet"
 _er = "error"
@@ -56,6 +58,8 @@ _IT = "InstanceType"
 _iT = "instanceType"
 _Des = "Description"
 _AIs = "AssociationId"
+_SMt = "StatusMessage"
+_sMt = "statusMessage"
 _desc = "description"
 _AIss = "AssetId"
 _APu = "AutoPlacement"
@@ -68,21 +72,30 @@ _CO = "CpuOptions"
 _aP = "autoPlacement"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_HI = "HostIds"
 _AMIT = "AllowsMultipleInstanceTypes"
+_KKI = "KmsKeyId"
+_SIn = "SnapshotId"
 _IIm = "ImageId"
 _WK = "WatermarkKey"
 _wK = "watermarkKey"
 _UIs = "UserId"
 _uI = "userId"
+_Prog = "Progress"
+_prog = "progress"
 _RIep = "ReportId"
 _ITI = "ImportTaskId"
+_En = "Encrypted"
+_enc = "encrypted"
+_kKI = "kmsKeyId"
 _SII = "SourceImageId"
 _iIm = "imageId"
+_sIn = "snapshotId"
 _oAu = "outpostArn"
 _Pa = "Path"
 _pat = "path"
 _ITSn = "InstanceTypeSpecification"
+_DNe = "DeviceName"
+_dNe = "deviceName"
 _BDM = "BlockDeviceMapping"
 _HIo = "HostId"
 _hI = "hostId"
@@ -102,6 +115,10 @@ _RTOe = "ResourceTypeOption"
 _AIcc = "AccountIds"
 _AIcco = "AccountId"
 _rIe = "reportId"
+_SBu = "S3Bucket"
+_sB = "s3Bucket"
+_SK = "S3Key"
+_sK = "s3Key"
 _KI = "KernelId"
 _LCA = "LicenseConfigurationArn"
 _RIa = "RamdiskId"
@@ -123,10 +140,9 @@ _Statu = "Statuses"
 _SSta = "StatusSet"
 _sSt = "statusSet"
 _smithy = "smithy.waiters#waitable"
-_TCo = "TotalCapacity"
-_tC = "totalCapacity"
-_mR = "maxResults"
 _AIsso = "AssociationIds"
+_For = "Format"
+_fo = "format"
 _Im = "Image"
 _RIepo = "ReportIds"
 _IIma = "ImageIds"
@@ -138,10 +154,6 @@ _Own = "Owners"
 _Pu = "Public"
 _HRI = "HostReservationId"
 _hRI = "hostReservationId"
-_DHIes = "DescribeHostsInput"
-_cDHR = "com.amazonaws.ec2#DescribeHostsRequest"
-_filt = "filter"
-_ICns = "InstanceCapacity"
 _ACv = "AvailableCapacity"
 _aCv = "availableCapacity"
 _AICL = "AvailableInstanceCapacityList"
@@ -173,12 +185,6 @@ _mOSLRG = "memberOfServiceLinkedResourceGroup"
 _hM = "hostMaintenance"
 _aIss = "assetId"
 _HL = "HostList"
-_DHO = "DescribeHostsOutput"
-_cDHRo = "com.amazonaws.ec2#DescribeHostsResult"
-_Host = "Hosts"
-_HSo = "HostSet"
-_hS = "hostSet"
-_DH = "DescribeHosts"
 _AILs = "AssociationIdList"
 _DIIPAMR = "DescribeIamInstanceProfileAssociationsMaxResults"
 _DIIPAI = "DescribeIamInstanceProfileAssociationsInput"
@@ -440,62 +446,24 @@ _cDIITR = "com.amazonaws.ec2#DescribeImportImageTasksRequest"
 _ITIm = "ImportTaskIds"
 _IILCR = "ImportImageLicenseConfigurationResponse"
 _IILSLR = "ImportImageLicenseSpecificationListResponse"
+_SU = "SensitiveUrl"
+_UBD = "UserBucketDetails"
+_SDn = "SnapshotDetail"
+_DISi = "DiskImageSize"
+_dIS = "diskImageSize"
+_Ur = "Url"
+_ur = "url"
+_UB = "UserBucket"
+_uB = "userBucket"
+_SDL = "SnapshotDetailList"
 _DIITO = "DescribeImportImageTasksOutput"
 _cDIITRo = "com.amazonaws.ec2#DescribeImportImageTasksResult"
 _IITm = "ImportImageTasks"
 _IITS = "ImportImageTaskSet"
 _iITS = "importImageTaskSet"
 _DIIT = "DescribeImportImageTasks"
+_STDn = "SnapshotTaskDetail"
 _ATr = "ArchitectureType"
-
-DESCRIBE_HOSTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DHIes,
-    {_sSI: _cDHR, _sm: None},
-    (_HI, _NTex, _MR, _Fi),
-    (
-        (lambda: schemas.REQUEST_HOST_ID_LIST, {_aQN: _HIo, _sN: _hI}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
-        (lambda: schemas.FILTER_LIST, {_aQN: _Fi, _sN: _filt}),
-    ),
-)
-
-DESCRIBE_HOSTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DHO,
-    {_sSI: _cDHRo, _smit: None},
-    (_Host, _NTex),
-    (
-        (lambda: HOST_LIST, {_aQN: _HSo, _sN: _hS}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-    ),
-)
-
-DESCRIBE_HOSTS: StaticOperationSchema = (
-    23,
-    n0,
-    _DH,
-    0,
-    DESCRIBE_HOSTS_INPUT,
-    DESCRIBE_HOSTS_OUTPUT,
-    (),
-)
-
-INSTANCE_CAPACITY: StaticSchema = (
-    18,
-    n0,
-    _ICns,
-    0,
-    (_ACv, _IT, _TCo),
-    (
-        (lambda: schemas.INTEGER, {_aQN: _ACv, _sN: _aCv}),
-        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
-        (lambda: schemas.INTEGER, {_aQN: _TCo, _sN: _tC}),
-    ),
-)
 
 AVAILABLE_INSTANCE_CAPACITY_LIST: StaticSchema = (
     16,
@@ -503,7 +471,7 @@ AVAILABLE_INSTANCE_CAPACITY_LIST: StaticSchema = (
     _AICL,
     0,
     (_me,),
-    ((INSTANCE_CAPACITY, {_sN: _i}),),
+    ((lambda: schemas.INSTANCE_CAPACITY, {_sN: _i}),),
 )
 
 AVAILABLE_CAPACITY: StaticSchema = (
@@ -688,7 +656,7 @@ DESCRIBE_IDENTITY_ID_FORMAT_INPUT: StaticSchema = (
     (_Reso, _PAr),
     (
         (lambda: schemas.STRING, {_aQN: _Reso, _sN: _reso}),
-        (lambda: schemas.STRING, {_aQN: _PAr, _sN: _pAr, _sO: None, _smi: None}),
+        (lambda: schemas.STRING, {_aQN: _PAr, _sO: None, _sN: _pAr, _smi: None}),
     ),
 )
 
@@ -938,7 +906,7 @@ DESCRIBE_IMAGE_REFERENCES_INPUT: StaticSchema = (
     (
         (
             DESCRIBE_IMAGE_REFERENCES_IMAGE_ID_STRING_LIST,
-            {_sN: _IIm, _sO: None, _smi: None},
+            {_sO: None, _sN: _IIm, _smi: None},
         ),
         (lambda: schemas.BOOLEAN, 0),
         (RESOURCE_TYPE_REQUEST_LIST, {_sN: _RT}),
@@ -1710,6 +1678,70 @@ IMPORT_IMAGE_LICENSE_SPECIFICATION_LIST_RESPONSE: StaticSchema = (
     0,
     (_me,),
     ((IMPORT_IMAGE_LICENSE_CONFIGURATION_RESPONSE, {_sN: _i}),),
+)
+
+SENSITIVE_URL: StaticSchema = (3, n0, _SU, 4)
+
+USER_BUCKET_DETAILS: StaticSchema = (
+    18,
+    n0,
+    _UBD,
+    0,
+    (_SBu, _SK),
+    (
+        (lambda: schemas.STRING, {_aQN: _SBu, _sN: _sB}),
+        (lambda: schemas.STRING, {_aQN: _SK, _sN: _sK}),
+    ),
+)
+
+SNAPSHOT_DETAIL: StaticSchema = (
+    18,
+    n0,
+    _SDn,
+    0,
+    (_Des, _DNe, _DISi, _For, _Prog, _SIn, _Sta, _SMt, _Ur, _UB),
+    (
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.STRING, {_aQN: _DNe, _sN: _dNe}),
+        (lambda: schemas.DOUBLE, {_aQN: _DISi, _sN: _dIS}),
+        (lambda: schemas.STRING, {_aQN: _For, _sN: _fo}),
+        (lambda: schemas.STRING, {_aQN: _Prog, _sN: _prog}),
+        (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
+        (lambda: schemas.STRING, {_aQN: _Sta, _sN: _sta}),
+        (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
+        (SENSITIVE_URL, {_aQN: _Ur, _sN: _ur}),
+        (USER_BUCKET_DETAILS, {_aQN: _UB, _sN: _uB}),
+    ),
+)
+
+SNAPSHOT_DETAIL_LIST: StaticSchema = (
+    16,
+    n0,
+    _SDL,
+    0,
+    (_me,),
+    ((SNAPSHOT_DETAIL, {_sN: _i}),),
+)
+
+SNAPSHOT_TASK_DETAIL: StaticSchema = (
+    18,
+    n0,
+    _STDn,
+    0,
+    (_Des, _DISi, _En, _For, _KKI, _Prog, _SIn, _Sta, _SMt, _Ur, _UB),
+    (
+        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
+        (lambda: schemas.DOUBLE, {_aQN: _DISi, _sN: _dIS}),
+        (lambda: schemas.BOOLEAN, {_aQN: _En, _sN: _enc}),
+        (lambda: schemas.STRING, {_aQN: _For, _sN: _fo}),
+        (lambda: schemas.STRING, {_aQN: _KKI, _sN: _kKI}),
+        (lambda: schemas.STRING, {_aQN: _Prog, _sN: _prog}),
+        (lambda: schemas.STRING, {_aQN: _SIn, _sN: _sIn}),
+        (lambda: schemas.STRING, {_aQN: _Sta, _sN: _sta}),
+        (lambda: schemas.STRING, {_aQN: _SMt, _sN: _sMt}),
+        (SENSITIVE_URL, {_aQN: _Ur, _sN: _ur}),
+        (USER_BUCKET_DETAILS, {_aQN: _UB, _sN: _uB}),
+    ),
 )
 
 ARCHITECTURE_TYPE: StaticSchema = (

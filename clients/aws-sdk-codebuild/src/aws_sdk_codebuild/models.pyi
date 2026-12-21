@@ -13,6 +13,319 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccountLimitExceededException",
+    "AccountSuspendedException",
+    "ArtifactNamespace",
+    "ArtifactPackaging",
+    "ArtifactsType",
+    "AuthType",
+    "AutoRetryConfig",
+    "BATCH_DELETE_BUILDS",
+    "BATCH_GET_BUILDS",
+    "BATCH_GET_BUILD_BATCHES",
+    "BATCH_GET_COMMAND_EXECUTIONS",
+    "BATCH_GET_FLEETS",
+    "BATCH_GET_PROJECTS",
+    "BATCH_GET_REPORTS",
+    "BATCH_GET_REPORT_GROUPS",
+    "BATCH_GET_SANDBOXES",
+    "BatchDeleteBuildsInput",
+    "BatchDeleteBuildsOutput",
+    "BatchGetBuildBatchesInput",
+    "BatchGetBuildBatchesOutput",
+    "BatchGetBuildsInput",
+    "BatchGetBuildsOutput",
+    "BatchGetCommandExecutionsInput",
+    "BatchGetCommandExecutionsOutput",
+    "BatchGetFleetsInput",
+    "BatchGetFleetsOutput",
+    "BatchGetProjectsInput",
+    "BatchGetProjectsOutput",
+    "BatchGetReportGroupsInput",
+    "BatchGetReportGroupsOutput",
+    "BatchGetReportsInput",
+    "BatchGetReportsOutput",
+    "BatchGetSandboxesInput",
+    "BatchGetSandboxesOutput",
+    "BatchReportModeType",
+    "BatchRestrictions",
+    "BucketOwnerAccess",
+    "Build",
+    "BuildArtifacts",
+    "BuildBatch",
+    "BuildBatchFilter",
+    "BuildBatchPhase",
+    "BuildBatchPhaseType",
+    "BuildGroup",
+    "BuildNotDeleted",
+    "BuildPhase",
+    "BuildPhaseType",
+    "BuildStatusConfig",
+    "BuildSummary",
+    "CREATE_FLEET",
+    "CREATE_PROJECT",
+    "CREATE_REPORT_GROUP",
+    "CREATE_WEBHOOK",
+    "CacheMode",
+    "CacheType",
+    "CloudWatchLogsConfig",
+    "CodeCoverage",
+    "CodeCoverageReportSummary",
+    "CommandExecution",
+    "CommandType",
+    "ComputeConfiguration",
+    "ComputeType",
+    "CreateFleetInput",
+    "CreateFleetOutput",
+    "CreateProjectInput",
+    "CreateProjectOutput",
+    "CreateReportGroupInput",
+    "CreateReportGroupOutput",
+    "CreateWebhookInput",
+    "CreateWebhookOutput",
+    "CredentialProviderType",
+    "DELETE_BUILD_BATCH",
+    "DELETE_FLEET",
+    "DELETE_PROJECT",
+    "DELETE_REPORT",
+    "DELETE_REPORT_GROUP",
+    "DELETE_RESOURCE_POLICY",
+    "DELETE_SOURCE_CREDENTIALS",
+    "DELETE_WEBHOOK",
+    "DESCRIBE_CODE_COVERAGES",
+    "DESCRIBE_TEST_CASES",
+    "DebugSession",
+    "DeleteBuildBatchInput",
+    "DeleteBuildBatchOutput",
+    "DeleteFleetInput",
+    "DeleteFleetOutput",
+    "DeleteProjectInput",
+    "DeleteProjectOutput",
+    "DeleteReportGroupInput",
+    "DeleteReportGroupOutput",
+    "DeleteReportInput",
+    "DeleteReportOutput",
+    "DeleteResourcePolicyInput",
+    "DeleteResourcePolicyOutput",
+    "DeleteSourceCredentialsInput",
+    "DeleteSourceCredentialsOutput",
+    "DeleteWebhookInput",
+    "DeleteWebhookOutput",
+    "DescribeCodeCoveragesInput",
+    "DescribeCodeCoveragesOutput",
+    "DescribeTestCasesInput",
+    "DescribeTestCasesOutput",
+    "DockerServer",
+    "DockerServerStatus",
+    "EnvironmentImage",
+    "EnvironmentLanguage",
+    "EnvironmentPlatform",
+    "EnvironmentType",
+    "EnvironmentVariable",
+    "EnvironmentVariableType",
+    "ExportedEnvironmentVariable",
+    "FileSystemType",
+    "Fleet",
+    "FleetContextCode",
+    "FleetOverflowBehavior",
+    "FleetProxyRule",
+    "FleetProxyRuleBehavior",
+    "FleetProxyRuleEffectType",
+    "FleetProxyRuleType",
+    "FleetScalingMetricType",
+    "FleetScalingType",
+    "FleetSortByType",
+    "FleetStatus",
+    "FleetStatusCode",
+    "GET_REPORT_GROUP_TREND",
+    "GET_RESOURCE_POLICY",
+    "GetReportGroupTrendInput",
+    "GetReportGroupTrendOutput",
+    "GetResourcePolicyInput",
+    "GetResourcePolicyOutput",
+    "GitSubmodulesConfig",
+    "HostKernel",
+    "IMPORT_SOURCE_CREDENTIALS",
+    "INVALIDATE_PROJECT_CACHE",
+    "ImagePullCredentialsType",
+    "ImportSourceCredentialsInput",
+    "ImportSourceCredentialsOutput",
+    "InvalidInputException",
+    "InvalidateProjectCacheInput",
+    "InvalidateProjectCacheOutput",
+    "LIST_BUILDS",
+    "LIST_BUILDS_FOR_PROJECT",
+    "LIST_BUILD_BATCHES",
+    "LIST_BUILD_BATCHES_FOR_PROJECT",
+    "LIST_COMMAND_EXECUTIONS_FOR_SANDBOX",
+    "LIST_CURATED_ENVIRONMENT_IMAGES",
+    "LIST_FLEETS",
+    "LIST_PROJECTS",
+    "LIST_REPORTS",
+    "LIST_REPORTS_FOR_REPORT_GROUP",
+    "LIST_REPORT_GROUPS",
+    "LIST_SANDBOXES",
+    "LIST_SANDBOXES_FOR_PROJECT",
+    "LIST_SHARED_PROJECTS",
+    "LIST_SHARED_REPORT_GROUPS",
+    "LIST_SOURCE_CREDENTIALS",
+    "LanguageType",
+    "ListBuildBatchesForProjectInput",
+    "ListBuildBatchesForProjectOutput",
+    "ListBuildBatchesInput",
+    "ListBuildBatchesOutput",
+    "ListBuildsForProjectInput",
+    "ListBuildsForProjectOutput",
+    "ListBuildsInput",
+    "ListBuildsOutput",
+    "ListCommandExecutionsForSandboxInput",
+    "ListCommandExecutionsForSandboxOutput",
+    "ListCuratedEnvironmentImagesInput",
+    "ListCuratedEnvironmentImagesOutput",
+    "ListFleetsInput",
+    "ListFleetsOutput",
+    "ListProjectsInput",
+    "ListProjectsOutput",
+    "ListReportGroupsInput",
+    "ListReportGroupsOutput",
+    "ListReportsForReportGroupInput",
+    "ListReportsForReportGroupOutput",
+    "ListReportsInput",
+    "ListReportsOutput",
+    "ListSandboxesForProjectInput",
+    "ListSandboxesForProjectOutput",
+    "ListSandboxesInput",
+    "ListSandboxesOutput",
+    "ListSharedProjectsInput",
+    "ListSharedProjectsOutput",
+    "ListSharedReportGroupsInput",
+    "ListSharedReportGroupsOutput",
+    "ListSourceCredentialsInput",
+    "ListSourceCredentialsOutput",
+    "LogsConfig",
+    "LogsConfigStatusType",
+    "LogsLocation",
+    "MachineType",
+    "NetworkInterface",
+    "OAuthProviderException",
+    "PUT_RESOURCE_POLICY",
+    "PhaseContext",
+    "PlatformType",
+    "Project",
+    "ProjectArtifacts",
+    "ProjectBadge",
+    "ProjectBuildBatchConfig",
+    "ProjectCache",
+    "ProjectEnvironment",
+    "ProjectFileSystemLocation",
+    "ProjectFleet",
+    "ProjectSortByType",
+    "ProjectSource",
+    "ProjectSourceVersion",
+    "ProjectVisibilityType",
+    "ProxyConfiguration",
+    "PullRequestBuildApproverRole",
+    "PullRequestBuildCommentApproval",
+    "PullRequestBuildPolicy",
+    "PutResourcePolicyInput",
+    "PutResourcePolicyOutput",
+    "RETRY_BUILD",
+    "RETRY_BUILD_BATCH",
+    "RegistryCredential",
+    "Report",
+    "ReportCodeCoverageSortByType",
+    "ReportExportConfig",
+    "ReportExportConfigType",
+    "ReportFilter",
+    "ReportGroup",
+    "ReportGroupSortByType",
+    "ReportGroupStatusType",
+    "ReportGroupTrendFieldType",
+    "ReportGroupTrendStats",
+    "ReportPackagingType",
+    "ReportStatusType",
+    "ReportType",
+    "ReportWithRawData",
+    "ResolvedArtifact",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "RetryBuildBatchInput",
+    "RetryBuildBatchOutput",
+    "RetryBuildBatchType",
+    "RetryBuildInput",
+    "RetryBuildOutput",
+    "S3LogsConfig",
+    "S3ReportExportConfig",
+    "SSMSession",
+    "START_BUILD",
+    "START_BUILD_BATCH",
+    "START_COMMAND_EXECUTION",
+    "START_SANDBOX",
+    "START_SANDBOX_CONNECTION",
+    "STOP_BUILD",
+    "STOP_BUILD_BATCH",
+    "STOP_SANDBOX",
+    "Sandbox",
+    "SandboxSession",
+    "SandboxSessionPhase",
+    "ScalingConfigurationInput",
+    "ScalingConfigurationOutput",
+    "ScopeConfiguration",
+    "ServerType",
+    "ServiceError",
+    "SharedResourceSortByType",
+    "SortOrderType",
+    "SourceAuth",
+    "SourceAuthType",
+    "SourceCredentialsInfo",
+    "SourceType",
+    "StartBuildBatchInput",
+    "StartBuildBatchOutput",
+    "StartBuildInput",
+    "StartBuildOutput",
+    "StartCommandExecutionInput",
+    "StartCommandExecutionOutput",
+    "StartSandboxConnectionInput",
+    "StartSandboxConnectionOutput",
+    "StartSandboxInput",
+    "StartSandboxOutput",
+    "StatusType",
+    "StopBuildBatchInput",
+    "StopBuildBatchOutput",
+    "StopBuildInput",
+    "StopBuildOutput",
+    "StopSandboxInput",
+    "StopSandboxOutput",
+    "Tag",
+    "TargetTrackingScalingConfiguration",
+    "TestCase",
+    "TestCaseFilter",
+    "TestReportSummary",
+    "UPDATE_FLEET",
+    "UPDATE_PROJECT",
+    "UPDATE_PROJECT_VISIBILITY",
+    "UPDATE_REPORT_GROUP",
+    "UPDATE_WEBHOOK",
+    "UpdateFleetInput",
+    "UpdateFleetOutput",
+    "UpdateProjectInput",
+    "UpdateProjectOutput",
+    "UpdateProjectVisibilityInput",
+    "UpdateProjectVisibilityOutput",
+    "UpdateReportGroupInput",
+    "UpdateReportGroupOutput",
+    "UpdateWebhookInput",
+    "UpdateWebhookOutput",
+    "VpcConfig",
+    "Webhook",
+    "WebhookBuildType",
+    "WebhookFilter",
+    "WebhookFilterType",
+    "WebhookScopeType",
+    "WebhookStatus",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -444,8 +757,8 @@ class BucketOwnerAccess(UnknownEnumMixin, StrEnum):
 
     Note:
         To use this property, your CodeBuild service role must have the
-        `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify
-        the access control list for the bucket.
+        `s3:PutBucketAcl` permission. This permission allows CodeBuild to
+        modify the access control list for the bucket.
 
     This property can be one of the following values:
 
@@ -467,12 +780,11 @@ class BucketOwnerAccess(UnknownEnumMixin, StrEnum):
         - If the bucket is configured with the **Bucket owner preferred**
           setting, the bucket owner owns the objects. The uploading account
           will have object access as specified by the bucket's policy.
-
         - Otherwise, the uploading account retains ownership of the objects.
 
         For more information about Amazon S3 object ownership, see
         [Controlling ownership of uploaded objects using S3 Object
-        Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+    Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
         in the *Amazon Simple Storage Service User Guide*.
     """
 
@@ -506,15 +818,10 @@ class Build(_SerdeShape):
     The current status of the build. Valid values include:
 
     - `FAILED`: The build failed.
-
     - `FAULT`: The build faulted.
-
     - `IN_PROGRESS`: The build is still in progress.
-
     - `STOPPED`: The build stopped.
-
     - `SUCCEEDED`: The build succeeded.
-
     - `TIMED_OUT`: The build timed out.
     """
     source_version: str | None = ...
@@ -533,9 +840,7 @@ class Build(_SerdeShape):
 
     - For CodeCommit, GitHub, GitHub Enterprise, and BitBucket, the commit
       ID.
-
     - For CodePipeline, the source revision provided by CodePipeline.
-
     - For Amazon S3, this does not apply.
     """
     project_name: str | None = ...
@@ -555,19 +860,16 @@ class Build(_SerdeShape):
     must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example, `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
     """
@@ -601,10 +903,8 @@ class Build(_SerdeShape):
 
     - If CodePipeline started the build, the pipeline's name (for example,
       `codepipeline/my-demo-pipeline`).
-
     - If a user started the build, the user's name (for example,
       `MyUserName`).
-
     - If the Jenkins plugin for CodeBuild started the build, the string
       `CodeBuild-Jenkins-Plugin`.
     """
@@ -628,8 +928,7 @@ class Build(_SerdeShape):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     exported_environment_variables: list[ExportedEnvironmentVariable] | None = ...
     """
@@ -675,8 +974,8 @@ class BuildArtifacts(_SerdeShape):
     integrity and authenticity.
 
     Note:
-        This value is available only if the build project's `packaging` value
-        is set to `ZIP`.
+        This value is available only if the build project's `packaging`
+        value is set to `ZIP`.
     """
     md5sum: str | None = ...
     """
@@ -686,8 +985,8 @@ class BuildArtifacts(_SerdeShape):
     integrity and authenticity.
 
     Note:
-        This value is available only if the build project's `packaging` value
-        is set to `ZIP`.
+        This value is available only if the build project's `packaging`
+        value is set to `ZIP`.
     """
     override_artifact_name: bool | None = ...
     """
@@ -713,8 +1012,8 @@ class BuildArtifacts(_SerdeShape):
 
     Note:
         To use this property, your CodeBuild service role must have the
-        `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify
-        the access control list for the bucket.
+        `s3:PutBucketAcl` permission. This permission allows CodeBuild to
+        modify the access control list for the bucket.
 
     This property can be one of the following values:
 
@@ -736,12 +1035,11 @@ class BuildArtifacts(_SerdeShape):
         - If the bucket is configured with the **Bucket owner preferred**
           setting, the bucket owner owns the objects. The uploading account
           will have object access as specified by the bucket's policy.
-
         - Otherwise, the uploading account retains ownership of the objects.
 
         For more information about Amazon S3 object ownership, see
         [Controlling ownership of uploaded objects using S3 Object
-        Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+    Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
         in the *Amazon Simple Storage Service User Guide*.
     """
 
@@ -770,9 +1068,7 @@ class BuildBatch(_SerdeShape):
 
     - For CodeCommit, GitHub, GitHub Enterprise, and BitBucket, the commit
       ID.
-
     - For CodePipeline, the source revision provided by CodePipeline.
-
     - For Amazon S3, this does not apply.
     """
     project_name: str | None = ...
@@ -795,19 +1091,16 @@ class BuildBatch(_SerdeShape):
     must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example, `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
     """
@@ -850,9 +1143,7 @@ class BuildBatch(_SerdeShape):
 
     - If CodePipeline started the build, the pipeline's name (for example,
       `codepipeline/my-demo-pipeline`).
-
     - If a user started the build, the user's name.
-
     - If the Jenkins plugin for CodeBuild started the build, the string
       `CodeBuild-Jenkins-Plugin`.
     """
@@ -868,8 +1159,7 @@ class BuildBatch(_SerdeShape):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     build_batch_number: int | None = ...
     """
@@ -1178,14 +1468,14 @@ class BuildStatusConfig(_SerdeShape):
 
     :   This parameter is used for the `name` parameter in the Bitbucket
         commit status. For more information, see
-        [build](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/commit/%7Bnode%7D/statuses/build)
+    [build](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/commit/%7Bnode%7D/statuses/build)
         in the Bitbucket API documentation.
 
     GitHub/GitHub Enterprise Server
 
     :   This parameter is used for the `context` parameter in the GitHub
         commit status. For more information, see [Create a commit
-        status](https://developer.github.com/v3/repos/statuses/#create-a-commit-status)
+    status](https://developer.github.com/v3/repos/statuses/#create-a-commit-status)
         in the GitHub developer guide.
     """
     target_url: str | None = ...
@@ -1198,14 +1488,14 @@ class BuildStatusConfig(_SerdeShape):
 
     :   This parameter is used for the `url` parameter in the Bitbucket
         commit status. For more information, see
-        [build](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/commit/%7Bnode%7D/statuses/build)
+    [build](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/commit/%7Bnode%7D/statuses/build)
         in the Bitbucket API documentation.
 
     GitHub/GitHub Enterprise Server
 
     :   This parameter is used for the `target_url` parameter in the GitHub
         commit status. For more information, see [Create a commit
-        status](https://developer.github.com/v3/repos/statuses/#create-a-commit-status)
+    status](https://developer.github.com/v3/repos/statuses/#create-a-commit-status)
         in the GitHub developer guide.
     """
 
@@ -1221,14 +1511,14 @@ class BuildStatusConfigDict(TypedDict, total=False):
 
     :   This parameter is used for the `name` parameter in the Bitbucket
         commit status. For more information, see
-        [build](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/commit/%7Bnode%7D/statuses/build)
+    [build](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/commit/%7Bnode%7D/statuses/build)
         in the Bitbucket API documentation.
 
     GitHub/GitHub Enterprise Server
 
     :   This parameter is used for the `context` parameter in the GitHub
         commit status. For more information, see [Create a commit
-        status](https://developer.github.com/v3/repos/statuses/#create-a-commit-status)
+    status](https://developer.github.com/v3/repos/statuses/#create-a-commit-status)
         in the GitHub developer guide.
     """
     target_url: str | None
@@ -1241,14 +1531,14 @@ class BuildStatusConfigDict(TypedDict, total=False):
 
     :   This parameter is used for the `url` parameter in the Bitbucket
         commit status. For more information, see
-        [build](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/commit/%7Bnode%7D/statuses/build)
+    [build](https://developer.atlassian.com/bitbucket/api/2/reference/resource/repositories/%7Bworkspace%7D/%7Brepo_slug%7D/commit/%7Bnode%7D/statuses/build)
         in the Bitbucket API documentation.
 
     GitHub/GitHub Enterprise Server
 
     :   This parameter is used for the `target_url` parameter in the GitHub
         commit status. For more information, see [Create a commit
-        status](https://developer.github.com/v3/repos/statuses/#create-a-commit-status)
+    status](https://developer.github.com/v3/repos/statuses/#create-a-commit-status)
         in the GitHub developer guide.
     """
 
@@ -1319,7 +1609,6 @@ class CloudWatchLogsConfig(_SerdeShape):
     Valid values are:
 
     - `ENABLED`: CloudWatch Logs are enabled for this build project.
-
     - `DISABLED`: CloudWatch Logs are not enabled for this build project.
     """
     group_name: str | None = ...
@@ -1344,7 +1633,6 @@ class CloudWatchLogsConfigDict(TypedDict, total=False):
     Valid values are:
 
     - `ENABLED`: CloudWatch Logs are enabled for this build project.
-
     - `DISABLED`: CloudWatch Logs are not enabled for this build project.
     """
     group_name: str | None
@@ -1524,49 +1812,40 @@ class CreateFleetInput(_SerdeShape):
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland),
       Asia Pacific (Mumbai), Asia Pacific (Tokyo), Asia Pacific (Singapore),
       Asia Pacific (Sydney), EU (Frankfurt), and South America (São Paulo).
-
     - The environment type `ARM_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_CONTAINER` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_GPU_CONTAINER` is available only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Tokyo), and Asia Pacific
       (Sydney).
-
     - The environment type `MAC_ARM` is available for Medium fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), Asia
       Pacific (Sydney), and EU (Frankfurt)
-
     - The environment type `MAC_ARM` is available for Large fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), and
       Asia Pacific (Sydney).
-
     - The environment type `WINDOWS_EC2` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `WINDOWS_SERVER_2019_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon),
       Asia Pacific (Sydney), Asia Pacific (Tokyo), Asia Pacific (Mumbai) and
       EU (Ireland).
-
     - The environment type `WINDOWS_SERVER_2022_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Sydney), Asia Pacific
@@ -1586,16 +1865,16 @@ class CreateFleetInput(_SerdeShape):
       space, and the type of machine.
 
       Note:
-        If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes
-        by using `computeConfiguration`. CodeBuild will select the cheapest
-        instance that satisfies your specified attributes. For more
-        information, see [Reserved capacity environment
-        types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
-        in the *CodeBuild User Guide*.
+          If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your
+          attributes by using `computeConfiguration`. CodeBuild will select
+          the cheapest instance that satisfies your specified attributes.
+          For more information, see [Reserved capacity environment
+    types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
+          in the *CodeBuild User Guide*.
 
     - `CUSTOM_INSTANCE_TYPE`: Specify the instance type for your compute
       fleet. For a list of supported instance types, see [Supported instance
-      families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
+    families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
       in the *CodeBuild User Guide*.
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.
@@ -1637,10 +1916,8 @@ class CreateFleetInput(_SerdeShape):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB
       memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs on ARM-based processors for builds.
 
@@ -1648,10 +1925,8 @@ class CreateFleetInput(_SerdeShape):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 16 GiB
       memory and 8 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB
       memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory
       and 8 vCPUs on ARM-based processors for builds.
 
@@ -1678,12 +1953,13 @@ class CreateFleetInput(_SerdeShape):
       CodeBuild on-demand.
 
       Note:
-        If you choose to set your overflow behavior to on-demand while
-        creating a VPC-connected fleet, make sure that you add the required
-        VPC permissions to your project service role. For more information,
-        see [Example policy statement to allow CodeBuild access to Amazon Web
-        Services services required to create a VPC network
-        interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
+          If you choose to set your overflow behavior to on-demand while
+          creating a VPC-connected fleet, make sure that you add the
+          required VPC permissions to your project service role. For more
+          information, see [Example policy statement to allow CodeBuild
+          access to Amazon Web Services services required to create a VPC
+          network
+    interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
     """
     vpc_config: VpcConfig | None = ...
     """Information about the VPC configuration that CodeBuild accesses."""
@@ -1725,49 +2001,40 @@ class CreateFleetInputDict(TypedDict, total=False):
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland),
       Asia Pacific (Mumbai), Asia Pacific (Tokyo), Asia Pacific (Singapore),
       Asia Pacific (Sydney), EU (Frankfurt), and South America (São Paulo).
-
     - The environment type `ARM_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_CONTAINER` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_GPU_CONTAINER` is available only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Tokyo), and Asia Pacific
       (Sydney).
-
     - The environment type `MAC_ARM` is available for Medium fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), Asia
       Pacific (Sydney), and EU (Frankfurt)
-
     - The environment type `MAC_ARM` is available for Large fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), and
       Asia Pacific (Sydney).
-
     - The environment type `WINDOWS_EC2` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `WINDOWS_SERVER_2019_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon),
       Asia Pacific (Sydney), Asia Pacific (Tokyo), Asia Pacific (Mumbai) and
       EU (Ireland).
-
     - The environment type `WINDOWS_SERVER_2022_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Sydney), Asia Pacific
@@ -1787,16 +2054,16 @@ class CreateFleetInputDict(TypedDict, total=False):
       space, and the type of machine.
 
       Note:
-        If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes
-        by using `computeConfiguration`. CodeBuild will select the cheapest
-        instance that satisfies your specified attributes. For more
-        information, see [Reserved capacity environment
-        types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
-        in the *CodeBuild User Guide*.
+          If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your
+          attributes by using `computeConfiguration`. CodeBuild will select
+          the cheapest instance that satisfies your specified attributes.
+          For more information, see [Reserved capacity environment
+    types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
+          in the *CodeBuild User Guide*.
 
     - `CUSTOM_INSTANCE_TYPE`: Specify the instance type for your compute
       fleet. For a list of supported instance types, see [Supported instance
-      families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
+    families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
       in the *CodeBuild User Guide*.
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.
@@ -1838,10 +2105,8 @@ class CreateFleetInputDict(TypedDict, total=False):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB
       memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs on ARM-based processors for builds.
 
@@ -1849,10 +2114,8 @@ class CreateFleetInputDict(TypedDict, total=False):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 16 GiB
       memory and 8 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB
       memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory
       and 8 vCPUs on ARM-based processors for builds.
 
@@ -1881,12 +2144,13 @@ class CreateFleetInputDict(TypedDict, total=False):
       CodeBuild on-demand.
 
       Note:
-        If you choose to set your overflow behavior to on-demand while
-        creating a VPC-connected fleet, make sure that you add the required
-        VPC permissions to your project service role. For more information,
-        see [Example policy statement to allow CodeBuild access to Amazon Web
-        Services services required to create a VPC network
-        interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
+          If you choose to set your overflow behavior to on-demand while
+          creating a VPC-connected fleet, make sure that you add the
+          required VPC permissions to your project service role. For more
+          information, see [Example policy statement to allow CodeBuild
+          access to Amazon Web Services services required to create a VPC
+          network
+    interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
     """
     vpc_config: VpcConfig | VpcConfigDict | None
     """Information about the VPC configuration that CodeBuild accesses."""
@@ -1942,21 +2206,17 @@ class CreateProjectInput(_SerdeShape):
     specified, the latest version is used. If specified, it must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For GitLab: the commit ID, branch, or Git tag to use.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
 
@@ -2011,8 +2271,7 @@ class CreateProjectInput(_SerdeShape):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     tags: list[Tag] | None = ...
     """
@@ -2026,8 +2285,8 @@ class CreateProjectInput(_SerdeShape):
     VpcConfig enables CodeBuild to access resources in an Amazon VPC.
 
     Note:
-        If you're using compute fleets during project creation, do not provide
-        vpcConfig.
+        If you're using compute fleets during project creation, do not
+        provide vpcConfig.
     """
     badge_enabled: bool | None = ...
     """
@@ -2085,21 +2344,17 @@ class CreateProjectInputDict(TypedDict, total=False):
     specified, the latest version is used. If specified, it must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For GitLab: the commit ID, branch, or Git tag to use.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
 
@@ -2156,8 +2411,7 @@ class CreateProjectInputDict(TypedDict, total=False):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -2171,8 +2425,8 @@ class CreateProjectInputDict(TypedDict, total=False):
     VpcConfig enables CodeBuild to access resources in an Amazon VPC.
 
     Note:
-        If you're using compute fleets during project creation, do not provide
-        vpcConfig.
+        If you're using compute fleets during project creation, do not
+        provide vpcConfig.
     """
     badge_enabled: bool | None
     """
@@ -2298,7 +2552,8 @@ class CreateWebhookInput(_SerdeShape):
     all branches are built.
 
     Note:
-        It is recommended that you use `filterGroups` instead of `branchFilter`.
+        It is recommended that you use `filterGroups` instead of
+        `branchFilter`.
     """
     filter_groups: list[list[WebhookFilter]] | None = ...
     """
@@ -2315,11 +2570,11 @@ class CreateWebhookInput(_SerdeShape):
     Specifies the type of build this webhook will trigger.
 
     Note:
-        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source type
-        projects configured for Buildkite runner builds. For more information
-        about CodeBuild-hosted Buildkite runner builds, see [Tutorial: Configure
-        a CodeBuild-hosted Buildkite
-        runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
+        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source
+        type projects configured for Buildkite runner builds. For more
+        information about CodeBuild-hosted Buildkite runner builds, see
+        [Tutorial: Configure a CodeBuild-hosted Buildkite
+    runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
         in the *CodeBuild user guide*.
     """
     manual_creation: bool | None = ...
@@ -2337,8 +2592,8 @@ class CreateWebhookInput(_SerdeShape):
     The scope configuration for global or organization webhooks.
 
     Note:
-        Global or organization webhooks are only available for GitHub and Github
-        Enterprise webhooks.
+        Global or organization webhooks are only available for GitHub and
+        Github Enterprise webhooks.
     """
     pull_request_build_policy: PullRequestBuildPolicy | None = ...
     """
@@ -2361,7 +2616,8 @@ class CreateWebhookInputDict(TypedDict, total=False):
     all branches are built.
 
     Note:
-        It is recommended that you use `filterGroups` instead of `branchFilter`.
+        It is recommended that you use `filterGroups` instead of
+        `branchFilter`.
     """
     filter_groups: Sequence[Sequence[WebhookFilter | WebhookFilterDict]] | None
     """
@@ -2378,11 +2634,11 @@ class CreateWebhookInputDict(TypedDict, total=False):
     Specifies the type of build this webhook will trigger.
 
     Note:
-        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source type
-        projects configured for Buildkite runner builds. For more information
-        about CodeBuild-hosted Buildkite runner builds, see [Tutorial: Configure
-        a CodeBuild-hosted Buildkite
-        runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
+        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source
+        type projects configured for Buildkite runner builds. For more
+        information about CodeBuild-hosted Buildkite runner builds, see
+        [Tutorial: Configure a CodeBuild-hosted Buildkite
+    runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
         in the *CodeBuild user guide*.
     """
     manual_creation: bool | None
@@ -2400,8 +2656,8 @@ class CreateWebhookInputDict(TypedDict, total=False):
     The scope configuration for global or organization webhooks.
 
     Note:
-        Global or organization webhooks are only available for GitHub and Github
-        Enterprise webhooks.
+        Global or organization webhooks are only available for GitHub and
+        Github Enterprise webhooks.
     """
     pull_request_build_policy: (
         PullRequestBuildPolicy | PullRequestBuildPolicyDict | None
@@ -2857,16 +3113,12 @@ class DockerServer(_SerdeShape):
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for your
       docker server.
-
     - `BUILD_GENERAL1_MEDIUM`: Use up to 8 GiB memory and 4 vCPUs for your
       docker server.
-
     - `BUILD_GENERAL1_LARGE`: Use up to 16 GiB memory and 8 vCPUs for your
       docker server.
-
     - `BUILD_GENERAL1_XLARGE`: Use up to 64 GiB memory and 32 vCPUs for your
       docker server.
-
     - `BUILD_GENERAL1_2XLARGE`: Use up to 128 GiB memory and 64 vCPUs for
       your docker server.
     """
@@ -2898,16 +3150,12 @@ class DockerServerDict(TypedDict, total=False):
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for your
       docker server.
-
     - `BUILD_GENERAL1_MEDIUM`: Use up to 8 GiB memory and 4 vCPUs for your
       docker server.
-
     - `BUILD_GENERAL1_LARGE`: Use up to 16 GiB memory and 8 vCPUs for your
       docker server.
-
     - `BUILD_GENERAL1_XLARGE`: Use up to 64 GiB memory and 32 vCPUs for your
       docker server.
-
     - `BUILD_GENERAL1_2XLARGE`: Use up to 128 GiB memory and 64 vCPUs for
       your docker server.
     """
@@ -3015,12 +3263,12 @@ class EnvironmentVariable(_SerdeShape):
     The value of the environment variable.
 
     Warning:
-        We strongly discourage the use of `PLAINTEXT` environment variables to
-        store sensitive values, especially Amazon Web Services secret key IDs.
-        `PLAINTEXT` environment variables can be displayed in plain text using
-        the CodeBuild console and the CLI. For sensitive values, we recommend
-        you use an environment variable of type `PARAMETER_STORE` or
-        `SECRETS_MANAGER`.
+        We strongly discourage the use of `PLAINTEXT` environment variables
+        to store sensitive values, especially Amazon Web Services secret key
+        IDs. `PLAINTEXT` environment variables can be displayed in plain
+        text using the CodeBuild console and the CLI. For sensitive values,
+        we recommend you use an environment variable of type
+        `PARAMETER_STORE` or `SECRETS_MANAGER`.
     """
     type: str | None = ...
     """
@@ -3032,19 +3280,17 @@ class EnvironmentVariable(_SerdeShape):
       parameter value will be substituted for the name at runtime. You can
       also define Parameter Store environment variables in the buildspec. To
       learn how to do so, see
-      [env/parameter-store](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.env.parameter-store)
+    [env/parameter-store](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.env.parameter-store)
       in the *CodeBuild User Guide*.
-
     - `PLAINTEXT`: An environment variable in plain text format. This is the
       default value.
-
     - `SECRETS_MANAGER`: An environment variable stored in Secrets Manager.
       For environment variables of this type, specify the name of the secret
       as the `value` of the EnvironmentVariable. The secret value will be
       substituted for the name at runtime. You can also define Secrets
       Manager environment variables in the buildspec. To learn how to do so,
       see
-      [env/secrets-manager](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.env.secrets-manager)
+    [env/secrets-manager](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.env.secrets-manager)
       in the *CodeBuild User Guide*.
     """
 
@@ -3058,12 +3304,12 @@ class EnvironmentVariableDict(TypedDict, total=False):
     The value of the environment variable.
 
     Warning:
-        We strongly discourage the use of `PLAINTEXT` environment variables to
-        store sensitive values, especially Amazon Web Services secret key IDs.
-        `PLAINTEXT` environment variables can be displayed in plain text using
-        the CodeBuild console and the CLI. For sensitive values, we recommend
-        you use an environment variable of type `PARAMETER_STORE` or
-        `SECRETS_MANAGER`.
+        We strongly discourage the use of `PLAINTEXT` environment variables
+        to store sensitive values, especially Amazon Web Services secret key
+        IDs. `PLAINTEXT` environment variables can be displayed in plain
+        text using the CodeBuild console and the CLI. For sensitive values,
+        we recommend you use an environment variable of type
+        `PARAMETER_STORE` or `SECRETS_MANAGER`.
     """
     type: str | None
     """
@@ -3075,19 +3321,17 @@ class EnvironmentVariableDict(TypedDict, total=False):
       parameter value will be substituted for the name at runtime. You can
       also define Parameter Store environment variables in the buildspec. To
       learn how to do so, see
-      [env/parameter-store](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.env.parameter-store)
+    [env/parameter-store](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.env.parameter-store)
       in the *CodeBuild User Guide*.
-
     - `PLAINTEXT`: An environment variable in plain text format. This is the
       default value.
-
     - `SECRETS_MANAGER`: An environment variable stored in Secrets Manager.
       For environment variables of this type, specify the name of the secret
       as the `value` of the EnvironmentVariable. The secret value will be
       substituted for the name at runtime. You can also define Secrets
       Manager environment variables in the buildspec. To learn how to do so,
       see
-      [env/secrets-manager](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.env.secrets-manager)
+    [env/secrets-manager](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec.env.secrets-manager)
       in the *CodeBuild User Guide*.
     """
 
@@ -3109,10 +3353,11 @@ class ExportedEnvironmentVariable(_SerdeShape):
     in the *CodePipeline User Guide*.
 
     Note:
-        During a build, the value of a variable is available starting with the
-        `install` phase. It can be updated between the start of the `install`
-        phase and the end of the `post_build` phase. After the `post_build`
-        phase ends, the value of exported variables cannot change.
+        During a build, the value of a variable is available starting with
+        the `install` phase. It can be updated between the start of the
+        `install` phase and the end of the `post_build` phase. After the
+        `post_build` phase ends, the value of exported variables cannot
+        change.
     """
 
     name: str | None = ...
@@ -3152,49 +3397,40 @@ class Fleet(_SerdeShape):
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland),
       Asia Pacific (Mumbai), Asia Pacific (Tokyo), Asia Pacific (Singapore),
       Asia Pacific (Sydney), EU (Frankfurt), and South America (São Paulo).
-
     - The environment type `ARM_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_CONTAINER` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_GPU_CONTAINER` is available only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Tokyo), and Asia Pacific
       (Sydney).
-
     - The environment type `MAC_ARM` is available for Medium fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), Asia
       Pacific (Sydney), and EU (Frankfurt)
-
     - The environment type `MAC_ARM` is available for Large fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), and
       Asia Pacific (Sydney).
-
     - The environment type `WINDOWS_EC2` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `WINDOWS_SERVER_2019_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon),
       Asia Pacific (Sydney), Asia Pacific (Tokyo), Asia Pacific (Mumbai) and
       EU (Ireland).
-
     - The environment type `WINDOWS_SERVER_2022_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Sydney), Asia Pacific
@@ -3214,16 +3450,16 @@ class Fleet(_SerdeShape):
       space, and the type of machine.
 
       Note:
-        If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes
-        by using `computeConfiguration`. CodeBuild will select the cheapest
-        instance that satisfies your specified attributes. For more
-        information, see [Reserved capacity environment
-        types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
-        in the *CodeBuild User Guide*.
+          If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your
+          attributes by using `computeConfiguration`. CodeBuild will select
+          the cheapest instance that satisfies your specified attributes.
+          For more information, see [Reserved capacity environment
+    types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
+          in the *CodeBuild User Guide*.
 
     - `CUSTOM_INSTANCE_TYPE`: Specify the instance type for your compute
       fleet. For a list of supported instance types, see [Supported instance
-      families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
+    families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
       in the *CodeBuild User Guide*.
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.
@@ -3265,10 +3501,8 @@ class Fleet(_SerdeShape):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB
       memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs on ARM-based processors for builds.
 
@@ -3276,10 +3510,8 @@ class Fleet(_SerdeShape):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 16 GiB
       memory and 8 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB
       memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory
       and 8 vCPUs on ARM-based processors for builds.
 
@@ -3306,12 +3538,13 @@ class Fleet(_SerdeShape):
       CodeBuild on-demand.
 
       Note:
-        If you choose to set your overflow behavior to on-demand while
-        creating a VPC-connected fleet, make sure that you add the required
-        VPC permissions to your project service role. For more information,
-        see [Example policy statement to allow CodeBuild access to Amazon Web
-        Services services required to create a VPC network
-        interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
+          If you choose to set your overflow behavior to on-demand while
+          creating a VPC-connected fleet, make sure that you add the
+          required VPC permissions to your project service role. For more
+          information, see [Example policy statement to allow CodeBuild
+          access to Amazon Web Services services required to create a VPC
+          network
+    interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
     """
     vpc_config: VpcConfig | None = ...
     """Information about the VPC configuration that CodeBuild accesses."""
@@ -3399,20 +3632,13 @@ class FleetStatus(_SerdeShape):
     The status code of the compute fleet. Valid values include:
 
     - `CREATING`: The compute fleet is being created.
-
     - `UPDATING`: The compute fleet is being updated.
-
     - `ROTATING`: The compute fleet is being rotated.
-
     - `PENDING_DELETION`: The compute fleet is pending deletion.
-
     - `DELETING`: The compute fleet is being deleted.
-
     - `CREATE_FAILED`: The compute fleet has failed to create.
-
     - `UPDATE_ROLLBACK_FAILED`: The compute fleet has failed to update and
       could not rollback to previous state.
-
     - `ACTIVE`: The compute fleet has succeeded and is active.
     """
     context: str | None = ...
@@ -3420,7 +3646,6 @@ class FleetStatus(_SerdeShape):
     Additional information about a compute fleet. Valid values include:
 
     - `CREATE_FAILED`: The compute fleet has failed to create.
-
     - `UPDATE_FAILED`: The compute fleet has failed to update.
     """
     message: str | None = ...
@@ -3456,9 +3681,7 @@ class GetReportGroupTrendInput(_SerdeShape):
 
     Test reports:
 
-    :
-
-        DURATION
+    :   DURATION
 
         :   Accumulate the test run times for the specified reports.
 
@@ -3472,13 +3695,9 @@ class GetReportGroupTrendInput(_SerdeShape):
         :   Accumulate the total number of tests for the specified test
             reports.
 
-    <!-- -->
-
     Code coverage reports:
 
-    :
-
-        BRANCH_COVERAGE
+    :   BRANCH_COVERAGE
 
         :   Accumulate the branch coverage percentages for the specified
             test reports.
@@ -3528,9 +3747,7 @@ class GetReportGroupTrendInputDict(TypedDict, total=False):
 
     Test reports:
 
-    :
-
-        DURATION
+    :   DURATION
 
         :   Accumulate the test run times for the specified reports.
 
@@ -3544,13 +3761,9 @@ class GetReportGroupTrendInputDict(TypedDict, total=False):
         :   Accumulate the total number of tests for the specified test
             reports.
 
-    <!-- -->
-
     Code coverage reports:
 
-    :
-
-        BRANCH_COVERAGE
+    :   BRANCH_COVERAGE
 
         :   Accumulate the branch coverage percentages for the specified
             test reports.
@@ -3794,7 +4007,6 @@ class ListBuildBatchesForProjectInput(_SerdeShape):
 
     - `ASCENDING`: List the batch build identifiers in ascending order by
       identifier.
-
     - `DESCENDING`: List the batch build identifiers in descending order by
       identifier.
     """
@@ -3820,7 +4032,6 @@ class ListBuildBatchesForProjectInputDict(TypedDict, total=False):
 
     - `ASCENDING`: List the batch build identifiers in ascending order by
       identifier.
-
     - `DESCENDING`: List the batch build identifiers in descending order by
       identifier.
     """
@@ -3865,7 +4076,6 @@ class ListBuildBatchesInput(_SerdeShape):
 
     - `ASCENDING`: List the batch build identifiers in ascending order by
       identifier.
-
     - `DESCENDING`: List the batch build identifiers in descending order by
       identifier.
     """
@@ -3889,7 +4099,6 @@ class ListBuildBatchesInputDict(TypedDict, total=False):
 
     - `ASCENDING`: List the batch build identifiers in ascending order by
       identifier.
-
     - `DESCENDING`: List the batch build identifiers in descending order by
       identifier.
     """
@@ -3936,7 +4145,6 @@ class ListBuildsForProjectInput(_SerdeShape):
 
     - `ASCENDING`: List the build identifiers in ascending order, by build
       number.
-
     - `DESCENDING`: List the build identifiers in descending order, by build
       number.
 
@@ -3968,7 +4176,6 @@ class ListBuildsForProjectInputDict(TypedDict, total=False):
 
     - `ASCENDING`: List the build identifiers in ascending order, by build
       number.
-
     - `DESCENDING`: List the build identifiers in descending order, by build
       number.
 
@@ -4018,7 +4225,6 @@ class ListBuildsInput(_SerdeShape):
     The order to list build IDs. Valid values include:
 
     - `ASCENDING`: List the build IDs in ascending order by build ID.
-
     - `DESCENDING`: List the build IDs in descending order by build ID.
     """
     next_token: str | None = ...
@@ -4039,7 +4245,6 @@ class ListBuildsInputDict(TypedDict, total=False):
     The order to list build IDs. Valid values include:
 
     - `ASCENDING`: List the build IDs in ascending order by build ID.
-
     - `DESCENDING`: List the build IDs in descending order by build ID.
     """
     next_token: str | None
@@ -4167,7 +4372,6 @@ class ListFleetsInput(_SerdeShape):
     The order in which to list compute fleets. Valid values include:
 
     - `ASCENDING`: List in ascending order.
-
     - `DESCENDING`: List in descending order.
 
     Use `sortBy` to specify the criterion to be used to list compute fleet
@@ -4179,10 +4383,8 @@ class ListFleetsInput(_SerdeShape):
     include:
 
     - `CREATED_TIME`: List based on when each compute fleet was created.
-
     - `LAST_MODIFIED_TIME`: List based on when information about each
       compute fleet was last changed.
-
     - `NAME`: List based on each compute fleet's name.
 
     Use `sortOrder` to specify in what order to list the compute fleet names
@@ -4211,7 +4413,6 @@ class ListFleetsInputDict(TypedDict, total=False):
     The order in which to list compute fleets. Valid values include:
 
     - `ASCENDING`: List in ascending order.
-
     - `DESCENDING`: List in descending order.
 
     Use `sortBy` to specify the criterion to be used to list compute fleet
@@ -4223,10 +4424,8 @@ class ListFleetsInputDict(TypedDict, total=False):
     include:
 
     - `CREATED_TIME`: List based on when each compute fleet was created.
-
     - `LAST_MODIFIED_TIME`: List based on when information about each
       compute fleet was last changed.
-
     - `NAME`: List based on each compute fleet's name.
 
     Use `sortOrder` to specify in what order to list the compute fleet names
@@ -4264,10 +4463,8 @@ class ListProjectsInput(_SerdeShape):
     include:
 
     - `CREATED_TIME`: List based on when each build project was created.
-
     - `LAST_MODIFIED_TIME`: List based on when information about each build
       project was last changed.
-
     - `NAME`: List based on each build project's name.
 
     Use `sortOrder` to specify in what order to list the build project names
@@ -4278,7 +4475,6 @@ class ListProjectsInput(_SerdeShape):
     The order in which to list build projects. Valid values include:
 
     - `ASCENDING`: List in ascending order.
-
     - `DESCENDING`: List in descending order.
 
     Use `sortBy` to specify the criterion to be used to list build project
@@ -4303,10 +4499,8 @@ class ListProjectsInputDict(TypedDict, total=False):
     include:
 
     - `CREATED_TIME`: List based on when each build project was created.
-
     - `LAST_MODIFIED_TIME`: List based on when information about each build
       project was last changed.
-
     - `NAME`: List based on each build project's name.
 
     Use `sortOrder` to specify in what order to list the build project names
@@ -4317,7 +4511,6 @@ class ListProjectsInputDict(TypedDict, total=False):
     The order in which to list build projects. Valid values include:
 
     - `ASCENDING`: List in ascending order.
-
     - `DESCENDING`: List in descending order.
 
     Use `sortBy` to specify the criterion to be used to list build project
@@ -4372,10 +4565,8 @@ class ListReportGroupsInput(_SerdeShape):
     include:
 
     - `CREATED_TIME`: List based on when each report group was created.
-
     - `LAST_MODIFIED_TIME`: List based on when each report group was last
       changed.
-
     - `NAME`: List based on each report group's name.
     """
     next_token: str | None = ...
@@ -4409,10 +4600,8 @@ class ListReportGroupsInputDict(TypedDict, total=False):
     include:
 
     - `CREATED_TIME`: List based on when each report group was created.
-
     - `LAST_MODIFIED_TIME`: List based on when each report group was last
       changed.
-
     - `NAME`: List based on each report group's name.
     """
     next_token: str | None
@@ -4553,7 +4742,6 @@ class ListReportsInput(_SerdeShape):
 
     - `ASCENDING`: return reports in chronological order based on their
       creation date.
-
     - `DESCENDING`: return reports in the reverse chronological order based
       on their creation date.
     """
@@ -4586,7 +4774,6 @@ class ListReportsInputDict(TypedDict, total=False):
 
     - `ASCENDING`: return reports in chronological order based on their
       creation date.
-
     - `DESCENDING`: return reports in the reverse chronological order based
       on their creation date.
     """
@@ -4736,7 +4923,6 @@ class ListSharedProjectsInput(_SerdeShape):
     Amazon Web Services account or user. Valid values include:
 
     - `ARN`: List based on the ARN.
-
     - `MODIFIED_TIME`: List based on when information about the shared
       project was last changed.
     """
@@ -4745,7 +4931,6 @@ class ListSharedProjectsInput(_SerdeShape):
     The order in which to list shared build projects. Valid values include:
 
     - `ASCENDING`: List in ascending order.
-
     - `DESCENDING`: List in descending order.
     """
     max_results: int | None = ...
@@ -4774,7 +4959,6 @@ class ListSharedProjectsInputDict(TypedDict, total=False):
     Amazon Web Services account or user. Valid values include:
 
     - `ARN`: List based on the ARN.
-
     - `MODIFIED_TIME`: List based on when information about the shared
       project was last changed.
     """
@@ -4783,7 +4967,6 @@ class ListSharedProjectsInputDict(TypedDict, total=False):
     The order in which to list shared build projects. Valid values include:
 
     - `ASCENDING`: List in ascending order.
-
     - `DESCENDING`: List in descending order.
     """
     max_results: int | None
@@ -4839,7 +5022,6 @@ class ListSharedReportGroupsInput(_SerdeShape):
     The order in which to list shared report groups. Valid values include:
 
     - `ASCENDING`: List in ascending order.
-
     - `DESCENDING`: List in descending order.
     """
     sort_by: str | None = ...
@@ -4848,7 +5030,6 @@ class ListSharedReportGroupsInput(_SerdeShape):
     Amazon Web Services account or user. Valid values include:
 
     - `ARN`: List based on the ARN.
-
     - `MODIFIED_TIME`: List based on when information about the shared
       report group was last changed.
     """
@@ -4877,7 +5058,6 @@ class ListSharedReportGroupsInputDict(TypedDict, total=False):
     The order in which to list shared report groups. Valid values include:
 
     - `ASCENDING`: List in ascending order.
-
     - `DESCENDING`: List in descending order.
     """
     sort_by: str | None
@@ -4886,7 +5066,6 @@ class ListSharedReportGroupsInputDict(TypedDict, total=False):
     Amazon Web Services account or user. Valid values include:
 
     - `ARN`: List based on the ARN.
-
     - `MODIFIED_TIME`: List based on when information about the shared
       report group was last changed.
     """
@@ -5099,21 +5278,17 @@ class Project(_SerdeShape):
     specified, the latest version is used. If specified, it must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For GitLab: the commit ID, branch, or Git tag to use.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
 
@@ -5165,9 +5340,9 @@ class Project(_SerdeShape):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}). If you don't specify a value, CodeBuild
-    uses the managed CMK for Amazon Simple Storage Service (Amazon S3).
+    available, the CMK's alias (using the format `alias/<alias-name>`). If
+    you don't specify a value, CodeBuild uses the managed CMK for Amazon
+    Simple Storage Service (Amazon S3).
     """
     tags: list[Tag] | None = ...
     """
@@ -5257,7 +5432,7 @@ class ProjectArtifacts(_SerdeShape):
       CodePipeline.
 
       Note:
-        The `CODEPIPELINE` type is not supported for `secondaryArtifacts`.
+          The `CODEPIPELINE` type is not supported for `secondaryArtifacts`.
 
     - `NO_ARTIFACTS`: The build project does not produce any build output.
 
@@ -5270,10 +5445,8 @@ class ProjectArtifacts(_SerdeShape):
     - If `type` is set to `CODEPIPELINE`, CodePipeline ignores this value if
       specified. This is because CodePipeline manages its build output
       locations instead of CodeBuild.
-
     - If `type` is set to `NO_ARTIFACTS`, this value is ignored if
       specified, because no build output is produced.
-
     - If `type` is set to `S3`, this is the name of the output bucket.
     """
     path: str | None = ...
@@ -5284,10 +5457,8 @@ class ProjectArtifacts(_SerdeShape):
     - If `type` is set to `CODEPIPELINE`, CodePipeline ignores this value if
       specified. This is because CodePipeline manages its build output names
       instead of CodeBuild.
-
     - If `type` is set to `NO_ARTIFACTS`, this value is ignored if
       specified, because no build output is produced.
-
     - If `type` is set to `S3`, this is the path to the output artifact. If
       `path` is not specified, `path` is not used.
 
@@ -5311,14 +5482,12 @@ class ProjectArtifacts(_SerdeShape):
 
       - `BUILD_ID`: Include the build ID in the location of the build output
         artifact.
-
       - `NONE`: Do not include the build ID. This is the default if
         `namespaceType` is not specified.
 
     For example, if `path` is set to `MyArtifacts`, `namespaceType` is set
     to `BUILD_ID`, and `name` is set to `MyArtifact.zip`, the output
-    artifact is stored in
-    `MyArtifacts/``<build-id>`{=html}`/MyArtifact.zip`.
+    artifact is stored in `MyArtifacts/<build-ID>/MyArtifact.zip`.
     """
     name: str | None = ...
     """
@@ -5328,28 +5497,23 @@ class ProjectArtifacts(_SerdeShape):
     - If `type` is set to `CODEPIPELINE`, CodePipeline ignores this value if
       specified. This is because CodePipeline manages its build output names
       instead of CodeBuild.
-
     - If `type` is set to `NO_ARTIFACTS`, this value is ignored if
       specified, because no build output is produced.
-
     - If `type` is set to `S3`, this is the name of the output artifact
-      object. If you set the name to be a forward slash (\"/\"), the
-      artifact is stored in the root of the output bucket.
+      object. If you set the name to be a forward slash ("/"), the artifact
+      is stored in the root of the output bucket.
 
     For example:
 
     - If `path` is set to `MyArtifacts`, `namespaceType` is set to
       `BUILD_ID`, and `name` is set to `MyArtifact.zip`, then the output
-      artifact is stored in
-      `MyArtifacts/``<build-id>`{=html}`/MyArtifact.zip`.
-
+      artifact is stored in `MyArtifacts/<build-ID>/MyArtifact.zip`.
     - If `path` is empty, `namespaceType` is set to `NONE`, and `name` is
-      set to \"`/`\", the output artifact is stored in the root of the
-      output bucket.
-
+      set to "`/`", the output artifact is stored in the root of the output
+      bucket.
     - If `path` is set to `MyArtifacts`, `namespaceType` is set to
-      `BUILD_ID`, and `name` is set to \"`/`\", the output artifact is
-      stored in `MyArtifacts/``<build-id>`{=html}.
+      `BUILD_ID`, and `name` is set to "`/`", the output artifact is stored
+      in `MyArtifacts/<build-ID>`.
     """
     packaging: str | None = ...
     """
@@ -5367,7 +5531,6 @@ class ProjectArtifacts(_SerdeShape):
       - `NONE`: CodeBuild creates in the output bucket a folder that
         contains the build output. This is the default if `packaging` is not
         specified.
-
       - `ZIP`: CodeBuild creates in the output bucket a ZIP file that
         contains the build output.
     """
@@ -5396,8 +5559,8 @@ class ProjectArtifacts(_SerdeShape):
 
     Note:
         To use this property, your CodeBuild service role must have the
-        `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify
-        the access control list for the bucket.
+        `s3:PutBucketAcl` permission. This permission allows CodeBuild to
+        modify the access control list for the bucket.
 
     This property can be one of the following values:
 
@@ -5419,12 +5582,11 @@ class ProjectArtifacts(_SerdeShape):
         - If the bucket is configured with the **Bucket owner preferred**
           setting, the bucket owner owns the objects. The uploading account
           will have object access as specified by the bucket's policy.
-
         - Otherwise, the uploading account retains ownership of the objects.
 
         For more information about Amazon S3 object ownership, see
         [Controlling ownership of uploaded objects using S3 Object
-        Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+    Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
         in the *Amazon Simple Storage Service User Guide*.
     """
 
@@ -5439,7 +5601,7 @@ class ProjectArtifactsDict(TypedDict, total=False):
       CodePipeline.
 
       Note:
-        The `CODEPIPELINE` type is not supported for `secondaryArtifacts`.
+          The `CODEPIPELINE` type is not supported for `secondaryArtifacts`.
 
     - `NO_ARTIFACTS`: The build project does not produce any build output.
 
@@ -5452,10 +5614,8 @@ class ProjectArtifactsDict(TypedDict, total=False):
     - If `type` is set to `CODEPIPELINE`, CodePipeline ignores this value if
       specified. This is because CodePipeline manages its build output
       locations instead of CodeBuild.
-
     - If `type` is set to `NO_ARTIFACTS`, this value is ignored if
       specified, because no build output is produced.
-
     - If `type` is set to `S3`, this is the name of the output bucket.
     """
     path: str | None
@@ -5466,10 +5626,8 @@ class ProjectArtifactsDict(TypedDict, total=False):
     - If `type` is set to `CODEPIPELINE`, CodePipeline ignores this value if
       specified. This is because CodePipeline manages its build output names
       instead of CodeBuild.
-
     - If `type` is set to `NO_ARTIFACTS`, this value is ignored if
       specified, because no build output is produced.
-
     - If `type` is set to `S3`, this is the path to the output artifact. If
       `path` is not specified, `path` is not used.
 
@@ -5493,14 +5651,12 @@ class ProjectArtifactsDict(TypedDict, total=False):
 
       - `BUILD_ID`: Include the build ID in the location of the build output
         artifact.
-
       - `NONE`: Do not include the build ID. This is the default if
         `namespaceType` is not specified.
 
     For example, if `path` is set to `MyArtifacts`, `namespaceType` is set
     to `BUILD_ID`, and `name` is set to `MyArtifact.zip`, the output
-    artifact is stored in
-    `MyArtifacts/``<build-id>`{=html}`/MyArtifact.zip`.
+    artifact is stored in `MyArtifacts/<build-ID>/MyArtifact.zip`.
     """
     name: str | None
     """
@@ -5510,28 +5666,23 @@ class ProjectArtifactsDict(TypedDict, total=False):
     - If `type` is set to `CODEPIPELINE`, CodePipeline ignores this value if
       specified. This is because CodePipeline manages its build output names
       instead of CodeBuild.
-
     - If `type` is set to `NO_ARTIFACTS`, this value is ignored if
       specified, because no build output is produced.
-
     - If `type` is set to `S3`, this is the name of the output artifact
-      object. If you set the name to be a forward slash (\"/\"), the
-      artifact is stored in the root of the output bucket.
+      object. If you set the name to be a forward slash ("/"), the artifact
+      is stored in the root of the output bucket.
 
     For example:
 
     - If `path` is set to `MyArtifacts`, `namespaceType` is set to
       `BUILD_ID`, and `name` is set to `MyArtifact.zip`, then the output
-      artifact is stored in
-      `MyArtifacts/``<build-id>`{=html}`/MyArtifact.zip`.
-
+      artifact is stored in `MyArtifacts/<build-ID>/MyArtifact.zip`.
     - If `path` is empty, `namespaceType` is set to `NONE`, and `name` is
-      set to \"`/`\", the output artifact is stored in the root of the
-      output bucket.
-
+      set to "`/`", the output artifact is stored in the root of the output
+      bucket.
     - If `path` is set to `MyArtifacts`, `namespaceType` is set to
-      `BUILD_ID`, and `name` is set to \"`/`\", the output artifact is
-      stored in `MyArtifacts/``<build-id>`{=html}.
+      `BUILD_ID`, and `name` is set to "`/`", the output artifact is stored
+      in `MyArtifacts/<build-ID>`.
     """
     packaging: str | None
     """
@@ -5549,7 +5700,6 @@ class ProjectArtifactsDict(TypedDict, total=False):
       - `NONE`: CodeBuild creates in the output bucket a folder that
         contains the build output. This is the default if `packaging` is not
         specified.
-
       - `ZIP`: CodeBuild creates in the output bucket a ZIP file that
         contains the build output.
     """
@@ -5578,8 +5728,8 @@ class ProjectArtifactsDict(TypedDict, total=False):
 
     Note:
         To use this property, your CodeBuild service role must have the
-        `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify
-        the access control list for the bucket.
+        `s3:PutBucketAcl` permission. This permission allows CodeBuild to
+        modify the access control list for the bucket.
 
     This property can be one of the following values:
 
@@ -5601,12 +5751,11 @@ class ProjectArtifactsDict(TypedDict, total=False):
         - If the bucket is configured with the **Bucket owner preferred**
           setting, the bucket owner owns the objects. The uploading account
           will have object access as specified by the bucket's policy.
-
         - Otherwise, the uploading account retains ownership of the objects.
 
         For more information about Amazon S3 object ownership, see
         [Controlling ownership of uploaded objects using S3 Object
-        Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+    Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
         in the *Amazon Simple Storage Service User Guide*.
     """
 
@@ -5709,9 +5858,7 @@ class ProjectCache(_SerdeShape):
     The type of cache used by the build project. Valid values include:
 
     - `NO_CACHE`: The build project does not use any cache.
-
     - `S3`: The build project reads and writes from and to S3.
-
     - `LOCAL`: The build project stores a cache locally on a build host that
       is only available to that build host.
     """
@@ -5720,7 +5867,6 @@ class ProjectCache(_SerdeShape):
     Information about the cache location:
 
     - `NO_CACHE` or `LOCAL`: This value is ignored.
-
     - `S3`: This is the S3 bucket name/prefix.
     """
     modes: list[str] | None = ...
@@ -5749,13 +5895,12 @@ class ProjectCache(_SerdeShape):
         the network.
 
         Note:
-        - You can use a Docker layer cache in the Linux environment only.
-
-        - The `privileged` flag must be set so that your project has the
-        required Docker permissions.
-
-        - You should consider the security implications before you use a
-        Docker layer cache.
+            - You can use a Docker layer cache in the Linux environment
+              only.
+            - The `privileged` flag must be set so that your project has the
+              required Docker permissions.
+            - You should consider the security implications before you use a
+              Docker layer cache.
 
     LOCAL_CUSTOM_CACHE
 
@@ -5765,9 +5910,7 @@ class ProjectCache(_SerdeShape):
 
         - Only directories can be specified for caching. You cannot specify
           individual files.
-
         - Symlinks are used to reference cached directories.
-
         - Cached directories are linked to your build before it downloads
           its project sources. Cached items are overridden if a source item
           has the same name. Directories are specified using cache paths in
@@ -5790,9 +5933,7 @@ class ProjectCacheDict(TypedDict, total=False):
     The type of cache used by the build project. Valid values include:
 
     - `NO_CACHE`: The build project does not use any cache.
-
     - `S3`: The build project reads and writes from and to S3.
-
     - `LOCAL`: The build project stores a cache locally on a build host that
       is only available to that build host.
     """
@@ -5801,7 +5942,6 @@ class ProjectCacheDict(TypedDict, total=False):
     Information about the cache location:
 
     - `NO_CACHE` or `LOCAL`: This value is ignored.
-
     - `S3`: This is the S3 bucket name/prefix.
     """
     modes: Sequence[str] | None
@@ -5830,13 +5970,12 @@ class ProjectCacheDict(TypedDict, total=False):
         the network.
 
         Note:
-        - You can use a Docker layer cache in the Linux environment only.
-
-        - The `privileged` flag must be set so that your project has the
-        required Docker permissions.
-
-        - You should consider the security implications before you use a
-        Docker layer cache.
+            - You can use a Docker layer cache in the Linux environment
+              only.
+            - The `privileged` flag must be set so that your project has the
+              required Docker permissions.
+            - You should consider the security implications before you use a
+              Docker layer cache.
 
     LOCAL_CUSTOM_CACHE
 
@@ -5846,9 +5985,7 @@ class ProjectCacheDict(TypedDict, total=False):
 
         - Only directories can be specified for caching. You cannot specify
           individual files.
-
         - Symlinks are used to reference cached directories.
-
         - Cached directories are linked to your build before it downloads
           its project sources. Cached items are overridden if a source item
           has the same name. Directories are specified using cache paths in
@@ -5872,8 +6009,8 @@ class ProjectEnvironment(_SerdeShape):
     The type of build environment to use for related builds.
 
     Note:
-        If you're using compute fleets during project creation, `type` will be
-        ignored.
+        If you're using compute fleets during project creation, `type` will
+        be ignored.
 
     For more information, see [Build environment compute
     types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html)
@@ -5884,17 +6021,14 @@ class ProjectEnvironment(_SerdeShape):
     The image tag or image digest that identifies the Docker image to use
     for this build project. Use the following formats:
 
-    - For an image tag:
-      `<registry>`{=html}`/``<repository>`{=html}`:``<tag>`{=html}. For
-      example, in the Docker repository that CodeBuild uses to manage its
-      Docker images, this would be `aws/codebuild/standard:4.0`.
-
-    - For an image digest:
-      `<registry>`{=html}`/``<repository>`{=html}`@``<digest>`{=html}. For
-      example, to specify an image with the digest
-      \"sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf,\"
+    - For an image tag: `<registry>/<repository>:<tag>`. For example, in the
+      Docker repository that CodeBuild uses to manage its Docker images,
+      this would be `aws/codebuild/standard:4.0`.
+    - For an image digest: `<registry>/<repository>@<digest>`. For example,
+      to specify an image with the digest
+    "sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf,"
       use
-      `<registry>`{=html}`/``<repository>`{=html}`@sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf`.
+    `<registry>/<repository>@sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf`.
 
     For more information, see [Docker images provided by
     CodeBuild](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html)
@@ -5909,12 +6043,12 @@ class ProjectEnvironment(_SerdeShape):
       space, and the type of machine.
 
       Note:
-        If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes
-        by using `computeConfiguration`. CodeBuild will select the cheapest
-        instance that satisfies your specified attributes. For more
-        information, see [Reserved capacity environment
-        types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
-        in the *CodeBuild User Guide*.
+          If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your
+          attributes by using `computeConfiguration`. CodeBuild will select
+          the cheapest instance that satisfies your specified attributes.
+          For more information, see [Reserved capacity environment
+    types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
+          in the *CodeBuild User Guide*.
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.
 
@@ -5955,10 +6089,8 @@ class ProjectEnvironment(_SerdeShape):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB
       memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs on ARM-based processors for builds.
 
@@ -5966,10 +6098,8 @@ class ProjectEnvironment(_SerdeShape):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 16 GiB
       memory and 8 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB
       memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory
       and 8 vCPUs on ARM-based processors for builds.
 
@@ -6002,14 +6132,16 @@ class ProjectEnvironment(_SerdeShape):
 
     If the operating system's base image is Ubuntu Linux:
 
-    `- nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock --host=tcp://0.0.0.0:2375 --storage-driver=overlay&`
+    `- nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock
+    --host=tcp://0.0.0.0:2375 --storage-driver=overlay&`
 
     `- timeout 15 sh -c "until docker info; do echo .; sleep 1; done"`
 
     If the operating system's base image is Alpine Linux and the previous
     command does not work, add the `-t` argument to `timeout`:
 
-    `- nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock --host=tcp://0.0.0.0:2375 --storage-driver=overlay&`
+    `- nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock
+    --host=tcp://0.0.0.0:2375 --storage-driver=overlay&`
 
     `- timeout -t 15 sh -c "until docker info; do echo .; sleep 1; done"`
     """
@@ -6031,7 +6163,6 @@ class ProjectEnvironment(_SerdeShape):
     - `CODEBUILD` specifies that CodeBuild uses its own credentials. This
       requires that you modify your ECR repository policy to trust CodeBuild
       service principal.
-
     - `SERVICE_ROLE` specifies that CodeBuild uses your build project's
       service role.
 
@@ -6048,9 +6179,7 @@ class ProjectEnvironment(_SerdeShape):
     system, which is determined by the image you specify. Valid values are:
 
     - `LINUX_KERNEL_4`: Runs on an Amazon Linux 2 host (kernel 4.x).
-
     - `LINUX_KERNEL_6`: Runs on an Amazon Linux 2023 host (kernel 6.x).
-
     - `LINUX_KERNEL_LATEST`: Runs on the latest supported host kernel.
 
     This setting applies to the `LINUX_CONTAINER`, `ARM_CONTAINER`,
@@ -6066,8 +6195,8 @@ class ProjectEnvironmentDict(TypedDict, total=False):
     The type of build environment to use for related builds.
 
     Note:
-        If you're using compute fleets during project creation, `type` will be
-        ignored.
+        If you're using compute fleets during project creation, `type` will
+        be ignored.
 
     For more information, see [Build environment compute
     types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html)
@@ -6078,17 +6207,14 @@ class ProjectEnvironmentDict(TypedDict, total=False):
     The image tag or image digest that identifies the Docker image to use
     for this build project. Use the following formats:
 
-    - For an image tag:
-      `<registry>`{=html}`/``<repository>`{=html}`:``<tag>`{=html}. For
-      example, in the Docker repository that CodeBuild uses to manage its
-      Docker images, this would be `aws/codebuild/standard:4.0`.
-
-    - For an image digest:
-      `<registry>`{=html}`/``<repository>`{=html}`@``<digest>`{=html}. For
-      example, to specify an image with the digest
-      \"sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf,\"
+    - For an image tag: `<registry>/<repository>:<tag>`. For example, in the
+      Docker repository that CodeBuild uses to manage its Docker images,
+      this would be `aws/codebuild/standard:4.0`.
+    - For an image digest: `<registry>/<repository>@<digest>`. For example,
+      to specify an image with the digest
+    "sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf,"
       use
-      `<registry>`{=html}`/``<repository>`{=html}`@sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf`.
+    `<registry>/<repository>@sha256:cbbf2f9a99b47fc460d422812b6a5adff7dfee951d8fa2e4a98caa0382cfbdbf`.
 
     For more information, see [Docker images provided by
     CodeBuild](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html)
@@ -6103,12 +6229,12 @@ class ProjectEnvironmentDict(TypedDict, total=False):
       space, and the type of machine.
 
       Note:
-        If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes
-        by using `computeConfiguration`. CodeBuild will select the cheapest
-        instance that satisfies your specified attributes. For more
-        information, see [Reserved capacity environment
-        types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
-        in the *CodeBuild User Guide*.
+          If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your
+          attributes by using `computeConfiguration`. CodeBuild will select
+          the cheapest instance that satisfies your specified attributes.
+          For more information, see [Reserved capacity environment
+    types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
+          in the *CodeBuild User Guide*.
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.
 
@@ -6149,10 +6275,8 @@ class ProjectEnvironmentDict(TypedDict, total=False):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB
       memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs on ARM-based processors for builds.
 
@@ -6160,10 +6284,8 @@ class ProjectEnvironmentDict(TypedDict, total=False):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 16 GiB
       memory and 8 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB
       memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory
       and 8 vCPUs on ARM-based processors for builds.
 
@@ -6198,14 +6320,16 @@ class ProjectEnvironmentDict(TypedDict, total=False):
 
     If the operating system's base image is Ubuntu Linux:
 
-    `- nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock --host=tcp://0.0.0.0:2375 --storage-driver=overlay&`
+    `- nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock
+    --host=tcp://0.0.0.0:2375 --storage-driver=overlay&`
 
     `- timeout 15 sh -c "until docker info; do echo .; sleep 1; done"`
 
     If the operating system's base image is Alpine Linux and the previous
     command does not work, add the `-t` argument to `timeout`:
 
-    `- nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock --host=tcp://0.0.0.0:2375 --storage-driver=overlay&`
+    `- nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock
+    --host=tcp://0.0.0.0:2375 --storage-driver=overlay&`
 
     `- timeout -t 15 sh -c "until docker info; do echo .; sleep 1; done"`
     """
@@ -6227,7 +6351,6 @@ class ProjectEnvironmentDict(TypedDict, total=False):
     - `CODEBUILD` specifies that CodeBuild uses its own credentials. This
       requires that you modify your ECR repository policy to trust CodeBuild
       service principal.
-
     - `SERVICE_ROLE` specifies that CodeBuild uses your build project's
       service role.
 
@@ -6244,9 +6367,7 @@ class ProjectEnvironmentDict(TypedDict, total=False):
     system, which is determined by the image you specify. Valid values are:
 
     - `LINUX_KERNEL_4`: Runs on an Amazon Linux 2 host (kernel 4.x).
-
     - `LINUX_KERNEL_6`: Runs on an Amazon Linux 2023 host (kernel 6.x).
-
     - `LINUX_KERNEL_LATEST`: Runs on the latest supported host kernel.
 
     This setting applies to the `LINUX_CONTAINER`, `ARM_CONTAINER`,
@@ -6373,24 +6494,16 @@ class ProjectSource(_SerdeShape):
     values include:
 
     - `BITBUCKET`: The source code is in a Bitbucket repository.
-
     - `CODECOMMIT`: The source code is in an CodeCommit repository.
-
     - `CODEPIPELINE`: The source code settings are specified in the source
       action of a pipeline in CodePipeline.
-
     - `GITHUB`: The source code is in a GitHub repository.
-
     - `GITHUB_ENTERPRISE`: The source code is in a GitHub Enterprise Server
       repository.
-
     - `GITLAB`: The source code is in a GitLab repository.
-
     - `GITLAB_SELF_MANAGED`: The source code is in a self-managed GitLab
       repository.
-
     - `NO_SOURCE`: The project does not have input source code.
-
     - `S3`: The source code is in an Amazon S3 bucket.
     """
     location: str | None = ...
@@ -6406,15 +6519,14 @@ class ProjectSource(_SerdeShape):
     - For source code in an CodeCommit repository, the HTTPS clone URL to
       the repository that contains the source code and the buildspec file
       (for example,
-      `https://git-codecommit.``<region-id>`{=html}`.amazonaws.com/v1/repos/``<repo-name>`{=html}).
+    `https://git-codecommit.<region-ID>.amazonaws.com/v1/repos/<repo-name>`).
 
     - For source code in an Amazon S3 input bucket, one of the following.
 
       - The path to the ZIP file that contains the source code (for example,
-        `<bucket-name>`{=html}`/``<path>`{=html}`/``<object-name>`{=html}`.zip`).
-
+        `<bucket-name>/<path>/<object-name>.zip`).
       - The path to the folder that contains the source code (for example,
-        `<bucket-name>`{=html}`/``<path-to-source-code>`{=html}`/``<folder>`{=html}`/`).
+        `<bucket-name>/<path-to-source-code>/<folder>/`).
 
     - For source code in a GitHub repository, the HTTPS clone URL to the
       repository that contains the source and the buildspec file. You must
@@ -6503,8 +6615,8 @@ class ProjectSource(_SerdeShape):
     The status of a build triggered by a webhook is always reported to your
     source provider.
 
-    If your project's builds are triggered by a webhook, you must push a
-    new commit to the repo for a change to this property to take effect.
+    If your project's builds are triggered by a webhook, you must push a new
+    commit to the repo for a change to this property to take effect.
     """
     build_status_config: BuildStatusConfig | None = ...
     """
@@ -6533,24 +6645,16 @@ class ProjectSourceDict(TypedDict, total=False):
     values include:
 
     - `BITBUCKET`: The source code is in a Bitbucket repository.
-
     - `CODECOMMIT`: The source code is in an CodeCommit repository.
-
     - `CODEPIPELINE`: The source code settings are specified in the source
       action of a pipeline in CodePipeline.
-
     - `GITHUB`: The source code is in a GitHub repository.
-
     - `GITHUB_ENTERPRISE`: The source code is in a GitHub Enterprise Server
       repository.
-
     - `GITLAB`: The source code is in a GitLab repository.
-
     - `GITLAB_SELF_MANAGED`: The source code is in a self-managed GitLab
       repository.
-
     - `NO_SOURCE`: The project does not have input source code.
-
     - `S3`: The source code is in an Amazon S3 bucket.
     """
     location: str | None
@@ -6566,15 +6670,14 @@ class ProjectSourceDict(TypedDict, total=False):
     - For source code in an CodeCommit repository, the HTTPS clone URL to
       the repository that contains the source code and the buildspec file
       (for example,
-      `https://git-codecommit.``<region-id>`{=html}`.amazonaws.com/v1/repos/``<repo-name>`{=html}).
+    `https://git-codecommit.<region-ID>.amazonaws.com/v1/repos/<repo-name>`).
 
     - For source code in an Amazon S3 input bucket, one of the following.
 
       - The path to the ZIP file that contains the source code (for example,
-        `<bucket-name>`{=html}`/``<path>`{=html}`/``<object-name>`{=html}`.zip`).
-
+        `<bucket-name>/<path>/<object-name>.zip`).
       - The path to the folder that contains the source code (for example,
-        `<bucket-name>`{=html}`/``<path-to-source-code>`{=html}`/``<folder>`{=html}`/`).
+        `<bucket-name>/<path-to-source-code>/<folder>/`).
 
     - For source code in a GitHub repository, the HTTPS clone URL to the
       repository that contains the source and the buildspec file. You must
@@ -6663,8 +6766,8 @@ class ProjectSourceDict(TypedDict, total=False):
     The status of a build triggered by a webhook is always reported to your
     source provider.
 
-    If your project's builds are triggered by a webhook, you must push a
-    new commit to the repo for a change to this property to take effect.
+    If your project's builds are triggered by a webhook, you must push a new
+    commit to the repo for a change to this property to take effect.
     """
     build_status_config: BuildStatusConfig | BuildStatusConfigDict | None
     """
@@ -6700,21 +6803,17 @@ class ProjectSourceVersion(_SerdeShape):
     specified, must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example, `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For GitLab: the commit ID, branch, or Git tag to use.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
 
@@ -6738,21 +6837,17 @@ class ProjectSourceVersionDict(TypedDict, total=False):
     specified, must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example, `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For GitLab: the commit ID, branch, or Git tag to use.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
 
@@ -6841,10 +6936,8 @@ class PullRequestBuildPolicy(_SerdeShape):
 
     - *DISABLED*: Builds trigger automatically without requiring comment
       approval
-
     - *ALL_PULL_REQUESTS*: All pull requests require comment approval before
       builds execute (unless contributor is one of the approver roles)
-
     - *FORK_PULL_REQUESTS*: Only pull requests from forked repositories
       require comment approval (unless contributor is one of the approver
       roles)
@@ -6870,10 +6963,8 @@ class PullRequestBuildPolicyDict(TypedDict, total=False):
 
     - *DISABLED*: Builds trigger automatically without requiring comment
       approval
-
     - *ALL_PULL_REQUESTS*: All pull requests require comment approval before
       builds execute (unless contributor is one of the approver roles)
-
     - *FORK_PULL_REQUESTS*: Only pull requests from forked repositories
       require comment approval (unless contributor is one of the approver
       roles)
@@ -6947,7 +7038,6 @@ class RegistryCredential(_SerdeShape):
     registry. When this is set:
 
     - `imagePullCredentialsType` must be set to `SERVICE_ROLE`.
-
     - images cannot be curated or an Amazon ECR image.
 
     For more information, see [Private Registry with Secrets Manager Sample
@@ -6961,8 +7051,8 @@ class RegistryCredential(_SerdeShape):
     Secrets Manager.
 
     Note:
-        The `credential` can use the name of the credentials only if they exist
-        in your current Amazon Web Services Region.
+        The `credential` can use the name of the credentials only if they
+        exist in your current Amazon Web Services Region.
     """
     credential_provider: str
     """
@@ -6979,8 +7069,8 @@ class RegistryCredentialDict(TypedDict, total=False):
     Secrets Manager.
 
     Note:
-        The `credential` can use the name of the credentials only if they exist
-        in your current Amazon Web Services Region.
+        The `credential` can use the name of the credentials only if they
+        exist in your current Amazon Web Services Region.
     """
     credential_provider: Required[str]
     """
@@ -7062,7 +7152,6 @@ class ReportExportConfig(_SerdeShape):
     The export configuration type. Valid values are:
 
     - `S3`: The report results are exported to an S3 bucket.
-
     - `NO_EXPORT`: The report results are not exported.
     """
     s3_destination: S3ReportExportConfig | None = ...
@@ -7079,7 +7168,6 @@ class ReportExportConfigDict(TypedDict, total=False):
     The export configuration type. Valid values are:
 
     - `S3`: The report results are exported to an S3 bucket.
-
     - `NO_EXPORT`: The report results are not exported.
     """
     s3_destination: S3ReportExportConfig | S3ReportExportConfigDict | None
@@ -7366,7 +7454,6 @@ class S3LogsConfig(_SerdeShape):
     The current status of the S3 build logs. Valid values are:
 
     - `ENABLED`: S3 build logs are enabled for this build project.
-
     - `DISABLED`: S3 build logs are not enabled for this build project.
     """
     location: str | None = ...
@@ -7390,8 +7477,8 @@ class S3LogsConfig(_SerdeShape):
 
     Note:
         To use this property, your CodeBuild service role must have the
-        `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify
-        the access control list for the bucket.
+        `s3:PutBucketAcl` permission. This permission allows CodeBuild to
+        modify the access control list for the bucket.
 
     This property can be one of the following values:
 
@@ -7413,12 +7500,11 @@ class S3LogsConfig(_SerdeShape):
         - If the bucket is configured with the **Bucket owner preferred**
           setting, the bucket owner owns the objects. The uploading account
           will have object access as specified by the bucket's policy.
-
         - Otherwise, the uploading account retains ownership of the objects.
 
         For more information about Amazon S3 object ownership, see
         [Controlling ownership of uploaded objects using S3 Object
-        Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+    Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
         in the *Amazon Simple Storage Service User Guide*.
     """
 
@@ -7430,7 +7516,6 @@ class S3LogsConfigDict(TypedDict, total=False):
     The current status of the S3 build logs. Valid values are:
 
     - `ENABLED`: S3 build logs are enabled for this build project.
-
     - `DISABLED`: S3 build logs are not enabled for this build project.
     """
     location: str | None
@@ -7454,8 +7539,8 @@ class S3LogsConfigDict(TypedDict, total=False):
 
     Note:
         To use this property, your CodeBuild service role must have the
-        `s3:PutBucketAcl` permission. This permission allows CodeBuild to modify
-        the access control list for the bucket.
+        `s3:PutBucketAcl` permission. This permission allows CodeBuild to
+        modify the access control list for the bucket.
 
     This property can be one of the following values:
 
@@ -7477,12 +7562,11 @@ class S3LogsConfigDict(TypedDict, total=False):
         - If the bucket is configured with the **Bucket owner preferred**
           setting, the bucket owner owns the objects. The uploading account
           will have object access as specified by the bucket's policy.
-
         - Otherwise, the uploading account retains ownership of the objects.
 
         For more information about Amazon S3 object ownership, see
         [Controlling ownership of uploaded objects using S3 Object
-        Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+    Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
         in the *Amazon Simple Storage Service User Guide*.
     """
 
@@ -7509,7 +7593,6 @@ class S3ReportExportConfig(_SerdeShape):
 
     - `NONE`: CodeBuild creates the raw data in the output bucket. This is
       the default if packaging is not specified.
-
     - `ZIP`: CodeBuild creates a ZIP file with the raw data in the output
       bucket.
     """
@@ -7537,7 +7620,6 @@ class S3ReportExportConfigDict(TypedDict, total=False):
 
     - `NONE`: CodeBuild creates the raw data in the output bucket. This is
       the default if packaging is not specified.
-
     - `ZIP`: CodeBuild creates a ZIP file with the raw data in the output
       bucket.
     """
@@ -7988,8 +8070,8 @@ class StartBuildBatchInput(_SerdeShape):
     `invalidInputException` is thrown.
 
     Note:
-        The status of a build triggered by a webhook is always reported to your
-        source provider.
+        The status of a build triggered by a webhook is always reported to
+        your source provider.
     """
     environment_type_override: str | None = ...
     """
@@ -8038,8 +8120,7 @@ class StartBuildBatchInput(_SerdeShape):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     idempotency_token: str | None = ...
     """
@@ -8223,8 +8304,8 @@ class StartBuildBatchInputDict(TypedDict, total=False):
     `invalidInputException` is thrown.
 
     Note:
-        The status of a build triggered by a webhook is always reported to your
-        source provider.
+        The status of a build triggered by a webhook is always reported to
+        your source provider.
     """
     environment_type_override: str | None
     """
@@ -8273,8 +8354,7 @@ class StartBuildBatchInputDict(TypedDict, total=False):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     idempotency_token: str | None
     """
@@ -8455,14 +8535,15 @@ class StartBuildInput(_SerdeShape):
     Location](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec-ref-name-storage).
 
     Note:
-        Since this property allows you to change the build commands that will
-        run in the container, you should note that an IAM principal with the
-        ability to call this API and set this parameter can override the default
-        settings. Moreover, we encourage that you use a trustworthy buildspec
-        location like a file in your source repository or a Amazon S3 bucket.
-        Alternatively, you can restrict overrides to the buildspec by using a
-        condition key: [Prevent unauthorized modifications to project
-        buildspec](https://docs.aws.amazon.com/codebuild/latest/userguide/action-context-keys.html#action-context-keys-example-overridebuildspec.html).
+        Since this property allows you to change the build commands that
+        will run in the container, you should note that an IAM principal
+        with the ability to call this API and set this parameter can
+        override the default settings. Moreover, we encourage that you use a
+        trustworthy buildspec location like a file in your source repository
+        or a Amazon S3 bucket. Alternatively, you can restrict overrides to
+        the buildspec by using a condition key: [Prevent unauthorized
+        modifications to project
+    buildspec](https://docs.aws.amazon.com/codebuild/latest/userguide/action-context-keys.html#action-context-keys-example-overridebuildspec.html).
     """
     insecure_ssl_override: bool | None = ...
     """
@@ -8486,8 +8567,8 @@ class StartBuildInput(_SerdeShape):
     in the *CodeBuild User Guide*.
 
     Note:
-        The status of a build triggered by a webhook is always reported to your
-        source provider.
+        The status of a build triggered by a webhook is always reported to
+        your source provider.
     """
     build_status_config_override: BuildStatusConfig | None = ...
     """
@@ -8549,8 +8630,7 @@ class StartBuildInput(_SerdeShape):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     idempotency_token: str | None = ...
     """
@@ -8728,14 +8808,15 @@ class StartBuildInputDict(TypedDict, total=False):
     Location](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec-ref-name-storage).
 
     Note:
-        Since this property allows you to change the build commands that will
-        run in the container, you should note that an IAM principal with the
-        ability to call this API and set this parameter can override the default
-        settings. Moreover, we encourage that you use a trustworthy buildspec
-        location like a file in your source repository or a Amazon S3 bucket.
-        Alternatively, you can restrict overrides to the buildspec by using a
-        condition key: [Prevent unauthorized modifications to project
-        buildspec](https://docs.aws.amazon.com/codebuild/latest/userguide/action-context-keys.html#action-context-keys-example-overridebuildspec.html).
+        Since this property allows you to change the build commands that
+        will run in the container, you should note that an IAM principal
+        with the ability to call this API and set this parameter can
+        override the default settings. Moreover, we encourage that you use a
+        trustworthy buildspec location like a file in your source repository
+        or a Amazon S3 bucket. Alternatively, you can restrict overrides to
+        the buildspec by using a condition key: [Prevent unauthorized
+        modifications to project
+    buildspec](https://docs.aws.amazon.com/codebuild/latest/userguide/action-context-keys.html#action-context-keys-example-overridebuildspec.html).
     """
     insecure_ssl_override: bool | None
     """
@@ -8759,8 +8840,8 @@ class StartBuildInputDict(TypedDict, total=False):
     in the *CodeBuild User Guide*.
 
     Note:
-        The status of a build triggered by a webhook is always reported to your
-        source provider.
+        The status of a build triggered by a webhook is always reported to
+        your source provider.
     """
     build_status_config_override: BuildStatusConfig | BuildStatusConfigDict | None
     """
@@ -8822,8 +8903,7 @@ class StartBuildInputDict(TypedDict, total=False):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     idempotency_token: str | None
     """
@@ -9171,13 +9251,9 @@ class TestCaseFilter(_SerdeShape):
     status. Valid values are:
 
     - `SUCCEEDED`
-
     - `FAILED`
-
     - `ERROR`
-
     - `SKIPPED`
-
     - `UNKNOWN`
     """
     keyword: str | None = ...
@@ -9196,13 +9272,9 @@ class TestCaseFilterDict(TypedDict, total=False):
     status. Valid values are:
 
     - `SUCCEEDED`
-
     - `FAILED`
-
     - `ERROR`
-
     - `SKIPPED`
-
     - `UNKNOWN`
     """
     keyword: str | None
@@ -9251,49 +9323,40 @@ class UpdateFleetInput(_SerdeShape):
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland),
       Asia Pacific (Mumbai), Asia Pacific (Tokyo), Asia Pacific (Singapore),
       Asia Pacific (Sydney), EU (Frankfurt), and South America (São Paulo).
-
     - The environment type `ARM_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_CONTAINER` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_GPU_CONTAINER` is available only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Tokyo), and Asia Pacific
       (Sydney).
-
     - The environment type `MAC_ARM` is available for Medium fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), Asia
       Pacific (Sydney), and EU (Frankfurt)
-
     - The environment type `MAC_ARM` is available for Large fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), and
       Asia Pacific (Sydney).
-
     - The environment type `WINDOWS_EC2` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `WINDOWS_SERVER_2019_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon),
       Asia Pacific (Sydney), Asia Pacific (Tokyo), Asia Pacific (Mumbai) and
       EU (Ireland).
-
     - The environment type `WINDOWS_SERVER_2022_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Sydney), Asia Pacific
@@ -9313,16 +9376,16 @@ class UpdateFleetInput(_SerdeShape):
       space, and the type of machine.
 
       Note:
-        If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes
-        by using `computeConfiguration`. CodeBuild will select the cheapest
-        instance that satisfies your specified attributes. For more
-        information, see [Reserved capacity environment
-        types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
-        in the *CodeBuild User Guide*.
+          If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your
+          attributes by using `computeConfiguration`. CodeBuild will select
+          the cheapest instance that satisfies your specified attributes.
+          For more information, see [Reserved capacity environment
+    types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
+          in the *CodeBuild User Guide*.
 
     - `CUSTOM_INSTANCE_TYPE`: Specify the instance type for your compute
       fleet. For a list of supported instance types, see [Supported instance
-      families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
+    families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
       in the *CodeBuild User Guide*.
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.
@@ -9364,10 +9427,8 @@ class UpdateFleetInput(_SerdeShape):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB
       memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs on ARM-based processors for builds.
 
@@ -9375,10 +9436,8 @@ class UpdateFleetInput(_SerdeShape):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 16 GiB
       memory and 8 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB
       memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory
       and 8 vCPUs on ARM-based processors for builds.
 
@@ -9405,12 +9464,13 @@ class UpdateFleetInput(_SerdeShape):
       CodeBuild on-demand.
 
       Note:
-        If you choose to set your overflow behavior to on-demand while
-        creating a VPC-connected fleet, make sure that you add the required
-        VPC permissions to your project service role. For more information,
-        see [Example policy statement to allow CodeBuild access to Amazon Web
-        Services services required to create a VPC network
-        interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
+          If you choose to set your overflow behavior to on-demand while
+          creating a VPC-connected fleet, make sure that you add the
+          required VPC permissions to your project service role. For more
+          information, see [Example policy statement to allow CodeBuild
+          access to Amazon Web Services services required to create a VPC
+          network
+    interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
     """
     vpc_config: VpcConfig | None = ...
     """Information about the VPC configuration that CodeBuild accesses."""
@@ -9452,49 +9512,40 @@ class UpdateFleetInputDict(TypedDict, total=False):
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland),
       Asia Pacific (Mumbai), Asia Pacific (Tokyo), Asia Pacific (Singapore),
       Asia Pacific (Sydney), EU (Frankfurt), and South America (São Paulo).
-
     - The environment type `ARM_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_CONTAINER` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_EC2` is available only in regions US East
       (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `LINUX_GPU_CONTAINER` is available only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Tokyo), and Asia Pacific
       (Sydney).
-
     - The environment type `MAC_ARM` is available for Medium fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), Asia
       Pacific (Sydney), and EU (Frankfurt)
-
     - The environment type `MAC_ARM` is available for Large fleets only in
       regions US East (N. Virginia), US East (Ohio), US West (Oregon), and
       Asia Pacific (Sydney).
-
     - The environment type `WINDOWS_EC2` is available only in regions US
       East (N. Virginia), US East (Ohio), US West (Oregon), EU (Ireland), EU
       (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia
       Pacific (Sydney), South America (São Paulo), and Asia Pacific
       (Mumbai).
-
     - The environment type `WINDOWS_SERVER_2019_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon),
       Asia Pacific (Sydney), Asia Pacific (Tokyo), Asia Pacific (Mumbai) and
       EU (Ireland).
-
     - The environment type `WINDOWS_SERVER_2022_CONTAINER` is available only
       in regions US East (N. Virginia), US East (Ohio), US West (Oregon), EU
       (Ireland), EU (Frankfurt), Asia Pacific (Sydney), Asia Pacific
@@ -9514,16 +9565,16 @@ class UpdateFleetInputDict(TypedDict, total=False):
       space, and the type of machine.
 
       Note:
-        If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your attributes
-        by using `computeConfiguration`. CodeBuild will select the cheapest
-        instance that satisfies your specified attributes. For more
-        information, see [Reserved capacity environment
-        types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
-        in the *CodeBuild User Guide*.
+          If you use `ATTRIBUTE_BASED_COMPUTE`, you must define your
+          attributes by using `computeConfiguration`. CodeBuild will select
+          the cheapest instance that satisfies your specified attributes.
+          For more information, see [Reserved capacity environment
+    types](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.types)
+          in the *CodeBuild User Guide*.
 
     - `CUSTOM_INSTANCE_TYPE`: Specify the instance type for your compute
       fleet. For a list of supported instance types, see [Supported instance
-      families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
+    families](https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-compute-types.html#environment-reserved-capacity.instance-types)
       in the *CodeBuild User Guide*.
 
     - `BUILD_GENERAL1_SMALL`: Use up to 4 GiB memory and 2 vCPUs for builds.
@@ -9565,10 +9616,8 @@ class UpdateFleetInputDict(TypedDict, total=False):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 16 GiB
       memory, 4 vCPUs, and 1 NVIDIA A10G Tensor Core GPU for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 4 GiB memory
       and 2 vCPUs on ARM-based processors for builds.
 
@@ -9576,10 +9625,8 @@ class UpdateFleetInputDict(TypedDict, total=False):
 
     - For environment type `LINUX_CONTAINER`, you can use up to 16 GiB
       memory and 8 vCPUs for builds.
-
     - For environment type `LINUX_GPU_CONTAINER`, you can use up to 255 GiB
       memory, 32 vCPUs, and 4 NVIDIA Tesla V100 GPUs for builds.
-
     - For environment type `ARM_CONTAINER`, you can use up to 16 GiB memory
       and 8 vCPUs on ARM-based processors for builds.
 
@@ -9608,12 +9655,13 @@ class UpdateFleetInputDict(TypedDict, total=False):
       CodeBuild on-demand.
 
       Note:
-        If you choose to set your overflow behavior to on-demand while
-        creating a VPC-connected fleet, make sure that you add the required
-        VPC permissions to your project service role. For more information,
-        see [Example policy statement to allow CodeBuild access to Amazon Web
-        Services services required to create a VPC network
-        interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
+          If you choose to set your overflow behavior to on-demand while
+          creating a VPC-connected fleet, make sure that you add the
+          required VPC permissions to your project service role. For more
+          information, see [Example policy statement to allow CodeBuild
+          access to Amazon Web Services services required to create a VPC
+          network
+    interface](https://docs.aws.amazon.com/codebuild/latest/userguide/auth-and-access-control-iam-identity-based-access-control.html#customer-managed-policies-example-create-vpc-network-interface).
     """
     vpc_config: VpcConfig | VpcConfigDict | None
     """Information about the VPC configuration that CodeBuild accesses."""
@@ -9677,21 +9725,17 @@ class UpdateProjectInput(_SerdeShape):
     specified, the latest version is used. If specified, it must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For GitLab: the commit ID, branch, or Git tag to use.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
 
@@ -9752,8 +9796,7 @@ class UpdateProjectInput(_SerdeShape):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     tags: list[Tag] | None = ...
     """
@@ -9828,21 +9871,17 @@ class UpdateProjectInputDict(TypedDict, total=False):
     specified, the latest version is used. If specified, it must be one of:
 
     - For CodeCommit: the commit ID, branch, or Git tag to use.
-
     - For GitHub: the commit ID, pull request ID, branch name, or tag name
       that corresponds to the version of the source code you want to build.
       If a pull request ID is specified, it must use the format
       `pr/pull-request-ID` (for example `pr/25`). If a branch name is
       specified, the branch's HEAD commit ID is used. If not specified, the
       default branch's HEAD commit ID is used.
-
     - For GitLab: the commit ID, branch, or Git tag to use.
-
     - For Bitbucket: the commit ID, branch name, or tag name that
       corresponds to the version of the source code you want to build. If a
       branch name is specified, the branch's HEAD commit ID is used. If not
       specified, the default branch's HEAD commit ID is used.
-
     - For Amazon S3: the version ID of the object that represents the build
       input ZIP file to use.
 
@@ -9905,8 +9944,7 @@ class UpdateProjectInputDict(TypedDict, total=False):
         artifacts if your service role has permission to that key.
 
     You can specify either the Amazon Resource Name (ARN) of the CMK or, if
-    available, the CMK's alias (using the format
-    `alias/``<alias-name>`{=html}).
+    available, the CMK's alias (using the format `alias/<alias-name>`).
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -10058,7 +10096,6 @@ class UpdateReportGroupInput(_SerdeShape):
     Used to specify an updated export type. Valid values are:
 
     - `S3`: The report results are exported to an S3 bucket.
-
     - `NO_EXPORT`: The report results are not exported.
     """
     tags: list[Tag] | None = ...
@@ -10080,7 +10117,6 @@ class UpdateReportGroupInputDict(TypedDict, total=False):
     Used to specify an updated export type. Valid values are:
 
     - `S3`: The report results are exported to an S3 bucket.
-
     - `NO_EXPORT`: The report results are not exported.
     """
     tags: Sequence[Tag | TagDict] | None
@@ -10120,7 +10156,8 @@ class UpdateWebhookInput(_SerdeShape):
     all branches are built.
 
     Note:
-        It is recommended that you use `filterGroups` instead of `branchFilter`.
+        It is recommended that you use `filterGroups` instead of
+        `branchFilter`.
     """
     rotate_secret: bool | None = ...
     """
@@ -10139,11 +10176,11 @@ class UpdateWebhookInput(_SerdeShape):
     Specifies the type of build this webhook will trigger.
 
     Note:
-        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source type
-        projects configured for Buildkite runner builds. For more information
-        about CodeBuild-hosted Buildkite runner builds, see [Tutorial: Configure
-        a CodeBuild-hosted Buildkite
-        runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
+        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source
+        type projects configured for Buildkite runner builds. For more
+        information about CodeBuild-hosted Buildkite runner builds, see
+        [Tutorial: Configure a CodeBuild-hosted Buildkite
+    runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
         in the *CodeBuild user guide*.
     """
     pull_request_build_policy: PullRequestBuildPolicy | None = ...
@@ -10167,7 +10204,8 @@ class UpdateWebhookInputDict(TypedDict, total=False):
     all branches are built.
 
     Note:
-        It is recommended that you use `filterGroups` instead of `branchFilter`.
+        It is recommended that you use `filterGroups` instead of
+        `branchFilter`.
     """
     rotate_secret: bool | None
     """
@@ -10186,11 +10224,11 @@ class UpdateWebhookInputDict(TypedDict, total=False):
     Specifies the type of build this webhook will trigger.
 
     Note:
-        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source type
-        projects configured for Buildkite runner builds. For more information
-        about CodeBuild-hosted Buildkite runner builds, see [Tutorial: Configure
-        a CodeBuild-hosted Buildkite
-        runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
+        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source
+        type projects configured for Buildkite runner builds. For more
+        information about CodeBuild-hosted Buildkite runner builds, see
+        [Tutorial: Configure a CodeBuild-hosted Buildkite
+    runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
         in the *CodeBuild user guide*.
     """
     pull_request_build_policy: (
@@ -10267,7 +10305,8 @@ class Webhook(_SerdeShape):
     all branches are built.
 
     Note:
-        It is recommended that you use `filterGroups` instead of `branchFilter`.
+        It is recommended that you use `filterGroups` instead of
+        `branchFilter`.
     """
     filter_groups: list[list[WebhookFilter]] | None = ...
     """
@@ -10284,11 +10323,11 @@ class Webhook(_SerdeShape):
     Specifies the type of build this webhook will trigger.
 
     Note:
-        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source type
-        projects configured for Buildkite runner builds. For more information
-        about CodeBuild-hosted Buildkite runner builds, see [Tutorial: Configure
-        a CodeBuild-hosted Buildkite
-        runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
+        `RUNNER_BUILDKITE_BUILD` is only available for `NO_SOURCE` source
+        type projects configured for Buildkite runner builds. For more
+        information about CodeBuild-hosted Buildkite runner builds, see
+        [Tutorial: Configure a CodeBuild-hosted Buildkite
+    runner](https://docs.aws.amazon.com/codebuild/latest/userguide/sample-runner-buildkite.html)
         in the *CodeBuild user guide*.
     """
     manual_creation: bool | None = ...
@@ -10303,27 +10342,24 @@ class Webhook(_SerdeShape):
     """
     last_modified_secret: datetime | None = ...
     """
-    A timestamp that indicates the last time a repository's secret token
-    was modified.
+    A timestamp that indicates the last time a repository's secret token was
+    modified.
     """
     scope_configuration: ScopeConfiguration | None = ...
     """
     The scope configuration for global or organization webhooks.
 
     Note:
-        Global or organization webhooks are only available for GitHub and Github
-        Enterprise webhooks.
+        Global or organization webhooks are only available for GitHub and
+        Github Enterprise webhooks.
     """
     status: str | None = ...
     """
     The status of the webhook. Valid values include:
 
     - `CREATING`: The webhook is being created.
-
     - `CREATE_FAILED`: The webhook has failed to create.
-
     - `ACTIVE`: The webhook has succeeded and is active.
-
     - `DELETING`: The webhook is being deleted.
     """
     status_message: str | None = ...
@@ -10364,9 +10400,9 @@ class WebhookFilter(_SerdeShape):
         pull request created, and pull request updated events.
 
         Note:
-        Types `PULL_REQUEST_REOPENED` and `WORKFLOW_JOB_QUEUED` work with
-        GitHub and GitHub Enterprise only. Types `RELEASED` and
-        `PRERELEASED` work with GitHub only.
+            Types `PULL_REQUEST_REOPENED` and `WORKFLOW_JOB_QUEUED` work
+            with GitHub and GitHub Enterprise only. Types `RELEASED` and
+            `PRERELEASED` work with GitHub only.
 
     - ACTOR_ACCOUNT_ID
 
@@ -10380,9 +10416,9 @@ class WebhookFilter(_SerdeShape):
         and `refs/tags/tag-name`.
 
         Note:
-        Works with GitHub and GitHub Enterprise push, GitHub and GitHub
-        Enterprise pull request, Bitbucket push, and Bitbucket pull request
-        events.
+            Works with GitHub and GitHub Enterprise push, GitHub and GitHub
+            Enterprise pull request, Bitbucket push, and Bitbucket pull
+            request events.
 
     - BASE_REF
 
@@ -10390,7 +10426,7 @@ class WebhookFilter(_SerdeShape):
         regular expression `pattern`. For example, `refs/heads/branch-name`.
 
         Note:
-        Works with pull request events only.
+            Works with pull request events only.
 
     - FILE_PATH
 
@@ -10398,7 +10434,7 @@ class WebhookFilter(_SerdeShape):
         the regular expression `pattern`.
 
         Note:
-        Works with push and pull request events only.
+            Works with push and pull request events only.
 
     - COMMIT_MESSAGE
 
@@ -10406,7 +10442,7 @@ class WebhookFilter(_SerdeShape):
         regular expression `pattern`.
 
         Note:
-        Works with push and pull request events only.
+            Works with push and pull request events only.
 
     - TAG_NAME
 
@@ -10414,7 +10450,7 @@ class WebhookFilter(_SerdeShape):
         the regular expression `pattern`.
 
         Note:
-        Works with `RELEASED` and `PRERELEASED` events only.
+            Works with `RELEASED` and `PRERELEASED` events only.
 
     - RELEASE_NAME
 
@@ -10422,7 +10458,7 @@ class WebhookFilter(_SerdeShape):
         expression `pattern`.
 
         Note:
-        Works with `RELEASED` and `PRERELEASED` events only.
+            Works with `RELEASED` and `PRERELEASED` events only.
 
     - REPOSITORY_NAME
 
@@ -10430,7 +10466,7 @@ class WebhookFilter(_SerdeShape):
         regular expression `pattern`.
 
         Note:
-        Works with GitHub global or organization webhooks only.
+            Works with GitHub global or organization webhooks only.
 
     - ORGANIZATION_NAME
 
@@ -10438,7 +10474,7 @@ class WebhookFilter(_SerdeShape):
         regular expression `pattern`.
 
         Note:
-        Works with GitHub global webhooks only.
+            Works with GitHub global webhooks only.
 
     - WORKFLOW_NAME
 
@@ -10446,10 +10482,11 @@ class WebhookFilter(_SerdeShape):
         regular expression `pattern`.
 
         Note:
-        Works with `WORKFLOW_JOB_QUEUED` events only.
+            Works with `WORKFLOW_JOB_QUEUED` events only.
+
         Note:
-        For CodeBuild-hosted Buildkite runner builds, WORKFLOW_NAME filters
-        will filter by pipeline name.
+            For CodeBuild-hosted Buildkite runner builds, WORKFLOW_NAME
+            filters will filter by pipeline name.
     """
     pattern: str
     """
@@ -10494,9 +10531,9 @@ class WebhookFilterDict(TypedDict, total=False):
         pull request created, and pull request updated events.
 
         Note:
-        Types `PULL_REQUEST_REOPENED` and `WORKFLOW_JOB_QUEUED` work with
-        GitHub and GitHub Enterprise only. Types `RELEASED` and
-        `PRERELEASED` work with GitHub only.
+            Types `PULL_REQUEST_REOPENED` and `WORKFLOW_JOB_QUEUED` work
+            with GitHub and GitHub Enterprise only. Types `RELEASED` and
+            `PRERELEASED` work with GitHub only.
 
     - ACTOR_ACCOUNT_ID
 
@@ -10510,9 +10547,9 @@ class WebhookFilterDict(TypedDict, total=False):
         and `refs/tags/tag-name`.
 
         Note:
-        Works with GitHub and GitHub Enterprise push, GitHub and GitHub
-        Enterprise pull request, Bitbucket push, and Bitbucket pull request
-        events.
+            Works with GitHub and GitHub Enterprise push, GitHub and GitHub
+            Enterprise pull request, Bitbucket push, and Bitbucket pull
+            request events.
 
     - BASE_REF
 
@@ -10520,7 +10557,7 @@ class WebhookFilterDict(TypedDict, total=False):
         regular expression `pattern`. For example, `refs/heads/branch-name`.
 
         Note:
-        Works with pull request events only.
+            Works with pull request events only.
 
     - FILE_PATH
 
@@ -10528,7 +10565,7 @@ class WebhookFilterDict(TypedDict, total=False):
         the regular expression `pattern`.
 
         Note:
-        Works with push and pull request events only.
+            Works with push and pull request events only.
 
     - COMMIT_MESSAGE
 
@@ -10536,7 +10573,7 @@ class WebhookFilterDict(TypedDict, total=False):
         regular expression `pattern`.
 
         Note:
-        Works with push and pull request events only.
+            Works with push and pull request events only.
 
     - TAG_NAME
 
@@ -10544,7 +10581,7 @@ class WebhookFilterDict(TypedDict, total=False):
         the regular expression `pattern`.
 
         Note:
-        Works with `RELEASED` and `PRERELEASED` events only.
+            Works with `RELEASED` and `PRERELEASED` events only.
 
     - RELEASE_NAME
 
@@ -10552,7 +10589,7 @@ class WebhookFilterDict(TypedDict, total=False):
         expression `pattern`.
 
         Note:
-        Works with `RELEASED` and `PRERELEASED` events only.
+            Works with `RELEASED` and `PRERELEASED` events only.
 
     - REPOSITORY_NAME
 
@@ -10560,7 +10597,7 @@ class WebhookFilterDict(TypedDict, total=False):
         regular expression `pattern`.
 
         Note:
-        Works with GitHub global or organization webhooks only.
+            Works with GitHub global or organization webhooks only.
 
     - ORGANIZATION_NAME
 
@@ -10568,7 +10605,7 @@ class WebhookFilterDict(TypedDict, total=False):
         regular expression `pattern`.
 
         Note:
-        Works with GitHub global webhooks only.
+            Works with GitHub global webhooks only.
 
     - WORKFLOW_NAME
 
@@ -10576,10 +10613,11 @@ class WebhookFilterDict(TypedDict, total=False):
         regular expression `pattern`.
 
         Note:
-        Works with `WORKFLOW_JOB_QUEUED` events only.
+            Works with `WORKFLOW_JOB_QUEUED` events only.
+
         Note:
-        For CodeBuild-hosted Buildkite runner builds, WORKFLOW_NAME filters
-        will filter by pipeline name.
+            For CodeBuild-hosted Buildkite runner builds, WORKFLOW_NAME
+            filters will filter by pipeline name.
     """
     pattern: Required[str]
     """

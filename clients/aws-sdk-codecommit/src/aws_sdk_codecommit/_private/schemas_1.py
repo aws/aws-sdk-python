@@ -19,7 +19,6 @@ _aRTD = "approvalRuleTemplateDescription"
 _aRTC = "approvalRuleTemplateContent"
 _sm = "smithy.api#default"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
 _rN = "repositoryName"
 _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
@@ -35,6 +34,7 @@ _eC = "errorCode"
 _eM = "errorMessage"
 _e = "errors"
 _fPi = "filePath"
+_IMCFE = "InvalidMaxConflictFilesException"
 _IMMHE = "InvalidMaxMergeHunksException"
 _IMOE = "InvalidMergeOptionException"
 _MFCTLEE = "MaximumFileContentToLoadExceededException"
@@ -180,11 +180,18 @@ _IPE = "InvalidPathException"
 _MFEEE = "MaximumFileEntriesExceededException"
 _NLEE = "NameLengthExceededException"
 _NCE = "NoChangeException"
-_PCDNEE = "ParentCommitDoesNotExistException"
 _CC = "CreateCommit"
 _L = "Limit"
-_RNAWPRE = "RepositoryNotAssociatedWithPullRequestException"
 _PDNEE = "PathDoesNotExistException"
+
+INVALID_MAX_CONFLICT_FILES_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _IMCFE,
+    {_s: _c},
+    (_m,),
+    ((lambda: schemas.MESSAGE, 0),),
+)
 
 INVALID_MAX_MERGE_HUNKS_EXCEPTION: StaticSchema = (
     18,
@@ -947,7 +954,7 @@ CREATE_COMMIT: StaticOperationSchema = (
         lambda: MAXIMUM_FILE_ENTRIES_EXCEEDED_EXCEPTION,
         lambda: NAME_LENGTH_EXCEEDED_EXCEPTION,
         lambda: NO_CHANGE_EXCEPTION,
-        lambda: PARENT_COMMIT_DOES_NOT_EXIST_EXCEPTION,
+        lambda: schemas.PARENT_COMMIT_DOES_NOT_EXIST_EXCEPTION,
         lambda: schemas.PARENT_COMMIT_ID_OUTDATED_EXCEPTION,
         lambda: schemas.PARENT_COMMIT_ID_REQUIRED_EXCEPTION,
         lambda: schemas.PATH_REQUIRED_EXCEPTION,
@@ -1128,25 +1135,7 @@ NO_CHANGE_EXCEPTION: StaticSchema = (
     ((lambda: schemas.MESSAGE, 0),),
 )
 
-PARENT_COMMIT_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _PCDNEE,
-    {_s: _c},
-    (_m,),
-    ((lambda: schemas.MESSAGE, 0),),
-)
-
 LIMIT: StaticSchema = (7, n0, _L, 0)
-
-REPOSITORY_NOT_ASSOCIATED_WITH_PULL_REQUEST_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _RNAWPRE,
-    {_s: _c},
-    (_m,),
-    ((lambda: schemas.MESSAGE, 0),),
-)
 
 PATH_DOES_NOT_EXIST_EXCEPTION: StaticSchema = (
     18,

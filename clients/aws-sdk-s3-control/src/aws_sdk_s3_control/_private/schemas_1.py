@@ -29,13 +29,14 @@ _sH = "smithy.api#httpHeader"
 _xaai = "x-amz-account-id"
 _sP = "smithy.rules#contextParam"
 _smith = "smithy.api#output"
-_sCP = "smithy.rules#staticContextParams"
 _smithy = "smithy.api#http"
-_sCR = "smithy.api#httpChecksumRequired"
+_sCP = "smithy.rules#staticContextParams"
 _FA = "FunctionArn"
 _K = "Key"
 _V = "Value"
 _sLm = "smithy.api#httpLabel"
+_OLTCAL = "ObjectLambdaTransformationConfigurationActionsList"
+_Ac = "Action"
 _OLCT = "ObjectLambdaContentTransformation"
 _ALw = "AwsLambda"
 _OLTC = "ObjectLambdaTransformationConfiguration"
@@ -339,6 +340,15 @@ _OLRUD = "ObjectLockRetainUntilDate"
 _OLEH = "ObjectLockEventHold"
 _OLEHD = "ObjectLockEventHoldDuration"
 
+OBJECT_LAMBDA_TRANSFORMATION_CONFIGURATION_ACTIONS_LIST: StaticSchema = (
+    16,
+    n0,
+    _OLTCAL,
+    0,
+    (_m,),
+    ((lambda: schemas.OBJECT_LAMBDA_TRANSFORMATION_CONFIGURATION_ACTION, {_sN: _Ac}),),
+)
+
 OBJECT_LAMBDA_CONTENT_TRANSFORMATION: StaticSchema = (
     19,
     n0,
@@ -355,7 +365,7 @@ OBJECT_LAMBDA_TRANSFORMATION_CONFIGURATION: StaticSchema = (
     0,
     (_Act, _CTo),
     (
-        (lambda: schemas.OBJECT_LAMBDA_TRANSFORMATION_CONFIGURATION_ACTIONS_LIST, 1),
+        (OBJECT_LAMBDA_TRANSFORMATION_CONFIGURATION_ACTIONS_LIST, 1),
         (OBJECT_LAMBDA_CONTENT_TRANSFORMATION, 1),
     ),
 )
@@ -421,15 +431,15 @@ CREATE_ACCESS_POINT_FOR_OBJECT_LAMBDA: StaticOperationSchema = (
     n0,
     _CAPFOL,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "PUT",
                 "uri": "/v20180820/accesspointforobjectlambda/{Name}",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     CREATE_ACCESS_POINT_FOR_OBJECT_LAMBDA_INPUT,
@@ -529,7 +539,7 @@ CREATE_BUCKET_INPUT: StaticSchema = (
         (BUCKET_CANNED_ACL, {_sH: _xaa}),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
         (CREATE_BUCKET_CONFIGURATION, {_sN: _CBC, _sPm: None}),
         (GRANT_FULL_CONTROL, {_sH: _xagfc}),
@@ -561,8 +571,7 @@ CREATE_BUCKET: StaticOperationSchema = (
     {
         _smithy: MappingProxyType(
             {"method": "PUT", "uri": "/v20180820/bucket/{Bucket}", "code": 200}
-        ),
-        _sCR: None,
+        )
     },
     CREATE_BUCKET_INPUT,
     CREATE_BUCKET_OUTPUT,

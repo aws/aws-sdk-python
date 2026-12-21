@@ -14,7 +14,6 @@ _pD = "policyDocument"
 _lUT = "lastUpdatedTime"
 _sm = "smithy.api#default"
 _k = "key"
-_smi = "smithy.api#required"
 _v = "value"
 _n = "name"
 _C = "Count"
@@ -30,14 +29,13 @@ _smith = "smithy.api#output"
 _i = "identifier"
 _cT = "creationTime"
 _dV = "defaultValue"
-_id = "id"
-_de = "delivery"
 _lSNP = "logStreamNamePrefix"
 _lSN = "logStreamName"
 _qI = "queryId"
 _rA = "roleArn"
 _qL = "queryLanguage"
 _qS = "queryString"
+_DV = "DefaultValue"
 _lGIo = "logGroupIdentifier"
 _fN = "filterName"
 _qDI = "queryDefinitionId"
@@ -50,6 +48,7 @@ _mR = "maxResults"
 _fNP = "filterNamePrefix"
 _mN = "metricName"
 _mNe = "metricNamespace"
+_Di = "Dimensions"
 _MV = "MetricValue"
 _SUt = "StandardUnit"
 _Sec = "Seconds"
@@ -267,11 +266,17 @@ _cGDPPR = "com.amazonaws.cloudwatchlogs#GetDataProtectionPolicyRequest"
 _GDPPO = "GetDataProtectionPolicyOutput"
 _cGDPPRo = "com.amazonaws.cloudwatchlogs#GetDataProtectionPolicyResponse"
 _GDPP = "GetDataProtectionPolicy"
-_GDI = "GetDeliveryInput"
-_cGDR = "com.amazonaws.cloudwatchlogs#GetDeliveryRequest"
-_GDO = "GetDeliveryOutput"
-_cGDRo = "com.amazonaws.cloudwatchlogs#GetDeliveryResponse"
-_GD = "GetDelivery"
+
+DEFAULT_VALUE: StaticSchema = (10, n0, _DV, 0)
+
+DIMENSIONS: StaticSchema = (
+    17,
+    n0,
+    _Di,
+    0,
+    (_k, _v),
+    ((lambda: schemas.DIMENSIONS_KEY, 0), (lambda: schemas.DIMENSIONS_VALUE, 0)),
+)
 
 METRIC_VALUE: StaticSchema = (3, n0, _MV, 0)
 
@@ -350,8 +355,8 @@ METRIC_TRANSFORMATION: StaticSchema = (
         (lambda: schemas.METRIC_NAME, 1),
         (lambda: schemas.METRIC_NAMESPACE, 1),
         (METRIC_VALUE, 1),
-        (lambda: schemas.DEFAULT_VALUE, 0),
-        (lambda: schemas.DIMENSIONS, 0),
+        (DEFAULT_VALUE, 0),
+        (DIMENSIONS, 0),
         (STANDARD_UNIT, 0),
     ),
 )
@@ -1016,39 +1021,5 @@ GET_DATA_PROTECTION_POLICY: StaticOperationSchema = (
         lambda: schemas.OPERATION_ABORTED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
-    ),
-)
-
-GET_DELIVERY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GDI,
-    {_sSI: _cGDR, _smit: None},
-    (_id,),
-    ((lambda: schemas.DELIVERY_ID, 1),),
-)
-
-GET_DELIVERY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GDO,
-    {_sSI: _cGDRo, _smith: None},
-    (_de,),
-    ((lambda: schemas.DELIVERY, 0),),
-)
-
-GET_DELIVERY: StaticOperationSchema = (
-    23,
-    n0,
-    _GD,
-    0,
-    GET_DELIVERY_INPUT,
-    GET_DELIVERY_OUTPUT,
-    (
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
-        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
     ),
 )

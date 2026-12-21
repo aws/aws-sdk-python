@@ -179,9 +179,7 @@ class UserAuthConfig(_SerdeShape):
     The following values are defaults for the corresponding engines:
 
     - RDS for MySQL: `MYSQL_CACHING_SHA2_PASSWORD`
-
     - RDS for SQL Server: `SQL_SERVER_AUTHENTICATION`
-
     - RDS for PostgreSQL: `POSTGRES_SCRAM_SHA2_256`
     """
 
@@ -219,9 +217,7 @@ class UserAuthConfigDict(TypedDict, total=False):
     The following values are defaults for the corresponding engines:
 
     - RDS for MySQL: `MYSQL_CACHING_SHA2_PASSWORD`
-
     - RDS for SQL Server: `SQL_SERVER_AUTHENTICATION`
-
     - RDS for PostgreSQL: `POSTGRES_SCRAM_SHA2_256`
     """
 

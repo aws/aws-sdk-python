@@ -284,19 +284,13 @@ class Agent(_SerdeShape):
     The status of the agent and whether it is ready for use. The following
     statuses are possible:
 
-    - CREATING -- The agent is being created.
-
-    - PREPARING -- The agent is being prepared.
-
-    - PREPARED -- The agent is prepared and ready to be invoked.
-
-    - NOT_PREPARED -- The agent has been created but not yet prepared.
-
-    - FAILED -- The agent API operation failed.
-
-    - UPDATING -- The agent is being updated.
-
-    - DELETING -- The agent is being deleted.
+    - CREATING – The agent is being created.
+    - PREPARING – The agent is being prepared.
+    - PREPARED – The agent is prepared and ready to be invoked.
+    - NOT_PREPARED – The agent has been created but not yet prepared.
+    - FAILED – The agent API operation failed.
+    - UPDATING – The agent is being updated.
+    - DELETING – The agent is being deleted.
     """
     foundation_model: str | None = ...
     """The foundation model used for orchestration by the agent."""
@@ -393,10 +387,10 @@ class AgentActionGroup(_SerdeShape):
 
     Warning:
         Computer use is a new Anthropic Claude model capability (in beta)
-        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For more
-        information, see [Configure an Amazon Bedrock Agent to complete tasks
-        with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+        available with Claude 3.7 Sonnet and Claude 3.5 Sonnet v2 only. For
+        more information, see [Configure an Amazon Bedrock Agent to complete
+        tasks with computer use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
     """
     action_group_executor: ActionGroupExecutor | None = ...
     """
@@ -461,17 +455,12 @@ class AgentAlias(_SerdeShape):
     The status of the alias of the agent and whether it is ready for use.
     The following statuses are possible:
 
-    - CREATING -- The agent alias is being created.
-
-    - PREPARED -- The agent alias is finished being created or updated and
-      is ready to be invoked.
-
-    - FAILED -- The agent alias API operation failed.
-
-    - UPDATING -- The agent alias is being updated.
-
-    - DELETING -- The agent alias is being deleted.
-
+    - CREATING – The agent alias is being created.
+    - PREPARED – The agent alias is finished being created or updated and is
+      ready to be invoked.
+    - FAILED – The agent alias API operation failed.
+    - UPDATING – The agent alias is being updated.
+    - DELETING – The agent alias is being deleted.
     - DISSOCIATED - The agent alias has no version associated with it.
     """
     failure_reasons: list[str] | None = ...
@@ -1273,7 +1262,10 @@ class BedrockFoundationModelContextEnrichmentConfiguration(_SerdeShape):
     """
 
 class BedrockFoundationModelContextEnrichmentConfigurationDict(TypedDict, total=False):
-    """Dictionary form of `BedrockFoundationModelContextEnrichmentConfiguration`."""
+    """
+    Dictionary form of
+    `BedrockFoundationModelContextEnrichmentConfiguration`.
+    """
 
     enrichment_strategy_configuration: Required[
         EnrichmentStrategyConfiguration | EnrichmentStrategyConfigurationDict
@@ -1300,44 +1292,27 @@ class ByteContentDoc(_SerdeShape):
     The following MIME types are supported:
 
     - text/plain
-
     - text/html
-
     - text/csv
-
     - text/vtt
-
     - message/rfc822
-
     - application/xhtml+xml
-
     - application/pdf
-
     - application/msword
-
     - application/vnd.ms-word.document.macroenabled.12
-
     - application/vnd.ms-word.template.macroenabled.12
-
     - application/vnd.ms-excel
-
     - application/vnd.ms-excel.addin.macroenabled.12
-
     - application/vnd.ms-excel.sheet.macroenabled.12
-
     - application/vnd.ms-excel.template.macroenabled.12
-
     - application/vnd.ms-excel.sheet.binary.macroenabled.12
-
     - application/vnd.ms-spreadsheetml
-
     - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
-
     - application/vnd.openxmlformats-officedocument.spreadsheetml.template
-
-    - application/vnd.openxmlformats-officedocument.wordprocessingml.document
-
-    - application/vnd.openxmlformats-officedocument.wordprocessingml.template
+    -
+    application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    -
+    application/vnd.openxmlformats-officedocument.wordprocessingml.template
     """
     data: bytes
     """The base64-encoded string of the content."""
@@ -1352,44 +1327,27 @@ class ByteContentDocDict(TypedDict, total=False):
     The following MIME types are supported:
 
     - text/plain
-
     - text/html
-
     - text/csv
-
     - text/vtt
-
     - message/rfc822
-
     - application/xhtml+xml
-
     - application/pdf
-
     - application/msword
-
     - application/vnd.ms-word.document.macroenabled.12
-
     - application/vnd.ms-word.template.macroenabled.12
-
     - application/vnd.ms-excel
-
     - application/vnd.ms-excel.addin.macroenabled.12
-
     - application/vnd.ms-excel.sheet.macroenabled.12
-
     - application/vnd.ms-excel.template.macroenabled.12
-
     - application/vnd.ms-excel.sheet.binary.macroenabled.12
-
     - application/vnd.ms-spreadsheetml
-
     - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
-
     - application/vnd.openxmlformats-officedocument.spreadsheetml.template
-
-    - application/vnd.openxmlformats-officedocument.wordprocessingml.document
-
-    - application/vnd.openxmlformats-officedocument.wordprocessingml.template
+    -
+    application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    -
+    application/vnd.openxmlformats-officedocument.wordprocessingml.template
     """
     data: Required[bytes]
     """The base64-encoded string of the content."""
@@ -1471,18 +1429,15 @@ class ChunkingConfiguration(_SerdeShape):
     pre-process your files by splitting them up such that each file
     corresponds to a chunk.
 
-    - `FIXED_SIZE` -- Amazon Bedrock splits your source data into chunks of
+    - `FIXED_SIZE` – Amazon Bedrock splits your source data into chunks of
       the approximate size that you set in the
       `fixedSizeChunkingConfiguration`.
-
-    - `HIERARCHICAL` -- Split documents into layers of chunks where the
-      first layer contains large chunks, and the second layer contains
-      smaller chunks derived from the first layer.
-
-    - `SEMANTIC` -- Split documents into chunks based on groups of similar
+    - `HIERARCHICAL` – Split documents into layers of chunks where the first
+      layer contains large chunks, and the second layer contains smaller
+      chunks derived from the first layer.
+    - `SEMANTIC` – Split documents into chunks based on groups of similar
       content derived with natural language processing.
-
-    - `NONE` -- Amazon Bedrock treats each file as one chunk. If you choose
+    - `NONE` – Amazon Bedrock treats each file as one chunk. If you choose
       this option, you may want to pre-process your documents by splitting
       them into separate files.
     """
@@ -1518,18 +1473,15 @@ class ChunkingConfigurationDict(TypedDict, total=False):
     pre-process your files by splitting them up such that each file
     corresponds to a chunk.
 
-    - `FIXED_SIZE` -- Amazon Bedrock splits your source data into chunks of
+    - `FIXED_SIZE` – Amazon Bedrock splits your source data into chunks of
       the approximate size that you set in the
       `fixedSizeChunkingConfiguration`.
-
-    - `HIERARCHICAL` -- Split documents into layers of chunks where the
-      first layer contains large chunks, and the second layer contains
-      smaller chunks derived from the first layer.
-
-    - `SEMANTIC` -- Split documents into chunks based on groups of similar
+    - `HIERARCHICAL` – Split documents into layers of chunks where the first
+      layer contains large chunks, and the second layer contains smaller
+      chunks derived from the first layer.
+    - `SEMANTIC` – Split documents into chunks based on groups of similar
       content derived with natural language processing.
-
-    - `NONE` -- Amazon Bedrock treats each file as one chunk. If you choose
+    - `NONE` – Amazon Bedrock treats each file as one chunk. If you choose
       this option, you may want to pre-process your documents by splitting
       them into separate files.
     """
@@ -1893,21 +1845,20 @@ class CreateAgentActionGroupInput(_SerdeShape):
       of the following values.
 
       Warning:
-        Computer use is a new Anthropic Claude model capability (in beta)
-        available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2
-        only. When operating computer use functionality, we recommend taking
-        additional security precautions, such as executing computer actions in
-        virtual environments with restricted data access and limited internet
-        connectivity. For more information, see [Configure an Amazon Bedrock
-        Agent to complete tasks with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+          Computer use is a new Anthropic Claude model capability (in beta)
+          available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet
+          v2 only. When operating computer use functionality, we recommend
+          taking additional security precautions, such as executing computer
+          actions in virtual environments with restricted data access and
+          limited internet connectivity. For more information, see
+          [Configure an Amazon Bedrock Agent to complete tasks with computer
+          use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
 
       - `ANTHROPIC.Computer` - Gives the agent permission to use the mouse
         and keyboard and take screenshots.
-
       - `ANTHROPIC.TextEditor` - Gives the agent permission to view, create
         and edit files.
-
       - `ANTHROPIC.Bash` - Gives the agent permission to run commands in a
         bash shell.
     """
@@ -1918,9 +1869,9 @@ class CreateAgentActionGroupInput(_SerdeShape):
     Warning:
         Computer use is a new Anthropic Claude model capability (in beta)
         available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2
-        only. For more information, see [Configure an Amazon Bedrock Agent to
-        complete tasks with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+        only. For more information, see [Configure an Amazon Bedrock Agent
+        to complete tasks with computer use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
     """
     action_group_executor: ActionGroupExecutor | None = ...
     """
@@ -1986,21 +1937,20 @@ class CreateAgentActionGroupInputDict(TypedDict, total=False):
       of the following values.
 
       Warning:
-        Computer use is a new Anthropic Claude model capability (in beta)
-        available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2
-        only. When operating computer use functionality, we recommend taking
-        additional security precautions, such as executing computer actions in
-        virtual environments with restricted data access and limited internet
-        connectivity. For more information, see [Configure an Amazon Bedrock
-        Agent to complete tasks with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+          Computer use is a new Anthropic Claude model capability (in beta)
+          available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet
+          v2 only. When operating computer use functionality, we recommend
+          taking additional security precautions, such as executing computer
+          actions in virtual environments with restricted data access and
+          limited internet connectivity. For more information, see
+          [Configure an Amazon Bedrock Agent to complete tasks with computer
+          use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
 
       - `ANTHROPIC.Computer` - Gives the agent permission to use the mouse
         and keyboard and take screenshots.
-
       - `ANTHROPIC.TextEditor` - Gives the agent permission to view, create
         and edit files.
-
       - `ANTHROPIC.Bash` - Gives the agent permission to run commands in a
         bash shell.
     """
@@ -2011,9 +1961,9 @@ class CreateAgentActionGroupInputDict(TypedDict, total=False):
     Warning:
         Computer use is a new Anthropic Claude model capability (in beta)
         available with Anthropic Claude 3.7 Sonnet and Claude 3.5 Sonnet v2
-        only. For more information, see [Configure an Amazon Bedrock Agent to
-        complete tasks with computer use
-        tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
+        only. For more information, see [Configure an Amazon Bedrock Agent
+        to complete tasks with computer use
+    tools](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-computer-use.html).
     """
     action_group_executor: ActionGroupExecutor | ActionGroupExecutorDict | None
     """
@@ -2157,32 +2107,28 @@ class CreateAgentInput(_SerdeShape):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, first purchase Provisioned Throughput for
       it. Then specify the ARN of the resulting provisioned model. For more
       information, see [Use a custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an [imported
-      model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+    model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
       specify the ARN of the imported model. You can get the model ARN from
       a successful call to
-      [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
+    [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
       or from the Imported models page in the Amazon Bedrock console.
     """
     description: str | None = ...
@@ -2262,32 +2208,28 @@ class CreateAgentInputDict(TypedDict, total=False):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, first purchase Provisioned Throughput for
       it. Then specify the ARN of the resulting provisioned model. For more
       information, see [Use a custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an [imported
-      model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+    model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
       specify the ARN of the imported model. You can get the model ARN from
       a successful call to
-      [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
+    [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
       or from the Imported models page in the Amazon Bedrock console.
     """
     description: str | None
@@ -2383,13 +2325,12 @@ class CreateDataSourceInput(_SerdeShape):
 
     You can set the data deletion policy to:
 
-    - DELETE: Deletes all data from your data source that's converted into
+    - DELETE: Deletes all data from your data source that’s converted into
       vector embeddings upon deletion of a knowledge base or data source
       resource. Note that the **vector store itself is not deleted**, only
       the data. This flag is ignored if an Amazon Web Services account is
       deleted.
-
-    - RETAIN: Retains all data from your data source that's converted into
+    - RETAIN: Retains all data from your data source that’s converted into
       vector embeddings upon deletion of a knowledge base or data source
       resource. Note that the **vector store itself is not deleted** if you
       delete a knowledge base or data source resource.
@@ -2435,13 +2376,12 @@ class CreateDataSourceInputDict(TypedDict, total=False):
 
     You can set the data deletion policy to:
 
-    - DELETE: Deletes all data from your data source that's converted into
+    - DELETE: Deletes all data from your data source that’s converted into
       vector embeddings upon deletion of a knowledge base or data source
       resource. Note that the **vector store itself is not deleted**, only
       the data. This flag is ignored if an Amazon Web Services account is
       deleted.
-
-    - RETAIN: Retains all data from your data source that's converted into
+    - RETAIN: Retains all data from your data source that’s converted into
       vector embeddings upon deletion of a knowledge base or data source
       resource. Note that the **vector store itself is not deleted** if you
       delete a knowledge base or data source resource.
@@ -3319,15 +3259,10 @@ class CreateVpcConfigurationInput(_SerdeShape):
     following are not supported:
 
     - Internet-facing endpoints
-
     - Loopback addresses
-
     - Link-local addresses
-
     - Wildcard addresses
-
     - Multicast addresses
-
     - IPv6 literals
     """
     port: int | None = ...
@@ -3345,13 +3280,12 @@ class CreateVpcConfigurationInput(_SerdeShape):
     targets, which have no name to resolve. In all cases the resolved
     address must be reachable from inside your VPC. Valid values:
 
-    - `IN_VPC` (default, recommended) -- The target domain name is resolved
+    - `IN_VPC` (default, recommended) – The target domain name is resolved
       privately, using the DNS resolvers of the VPC, such as private Route
       53 hosted zones or on-premises DNS reachable from the VPC. Use this
       for targets that are private to your VPC, such as internal load
       balancers, private hosted-zone names, or on-premises hosts.
-
-    - `PUBLIC` -- The target domain name is resolved against public DNS
+    - `PUBLIC` – The target domain name is resolved against public DNS
       resolvers. Select this only when the target's domain name must be
       resolved through public DNS and the resulting address is still
       reachable from the VPC, an uncommon split-horizon configuration. If
@@ -3380,8 +3314,8 @@ class CreateVpcConfigurationInput(_SerdeShape):
     """
     description: str | None = ...
     """
-    An optional description of the VPC configuration. If you don't specify
-    a description, the VPC configuration has no description.
+    An optional description of the VPC configuration. If you don't specify a
+    description, the VPC configuration has no description.
     """
 
 class CreateVpcConfigurationInputDict(TypedDict, total=False):
@@ -3418,15 +3352,10 @@ class CreateVpcConfigurationInputDict(TypedDict, total=False):
     following are not supported:
 
     - Internet-facing endpoints
-
     - Loopback addresses
-
     - Link-local addresses
-
     - Wildcard addresses
-
     - Multicast addresses
-
     - IPv6 literals
     """
     port: Required[int]
@@ -3444,13 +3373,12 @@ class CreateVpcConfigurationInputDict(TypedDict, total=False):
     targets, which have no name to resolve. In all cases the resolved
     address must be reachable from inside your VPC. Valid values:
 
-    - `IN_VPC` (default, recommended) -- The target domain name is resolved
+    - `IN_VPC` (default, recommended) – The target domain name is resolved
       privately, using the DNS resolvers of the VPC, such as private Route
       53 hosted zones or on-premises DNS reachable from the VPC. Use this
       for targets that are private to your VPC, such as internal load
       balancers, private hosted-zone names, or on-premises hosts.
-
-    - `PUBLIC` -- The target domain name is resolved against public DNS
+    - `PUBLIC` – The target domain name is resolved against public DNS
       resolvers. Select this only when the target's domain name must be
       resolved through public DNS and the resulting address is still
       reachable from the VPC, an uncommon split-horizon configuration. If
@@ -3479,8 +3407,8 @@ class CreateVpcConfigurationInputDict(TypedDict, total=False):
     """
     description: str | None
     """
-    An optional description of the VPC configuration. If you don't specify
-    a description, the VPC configuration has no description.
+    An optional description of the VPC configuration. If you don't specify a
+    description, the VPC configuration has no description.
     """
 
 @dataclass(kw_only=True)
@@ -3707,10 +3635,9 @@ class DataSource(_SerdeShape):
     """
     The status of the data source. The following statuses are possible:
 
-    - Available -- The data source has been created and is ready for
+    - Available – The data source has been created and is ready for
       ingestion into the knowledge base.
-
-    - Deleting -- The data source is being deleted.
+    - Deleting – The data source is being deleted.
     """
     description: str | None = ...
     """The description of the data source."""
@@ -3757,9 +3684,9 @@ class DataSourceConfiguration(_SerdeShape):
 
     Note:
         To configure this data source for managed knowledge bases, use
-        [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
-        Web crawler data source connector for self-managed knowledge bases is in
-        preview release and is subject to change.
+    [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
+        Web crawler data source connector for self-managed knowledge bases
+        is in preview release and is subject to change.
     """
     confluence_configuration: ConfluenceDataSourceConfiguration | None = ...
     """
@@ -3768,9 +3695,9 @@ class DataSourceConfiguration(_SerdeShape):
 
     Note:
         To configure this data source for managed knowledge bases, use
-        [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
-        Confluence data source connector for self-managed knowledge bases is in
-        preview release and is subject to change.
+    [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
+        Confluence data source connector for self-managed knowledge bases is
+        in preview release and is subject to change.
     """
     salesforce_configuration: SalesforceDataSourceConfiguration | None = ...
     """
@@ -3778,8 +3705,8 @@ class DataSourceConfiguration(_SerdeShape):
     source.
 
     Note:
-        Salesforce data source connector for self-managed knowledge bases is in
-        preview release and is subject to change.
+        Salesforce data source connector for self-managed knowledge bases is
+        in preview release and is subject to change.
     """
     share_point_configuration: SharePointDataSourceConfiguration | None = ...
     """
@@ -3788,9 +3715,9 @@ class DataSourceConfiguration(_SerdeShape):
 
     Note:
         To configure this data source for managed knowledge bases, use
-        [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
-        SharePoint data source connector for self-managed knowledge bases is in
-        preview release and is subject to change.
+    [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
+        SharePoint data source connector for self-managed knowledge bases is
+        in preview release and is subject to change.
     """
 
 class DataSourceConfigurationDict(TypedDict, total=False):
@@ -3824,9 +3751,9 @@ class DataSourceConfigurationDict(TypedDict, total=False):
 
     Note:
         To configure this data source for managed knowledge bases, use
-        [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
-        Web crawler data source connector for self-managed knowledge bases is in
-        preview release and is subject to change.
+    [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
+        Web crawler data source connector for self-managed knowledge bases
+        is in preview release and is subject to change.
     """
     confluence_configuration: (
         ConfluenceDataSourceConfiguration | ConfluenceDataSourceConfigurationDict | None
@@ -3837,9 +3764,9 @@ class DataSourceConfigurationDict(TypedDict, total=False):
 
     Note:
         To configure this data source for managed knowledge bases, use
-        [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
-        Confluence data source connector for self-managed knowledge bases is in
-        preview release and is subject to change.
+    [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
+        Confluence data source connector for self-managed knowledge bases is
+        in preview release and is subject to change.
     """
     salesforce_configuration: (
         SalesforceDataSourceConfiguration | SalesforceDataSourceConfigurationDict | None
@@ -3849,8 +3776,8 @@ class DataSourceConfigurationDict(TypedDict, total=False):
     source.
 
     Note:
-        Salesforce data source connector for self-managed knowledge bases is in
-        preview release and is subject to change.
+        Salesforce data source connector for self-managed knowledge bases is
+        in preview release and is subject to change.
     """
     share_point_configuration: (
         SharePointDataSourceConfiguration | SharePointDataSourceConfigurationDict | None
@@ -3861,9 +3788,9 @@ class DataSourceConfigurationDict(TypedDict, total=False):
 
     Note:
         To configure this data source for managed knowledge bases, use
-        [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
-        SharePoint data source connector for self-managed knowledge bases is in
-        preview release and is subject to change.
+    [managedKnowledgeBaseConnectorConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ManagedKnowledgeBaseConnectorConfiguration.html).
+        SharePoint data source connector for self-managed knowledge bases is
+        in preview release and is subject to change.
     """
 
 class DataSourceStatus(UnknownEnumMixin, StrEnum):
@@ -4935,9 +4862,8 @@ class FieldType(UnknownEnumMixin, StrEnum):
     """
     The data type of a custom metadata field. Valid values:
 
-    - `STRING` -- The field holds a single string value.
-
-    - `STRING_LIST` -- The field holds a list of string values.
+    - `STRING` – The field holds a single string value.
+    - `STRING_LIST` – The field holds a list of string values.
     """
 
     STRING = "STRING"
@@ -4977,7 +4903,6 @@ class FlowAliasConcurrencyConfiguration(_SerdeShape):
 
     - `Automatic` - Amazon Bedrock determines which nodes can be executed in
       parallel based on the flow definition and its dependencies.
-
     - `Manual` - You specify which nodes can be executed in parallel.
     """
     max_concurrency: int | None = ...
@@ -4996,7 +4921,6 @@ class FlowAliasConcurrencyConfigurationDict(TypedDict, total=False):
 
     - `Automatic` - Amazon Bedrock determines which nodes can be executed in
       parallel based on the flow definition and its dependencies.
-
     - `Manual` - You specify which nodes can be executed in parallel.
     """
     max_concurrency: int | None
@@ -5026,7 +4950,7 @@ class FlowAliasSummary(_SerdeShape):
     This data type is used in the following API operations:
 
     - [ListFlowAliases
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListFlowAliases.html#API_agent_ListFlowAliases_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListFlowAliases.html#API_agent_ListFlowAliases_ResponseSyntax)
     """
 
     name: str
@@ -5620,10 +5544,7 @@ FlowNodeConfigurationDict = Union[
     | FlowNodeConfigurationLoopInputDict
     | FlowNodeConfigurationLoopControllerDict
 ]
-"""
-Dictionary form of `FlowNodeConfiguration`, setting exactly one
-variant.
-"""
+"""Dictionary form of `FlowNodeConfiguration`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class FlowNodeInput(_SerdeShape):
@@ -5649,11 +5570,9 @@ class FlowNodeInput(_SerdeShape):
     - `LoopCondition` - Controls whether the loop continues by evaluating
       condition expressions against the input data. Use this category to
       define the condition that determines if the loop should continue.
-
     - `ReturnValueToLoopStart` - Defines data to pass back to the start of
       the loop's next iteration. Use this category for variables that you
       want to update for each loop iteration.
-
     - `ExitLoop` - Defines the value that's available once the loop ends.
       Use this category to expose loop results to nodes outside the loop.
     """
@@ -5681,11 +5600,9 @@ class FlowNodeInputDict(TypedDict, total=False):
     - `LoopCondition` - Controls whether the loop continues by evaluating
       condition expressions against the input data. Use this category to
       define the condition that determines if the loop should continue.
-
     - `ReturnValueToLoopStart` - Defines data to pass back to the start of
       the loop's next iteration. Use this category for variables that you
       want to update for each loop iteration.
-
     - `ExitLoop` - Defines the value that's available once the loop ends.
       Use this category to expose loop results to nodes outside the loop.
     """
@@ -5765,22 +5682,19 @@ class FlowSummary(_SerdeShape):
     """
     The status of the flow. The following statuses are possible:
 
-    - NotPrepared -- The flow has been created or updated, but hasn't been
+    - NotPrepared – The flow has been created or updated, but hasn't been
       prepared. If you just created the flow, you can't test it. If you
-      updated the flow, the `DRAFT` version won't contain the latest
-      changes for testing. Send a
-      [PrepareFlow](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PrepareFlow.html)
+      updated the flow, the `DRAFT` version won't contain the latest changes
+      for testing. Send a
+    [PrepareFlow](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PrepareFlow.html)
       request to package the latest changes into the `DRAFT` version.
-
-    - Preparing -- The flow is being prepared so that the `DRAFT` version
+    - Preparing – The flow is being prepared so that the `DRAFT` version
       contains the latest changes for testing.
-
-    - Prepared -- The flow is prepared and the `DRAFT` version contains the
+    - Prepared – The flow is prepared and the `DRAFT` version contains the
       latest changes for testing.
-
-    - Failed -- The last API operation that you invoked on the flow failed.
+    - Failed – The last API operation that you invoked on the flow failed.
       Send a
-      [GetFlow](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetFlow.html)
+    [GetFlow](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetFlow.html)
       request and check the error message in the `validations` field.
     """
     created_at: datetime
@@ -5798,10 +5712,9 @@ class FlowValidation(_SerdeShape):
     This data type is used in the following API operations:
 
     - [GetFlow
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetFlow.html#API_agent_GetFlow_ResponseSyntax)
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetFlow.html#API_agent_GetFlow_ResponseSyntax)
     - [GetFlowVersion
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetFlowVersion.html#API_agent_GetFlowVersion_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetFlowVersion.html#API_agent_GetFlowVersion_ResponseSyntax)
     """
 
     message: str
@@ -6127,7 +6040,7 @@ class FlowVersionSummary(_SerdeShape):
     This data type is used in the following API operations:
 
     - [ListFlowVersions
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListFlowVersions.html#API_agent_ListFlowVersions_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListFlowVersions.html#API_agent_ListFlowVersions_ResponseSyntax)
     """
 
     id: str
@@ -6150,19 +6063,15 @@ class Function(_SerdeShape):
     This data type is used in the following API operations:
 
     - [CreateAgentActionGroup
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_RequestSyntax)
-
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_RequestSyntax)
     - [CreateAgentActionGroup
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_ResponseSyntax)
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_ResponseSyntax)
     - [UpdateAgentActionGroup
-      request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_RequestSyntax)
-
+    request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_RequestSyntax)
     - [UpdateAgentActionGroup
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_ResponseSyntax)
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_ResponseSyntax)
     - [GetAgentActionGroup
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetAgentActionGroup.html#API_agent_GetAgentActionGroup_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetAgentActionGroup.html#API_agent_GetAgentActionGroup_ResponseSyntax)
     """
 
     name: str
@@ -6223,19 +6132,15 @@ group.
 This data type is used in the following API operations:
 
 - [CreateAgentActionGroup
-  request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_RequestSyntax)
-
+request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_RequestSyntax)
 - [CreateAgentActionGroup
-  response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_ResponseSyntax)
-
+response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateAgentActionGroup.html#API_agent_CreateAgentActionGroup_ResponseSyntax)
 - [UpdateAgentActionGroup
-  request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_RequestSyntax)
-
+request](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_RequestSyntax)
 - [UpdateAgentActionGroup
-  response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_ResponseSyntax)
-
+response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_UpdateAgentActionGroup.html#API_agent_UpdateAgentActionGroup_ResponseSyntax)
 - [GetAgentActionGroup
-  response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetAgentActionGroup.html#API_agent_GetAgentActionGroup_ResponseSyntax)
+response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetAgentActionGroup.html#API_agent_GetAgentActionGroup_ResponseSyntax)
 """
 
 class _FunctionSchemaDeserializer:
@@ -6588,22 +6493,19 @@ class GetFlowOutput(_SerdeShape):
     """
     The status of the flow. The following statuses are possible:
 
-    - NotPrepared -- The flow has been created or updated, but hasn't been
+    - NotPrepared – The flow has been created or updated, but hasn't been
       prepared. If you just created the flow, you can't test it. If you
-      updated the flow, the `DRAFT` version won't contain the latest
-      changes for testing. Send a
-      [PrepareFlow](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PrepareFlow.html)
+      updated the flow, the `DRAFT` version won't contain the latest changes
+      for testing. Send a
+    [PrepareFlow](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_PrepareFlow.html)
       request to package the latest changes into the `DRAFT` version.
-
-    - Preparing -- The flow is being prepared so that the `DRAFT` version
+    - Preparing – The flow is being prepared so that the `DRAFT` version
       contains the latest changes for testing.
-
-    - Prepared -- The flow is prepared and the `DRAFT` version contains the
+    - Prepared – The flow is prepared and the `DRAFT` version contains the
       latest changes for testing.
-
-    - Failed -- The last API operation that you invoked on the flow failed.
+    - Failed – The last API operation that you invoked on the flow failed.
       Send a
-      [GetFlow](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetFlow.html)
+    [GetFlow](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetFlow.html)
       request and check the error message in the `validations` field.
     """
     created_at: datetime
@@ -7014,7 +6916,7 @@ class GetRetrievalInstructionOutput(_SerdeShape):
     """
     instruction: RetrievalInstructionContent | None = ...
     """
-    The reviewed content this instruction serves --- what
+    The reviewed content this instruction serves — what
     AgenticRetrieveStream resolves while status is ACTIVE. Absent until the
     first create review passes. Always present on a numbered version.
     """
@@ -7291,13 +7193,11 @@ class IngestionJob(_SerdeShape):
     This data type is used in the following API operations:
 
     - [StartIngestionJob
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StartIngestionJob.html#API_agent_StartIngestionJob_ResponseSyntax)
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StartIngestionJob.html#API_agent_StartIngestionJob_ResponseSyntax)
     - [GetIngestionJob
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetIngestionJob.html#API_agent_GetIngestionJob_ResponseSyntax)
-
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetIngestionJob.html#API_agent_GetIngestionJob_ResponseSyntax)
     - [ListIngestionJob
-      response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListIngestionJobs.html#API_agent_ListIngestionJobs_ResponseSyntax)
+    response](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ListIngestionJobs.html#API_agent_ListIngestionJobs_ResponseSyntax)
     """
 
     knowledge_base_id: str
@@ -7719,15 +7619,11 @@ class KnowledgeBase(_SerdeShape):
     """
     The status of the knowledge base. The following statuses are possible:
 
-    - CREATING -- The knowledge base is being created.
-
-    - ACTIVE -- The knowledge base is ready to be queried.
-
-    - DELETING -- The knowledge base is being deleted.
-
-    - UPDATING -- The knowledge base is being updated.
-
-    - FAILED -- The knowledge base API operation failed.
+    - CREATING – The knowledge base is being created.
+    - ACTIVE – The knowledge base is ready to be queried.
+    - DELETING – The knowledge base is being deleted.
+    - UPDATING – The knowledge base is being updated.
+    - FAILED – The knowledge base API operation failed.
     """
     created_at: datetime
     """The time the knowledge base was created."""
@@ -7863,31 +7759,20 @@ class KnowledgeBaseDocumentDetail(_SerdeShape):
     The ingestion status of the document. The following statuses are
     possible:
 
-    - STARTING -- You submitted the ingestion job containing the document.
-
-    - PENDING -- The document is waiting to be ingested.
-
-    - IN_PROGRESS -- The document is being ingested.
-
-    - INDEXED -- The document was successfully indexed.
-
-    - PARTIALLY_INDEXED -- The document was partially indexed.
-
-    - METADATA_PARTIALLY_INDEXED -- You submitted metadata for an existing
+    - STARTING – You submitted the ingestion job containing the document.
+    - PENDING – The document is waiting to be ingested.
+    - IN_PROGRESS – The document is being ingested.
+    - INDEXED – The document was successfully indexed.
+    - PARTIALLY_INDEXED – The document was partially indexed.
+    - METADATA_PARTIALLY_INDEXED – You submitted metadata for an existing
       document and it was partially indexed.
-
-    - METADATA_UPDATE_FAILED -- You submitted a metadata update for an
+    - METADATA_UPDATE_FAILED – You submitted a metadata update for an
       existing document but it failed.
-
-    - FAILED -- The document failed to be ingested.
-
-    - NOT_FOUND -- The document wasn't found.
-
-    - IGNORED -- The document was ignored during ingestion.
-
-    - DELETING -- You submitted the delete job containing the document.
-
-    - DELETE_IN_PROGRESS -- The document is being deleted.
+    - FAILED – The document failed to be ingested.
+    - NOT_FOUND – The document wasn't found.
+    - IGNORED – The document was ignored during ingestion.
+    - DELETING – You submitted the delete job containing the document.
+    - DELETE_IN_PROGRESS – The document is being deleted.
     """
     identifier: DocumentIdentifier
     """Contains information that identifies the document."""
