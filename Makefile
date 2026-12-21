@@ -4,10 +4,7 @@ PYTHON_VERSION := 3.12
 # Colocated smithy-python checkout that provides the codegen jars.
 SMITHY_PYTHON ?= ../smithy-python
 
-# Clients per gradle build in `make clients`; lower it if the build runs out of heap.
-BATCH_SIZE ?= 25
-
-.PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json pypi-existence publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-integration-record \
+.PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json pypi-existence publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-smoke test-integration-record \
 	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
@@ -18,7 +15,17 @@ BATCH_SIZE ?= 25
 PROJECTS := $(patsubst %/pyproject.toml,%,$(wildcard clients/*/pyproject.toml packages/*/pyproject.toml))
 RUFF_VERSION := 0.15.22
 PYRIGHT_VERSION := 1.1.406
-UV_RUN = uv run --python $(PYTHON_VERSION) --project
+# A smithy-python checkout, such as one at the pinned commit, whose runtime packages
+# the checks and tests use instead of the published ones, for clients generated
+# against unreleased runtime changes.
+# CAUTION: installed non-editable, since declared-deps can't map an editable
+# install's imports to its distribution.
+SMITHY_RUNTIME ?=
+SMITHY_RUNTIME_PACKAGES := aws-sdk-signers smithy-aws-checksums smithy-aws-core smithy-aws-event-stream \
+	smithy-cbor smithy-core smithy-http smithy-json smithy-test smithy-xml
+SMITHY_RUNTIME_PATHS = $(if $(SMITHY_RUNTIME),$(addprefix $(abspath $(SMITHY_RUNTIME))/packages/,$(SMITHY_RUNTIME_PACKAGES)))
+SMITHY_RUNTIME_WITH = $(addprefix --with ,$(SMITHY_RUNTIME_PATHS))
+UV_RUN = uv run --python $(PYTHON_VERSION) $(SMITHY_RUNTIME_WITH) --project
 
 # The verifications import, build and inspect every client and package together,
 # so they share one venv holding all of them editable, plus the pinned tools.
@@ -35,7 +42,7 @@ INTEGRATION_SKIP := clients/aws-sdk-qbusiness clients/aws-sdk-lex-runtime-v2
 static-analysis:
 	$(MAKE) meta-package-check
 	$(MAKE) wwr
-	uv run --no-project --python $(PYTHON_VERSION) python scripts/project-checks/project_checks.py \
+	SMITHY_RUNTIME_WITH="$(SMITHY_RUNTIME_WITH)" uv run --no-project --python $(PYTHON_VERSION) python scripts/project-checks/project_checks.py \
 		$(RUFF_VERSION) $(PYRIGHT_VERSION) $(PYTHON_VERSION) $(PROJECTS)
 	$(MAKE) aio-check
 	$(MAKE) check-imports
@@ -54,7 +61,7 @@ test-unit:
 	uv run --no-project --python $(PYTHON_VERSION) --with pytest python -m pytest scripts/release/tests -q
 
 test-functional:
-	# Generated smoke tests call live services and need a smoke_client fixture, so they do not run here.
+	# Generated smoke tests call live services, so test-smoke runs them instead.
 	# pytest exits 5 when a generated protocol test file has no cases.
 	@set -e; for p in $(PROJECTS); do \
 		[ -n "$$(find $$p/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' -not -path '*/tests/smoke/*' 2>/dev/null)" ] || continue; \
@@ -68,14 +75,32 @@ INTEGRATION_JOBS ?= 4
 # playback answers from committed recordings. Tests without recordings still call AWS.
 INTEGRATION_MODE ?= playback
 INTEGRATION_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/integration,%,$(wildcard $(addsuffix /tests/integration,$(PROJECTS)))))
+SMOKE_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/smoke,%,$(wildcard $(addsuffix /tests/smoke,$(PROJECTS)))))
 # Keeps each project's output together; needs GNU make 4.0 or later.
 OUTPUT_SYNC := $(if $(filter output-sync,$(.FEATURES)),--output-sync=target)
 
-test-integration: ## Runs the integration tests against their recordings, and live where a test can't be recorded, so CI checks each client.
+test-integration: ## Runs the integration tests against their recordings, and live where a test can't be recorded, then test-smoke, so CI checks each client.
 	@start=$$(date +%s); \
 	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $(addprefix integration/,$(INTEGRATION_PROJECTS)); \
 	status=$$?; \
+	$(MAKE) --no-print-directory test-smoke || status=1; \
 	echo "== test-integration finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
+	exit $$status
+
+# Smoke tests can't be recorded, so they always call the live service.
+test-smoke: ## Runs the generated smoke tests against live services with your AWS credentials, to check that each client reaches its service.
+	@start=$$(date +%s); \
+	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $(addprefix smoke/,$(SMOKE_PROJECTS)); \
+	status=$$?; \
+	echo "== test-smoke finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
+	exit $$status
+
+smoke/%: FORCE
+	@start=$$(date +%s); \
+	echo "== $*"; \
+	$(UV_RUN) $* --group test --all-extras pytest $*/tests/smoke --durations=5; \
+	status=$$?; \
+	echo "== $* finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
 	exit $$status
 
 integration/%: FORCE
@@ -94,11 +119,11 @@ test-integration-record: ## Runs the integration tests against live services wit
 
 FORCE:
 
-# Regenerate every client from codegen/aws-models with codegen built from the
+# Regenerate the clients of codegen/aws-models with the Python generator at the
 # smithy-python commit in codegen/smithy-python.toml. Each client is cleared first,
 # keeping only the paths in gen_client.py's KEEP, then scripts/client-overlays is applied.
 clients:
-	SMITHY_PYTHON=$(abspath $(SMITHY_PYTHON)) uv run python codegen/gen_client.py --all --pinned --batch-size $(BATCH_SIZE)
+	SMITHY_PYTHON=$(abspath $(SMITHY_PYTHON)) uv run python codegen/gen_client.py --all --pinned
 
 # Only for a smithy-python pointer move: writes a changelog fragment from
 # CODEGEN_SYNC_CHANGELOG.md for every generated client.
@@ -134,12 +159,13 @@ alignment-fragments: ## Writes the alignment fragment that lets clients without 
 
 ########################## Granular targets below ##########################
 
-# Publishes the smithy-python codegen jars to the local Maven cache so `gen`
-# can resolve them. Run once, and again whenever the generator changes.
+# Publishes the smithy-python Java codegen jars to the local Maven cache, for
+# `codegen/gen_client.py --java`. No other target uses the Java generator.
 publish-codegen:
 	cd $(SMITHY_PYTHON)/codegen && ./gradlew :core:publishToMavenLocal :aws:core:publishToMavenLocal
 
-# Regenerate one client from its service model: `make gen dynamodb`.
+# Regenerate one client from its service model with the Python generator in the
+# $(SMITHY_PYTHON) checkout as it is: `make gen dynamodb`.
 # Accepts dynamodb, aws_sdk_dynamodb, aws-sdk-dynamodb, or a hyphenated model name.
 gen:
 	SMITHY_PYTHON=$(abspath $(SMITHY_PYTHON)) uv run python codegen/gen_client.py $(filter-out gen,$(MAKECMDGOALS))
@@ -198,7 +224,7 @@ $(VERIFY_STAMP): $(addsuffix /pyproject.toml,$(PROJECTS))
 	uv venv --allow-existing --quiet --python $(PYTHON_VERSION) $(VERIFY_VENV)
 	uv pip install --quiet --python $(VERIFY_VENV)/bin/python --all-extras \
 		packaging==25.0 ruff==$(RUFF_VERSION) pyright==$(PYRIGHT_VERSION) \
-		$(foreach p,$(PROJECTS),-e $(p) -r $(p)/pyproject.toml)
+		$(foreach p,$(PROJECTS),-e $(p) -r $(p)/pyproject.toml) $(SMITHY_RUNTIME_PATHS)
 	touch $@
 
 api-snapshot: $(VERIFY_STAMP) ## Records the public API surface and dual-mode mirrors of each package and asserts no git diff.
