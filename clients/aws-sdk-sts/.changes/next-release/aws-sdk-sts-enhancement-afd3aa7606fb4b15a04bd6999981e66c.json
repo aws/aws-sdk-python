@@ -1,4 +1,0 @@
-{
-  "type": "enhancement",
-  "description": "Retry `IDPCommunicationError` from STS as a transient error."
-}

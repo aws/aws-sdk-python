@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.4
+
+### Enhancements
+* Record the HTTP credential feature ID in the User-Agent header.
+
 ## v0.5.3
 
 ### Dependencies

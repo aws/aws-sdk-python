@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.15.1
+
+### Enhancements
+* Retry `IDPCommunicationError` from STS as a transient error.
+
 ## v0.15.0
 
 ### Features

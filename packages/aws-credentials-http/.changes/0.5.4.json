@@ -1,0 +1,8 @@
+{
+  "changes": [
+    {
+      "type": "enhancement",
+      "description": "Record the HTTP credential feature ID in the User-Agent header."
+    }
+  ]
+}
