@@ -140,7 +140,7 @@ from aws_sdk_lambda.models import (
     DurableConfigDict,
     Environment,
     EnvironmentDict,
-    EnvironmentError,
+    EnvironmentError as _aws_sdk_lambda_models_EnvironmentError,
     EnvironmentResponse,
     EphemeralStorage,
     EphemeralStorageDict,
@@ -584,7 +584,7 @@ DestinationConfig()
 DocumentDBEventSourceConfig()
 DurableConfig()
 Environment()
-EnvironmentError()
+_aws_sdk_lambda_models_EnvironmentError()
 EnvironmentResponse()
 EphemeralStorage(size=_)
 ErrorObject()

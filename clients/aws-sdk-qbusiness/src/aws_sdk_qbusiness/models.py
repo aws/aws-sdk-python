@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -864,8 +862,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "ASSOCIATE_PERMISSION",
     "BATCH_DELETE_DOCUMENT",
@@ -951,440 +950,475 @@ _operation_names = (
     "UPDATE_USER",
     "UPDATE_WEB_EXPERIENCE",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccessConfiguration",
+    "AccessControl",
+    "AccessDeniedException",
+    "ActionConfiguration",
+    "ActionExecution",
+    "ActionExecutionEvent",
+    "ActionExecutionPayloadField",
+    "ActionFilterConfiguration",
+    "ActionPayloadFieldType",
+    "ActionReview",
+    "ActionReviewEvent",
+    "ActionReviewPayloadField",
+    "ActionReviewPayloadFieldAllowedValue",
+    "ActionSummary",
+    "APISchema",
+    "APISchemaPayload",
+    "APISchemaS3",
+    "APISchemaUnknown",
+    "APISchemaType",
+    "Application",
+    "ApplicationStatus",
+    "AppliedAttachmentsConfiguration",
+    "AppliedCreatorModeConfiguration",
+    "AppliedOrchestrationConfiguration",
+    "AssociatedGroup",
+    "AssociatedUser",
+    "AssociatePermissionInput",
+    "AssociatePermissionOutput",
+    "Attachment",
+    "AttachmentInput",
+    "AttachmentInputEvent",
+    "AttachmentOutput",
+    "AttachmentsConfiguration",
+    "AttachmentsControlMode",
+    "AttachmentStatus",
+    "AttributeFilter",
+    "AttributeType",
+    "AttributeValueOperator",
+    "AudioExtractionConfiguration",
+    "AudioExtractionStatus",
+    "AudioExtractionType",
+    "AudioSourceDetails",
+    "AuthChallengeRequest",
+    "AuthChallengeRequestEvent",
+    "AuthChallengeResponse",
+    "AuthChallengeResponseEvent",
+    "AutoSubscriptionConfiguration",
+    "AutoSubscriptionStatus",
+    "BasicAuthConfiguration",
+    "BatchDeleteDocumentInput",
+    "BatchDeleteDocumentOutput",
+    "BatchPutDocumentInput",
+    "BatchPutDocumentOutput",
+    "BlockedPhrasesConfiguration",
+    "BlockedPhrasesConfigurationUpdate",
+    "BrowserExtensionConfiguration",
+    "CancelSubscriptionInput",
+    "CancelSubscriptionOutput",
+    "ChatInput",
+    "ChatInputStream",
+    "ChatInputStreamConfigurationEvent",
+    "ChatInputStreamTextEvent",
+    "ChatInputStreamAttachmentEvent",
+    "ChatInputStreamActionExecutionEvent",
+    "ChatInputStreamEndOfInputEvent",
+    "ChatInputStreamAuthChallengeResponseEvent",
+    "ChatInputStreamUnknown",
+    "ChatMode",
+    "ChatModeConfiguration",
+    "ChatModeConfigurationPluginConfiguration",
+    "ChatModeConfigurationUnknown",
+    "ChatOutput",
+    "ChatOutputStream",
+    "ChatOutputStreamTextEvent",
+    "ChatOutputStreamMetadataEvent",
+    "ChatOutputStreamActionReviewEvent",
+    "ChatOutputStreamFailedAttachmentEvent",
+    "ChatOutputStreamAuthChallengeRequestEvent",
+    "ChatOutputStreamUnknown",
+    "ChatResponseConfiguration",
+    "ChatResponseConfigurationDetail",
+    "ChatResponseConfigurationStatus",
+    "ChatSyncInput",
+    "ChatSyncOutput",
+    "CheckDocumentAccessInput",
+    "CheckDocumentAccessOutput",
+    "ConfigurationEvent",
+    "ConflictException",
+    "ContentBlockerRule",
+    "ContentRetrievalRule",
+    "ContentSource",
+    "ContentSourceRetriever",
+    "ContentSourceUnknown",
+    "ContentType",
+    "Conversation",
+    "ConversationSource",
+    "CopyFromSource",
+    "CopyFromSourceConversation",
+    "CopyFromSourceUnknown",
+    "CreateAnonymousWebExperienceUrlInput",
+    "CreateAnonymousWebExperienceUrlOutput",
+    "CreateApplicationInput",
+    "CreateApplicationOutput",
+    "CreateChatResponseConfigurationInput",
+    "CreateChatResponseConfigurationOutput",
+    "CreateDataAccessorInput",
+    "CreateDataAccessorOutput",
+    "CreateDataSourceInput",
+    "CreateDataSourceOutput",
+    "CreateIndexInput",
+    "CreateIndexOutput",
+    "CreatePluginInput",
+    "CreatePluginOutput",
+    "CreateRetrieverInput",
+    "CreateRetrieverOutput",
+    "CreateSubscriptionInput",
+    "CreateSubscriptionOutput",
+    "CreateUserInput",
+    "CreateUserOutput",
+    "CreateWebExperienceInput",
+    "CreateWebExperienceOutput",
+    "CreatorModeConfiguration",
+    "CreatorModeControl",
+    "CustomizationConfiguration",
+    "CustomPluginConfiguration",
+    "DataAccessor",
+    "DataAccessorAuthenticationConfiguration",
+    "DataAccessorAuthenticationConfigurationIdcTrustedTokenIssuerConfiguration",
+    "DataAccessorAuthenticationConfigurationUnknown",
+    "DataAccessorAuthenticationDetail",
+    "DataAccessorAuthenticationType",
+    "DataAccessorIdcTrustedTokenIssuerConfiguration",
+    "DataSource",
+    "DataSourceStatus",
+    "DataSourceSyncJob",
+    "DataSourceSyncJobMetrics",
+    "DataSourceSyncJobStatus",
+    "DataSourceVpcConfiguration",
+    "DateAttributeBoostingConfiguration",
+    "DeleteApplicationInput",
+    "DeleteApplicationOutput",
+    "DeleteAttachmentInput",
+    "DeleteAttachmentOutput",
+    "DeleteChatControlsConfigurationInput",
+    "DeleteChatControlsConfigurationOutput",
+    "DeleteChatResponseConfigurationInput",
+    "DeleteChatResponseConfigurationOutput",
+    "DeleteConversationInput",
+    "DeleteConversationOutput",
+    "DeleteDataAccessorInput",
+    "DeleteDataAccessorOutput",
+    "DeleteDataSourceInput",
+    "DeleteDataSourceOutput",
+    "DeleteDocument",
+    "DeleteGroupInput",
+    "DeleteGroupOutput",
+    "DeleteIndexInput",
+    "DeleteIndexOutput",
+    "DeletePluginInput",
+    "DeletePluginOutput",
+    "DeleteRetrieverInput",
+    "DeleteRetrieverOutput",
+    "DeleteUserInput",
+    "DeleteUserOutput",
+    "DeleteWebExperienceInput",
+    "DeleteWebExperienceOutput",
+    "DisassociatePermissionInput",
+    "DisassociatePermissionOutput",
+    "Document",
+    "DocumentAcl",
+    "DocumentAclCondition",
+    "DocumentAclGroup",
+    "DocumentAclMembership",
+    "DocumentAclUser",
+    "DocumentAttribute",
+    "DocumentAttributeBoostingConfiguration",
+    "DocumentAttributeBoostingConfigurationNumberConfiguration",
+    "DocumentAttributeBoostingConfigurationStringConfiguration",
+    "DocumentAttributeBoostingConfigurationDateConfiguration",
+    "DocumentAttributeBoostingConfigurationStringListConfiguration",
+    "DocumentAttributeBoostingConfigurationUnknown",
+    "DocumentAttributeBoostingLevel",
+    "DocumentAttributeCondition",
+    "DocumentAttributeConfiguration",
+    "DocumentAttributeTarget",
+    "DocumentAttributeValue",
+    "DocumentAttributeValueStringValue",
+    "DocumentAttributeValueStringListValue",
+    "DocumentAttributeValueLongValue",
+    "DocumentAttributeValueDateValue",
+    "DocumentAttributeValueUnknown",
+    "DocumentContent",
+    "DocumentContentBlob",
+    "DocumentContentS3",
+    "DocumentContentUnknown",
+    "DocumentContentOperator",
+    "DocumentDetails",
+    "DocumentEnrichmentConditionOperator",
+    "DocumentEnrichmentConfiguration",
+    "DocumentStatus",
+    "EligibleDataSource",
+    "EncryptionConfiguration",
+    "EndOfInputEvent",
+    "ErrorCode",
+    "ErrorDetail",
+    "ExternalResourceException",
+    "FailedAttachmentEvent",
+    "FailedDocument",
+    "GetApplicationInput",
+    "GetApplicationOutput",
+    "GetChatControlsConfigurationInput",
+    "GetChatControlsConfigurationOutput",
+    "GetChatResponseConfigurationInput",
+    "GetChatResponseConfigurationOutput",
+    "GetDataAccessorInput",
+    "GetDataAccessorOutput",
+    "GetDataSourceInput",
+    "GetDataSourceOutput",
+    "GetDocumentContentInput",
+    "GetDocumentContentOutput",
+    "GetGroupInput",
+    "GetGroupOutput",
+    "GetIndexInput",
+    "GetIndexOutput",
+    "GetMediaInput",
+    "GetMediaOutput",
+    "GetPluginInput",
+    "GetPluginOutput",
+    "GetPolicyInput",
+    "GetPolicyOutput",
+    "GetRetrieverInput",
+    "GetRetrieverOutput",
+    "GetUserInput",
+    "GetUserOutput",
+    "GetWebExperienceInput",
+    "GetWebExperienceOutput",
+    "GroupMembers",
+    "GroupStatus",
+    "GroupStatusDetail",
+    "GroupSummary",
+    "HallucinationReductionConfiguration",
+    "HallucinationReductionControl",
+    "HookConfiguration",
+    "IdcAuthConfiguration",
+    "IdentityProviderConfiguration",
+    "IdentityProviderConfigurationSamlConfiguration",
+    "IdentityProviderConfigurationOpenIDConnectConfiguration",
+    "IdentityProviderConfigurationUnknown",
+    "IdentityType",
+    "ImageExtractionConfiguration",
+    "ImageExtractionStatus",
+    "ImageSourceDetails",
+    "Index",
+    "IndexCapacityConfiguration",
+    "IndexStatistics",
+    "IndexStatus",
+    "IndexType",
+    "InlineDocumentEnrichmentConfiguration",
+    "InstructionCollection",
+    "InternalServerException",
+    "KendraIndexConfiguration",
+    "LicenseNotFoundException",
+    "ListApplicationsInput",
+    "ListApplicationsOutput",
+    "ListAttachmentsInput",
+    "ListAttachmentsOutput",
+    "ListChatResponseConfigurationsInput",
+    "ListChatResponseConfigurationsOutput",
+    "ListConversationsInput",
+    "ListConversationsOutput",
+    "ListDataAccessorsInput",
+    "ListDataAccessorsOutput",
+    "ListDataSourcesInput",
+    "ListDataSourcesOutput",
+    "ListDataSourceSyncJobsInput",
+    "ListDataSourceSyncJobsOutput",
+    "ListDocumentsInput",
+    "ListDocumentsOutput",
+    "ListGroupsInput",
+    "ListGroupsOutput",
+    "ListIndicesInput",
+    "ListIndicesOutput",
+    "ListMessagesInput",
+    "ListMessagesOutput",
+    "ListPluginActionsInput",
+    "ListPluginActionsOutput",
+    "ListPluginsInput",
+    "ListPluginsOutput",
+    "ListPluginTypeActionsInput",
+    "ListPluginTypeActionsOutput",
+    "ListPluginTypeMetadataInput",
+    "ListPluginTypeMetadataOutput",
+    "ListRetrieversInput",
+    "ListRetrieversOutput",
+    "ListSubscriptionsInput",
+    "ListSubscriptionsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListWebExperiencesInput",
+    "ListWebExperiencesOutput",
+    "MediaExtractionConfiguration",
+    "MediaTooLargeException",
+    "MemberGroup",
+    "MemberRelation",
+    "MembershipType",
+    "MemberUser",
+    "Message",
+    "MessageType",
+    "MessageUsefulness",
+    "MessageUsefulnessFeedback",
+    "MessageUsefulnessReason",
+    "MetadataEvent",
+    "NativeIndexConfiguration",
+    "NoAuthConfiguration",
+    "NumberAttributeBoostingConfiguration",
+    "NumberAttributeBoostingType",
+    "OAuth2ClientCredentialConfiguration",
+    "OpenIDConnectProviderConfiguration",
+    "OrchestrationConfiguration",
+    "OrchestrationControl",
+    "OutputFormat",
+    "PermissionCondition",
+    "PermissionConditionOperator",
+    "PersonalizationConfiguration",
+    "PersonalizationControlMode",
+    "Plugin",
+    "PluginAuthConfiguration",
+    "PluginAuthConfigurationBasicAuthConfiguration",
+    "PluginAuthConfigurationOAuth2ClientCredentialConfiguration",
+    "PluginAuthConfigurationNoAuthConfiguration",
+    "PluginAuthConfigurationIdcAuthConfiguration",
+    "PluginAuthConfigurationUnknown",
+    "PluginBuildStatus",
+    "PluginConfiguration",
+    "PluginState",
+    "PluginType",
+    "PluginTypeCategory",
+    "PluginTypeMetadataSummary",
+    "Principal",
+    "Principal_User",
+    "Principal_Group",
+    "PrincipalUnknown",
+    "PrincipalGroup",
+    "PrincipalUser",
+    "PutFeedbackInput",
+    "PutFeedbackOutput",
+    "PutGroupInput",
+    "PutGroupOutput",
+    "QAppsConfiguration",
+    "QAppsControlMode",
+    "QuickSightConfiguration",
+    "ReadAccessType",
+    "RelevantContent",
+    "ResourceNotFoundException",
+    "ResponseConfiguration",
+    "ResponseConfigurationType",
+    "ResponseScope",
+    "Retriever",
+    "RetrieverConfiguration",
+    "RetrieverConfigurationNativeIndexConfiguration",
+    "RetrieverConfigurationKendraIndexConfiguration",
+    "RetrieverConfigurationUnknown",
+    "RetrieverContentSource",
+    "RetrieverStatus",
+    "RetrieverType",
+    "Rule",
+    "RuleConfiguration",
+    "RuleConfigurationContentBlockerRule",
+    "RuleConfigurationContentRetrievalRule",
+    "RuleConfigurationUnknown",
+    "RuleType",
+    "S3",
+    "SamlConfiguration",
+    "SamlProviderConfiguration",
+    "ScoreAttributes",
+    "ScoreConfidence",
+    "SearchRelevantContentInput",
+    "SearchRelevantContentOutput",
+    "ServiceQuotaExceededException",
+    "SnippetExcerpt",
+    "SourceAttribution",
+    "SourceDetails",
+    "SourceDetailsImageSourceDetails",
+    "SourceDetailsAudioSourceDetails",
+    "SourceDetailsVideoSourceDetails",
+    "SourceDetailsUnknown",
+    "StartDataSourceSyncJobInput",
+    "StartDataSourceSyncJobOutput",
+    "Status",
+    "StopDataSourceSyncJobInput",
+    "StopDataSourceSyncJobOutput",
+    "StringAttributeBoostingConfiguration",
+    "StringAttributeValueBoostingLevel",
+    "StringListAttributeBoostingConfiguration",
+    "Subscription",
+    "SubscriptionDetails",
+    "SubscriptionPrincipal",
+    "SubscriptionPrincipalUser",
+    "SubscriptionPrincipalGroup",
+    "SubscriptionPrincipalUnknown",
+    "SubscriptionType",
+    "SystemMessageType",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TextDocumentStatistics",
+    "TextInputEvent",
+    "TextOutputEvent",
+    "TextSegment",
+    "ThrottlingException",
+    "TopicConfiguration",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateApplicationInput",
+    "UpdateApplicationOutput",
+    "UpdateChatControlsConfigurationInput",
+    "UpdateChatControlsConfigurationOutput",
+    "UpdateChatResponseConfigurationInput",
+    "UpdateChatResponseConfigurationOutput",
+    "UpdateDataAccessorInput",
+    "UpdateDataAccessorOutput",
+    "UpdateDataSourceInput",
+    "UpdateDataSourceOutput",
+    "UpdateIndexInput",
+    "UpdateIndexOutput",
+    "UpdatePluginInput",
+    "UpdatePluginOutput",
+    "UpdateRetrieverInput",
+    "UpdateRetrieverOutput",
+    "UpdateSubscriptionInput",
+    "UpdateSubscriptionOutput",
+    "UpdateUserInput",
+    "UpdateUserOutput",
+    "UpdateWebExperienceInput",
+    "UpdateWebExperienceOutput",
+    "UserAlias",
+    "UsersAndGroups",
+    "ValidationException",
+    "ValidationExceptionField",
+    "ValidationExceptionReason",
+    "VideoExtractionConfiguration",
+    "VideoExtractionStatus",
+    "VideoExtractionType",
+    "VideoSourceDetails",
+    "WebExperience",
+    "WebExperienceAuthConfiguration",
+    "WebExperienceAuthConfigurationSamlConfiguration",
+    "WebExperienceAuthConfigurationUnknown",
+    "WebExperienceSamplePromptsControlMode",
+    "WebExperienceStatus",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
-
-_operation_data["CREATE_APPLICATION"] = (
-    "CREATE_APPLICATION",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_DATA_ACCESSOR"] = (
-    "DELETE_DATA_ACCESSOR",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_DATA_ACCESSORS"] = (
-    "LIST_DATA_ACCESSORS",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_APPLICATION"] = (
-    "DELETE_APPLICATION",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_APPLICATION"] = (
-    "GET_APPLICATION",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_INDEX"] = (
-    "CREATE_INDEX",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_DATA_SOURCE"] = (
-    "CREATE_DATA_SOURCE",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_DATA_SOURCE"] = (
-    "DELETE_DATA_SOURCE",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_DATA_SOURCE"] = (
-    "GET_DATA_SOURCE",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_DATA_SOURCES"] = (
-    "LIST_DATA_SOURCES",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_DATA_SOURCE"] = (
-    "UPDATE_DATA_SOURCE",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_INDEX"] = (
-    "DELETE_INDEX",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_INDEX"] = (
-    "GET_INDEX",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_INDICES"] = (
-    "LIST_INDICES",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_INDEX"] = (
-    "UPDATE_INDEX",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_APPLICATIONS"] = (
-    "LIST_APPLICATIONS",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_PLUGIN"] = (
-    "CREATE_PLUGIN",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_PLUGIN"] = (
-    "DELETE_PLUGIN",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_PLUGIN"] = (
-    "GET_PLUGIN",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_PLUGINS"] = (
-    "LIST_PLUGINS",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_PLUGIN"] = (
-    "UPDATE_PLUGIN",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_RETRIEVER"] = (
-    "CREATE_RETRIEVER",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_RETRIEVER"] = (
-    "DELETE_RETRIEVER",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_RETRIEVER"] = (
-    "GET_RETRIEVER",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_RETRIEVERS"] = (
-    "LIST_RETRIEVERS",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_RETRIEVER"] = (
-    "UPDATE_RETRIEVER",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_APPLICATION"] = (
-    "UPDATE_APPLICATION",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CREATE_WEB_EXPERIENCE"] = (
-    "CREATE_WEB_EXPERIENCE",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["DELETE_WEB_EXPERIENCE"] = (
-    "DELETE_WEB_EXPERIENCE",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["GET_WEB_EXPERIENCE"] = (
-    "GET_WEB_EXPERIENCE",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["LIST_WEB_EXPERIENCES"] = (
-    "LIST_WEB_EXPERIENCES",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["UPDATE_WEB_EXPERIENCE"] = (
-    "UPDATE_WEB_EXPERIENCE",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#ConflictException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
 
 _operation_data["ASSOCIATE_PERMISSION"] = (
     "ASSOCIATE_PERMISSION",
@@ -1464,8 +1498,78 @@ _operation_data["CREATE_ANONYMOUS_WEB_EXPERIENCE_URL"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["CREATE_APPLICATION"] = (
+    "CREATE_APPLICATION",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["CREATE_CHAT_RESPONSE_CONFIGURATION"] = (
     "CREATE_CHAT_RESPONSE_CONFIGURATION",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_DATA_SOURCE"] = (
+    "CREATE_DATA_SOURCE",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_INDEX"] = (
+    "CREATE_INDEX",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_PLUGIN"] = (
+    "CREATE_PLUGIN",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_RETRIEVER"] = (
+    "CREATE_RETRIEVER",
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#ConflictException",
@@ -1499,6 +1603,33 @@ _operation_data["CREATE_USER"] = (
         "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#ResourceNotFoundException",
         "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CREATE_WEB_EXPERIENCE"] = (
+    "CREATE_WEB_EXPERIENCE",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_APPLICATION"] = (
+    "DELETE_APPLICATION",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
         "com.amazonaws.qbusiness#ThrottlingException",
         "com.amazonaws.qbusiness#ValidationException",
     ),
@@ -1557,8 +1688,73 @@ _operation_data["DELETE_CONVERSATION"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DELETE_DATA_ACCESSOR"] = (
+    "DELETE_DATA_ACCESSOR",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_DATA_SOURCE"] = (
+    "DELETE_DATA_SOURCE",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DELETE_GROUP"] = (
     "DELETE_GROUP",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_INDEX"] = (
+    "DELETE_INDEX",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_PLUGIN"] = (
+    "DELETE_PLUGIN",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["DELETE_RETRIEVER"] = (
+    "DELETE_RETRIEVER",
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#ConflictException",
@@ -1583,11 +1779,36 @@ _operation_data["DELETE_USER"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["DELETE_WEB_EXPERIENCE"] = (
+    "DELETE_WEB_EXPERIENCE",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["DISASSOCIATE_PERMISSION"] = (
     "DISASSOCIATE_PERMISSION",
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_APPLICATION"] = (
+    "GET_APPLICATION",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#ResourceNotFoundException",
         "com.amazonaws.qbusiness#ThrottlingException",
@@ -1610,6 +1831,18 @@ _operation_data["GET_CHAT_CONTROLS_CONFIGURATION"] = (
 
 _operation_data["GET_CHAT_RESPONSE_CONFIGURATION"] = (
     "GET_CHAT_RESPONSE_CONFIGURATION",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_DATA_SOURCE"] = (
+    "GET_DATA_SOURCE",
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#InternalServerException",
@@ -1645,6 +1878,18 @@ _operation_data["GET_GROUP"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_INDEX"] = (
+    "GET_INDEX",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_MEDIA"] = (
     "GET_MEDIA",
     (
@@ -1652,6 +1897,18 @@ _operation_data["GET_MEDIA"] = (
         "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#LicenseNotFoundException",
         "com.amazonaws.qbusiness#MediaTooLargeException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_PLUGIN"] = (
+    "GET_PLUGIN",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#ResourceNotFoundException",
         "com.amazonaws.qbusiness#ThrottlingException",
         "com.amazonaws.qbusiness#ValidationException",
@@ -1671,6 +1928,18 @@ _operation_data["GET_POLICY"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["GET_RETRIEVER"] = (
+    "GET_RETRIEVER",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["GET_USER"] = (
     "GET_USER",
     (
@@ -1678,6 +1947,29 @@ _operation_data["GET_USER"] = (
         "com.amazonaws.qbusiness#ConflictException",
         "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["GET_WEB_EXPERIENCE"] = (
+    "GET_WEB_EXPERIENCE",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_APPLICATIONS"] = (
+    "LIST_APPLICATIONS",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#ThrottlingException",
         "com.amazonaws.qbusiness#ValidationException",
     ),
@@ -1715,6 +2007,30 @@ _operation_data["LIST_CONVERSATIONS"] = (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#LicenseNotFoundException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_DATA_ACCESSORS"] = (
+    "LIST_DATA_ACCESSORS",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_DATA_SOURCES"] = (
+    "LIST_DATA_SOURCES",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#ResourceNotFoundException",
         "com.amazonaws.qbusiness#ThrottlingException",
         "com.amazonaws.qbusiness#ValidationException",
@@ -1760,6 +2076,18 @@ _operation_data["LIST_GROUPS"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["LIST_INDICES"] = (
+    "LIST_INDICES",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["LIST_MESSAGES"] = (
     "LIST_MESSAGES",
     (
@@ -1775,6 +2103,18 @@ _operation_data["LIST_MESSAGES"] = (
 
 _operation_data["LIST_PLUGIN_ACTIONS"] = (
     "LIST_PLUGIN_ACTIONS",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_PLUGINS"] = (
+    "LIST_PLUGINS",
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#InternalServerException",
@@ -1807,6 +2147,18 @@ _operation_data["LIST_PLUGIN_TYPE_METADATA"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["LIST_RETRIEVERS"] = (
+    "LIST_RETRIEVERS",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["LIST_SUBSCRIPTIONS"] = (
     "LIST_SUBSCRIPTIONS",
     (
@@ -1822,6 +2174,18 @@ _operation_data["LIST_SUBSCRIPTIONS"] = (
 
 _operation_data["LIST_TAGS_FOR_RESOURCE"] = (
     "LIST_TAGS_FOR_RESOURCE",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["LIST_WEB_EXPERIENCES"] = (
+    "LIST_WEB_EXPERIENCES",
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#InternalServerException",
@@ -1910,6 +2274,19 @@ _operation_data["UNTAG_RESOURCE"] = (
     ("aws.auth#sigv4",),
 )
 
+_operation_data["UPDATE_APPLICATION"] = (
+    "UPDATE_APPLICATION",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
 _operation_data["UPDATE_CHAT_CONTROLS_CONFIGURATION"] = (
     "UPDATE_CHAT_CONTROLS_CONFIGURATION",
     (
@@ -1931,6 +2308,61 @@ _operation_data["UPDATE_CHAT_RESPONSE_CONFIGURATION"] = (
         "com.amazonaws.qbusiness#ConflictException",
         "com.amazonaws.qbusiness#InternalServerException",
         "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_DATA_SOURCE"] = (
+    "UPDATE_DATA_SOURCE",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_INDEX"] = (
+    "UPDATE_INDEX",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_PLUGIN"] = (
+    "UPDATE_PLUGIN",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["UPDATE_RETRIEVER"] = (
+    "UPDATE_RETRIEVER",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ServiceQuotaExceededException",
         "com.amazonaws.qbusiness#ThrottlingException",
         "com.amazonaws.qbusiness#ValidationException",
     ),
@@ -1964,8 +2396,21 @@ _operation_data["UPDATE_USER"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["CHAT_SYNC"] = (
-    "CHAT_SYNC",
+_operation_data["UPDATE_WEB_EXPERIENCE"] = (
+    "UPDATE_WEB_EXPERIENCE",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#ConflictException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["CHAT"] = (
+    "CHAT",
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#ConflictException",
@@ -1979,21 +2424,8 @@ _operation_data["CHAT_SYNC"] = (
     ("aws.auth#sigv4",),
 )
 
-_operation_data["SEARCH_RELEVANT_CONTENT"] = (
-    "SEARCH_RELEVANT_CONTENT",
-    (
-        "com.amazonaws.qbusiness#AccessDeniedException",
-        "com.amazonaws.qbusiness#InternalServerException",
-        "com.amazonaws.qbusiness#LicenseNotFoundException",
-        "com.amazonaws.qbusiness#ResourceNotFoundException",
-        "com.amazonaws.qbusiness#ThrottlingException",
-        "com.amazonaws.qbusiness#ValidationException",
-    ),
-    ("aws.auth#sigv4",),
-)
-
-_operation_data["CHAT"] = (
-    "CHAT",
+_operation_data["CHAT_SYNC"] = (
+    "CHAT_SYNC",
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#ConflictException",
@@ -2026,6 +2458,19 @@ _operation_data["GET_DATA_ACCESSOR"] = (
     (
         "com.amazonaws.qbusiness#AccessDeniedException",
         "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#ResourceNotFoundException",
+        "com.amazonaws.qbusiness#ThrottlingException",
+        "com.amazonaws.qbusiness#ValidationException",
+    ),
+    ("aws.auth#sigv4",),
+)
+
+_operation_data["SEARCH_RELEVANT_CONTENT"] = (
+    "SEARCH_RELEVANT_CONTENT",
+    (
+        "com.amazonaws.qbusiness#AccessDeniedException",
+        "com.amazonaws.qbusiness#InternalServerException",
+        "com.amazonaws.qbusiness#LicenseNotFoundException",
         "com.amazonaws.qbusiness#ResourceNotFoundException",
         "com.amazonaws.qbusiness#ThrottlingException",
         "com.amazonaws.qbusiness#ValidationException",

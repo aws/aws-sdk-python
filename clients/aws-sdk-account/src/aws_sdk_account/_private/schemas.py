@@ -8,13 +8,11 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 n0 = "com.amazonaws.account"
 _AI = "AccountId"
 _O = "Otp"
-_s = "smithy.api#sensitive"
 _PEA = "PrimaryEmailAddress"
 _APEUI = "AcceptPrimaryEmailUpdateInput"
 _sSI = "smithy.synthetic#originalShapeId"
 _cAPEUR = "com.amazonaws.account#AcceptPrimaryEmailUpdateRequest"
 _sm = "smithy.api#input"
-_smi = "smithy.api#required"
 _PE = "PrimaryEmail"
 _PEUS = "PrimaryEmailUpdateStatus"
 _APEUO = "AcceptPrimaryEmailUpdateOutput"
@@ -168,10 +166,8 @@ _cLRRo = "com.amazonaws.account#ListRegionsResponse"
 _Re = "Regions"
 _LR = "ListRegions"
 _A = "Account"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-_smithyap = "smithy.api#cors"
 
 ACCOUNT_ID: StaticSchema = (3, n0, _AI, 0)
 
@@ -1029,8 +1025,7 @@ ACCOUNT: StaticSchema = (
     n0,
     _A,
     {
-        _a: MappingProxyType({"name": "account"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Account",
                 "arnNamespace": "account",
@@ -1038,6 +1033,5 @@ ACCOUNT: StaticSchema = (
             }
         ),
         _aJ: None,
-        _smithyap: None,
     },
 )

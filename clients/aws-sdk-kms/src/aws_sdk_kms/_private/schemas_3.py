@@ -12,16 +12,15 @@ _sV = "smithy.api#enumValue"
 _AN = "AliasName"
 _TKI = "TargetKeyId"
 _m = "member"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _KI = "KeyId"
-_smit = "smithy.api#required"
 _smith = "smithy.api#output"
 _CKSI = "CustomKeyStoreId"
 _sU = "smithy.api#Unit"
@@ -68,6 +67,7 @@ _PN = "PolicyName"
 _KMD = "KeyMaterialDescription"
 _IS = "ImportState"
 _IKMn = "IncludeKeyMaterial"
+_IGIE = "InvalidGrantIdException"
 _KLE = "KeyListEntry"
 _KAe = "KeyArn"
 _KL = "KeyList"
@@ -222,10 +222,22 @@ _VMO = "VerifyMacOutput"
 _cVMRo = "com.amazonaws.kms#VerifyMacResponse"
 _MV = "MacValid"
 _TS = "TrentService"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
+
+INVALID_GRANT_ID_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _IGIE,
+    {
+        _aQE: MappingProxyType({"code": "InvalidGrantId", "httpResponseCode": 400}),
+        _s: _c,
+        _sE: 400,
+    },
+    (_me,),
+    ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
+)
 
 KEY_LIST_ENTRY: StaticSchema = (
     18,
@@ -252,9 +264,9 @@ KMS_INVALID_MAC_EXCEPTION: StaticSchema = (
     n0,
     _KMSIME,
     {
+        _aQE: MappingProxyType({"code": "KMSInvalidMac", "httpResponseCode": 400}),
         _s: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "KMSInvalidMac", "httpResponseCode": 400}),
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -265,11 +277,11 @@ KMS_INVALID_SIGNATURE_EXCEPTION: StaticSchema = (
     n0,
     _KMSISEn,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "KMSInvalidSignature", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.ERROR_MESSAGE_TYPE, 0),),
@@ -356,7 +368,7 @@ LIST_GRANTS: StaticOperationSchema = (
     (
         lambda: schemas.DEPENDENCY_TIMEOUT_EXCEPTION,
         lambda: schemas.INVALID_ARN_EXCEPTION,
-        lambda: schemas.INVALID_GRANT_ID_EXCEPTION,
+        INVALID_GRANT_ID_EXCEPTION,
         lambda: schemas.INVALID_MARKER_EXCEPTION,
         lambda: schemas.KMS_INTERNAL_EXCEPTION,
         lambda: schemas.KMS_INVALID_STATE_EXCEPTION,
@@ -811,7 +823,7 @@ RETIRE_GRANT: StaticOperationSchema = (
         lambda: schemas.DEPENDENCY_TIMEOUT_EXCEPTION,
         lambda: schemas.DRY_RUN_OPERATION_EXCEPTION,
         lambda: schemas.INVALID_ARN_EXCEPTION,
-        lambda: schemas.INVALID_GRANT_ID_EXCEPTION,
+        INVALID_GRANT_ID_EXCEPTION,
         lambda: schemas.INVALID_GRANT_TOKEN_EXCEPTION,
         lambda: schemas.KMS_INTERNAL_EXCEPTION,
         lambda: schemas.KMS_INVALID_STATE_EXCEPTION,
@@ -845,7 +857,7 @@ REVOKE_GRANT: StaticOperationSchema = (
         lambda: schemas.DEPENDENCY_TIMEOUT_EXCEPTION,
         lambda: schemas.DRY_RUN_OPERATION_EXCEPTION,
         lambda: schemas.INVALID_ARN_EXCEPTION,
-        lambda: schemas.INVALID_GRANT_ID_EXCEPTION,
+        INVALID_GRANT_ID_EXCEPTION,
         lambda: schemas.KMS_INTERNAL_EXCEPTION,
         lambda: schemas.KMS_INVALID_STATE_EXCEPTION,
         lambda: schemas.NOT_FOUND_EXCEPTION,
@@ -1287,9 +1299,7 @@ TRENT_SERVICE: StaticSchema = (
     n0,
     _TS,
     {
-        _a: MappingProxyType({"name": "kms"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "KMS",
                 "arnNamespace": "kms",
@@ -1298,6 +1308,7 @@ TRENT_SERVICE: StaticSchema = (
                 "endpointPrefix": "kms",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType({"uri": "https://trent.amazonaws.com/doc/2014-11-01/"}),
     },
 )

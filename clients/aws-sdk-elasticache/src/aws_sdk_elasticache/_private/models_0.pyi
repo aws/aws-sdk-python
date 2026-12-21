@@ -229,9 +229,7 @@ class AuthorizeCacheSecurityGroupIngressOutput(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `AuthorizeCacheSecurityGroupIngress`
-
     - `CreateCacheSecurityGroup`
-
     - `RevokeCacheSecurityGroupIngress`
     """
     response_metadata: ResponseMetadata = ...
@@ -357,8 +355,7 @@ class CacheCluster(_SerdeShape):
     application to connect to any node in the cluster. The configuration
     endpoint will always have `.cfg` in it.
 
-    Example:
-    `mem-3.9dvc4r`[`.cfg`]{.underline}`.usw2.cache.amazonaws.com:11211`
+    Example: `mem-3.9dvc4r.cfg.usw2.cache.amazonaws.com:11211`
     """
     client_download_landing_page: str | None = ...
     """
@@ -383,11 +380,12 @@ class CacheCluster(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -438,8 +436,8 @@ class CacheCluster(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -469,13 +467,10 @@ class CacheCluster(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -503,7 +498,7 @@ class CacheCluster(_SerdeShape):
     preferred_availability_zone: str | None = ...
     """
     The name of the Availability Zone in which the cluster is located or
-    \"Multiple\" if the cache nodes are located in different Availability
+    "Multiple" if the cache nodes are located in different Availability
     Zones.
     """
     preferred_outpost_arn: str | None = ...
@@ -520,17 +515,11 @@ class CacheCluster(_SerdeShape):
     Valid values for `ddd` are:
 
     - `sun`
-
     - `mon`
-
     - `tue`
-
     - `wed`
-
     - `thu`
-
     - `fri`
-
     - `sat`
 
     Example: `sun:23:00-mon:01:30`
@@ -559,10 +548,10 @@ class CacheCluster(_SerdeShape):
     """A list of cache nodes that are members of the cluster."""
     auto_minor_version_upgrade: bool | None = ...
     """
-     If you are running Valkey or Redis OSS engine version 6.0 or later, set
+    If you are running Valkey or Redis OSS engine version 6.0 or later, set
     this parameter to yes if you want to opt-in to the next auto minor
     version upgrade campaign. This parameter is disabled for previous
-    versions. 
+    versions.
     """
     security_groups: list[SecurityGroupMembership] | None = ...
     """A list of VPC Security Groups associated with the cluster."""
@@ -579,8 +568,8 @@ class CacheCluster(_SerdeShape):
     retained for 5 days before being deleted.
 
     Warning:
-        If the value of SnapshotRetentionLimit is set to zero (0), backups are
-        turned off.
+        If the value of SnapshotRetentionLimit is set to zero (0), backups
+        are turned off.
     """
     snapshot_window: str | None = ...
     """
@@ -717,11 +706,12 @@ class CacheNode(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -772,8 +762,8 @@ class CacheNode(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -803,13 +793,10 @@ class CacheNode(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -1004,9 +991,7 @@ class CacheSecurityGroup(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `AuthorizeCacheSecurityGroupIngress`
-
     - `CreateCacheSecurityGroup`
-
     - `RevokeCacheSecurityGroupIngress`
     """
 
@@ -1085,7 +1070,6 @@ class CacheSubnetGroup(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `CreateCacheSubnetGroup`
-
     - `ModifyCacheSubnetGroup`
     """
 
@@ -1324,7 +1308,6 @@ class ConfigureShard(_SerdeShape):
     - Valkey or Redis OSS (cluster mode disabled)
 
       - If Multi-AZ: 1
-
       - If Multi-AZ: 0
 
     - Valkey or Redis OSS (cluster mode enabled): 0 (though you will not be
@@ -1365,7 +1348,6 @@ class ConfigureShardDict(TypedDict, total=False):
     - Valkey or Redis OSS (cluster mode disabled)
 
       - If Multi-AZ: 1
-
       - If Multi-AZ: 0
 
     - Valkey or Redis OSS (cluster mode enabled): 0 (though you will not be
@@ -1393,7 +1375,7 @@ class CopyServerlessCacheSnapshotInput(_SerdeShape):
 
     source_serverless_cache_snapshot_name: str | None = ...
     """
-    The identifier of the existing serverless cache's snapshot to be copied.
+    The identifier of the existing serverless cache’s snapshot to be copied.
     Available for Valkey, Redis OSS and Serverless Memcached only.
     """
     target_serverless_cache_snapshot_name: str | None = ...
@@ -1419,7 +1401,7 @@ class CopyServerlessCacheSnapshotInputDict(TypedDict, total=False):
 
     source_serverless_cache_snapshot_name: str | None
     """
-    The identifier of the existing serverless cache's snapshot to be copied.
+    The identifier of the existing serverless cache’s snapshot to be copied.
     Available for Valkey, Redis OSS and Serverless Memcached only.
     """
     target_serverless_cache_snapshot_name: str | None
@@ -1557,9 +1539,7 @@ class CreateCacheClusterInput(_SerdeShape):
     **Constraints:**
 
     - A name must contain from 1 to 50 alphanumeric characters or hyphens.
-
     - The first character must be a letter.
-
     - A name cannot end with a hyphen or contain two consecutive hyphens.
     """
     replication_group_id: str | None = ...
@@ -1606,9 +1586,9 @@ class CreateCacheClusterInput(_SerdeShape):
     This option is only supported on Memcached.
 
     Note:
-        If you are creating your cluster in an Amazon VPC (recommended) you can
-        only locate nodes in Availability Zones that are associated with the
-        subnets in the selected subnet group.
+        If you are creating your cluster in an Amazon VPC (recommended) you
+        can only locate nodes in Availability Zones that are associated with
+        the subnets in the selected subnet group.
 
         The number of Availability Zones listed must equal the value of
         `NumCacheNodes`.
@@ -1628,7 +1608,7 @@ class CreateCacheClusterInput(_SerdeShape):
 
     If you need more than 40 nodes for your Memcached cluster, please fill
     out the ElastiCache Limit Increase Request form at
-    <http://aws.amazon.com/contact-us/elasticache-node-limit-request/>.
+    [http://aws.amazon.com/contact-us/elasticache-node-limit-request/](http://aws.amazon.com/contact-us/elasticache-node-limit-request/).
     """
     cache_node_type: str | None = ...
     """
@@ -1648,11 +1628,12 @@ class CreateCacheClusterInput(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -1703,8 +1684,8 @@ class CreateCacheClusterInput(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -1734,13 +1715,10 @@ class CreateCacheClusterInput(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -1781,7 +1759,7 @@ class CreateCacheClusterInput(_SerdeShape):
         If you're going to launch your cluster in an Amazon VPC, you need to
         create a subnet group before you start creating a cluster. For more
         information, see [Subnets and Subnet
-        Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html).
+    Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html).
     """
     cache_security_group_names: list[str] | None = ...
     """
@@ -1839,10 +1817,10 @@ class CreateCacheClusterInput(_SerdeShape):
     """
     auto_minor_version_upgrade: bool | None = ...
     """
-     If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
+    If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
     and above, set this parameter to yes to opt-in to the next auto minor
     version upgrade campaign. This parameter is disabled for previous
-    versions. 
+    versions.
     """
     snapshot_retention_limit: int | None = ...
     """
@@ -1878,13 +1856,11 @@ class CreateCacheClusterInput(_SerdeShape):
     Password constraints:
 
     - Must be only printable ASCII characters.
-
     - Must be at least 16 characters and no more than 128 characters in
       length.
-
-    - The only permitted printable special characters are !, &, #, $, ^,
-      <, >, and -. Other printable special characters cannot be used in
-      the AUTH token.
+    - The only permitted printable special characters are !, &, #, $, ^, <,
+      >, and -. Other printable special characters cannot be used in the
+      AUTH token.
 
     For more information, see [AUTH password](http://redis.io/commands/AUTH)
     at http://redis.io/commands/AUTH.
@@ -1929,9 +1905,7 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
     **Constraints:**
 
     - A name must contain from 1 to 50 alphanumeric characters or hyphens.
-
     - The first character must be a letter.
-
     - A name cannot end with a hyphen or contain two consecutive hyphens.
     """
     replication_group_id: str | None
@@ -1978,9 +1952,9 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
     This option is only supported on Memcached.
 
     Note:
-        If you are creating your cluster in an Amazon VPC (recommended) you can
-        only locate nodes in Availability Zones that are associated with the
-        subnets in the selected subnet group.
+        If you are creating your cluster in an Amazon VPC (recommended) you
+        can only locate nodes in Availability Zones that are associated with
+        the subnets in the selected subnet group.
 
         The number of Availability Zones listed must equal the value of
         `NumCacheNodes`.
@@ -2000,7 +1974,7 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
 
     If you need more than 40 nodes for your Memcached cluster, please fill
     out the ElastiCache Limit Increase Request form at
-    <http://aws.amazon.com/contact-us/elasticache-node-limit-request/>.
+    [http://aws.amazon.com/contact-us/elasticache-node-limit-request/](http://aws.amazon.com/contact-us/elasticache-node-limit-request/).
     """
     cache_node_type: str | None
     """
@@ -2020,11 +1994,12 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -2075,8 +2050,8 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -2106,13 +2081,10 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -2153,7 +2125,7 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
         If you're going to launch your cluster in an Amazon VPC, you need to
         create a subnet group before you start creating a cluster. For more
         information, see [Subnets and Subnet
-        Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html).
+    Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html).
     """
     cache_security_group_names: Sequence[str] | None
     """
@@ -2211,10 +2183,10 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
     """
     auto_minor_version_upgrade: bool | None
     """
-     If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
+    If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
     and above, set this parameter to yes to opt-in to the next auto minor
     version upgrade campaign. This parameter is disabled for previous
-    versions. 
+    versions.
     """
     snapshot_retention_limit: int | None
     """
@@ -2250,13 +2222,11 @@ class CreateCacheClusterInputDict(TypedDict, total=False):
     Password constraints:
 
     - Must be only printable ASCII characters.
-
     - Must be at least 16 characters and no more than 128 characters in
       length.
-
-    - The only permitted printable special characters are !, &, #, $, ^,
-      <, >, and -. Other printable special characters cannot be used in
-      the AUTH token.
+    - The only permitted printable special characters are !, &, #, $, ^, <,
+      >, and -. Other printable special characters cannot be used in the
+      AUTH token.
 
     For more information, see [AUTH password](http://redis.io/commands/AUTH)
     at http://redis.io/commands/AUTH.
@@ -2322,8 +2292,8 @@ class CreateCacheParameterGroupInput(_SerdeShape):
     group can be used with.
 
     Valid values are: `valkey8` | `valkey7` | `memcached1.4` |
-    `memcached1.5` | `memcached1.6` | `redis2.6` | `redis2.8` |
-    `redis3.2` | `redis4.0` | `redis5.0` | `redis6.x` | `redis7`
+    `memcached1.5` | `memcached1.6` | `redis2.6` | `redis2.8` | `redis3.2` |
+    `redis4.0` | `redis5.0` | `redis6.x` | `redis7`
     """
     description: str | None = ...
     """A user-specified description for the cache parameter group."""
@@ -2347,8 +2317,8 @@ class CreateCacheParameterGroupInputDict(TypedDict, total=False):
     group can be used with.
 
     Valid values are: `valkey8` | `valkey7` | `memcached1.4` |
-    `memcached1.5` | `memcached1.6` | `redis2.6` | `redis2.8` |
-    `redis3.2` | `redis4.0` | `redis5.0` | `redis6.x` | `redis7`
+    `memcached1.5` | `memcached1.6` | `redis2.6` | `redis2.8` | `redis3.2` |
+    `redis4.0` | `redis5.0` | `redis6.x` | `redis7`
     """
     description: str | None
     """A user-specified description for the cache parameter group."""
@@ -2382,7 +2352,7 @@ class CreateCacheSecurityGroupInput(_SerdeShape):
     string.
 
     Constraints: Must contain no more than 255 alphanumeric characters.
-    Cannot be the word \"Default\".
+    Cannot be the word "Default".
 
     Example: `mysecuritygroup`
     """
@@ -2403,7 +2373,7 @@ class CreateCacheSecurityGroupInputDict(TypedDict, total=False):
     string.
 
     Constraints: Must contain no more than 255 alphanumeric characters.
-    Cannot be the word \"Default\".
+    Cannot be the word "Default".
 
     Example: `mysecuritygroup`
     """
@@ -2424,9 +2394,7 @@ class CreateCacheSecurityGroupOutput(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `AuthorizeCacheSecurityGroupIngress`
-
     - `CreateCacheSecurityGroup`
-
     - `RevokeCacheSecurityGroupIngress`
     """
     response_metadata: ResponseMetadata = ...
@@ -2493,7 +2461,6 @@ class CreateCacheSubnetGroupOutput(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `CreateCacheSubnetGroup`
-
     - `ModifyCacheSubnetGroup`
     """
     response_metadata: ResponseMetadata = ...
@@ -2513,15 +2480,14 @@ class CreateGlobalReplicationGroupInput(_SerdeShape):
     The suffix name of a Global datastore. Amazon ElastiCache automatically
     applies a prefix to the Global datastore ID when it is created. Each
     Amazon Region has its own prefix. For instance, a Global datastore ID
-    created in the US-West-1 region will begin with \"dsdfu\" along with the
+    created in the US-West-1 region will begin with "dsdfu" along with the
     suffix name you provide. The suffix, combined with the auto-generated
     prefix, guarantees uniqueness of the Global datastore name across
     multiple regions.
 
     For a full list of Amazon Regions and their respective Global datastore
     iD prefixes, see [Using the Amazon CLI with Global
-    datastores](http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastores-CLI.html)
-    .
+    datastores](http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastores-CLI.html).
     """
     global_replication_group_description: str | None = ...
     """Provides details of the Global datastore"""
@@ -2545,15 +2511,14 @@ class CreateGlobalReplicationGroupInputDict(TypedDict, total=False):
     The suffix name of a Global datastore. Amazon ElastiCache automatically
     applies a prefix to the Global datastore ID when it is created. Each
     Amazon Region has its own prefix. For instance, a Global datastore ID
-    created in the US-West-1 region will begin with \"dsdfu\" along with the
+    created in the US-West-1 region will begin with "dsdfu" along with the
     suffix name you provide. The suffix, combined with the auto-generated
     prefix, guarantees uniqueness of the Global datastore name across
     multiple regions.
 
     For a full list of Amazon Regions and their respective Global datastore
     iD prefixes, see [Using the Amazon CLI with Global
-    datastores](http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastores-CLI.html)
-    .
+    datastores](http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastores-CLI.html).
     """
     global_replication_group_description: str | None
     """Provides details of the Global datastore"""
@@ -2604,9 +2569,7 @@ class CreateReplicationGroupInput(_SerdeShape):
     Constraints:
 
     - A name must contain from 1 to 40 alphanumeric characters or hyphens.
-
     - The first character must be a letter.
-
     - A name cannot end with a hyphen or contain two consecutive hyphens.
     """
     replication_group_description: str | None = ...
@@ -2720,11 +2683,12 @@ class CreateReplicationGroupInput(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -2775,8 +2739,8 @@ class CreateReplicationGroupInput(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -2806,13 +2770,10 @@ class CreateReplicationGroupInput(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -2847,7 +2808,6 @@ class CreateReplicationGroupInput(_SerdeShape):
 
     - To create a Valkey or Redis OSS (cluster mode disabled) replication
       group, use `CacheParameterGroupName=default.redis3.2`.
-
     - To create a Valkey or Redis OSS (cluster mode enabled) replication
       group, use `CacheParameterGroupName=default.redis3.2.cluster.on`.
     """
@@ -2859,7 +2819,7 @@ class CreateReplicationGroupInput(_SerdeShape):
         If you're going to launch your cluster in an Amazon VPC, you need to
         create a subnet group before you start creating a cluster. For more
         information, see [Subnets and Subnet
-        Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html).
+    Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html).
     """
     cache_security_group_names: list[str] | None = ...
     """
@@ -2911,17 +2871,11 @@ class CreateReplicationGroupInput(_SerdeShape):
     Valid values for `ddd` are:
 
     - `sun`
-
     - `mon`
-
     - `tue`
-
     - `wed`
-
     - `thu`
-
     - `fri`
-
     - `sat`
 
     Example: `sun:23:00-mon:01:30`
@@ -2941,10 +2895,10 @@ class CreateReplicationGroupInput(_SerdeShape):
     """
     auto_minor_version_upgrade: bool | None = ...
     """
-     If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
+    If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
     and above, set this parameter to yes to opt-in to the next auto minor
     version upgrade campaign. This parameter is disabled for previous
-    versions. 
+    versions.
     """
     snapshot_retention_limit: int | None = ...
     """
@@ -2980,13 +2934,11 @@ class CreateReplicationGroupInput(_SerdeShape):
     Password constraints:
 
     - Must be only printable ASCII characters.
-
     - Must be at least 16 characters and no more than 128 characters in
       length.
-
-    - The only permitted printable special characters are !, &, #, $, ^,
-      <, >, and -. Other printable special characters cannot be used in
-      the AUTH token.
+    - The only permitted printable special characters are !, &, #, $, ^, <,
+      >, and -. Other printable special characters cannot be used in the
+      AUTH token.
 
     For more information, see [AUTH password](http://redis.io/commands/AUTH)
     at http://redis.io/commands/AUTH.
@@ -3104,9 +3056,7 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
     Constraints:
 
     - A name must contain from 1 to 40 alphanumeric characters or hyphens.
-
     - The first character must be a letter.
-
     - A name cannot end with a hyphen or contain two consecutive hyphens.
     """
     replication_group_description: str | None
@@ -3222,11 +3172,12 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -3277,8 +3228,8 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -3308,13 +3259,10 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -3349,7 +3297,6 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
 
     - To create a Valkey or Redis OSS (cluster mode disabled) replication
       group, use `CacheParameterGroupName=default.redis3.2`.
-
     - To create a Valkey or Redis OSS (cluster mode enabled) replication
       group, use `CacheParameterGroupName=default.redis3.2.cluster.on`.
     """
@@ -3361,7 +3308,7 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
         If you're going to launch your cluster in an Amazon VPC, you need to
         create a subnet group before you start creating a cluster. For more
         information, see [Subnets and Subnet
-        Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html).
+    Groups](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html).
     """
     cache_security_group_names: Sequence[str] | None
     """
@@ -3413,17 +3360,11 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
     Valid values for `ddd` are:
 
     - `sun`
-
     - `mon`
-
     - `tue`
-
     - `wed`
-
     - `thu`
-
     - `fri`
-
     - `sat`
 
     Example: `sun:23:00-mon:01:30`
@@ -3443,10 +3384,10 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
     """
     auto_minor_version_upgrade: bool | None
     """
-     If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
+    If you are running Valkey 7.2 and above or Redis OSS engine version 6.0
     and above, set this parameter to yes to opt-in to the next auto minor
     version upgrade campaign. This parameter is disabled for previous
-    versions. 
+    versions.
     """
     snapshot_retention_limit: int | None
     """
@@ -3482,13 +3423,11 @@ class CreateReplicationGroupInputDict(TypedDict, total=False):
     Password constraints:
 
     - Must be only printable ASCII characters.
-
     - Must be at least 16 characters and no more than 128 characters in
       length.
-
-    - The only permitted printable special characters are !, &, #, $, ^,
-      <, >, and -. Other printable special characters cannot be used in
-      the AUTH token.
+    - The only permitted printable special characters are !, &, #, $, ^, <,
+      >, and -. Other printable special characters cannot be used in the
+      AUTH token.
 
     For more information, see [AUTH password](http://redis.io/commands/AUTH)
     at http://redis.io/commands/AUTH.
@@ -3655,7 +3594,7 @@ class CreateServerlessCacheInput(_SerdeShape):
     A list of the one or more VPC security groups to be associated with the
     serverless cache. The security group will authorize traffic access for
     the VPC end-point (private-link). If no other information is given this
-    will be the VPC's Default Security Group that is associated with the
+    will be the VPC’s Default Security Group that is associated with the
     cluster VPC end-point.
     """
     snapshot_arns_to_restore: list[str] | None = ...
@@ -3695,9 +3634,9 @@ class CreateServerlessCacheInput(_SerdeShape):
     network_type: str | None = ...
     """
     The IP protocol version used by the serverless cache. Must be either
-    `ipv4` | `ipv6` | `dual_stack`. `ipv6` is only supported with
-    IPv6-only subnets. If not specified, defaults to `ipv4`, unless all
-    provided subnets are IPv6-only, in which case it defaults to `ipv6`.
+    `ipv4` | `ipv6` | `dual_stack`. `ipv6` is only supported with IPv6-only
+    subnets. If not specified, defaults to `ipv4`, unless all provided
+    subnets are IPv6-only, in which case it defaults to `ipv6`.
     """
     connection_type: str | None = ...
     """
@@ -3711,7 +3650,7 @@ class CreateServerlessCacheInput(_SerdeShape):
     """
     Which serverless cache integrations to enable. Valid values are:
 
-    - `dynamodb` -- DynamoDB integration.
+    - `dynamodb` – DynamoDB integration.
 
     DynamoDB integration requires the Valkey engine with a major engine
     version of 9 or above. If not specified, no integrations are enabled.
@@ -3756,7 +3695,7 @@ class CreateServerlessCacheInputDict(TypedDict, total=False):
     A list of the one or more VPC security groups to be associated with the
     serverless cache. The security group will authorize traffic access for
     the VPC end-point (private-link). If no other information is given this
-    will be the VPC's Default Security Group that is associated with the
+    will be the VPC’s Default Security Group that is associated with the
     cluster VPC end-point.
     """
     snapshot_arns_to_restore: Sequence[str] | None
@@ -3796,9 +3735,9 @@ class CreateServerlessCacheInputDict(TypedDict, total=False):
     network_type: str | None
     """
     The IP protocol version used by the serverless cache. Must be either
-    `ipv4` | `ipv6` | `dual_stack`. `ipv6` is only supported with
-    IPv6-only subnets. If not specified, defaults to `ipv4`, unless all
-    provided subnets are IPv6-only, in which case it defaults to `ipv6`.
+    `ipv4` | `ipv6` | `dual_stack`. `ipv6` is only supported with IPv6-only
+    subnets. If not specified, defaults to `ipv4`, unless all provided
+    subnets are IPv6-only, in which case it defaults to `ipv6`.
     """
     connection_type: str | None
     """
@@ -3812,7 +3751,7 @@ class CreateServerlessCacheInputDict(TypedDict, total=False):
     """
     Which serverless cache integrations to enable. Valid values are:
 
-    - `dynamodb` -- DynamoDB integration.
+    - `dynamodb` – DynamoDB integration.
 
     DynamoDB integration requires the Valkey engine with a major engine
     version of 9 or above. If not specified, no integrations are enabled.
@@ -4018,8 +3957,8 @@ class CreateUserGroupOutput(_SerdeShape):
     """The ID of the user group."""
     status: str | None = ...
     """
-    Indicates user group status. Can be \"creating\", \"active\",
-    \"modifying\", \"deleting\".
+    Indicates user group status. Can be "creating", "active", "modifying",
+    "deleting".
     """
     engine: str | None = ...
     """The options are valkey or redis."""
@@ -4108,10 +4047,7 @@ class CreateUserOutput(_SerdeShape):
     user_name: str | None = ...
     """The username of the user."""
     status: str | None = ...
-    """
-    Indicates the user status. Can be \"active\", \"modifying\" or
-    \"deleting\".
-    """
+    """Indicates the user status. Can be "active", "modifying" or "deleting"."""
     engine: str | None = ...
     """The options are valkey or redis."""
     minimum_engine_version: str | None = ...
@@ -4291,7 +4227,6 @@ class DecreaseReplicaCountInput(_SerdeShape):
     - Valkey or Redis OSS (cluster mode disabled)
 
       - If Multi-AZ is enabled: 1
-
       - If Multi-AZ is not enabled: 0
 
     - Valkey or Redis OSS (cluster mode enabled): 0 (though you will not be
@@ -4337,7 +4272,6 @@ class DecreaseReplicaCountInputDict(TypedDict, total=False):
     - Valkey or Redis OSS (cluster mode disabled)
 
       - If Multi-AZ is enabled: 1
-
       - If Multi-AZ is not enabled: 0
 
     - Valkey or Redis OSS (cluster mode enabled): 0 (though you will not be
@@ -4791,8 +4725,8 @@ class DeleteUserGroupOutput(_SerdeShape):
     """The ID of the user group."""
     status: str | None = ...
     """
-    Indicates user group status. Can be \"creating\", \"active\",
-    \"modifying\", \"deleting\".
+    Indicates user group status. Can be "creating", "active", "modifying",
+    "deleting".
     """
     engine: str | None = ...
     """The options are valkey or redis."""
@@ -4841,10 +4775,7 @@ class DeleteUserOutput(_SerdeShape):
     user_name: str | None = ...
     """The username of the user."""
     status: str | None = ...
-    """
-    Indicates the user status. Can be \"active\", \"modifying\" or
-    \"deleting\".
-    """
+    """Indicates the user status. Can be "active", "modifying" or "deleting"."""
     engine: str | None = ...
     """The options are valkey or redis."""
     minimum_engine_version: str | None = ...
@@ -4987,9 +4918,7 @@ class DescribeCacheEngineVersionsInput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
     max_records: int | None = ...
@@ -5038,9 +4967,7 @@ class DescribeCacheEngineVersionsInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 255 alphanumeric characters
-
     - First character must be a letter
-
     - Cannot end with a hyphen or contain two consecutive hyphens
     """
     max_records: int | None
@@ -5730,11 +5657,12 @@ class DescribeReservedCacheNodesInput(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -5785,8 +5713,8 @@ class DescribeReservedCacheNodesInput(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -5816,13 +5744,10 @@ class DescribeReservedCacheNodesInput(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -5844,7 +5769,8 @@ class DescribeReservedCacheNodesInput(_SerdeShape):
     available offerings matching the specified offering type.
 
     Valid values:
-    `"Light Utilization"|"Medium Utilization"|"Heavy Utilization"|"All Upfront"|"Partial Upfront"| "No Upfront"`
+    `"Light Utilization"|"Medium Utilization"|"Heavy Utilization"|"All
+    Upfront"|"Partial Upfront"| "No Upfront"`
     """
     max_records: int | None = ...
     """
@@ -5896,11 +5822,12 @@ class DescribeReservedCacheNodesInputDict(TypedDict, total=False):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -5951,8 +5878,8 @@ class DescribeReservedCacheNodesInputDict(TypedDict, total=False):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -5982,13 +5909,10 @@ class DescribeReservedCacheNodesInputDict(TypedDict, total=False):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -6010,7 +5934,8 @@ class DescribeReservedCacheNodesInputDict(TypedDict, total=False):
     available offerings matching the specified offering type.
 
     Valid values:
-    `"Light Utilization"|"Medium Utilization"|"Heavy Utilization"|"All Upfront"|"Partial Upfront"| "No Upfront"`
+    `"Light Utilization"|"Medium Utilization"|"Heavy Utilization"|"All
+    Upfront"|"Partial Upfront"| "No Upfront"`
     """
     max_records: int | None
     """
@@ -6064,11 +5989,12 @@ class DescribeReservedCacheNodesOfferingsInput(_SerdeShape):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -6119,8 +6045,8 @@ class DescribeReservedCacheNodesOfferingsInput(_SerdeShape):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -6150,13 +6076,10 @@ class DescribeReservedCacheNodesOfferingsInput(_SerdeShape):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -6178,7 +6101,8 @@ class DescribeReservedCacheNodesOfferingsInput(_SerdeShape):
     available offerings matching the specified offering type.
 
     Valid Values:
-    `"Light Utilization"|"Medium Utilization"|"Heavy Utilization" |"All Upfront"|"Partial Upfront"| "No Upfront"`
+    `"Light Utilization"|"Medium Utilization"|"Heavy Utilization" |"All
+    Upfront"|"Partial Upfront"| "No Upfront"`
     """
     max_records: int | None = ...
     """
@@ -6228,11 +6152,12 @@ class DescribeReservedCacheNodesOfferingsInputDict(TypedDict, total=False):
         `cache.m7g.12xlarge`, `cache.m7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **M6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
+
         `cache.m6g.large`, `cache.m6g.xlarge`, `cache.m6g.2xlarge`,
         `cache.m6g.4xlarge`, `cache.m6g.8xlarge`, `cache.m6g.12xlarge`,
         `cache.m6g.16xlarge`
@@ -6283,8 +6208,8 @@ class DescribeReservedCacheNodesOfferingsInputDict(TypedDict, total=False):
         `cache.r7g.12xlarge`, `cache.r7g.16xlarge`
 
         Note:
-        For region availability, see [Supported Node
-        Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
+            For region availability, see [Supported Node
+    Types](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion)
 
         **R6g node types** (available only for Redis OSS engine version
         5.0.6 onward and for Memcached engine version 1.5.16 onward):
@@ -6314,13 +6239,10 @@ class DescribeReservedCacheNodesOfferingsInputDict(TypedDict, total=False):
 
     - All current generation instance types are created in Amazon VPC by
       default.
-
     - Valkey or Redis OSS append-only files (AOF) are not supported for T1
       or T2 instances.
-
     - Valkey or Redis OSS Multi-AZ with automatic failover is not supported
       on T1 instances.
-
     - The configuration variables `appendonly` and `appendfsync` are not
       supported on Valkey, or on Redis OSS version 2.8.22 and later.
     """
@@ -6342,7 +6264,8 @@ class DescribeReservedCacheNodesOfferingsInputDict(TypedDict, total=False):
     available offerings matching the specified offering type.
 
     Valid Values:
-    `"Light Utilization"|"Medium Utilization"|"Heavy Utilization" |"All Upfront"|"Partial Upfront"| "No Upfront"`
+    `"Light Utilization"|"Medium Utilization"|"Heavy Utilization" |"All
+    Upfront"|"Partial Upfront"| "No Upfront"`
     """
     max_records: int | None
     """
@@ -6462,7 +6385,7 @@ class DescribeServerlessCacheSnapshotsInput(_SerdeShape):
     """
     serverless_cache_snapshot_name: str | None = ...
     """
-    The identifier of the serverless cache's snapshot. If this parameter is
+    The identifier of the serverless cache’s snapshot. If this parameter is
     specified, only this snapshot is described. Available for Valkey, Redis
     OSS and Serverless Memcached only.
     """
@@ -6499,7 +6422,7 @@ class DescribeServerlessCacheSnapshotsInputDict(TypedDict, total=False):
     """
     serverless_cache_snapshot_name: str | None
     """
-    The identifier of the serverless cache's snapshot. If this parameter is
+    The identifier of the serverless cache’s snapshot. If this parameter is
     specified, only this snapshot is described. Available for Valkey, Redis
     OSS and Serverless Memcached only.
     """
@@ -7287,7 +7210,7 @@ class Filter(_SerdeShape):
     name: str | None = ...
     """The property being filtered. For example, UserId."""
     values: list[str] | None = ...
-    """The property values to filter on. For example, \"user-123\"."""
+    """The property values to filter on. For example, "user-123"."""
 
 class FilterDict(TypedDict, total=False):
     """Dictionary form of `Filter`."""
@@ -7295,7 +7218,7 @@ class FilterDict(TypedDict, total=False):
     name: str | None
     """The property being filtered. For example, UserId."""
     values: Sequence[str] | None
-    """The property values to filter on. For example, \"user-123\"."""
+    """The property values to filter on. For example, "user-123"."""
 
 @dataclass(kw_only=True)
 class GlobalNodeGroup(_SerdeShape):
@@ -7606,9 +7529,8 @@ class Integration(_SerdeShape):
     """
     The current status of the integration. Valid values are:
 
-    - `enabled` -- The integration is enabled.
-
-    - `disabled` -- The integration is disabled.
+    - `enabled` – The integration is enabled.
+    - `disabled` – The integration is disabled.
     """
 
 @dataclass(kw_only=True)
@@ -8146,26 +8068,27 @@ class ModifyCacheClusterInput(_SerdeShape):
     clusters running Memcached, this value must be between 1 and 40.
 
     Note:
-        Adding or removing Memcached cache nodes can be applied immediately or
-        as a pending operation (see `ApplyImmediately`).
+        Adding or removing Memcached cache nodes can be applied immediately
+        or as a pending operation (see `ApplyImmediately`).
 
         A pending operation to modify the number of cache nodes in a cluster
-        during its maintenance window, whether by adding or removing nodes in
-        accordance with the scale out architecture, is not queued. The
+        during its maintenance window, whether by adding or removing nodes
+        in accordance with the scale out architecture, is not queued. The
         customer's latest request to add or remove nodes to the cluster
-        overrides any previous pending operations to modify the number of cache
-        nodes in the cluster. For example, a request to remove 2 nodes would
-        override a previous pending operation to remove 3 nodes. Similarly, a
-        request to add 2 nodes would override a previous pending operation to
-        remove 3 nodes and vice versa. As Memcached cache nodes may now be
-        provisioned in different Availability Zones with flexible cache node
-        placement, a request to add nodes does not automatically override a
-        previous pending operation to add nodes. The customer can modify the
-        previous pending operation to add more nodes or explicitly cancel the
-        pending request and retry the new request. To cancel pending operations
-        to modify the number of cache nodes in a cluster, use the
-        `ModifyCacheCluster` request and set `NumCacheNodes` equal to the number
-        of cache nodes currently in the cluster.
+        overrides any previous pending operations to modify the number of
+        cache nodes in the cluster. For example, a request to remove 2 nodes
+        would override a previous pending operation to remove 3 nodes.
+        Similarly, a request to add 2 nodes would override a previous
+        pending operation to remove 3 nodes and vice versa. As Memcached
+        cache nodes may now be provisioned in different Availability Zones
+        with flexible cache node placement, a request to add nodes does not
+        automatically override a previous pending operation to add nodes.
+        The customer can modify the previous pending operation to add more
+        nodes or explicitly cancel the pending request and retry the new
+        request. To cancel pending operations to modify the number of cache
+        nodes in a cluster, use the `ModifyCacheCluster` request and set
+        `NumCacheNodes` equal to the number of cache nodes currently in the
+        cluster.
     """
     cache_node_ids_to_remove: list[str] | None = ...
     """
@@ -8193,10 +8116,12 @@ class ModifyCacheClusterInput(_SerdeShape):
 
     Note:
         You cannot specify `single-az` if the Memcached cluster already has
-        cache nodes in different Availability Zones. If `cross-az` is specified,
-        existing Memcached nodes remain in their current Availability Zone.
+        cache nodes in different Availability Zones. If `cross-az` is
+        specified, existing Memcached nodes remain in their current
+        Availability Zone.
 
-        Only newly created nodes are located in different Availability Zones.
+        Only newly created nodes are located in different Availability
+        Zones.
     """
     new_availability_zones: list[str] | None = ...
     """
@@ -8217,12 +8142,10 @@ class ModifyCacheClusterInput(_SerdeShape):
     - **Scenario 1:** You have 3 active nodes and wish to add 2 nodes.
       Specify `NumCacheNodes=5` (3 + 2) and optionally specify two
       Availability Zones for the two new nodes.
-
     - **Scenario 2:** You have 3 active nodes and 2 nodes pending creation
       (from the scenario 1 call) and want to add 1 more node. Specify
       `NumCacheNodes=6` ((3 + 2) + 1) and optionally specify an Availability
       Zone for the new node.
-
     - **Scenario 3:** You want to cancel all pending operations. Specify
       `NumCacheNodes=3` to cancel all pending operations.
 
@@ -8242,27 +8165,21 @@ class ModifyCacheClusterInput(_SerdeShape):
     - Scenario-1
 
       - Pending Action: Delete
-
       - New Request: Delete
-
       - Result: The new delete, pending or immediate, replaces the pending
         delete.
 
     - Scenario-2
 
       - Pending Action: Delete
-
       - New Request: Create
-
       - Result: The new create, pending or immediate, replaces the pending
         delete.
 
     - Scenario-3
 
       - Pending Action: Create
-
       - New Request: Delete
-
       - Result: The new delete, pending or immediate, replaces the pending
         create.
 
@@ -8275,9 +8192,10 @@ class ModifyCacheClusterInput(_SerdeShape):
       - Result: The new create is added to the pending create.
 
         Warning:
-        **Important:** If the new create request is **Apply Immediately -
-        Yes**, all creates are performed immediately. If the new create
-        request is **Apply Immediately - No**, all creates are pending.
+            **Important:** If the new create request is **Apply Immediately
+    - Yes**, all creates are performed immediately. If the new
+            create request is **Apply Immediately - No**, all creates are
+            pending.
     """
     cache_security_group_names: list[str] | None = ...
     """
@@ -8288,7 +8206,7 @@ class ModifyCacheClusterInput(_SerdeShape):
     of an Amazon Virtual Private Cloud (Amazon VPC).
 
     Constraints: Must contain no more than 255 alphanumeric characters. Must
-    not be \"Default\".
+    not be "Default".
     """
     security_group_ids: list[str] | None = ...
     """
@@ -8307,17 +8225,11 @@ class ModifyCacheClusterInput(_SerdeShape):
     Valid values for `ddd` are:
 
     - `sun`
-
     - `mon`
-
     - `tue`
-
     - `wed`
-
     - `thu`
-
     - `fri`
-
     - `sat`
 
     Example: `sun:23:00-mon:01:30`
@@ -8355,13 +8267,14 @@ class ModifyCacheClusterInput(_SerdeShape):
     reboot, or the next failure reboot, whichever occurs first.
 
     Warning:
-        If you perform a `ModifyCacheCluster` before a pending modification is
-        applied, the pending modification is replaced by the newer modification.
-        However, a pending node-count increase on Memcached clusters cannot be
-        superseded by a request to add fewer nodes. To change a pending node
-        addition, first cancel it by setting `NumCacheNodes` equal to the
-        current number of nodes in the cluster, then submit the new request. See
-        the `NumCacheNodes` parameter for details on node scaling behavior.
+        If you perform a `ModifyCacheCluster` before a pending modification
+        is applied, the pending modification is replaced by the newer
+        modification. However, a pending node-count increase on Memcached
+        clusters cannot be superseded by a request to add fewer nodes. To
+        change a pending node addition, first cancel it by setting
+        `NumCacheNodes` equal to the current number of nodes in the cluster,
+        then submit the new request. See the `NumCacheNodes` parameter for
+        details on node scaling behavior.
 
     Valid values: `true` | `false`
 
@@ -8385,9 +8298,9 @@ class ModifyCacheClusterInput(_SerdeShape):
     """
     auto_minor_version_upgrade: bool | None = ...
     """
-     If you are running Valkey 7.2 or Redis OSS engine version 6.0 or later,
+    If you are running Valkey 7.2 or Redis OSS engine version 6.0 or later,
     set this parameter to yes to opt-in to the next auto minor version
-    upgrade campaign. This parameter is disabled for previous versions. 
+    upgrade campaign. This parameter is disabled for previous versions.
     """
     snapshot_retention_limit: int | None = ...
     """
@@ -8397,8 +8310,8 @@ class ModifyCacheClusterInput(_SerdeShape):
     retained for 5 days before being deleted.
 
     Note:
-        If the value of `SnapshotRetentionLimit` is set to zero (0), backups are
-        turned off.
+        If the value of `SnapshotRetentionLimit` is set to zero (0), backups
+        are turned off.
     """
     snapshot_window: str | None = ...
     """
@@ -8414,12 +8327,9 @@ class ModifyCacheClusterInput(_SerdeShape):
     parameter. Password constraints:
 
     - Must be only printable ASCII characters
-
     - Must be at least 16 characters and no more than 128 characters in
       length
-
-    - Cannot contain any of the following characters: '/', '\"', or
-      '@', '%'
+    - Cannot contain any of the following characters: '/', '"', or '@', '%'
 
     For more information, see AUTH password at
     [AUTH](http://redis.io/commands/AUTH).
@@ -8430,9 +8340,7 @@ class ModifyCacheClusterInput(_SerdeShape):
     must be specified with the `auth-token` parameter. Possible values:
 
     - ROTATE - default, if no update strategy is provided
-
     - SET - allowed only after ROTATE
-
     - DELETE - allowed only when transitioning to RBAC
 
     For more information, see [Authenticating Users with
@@ -8476,26 +8384,27 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     clusters running Memcached, this value must be between 1 and 40.
 
     Note:
-        Adding or removing Memcached cache nodes can be applied immediately or
-        as a pending operation (see `ApplyImmediately`).
+        Adding or removing Memcached cache nodes can be applied immediately
+        or as a pending operation (see `ApplyImmediately`).
 
         A pending operation to modify the number of cache nodes in a cluster
-        during its maintenance window, whether by adding or removing nodes in
-        accordance with the scale out architecture, is not queued. The
+        during its maintenance window, whether by adding or removing nodes
+        in accordance with the scale out architecture, is not queued. The
         customer's latest request to add or remove nodes to the cluster
-        overrides any previous pending operations to modify the number of cache
-        nodes in the cluster. For example, a request to remove 2 nodes would
-        override a previous pending operation to remove 3 nodes. Similarly, a
-        request to add 2 nodes would override a previous pending operation to
-        remove 3 nodes and vice versa. As Memcached cache nodes may now be
-        provisioned in different Availability Zones with flexible cache node
-        placement, a request to add nodes does not automatically override a
-        previous pending operation to add nodes. The customer can modify the
-        previous pending operation to add more nodes or explicitly cancel the
-        pending request and retry the new request. To cancel pending operations
-        to modify the number of cache nodes in a cluster, use the
-        `ModifyCacheCluster` request and set `NumCacheNodes` equal to the number
-        of cache nodes currently in the cluster.
+        overrides any previous pending operations to modify the number of
+        cache nodes in the cluster. For example, a request to remove 2 nodes
+        would override a previous pending operation to remove 3 nodes.
+        Similarly, a request to add 2 nodes would override a previous
+        pending operation to remove 3 nodes and vice versa. As Memcached
+        cache nodes may now be provisioned in different Availability Zones
+        with flexible cache node placement, a request to add nodes does not
+        automatically override a previous pending operation to add nodes.
+        The customer can modify the previous pending operation to add more
+        nodes or explicitly cancel the pending request and retry the new
+        request. To cancel pending operations to modify the number of cache
+        nodes in a cluster, use the `ModifyCacheCluster` request and set
+        `NumCacheNodes` equal to the number of cache nodes currently in the
+        cluster.
     """
     cache_node_ids_to_remove: Sequence[str] | None
     """
@@ -8523,10 +8432,12 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
 
     Note:
         You cannot specify `single-az` if the Memcached cluster already has
-        cache nodes in different Availability Zones. If `cross-az` is specified,
-        existing Memcached nodes remain in their current Availability Zone.
+        cache nodes in different Availability Zones. If `cross-az` is
+        specified, existing Memcached nodes remain in their current
+        Availability Zone.
 
-        Only newly created nodes are located in different Availability Zones.
+        Only newly created nodes are located in different Availability
+        Zones.
     """
     new_availability_zones: Sequence[str] | None
     """
@@ -8547,12 +8458,10 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     - **Scenario 1:** You have 3 active nodes and wish to add 2 nodes.
       Specify `NumCacheNodes=5` (3 + 2) and optionally specify two
       Availability Zones for the two new nodes.
-
     - **Scenario 2:** You have 3 active nodes and 2 nodes pending creation
       (from the scenario 1 call) and want to add 1 more node. Specify
       `NumCacheNodes=6` ((3 + 2) + 1) and optionally specify an Availability
       Zone for the new node.
-
     - **Scenario 3:** You want to cancel all pending operations. Specify
       `NumCacheNodes=3` to cancel all pending operations.
 
@@ -8572,27 +8481,21 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     - Scenario-1
 
       - Pending Action: Delete
-
       - New Request: Delete
-
       - Result: The new delete, pending or immediate, replaces the pending
         delete.
 
     - Scenario-2
 
       - Pending Action: Delete
-
       - New Request: Create
-
       - Result: The new create, pending or immediate, replaces the pending
         delete.
 
     - Scenario-3
 
       - Pending Action: Create
-
       - New Request: Delete
-
       - Result: The new delete, pending or immediate, replaces the pending
         create.
 
@@ -8605,9 +8508,10 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
       - Result: The new create is added to the pending create.
 
         Warning:
-        **Important:** If the new create request is **Apply Immediately -
-        Yes**, all creates are performed immediately. If the new create
-        request is **Apply Immediately - No**, all creates are pending.
+            **Important:** If the new create request is **Apply Immediately
+    - Yes**, all creates are performed immediately. If the new
+            create request is **Apply Immediately - No**, all creates are
+            pending.
     """
     cache_security_group_names: Sequence[str] | None
     """
@@ -8618,7 +8522,7 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     of an Amazon Virtual Private Cloud (Amazon VPC).
 
     Constraints: Must contain no more than 255 alphanumeric characters. Must
-    not be \"Default\".
+    not be "Default".
     """
     security_group_ids: Sequence[str] | None
     """
@@ -8637,17 +8541,11 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     Valid values for `ddd` are:
 
     - `sun`
-
     - `mon`
-
     - `tue`
-
     - `wed`
-
     - `thu`
-
     - `fri`
-
     - `sat`
 
     Example: `sun:23:00-mon:01:30`
@@ -8685,13 +8583,14 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     reboot, or the next failure reboot, whichever occurs first.
 
     Warning:
-        If you perform a `ModifyCacheCluster` before a pending modification is
-        applied, the pending modification is replaced by the newer modification.
-        However, a pending node-count increase on Memcached clusters cannot be
-        superseded by a request to add fewer nodes. To change a pending node
-        addition, first cancel it by setting `NumCacheNodes` equal to the
-        current number of nodes in the cluster, then submit the new request. See
-        the `NumCacheNodes` parameter for details on node scaling behavior.
+        If you perform a `ModifyCacheCluster` before a pending modification
+        is applied, the pending modification is replaced by the newer
+        modification. However, a pending node-count increase on Memcached
+        clusters cannot be superseded by a request to add fewer nodes. To
+        change a pending node addition, first cancel it by setting
+        `NumCacheNodes` equal to the current number of nodes in the cluster,
+        then submit the new request. See the `NumCacheNodes` parameter for
+        details on node scaling behavior.
 
     Valid values: `true` | `false`
 
@@ -8715,9 +8614,9 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     """
     auto_minor_version_upgrade: bool | None
     """
-     If you are running Valkey 7.2 or Redis OSS engine version 6.0 or later,
+    If you are running Valkey 7.2 or Redis OSS engine version 6.0 or later,
     set this parameter to yes to opt-in to the next auto minor version
-    upgrade campaign. This parameter is disabled for previous versions. 
+    upgrade campaign. This parameter is disabled for previous versions.
     """
     snapshot_retention_limit: int | None
     """
@@ -8727,8 +8626,8 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     retained for 5 days before being deleted.
 
     Note:
-        If the value of `SnapshotRetentionLimit` is set to zero (0), backups are
-        turned off.
+        If the value of `SnapshotRetentionLimit` is set to zero (0), backups
+        are turned off.
     """
     snapshot_window: str | None
     """
@@ -8744,12 +8643,9 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     parameter. Password constraints:
 
     - Must be only printable ASCII characters
-
     - Must be at least 16 characters and no more than 128 characters in
       length
-
-    - Cannot contain any of the following characters: '/', '\"', or
-      '@', '%'
+    - Cannot contain any of the following characters: '/', '"', or '@', '%'
 
     For more information, see AUTH password at
     [AUTH](http://redis.io/commands/AUTH).
@@ -8760,9 +8656,7 @@ class ModifyCacheClusterInputDict(TypedDict, total=False):
     must be specified with the `auth-token` parameter. Possible values:
 
     - ROTATE - default, if no update strategy is provided
-
     - SET - allowed only after ROTATE
-
     - DELETE - allowed only when transitioning to RBAC
 
     For more information, see [Authenticating Users with
@@ -8832,7 +8726,6 @@ class ModifyCacheParameterGroupOutput(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `ModifyCacheParameterGroup`
-
     - `ResetCacheParameterGroup`
     """
 
@@ -8892,7 +8785,6 @@ class ModifyCacheSubnetGroupOutput(_SerdeShape):
     Represents the output of one of the following operations:
 
     - `CreateCacheSubnetGroup`
-
     - `ModifyCacheSubnetGroup`
     """
     response_metadata: ResponseMetadata = ...
@@ -9069,17 +8961,11 @@ class ModifyReplicationGroupInput(_SerdeShape):
     Valid values for `ddd` are:
 
     - `sun`
-
     - `mon`
-
     - `tue`
-
     - `wed`
-
     - `thu`
-
     - `fri`
-
     - `sat`
 
     Example: `sun:23:00-mon:01:30`
@@ -9090,7 +8976,8 @@ class ModifyReplicationGroupInput(_SerdeShape):
     notifications are sent.
 
     Note:
-        The Amazon SNS topic owner must be same as the replication group owner.
+        The Amazon SNS topic owner must be same as the replication group
+        owner.
     """
     cache_parameter_group_name: str | None = ...
     """
@@ -9140,10 +9027,10 @@ class ModifyReplicationGroupInput(_SerdeShape):
     """
     auto_minor_version_upgrade: bool | None = ...
     """
-     If you are running Valkey or Redis OSS engine version 6.0 or later, set
+    If you are running Valkey or Redis OSS engine version 6.0 or later, set
     this parameter to yes if you want to opt-in to the next auto minor
     version upgrade campaign. This parameter is disabled for previous
-    versions. 
+    versions.
     """
     snapshot_retention_limit: int | None = ...
     """
@@ -9178,12 +9065,9 @@ class ModifyReplicationGroupInput(_SerdeShape):
     `auth-token-update-strategy ` parameter. Password constraints:
 
     - Must be only printable ASCII characters
-
     - Must be at least 16 characters and no more than 128 characters in
       length
-
-    - Cannot contain any of the following characters: '/', '\"', or
-      '@', '%'
+    - Cannot contain any of the following characters: '/', '"', or '@', '%'
 
     For more information, see AUTH password at
     [AUTH](http://redis.io/commands/AUTH).
@@ -9194,9 +9078,7 @@ class ModifyReplicationGroupInput(_SerdeShape):
     must be specified with the `auth-token` parameter. Possible values:
 
     - ROTATE - default, if no update strategy is provided
-
     - SET - allowed only after ROTATE
-
     - DELETE - allowed only when transitioning to RBAC
 
     For more information, see [Authenticating Users with
@@ -9327,17 +9209,11 @@ class ModifyReplicationGroupInputDict(TypedDict, total=False):
     Valid values for `ddd` are:
 
     - `sun`
-
     - `mon`
-
     - `tue`
-
     - `wed`
-
     - `thu`
-
     - `fri`
-
     - `sat`
 
     Example: `sun:23:00-mon:01:30`
@@ -9348,7 +9224,8 @@ class ModifyReplicationGroupInputDict(TypedDict, total=False):
     notifications are sent.
 
     Note:
-        The Amazon SNS topic owner must be same as the replication group owner.
+        The Amazon SNS topic owner must be same as the replication group
+        owner.
     """
     cache_parameter_group_name: str | None
     """
@@ -9398,10 +9275,10 @@ class ModifyReplicationGroupInputDict(TypedDict, total=False):
     """
     auto_minor_version_upgrade: bool | None
     """
-     If you are running Valkey or Redis OSS engine version 6.0 or later, set
+    If you are running Valkey or Redis OSS engine version 6.0 or later, set
     this parameter to yes if you want to opt-in to the next auto minor
     version upgrade campaign. This parameter is disabled for previous
-    versions. 
+    versions.
     """
     snapshot_retention_limit: int | None
     """
@@ -9436,12 +9313,9 @@ class ModifyReplicationGroupInputDict(TypedDict, total=False):
     `auth-token-update-strategy ` parameter. Password constraints:
 
     - Must be only printable ASCII characters
-
     - Must be at least 16 characters and no more than 128 characters in
       length
-
-    - Cannot contain any of the following characters: '/', '\"', or
-      '@', '%'
+    - Cannot contain any of the following characters: '/', '"', or '@', '%'
 
     For more information, see AUTH password at
     [AUTH](http://redis.io/commands/AUTH).
@@ -9452,9 +9326,7 @@ class ModifyReplicationGroupInputDict(TypedDict, total=False):
     must be specified with the `auth-token` parameter. Possible values:
 
     - ROTATE - default, if no update strategy is provided
-
     - SET - allowed only after ROTATE
-
     - DELETE - allowed only when transitioning to RBAC
 
     For more information, see [Authenticating Users with
@@ -9833,8 +9705,8 @@ class ModifyUserGroupOutput(_SerdeShape):
     """The ID of the user group."""
     status: str | None = ...
     """
-    Indicates user group status. Can be \"creating\", \"active\",
-    \"modifying\", \"deleting\".
+    Indicates user group status. Can be "creating", "active", "modifying",
+    "deleting".
     """
     engine: str | None = ...
     """The options are valkey or redis."""
@@ -9907,10 +9779,7 @@ class ModifyUserOutput(_SerdeShape):
     user_name: str | None = ...
     """The username of the user."""
     status: str | None = ...
-    """
-    Indicates the user status. Can be \"active\", \"modifying\" or
-    \"deleting\".
-    """
+    """Indicates the user status. Can be "active", "modifying" or "deleting"."""
     engine: str | None = ...
     """The options are valkey or redis."""
     minimum_engine_version: str | None = ...
@@ -10192,8 +10061,8 @@ class NodeSnapshot(_SerdeShape):
     """The date and time when the cache node was created in the source cluster."""
     snapshot_create_time: datetime | None = ...
     """
-    The date and time when the source node's metadata and cache data set
-    was obtained for the snapshot.
+    The date and time when the source node's metadata and cache data set was
+    obtained for the snapshot.
     """
 
 class NodeUpdateInitiatedBy(UnknownEnumMixin, StrEnum):

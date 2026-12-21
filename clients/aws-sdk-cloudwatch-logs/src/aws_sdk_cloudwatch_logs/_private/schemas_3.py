@@ -14,9 +14,6 @@ _pD = "policyDocument"
 _lUT = "lastUpdatedTime"
 _FAILED = "FAILED"
 _sm = "smithy.api#default"
-_k = "key"
-_smi = "smithy.api#required"
-_v = "value"
 _d = "description"
 _kKI = "kmsKeyId"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -229,7 +226,6 @@ _ESF = "EmitSystemFields"
 _FSC = "FieldSelectionCriteria"
 _DKi = "DimensionsKey"
 _DVi = "DimensionsValue"
-_Di = "Dimensions"
 _DMFOe = "DescribeMetricFiltersOutput"
 _cDMFRom = "com.amazonaws.cloudwatchlogs#DescribeMetricFiltersResponse"
 _mF = "metricFilters"
@@ -667,7 +663,7 @@ DESCRIBE_IMPORT_TASKS: StaticOperationSchema = (
     ),
 )
 
-IMPORT: StaticSchema = (
+IMPORT_: StaticSchema = (
     18,
     n0,
     _I,
@@ -686,7 +682,7 @@ IMPORT: StaticSchema = (
     ),
 )
 
-IMPORT_LIST: StaticSchema = (16, n0, _IL, 0, (_me,), ((IMPORT, 0),))
+IMPORT_LIST: StaticSchema = (16, n0, _IL, 0, (_me,), ((IMPORT_, 0),))
 
 DESCRIBE_INDEX_POLICIES_LOG_GROUP_IDENTIFIERS: StaticSchema = (
     16,
@@ -1034,12 +1030,3 @@ FIELD_SELECTION_CRITERIA: StaticSchema = (3, n0, _FSC, 0)
 DIMENSIONS_KEY: StaticSchema = (3, n0, _DKi, 0)
 
 DIMENSIONS_VALUE: StaticSchema = (3, n0, _DVi, 0)
-
-DIMENSIONS: StaticSchema = (
-    17,
-    n0,
-    _Di,
-    0,
-    (_k, _v),
-    ((DIMENSIONS_KEY, 0), (DIMENSIONS_VALUE, 0)),
-)

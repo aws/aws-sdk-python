@@ -11,7 +11,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _rI = "registryId"
 _rN = "repositoryName"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _fC = "failureCode"
 _ARCHIVED = "ARCHIVED"
@@ -39,7 +38,9 @@ _iTM = "imageTagMutability"
 _iTMEF = "imageTagMutabilityExclusionFilters"
 _eC = "encryptionConfiguration"
 _r = "repository"
+_ITPE = "InvalidTagParameterException"
 _RAEE = "RepositoryAlreadyExistsException"
+_TMTE = "TooManyTagsException"
 _RCTAF = "RCTAppliedFor"
 _REPLICATION = "REPLICATION"
 _PTC = "PULL_THROUGH_CACHE"
@@ -213,10 +214,28 @@ _cDIRo = "com.amazonaws.ecr#DescribeImagesResponse"
 _iDm = "imageDetails"
 _DI = "DescribeImages"
 
+INVALID_TAG_PARAMETER_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _ITPE,
+    {_smit: _c},
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
 REPOSITORY_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     18,
     n0,
     _RAEE,
+    {_smit: _c},
+    (_me,),
+    ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
+)
+
+TOO_MANY_TAGS_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _TMTE,
     {_smit: _c},
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

@@ -70,7 +70,6 @@ _rea = "reason"
 _Asn = "Asn"
 _AAs = "AsnAssociation"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _ASCI = "ApplicationStatusCheckId"
 _TTA = "TargetTagAssociations"
 _TTAa = "TargetTagAssociation"
@@ -664,7 +663,7 @@ DISABLE_FAST_SNAPSHOT_RESTORES_INPUT: StaticSchema = (
     (
         (AVAILABILITY_ZONE_STRING_LIST, {_sN: _AZ}),
         (AVAILABILITY_ZONE_ID_STRING_LIST, {_sN: _AZI}),
-        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sN: _SSI, _sO: None, _smi: None}),
+        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sO: None, _sN: _SSI, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -907,7 +906,7 @@ DISABLE_INSTANCE_SQL_HA_STANDBY_DETECTIONS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.INSTANCE_ID_UPDATE_STRING_LIST,
-            {_sN: _II, _sO: None, _smi: None},
+            {_sO: None, _sN: _II, _smi: None},
         ),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -1182,7 +1181,7 @@ DISABLE_VPC_CLASSIC_LINK_INPUT: StaticSchema = (
     (_DR, _VI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
     ),
 )
 

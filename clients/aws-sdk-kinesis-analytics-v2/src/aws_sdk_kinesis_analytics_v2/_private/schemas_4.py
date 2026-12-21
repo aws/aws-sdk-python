@@ -9,7 +9,6 @@ from . import schemas
 
 n0 = "com.amazonaws.kinesisanalyticsv2"
 _AN = "ApplicationName"
-_s = "smithy.api#required"
 _CT = "ConditionalToken"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
@@ -191,9 +190,8 @@ _cUAMCRo = (
 )
 _UAMC = "UpdateApplicationMaintenanceConfiguration"
 _K_ = "KinesisAnalytics_20180523"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 S3_CONFIGURATION: StaticSchema = (
@@ -1046,9 +1044,7 @@ KINESIS_ANALYTICS_20180523: StaticSchema = (
     n0,
     _K_,
     {
-        _a: MappingProxyType({"name": "kinesisanalytics"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Kinesis Analytics V2",
                 "arnNamespace": "kinesisanalytics",
@@ -1058,6 +1054,7 @@ KINESIS_ANALYTICS_20180523: StaticSchema = (
                 "endpointPrefix": "kinesisanalytics",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://analytics.kinesis.amazonaws.com/doc/2018-05-23"}
         ),

@@ -321,10 +321,7 @@ class LaunchTemplateSourceLaunchParametersDict(TypedDict):
     """The parameters that AgentCore uses to create the launch template."""
 
 LaunchTemplateSourceDict = Union[LaunchTemplateSourceLaunchParametersDict]
-"""
-Dictionary form of `LaunchTemplateSource`, setting exactly one
-variant.
-"""
+"""Dictionary form of `LaunchTemplateSource`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class LicenseSpecification(_SerdeShape):
@@ -452,9 +449,9 @@ class LimitEntry(_SerdeShape):
     dimensions: dict[str, str]
     """
     A map of dimension names to dimension values for this rule entry. Keys
-    must match the parent rate limit's dimension keys. Values may use `*`
-    as a wildcard, but only in trailing positions based on the dimension
-    keys ordering.
+    must match the parent rate limit's dimension keys. Values may use `*` as
+    a wildcard, but only in trailing positions based on the dimension keys
+    ordering.
     """
     requests: list[RateConfig] | None = ...
     """
@@ -478,9 +475,9 @@ class LimitEntryDict(TypedDict, total=False):
     dimensions: Required[Mapping[str, str]]
     """
     A map of dimension names to dimension values for this rule entry. Keys
-    must match the parent rate limit's dimension keys. Values may use `*`
-    as a wildcard, but only in trailing positions based on the dimension
-    keys ordering.
+    must match the parent rate limit's dimension keys. Values may use `*` as
+    a wildcard, but only in trailing positions based on the dimension keys
+    ordering.
     """
     requests: Sequence[RateConfig | RateConfigDict] | None
     """
@@ -583,10 +580,9 @@ class LinuxOperatingSystemConfiguration(_SerdeShape):
     The privilege mode of the agents. If you omit this field, the agents run
     in `STANDARD` privilege mode. The following values are possible:
 
-    - `STANDARD` -- The agent runs without elevated privileges. This is the
+    - `STANDARD` – The agent runs without elevated privileges. This is the
       default.
-
-    - `PRIVILEGED` -- The agent runs with elevated privileges on its
+    - `PRIVILEGED` – The agent runs with elevated privileges on its
       instance. Use this mode for agents that build container images, run
       containers, or install system packages. A session that runs a
       `PRIVILEGED` agent runs only that agent.
@@ -600,10 +596,9 @@ class LinuxOperatingSystemConfigurationDict(TypedDict, total=False):
     The privilege mode of the agents. If you omit this field, the agents run
     in `STANDARD` privilege mode. The following values are possible:
 
-    - `STANDARD` -- The agent runs without elevated privileges. This is the
+    - `STANDARD` – The agent runs without elevated privileges. This is the
       default.
-
-    - `PRIVILEGED` -- The agent runs with elevated privileges on its
+    - `PRIVILEGED` – The agent runs with elevated privileges on its
       instance. Use this mode for agents that build container images, run
       containers, or install system packages. A session that runs a
       `PRIVILEGED` agent runs only that agent.
@@ -1260,7 +1255,7 @@ class ListDatasetExamplesInput(_SerdeShape):
     """The unique identifier of the dataset."""
     dataset_version: str | None = ...
     """
-    Version to paginate: \"DRAFT\" or a version number. Defaults to DRAFT if
+    Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if
     absent on the first request. With a pagination token, the version comes
     from the token: you can omit this member, and a value that differs from
     the token's version is rejected with a `ValidationException`.
@@ -1279,7 +1274,7 @@ class ListDatasetExamplesInputDict(TypedDict, total=False):
     """The unique identifier of the dataset."""
     dataset_version: str | None
     """
-    Version to paginate: \"DRAFT\" or a version number. Defaults to DRAFT if
+    Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if
     absent on the first request. With a pagination token, the version comes
     from the token: you can omit this member, and a value that differs from
     the token's version is rejected with a `ValidationException`.
@@ -1822,7 +1817,6 @@ class ListingFailureMode(UnknownEnumMixin, StrEnum):
     - `FAIL_FAST` - The gateway stops listing at the failed target and
       returns an error without a pagination cursor. Targets after the failed
       target aren't listed.
-
     - `SKIP_FAILED` - The gateway skips the failed target and continues
       listing the remaining targets. The response that skips a target
       returns no items for that target, includes a pagination cursor, and
@@ -3015,9 +3009,8 @@ class MatchModelEntry(_SerdeShape):
     """
     The operator to use when comparing the requested model to the value:
 
-    - `StringEquals` -- Requires an exact match.
-
-    - `StringLike` -- Supports wildcard patterns using `*` and `?`. This is
+    - `StringEquals` – Requires an exact match.
+    - `StringLike` – Supports wildcard patterns using `*` and `?`. This is
       the default.
     """
 
@@ -3033,9 +3026,8 @@ class MatchModelEntryDict(TypedDict, total=False):
     """
     The operator to use when comparing the requested model to the value:
 
-    - `StringEquals` -- Requires an exact match.
-
-    - `StringLike` -- Supports wildcard patterns using `*` and `?`. This is
+    - `StringEquals` – Requires an exact match.
+    - `StringLike` – Supports wildcard patterns using `*` and `?`. This is
       the default.
     """
 
@@ -3219,8 +3211,7 @@ class MCPGatewayConfiguration(_SerdeShape):
     capabilities dynamically fails during a Model Context Protocol (MCP)
     list operation (`tools/list`, `prompts/list`, `resources/list`, or
     `resources/templates/list`). The setting applies to all such targets on
-    the gateway. If you don't specify a value, the gateway uses
-    `FAIL_FAST`.
+    the gateway. If you don't specify a value, the gateway uses `FAIL_FAST`.
     """
 
 class MCPGatewayConfigurationDict(TypedDict, total=False):
@@ -3267,8 +3258,7 @@ class MCPGatewayConfigurationDict(TypedDict, total=False):
     capabilities dynamically fails during a Model Context Protocol (MCP)
     list operation (`tools/list`, `prompts/list`, `resources/list`, or
     `resources/templates/list`). The setting applies to all such targets on
-    the gateway. If you don't specify a value, the gateway uses
-    `FAIL_FAST`.
+    the gateway. If you don't specify a value, the gateway uses `FAIL_FAST`.
     """
 
 @dataclass(kw_only=True)
@@ -4064,8 +4054,8 @@ ModifyExtractionConfigurationDict = Union[
     ModifyExtractionConfigurationCustomExtractionConfigurationDict
 ]
 """
-Dictionary form of `ModifyExtractionConfiguration`, setting exactly
-one variant.
+Dictionary form of `ModifyExtractionConfiguration`, setting exactly one
+variant.
 """
 
 @dataclass(kw_only=True)
@@ -4222,8 +4212,8 @@ ModifyReflectionConfigurationDict = Union[
     | ModifyReflectionConfigurationCustomReflectionConfigurationDict
 ]
 """
-Dictionary form of `ModifyReflectionConfiguration`, setting exactly
-one variant.
+Dictionary form of `ModifyReflectionConfiguration`, setting exactly one
+variant.
 """
 
 @dataclass(kw_only=True)
@@ -4811,10 +4801,8 @@ class OAuthCredentialProvider(_SerdeShape):
     Specifies the kind of credentials to use for authorization:
 
     - `CLIENT_CREDENTIALS` - Authorization with a client ID and secret.
-
     - `AUTHORIZATION_CODE` - Authorization with a token that is specific to
       an individual end user.
-
     - `TOKEN_EXCHANGE` - Authorization using on-behalf-of token exchange. An
       inbound user token is exchanged for a downstream access token scoped
       to the target audience.
@@ -4859,10 +4847,8 @@ class OAuthCredentialProviderDict(TypedDict, total=False):
     Specifies the kind of credentials to use for authorization:
 
     - `CLIENT_CREDENTIALS` - Authorization with a client ID and secret.
-
     - `AUTHORIZATION_CODE` - Authorization with a token that is specific to
       an individual end user.
-
     - `TOKEN_EXCHANGE` - Authorization using on-behalf-of token exchange. An
       inbound user token is exchanged for a downstream access token scoped
       to the target audience.
@@ -5027,8 +5013,8 @@ class OpenResponsesEvaluatorModelConfig(_SerdeShape):
     """
     temperature: float | None = ...
     """
-    The temperature value that controls randomness in the model's
-    responses. Lower values produce more deterministic outputs.
+    The temperature value that controls randomness in the model's responses.
+    Lower values produce more deterministic outputs.
     """
     top_p: float | None = ...
     """
@@ -5053,8 +5039,8 @@ class OpenResponsesEvaluatorModelConfigDict(TypedDict, total=False):
     """
     temperature: float | None
     """
-    The temperature value that controls randomness in the model's
-    responses. Lower values produce more deterministic outputs.
+    The temperature value that controls randomness in the model's responses.
+    Lower values produce more deterministic outputs.
     """
     top_p: float | None
     """
@@ -5175,12 +5161,9 @@ class PassthroughTargetConfiguration(_SerdeShape):
     value is required for passthrough targets:
 
     - `MCP` - The Model Context Protocol.
-
     - `A2A` - The Agent-to-Agent protocol.
-
     - `INFERENCE` - The protocol for routing requests to a large language
       model (LLM) provider.
-
     - `CUSTOM` - A custom application protocol.
     """
     schema: HttpApiSchemaConfiguration | None = ...
@@ -5209,7 +5192,6 @@ class PassthroughTargetConfiguration(_SerdeShape):
 
     - `CLIENT_OVERRIDE` - The client-supplied value overrides the configured
       static value for that parameter name.
-
     - `STATIC_OVERRIDE` - The configured static value is retained,
       overriding the client-supplied value for that parameter name.
     """
@@ -5228,12 +5210,9 @@ class PassthroughTargetConfigurationDict(TypedDict, total=False):
     value is required for passthrough targets:
 
     - `MCP` - The Model Context Protocol.
-
     - `A2A` - The Agent-to-Agent protocol.
-
     - `INFERENCE` - The protocol for routing requests to a large language
       model (LLM) provider.
-
     - `CUSTOM` - A custom application protocol.
     """
     schema: HttpApiSchemaConfiguration | HttpApiSchemaConfigurationDict | None
@@ -5264,7 +5243,6 @@ class PassthroughTargetConfigurationDict(TypedDict, total=False):
 
     - `CLIENT_OVERRIDE` - The client-supplied value overrides the configured
       static value for that parameter name.
-
     - `STATIC_OVERRIDE` - The configured static value is retained,
       overriding the client-supplied value for that parameter name.
     """
@@ -5307,7 +5285,6 @@ class PaymentConnectorSummary(_SerdeShape):
 
     - `MANUAL` - You provided the credential provider configurations, so you
       own the credentials.
-
     - `QUICK_CREATE` - AgentCore provisioned the credential provider for
       you, so the credentials are service-managed and you can rotate them
       with `RotatePaymentConnectorCredentials`.
@@ -5430,7 +5407,6 @@ class PaymentManagerSummary(_SerdeShape):
     The type of authorizer used by the payment manager.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
     """
     role_arn: str
@@ -5503,8 +5479,8 @@ PaymentProviderConfigurationInput = Union[
     | PaymentProviderConfigurationInputUnknown
 ]
 """
-Provider configuration input --- contains secrets for creation and
-update. Varies by vendor type.
+Provider configuration input — contains secrets for creation and update.
+Varies by vendor type.
 """
 
 class _PaymentProviderConfigurationInputDeserializer:
@@ -5546,8 +5522,8 @@ PaymentProviderConfigurationInputDict = Union[
     | PaymentProviderConfigurationInputAmazonPayConfigurationDict
 ]
 """
-Dictionary form of `PaymentProviderConfigurationInput`, setting
-exactly one variant.
+Dictionary form of `PaymentProviderConfigurationInput`, setting exactly
+one variant.
 """
 
 @dataclass
@@ -5599,7 +5575,7 @@ PaymentProviderConfigurationOutput = Union[
     | PaymentProviderConfigurationOutputUnknown
 ]
 """
-Provider configuration output --- no raw secrets, only ARNs. Varies by
+Provider configuration output — no raw secrets, only ARNs. Varies by
 vendor type.
 """
 
@@ -5635,7 +5611,6 @@ class PayPalConfigurationInput(_SerdeShape):
 
     - `MANAGED` - AgentCore stores the client secret that you provide in
       `clientSecret`.
-
     - `EXTERNAL` - The client secret is in your own Amazon Web Services
       Secrets Manager secret, referenced by `clientSecretConfig`.
     """
@@ -5649,7 +5624,6 @@ class PayPalConfigurationInput(_SerdeShape):
     The PayPal environment that the REST app belongs to.
 
     - `LIVE` - The PayPal production environment.
-
     - `SANDBOX` - The PayPal sandbox environment, for testing.
     """
 
@@ -5670,7 +5644,6 @@ class PayPalConfigurationInputDict(TypedDict, total=False):
 
     - `MANAGED` - AgentCore stores the client secret that you provide in
       `clientSecret`.
-
     - `EXTERNAL` - The client secret is in your own Amazon Web Services
       Secrets Manager secret, referenced by `clientSecretConfig`.
     """
@@ -5684,7 +5657,6 @@ class PayPalConfigurationInputDict(TypedDict, total=False):
     The PayPal environment that the REST app belongs to.
 
     - `LIVE` - The PayPal production environment.
-
     - `SANDBOX` - The PayPal sandbox environment, for testing.
     """
 
@@ -5701,15 +5673,14 @@ class PayPalConfigurationOutput(_SerdeShape):
     """ARN of the secret that holds the client secret."""
     client_secret_json_key: str | None = ...
     """
-    The key in the secret's JSON value that holds the client secret.
-    Present only when the secret stores the client secret under a named key.
+    The key in the secret's JSON value that holds the client secret. Present
+    only when the secret stores the client secret under a named key.
     """
     client_secret_source: str | None = ...
     """
     Where the client secret is stored.
 
     - `MANAGED` - AgentCore stores the client secret.
-
     - `EXTERNAL` - The client secret is in your own Amazon Web Services
       Secrets Manager secret.
     """
@@ -5718,7 +5689,6 @@ class PayPalConfigurationOutput(_SerdeShape):
     The PayPal environment that the REST app belongs to.
 
     - `LIVE` - The PayPal production environment.
-
     - `SANDBOX` - The PayPal sandbox environment, for testing.
     """
 
@@ -5845,14 +5815,14 @@ class PolicyDefinitionCedar(_SerdeShape):
     """
     The Cedar policy definition within the policy definition structure. This
     contains the Cedar policy statement that defines the authorization logic
-    using Cedar's human-readable, analyzable policy language. Cedar
-    policies specify principals (who can access), actions (what operations
-    are allowed), resources (what can be accessed), and optional conditions
-    for fine-grained control. Cedar provides a formal policy language
-    designed for authorization with deterministic evaluation, making
-    policies testable, reviewable, and auditable. All Cedar policies follow
-    a default-deny model where actions are denied unless explicitly
-    permitted, and forbid policies always override permit policies.
+    using Cedar's human-readable, analyzable policy language. Cedar policies
+    specify principals (who can access), actions (what operations are
+    allowed), resources (what can be accessed), and optional conditions for
+    fine-grained control. Cedar provides a formal policy language designed
+    for authorization with deterministic evaluation, making policies
+    testable, reviewable, and auditable. All Cedar policies follow a
+    default-deny model where actions are denied unless explicitly permitted,
+    and forbid policies always override permit policies.
     """
 
     value: CedarPolicy
@@ -5911,14 +5881,14 @@ class PolicyDefinitionCedarDict(TypedDict):
     """
     The Cedar policy definition within the policy definition structure. This
     contains the Cedar policy statement that defines the authorization logic
-    using Cedar's human-readable, analyzable policy language. Cedar
-    policies specify principals (who can access), actions (what operations
-    are allowed), resources (what can be accessed), and optional conditions
-    for fine-grained control. Cedar provides a formal policy language
-    designed for authorization with deterministic evaluation, making
-    policies testable, reviewable, and auditable. All Cedar policies follow
-    a default-deny model where actions are denied unless explicitly
-    permitted, and forbid policies always override permit policies.
+    using Cedar's human-readable, analyzable policy language. Cedar policies
+    specify principals (who can access), actions (what operations are
+    allowed), resources (what can be accessed), and optional conditions for
+    fine-grained control. Cedar provides a formal policy language designed
+    for authorization with deterministic evaluation, making policies
+    testable, reviewable, and auditable. All Cedar policies follow a
+    default-deny model where actions are denied unless explicitly permitted,
+    and forbid policies always override permit policies.
     """
 
 class PolicyDefinitionPolicyGenerationDict(TypedDict):
@@ -6066,11 +6036,11 @@ class PolicyGeneration(_SerdeShape):
     descriptions into Dogwood policy statements, enabling users to author
     policies by describing authorization requirements in plain English. The
     generation process analyzes the natural language input along with the
-    Gateway's tool context and Cedar schema to produce one or more
-    validated policy options. Each generation request tracks the status of
-    the conversion process and maintains findings about the generated
-    policies, including validation results and potential issues. Generated
-    policy assets remain available for one week after successful generation,
+    Gateway's tool context and Cedar schema to produce one or more validated
+    policy options. Each generation request tracks the status of the
+    conversion process and maintains findings about the generated policies,
+    including validation results and potential issues. Generated policy
+    assets remain available for one week after successful generation,
     allowing time to review and create policies from the generated options.
     """
 
@@ -6271,7 +6241,6 @@ class PolicyInformationProviderConfiguration(_SerdeShape):
 
     - For a third-party provider, the API key credential provider that
       stores your provider API key.
-
     - For the built-in `BedrockGuardrails` provider, IAM. The policy engine
       calls Amazon Bedrock Guardrails with Amazon Web Services credentials
       instead of a credential provider.
@@ -6279,8 +6248,7 @@ class PolicyInformationProviderConfiguration(_SerdeShape):
     url: str
     """
     The URL through which the policy engine calls the provider. If you
-    didn't specify a URL, the policy engine uses the provider's default
-    URL.
+    didn't specify a URL, the policy engine uses the provider's default URL.
     """
     settings: dict[str, Document]
     """
@@ -6866,9 +6834,8 @@ class RateConfig(_SerdeShape):
     """
     The time period for the rate limit. Valid values:
 
-    - `second`---Measures the rate limit over a one-second window.
-
-    - `minute`---Measures the rate limit over a one-minute window.
+    - `second`—Measures the rate limit over a one-second window.
+    - `minute`—Measures the rate limit over a one-minute window.
     """
 
 class RateConfigDict(TypedDict, total=False):
@@ -6885,9 +6852,8 @@ class RateConfigDict(TypedDict, total=False):
     """
     The time period for the rate limit. Valid values:
 
-    - `second`---Measures the rate limit over a one-second window.
-
-    - `minute`---Measures the rate limit over a one-minute window.
+    - `second`—Measures the rate limit over a one-second window.
+    - `minute`—Measures the rate limit over a one-minute window.
     """
 
 @dataclass
@@ -7158,7 +7124,6 @@ class RegistryRecordCredentialProviderConfiguration(_SerdeShape):
     The type of credential provider.
 
     - `OAUTH` - OAuth-based authentication.
-
     - `IAM` - Amazon Web Services IAM-based authentication using SigV4
       signing.
     """
@@ -7176,7 +7141,6 @@ class RegistryRecordCredentialProviderConfigurationDict(TypedDict, total=False):
     The type of credential provider.
 
     - `OAUTH` - OAuth-based authentication.
-
     - `IAM` - Amazon Web Services IAM-based authentication using SigV4
       signing.
     """
@@ -7415,7 +7379,6 @@ class RegistrySummary(_SerdeShape):
     authorization method for the Search and Invoke APIs used by consumers.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
     """
     status: str

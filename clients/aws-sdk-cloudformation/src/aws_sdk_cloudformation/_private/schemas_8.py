@@ -15,10 +15,10 @@ _S = "Status"
 _m = "member"
 _s = "smithy.api#input"
 _sm = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smi = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _LC = "LoggingConfig"
 _sO = "smithy.api#clientOptional"
@@ -73,7 +73,6 @@ _SSN = "StackSetName"
 _Regi = "Regions"
 _PO = "ParameterOverrides"
 _OP = "OperationPreferences"
-_sT = "smithy.api#idempotencyToken"
 _ERN = "ExecutionRoleName"
 _ME = "ManagedExecution"
 _SSOB = "StackSetOutputBucket"
@@ -210,9 +209,8 @@ _TPemp = "TemplateParameters"
 _VTO = "ValidateTemplateOutput"
 _VT = "ValidateTemplate"
 _CFl = "CloudFormation"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 TYPE_VERSION_SUMMARIES: StaticSchema = (
@@ -291,11 +289,11 @@ VALIDATION_EXCEPTION: StaticSchema = (
     n0,
     _VEa,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ValidationException", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -306,11 +304,11 @@ INVALID_STATE_TRANSITION_EXCEPTION: StaticSchema = (
     n0,
     _ISTE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidStateTransition", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -321,11 +319,11 @@ OPERATION_STATUS_CHECK_FAILED_EXCEPTION: StaticSchema = (
     n0,
     _OSCFE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ConditionalCheckFailed", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -705,11 +703,11 @@ RESOURCE_SCAN_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _RSLEE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ResourceScanLimitExceeded", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((lambda: schemas.ERROR_MESSAGE, 0),),
@@ -1160,9 +1158,7 @@ CLOUD_FORMATION: StaticSchema = (
     n0,
     _CFl,
     {
-        _a: MappingProxyType({"name": "cloudformation"}),
-        _aQ: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "CloudFormation",
                 "arnNamespace": "cloudformation",
@@ -1171,6 +1167,7 @@ CLOUD_FORMATION: StaticSchema = (
                 "endpointPrefix": "cloudformation",
             }
         ),
+        _aQ: None,
         _sN: MappingProxyType(
             {"uri": "http://cloudformation.amazonaws.com/doc/2010-05-15/"}
         ),

@@ -11,13 +11,12 @@ n0 = "com.amazonaws.iam"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _DRI = "DelegationRequestId"
-_sm = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _sV = "smithy.api#enumValue"
 _oEPT = "organizationsEntityPathType"
@@ -40,6 +39,9 @@ _PB = "PermissionsBoundary"
 _Ta = "Tags"
 _GN = "GroupName"
 _PN = "PolicyName"
+_USER = "USER"
+_GROUP = "GROUP"
+_ROLE = "ROLE"
 _smithy = "smithy.api#default"
 _OAI = "OwnerAccountId"
 _Pe = "Permissions"
@@ -257,13 +259,12 @@ _uLT = "userListType"
 _GGO = "GetGroupOutput"
 _cGGRo = "com.amazonaws.iam#GetGroupResponse"
 _GG = "GetGroup"
-_GGPI = "GetGroupPolicyInput"
-_cGGPR = "com.amazonaws.iam#GetGroupPolicyRequest"
-_GGPO = "GetGroupPolicyOutput"
-_cGGPRo = "com.amazonaws.iam#GetGroupPolicyResponse"
-_GGP = "GetGroupPolicy"
+_pOET = "policyOwnerEntityType"
+_PUT = "PolicyUsageType"
+_PPer = "PermissionsPolicy"
 _pNLT = "policyNameListType"
 _pPTa = "pathPrefixType"
+_gLT = "groupListType"
 
 ORGANIZATIONS_ENTITY_PATH_TYPE: StaticSchema = (3, n0, _oEPT, 0)
 
@@ -276,11 +277,11 @@ REPORT_GENERATION_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _RGLEE,
     {
-        _smit: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "ReportGenerationLimitExceeded", "httpResponseCode": 409}
         ),
+        _smit: _c,
+        _sE: 409,
     },
     (_m,),
     ((REPORT_GENERATION_LIMIT_EXCEEDED_MESSAGE, 0),),
@@ -820,9 +821,9 @@ CREDENTIAL_REPORT_EXPIRED_EXCEPTION: StaticSchema = (
     n0,
     _CREE,
     {
+        _aQE: MappingProxyType({"code": "ReportExpired", "httpResponseCode": 410}),
         _smit: _c,
         _sE: 410,
-        _aQE: MappingProxyType({"code": "ReportExpired", "httpResponseCode": 410}),
     },
     (_m,),
     ((CREDENTIAL_REPORT_EXPIRED_EXCEPTION_MESSAGE, 0),),
@@ -835,9 +836,9 @@ CREDENTIAL_REPORT_NOT_PRESENT_EXCEPTION: StaticSchema = (
     n0,
     _CRNPE,
     {
+        _aQE: MappingProxyType({"code": "ReportNotPresent", "httpResponseCode": 410}),
         _smit: _c,
         _sE: 410,
-        _aQE: MappingProxyType({"code": "ReportNotPresent", "httpResponseCode": 410}),
     },
     (_m,),
     ((CREDENTIAL_REPORT_NOT_PRESENT_EXCEPTION_MESSAGE, 0),),
@@ -850,9 +851,9 @@ CREDENTIAL_REPORT_NOT_READY_EXCEPTION: StaticSchema = (
     n0,
     _CRNRE,
     {
+        _aQE: MappingProxyType({"code": "ReportInProgress", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ReportInProgress", "httpResponseCode": 404}),
     },
     (_m,),
     ((CREDENTIAL_REPORT_NOT_READY_EXCEPTION_MESSAGE, 0),),
@@ -1071,39 +1072,22 @@ GET_GROUP: StaticOperationSchema = (
 
 USER_LIST_TYPE: StaticSchema = (16, n0, _uLT, 0, (_me,), ((lambda: schemas.USER, 0),))
 
-GET_GROUP_POLICY_INPUT: StaticSchema = (
-    18,
+POLICY_OWNER_ENTITY_TYPE: StaticSchema = (
+    14,
     n0,
-    _GGPI,
-    {_sSI: _cGGPR, _s: None},
-    (_GN, _PN),
-    ((lambda: schemas.GROUP_NAME_TYPE, 1), (lambda: schemas.POLICY_NAME_TYPE, 1)),
-)
-
-GET_GROUP_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GGPO,
-    {_sSI: _cGGPRo, _smi: None},
-    (_GN, _PN, _PD),
-    (
-        (lambda: schemas.GROUP_NAME_TYPE, 1),
-        (lambda: schemas.POLICY_NAME_TYPE, 1),
-        (lambda: schemas.POLICY_DOCUMENT_TYPE, 1),
-    ),
-)
-
-GET_GROUP_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _GGP,
+    _pOET,
     0,
-    GET_GROUP_POLICY_INPUT,
-    GET_GROUP_POLICY_OUTPUT,
-    (
-        lambda: schemas.NO_SUCH_ENTITY_EXCEPTION,
-        lambda: schemas.SERVICE_FAILURE_EXCEPTION,
-    ),
+    (_USER, _ROLE, _GROUP),
+    ((-1, {_sV: _USER}), (-1, {_sV: _ROLE}), (-1, {_sV: _GROUP})),
+)
+
+POLICY_USAGE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _PUT,
+    0,
+    (_PPer, _PB),
+    ((-1, {_sV: _PPer}), (-1, {_sV: _PB})),
 )
 
 POLICY_NAME_LIST_TYPE: StaticSchema = (
@@ -1116,3 +1100,5 @@ POLICY_NAME_LIST_TYPE: StaticSchema = (
 )
 
 PATH_PREFIX_TYPE: StaticSchema = (3, n0, _pPTa, 0)
+
+GROUP_LIST_TYPE: StaticSchema = (16, n0, _gLT, 0, (_me,), ((lambda: schemas.GROUP, 0),))

@@ -13,7 +13,6 @@ _s = "smithy.api#required"
 _me = "member"
 _RA = "RoleArn"
 _S = "Status"
-_SI = "SourceId"
 _COMPLETED = "COMPLETED"
 _Co = "Completed"
 _CT = "CreationTime"
@@ -23,11 +22,7 @@ _sm = "smithy.api#input"
 _smi = "smithy.api#output"
 _FR = "FailureReason"
 _V = "Value"
-_DAa = "DatasetArn"
-_ECA = "EvalCriteriaArn"
-_CN = "CriterionName"
 _Met = "Metrics"
-_RAe = "RecordedAt"
 _DN = "DisplayName"
 _CA = "ClusterArn"
 _N = "Namespace"
@@ -43,6 +38,7 @@ _Tag = "Tags"
 _Ve = "Version"
 _ETn = "EndTime"
 _End = "Endpoint"
+_Metr = "Metric"
 _CT__ = "CREATION_TIME"
 _TJD = "TrainingJobDefinition"
 _ACLA = "AnnotationConsolidationLambdaArn"
@@ -52,7 +48,6 @@ _CB = "CreatedBy"
 _STATUS = "STATUS"
 _ASCENDING = "ASCENDING"
 _DESCENDING = "DESCENDING"
-_OPu = "OutputParameters"
 _SAe = "SecretArn"
 _RT = "ResourceType"
 _IVS = "ImageVersionStatus"
@@ -101,6 +96,7 @@ _PHTLA = "PreHumanTaskLambdaArn"
 _LJN = "LabelingJobName"
 _LJA = "LabelingJobArn"
 _MCod = "ModelCard"
+_RIec = "RecommendationId"
 _LMB = "LastModifiedBy"
 _HS = "HubStatus"
 _DSV = "DocumentSchemaVersion"
@@ -127,6 +123,7 @@ _CANCELLED = "CANCELLED"
 _Can = "Cancelled"
 _SRta = "StatusReason"
 _CTompl = "CompletionTime"
+_MLo = "ModelLatency"
 _IETn = "InvocationEndTime"
 _IST = "InvocationStartTime"
 _MCodel = "ModelConfiguration"
@@ -142,11 +139,22 @@ _LJO = "LabelingJobOutput"
 _LJS = "LabelingJobStatus"
 _TJ = "TRAINING_JOB"
 _ENDPOINT = "ENDPOINT"
+_DSCy = "DynamicScalingConfiguration"
 _Exper = "Experiment"
 _FG = "FeatureGroup"
 _FMe = "FeatureMetadata"
 _RPN = "ResourcePropertyName"
 _Ind = "Index"
+_SPO = "ScalingPolicyObjective"
+_GSCRI = "GetScalingConfigurationRecommendationInput"
+_cGSCRR = "com.amazonaws.sagemaker#GetScalingConfigurationRecommendationRequest"
+_IRJN = "InferenceRecommendationsJobName"
+_TCUPC = "TargetCpuUtilizationPerCore"
+_SPM = "ScalingPolicyMetric"
+_IPI = "InvocationsPerInstance"
+_GSCRO = "GetScalingConfigurationRecommendationOutput"
+_cGSCRRo = "com.amazonaws.sagemaker#GetScalingConfigurationRecommendationResponse"
+_GSCR = "GetScalingConfigurationRecommendation"
 _TJr = "TrainingJob"
 _EXPERIMENT = "EXPERIMENT"
 _ET___ = "EXPERIMENT_TRIAL"
@@ -282,13 +290,59 @@ _LJFWS = "LabelingJobForWorkteamSummary"
 _WRAI = "WorkRequesterAccountId"
 _LJFWSL = "LabelingJobForWorkteamSummaryList"
 _LJSa = "LabelingJobSummary"
-_LJSL = "LabelingJobSummaryList"
-_LSM = "LambdaStepMetadata"
-_LCER = "LeaderboardCandidateEvaluationResult"
-_LCERL = "LeaderboardCandidateEvaluationResultList"
-_LCF = "LeaderboardCandidateFilters"
 
 RESOURCE_PROPERTY_NAME: StaticSchema = (3, n0, _RPN, 0)
+
+GET_SCALING_CONFIGURATION_RECOMMENDATION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GSCRI,
+    {_sSI: _cGSCRR, _sm: None},
+    (_IRJN, _RIec, _ENn, _TCUPC, _SPO),
+    (
+        (lambda: schemas.RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.ENDPOINT_NAME, 0),
+        (lambda: schemas.UTILIZATION_PERCENTAGE_PER_CORE, 0),
+        (lambda: schemas.SCALING_POLICY_OBJECTIVE, 0),
+    ),
+)
+
+GET_SCALING_CONFIGURATION_RECOMMENDATION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GSCRO,
+    {_sSI: _cGSCRRo, _smi: None},
+    (_IRJN, _RIec, _ENn, _TCUPC, _SPO, _Metr, _DSCy),
+    (
+        (lambda: schemas.RECOMMENDATION_JOB_NAME, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.ENDPOINT_NAME, 0),
+        (lambda: schemas.UTILIZATION_PERCENTAGE_PER_CORE, 0),
+        (lambda: schemas.SCALING_POLICY_OBJECTIVE, 0),
+        (lambda: SCALING_POLICY_METRIC, 0),
+        (lambda: schemas.DYNAMIC_SCALING_CONFIGURATION, 0),
+    ),
+)
+
+GET_SCALING_CONFIGURATION_RECOMMENDATION: StaticOperationSchema = (
+    23,
+    n0,
+    _GSCR,
+    0,
+    GET_SCALING_CONFIGURATION_RECOMMENDATION_INPUT,
+    GET_SCALING_CONFIGURATION_RECOMMENDATION_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+SCALING_POLICY_METRIC: StaticSchema = (
+    18,
+    n0,
+    _SPM,
+    0,
+    (_IPI, _MLo),
+    ((lambda: schemas.INTEGER, 0), (lambda: schemas.INTEGER, 0)),
+)
 
 RESOURCE_TYPE: StaticSchema = (
     14,
@@ -1270,58 +1324,5 @@ LABELING_JOB_SUMMARY: StaticSchema = (
         (lambda: schemas.FAILURE_REASON, 0),
         (lambda: schemas.LABELING_JOB_OUTPUT, 0),
         (lambda: schemas.LABELING_JOB_INPUT_CONFIG, 0),
-    ),
-)
-
-LABELING_JOB_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _LJSL,
-    0,
-    (_me,),
-    ((LABELING_JOB_SUMMARY, 0),),
-)
-
-LAMBDA_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _LSM,
-    0,
-    (_Ar, _OPu),
-    ((lambda: schemas.STRING256, 0), (lambda: schemas.OUTPUT_PARAMETER_LIST, 0)),
-)
-
-LEADERBOARD_CANDIDATE_EVALUATION_RESULT: StaticSchema = (
-    18,
-    n0,
-    _LCER,
-    0,
-    (_CN, _Met, _SI, _RAe),
-    (
-        (lambda: schemas.LEADERBOARD_CRITERION_NAME, 0),
-        (lambda: schemas.LEADERBOARD_METRIC_MAP, 0),
-        (lambda: schemas.LEADERBOARD_SOURCE_ID, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-LEADERBOARD_CANDIDATE_EVALUATION_RESULT_LIST: StaticSchema = (
-    16,
-    n0,
-    _LCERL,
-    0,
-    (_me,),
-    ((LEADERBOARD_CANDIDATE_EVALUATION_RESULT, 0),),
-)
-
-LEADERBOARD_CANDIDATE_FILTERS: StaticSchema = (
-    18,
-    n0,
-    _LCF,
-    0,
-    (_DAa, _ECA),
-    (
-        (lambda: schemas.LEADERBOARD_DATASET_ARN, 0),
-        (lambda: schemas.LEADERBOARD_EVAL_CRITERIA_ARN, 0),
     ),
 )

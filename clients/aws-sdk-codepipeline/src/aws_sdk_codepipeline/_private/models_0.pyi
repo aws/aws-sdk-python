@@ -153,8 +153,8 @@ class ActionConfigurationProperty(_SerdeShape):
     all calls except for `GetJobDetails`, `GetThirdPartyJobDetails`,
     `PollForJobs`, and `PollForThirdPartyJobs`.
 
-    When updating a pipeline, passing * * * * * without changing any
-    other values of the action preserves the previous value of the secret.
+    When updating a pipeline, passing * * * * * without changing any other
+    values of the action preserves the previous value of the secret.
     """
     queryable: bool | None = ...
     """
@@ -191,8 +191,8 @@ class ActionConfigurationPropertyDict(TypedDict, total=False):
     all calls except for `GetJobDetails`, `GetThirdPartyJobDetails`,
     `PollForJobs`, and `PollForThirdPartyJobs`.
 
-    When updating a pipeline, passing * * * * * without changing any
-    other values of the action preserves the previous value of the secret.
+    When updating a pipeline, passing * * * * * without changing any other
+    values of the action preserves the previous value of the secret.
     """
     queryable: bool | None
     """
@@ -246,17 +246,19 @@ class ActionDeclaration(_SerdeShape):
     """The order in which actions are run."""
     configuration: dict[str, str] | None = ...
     """
-    The action's configuration. These are key-value pairs that specify
-    input values for an action. For more information, see [Action Structure
+    The action's configuration. These are key-value pairs that specify input
+    values for an action. For more information, see [Action Structure
     Requirements in
-    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#action-requirements)
-    . For the list of configuration properties for the CloudFormation action
+    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#action-requirements).
+    For the list of configuration properties for the CloudFormation action
     type in CodePipeline, see [Configuration Properties
     Reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/continuous-delivery-codepipeline-action-reference.html)
     in the *CloudFormation User Guide*. For template snippets with examples,
     see [Using Parameter Override Functions with CodePipeline
     Pipelines](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/continuous-delivery-codepipeline-parameter-override-functions.html)
-    in the *CloudFormation User Guide*.
+    in the
+
+    *CloudFormation User Guide*.
 
     The values can be represented in either JSON or YAML format. For
     example, the JSON configuration item format is as follows:
@@ -307,9 +309,9 @@ class ActionDeclaration(_SerdeShape):
     timeout_in_minutes: int | None = ...
     """
     A timeout duration in minutes that can be applied against the
-    ActionType's default timeout value specified in [Quotas for
-    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/limits.html)
-    . This attribute is available only to the manual approval ActionType.
+    ActionType’s default timeout value specified in [Quotas for
+    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/limits.html).
+    This attribute is available only to the manual approval ActionType.
     """
     environment_variables: list[EnvironmentVariable] | None = ...
     """The environment variables for the action."""
@@ -325,17 +327,19 @@ class ActionDeclarationDict(TypedDict, total=False):
     """The order in which actions are run."""
     configuration: Mapping[str, str] | None
     """
-    The action's configuration. These are key-value pairs that specify
-    input values for an action. For more information, see [Action Structure
+    The action's configuration. These are key-value pairs that specify input
+    values for an action. For more information, see [Action Structure
     Requirements in
-    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#action-requirements)
-    . For the list of configuration properties for the CloudFormation action
+    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#action-requirements).
+    For the list of configuration properties for the CloudFormation action
     type in CodePipeline, see [Configuration Properties
     Reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/continuous-delivery-codepipeline-action-reference.html)
     in the *CloudFormation User Guide*. For template snippets with examples,
     see [Using Parameter Override Functions with CodePipeline
     Pipelines](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/continuous-delivery-codepipeline-parameter-override-functions.html)
-    in the *CloudFormation User Guide*.
+    in the
+
+    *CloudFormation User Guide*.
 
     The values can be represented in either JSON or YAML format. For
     example, the JSON configuration item format is as follows:
@@ -386,9 +390,9 @@ class ActionDeclarationDict(TypedDict, total=False):
     timeout_in_minutes: int | None
     """
     A timeout duration in minutes that can be applied against the
-    ActionType's default timeout value specified in [Quotas for
-    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/limits.html)
-    . This attribute is available only to the manual approval ActionType.
+    ActionType’s default timeout value specified in [Quotas for
+    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/limits.html).
+    This attribute is available only to the manual approval ActionType.
     """
     environment_variables: (
         Sequence[EnvironmentVariable | EnvironmentVariableDict] | None
@@ -406,8 +410,8 @@ class ActionExecution(_SerdeShape):
     of the current stage.
 
     Note:
-        For older executions, this field might be empty. The action execution ID
-        is available for executions run on or after March 2020.
+        For older executions, this field might be empty. The action
+        execution ID is available for executions run on or after March 2020.
     """
     status: str | None = ...
     """
@@ -494,8 +498,8 @@ class ActionExecutionFilter(_SerdeShape):
     The latest execution in the pipeline.
 
     Note:
-        Filtering on the latest execution is available for executions run on or
-        after February 08, 2024.
+        Filtering on the latest execution is available for executions run on
+        or after February 08, 2024.
     """
 
 class ActionExecutionFilterDict(TypedDict, total=False):
@@ -510,8 +514,8 @@ class ActionExecutionFilterDict(TypedDict, total=False):
     The latest execution in the pipeline.
 
     Note:
-        Filtering on the latest execution is available for executions run on or
-        after February 08, 2024.
+        Filtering on the latest execution is available for executions run on
+        or after February 08, 2024.
     """
 
 @dataclass(kw_only=True)
@@ -900,17 +904,11 @@ class ActionTypeId(_SerdeShape):
     limited to one of the following values.
 
     - Source
-
     - Build
-
     - Test
-
     - Deploy
-
     - Invoke
-
     - Approval
-
     - Compute
     """
     owner: str
@@ -919,8 +917,7 @@ class ActionTypeId(_SerdeShape):
     the `Owner` field in the action category section within your pipeline
     structure: `AWS`, `ThirdParty`, and `Custom`. For more information, see
     [Valid Action Types and Providers in
-    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers)
-    .
+    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers).
     """
     provider: str
     """
@@ -929,8 +926,7 @@ class ActionTypeId(_SerdeShape):
     Deploy category type might have a provider of CodeDeploy, which would be
     specified as `CodeDeploy`. For more information, see [Valid Action Types
     and Providers in
-    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers)
-    .
+    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers).
     """
     version: str
     """A string that describes the action version."""
@@ -945,17 +941,11 @@ class ActionTypeIdDict(TypedDict, total=False):
     limited to one of the following values.
 
     - Source
-
     - Build
-
     - Test
-
     - Deploy
-
     - Invoke
-
     - Approval
-
     - Compute
     """
     owner: Required[str]
@@ -964,8 +954,7 @@ class ActionTypeIdDict(TypedDict, total=False):
     the `Owner` field in the action category section within your pipeline
     structure: `AWS`, `ThirdParty`, and `Custom`. For more information, see
     [Valid Action Types and Providers in
-    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers)
-    .
+    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers).
     """
     provider: Required[str]
     """
@@ -974,8 +963,7 @@ class ActionTypeIdDict(TypedDict, total=False):
     Deploy category type might have a provider of CodeDeploy, which would be
     specified as `CodeDeploy`. For more information, see [Valid Action Types
     and Providers in
-    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers)
-    .
+    CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#actions-valid-providers).
     """
     version: Required[str]
     """A string that describes the action version."""
@@ -990,15 +978,10 @@ class ActionTypeIdentifier(_SerdeShape):
     following:
 
     - `Source`
-
     - `Build`
-
     - `Test`
-
     - `Deploy`
-
     - `Approval`
-
     - `Invoke`
     """
     owner: str
@@ -1020,15 +1003,10 @@ class ActionTypeIdentifierDict(TypedDict, total=False):
     following:
 
     - `Source`
-
     - `Build`
-
     - `Test`
-
     - `Deploy`
-
     - `Approval`
-
     - `Invoke`
     """
     owner: Required[str]
@@ -1356,7 +1334,7 @@ class ArtifactRevision(_SerdeShape):
     name: str | None = ...
     """
     The name of an artifact. This name might be system-generated, such as
-    \"MyApp\", or defined by the user when an action is created.
+    "MyApp", or defined by the user when an action is created.
     """
     revision_id: str | None = ...
     """The revision ID of the artifact."""
@@ -1392,8 +1370,8 @@ class ArtifactStore(_SerdeShape):
 
     Note:
         You must include either `artifactStore` or `artifactStores` in your
-        pipeline, but you cannot use both. If you create a cross-region action
-        in your pipeline, you must use `artifactStores`.
+        pipeline, but you cannot use both. If you create a cross-region
+        action in your pipeline, you must use `artifactStores`.
     """
 
     type: str
@@ -1631,11 +1609,12 @@ class CreateCustomActionTypeInput(_SerdeShape):
     The configuration properties for the custom action.
 
     Note:
-        You can refer to a name in the configuration properties of the custom
-        action within the URL templates by following the format of
-        {Config:name}, as long as the configuration property is both required
-        and not secret. For more information, see [Create a Custom Action for a
-        Pipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-create-custom-action.html).
+        You can refer to a name in the configuration properties of the
+        custom action within the URL templates by following the format of
+        {Config:name}, as long as the configuration property is both
+        required and not secret. For more information, see [Create a Custom
+        Action for a
+    Pipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-create-custom-action.html).
     """
     input_artifact_details: ArtifactDetails | None = ...
     """The details of the input artifact for the action, such as its commit ID."""
@@ -1668,11 +1647,12 @@ class CreateCustomActionTypeInputDict(TypedDict, total=False):
     The configuration properties for the custom action.
 
     Note:
-        You can refer to a name in the configuration properties of the custom
-        action within the URL templates by following the format of
-        {Config:name}, as long as the configuration property is both required
-        and not secret. For more information, see [Create a Custom Action for a
-        Pipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-create-custom-action.html).
+        You can refer to a name in the configuration properties of the
+        custom action within the URL templates by following the format of
+        {Config:name}, as long as the configuration property is both
+        required and not secret. For more information, see [Create a Custom
+        Action for a
+    Pipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/how-to-create-custom-action.html).
     """
     input_artifact_details: Required[ArtifactDetails | ArtifactDetailsDict]
     """The details of the input artifact for the action, such as its commit ID."""
@@ -2090,11 +2070,11 @@ class EncryptionKey(_SerdeShape):
     can use the key ID, the key ARN, or the alias ARN.
 
     Note:
-        Aliases are recognized only in the account that created the KMS key. For
-        cross-account actions, you can only use the key ID or key ARN to
-        identify the key. Cross-account actions involve using the role from the
-        other account (AccountB), so specifying the key ID will use the key from
-        the other account (AccountB).
+        Aliases are recognized only in the account that created the KMS key.
+        For cross-account actions, you can only use the key ID or key ARN to
+        identify the key. Cross-account actions involve using the role from
+        the other account (AccountB), so specifying the key ID will use the
+        key from the other account (AccountB).
     """
     type: str
     """
@@ -2111,11 +2091,11 @@ class EncryptionKeyDict(TypedDict, total=False):
     can use the key ID, the key ARN, or the alias ARN.
 
     Note:
-        Aliases are recognized only in the account that created the KMS key. For
-        cross-account actions, you can only use the key ID or key ARN to
-        identify the key. Cross-account actions involve using the role from the
-        other account (AccountB), so specifying the key ID will use the key from
-        the other account (AccountB).
+        Aliases are recognized only in the account that created the KMS key.
+        For cross-account actions, you can only use the key ID or key ARN to
+        identify the key. Cross-account actions involve using the role from
+        the other account (AccountB), so specifying the key ID will use the
+        key from the other account (AccountB).
     """
     type: Required[str]
     """
@@ -2351,17 +2331,11 @@ class GetActionTypeInput(_SerdeShape):
     the valid values:
 
     - `Source`
-
     - `Build`
-
     - `Test`
-
     - `Deploy`
-
     - `Approval`
-
     - `Invoke`
-
     - `Compute`
     """
     owner: str | None = ...
@@ -2386,17 +2360,11 @@ class GetActionTypeInputDict(TypedDict, total=False):
     the valid values:
 
     - `Source`
-
     - `Build`
-
     - `Test`
-
     - `Deploy`
-
     - `Approval`
-
     - `Invoke`
-
     - `Compute`
     """
     owner: Required[str]
@@ -2674,8 +2642,8 @@ class GitConfiguration(_SerdeShape):
     A type of trigger configuration for Git-based source actions.
 
     Note:
-        You can specify the Git configuration trigger type for all third-party
-        Git-based source actions that are supported by the
+        You can specify the Git configuration trigger type for all
+        third-party Git-based source actions that are supported by the
         `CodeStarSourceConnection` action type.
     """
 
@@ -2768,9 +2736,7 @@ class GitPullRequestFilter(_SerdeShape):
     The following are valid values for the events for this filter:
 
     - CLOSED
-
     - OPEN
-
     - UPDATED
     """
 
@@ -2893,7 +2859,7 @@ class InputArtifact(_SerdeShape):
 
     name: str
     """
-    The name of the artifact to be worked on (for example, \"My App\").
+    The name of the artifact to be worked on (for example, "My App").
 
     Artifacts are the files that are worked on by actions in the pipeline.
     See the action configuration for each action for details about artifact
@@ -2913,7 +2879,7 @@ class InputArtifactDict(TypedDict, total=False):
 
     name: Required[str]
     """
-    The name of the artifact to be worked on (for example, \"My App\").
+    The name of the artifact to be worked on (for example, "My App").
 
     Artifacts are the files that are worked on by actions in the pipeline.
     See the action configuration for each action for details about artifact
@@ -3250,8 +3216,8 @@ class LatestInPipelineExecutionFilter(_SerdeShape):
     pipeline.
 
     Note:
-        Filtering on the latest execution is available for executions run on or
-        after February 08, 2024.
+        Filtering on the latest execution is available for executions run on
+        or after February 08, 2024.
     """
 
     pipeline_execution_id: str
@@ -3262,7 +3228,6 @@ class LatestInPipelineExecutionFilter(_SerdeShape):
     Valid options:
 
     - All
-
     - Latest
     """
 
@@ -3277,7 +3242,6 @@ class LatestInPipelineExecutionFilterDict(TypedDict, total=False):
     Valid options:
 
     - All
-
     - Latest
     """
 
@@ -3862,7 +3826,7 @@ class OutputArtifact(_SerdeShape):
 
     name: str
     """
-    The name of the output of an artifact, such as \"My App\".
+    The name of the output of an artifact, such as "My App".
 
     The input artifact of an action must exactly match the output artifact
     declared in a preceding action, but the input artifact does not have to
@@ -3883,7 +3847,7 @@ class OutputArtifactDict(TypedDict, total=False):
 
     name: Required[str]
     """
-    The name of the output of an artifact, such as \"My App\".
+    The name of the output of an artifact, such as "My App".
 
     The input artifact of an action must exactly match the output artifact
     declared in a preceding action, but the input artifact does not have to
@@ -3967,8 +3931,8 @@ class PipelineContext(_SerdeShape):
 
     Note:
         PipelineContext contains `pipelineArn` and `pipelineExecutionId` for
-        custom action jobs. The `pipelineArn` and `pipelineExecutionId` fields
-        are not populated for ThirdParty action jobs.
+        custom action jobs. The `pipelineArn` and `pipelineExecutionId`
+        fields are not populated for ThirdParty action jobs.
     """
 
     pipeline_name: str | None = ...
@@ -4008,8 +3972,8 @@ class PipelineDeclaration(_SerdeShape):
 
     Note:
         You must include either `artifactStore` or `artifactStores` in your
-        pipeline, but you cannot use both. If you create a cross-region action
-        in your pipeline, you must use `artifactStores`.
+        pipeline, but you cannot use both. If you create a cross-region
+        action in your pipeline, you must use `artifactStores`.
     """
     artifact_stores: dict[str, ArtifactStore] | None = ...
     """
@@ -4019,8 +3983,8 @@ class PipelineDeclaration(_SerdeShape):
 
     Note:
         You must include either `artifactStore` or `artifactStores` in your
-        pipeline, but you cannot use both. If you create a cross-region action
-        in your pipeline, you must use `artifactStores`.
+        pipeline, but you cannot use both. If you create a cross-region
+        action in your pipeline, you must use `artifactStores`.
     """
     stages: list[StageDeclaration]
     """The stage in which to perform the action."""
@@ -4042,14 +4006,14 @@ class PipelineDeclaration(_SerdeShape):
 
     - V1 type pipelines have a JSON structure that contains standard
       pipeline, stage, and action-level parameters.
-
     - V2 type pipelines have the same structure as a V1 type, along with
       additional parameters for release safety and trigger configuration.
 
     Warning:
-        Including V2 parameters, such as triggers on Git tags, in the pipeline
-        JSON when creating or updating a pipeline will result in the pipeline
-        having the V2 type of pipeline and the associated costs.
+        Including V2 parameters, such as triggers on Git tags, in the
+        pipeline JSON when creating or updating a pipeline will result in
+        the pipeline having the V2 type of pipeline and the associated
+        costs.
 
     For information about pricing for CodePipeline, see
     [Pricing](http://aws.amazon.com/codepipeline/pricing/).
@@ -4070,8 +4034,8 @@ class PipelineDeclaration(_SerdeShape):
     that starts the pipeline.
 
     Note:
-        When a trigger configuration is specified, default change detection for
-        repository and branch commits is disabled.
+        When a trigger configuration is specified, default change detection
+        for repository and branch commits is disabled.
     """
 
 class PipelineDeclarationDict(TypedDict, total=False):
@@ -4092,8 +4056,8 @@ class PipelineDeclarationDict(TypedDict, total=False):
 
     Note:
         You must include either `artifactStore` or `artifactStores` in your
-        pipeline, but you cannot use both. If you create a cross-region action
-        in your pipeline, you must use `artifactStores`.
+        pipeline, but you cannot use both. If you create a cross-region
+        action in your pipeline, you must use `artifactStores`.
     """
     artifact_stores: Mapping[str, ArtifactStore | ArtifactStoreDict] | None
     """
@@ -4103,8 +4067,8 @@ class PipelineDeclarationDict(TypedDict, total=False):
 
     Note:
         You must include either `artifactStore` or `artifactStores` in your
-        pipeline, but you cannot use both. If you create a cross-region action
-        in your pipeline, you must use `artifactStores`.
+        pipeline, but you cannot use both. If you create a cross-region
+        action in your pipeline, you must use `artifactStores`.
     """
     stages: Required[Sequence[StageDeclaration | StageDeclarationDict]]
     """The stage in which to perform the action."""
@@ -4126,14 +4090,14 @@ class PipelineDeclarationDict(TypedDict, total=False):
 
     - V1 type pipelines have a JSON structure that contains standard
       pipeline, stage, and action-level parameters.
-
     - V2 type pipelines have the same structure as a V1 type, along with
       additional parameters for release safety and trigger configuration.
 
     Warning:
-        Including V2 parameters, such as triggers on Git tags, in the pipeline
-        JSON when creating or updating a pipeline will result in the pipeline
-        having the V2 type of pipeline and the associated costs.
+        Including V2 parameters, such as triggers on Git tags, in the
+        pipeline JSON when creating or updating a pipeline will result in
+        the pipeline having the V2 type of pipeline and the associated
+        costs.
 
     For information about pricing for CodePipeline, see
     [Pricing](http://aws.amazon.com/codepipeline/pricing/).
@@ -4158,8 +4122,8 @@ class PipelineDeclarationDict(TypedDict, total=False):
     that starts the pipeline.
 
     Note:
-        When a trigger configuration is specified, default change detection for
-        repository and branch commits is disabled.
+        When a trigger configuration is specified, default change detection
+        for repository and branch commits is disabled.
     """
 
 @dataclass(kw_only=True)
@@ -4179,29 +4143,23 @@ class PipelineExecution(_SerdeShape):
     """
     The status of the pipeline execution.
 
-    - Cancelled: The pipeline's definition was updated before the pipeline
+    - Cancelled: The pipeline’s definition was updated before the pipeline
       execution could be completed.
-
     - InProgress: The pipeline execution is currently running.
-
     - Stopped: The pipeline execution was manually stopped. For more
       information, see [Stopped
-      Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions-stopped).
-
+    Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions-stopped).
     - Stopping: The pipeline execution received a request to be manually
       stopped. Depending on the selected stop mode, the execution is either
       completing or abandoning in-progress actions. For more information,
       see [Stopped
-      Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions-stopped).
-
+    Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions-stopped).
     - Succeeded: The pipeline execution was completed successfully.
-
     - Superseded: While this pipeline execution was waiting for the next
       stage to be completed, a newer pipeline execution advanced and
       continued through the pipeline instead. For more information, see
       [Superseded
-      Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-superseded).
-
+    Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-superseded).
     - Failed: The pipeline execution was not completed successfully.
     """
     status_summary: str | None = ...
@@ -4306,25 +4264,20 @@ class PipelineExecutionSummary(_SerdeShape):
     The status of the pipeline execution.
 
     - InProgress: The pipeline execution is currently running.
-
     - Stopped: The pipeline execution was manually stopped. For more
       information, see [Stopped
-      Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions-stopped).
-
+    Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions-stopped).
     - Stopping: The pipeline execution received a request to be manually
       stopped. Depending on the selected stop mode, the execution is either
       completing or abandoning in-progress actions. For more information,
       see [Stopped
-      Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions-stopped).
-
+    Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-executions-stopped).
     - Succeeded: The pipeline execution was completed successfully.
-
     - Superseded: While this pipeline execution was waiting for the next
       stage to be completed, a newer pipeline execution advanced and
       continued through the pipeline instead. For more information, see
       [Superseded
-      Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-superseded).
-
+    Executions](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html#concepts-superseded).
     - Failed: The pipeline execution was not completed successfully.
     """
     status_summary: str | None = ...
@@ -4377,13 +4330,13 @@ class PipelineMetadata(_SerdeShape):
     stopped for the pipeline, in timestamp format.
 
     Warning:
-        Pipelines that are inactive for longer than 30 days will have polling
-        disabled for the pipeline. For more information, see
-        [pollingDisabledAt](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#metadata.pollingDisabledAt)
+        Pipelines that are inactive for longer than 30 days will have
+        polling disabled for the pipeline. For more information, see
+    [pollingDisabledAt](https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html#metadata.pollingDisabledAt)
         in the pipeline structure reference. For the steps to migrate your
         pipeline from polling to event-based change detection, see [Migrate
         polling pipelines to use event-based change
-        detection](https://docs.aws.amazon.com/codepipeline/latest/userguide/update-change-detection.html).
+    detection](https://docs.aws.amazon.com/codepipeline/latest/userguide/update-change-detection.html).
 
     You can migrate (update) a polling pipeline to use event-based change
     detection. For example, for a pipeline with a CodeCommit source, we
@@ -4440,14 +4393,14 @@ class PipelineSummary(_SerdeShape):
 
     - V1 type pipelines have a JSON structure that contains standard
       pipeline, stage, and action-level parameters.
-
     - V2 type pipelines have the same structure as a V1 type, along with
       additional parameters for release safety and trigger configuration.
 
     Warning:
-        Including V2 parameters, such as triggers on Git tags, in the pipeline
-        JSON when creating or updating a pipeline will result in the pipeline
-        having the V2 type of pipeline and the associated costs.
+        Including V2 parameters, such as triggers on Git tags, in the
+        pipeline JSON when creating or updating a pipeline will result in
+        the pipeline having the V2 type of pipeline and the associated
+        costs.
 
     For information about pricing for CodePipeline, see
     [Pricing](http://aws.amazon.com/codepipeline/pricing/).
@@ -4477,10 +4430,12 @@ class PipelineTriggerDeclaration(_SerdeShape):
     the trigger.
 
     Note:
-        This is only supported for the `CodeStarSourceConnection` action type.
+        This is only supported for the `CodeStarSourceConnection` action
+        type.
+
     Note:
-        When a trigger configuration is specified, default change detection for
-        repository and branch commits is disabled.
+        When a trigger configuration is specified, default change detection
+        for repository and branch commits is disabled.
     """
 
     provider_type: str
@@ -4730,11 +4685,11 @@ class PutApprovalResultInput(_SerdeShape):
     request corresponding to this token is still valid.
 
     Warning:
-        For a pipeline where the execution mode is set to PARALLEL, the token
-        required to approve/reject an approval request as detailed above is not
-        available. Instead, use the `externalExecutionId` in the response output
-        from the ListActionExecutions action as the token in the approval
-        request.
+        For a pipeline where the execution mode is set to PARALLEL, the
+        token required to approve/reject an approval request as detailed
+        above is not available. Instead, use the `externalExecutionId` in
+        the response output from the ListActionExecutions action as the
+        token in the approval request.
     """
 
 class PutApprovalResultInputDict(TypedDict, total=False):
@@ -4756,11 +4711,11 @@ class PutApprovalResultInputDict(TypedDict, total=False):
     request corresponding to this token is still valid.
 
     Warning:
-        For a pipeline where the execution mode is set to PARALLEL, the token
-        required to approve/reject an approval request as detailed above is not
-        available. Instead, use the `externalExecutionId` in the response output
-        from the ListActionExecutions action as the token in the approval
-        request.
+        For a pipeline where the execution mode is set to PARALLEL, the
+        token required to approve/reject an approval request as detailed
+        above is not available. Instead, use the `externalExecutionId` in
+        the response output from the ListActionExecutions action as the
+        token in the approval request.
     """
 
 @dataclass(kw_only=True)
@@ -5285,8 +5240,8 @@ class RuleConfigurationProperty(_SerdeShape):
     """
     Whether the configuration property is secret.
 
-    When updating a pipeline, passing * * * * * without changing any
-    other values of the action preserves the previous value of the secret.
+    When updating a pipeline, passing * * * * * without changing any other
+    values of the action preserves the previous value of the secret.
     """
     queryable: bool | None = ...
     """
@@ -5489,8 +5444,8 @@ class RuleExecutionFilter(_SerdeShape):
     pipeline.
 
     Note:
-        Filtering on the latest execution is available for executions run on or
-        after February 08, 2024.
+        Filtering on the latest execution is available for executions run on
+        or after February 08, 2024.
     """
 
 class RuleExecutionFilterDict(TypedDict, total=False):
@@ -5506,8 +5461,8 @@ class RuleExecutionFilterDict(TypedDict, total=False):
     pipeline.
 
     Note:
-        Filtering on the latest execution is available for executions run on or
-        after February 08, 2024.
+        Filtering on the latest execution is available for executions run on
+        or after February 08, 2024.
     """
 
 @dataclass(kw_only=True)
@@ -5798,9 +5753,9 @@ class SourceRevisionOverride(_SerdeShape):
 
     Note:
         For the `S3_OBJECT_VERSION_ID` and `S3_OBJECT_KEY` types of source
-        revisions, either of the types can be used independently, or they can be
-        used together to override the source with a specific ObjectKey and
-        VersionID.
+        revisions, either of the types can be used independently, or they
+        can be used together to override the source with a specific
+        ObjectKey and VersionID.
     """
 
     action_name: str
@@ -5934,8 +5889,8 @@ class StageExecution(_SerdeShape):
     the stage.
 
     Note:
-        A status of cancelled means that the pipeline's definition was updated
-        before the stage execution could be completed.
+        A status of cancelled means that the pipeline’s definition was
+        updated before the stage execution could be completed.
     """
     type: str | None = ...
     """
@@ -6030,9 +5985,9 @@ class StartPipelineExecutionInput(_SerdeShape):
     """The name of the pipeline to start."""
     variables: list[PipelineVariable] | None = ...
     """
-    A list that overrides pipeline variables for a pipeline execution
-    that's being started. Variable names must match `[A-Za-z0-9@\\-_]+`, and
-    the values can be anything except an empty string.
+    A list that overrides pipeline variables for a pipeline execution that's
+    being started. Variable names must match `[A-Za-z0-9@\\-_]+`, and the
+    values can be anything except an empty string.
     """
     client_request_token: str | None = ...
     """
@@ -6056,9 +6011,9 @@ class StartPipelineExecutionInputDict(TypedDict, total=False):
     """The name of the pipeline to start."""
     variables: Sequence[PipelineVariable | PipelineVariableDict] | None
     """
-    A list that overrides pipeline variables for a pipeline execution
-    that's being started. Variable names must match `[A-Za-z0-9@\\-_]+`, and
-    the values can be anything except an empty string.
+    A list that overrides pipeline variables for a pipeline execution that's
+    being started. Variable names must match `[A-Za-z0-9@\\-_]+`, and the
+    values can be anything except an empty string.
     """
     client_request_token: str | None
     """

@@ -665,10 +665,9 @@ class ConnectHealthClient(AwsClient[ConnectHealthConfig]):
     ) -> ListDatasetsOutput:
         """
         Lists the Datasets in a Domain. You can list only the datasets of one
-        type. The operation doesn't return datasets whose status is DELETED,
-        and the order of the results isn't specified. We recommend using
-        pagination to ensure that the operation returns quickly and
-        successfully.
+        type. The operation doesn't return datasets whose status is DELETED, and
+        the order of the results isn't specified. We recommend using pagination
+        to ensure that the operation returns quickly and successfully.
 
         Datasets are in preview release and are subject to change.
 

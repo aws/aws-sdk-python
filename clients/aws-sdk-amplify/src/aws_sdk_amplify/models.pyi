@@ -13,6 +13,160 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "App",
+    "Artifact",
+    "AutoBranchCreationConfig",
+    "Backend",
+    "BackendEnvironment",
+    "BadRequestException",
+    "Branch",
+    "BuildComputeType",
+    "CREATE_APP",
+    "CREATE_BACKEND_ENVIRONMENT",
+    "CREATE_BRANCH",
+    "CREATE_DEPLOYMENT",
+    "CREATE_DOMAIN_ASSOCIATION",
+    "CREATE_WEBHOOK",
+    "CacheConfig",
+    "CacheConfigType",
+    "Certificate",
+    "CertificateSettings",
+    "CertificateType",
+    "CreateAppInput",
+    "CreateAppOutput",
+    "CreateBackendEnvironmentInput",
+    "CreateBackendEnvironmentOutput",
+    "CreateBranchInput",
+    "CreateBranchOutput",
+    "CreateDeploymentInput",
+    "CreateDeploymentOutput",
+    "CreateDomainAssociationInput",
+    "CreateDomainAssociationOutput",
+    "CreateWebhookInput",
+    "CreateWebhookOutput",
+    "CustomRule",
+    "DELETE_APP",
+    "DELETE_BACKEND_ENVIRONMENT",
+    "DELETE_BRANCH",
+    "DELETE_DOMAIN_ASSOCIATION",
+    "DELETE_JOB",
+    "DELETE_WEBHOOK",
+    "DeleteAppInput",
+    "DeleteAppOutput",
+    "DeleteBackendEnvironmentInput",
+    "DeleteBackendEnvironmentOutput",
+    "DeleteBranchInput",
+    "DeleteBranchOutput",
+    "DeleteDomainAssociationInput",
+    "DeleteDomainAssociationOutput",
+    "DeleteJobInput",
+    "DeleteJobOutput",
+    "DeleteWebhookInput",
+    "DeleteWebhookOutput",
+    "DependentServiceFailureException",
+    "DomainAssociation",
+    "DomainStatus",
+    "GENERATE_ACCESS_LOGS",
+    "GET_APP",
+    "GET_ARTIFACT_URL",
+    "GET_BACKEND_ENVIRONMENT",
+    "GET_BRANCH",
+    "GET_DOMAIN_ASSOCIATION",
+    "GET_JOB",
+    "GET_WEBHOOK",
+    "GenerateAccessLogsInput",
+    "GenerateAccessLogsOutput",
+    "GetAppInput",
+    "GetAppOutput",
+    "GetArtifactUrlInput",
+    "GetArtifactUrlOutput",
+    "GetBackendEnvironmentInput",
+    "GetBackendEnvironmentOutput",
+    "GetBranchInput",
+    "GetBranchOutput",
+    "GetDomainAssociationInput",
+    "GetDomainAssociationOutput",
+    "GetJobInput",
+    "GetJobOutput",
+    "GetWebhookInput",
+    "GetWebhookOutput",
+    "InternalFailureException",
+    "Job",
+    "JobConfig",
+    "JobStatus",
+    "JobSummary",
+    "JobType",
+    "LIST_APPS",
+    "LIST_ARTIFACTS",
+    "LIST_BACKEND_ENVIRONMENTS",
+    "LIST_BRANCHES",
+    "LIST_DOMAIN_ASSOCIATIONS",
+    "LIST_JOBS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LIST_WEBHOOKS",
+    "LimitExceededException",
+    "ListAppsInput",
+    "ListAppsOutput",
+    "ListArtifactsInput",
+    "ListArtifactsOutput",
+    "ListBackendEnvironmentsInput",
+    "ListBackendEnvironmentsOutput",
+    "ListBranchesInput",
+    "ListBranchesOutput",
+    "ListDomainAssociationsInput",
+    "ListDomainAssociationsOutput",
+    "ListJobsInput",
+    "ListJobsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "ListWebhooksInput",
+    "ListWebhooksOutput",
+    "NotFoundException",
+    "Platform",
+    "ProductionBranch",
+    "RepositoryCloneMethod",
+    "ResourceNotFoundException",
+    "START_DEPLOYMENT",
+    "START_JOB",
+    "STOP_JOB",
+    "ServiceError",
+    "SourceUrlType",
+    "Stage",
+    "StartDeploymentInput",
+    "StartDeploymentOutput",
+    "StartJobInput",
+    "StartJobOutput",
+    "Step",
+    "StopJobInput",
+    "StopJobOutput",
+    "SubDomain",
+    "SubDomainSetting",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "UNTAG_RESOURCE",
+    "UPDATE_APP",
+    "UPDATE_BRANCH",
+    "UPDATE_DOMAIN_ASSOCIATION",
+    "UPDATE_WEBHOOK",
+    "UnauthorizedException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAppInput",
+    "UpdateAppOutput",
+    "UpdateBranchInput",
+    "UpdateBranchOutput",
+    "UpdateDomainAssociationInput",
+    "UpdateDomainAssociationOutput",
+    "UpdateStatus",
+    "UpdateWebhookInput",
+    "UpdateWebhookOutput",
+    "WafConfiguration",
+    "WafStatus",
+    "Webhook",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -407,8 +561,8 @@ class Branch(_SerdeShape):
     The Amazon Resource Name (ARN) of the IAM role for a branch of an SSR
     app. The Compute role allows the Amplify Hosting compute service to
     securely access specific Amazon Web Services resources based on the
-    role's permissions. For more information about the SSR Compute role,
-    see [Adding an SSR Compute
+    role's permissions. For more information about the SSR Compute role, see
+    [Adding an SSR Compute
     role](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html)
     in the *Amplify User Guide*.
     """
@@ -591,8 +745,8 @@ class CreateAppInput(_SerdeShape):
     The Amazon Resource Name (ARN) of the IAM role to assign to an SSR app.
     The SSR Compute role allows the Amplify Hosting compute service to
     securely access specific Amazon Web Services resources based on the
-    role's permissions. For more information about the SSR Compute role,
-    see [Adding an SSR Compute
+    role's permissions. For more information about the SSR Compute role, see
+    [Adding an SSR Compute
     role](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html)
     in the *Amplify User Guide*.
     """
@@ -718,8 +872,8 @@ class CreateAppInputDict(TypedDict, total=False):
     The Amazon Resource Name (ARN) of the IAM role to assign to an SSR app.
     The SSR Compute role allows the Amplify Hosting compute service to
     securely access specific Amazon Web Services resources based on the
-    role's permissions. For more information about the SSR Compute role,
-    see [Adding an SSR Compute
+    role's permissions. For more information about the SSR Compute role, see
+    [Adding an SSR Compute
     role](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html)
     in the *Amplify User Guide*.
     """
@@ -1561,10 +1715,10 @@ class DomainAssociation(_SerdeShape):
     AWAITING_APP_CNAME
 
     :   Amplify is waiting for CNAME records corresponding to subdomains to
-        be propagated. If your custom domain is on Route 53, Amplify handles
+        be propagated. If your custom domain is on Route 53, Amplify handles
         this for you automatically. For more information about custom
         domains, see [Setting up custom
-        domains](https://docs.aws.amazon.com/amplify/latest/userguide/custom-domains.html)
+    domains](https://docs.aws.amazon.com/amplify/latest/userguide/custom-domains.html)
         in the *Amplify Hosting User Guide*.
 
     UPDATE_COMPLETE
@@ -1926,25 +2080,19 @@ class JobConfig(_SerdeShape):
     STANDARD_8GB
 
     :   - vCPUs: 4
-
         - Memory: 8 GiB
-
         - Disk space: 128 GB
 
     LARGE_16GB
 
     :   - vCPUs: 8
-
         - Memory: 16 GiB
-
         - Disk space: 128 GB
 
     XLARGE_72GB
 
     :   - vCPUs: 36
-
         - Memory: 72 GiB
-
         - Disk space: 256 GB
     """
 
@@ -1963,25 +2111,19 @@ class JobConfigDict(TypedDict, total=False):
     STANDARD_8GB
 
     :   - vCPUs: 4
-
         - Memory: 8 GiB
-
         - Disk space: 128 GB
 
     LARGE_16GB
 
     :   - vCPUs: 8
-
         - Memory: 16 GiB
-
         - Disk space: 128 GB
 
     XLARGE_72GB
 
     :   - vCPUs: 36
-
         - Memory: 72 GiB
-
         - Disk space: 256 GB
     """
 
@@ -2824,8 +2966,8 @@ class UpdateAppInput(_SerdeShape):
     The Amazon Resource Name (ARN) of the IAM role to assign to an SSR app.
     The SSR Compute role allows the Amplify Hosting compute service to
     securely access specific Amazon Web Services resources based on the
-    role's permissions. For more information about the SSR Compute role,
-    see [Adding an SSR Compute
+    role's permissions. For more information about the SSR Compute role, see
+    [Adding an SSR Compute
     role](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html)
     in the *Amplify User Guide*.
     """
@@ -2941,8 +3083,8 @@ class UpdateAppInputDict(TypedDict, total=False):
     The Amazon Resource Name (ARN) of the IAM role to assign to an SSR app.
     The SSR Compute role allows the Amplify Hosting compute service to
     securely access specific Amazon Web Services resources based on the
-    role's permissions. For more information about the SSR Compute role,
-    see [Adding an SSR Compute
+    role's permissions. For more information about the SSR Compute role, see
+    [Adding an SSR Compute
     role](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html)
     in the *Amplify User Guide*.
     """

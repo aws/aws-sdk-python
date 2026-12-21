@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.glue"
-_sm = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _m = "member"
@@ -24,9 +23,7 @@ _IFN = "IterableFormName"
 _sSI = "smithy.synthetic#originalShapeId"
 _smith = "smithy.api#input"
 _AIss = "AssetIdentifier"
-_sL = "smithy.api#httpLabel"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _IIt = "ItemId"
 _smithy = "smithy.api#output"
 _GT = "GlossaryTerms"

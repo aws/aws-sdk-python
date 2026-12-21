@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.firehose"
 _CWLO = "CloudWatchLoggingOptions"
 _CFo = "CompressionFormat"
-_s = "smithy.api#required"
 _m = "member"
 _PC = "ProcessingConfiguration"
 _RARN = "RoleARN"
@@ -66,7 +65,6 @@ _TNo = "TopicName"
 _Pas = "Password"
 _Us = "Username"
 _SRC = "SnowflakeRoleConfiguration"
-_SVC = "SnowflakeVpcConfiguration"
 _AU = "AccountUrl"
 _PK = "PrivateKey"
 _KP = "KeyPassphrase"
@@ -182,57 +180,9 @@ _CDSVI = "CurrentDeliveryStreamVersionId"
 _UDO = "UpdateDestinationOutput"
 _UD = "UpdateDestination"
 _F = "Firehose_20150804"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
-
-SNOWFLAKE_DESTINATION_DESCRIPTION: StaticSchema = (
-    18,
-    n0,
-    _SDDn,
-    0,
-    (
-        _AU,
-        _Use,
-        _Dat,
-        _Sc,
-        _Tab,
-        _SRC,
-        _DLO,
-        _MDCN,
-        _CCN,
-        _SVC,
-        _CWLO,
-        _PC,
-        _RARN,
-        _RO,
-        _SBM,
-        _SDD,
-        _SMC,
-        _BH,
-    ),
-    (
-        (lambda: schemas.SNOWFLAKE_ACCOUNT_URL, 0),
-        (lambda: schemas.SNOWFLAKE_USER, 0),
-        (lambda: schemas.SNOWFLAKE_DATABASE, 0),
-        (lambda: schemas.SNOWFLAKE_SCHEMA, 0),
-        (lambda: schemas.SNOWFLAKE_TABLE, 0),
-        (lambda: schemas.SNOWFLAKE_ROLE_CONFIGURATION, 0),
-        (lambda: schemas.SNOWFLAKE_DATA_LOADING_OPTION, 0),
-        (lambda: schemas.SNOWFLAKE_META_DATA_COLUMN_NAME, 0),
-        (lambda: schemas.SNOWFLAKE_CONTENT_COLUMN_NAME, 0),
-        (lambda: schemas.SNOWFLAKE_VPC_CONFIGURATION, 0),
-        (lambda: schemas.CLOUD_WATCH_LOGGING_OPTIONS, 0),
-        (lambda: schemas.PROCESSING_CONFIGURATION, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.SNOWFLAKE_RETRY_OPTIONS, 0),
-        (lambda: schemas.SNOWFLAKE_S3_BACKUP_MODE, 0),
-        (lambda: schemas.S3_DESTINATION_DESCRIPTION, 0),
-        (lambda: schemas.SECRETS_MANAGER_CONFIGURATION, 0),
-        (lambda: schemas.SNOWFLAKE_BUFFERING_HINTS, 0),
-    ),
-)
 
 SPLUNK_DESTINATION_DESCRIPTION: StaticSchema = (
     18,
@@ -270,7 +220,7 @@ DESTINATION_DESCRIPTION: StaticSchema = (
         (lambda: schemas.AMAZONOPENSEARCHSERVICE_DESTINATION_DESCRIPTION, 0),
         (SPLUNK_DESTINATION_DESCRIPTION, 0),
         (lambda: schemas.HTTP_ENDPOINT_DESTINATION_DESCRIPTION, 0),
-        (SNOWFLAKE_DESTINATION_DESCRIPTION, 0),
+        (lambda: schemas.SNOWFLAKE_DESTINATION_DESCRIPTION, 0),
         (lambda: schemas.AMAZON_OPEN_SEARCH_SERVERLESS_DESTINATION_DESCRIPTION, 0),
         (lambda: schemas.ICEBERG_DESTINATION_DESCRIPTION, 0),
     ),
@@ -984,9 +934,7 @@ FIREHOSE_20150804: StaticSchema = (
     n0,
     _F,
     {
-        _a: MappingProxyType({"name": "firehose"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Firehose",
                 "arnNamespace": "firehose",
@@ -995,6 +943,7 @@ FIREHOSE_20150804: StaticSchema = (
                 "endpointPrefix": "firehose",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType({"uri": "http://firehose.amazonaws.com/doc/2015-08-04"}),
     },
 )

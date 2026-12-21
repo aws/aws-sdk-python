@@ -11,7 +11,6 @@ n0 = "com.amazonaws.connecthealth"
 _sm = "smithy.api#input"
 _dI = "domainId"
 _smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sI = "subscriptionId"
 _sV = "smithy.api#enumValue"
 _a = "arn"
@@ -19,11 +18,9 @@ _st = "status"
 _cA = "createdAt"
 _smit = "smithy.api#output"
 _smithy = "smithy.api#http"
-_smithya = "smithy.api#sensitive"
 _me = "member"
 _n = "name"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _dIa = "datasetId"
 _t = "type"
 _ta = "tags"
@@ -61,8 +58,12 @@ _iDC = "inputDataConfig"
 _sQ = "smithy.api#httpQuery"
 _nT = "nextToken"
 _mR = "maxResults"
+_LDIi = "ListDomainsInput"
 _DSom = "DomainSummary"
 _DSLo = "DomainSummaryList"
+_LDOi = "ListDomainsOutput"
+_d = "domains"
+_LDi = "ListDomains"
 _LSI = "ListSubscriptionsInput"
 _SL = "SubscriptionList"
 _LSO = "ListSubscriptionsOutput"
@@ -106,7 +107,6 @@ _xamlc = "x-amzn-medscribe-language-code"
 _xamsr = "x-amzn-medscribe-sample-rate"
 _xamme = "x-amzn-medscribe-media-encoding"
 _iS = "inputStream"
-_sPm = "smithy.api#httpPayload"
 _RI = "RequestId"
 _MSCEe = "MedicalScribeChecklistEvent"
 _sVn = "snapshotVersion"
@@ -207,10 +207,36 @@ _tK = "tagKeys"
 _URO = "UntagResourceOutput"
 _UR = "UntagResource"
 _CH = "ConnectHealth"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-_smithyapic = "smithy.api#cors"
+
+LIST_DOMAINS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LDIi,
+    {_sm: None},
+    (_st, _mR, _nT),
+    ((lambda: schemas.DOMAIN_STATUS, {_sQ: _st}), (7, {_sQ: _mR}), (3, {_sQ: _nT})),
+)
+
+LIST_DOMAINS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LDOi,
+    {_smit: None},
+    (_d, _nT),
+    ((lambda: DOMAIN_SUMMARY_LIST, 1), (3, 0)),
+)
+
+LIST_DOMAINS: StaticOperationSchema = (
+    23,
+    n0,
+    _LDi,
+    {_smithy: MappingProxyType({"method": "GET", "uri": "/domain"})},
+    LIST_DOMAINS_INPUT,
+    LIST_DOMAINS_OUTPUT,
+    (),
+)
 
 DOMAIN_SUMMARY: StaticSchema = (
     18,
@@ -870,8 +896,7 @@ CONNECT_HEALTH: StaticSchema = (
     n0,
     _CH,
     {
-        _aw: MappingProxyType({"name": "health-agent"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "ConnectHealth",
                 "arnNamespace": "health-agent",
@@ -880,28 +905,5 @@ CONNECT_HEALTH: StaticSchema = (
             }
         ),
         _aJ: MappingProxyType({"http": ("h2", "http/1.1"), "eventStreamHttp": ("h2",)}),
-        _smithyapic: MappingProxyType(
-            {
-                "origin": "*",
-                "additionalAllowedHeaders": (
-                    "*",
-                    "content-type",
-                    "content-length",
-                    "authorization",
-                    "x-amz-date",
-                    "x-amz-security-token",
-                    "x-amz-content-sha256",
-                    "x-amz-user-agent",
-                    "x-api-key",
-                ),
-                "additionalExposedHeaders": (
-                    "x-amzn-errortype",
-                    "x-amzn-requestid",
-                    "x-amzn-trace-id",
-                    "Access-Control-Allow-Origin",
-                ),
-                "maxAge": 86400,
-            }
-        ),
     },
 )

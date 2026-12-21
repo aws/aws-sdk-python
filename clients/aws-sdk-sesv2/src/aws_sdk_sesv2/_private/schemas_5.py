@@ -32,10 +32,8 @@ _OPEN = "OPEN"
 _SD = "StartDate"
 _ED = "EndDate"
 _smithya = "smithy.api#default"
-_De = "Description"
 _MI = "MessageId"
 _JI = "JobId"
-_sL = "smithy.api#httpLabel"
 _TNo = "TopicName"
 _LUT = "LastUpdatedTimestamp"
 _CLN = "ContactListName"
@@ -53,12 +51,10 @@ _SSe = "SendingStatus"
 _TI = "TenantId"
 _TAe = "TenantArn"
 _CTr = "CreatedTimestamp"
-_RA = "ResourceArn"
 _sQ = "smithy.api#httpQuery"
 _ACTIVE = "ACTIVE"
 _DTRe = "DeliverabilityTestReports"
 _LOW = "LOW"
-_Ty = "Type"
 _EST = "ExportSourceType"
 _JS = "JobStatus"
 _PRC = "ProcessedRecordsCount"
@@ -227,8 +223,6 @@ _SPF = "SPF"
 _BIMI = "BIMI"
 _F_ = "FEEDBACK_3P"
 _IL_ = "IP_LISTING"
-_Rec = "Recommendation"
-_Im = "Impact"
 _LRO = "ListRecommendationsOutput"
 _cLRRo = "com.amazonaws.sesv2#ListRecommendationsResponse"
 _Reco = "Recommendations"
@@ -1220,22 +1214,5 @@ RECOMMENDATION_TYPE: StaticSchema = (
         (-1, {_sV: _BOUNCE}),
         (-1, {_sV: _F_}),
         (-1, {_sV: _IL_}),
-    ),
-)
-
-RECOMMENDATION: StaticSchema = (
-    18,
-    n0,
-    _Rec,
-    0,
-    (_RA, _Ty, _De, _S, _CTr, _LUT, _Im),
-    (
-        (lambda: schemas.AMAZON_RESOURCE_NAME, 0),
-        (RECOMMENDATION_TYPE, 0),
-        (RECOMMENDATION_DESCRIPTION, 0),
-        (RECOMMENDATION_STATUS, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (RECOMMENDATION_IMPACT, 0),
     ),
 )

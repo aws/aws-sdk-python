@@ -36,8 +36,6 @@ _St = "State"
 _st = "state"
 _CT = "CreationTime"
 _cT = "creationTime"
-_SIu = "SubnetId"
-_sI = "subnetId"
 _RIe = "ResourceId"
 _OIw = "OwnerId"
 _oI = "ownerId"
@@ -56,8 +54,6 @@ _dS = "dnsSupport"
 _SGRS = "SecurityGroupReferencingSupport"
 _sGRS = "securityGroupReferencingSupport"
 _dRr = "dryRun"
-_Ci = "Cidr"
-_ci = "cidr"
 _egr = "egress"
 _P = "Protocol"
 _pro = "protocol"
@@ -78,7 +74,6 @@ _Des = "Description"
 _desc = "description"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _FP = "FromPort"
 _fP = "fromPort"
@@ -86,8 +81,6 @@ _TP = "ToPort"
 _tP = "toPort"
 _SMta = "StateMessage"
 _sMta = "stateMessage"
-_RTes = "ReservationType"
-_rTe = "reservationType"
 _Ty = "Type"
 _DCB = "DestinationCidrBlock"
 _ty = "type"
@@ -108,15 +101,6 @@ _pAee = "peerAsn"
 _BSg = "BgpStatus"
 _bSg = "bgpStatus"
 _ing = "ingress"
-_CSCRI = "CreateSubnetCidrReservationInput"
-_cCSCRR = "com.amazonaws.ec2#CreateSubnetCidrReservationRequest"
-_SCRIu = "SubnetCidrReservationId"
-_SCRu = "SubnetCidrReservation"
-_sCRIu = "subnetCidrReservationId"
-_CSCRO = "CreateSubnetCidrReservationOutput"
-_cCSCRRo = "com.amazonaws.ec2#CreateSubnetCidrReservationResult"
-_sCRu = "subnetCidrReservation"
-_CSCR = "CreateSubnetCidrReservation"
 _TRI = "TaggableResourceId"
 _RILes = "ResourceIdList"
 _CTIr = "CreateTagsInput"
@@ -323,61 +307,18 @@ _CTGMDRO = "CreateTransitGatewayMulticastDomainRequestOptions"
 _ISg = "Igmpv2Support"
 _SSSt = "StaticSourcesSupport"
 _AASAu = "AutoAcceptSharedAssociations"
+_CTGMDI = "CreateTransitGatewayMulticastDomainInput"
+_cCTGMDR = "com.amazonaws.ec2#CreateTransitGatewayMulticastDomainRequest"
+_TGMDO = "TransitGatewayMulticastDomainOptions"
+_iSg = "igmpv2Support"
+_sSS = "staticSourcesSupport"
+_aASAu = "autoAcceptSharedAssociations"
+_TGMD = "TransitGatewayMulticastDomain"
+_CTGMDO = "CreateTransitGatewayMulticastDomainOutput"
+_cCTGMDRo = "com.amazonaws.ec2#CreateTransitGatewayMulticastDomainResult"
+_tGMD = "transitGatewayMulticastDomain"
+_CTGMD = "CreateTransitGatewayMulticastDomain"
 _TMFRIWR = "TrafficMirrorFilterRuleIdWithResolver"
-
-CREATE_SUBNET_CIDR_RESERVATION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CSCRI,
-    {_sSI: _cCSCRR, _sm: None},
-    (_SIu, _Ci, _RTes, _Des, _DR, _TSa),
-    (
-        (lambda: schemas.SUBNET_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, {_sO: None, _smi: None}),
-        (lambda: schemas.SUBNET_CIDR_RESERVATION_TYPE, {_sO: None, _smi: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
-    ),
-)
-
-CREATE_SUBNET_CIDR_RESERVATION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CSCRO,
-    {_sSI: _cCSCRRo, _smit: None},
-    (_SCRu,),
-    ((lambda: SUBNET_CIDR_RESERVATION, {_aQN: _SCRu, _sN: _sCRu}),),
-)
-
-CREATE_SUBNET_CIDR_RESERVATION: StaticOperationSchema = (
-    23,
-    n0,
-    _CSCR,
-    0,
-    CREATE_SUBNET_CIDR_RESERVATION_INPUT,
-    CREATE_SUBNET_CIDR_RESERVATION_OUTPUT,
-    (),
-)
-
-SUBNET_CIDR_RESERVATION_ID: StaticSchema = (3, n0, _SCRIu, 0)
-
-SUBNET_CIDR_RESERVATION: StaticSchema = (
-    18,
-    n0,
-    _SCRu,
-    0,
-    (_SCRIu, _SIu, _Ci, _RTes, _OIw, _Des, _Tag),
-    (
-        (SUBNET_CIDR_RESERVATION_ID, {_aQN: _SCRIu, _sN: _sCRIu}),
-        (lambda: schemas.SUBNET_ID, {_aQN: _SIu, _sN: _sI}),
-        (lambda: schemas.STRING, {_aQN: _Ci, _sN: _ci}),
-        (lambda: schemas.SUBNET_CIDR_RESERVATION_TYPE, {_aQN: _RTes, _sN: _rTe}),
-        (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (lambda: schemas.STRING, {_aQN: _Des, _sN: _desc}),
-        (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
-    ),
-)
 
 TAGGABLE_RESOURCE_ID: StaticSchema = (3, n0, _TRI, 0)
 
@@ -398,8 +339,8 @@ CREATE_TAGS_INPUT: StaticSchema = (
     (_DR, _Res, _Tag),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (RESOURCE_ID_LIST, {_sN: _RIe, _sO: None, _smi: None}),
-        (lambda: schemas.TAG_LIST, {_sN: _Ta, _sO: None, _smi: None}),
+        (RESOURCE_ID_LIST, {_sO: None, _sN: _RIe, _smi: None}),
+        (lambda: schemas.TAG_LIST, {_sO: None, _sN: _Ta, _smi: None}),
     ),
 )
 
@@ -1334,6 +1275,52 @@ CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS: StaticSchema = (
         (IGMPV2_SUPPORT_VALUE, 0),
         (STATIC_SOURCES_SUPPORT_VALUE, 0),
         (AUTO_ACCEPT_SHARED_ASSOCIATIONS_VALUE, 0),
+    ),
+)
+
+CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CTGMDI,
+    {_sSI: _cCTGMDR, _sm: None},
+    (_TGI, _O, _TSa, _DR),
+    (
+        (lambda: schemas.TRANSIT_GATEWAY_ID, {_sO: None, _smi: None}),
+        (CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_REQUEST_OPTIONS, 0),
+        (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CTGMDO,
+    {_sSI: _cCTGMDRo, _smit: None},
+    (_TGMD,),
+    ((lambda: schemas.TRANSIT_GATEWAY_MULTICAST_DOMAIN, {_aQN: _TGMD, _sN: _tGMD}),),
+)
+
+CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN: StaticOperationSchema = (
+    23,
+    n0,
+    _CTGMD,
+    0,
+    CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_INPUT,
+    CREATE_TRANSIT_GATEWAY_MULTICAST_DOMAIN_OUTPUT,
+    (),
+)
+
+TRANSIT_GATEWAY_MULTICAST_DOMAIN_OPTIONS: StaticSchema = (
+    18,
+    n0,
+    _TGMDO,
+    0,
+    (_ISg, _SSSt, _AASAu),
+    (
+        (IGMPV2_SUPPORT_VALUE, {_aQN: _ISg, _sN: _iSg}),
+        (STATIC_SOURCES_SUPPORT_VALUE, {_aQN: _SSSt, _sN: _sSS}),
+        (AUTO_ACCEPT_SHARED_ASSOCIATIONS_VALUE, {_aQN: _AASAu, _sN: _aASAu}),
     ),
 )
 

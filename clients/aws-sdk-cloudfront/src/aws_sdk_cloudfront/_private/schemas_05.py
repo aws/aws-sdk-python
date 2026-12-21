@@ -24,7 +24,6 @@ _LMT = "LastModifiedTime"
 _ET = "ETag"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#http"
@@ -229,7 +228,7 @@ CREATE_STREAMING_DISTRIBUTION_WITH_TAGS_INPUT: StaticSchema = (
     _CSDWTI,
     {_sSI: _cCSDWTR, _smit: None},
     (_SDCWT,),
-    ((STREAMING_DISTRIBUTION_CONFIG_WITH_TAGS, {_sN: _SDCWT, _smi: None, _sP: None}),),
+    ((STREAMING_DISTRIBUTION_CONFIG_WITH_TAGS, {_sN: _SDCWT, _sP: None, _smi: None}),),
 )
 
 CREATE_STREAMING_DISTRIBUTION_WITH_TAGS_OUTPUT: StaticSchema = (

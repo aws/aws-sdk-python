@@ -87,11 +87,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DELETE_DOMAIN_INPUT",
         "DELETE_DOMAIN_OUTPUT",
         "DELETE_DOMAIN",
+    ),
+    (
         "GET_DATASET_INPUT",
         "GET_DATASET_OUTPUT",
         "GET_DATASET",
-    ),
-    (
         "MEDICAL_CODING_DATASET_ARTIFACTS",
         "DATASET_ARTIFACTS",
         "GET_DOMAIN_INPUT",
@@ -158,11 +158,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "LIST_DATASETS",
         "DATASET_SUMMARY",
         "DATASET_SUMMARY_LIST",
+    ),
+    (
         "LIST_DOMAINS_INPUT",
         "LIST_DOMAINS_OUTPUT",
         "LIST_DOMAINS",
-    ),
-    (
         "DOMAIN_SUMMARY",
         "DOMAIN_SUMMARY_LIST",
         "LIST_SUBSCRIPTIONS_INPUT",

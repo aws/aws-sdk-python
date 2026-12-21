@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.backup"
-_s = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _AI = "AccountId"
@@ -19,7 +18,6 @@ _CRI = "CreatorRequestId"
 _BVN = "BackupVaultName"
 _smi = "smithy.api#input"
 _smit = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
@@ -35,6 +33,7 @@ _smithya = "smithy.api#default"
 _CD = "CreationDate"
 _St = "State"
 _IRA = "IamRoleArn"
+_RN = "ResourceName"
 _MC = "MessageCategory"
 _RTe = "ResourceTypes"
 _SE = "ScheduleExpression"
@@ -69,22 +68,20 @@ _TCN = "TieringConfigurationName"
 _TC = "TieringConfiguration"
 _TCA = "TieringConfigurationArn"
 _BVAI = "BackupVaultAccountId"
-_bVAI = "backupVaultAccountId"
 _DS = "DeploymentStatus"
 _LUT = "LastUpdateTime"
+_LBT = "LastBackupTime"
+_LBVA = "LastBackupVaultArn"
+_LRPA = "LastRecoveryPointArn"
 _ISn = "IndexStatus"
 _ISM = "IndexStatusMessage"
 _RJIe = "RestoreJobId"
 _SRAo = "SourceResourceArn"
 _CDan = "CancellationDate"
 _ICD = "IndexCreationDate"
-_GRPRMI = "GetRecoveryPointRestoreMetadataInput"
 _MK = "MetadataKey"
 _MV = "MetadataValue"
 _Me = "Metadata"
-_GRPRMO = "GetRecoveryPointRestoreMetadataOutput"
-_RM = "RestoreMetadata"
-_GRPRM = "GetRecoveryPointRestoreMetadata"
 _GRJMI = "GetRestoreJobMetadataInput"
 _GRJMO = "GetRestoreJobMetadataOutput"
 _GRJM = "GetRestoreJobMetadata"
@@ -219,59 +216,11 @@ _LLHO = "ListLegalHoldsOutput"
 _LHe = "LegalHolds"
 _LLH = "ListLegalHolds"
 _LPRI = "ListProtectedResourcesInput"
+_PR = "ProtectedResource"
+_PRL = "ProtectedResourcesList"
 _LPRO = "ListProtectedResourcesOutput"
 _Res = "Results"
 _LPR = "ListProtectedResources"
-
-GET_RECOVERY_POINT_RESTORE_METADATA_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GRPRMI,
-    {_smi: None},
-    (_BVN, _RPA, _BVAI),
-    (
-        (lambda: schemas.BACKUP_VAULT_NAME, 9),
-        (lambda: schemas.ARN, 9),
-        (lambda: schemas.ACCOUNT_ID, {_sQ: _bVAI}),
-    ),
-)
-
-GET_RECOVERY_POINT_RESTORE_METADATA_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GRPRMO,
-    {_smith: None},
-    (_BVA, _RPA, _RM, _RT),
-    (
-        (lambda: schemas.ARN, 0),
-        (lambda: schemas.ARN, 0),
-        (lambda: METADATA, 0),
-        (lambda: schemas.RESOURCE_TYPE, 0),
-    ),
-)
-
-GET_RECOVERY_POINT_RESTORE_METADATA: StaticOperationSchema = (
-    23,
-    n0,
-    _GRPRM,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "GET",
-                "uri": "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/restore-metadata",
-                "code": 200,
-            }
-        )
-    },
-    GET_RECOVERY_POINT_RESTORE_METADATA_INPUT,
-    GET_RECOVERY_POINT_RESTORE_METADATA_OUTPUT,
-    (
-        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
-        lambda: schemas.MISSING_PARAMETER_VALUE_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
-    ),
-)
 
 METADATA_KEY: StaticSchema = (3, n0, _MK, 0)
 
@@ -1324,7 +1273,7 @@ LIST_PROTECTED_RESOURCES_OUTPUT: StaticSchema = (
     _LPRO,
     {_smith: None},
     (_Res, _NT),
-    ((lambda: schemas.PROTECTED_RESOURCES_LIST, 0), (lambda: schemas.STRING, 0)),
+    ((lambda: PROTECTED_RESOURCES_LIST, 0), (lambda: schemas.STRING, 0)),
 )
 
 LIST_PROTECTED_RESOURCES: StaticOperationSchema = (
@@ -1338,4 +1287,29 @@ LIST_PROTECTED_RESOURCES: StaticOperationSchema = (
         lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
     ),
+)
+
+PROTECTED_RESOURCE: StaticSchema = (
+    18,
+    n0,
+    _PR,
+    0,
+    (_RA, _RT, _LBT, _RN, _LBVA, _LRPA),
+    (
+        (lambda: schemas.ARN, 0),
+        (lambda: schemas.RESOURCE_TYPE, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STRING, 0),
+        (lambda: schemas.ARN, 0),
+        (lambda: schemas.ARN, 0),
+    ),
+)
+
+PROTECTED_RESOURCES_LIST: StaticSchema = (
+    16,
+    n0,
+    _PRL,
+    0,
+    (_m,),
+    ((PROTECTED_RESOURCE, 0),),
 )

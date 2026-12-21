@@ -139,9 +139,9 @@ class ECRClient(AwsClient[ECRConfig]):
         image layer is skipped.
 
         Note:
-            This operation is used by the Amazon ECR proxy and is not generally used
-            by customers for pulling and pushing images. In most cases, you should
-            use the `docker` CLI to pull, tag, and push images.
+            This operation is used by the Amazon ECR proxy and is not generally
+            used by customers for pulling and pushing images. In most cases, you
+            should use the `docker` CLI to pull, tag, and push images.
 
         Args:
             plugins:
@@ -185,8 +185,8 @@ class ECRClient(AwsClient[ECRConfig]):
         Deletes a list of specified images within a repository. Images are
         specified with either an `imageTag` or `imageDigest`.
 
-        You can remove a tag from an image by specifying the image's tag in
-        your request. When you remove the last tag from an image, the image is
+        You can remove a tag from an image by specifying the image's tag in your
+        request. When you remove the last tag from an image, the image is
         deleted from your repository.
 
         You can completely delete an image (and all of its tags) by specifying
@@ -330,9 +330,9 @@ class ECRClient(AwsClient[ECRConfig]):
         each new image layer to verify that the upload has completed.
 
         Note:
-            This operation is used by the Amazon ECR proxy and is not generally used
-            by customers for pulling and pushing images. In most cases, you should
-            use the `docker` CLI to pull, tag, and push images.
+            This operation is used by the Amazon ECR proxy and is not generally
+            used by customers for pulling and pushing images. In most cases, you
+            should use the `docker` CLI to pull, tag, and push images.
 
         Args:
             plugins:
@@ -911,18 +911,19 @@ class ECRClient(AwsClient[ECRConfig]):
 
         Note:
             Starting with Docker version 1.9, the Docker client compresses image
-            layers before pushing them to a V2 Docker registry. The output of the
-            `docker images` command shows the uncompressed image size. Therefore,
-            Docker might return a larger image than the image shown in the Amazon
-            Web Services Management Console.
+            layers before pushing them to a V2 Docker registry. The output of
+            the `docker images` command shows the uncompressed image size.
+            Therefore, Docker might return a larger image than the image shown
+            in the Amazon Web Services Management Console.
+
         Warning:
             The new version of Amazon ECR *Basic Scanning* doesn't use the
             ImageDetail$imageScanFindingsSummary and ImageDetail$imageScanStatus
             attributes from the API response to return scan results. Use the
-            DescribeImageScanFindings API instead. For more information about Amazon
-            Web Services native basic scanning, see [Scan images for software
-            vulnerabilities in Amazon
-            ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html).
+            DescribeImageScanFindings API instead. For more information about
+            Amazon Web Services native basic scanning, see [Scan images for
+            software vulnerabilities in Amazon
+        ECR](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html).
 
         Args:
             plugins:
@@ -1412,8 +1413,8 @@ class ECRClient(AwsClient[ECRConfig]):
         operation.
 
         Note:
-            The per-image results are available only after the replication backfill
-            reaches a terminal status.
+            The per-image results are available only after the replication
+            backfill reaches a terminal status.
 
         Args:
             plugins:
@@ -1854,9 +1855,9 @@ class ECRClient(AwsClient[ECRConfig]):
         per image layer that is not already cached.
 
         Note:
-            This operation is used by the Amazon ECR proxy and is not generally used
-            by customers for pulling and pushing images. In most cases, you should
-            use the `docker` CLI to pull, tag, and push images.
+            This operation is used by the Amazon ECR proxy and is not generally
+            used by customers for pulling and pushing images. In most cases, you
+            should use the `docker` CLI to pull, tag, and push images.
 
         Args:
             plugins:
@@ -2308,9 +2309,9 @@ class ECRClient(AwsClient[ECRConfig]):
         API action.
 
         Note:
-            This operation is used by the Amazon ECR proxy and is not generally used
-            by customers for pulling and pushing images. In most cases, you should
-            use the `docker` CLI to pull, tag, and push images.
+            This operation is used by the Amazon ECR proxy and is not generally
+            used by customers for pulling and pushing images. In most cases, you
+            should use the `docker` CLI to pull, tag, and push images.
 
         Args:
             plugins:
@@ -2553,8 +2554,9 @@ class ECRClient(AwsClient[ECRConfig]):
         and progress.
 
         Note:
-            Replication backfills that have reached a terminal status are retained
-            for 90 days after they end, after which they are no longer returned.
+            Replication backfills that have reached a terminal status are
+            retained for 90 days after they end, after which they are no longer
+            returned.
 
         Args:
             plugins:
@@ -2754,9 +2756,9 @@ class ECRClient(AwsClient[ECRConfig]):
         the tags associated with the image.
 
         Note:
-            This operation is used by the Amazon ECR proxy and is not generally used
-            by customers for pulling and pushing images. In most cases, you should
-            use the `docker` CLI to pull, tag, and push images.
+            This operation is used by the Amazon ECR proxy and is not generally
+            used by customers for pulling and pushing images. In most cases, you
+            should use the `docker` CLI to pull, tag, and push images.
 
         Args:
             plugins:
@@ -2799,9 +2801,9 @@ class ECRClient(AwsClient[ECRConfig]):
     ) -> PutImageScanningConfigurationOutput:
         """
         Warning:
-            The `PutImageScanningConfiguration` API is being deprecated, in favor of
-            specifying the image scanning configuration at the registry level. For
-            more information, see PutRegistryScanningConfiguration.
+            The `PutImageScanningConfiguration` API is being deprecated, in
+            favor of specifying the image scanning configuration at the registry
+            level. For more information, see PutRegistryScanningConfiguration.
 
         Updates the image scanning configuration for the specified repository.
 
@@ -3037,10 +3039,10 @@ class ECRClient(AwsClient[ECRConfig]):
         replication](https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication-creation-templates.html#roles-creatingrole-user-console).
 
         Note:
-            When configuring cross-account replication, the destination account must
-            grant the source account permission to replicate. This permission is
-            controlled using a registry permissions policy. For more information,
-            see PutRegistryPolicy.
+            When configuring cross-account replication, the destination account
+            must grant the source account permission to replicate. This
+            permission is controlled using a registry permissions policy. For
+            more information, see PutRegistryPolicy.
 
         Args:
             plugins:
@@ -3090,9 +3092,10 @@ class ECRClient(AwsClient[ECRConfig]):
         in the *Amazon Elastic Container Registry User Guide*.
 
         Note:
-            To successfully generate a signature, the IAM principal pushing images
-            must have permission to sign payloads with the Amazon Web Services
-            Signer signing profile referenced in the signing configuration.
+            To successfully generate a signature, the IAM principal pushing
+            images must have permission to sign payloads with the Amazon Web
+            Services Signer signing profile referenced in the signing
+            configuration.
 
         Args:
             plugins:
@@ -3328,14 +3331,15 @@ class ECRClient(AwsClient[ECRConfig]):
         Note:
             The destination must already be configured in the registry's
             replication configuration.
+
         Note:
-            Only one replication backfill can be in progress for a given destination
-            Region at a time. Starting a replication backfill for a destination
-            Region that already has one in progress fails with a
-            `ReplicationBackfillInProgressException`. In addition, a registry can
-            have at most 10 replication backfills in progress at once. Starting a
-            replication backfill that would exceed this limit fails with a
-            `LimitExceededException`.
+            Only one replication backfill can be in progress for a given
+            destination Region at a time. Starting a replication backfill for a
+            destination Region that already has one in progress fails with a
+            `ReplicationBackfillInProgressException`. In addition, a registry
+            can have at most 10 replication backfills in progress at once.
+            Starting a replication backfill that would exceed this limit fails
+            with a `LimitExceededException`.
 
         Args:
             plugins:
@@ -3647,9 +3651,9 @@ class ECRClient(AwsClient[ECRConfig]):
         part.
 
         Note:
-            This operation is used by the Amazon ECR proxy and is not generally used
-            by customers for pulling and pushing images. In most cases, you should
-            use the `docker` CLI to pull, tag, and push images.
+            This operation is used by the Amazon ECR proxy and is not generally
+            used by customers for pulling and pushing images. In most cases, you
+            should use the `docker` CLI to pull, tag, and push images.
 
         Args:
             plugins:

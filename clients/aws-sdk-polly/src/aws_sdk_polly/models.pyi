@@ -14,6 +14,131 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccessDeniedException",
+    "AudioEvent",
+    "AudioFormat",
+    "CREATE_VOICE",
+    "CloseStreamEvent",
+    "ConflictException",
+    "CreateVoiceInput",
+    "CreateVoiceOutput",
+    "CustomVoiceLanguageCode",
+    "CustomerManagedEncryption",
+    "DELETE_LEXICON",
+    "DELETE_VOICE",
+    "DESCRIBE_VOICES",
+    "DeleteLexiconInput",
+    "DeleteLexiconOutput",
+    "DeleteVoiceInput",
+    "DeleteVoiceOutput",
+    "DescribeVoicesInput",
+    "DescribeVoicesOutput",
+    "Engine",
+    "EngineNotSupportedException",
+    "FlushStreamConfiguration",
+    "GET_LEXICON",
+    "GET_SPEECH_SYNTHESIS_TASK",
+    "GET_VOICE",
+    "Gender",
+    "GetLexiconInput",
+    "GetLexiconOutput",
+    "GetSpeechSynthesisTaskInput",
+    "GetSpeechSynthesisTaskOutput",
+    "GetVoiceInput",
+    "GetVoiceOutput",
+    "InvalidLexiconException",
+    "InvalidNextTokenException",
+    "InvalidS3BucketException",
+    "InvalidS3KeyException",
+    "InvalidSampleRateException",
+    "InvalidSnsTopicArnException",
+    "InvalidSsmlException",
+    "InvalidTagParameterException",
+    "InvalidTaskIdException",
+    "LIST_LEXICONS",
+    "LIST_SPEECH_SYNTHESIS_TASKS",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LanguageCode",
+    "LanguageNotSupportedException",
+    "Lexicon",
+    "LexiconAttributes",
+    "LexiconDescription",
+    "LexiconNotFoundException",
+    "LexiconSizeExceededException",
+    "ListLexiconsInput",
+    "ListLexiconsOutput",
+    "ListSpeechSynthesisTasksInput",
+    "ListSpeechSynthesisTasksOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "MarksNotSupportedForFormatException",
+    "MaxLexemeLengthExceededException",
+    "MaxLexiconsNumberExceededException",
+    "OutputFormat",
+    "PUT_LEXICON",
+    "PutLexiconInput",
+    "PutLexiconOutput",
+    "QuotaCode",
+    "Recording",
+    "RecordingData",
+    "ResourceNotFoundException",
+    "ResourceType",
+    "START_SPEECH_SYNTHESIS_STREAM",
+    "START_SPEECH_SYNTHESIS_TASK",
+    "SYNTHESIZE_SPEECH",
+    "ServiceCode",
+    "ServiceError",
+    "ServiceFailureException",
+    "ServiceQuotaExceededException",
+    "SpeechMarkType",
+    "SsmlMarksNotSupportedForTextTypeException",
+    "StartSpeechSynthesisStreamActionStream",
+    "StartSpeechSynthesisStreamActionStreamCloseStreamEvent",
+    "StartSpeechSynthesisStreamActionStreamTextEvent",
+    "StartSpeechSynthesisStreamActionStreamUnknown",
+    "StartSpeechSynthesisStreamEventStream",
+    "StartSpeechSynthesisStreamEventStreamAudioEvent",
+    "StartSpeechSynthesisStreamEventStreamServiceFailureException",
+    "StartSpeechSynthesisStreamEventStreamServiceQuotaExceededException",
+    "StartSpeechSynthesisStreamEventStreamStreamClosedEvent",
+    "StartSpeechSynthesisStreamEventStreamThrottlingException",
+    "StartSpeechSynthesisStreamEventStreamUnknown",
+    "StartSpeechSynthesisStreamEventStreamValidationException",
+    "StartSpeechSynthesisStreamInput",
+    "StartSpeechSynthesisStreamOutput",
+    "StartSpeechSynthesisTaskInput",
+    "StartSpeechSynthesisTaskOutput",
+    "StreamClosedEvent",
+    "SynthesisTask",
+    "SynthesisTaskNotFoundException",
+    "SynthesizeSpeechInput",
+    "SynthesizeSpeechOutput",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TaskStatus",
+    "TextEvent",
+    "TextLengthExceededException",
+    "TextType",
+    "ThrottlingException",
+    "ThrottlingReason",
+    "TooManyTagsException",
+    "UNTAG_RESOURCE",
+    "UnsupportedPlsAlphabetException",
+    "UnsupportedPlsLanguageException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "ValidationException",
+    "ValidationExceptionField",
+    "ValidationExceptionReason",
+    "Voice",
+    "VoiceCreationData",
+    "VoiceId",
+    "VoiceOrigin",
+    "VoiceStatus",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -72,8 +197,8 @@ class CloseStreamEvent(_SerdeShape):
 class ConflictException(ServiceError, _SerdeShape):
     """
     The request conflicts with the current state of the resource. For a
-    custom voice, the voice isn't in the status that the operation
-    requires. Check the status with `GetVoice`, and then try again.
+    custom voice, the voice isn't in the status that the operation requires.
+    Check the status with `GetVoice`, and then try again.
     """
 
     resource_id: str
@@ -108,14 +233,13 @@ class CreateVoiceInput(_SerdeShape):
     """
     Confirms the following two statements:
 
-    - \"I confirm that I have obtained all necessary consents required under
+    - "I confirm that I have obtained all necessary consents required under
       any applicable laws and regulations, including biometric privacy laws,
-      from the owner of this voice to clone these voice samples.\"
-
-    - \"I confirm that I will not use the generated content for any illegal,
+      from the owner of this voice to clone these voice samples."
+    - "I confirm that I will not use the generated content for any illegal,
       fraudulent, or harmful purpose and reaffirm my obligation to abide by
       the AWS Service Terms, Biometric Notice and Consent Terms, AWS
-      Responsible AI Policy, and AWS Acceptable Use Policy.\"
+      Responsible AI Policy, and AWS Acceptable Use Policy."
 
     You can read the [AWS Service
     Terms](https://aws.amazon.com/service-terms/), the [Biometric Notice and
@@ -174,14 +298,13 @@ class CreateVoiceInputDict(TypedDict, total=False):
     """
     Confirms the following two statements:
 
-    - \"I confirm that I have obtained all necessary consents required under
+    - "I confirm that I have obtained all necessary consents required under
       any applicable laws and regulations, including biometric privacy laws,
-      from the owner of this voice to clone these voice samples.\"
-
-    - \"I confirm that I will not use the generated content for any illegal,
+      from the owner of this voice to clone these voice samples."
+    - "I confirm that I will not use the generated content for any illegal,
       fraudulent, or harmful purpose and reaffirm my obligation to abide by
       the AWS Service Terms, Biometric Notice and Consent Terms, AWS
-      Responsible AI Policy, and AWS Acceptable Use Policy.\"
+      Responsible AI Policy, and AWS Acceptable Use Policy."
 
     You can read the [AWS Service
     Terms](https://aws.amazon.com/service-terms/), the [Biometric Notice and
@@ -567,8 +690,8 @@ class GetVoiceOutput(_SerdeShape):
 @dataclass(kw_only=True)
 class InvalidLexiconException(ServiceError, _SerdeShape):
     """
-    Amazon Polly can't find the specified lexicon. Verify that the
-    lexicon's name is spelled correctly, and then try again.
+    Amazon Polly can't find the specified lexicon. Verify that the lexicon's
+    name is spelled correctly, and then try again.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -669,8 +792,8 @@ class InvalidSsmlException(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidTagParameterException(ServiceError, _SerdeShape):
     """
-    The resource ARN or a tag in the request isn't valid. Specify the ARN
-    of a supported resource in the Amazon Web Services account and Region of
+    The resource ARN or a tag in the request isn't valid. Specify the ARN of
+    a supported resource in the Amazon Web Services account and Region of
     the request. Tag keys can have a maximum length of 128 characters, and
     tag values can have a maximum length of 256 characters. Correct the ARN
     or the tags, and then try again.
@@ -791,7 +914,7 @@ class LexiconAttributes(_SerdeShape):
     language_code: str | None = ...
     """
     Language code that the lexicon applies to. A lexicon with a language
-    code such as \"en\" would be applied to all English languages (en-GB,
+    code such as "en" would be applied to all English languages (en-GB,
     en-US, en-AUS, en-WLS, and so on.
     """
     last_modified: datetime | None = ...
@@ -815,9 +938,9 @@ class LexiconDescription(_SerdeShape):
 @dataclass(kw_only=True)
 class LexiconNotFoundException(ServiceError, _SerdeShape):
     """
-    Amazon Polly can't find the specified lexicon. This could be caused by
-    a lexicon that is missing, its name is misspelled or specifying a
-    lexicon that is in a different region.
+    Amazon Polly can't find the specified lexicon. This could be caused by a
+    lexicon that is missing, its name is misspelled or specifying a lexicon
+    that is in a different region.
 
     Verify that the lexicon exists, is in the region (see ListLexicons) and
     that you spelled its name is spelled correctly. Then try again.
@@ -1033,8 +1156,8 @@ class PutLexiconInput(_SerdeShape):
     organize it. Each tag consists of a key and an optional value, both of
     which you define. Tag keys can have a maximum character length of 128
     characters, and tag values can have a maximum length of 256 characters.
-    You can't replace the tags of an existing lexicon by overwriting it
-    with PutLexicon.
+    You can't replace the tags of an existing lexicon by overwriting it with
+    PutLexicon.
     """
 
 class PutLexiconInputDict(TypedDict, total=False):
@@ -1054,8 +1177,8 @@ class PutLexiconInputDict(TypedDict, total=False):
     organize it. Each tag consists of a key and an optional value, both of
     which you define. Tag keys can have a maximum character length of 128
     characters, and tag values can have a maximum length of 256 characters.
-    You can't replace the tags of an existing lexicon by overwriting it
-    with PutLexicon.
+    You can't replace the tags of an existing lexicon by overwriting it with
+    PutLexicon.
     """
 
 @dataclass(kw_only=True)
@@ -1149,9 +1272,9 @@ class RecordingDataDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class ResourceNotFoundException(ServiceError, _SerdeShape):
     """
-    Amazon Polly can't find the specified resource. Verify that the
-    resource exists in the Amazon Web Services account and Region of the
-    request and that its ARN or ID is spelled correctly, and then try again.
+    Amazon Polly can't find the specified resource. Verify that the resource
+    exists in the Amazon Web Services account and Region of the request and
+    that its ARN or ID is spelled correctly, and then try again.
     """
 
     resource_id: str
@@ -1458,18 +1581,18 @@ class StartSpeechSynthesisTaskInput(_SerdeShape):
     """
     The audio frequency specified in Hz.
 
-    The valid values for mp3 and ogg_vorbis are \"8000\", \"16000\",
-    \"22050\", and \"24000\". The default value for standard voices is
-    \"22050\". The default value for neural voices is \"24000\". The default
-    value for long-form voices is \"24000\". The default value for
-    generative voices is \"24000\".
+    The valid values for mp3 and ogg_vorbis are "8000", "16000", "22050",
+    and "24000". The default value for standard voices is "22050". The
+    default value for neural voices is "24000". The default value for
+    long-form voices is "24000". The default value for generative voices is
+    "24000".
 
-    Valid values for pcm are \"8000\" and \"16000\" The default value is
-    \"16000\".
+    Valid values for pcm are "8000" and "16000" The default value is
+    "16000".
 
-    Valid value for ogg_opus is \"48000\".
+    Valid value for ogg_opus is "48000".
 
-    Valid value for mu-law and a-law is \"8000\".
+    Valid value for mu-law and a-law is "8000".
     """
     sns_topic_arn: str | None = ...
     """
@@ -1538,18 +1661,18 @@ class StartSpeechSynthesisTaskInputDict(TypedDict, total=False):
     """
     The audio frequency specified in Hz.
 
-    The valid values for mp3 and ogg_vorbis are \"8000\", \"16000\",
-    \"22050\", and \"24000\". The default value for standard voices is
-    \"22050\". The default value for neural voices is \"24000\". The default
-    value for long-form voices is \"24000\". The default value for
-    generative voices is \"24000\".
+    The valid values for mp3 and ogg_vorbis are "8000", "16000", "22050",
+    and "24000". The default value for standard voices is "22050". The
+    default value for neural voices is "24000". The default value for
+    long-form voices is "24000". The default value for generative voices is
+    "24000".
 
-    Valid values for pcm are \"8000\" and \"16000\" The default value is
-    \"16000\".
+    Valid values for pcm are "8000" and "16000" The default value is
+    "16000".
 
-    Valid value for ogg_opus is \"48000\".
+    Valid value for ogg_opus is "48000".
 
-    Valid value for mu-law and a-law is \"8000\".
+    Valid value for mu-law and a-law is "8000".
     """
     sns_topic_arn: str | None
     """
@@ -1652,18 +1775,18 @@ class SynthesisTask(_SerdeShape):
     """
     The audio frequency specified in Hz.
 
-    The valid values for mp3 and ogg_vorbis are \"8000\", \"16000\",
-    \"22050\", and \"24000\". The default value for standard voices is
-    \"22050\". The default value for neural voices is \"24000\". The default
-    value for long-form voices is \"24000\". The default value for
-    generative voices is \"24000\".
+    The valid values for mp3 and ogg_vorbis are "8000", "16000", "22050",
+    and "24000". The default value for standard voices is "22050". The
+    default value for neural voices is "24000". The default value for
+    long-form voices is "24000". The default value for generative voices is
+    "24000".
 
-    Valid values for pcm are \"8000\" and \"16000\" The default value is
-    \"16000\".
+    Valid values for pcm are "8000" and "16000" The default value is
+    "16000".
 
-    Valid value for ogg_opus is \"48000\".
+    Valid value for ogg_opus is "48000".
 
-    Valid value for mu-law and a-law is \"8000\".
+    Valid value for mu-law and a-law is "8000".
     """
     speech_mark_types: list[str] | None = ...
     """The type of speech marks returned for the input text."""
@@ -1749,18 +1872,18 @@ class SynthesizeSpeechInput(_SerdeShape):
     """
     The audio frequency specified in Hz.
 
-    The valid values for mp3 and ogg_vorbis are \"8000\", \"16000\",
-    \"22050\", \"24000\", \"44100\" and \"48000\". The default value for
-    standard voices is \"22050\". The default value for neural voices is
-    \"24000\". The default value for long-form voices is \"24000\". The
-    default value for generative voices is \"24000\".
+    The valid values for mp3 and ogg_vorbis are "8000", "16000", "22050",
+    "24000", "44100" and "48000". The default value for standard voices is
+    "22050". The default value for neural voices is "24000". The default
+    value for long-form voices is "24000". The default value for generative
+    voices is "24000".
 
-    Valid values for pcm are \"8000\" and \"16000\" The default value is
-    \"16000\".
+    Valid values for pcm are "8000" and "16000" The default value is
+    "16000".
 
-    Valid value for ogg_opus is \"48000\".
+    Valid value for ogg_opus is "48000".
 
-    Valid value for mu-law and a-law is \"8000\".
+    Valid value for mu-law and a-law is "8000".
     """
     speech_mark_types: list[str] | None = ...
     """The type of speech marks returned for the input text."""
@@ -1833,18 +1956,18 @@ class SynthesizeSpeechInputDict(TypedDict, total=False):
     """
     The audio frequency specified in Hz.
 
-    The valid values for mp3 and ogg_vorbis are \"8000\", \"16000\",
-    \"22050\", \"24000\", \"44100\" and \"48000\". The default value for
-    standard voices is \"22050\". The default value for neural voices is
-    \"24000\". The default value for long-form voices is \"24000\". The
-    default value for generative voices is \"24000\".
+    The valid values for mp3 and ogg_vorbis are "8000", "16000", "22050",
+    "24000", "44100" and "48000". The default value for standard voices is
+    "22050". The default value for neural voices is "24000". The default
+    value for long-form voices is "24000". The default value for generative
+    voices is "24000".
 
-    Valid values for pcm are \"8000\" and \"16000\" The default value is
-    \"16000\".
+    Valid values for pcm are "8000" and "16000" The default value is
+    "16000".
 
-    Valid value for ogg_opus is \"48000\".
+    Valid value for ogg_opus is "48000".
 
-    Valid value for mu-law and a-law is \"8000\".
+    Valid value for mu-law and a-law is "8000".
     """
     speech_mark_types: Sequence[str] | None
     """The type of speech marks returned for the input text."""
@@ -1882,23 +2005,17 @@ class SynthesizeSpeechOutput(_SerdeShape):
 
     - If you request `mp3` as the `OutputFormat`, the `ContentType` returned
       is audio/mpeg.
-
     - If you request `ogg_vorbis` as the `OutputFormat`, the `ContentType`
       returned is audio/ogg.
-
     - If you request `ogg_opus` as the `OutputFormat`, the `ContentType`
       returned is audio/ogg.
-
     - If you request `pcm` as the `OutputFormat`, the `ContentType` returned
       is audio/pcm in a signed 16-bit, 1 channel (mono), little-endian
       format.
-
     - If you request `mu-law` as the `OutputFormat`, the `ContentType`
       returned is audio/mulaw.
-
     - If you request `a-law` as the `OutputFormat`, the `ContentType`
       returned is audio/alaw.
-
     - If you request `json` as the `OutputFormat`, the `ContentType`
       returned is application/x-json-stream.
     """
@@ -1984,7 +2101,7 @@ class TextEvent(_SerdeShape):
 @dataclass(kw_only=True)
 class TextLengthExceededException(ServiceError, _SerdeShape):
     """
-    The value of the \"Text\" parameter is longer than the accepted limits.
+    The value of the "Text" parameter is longer than the accepted limits.
     For the `SynthesizeSpeech` API, the limit for input text is a maximum of
     6000 characters total, of which no more than 3000 can be billed
     characters. For the `StartSpeechSynthesisTask` API, the maximum is

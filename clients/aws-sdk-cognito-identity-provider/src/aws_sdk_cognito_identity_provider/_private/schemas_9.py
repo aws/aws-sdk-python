@@ -21,7 +21,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _UPI = "UserPoolId"
 _smith = "smithy.api#output"
-_smithy = "smithy.api#sensitive"
 _CI = "ClientId"
 _U = "Username"
 _GN = "GroupName"
@@ -258,9 +257,8 @@ _VUAO = "VerifyUserAttributeOutput"
 _cVUARo = "com.amazonaws.cognitoidentityprovider#VerifyUserAttributeResponse"
 _VUA = "VerifyUserAttribute"
 _AWSCIPS = "AWSCognitoIdentityProviderService"
-_a = "aws.auth#sigv4"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
 _sN = "smithy.api#xmlNamespace"
 
 START_WEB_AUTHN_REGISTRATION_INPUT: StaticSchema = (
@@ -1313,9 +1311,7 @@ AWS_COGNITO_IDENTITY_PROVIDER_SERVICE: StaticSchema = (
     n0,
     _AWSCIPS,
     {
-        _a: MappingProxyType({"name": "cognito-idp"}),
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Cognito Identity Provider",
                 "arnNamespace": "cognito-idp",
@@ -1325,6 +1321,7 @@ AWS_COGNITO_IDENTITY_PROVIDER_SERVICE: StaticSchema = (
                 "endpointPrefix": "cognito-idp",
             }
         ),
+        _a_: None,
         _sN: MappingProxyType(
             {"uri": "http://cognito-idp.amazonaws.com/doc/2016-04-18/"}
         ),

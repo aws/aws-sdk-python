@@ -7,7 +7,6 @@ from . import schemas
 
 n0 = "com.amazonaws.bedrockagentruntime"
 _sV = "smithy.api#enumValue"
-_sm = "smithy.api#sensitive"
 _n = "name"
 _t = "type"
 _v = "value"
@@ -18,7 +17,6 @@ _te = "text"
 _met = "metadata"
 _STRING = "STRING"
 _BOOLEAN = "BOOLEAN"
-_smi = "smithy.api#required"
 _DENY = "DENY"
 _so = "source"
 _REPROMPT = "REPROMPT"
@@ -31,6 +29,13 @@ _DEFAULT = "DEFAULT"
 _bC = "byteContent"
 _tI = "traceId"
 _BLOCKED = "BLOCKED"
+_GCFT = "GuardrailContentFilterType"
+_INSULTS = "INSULTS"
+_HATE = "HATE"
+_SEXUAL = "SEXUAL"
+_VIOLENCE = "VIOLENCE"
+_MISCONDUCT = "MISCONDUCT"
+_PA = "PROMPT_ATTACK"
 _GCF = "GuardrailContentFilter"
 _con = "confidence"
 _GCFL = "GuardrailContentFilterList"
@@ -247,13 +252,22 @@ _rRep = "repromptResponse"
 _cIIO = "codeInterpreterInvocationOutput"
 _RSa = "RationaleString"
 _Ra = "Rationale"
-_OT = "OrchestrationTrace"
-_ra = "rationale"
-_iInv = "invocationInput"
-_ob = "observation"
-_mII = "modelInvocationInput"
-_mIO = "modelInvocationOutput"
-_OS = "OutputString"
+
+GUARDRAIL_CONTENT_FILTER_TYPE: StaticSchema = (
+    14,
+    n0,
+    _GCFT,
+    0,
+    (_INSULTS, _HATE, _SEXUAL, _VIOLENCE, _MISCONDUCT, _PA),
+    (
+        (-1, {_sV: _INSULTS}),
+        (-1, {_sV: _HATE}),
+        (-1, {_sV: _SEXUAL}),
+        (-1, {_sV: _VIOLENCE}),
+        (-1, {_sV: _MISCONDUCT}),
+        (-1, {_sV: _PA}),
+    ),
+)
 
 GUARDRAIL_CONTENT_FILTER: StaticSchema = (
     18,
@@ -262,7 +276,7 @@ GUARDRAIL_CONTENT_FILTER: StaticSchema = (
     4,
     (_t, _con, _ac),
     (
-        (lambda: schemas.GUARDRAIL_CONTENT_FILTER_TYPE, 0),
+        (GUARDRAIL_CONTENT_FILTER_TYPE, 0),
         (lambda: schemas.GUARDRAIL_CONTENT_FILTER_CONFIDENCE, 0),
         (lambda: schemas.GUARDRAIL_CONTENT_POLICY_ACTION, 0),
     ),
@@ -1013,20 +1027,3 @@ RATIONALE: StaticSchema = (
     (_tI, _te),
     ((lambda: schemas.TRACE_ID, 0), (RATIONALE_STRING, 0)),
 )
-
-ORCHESTRATION_TRACE: StaticSchema = (
-    19,
-    n0,
-    _OT,
-    4,
-    (_ra, _iInv, _ob, _mII, _mIO),
-    (
-        (RATIONALE, 0),
-        (INVOCATION_INPUT, 0),
-        (OBSERVATION, 0),
-        (MODEL_INVOCATION_INPUT, 0),
-        (ORCHESTRATION_MODEL_INVOCATION_OUTPUT, 0),
-    ),
-)
-
-OUTPUT_STRING: StaticSchema = (3, n0, _OS, 4)

@@ -11,7 +11,6 @@ n0 = "com.amazonaws.networkfirewall"
 _TGAI = "TransitGatewayAttachmentId"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _TGAS = "TransitGatewayAttachmentStatus"
 _sV = "smithy.api#enumValue"
 _smi = "smithy.api#output"
@@ -310,14 +309,9 @@ FIREWALL_POLICY_V2_RESPONSE: StaticSchema = (
     ),
 )
 
-TCP_FLAG_FIELD: StaticSchema = (
-    18,
-    n0,
-    _TCPFF,
-    0,
-    (_Fl, _Ma),
-    ((lambda: schemas.FLAGS, 1), (lambda: schemas.FLAGS, 0)),
-)
+FLAGS: StaticSchema = (16, n0, _Fl, 0, (_m,), ((lambda: schemas.TCP_FLAG, 0),))
+
+TCP_FLAG_FIELD: StaticSchema = (18, n0, _TCPFF, 0, (_Fl, _Ma), ((FLAGS, 1), (FLAGS, 0)))
 
 TCP_FLAGS: StaticSchema = (16, n0, _TCPFl, 0, (_m,), ((TCP_FLAG_FIELD, 0),))
 

@@ -92,10 +92,9 @@ class AccountDetails(_SerdeShape):
     The type of email your account is sending. The mail type can be one of
     the following:
 
-    - `MARKETING` -- Most of your sending traffic is to keep your customers
+    - `MARKETING` – Most of your sending traffic is to keep your customers
       informed of your latest offering.
-
-    - `TRANSACTIONAL` -- Most of your sending traffic is to communicate
+    - `TRANSACTIONAL` – Most of your sending traffic is to communicate
       during a transaction with a customer.
     """
     website_url: str | None = ...
@@ -386,45 +385,36 @@ class BatchGetMetricDataQuery(_SerdeShape):
     """
     The queried metric. This can be one of the following:
 
-    - `SEND` -- Emails sent eligible for tracking in the VDM dashboard. This
+    - `SEND` – Emails sent eligible for tracking in the VDM dashboard. This
       excludes emails sent to the mailbox simulator and emails addressed to
       more than one recipient.
-
-    - `COMPLAINT` -- Complaints received for your account. This excludes
+    - `COMPLAINT` – Complaints received for your account. This excludes
       complaints from the mailbox simulator, those originating from your
       account-level suppression list (if enabled), and those for emails
       addressed to more than one recipient
-
-    - `PERMANENT_BOUNCE` -- Permanent bounces - i.e. feedback received for
+    - `PERMANENT_BOUNCE` – Permanent bounces - i.e. feedback received for
       emails sent to non-existent mailboxes. Excludes bounces from the
       mailbox simulator, those originating from your account-level
       suppression list (if enabled), and those for emails addressed to more
       than one recipient.
-
-    - `TRANSIENT_BOUNCE` -- Transient bounces - i.e. feedback received for
+    - `TRANSIENT_BOUNCE` – Transient bounces - i.e. feedback received for
       delivery failures excluding issues with non-existent mailboxes.
       Excludes bounces from the mailbox simulator, and those for emails
       addressed to more than one recipient.
-
-    - `OPEN` -- Unique open events for emails including open trackers.
+    - `OPEN` – Unique open events for emails including open trackers.
       Excludes opens for emails addressed to more than one recipient.
-
-    - `CLICK` -- Unique click events for emails including wrapped links.
+    - `CLICK` – Unique click events for emails including wrapped links.
       Excludes clicks for emails addressed to more than one recipient.
-
-    - `DELIVERY` -- Successful deliveries for email sending attempts.
+    - `DELIVERY` – Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator and for emails addressed
       to more than one recipient.
-
-    - `DELIVERY_OPEN` -- Successful deliveries for email sending attempts.
+    - `DELIVERY_OPEN` – Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without open trackers.
-
-    - `DELIVERY_CLICK` -- Successful deliveries for email sending attempts.
+    - `DELIVERY_CLICK` – Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without click trackers.
-
-    - `DELIVERY_COMPLAINT` -- Successful deliveries for email sending
+    - `DELIVERY_COMPLAINT` – Successful deliveries for email sending
       attempts. Excludes deliveries to the mailbox simulator, for emails
       addressed to more than one recipient, and emails addressed to
       recipients hosted by ISPs with which Amazon SES does not have a
@@ -451,45 +441,36 @@ class BatchGetMetricDataQueryDict(TypedDict, total=False):
     """
     The queried metric. This can be one of the following:
 
-    - `SEND` -- Emails sent eligible for tracking in the VDM dashboard. This
+    - `SEND` – Emails sent eligible for tracking in the VDM dashboard. This
       excludes emails sent to the mailbox simulator and emails addressed to
       more than one recipient.
-
-    - `COMPLAINT` -- Complaints received for your account. This excludes
+    - `COMPLAINT` – Complaints received for your account. This excludes
       complaints from the mailbox simulator, those originating from your
       account-level suppression list (if enabled), and those for emails
       addressed to more than one recipient
-
-    - `PERMANENT_BOUNCE` -- Permanent bounces - i.e. feedback received for
+    - `PERMANENT_BOUNCE` – Permanent bounces - i.e. feedback received for
       emails sent to non-existent mailboxes. Excludes bounces from the
       mailbox simulator, those originating from your account-level
       suppression list (if enabled), and those for emails addressed to more
       than one recipient.
-
-    - `TRANSIENT_BOUNCE` -- Transient bounces - i.e. feedback received for
+    - `TRANSIENT_BOUNCE` – Transient bounces - i.e. feedback received for
       delivery failures excluding issues with non-existent mailboxes.
       Excludes bounces from the mailbox simulator, and those for emails
       addressed to more than one recipient.
-
-    - `OPEN` -- Unique open events for emails including open trackers.
+    - `OPEN` – Unique open events for emails including open trackers.
       Excludes opens for emails addressed to more than one recipient.
-
-    - `CLICK` -- Unique click events for emails including wrapped links.
+    - `CLICK` – Unique click events for emails including wrapped links.
       Excludes clicks for emails addressed to more than one recipient.
-
-    - `DELIVERY` -- Successful deliveries for email sending attempts.
+    - `DELIVERY` – Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator and for emails addressed
       to more than one recipient.
-
-    - `DELIVERY_OPEN` -- Successful deliveries for email sending attempts.
+    - `DELIVERY_OPEN` – Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without open trackers.
-
-    - `DELIVERY_CLICK` -- Successful deliveries for email sending attempts.
+    - `DELIVERY_CLICK` – Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without click trackers.
-
-    - `DELIVERY_COMPLAINT` -- Successful deliveries for email sending
+    - `DELIVERY_COMPLAINT` – Successful deliveries for email sending
       attempts. Excludes deliveries to the mailbox simulator, for emails
       addressed to more than one recipient, and emails addressed to
       recipients hosted by ISPs with which Amazon SES does not have a
@@ -546,8 +527,8 @@ class Body(_SerdeShape):
     text: Content | None = ...
     """
     An object that represents the version of the message that is displayed
-    in email clients that don't support HTML, or clients where the
-    recipient has disabled HTML rendering.
+    in email clients that don't support HTML, or clients where the recipient
+    has disabled HTML rendering.
     """
     html: Content | None = ...
     """
@@ -562,8 +543,8 @@ class BodyDict(TypedDict, total=False):
     text: Content | ContentDict | None
     """
     An object that represents the version of the message that is displayed
-    in email clients that don't support HTML, or clients where the
-    recipient has disabled HTML rendering.
+    in email clients that don't support HTML, or clients where the recipient
+    has disabled HTML rendering.
     """
     html: Content | ContentDict | None
     """
@@ -624,12 +605,12 @@ class BulkEmailEntry(_SerdeShape):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        local part of a destination email address (the part of the email address
-        that precedes the @ sign) may only contain [7-bit ASCII
-        characters](https://en.wikipedia.org/wiki/Email_address#Local-part). If
-        the domain part of an address (the part after the @ sign) contains
-        non-ASCII characters, they must be encoded using Punycode, as described
-        in [RFC3492](https://tools.ietf.org/html/rfc3492.html).
+        local part of a destination email address (the part of the email
+        address that precedes the @ sign) may only contain [7-bit ASCII
+        characters](https://en.wikipedia.org/wiki/Email_address#Local-part).
+        If the domain part of an address (the part after the @ sign)
+        contains non-ASCII characters, they must be encoded using Punycode,
+        as described in [RFC3492](https://tools.ietf.org/html/rfc3492.html).
     """
     replacement_tags: list[MessageTag] | None = ...
     """
@@ -646,19 +627,17 @@ class BulkEmailEntry(_SerdeShape):
     type.
 
     - Headers Not Present in `BulkEmailEntry`: If a header is specified in
-      [`Template`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Template.html)
+    [`Template`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Template.html)
       but not in `BulkEmailEntry`, the header from `Template` will be added
       to the outgoing email.
 
     - Headers Present in `BulkEmailEntry`: If a header is specified in
       `BulkEmailEntry`, it takes precedence over any header of the same name
       specified in
-      [`Template`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Template.html)
-      :
+    [`Template`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Template.html):
 
       - If the header is also defined within `Template`, the value from
         `BulkEmailEntry` will replace the header's value in the email.
-
       - If the header is not defined within `Template`, it will simply be
         added to the email as specified in `BulkEmailEntry`.
     """
@@ -674,12 +653,12 @@ class BulkEmailEntryDict(TypedDict, total=False):
     Note:
         Amazon SES does not support the SMTPUTF8 extension, as described in
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
-        local part of a destination email address (the part of the email address
-        that precedes the @ sign) may only contain [7-bit ASCII
-        characters](https://en.wikipedia.org/wiki/Email_address#Local-part). If
-        the domain part of an address (the part after the @ sign) contains
-        non-ASCII characters, they must be encoded using Punycode, as described
-        in [RFC3492](https://tools.ietf.org/html/rfc3492.html).
+        local part of a destination email address (the part of the email
+        address that precedes the @ sign) may only contain [7-bit ASCII
+        characters](https://en.wikipedia.org/wiki/Email_address#Local-part).
+        If the domain part of an address (the part after the @ sign)
+        contains non-ASCII characters, they must be encoded using Punycode,
+        as described in [RFC3492](https://tools.ietf.org/html/rfc3492.html).
     """
     replacement_tags: Sequence[MessageTag | MessageTagDict] | None
     """
@@ -698,19 +677,17 @@ class BulkEmailEntryDict(TypedDict, total=False):
     type.
 
     - Headers Not Present in `BulkEmailEntry`: If a header is specified in
-      [`Template`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Template.html)
+    [`Template`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Template.html)
       but not in `BulkEmailEntry`, the header from `Template` will be added
       to the outgoing email.
 
     - Headers Present in `BulkEmailEntry`: If a header is specified in
       `BulkEmailEntry`, it takes precedence over any header of the same name
       specified in
-      [`Template`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Template.html)
-      :
+    [`Template`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Template.html):
 
       - If the header is also defined within `Template`, the value from
         `BulkEmailEntry` will replace the header's value in the email.
-
       - If the header is not defined within `Template`, it will simply be
         added to the email as specified in `BulkEmailEntry`.
     """
@@ -728,51 +705,38 @@ class BulkEmailEntryResult(_SerdeShape):
 
     Possible values for this parameter include:
 
-    - `SUCCESS` -- Amazon SES accepted the message, and will attempt to
+    - `SUCCESS` – Amazon SES accepted the message, and will attempt to
       deliver it to the recipients.
-
-    - `MESSAGE_REJECTED` -- The message was rejected because it contained a
+    - `MESSAGE_REJECTED` – The message was rejected because it contained a
       virus.
-
-    - `MAIL_FROM_DOMAIN_NOT_VERIFIED` -- The sender's email address or
-      domain was not verified.
-
-    - `CONFIGURATION_SET_NOT_FOUND` -- The configuration set you specified
+    - `MAIL_FROM_DOMAIN_NOT_VERIFIED` – The sender's email address or domain
+      was not verified.
+    - `CONFIGURATION_SET_NOT_FOUND` – The configuration set you specified
       does not exist.
-
-    - `TEMPLATE_NOT_FOUND` -- The template you specified does not exist.
-
-    - `ACCOUNT_SUSPENDED` -- Your account has been shut down because of
+    - `TEMPLATE_NOT_FOUND` – The template you specified does not exist.
+    - `ACCOUNT_SUSPENDED` – Your account has been shut down because of
       issues related to your email sending practices.
-
-    - `ACCOUNT_THROTTLED` -- The number of emails you can send has been
+    - `ACCOUNT_THROTTLED` – The number of emails you can send has been
       reduced because your account has exceeded its allocated sending limit.
-
-    - `ACCOUNT_DAILY_QUOTA_EXCEEDED` -- You have reached or exceeded the
+    - `ACCOUNT_DAILY_QUOTA_EXCEEDED` – You have reached or exceeded the
       maximum number of emails you can send from your account in a 24-hour
       period.
-
-    - `INVALID_SENDING_POOL_NAME` -- The configuration set you specified
+    - `INVALID_SENDING_POOL_NAME` – The configuration set you specified
       refers to an IP pool that does not exist.
-
-    - `ACCOUNT_SENDING_PAUSED` -- Email sending for the Amazon SES account
+    - `ACCOUNT_SENDING_PAUSED` – Email sending for the Amazon SES account
       was disabled using the
-      [PutAccountSendingAttributes](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutAccountSendingAttributes.html)
+    [PutAccountSendingAttributes](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutAccountSendingAttributes.html)
       operation.
-
-    - `CONFIGURATION_SET_SENDING_PAUSED` -- Email sending for this
+    - `CONFIGURATION_SET_SENDING_PAUSED` – Email sending for this
       configuration set was disabled using the
-      [PutConfigurationSetSendingOptions](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutConfigurationSetSendingOptions.html)
+    [PutConfigurationSetSendingOptions](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutConfigurationSetSendingOptions.html)
       operation.
-
-    - `INVALID_PARAMETER` -- One or more of the parameters you specified
-      when calling this operation was invalid. See the error message for
+    - `INVALID_PARAMETER` – One or more of the parameters you specified when
+      calling this operation was invalid. See the error message for
       additional information.
-
-    - `TRANSIENT_FAILURE` -- Amazon SES was unable to process your request
+    - `TRANSIENT_FAILURE` – Amazon SES was unable to process your request
       because of a temporary issue.
-
-    - `FAILED` -- Amazon SES was unable to process your request. See the
+    - `FAILED` – Amazon SES was unable to process your request. See the
       error message for additional information.
     """
     error: str | None = ...
@@ -869,9 +833,8 @@ class CloudWatchDimensionConfiguration(_SerdeShape):
     The name of an Amazon CloudWatch dimension associated with an email
     sending metric. The name has to meet the following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 255 characters.
     """
     dimension_value_source: str
@@ -886,12 +849,11 @@ class CloudWatchDimensionConfiguration(_SerdeShape):
     default_dimension_value: str
     """
     The default value of the dimension that is published to Amazon
-    CloudWatch if you don't provide the value of the dimension when you
-    send an email. This value has to meet the following criteria:
+    CloudWatch if you don't provide the value of the dimension when you send
+    an email. This value has to meet the following criteria:
 
-    - Can only contain ASCII letters (a--z, A--Z), numbers (0--9),
-      underscores (_), or dashes (-), at signs (@), and periods (.).
-
+    - Can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores
+      (_), or dashes (-), at signs (@), and periods (.).
     - It can contain no more than 255 characters.
     """
 
@@ -903,9 +865,8 @@ class CloudWatchDimensionConfigurationDict(TypedDict, total=False):
     The name of an Amazon CloudWatch dimension associated with an email
     sending metric. The name has to meet the following criteria:
 
-    - It can only contain ASCII letters (a--z, A--Z), numbers (0--9),
+    - It can only contain ASCII letters (a–z, A–Z), numbers (0–9),
       underscores (_), or dashes (-).
-
     - It can contain no more than 255 characters.
     """
     dimension_value_source: Required[str]
@@ -920,12 +881,11 @@ class CloudWatchDimensionConfigurationDict(TypedDict, total=False):
     default_dimension_value: Required[str]
     """
     The default value of the dimension that is published to Amazon
-    CloudWatch if you don't provide the value of the dimension when you
-    send an email. This value has to meet the following criteria:
+    CloudWatch if you don't provide the value of the dimension when you send
+    an email. This value has to meet the following criteria:
 
-    - Can only contain ASCII letters (a--z, A--Z), numbers (0--9),
-      underscores (_), or dashes (-), at signs (@), and periods (.).
-
+    - Can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores
+      (_), or dashes (-), at signs (@), and periods (.).
     - It can contain no more than 255 characters.
     """
 
@@ -936,8 +896,8 @@ class Complaint(_SerdeShape):
     complaint_sub_type: str | None = ...
     """
     Can either be `null` or `OnAccountSuppressionList`. If the value is
-    `OnAccountSuppressionList`, SES accepted the message, but didn't
-    attempt to send it because it was on the account-level suppression list.
+    `OnAccountSuppressionList`, SES accepted the message, but didn't attempt
+    to send it because it was on the account-level suppression list.
     """
     complaint_feedback_type: str | None = ...
     """
@@ -991,7 +951,7 @@ class ConfigurationSetFilterKey(UnknownEnumMixin, StrEnum):
     The filter key to use when listing configuration sets. This can be one
     of the following:
 
-    - `CONFIGURATION_SET_NAME_CONTAINS` -- Filter by a substring of the
+    - `CONFIGURATION_SET_NAME_CONTAINS` – Filter by a substring of the
       configuration set name.
     """
 
@@ -1056,7 +1016,6 @@ class ContactListDestination(_SerdeShape):
 
     - PUT: add the addresses to the contact list. If the record already
       exists, it will override it with the new value.
-
     - DELETE: remove the addresses from the contact list.
     """
 
@@ -1072,7 +1031,6 @@ class ContactListDestinationDict(TypedDict, total=False):
 
     - PUT: add the addresses to the contact list. If the record already
       exists, it will override it with the new value.
-
     - DELETE: remove the addresses from the contact list.
     """
 
@@ -1924,13 +1882,10 @@ class CreateMultiRegionEndpointOutput(_SerdeShape):
     A status of the multi-region endpoint (global-endpoint) right after the
     create request.
 
-    - `CREATING` -- The resource is being provisioned.
-
-    - `READY` -- The resource is ready to use.
-
-    - `FAILED` -- The resource failed to be provisioned.
-
-    - `DELETING` -- The resource is being deleted as requested.
+    - `CREATING` – The resource is being provisioned.
+    - `READY` – The resource is ready to use.
+    - `FAILED` – The resource failed to be provisioned.
+    - `DELETING` – The resource is being deleted as requested.
     """
     endpoint_id: str | None = ...
     """The ID of the multi-region endpoint (global-endpoint)."""
@@ -2122,9 +2077,8 @@ class DashboardAttributes(_SerdeShape):
     Specifies the status of your VDM engagement metrics collection. Can be
     one of the following:
 
-    - `ENABLED` -- Amazon SES enables engagement metrics for your account.
-
-    - `DISABLED` -- Amazon SES disables engagement metrics for your account.
+    - `ENABLED` – Amazon SES enables engagement metrics for your account.
+    - `DISABLED` – Amazon SES disables engagement metrics for your account.
     """
 
 class DashboardAttributesDict(TypedDict, total=False):
@@ -2135,9 +2089,8 @@ class DashboardAttributesDict(TypedDict, total=False):
     Specifies the status of your VDM engagement metrics collection. Can be
     one of the following:
 
-    - `ENABLED` -- Amazon SES enables engagement metrics for your account.
-
-    - `DISABLED` -- Amazon SES disables engagement metrics for your account.
+    - `ENABLED` – Amazon SES enables engagement metrics for your account.
+    - `DISABLED` – Amazon SES disables engagement metrics for your account.
     """
 
 @dataclass(kw_only=True)
@@ -2152,10 +2105,9 @@ class DashboardOptions(_SerdeShape):
     Specifies the status of your VDM engagement metrics collection. Can be
     one of the following:
 
-    - `ENABLED` -- Amazon SES enables engagement metrics for the
+    - `ENABLED` – Amazon SES enables engagement metrics for the
       configuration set.
-
-    - `DISABLED` -- Amazon SES disables engagement metrics for the
+    - `DISABLED` – Amazon SES disables engagement metrics for the
       configuration set.
     """
 
@@ -2167,10 +2119,9 @@ class DashboardOptionsDict(TypedDict, total=False):
     Specifies the status of your VDM engagement metrics collection. Can be
     one of the following:
 
-    - `ENABLED` -- Amazon SES enables engagement metrics for the
+    - `ENABLED` – Amazon SES enables engagement metrics for the
       configuration set.
-
-    - `DISABLED` -- Amazon SES disables engagement metrics for the
+    - `DISABLED` – Amazon SES disables engagement metrics for the
       configuration set.
     """
 
@@ -2178,9 +2129,8 @@ class DataFormat(UnknownEnumMixin, StrEnum):
     """
     The data format of a file, can be one of the following:
 
-    - `CSV` -- A comma-separated values file.
-
-    - `JSON` -- A JSON file.
+    - `CSV` – A comma-separated values file.
+    - `JSON` – A JSON file.
     """
 
     CSV = "CSV"
@@ -2205,13 +2155,11 @@ class DedicatedIp(_SerdeShape):
     The warm-up status of a dedicated IP address. The status can have one of
     the following values:
 
-    - `IN_PROGRESS` -- The IP address isn't ready to use because the
+    - `IN_PROGRESS` – The IP address isn't ready to use because the
       dedicated IP warm-up process is ongoing.
-
-    - `DONE` -- The dedicated IP warm-up process is complete, and the IP
+    - `DONE` – The dedicated IP warm-up process is complete, and the IP
       address is ready to use.
-
-    - `NOT_APPLICABLE` -- The warm-up status doesn't apply to this IP
+    - `NOT_APPLICABLE` – The warm-up status doesn't apply to this IP
       address. This status is used for IP addresses in managed dedicated IP
       pools, where Amazon SES automatically handles the warm-up process.
     """
@@ -2219,11 +2167,10 @@ class DedicatedIp(_SerdeShape):
     """
     Indicates the progress of your dedicated IP warm-up:
 
-    - `0-100` -- For standard dedicated IP addresses, this shows the warm-up
+    - `0-100` – For standard dedicated IP addresses, this shows the warm-up
       completion percentage. A value of 100 means the IP address is fully
       warmed up and ready for use.
-
-    - `-1` -- Appears for IP addresses in managed dedicated pools where
+    - `-1` – Appears for IP addresses in managed dedicated pools where
       Amazon SES automatically handles the warm-up process, making the
       percentage not applicable.
     """
@@ -2243,19 +2190,17 @@ class DedicatedIpPool(_SerdeShape):
     """
     The type of the dedicated IP pool.
 
-    - `STANDARD` -- A dedicated IP pool where you can control which IPs are
+    - `STANDARD` – A dedicated IP pool where you can control which IPs are
       part of the pool.
-
-    - `MANAGED` -- A dedicated IP pool where the reputation and number of
-      IPs are automatically managed by Amazon SES.
+    - `MANAGED` – A dedicated IP pool where the reputation and number of IPs
+      are automatically managed by Amazon SES.
     """
 
 @dataclass(kw_only=True)
 class DefaultSigningScheme(_SerdeShape):
     """
-    Specifies the default signing scheme, in which Amazon SES API v2
-    doesn't apply S/MIME signing to messages sent with the configuration
-    set.
+    Specifies the default signing scheme, in which Amazon SES API v2 doesn't
+    apply S/MIME signing to messages sent with the configuration set.
     """
 
 class DefaultSigningSchemeDict(TypedDict, total=False):
@@ -2587,13 +2532,10 @@ class DeleteMultiRegionEndpointOutput(_SerdeShape):
     A status of the multi-region endpoint (global-endpoint) right after the
     delete request.
 
-    - `CREATING` -- The resource is being provisioned.
-
-    - `READY` -- The resource is ready to use.
-
-    - `FAILED` -- The resource failed to be provisioned.
-
-    - `DELETING` -- The resource is being deleted as requested.
+    - `CREATING` – The resource is being provisioned.
+    - `READY` – The resource is ready to use.
+    - `FAILED` – The resource failed to be provisioned.
+    - `DELETING` – The resource is being deleted as requested.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2791,12 +2733,11 @@ class DeliveryAttributes(_SerdeShape):
     Amazon Web Services Region. This mode applies to email that you send
     from shared IP addresses. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
 
     Accounts that start sending in a Region on or after the launch of Global
@@ -2808,25 +2749,20 @@ class DeliveryEventType(UnknownEnumMixin, StrEnum):
     The type of delivery events:
 
     - `SEND` - The send request was successful and SES will attempt to
-      deliver the message to the recipient's mail server. (If account-level
+      deliver the message to the recipient’s mail server. (If account-level
       or global suppression is being used, SES will still count it as a
       send, but delivery is suppressed.)
-
     - `DELIVERY` - SES successfully delivered the email to the recipient's
       mail server. Excludes deliveries to the mailbox simulator and emails
       addressed to more than one recipient.
-
     - `TRANSIENT_BOUNCE` - Feedback received for delivery failures excluding
       issues with non-existent mailboxes. Excludes bounces from the mailbox
       simulator, and those from emails addressed to more than one recipient.
-
     - `PERMANENT_BOUNCE` - Feedback received for emails sent to non-existent
       mailboxes. Excludes bounces from the mailbox simulator, those
       originating from your account-level suppression list (if enabled), and
       those from emails addressed to more than one recipient.
-
     - `UNDETERMINED_BOUNCE` - SES was unable to determine the bounce reason.
-
     - `COMPLAINT` - Complaint received for the email. This excludes
       complaints from the mailbox simulator, those originating from your
       account-level suppression list (if enabled), and those from emails
@@ -2870,19 +2806,17 @@ class DeliveryOptions(_SerdeShape):
     configuration set from shared IP addresses. This setting overrides the
     shared pool delivery mode of your account. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
-
-    - `ACCOUNT` -- The configuration set uses the shared pool delivery mode
+    - `ACCOUNT` – The configuration set uses the shared pool delivery mode
       of your account.
 
-    If you don't specify a value, the configuration set uses the shared
-    pool delivery mode of your account.
+    If you don't specify a value, the configuration set uses the shared pool
+    delivery mode of your account.
     """
 
 class DeliveryOptionsDict(TypedDict, total=False):
@@ -2914,19 +2848,17 @@ class DeliveryOptionsDict(TypedDict, total=False):
     configuration set from shared IP addresses. This setting overrides the
     shared pool delivery mode of your account. Can be one of the following:
 
-    - `GLOBAL` -- Amazon SES delivers from your sending Region first and,
+    - `GLOBAL` – Amazon SES delivers from your sending Region first and,
       when it improves your deliverability, also uses Amazon SES shared IP
       addresses with established sending history in other Amazon Web
       Services Regions within the same Amazon Web Services partition.
-
-    - `REGIONAL` -- Amazon SES delivers your email only from shared IP
+    - `REGIONAL` – Amazon SES delivers your email only from shared IP
       addresses in your sending Region.
-
-    - `ACCOUNT` -- The configuration set uses the shared pool delivery mode
+    - `ACCOUNT` – The configuration set uses the shared pool delivery mode
       of your account.
 
-    If you don't specify a value, the configuration set uses the shared
-    pool delivery mode of your account.
+    If you don't specify a value, the configuration set uses the shared pool
+    delivery mode of your account.
     """
 
 @dataclass(kw_only=True)
@@ -2939,25 +2871,25 @@ class Destination(_SerdeShape):
         [RFC6531](https://tools.ietf.org/html/rfc6531). For this reason, the
         *local part* of a destination email address (the part of the email
         address that precedes the @ sign) may only contain [7-bit ASCII
-        characters](https://en.wikipedia.org/wiki/Email_address#Local-part). If
-        the *domain part* of an address (the part after the @ sign) contains
-        non-ASCII characters, they must be encoded using Punycode, as described
-        in [RFC3492](https://tools.ietf.org/html/rfc3492.html).
+        characters](https://en.wikipedia.org/wiki/Email_address#Local-part).
+        If the *domain part* of an address (the part after the @ sign)
+        contains non-ASCII characters, they must be encoded using Punycode,
+        as described in [RFC3492](https://tools.ietf.org/html/rfc3492.html).
     """
 
     to_addresses: list[str] | None = ...
     """
-    An array that contains the email addresses of the \"To\" recipients for
+    An array that contains the email addresses of the "To" recipients for
     the email.
     """
     cc_addresses: list[str] | None = ...
     """
-    An array that contains the email addresses of the \"CC\" (carbon copy)
+    An array that contains the email addresses of the "CC" (carbon copy)
     recipients for the email.
     """
     bcc_addresses: list[str] | None = ...
     """
-    An array that contains the email addresses of the \"BCC\" (blind carbon
+    An array that contains the email addresses of the "BCC" (blind carbon
     copy) recipients for the email.
     """
 
@@ -2966,17 +2898,17 @@ class DestinationDict(TypedDict, total=False):
 
     to_addresses: Sequence[str] | None
     """
-    An array that contains the email addresses of the \"To\" recipients for
+    An array that contains the email addresses of the "To" recipients for
     the email.
     """
     cc_addresses: Sequence[str] | None
     """
-    An array that contains the email addresses of the \"CC\" (carbon copy)
+    An array that contains the email addresses of the "CC" (carbon copy)
     recipients for the email.
     """
     bcc_addresses: Sequence[str] | None
     """
-    An array that contains the email addresses of the \"BCC\" (blind carbon
+    An array that contains the email addresses of the "BCC" (blind carbon
     copy) recipients for the email.
     """
 
@@ -3089,20 +3021,16 @@ class DkimAttributes(_SerdeShape):
     records in the DNS records for the domain. The status can be one of the
     following:
 
-    - `PENDING` -- The verification process was initiated, but Amazon SES
+    - `PENDING` – The verification process was initiated, but Amazon SES
       hasn't yet detected the DKIM records in the DNS configuration for the
       domain.
-
-    - `SUCCESS` -- The verification process completed successfully.
-
-    - `FAILED` -- The verification process failed. This typically occurs
-      when Amazon SES fails to find the DKIM records in the DNS
-      configuration of the domain.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue is preventing Amazon SES from
+    - `SUCCESS` – The verification process completed successfully.
+    - `FAILED` – The verification process failed. This typically occurs when
+      Amazon SES fails to find the DKIM records in the DNS configuration of
+      the domain.
+    - `TEMPORARY_FAILURE` – A temporary issue is preventing Amazon SES from
       determining the DKIM authentication status of the domain.
-
-    - `NOT_STARTED` -- The DKIM verification process hasn't been initiated
+    - `NOT_STARTED` – The DKIM verification process hasn't been initiated
       for the domain.
     """
     tokens: list[str] | None = ...
@@ -3133,39 +3061,39 @@ class DkimAttributes(_SerdeShape):
     When configuring DKIM for your domain, create CNAME records in your DNS
     that point to the selectors in this hosted zone. For example:
 
-    ` selector1._domainkey.yourdomain.com CNAME selector1.``<signinghostedzone>`{=html}` `
+    ` selector1._domainkey.yourdomain.com CNAME
+    selector1.<SigningHostedZone> `
 
-    ` selector2._domainkey.yourdomain.com CNAME selector2.``<signinghostedzone>`{=html}` `
+    ` selector2._domainkey.yourdomain.com CNAME
+    selector2.<SigningHostedZone> `
 
-    ` selector3._domainkey.yourdomain.com CNAME selector3.``<signinghostedzone>`{=html}` `
+    ` selector3._domainkey.yourdomain.com CNAME
+    selector3.<SigningHostedZone> `
     """
     signing_attributes_origin: str | None = ...
     """
     A string that indicates how DKIM was configured for the identity. These
     are the possible values:
 
-    - `AWS_SES` -- Indicates that DKIM was configured for the identity by
+    - `AWS_SES` – Indicates that DKIM was configured for the identity by
       using [Easy
-      DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
-
-    - `EXTERNAL` -- Indicates that DKIM was configured for the identity by
+    DKIM](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/easy-dkim.html).
+    - `EXTERNAL` – Indicates that DKIM was configured for the identity by
       using Bring Your Own DKIM (BYODKIM).
-
-    - `AWS_SES_``<region>`{=html} -- Indicates that DKIM was configured for
-      the identity by replicating the signing attributes of a parent
-      identity in another Amazon Web Services Region, using [Deterministic
-      Easy-DKIM
-      (DEED)](https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-deed.html).
-      `<region>`{=html} is the Amazon Web Services Region of the parent
-      identity, in uppercase with each hyphen replaced by an underscore.
-      Amazon SES uses this format for every Amazon Web Services Region in
-      which it supports DEED. For example, a parent identity in `us-east-1`
-      is reported as `AWS_SES_US_EAST_1`.
+    - `AWS_SES_<REGION>` – Indicates that DKIM was configured for the
+      identity by replicating the signing attributes of a parent identity in
+      another Amazon Web Services Region, using [Deterministic Easy-DKIM
+    (DEED)](https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-deed.html).
+      `<REGION>` is the Amazon Web Services Region of the parent identity,
+      in uppercase with each hyphen replaced by an underscore. Amazon SES
+      uses this format for every Amazon Web Services Region in which it
+      supports DEED. For example, a parent identity in `us-east-1` is
+      reported as `AWS_SES_US_EAST_1`.
     """
     next_signing_key_length: str | None = ...
     """
-    [Easy DKIM] The key length of the future DKIM key pair to be
-    generated. This can be changed at most once per day.
+    [Easy DKIM] The key length of the future DKIM key pair to be generated.
+    This can be changed at most once per day.
     """
     current_signing_key_length: str | None = ...
     """[Easy DKIM] The key length of the DKIM key pair in use."""
@@ -3181,8 +3109,8 @@ class DkimSigningAttributes(_SerdeShape):
 
     domain_signing_selector: str | None = ...
     """
-    [Bring Your Own DKIM] A string that's used to identify a public key
-    in the DNS configuration for a domain.
+    [Bring Your Own DKIM] A string that's used to identify a public key in
+    the DNS configuration for a domain.
     """
     domain_signing_private_key: str | None = ...
     """
@@ -3194,43 +3122,43 @@ class DkimSigningAttributes(_SerdeShape):
     """
     next_signing_key_length: str | None = ...
     """
-    [Easy DKIM] The key length of the future DKIM key pair to be
-    generated. This can be changed at most once per day.
+    [Easy DKIM] The key length of the future DKIM key pair to be generated.
+    This can be changed at most once per day.
     """
     domain_signing_attributes_origin: str | None = ...
     """
     The attribute to use for configuring DKIM for the identity depends on
     the operation:
 
-    1.  For `PutEmailIdentityDkimSigningAttributes`:
+    1. For `PutEmailIdentityDkimSigningAttributes`:
 
-        - None of the values are allowed - use the
-          [`SigningAttributesOrigin`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutEmailIdentityDkimSigningAttributes.html#SES-PutEmailIdentityDkimSigningAttributes-request-SigningAttributesOrigin)
-          parameter instead
+       - None of the values are allowed - use the
+    [`SigningAttributesOrigin`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutEmailIdentityDkimSigningAttributes.html#SES-PutEmailIdentityDkimSigningAttributes-request-SigningAttributesOrigin)
+         parameter instead
 
-    2.  For `CreateEmailIdentity` when replicating a parent identity's DKIM
-        configuration:
+    2. For `CreateEmailIdentity` when replicating a parent identity's DKIM
+       configuration:
 
-        - Allowed values: All values except `AWS_SES` and `EXTERNAL`
+       - Allowed values: All values except `AWS_SES` and `EXTERNAL`
 
-    - `AWS_SES` -- Configure DKIM for the identity by using Easy DKIM.
+    - `AWS_SES` – Configure DKIM for the identity by using Easy DKIM.
 
-    - `EXTERNAL` -- Configure DKIM for the identity by using Bring Your Own
+    - `EXTERNAL` – Configure DKIM for the identity by using Bring Your Own
       DKIM (BYODKIM).
 
-    - `AWS_SES_``<region>`{=html} -- Configure DKIM for the identity by
-      replicating the signing attributes of a parent identity in another
-      Amazon Web Services Region, using [Deterministic Easy-DKIM
-      (DEED)](https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-deed.html).
-      Replace `<region>`{=html} with the Amazon Web Services Region of the
-      parent identity, in uppercase with each hyphen replaced by an
-      underscore. You can specify any Amazon Web Services Region in which
-      Amazon SES supports DEED. For example, to replicate from a parent
-      identity in `us-east-1`, specify `AWS_SES_US_EAST_1`.
+    - `AWS_SES_<REGION>` – Configure DKIM for the identity by replicating
+      the signing attributes of a parent identity in another Amazon Web
+      Services Region, using [Deterministic Easy-DKIM
+    (DEED)](https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-deed.html).
+      Replace `<REGION>` with the Amazon Web Services Region of the parent
+      identity, in uppercase with each hyphen replaced by an underscore. You
+      can specify any Amazon Web Services Region in which Amazon SES
+      supports DEED. For example, to replicate from a parent identity in
+      `us-east-1`, specify `AWS_SES_US_EAST_1`.
 
       Note:
-        The parent identity must already exist in the specified Amazon Web
-        Services Region and have Easy DKIM configured.
+          The parent identity must already exist in the specified Amazon Web
+          Services Region and have Easy DKIM configured.
     """
 
 class DkimSigningAttributesDict(TypedDict, total=False):
@@ -3238,8 +3166,8 @@ class DkimSigningAttributesDict(TypedDict, total=False):
 
     domain_signing_selector: str | None
     """
-    [Bring Your Own DKIM] A string that's used to identify a public key
-    in the DNS configuration for a domain.
+    [Bring Your Own DKIM] A string that's used to identify a public key in
+    the DNS configuration for a domain.
     """
     domain_signing_private_key: str | None
     """
@@ -3251,43 +3179,43 @@ class DkimSigningAttributesDict(TypedDict, total=False):
     """
     next_signing_key_length: str | None
     """
-    [Easy DKIM] The key length of the future DKIM key pair to be
-    generated. This can be changed at most once per day.
+    [Easy DKIM] The key length of the future DKIM key pair to be generated.
+    This can be changed at most once per day.
     """
     domain_signing_attributes_origin: str | None
     """
     The attribute to use for configuring DKIM for the identity depends on
     the operation:
 
-    1.  For `PutEmailIdentityDkimSigningAttributes`:
+    1. For `PutEmailIdentityDkimSigningAttributes`:
 
-        - None of the values are allowed - use the
-          [`SigningAttributesOrigin`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutEmailIdentityDkimSigningAttributes.html#SES-PutEmailIdentityDkimSigningAttributes-request-SigningAttributesOrigin)
-          parameter instead
+       - None of the values are allowed - use the
+    [`SigningAttributesOrigin`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutEmailIdentityDkimSigningAttributes.html#SES-PutEmailIdentityDkimSigningAttributes-request-SigningAttributesOrigin)
+         parameter instead
 
-    2.  For `CreateEmailIdentity` when replicating a parent identity's DKIM
-        configuration:
+    2. For `CreateEmailIdentity` when replicating a parent identity's DKIM
+       configuration:
 
-        - Allowed values: All values except `AWS_SES` and `EXTERNAL`
+       - Allowed values: All values except `AWS_SES` and `EXTERNAL`
 
-    - `AWS_SES` -- Configure DKIM for the identity by using Easy DKIM.
+    - `AWS_SES` – Configure DKIM for the identity by using Easy DKIM.
 
-    - `EXTERNAL` -- Configure DKIM for the identity by using Bring Your Own
+    - `EXTERNAL` – Configure DKIM for the identity by using Bring Your Own
       DKIM (BYODKIM).
 
-    - `AWS_SES_``<region>`{=html} -- Configure DKIM for the identity by
-      replicating the signing attributes of a parent identity in another
-      Amazon Web Services Region, using [Deterministic Easy-DKIM
-      (DEED)](https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-deed.html).
-      Replace `<region>`{=html} with the Amazon Web Services Region of the
-      parent identity, in uppercase with each hyphen replaced by an
-      underscore. You can specify any Amazon Web Services Region in which
-      Amazon SES supports DEED. For example, to replicate from a parent
-      identity in `us-east-1`, specify `AWS_SES_US_EAST_1`.
+    - `AWS_SES_<REGION>` – Configure DKIM for the identity by replicating
+      the signing attributes of a parent identity in another Amazon Web
+      Services Region, using [Deterministic Easy-DKIM
+    (DEED)](https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-deed.html).
+      Replace `<REGION>` with the Amazon Web Services Region of the parent
+      identity, in uppercase with each hyphen replaced by an underscore. You
+      can specify any Amazon Web Services Region in which Amazon SES
+      supports DEED. For example, to replicate from a parent identity in
+      `us-east-1`, specify `AWS_SES_US_EAST_1`.
 
       Note:
-        The parent identity must already exist in the specified Amazon Web
-        Services Region and have Easy DKIM configured.
+          The parent identity must already exist in the specified Amazon Web
+          Services Region and have Easy DKIM configured.
     """
 
 class DkimSigningAttributesOrigin(UnknownEnumMixin, StrEnum):
@@ -3332,20 +3260,16 @@ class DkimStatus(UnknownEnumMixin, StrEnum):
     The DKIM authentication status of the identity. The status can be one of
     the following:
 
-    - `PENDING` -- The verification process was initiated, but Amazon SES
+    - `PENDING` – The verification process was initiated, but Amazon SES
       hasn't yet detected the DKIM records in the DNS configuration for the
       domain.
-
-    - `SUCCESS` -- The verification process completed successfully.
-
-    - `FAILED` -- The verification process failed. This typically occurs
-      when Amazon SES fails to find the DKIM records in the DNS
-      configuration of the domain.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue is preventing Amazon SES from
+    - `SUCCESS` – The verification process completed successfully.
+    - `FAILED` – The verification process failed. This typically occurs when
+      Amazon SES fails to find the DKIM records in the DNS configuration of
+      the domain.
+    - `TEMPORARY_FAILURE` – A temporary issue is preventing Amazon SES from
       determining the DKIM authentication status of the domain.
-
-    - `NOT_STARTED` -- The DKIM verification process hasn't been initiated
+    - `NOT_STARTED` – The DKIM verification process hasn't been initiated
       for the domain.
     """
 
@@ -3393,7 +3317,7 @@ class DomainDeliverabilityCampaign(_SerdeShape):
     to deliver an email message.
     """
     inbox_count: int | None = ...
-    """The number of email messages that were delivered to recipients' inboxes."""
+    """The number of email messages that were delivered to recipients’ inboxes."""
     spam_count: int | None = ...
     """
     The number of email messages that were delivered to recipients' spam or
@@ -3436,7 +3360,7 @@ class DomainDeliverabilityTrackingOption(_SerdeShape):
 
     domain: str | None = ...
     """
-    A verified domain that's associated with your Amazon Web Services
+    A verified domain that’s associated with your Amazon Web Services
     account and currently has an active Deliverability dashboard
     subscription.
     """
@@ -3453,7 +3377,7 @@ class DomainDeliverabilityTrackingOptionDict(TypedDict, total=False):
 
     domain: str | None
     """
-    A verified domain that's associated with your Amazon Web Services
+    A verified domain that’s associated with your Amazon Web Services
     account and currently has an active Deliverability dashboard
     subscription.
     """
@@ -3507,10 +3431,8 @@ class EmailAddressInsightsConfidenceVerdict(UnknownEnumMixin, StrEnum):
     - `LOW` - Weak or no indication of the speciﬁc check (e.g., LOW for
       IsRoleAddress means the email is less likely to be a role-based
       address).
-
     - `MEDIUM` - Moderate indication of the speciﬁc check (e.g., MEDIUM for
       IsDisposable means the email might be a disposable address).
-
     - `HIGH` - Strong indication of the speciﬁc check (e.g., HIGH for
       IsRandomInput means the email is very likely randomly generated).
     """
@@ -3581,24 +3503,18 @@ class EmailContent(_SerdeShape):
 
     - The message has to contain a header and a body, separated by one blank
       line.
-
     - All of the required header fields must be present in the message.
-
     - Each part of a multipart MIME message must be formatted properly.
-
     - If you include attachments, they must be in a file format that the
       Amazon SES API v2 supports.
-
     - The raw data of the message needs to base64-encoded if you are
       accessing Amazon SES directly through the HTTPS interface. If you are
       accessing Amazon SES using an Amazon Web Services SDK, the SDK takes
       care of the base 64-encoding for you.
-
     - If any of the MIME parts in your message contain content that is
       outside of the 7-bit ASCII character range, you should encode that
       content to ensure that recipients' email clients render the message
       properly.
-
     - The length of any single line of text in the message can't exceed
       1,000 characters. This restriction is defined in [RFC
       5321](https://tools.ietf.org/html/rfc5321).
@@ -3620,24 +3536,18 @@ class EmailContentDict(TypedDict, total=False):
 
     - The message has to contain a header and a body, separated by one blank
       line.
-
     - All of the required header fields must be present in the message.
-
     - Each part of a multipart MIME message must be formatted properly.
-
     - If you include attachments, they must be in a file format that the
       Amazon SES API v2 supports.
-
     - The raw data of the message needs to base64-encoded if you are
       accessing Amazon SES directly through the HTTPS interface. If you are
       accessing Amazon SES using an Amazon Web Services SDK, the SDK takes
       care of the base 64-encoding for you.
-
     - If any of the MIME parts in your message contain content that is
       outside of the 7-bit ASCII character range, you should encode that
       content to ensure that recipients' email clients render the message
       properly.
-
     - The length of any single line of text in the message can't exceed
       1,000 characters. This restriction is defined in [RFC
       5321](https://tools.ietf.org/html/rfc5321).
@@ -3704,7 +3614,6 @@ class EngagementEventType(UnknownEnumMixin, StrEnum):
 
     - `OPEN` - Open event for emails including open trackers. Excludes opens
       for emails addressed to more than one recipient.
-
     - `CLICK` - Click event for emails including wrapped links. Excludes
       clicks for emails addressed to more than one recipient.
     """
@@ -3765,46 +3674,37 @@ class EventDestination(_SerdeShape):
     destinations.
 
     - `SEND` - The send request was successful and SES will attempt to
-      deliver the message to the recipient's mail server. (If account-level
+      deliver the message to the recipient’s mail server. (If account-level
       or global suppression is being used, SES will still count it as a
       send, but delivery is suppressed.)
-
     - `REJECT` - SES accepted the email, but determined that it contained a
-      virus and didn't attempt to deliver it to the recipient's mail server.
-
+      virus and didn’t attempt to deliver it to the recipient’s mail server.
     - `BOUNCE` - (*Hard bounce*) The recipient's mail server permanently
       rejected the email. (*Soft bounces* are only included when SES fails
       to deliver the email after retrying for a period of time.)
-
-    - `COMPLAINT` - The email was successfully delivered to the recipient's
+    - `COMPLAINT` - The email was successfully delivered to the recipient’s
       mail server, but the recipient marked it as spam.
-
     - `DELIVERY` - SES successfully delivered the email to the recipient's
       mail server.
-
     - `OPEN` - The recipient received the message and opened it in their
       email client.
-
     - `CLICK` - The recipient clicked one or more links in the email.
-
     - `RENDERING_FAILURE` - The email wasn't sent because of a template
       rendering issue. This event type can occur when template data is
       missing, or when there is a mismatch between template parameters and
       data. (This event type only occurs when you send email using the
-      [`SendEmail`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html)
+    [`SendEmail`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html)
       or
-      [`SendBulkEmail`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendBulkEmail.html)
+    [`SendBulkEmail`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendBulkEmail.html)
       API operations.)
-
-    - `DELIVERY_DELAY` - The email couldn't be delivered to the recipient's
+    - `DELIVERY_DELAY` - The email couldn't be delivered to the recipient’s
       mail server because a temporary issue occurred. Delivery delays can
       occur, for example, when the recipient's inbox is full, or when the
       receiving email server experiences a transient issue.
-
     - `SUBSCRIPTION` - The email was successfully delivered, but the
       recipient updated their subscription preferences by clicking on an
       *unsubscribe* link as part of your [subscription
-      management](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html).
+    management](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html).
     """
     kinesis_firehose_destination: KinesisFirehoseDestination | None = ...
     """
@@ -4026,10 +3926,9 @@ class ExportDestination(_SerdeShape):
 
     When you create an export job, specify only `DataFormat`. SES writes the
     export file to a location that it manages. After the job completes, call
-    `GetExportJob` and use the `S3Url` that's returned to download the
-    file. To store a copy in your own Amazon S3 bucket, upload the
-    downloaded file to your bucket. Do not include `S3Url` in the
-    `CreateExportJob` request.
+    `GetExportJob` and use the `S3Url` that's returned to download the file.
+    To store a copy in your own Amazon S3 bucket, upload the downloaded file
+    to your bucket. Do not include `S3Url` in the `CreateExportJob` request.
     """
 
     data_format: str
@@ -4038,7 +3937,6 @@ class ExportDestination(_SerdeShape):
     following:
 
     - `CSV` - A comma-separated values file.
-
     - `JSON` - A Json file.
     """
     s3_url: str | None = ...
@@ -4061,7 +3959,6 @@ class ExportDestinationDict(TypedDict, total=False):
     following:
 
     - `CSV` - A comma-separated values file.
-
     - `JSON` - A Json file.
     """
     s3_url: str | None
@@ -4104,41 +4001,32 @@ class ExportMetric(_SerdeShape):
     - `SEND` - Emails sent eligible for tracking in the VDM dashboard. This
       excludes emails sent to the mailbox simulator and emails addressed to
       more than one recipient.
-
     - `COMPLAINT` - Complaints received for your account. This excludes
       complaints from the mailbox simulator, those originating from your
       account-level suppression list (if enabled), and those for emails
       addressed to more than one recipient
-
     - `PERMANENT_BOUNCE` - Permanent bounces - i.e., feedback received for
       emails sent to non-existent mailboxes. Excludes bounces from the
       mailbox simulator, those originating from your account-level
       suppression list (if enabled), and those for emails addressed to more
       than one recipient.
-
     - `TRANSIENT_BOUNCE` - Transient bounces - i.e., feedback received for
       delivery failures excluding issues with non-existent mailboxes.
       Excludes bounces from the mailbox simulator, and those for emails
       addressed to more than one recipient.
-
     - `OPEN` - Unique open events for emails including open trackers.
       Excludes opens for emails addressed to more than one recipient.
-
     - `CLICK` - Unique click events for emails including wrapped links.
       Excludes clicks for emails addressed to more than one recipient.
-
     - `DELIVERY` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator and for emails addressed
       to more than one recipient.
-
     - `DELIVERY_OPEN` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without open trackers.
-
     - `DELIVERY_CLICK` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without click trackers.
-
     - `DELIVERY_COMPLAINT` - Successful deliveries for email sending
       attempts. Excludes deliveries to the mailbox simulator, for emails
       addressed to more than one recipient, and emails addressed to
@@ -4150,7 +4038,6 @@ class ExportMetric(_SerdeShape):
     The aggregation to apply to a metric, can be one of the following:
 
     - `VOLUME` - The volume of events for this metric.
-
     - `RATE` - The rate for this metric relative to the `SEND` metric
       volume.
     """
@@ -4165,41 +4052,32 @@ class ExportMetricDict(TypedDict, total=False):
     - `SEND` - Emails sent eligible for tracking in the VDM dashboard. This
       excludes emails sent to the mailbox simulator and emails addressed to
       more than one recipient.
-
     - `COMPLAINT` - Complaints received for your account. This excludes
       complaints from the mailbox simulator, those originating from your
       account-level suppression list (if enabled), and those for emails
       addressed to more than one recipient
-
     - `PERMANENT_BOUNCE` - Permanent bounces - i.e., feedback received for
       emails sent to non-existent mailboxes. Excludes bounces from the
       mailbox simulator, those originating from your account-level
       suppression list (if enabled), and those for emails addressed to more
       than one recipient.
-
     - `TRANSIENT_BOUNCE` - Transient bounces - i.e., feedback received for
       delivery failures excluding issues with non-existent mailboxes.
       Excludes bounces from the mailbox simulator, and those for emails
       addressed to more than one recipient.
-
     - `OPEN` - Unique open events for emails including open trackers.
       Excludes opens for emails addressed to more than one recipient.
-
     - `CLICK` - Unique click events for emails including wrapped links.
       Excludes clicks for emails addressed to more than one recipient.
-
     - `DELIVERY` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator and for emails addressed
       to more than one recipient.
-
     - `DELIVERY_OPEN` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without open trackers.
-
     - `DELIVERY_CLICK` - Successful deliveries for email sending attempts.
       Excludes deliveries to the mailbox simulator, for emails addressed to
       more than one recipient, and emails without click trackers.
-
     - `DELIVERY_COMPLAINT` - Successful deliveries for email sending
       attempts. Excludes deliveries to the mailbox simulator, for emails
       addressed to more than one recipient, and emails addressed to
@@ -4211,7 +4089,6 @@ class ExportMetricDict(TypedDict, total=False):
     The aggregation to apply to a metric, can be one of the following:
 
     - `VOLUME` - The volume of events for this metric.
-
     - `RATE` - The rate for this metric relative to the `SEND` metric
       volume.
     """
@@ -4221,7 +4098,6 @@ class ExportSourceType(UnknownEnumMixin, StrEnum):
     The type of data source of an export, can be one of the following:
 
     - `METRICS_DATA` - The metrics export.
-
     - `MESSAGE_INSIGHTS` - The Message Insights export.
     """
 
@@ -4287,17 +4163,15 @@ class GetAccountOutput(_SerdeShape):
     The reputation status of your Amazon SES account. The status can be one
     of the following:
 
-    - `HEALTHY` -- There are no reputation-related issues that currently
+    - `HEALTHY` – There are no reputation-related issues that currently
       impact your account.
-
-    - `PROBATION` -- We've identified potential issues with your Amazon SES
+    - `PROBATION` – We've identified potential issues with your Amazon SES
       account. We're placing your account under review while you work on
       correcting these issues.
-
-    - `SHUTDOWN` -- Your account's ability to send email is currently
-      paused because of an issue with the email sent from your account. When
-      you correct the issue, you can contact us and request that your
-      account's ability to send email is resumed.
+    - `SHUTDOWN` – Your account's ability to send email is currently paused
+      because of an issue with the email sent from your account. When you
+      correct the issue, you can contact us and request that your account's
+      ability to send email is resumed.
     """
     production_access_enabled: bool | None = ...
     """
@@ -4564,10 +4438,7 @@ class GetContactOutput(_SerdeShape):
     email_address: str | None = ...
     """The contact's email address."""
     topic_preferences: list[TopicPreference] | None = ...
-    """
-    The contact's preference for being opted-in to or opted-out of a
-    topic.>
-    """
+    """The contact's preference for being opted-in to or opted-out of a topic.>"""
     topic_default_preferences: list[TopicPreference] | None = ...
     """The default topic preferences applied to the contact."""
     unsubscribe_all: bool | None = ...
@@ -4653,8 +4524,8 @@ class GetDedicatedIpInput(_SerdeShape):
     ip: str | None = ...
     """
     The IP address that you want to obtain more information about. The value
-    you specify has to be a dedicated IP address that's assocaited with
-    your Amazon Web Services account.
+    you specify has to be a dedicated IP address that's assocaited with your
+    Amazon Web Services account.
     """
 
 class GetDedicatedIpInputDict(TypedDict, total=False):
@@ -4663,8 +4534,8 @@ class GetDedicatedIpInputDict(TypedDict, total=False):
     ip: Required[str]
     """
     The IP address that you want to obtain more information about. The value
-    you specify has to be a dedicated IP address that's assocaited with
-    your Amazon Web Services account.
+    you specify has to be a dedicated IP address that's assocaited with your
+    Amazon Web Services account.
     """
 
 @dataclass(kw_only=True)
@@ -4811,7 +4682,7 @@ class GetDeliverabilityDashboardOptionsOutput(_SerdeShape):
     The date when your current subscription to the Deliverability dashboard
     is scheduled to expire, if your subscription is scheduled to expire at
     the end of the current calendar month. This value is null if you have an
-    active subscription that isn't due to expire at the end of the month.
+    active subscription that isn’t due to expire at the end of the month.
     """
     account_status: str | None = ...
     """
@@ -4823,7 +4694,7 @@ class GetDeliverabilityDashboardOptionsOutput(_SerdeShape):
     """
     An array of objects, one for each verified domain that you use to send
     email and currently has an active Deliverability dashboard subscription
-    that isn't scheduled to expire at the end of the current calendar month.
+    that isn’t scheduled to expire at the end of the current calendar month.
     """
     pending_expiration_subscribed_domains: (
         list[DomainDeliverabilityTrackingOption] | None
@@ -5092,18 +4963,14 @@ class GetEmailIdentityOutput(_SerdeShape):
     The verification status of the identity. The status can be one of the
     following:
 
-    - `PENDING` -- The verification process was initiated, but Amazon SES
+    - `PENDING` – The verification process was initiated, but Amazon SES
       hasn't yet been able to verify the identity.
-
-    - `SUCCESS` -- The verification process completed successfully.
-
-    - `FAILED` -- The verification process failed.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue is preventing Amazon SES from
+    - `SUCCESS` – The verification process completed successfully.
+    - `FAILED` – The verification process failed.
+    - `TEMPORARY_FAILURE` – A temporary issue is preventing Amazon SES from
       determining the verification status of the identity.
-
-    - `NOT_STARTED` -- The verification process hasn't been initiated for
-      the identity.
+    - `NOT_STARTED` – The verification process hasn't been initiated for the
+      identity.
     """
     verification_info: VerificationInfo | None = ...
     """
@@ -5371,13 +5238,10 @@ class GetMultiRegionEndpointOutput(_SerdeShape):
     """
     The status of the multi-region endpoint (global-endpoint).
 
-    - `CREATING` -- The resource is being provisioned.
-
-    - `READY` -- The resource is ready to use.
-
-    - `FAILED` -- The resource failed to be provisioned.
-
-    - `DELETING` -- The resource is being deleted as requested.
+    - `CREATING` – The resource is being provisioned.
+    - `READY` – The resource is ready to use.
+    - `FAILED` – The resource failed to be provisioned.
+    - `DELETING` – The resource is being deleted as requested.
     """
     created_timestamp: datetime | None = ...
     """
@@ -5455,8 +5319,8 @@ class GetSuppressedDestinationInput(_SerdeShape):
 
     email_address: str | None = ...
     """
-    The email address that's on the suppression list for your account or
-    for the specified tenant.
+    The email address that's on the suppression list for your account or for
+    the specified tenant.
     """
     tenant_name: str | None = ...
     """
@@ -5470,8 +5334,8 @@ class GetSuppressedDestinationInputDict(TypedDict, total=False):
 
     email_address: Required[str]
     """
-    The email address that's on the suppression list for your account or
-    for the specified tenant.
+    The email address that's on the suppression list for your account or for
+    the specified tenant.
     """
     tenant_name: str | None
     """
@@ -5533,10 +5397,9 @@ class GuardianAttributes(_SerdeShape):
     Specifies the status of your VDM optimized shared delivery. Can be one
     of the following:
 
-    - `ENABLED` -- Amazon SES enables optimized shared delivery for your
+    - `ENABLED` – Amazon SES enables optimized shared delivery for your
       account.
-
-    - `DISABLED` -- Amazon SES disables optimized shared delivery for your
+    - `DISABLED` – Amazon SES disables optimized shared delivery for your
       account.
     """
 
@@ -5548,10 +5411,9 @@ class GuardianAttributesDict(TypedDict, total=False):
     Specifies the status of your VDM optimized shared delivery. Can be one
     of the following:
 
-    - `ENABLED` -- Amazon SES enables optimized shared delivery for your
+    - `ENABLED` – Amazon SES enables optimized shared delivery for your
       account.
-
-    - `DISABLED` -- Amazon SES disables optimized shared delivery for your
+    - `DISABLED` – Amazon SES disables optimized shared delivery for your
       account.
     """
 
@@ -5567,10 +5429,9 @@ class GuardianOptions(_SerdeShape):
     Specifies the status of your VDM optimized shared delivery. Can be one
     of the following:
 
-    - `ENABLED` -- Amazon SES enables optimized shared delivery for the
+    - `ENABLED` – Amazon SES enables optimized shared delivery for the
       configuration set.
-
-    - `DISABLED` -- Amazon SES disables optimized shared delivery for the
+    - `DISABLED` – Amazon SES disables optimized shared delivery for the
       configuration set.
     """
 
@@ -5582,10 +5443,9 @@ class GuardianOptionsDict(TypedDict, total=False):
     Specifies the status of your VDM optimized shared delivery. Can be one
     of the following:
 
-    - `ENABLED` -- Amazon SES enables optimized shared delivery for the
+    - `ENABLED` – Amazon SES enables optimized shared delivery for the
       configuration set.
-
-    - `DISABLED` -- Amazon SES disables optimized shared delivery for the
+    - `DISABLED` – Amazon SES disables optimized shared delivery for the
       configuration set.
     """
 
@@ -5630,16 +5490,12 @@ class IdentityCertificateStatus(UnknownEnumMixin, StrEnum):
     The status of an S/MIME certificate that's associated with an email
     identity. The status can be one of the following values:
 
-    - `PROVISIONING` -- The certificate association was created and the
+    - `PROVISIONING` – The certificate association was created and the
       certificate is being prepared for use.
-
-    - `ACTIVE` -- The certificate is ready to use for signing.
-
-    - `INACTIVE` -- The certificate is no longer used for signing.
-
-    - `DEPROVISIONING` -- The certificate association is being cleaned up.
-
-    - `FAILED` -- The certificate couldn't be prepared for use, or the
+    - `ACTIVE` – The certificate is ready to use for signing.
+    - `INACTIVE` – The certificate is no longer used for signing.
+    - `DEPROVISIONING` – The certificate association is being cleaned up.
+    - `FAILED` – The certificate couldn't be prepared for use, or the
       certificate has expired.
     """
 
@@ -5654,12 +5510,9 @@ class IdentityFilterKey(UnknownEnumMixin, StrEnum):
     The filter key to use when listing email identities. This can be one of
     the following:
 
-    - `IDENTITY_NAME_CONTAINS` -- Filter by a substring of the identity
-      name.
-
-    - `IDENTITY_TYPE` -- Filter by identity type.
-
-    - `VERIFICATION_STATUS` -- Filter by verification status.
+    - `IDENTITY_NAME_CONTAINS` – Filter by a substring of the identity name.
+    - `IDENTITY_TYPE` – Filter by identity type.
+    - `VERIFICATION_STATUS` – Filter by verification status.
     """
 
     IDENTITY_NAME_CONTAINS = "IDENTITY_NAME_CONTAINS"
@@ -5691,18 +5544,14 @@ class IdentityInfo(_SerdeShape):
     The verification status of the identity. The status can be one of the
     following:
 
-    - `PENDING` -- The verification process was initiated, but Amazon SES
+    - `PENDING` – The verification process was initiated, but Amazon SES
       hasn't yet been able to verify the identity.
-
-    - `SUCCESS` -- The verification process completed successfully.
-
-    - `FAILED` -- The verification process failed.
-
-    - `TEMPORARY_FAILURE` -- A temporary issue is preventing Amazon SES from
+    - `SUCCESS` – The verification process completed successfully.
+    - `FAILED` – The verification process failed.
+    - `TEMPORARY_FAILURE` – A temporary issue is preventing Amazon SES from
       determining the verification status of the identity.
-
-    - `NOT_STARTED` -- The verification process hasn't been initiated for
-      the identity.
+    - `NOT_STARTED` – The verification process hasn't been initiated for the
+      identity.
     """
 
 class IdentityType(UnknownEnumMixin, StrEnum):
@@ -5715,10 +5564,7 @@ class ImportDataSource(_SerdeShape):
     """An object that contains details about the data source of the import job."""
 
     s3_url: str
-    """
-    An Amazon S3 URL in the format
-    s3://*`<bucket_name>`{=html}*/*`<object>`{=html}*.
-    """
+    """An Amazon S3 URL in the format s3://*`<bucket_name>`*/*`<object>`*."""
     data_format: str
     """The data format of the import job's data source."""
 
@@ -5726,10 +5572,7 @@ class ImportDataSourceDict(TypedDict, total=False):
     """Dictionary form of `ImportDataSource`."""
 
     s3_url: Required[str]
-    """
-    An Amazon S3 URL in the format
-    s3://*`<bucket_name>`{=html}*/*`<object>`{=html}*.
-    """
+    """An Amazon S3 URL in the format s3://*`<bucket_name>`*/*`<object>`*."""
     data_format: Required[str]
     """The data format of the import job's data source."""
 
@@ -5791,15 +5634,11 @@ class ImportJobSummary(_SerdeShape):
     """
     The status of a job.
 
-    - `CREATED` -- Job has just been created.
-
-    - `PROCESSING` -- Job is processing.
-
-    - `COMPLETED` -- Job has completed processing successfully.
-
-    - `FAILED` -- An error occurred during processing.
-
-    - `CANCELLED` -- Job has been canceled.
+    - `CREATED` – Job has just been created.
+    - `PROCESSING` – Job is processing.
+    - `COMPLETED` – Job has completed processing successfully.
+    - `FAILED` – An error occurred during processing.
+    - `CANCELLED` – Job has been canceled.
     """
     created_timestamp: datetime | None = ...
     """The date and time when the import job was created."""
@@ -5815,7 +5654,7 @@ class ImportJobSummary(_SerdeShape):
 class InboxPlacementTrackingOption(_SerdeShape):
     """
     An object that contains information about the inbox placement data
-    settings for a verified domain that's associated with your Amazon Web
+    settings for a verified domain that’s associated with your Amazon Web
     Services account. This data is available only if you enabled the
     Deliverability dashboard for the domain.
     """
@@ -5850,28 +5689,23 @@ class InsightsEvent(_SerdeShape):
     The type of event:
 
     - `SEND` - The send request was successful and SES will attempt to
-      deliver the message to the recipient's mail server. (If account-level
+      deliver the message to the recipient’s mail server. (If account-level
       or global suppression is being used, SES will still count it as a
       send, but delivery is suppressed.)
-
     - `DELIVERY` - SES successfully delivered the email to the recipient's
       mail server. Excludes deliveries to the mailbox simulator, and those
       from emails addressed to more than one recipient.
-
     - `BOUNCE` - Feedback received for delivery failures. Additional details
       about the bounce are provided in the `Details` object. Excludes
       bounces from the mailbox simulator, and those from emails addressed to
       more than one recipient.
-
     - `COMPLAINT` - Complaint received for the email. Additional details
       about the complaint are provided in the `Details` object. This
       excludes complaints from the mailbox simulator, those originating from
       your account-level suppression list (if enabled), and those from
       emails addressed to more than one recipient.
-
     - `OPEN` - Open event for emails including open trackers. Excludes opens
       for emails addressed to more than one recipient.
-
     - `CLICK` - Click event for emails including wrapped links. Excludes
       clicks for emails addressed to more than one recipient.
     """
@@ -5924,15 +5758,11 @@ class JobStatus(UnknownEnumMixin, StrEnum):
     """
     The status of a job.
 
-    - `CREATED` -- Job has just been created.
-
-    - `PROCESSING` -- Job is processing.
-
-    - `COMPLETED` -- Job has completed processing successfully.
-
-    - `FAILED` -- An error occurred during processing.
-
-    - `CANCELLED` -- Job has been canceled.
+    - `CREATED` – Job has just been created.
+    - `PROCESSING` – Job is processing.
+    - `COMPLETED` – Job has completed processing successfully.
+    - `FAILED` – An error occurred during processing.
+    - `CANCELLED` – Job has been canceled.
     """
 
     CREATED = "CREATED"
@@ -6421,7 +6251,7 @@ class ListDomainDeliverabilityCampaignsInput(_SerdeShape):
     """The domain to obtain deliverability data for."""
     next_token: str | None = ...
     """
-    A token that's returned from a previous call to the
+    A token that’s returned from a previous call to the
     `ListDomainDeliverabilityCampaigns` operation. This token indicates the
     position of a campaign in the list of campaigns.
     """
@@ -6449,7 +6279,7 @@ class ListDomainDeliverabilityCampaignsInputDict(TypedDict, total=False):
     """The domain to obtain deliverability data for."""
     next_token: str | None
     """
-    A token that's returned from a previous call to the
+    A token that’s returned from a previous call to the
     `ListDomainDeliverabilityCampaigns` operation. This token indicates the
     position of a campaign in the list of campaigns.
     """
@@ -6478,7 +6308,7 @@ class ListDomainDeliverabilityCampaignsOutput(_SerdeShape):
     """
     next_token: str | None = ...
     """
-    A token that's returned from a previous call to the
+    A token that’s returned from a previous call to the
     `ListDomainDeliverabilityCampaigns` operation. This token indicates the
     position of the campaign in the list of campaigns.
     """
@@ -6937,16 +6767,13 @@ class ListRecommendationsFilterKey(UnknownEnumMixin, StrEnum):
     """
     The `ListRecommendations` filter type. This can be one of the following:
 
-    - `TYPE` -- The recommendation type, with values like `DKIM`, `SPF`,
+    - `TYPE` – The recommendation type, with values like `DKIM`, `SPF`,
       `DMARC`, `BIMI`, or `COMPLAINT`.
-
-    - `IMPACT` -- The recommendation impact, with values like `HIGH` or
+    - `IMPACT` – The recommendation impact, with values like `HIGH` or
       `LOW`.
-
-    - `STATUS` -- The recommendation status, with values like `OPEN` or
+    - `STATUS` – The recommendation status, with values like `OPEN` or
       `FIXED`.
-
-    - `RESOURCE_ARN` -- The resource affected by the recommendation, with
+    - `RESOURCE_ARN` – The resource affected by the recommendation, with
       values like `arn:aws:ses:us-east-1:123456789012:identity/example.com`.
     """
 

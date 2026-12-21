@@ -10,13 +10,11 @@ from . import schemas
 n0 = "com.amazonaws.lambda"
 _sV = "smithy.api#enumValue"
 _AC = "AcceleratorConfig"
-_s = "smithy.api#required"
 _sm = "smithy.api#default"
 _k = "key"
 _v = "value"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _RI = "RevisionId"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
@@ -56,7 +54,6 @@ _MI = "MaxItems"
 _NM = "NextMarker"
 _CSCA = "CodeSigningConfigArn"
 _RAe = "ResourceArn"
-_smithya = "smithy.api#sensitive"
 _DC = "DurableConfig"
 _Tim = "Timeout"
 _BS = "BatchSize"
@@ -297,8 +294,6 @@ _MA = "MasterArn"
 _CSon = "ConfigSha256"
 _CFr = "CreateFunction"
 _RCEe = "ReservedConcurrentExecutions"
-_FLu = "FunctionList"
-_MLLI = "MaxLayerListItems"
 
 GET_EVENT_SOURCE_MAPPING_INPUT: StaticSchema = (
     18,
@@ -1280,14 +1275,3 @@ CREATE_FUNCTION: StaticOperationSchema = (
 )
 
 RESERVED_CONCURRENT_EXECUTIONS: StaticSchema = (7, n0, _RCEe, 0)
-
-FUNCTION_LIST: StaticSchema = (
-    16,
-    n0,
-    _FLu,
-    0,
-    (_me,),
-    ((lambda: schemas.FUNCTION_CONFIGURATION, 0),),
-)
-
-MAX_LAYER_LIST_ITEMS: StaticSchema = (7, n0, _MLLI, 0)

@@ -6,7 +6,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.glue"
-_sm = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _JN = "JobName"
@@ -20,6 +19,7 @@ _D = "Description"
 _smit = "smithy.api#default"
 _Ta = "Table"
 _Da = "Data"
+_DISABLED = "DISABLED"
 _FAILED = "FAILED"
 _St = "Status"
 _Id = "Id"
@@ -49,6 +49,7 @@ _RUNNING = "RUNNING"
 _ERROR = "ERROR"
 _SOt = "StartedOn"
 _COom = "CompletedOn"
+_NONE = "NONE"
 _RIun = "RunId"
 _CTrea = "CreatedTimestamp"
 _Cod = "Code"
@@ -67,12 +68,19 @@ _DFa = "DataFormat"
 _SDc = "SchemaDefinition"
 _CTreat = "CreateTime"
 _RAes = "ResourceArn"
+_FULL = "FULL"
 _INnd = "IndexName"
 _RAeg = "RegistryArn"
 _Compat = "Compatibility"
+_BACKWARD = "BACKWARD"
+_BA = "BACKWARD_ALL"
+_FORWARD = "FORWARD"
+_FA_ = "FORWARD_ALL"
+_FA__ = "FULL_ALL"
 _RIeg = "RegistryId"
 _SSch = "SchemaStatus"
 _AVAILABLE = "AVAILABLE"
+_PENDING = "PENDING"
 _SCc = "SchemaCheckpoint"
 _LSV = "LatestSchemaVersion"
 _NSV = "NextSchemaVersion"
@@ -84,6 +92,7 @@ _SC_ = "SPARK_CONNECT"
 _Ses = "Session"
 _Prog = "Progress"
 _Prop = "Properties"
+_RSeg = "RegistryStatus"
 _VN = "VersionNumber"
 _NTe = "NextToken"
 _MRax = "MaxResults"
@@ -91,7 +100,6 @@ _UTp = "UpdateTime"
 _Url = "Url"
 _NAME = "NAME"
 _ATG = "AttributesToGet"
-_OSLr = "OrchestrationStringList"
 _Si = "Sinks"
 _Map = "Mapping"
 _TLra = "TransformList"
@@ -281,13 +289,52 @@ _GTOeta = "GetTableOutput"
 _cGTRomamazon = "com.amazonaws.glue#GetTableResponse"
 _GTeta = "GetTable"
 
-ORCHESTRATION_STRING_LIST: StaticSchema = (
-    16,
+COMPATIBILITY: StaticSchema = (
+    14,
     n0,
-    _OSLr,
+    _Compat,
     0,
-    (_m,),
-    ((lambda: schemas.GENERIC_STRING, 0),),
+    (_NONE, _DISABLED, _BACKWARD, _BA, _FORWARD, _FA_, _FULL, _FA__),
+    (
+        (-1, {_sV: _NONE}),
+        (-1, {_sV: _DISABLED}),
+        (-1, {_sV: _BACKWARD}),
+        (-1, {_sV: _BA}),
+        (-1, {_sV: _FORWARD}),
+        (-1, {_sV: _FA_}),
+        (-1, {_sV: _FULL}),
+        (-1, {_sV: _FA__}),
+    ),
+)
+
+REGISTRY_ID: StaticSchema = (
+    18,
+    n0,
+    _RIeg,
+    0,
+    (_RN, _RAeg),
+    (
+        (lambda: schemas.SCHEMA_REGISTRY_NAME_STRING, 0),
+        (lambda: schemas.GLUE_RESOURCE_ARN, 0),
+    ),
+)
+
+SCHEMA_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SSch,
+    0,
+    (_AVAILABLE, _PENDING, _DELETING),
+    ((-1, {_sV: _AVAILABLE}), (-1, {_sV: _PENDING}), (-1, {_sV: _DELETING})),
+)
+
+REGISTRY_STATUS: StaticSchema = (
+    14,
+    n0,
+    _RSeg,
+    0,
+    (_AVAILABLE, _DELETING),
+    ((-1, {_sV: _AVAILABLE}), (-1, {_sV: _DELETING})),
 )
 
 TRANSFORM_LIST: StaticSchema = (
@@ -581,7 +628,7 @@ GET_REGISTRY_INPUT: StaticSchema = (
     _GRI,
     {_smith: None},
     (_RIeg,),
-    ((lambda: schemas.REGISTRY_ID, 1),),
+    ((REGISTRY_ID, 1),),
 )
 
 GET_REGISTRY_OUTPUT: StaticSchema = (
@@ -594,7 +641,7 @@ GET_REGISTRY_OUTPUT: StaticSchema = (
         (lambda: schemas.SCHEMA_REGISTRY_NAME_STRING, 0),
         (lambda: schemas.GLUE_RESOURCE_ARN, 0),
         (lambda: schemas.DESCRIPTION_STRING, 0),
-        (lambda: schemas.REGISTRY_STATUS, 0),
+        (REGISTRY_STATUS, 0),
         (lambda: CREATED_TIMESTAMP, 0),
         (lambda: UPDATED_TIMESTAMP, 0),
     ),
@@ -751,11 +798,11 @@ GET_SCHEMA_OUTPUT: StaticSchema = (
         (lambda: schemas.GLUE_RESOURCE_ARN, 0),
         (lambda: schemas.DESCRIPTION_STRING, 0),
         (lambda: schemas.DATA_FORMAT, 0),
-        (lambda: schemas.COMPATIBILITY, 0),
+        (COMPATIBILITY, 0),
         (lambda: schemas.SCHEMA_CHECKPOINT_NUMBER, 0),
         (lambda: schemas.VERSION_LONG_NUMBER, 0),
         (lambda: schemas.VERSION_LONG_NUMBER, 0),
-        (lambda: schemas.SCHEMA_STATUS, 0),
+        (SCHEMA_STATUS, 0),
         (CREATED_TIMESTAMP, 0),
         (UPDATED_TIMESTAMP, 0),
     ),
@@ -1169,7 +1216,7 @@ STATEMENT_OUTPUT: StaticSchema = (
         (STATEMENT_STATE, 0),
         (lambda: schemas.GENERIC_STRING, 0),
         (lambda: schemas.GENERIC_STRING, 0),
-        (ORCHESTRATION_STRING_LIST, 0),
+        (lambda: schemas.ORCHESTRATION_STRING_LIST, 0),
     ),
 )
 

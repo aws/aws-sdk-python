@@ -78,34 +78,30 @@ class UpdateServerInput(_SerdeShape):
     are supported:
 
     - 2048-bit RSA (RSA_2048)
-
     - 4096-bit RSA (RSA_4096)
-
     - Elliptic Prime Curve 256 bit (EC_prime256v1)
-
     - Elliptic Prime Curve 384 bit (EC_secp384r1)
-
     - Elliptic Prime Curve 521 bit (EC_secp521r1)
 
     Note:
-        The certificate must be a valid SSL/TLS X.509 version 3 certificate with
-        FQDN or IP address specified and information about the issuer.
+        The certificate must be a valid SSL/TLS X.509 version 3 certificate
+        with FQDN or IP address specified and information about the issuer.
     """
     protocol_details: ProtocolDetails | None = ...
     """
     The protocol settings that are configured for your server.
 
     Note:
-        Avoid placing Network Load Balancers (NLBs) or NAT gateways in front of
-        Transfer Family servers, as this increases costs and can cause
-        performance issues, including reduced connection limits for FTPS. For
-        more details, see [Avoid placing NLBs and NATs in front of Transfer
-        Family](https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html#nlb-considerations).
+        Avoid placing Network Load Balancers (NLBs) or NAT gateways in front
+        of Transfer Family servers, as this increases costs and can cause
+        performance issues, including reduced connection limits for FTPS.
+        For more details, see [Avoid placing NLBs and NATs in front of
+        Transfer
+    Family](https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html#nlb-considerations).
 
     - To indicate passive mode (for FTP and FTPS protocols), use the
       `PassiveIp` parameter. Enter a single dotted-quad IPv4 address, such
       as the external IP address of a firewall, router, or load balancer.
-
     - To ignore the error that is generated when the client attempts to use
       the `SETSTAT` command on a file that you are uploading to an Amazon S3
       bucket, use the `SetStatOption` parameter. To have the Transfer Family
@@ -115,14 +111,11 @@ class UpdateServerInput(_SerdeShape):
       `ENABLE_NO_OP`, Transfer Family generates a log entry to Amazon
       CloudWatch Logs, so that you can determine when the client is making a
       `SETSTAT` call.
-
     - To specify which ports your Transfer Family server listens to, use the
       `SftpPorts` parameter.
-
     - To determine whether your Transfer Family server resumes recent,
       negotiated sessions through a unique session ID, use the
       `TlsSessionResumptionMode` parameter.
-
     - `As2Transports` indicates the transport method for the AS2 messages.
       Currently, only HTTP is supported.
     """
@@ -146,21 +139,21 @@ class UpdateServerInput(_SerdeShape):
 
     Note:
         After May 19, 2021, you won't be able to create a server using
-        `EndpointType=VPC_ENDPOINT` in your Amazon Web Services account if your
-        account hasn't already done so before May 19, 2021. If you have already
-        created servers with `EndpointType=VPC_ENDPOINT` in your Amazon Web
-        Services account on or before May 19, 2021, you will not be affected.
-        After this date, use `EndpointType`=`VPC`.
+        `EndpointType=VPC_ENDPOINT` in your Amazon Web Services account if
+        your account hasn't already done so before May 19, 2021. If you have
+        already created servers with `EndpointType=VPC_ENDPOINT` in your
+        Amazon Web Services account on or before May 19, 2021, you will not
+        be affected. After this date, use `EndpointType`=`VPC`.
 
         For more information, see
-        https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#deprecate-vpc-endpoint.
+    https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#deprecate-vpc-endpoint.
 
-        It is recommended that you use `VPC` as the `EndpointType`. With this
-        endpoint type, you have the option to directly associate up to three
-        Elastic IPv4 addresses (BYO IP included) with your server's endpoint
-        and use VPC security groups to restrict traffic by the client's public
-        IP address. This is not possible with `EndpointType` set to
-        `VPC_ENDPOINT`.
+        It is recommended that you use `VPC` as the `EndpointType`. With
+        this endpoint type, you have the option to directly associate up to
+        three Elastic IPv4 addresses (BYO IP included) with your server's
+        endpoint and use VPC security groups to restrict traffic by the
+        client's public IP address. This is not possible with `EndpointType`
+        set to `VPC_ENDPOINT`.
     """
     host_key: str | None = ...
     """
@@ -201,8 +194,8 @@ class UpdateServerInput(_SerdeShape):
     """
     identity_provider_details: IdentityProviderDetails | None = ...
     """
-    An array containing all of the information required to call a
-    customer's authentication API method.
+    An array containing all of the information required to call a customer's
+    authentication API method.
     """
     logging_role: str | None = ...
     """
@@ -217,7 +210,8 @@ class UpdateServerInput(_SerdeShape):
     string is displayed after the user authenticates.
 
     Note:
-        The SFTP protocol does not support post-authentication display banners.
+        The SFTP protocol does not support post-authentication display
+        banners.
     """
     pre_authentication_login_banner: str | None = ...
     """
@@ -225,7 +219,10 @@ class UpdateServerInput(_SerdeShape):
     string is displayed before the user authenticates. For example, the
     following banner displays details about using the system:
 
-    `This system is for the use of authorized users only. Individuals using this computer system without authority, or in excess of their authority, are subject to having all of their activities on this system monitored and recorded by system personnel.`
+    `This system is for the use of authorized users only. Individuals using
+    this computer system without authority, or in excess of their authority,
+    are subject to having all of their activities on this system monitored
+    and recorded by system personnel.`
     """
     protocols: list[str] | None = ...
     """
@@ -235,34 +232,27 @@ class UpdateServerInput(_SerdeShape):
 
     - `SFTP` (Secure Shell (SSH) File Transfer Protocol): File transfer over
       SSH
-
     - `FTPS` (File Transfer Protocol Secure): File transfer with TLS
       encryption
-
     - `FTP` (File Transfer Protocol): Unencrypted file transfer
-
     - `AS2` (Applicability Statement 2): used for transporting structured
       business-to-business data
 
     Note:
         - If you select `FTPS`, you must choose a certificate stored in
-        Certificate Manager (ACM) which is used to identify your server when
-        clients connect to it over FTPS.
-
-        - If `Protocol` includes either `FTP` or `FTPS`, then the `EndpointType`
-        must be `VPC` and the `IdentityProviderType` must be either
-        `AWS_DIRECTORY_SERVICE`, `AWS_LAMBDA`, or `API_GATEWAY`.
-
-        - If `Protocol` includes `FTP`, then `AddressAllocationIds` cannot be
-        associated.
-
-        - If `Protocol` is set only to `SFTP`, the `EndpointType` can be set to
-        `PUBLIC` and the `IdentityProviderType` can be set any of the
-        supported identity types: `SERVICE_MANAGED`, `AWS_DIRECTORY_SERVICE`,
-        `AWS_LAMBDA`, or `API_GATEWAY`.
-
-        - If `Protocol` includes `AS2`, then the `EndpointType` must be `VPC`,
-        and domain must be Amazon S3.
+          Certificate Manager (ACM) which is used to identify your server
+          when clients connect to it over FTPS.
+        - If `Protocol` includes either `FTP` or `FTPS`, then the
+          `EndpointType` must be `VPC` and the `IdentityProviderType` must
+          be either `AWS_DIRECTORY_SERVICE`, `AWS_LAMBDA`, or `API_GATEWAY`.
+        - If `Protocol` includes `FTP`, then `AddressAllocationIds` cannot
+          be associated.
+        - If `Protocol` is set only to `SFTP`, the `EndpointType` can be set
+          to `PUBLIC` and the `IdentityProviderType` can be set any of the
+          supported identity types: `SERVICE_MANAGED`,
+          `AWS_DIRECTORY_SERVICE`, `AWS_LAMBDA`, or `API_GATEWAY`.
+        - If `Protocol` includes `AS2`, then the `EndpointType` must be
+          `VPC`, and domain must be Amazon S3.
     """
     security_policy_name: str | None = ...
     """Specifies the name of the security policy for the server."""
@@ -285,7 +275,8 @@ class UpdateServerInput(_SerdeShape):
     To remove an associated workflow from a server, you can provide an empty
     `OnUpload` object, as in the following example.
 
-    `aws transfer update-server --server-id s-01234567890abcdef --workflow-details '{"OnUpload":[]}'`
+    `aws transfer update-server --server-id s-01234567890abcdef
+    --workflow-details '{"OnUpload":[]}'`
     """
     structured_log_destinations: list[str] | None = ...
     """
@@ -303,7 +294,8 @@ class UpdateServerInput(_SerdeShape):
     it, and in effect turn off structured logging, by providing an empty
     value for this parameter in an `update-server` call. For example:
 
-    `update-server --server-id s-1234567890abcdef0 --structured-log-destinations`
+    `update-server --server-id s-1234567890abcdef0
+    --structured-log-destinations`
     """
     s3_storage_options: S3StorageOptions | None = ...
     """
@@ -311,7 +303,6 @@ class UpdateServerInput(_SerdeShape):
     optimized.
 
     - If using the console, this is enabled by default.
-
     - If using the API or CLI, this is disabled by default.
 
     By default, home directory mappings have a `TYPE` of `DIRECTORY`. If you
@@ -328,14 +319,14 @@ class UpdateServerInput(_SerdeShape):
         The `IpAddressType` parameter has the following limitations:
 
         - It cannot be changed while the server is online. You must stop the
-        server before modifying this parameter.
-
+          server before modifying this parameter.
         - It cannot be updated to `DUALSTACK` if the server has
-        `AddressAllocationIds` specified.
+          `AddressAllocationIds` specified.
+
     Note:
         When using `DUALSTACK` as the `IpAddressType`, you cannot set the
         `AddressAllocationIds` parameter for the
-        [EndpointDetails](https://docs.aws.amazon.com/transfer/latest/APIReference/API_EndpointDetails.html)
+    [EndpointDetails](https://docs.aws.amazon.com/transfer/latest/APIReference/API_EndpointDetails.html)
         for the server.
     """
     identity_provider_type: str | None = ...
@@ -387,34 +378,30 @@ class UpdateServerInputDict(TypedDict, total=False):
     are supported:
 
     - 2048-bit RSA (RSA_2048)
-
     - 4096-bit RSA (RSA_4096)
-
     - Elliptic Prime Curve 256 bit (EC_prime256v1)
-
     - Elliptic Prime Curve 384 bit (EC_secp384r1)
-
     - Elliptic Prime Curve 521 bit (EC_secp521r1)
 
     Note:
-        The certificate must be a valid SSL/TLS X.509 version 3 certificate with
-        FQDN or IP address specified and information about the issuer.
+        The certificate must be a valid SSL/TLS X.509 version 3 certificate
+        with FQDN or IP address specified and information about the issuer.
     """
     protocol_details: ProtocolDetails | ProtocolDetailsDict | None
     """
     The protocol settings that are configured for your server.
 
     Note:
-        Avoid placing Network Load Balancers (NLBs) or NAT gateways in front of
-        Transfer Family servers, as this increases costs and can cause
-        performance issues, including reduced connection limits for FTPS. For
-        more details, see [Avoid placing NLBs and NATs in front of Transfer
-        Family](https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html#nlb-considerations).
+        Avoid placing Network Load Balancers (NLBs) or NAT gateways in front
+        of Transfer Family servers, as this increases costs and can cause
+        performance issues, including reduced connection limits for FTPS.
+        For more details, see [Avoid placing NLBs and NATs in front of
+        Transfer
+    Family](https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html#nlb-considerations).
 
     - To indicate passive mode (for FTP and FTPS protocols), use the
       `PassiveIp` parameter. Enter a single dotted-quad IPv4 address, such
       as the external IP address of a firewall, router, or load balancer.
-
     - To ignore the error that is generated when the client attempts to use
       the `SETSTAT` command on a file that you are uploading to an Amazon S3
       bucket, use the `SetStatOption` parameter. To have the Transfer Family
@@ -424,14 +411,11 @@ class UpdateServerInputDict(TypedDict, total=False):
       `ENABLE_NO_OP`, Transfer Family generates a log entry to Amazon
       CloudWatch Logs, so that you can determine when the client is making a
       `SETSTAT` call.
-
     - To specify which ports your Transfer Family server listens to, use the
       `SftpPorts` parameter.
-
     - To determine whether your Transfer Family server resumes recent,
       negotiated sessions through a unique session ID, use the
       `TlsSessionResumptionMode` parameter.
-
     - `As2Transports` indicates the transport method for the AS2 messages.
       Currently, only HTTP is supported.
     """
@@ -455,21 +439,21 @@ class UpdateServerInputDict(TypedDict, total=False):
 
     Note:
         After May 19, 2021, you won't be able to create a server using
-        `EndpointType=VPC_ENDPOINT` in your Amazon Web Services account if your
-        account hasn't already done so before May 19, 2021. If you have already
-        created servers with `EndpointType=VPC_ENDPOINT` in your Amazon Web
-        Services account on or before May 19, 2021, you will not be affected.
-        After this date, use `EndpointType`=`VPC`.
+        `EndpointType=VPC_ENDPOINT` in your Amazon Web Services account if
+        your account hasn't already done so before May 19, 2021. If you have
+        already created servers with `EndpointType=VPC_ENDPOINT` in your
+        Amazon Web Services account on or before May 19, 2021, you will not
+        be affected. After this date, use `EndpointType`=`VPC`.
 
         For more information, see
-        https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#deprecate-vpc-endpoint.
+    https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#deprecate-vpc-endpoint.
 
-        It is recommended that you use `VPC` as the `EndpointType`. With this
-        endpoint type, you have the option to directly associate up to three
-        Elastic IPv4 addresses (BYO IP included) with your server's endpoint
-        and use VPC security groups to restrict traffic by the client's public
-        IP address. This is not possible with `EndpointType` set to
-        `VPC_ENDPOINT`.
+        It is recommended that you use `VPC` as the `EndpointType`. With
+        this endpoint type, you have the option to directly associate up to
+        three Elastic IPv4 addresses (BYO IP included) with your server's
+        endpoint and use VPC security groups to restrict traffic by the
+        client's public IP address. This is not possible with `EndpointType`
+        set to `VPC_ENDPOINT`.
     """
     host_key: str | None
     """
@@ -512,8 +496,8 @@ class UpdateServerInputDict(TypedDict, total=False):
         IdentityProviderDetails | IdentityProviderDetailsDict | None
     )
     """
-    An array containing all of the information required to call a
-    customer's authentication API method.
+    An array containing all of the information required to call a customer's
+    authentication API method.
     """
     logging_role: str | None
     """
@@ -528,7 +512,8 @@ class UpdateServerInputDict(TypedDict, total=False):
     string is displayed after the user authenticates.
 
     Note:
-        The SFTP protocol does not support post-authentication display banners.
+        The SFTP protocol does not support post-authentication display
+        banners.
     """
     pre_authentication_login_banner: str | None
     """
@@ -536,7 +521,10 @@ class UpdateServerInputDict(TypedDict, total=False):
     string is displayed before the user authenticates. For example, the
     following banner displays details about using the system:
 
-    `This system is for the use of authorized users only. Individuals using this computer system without authority, or in excess of their authority, are subject to having all of their activities on this system monitored and recorded by system personnel.`
+    `This system is for the use of authorized users only. Individuals using
+    this computer system without authority, or in excess of their authority,
+    are subject to having all of their activities on this system monitored
+    and recorded by system personnel.`
     """
     protocols: Sequence[str] | None
     """
@@ -546,34 +534,27 @@ class UpdateServerInputDict(TypedDict, total=False):
 
     - `SFTP` (Secure Shell (SSH) File Transfer Protocol): File transfer over
       SSH
-
     - `FTPS` (File Transfer Protocol Secure): File transfer with TLS
       encryption
-
     - `FTP` (File Transfer Protocol): Unencrypted file transfer
-
     - `AS2` (Applicability Statement 2): used for transporting structured
       business-to-business data
 
     Note:
         - If you select `FTPS`, you must choose a certificate stored in
-        Certificate Manager (ACM) which is used to identify your server when
-        clients connect to it over FTPS.
-
-        - If `Protocol` includes either `FTP` or `FTPS`, then the `EndpointType`
-        must be `VPC` and the `IdentityProviderType` must be either
-        `AWS_DIRECTORY_SERVICE`, `AWS_LAMBDA`, or `API_GATEWAY`.
-
-        - If `Protocol` includes `FTP`, then `AddressAllocationIds` cannot be
-        associated.
-
-        - If `Protocol` is set only to `SFTP`, the `EndpointType` can be set to
-        `PUBLIC` and the `IdentityProviderType` can be set any of the
-        supported identity types: `SERVICE_MANAGED`, `AWS_DIRECTORY_SERVICE`,
-        `AWS_LAMBDA`, or `API_GATEWAY`.
-
-        - If `Protocol` includes `AS2`, then the `EndpointType` must be `VPC`,
-        and domain must be Amazon S3.
+          Certificate Manager (ACM) which is used to identify your server
+          when clients connect to it over FTPS.
+        - If `Protocol` includes either `FTP` or `FTPS`, then the
+          `EndpointType` must be `VPC` and the `IdentityProviderType` must
+          be either `AWS_DIRECTORY_SERVICE`, `AWS_LAMBDA`, or `API_GATEWAY`.
+        - If `Protocol` includes `FTP`, then `AddressAllocationIds` cannot
+          be associated.
+        - If `Protocol` is set only to `SFTP`, the `EndpointType` can be set
+          to `PUBLIC` and the `IdentityProviderType` can be set any of the
+          supported identity types: `SERVICE_MANAGED`,
+          `AWS_DIRECTORY_SERVICE`, `AWS_LAMBDA`, or `API_GATEWAY`.
+        - If `Protocol` includes `AS2`, then the `EndpointType` must be
+          `VPC`, and domain must be Amazon S3.
     """
     security_policy_name: str | None
     """Specifies the name of the security policy for the server."""
@@ -596,7 +577,8 @@ class UpdateServerInputDict(TypedDict, total=False):
     To remove an associated workflow from a server, you can provide an empty
     `OnUpload` object, as in the following example.
 
-    `aws transfer update-server --server-id s-01234567890abcdef --workflow-details '{"OnUpload":[]}'`
+    `aws transfer update-server --server-id s-01234567890abcdef
+    --workflow-details '{"OnUpload":[]}'`
     """
     structured_log_destinations: Sequence[str] | None
     """
@@ -614,7 +596,8 @@ class UpdateServerInputDict(TypedDict, total=False):
     it, and in effect turn off structured logging, by providing an empty
     value for this parameter in an `update-server` call. For example:
 
-    `update-server --server-id s-1234567890abcdef0 --structured-log-destinations`
+    `update-server --server-id s-1234567890abcdef0
+    --structured-log-destinations`
     """
     s3_storage_options: S3StorageOptions | S3StorageOptionsDict | None
     """
@@ -622,7 +605,6 @@ class UpdateServerInputDict(TypedDict, total=False):
     optimized.
 
     - If using the console, this is enabled by default.
-
     - If using the API or CLI, this is disabled by default.
 
     By default, home directory mappings have a `TYPE` of `DIRECTORY`. If you
@@ -639,14 +621,14 @@ class UpdateServerInputDict(TypedDict, total=False):
         The `IpAddressType` parameter has the following limitations:
 
         - It cannot be changed while the server is online. You must stop the
-        server before modifying this parameter.
-
+          server before modifying this parameter.
         - It cannot be updated to `DUALSTACK` if the server has
-        `AddressAllocationIds` specified.
+          `AddressAllocationIds` specified.
+
     Note:
         When using `DUALSTACK` as the `IpAddressType`, you cannot set the
         `AddressAllocationIds` parameter for the
-        [EndpointDetails](https://docs.aws.amazon.com/transfer/latest/APIReference/API_EndpointDetails.html)
+    [EndpointDetails](https://docs.aws.amazon.com/transfer/latest/APIReference/API_EndpointDetails.html)
         for the server.
     """
     identity_provider_type: str | None
@@ -701,8 +683,8 @@ class UpdateUserInput(_SerdeShape):
     A `HomeDirectory` example is `/bucket_name/home/mydirectory`.
 
     Note:
-        You can use the `HomeDirectory` parameter for `HomeDirectoryType` when
-        it is set to either `PATH` or `LOGICAL`.
+        You can use the `HomeDirectory` parameter for `HomeDirectoryType`
+        when it is set to either `PATH` or `LOGICAL`.
     """
     home_directory_type: str | None = ...
     """
@@ -714,11 +696,11 @@ class UpdateUserInput(_SerdeShape):
     to make Amazon S3 or Amazon EFS paths visible to your users.
 
     Note:
-        If `HomeDirectoryType` is `LOGICAL`, you must provide mappings, using
-        the `HomeDirectoryMappings` parameter. If, on the other hand,
-        `HomeDirectoryType` is `PATH`, you provide an absolute path using the
-        `HomeDirectory` parameter. You cannot have both `HomeDirectory` and
-        `HomeDirectoryMappings` in your template.
+        If `HomeDirectoryType` is `LOGICAL`, you must provide mappings,
+        using the `HomeDirectoryMappings` parameter. If, on the other hand,
+        `HomeDirectoryType` is `PATH`, you provide an absolute path using
+        the `HomeDirectory` parameter. You cannot have both `HomeDirectory`
+        and `HomeDirectoryMappings` in your template.
     """
     home_directory_mappings: list[HomeDirectoryMapEntry] | None = ...
     """
@@ -733,12 +715,13 @@ class UpdateUserInput(_SerdeShape):
 
     The following is an `Entry` and `Target` pair example.
 
-    `[ { "Entry": "/directory1", "Target": "/bucket_name/home/mydirectory" } ]`
+    `[ { "Entry": "/directory1", "Target": "/bucket_name/home/mydirectory" }
+    ]`
 
     In most cases, you can use this value instead of the session policy to
-    lock down your user to the designated home directory (\"`chroot`\"). To
-    do this, you can set `Entry` to '/' and set `Target` to the
-    HomeDirectory parameter value.
+    lock down your user to the designated home directory ("`chroot`"). To do
+    this, you can set `Entry` to '/' and set `Target` to the HomeDirectory
+    parameter value.
 
     The following is an `Entry` and `Target` pair example for `chroot`.
 
@@ -756,23 +739,23 @@ class UpdateUserInput(_SerdeShape):
         This policy applies only when the domain of `ServerId` is Amazon S3.
         Amazon EFS does not use session policies.
 
-        For session policies, Transfer Family stores the policy as a JSON blob,
-        instead of the Amazon Resource Name (ARN) of the policy. You save the
-        policy as a JSON blob and pass it in the `Policy` argument.
+        For session policies, Transfer Family stores the policy as a JSON
+        blob, instead of the Amazon Resource Name (ARN) of the policy. You
+        save the policy as a JSON blob and pass it in the `Policy` argument.
 
         For an example of a session policy, see [Creating a session
-        policy](https://docs.aws.amazon.com/transfer/latest/userguide/session-policy).
+    policy](https://docs.aws.amazon.com/transfer/latest/userguide/session-policy).
 
         For more information, see
-        [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)
+    [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)
         in the *Amazon Web Services Security Token Service API Reference*.
     """
     posix_profile: PosixProfile | None = ...
     """
     Specifies the full POSIX identity, including user ID (`Uid`), group ID
     (`Gid`), and any secondary groups IDs (`SecondaryGids`), that controls
-    your users' access to your Amazon Elastic File Systems (Amazon EFS).
-    The POSIX permissions that are set on files and directories in your file
+    your users' access to your Amazon Elastic File Systems (Amazon EFS). The
+    POSIX permissions that are set on files and directories in your file
     system determines the level of access your users get when transferring
     files into and out of your Amazon EFS file systems.
     """
@@ -797,9 +780,9 @@ class UpdateUserInput(_SerdeShape):
     A unique string that identifies a user and is associated with a server
     as specified by the `ServerId`. This user name must be a minimum of 3
     and a maximum of 100 characters long. The following are valid
-    characters: a-z, A-Z, 0-9, underscore '_', hyphen '-', period
-    '.', and at sign '@'. The user name can't start with a hyphen,
-    period, or at sign.
+    characters: a-z, A-Z, 0-9, underscore '_', hyphen '-', period '.', and
+    at sign '@'. The user name can't start with a hyphen, period, or at
+    sign.
     """
 
 class UpdateUserInputDict(TypedDict, total=False):
@@ -813,8 +796,8 @@ class UpdateUserInputDict(TypedDict, total=False):
     A `HomeDirectory` example is `/bucket_name/home/mydirectory`.
 
     Note:
-        You can use the `HomeDirectory` parameter for `HomeDirectoryType` when
-        it is set to either `PATH` or `LOGICAL`.
+        You can use the `HomeDirectory` parameter for `HomeDirectoryType`
+        when it is set to either `PATH` or `LOGICAL`.
     """
     home_directory_type: str | None
     """
@@ -826,11 +809,11 @@ class UpdateUserInputDict(TypedDict, total=False):
     to make Amazon S3 or Amazon EFS paths visible to your users.
 
     Note:
-        If `HomeDirectoryType` is `LOGICAL`, you must provide mappings, using
-        the `HomeDirectoryMappings` parameter. If, on the other hand,
-        `HomeDirectoryType` is `PATH`, you provide an absolute path using the
-        `HomeDirectory` parameter. You cannot have both `HomeDirectory` and
-        `HomeDirectoryMappings` in your template.
+        If `HomeDirectoryType` is `LOGICAL`, you must provide mappings,
+        using the `HomeDirectoryMappings` parameter. If, on the other hand,
+        `HomeDirectoryType` is `PATH`, you provide an absolute path using
+        the `HomeDirectory` parameter. You cannot have both `HomeDirectory`
+        and `HomeDirectoryMappings` in your template.
     """
     home_directory_mappings: (
         Sequence[HomeDirectoryMapEntry | HomeDirectoryMapEntryDict] | None
@@ -847,12 +830,13 @@ class UpdateUserInputDict(TypedDict, total=False):
 
     The following is an `Entry` and `Target` pair example.
 
-    `[ { "Entry": "/directory1", "Target": "/bucket_name/home/mydirectory" } ]`
+    `[ { "Entry": "/directory1", "Target": "/bucket_name/home/mydirectory" }
+    ]`
 
     In most cases, you can use this value instead of the session policy to
-    lock down your user to the designated home directory (\"`chroot`\"). To
-    do this, you can set `Entry` to '/' and set `Target` to the
-    HomeDirectory parameter value.
+    lock down your user to the designated home directory ("`chroot`"). To do
+    this, you can set `Entry` to '/' and set `Target` to the HomeDirectory
+    parameter value.
 
     The following is an `Entry` and `Target` pair example for `chroot`.
 
@@ -870,23 +854,23 @@ class UpdateUserInputDict(TypedDict, total=False):
         This policy applies only when the domain of `ServerId` is Amazon S3.
         Amazon EFS does not use session policies.
 
-        For session policies, Transfer Family stores the policy as a JSON blob,
-        instead of the Amazon Resource Name (ARN) of the policy. You save the
-        policy as a JSON blob and pass it in the `Policy` argument.
+        For session policies, Transfer Family stores the policy as a JSON
+        blob, instead of the Amazon Resource Name (ARN) of the policy. You
+        save the policy as a JSON blob and pass it in the `Policy` argument.
 
         For an example of a session policy, see [Creating a session
-        policy](https://docs.aws.amazon.com/transfer/latest/userguide/session-policy).
+    policy](https://docs.aws.amazon.com/transfer/latest/userguide/session-policy).
 
         For more information, see
-        [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)
+    [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)
         in the *Amazon Web Services Security Token Service API Reference*.
     """
     posix_profile: PosixProfile | PosixProfileDict | None
     """
     Specifies the full POSIX identity, including user ID (`Uid`), group ID
     (`Gid`), and any secondary groups IDs (`SecondaryGids`), that controls
-    your users' access to your Amazon Elastic File Systems (Amazon EFS).
-    The POSIX permissions that are set on files and directories in your file
+    your users' access to your Amazon Elastic File Systems (Amazon EFS). The
+    POSIX permissions that are set on files and directories in your file
     system determines the level of access your users get when transferring
     files into and out of your Amazon EFS file systems.
     """
@@ -911,9 +895,9 @@ class UpdateUserInputDict(TypedDict, total=False):
     A unique string that identifies a user and is associated with a server
     as specified by the `ServerId`. This user name must be a minimum of 3
     and a maximum of 100 characters long. The following are valid
-    characters: a-z, A-Z, 0-9, underscore '_', hyphen '-', period
-    '.', and at sign '@'. The user name can't start with a hyphen,
-    period, or at sign.
+    characters: a-z, A-Z, 0-9, underscore '_', hyphen '-', period '.', and
+    at sign '@'. The user name can't start with a hyphen, period, or at
+    sign.
     """
 
 @dataclass(kw_only=True)
@@ -1244,10 +1228,7 @@ class WebAppEndpointDetailsVpcDict(TypedDict):
     """The VPC configuration for hosting the web app endpoint within a VPC."""
 
 WebAppEndpointDetailsDict = Union[WebAppEndpointDetailsVpcDict]
-"""
-Dictionary form of `WebAppEndpointDetails`, setting exactly one
-variant.
-"""
+"""Dictionary form of `WebAppEndpointDetails`, setting exactly one variant."""
 
 class WebAppEndpointPolicy(UnknownEnumMixin, StrEnum):
     FIPS = "FIPS"
@@ -1298,8 +1279,8 @@ WebAppIdentityProviderDetailsDict = Union[
     WebAppIdentityProviderDetailsIdentityCenterConfigDict
 ]
 """
-Dictionary form of `WebAppIdentityProviderDetails`, setting exactly
-one variant.
+Dictionary form of `WebAppIdentityProviderDetails`, setting exactly one
+variant.
 """
 
 @dataclass
@@ -1456,7 +1437,8 @@ class WorkflowDetails(_SerdeShape):
     To remove an associated workflow from a server, you can provide an empty
     `OnUpload` object, as in the following example.
 
-    `aws transfer update-server --server-id s-01234567890abcdef --workflow-details '{"OnUpload":[]}'`
+    `aws transfer update-server --server-id s-01234567890abcdef
+    --workflow-details '{"OnUpload":[]}'`
 
     Note:
         `OnUpload` can contain a maximum of one `WorkflowDetail` object.
@@ -1471,7 +1453,8 @@ class WorkflowDetails(_SerdeShape):
     disconnects.
 
     Note:
-        `OnPartialUpload` can contain a maximum of one `WorkflowDetail` object.
+        `OnPartialUpload` can contain a maximum of one `WorkflowDetail`
+        object.
     """
 
 class WorkflowDetailsDict(TypedDict, total=False):
@@ -1485,7 +1468,8 @@ class WorkflowDetailsDict(TypedDict, total=False):
     To remove an associated workflow from a server, you can provide an empty
     `OnUpload` object, as in the following example.
 
-    `aws transfer update-server --server-id s-01234567890abcdef --workflow-details '{"OnUpload":[]}'`
+    `aws transfer update-server --server-id s-01234567890abcdef
+    --workflow-details '{"OnUpload":[]}'`
 
     Note:
         `OnUpload` can contain a maximum of one `WorkflowDetail` object.
@@ -1500,7 +1484,8 @@ class WorkflowDetailsDict(TypedDict, total=False):
     disconnects.
 
     Note:
-        `OnPartialUpload` can contain a maximum of one `WorkflowDetail` object.
+        `OnPartialUpload` can contain a maximum of one `WorkflowDetail`
+        object.
     """
 
 @dataclass(kw_only=True)
@@ -1512,14 +1497,10 @@ class WorkflowStep(_SerdeShape):
     Currently, the following step types are supported.
 
     - **`COPY`** - Copy the file to another location.
-
     - **`CUSTOM`** - Perform a custom step with an Lambda function target.
-
     - **`DECRYPT`** - Decrypt a file that was encrypted before it was
       uploaded.
-
     - **`DELETE`** - Delete the file.
-
     - **`TAG`** - Add a tag to the file.
     """
     copy_step_details: CopyStepDetails | None = ...
@@ -1529,9 +1510,7 @@ class WorkflowStep(_SerdeShape):
     Consists of the following values:
 
     - A description
-
     - An Amazon S3 location for the destination of the file copy.
-
     - A flag that indicates whether to overwrite an existing file of the
       same name. The default is `FALSE`.
     """
@@ -1557,16 +1536,12 @@ class WorkflowStep(_SerdeShape):
     Consists of the following values:
 
     - A descriptive name
-
     - An Amazon S3 or Amazon Elastic File System (Amazon EFS) location for
       the source file to decrypt.
-
     - An S3 or Amazon EFS location for the destination of the file
       decryption.
-
     - A flag that indicates whether to overwrite an existing file of the
       same name. The default is `FALSE`.
-
     - The type of encryption that's used. Currently, only PGP encryption is
       supported.
     """
@@ -1579,14 +1554,10 @@ class WorkflowStepDict(TypedDict, total=False):
     Currently, the following step types are supported.
 
     - **`COPY`** - Copy the file to another location.
-
     - **`CUSTOM`** - Perform a custom step with an Lambda function target.
-
     - **`DECRYPT`** - Decrypt a file that was encrypted before it was
       uploaded.
-
     - **`DELETE`** - Delete the file.
-
     - **`TAG`** - Add a tag to the file.
     """
     copy_step_details: CopyStepDetails | CopyStepDetailsDict | None
@@ -1596,9 +1567,7 @@ class WorkflowStepDict(TypedDict, total=False):
     Consists of the following values:
 
     - A description
-
     - An Amazon S3 location for the destination of the file copy.
-
     - A flag that indicates whether to overwrite an existing file of the
       same name. The default is `FALSE`.
     """
@@ -1624,16 +1593,12 @@ class WorkflowStepDict(TypedDict, total=False):
     Consists of the following values:
 
     - A descriptive name
-
     - An Amazon S3 or Amazon Elastic File System (Amazon EFS) location for
       the source file to decrypt.
-
     - An S3 or Amazon EFS location for the destination of the file
       decryption.
-
     - A flag that indicates whether to overwrite an existing file of the
       same name. The default is `FALSE`.
-
     - The type of encryption that's used. Currently, only PGP encryption is
       supported.
     """

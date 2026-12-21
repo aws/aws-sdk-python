@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.backup"
-_s = "smithy.api#sensitive"
 _sV = "smithy.api#enumValue"
 _AI = "AccountId"
 _BO = "BackupOptions"
@@ -19,8 +18,6 @@ _AP = "AggregationPeriod"
 _BVN = "BackupVaultName"
 _RC = "RequesterComment"
 _smi = "smithy.api#input"
-_smit = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sSI = "smithy.synthetic#originalShapeId"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
@@ -60,7 +57,6 @@ _MRDa = "MaxRetentionDays"
 _CL = "CalculatedLifecycle"
 _sQ = "smithy.api#httpQuery"
 _CJI = "CopyJobId"
-_sT = "smithy.api#idempotencyToken"
 _FCr = "FrameworkControls"
 _FDr = "FrameworkDescription"
 _FN = "FrameworkName"
@@ -208,8 +204,7 @@ _UTCI = "UpdateTieringConfigurationInput"
 _UTCO = "UpdateTieringConfigurationOutput"
 _UTC = "UpdateTieringConfiguration"
 _CCUM = "CryoControllerUserManager"
-_a = "aws.auth#sigv4"
-_aw = "aws.api#service"
+_a = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 LIST_SCAN_JOB_SUMMARIES_INPUT: StaticSchema = (
@@ -1425,8 +1420,7 @@ CRYO_CONTROLLER_USER_MANAGER: StaticSchema = (
     n0,
     _CCUM,
     {
-        _a: MappingProxyType({"name": "backup"}),
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "Backup",
                 "arnNamespace": "backup",

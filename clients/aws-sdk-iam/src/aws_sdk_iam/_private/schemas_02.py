@@ -10,13 +10,12 @@ from . import schemas
 n0 = "com.amazonaws.iam"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _sV = "smithy.api#enumValue"
 _me = "member"
@@ -665,9 +664,9 @@ DELETE_CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _DCE,
     {
+        _aQE: MappingProxyType({"code": "DeleteConflict", "httpResponseCode": 409}),
         _smit: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "DeleteConflict", "httpResponseCode": 409}),
     },
     (_m,),
     ((DELETE_CONFLICT_MESSAGE, 0),),

@@ -488,10 +488,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
     Other Resources:
 
     - [SageMaker Developer
-      Guide](https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html#first-time-user)
-
+    Guide](https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html#first-time-user)
     - [Amazon Augmented AI Runtime API
-      Reference](https://docs.aws.amazon.com/augmented-ai/2019-11-07/APIReference/Welcome.html)
+    Reference](https://docs.aws.amazon.com/augmented-ai/2019-11-07/APIReference/Welcome.html)
     """
 
     def __init__(
@@ -576,12 +575,10 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         If a candidate with the same configuration already exists on the
         leaderboard, `AddCandidate` updates it as follows:
 
-        - Adds the evaluation metrics in the request to the candidate's
-          existing metrics.
-
-        - Replaces the candidate's labels if you specify `Labels`. If you
-          don't specify `Labels`, the existing labels are kept.
-
+        - Adds the evaluation metrics in the request to the candidate's existing
+          metrics.
+        - Replaces the candidate's labels if you specify `Labels`. If you don't
+          specify `Labels`, the existing labels are kept.
         - Keeps the existing display name. `DisplayName` takes effect only when
           the candidate is created.
 
@@ -687,26 +684,28 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         Strategies](https://aws.amazon.com/answers/account-management/aws-tagging-strategies/).
 
         Note:
-            Tags that you add to a hyperparameter tuning job by calling this API are
-            also added to any training jobs that the hyperparameter tuning job
-            launches after you call this API, but not to training jobs that the
-            hyperparameter tuning job launched before you called this API. To make
-            sure that the tags associated with a hyperparameter tuning job are also
-            added to all training jobs that the hyperparameter tuning job launches,
-            add the tags when you first create the tuning job by specifying them in
-            the `Tags` parameter of
-            [CreateHyperParameterTuningJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateHyperParameterTuningJob.html)
+            Tags that you add to a hyperparameter tuning job by calling this API
+            are also added to any training jobs that the hyperparameter tuning
+            job launches after you call this API, but not to training jobs that
+            the hyperparameter tuning job launched before you called this API.
+            To make sure that the tags associated with a hyperparameter tuning
+            job are also added to all training jobs that the hyperparameter
+            tuning job launches, add the tags when you first create the tuning
+            job by specifying them in the `Tags` parameter of
+        [CreateHyperParameterTuningJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateHyperParameterTuningJob.html)
+
         Note:
-            Tags that you add to a SageMaker Domain or User Profile by calling this
-            API are also added to any Apps that the Domain or User Profile launches
-            after you call this API, but not to Apps that the Domain or User Profile
-            launched before you called this API. To make sure that the tags
-            associated with a Domain or User Profile are also added to all Apps that
-            the Domain or User Profile launches, add the tags when you first create
-            the Domain or User Profile by specifying them in the `Tags` parameter of
-            [CreateDomain](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateDomain.html)
+            Tags that you add to a SageMaker Domain or User Profile by calling
+            this API are also added to any Apps that the Domain or User Profile
+            launches after you call this API, but not to Apps that the Domain or
+            User Profile launched before you called this API. To make sure that
+            the tags associated with a Domain or User Profile are also added to
+            all Apps that the Domain or User Profile launches, add the tags when
+            you first create the Domain or User Profile by specifying them in
+            the `Tags` parameter of
+        [CreateDomain](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateDomain.html)
             or
-            [CreateUserProfile](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateUserProfile.html).
+        [CreateUserProfile](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateUserProfile.html).
 
         Args:
             plugins:
@@ -944,19 +943,19 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         `BatchDeleteClusterNodes` accepts a cluster name and a list of node IDs.
 
         Warning:
-            - To safeguard your work, back up your data to Amazon S3 or an FSx for
-            Lustre file system before invoking the API on a worker node group.
-            This will help prevent any potential data loss from the instance root
-            volume. For more information about backup, see [Use the backup script
-            provided by SageMaker
-            HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-cli-command.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software-backup).
-
-            - If you want to invoke this API on an existing cluster, you'll first
-            need to patch the cluster by running the [UpdateClusterSoftware
-            API](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateClusterSoftware.html).
-            For more information about patching a cluster, see [Update the
-            SageMaker HyperPod platform software of a
-            cluster](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-cli-command.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software).
+            - To safeguard your work, back up your data to Amazon S3 or an FSx
+              for Lustre file system before invoking the API on a worker node
+              group. This will help prevent any potential data loss from the
+              instance root volume. For more information about backup, see [Use
+              the backup script provided by SageMaker
+        HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-cli-command.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software-backup).
+            - If you want to invoke this API on an existing cluster, you'll
+              first need to patch the cluster by running the
+              [UpdateClusterSoftware
+        API](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateClusterSoftware.html).
+              For more information about patching a cluster, see [Update the
+              SageMaker HyperPod platform software of a
+        cluster](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-cli-command.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software).
 
         Args:
             plugins:
@@ -1051,13 +1050,12 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             - Rebooting a node may cause temporary service interruption for
-            workloads running on that node. Ensure your workloads can handle node
-            restarts or use appropriate scheduling to minimize impact.
-
+              workloads running on that node. Ensure your workloads can handle
+              node restarts or use appropriate scheduling to minimize impact.
             - You can reboot up to 25 nodes in a single request.
-
             - For SageMaker HyperPod clusters using the Slurm workload manager,
-            ensure rebooting nodes will not disrupt critical cluster operations.
+              ensure rebooting nodes will not disrupt critical cluster
+              operations.
 
         Args:
             plugins:
@@ -1109,24 +1107,23 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         persistent issues that cannot be resolved through a reboot.
 
         Warning:
-            - **Data Loss Warning:** Replacing nodes destroys all instance volumes,
-            including both root and secondary volumes. All data stored on these
-            volumes will be permanently lost and cannot be recovered.
-
-            - To safeguard your work, back up your data to Amazon S3 or an FSx for
-            Lustre file system before invoking the API on a worker node group.
-            This will help prevent any potential data loss from the instance root
-            volume. For more information about backup, see [Use the backup script
-            provided by SageMaker
-            HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-cli-command.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software-backup).
-
-            - If you want to invoke this API on an existing cluster, you'll first
-            need to patch the cluster by running the [UpdateClusterSoftware
-            API](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateClusterSoftware.html).
-            For more information about patching a cluster, see [Update the
-            SageMaker HyperPod platform software of a
-            cluster](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-cli-command.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software).
-
+            - **Data Loss Warning:** Replacing nodes destroys all instance
+              volumes, including both root and secondary volumes. All data
+              stored on these volumes will be permanently lost and cannot be
+              recovered.
+            - To safeguard your work, back up your data to Amazon S3 or an FSx
+              for Lustre file system before invoking the API on a worker node
+              group. This will help prevent any potential data loss from the
+              instance root volume. For more information about backup, see [Use
+              the backup script provided by SageMaker
+        HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-cli-command.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software-backup).
+            - If you want to invoke this API on an existing cluster, you'll
+              first need to patch the cluster by running the
+              [UpdateClusterSoftware
+        API](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateClusterSoftware.html).
+              For more information about patching a cluster, see [Update the
+              SageMaker HyperPod platform software of a
+        cluster](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate-cli-command.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software).
             - You can replace up to 25 nodes in a single request.
 
         Args:
@@ -1542,24 +1539,24 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         best-performing model for deployment.
 
         For more information about AutoML jobs, see
-        <https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html>
+        [https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html)
         in the SageMaker AI developer guide.
 
         Note:
             We recommend using the new versions
-            [CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html)
+        [CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html)
             and
-            [DescribeAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeAutoMLJobV2.html),
+        [DescribeAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeAutoMLJobV2.html),
             which offer backward compatibility.
 
-            `CreateAutoMLJobV2` can manage tabular problem types identical to those
-            of its previous version `CreateAutoMLJob`, as well as time-series
-            forecasting, non-tabular problem types such as image or text
-            classification, and text generation (LLMs fine-tuning).
+            `CreateAutoMLJobV2` can manage tabular problem types identical to
+            those of its previous version `CreateAutoMLJob`, as well as
+            time-series forecasting, non-tabular problem types such as image or
+            text classification, and text generation (LLMs fine-tuning).
 
             Find guidelines about how to migrate a `CreateAutoMLJob` to
             `CreateAutoMLJobV2` in [Migrate a CreateAutoMLJob to
-            CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development-create-experiment.html#autopilot-create-experiment-api-migrate-v1-v2).
+        CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development-create-experiment.html#autopilot-create-experiment-api-migrate-v1-v2).
 
         You can find the best-performing model after you run an AutoML job by
         calling
@@ -1624,7 +1621,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         best-performing model for deployment.
 
         For more information about AutoML jobs, see
-        <https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html>
+        [https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html)
         in the SageMaker AI developer guide.
 
         AutoML jobs V2 support various problem types such as regression, binary,
@@ -1633,23 +1630,23 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         language models (LLMs) for text generation.
 
         Note:
-            [CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html)
+        [CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html)
             and
-            [DescribeAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeAutoMLJobV2.html)
+        [DescribeAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeAutoMLJobV2.html)
             are new versions of
-            [CreateAutoMLJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJob.html)
+        [CreateAutoMLJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJob.html)
             and
-            [DescribeAutoMLJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeAutoMLJob.html)
+        [DescribeAutoMLJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeAutoMLJob.html)
             which offer backward compatibility.
 
-            `CreateAutoMLJobV2` can manage tabular problem types identical to those
-            of its previous version `CreateAutoMLJob`, as well as time-series
-            forecasting, non-tabular problem types such as image or text
-            classification, and text generation (LLMs fine-tuning).
+            `CreateAutoMLJobV2` can manage tabular problem types identical to
+            those of its previous version `CreateAutoMLJob`, as well as
+            time-series forecasting, non-tabular problem types such as image or
+            text classification, and text generation (LLMs fine-tuning).
 
             Find guidelines about how to migrate a `CreateAutoMLJob` to
             `CreateAutoMLJobV2` in [Migrate a CreateAutoMLJob to
-            CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development-create-experiment.html#autopilot-create-experiment-api-migrate-v1-v2).
+        CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development-create-experiment.html#autopilot-create-experiment-api-migrate-v1-v2).
 
         For the list of available problem types supported by
         `CreateAutoMLJobV2`, see
@@ -1899,12 +1896,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         In the request body, you provide the following:
 
         - A name for the compilation job
-
         - Information about the input model artifacts
-
         - The output location for the compiled model and the device (target)
           that the model runs on
-
         - The Amazon Resource Name (ARN) of the IAM role that Amazon SageMaker
           AI assumes to perform the model compilation job.
 
@@ -2175,9 +2169,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
           NAT gateway and your security groups allow outbound connections.
 
         Warning:
-            NFS traffic over TCP on port 2049 needs to be allowed in both inbound
-            and outbound rules in order to launch a Amazon SageMaker AI Studio app
-            successfully.
+            NFS traffic over TCP on port 2049 needs to be allowed in both
+            inbound and outbound rules in order to launch a Amazon SageMaker AI
+            Studio app successfully.
 
         For more information, see [Connect Amazon SageMaker AI Studio Notebooks
         to Resources in a
@@ -2361,10 +2355,10 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         Use this API to deploy models using SageMaker hosting services.
 
         Note:
-            You must not delete an `EndpointConfig` that is in use by an endpoint
-            that is live or while the `UpdateEndpoint` or `CreateEndpoint`
-            operations are being performed on the endpoint. To update an endpoint,
-            you must create a new `EndpointConfig`.
+            You must not delete an `EndpointConfig` that is in use by an
+            endpoint that is live or while the `UpdateEndpoint` or
+            `CreateEndpoint` operations are being performed on the endpoint. To
+            update an endpoint, you must create a new `EndpointConfig`.
 
         The endpoint name must be unique within an Amazon Web Services Region in
         your Amazon Web Services account.
@@ -2374,20 +2368,22 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             When you call
-            [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html),
+        [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html),
             a load call is made to DynamoDB to verify that your endpoint
             configuration exists. When you read data from a DynamoDB table
             supporting
-            [`Eventually Consistent Reads`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html)
-            , the response might not reflect the results of a recently completed
+            [`Eventually Consistent
+        Reads`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html),
+            the response might not reflect the results of a recently completed
             write operation. The response might include some stale data. If the
             dependent entities are not yet in DynamoDB, this causes a validation
-            error. If you repeat your read request after a short time, the response
-            should return the latest data. So retry logic is recommended to handle
-            these possible issues. We also recommend that customers call
-            [DescribeEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpointConfig.html)
+            error. If you repeat your read request after a short time, the
+            response should return the latest data. So retry logic is
+            recommended to handle these possible issues. We also recommend that
+            customers call
+        [DescribeEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpointConfig.html)
             before calling
-            [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
+        [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
             to minimize the potential impact of a DynamoDB eventually consistent
             read.
 
@@ -2411,33 +2407,35 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             To add the IAM role policies for using this API operation, go to the
-            [IAM console](https://console.aws.amazon.com/iam/), and choose Roles in
-            the left navigation pane. Search the IAM role that you want to grant
-            access to use the
-            [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
+            [IAM console](https://console.aws.amazon.com/iam/), and choose Roles
+            in the left navigation pane. Search the IAM role that you want to
+            grant access to use the
+        [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
             and
-            [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html)
+        [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html)
             API operations, add the following policies to the role.
 
             - Option 1: For a full SageMaker access, search and attach the
-            `AmazonSageMakerFullAccess` policy.
+              `AmazonSageMakerFullAccess` policy.
 
             - Option 2: For granting a limited access to an IAM role, paste the
-            following Action elements manually into the JSON file of the IAM role:
+              following Action elements manually into the JSON file of the IAM
+              role:
 
-            `"Action": ["sagemaker:CreateEndpoint", "sagemaker:CreateEndpointConfig"]`
+              `\"Action\": [\"sagemaker:CreateEndpoint\",
+        \"sagemaker:CreateEndpointConfig\"]`
 
-            `"Resource": [`
+              `\"Resource\": [`
 
-            `"arn:aws:sagemaker:region:account-id:endpoint/endpointName"`
+              `\"arn:aws:sagemaker:region:account-id:endpoint/endpointName\"`
 
-            `"arn:aws:sagemaker:region:account-id:endpoint-config/endpointConfigName"`
+        `\"arn:aws:sagemaker:region:account-id:endpoint-config/endpointConfigName\"`
 
-            `]`
+              `]`
 
-            For more information, see [SageMaker API Permissions: Actions,
-            Permissions, and Resources
-            Reference](https://docs.aws.amazon.com/sagemaker/latest/dg/api-permissions-reference.html).
+              For more information, see [SageMaker API Permissions: Actions,
+              Permissions, and Resources
+        Reference](https://docs.aws.amazon.com/sagemaker/latest/dg/api-permissions-reference.html).
 
         Args:
             plugins:
@@ -2504,20 +2502,22 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             When you call
-            [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html),
+        [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html),
             a load call is made to DynamoDB to verify that your endpoint
             configuration exists. When you read data from a DynamoDB table
             supporting
-            [`Eventually Consistent Reads`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html)
-            , the response might not reflect the results of a recently completed
+            [`Eventually Consistent
+        Reads`](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html),
+            the response might not reflect the results of a recently completed
             write operation. The response might include some stale data. If the
             dependent entities are not yet in DynamoDB, this causes a validation
-            error. If you repeat your read request after a short time, the response
-            should return the latest data. So retry logic is recommended to handle
-            these possible issues. We also recommend that customers call
-            [DescribeEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpointConfig.html)
+            error. If you repeat your read request after a short time, the
+            response should return the latest data. So retry logic is
+            recommended to handle these possible issues. We also recommend that
+            customers call
+        [DescribeEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpointConfig.html)
             before calling
-            [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
+        [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html)
             to minimize the potential impact of a DynamoDB eventually consistent
             read.
 
@@ -3046,11 +3046,12 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Warning:
             Do not include any security-sensitive information including account
-            access IDs, secrets, or tokens in any hyperparameter fields. As part of
-            the shared responsibility model, you are responsible for any potential
-            exposure, unauthorized access, or compromise of your sensitive data if
-            caused by any security-sensitive information included in the request
-            hyperparameter variable or plain text fields..
+            access IDs, secrets, or tokens in any hyperparameter fields. As part
+            of the shared responsibility model, you are responsible for any
+            potential exposure, unauthorized access, or compromise of your
+            sensitive data if caused by any security-sensitive information
+            included in the request hyperparameter variable or plain text
+            fields..
 
         Args:
             plugins:
@@ -3339,8 +3340,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         destinations can be in any Amazon Web Services account, and in any
         Amazon Web Services Region in the same partition as the router.
 
-        The router's status is `Creating` until it's ready to use. SageMaker
-        AI checks that each endpoint is a real-time or asynchronous endpoint, as
+        The router's status is `Creating` until it's ready to use. SageMaker AI
+        checks that each endpoint is a real-time or asynchronous endpoint, as
         the routing target requires, and rejects one of the wrong type. It
         checks endpoints in other accounts with your credentials, so the
         endpoint policy must allow `sagemaker:DescribeEndpoint`. SageMaker AI
@@ -3451,15 +3452,10 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `CreateJob`:
 
         - `DescribeJob`
-
         - `ListJobs`
-
         - `StopJob`
-
         - `DeleteJob`
-
         - `ListJobSchemaVersions`
-
         - `DescribeJobSchemaVersion`
 
         Args:
@@ -3510,10 +3506,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
           contractors, and outside experts. Use a private workforce when want
           the data to stay within your organization or when a specific set of
           skills is required.
-
         - One or more vendors that you select from the Amazon Web Services
           Marketplace. Vendors provide expertise in specific areas.
-
         - The Amazon Mechanical Turk workforce. This is the largest workforce,
           but it should only be used for public data or data that has been
           stripped of any personally identifiable information.
@@ -3963,9 +3957,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         request.
 
         Note:
-            This operation is in public preview release for Amazon SageMaker AI and
-            is subject to change. This feature is not recommended for production
-            environments.
+            This operation is in public preview release for Amazon SageMaker AI
+            and is subject to change. This feature is not recommended for
+            production environments.
 
         Args:
             plugins:
@@ -4022,8 +4016,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
             There are two types of model packages:
 
             - Versioned - a model that is part of a model group in the model
-            registry.
-
+              registry.
             - Unversioned - a model package that is not part of a model group.
 
         Args:
@@ -4211,19 +4204,17 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         After receiving the request, SageMaker AI does the following:
 
-        1.  Creates a network interface in the SageMaker AI VPC.
-
-        2.  (Option) If you specified `SubnetId`, SageMaker AI creates a network
-            interface in your own VPC, which is inferred from the subnet ID that
-            you provide in the input. When creating this network interface,
-            SageMaker AI attaches the security group that you specified in the
-            request to the network interface that it creates in your VPC.
-
-        3.  Launches an EC2 instance of the type specified in the request in the
-            SageMaker AI VPC. If you specified `SubnetId` of your VPC, SageMaker
-            AI specifies both network interfaces when launching this instance.
-            This enables inbound traffic from your own VPC to the notebook
-            instance, assuming that the security groups allow it.
+        1. Creates a network interface in the SageMaker AI VPC.
+        2. (Option) If you specified `SubnetId`, SageMaker AI creates a network
+           interface in your own VPC, which is inferred from the subnet ID that
+           you provide in the input. When creating this network interface,
+           SageMaker AI attaches the security group that you specified in the
+           request to the network interface that it creates in your VPC.
+        3. Launches an EC2 instance of the type specified in the request in the
+           SageMaker AI VPC. If you specified `SubnetId` of your VPC, SageMaker
+           AI specifies both network interfaces when launching this instance.
+           This enables inbound traffic from your own VPC to the notebook
+           instance, assuming that the security groups allow it.
 
         After creating the notebook instance, SageMaker AI returns its Amazon
         Resource Name (ARN). You can't change the name of a notebook instance
@@ -4304,7 +4295,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
             notebook instance's IAM execution role privileges. Grant this
             permission only to trusted principals. See [Customize a Notebook
             Instance Using a Lifecycle Configuration
-            Script](https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-lifecycle-config.html)
+        Script](https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-lifecycle-config.html)
             for security best practices.
 
         Args:
@@ -4544,14 +4535,13 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         .
 
         Note:
-            - The URL that you get from a call to `CreatePresignedDomainUrl` has a
-            default timeout of 5 minutes. You can configure this value using
-            `ExpiresInSeconds`. If you try to use the URL after the timeout limit
-            expires, you are directed to the Amazon Web Services console sign-in
-            page.
-
-            - The JupyterLab session default expiration time is 12 hours. You can
-            configure this value using SessionExpirationDurationInSeconds.
+            - The URL that you get from a call to `CreatePresignedDomainUrl` has
+              a default timeout of 5 minutes. You can configure this value using
+              `ExpiresInSeconds`. If you try to use the URL after the timeout
+              limit expires, you are directed to the Amazon Web Services console
+              sign-in page.
+            - The JupyterLab session default expiration time is 12 hours. You
+              can configure this value using SessionExpirationDurationInSeconds.
 
         Args:
             plugins:
@@ -4707,7 +4697,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             The URL that you get from a call to
-            [CreatePresignedNotebookInstanceUrl](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreatePresignedNotebookInstanceUrl.html)
+        [CreatePresignedNotebookInstanceUrl](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreatePresignedNotebookInstanceUrl.html)
             is valid only for 5 minutes. If you try to use the URL after the
             5-minute limit expires, you are directed to the Amazon Web Services
             console sign-in page.
@@ -4802,7 +4792,6 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
           an ML pipeline from training to deploying an approved model. To create
           a `CLASSIC` project, specify `ServiceCatalogProvisioningDetails` or
           `TemplateProviders`.
-
         - `STANDARD` - A project that SageMaker sets up with an Amazon Web
           Services CodeCommit repository and a leaderboard. To create a
           `STANDARD` project, specify `ProjectConfig`.
@@ -4950,15 +4939,16 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
           Hyperparameters can be tuned to optimize this learning process. For a
           list of hyperparameters for each training algorithm provided by
           SageMaker, see
-          [Algorithms](https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html).
+        [Algorithms](https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html).
 
           Warning:
-            Do not include any security-sensitive information including account
-            access IDs, secrets, or tokens in any hyperparameter fields. As part
-            of the shared responsibility model, you are responsible for any
-            potential exposure, unauthorized access, or compromise of your
-            sensitive data if caused by security-sensitive information included in
-            the request hyperparameter variable or plain text fields.
+              Do not include any security-sensitive information including
+              account access IDs, secrets, or tokens in any hyperparameter
+              fields. As part of the shared responsibility model, you are
+              responsible for any potential exposure, unauthorized access, or
+              compromise of your sensitive data if caused by security-sensitive
+              information included in the request hyperparameter variable or
+              plain text fields.
 
         - `InputDataConfig` - Describes the input required by the training job
           and the Amazon S3, EFS, or FSx location where it is stored.
@@ -4973,7 +4963,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         - `EnableManagedSpotTraining` - Optimize the cost of training machine
           learning models by up to 80% by using Amazon EC2 Spot instances. For
           more information, see [Managed Spot
-          Training](https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html).
+        Training](https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html).
 
         - `RoleArn` - The Amazon Resource Name (ARN) that SageMaker assumes to
           perform tasks on your behalf during model training. You must grant
@@ -4989,12 +4979,12 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
           container.
 
           Warning:
-            Do not include any security-sensitive information including account
-            access IDs, secrets, or tokens in any environment fields. As part of
-            the shared responsibility model, you are responsible for any potential
-            exposure, unauthorized access, or compromise of your sensitive data if
-            caused by security-sensitive information included in the request
-            environment variable or plain text fields.
+              Do not include any security-sensitive information including
+              account access IDs, secrets, or tokens in any environment fields.
+              As part of the shared responsibility model, you are responsible
+              for any potential exposure, unauthorized access, or compromise of
+              your sensitive data if caused by security-sensitive information
+              included in the request environment variable or plain text fields.
 
         - `RetryStrategy` - The number of times to retry the job when the job
           fails due to an `InternalServerError`.
@@ -5065,8 +5055,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         - Users search for available plan offerings based on their requirements
           (e.g., instance type, count, start time, duration) using the
-          ` `[`SearchTrainingPlanOfferings`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html)` `
-          API operation.
+          ` SearchTrainingPlanOfferings ` API operation.
 
         - They create a plan that best matches their needs using the ID of the
           plan offering they want to use.
@@ -5077,14 +5066,12 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         - The plan can be used to:
 
           - Queue training jobs.
-
           - Allocate to an instance group of a SageMaker HyperPod cluster.
 
         - When the plan start date arrives, it becomes `Active`. Based on
           available reserved capacity:
 
           - Training jobs are launched.
-
           - Instance groups are provisioned.
 
         **Plan composition**
@@ -5092,7 +5079,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         A plan can consist of one or more Reserved Capacities, each defined by a
         specific instance type, quantity, Availability Zone, duration, and start
         and end times. For more information about Reserved Capacity, see
-        ` `[`ReservedCapacitySummary`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ReservedCapacitySummary.html)` `.
+        ` ReservedCapacitySummary `.
 
         Args:
             plugins:
@@ -5143,11 +5130,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `CreateTrainingSession`:
 
         - `DescribeTrainingSession`
-
         - `ListTrainingSessions`
-
         - `StopTrainingSession`
-
         - `DeleteTrainingSession`
 
         Args:
@@ -5201,19 +5185,15 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         - `TransformJobName` - Identifies the transform job. The name must be
           unique within an Amazon Web Services Region in an Amazon Web Services
           account.
-
         - `ModelName` - Identifies the model to use. `ModelName` must be the
           name of an existing Amazon SageMaker model in the same Amazon Web
           Services Region and Amazon Web Services account. For information on
           creating a model, see
-          [CreateModel](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModel.html).
-
+        [CreateModel](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModel.html).
         - `TransformInput` - Describes the dataset to be transformed and the
           Amazon S3 location where it is stored.
-
         - `TransformOutput` - Identifies the Amazon S3 location where you want
           Amazon SageMaker to save the results from the transform job.
-
         - `TransformResources` - Identifies the ML compute instances and AMI
           image versions for the transform job.
 
@@ -5376,8 +5356,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
     ) -> CreateUserProfileOutput:
         """
         Creates a user profile. A user profile represents a single user within a
-        domain, and is the main way to reference a \"person\" for the purposes
-        of sharing, reporting, and other user-oriented features. This entity is
+        domain, and is the main way to reference a \"person\" for the purposes of
+        sharing, reporting, and other user-oriented features. This entity is
         created when a user onboards to a domain. If an administrator invites a
         person by email or imports them from IAM Identity Center, a user profile
         is automatically created. A user profile is the primary holder of
@@ -6125,10 +6105,10 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
     ) -> DeleteCompilationJobOutput:
         """
         Deletes the specified compilation job. This action deletes only the
-        compilation job resource in Amazon SageMaker AI. It doesn't delete
-        other resources that are related to that job, such as the model
-        artifacts that the job creates, the compilation logs in CloudWatch, the
-        compiled model, or the IAM role.
+        compilation job resource in Amazon SageMaker AI. It doesn't delete other
+        resources that are related to that job, such as the model artifacts that
+        the job creates, the compilation logs in CloudWatch, the compiled model,
+        or the IAM role.
 
         You can delete a compilation job only if its current status is
         `COMPLETED`, `FAILED`, or `STOPPED`. If the job status is `STARTING` or
@@ -6483,8 +6463,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         associated endpoint resources such as KMS key grants. You might still
         see these resources in your account for a few minutes after deleting
         your endpoint. Do not delete or revoke the permissions for your
-        ` `[`ExecutionRoleArn`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModel.html#sagemaker-CreateModel-request-ExecutionRoleArn)` `,
-        otherwise SageMaker cannot delete these resources.
+        ` ExecutionRoleArn `, otherwise SageMaker cannot delete these resources.
 
         Args:
             plugins:
@@ -7162,8 +7141,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             This operation does not delete your endpoint, variants, or any
-            underlying resources. This operation only deletes the metadata of your
-            experiment.
+            underlying resources. This operation only deletes the metadata of
+            your experiment.
 
         Args:
             plugins:
@@ -7256,9 +7235,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `DeleteJob`:
 
         - `CreateJob`
-
         - `StopJob`
-
         - `DescribeJob`
 
         Args:
@@ -7609,9 +7586,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         empty.
 
         Note:
-            This operation is in public preview release for Amazon SageMaker AI and
-            is subject to change. This feature is not recommended for production
-            environments.
+            This operation is in public preview release for Amazon SageMaker AI
+            and is subject to change. This feature is not recommended for
+            production environments.
 
         Args:
             plugins:
@@ -7875,8 +7852,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Warning:
             When you delete a notebook instance, you lose all of your data.
-            SageMaker AI removes the ML compute instance, and deletes the ML storage
-            volume and the network interface associated with the notebook instance.
+            SageMaker AI removes the ML compute instance, and deletes the ML
+            storage volume and the network interface associated with the
+            notebook instance.
 
         Args:
             plugins:
@@ -8267,13 +8245,15 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         To list a resource's tags, use the `ListTags` API.
 
         Note:
-            When you call this API to delete tags from a hyperparameter tuning job,
-            the deleted tags are not removed from training jobs that the
+            When you call this API to delete tags from a hyperparameter tuning
+            job, the deleted tags are not removed from training jobs that the
             hyperparameter tuning job launched before you called this API.
+
         Note:
-            When you call this API to delete tags from a SageMaker Domain or User
-            Profile, the deleted tags are not removed from Apps that the SageMaker
-            Domain or User Profile launched before you called this API.
+            When you call this API to delete tags from a SageMaker Domain or
+            User Profile, the deleted tags are not removed from Apps that the
+            SageMaker Domain or User Profile launched before you called this
+            API.
 
         Args:
             plugins:
@@ -8370,9 +8350,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `DeleteTrainingSession`:
 
         - `CreateTrainingSession`
-
         - `DescribeTrainingSession`
-
         - `StopTrainingSession`
 
         Args:
@@ -8556,11 +8534,12 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         to create a new workforce.
 
         Warning:
-            If a private workforce contains one or more work teams, you must use the
-            [DeleteWorkteam](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteWorkteam.html)
-            operation to delete all work teams before you delete the workforce. If
-            you try to delete a workforce that contains one or more work teams, you
-            will receive a `ResourceInUse` error.
+            If a private workforce contains one or more work teams, you must use
+            the
+        [DeleteWorkteam](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteWorkteam.html)
+            operation to delete all work teams before you delete the workforce.
+            If you try to delete a workforce that contains one or more work
+            teams, you will receive a `ResourceInUse` error.
 
         Args:
             plugins:
@@ -9026,7 +9005,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             AutoML jobs created by calling
-            [CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html)
+        [CreateAutoMLJobV2](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html)
             cannot be described by `DescribeAutoMLJob`.
 
         Args:
@@ -11089,11 +11068,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `DescribeJob`:
 
         - `CreateJob`
-
         - `ListJobs`
-
         - `StopJob`
-
         - `DeleteJob`
 
         Args:
@@ -11145,7 +11121,6 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `DescribeJobSchemaVersion`:
 
         - `ListJobSchemaVersions`
-
         - `CreateJob`
 
         Args:
@@ -11447,10 +11422,11 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Warning:
             To retrieve only metadata about a model card without requiring
-            `kms:Decrypt` permission on the associated customer-managed Amazon Web
-            Services KMS key, set `IncludedData` to `MetadataOnly`. The default is
-            `AllData`, which returns the full model card `Content` and requires
-            `kms:Decrypt` permission when a customer-managed key is configured.
+            `kms:Decrypt` permission on the associated customer-managed Amazon
+            Web Services KMS key, set `IncludedData` to `MetadataOnly`. The
+            default is `AllData`, which returns the full model card `Content`
+            and requires `kms:Decrypt` permission when a customer-managed key is
+            configured.
 
         Args:
             plugins:
@@ -11582,14 +11558,14 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         create SageMaker models or list them on Amazon Web Services Marketplace.
 
         Warning:
-            If you provided a KMS Key ID when you created your model package, you
-            will see the [KMS
-            Decrypt](https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html)
+            If you provided a KMS Key ID when you created your model package,
+            you will see the [KMS
+        Decrypt](https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html)
             API call in your CloudTrail logs when you use this API. To call this
             operation without requiring `kms:Decrypt` permission on the
-            customer-managed key, set `IncludedData` to `MetadataOnly`; the response
-            is returned with the embedded `ModelCard.ModelCardContent` field
-            sanitized.
+            customer-managed key, set `IncludedData` to `MetadataOnly`; the
+            response is returned with the embedded `ModelCard.ModelCardContent`
+            field sanitized.
 
         To create models in SageMaker, buyers can subscribe to model packages
         listed on Amazon Web Services Marketplace.
@@ -13013,11 +12989,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `DescribeTrainingSession`:
 
         - `CreateTrainingSession`
-
         - `ListTrainingSessions`
-
         - `StopTrainingSession`
-
         - `DeleteTrainingSession`
 
         Args:
@@ -13584,12 +13557,11 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         plan without creating a new plan or reconfiguring your workloads.
 
         To find available extension offerings, use the
-        ` `[`SearchTrainingPlanOfferings`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html)` `
-        API with the `TrainingPlanArn` parameter.
+        ` SearchTrainingPlanOfferings ` API with the `TrainingPlanArn`
+        parameter.
 
         To view the history of extensions for a training plan, use the
-        ` `[`DescribeTrainingPlanExtensionHistory`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlanExtensionHistory.html)` `
-        API.
+        ` DescribeTrainingPlanExtensionHistory ` API.
 
         Args:
             plugins:
@@ -13963,9 +13935,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         the configuration by its name or Amazon Resource Name (ARN).
 
         Note:
-            This operation is in public preview release for Amazon SageMaker AI and
-            is subject to change. This feature is not recommended for production
-            environments.
+            This operation is in public preview release for Amazon SageMaker AI
+            and is subject to change. This feature is not recommended for
+            production environments.
 
         Args:
             plugins:
@@ -14013,9 +13985,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         scheduled to run.
 
         Note:
-            This operation is in public preview release for Amazon SageMaker AI and
-            is subject to change. This feature is not recommended for production
-            environments.
+            This operation is in public preview release for Amazon SageMaker AI
+            and is subject to change. This feature is not recommended for
+            production environments.
 
         Args:
             plugins:
@@ -15445,8 +15417,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         a metric.
 
         For each evaluation criterion, `ListCandidates` returns the metrics from
-        the candidate's most recent evaluation run. To get all of a
-        candidate's evaluation metrics, use `GetCandidate`.
+        the candidate's most recent evaluation run. To get all of a candidate's
+        evaluation metrics, use `GetCandidate`.
 
         Changes that you make with `AddCandidate` or `DeleteCandidate` can take
         a short time to appear in `ListCandidates` results.
@@ -19503,7 +19475,6 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `ListJobs`:
 
         - `CreateJob`
-
         - `DescribeJob`
 
         Args:
@@ -19613,7 +19584,6 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `ListJobSchemaVersions`:
 
         - `DescribeJobSchemaVersion`
-
         - `CreateJob`
 
         Args:
@@ -21026,9 +20996,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         that is attached to the target that you specify.
 
         Note:
-            This operation is in public preview release for Amazon SageMaker AI and
-            is subject to change. This feature is not recommended for production
-            environments.
+            This operation is in public preview release for Amazon SageMaker AI
+            and is subject to change. This feature is not recommended for
+            production environments.
 
         Args:
             plugins:
@@ -21142,9 +21112,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         Results are paginated. To get the next page, use `NextToken`.
 
         Note:
-            This operation is in public preview release for Amazon SageMaker AI and
-            is subject to change. This feature is not recommended for production
-            environments.
+            This operation is in public preview release for Amazon SageMaker AI
+            and is subject to change. This feature is not recommended for
+            production environments.
 
         Args:
             plugins:
@@ -22246,8 +22216,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         **kwargs: _Unpack[_models.ListNotebookInstancesInputDict],
     ) -> ListNotebookInstancesOutput:
         """
-        Returns a list of the SageMaker AI notebook instances in the
-        requester's account in an Amazon Web Services Region.
+        Returns a list of the SageMaker AI notebook instances in the requester's
+        account in an Amazon Web Services Region.
 
         Args:
             plugins:
@@ -23960,8 +23930,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             When `StatusEquals` and `MaxResults` are set at the same time, the
-            `MaxResults` number of training jobs are first retrieved ignoring the
-            `StatusEquals` parameter and then they are filtered by the
+            `MaxResults` number of training jobs are first retrieved ignoring
+            the `StatusEquals` parameter and then they are filtered by the
             `StatusEquals` parameter, which is returned as a response.
 
             For example, if `ListTrainingJobs` is invoked with the following
@@ -23969,15 +23939,16 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
             `{ ... MaxResults: 100, StatusEquals: InProgress ... }`
 
-            First, 100 trainings jobs with any status, including those other than
-            `InProgress`, are selected (sorted according to the creation time, from
-            the most current to the oldest). Next, those with a status of
-            `InProgress` are returned.
+            First, 100 trainings jobs with any status, including those other
+            than `InProgress`, are selected (sorted according to the creation
+            time, from the most current to the oldest). Next, those with a
+            status of `InProgress` are returned.
 
-            You can quickly test the API using the following Amazon Web Services CLI
-            code.
+            You can quickly test the API using the following Amazon Web Services
+            CLI code.
 
-            `aws sagemaker list-training-jobs --max-results 100 --status-equals InProgress`
+            `aws sagemaker list-training-jobs --max-results 100 --status-equals
+        InProgress`
 
         Args:
             plugins:
@@ -24313,7 +24284,6 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `ListTrainingSessions`:
 
         - `CreateTrainingSession`
-
         - `DescribeTrainingSession`
 
         Args:
@@ -24534,9 +24504,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         filter on one of the following:
 
         - `ExperimentName`
-
         - `SourceArn`
-
         - `TrialName`
 
         Args:
@@ -25189,8 +25157,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Warning:
             The move replaces the node's root Amazon Elastic Block Store (Amazon
-            EBS) volume and secondary EBS volume, which deletes any data stored on
-            them. Back up any data that you need before you move the node.
+            EBS) volume and secondary EBS volume, which deletes any data stored
+            on them. Back up any data that you need before you move the node.
 
         Specify the nodes to move with exactly one of `NodeIds`,
         `NodeLogicalIds`, or `InstanceCount`. The operation is asynchronous and
@@ -25202,8 +25170,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         `ListClusterNodes` on the source or target cluster.
 
         Note:
-            Both clusters must be `InService`, use Amazon EKS orchestration, and use
-            `Continuous` as the `NodeProvisioningMode`.
+            Both clusters must be `InService`, use Amazon EKS orchestration, and
+            use `Continuous` as the `NodeProvisioningMode`.
 
             The source and target instance groups must also use compatible
             configurations.
@@ -25254,8 +25222,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         existing policy, if it has one.
 
         You can't attach a policy to an endpoint whose status is `Deleting` or
-        `Failed`. SageMaker AI rejects a policy that doesn't follow the
-        endpoint policy rules. For information about the policy rules, see [Use
+        `Failed`. SageMaker AI rejects a policy that doesn't follow the endpoint
+        policy rules. For information about the policy rules, see [Use
         destinations in other
         accounts](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html).
 
@@ -25545,8 +25513,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         **kwargs: _Unpack[_models.RenderUiTemplateInputDict],
     ) -> RenderUiTemplateOutput:
         """
-        Renders the UI template so that you can preview the worker's
-        experience.
+        Renders the UI template so that you can preview the worker's experience.
 
         Args:
             plugins:
@@ -25639,8 +25606,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             The Search API may provide access to otherwise restricted data. See
-            [Amazon SageMaker API Permissions: Actions, Permissions, and Resources
-            Reference](https://docs.aws.amazon.com/sagemaker/latest/dg/api-permissions-reference.html)
+            [Amazon SageMaker API Permissions: Actions, Permissions, and
+            Resources
+        Reference](https://docs.aws.amazon.com/sagemaker/latest/dg/api-permissions-reference.html)
             for more information.
 
         Args:
@@ -25748,14 +25716,12 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         - Users search for available plan offerings based on their requirements
           (e.g., instance type, count, start time, duration).
-
         - And then, they create a plan that best matches their needs using the
           ID of the plan offering they want to use.
 
         For more information about how to reserve GPU capacity for your
         SageMaker training jobs or SageMaker HyperPod clusters using Amazon
-        SageMaker Training Plan , see
-        ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+        SageMaker Training Plan , see ` CreateTrainingPlan `.
 
         Args:
             plugins:
@@ -26068,8 +26034,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         Starts a previously stopped monitoring schedule.
 
         Note:
-            By default, when you successfully create a new schedule, the status of a
-            monitoring schedule is `scheduled`.
+            By default, when you successfully create a new schedule, the status
+            of a monitoring schedule is `scheduled`.
 
         Args:
             plugins:
@@ -26641,9 +26607,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `StopJob`:
 
         - `CreateJob`
-
         - `DescribeJob`
-
         - `DeleteJob`
 
         Args:
@@ -26927,10 +26891,10 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         **Lambda Step**
 
         A pipeline execution can't be stopped while a lambda step is running
-        because the Lambda function invoked by the lambda step can't be
-        stopped. If you attempt to stop the execution while the Lambda function
-        is running, the pipeline waits for the Lambda function to finish or
-        until the timeout is hit, whichever occurs first, and then stops. If the
+        because the Lambda function invoked by the lambda step can't be stopped.
+        If you attempt to stop the execution while the Lambda function is
+        running, the pipeline waits for the Lambda function to finish or until
+        the timeout is hit, whichever occurs first, and then stops. If the
         Lambda function finishes, the pipeline execution status is `Stopped`. If
         the timeout is hit the pipeline execution status is `Failed`.
 
@@ -27070,9 +27034,7 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following operations are related to `StopTrainingSession`:
 
         - `CreateTrainingSession`
-
         - `DescribeTrainingSession`
-
         - `DeleteTrainingSession`
 
         Args:
@@ -27119,8 +27081,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         When Amazon SageMaker receives a `StopTransformJob` request, the status
         of the job changes to `Stopping`. After Amazon SageMaker stops the job,
         the status is set to `Stopped`. When you stop a batch transform job
-        before it is completed, Amazon SageMaker doesn't store the job's
-        output in Amazon S3.
+        before it is completed, Amazon SageMaker doesn't store the job's output
+        in Amazon S3.
 
         Args:
             plugins:
@@ -27336,10 +27298,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
           `ConfigurationValues`. Settings that you include are changed. Settings
           that you omit keep their current values. A setting with the value
           `null` is removed and returns to its default value.
-
-        - **Version:** You can update to a later version. You can't update to
-          an earlier version. To use an earlier version, delete the extension
-          and create it again with that version.
+        - **Version:** You can update to a later version. You can't update to an
+          earlier version. To use an earlier version, delete the extension and
+          create it again with that version.
 
         To retry the operation on nodes where it failed, fix the cause that
         `DescribeClusterExtension` reports in `Health`, and then send an
@@ -27436,9 +27397,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         cluster](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-operate.html#sagemaker-hyperpod-operate-cli-command-update-cluster-software).
 
         Warning:
-            The `UpgradeClusterSoftware` API call may impact your SageMaker HyperPod
-            cluster uptime and availability. Plan accordingly to mitigate potential
-            disruptions to your workloads.
+            The `UpgradeClusterSoftware` API call may impact your SageMaker
+            HyperPod cluster uptime and availability. Plan accordingly to
+            mitigate potential disruptions to your workloads.
 
         Args:
             plugins:
@@ -27741,15 +27702,15 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         API.
 
         Note:
-            You must not delete an `EndpointConfig` in use by an endpoint that is
-            live or while the `UpdateEndpoint` or `CreateEndpoint` operations are
-            being performed on the endpoint. To update an endpoint, you must create
-            a new `EndpointConfig`.
+            You must not delete an `EndpointConfig` in use by an endpoint that
+            is live or while the `UpdateEndpoint` or `CreateEndpoint` operations
+            are being performed on the endpoint. To update an endpoint, you must
+            create a new `EndpointConfig`.
 
             If you delete the `EndpointConfig` of an endpoint that is active or
-            being created or updated you may lose visibility into the instance type
-            the endpoint is using. The endpoint must be deleted in order to stop
-            incurring charges.
+            being created or updated you may lose visibility into the instance
+            type the endpoint is using. The endpoint must be deleted in order to
+            stop incurring charges.
 
         Args:
             plugins:
@@ -28075,13 +28036,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         fields to update:
 
         - `HubContentDescription`
-
         - `HubContentDisplayName`
-
         - `HubContentMarkdown`
-
         - `HubContentSearchKeywords`
-
         - `SupportStatus`
 
         For more information about hubs, see [Private curated hubs for
@@ -28089,8 +28046,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         JumpStart](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs.html).
 
         Note:
-            If you want to update a `ModelReference` resource in your hub, use the
-            `UpdateHubContentResource` API instead.
+            If you want to update a `ModelReference` resource in your hub, use
+            the `UpdateHubContentResource` API instead.
 
         Args:
             plugins:
@@ -28142,8 +28099,8 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         private hub should match the public JumpStart model's metadata.
 
         Note:
-            If you want to update a `Model` or `Notebook` resource in your hub, use
-            the `UpdateHubContent` API instead.
+            If you want to update a `Model` or `Notebook` resource in your hub,
+            use the `UpdateHubContent` API instead.
 
         For more information about adding model references to your hub, see [Add
         models to a private
@@ -28590,18 +28547,18 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         **kwargs: _Unpack[_models.UpdateModelMonitorConfigInputDict],
     ) -> UpdateModelMonitorConfigOutput:
         """
-        Updates a model monitor configuration. Parameters that you don't
-        specify keep their current values. If another request modifies the
-        configuration at the same time, you get a `ConflictException`.
+        Updates a model monitor configuration. Parameters that you don't specify
+        keep their current values. If another request modifies the configuration
+        at the same time, you get a `ConflictException`.
 
         The operation runs synchronously and is idempotent. If you retry the
         request with the same `ClientToken`, you get the result of the original
         request.
 
         Note:
-            This operation is in public preview release for Amazon SageMaker AI and
-            is subject to change. This feature is not recommended for production
-            environments.
+            This operation is in public preview release for Amazon SageMaker AI
+            and is subject to change. This feature is not recommended for
+            production environments.
 
         Args:
             plugins:
@@ -28775,11 +28732,11 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         Note:
             This API can attach lifecycle configurations to notebook instances.
             Lifecycle configuration scripts execute with root access and the
-            notebook instance's IAM execution role privileges. Principals with this
-            permission and access to lifecycle configurations can execute code with
-            the execution role's credentials. See [Customize a Notebook Instance
-            Using a Lifecycle Configuration
-            Script](https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-lifecycle-config.html)
+            notebook instance's IAM execution role privileges. Principals with
+            this permission and access to lifecycle configurations can execute
+            code with the execution role's credentials. See [Customize a
+            Notebook Instance Using a Lifecycle Configuration
+        Script](https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-lifecycle-config.html)
             for security best practices.
 
         Args:
@@ -28827,13 +28784,13 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         API.
 
         Note:
-            Updates to lifecycle configurations affect all notebook instances using
-            that configuration upon their next start. Lifecycle configuration
-            scripts execute with root access and the notebook instance's IAM
-            execution role privileges. Grant this permission only to trusted
-            principals. See [Customize a Notebook Instance Using a Lifecycle
-            Configuration
-            Script](https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-lifecycle-config.html)
+            Updates to lifecycle configurations affect all notebook instances
+            using that configuration upon their next start. Lifecycle
+            configuration scripts execute with root access and the notebook
+            instance's IAM execution role privileges. Grant this permission only
+            to trusted principals. See [Customize a Notebook Instance Using a
+            Lifecycle Configuration
+        Script](https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-lifecycle-config.html)
             for security best practices.
 
         Args:
@@ -29049,9 +29006,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
 
         Note:
             You must not update a project that is in use. If you update the
-            `ServiceCatalogProvisioningUpdateDetails` of a project that is active or
-            being created, or updated, you may lose resources already created by the
-            project.
+            `ServiceCatalogProvisioningUpdateDetails` of a project that is
+            active or being created, or updated, you may lose resources already
+            created by the project.
 
         Args:
             plugins:
@@ -29199,12 +29156,9 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         The following rules apply:
 
         - Only the account that owns the training plan can update it.
-
         - The plan's status must be `Scheduled` (bought, and waiting for its
           start time) or `Active` (its capacity is available now).
-
         - You can't remove the target resource that the plan was bought for.
-
         - You can't change the target resources of an UltraServer plan.
 
         Args:
@@ -29389,10 +29343,10 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         To restrict public internet access for all workers, configure the
         `SourceIpConfig` CIDR value. For example, when using `SourceIpConfig`
         with an `IpAddressType` of `IPv4`, you can restrict access to the IPv4
-        CIDR block \"10.0.0.0/16\". When using an `IpAddressType` of
-        `dualstack`, you can specify both the IPv4 and IPv6 CIDR blocks, such as
-        \"10.0.0.0/16\" for IPv4 only, \"2001:db8:1234:1a00::/56\" for IPv6
-        only, or \"10.0.0.0/16\" and \"2001:db8:1234:1a00::/56\" for dual stack.
+        CIDR block \"10.0.0.0/16\". When using an `IpAddressType` of `dualstack`,
+        you can specify both the IPv4 and IPv6 CIDR blocks, such as
+        \"10.0.0.0/16\" for IPv4 only, \"2001:db8:1234:1a00::/56\" for IPv6 only, or
+        \"10.0.0.0/16\" and \"2001:db8:1234:1a00::/56\" for dual stack.
 
         Warning:
             Amazon SageMaker does not support Source Ip restriction for worker
@@ -29402,10 +29356,10 @@ class SageMakerClient(AwsClient[SageMakerConfig]):
         using your own OIDC IdP.
 
         Warning:
-            You can only update your OIDC IdP configuration when there are no work
-            teams associated with your workforce. You can delete work teams using
-            the
-            [DeleteWorkteam](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteWorkteam.html)
+            You can only update your OIDC IdP configuration when there are no
+            work teams associated with your workforce. You can delete work teams
+            using the
+        [DeleteWorkteam](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteWorkteam.html)
             operation.
 
         After restricting access to a range of IP addresses or updating your

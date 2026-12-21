@@ -290,8 +290,8 @@ class IPRange(_SerdeShape):
 
     status: str | None = ...
     """
-    The status of the IP range. Status can be \"authorizing\",
-    \"authorized\", \"revoking\", and \"revoked\".
+    The status of the IP range. Status can be "authorizing", "authorized",
+    "revoking", and "revoked".
     """
     cidrip: str | None = ...
     """The IP range."""
@@ -349,7 +349,7 @@ class LimitlessDatabaseStatus(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class ListTagsForResourceInput(_SerdeShape):
-    """"""
+    """Dataclass for ListTagsForResourceInput structure."""
 
     resource_name: str | None = ...
     """
@@ -378,7 +378,7 @@ class ListTagsForResourceInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class ListTagsForResourceOutput(_SerdeShape):
-    """"""
+    """Dataclass for ListTagsForResourceOutput structure."""
 
     tag_list: list[Tag] | None = ...
     """List of tags returned by the `ListTagsForResource` operation."""
@@ -555,7 +555,6 @@ class MemberClusterProvisioningConfiguration(_SerdeShape):
 
     - `open-source-rds-extended-support` - The DB cluster is enrolled in
       Amazon RDS Extended Support.
-
     - `open-source-rds-extended-support-disabled` - The DB cluster isn't
       enrolled in Amazon RDS Extended Support.
 
@@ -568,8 +567,8 @@ class MemberClusterProvisioningConfiguration(_SerdeShape):
 
     Default: The KMS key that encrypts the source. For
     `RestoreDBClusterGroupFromSnapshot`, that's the key of the member DB
-    cluster snapshot. For `RestoreDBClusterGroupToPointInTime`, it's the
-    key of the source DB cluster.
+    cluster snapshot. For `RestoreDBClusterGroupToPointInTime`, it's the key
+    of the source DB cluster.
     """
     tags: list[Tag] | None = ...
     """Tags to assign to the DB cluster."""
@@ -610,7 +609,6 @@ class MemberClusterProvisioningConfigurationDict(TypedDict, total=False):
 
     - `open-source-rds-extended-support` - The DB cluster is enrolled in
       Amazon RDS Extended Support.
-
     - `open-source-rds-extended-support-disabled` - The DB cluster isn't
       enrolled in Amazon RDS Extended Support.
 
@@ -623,8 +621,8 @@ class MemberClusterProvisioningConfigurationDict(TypedDict, total=False):
 
     Default: The KMS key that encrypts the source. For
     `RestoreDBClusterGroupFromSnapshot`, that's the key of the member DB
-    cluster snapshot. For `RestoreDBClusterGroupToPointInTime`, it's the
-    key of the source DB cluster.
+    cluster snapshot. For `RestoreDBClusterGroupToPointInTime`, it's the key
+    of the source DB cluster.
     """
     tags: Sequence[Tag | TagDict] | None
     """Tags to assign to the DB cluster."""
@@ -937,7 +935,6 @@ class ModifyCurrentDBClusterCapacityInput(_SerdeShape):
 
     - For Aurora MySQL, valid capacity values are `1`, `2`, `4`, `8`, `16`,
       `32`, `64`, `128`, and `256`.
-
     - For Aurora PostgreSQL, valid capacity values are `2`, `4`, `8`, `16`,
       `32`, `64`, `192`, and `384`.
     """
@@ -984,7 +981,6 @@ class ModifyCurrentDBClusterCapacityInputDict(TypedDict, total=False):
 
     - For Aurora MySQL, valid capacity values are `1`, `2`, `4`, `8`, `16`,
       `32`, `64`, `128`, and `256`.
-
     - For Aurora PostgreSQL, valid capacity values are `2`, `4`, `8`, `16`,
       `32`, `64`, `192`, and `384`.
     """
@@ -1050,29 +1046,21 @@ class ModifyCustomDBEngineVersionInput(_SerdeShape):
     RDS Custom for Oracle supports the following values:
 
     - `custom-oracle-ee`
-
     - `custom-oracle-ee-cdb`
-
     - `custom-oracle-se2`
-
     - `custom-oracle-se2-cdb`
 
     RDS Custom for SQL Server supports the following values:
 
     - `custom-sqlserver-ee`
-
     - `custom-sqlserver-se`
-
     - `custom-sqlserver-web`
-
     - `custom-sqlserver-dev`
 
     RDS for SQL Server supports the following values:
 
     - `sqlserver-ee` (Bring Your Own Media)
-
     - `sqlserver-se` (Bring Your Own Media)
-
     - `sqlserver-dev-ee`
     """
     engine_version: str | None = ...
@@ -1118,29 +1106,21 @@ class ModifyCustomDBEngineVersionInputDict(TypedDict, total=False):
     RDS Custom for Oracle supports the following values:
 
     - `custom-oracle-ee`
-
     - `custom-oracle-ee-cdb`
-
     - `custom-oracle-se2`
-
     - `custom-oracle-se2-cdb`
 
     RDS Custom for SQL Server supports the following values:
 
     - `custom-sqlserver-ee`
-
     - `custom-sqlserver-se`
-
     - `custom-sqlserver-web`
-
     - `custom-sqlserver-dev`
 
     RDS for SQL Server supports the following values:
 
     - `sqlserver-ee` (Bring Your Own Media)
-
     - `sqlserver-se` (Bring Your Own Media)
-
     - `sqlserver-dev-ee`
     """
     engine_version: str | None
@@ -1301,12 +1281,14 @@ class ModifyCustomDBEngineVersionOutput(_SerdeShape):
     To determine the supported features for a specific DB engine and DB
     engine version using the CLI, use the following command:
 
-    `aws rds describe-db-engine-versions --engine <engine_name> --engine-version <engine_version>`
+    `aws rds describe-db-engine-versions --engine <engine_name>
+    --engine-version <engine_version>`
 
     For example, to determine the supported features for RDS for PostgreSQL
     version 13.3 using the CLI, use the following command:
 
-    `aws rds describe-db-engine-versions --engine postgres --engine-version 13.3`
+    `aws rds describe-db-engine-versions --engine postgres --engine-version
+    13.3`
 
     The supported features are listed under `SupportedFeatureNames` in the
     output.
@@ -1406,7 +1388,6 @@ class ModifyDataGroupInput(_SerdeShape):
     The data group to modify. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
     enable_endpoint: bool | None = ...
@@ -1432,7 +1413,6 @@ class ModifyDataGroupInputDict(TypedDict, total=False):
     The data group to modify. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
     enable_endpoint: bool | None
@@ -1498,14 +1478,12 @@ class ModifyDBCapacityReservationInput(_SerdeShape):
     Constraints:
 
     - Minimum 1.
-
     - Can't be less than the highest number of DB instances that use the
       reservation in any single Availability Zone of the reservation. That
       number includes a DB instance that holds a unit of reserved capacity
       for a pending modification. To find that number for an Availability
       Zone, subtract `AvailableCapacity` from
       `ReservedCapacityPerAvailabilityZone`.
-
     - During a capacity commitment, can't be less than
       `CommittedCapacityPerAvailabilityZone`.
     """
@@ -1517,9 +1495,7 @@ class ModifyDBCapacityReservationInput(_SerdeShape):
 
     - `limited` - The reservation has a specific end date. You must also
       specify `EndDate`.
-
-    - `unlimited` - The reservation doesn't expire. Don't specify
-      `EndDate`.
+    - `unlimited` - The reservation doesn't expire. Don't specify `EndDate`.
     """
     end_date: datetime | None = ...
     """
@@ -1532,7 +1508,6 @@ class ModifyDBCapacityReservationInput(_SerdeShape):
     Constraints:
 
     - Must be a date and time in the future.
-
     - During a capacity commitment, must be at or after `CommitmentEndDate`.
     """
 
@@ -1562,14 +1537,12 @@ class ModifyDBCapacityReservationInputDict(TypedDict, total=False):
     Constraints:
 
     - Minimum 1.
-
     - Can't be less than the highest number of DB instances that use the
       reservation in any single Availability Zone of the reservation. That
       number includes a DB instance that holds a unit of reserved capacity
       for a pending modification. To find that number for an Availability
       Zone, subtract `AvailableCapacity` from
       `ReservedCapacityPerAvailabilityZone`.
-
     - During a capacity commitment, can't be less than
       `CommittedCapacityPerAvailabilityZone`.
     """
@@ -1581,9 +1554,7 @@ class ModifyDBCapacityReservationInputDict(TypedDict, total=False):
 
     - `limited` - The reservation has a specific end date. You must also
       specify `EndDate`.
-
-    - `unlimited` - The reservation doesn't expire. Don't specify
-      `EndDate`.
+    - `unlimited` - The reservation doesn't expire. Don't specify `EndDate`.
     """
     end_date: datetime | None
     """
@@ -1596,7 +1567,6 @@ class ModifyDBCapacityReservationInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a date and time in the future.
-
     - During a capacity commitment, must be at or after `CommitmentEndDate`.
     """
 
@@ -1667,11 +1637,8 @@ class ModifyDBClusterEndpointOutput(_SerdeShape):
     in the following actions:
 
     - `CreateDBClusterEndpoint`
-
     - `DescribeDBClusterEndpoints`
-
     - `ModifyDBClusterEndpoint`
-
     - `DeleteDBClusterEndpoint`
 
     For the data structure that represents Amazon RDS DB instance endpoints,
@@ -1957,7 +1924,7 @@ class ModifyDBClusterGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyDBClusterInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyDBClusterInput structure."""
 
     db_cluster_identifier: str | None = ...
     """
@@ -1980,9 +1947,7 @@ class ModifyDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster2`
@@ -1998,7 +1963,7 @@ class ModifyDBClusterInput(_SerdeShape):
     Most modifications can be applied immediately or during the next
     scheduled maintenance window. Some modifications, such as turning on
     deletion protection and changing the master password, are applied
-    immediately---regardless of when you choose to apply them.
+    immediately—regardless of when you choose to apply them.
 
     By default, this parameter is disabled.
 
@@ -2061,10 +2026,7 @@ class ModifyDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain from 8 to 41 characters.
-
-    - Can contain any printable ASCII character except \"/\", \"\"\", or
-      \"@\".
-
+    - Can contain any printable ASCII character except "/", \""", or "@".
     - Can't be specified if `ManageMasterUserPassword` is turned on.
     """
     option_group_name: str | None = ...
@@ -2091,11 +2053,8 @@ class ModifyDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None = ...
@@ -2115,11 +2074,8 @@ class ModifyDBClusterInput(_SerdeShape):
     Constraints:
 
     - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
     - Days must be one of `Mon | Tue | Wed | Thu | Fri | Sat | Sun`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must be at least 30 minutes.
     """
     enable_iam_database_authentication: bool | None = ...
@@ -2162,11 +2118,8 @@ class ModifyDBClusterInput(_SerdeShape):
 
     - Aurora MySQL -
       `audit | error | general | instance | slowquery | iam-db-auth-error`
-
     - Aurora PostgreSQL - `instance | postgresql | iam-db-auth-error`
-
     - RDS for MySQL - `error | general | slowquery | iam-db-auth-error`
-
     - RDS for PostgreSQL - `postgresql | upgrade | iam-db-auth-error`
 
     For more information about exporting CloudWatch Logs for Amazon RDS, see
@@ -2186,28 +2139,32 @@ class ModifyDBClusterInput(_SerdeShape):
     during the next maintenance window unless `ApplyImmediately` is enabled.
 
     If the cluster that you're modifying has one or more read replicas, all
-    replicas must be running an engine version that's the same or later
-    than the version you specify.
+    replicas must be running an engine version that's the same or later than
+    the version you specify.
 
     To list all of the available engine versions for Aurora MySQL, use the
     following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for Aurora PostgreSQL, use
     the following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-postgresql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-postgresql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for RDS for MySQL, use the
     following command:
 
-    `aws rds describe-db-engine-versions --engine mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for RDS for PostgreSQL, use
     the following command:
 
-    `aws rds describe-db-engine-versions --engine postgres --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine postgres --query
+    "DBEngineVersions[].EngineVersion"`
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     """
@@ -2230,9 +2187,9 @@ class ModifyDBClusterInput(_SerdeShape):
 
     Note:
         When you apply a parameter group using the
-        `DBInstanceParameterGroupName` parameter, the DB cluster isn't rebooted
-        automatically. Also, parameter changes are applied immediately rather
-        than during the next maintenance window.
+        `DBInstanceParameterGroupName` parameter, the DB cluster isn't
+        rebooted automatically. Also, parameter changes are applied
+        immediately rather than during the next maintenance window.
 
     Valid for Cluster Type: Aurora DB clusters only
 
@@ -2242,7 +2199,6 @@ class ModifyDBClusterInput(_SerdeShape):
 
     - The DB parameter group must be in the same DB parameter group family
       as this DB cluster.
-
     - The `DBInstanceParameterGroupName` parameter is valid in combination
       with the `AllowMajorVersionUpgrade` parameter for a major version
       upgrade only.
@@ -2367,13 +2323,11 @@ class ModifyDBClusterInput(_SerdeShape):
     Valid Values:
 
     - Aurora DB clusters - `aurora | aurora-iopt1`
-
     - Multi-AZ DB clusters - `io1 | io2 | gp3`
 
     Default:
 
     - Aurora DB clusters - `aurora`
-
     - Multi-AZ DB clusters - `io1`
     """
     iops: int | None = ...
@@ -2517,17 +2471,14 @@ class ModifyDBClusterInput(_SerdeShape):
     Valid Values:
 
     - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
+    - *month* * 31, where *month* is a number of months from 1-23. Examples:
+      `93` (3 months * 31), `341` (11 months * 31), `589` (19 months * 31)
     - `731`
 
     Default: `7` days
 
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS issues an error.
+    If you specify a retention period that isn't valid, such as `94`, Amazon
+    RDS issues an error.
     """
     manage_master_user_password: bool | None = ...
     """
@@ -2661,8 +2612,9 @@ class ModifyDBClusterInput(_SerdeShape):
     Valid for: Aurora DB clusters only
 
     Note:
-        This setting is no longer used. Instead use the `ClusterScalabilityType`
-        setting when you create your Aurora Limitless Database DB cluster.
+        This setting is no longer used. Instead use the
+        `ClusterScalabilityType` setting when you create your Aurora
+        Limitless Database DB cluster.
     """
     ca_certificate_identifier: str | None = ...
     """
@@ -2684,7 +2636,6 @@ class ModifyDBClusterInput(_SerdeShape):
     You can specify one of the following values:
 
     - `password` - Use standard database authentication with a password.
-
     - `iam-db-auth` - Use IAM database authentication for the master user.
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
@@ -2703,17 +2654,17 @@ class ModifyDBClusterInput(_SerdeShape):
     following sections:
 
     - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
+    Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
       in the *Amazon Aurora User Guide*
-
     - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
+    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
       in the *Amazon RDS User Guide*
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
     """
     enable_internet_access_gateway: bool | None = ...
     """
@@ -2761,7 +2712,6 @@ class ModifyDBClusterInput(_SerdeShape):
     - To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses VPC
       networking to a different DB subnet group. The new DB subnet group can
       be in the same VPC or in a different VPC.
-
     - To enable VPC networking for an Aurora PostgreSQL DB cluster that uses
       an internet access gateway. Set `EnableVPCNetworking` to `true` and
       `EnableInternetAccessGateway` to `false`.
@@ -2784,21 +2734,14 @@ class ModifyDBClusterInput(_SerdeShape):
     Aurora rejects the move if the DB cluster:
 
     - Is a member of an Aurora global database.
-
     - Uses Aurora Limitless Database.
-
     - Is a cross-Region or in-Region read replica, or is the source of one.
       Aurora Replicas in the DB cluster don't block the move.
-
     - Has enhanced binlog (Aurora MySQL), enhanced logical replication
       (Aurora PostgreSQL), or Babelfish turned on.
-
     - Is a target of an RDS Proxy.
-
     - Is part of a blue/green deployment.
-
     - Is the source of a zero-ETL integration.
-
     - Has a database activity stream that isn't stopped.
 
     The move also fails if the DB cluster is switching to a different DB
@@ -2813,9 +2756,9 @@ class ModifyDBClusterInput(_SerdeShape):
 
     Aurora can't always return the DB cluster. If the move fails after
     Aurora starts to update the DB cluster endpoints, or if the rollback
-    fails, the change doesn't complete. If Aurora can't restore the
-    original network configuration, the DB instances in the DB cluster enter
-    the `incompatible-network` state. In these cases, contact Amazon Web
+    fails, the change doesn't complete. If Aurora can't restore the original
+    network configuration, the DB instances in the DB cluster enter the
+    `incompatible-network` state. In these cases, contact Amazon Web
     Services Support.
 
     Valid for Cluster Type: Aurora DB clusters only
@@ -2866,9 +2809,7 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster2`
@@ -2884,7 +2825,7 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Most modifications can be applied immediately or during the next
     scheduled maintenance window. Some modifications, such as turning on
     deletion protection and changing the master password, are applied
-    immediately---regardless of when you choose to apply them.
+    immediately—regardless of when you choose to apply them.
 
     By default, this parameter is disabled.
 
@@ -2947,10 +2888,7 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 8 to 41 characters.
-
-    - Can contain any printable ASCII character except \"/\", \"\"\", or
-      \"@\".
-
+    - Can contain any printable ASCII character except "/", \""", or "@".
     - Can't be specified if `ManageMasterUserPassword` is turned on.
     """
     option_group_name: str | None
@@ -2977,11 +2915,8 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None
@@ -3001,11 +2936,8 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
     - Days must be one of `Mon | Tue | Wed | Thu | Fri | Sat | Sun`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must be at least 30 minutes.
     """
     enable_iam_database_authentication: bool | None
@@ -3050,11 +2982,8 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
 
     - Aurora MySQL -
       `audit | error | general | instance | slowquery | iam-db-auth-error`
-
     - Aurora PostgreSQL - `instance | postgresql | iam-db-auth-error`
-
     - RDS for MySQL - `error | general | slowquery | iam-db-auth-error`
-
     - RDS for PostgreSQL - `postgresql | upgrade | iam-db-auth-error`
 
     For more information about exporting CloudWatch Logs for Amazon RDS, see
@@ -3074,28 +3003,32 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     during the next maintenance window unless `ApplyImmediately` is enabled.
 
     If the cluster that you're modifying has one or more read replicas, all
-    replicas must be running an engine version that's the same or later
-    than the version you specify.
+    replicas must be running an engine version that's the same or later than
+    the version you specify.
 
     To list all of the available engine versions for Aurora MySQL, use the
     following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for Aurora PostgreSQL, use
     the following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-postgresql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-postgresql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for RDS for MySQL, use the
     following command:
 
-    `aws rds describe-db-engine-versions --engine mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for RDS for PostgreSQL, use
     the following command:
 
-    `aws rds describe-db-engine-versions --engine postgres --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine postgres --query
+    "DBEngineVersions[].EngineVersion"`
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     """
@@ -3118,9 +3051,9 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
 
     Note:
         When you apply a parameter group using the
-        `DBInstanceParameterGroupName` parameter, the DB cluster isn't rebooted
-        automatically. Also, parameter changes are applied immediately rather
-        than during the next maintenance window.
+        `DBInstanceParameterGroupName` parameter, the DB cluster isn't
+        rebooted automatically. Also, parameter changes are applied
+        immediately rather than during the next maintenance window.
 
     Valid for Cluster Type: Aurora DB clusters only
 
@@ -3130,7 +3063,6 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
 
     - The DB parameter group must be in the same DB parameter group family
       as this DB cluster.
-
     - The `DBInstanceParameterGroupName` parameter is valid in combination
       with the `AllowMajorVersionUpgrade` parameter for a major version
       upgrade only.
@@ -3255,13 +3187,11 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Valid Values:
 
     - Aurora DB clusters - `aurora | aurora-iopt1`
-
     - Multi-AZ DB clusters - `io1 | io2 | gp3`
 
     Default:
 
     - Aurora DB clusters - `aurora`
-
     - Multi-AZ DB clusters - `io1`
     """
     iops: int | None
@@ -3407,17 +3337,14 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Valid Values:
 
     - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
+    - *month* * 31, where *month* is a number of months from 1-23. Examples:
+      `93` (3 months * 31), `341` (11 months * 31), `589` (19 months * 31)
     - `731`
 
     Default: `7` days
 
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS issues an error.
+    If you specify a retention period that isn't valid, such as `94`, Amazon
+    RDS issues an error.
     """
     manage_master_user_password: bool | None
     """
@@ -3551,8 +3478,9 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Valid for: Aurora DB clusters only
 
     Note:
-        This setting is no longer used. Instead use the `ClusterScalabilityType`
-        setting when you create your Aurora Limitless Database DB cluster.
+        This setting is no longer used. Instead use the
+        `ClusterScalabilityType` setting when you create your Aurora
+        Limitless Database DB cluster.
     """
     ca_certificate_identifier: str | None
     """
@@ -3574,7 +3502,6 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     You can specify one of the following values:
 
     - `password` - Use standard database authentication with a password.
-
     - `iam-db-auth` - Use IAM database authentication for the master user.
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
@@ -3593,17 +3520,17 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     following sections:
 
     - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
+    Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
       in the *Amazon Aurora User Guide*
-
     - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
+    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
       in the *Amazon RDS User Guide*
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
     """
     enable_internet_access_gateway: bool | None
     """
@@ -3651,7 +3578,6 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     - To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses VPC
       networking to a different DB subnet group. The new DB subnet group can
       be in the same VPC or in a different VPC.
-
     - To enable VPC networking for an Aurora PostgreSQL DB cluster that uses
       an internet access gateway. Set `EnableVPCNetworking` to `true` and
       `EnableInternetAccessGateway` to `false`.
@@ -3674,21 +3600,14 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
     Aurora rejects the move if the DB cluster:
 
     - Is a member of an Aurora global database.
-
     - Uses Aurora Limitless Database.
-
     - Is a cross-Region or in-Region read replica, or is the source of one.
       Aurora Replicas in the DB cluster don't block the move.
-
     - Has enhanced binlog (Aurora MySQL), enhanced logical replication
       (Aurora PostgreSQL), or Babelfish turned on.
-
     - Is a target of an RDS Proxy.
-
     - Is part of a blue/green deployment.
-
     - Is the source of a zero-ETL integration.
-
     - Has a database activity stream that isn't stopped.
 
     The move also fails if the DB cluster is switching to a different DB
@@ -3703,9 +3622,9 @@ class ModifyDBClusterInputDict(TypedDict, total=False):
 
     Aurora can't always return the DB cluster. If the move fails after
     Aurora starts to update the DB cluster endpoints, or if the rollback
-    fails, the change doesn't complete. If Aurora can't restore the
-    original network configuration, the DB instances in the DB cluster enter
-    the `incompatible-network` state. In these cases, contact Amazon Web
+    fails, the change doesn't complete. If Aurora can't restore the original
+    network configuration, the DB instances in the DB cluster enter the
+    `incompatible-network` state. In these cases, contact Amazon Web
     Services Support.
 
     Valid for Cluster Type: Aurora DB clusters only
@@ -3773,7 +3692,7 @@ class ModifyDBClusterOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyDBClusterParameterGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyDBClusterParameterGroupInput structure."""
 
     db_cluster_parameter_group_name: str | None = ...
     """The name of the DB cluster parameter group to modify."""
@@ -3784,14 +3703,16 @@ class ModifyDBClusterParameterGroupInput(_SerdeShape):
     Valid Values (for the application method): `immediate | pending-reboot`
 
     Note:
-        You can use the `immediate` value with dynamic parameters only. You can
-        use the `pending-reboot` value for both dynamic and static parameters.
+        You can use the `immediate` value with dynamic parameters only. You
+        can use the `pending-reboot` value for both dynamic and static
+        parameters.
 
         When the application method is `immediate`, changes to dynamic
-        parameters are applied immediately to the DB clusters associated with
-        the parameter group. When the application method is `pending-reboot`,
-        changes to dynamic and static parameters are applied after a reboot
-        without failover to the DB clusters associated with the parameter group.
+        parameters are applied immediately to the DB clusters associated
+        with the parameter group. When the application method is
+        `pending-reboot`, changes to dynamic and static parameters are
+        applied after a reboot without failover to the DB clusters
+        associated with the parameter group.
     """
 
 class ModifyDBClusterParameterGroupInputDict(TypedDict, total=False):
@@ -3806,19 +3727,21 @@ class ModifyDBClusterParameterGroupInputDict(TypedDict, total=False):
     Valid Values (for the application method): `immediate | pending-reboot`
 
     Note:
-        You can use the `immediate` value with dynamic parameters only. You can
-        use the `pending-reboot` value for both dynamic and static parameters.
+        You can use the `immediate` value with dynamic parameters only. You
+        can use the `pending-reboot` value for both dynamic and static
+        parameters.
 
         When the application method is `immediate`, changes to dynamic
-        parameters are applied immediately to the DB clusters associated with
-        the parameter group. When the application method is `pending-reboot`,
-        changes to dynamic and static parameters are applied after a reboot
-        without failover to the DB clusters associated with the parameter group.
+        parameters are applied immediately to the DB clusters associated
+        with the parameter group. When the application method is
+        `pending-reboot`, changes to dynamic and static parameters are
+        applied after a reboot without failover to the DB clusters
+        associated with the parameter group.
     """
 
 @dataclass(kw_only=True)
 class ModifyDBClusterParameterGroupOutput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyDBClusterParameterGroupOutput structure."""
 
     db_cluster_parameter_group_name: str | None = ...
     """
@@ -3827,9 +3750,7 @@ class ModifyDBClusterParameterGroupOutput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters or numbers.
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
 
     Note:
@@ -3845,7 +3766,7 @@ class ModifyDBClusterParameterGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyDBClusterSnapshotAttributeInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyDBClusterSnapshotAttributeInput structure."""
 
     db_cluster_snapshot_identifier: str | None = ...
     """The identifier for the DB cluster snapshot to modify the attributes for."""
@@ -3956,7 +3877,7 @@ class ModifyDBClusterSnapshotAttributeOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyDBInstanceInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyDBInstanceInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -4060,7 +3981,6 @@ class ModifyDBInstanceInput(_SerdeShape):
     - Amazon Aurora (The associated list of EC2 VPC security groups is
       managed by the DB cluster. For more information, see
       `ModifyDBCluster`.)
-
     - RDS Custom
 
     Constraints:
@@ -4094,10 +4014,10 @@ class ModifyDBInstanceInput(_SerdeShape):
     response.
 
     Note:
-        Amazon RDS API operations never return the password, so this operation
-        provides a way to regain access to a primary instance user if the
-        password is lost. This includes restoring privileges that might have
-        been accidentally revoked.
+        Amazon RDS API operations never return the password, so this
+        operation provides a way to regain access to a primary instance user
+        if the password is lost. This includes restoring privileges that
+        might have been accidentally revoked.
 
     This setting doesn't apply to the following DB instances:
 
@@ -4117,23 +4037,17 @@ class ModifyDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Can't be specified if `ManageMasterUserPassword` is turned on.
-
-    - Can include any printable ASCII character except \"/\", \"\"\", or
-      \"@\". For RDS for Oracle, can't include the \"&\" (ampersand) or the
-      \"'\" (single quotes) character.
+    - Can include any printable ASCII character except "/", \""", or "@". For
+      RDS for Oracle, can't include the "&" (ampersand) or the "'" (single
+      quotes) character.
 
     Length Constraints:
 
     - RDS for Db2 - Must contain from 8 to 255 characters.
-
     - RDS for MariaDB - Must contain from 8 to 41 characters.
-
     - RDS for Microsoft SQL Server - Must contain from 8 to 128 characters.
-
     - RDS for MySQL - Must contain from 8 to 41 characters.
-
     - RDS for Oracle - Must contain from 8 to 30 characters.
-
     - RDS for PostgreSQL - Must contain from 8 to 128 characters.
     """
     db_parameter_group_name: str | None = ...
@@ -4163,9 +4077,9 @@ class ModifyDBInstanceInput(_SerdeShape):
     disables automated backups.
 
     Note:
-        Enabling and disabling backups can result in a brief I/O suspension that
-        lasts from a few seconds to a few minutes, depending on the size and
-        class of your DB instance.
+        Enabling and disabling backups can result in a brief I/O suspension
+        that lasts from a few seconds to a few minutes, depending on the
+        size and class of your DB instance.
 
     These changes are applied during the next maintenance window unless the
     `ApplyImmediately` parameter is enabled for this request. If you change
@@ -4181,9 +4095,7 @@ class ModifyDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must be a value from 0 to 35.
-
     - Can't be set to 0 if the DB instance is a source to read replicas.
-
     - Can't be set to 0 for an RDS Custom for Oracle DB instance.
     """
     preferred_backup_window: str | None = ...
@@ -4198,18 +4110,15 @@ class ModifyDBInstanceInput(_SerdeShape):
     window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow)
     in the *Amazon RDS User Guide*.
 
-    This setting doesn't apply to Amazon Aurora DB instances. The daily
-    time range for creating automated backups is managed by the DB cluster.
-    For more information, see `ModifyDBCluster`.
+    This setting doesn't apply to Amazon Aurora DB instances. The daily time
+    range for creating automated backups is managed by the DB cluster. For
+    more information, see `ModifyDBCluster`.
 
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None = ...
@@ -4233,21 +4142,17 @@ class ModifyDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
     - The day values must be `mon | tue | wed | thu | fri | sat | sun`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred backup window.
-
     - Must be at least 30 minutes.
     """
     multi_az: bool | None = ...
     """
     Specifies whether the DB instance is a Multi-AZ deployment. Changing
-    this parameter doesn't result in an outage. The change is applied
-    during the next maintenance window unless the `ApplyImmediately`
-    parameter is enabled for this request.
+    this parameter doesn't result in an outage. The change is applied during
+    the next maintenance window unless the `ApplyImmediately` parameter is
+    enabled for this request.
 
     This setting doesn't apply to RDS Custom DB instances.
     """
@@ -4294,8 +4199,8 @@ class ModifyDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Major version upgrades must be allowed when specifying a value for the
-      `EngineVersion` parameter that's a different major version than the
-      DB instance's current version.
+      `EngineVersion` parameter that's a different major version than the DB
+      instance's current version.
     """
     auto_minor_version_upgrade: bool | None = ...
     """
@@ -4304,16 +4209,14 @@ class ModifyDBInstanceInput(_SerdeShape):
     the following conditions are met:
 
     - The automatic upgrade is enabled for the maintenance window.
-
     - A newer minor version is available.
-
     - RDS has enabled automatic patching for the engine version.
 
     If any of the preceding conditions isn't met, Amazon RDS applies the
     change as soon as possible and doesn't cause an outage.
 
-    For an RDS Custom DB instance, don't enable this setting. Otherwise,
-    the operation returns an error.
+    For an RDS Custom DB instance, don't enable this setting. Otherwise, the
+    operation returns an error.
 
     For more information about automatic minor version upgrades, see
     [Automatically upgrading the minor engine
@@ -4328,16 +4231,11 @@ class ModifyDBInstanceInput(_SerdeShape):
     Valid Values:
 
     - RDS for Db2 - `bring-your-own-license`
-
     - RDS for MariaDB - `general-public-license`
-
     - RDS for Microsoft SQL Server -
       `license-included | bring-your-own-media`
-
     - RDS for MySQL - `general-public-license`
-
     - RDS for Oracle - `bring-your-own-license | license-included`
-
     - RDS for PostgreSQL - `postgresql-license`
     """
     iops: int | None = ...
@@ -4373,7 +4271,6 @@ class ModifyDBInstanceInput(_SerdeShape):
       current value. Values that are not at least 10% greater than the
       existing value are rounded up so that they are 10% greater than the
       current value.
-
     - When you increase the Provisioned IOPS, you must also specify the
       `AllocatedStorage` parameter. You can use the current value for
       `AllocatedStorage`.
@@ -4392,19 +4289,17 @@ class ModifyDBInstanceInput(_SerdeShape):
     """
     The option group to associate the DB instance with.
 
-    Changing this parameter doesn't result in an outage, with one
-    exception. If the parameter change results in an option group that
-    enables OEM, it can cause a brief period, lasting less than a second,
-    during which new connections are rejected but existing connections
-    aren't interrupted.
+    Changing this parameter doesn't result in an outage, with one exception.
+    If the parameter change results in an option group that enables OEM, it
+    can cause a brief period, lasting less than a second, during which new
+    connections are rejected but existing connections aren't interrupted.
 
     The change is applied during the next maintenance window unless the
     `ApplyImmediately` parameter is enabled for this request.
 
     Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance after it is associated with a DB
-    instance.
+    TDE, can't be removed from an option group, and that option group can't
+    be removed from a DB instance after it is associated with a DB instance.
 
     This setting doesn't apply to RDS Custom DB instances.
     """
@@ -4421,9 +4316,7 @@ class ModifyDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `mydbinstance`
@@ -4585,17 +4478,11 @@ class ModifyDBInstanceInput(_SerdeShape):
     Default:
 
     - Amazon Aurora - `3306`
-
     - RDS for Db2 - `50000`
-
     - RDS for MariaDB - `3306`
-
     - RDS for Microsoft SQL Server - `1433`
-
     - RDS for MySQL - `3306`
-
     - RDS for Oracle - `1521`
-
     - RDS for PostgreSQL - `5432`
 
     Constraints:
@@ -4608,13 +4495,12 @@ class ModifyDBInstanceInput(_SerdeShape):
     Specifies whether the DB instance is publicly accessible.
 
     When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB instance
-    doesn't permit it.
+    of the DB instance's virtual private cloud (VPC), its Domain Name System
+    (DNS) endpoint resolves to the public IP address. When you connect from
+    within the same VPC as the DB instance, the endpoint resolves to the
+    private IP address. Access to the DB instance is ultimately controlled
+    by the security group it uses. That public access isn't permitted if the
+    security group assigned to the DB instance doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -4667,8 +4553,8 @@ class ModifyDBInstanceInput(_SerdeShape):
     Access Management (IAM) accounts to database accounts. By default,
     mapping isn't enabled.
 
-    This setting doesn't apply to Amazon Aurora. Mapping Amazon Web
-    Services IAM accounts to database accounts is managed by the DB cluster.
+    This setting doesn't apply to Amazon Aurora. Mapping Amazon Web Services
+    IAM accounts to database accounts is managed by the DB cluster.
 
     For more information about IAM database authentication, see [IAM
     Database Authentication for MySQL and
@@ -4719,17 +4605,14 @@ class ModifyDBInstanceInput(_SerdeShape):
     Valid Values:
 
     - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
+    - *month* * 31, where *month* is a number of months from 1-23. Examples:
+      `93` (3 months * 31), `341` (11 months * 31), `589` (19 months * 31)
     - `731`
 
     Default: `7` days
 
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS returns an error.
+    If you specify a retention period that isn't valid, such as `94`, Amazon
+    RDS returns an error.
     """
     cloudwatch_logs_export_configuration: CloudwatchLogsExportConfiguration | None = ...
     """
@@ -4746,11 +4629,8 @@ class ModifyDBInstanceInput(_SerdeShape):
 
     - Aurora MySQL -
       `audit | error | general | slowquery | iam-db-auth-error`
-
     - Aurora PostgreSQL - `postgresql | iam-db-auth-error`
-
     - RDS for MySQL - `error | general | slowquery | iam-db-auth-error`
-
     - RDS for PostgreSQL - `postgresql | upgrade | iam-db-auth-error`
 
     For more information about exporting CloudWatch Logs for Amazon RDS, see
@@ -4785,10 +4665,10 @@ class ModifyDBInstanceInput(_SerdeShape):
     [Deleting a DB
     Instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html).
 
-    This setting doesn't apply to Amazon Aurora DB instances. You can
-    enable or disable deletion protection for the DB cluster. For more
-    information, see `ModifyDBCluster`. DB instances in a DB cluster can be
-    deleted even when deletion protection is enabled for the DB cluster.
+    This setting doesn't apply to Amazon Aurora DB instances. You can enable
+    or disable deletion protection for the DB cluster. For more information,
+    see `ModifyDBCluster`. DB instances in a DB cluster can be deleted even
+    when deletion protection is enabled for the DB cluster.
     """
     max_allocated_storage: int | None = ...
     """
@@ -4813,8 +4693,8 @@ class ModifyDBInstanceInput(_SerdeShape):
     restarted.
 
     Warning:
-        Set this parameter only if you are *not* using SSL/TLS to connect to the
-        DB instance.
+        Set this parameter only if you are *not* using SSL/TLS to connect to
+        the DB instance.
 
     If you are using SSL/TLS to connect to the DB instance, follow the
     appropriate instructions for your DB engine to rotate your SSL/TLS
@@ -4822,12 +4702,11 @@ class ModifyDBInstanceInput(_SerdeShape):
 
     - For more information about rotating your SSL/TLS certificate for RDS
       DB engines, see [Rotating Your SSL/TLS
-      Certificate.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL-certificate-rotation.html)
+    Certificate.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL-certificate-rotation.html)
       in the *Amazon RDS User Guide.*
-
     - For more information about rotating your SSL/TLS certificate for
       Aurora DB engines, see [Rotating Your SSL/TLS
-      Certificate](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL-certificate-rotation.html)
+    Certificate](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL-certificate-rotation.html)
       in the *Amazon Aurora User Guide*.
 
     This setting doesn't apply to RDS Custom DB instances.
@@ -4844,13 +4723,13 @@ class ModifyDBInstanceInput(_SerdeShape):
     :   Standby DB replicas are included in Db2 Advanced Edition (AE), Db2
         Community Edition (CE), and Db2 Standard Edition (SE). The main use
         case for standby replicas is cross-Region disaster recovery. Because
-        it doesn't accept user connections, a standby replica can't serve
-        a read-only workload.
+        it doesn't accept user connections, a standby replica can't serve a
+        read-only workload.
 
         You can create a combination of standby and read-only DB replicas
         for the same primary DB instance. For more information, see [Working
         with replicas for Amazon RDS for
-        Db2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-replication.html)
+    Db2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-replication.html)
         in the *Amazon RDS User Guide*.
 
         To create standby DB replicas for RDS for Db2, set this parameter to
@@ -4868,7 +4747,7 @@ class ModifyDBInstanceInput(_SerdeShape):
         You can create a combination of mounted and read-only DB replicas
         for the same primary DB instance. For more information, see [Working
         with read replicas for Amazon RDS for
-        Oracle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html)
+    Oracle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html)
         in the *Amazon RDS User Guide*.
 
         For RDS Custom, you must specify this parameter and set it to
@@ -4892,7 +4771,6 @@ class ModifyDBInstanceInput(_SerdeShape):
     Constraints:
 
     - Must be at least 60.
-
     - Must be no more than 1,440.
     """
     enable_customer_owned_ip: bool | None = ...
@@ -4958,12 +4836,10 @@ class ModifyDBInstanceInput(_SerdeShape):
 
     Constraints:
 
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
-
+    - Can't manage the master user password with Amazon Web Services Secrets
+      Manager if `MasterUserPassword` is specified.
     - Can't specify for RDS for Oracle CDB instances in the multi-tenant
       configuration. Use `ModifyTenantDatabase` instead.
-
     - Can't specify the parameters `ManageMasterUserPassword` and
       `MultiTenant` in the same operation.
     """
@@ -5034,8 +4910,8 @@ class ModifyDBInstanceInput(_SerdeShape):
     Warning:
         The conversion to the multi-tenant configuration is permanent and
         irreversible, so you can't later convert back to the single-tenant
-        configuration. When you specify this parameter, you must also specify
-        `ApplyImmediately`.
+        configuration. When you specify this parameter, you must also
+        specify `ApplyImmediately`.
     """
     dedicated_log_volume: bool | None = ...
     """
@@ -5051,19 +4927,15 @@ class ModifyDBInstanceInput(_SerdeShape):
     Note the following requirements:
 
     - Make sure that you specify `oracle-ee-cdb` or `oracle-se2-cdb`.
-
     - Make sure that your DB engine runs Oracle Database 19c with an April
       2021 or later RU.
 
     Note the following limitations:
 
     - You can't convert a CDB to a non-CDB.
-
     - You can't convert a replica database.
-
-    - You can't convert a non-CDB to a CDB and upgrade the engine version
-      in the same command.
-
+    - You can't convert a non-CDB to a CDB and upgrade the engine version in
+      the same command.
     - You can't convert the existing custom parameter or option group when
       it has options or parameters that are permanent or persistent. In this
       situation, the DB instance reverts to the default option and parameter
@@ -5108,20 +4980,21 @@ class ModifyDBInstanceInput(_SerdeShape):
     engine.
 
     Warning:
-        If you don't specify this parameter, Amazon RDS moves the DB instance
-        to unreserved capacity, and it releases the reserved capacity that the
-        DB instance holds. A request that changes the DB instance class, the
-        Multi-AZ setting, the license model, or the engine moves the DB instance
-        to different hardware, and Amazon RDS places the DB instance on
-        unreserved capacity. Therefore, to keep the DB instance on reserved
-        capacity, specify this parameter in every request that changes any of
-        those settings.
+        If you don't specify this parameter, Amazon RDS moves the DB
+        instance to unreserved capacity, and it releases the reserved
+        capacity that the DB instance holds. A request that changes the DB
+        instance class, the Multi-AZ setting, the license model, or the
+        engine moves the DB instance to different hardware, and Amazon RDS
+        places the DB instance on unreserved capacity. Therefore, to keep
+        the DB instance on reserved capacity, specify this parameter in
+        every request that changes any of those settings.
 
-        The DB instance keeps its current reservation until Amazon RDS applies
-        the modification. Until then, the `DBCapacityReservationIdentifier`
-        field of the DB instance still reports that reservation, and
-        `PendingModifiedValues` reports no reservation. Amazon RDS releases the
-        reserved capacity when it moves the DB instance.
+        The DB instance keeps its current reservation until Amazon RDS
+        applies the modification. Until then, the
+        `DBCapacityReservationIdentifier` field of the DB instance still
+        reports that reservation, and `PendingModifiedValues` reports no
+        reservation. Amazon RDS releases the reserved capacity when it moves
+        the DB instance.
 
     Constraints:
 
@@ -5133,75 +5006,56 @@ class ModifyDBInstanceInput(_SerdeShape):
       doesn't satisfy this requirement. This requirement applies both when
       the DB instance uses no reservation, and when it moves to a different
       reservation.
-
     - The reservation must reserve capacity for the DB instance class that
       the DB instance uses after the modification, and for the database
       engine of the DB instance. Therefore, when the request changes
       `DBInstanceClass`, the reservation reserves capacity for a DB instance
       class that the DB instance doesn't use today.
-
     - The reservation must be in the `active` state, and it must not be past
       its end date.
-
     - The reservation must have available capacity in each Availability Zone
       that the DB instance uses after the modification.
-
     - The reservation must cover the Availability Zone of the DB instance,
       except when the request changes the DB instance from Multi-AZ to
       Single-AZ.
-
     - For a Multi-AZ DB instance, the reservation must cover two or more
       Availability Zones. A Multi-AZ DB instance uses one unit of reserved
       capacity in each of two Availability Zones.
-
     - If the DB instance is already Multi-AZ, the reservation must cover
       both of its Availability Zones. If the request converts the DB
       instance to Multi-AZ, the reservation must cover the current
       Availability Zone of the DB instance, and Amazon RDS chooses the
       second Availability Zone from the reservation.
-
     - If the reservation reserves capacity for a specific license model, the
       license model of the DB instance must match it. Amazon RDS checks the
       license model only when the request specifies `LicenseModel`.
-
     - You can't specify this parameter together with a change to
       `DBSubnetGroupName`.
-
     - You can't specify this parameter together with a change to both
       `DBInstanceClass` and `LicenseModel`. Submit those changes as two
       separate requests.
-
     - Can't be specified together with a change to `DBInstanceClass` when
       the request also changes the DB instance from Multi-AZ to Single-AZ.
-
     - When the request changes the DB instance from Multi-AZ to Single-AZ,
       the reservation must cover either the primary or the secondary
       Availability Zone of the DB instance. Amazon RDS keeps the DB instance
       in its primary Availability Zone, and it removes the standby replica.
       Therefore, the primary Availability Zone keeps its unit of reserved
       capacity, and the secondary Availability Zone releases its unit.
-
     - Can't be specified together with `LicenseModel` while a modification
       of the DB instance class or the Multi-AZ setting is pending.
-
     - Can't be specified together with `DBInstanceClass` or `MultiAZ` while
       a modification of the license model is pending.
-
     - When a modification is already pending, the reservation must reserve
       capacity for the DB instance as it will be after both the pending
       modification and the requested modification complete.
-
     - The DB subnet group must be in a VPC with default tenancy.
-
     - The DB subnet group must cover each Availability Zone that the DB
       instance uses.
-
     - Isn't supported for an RDS on Outposts DB instance.
-
     - If the reservation expires within one week, you must also enable
       `ApplyImmediately`. Otherwise, choose a reservation with a later end
       date.
-
     - Amazon RDS holds a unit of reserved capacity for the DB instance when
       it accepts the request, even when the modification waits for the
       maintenance window.
@@ -5223,7 +5077,6 @@ class ModifyDBInstanceInput(_SerdeShape):
     You can specify one of the following values:
 
     - `password` - Use standard database authentication with a password.
-
     - `iam-db-auth` - Use IAM database authentication for the master user.
 
     This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
@@ -5246,7 +5099,8 @@ class ModifyDBInstanceInput(_SerdeShape):
     in the *Amazon RDS User Guide*.
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     This setting doesn't apply to RDS Custom DB instances.
     """
@@ -5356,7 +5210,6 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     - Amazon Aurora (The associated list of EC2 VPC security groups is
       managed by the DB cluster. For more information, see
       `ModifyDBCluster`.)
-
     - RDS Custom
 
     Constraints:
@@ -5390,10 +5243,10 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     response.
 
     Note:
-        Amazon RDS API operations never return the password, so this operation
-        provides a way to regain access to a primary instance user if the
-        password is lost. This includes restoring privileges that might have
-        been accidentally revoked.
+        Amazon RDS API operations never return the password, so this
+        operation provides a way to regain access to a primary instance user
+        if the password is lost. This includes restoring privileges that
+        might have been accidentally revoked.
 
     This setting doesn't apply to the following DB instances:
 
@@ -5413,23 +5266,17 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Can't be specified if `ManageMasterUserPassword` is turned on.
-
-    - Can include any printable ASCII character except \"/\", \"\"\", or
-      \"@\". For RDS for Oracle, can't include the \"&\" (ampersand) or the
-      \"'\" (single quotes) character.
+    - Can include any printable ASCII character except "/", \""", or "@". For
+      RDS for Oracle, can't include the "&" (ampersand) or the "'" (single
+      quotes) character.
 
     Length Constraints:
 
     - RDS for Db2 - Must contain from 8 to 255 characters.
-
     - RDS for MariaDB - Must contain from 8 to 41 characters.
-
     - RDS for Microsoft SQL Server - Must contain from 8 to 128 characters.
-
     - RDS for MySQL - Must contain from 8 to 41 characters.
-
     - RDS for Oracle - Must contain from 8 to 30 characters.
-
     - RDS for PostgreSQL - Must contain from 8 to 128 characters.
     """
     db_parameter_group_name: str | None
@@ -5459,9 +5306,9 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     disables automated backups.
 
     Note:
-        Enabling and disabling backups can result in a brief I/O suspension that
-        lasts from a few seconds to a few minutes, depending on the size and
-        class of your DB instance.
+        Enabling and disabling backups can result in a brief I/O suspension
+        that lasts from a few seconds to a few minutes, depending on the
+        size and class of your DB instance.
 
     These changes are applied during the next maintenance window unless the
     `ApplyImmediately` parameter is enabled for this request. If you change
@@ -5477,9 +5324,7 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a value from 0 to 35.
-
     - Can't be set to 0 if the DB instance is a source to read replicas.
-
     - Can't be set to 0 for an RDS Custom for Oracle DB instance.
     """
     preferred_backup_window: str | None
@@ -5494,18 +5339,15 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow)
     in the *Amazon RDS User Guide*.
 
-    This setting doesn't apply to Amazon Aurora DB instances. The daily
-    time range for creating automated backups is managed by the DB cluster.
-    For more information, see `ModifyDBCluster`.
+    This setting doesn't apply to Amazon Aurora DB instances. The daily time
+    range for creating automated backups is managed by the DB cluster. For
+    more information, see `ModifyDBCluster`.
 
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None
@@ -5529,21 +5371,17 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
     - The day values must be `mon | tue | wed | thu | fri | sat | sun`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred backup window.
-
     - Must be at least 30 minutes.
     """
     multi_az: bool | None
     """
     Specifies whether the DB instance is a Multi-AZ deployment. Changing
-    this parameter doesn't result in an outage. The change is applied
-    during the next maintenance window unless the `ApplyImmediately`
-    parameter is enabled for this request.
+    this parameter doesn't result in an outage. The change is applied during
+    the next maintenance window unless the `ApplyImmediately` parameter is
+    enabled for this request.
 
     This setting doesn't apply to RDS Custom DB instances.
     """
@@ -5590,8 +5428,8 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Major version upgrades must be allowed when specifying a value for the
-      `EngineVersion` parameter that's a different major version than the
-      DB instance's current version.
+      `EngineVersion` parameter that's a different major version than the DB
+      instance's current version.
     """
     auto_minor_version_upgrade: bool | None
     """
@@ -5600,16 +5438,14 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     the following conditions are met:
 
     - The automatic upgrade is enabled for the maintenance window.
-
     - A newer minor version is available.
-
     - RDS has enabled automatic patching for the engine version.
 
     If any of the preceding conditions isn't met, Amazon RDS applies the
     change as soon as possible and doesn't cause an outage.
 
-    For an RDS Custom DB instance, don't enable this setting. Otherwise,
-    the operation returns an error.
+    For an RDS Custom DB instance, don't enable this setting. Otherwise, the
+    operation returns an error.
 
     For more information about automatic minor version upgrades, see
     [Automatically upgrading the minor engine
@@ -5624,16 +5460,11 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Valid Values:
 
     - RDS for Db2 - `bring-your-own-license`
-
     - RDS for MariaDB - `general-public-license`
-
     - RDS for Microsoft SQL Server -
       `license-included | bring-your-own-media`
-
     - RDS for MySQL - `general-public-license`
-
     - RDS for Oracle - `bring-your-own-license | license-included`
-
     - RDS for PostgreSQL - `postgresql-license`
     """
     iops: int | None
@@ -5669,7 +5500,6 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
       current value. Values that are not at least 10% greater than the
       existing value are rounded up so that they are 10% greater than the
       current value.
-
     - When you increase the Provisioned IOPS, you must also specify the
       `AllocatedStorage` parameter. You can use the current value for
       `AllocatedStorage`.
@@ -5688,19 +5518,17 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     """
     The option group to associate the DB instance with.
 
-    Changing this parameter doesn't result in an outage, with one
-    exception. If the parameter change results in an option group that
-    enables OEM, it can cause a brief period, lasting less than a second,
-    during which new connections are rejected but existing connections
-    aren't interrupted.
+    Changing this parameter doesn't result in an outage, with one exception.
+    If the parameter change results in an option group that enables OEM, it
+    can cause a brief period, lasting less than a second, during which new
+    connections are rejected but existing connections aren't interrupted.
 
     The change is applied during the next maintenance window unless the
     `ApplyImmediately` parameter is enabled for this request.
 
     Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance after it is associated with a DB
-    instance.
+    TDE, can't be removed from an option group, and that option group can't
+    be removed from a DB instance after it is associated with a DB instance.
 
     This setting doesn't apply to RDS Custom DB instances.
     """
@@ -5717,9 +5545,7 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `mydbinstance`
@@ -5881,17 +5707,11 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Default:
 
     - Amazon Aurora - `3306`
-
     - RDS for Db2 - `50000`
-
     - RDS for MariaDB - `3306`
-
     - RDS for Microsoft SQL Server - `1433`
-
     - RDS for MySQL - `3306`
-
     - RDS for Oracle - `1521`
-
     - RDS for PostgreSQL - `5432`
 
     Constraints:
@@ -5904,13 +5724,12 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Specifies whether the DB instance is publicly accessible.
 
     When the DB instance is publicly accessible and you connect from outside
-    of the DB instance's virtual private cloud (VPC), its Domain Name
-    System (DNS) endpoint resolves to the public IP address. When you
-    connect from within the same VPC as the DB instance, the endpoint
-    resolves to the private IP address. Access to the DB instance is
-    ultimately controlled by the security group it uses. That public access
-    isn't permitted if the security group assigned to the DB instance
-    doesn't permit it.
+    of the DB instance's virtual private cloud (VPC), its Domain Name System
+    (DNS) endpoint resolves to the public IP address. When you connect from
+    within the same VPC as the DB instance, the endpoint resolves to the
+    private IP address. Access to the DB instance is ultimately controlled
+    by the security group it uses. That public access isn't permitted if the
+    security group assigned to the DB instance doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -5963,8 +5782,8 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Access Management (IAM) accounts to database accounts. By default,
     mapping isn't enabled.
 
-    This setting doesn't apply to Amazon Aurora. Mapping Amazon Web
-    Services IAM accounts to database accounts is managed by the DB cluster.
+    This setting doesn't apply to Amazon Aurora. Mapping Amazon Web Services
+    IAM accounts to database accounts is managed by the DB cluster.
 
     For more information about IAM database authentication, see [IAM
     Database Authentication for MySQL and
@@ -6015,17 +5834,14 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Valid Values:
 
     - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
+    - *month* * 31, where *month* is a number of months from 1-23. Examples:
+      `93` (3 months * 31), `341` (11 months * 31), `589` (19 months * 31)
     - `731`
 
     Default: `7` days
 
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS returns an error.
+    If you specify a retention period that isn't valid, such as `94`, Amazon
+    RDS returns an error.
     """
     cloudwatch_logs_export_configuration: (
         CloudwatchLogsExportConfiguration | CloudwatchLogsExportConfigurationDict | None
@@ -6044,11 +5860,8 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
 
     - Aurora MySQL -
       `audit | error | general | slowquery | iam-db-auth-error`
-
     - Aurora PostgreSQL - `postgresql | iam-db-auth-error`
-
     - RDS for MySQL - `error | general | slowquery | iam-db-auth-error`
-
     - RDS for PostgreSQL - `postgresql | upgrade | iam-db-auth-error`
 
     For more information about exporting CloudWatch Logs for Amazon RDS, see
@@ -6083,10 +5896,10 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     [Deleting a DB
     Instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html).
 
-    This setting doesn't apply to Amazon Aurora DB instances. You can
-    enable or disable deletion protection for the DB cluster. For more
-    information, see `ModifyDBCluster`. DB instances in a DB cluster can be
-    deleted even when deletion protection is enabled for the DB cluster.
+    This setting doesn't apply to Amazon Aurora DB instances. You can enable
+    or disable deletion protection for the DB cluster. For more information,
+    see `ModifyDBCluster`. DB instances in a DB cluster can be deleted even
+    when deletion protection is enabled for the DB cluster.
     """
     max_allocated_storage: int | None
     """
@@ -6111,8 +5924,8 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     restarted.
 
     Warning:
-        Set this parameter only if you are *not* using SSL/TLS to connect to the
-        DB instance.
+        Set this parameter only if you are *not* using SSL/TLS to connect to
+        the DB instance.
 
     If you are using SSL/TLS to connect to the DB instance, follow the
     appropriate instructions for your DB engine to rotate your SSL/TLS
@@ -6120,12 +5933,11 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
 
     - For more information about rotating your SSL/TLS certificate for RDS
       DB engines, see [Rotating Your SSL/TLS
-      Certificate.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL-certificate-rotation.html)
+    Certificate.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL-certificate-rotation.html)
       in the *Amazon RDS User Guide.*
-
     - For more information about rotating your SSL/TLS certificate for
       Aurora DB engines, see [Rotating Your SSL/TLS
-      Certificate](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL-certificate-rotation.html)
+    Certificate](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL-certificate-rotation.html)
       in the *Amazon Aurora User Guide*.
 
     This setting doesn't apply to RDS Custom DB instances.
@@ -6142,13 +5954,13 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     :   Standby DB replicas are included in Db2 Advanced Edition (AE), Db2
         Community Edition (CE), and Db2 Standard Edition (SE). The main use
         case for standby replicas is cross-Region disaster recovery. Because
-        it doesn't accept user connections, a standby replica can't serve
-        a read-only workload.
+        it doesn't accept user connections, a standby replica can't serve a
+        read-only workload.
 
         You can create a combination of standby and read-only DB replicas
         for the same primary DB instance. For more information, see [Working
         with replicas for Amazon RDS for
-        Db2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-replication.html)
+    Db2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-replication.html)
         in the *Amazon RDS User Guide*.
 
         To create standby DB replicas for RDS for Db2, set this parameter to
@@ -6166,7 +5978,7 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
         You can create a combination of mounted and read-only DB replicas
         for the same primary DB instance. For more information, see [Working
         with read replicas for Amazon RDS for
-        Oracle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html)
+    Oracle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html)
         in the *Amazon RDS User Guide*.
 
         For RDS Custom, you must specify this parameter and set it to
@@ -6190,7 +6002,6 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be at least 60.
-
     - Must be no more than 1,440.
     """
     enable_customer_owned_ip: bool | None
@@ -6256,12 +6067,10 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
 
     Constraints:
 
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
-
+    - Can't manage the master user password with Amazon Web Services Secrets
+      Manager if `MasterUserPassword` is specified.
     - Can't specify for RDS for Oracle CDB instances in the multi-tenant
       configuration. Use `ModifyTenantDatabase` instead.
-
     - Can't specify the parameters `ManageMasterUserPassword` and
       `MultiTenant` in the same operation.
     """
@@ -6332,8 +6141,8 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Warning:
         The conversion to the multi-tenant configuration is permanent and
         irreversible, so you can't later convert back to the single-tenant
-        configuration. When you specify this parameter, you must also specify
-        `ApplyImmediately`.
+        configuration. When you specify this parameter, you must also
+        specify `ApplyImmediately`.
     """
     dedicated_log_volume: bool | None
     """
@@ -6349,19 +6158,15 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     Note the following requirements:
 
     - Make sure that you specify `oracle-ee-cdb` or `oracle-se2-cdb`.
-
     - Make sure that your DB engine runs Oracle Database 19c with an April
       2021 or later RU.
 
     Note the following limitations:
 
     - You can't convert a CDB to a non-CDB.
-
     - You can't convert a replica database.
-
-    - You can't convert a non-CDB to a CDB and upgrade the engine version
-      in the same command.
-
+    - You can't convert a non-CDB to a CDB and upgrade the engine version in
+      the same command.
     - You can't convert the existing custom parameter or option group when
       it has options or parameters that are permanent or persistent. In this
       situation, the DB instance reverts to the default option and parameter
@@ -6409,20 +6214,21 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     engine.
 
     Warning:
-        If you don't specify this parameter, Amazon RDS moves the DB instance
-        to unreserved capacity, and it releases the reserved capacity that the
-        DB instance holds. A request that changes the DB instance class, the
-        Multi-AZ setting, the license model, or the engine moves the DB instance
-        to different hardware, and Amazon RDS places the DB instance on
-        unreserved capacity. Therefore, to keep the DB instance on reserved
-        capacity, specify this parameter in every request that changes any of
-        those settings.
+        If you don't specify this parameter, Amazon RDS moves the DB
+        instance to unreserved capacity, and it releases the reserved
+        capacity that the DB instance holds. A request that changes the DB
+        instance class, the Multi-AZ setting, the license model, or the
+        engine moves the DB instance to different hardware, and Amazon RDS
+        places the DB instance on unreserved capacity. Therefore, to keep
+        the DB instance on reserved capacity, specify this parameter in
+        every request that changes any of those settings.
 
-        The DB instance keeps its current reservation until Amazon RDS applies
-        the modification. Until then, the `DBCapacityReservationIdentifier`
-        field of the DB instance still reports that reservation, and
-        `PendingModifiedValues` reports no reservation. Amazon RDS releases the
-        reserved capacity when it moves the DB instance.
+        The DB instance keeps its current reservation until Amazon RDS
+        applies the modification. Until then, the
+        `DBCapacityReservationIdentifier` field of the DB instance still
+        reports that reservation, and `PendingModifiedValues` reports no
+        reservation. Amazon RDS releases the reserved capacity when it moves
+        the DB instance.
 
     Constraints:
 
@@ -6434,75 +6240,56 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
       doesn't satisfy this requirement. This requirement applies both when
       the DB instance uses no reservation, and when it moves to a different
       reservation.
-
     - The reservation must reserve capacity for the DB instance class that
       the DB instance uses after the modification, and for the database
       engine of the DB instance. Therefore, when the request changes
       `DBInstanceClass`, the reservation reserves capacity for a DB instance
       class that the DB instance doesn't use today.
-
     - The reservation must be in the `active` state, and it must not be past
       its end date.
-
     - The reservation must have available capacity in each Availability Zone
       that the DB instance uses after the modification.
-
     - The reservation must cover the Availability Zone of the DB instance,
       except when the request changes the DB instance from Multi-AZ to
       Single-AZ.
-
     - For a Multi-AZ DB instance, the reservation must cover two or more
       Availability Zones. A Multi-AZ DB instance uses one unit of reserved
       capacity in each of two Availability Zones.
-
     - If the DB instance is already Multi-AZ, the reservation must cover
       both of its Availability Zones. If the request converts the DB
       instance to Multi-AZ, the reservation must cover the current
       Availability Zone of the DB instance, and Amazon RDS chooses the
       second Availability Zone from the reservation.
-
     - If the reservation reserves capacity for a specific license model, the
       license model of the DB instance must match it. Amazon RDS checks the
       license model only when the request specifies `LicenseModel`.
-
     - You can't specify this parameter together with a change to
       `DBSubnetGroupName`.
-
     - You can't specify this parameter together with a change to both
       `DBInstanceClass` and `LicenseModel`. Submit those changes as two
       separate requests.
-
     - Can't be specified together with a change to `DBInstanceClass` when
       the request also changes the DB instance from Multi-AZ to Single-AZ.
-
     - When the request changes the DB instance from Multi-AZ to Single-AZ,
       the reservation must cover either the primary or the secondary
       Availability Zone of the DB instance. Amazon RDS keeps the DB instance
       in its primary Availability Zone, and it removes the standby replica.
       Therefore, the primary Availability Zone keeps its unit of reserved
       capacity, and the secondary Availability Zone releases its unit.
-
     - Can't be specified together with `LicenseModel` while a modification
       of the DB instance class or the Multi-AZ setting is pending.
-
     - Can't be specified together with `DBInstanceClass` or `MultiAZ` while
       a modification of the license model is pending.
-
     - When a modification is already pending, the reservation must reserve
       capacity for the DB instance as it will be after both the pending
       modification and the requested modification complete.
-
     - The DB subnet group must be in a VPC with default tenancy.
-
     - The DB subnet group must cover each Availability Zone that the DB
       instance uses.
-
     - Isn't supported for an RDS on Outposts DB instance.
-
     - If the reservation expires within one week, you must also enable
       `ApplyImmediately`. Otherwise, choose a reservation with a later end
       date.
-
     - Amazon RDS holds a unit of reserved capacity for the DB instance when
       it accepts the request, even when the modification waits for the
       maintenance window.
@@ -6524,7 +6311,6 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     You can specify one of the following values:
 
     - `password` - Use standard database authentication with a password.
-
     - `iam-db-auth` - Use IAM database authentication for the master user.
 
     This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
@@ -6547,7 +6333,8 @@ class ModifyDBInstanceInputDict(TypedDict, total=False):
     in the *Amazon RDS User Guide*.
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     This setting doesn't apply to RDS Custom DB instances.
     """
@@ -6577,7 +6364,7 @@ class ModifyDBInstanceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyDBParameterGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyDBParameterGroupInput structure."""
 
     db_parameter_group_name: str | None = ...
     """
@@ -6608,8 +6395,8 @@ class ModifyDBParameterGroupInput(_SerdeShape):
     instances associated with the parameter group.
 
     Note:
-        You can't use `pending-reboot` with dynamic parameters on RDS for SQL
-        Server DB instances. Use `immediate`.
+        You can't use `pending-reboot` with dynamic parameters on RDS for
+        SQL Server DB instances. Use `immediate`.
 
     For more information on modifying DB parameters, see [Working with DB
     parameter
@@ -6649,8 +6436,8 @@ class ModifyDBParameterGroupInputDict(TypedDict, total=False):
     instances associated with the parameter group.
 
     Note:
-        You can't use `pending-reboot` with dynamic parameters on RDS for SQL
-        Server DB instances. Use `immediate`.
+        You can't use `pending-reboot` with dynamic parameters on RDS for
+        SQL Server DB instances. Use `immediate`.
 
     For more information on modifying DB parameters, see [Working with DB
     parameter
@@ -6926,7 +6713,6 @@ class ModifyDBRecommendationInput(_SerdeShape):
     Valid values:
 
     - active
-
     - dismissed
     """
     recommended_action_updates: list[RecommendedActionUpdate] | None = ...
@@ -6949,7 +6735,6 @@ class ModifyDBRecommendationInputDict(TypedDict, total=False):
     Valid values:
 
     - active
-
     - dismissed
     """
     recommended_action_updates: (
@@ -7000,10 +6785,8 @@ class ModifyDBShardGroupInput(_SerdeShape):
 
     - 0 - Creates a DB shard group without a standby DB shard group. This is
       the default value.
-
     - 1 - Creates a DB shard group with a standby DB shard group in a
       different Availability Zone (AZ).
-
     - 2 - Creates a DB shard group with two standby DB shard groups in two
       different AZs.
     """
@@ -7030,10 +6813,8 @@ class ModifyDBShardGroupInputDict(TypedDict, total=False):
 
     - 0 - Creates a DB shard group without a standby DB shard group. This is
       the default value.
-
     - 1 - Creates a DB shard group with a standby DB shard group in a
       different Availability Zone (AZ).
-
     - 2 - Creates a DB shard group with two standby DB shard groups in two
       different AZs.
     """
@@ -7068,10 +6849,8 @@ class ModifyDBShardGroupOutput(_SerdeShape):
 
     - 0 - Creates a DB shard group without a standby DB shard group. This is
       the default value.
-
     - 1 - Creates a DB shard group with a standby DB shard group in a
       different Availability Zone (AZ).
-
     - 2 - Creates a DB shard group with two standby DB shard groups in two
       different AZs.
     """
@@ -7084,8 +6863,8 @@ class ModifyDBShardGroupOutput(_SerdeShape):
     When the DB shard group is publicly accessible, its Domain Name System
     (DNS) endpoint resolves to the private IP address from within the DB
     shard group's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB shard group's VPC. Access to the DB
-    shard group is ultimately controlled by the security group it uses. That
+    address from outside of the DB shard group's VPC. Access to the DB shard
+    group is ultimately controlled by the security group it uses. That
     public access isn't permitted if the security group assigned to the DB
     shard group doesn't permit it.
 
@@ -7120,7 +6899,7 @@ class ModifyDBShardGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyDBSnapshotAttributeInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyDBSnapshotAttributeInput structure."""
 
     db_snapshot_identifier: str | None = ...
     """The identifier for the DB snapshot to modify the attributes for."""
@@ -7144,8 +6923,8 @@ class ModifyDBSnapshotAttributeInput(_SerdeShape):
     manual snapshot, set this list to include one or more Amazon Web
     Services account IDs, or `all` to make the manual DB snapshot restorable
     by any Amazon Web Services account. Do not add the `all` value for any
-    manual DB snapshots that contain private information that you don't
-    want available to all Amazon Web Services accounts.
+    manual DB snapshots that contain private information that you don't want
+    available to all Amazon Web Services accounts.
     """
     values_to_remove: list[str] | None = ...
     """
@@ -7186,8 +6965,8 @@ class ModifyDBSnapshotAttributeInputDict(TypedDict, total=False):
     manual snapshot, set this list to include one or more Amazon Web
     Services account IDs, or `all` to make the manual DB snapshot restorable
     by any Amazon Web Services account. Do not add the `all` value for any
-    manual DB snapshots that contain private information that you don't
-    want available to all Amazon Web Services accounts.
+    manual DB snapshots that contain private information that you don't want
+    available to all Amazon Web Services accounts.
     """
     values_to_remove: Sequence[str] | None
     """
@@ -7259,21 +7038,15 @@ class ModifyDBSnapshotInput(_SerdeShape):
       21.0.0.0.ru-2022-07.rur-2022-07.r1,
       21.0.0.0.ru-2022-10.rur-2022-10.r1, 21.0.0.0.ru-2023-01.rur-2023-01.r1
       and 21.0.0.0.ru-2023-01.rur-2023-01.r2 DB snapshots)
-
     - `19.0.0.0.ru-2025-04.rur-2025-04.r1` (supported for
       19.0.0.0.ru-2019-07.rur-2019-07.r1, 19.0.0.0.ru-2019-10.rur-2019-10.r1
       and 0.0.0.ru-2020-01.rur-2020-01.r1 DB snapshots)
-
     - `19.0.0.0.ru-2022-01.rur-2022-01.r1` (supported for 12.2.0.1 DB
       snapshots)
-
     - `19.0.0.0.ru-2022-07.rur-2022-07.r1` (supported for 12.1.0.2 DB
       snapshots)
-
     - `12.1.0.2.v8` (supported for 12.1.0.1 DB snapshots)
-
     - `11.2.0.4.v12` (supported for 11.2.0.2 DB snapshots)
-
     - `11.2.0.4.v11` (supported for 11.2.0.3 DB snapshots)
 
     **PostgreSQL**
@@ -7328,21 +7101,15 @@ class ModifyDBSnapshotInputDict(TypedDict, total=False):
       21.0.0.0.ru-2022-07.rur-2022-07.r1,
       21.0.0.0.ru-2022-10.rur-2022-10.r1, 21.0.0.0.ru-2023-01.rur-2023-01.r1
       and 21.0.0.0.ru-2023-01.rur-2023-01.r2 DB snapshots)
-
     - `19.0.0.0.ru-2025-04.rur-2025-04.r1` (supported for
       19.0.0.0.ru-2019-07.rur-2019-07.r1, 19.0.0.0.ru-2019-10.rur-2019-10.r1
       and 0.0.0.ru-2020-01.rur-2020-01.r1 DB snapshots)
-
     - `19.0.0.0.ru-2022-01.rur-2022-01.r1` (supported for 12.2.0.1 DB
       snapshots)
-
     - `19.0.0.0.ru-2022-07.rur-2022-07.r1` (supported for 12.1.0.2 DB
       snapshots)
-
     - `12.1.0.2.v8` (supported for 12.1.0.1 DB snapshots)
-
     - `11.2.0.4.v12` (supported for 11.2.0.2 DB snapshots)
-
     - `11.2.0.4.v11` (supported for 11.2.0.3 DB snapshots)
 
     **PostgreSQL**
@@ -7384,7 +7151,7 @@ class ModifyDBSnapshotOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyDBSubnetGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyDBSubnetGroupInput structure."""
 
     db_subnet_group_name: str | None = ...
     """
@@ -7440,7 +7207,7 @@ class ModifyDBSubnetGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyEventSubscriptionInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyEventSubscriptionInput structure."""
 
     subscription_name: str | None = ...
     """The name of the RDS event notification subscription."""
@@ -7458,7 +7225,9 @@ class ModifyEventSubscriptionInput(_SerdeShape):
     If this value isn't specified, all events are returned.
 
     Valid
-    Values:` db-instance | db-cluster | db-parameter-group | db-security-group | db-snapshot | db-cluster-snapshot | db-proxy | zero-etl | custom-engine-version | blue-green-deployment `
+    Values:` db-instance | db-cluster | db-parameter-group |
+    db-security-group | db-snapshot | db-cluster-snapshot | db-proxy |
+    zero-etl | custom-engine-version | blue-green-deployment `
     """
     event_categories: list[str] | None = ...
     """
@@ -7491,7 +7260,9 @@ class ModifyEventSubscriptionInputDict(TypedDict, total=False):
     If this value isn't specified, all events are returned.
 
     Valid
-    Values:` db-instance | db-cluster | db-parameter-group | db-security-group | db-snapshot | db-cluster-snapshot | db-proxy | zero-etl | custom-engine-version | blue-green-deployment `
+    Values:` db-instance | db-cluster | db-parameter-group |
+    db-security-group | db-snapshot | db-cluster-snapshot | db-proxy |
+    zero-etl | custom-engine-version | blue-green-deployment `
     """
     event_categories: Sequence[str] | None
     """
@@ -7543,9 +7314,7 @@ class ModifyGlobalClusterInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster2`
@@ -7563,13 +7332,15 @@ class ModifyGlobalClusterInput(_SerdeShape):
     To list all of the available engine versions for `aurora-mysql` (for
     MySQL-based Aurora global databases), use the following command:
 
-    `` aws rds describe-db-engine-versions --engine aurora-mysql --query '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]' ``
+    ``aws rds describe-db-engine-versions --engine aurora-mysql --query
+    '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]'``
 
     To list all of the available engine versions for `aurora-postgresql`
     (for PostgreSQL-based Aurora global databases), use the following
     command:
 
-    `` aws rds describe-db-engine-versions --engine aurora-postgresql --query '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]' ``
+    ``aws rds describe-db-engine-versions --engine aurora-postgresql --query
+    '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]'``
     """
     allow_major_version_upgrade: bool | None = ...
     """
@@ -7605,9 +7376,7 @@ class ModifyGlobalClusterInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - The first character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster2`
@@ -7625,13 +7394,15 @@ class ModifyGlobalClusterInputDict(TypedDict, total=False):
     To list all of the available engine versions for `aurora-mysql` (for
     MySQL-based Aurora global databases), use the following command:
 
-    `` aws rds describe-db-engine-versions --engine aurora-mysql --query '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]' ``
+    ``aws rds describe-db-engine-versions --engine aurora-mysql --query
+    '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]'``
 
     To list all of the available engine versions for `aurora-postgresql`
     (for PostgreSQL-based Aurora global databases), use the following
     command:
 
-    `` aws rds describe-db-engine-versions --engine aurora-postgresql --query '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]' ``
+    ``aws rds describe-db-engine-versions --engine aurora-postgresql --query
+    '*[]|[?SupportsGlobalDatabases == `true`].[EngineVersion]'``
     """
     allow_major_version_upgrade: bool | None
     """
@@ -7790,16 +7561,15 @@ class ModifyIntegrationOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ModifyOptionGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for ModifyOptionGroupInput structure."""
 
     option_group_name: str | None = ...
     """
     The name of the option group to be modified.
 
     Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance once it is associated with a DB
-    instance
+    TDE, can't be removed from an option group, and that option group can't
+    be removed from a DB instance once it is associated with a DB instance
     """
     options_to_include: list[OptionConfiguration] | None = ...
     """
@@ -7823,9 +7593,8 @@ class ModifyOptionGroupInputDict(TypedDict, total=False):
     The name of the option group to be modified.
 
     Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance once it is associated with a DB
-    instance
+    TDE, can't be removed from an option group, and that option group can't
+    be removed from a DB instance once it is associated with a DB instance
     """
     options_to_include: Sequence[OptionConfiguration | OptionConfigurationDict] | None
     """
@@ -7846,7 +7615,6 @@ class ModifyOptionGroupOutput(_SerdeShape):
     """Dataclass for ModifyOptionGroupOutput structure."""
 
     option_group: OptionGroup | None = ...
-    """"""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -7871,7 +7639,7 @@ class ModifyTenantDatabaseInput(_SerdeShape):
     tenant_db_name: str | None = ...
     """
     The user-supplied name of the tenant database that you want to modify.
-    This parameter isn't case-sensitive.
+    This parameter isn’t case-sensitive.
 
     Constraints:
 
@@ -7883,10 +7651,10 @@ class ModifyTenantDatabaseInput(_SerdeShape):
     your DB instance.
 
     Note:
-        Amazon RDS operations never return the password, so this action provides
-        a way to regain access to a tenant database user if the password is
-        lost. This includes restoring privileges that might have been
-        accidentally revoked.
+        Amazon RDS operations never return the password, so this action
+        provides a way to regain access to a tenant database user if the
+        password is lost. This includes restoring privileges that might have
+        been accidentally revoked.
 
     Constraints:
 
@@ -7900,12 +7668,11 @@ class ModifyTenantDatabaseInput(_SerdeShape):
     new_tenant_db_name: str | None = ...
     """
     The new name of the tenant database when renaming a tenant database.
-    This parameter isn't case-sensitive.
+    This parameter isn’t case-sensitive.
 
     Constraints:
 
     - Can't be the string null or any other reserved word.
-
     - Can't be longer than 8 characters.
     """
     manage_master_user_password: bool | None = ...
@@ -7931,8 +7698,8 @@ class ModifyTenantDatabaseInput(_SerdeShape):
 
     Constraints:
 
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
+    - Can't manage the master user password with Amazon Web Services Secrets
+      Manager if `MasterUserPassword` is specified.
     """
     rotate_master_user_password: bool | None = ...
     """
@@ -7965,11 +7732,11 @@ class ModifyTenantDatabaseInput(_SerdeShape):
       Web Services Secrets Manager.
 
       If the tenant database already manages the master user password in
-      Amazon Web Services Secrets Manager, you can't change the KMS key
-      used to encrypt the secret.
+      Amazon Web Services Secrets Manager, you can't change the KMS key used
+      to encrypt the secret.
 
-    - You're turning on `ManageMasterUserPassword` to manage the master
-      user password in Amazon Web Services Secrets Manager.
+    - You're turning on `ManageMasterUserPassword` to manage the master user
+      password in Amazon Web Services Secrets Manager.
 
       If you're turning on `ManageMasterUserPassword` and don't specify
       `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is
@@ -7980,11 +7747,8 @@ class ModifyTenantDatabaseInput(_SerdeShape):
     The Amazon Web Services KMS key identifier is any of the following:
 
     - Key ARN
-
     - Key ID
-
     - Alias ARN
-
     - Alias name for the KMS key
 
     To use a KMS key in a different Amazon Web Services account, specify the
@@ -8010,7 +7774,7 @@ class ModifyTenantDatabaseInputDict(TypedDict, total=False):
     tenant_db_name: str | None
     """
     The user-supplied name of the tenant database that you want to modify.
-    This parameter isn't case-sensitive.
+    This parameter isn’t case-sensitive.
 
     Constraints:
 
@@ -8022,10 +7786,10 @@ class ModifyTenantDatabaseInputDict(TypedDict, total=False):
     your DB instance.
 
     Note:
-        Amazon RDS operations never return the password, so this action provides
-        a way to regain access to a tenant database user if the password is
-        lost. This includes restoring privileges that might have been
-        accidentally revoked.
+        Amazon RDS operations never return the password, so this action
+        provides a way to regain access to a tenant database user if the
+        password is lost. This includes restoring privileges that might have
+        been accidentally revoked.
 
     Constraints:
 
@@ -8039,12 +7803,11 @@ class ModifyTenantDatabaseInputDict(TypedDict, total=False):
     new_tenant_db_name: str | None
     """
     The new name of the tenant database when renaming a tenant database.
-    This parameter isn't case-sensitive.
+    This parameter isn’t case-sensitive.
 
     Constraints:
 
     - Can't be the string null or any other reserved word.
-
     - Can't be longer than 8 characters.
     """
     manage_master_user_password: bool | None
@@ -8070,8 +7833,8 @@ class ModifyTenantDatabaseInputDict(TypedDict, total=False):
 
     Constraints:
 
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
+    - Can't manage the master user password with Amazon Web Services Secrets
+      Manager if `MasterUserPassword` is specified.
     """
     rotate_master_user_password: bool | None
     """
@@ -8104,11 +7867,11 @@ class ModifyTenantDatabaseInputDict(TypedDict, total=False):
       Web Services Secrets Manager.
 
       If the tenant database already manages the master user password in
-      Amazon Web Services Secrets Manager, you can't change the KMS key
-      used to encrypt the secret.
+      Amazon Web Services Secrets Manager, you can't change the KMS key used
+      to encrypt the secret.
 
-    - You're turning on `ManageMasterUserPassword` to manage the master
-      user password in Amazon Web Services Secrets Manager.
+    - You're turning on `ManageMasterUserPassword` to manage the master user
+      password in Amazon Web Services Secrets Manager.
 
       If you're turning on `ManageMasterUserPassword` and don't specify
       `MasterUserSecretKmsKeyId`, then the `aws/secretsmanager` KMS key is
@@ -8119,11 +7882,8 @@ class ModifyTenantDatabaseInputDict(TypedDict, total=False):
     The Amazon Web Services KMS key identifier is any of the following:
 
     - Key ARN
-
     - Key ID
-
     - Alias ARN
-
     - Alias name for the KMS key
 
     To use a KMS key in a different Amazon Web Services account, specify the
@@ -8160,7 +7920,6 @@ class MoveDataGroupInput(_SerdeShape):
     The data group to move. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
     move_operation: str | None = ...
@@ -8169,15 +7928,13 @@ class MoveDataGroupInput(_SerdeShape):
 
     Valid Values:
 
-    - `prepare-move` -- Prepares the target DB cluster for the data group.
+    - `prepare-move` – Prepares the target DB cluster for the data group.
       The data group status changes to `preparing-for-move`, and then to
       `ready-to-move`.
-
-    - `execute-move` -- Moves the data group to the target DB cluster.
+    - `execute-move` – Moves the data group to the target DB cluster.
       Specify the same `TargetDBClusterIdentifier` that you specified for
       `prepare-move`.
-
-    - `cancel-move` -- Cancels a move before you execute it, when the data
+    - `cancel-move` – Cancels a move before you execute it, when the data
       group status is `preparing-for-move` or `ready-to-move`. The data
       group returns to `active` on its current DB cluster. You can't cancel
       a move after the status is `move-in-progress`.
@@ -8198,7 +7955,6 @@ class MoveDataGroupInputDict(TypedDict, total=False):
     The data group to move. You can specify:
 
     - The data group identifier.
-
     - The data group ARN.
     """
     move_operation: Required[str]
@@ -8207,15 +7963,13 @@ class MoveDataGroupInputDict(TypedDict, total=False):
 
     Valid Values:
 
-    - `prepare-move` -- Prepares the target DB cluster for the data group.
+    - `prepare-move` – Prepares the target DB cluster for the data group.
       The data group status changes to `preparing-for-move`, and then to
       `ready-to-move`.
-
-    - `execute-move` -- Moves the data group to the target DB cluster.
+    - `execute-move` – Moves the data group to the target DB cluster.
       Specify the same `TargetDBClusterIdentifier` that you specified for
       `prepare-move`.
-
-    - `cancel-move` -- Cancels a move before you execute it, when the data
+    - `cancel-move` – Cancels a move before you execute it, when the data
       group status is `preparing-for-move` or `ready-to-move`. The data
       group returns to `active` on its current DB cluster. You can't cancel
       a move after the status is `move-in-progress`.
@@ -8333,7 +8087,7 @@ class OptionConfigurationDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class OptionGroup(_SerdeShape):
-    """"""
+    """Dataclass for OptionGroup structure."""
 
     option_group_name: str | None = ...
     """Specifies the name of the option group."""
@@ -8459,8 +8213,7 @@ class OptionGroupOption(_SerdeShape):
     permanent: bool | None = ...
     """
     Permanent options can never be removed from an option group. An option
-    group containing a permanent option can't be removed from a DB
-    instance.
+    group containing a permanent option can't be removed from a DB instance.
     """
     requires_auto_minor_engine_version_upgrade: bool | None = ...
     """
@@ -8871,15 +8624,10 @@ class PendingMaintenanceAction(_SerdeShape):
     Valid Values:
 
     - `ca-certificate-rotation`
-
     - `db-upgrade`
-
     - `hardware-maintenance`
-
     - `os-upgrade`
-
     - `serverless-platform-version-update`
-
     - `system-update`
 
     For more information about these actions, see [Maintenance actions for
@@ -9039,26 +8787,24 @@ class PerformanceInsightsMetricDimensionGroup(_SerdeShape):
 
     - `db.sql.id` - The hash of a running SQL statement, generated by
       Performance Insights.
-
     - `db.sql.db_id` - Either the SQL ID generated by the database engine,
       or a value generated by Performance Insights that begins with `pi-`.
-
     - `db.sql.statement` - The full text of the SQL statement that is
       running, for example, `SELECT * FROM employees`.
-
     - `db.sql_tokenized.id` - The hash of the SQL digest generated by
       Performance Insights.
 
     Note:
         Each response element returns a maximum of 500 bytes. For larger
-        elements, such as SQL statements, only the first 500 bytes are returned.
+        elements, such as SQL statements, only the first 500 bytes are
+        returned.
     """
 
     dimensions: list[str] | None = ...
     """
-    A list of specific dimensions from a dimension group. If this list
-    isn't included, then all of the dimensions in the group were requested,
-    or are present in the response.
+    A list of specific dimensions from a dimension group. If this list isn't
+    included, then all of the dimensions in the group were requested, or are
+    present in the response.
     """
     group: str | None = ...
     """The available dimension groups for Performance Insights metric type."""
@@ -9097,12 +8843,10 @@ class PerformanceInsightsMetricQuery(_SerdeShape):
 
     - `db.load.avg` - A scaled representation of the number of active
       sessions for the database engine.
-
     - `db.sampledload.avg` - The raw number of active sessions for the
       database engine.
-
     - The counter metrics listed in [Performance Insights operating system
-      counters](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights_Counters.html#USER_PerfInsights_Counters.OS)
+    counters](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights_Counters.html#USER_PerfInsights_Counters.OS)
       in the *Amazon Aurora User Guide*.
 
     If the number of active sessions is less than an internal Performance
@@ -9179,13 +8923,9 @@ class ProcessorFeature(_SerdeShape):
     instance when you call one of the following actions:
 
     - `CreateDBInstance`
-
     - `ModifyDBInstance`
-
     - `RestoreDBInstanceFromDBSnapshot`
-
     - `RestoreDBInstanceFromS3`
-
     - `RestoreDBInstanceToPointInTime`
 
     You can view the valid processor values for a particular instance class
@@ -9196,19 +8936,15 @@ class ProcessorFeature(_SerdeShape):
     processor information:
 
     - `DescribeDBInstances`
-
     - `DescribeDBSnapshots`
-
     - `DescribeValidDBInstanceModifications`
 
     If you call `DescribeDBInstances`, `ProcessorFeature` returns non-null
     values only if the following conditions are met:
 
     - You are accessing an Oracle or SQL Server DB instance.
-
     - Your Oracle or SQL Server DB instance class supports configuring the
       number of CPU cores and threads per core.
-
     - The current number CPU cores and threads is set to a non-default
       value.
 
@@ -9243,7 +8979,7 @@ class ProcessorFeatureDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class PromoteReadReplicaDBClusterInput(_SerdeShape):
-    """"""
+    """Dataclass for PromoteReadReplicaDBClusterInput structure."""
 
     db_cluster_identifier: str | None = ...
     """
@@ -9313,7 +9049,7 @@ class PromoteReadReplicaDBClusterOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class PromoteReadReplicaInput(_SerdeShape):
-    """"""
+    """Dataclass for PromoteReadReplicaInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -9336,7 +9072,6 @@ class PromoteReadReplicaInput(_SerdeShape):
     Constraints:
 
     - Must be a value from 0 to 35.
-
     - Can't be set to 0 if the DB instance is a source to read replicas.
     """
     preferred_backup_window: str | None = ...
@@ -9354,11 +9089,8 @@ class PromoteReadReplicaInput(_SerdeShape):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     tag_specifications: list[TagSpecification] | None = ...
@@ -9394,7 +9126,6 @@ class PromoteReadReplicaInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a value from 0 to 35.
-
     - Can't be set to 0 if the DB instance is a source to read replicas.
     """
     preferred_backup_window: str | None
@@ -9412,11 +9143,8 @@ class PromoteReadReplicaInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     tag_specifications: Sequence[TagSpecification | TagSpecificationDict] | None
@@ -9465,7 +9193,7 @@ class ProvisionedIopsNotAvailableInAZFault(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class PurchaseReservedDBInstancesOfferingInput(_SerdeShape):
-    """"""
+    """Dataclass for PurchaseReservedDBInstancesOfferingInput structure."""
 
     reserved_db_instances_offering_id: str | None = ...
     """
@@ -9652,7 +9380,7 @@ class RebootDBClusterOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RebootDBInstanceInput(_SerdeShape):
-    """"""
+    """Dataclass for RebootDBInstanceInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -9757,10 +9485,8 @@ class RebootDBShardGroupOutput(_SerdeShape):
 
     - 0 - Creates a DB shard group without a standby DB shard group. This is
       the default value.
-
     - 1 - Creates a DB shard group with a standby DB shard group in a
       different Availability Zone (AZ).
-
     - 2 - Creates a DB shard group with two standby DB shard groups in two
       different AZs.
     """
@@ -9773,8 +9499,8 @@ class RebootDBShardGroupOutput(_SerdeShape):
     When the DB shard group is publicly accessible, its Domain Name System
     (DNS) endpoint resolves to the private IP address from within the DB
     shard group's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB shard group's VPC. Access to the DB
-    shard group is ultimately controlled by the security group it uses. That
+    address from outside of the DB shard group's VPC. Access to the DB shard
+    group is ultimately controlled by the security group it uses. That
     public access isn't permitted if the security group assigned to the DB
     shard group doesn't permit it.
 
@@ -9838,9 +9564,7 @@ class RecommendedAction(_SerdeShape):
 
     - `manual` - The action requires you to resolve the recommendation
       manually.
-
     - `immediately` - The action is applied immediately.
-
     - `next-maintainance-window` - The action is applied during the next
       scheduled maintainance.
     """
@@ -9849,11 +9573,8 @@ class RecommendedAction(_SerdeShape):
     The status of the action.
 
     - `ready`
-
     - `applied`
-
     - `scheduled`
-
     - `resolved`
     """
     issue_details: IssueDetails | None = ...
@@ -9893,7 +9614,6 @@ class RecommendedActionUpdate(_SerdeShape):
     The status of the updated recommendation action.
 
     - `applied`
-
     - `scheduled`
     """
 
@@ -9907,7 +9627,6 @@ class RecommendedActionUpdateDict(TypedDict, total=False):
     The status of the updated recommendation action.
 
     - `applied`
-
     - `scheduled`
     """
 
@@ -10149,7 +9868,7 @@ class RemoveRoleFromDBInstanceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RemoveSourceIdentifierFromSubscriptionInput(_SerdeShape):
-    """"""
+    """Dataclass for RemoveSourceIdentifierFromSubscriptionInput structure."""
 
     subscription_name: str | None = ...
     """
@@ -10197,7 +9916,7 @@ class RemoveSourceIdentifierFromSubscriptionOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RemoveTagsFromResourceInput(_SerdeShape):
-    """"""
+    """Dataclass for RemoveTagsFromResourceInput structure."""
 
     resource_name: str | None = ...
     """
@@ -10366,7 +10085,7 @@ class ReservedDBInstancesOfferingNotFoundFault(ServiceError, _SerdeShape):
 
 @dataclass(kw_only=True)
 class ResetDBClusterParameterGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for ResetDBClusterParameterGroupInput structure."""
 
     db_cluster_parameter_group_name: str | None = ...
     """The name of the DB cluster parameter group to reset."""
@@ -10403,7 +10122,7 @@ class ResetDBClusterParameterGroupInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class ResetDBClusterParameterGroupOutput(_SerdeShape):
-    """"""
+    """Dataclass for ResetDBClusterParameterGroupOutput structure."""
 
     db_cluster_parameter_group_name: str | None = ...
     """
@@ -10412,9 +10131,7 @@ class ResetDBClusterParameterGroupOutput(_SerdeShape):
     Constraints:
 
     - Must be 1 to 255 letters or numbers.
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
 
     Note:
@@ -10430,7 +10147,7 @@ class ResetDBClusterParameterGroupOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class ResetDBParameterGroupInput(_SerdeShape):
-    """"""
+    """Dataclass for ResetDBParameterGroupInput structure."""
 
     db_parameter_group_name: str | None = ...
     """
@@ -10595,9 +10312,7 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster1`
@@ -10640,7 +10355,8 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
     To list all of the available engine versions for `aurora-mysql` (Aurora
     MySQL), use the following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     **Aurora MySQL**
 
@@ -10660,20 +10376,17 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
     Constraints:
 
     - Must be 1 to 16 letters or numbers.
-
     - First character must be a letter.
-
     - Can't be a reserved word for the chosen database engine.
     """
     master_user_password: str | None = ...
     """
     The password for the master database user. This password can contain any
-    printable ASCII character except \"/\", \"\"\", or \"@\".
+    printable ASCII character except "/", \""", or "@".
 
     Constraints:
 
     - Must contain from 8 to 41 characters.
-
     - Can't be specified if `ManageMasterUserPassword` is turned on.
     """
     option_group_name: str | None = ...
@@ -10681,9 +10394,9 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
     A value that indicates that the restored DB cluster should be associated
     with the specified option group.
 
-    Permanent options can't be removed from an option group. An option
-    group can't be removed from a DB cluster once it is associated with a
-    DB cluster.
+    Permanent options can't be removed from an option group. An option group
+    can't be removed from a DB cluster once it is associated with a DB
+    cluster.
     """
     preferred_backup_window: str | None = ...
     """
@@ -10700,11 +10413,8 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None = ...
@@ -10877,7 +10587,6 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -10912,8 +10621,8 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
 
     Constraints:
 
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
+    - Can't manage the master user password with Amazon Web Services Secrets
+      Manager if `MasterUserPassword` is specified.
     """
     master_user_secret_kms_key_id: str | None = ...
     """
@@ -10930,9 +10639,9 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
 
     If you don't specify `MasterUserSecretKmsKeyId`, then the
     `aws/secretsmanager` KMS key is used to encrypt the secret. If the
-    secret is in a different Amazon Web Services account, then you can't
-    use the `aws/secretsmanager` KMS key to encrypt the secret, and you must
-    use a customer managed KMS key.
+    secret is in a different Amazon Web Services account, then you can't use
+    the `aws/secretsmanager` KMS key to encrypt the secret, and you must use
+    a customer managed KMS key.
 
     There is a default KMS key for your Amazon Web Services account. Your
     Amazon Web Services account has a different default KMS key for each
@@ -10944,12 +10653,13 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB cluster into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB cluster to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB cluster into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB cluster to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB cluster into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -10958,17 +10668,17 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
     sections:
 
     - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
+    Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
       in the *Amazon Aurora User Guide*
-
     - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
+    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
       in the *Amazon RDS User Guide*
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -10983,8 +10693,8 @@ class RestoreDBClusterFromS3Input(_SerdeShape):
     associated_roles: list[DBClusterAssociatedRole] | None = ...
     """
     A list of Amazon Web Services Identity and Access Management (IAM) roles
-    to associate with the DB cluster when it's restored from Amazon S3.
-    Each role grants the DB cluster permission to access other Amazon Web
+    to associate with the DB cluster when it's restored from Amazon S3. Each
+    role grants the DB cluster permission to access other Amazon Web
     Services on your behalf. For each role, specify a role ARN and,
     optionally, the feature name (such as `s3Import`, `s3Export`, or
     `Lambda`).
@@ -11024,9 +10734,7 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-cluster1`
@@ -11069,7 +10777,8 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     To list all of the available engine versions for `aurora-mysql` (Aurora
     MySQL), use the following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     **Aurora MySQL**
 
@@ -11089,20 +10798,17 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 16 letters or numbers.
-
     - First character must be a letter.
-
     - Can't be a reserved word for the chosen database engine.
     """
     master_user_password: str | None
     """
     The password for the master database user. This password can contain any
-    printable ASCII character except \"/\", \"\"\", or \"@\".
+    printable ASCII character except "/", \""", or "@".
 
     Constraints:
 
     - Must contain from 8 to 41 characters.
-
     - Can't be specified if `ManageMasterUserPassword` is turned on.
     """
     option_group_name: str | None
@@ -11110,9 +10816,9 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     A value that indicates that the restored DB cluster should be associated
     with the specified option group.
 
-    Permanent options can't be removed from an option group. An option
-    group can't be removed from a DB cluster once it is associated with a
-    DB cluster.
+    Permanent options can't be removed from an option group. An option group
+    can't be removed from a DB cluster once it is associated with a DB
+    cluster.
     """
     preferred_backup_window: str | None
     """
@@ -11129,11 +10835,8 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     preferred_maintenance_window: str | None
@@ -11306,7 +11009,6 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -11343,8 +11045,8 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
 
     Constraints:
 
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
+    - Can't manage the master user password with Amazon Web Services Secrets
+      Manager if `MasterUserPassword` is specified.
     """
     master_user_secret_kms_key_id: str | None
     """
@@ -11361,9 +11063,9 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
 
     If you don't specify `MasterUserSecretKmsKeyId`, then the
     `aws/secretsmanager` KMS key is used to encrypt the secret. If the
-    secret is in a different Amazon Web Services account, then you can't
-    use the `aws/secretsmanager` KMS key to encrypt the secret, and you must
-    use a customer managed KMS key.
+    secret is in a different Amazon Web Services account, then you can't use
+    the `aws/secretsmanager` KMS key to encrypt the secret, and you must use
+    a customer managed KMS key.
 
     There is a default KMS key for your Amazon Web Services account. Your
     Amazon Web Services account has a different default KMS key for each
@@ -11375,12 +11077,13 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB cluster into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB cluster to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB cluster into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB cluster to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB cluster into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -11389,17 +11092,17 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     sections:
 
     - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
+    Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
       in the *Amazon Aurora User Guide*
-
     - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
+    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
       in the *Amazon RDS User Guide*
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -11416,8 +11119,8 @@ class RestoreDBClusterFromS3InputDict(TypedDict, total=False):
     )
     """
     A list of Amazon Web Services Identity and Access Management (IAM) roles
-    to associate with the DB cluster when it's restored from Amazon S3.
-    Each role grants the DB cluster permission to access other Amazon Web
+    to associate with the DB cluster when it's restored from Amazon S3. Each
+    role grants the DB cluster permission to access other Amazon Web
     Services on your behalf. For each role, specify a role ARN and,
     optionally, the feature name (such as `s3Import`, `s3Export`, or
     `Lambda`).
@@ -11464,7 +11167,7 @@ class RestoreDBClusterFromS3Output(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RestoreDBClusterFromSnapshotInput(_SerdeShape):
-    """"""
+    """Dataclass for RestoreDBClusterFromSnapshotInput structure."""
 
     availability_zones: list[str] | None = ...
     """
@@ -11481,9 +11184,7 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
 
     Example: `my-snapshot-id`
@@ -11524,22 +11225,26 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     To list all of the available engine versions for Aurora MySQL, use the
     following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for Aurora PostgreSQL, use
     the following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-postgresql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-postgresql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for RDS for MySQL, use the
     following command:
 
-    `aws rds describe-db-engine-versions --engine mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for RDS for PostgreSQL, use
     the following command:
 
-    `aws rds describe-db-engine-versions --engine postgres --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine postgres --query
+    "DBEngineVersions[].EngineVersion"`
 
     **Aurora MySQL**
 
@@ -11628,7 +11333,6 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     - If the DB snapshot or DB cluster snapshot in `SnapshotIdentifier` is
       encrypted, then the restored DB cluster is encrypted using the KMS key
       that was used to encrypt the DB snapshot or DB cluster snapshot.
-
     - If the DB snapshot or DB cluster snapshot in `SnapshotIdentifier`
       isn't encrypted, then the restored DB cluster isn't encrypted.
 
@@ -11729,11 +11433,8 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
 
     - If supplied, must match the name of an existing default DB cluster
       parameter group.
-
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -11821,12 +11522,12 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     Specifies whether the DB cluster is publicly accessible.
 
     When the DB cluster is publicly accessible, its Domain Name System (DNS)
-    endpoint resolves to the private IP address from within the DB
-    cluster's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB cluster's VPC. Access to the DB cluster
-    is ultimately controlled by the security group it uses. That public
-    access is not permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    endpoint resolves to the private IP address from within the DB cluster's
+    virtual private cloud (VPC). It resolves to the public IP address from
+    outside of the DB cluster's VPC. Access to the DB cluster is ultimately
+    controlled by the security group it uses. That public access is not
+    permitted if the security group assigned to the DB cluster doesn't
+    permit it.
 
     When the DB cluster isn't publicly accessible, it is an internal DB
     cluster with a DNS name that resolves to a private IP address.
@@ -11837,18 +11538,16 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     If `DBSubnetGroupName` isn't specified, and `PubliclyAccessible` isn't
     specified, the following applies:
 
-    - If the default VPC in the target Region doesn't have an internet
+    - If the default VPC in the target Region doesn’t have an internet
       gateway attached to it, the DB cluster is private.
-
     - If the default VPC in the target Region has an internet gateway
       attached to it, the DB cluster is public.
 
     If `DBSubnetGroupName` is specified, and `PubliclyAccessible` isn't
     specified, the following applies:
 
-    - If the subnets are part of a VPC that doesn't have an internet gateway
+    - If the subnets are part of a VPC that doesn’t have an internet gateway
       attached to it, the DB cluster is private.
-
     - If the subnets are part of a VPC that has an internet gateway attached
       to it, the DB cluster is public.
 
@@ -11861,7 +11560,6 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -11929,17 +11627,14 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     Valid Values:
 
     - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
+    - *month* * 31, where *month* is a number of months from 1-23. Examples:
+      `93` (3 months * 31), `341` (11 months * 31), `589` (19 months * 31)
     - `731`
 
     Default: `7` days
 
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS issues an error.
+    If you specify a retention period that isn't valid, such as `94`, Amazon
+    RDS issues an error.
     """
     backup_retention_period: int | None = ...
     """
@@ -11971,11 +11666,8 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     engine_lifecycle_support: str | None = ...
@@ -11984,12 +11676,13 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB cluster into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB cluster to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB cluster into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB cluster to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB cluster into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -11998,17 +11691,17 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     sections:
 
     - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
+    Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
       in the *Amazon Aurora User Guide*
-
     - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
+    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
       in the *Amazon RDS User Guide*
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -12060,9 +11753,9 @@ class RestoreDBClusterFromSnapshotInput(_SerdeShape):
     A list of the data groups to restore, with optional encryption settings
     for each one.
 
-    If you don't specify this parameter, Amazon RDS restores all of the
-    data groups. If you specify it, Amazon RDS restores only the data groups
-    in the list. Restored data groups get new identifiers.
+    If you don't specify this parameter, Amazon RDS restores all of the data
+    groups. If you specify it, Amazon RDS restores only the data groups in
+    the list. Restored data groups get new identifiers.
     """
 
 class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
@@ -12083,9 +11776,7 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
 
     Example: `my-snapshot-id`
@@ -12126,22 +11817,26 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     To list all of the available engine versions for Aurora MySQL, use the
     following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for Aurora PostgreSQL, use
     the following command:
 
-    `aws rds describe-db-engine-versions --engine aurora-postgresql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine aurora-postgresql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for RDS for MySQL, use the
     following command:
 
-    `aws rds describe-db-engine-versions --engine mysql --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine mysql --query
+    "DBEngineVersions[].EngineVersion"`
 
     To list all of the available engine versions for RDS for PostgreSQL, use
     the following command:
 
-    `aws rds describe-db-engine-versions --engine postgres --query "DBEngineVersions[].EngineVersion"`
+    `aws rds describe-db-engine-versions --engine postgres --query
+    "DBEngineVersions[].EngineVersion"`
 
     **Aurora MySQL**
 
@@ -12230,7 +11925,6 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     - If the DB snapshot or DB cluster snapshot in `SnapshotIdentifier` is
       encrypted, then the restored DB cluster is encrypted using the KMS key
       that was used to encrypt the DB snapshot or DB cluster snapshot.
-
     - If the DB snapshot or DB cluster snapshot in `SnapshotIdentifier`
       isn't encrypted, then the restored DB cluster isn't encrypted.
 
@@ -12331,11 +12025,8 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
 
     - If supplied, must match the name of an existing default DB cluster
       parameter group.
-
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -12423,12 +12114,12 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     Specifies whether the DB cluster is publicly accessible.
 
     When the DB cluster is publicly accessible, its Domain Name System (DNS)
-    endpoint resolves to the private IP address from within the DB
-    cluster's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB cluster's VPC. Access to the DB cluster
-    is ultimately controlled by the security group it uses. That public
-    access is not permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    endpoint resolves to the private IP address from within the DB cluster's
+    virtual private cloud (VPC). It resolves to the public IP address from
+    outside of the DB cluster's VPC. Access to the DB cluster is ultimately
+    controlled by the security group it uses. That public access is not
+    permitted if the security group assigned to the DB cluster doesn't
+    permit it.
 
     When the DB cluster isn't publicly accessible, it is an internal DB
     cluster with a DNS name that resolves to a private IP address.
@@ -12439,18 +12130,16 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     If `DBSubnetGroupName` isn't specified, and `PubliclyAccessible` isn't
     specified, the following applies:
 
-    - If the default VPC in the target Region doesn't have an internet
+    - If the default VPC in the target Region doesn’t have an internet
       gateway attached to it, the DB cluster is private.
-
     - If the default VPC in the target Region has an internet gateway
       attached to it, the DB cluster is public.
 
     If `DBSubnetGroupName` is specified, and `PubliclyAccessible` isn't
     specified, the following applies:
 
-    - If the subnets are part of a VPC that doesn't have an internet gateway
+    - If the subnets are part of a VPC that doesn’t have an internet gateway
       attached to it, the DB cluster is private.
-
     - If the subnets are part of a VPC that has an internet gateway attached
       to it, the DB cluster is public.
 
@@ -12463,7 +12152,6 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -12535,17 +12223,14 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     Valid Values:
 
     - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
+    - *month* * 31, where *month* is a number of months from 1-23. Examples:
+      `93` (3 months * 31), `341` (11 months * 31), `589` (19 months * 31)
     - `731`
 
     Default: `7` days
 
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS issues an error.
+    If you specify a retention period that isn't valid, such as `94`, Amazon
+    RDS issues an error.
     """
     backup_retention_period: int | None
     """
@@ -12577,11 +12262,8 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     engine_lifecycle_support: str | None
@@ -12590,12 +12272,13 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB cluster into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB cluster to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB cluster into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB cluster to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB cluster into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -12604,17 +12287,17 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     sections:
 
     - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
+    Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
       in the *Amazon Aurora User Guide*
-
     - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
+    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
       in the *Amazon RDS User Guide*
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -12671,9 +12354,9 @@ class RestoreDBClusterFromSnapshotInputDict(TypedDict, total=False):
     A list of the data groups to restore, with optional encryption settings
     for each one.
 
-    If you don't specify this parameter, Amazon RDS restores all of the
-    data groups. If you specify it, Amazon RDS restores only the data groups
-    in the list. Restored data groups get new identifiers.
+    If you don't specify this parameter, Amazon RDS restores all of the data
+    groups. If you specify it, Amazon RDS restores only the data groups in
+    the list. Restored data groups get new identifiers.
     """
 
 @dataclass(kw_only=True)
@@ -12727,11 +12410,8 @@ class RestoreDBClusterGroupFromSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for all DB cluster groups owned by your Amazon Web
       Services account in the current Amazon Web Services Region.
     """
@@ -12854,11 +12534,8 @@ class RestoreDBClusterGroupFromSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for all DB cluster groups owned by your Amazon Web
       Services account in the current Amazon Web Services Region.
     """
@@ -13011,11 +12688,8 @@ class RestoreDBClusterGroupToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for all DB cluster groups owned by your Amazon Web
       Services account in the current Amazon Web Services Region.
     """
@@ -13159,11 +12833,8 @@ class RestoreDBClusterGroupToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
-
     - Must be unique for all DB cluster groups owned by your Amazon Web
       Services account in the current Amazon Web Services Region.
     """
@@ -13327,7 +12998,7 @@ class RestoreDBClusterGroupToPointInTimeOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RestoreDBClusterToPointInTimeInput(_SerdeShape):
-    """"""
+    """Dataclass for RestoreDBClusterToPointInTimeInput structure."""
 
     db_cluster_identifier: str | None = ...
     """
@@ -13336,9 +13007,7 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
 
     Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -13350,7 +13019,6 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
 
     - `full-copy` - The new DB cluster is restored as a full copy of the
       source DB cluster.
-
     - `copy-on-write` - The new DB cluster is restored as a clone of the
       source DB cluster.
 
@@ -13379,13 +13047,10 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must be before the latest restorable time for the DB instance
-
     - Must be specified if `UseLatestRestorableTime` parameter isn't
       provided
-
     - Can't be specified if the `UseLatestRestorableTime` parameter is
       enabled
-
     - Can't be specified if the `RestoreType` parameter is `copy-on-write`
 
     Example: `2015-03-07T23:45:00Z`
@@ -13467,9 +13132,8 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     - If the DB cluster is encrypted, then the restored DB cluster is
       encrypted using the KMS key that was used to encrypt the source DB
       cluster.
-
-    - If the DB cluster isn't encrypted, then the restored DB cluster
-      isn't encrypted.
+    - If the DB cluster isn't encrypted, then the restored DB cluster isn't
+      encrypted.
 
     If `DBClusterIdentifier` refers to a DB cluster that isn't encrypted,
     then the restore request is rejected.
@@ -13552,11 +13216,8 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
 
     - If supplied, must match the name of an existing DB cluster parameter
       group.
-
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -13629,12 +13290,12 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     Specifies whether the DB cluster is publicly accessible.
 
     When the DB cluster is publicly accessible, its Domain Name System (DNS)
-    endpoint resolves to the private IP address from within the DB
-    cluster's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB cluster's VPC. Access to the DB cluster
-    is ultimately controlled by the security group it uses. That public
-    access is not permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    endpoint resolves to the private IP address from within the DB cluster's
+    virtual private cloud (VPC). It resolves to the public IP address from
+    outside of the DB cluster's VPC. Access to the DB cluster is ultimately
+    controlled by the security group it uses. That public access is not
+    permitted if the security group assigned to the DB cluster doesn't
+    permit it.
 
     When the DB cluster isn't publicly accessible, it is an internal DB
     cluster with a DNS name that resolves to a private IP address.
@@ -13645,18 +13306,16 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     If `DBSubnetGroupName` isn't specified, and `PubliclyAccessible` isn't
     specified, the following applies:
 
-    - If the default VPC in the target Region doesn't have an internet
+    - If the default VPC in the target Region doesn’t have an internet
       gateway attached to it, the DB cluster is private.
-
     - If the default VPC in the target Region has an internet gateway
       attached to it, the DB cluster is public.
 
     If `DBSubnetGroupName` is specified, and `PubliclyAccessible` isn't
     specified, the following applies:
 
-    - If the subnets are part of a VPC that doesn't have an internet gateway
+    - If the subnets are part of a VPC that doesn’t have an internet gateway
       attached to it, the DB cluster is private.
-
     - If the subnets are part of a VPC that has an internet gateway attached
       to it, the DB cluster is public.
 
@@ -13684,7 +13343,6 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -13774,17 +13432,14 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     Valid Values:
 
     - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
+    - *month* * 31, where *month* is a number of months from 1-23. Examples:
+      `93` (3 months * 31), `341` (11 months * 31), `589` (19 months * 31)
     - `731`
 
     Default: `7` days
 
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS issues an error.
+    If you specify a retention period that isn't valid, such as `94`, Amazon
+    RDS issues an error.
     """
     backup_retention_period: int | None = ...
     """
@@ -13816,11 +13471,8 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     engine_lifecycle_support: str | None = ...
@@ -13829,12 +13481,13 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB cluster into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB cluster to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB cluster into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB cluster to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB cluster into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -13843,17 +13496,17 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     sections:
 
     - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
+    Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
       in the *Amazon Aurora User Guide*
-
     - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
+    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
       in the *Amazon RDS User Guide*
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -13905,9 +13558,9 @@ class RestoreDBClusterToPointInTimeInput(_SerdeShape):
     A list of the data groups to restore, with optional encryption settings
     for each one.
 
-    If you don't specify this parameter, Amazon RDS restores all of the
-    data groups. If you specify it, Amazon RDS restores only the data groups
-    in the list. Restored data groups get new identifiers.
+    If you don't specify this parameter, Amazon RDS restores all of the data
+    groups. If you specify it, Amazon RDS restores only the data groups in
+    the list. Restored data groups get new identifiers.
     """
 
 class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
@@ -13920,9 +13573,7 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens
-
     - First character must be a letter
-
     - Can't end with a hyphen or contain two consecutive hyphens
 
     Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -13934,7 +13585,6 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
 
     - `full-copy` - The new DB cluster is restored as a full copy of the
       source DB cluster.
-
     - `copy-on-write` - The new DB cluster is restored as a clone of the
       source DB cluster.
 
@@ -13963,13 +13613,10 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be before the latest restorable time for the DB instance
-
     - Must be specified if `UseLatestRestorableTime` parameter isn't
       provided
-
     - Can't be specified if the `UseLatestRestorableTime` parameter is
       enabled
-
     - Can't be specified if the `RestoreType` parameter is `copy-on-write`
 
     Example: `2015-03-07T23:45:00Z`
@@ -14051,9 +13698,8 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     - If the DB cluster is encrypted, then the restored DB cluster is
       encrypted using the KMS key that was used to encrypt the source DB
       cluster.
-
-    - If the DB cluster isn't encrypted, then the restored DB cluster
-      isn't encrypted.
+    - If the DB cluster isn't encrypted, then the restored DB cluster isn't
+      encrypted.
 
     If `DBClusterIdentifier` refers to a DB cluster that isn't encrypted,
     then the restore request is rejected.
@@ -14136,11 +13782,8 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
 
     - If supplied, must match the name of an existing DB cluster parameter
       group.
-
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -14213,12 +13856,12 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     Specifies whether the DB cluster is publicly accessible.
 
     When the DB cluster is publicly accessible, its Domain Name System (DNS)
-    endpoint resolves to the private IP address from within the DB
-    cluster's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB cluster's VPC. Access to the DB cluster
-    is ultimately controlled by the security group it uses. That public
-    access is not permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    endpoint resolves to the private IP address from within the DB cluster's
+    virtual private cloud (VPC). It resolves to the public IP address from
+    outside of the DB cluster's VPC. Access to the DB cluster is ultimately
+    controlled by the security group it uses. That public access is not
+    permitted if the security group assigned to the DB cluster doesn't
+    permit it.
 
     When the DB cluster isn't publicly accessible, it is an internal DB
     cluster with a DNS name that resolves to a private IP address.
@@ -14229,18 +13872,16 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     If `DBSubnetGroupName` isn't specified, and `PubliclyAccessible` isn't
     specified, the following applies:
 
-    - If the default VPC in the target Region doesn't have an internet
+    - If the default VPC in the target Region doesn’t have an internet
       gateway attached to it, the DB cluster is private.
-
     - If the default VPC in the target Region has an internet gateway
       attached to it, the DB cluster is public.
 
     If `DBSubnetGroupName` is specified, and `PubliclyAccessible` isn't
     specified, the following applies:
 
-    - If the subnets are part of a VPC that doesn't have an internet gateway
+    - If the subnets are part of a VPC that doesn’t have an internet gateway
       attached to it, the DB cluster is private.
-
     - If the subnets are part of a VPC that has an internet gateway attached
       to it, the DB cluster is public.
 
@@ -14268,7 +13909,6 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -14362,17 +14002,14 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     Valid Values:
 
     - `7`
-
-    - *month* * 31, where *month* is a number of months from 1-23.
-      Examples: `93` (3 months * 31), `341` (11 months * 31), `589` (19
-      months * 31)
-
+    - *month* * 31, where *month* is a number of months from 1-23. Examples:
+      `93` (3 months * 31), `341` (11 months * 31), `589` (19 months * 31)
     - `731`
 
     Default: `7` days
 
-    If you specify a retention period that isn't valid, such as `94`,
-    Amazon RDS issues an error.
+    If you specify a retention period that isn't valid, such as `94`, Amazon
+    RDS issues an error.
     """
     backup_retention_period: int | None
     """
@@ -14404,11 +14041,8 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     engine_lifecycle_support: str | None
@@ -14417,12 +14051,13 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB cluster into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB cluster to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB cluster into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB cluster to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB cluster into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -14431,17 +14066,17 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     sections:
 
     - Amazon Aurora - [Amazon RDS Extended Support with Amazon
-      Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
+    Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html)
       in the *Amazon Aurora User Guide*
-
     - Amazon RDS - [Amazon RDS Extended Support with Amazon
-      RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
+    RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html)
       in the *Amazon RDS User Guide*
 
     Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -14498,9 +14133,9 @@ class RestoreDBClusterToPointInTimeInputDict(TypedDict, total=False):
     A list of the data groups to restore, with optional encryption settings
     for each one.
 
-    If you don't specify this parameter, Amazon RDS restores all of the
-    data groups. If you specify it, Amazon RDS restores only the data groups
-    in the list. Restored data groups get new identifiers.
+    If you don't specify this parameter, Amazon RDS restores all of the data
+    groups. If you specify it, Amazon RDS restores only the data groups in
+    the list. Restored data groups get new identifiers.
     """
 
 @dataclass(kw_only=True)
@@ -14544,7 +14179,7 @@ class RestoreDBClusterToPointInTimeOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
-    """"""
+    """Dataclass for RestoreDBInstanceFromDBSnapshotInput structure."""
 
     db_instance_identifier: str | None = ...
     """
@@ -14554,9 +14189,7 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 numbers, letters, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-snapshot-id`
@@ -14568,11 +14201,8 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must match the identifier of an existing DB snapshot.
-
     - Can't be specified when `DBClusterSnapshotIdentifier` is specified.
-
     - Must be specified when `DBClusterSnapshotIdentifier` isn't specified.
-
     - If you are restoring from a shared manual DB snapshot, the
       `DBSnapshotIdentifier` must be the ARN of the shared DB snapshot.
     """
@@ -14602,8 +14232,8 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
 
     Default: A random, system-chosen Availability Zone.
 
-    Constraint: You can't specify the `AvailabilityZone` parameter if the
-    DB instance is a Multi-AZ deployment.
+    Constraint: You can't specify the `AvailabilityZone` parameter if the DB
+    instance is a Multi-AZ deployment.
 
     Example: `us-east-1a`
     """
@@ -14623,8 +14253,8 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
 
     This setting doesn't apply to RDS Custom.
 
-    Constraint: You can't specify the `AvailabilityZone` parameter if the
-    DB instance is a Multi-AZ deployment.
+    Constraint: You can't specify the `AvailabilityZone` parameter if the DB
+    instance is a Multi-AZ deployment.
     """
     publicly_accessible: bool | None = ...
     """
@@ -14633,9 +14263,9 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     When the DB instance is publicly accessible, its Domain Name System
     (DNS) endpoint resolves to the private IP address from within the DB
     instance's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB instance's VPC. Access to the DB
-    instance is ultimately controlled by the security group it uses. That
-    public access is not permitted if the security group assigned to the DB
+    address from outside of the DB instance's VPC. Access to the DB instance
+    is ultimately controlled by the security group it uses. That public
+    access is not permitted if the security group assigned to the DB
     instance doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
@@ -14661,12 +14291,12 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
 
     Note:
         License models for RDS for Db2 require additional configuration. The
-        bring your own license (BYOL) model requires a custom parameter group
-        and an Amazon Web Services License Manager self-managed license. The Db2
-        license through Amazon Web Services Marketplace model requires an Amazon
-        Web Services Marketplace subscription. For more information, see [Amazon
-        RDS for Db2 licensing
-        options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html)
+        bring your own license (BYOL) model requires a custom parameter
+        group and an Amazon Web Services License Manager self-managed
+        license. The Db2 license through Amazon Web Services Marketplace
+        model requires an Amazon Web Services Marketplace subscription. For
+        more information, see [Amazon RDS for Db2 licensing
+    options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html)
         in the *Amazon RDS User Guide*.
 
     This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.
@@ -14674,16 +14304,11 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Valid Values:
 
     - RDS for Db2 - `bring-your-own-license | marketplace-license`
-
     - RDS for MariaDB - `general-public-license`
-
     - RDS for Microsoft SQL Server -
       `license-included | bring-your-own-media`
-
     - RDS for MySQL - `general-public-license`
-
     - RDS for Oracle - `bring-your-own-license | license-included`
-
     - RDS for PostgreSQL - `postgresql-license`
 
     Default: Same as the source.
@@ -14711,31 +14336,18 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Valid Values:
 
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     iops: int | None = ...
@@ -14765,9 +14377,8 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     The name of the option group to be used for the restored DB instance.
 
     Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance after it is associated with a DB
-    instance.
+    TDE, can't be removed from an option group, and that option group can't
+    be removed from a DB instance after it is associated with a DB instance.
 
     This setting doesn't apply to RDS Custom.
     """
@@ -14843,7 +14454,6 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must be in the distinguished name format.
-
     - Can't be longer than 64 characters.
 
     Example:
@@ -14946,11 +14556,8 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Constraints:
 
     - If supplied, must match the name of an existing DB parameter group.
-
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
     """
     deletion_protection: bool | None = ...
@@ -14989,7 +14596,6 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -15021,10 +14627,8 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     following requirements:
 
     - The profile must exist in your account.
-
     - The profile must have an IAM role that Amazon EC2 has permissions to
       assume.
-
     - The instance profile name and the associated IAM role name must start
       with the prefix `AWSRDSCustom`.
 
@@ -15043,9 +14647,9 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     This setting isn't valid for RDS for SQL Server.
 
     Note:
-        Be sure to allocate enough storage for your new DB instance so that the
-        restore operation can succeed. You can also allocate additional storage
-        for future growth.
+        Be sure to allocate enough storage for your new DB instance so that
+        the restore operation can succeed. You can also allocate additional
+        storage for future growth.
     """
     db_cluster_snapshot_identifier: str | None = ...
     """
@@ -15058,15 +14662,11 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must match the identifier of an existing Multi-AZ DB cluster snapshot.
-
     - Can't be specified when `DBSnapshotIdentifier` is specified.
-
     - Must be specified when `DBSnapshotIdentifier` isn't specified.
-
     - If you are restoring from a shared manual Multi-AZ DB cluster
       snapshot, the `DBClusterSnapshotIdentifier` must be the ARN of the
       shared snapshot.
-
     - Can't be the identifier of an Aurora DB cluster snapshot.
     """
     backup_retention_period: int | None = ...
@@ -15076,9 +14676,9 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     disables automated backups.
 
     Note:
-        Enabling and disabling backups can result in a brief I/O suspension that
-        lasts from a few seconds to a few minutes, depending on the size and
-        class of your DB instance.
+        Enabling and disabling backups can result in a brief I/O suspension
+        that lasts from a few seconds to a few minutes, depending on the
+        size and class of your DB instance.
 
     This setting doesn't apply to Amazon Aurora DB instances. The retention
     period for automated backups is managed by the DB cluster. For more
@@ -15089,9 +14689,7 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     Constraints:
 
     - Must be a value from 0 to 35.
-
     - Can't be set to 0 if the DB instance is a source to read replicas.
-
     - Can't be set to 0 for an RDS Custom for Oracle DB instance.
     """
     preferred_backup_window: str | None = ...
@@ -15106,18 +14704,15 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow)
     in the *Amazon RDS User Guide*.
 
-    This setting doesn't apply to Amazon Aurora DB instances. The daily
-    time range for creating automated backups is managed by the DB cluster.
-    For more information, see `ModifyDBCluster`.
+    This setting doesn't apply to Amazon Aurora DB instances. The daily time
+    range for creating automated backups is managed by the DB cluster. For
+    more information, see `ModifyDBCluster`.
 
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     db_capacity_reservation_identifier: str | None = ...
@@ -15135,27 +14730,20 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
 
     - The reservation must reserve capacity for the DB instance class and
       the database engine of the DB instance.
-
     - If the reservation reserves capacity for a specific license model, the
       license model of the DB instance must match it.
-
     - The reservation must be in the `active` state, and it must not be past
       its end date.
-
     - If you specify `AvailabilityZone`, it must be one of the Availability
       Zones of the reservation.
-
     - For a Multi-AZ DB instance, the reservation must cover two or more
       Availability Zones. A Multi-AZ DB instance uses one unit of reserved
       capacity in each of two Availability Zones. If the reservation covers
       more than two Availability Zones, Amazon RDS chooses the two that the
       DB instance uses.
-
     - The reservation must have available capacity in each Availability Zone
       that the DB instance uses.
-
     - The DB subnet group must be in a VPC with default tenancy.
-
     - The DB subnet group must cover each Availability Zone that the DB
       instance uses.
     """
@@ -15184,12 +14772,13 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB instance into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB instance to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB instance into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB instance to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB instance into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -15204,7 +14793,8 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
     the DB cluster.
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -15239,24 +14829,22 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
 
     - Encrypt a DB instance that you restore from an unencrypted DB
       snapshot.
-
     - Re-encrypt the restored DB instance with a different KMS key from the
       one that encrypts the DB snapshot.
 
-    If you don't specify a value for the `KmsKeyId` parameter, the
-    following occurs:
+    If you don't specify a value for the `KmsKeyId` parameter, the following
+    occurs:
 
     - If the DB snapshot in `DBSnapshotIdentifier` is encrypted, then Amazon
       RDS encrypts the restored DB instance with the KMS key that was used
       to encrypt the DB snapshot.
-
-    - If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then
-      the restored DB instance isn't encrypted.
+    - If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then the
+      restored DB instance isn't encrypted.
 
     Note:
-        If you restore from an encrypted DB snapshot that's shared from another
-        Amazon Web Services account, then you must specify a value for this
-        parameter.
+        If you restore from an encrypted DB snapshot that's shared from
+        another Amazon Web Services account, then you must specify a value
+        for this parameter.
     """
     manage_master_user_password: bool | None = ...
     """
@@ -15287,9 +14875,9 @@ class RestoreDBInstanceFromDBSnapshotInput(_SerdeShape):
 
     If you don't specify `MasterUserSecretKmsKeyId`, then the
     `aws/secretsmanager` KMS key is used to encrypt the secret. If the
-    secret is in a different Amazon Web Services account, then you can't
-    use the `aws/secretsmanager` KMS key to encrypt the secret, and you must
-    use a customer managed KMS key.
+    secret is in a different Amazon Web Services account, then you can't use
+    the `aws/secretsmanager` KMS key to encrypt the secret, and you must use
+    a customer managed KMS key.
 
     There is a default KMS key for your Amazon Web Services account. Your
     Amazon Web Services account has a different default KMS key for each
@@ -15307,9 +14895,7 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 numbers, letters, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `my-snapshot-id`
@@ -15321,11 +14907,8 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must match the identifier of an existing DB snapshot.
-
     - Can't be specified when `DBClusterSnapshotIdentifier` is specified.
-
     - Must be specified when `DBClusterSnapshotIdentifier` isn't specified.
-
     - If you are restoring from a shared manual DB snapshot, the
       `DBSnapshotIdentifier` must be the ARN of the shared DB snapshot.
     """
@@ -15355,8 +14938,8 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
 
     Default: A random, system-chosen Availability Zone.
 
-    Constraint: You can't specify the `AvailabilityZone` parameter if the
-    DB instance is a Multi-AZ deployment.
+    Constraint: You can't specify the `AvailabilityZone` parameter if the DB
+    instance is a Multi-AZ deployment.
 
     Example: `us-east-1a`
     """
@@ -15376,8 +14959,8 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
 
     This setting doesn't apply to RDS Custom.
 
-    Constraint: You can't specify the `AvailabilityZone` parameter if the
-    DB instance is a Multi-AZ deployment.
+    Constraint: You can't specify the `AvailabilityZone` parameter if the DB
+    instance is a Multi-AZ deployment.
     """
     publicly_accessible: bool | None
     """
@@ -15386,9 +14969,9 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     When the DB instance is publicly accessible, its Domain Name System
     (DNS) endpoint resolves to the private IP address from within the DB
     instance's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB instance's VPC. Access to the DB
-    instance is ultimately controlled by the security group it uses. That
-    public access is not permitted if the security group assigned to the DB
+    address from outside of the DB instance's VPC. Access to the DB instance
+    is ultimately controlled by the security group it uses. That public
+    access is not permitted if the security group assigned to the DB
     instance doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
@@ -15414,12 +14997,12 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
 
     Note:
         License models for RDS for Db2 require additional configuration. The
-        bring your own license (BYOL) model requires a custom parameter group
-        and an Amazon Web Services License Manager self-managed license. The Db2
-        license through Amazon Web Services Marketplace model requires an Amazon
-        Web Services Marketplace subscription. For more information, see [Amazon
-        RDS for Db2 licensing
-        options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html)
+        bring your own license (BYOL) model requires a custom parameter
+        group and an Amazon Web Services License Manager self-managed
+        license. The Db2 license through Amazon Web Services Marketplace
+        model requires an Amazon Web Services Marketplace subscription. For
+        more information, see [Amazon RDS for Db2 licensing
+    options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html)
         in the *Amazon RDS User Guide*.
 
     This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.
@@ -15427,16 +15010,11 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Valid Values:
 
     - RDS for Db2 - `bring-your-own-license | marketplace-license`
-
     - RDS for MariaDB - `general-public-license`
-
     - RDS for Microsoft SQL Server -
       `license-included | bring-your-own-media`
-
     - RDS for MySQL - `general-public-license`
-
     - RDS for Oracle - `bring-your-own-license | license-included`
-
     - RDS for PostgreSQL - `postgresql-license`
 
     Default: Same as the source.
@@ -15464,31 +15042,18 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Valid Values:
 
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
     """
     iops: int | None
@@ -15518,9 +15083,8 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     The name of the option group to be used for the restored DB instance.
 
     Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance after it is associated with a DB
-    instance.
+    TDE, can't be removed from an option group, and that option group can't
+    be removed from a DB instance after it is associated with a DB instance.
 
     This setting doesn't apply to RDS Custom.
     """
@@ -15596,7 +15160,6 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the distinguished name format.
-
     - Can't be longer than 64 characters.
 
     Example:
@@ -15699,11 +15262,8 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - If supplied, must match the name of an existing DB parameter group.
-
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
     """
     deletion_protection: bool | None
@@ -15742,7 +15302,6 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -15774,10 +15333,8 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     following requirements:
 
     - The profile must exist in your account.
-
     - The profile must have an IAM role that Amazon EC2 has permissions to
       assume.
-
     - The instance profile name and the associated IAM role name must start
       with the prefix `AWSRDSCustom`.
 
@@ -15796,9 +15353,9 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     This setting isn't valid for RDS for SQL Server.
 
     Note:
-        Be sure to allocate enough storage for your new DB instance so that the
-        restore operation can succeed. You can also allocate additional storage
-        for future growth.
+        Be sure to allocate enough storage for your new DB instance so that
+        the restore operation can succeed. You can also allocate additional
+        storage for future growth.
     """
     db_cluster_snapshot_identifier: str | None
     """
@@ -15811,15 +15368,11 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must match the identifier of an existing Multi-AZ DB cluster snapshot.
-
     - Can't be specified when `DBSnapshotIdentifier` is specified.
-
     - Must be specified when `DBSnapshotIdentifier` isn't specified.
-
     - If you are restoring from a shared manual Multi-AZ DB cluster
       snapshot, the `DBClusterSnapshotIdentifier` must be the ARN of the
       shared snapshot.
-
     - Can't be the identifier of an Aurora DB cluster snapshot.
     """
     backup_retention_period: int | None
@@ -15829,9 +15382,9 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     disables automated backups.
 
     Note:
-        Enabling and disabling backups can result in a brief I/O suspension that
-        lasts from a few seconds to a few minutes, depending on the size and
-        class of your DB instance.
+        Enabling and disabling backups can result in a brief I/O suspension
+        that lasts from a few seconds to a few minutes, depending on the
+        size and class of your DB instance.
 
     This setting doesn't apply to Amazon Aurora DB instances. The retention
     period for automated backups is managed by the DB cluster. For more
@@ -15842,9 +15395,7 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a value from 0 to 35.
-
     - Can't be set to 0 if the DB instance is a source to read replicas.
-
     - Can't be set to 0 for an RDS Custom for Oracle DB instance.
     """
     preferred_backup_window: str | None
@@ -15859,18 +15410,15 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow)
     in the *Amazon RDS User Guide*.
 
-    This setting doesn't apply to Amazon Aurora DB instances. The daily
-    time range for creating automated backups is managed by the DB cluster.
-    For more information, see `ModifyDBCluster`.
+    This setting doesn't apply to Amazon Aurora DB instances. The daily time
+    range for creating automated backups is managed by the DB cluster. For
+    more information, see `ModifyDBCluster`.
 
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     db_capacity_reservation_identifier: str | None
@@ -15888,27 +15436,20 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
 
     - The reservation must reserve capacity for the DB instance class and
       the database engine of the DB instance.
-
     - If the reservation reserves capacity for a specific license model, the
       license model of the DB instance must match it.
-
     - The reservation must be in the `active` state, and it must not be past
       its end date.
-
     - If you specify `AvailabilityZone`, it must be one of the Availability
       Zones of the reservation.
-
     - For a Multi-AZ DB instance, the reservation must cover two or more
       Availability Zones. A Multi-AZ DB instance uses one unit of reserved
       capacity in each of two Availability Zones. If the reservation covers
       more than two Availability Zones, Amazon RDS chooses the two that the
       DB instance uses.
-
     - The reservation must have available capacity in each Availability Zone
       that the DB instance uses.
-
     - The DB subnet group must be in a VPC with default tenancy.
-
     - The DB subnet group must cover each Availability Zone that the DB
       instance uses.
     """
@@ -15937,12 +15478,13 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB instance into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB instance to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB instance into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB instance to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB instance into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -15957,7 +15499,8 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
     the DB cluster.
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -15994,24 +15537,22 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
 
     - Encrypt a DB instance that you restore from an unencrypted DB
       snapshot.
-
     - Re-encrypt the restored DB instance with a different KMS key from the
       one that encrypts the DB snapshot.
 
-    If you don't specify a value for the `KmsKeyId` parameter, the
-    following occurs:
+    If you don't specify a value for the `KmsKeyId` parameter, the following
+    occurs:
 
     - If the DB snapshot in `DBSnapshotIdentifier` is encrypted, then Amazon
       RDS encrypts the restored DB instance with the KMS key that was used
       to encrypt the DB snapshot.
-
-    - If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then
-      the restored DB instance isn't encrypted.
+    - If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then the
+      restored DB instance isn't encrypted.
 
     Note:
-        If you restore from an encrypted DB snapshot that's shared from another
-        Amazon Web Services account, then you must specify a value for this
-        parameter.
+        If you restore from an encrypted DB snapshot that's shared from
+        another Amazon Web Services account, then you must specify a value
+        for this parameter.
     """
     manage_master_user_password: bool | None
     """
@@ -16042,9 +15583,9 @@ class RestoreDBInstanceFromDBSnapshotInputDict(TypedDict, total=False):
 
     If you don't specify `MasterUserSecretKmsKeyId`, then the
     `aws/secretsmanager` KMS key is used to encrypt the secret. If the
-    secret is in a different Amazon Web Services account, then you can't
-    use the `aws/secretsmanager` KMS key to encrypt the secret, and you must
-    use a customer managed KMS key.
+    secret is in a different Amazon Web Services account, then you can't use
+    the `aws/secretsmanager` KMS key to encrypt the secret, and you must use
+    a customer managed KMS key.
 
     There is a default KMS key for your Amazon Web Services account. Your
     Amazon Web Services account has a different default KMS key for each
@@ -16091,9 +15632,7 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `mydbinstance`
@@ -16106,9 +15645,9 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     This setting isn't valid for RDS for SQL Server.
 
     Note:
-        Be sure to allocate enough storage for your new DB instance so that the
-        restore operation can succeed. You can also allocate additional storage
-        for future growth.
+        Be sure to allocate enough storage for your new DB instance so that
+        the restore operation can succeed. You can also allocate additional
+        storage for future growth.
     """
     db_instance_class: str | None = ...
     """
@@ -16135,9 +15674,7 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     Constraints:
 
     - Must be 1 to 16 letters or numbers.
-
     - First character must be a letter.
-
     - Can't be a reserved word for the chosen database engine.
     """
     master_user_password: str | None = ...
@@ -16147,23 +15684,17 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     Constraints:
 
     - Can't be specified if `ManageMasterUserPassword` is turned on.
-
-    - Can include any printable ASCII character except \"/\", \"\"\", or
-      \"@\". For RDS for Oracle, can't include the \"&\" (ampersand) or the
-      \"'\" (single quotes) character.
+    - Can include any printable ASCII character except "/", \""", or "@". For
+      RDS for Oracle, can't include the "&" (ampersand) or the "'" (single
+      quotes) character.
 
     Length Constraints:
 
     - RDS for Db2 - Must contain from 8 to 128 characters.
-
     - RDS for MariaDB - Must contain from 8 to 41 characters.
-
     - RDS for Microsoft SQL Server - Must contain from 8 to 128 characters.
-
     - RDS for MySQL - Must contain from 8 to 41 characters.
-
     - RDS for Oracle - Must contain from 8 to 30 characters.
-
     - RDS for PostgreSQL - Must contain from 8 to 128 characters.
     """
     db_security_groups: list[str] | None = ...
@@ -16211,13 +15742,9 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     Constraints:
 
     - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
     - Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred backup window.
-
     - Must be at least 30 minutes.
     """
     db_parameter_group_name: str | None = ...
@@ -16243,11 +15770,8 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     port: int | None = ...
@@ -16311,9 +15835,9 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     When the DB instance is publicly accessible, its Domain Name System
     (DNS) endpoint resolves to the private IP address from within the DB
     instance's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB instance's VPC. Access to the DB
-    instance is ultimately controlled by the security group it uses. That
-    public access is not permitted if the security group assigned to the DB
+    address from outside of the DB instance's VPC. Access to the DB instance
+    is ultimately controlled by the security group it uses. That public
+    access is not permitted if the security group assigned to the DB
     instance doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
@@ -16461,23 +15985,18 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     days. The following values are valid:
 
     - 7
-
     - *month* * 31, where *month* is a number of months from 1-23
-
     - 731
 
     For example, the following values are valid:
 
     - 93 (3 months * 31)
-
     - 341 (11 months * 31)
-
     - 589 (19 months * 31)
-
     - 731
 
-    If you specify a retention period such as 94, which isn't a valid
-    value, RDS issues an error.
+    If you specify a retention period such as 94, which isn't a valid value,
+    RDS issues an error.
     """
     enable_cloudwatch_logs_exports: list[str] | None = ...
     """
@@ -16524,7 +16043,6 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -16547,8 +16065,8 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
 
     Constraints:
 
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
+    - Can't manage the master user password with Amazon Web Services Secrets
+      Manager if `MasterUserPassword` is specified.
     """
     master_user_secret_kms_key_id: str | None = ...
     """
@@ -16565,9 +16083,9 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
 
     If you don't specify `MasterUserSecretKmsKeyId`, then the
     `aws/secretsmanager` KMS key is used to encrypt the secret. If the
-    secret is in a different Amazon Web Services account, then you can't
-    use the `aws/secretsmanager` KMS key to encrypt the secret, and you must
-    use a customer managed KMS key.
+    secret is in a different Amazon Web Services account, then you can't use
+    the `aws/secretsmanager` KMS key to encrypt the secret, and you must use
+    a customer managed KMS key.
 
     There is a default KMS key for your Amazon Web Services account. Your
     Amazon Web Services account has a different default KMS key for each
@@ -16588,27 +16106,20 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
 
     - The reservation must reserve capacity for the DB instance class and
       the database engine of the DB instance.
-
     - If the reservation reserves capacity for a specific license model, the
       license model of the DB instance must match it.
-
     - The reservation must be in the `active` state, and it must not be past
       its end date.
-
     - If you specify `AvailabilityZone`, it must be one of the Availability
       Zones of the reservation.
-
     - For a Multi-AZ DB instance, the reservation must cover two or more
       Availability Zones. A Multi-AZ DB instance uses one unit of reserved
       capacity in each of two Availability Zones. If the reservation covers
       more than two Availability Zones, Amazon RDS chooses the two that the
       DB instance uses.
-
     - The reservation must have available capacity in each Availability Zone
       that the DB instance uses.
-
     - The DB subnet group must be in a VPC with default tenancy.
-
     - The DB subnet group must cover each Availability Zone that the DB
       instance uses.
     """
@@ -16637,12 +16148,13 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB instance into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB instance to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB instance into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB instance to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB instance into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -16657,7 +16169,8 @@ class RestoreDBInstanceFromS3Input(_SerdeShape):
     the DB cluster.
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -16694,9 +16207,7 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
 
     Example: `mydbinstance`
@@ -16709,9 +16220,9 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     This setting isn't valid for RDS for SQL Server.
 
     Note:
-        Be sure to allocate enough storage for your new DB instance so that the
-        restore operation can succeed. You can also allocate additional storage
-        for future growth.
+        Be sure to allocate enough storage for your new DB instance so that
+        the restore operation can succeed. You can also allocate additional
+        storage for future growth.
     """
     db_instance_class: str | None
     """
@@ -16738,9 +16249,7 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     Constraints:
 
     - Must be 1 to 16 letters or numbers.
-
     - First character must be a letter.
-
     - Can't be a reserved word for the chosen database engine.
     """
     master_user_password: str | None
@@ -16750,23 +16259,17 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     Constraints:
 
     - Can't be specified if `ManageMasterUserPassword` is turned on.
-
-    - Can include any printable ASCII character except \"/\", \"\"\", or
-      \"@\". For RDS for Oracle, can't include the \"&\" (ampersand) or the
-      \"'\" (single quotes) character.
+    - Can include any printable ASCII character except "/", \""", or "@". For
+      RDS for Oracle, can't include the "&" (ampersand) or the "'" (single
+      quotes) character.
 
     Length Constraints:
 
     - RDS for Db2 - Must contain from 8 to 128 characters.
-
     - RDS for MariaDB - Must contain from 8 to 41 characters.
-
     - RDS for Microsoft SQL Server - Must contain from 8 to 128 characters.
-
     - RDS for MySQL - Must contain from 8 to 41 characters.
-
     - RDS for Oracle - Must contain from 8 to 30 characters.
-
     - RDS for PostgreSQL - Must contain from 8 to 128 characters.
     """
     db_security_groups: Sequence[str] | None
@@ -16814,13 +16317,9 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `ddd:hh24:mi-ddd:hh24:mi`.
-
     - Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred backup window.
-
     - Must be at least 30 minutes.
     """
     db_parameter_group_name: str | None
@@ -16846,11 +16345,8 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     port: int | None
@@ -16914,9 +16410,9 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     When the DB instance is publicly accessible, its Domain Name System
     (DNS) endpoint resolves to the private IP address from within the DB
     instance's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB instance's VPC. Access to the DB
-    instance is ultimately controlled by the security group it uses. That
-    public access is not permitted if the security group assigned to the DB
+    address from outside of the DB instance's VPC. Access to the DB instance
+    is ultimately controlled by the security group it uses. That public
+    access is not permitted if the security group assigned to the DB
     instance doesn't permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
@@ -17064,23 +16560,18 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     days. The following values are valid:
 
     - 7
-
     - *month* * 31, where *month* is a number of months from 1-23
-
     - 731
 
     For example, the following values are valid:
 
     - 93 (3 months * 31)
-
     - 341 (11 months * 31)
-
     - 589 (19 months * 31)
-
     - 731
 
-    If you specify a retention period such as 94, which isn't a valid
-    value, RDS issues an error.
+    If you specify a retention period such as 94, which isn't a valid value,
+    RDS issues an error.
     """
     enable_cloudwatch_logs_exports: Sequence[str] | None
     """
@@ -17127,7 +16618,6 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
 
     The network type is determined by the `DBSubnetGroup` specified for the
@@ -17150,8 +16640,8 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
 
     Constraints:
 
-    - Can't manage the master user password with Amazon Web Services
-      Secrets Manager if `MasterUserPassword` is specified.
+    - Can't manage the master user password with Amazon Web Services Secrets
+      Manager if `MasterUserPassword` is specified.
     """
     master_user_secret_kms_key_id: str | None
     """
@@ -17168,9 +16658,9 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
 
     If you don't specify `MasterUserSecretKmsKeyId`, then the
     `aws/secretsmanager` KMS key is used to encrypt the secret. If the
-    secret is in a different Amazon Web Services account, then you can't
-    use the `aws/secretsmanager` KMS key to encrypt the secret, and you must
-    use a customer managed KMS key.
+    secret is in a different Amazon Web Services account, then you can't use
+    the `aws/secretsmanager` KMS key to encrypt the secret, and you must use
+    a customer managed KMS key.
 
     There is a default KMS key for your Amazon Web Services account. Your
     Amazon Web Services account has a different default KMS key for each
@@ -17191,27 +16681,20 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
 
     - The reservation must reserve capacity for the DB instance class and
       the database engine of the DB instance.
-
     - If the reservation reserves capacity for a specific license model, the
       license model of the DB instance must match it.
-
     - The reservation must be in the `active` state, and it must not be past
       its end date.
-
     - If you specify `AvailabilityZone`, it must be one of the Availability
       Zones of the reservation.
-
     - For a Multi-AZ DB instance, the reservation must cover two or more
       Availability Zones. A Multi-AZ DB instance uses one unit of reserved
       capacity in each of two Availability Zones. If the reservation covers
       more than two Availability Zones, Amazon RDS chooses the two that the
       DB instance uses.
-
     - The reservation must have available capacity in each Availability Zone
       that the DB instance uses.
-
     - The DB subnet group must be in a VPC with default tenancy.
-
     - The DB subnet group must cover each Availability Zone that the DB
       instance uses.
     """
@@ -17240,12 +16723,13 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB instance into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB instance to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB instance into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB instance to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB instance into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -17260,7 +16744,8 @@ class RestoreDBInstanceFromS3InputDict(TypedDict, total=False):
     the DB cluster.
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -17308,7 +16793,7 @@ class RestoreDBInstanceFromS3Output(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
-    """"""
+    """Dataclass for RestoreDBInstanceToPointInTimeInput structure."""
 
     source_db_instance_identifier: str | None = ...
     """
@@ -17325,9 +16810,7 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
     """
     restore_time: datetime | None = ...
@@ -17337,9 +16820,7 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must be a time in Universal Coordinated Time (UTC) format.
-
     - Must be before the latest restorable time for the DB instance.
-
     - Can't be specified if the `UseLatestRestorableTime` parameter is
       enabled.
 
@@ -17416,12 +16897,12 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Specifies whether the DB instance is publicly accessible.
 
     When the DB cluster is publicly accessible, its Domain Name System (DNS)
-    endpoint resolves to the private IP address from within the DB
-    cluster's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB cluster's VPC. Access to the DB cluster
-    is ultimately controlled by the security group it uses. That public
-    access isn't permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    endpoint resolves to the private IP address from within the DB cluster's
+    virtual private cloud (VPC). It resolves to the public IP address from
+    outside of the DB cluster's VPC. Access to the DB cluster is ultimately
+    controlled by the security group it uses. That public access isn't
+    permitted if the security group assigned to the DB cluster doesn't
+    permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -17445,12 +16926,12 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
 
     Note:
         License models for RDS for Db2 require additional configuration. The
-        bring your own license (BYOL) model requires a custom parameter group
-        and an Amazon Web Services License Manager self-managed license. The Db2
-        license through Amazon Web Services Marketplace model requires an Amazon
-        Web Services Marketplace subscription. For more information, see [Amazon
-        RDS for Db2 licensing
-        options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html)
+        bring your own license (BYOL) model requires a custom parameter
+        group and an Amazon Web Services License Manager self-managed
+        license. The Db2 license through Amazon Web Services Marketplace
+        model requires an Amazon Web Services Marketplace subscription. For
+        more information, see [Amazon RDS for Db2 licensing
+    options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html)
         in the *Amazon RDS User Guide*.
 
     This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.
@@ -17458,16 +16939,11 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Valid Values:
 
     - RDS for Db2 - `bring-your-own-license | marketplace-license`
-
     - RDS for MariaDB - `general-public-license`
-
     - RDS for Microsoft SQL Server -
       `license-included | bring-your-own-media`
-
     - RDS for MySQL - `general-public-license`
-
     - RDS for Oracle - `bring-your-own-license | license-included`
-
     - RDS for PostgreSQL - `postgresql-license`
 
     Default: Same as the source.
@@ -17479,11 +16955,8 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     This parameter doesn't apply to the following DB instances:
 
     - RDS Custom
-
     - RDS for Db2
-
     - RDS for MariaDB
-
     - RDS for MySQL
     """
     engine: str | None = ...
@@ -17495,31 +16968,18 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Valid Values:
 
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
 
     Default: The same as source
@@ -17550,9 +17010,8 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     The name of the option group to use for the restored DB instance.
 
     Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance after it is associated with a DB
-    instance
+    TDE, can't be removed from an option group, and that option group can't
+    be removed from a DB instance after it is associated with a DB instance
 
     This setting doesn't apply to RDS Custom.
     """
@@ -17642,7 +17101,6 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must be in the distinguished name format.
-
     - Can't be longer than 64 characters.
 
     Example:
@@ -17723,11 +17181,8 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - If supplied, must match the name of an existing DB parameter group.
-
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
     """
     deletion_protection: bool | None = ...
@@ -17789,7 +17244,6 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
     """
     source_db_instance_automated_backups_arn: str | None = ...
@@ -17808,9 +17262,7 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Valid Values:
 
     - `local` (Dedicated Local Zone)
-
     - `outposts` (Amazon Web Services Outposts)
-
     - `region` (Amazon Web Services Region)
 
     Default: `region`
@@ -17827,10 +17279,8 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     following requirements:
 
     - The profile must exist in your account.
-
     - The profile must have an IAM role that Amazon EC2 has permissions to
       assume.
-
     - The instance profile name and the associated IAM role name must start
       with the prefix `AWSRDSCustom`.
 
@@ -17849,9 +17299,9 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     This setting isn't valid for RDS for SQL Server.
 
     Note:
-        Be sure to allocate enough storage for your new DB instance so that the
-        restore operation can succeed. You can also allocate additional storage
-        for future growth.
+        Be sure to allocate enough storage for your new DB instance so that
+        the restore operation can succeed. You can also allocate additional
+        storage for future growth.
     """
     backup_retention_period: int | None = ...
     """
@@ -17860,9 +17310,9 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     disables automated backups.
 
     Note:
-        Enabling and disabling backups can result in a brief I/O suspension that
-        lasts from a few seconds to a few minutes, depending on the size and
-        class of your DB instance.
+        Enabling and disabling backups can result in a brief I/O suspension
+        that lasts from a few seconds to a few minutes, depending on the
+        size and class of your DB instance.
 
     This setting doesn't apply to Amazon Aurora DB instances. The retention
     period for automated backups is managed by the DB cluster. For more
@@ -17873,9 +17323,7 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     Constraints:
 
     - Must be a value from 0 to 35.
-
     - Can't be set to 0 if the DB instance is a source to read replicas.
-
     - Can't be set to 0 for an RDS Custom for Oracle DB instance.
     """
     preferred_backup_window: str | None = ...
@@ -17890,18 +17338,15 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow)
     in the *Amazon RDS User Guide*.
 
-    This setting doesn't apply to Amazon Aurora DB instances. The daily
-    time range for creating automated backups is managed by the DB cluster.
-    For more information, see `ModifyDBCluster`.
+    This setting doesn't apply to Amazon Aurora DB instances. The daily time
+    range for creating automated backups is managed by the DB cluster. For
+    more information, see `ModifyDBCluster`.
 
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     db_capacity_reservation_identifier: str | None = ...
@@ -17919,27 +17364,20 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
 
     - The reservation must reserve capacity for the DB instance class and
       the database engine of the DB instance.
-
     - If the reservation reserves capacity for a specific license model, the
       license model of the DB instance must match it.
-
     - The reservation must be in the `active` state, and it must not be past
       its end date.
-
     - If you specify `AvailabilityZone`, it must be one of the Availability
       Zones of the reservation.
-
     - For a Multi-AZ DB instance, the reservation must cover two or more
       Availability Zones. A Multi-AZ DB instance uses one unit of reserved
       capacity in each of two Availability Zones. If the reservation covers
       more than two Availability Zones, Amazon RDS chooses the two that the
       DB instance uses.
-
     - The reservation must have available capacity in each Availability Zone
       that the DB instance uses.
-
     - The DB subnet group must be in a VPC with default tenancy.
-
     - The DB subnet group must cover each Availability Zone that the DB
       instance uses.
     """
@@ -17968,12 +17406,13 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB instance into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB instance to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB instance into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB instance to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB instance into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -17988,7 +17427,8 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
     the DB cluster.
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -18022,17 +17462,15 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
 
     - Encrypt a DB instance that you restore from an unencrypted source DB
       instance or automated backup.
-
     - Re-encrypt the restored DB instance with a different KMS key from the
       one that encrypts the source DB instance or automated backup.
 
-    If you don't specify a value for the `KmsKeyId` parameter, the
-    following occurs:
+    If you don't specify a value for the `KmsKeyId` parameter, the following
+    occurs:
 
     - If the source DB instance in `SourceDBInstanceIdentifier` is
       encrypted, then Amazon RDS encrypts the restored DB instance with the
       KMS key that was used to encrypt the source DB instance.
-
     - If the source DB instance in `SourceDBInstanceIdentifier` isn't
       encrypted, then the restored DB instance isn't encrypted.
     """
@@ -18065,9 +17503,9 @@ class RestoreDBInstanceToPointInTimeInput(_SerdeShape):
 
     If you don't specify `MasterUserSecretKmsKeyId`, then the
     `aws/secretsmanager` KMS key is used to encrypt the secret. If the
-    secret is in a different Amazon Web Services account, then you can't
-    use the `aws/secretsmanager` KMS key to encrypt the secret, and you must
-    use a customer managed KMS key.
+    secret is in a different Amazon Web Services account, then you can't use
+    the `aws/secretsmanager` KMS key to encrypt the secret, and you must use
+    a customer managed KMS key.
 
     There is a default KMS key for your Amazon Web Services account. Your
     Amazon Web Services account has a different default KMS key for each
@@ -18092,9 +17530,7 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must contain from 1 to 63 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
     """
     restore_time: datetime | None
@@ -18104,9 +17540,7 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a time in Universal Coordinated Time (UTC) format.
-
     - Must be before the latest restorable time for the DB instance.
-
     - Can't be specified if the `UseLatestRestorableTime` parameter is
       enabled.
 
@@ -18183,12 +17617,12 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Specifies whether the DB instance is publicly accessible.
 
     When the DB cluster is publicly accessible, its Domain Name System (DNS)
-    endpoint resolves to the private IP address from within the DB
-    cluster's virtual private cloud (VPC). It resolves to the public IP
-    address from outside of the DB cluster's VPC. Access to the DB cluster
-    is ultimately controlled by the security group it uses. That public
-    access isn't permitted if the security group assigned to the DB cluster
-    doesn't permit it.
+    endpoint resolves to the private IP address from within the DB cluster's
+    virtual private cloud (VPC). It resolves to the public IP address from
+    outside of the DB cluster's VPC. Access to the DB cluster is ultimately
+    controlled by the security group it uses. That public access isn't
+    permitted if the security group assigned to the DB cluster doesn't
+    permit it.
 
     When the DB instance isn't publicly accessible, it is an internal DB
     instance with a DNS name that resolves to a private IP address.
@@ -18212,12 +17646,12 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
 
     Note:
         License models for RDS for Db2 require additional configuration. The
-        bring your own license (BYOL) model requires a custom parameter group
-        and an Amazon Web Services License Manager self-managed license. The Db2
-        license through Amazon Web Services Marketplace model requires an Amazon
-        Web Services Marketplace subscription. For more information, see [Amazon
-        RDS for Db2 licensing
-        options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html)
+        bring your own license (BYOL) model requires a custom parameter
+        group and an Amazon Web Services License Manager self-managed
+        license. The Db2 license through Amazon Web Services Marketplace
+        model requires an Amazon Web Services Marketplace subscription. For
+        more information, see [Amazon RDS for Db2 licensing
+    options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html)
         in the *Amazon RDS User Guide*.
 
     This setting doesn't apply to Amazon Aurora or RDS Custom DB instances.
@@ -18225,16 +17659,11 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Valid Values:
 
     - RDS for Db2 - `bring-your-own-license | marketplace-license`
-
     - RDS for MariaDB - `general-public-license`
-
     - RDS for Microsoft SQL Server -
       `license-included | bring-your-own-media`
-
     - RDS for MySQL - `general-public-license`
-
     - RDS for Oracle - `bring-your-own-license | license-included`
-
     - RDS for PostgreSQL - `postgresql-license`
 
     Default: Same as the source.
@@ -18246,11 +17675,8 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     This parameter doesn't apply to the following DB instances:
 
     - RDS Custom
-
     - RDS for Db2
-
     - RDS for MariaDB
-
     - RDS for MySQL
     """
     engine: str | None
@@ -18262,31 +17688,18 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Valid Values:
 
     - `db2-ae`
-
     - `db2-ce`
-
     - `db2-se`
-
     - `mariadb`
-
     - `mysql`
-
     - `oracle-ee`
-
     - `oracle-ee-cdb`
-
     - `oracle-se2`
-
     - `oracle-se2-cdb`
-
     - `postgres`
-
     - `sqlserver-ee`
-
     - `sqlserver-se`
-
     - `sqlserver-ex`
-
     - `sqlserver-web`
 
     Default: The same as source
@@ -18317,9 +17730,8 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     The name of the option group to use for the restored DB instance.
 
     Permanent options, such as the TDE option for Oracle Advanced Security
-    TDE, can't be removed from an option group, and that option group
-    can't be removed from a DB instance after it is associated with a DB
-    instance
+    TDE, can't be removed from an option group, and that option group can't
+    be removed from a DB instance after it is associated with a DB instance
 
     This setting doesn't apply to RDS Custom.
     """
@@ -18409,7 +17821,6 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be in the distinguished name format.
-
     - Can't be longer than 64 characters.
 
     Example:
@@ -18490,11 +17901,8 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - If supplied, must match the name of an existing DB parameter group.
-
     - Must be 1 to 255 letters, numbers, or hyphens.
-
     - First character must be a letter.
-
     - Can't end with a hyphen or contain two consecutive hyphens.
     """
     deletion_protection: bool | None
@@ -18556,7 +17964,6 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Valid Values:
 
     - `IPV4`
-
     - `DUAL`
     """
     source_db_instance_automated_backups_arn: str | None
@@ -18575,9 +17982,7 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Valid Values:
 
     - `local` (Dedicated Local Zone)
-
     - `outposts` (Amazon Web Services Outposts)
-
     - `region` (Amazon Web Services Region)
 
     Default: `region`
@@ -18594,10 +17999,8 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     following requirements:
 
     - The profile must exist in your account.
-
     - The profile must have an IAM role that Amazon EC2 has permissions to
       assume.
-
     - The instance profile name and the associated IAM role name must start
       with the prefix `AWSRDSCustom`.
 
@@ -18616,9 +18019,9 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     This setting isn't valid for RDS for SQL Server.
 
     Note:
-        Be sure to allocate enough storage for your new DB instance so that the
-        restore operation can succeed. You can also allocate additional storage
-        for future growth.
+        Be sure to allocate enough storage for your new DB instance so that
+        the restore operation can succeed. You can also allocate additional
+        storage for future growth.
     """
     backup_retention_period: int | None
     """
@@ -18627,9 +18030,9 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     disables automated backups.
 
     Note:
-        Enabling and disabling backups can result in a brief I/O suspension that
-        lasts from a few seconds to a few minutes, depending on the size and
-        class of your DB instance.
+        Enabling and disabling backups can result in a brief I/O suspension
+        that lasts from a few seconds to a few minutes, depending on the
+        size and class of your DB instance.
 
     This setting doesn't apply to Amazon Aurora DB instances. The retention
     period for automated backups is managed by the DB cluster. For more
@@ -18640,9 +18043,7 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     Constraints:
 
     - Must be a value from 0 to 35.
-
     - Can't be set to 0 if the DB instance is a source to read replicas.
-
     - Can't be set to 0 for an RDS Custom for Oracle DB instance.
     """
     preferred_backup_window: str | None
@@ -18657,18 +18058,15 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     window](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html#USER_WorkingWithAutomatedBackups.BackupWindow)
     in the *Amazon RDS User Guide*.
 
-    This setting doesn't apply to Amazon Aurora DB instances. The daily
-    time range for creating automated backups is managed by the DB cluster.
-    For more information, see `ModifyDBCluster`.
+    This setting doesn't apply to Amazon Aurora DB instances. The daily time
+    range for creating automated backups is managed by the DB cluster. For
+    more information, see `ModifyDBCluster`.
 
     Constraints:
 
     - Must be in the format `hh24:mi-hh24:mi`.
-
     - Must be in Universal Coordinated Time (UTC).
-
     - Must not conflict with the preferred maintenance window.
-
     - Must be at least 30 minutes.
     """
     db_capacity_reservation_identifier: str | None
@@ -18686,27 +18084,20 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
 
     - The reservation must reserve capacity for the DB instance class and
       the database engine of the DB instance.
-
     - If the reservation reserves capacity for a specific license model, the
       license model of the DB instance must match it.
-
     - The reservation must be in the `active` state, and it must not be past
       its end date.
-
     - If you specify `AvailabilityZone`, it must be one of the Availability
       Zones of the reservation.
-
     - For a Multi-AZ DB instance, the reservation must cover two or more
       Availability Zones. A Multi-AZ DB instance uses one unit of reserved
       capacity in each of two Availability Zones. If the reservation covers
       more than two Availability Zones, Amazon RDS chooses the two that the
       DB instance uses.
-
     - The reservation must have available capacity in each Availability Zone
       that the DB instance uses.
-
     - The DB subnet group must be in a VPC with default tenancy.
-
     - The DB subnet group must cover each Availability Zone that the DB
       instance uses.
     """
@@ -18735,12 +18126,13 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
 
     Note:
         By default, this value is set to `open-source-rds-extended-support`,
-        which enrolls your DB instance into Amazon RDS Extended Support. At the
-        end of standard support, you can avoid charges for Extended Support by
-        setting the value to `open-source-rds-extended-support-disabled`. In
-        this case, RDS automatically upgrades your restored DB instance to a
-        higher engine version, if the major engine version is past its end of
-        standard support date.
+        which enrolls your DB instance into Amazon RDS Extended Support. At
+        the end of standard support, you can avoid charges for Extended
+        Support by setting the value to
+        `open-source-rds-extended-support-disabled`. In this case, RDS
+        automatically upgrades your restored DB instance to a higher engine
+        version, if the major engine version is past its end of standard
+        support date.
 
     You can use this setting to enroll your DB instance into Amazon RDS
     Extended Support. With RDS Extended Support, you can run the selected
@@ -18755,7 +18147,8 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
     the DB cluster.
 
     Valid Values:
-    `open-source-rds-extended-support | open-source-rds-extended-support-disabled`
+    `open-source-rds-extended-support |
+    open-source-rds-extended-support-disabled`
 
     Default: `open-source-rds-extended-support`
     """
@@ -18791,17 +18184,15 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
 
     - Encrypt a DB instance that you restore from an unencrypted source DB
       instance or automated backup.
-
     - Re-encrypt the restored DB instance with a different KMS key from the
       one that encrypts the source DB instance or automated backup.
 
-    If you don't specify a value for the `KmsKeyId` parameter, the
-    following occurs:
+    If you don't specify a value for the `KmsKeyId` parameter, the following
+    occurs:
 
     - If the source DB instance in `SourceDBInstanceIdentifier` is
       encrypted, then Amazon RDS encrypts the restored DB instance with the
       KMS key that was used to encrypt the source DB instance.
-
     - If the source DB instance in `SourceDBInstanceIdentifier` isn't
       encrypted, then the restored DB instance isn't encrypted.
     """
@@ -18834,9 +18225,9 @@ class RestoreDBInstanceToPointInTimeInputDict(TypedDict, total=False):
 
     If you don't specify `MasterUserSecretKmsKeyId`, then the
     `aws/secretsmanager` KMS key is used to encrypt the secret. If the
-    secret is in a different Amazon Web Services account, then you can't
-    use the `aws/secretsmanager` KMS key to encrypt the secret, and you must
-    use a customer managed KMS key.
+    secret is in a different Amazon Web Services account, then you can't use
+    the `aws/secretsmanager` KMS key to encrypt the secret, and you must use
+    a customer managed KMS key.
 
     There is a default KMS key for your Amazon Web Services account. Your
     Amazon Web Services account has a different default KMS key for each
@@ -18992,7 +18383,7 @@ class ResyncIntegrationOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class RevokeDBSecurityGroupIngressInput(_SerdeShape):
-    """"""
+    """Dataclass for RevokeDBSecurityGroupIngressInput structure."""
 
     db_security_group_name: str | None = ...
     """The name of the DB security group to revoke ingress from."""
@@ -19155,19 +18546,14 @@ class RoutingEndpointConfigurationInfo(_SerdeShape):
     Valid Values:
 
     - `creating` - Amazon RDS is creating the routing endpoint.
-
     - `available` - The routing endpoint is ready to use.
-
     - `modifying` - Amazon RDS is applying a change to the routing endpoint.
-
     - `deleting` - Amazon RDS is deleting the routing endpoint.
-
     - `incompatible-network` - Amazon RDS can't use the network settings of
       the routing endpoint, for example because a subnet or security group
       no longer exists.
-
-    - `insufficient-resource-limits` - Amazon RDS can't create or update
-      the routing endpoint because an Amazon Web Services account quota was
+    - `insufficient-resource-limits` - Amazon RDS can't create or update the
+      routing endpoint because an Amazon Web Services account quota was
       reached.
     """
     endpoint: str | None = ...
@@ -19244,9 +18630,9 @@ class ScalingConfiguration(_SerdeShape):
     when it's idle (it has no connections).
 
     Note:
-        If a DB cluster is paused for more than seven days, the DB cluster might
-        be backed up with a snapshot. In this case, the DB cluster is restored
-        when there is a request to connect to it.
+        If a DB cluster is paused for more than seven days, the DB cluster
+        might be backed up with a snapshot. In this case, the DB cluster is
+        restored when there is a request to connect to it.
     """
     seconds_until_auto_pause: int | None = ...
     """
@@ -19320,9 +18706,9 @@ class ScalingConfigurationDict(TypedDict, total=False):
     when it's idle (it has no connections).
 
     Note:
-        If a DB cluster is paused for more than seven days, the DB cluster might
-        be backed up with a snapshot. In this case, the DB cluster is restored
-        when there is a request to connect to it.
+        If a DB cluster is paused for more than seven days, the DB cluster
+        might be backed up with a snapshot. In this case, the DB cluster is
+        restored when there is a request to connect to it.
     """
     seconds_until_auto_pause: int | None
     """
@@ -19464,7 +18850,6 @@ class ServerlessV2PlatformVersionInfo(_SerdeShape):
     The status of the serverless platform. Valid statuses are the following:
 
     - `enabled` - The platform version is in use.
-
     - `disabled` - The platform version is not in use.
     """
     is_default: bool | None = ...
@@ -19491,8 +18876,8 @@ class ServerlessV2ScalingConfiguration(_SerdeShape):
     an Aurora Serverless v2 cluster. You can specify ACU values in half-step
     increments, such as 8, 8.5, 9, and so on. For Aurora versions that
     support the Aurora Serverless v2 auto-pause feature, the smallest value
-    that you can use is 0. For versions that don't support Aurora
-    Serverless v2 auto-pause, the smallest value that you can use is 0.5.
+    that you can use is 0. For versions that don't support Aurora Serverless
+    v2 auto-pause, the smallest value that you can use is 0.5.
     """
     max_capacity: float | None = ...
     """
@@ -19521,8 +18906,8 @@ class ServerlessV2ScalingConfigurationDict(TypedDict, total=False):
     an Aurora Serverless v2 cluster. You can specify ACU values in half-step
     increments, such as 8, 8.5, 9, and so on. For Aurora versions that
     support the Aurora Serverless v2 auto-pause feature, the smallest value
-    that you can use is 0. For versions that don't support Aurora
-    Serverless v2 auto-pause, the smallest value that you can use is 0.5.
+    that you can use is 0. For versions that don't support Aurora Serverless
+    v2 auto-pause, the smallest value that you can use is 0.5.
     """
     max_capacity: float | None
     """
@@ -19558,8 +18943,8 @@ class ServerlessV2ScalingConfigurationInfo(_SerdeShape):
     an Aurora Serverless v2 cluster. You can specify ACU values in half-step
     increments, such as 8, 8.5, 9, and so on. For Aurora versions that
     support the Aurora Serverless v2 auto-pause feature, the smallest value
-    that you can use is 0. For versions that don't support Aurora
-    Serverless v2 auto-pause, the smallest value that you can use is 0.5.
+    that you can use is 0. For versions that don't support Aurora Serverless
+    v2 auto-pause, the smallest value that you can use is 0.5.
     """
     max_capacity: float | None = ...
     """
@@ -19924,8 +19309,8 @@ class StartDBInstanceAutomatedBackupsReplicationInput(_SerdeShape):
         If you are using an Amazon Web Services SDK tool or the CLI, you can
         specify `SourceRegion` (or `--source-region` for the CLI) instead of
         specifying `PreSignedUrl` manually. Specifying `SourceRegion`
-        autogenerates a presigned URL that is a valid request for the operation
-        that can run in the source Amazon Web Services Region.
+        autogenerates a presigned URL that is a valid request for the
+        operation that can run in the source Amazon Web Services Region.
     """
     tags: list[Tag] | None = ...
     """A list of tags to associate with the replicated automated backups."""
@@ -19973,8 +19358,8 @@ class StartDBInstanceAutomatedBackupsReplicationInputDict(TypedDict, total=False
         If you are using an Amazon Web Services SDK tool or the CLI, you can
         specify `SourceRegion` (or `--source-region` for the CLI) instead of
         specifying `PreSignedUrl` manually. Specifying `SourceRegion`
-        autogenerates a presigned URL that is a valid request for the operation
-        that can run in the source Amazon Web Services Region.
+        autogenerates a presigned URL that is a valid request for the
+        operation that can run in the source Amazon Web Services Region.
     """
     tags: Sequence[Tag | TagDict] | None
     """A list of tags to associate with the replicated automated backups."""
@@ -20033,10 +19418,8 @@ class StartDBInstanceInput(_SerdeShape):
     Constraints:
 
     - The reservation must be in the `active` state.
-
     - The reservation must reserve capacity for the DB instance class and
       the engine of the DB instance.
-
     - The reservation must cover the Availability Zone of the DB instance,
       and it must have available capacity in that Availability Zone.
     """
@@ -20073,10 +19456,8 @@ class StartDBInstanceInputDict(TypedDict, total=False):
     Constraints:
 
     - The reservation must be in the `active` state.
-
     - The reservation must reserve capacity for the DB instance class and
       the engine of the DB instance.
-
     - The reservation must cover the Availability Zone of the DB instance,
       and it must have available capacity in that Availability Zone.
     """
@@ -20110,8 +19491,8 @@ class StartExportTaskInput(_SerdeShape):
 
     export_task_identifier: str | None = ...
     """
-    A unique identifier for the export task. This ID isn't an identifier
-    for the Amazon S3 bucket where the data is to be exported.
+    A unique identifier for the export task. This ID isn't an identifier for
+    the Amazon S3 bucket where the data is to be exported.
     """
     source_arn: str | None = ...
     """
@@ -20133,22 +19514,17 @@ class StartExportTaskInput(_SerdeShape):
     Amazon Aurora to an S3 bucket:
 
     - s3:PutObject*
-
     - s3:GetObject*
-
     - s3:ListBucket
-
     - s3:DeleteObject*
-
     - s3:GetBucketLocation
 
     In the policy, include the resources to identify the S3 bucket and
     objects in the bucket. The following list of resources shows the Amazon
     Resource Name (ARN) format for accessing S3:
 
-    - `arn:aws:s3:::`*`your-s3-bucket`*` `
-
-    - `arn:aws:s3:::`*`your-s3-bucket`*`/*`
+    - `arn:aws:s3:::your-s3-bucket `
+    - `arn:aws:s3:::your-s3-bucket/*`
     """
     kms_key_id: str | None = ...
     """
@@ -20159,7 +19535,6 @@ class StartExportTaskInput(_SerdeShape):
     can be set in the Amazon Web Services KMS key policy:
 
     - kms:CreateGrant
-
     - kms:DescribeKey
     """
     s3_prefix: str | None = ...
@@ -20175,15 +19550,12 @@ class StartExportTaskInput(_SerdeShape):
     Valid Values:
 
     - `database` - Export all the data from a specified database.
-
     - `database.table` *table-name* - Export a table of the snapshot or
       cluster. This format is valid only for RDS for MySQL, RDS for MariaDB,
       and Aurora MySQL.
-
     - `database.schema` *schema-name* - Export a database schema of the
       snapshot or cluster. This format is valid only for RDS for PostgreSQL
       and Aurora PostgreSQL.
-
     - `database.schema.table` *table-name* - Export a table of the database
       schema. This format is valid only for RDS for PostgreSQL and Aurora
       PostgreSQL.
@@ -20194,8 +19566,8 @@ class StartExportTaskInputDict(TypedDict, total=False):
 
     export_task_identifier: str | None
     """
-    A unique identifier for the export task. This ID isn't an identifier
-    for the Amazon S3 bucket where the data is to be exported.
+    A unique identifier for the export task. This ID isn't an identifier for
+    the Amazon S3 bucket where the data is to be exported.
     """
     source_arn: str | None
     """
@@ -20217,22 +19589,17 @@ class StartExportTaskInputDict(TypedDict, total=False):
     Amazon Aurora to an S3 bucket:
 
     - s3:PutObject*
-
     - s3:GetObject*
-
     - s3:ListBucket
-
     - s3:DeleteObject*
-
     - s3:GetBucketLocation
 
     In the policy, include the resources to identify the S3 bucket and
     objects in the bucket. The following list of resources shows the Amazon
     Resource Name (ARN) format for accessing S3:
 
-    - `arn:aws:s3:::`*`your-s3-bucket`*` `
-
-    - `arn:aws:s3:::`*`your-s3-bucket`*`/*`
+    - `arn:aws:s3:::your-s3-bucket `
+    - `arn:aws:s3:::your-s3-bucket/*`
     """
     kms_key_id: str | None
     """
@@ -20243,7 +19610,6 @@ class StartExportTaskInputDict(TypedDict, total=False):
     can be set in the Amazon Web Services KMS key policy:
 
     - kms:CreateGrant
-
     - kms:DescribeKey
     """
     s3_prefix: str | None
@@ -20259,15 +19625,12 @@ class StartExportTaskInputDict(TypedDict, total=False):
     Valid Values:
 
     - `database` - Export all the data from a specified database.
-
     - `database.table` *table-name* - Export a table of the snapshot or
       cluster. This format is valid only for RDS for MySQL, RDS for MariaDB,
       and Aurora MySQL.
-
     - `database.schema` *schema-name* - Export a database schema of the
       snapshot or cluster. This format is valid only for RDS for PostgreSQL
       and Aurora PostgreSQL.
-
     - `database.schema.table` *table-name* - Export a table of the database
       schema. This format is valid only for RDS for PostgreSQL and Aurora
       PostgreSQL.
@@ -20285,8 +19648,7 @@ class StartExportTaskOutput(_SerdeShape):
     export_task_identifier: str | None = ...
     """
     A unique identifier for the snapshot or cluster export task. This ID
-    isn't an identifier for the Amazon S3 bucket where the data is
-    exported.
+    isn't an identifier for the Amazon S3 bucket where the data is exported.
     """
     source_arn: str | None = ...
     """
@@ -20300,15 +19662,12 @@ class StartExportTaskOutput(_SerdeShape):
     Valid Values:
 
     - `database` - Export all the data from a specified database.
-
     - `database.table` *table-name* - Export a table of the snapshot or
       cluster. This format is valid only for RDS for MySQL, RDS for MariaDB,
       and Aurora MySQL.
-
     - `database.schema` *schema-name* - Export a database schema of the
       snapshot or cluster. This format is valid only for RDS for PostgreSQL
       and Aurora PostgreSQL.
-
     - `database.schema.table` *table-name* - Export a table of the database
       schema. This format is valid only for RDS for PostgreSQL and Aurora
       PostgreSQL.
@@ -20334,10 +19693,10 @@ class StartExportTaskOutput(_SerdeShape):
     kms_key_id: str | None = ...
     """
     The key identifier of the Amazon Web Services KMS key that is used to
-    encrypt the data when it's exported to Amazon S3. The KMS key
-    identifier is its key ARN, key ID, alias ARN, or alias name. The IAM
-    role used for the export must have encryption and decryption permissions
-    to use this KMS key.
+    encrypt the data when it's exported to Amazon S3. The KMS key identifier
+    is its key ARN, key ID, alias ARN, or alias name. The IAM role used for
+    the export must have encryption and decryption permissions to use this
+    KMS key.
     """
     status: str | None = ...
     """
@@ -20345,15 +19704,10 @@ class StartExportTaskOutput(_SerdeShape):
     following:
 
     - `CANCELED`
-
     - `CANCELING`
-
     - `COMPLETE`
-
     - `FAILED`
-
     - `IN_PROGRESS`
-
     - `STARTING`
     """
     percent_progress: int | None = ...
@@ -20561,11 +19915,11 @@ class StopDBInstanceInput(_SerdeShape):
 
     Warning:
         Amazon RDS holds no capacity for a stopped DB instance. When the
-        reservation has no available capacity in the Availability Zone of the DB
-        instance, a later start waits for capacity in that Availability Zone.
-        When the DB instance belongs to no reservation, a later start can fail
-        because the Amazon Web Services Region has insufficient capacity for the
-        DB instance class.
+        reservation has no available capacity in the Availability Zone of
+        the DB instance, a later start waits for capacity in that
+        Availability Zone. When the DB instance belongs to no reservation, a
+        later start can fail because the Amazon Web Services Region has
+        insufficient capacity for the DB instance class.
     """
 
 class StopDBInstanceInputDict(TypedDict, total=False):
@@ -20599,11 +19953,11 @@ class StopDBInstanceInputDict(TypedDict, total=False):
 
     Warning:
         Amazon RDS holds no capacity for a stopped DB instance. When the
-        reservation has no available capacity in the Availability Zone of the DB
-        instance, a later start waits for capacity in that Availability Zone.
-        When the DB instance belongs to no reservation, a later start can fail
-        because the Amazon Web Services Region has insufficient capacity for the
-        DB instance class.
+        reservation has no available capacity in the Availability Zone of
+        the DB instance, a later start waits for capacity in that
+        Availability Zone. When the DB instance belongs to no reservation, a
+        later start can fail because the Amazon Web Services Region has
+        insufficient capacity for the DB instance class.
     """
 
 @dataclass(kw_only=True)
@@ -20775,7 +20129,6 @@ class SupportedEngineLifecycle(_SerdeShape):
 
     - `open-source-rds-standard-support` - Indicates RDS standard support or
       Aurora standard support.
-
     - `open-source-rds-extended-support` - Indicates Amazon RDS Extended
       Support.
 
@@ -20895,18 +20248,12 @@ class SwitchoverDetail(_SerdeShape):
     Values:
 
     - `PROVISIONING` - The resource is being prepared to switch over.
-
     - `AVAILABLE` - The resource is ready to switch over.
-
     - `SWITCHOVER_IN_PROGRESS` - The resource is being switched over.
-
     - `SWITCHOVER_COMPLETED` - The resource has been switched over.
-
     - `SWITCHOVER_FAILED` - The resource attempted to switch over but
       failed.
-
     - `MISSING_SOURCE` - The source resource has been deleted.
-
     - `MISSING_TARGET` - The target resource has been deleted.
     """
 
@@ -21037,18 +20384,16 @@ class Tag(_SerdeShape):
     A key is the required name of the tag. The string value can be from 1 to
     128 Unicode characters in length and can't be prefixed with `aws:` or
     `rds:`. The string can only contain only the set of Unicode letters,
-    digits, white-space, '_', '.', ':', '/', '=', '+', '-',
-    '@' (Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").
+    digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex:
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$").
     """
     value: str | None = ...
     """
     A value is the optional value of the tag. The string value can be from 1
-    to 256 Unicode characters in length and can't be prefixed with `aws:`
-    or `rds:`. The string can only contain only the set of Unicode letters,
-    digits, white-space, '_', '.', ':', '/', '=', '+', '-',
-    '@' (Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").
+    to 256 Unicode characters in length and can't be prefixed with `aws:` or
+    `rds:`. The string can only contain only the set of Unicode letters,
+    digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex:
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$").
     """
 
 class TagDict(TypedDict, total=False):
@@ -21059,18 +20404,16 @@ class TagDict(TypedDict, total=False):
     A key is the required name of the tag. The string value can be from 1 to
     128 Unicode characters in length and can't be prefixed with `aws:` or
     `rds:`. The string can only contain only the set of Unicode letters,
-    digits, white-space, '_', '.', ':', '/', '=', '+', '-',
-    '@' (Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").
+    digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex:
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$").
     """
     value: str | None
     """
     A value is the optional value of the tag. The string value can be from 1
-    to 256 Unicode characters in length and can't be prefixed with `aws:`
-    or `rds:`. The string can only contain only the set of Unicode letters,
-    digits, white-space, '_', '.', ':', '/', '=', '+', '-',
-    '@' (Java regex:
-    \"^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$\").
+    to 256 Unicode characters in length and can't be prefixed with `aws:` or
+    `rds:`. The string can only contain only the set of Unicode letters,
+    digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex:
+    "^([\\\\p{L}\\\\p{Z}\\\\p{N}_.:/=+\\\\-@]*)$").
     """
 
 @dataclass(kw_only=True)
@@ -21089,9 +20432,7 @@ class TagSpecification(_SerdeShape):
     Valid Values:
 
     - `auto-backup` - The DB instance's automated backup.
-
     - `cluster-auto-backup` - The DB cluster's automated backup.
-
     - `og` - The copied option group. Valid only for `CopyDBSnapshot`.
     """
     tags: list[Tag] | None = ...
@@ -21115,9 +20456,7 @@ class TagSpecificationDict(TypedDict, total=False):
     Valid Values:
 
     - `auto-backup` - The DB instance's automated backup.
-
     - `cluster-auto-backup` - The DB cluster's automated backup.
-
     - `og` - The copied option group. Valid only for `CopyDBSnapshot`.
     """
     tags: Sequence[Tag | TagDict] | None
@@ -21195,7 +20534,6 @@ class TargetResourceConfiguration(_SerdeShape):
 
     - You want the green resource to use a different KMS key than the blue
       resource.
-
     - The blue resource is unencrypted and you want to encrypt the green
       resource.
 
@@ -21228,7 +20566,6 @@ class TargetResourceConfigurationDict(TypedDict, total=False):
 
     - You want the green resource to use a different KMS key than the blue
       resource.
-
     - The blue resource is unencrypted and you want to encrypt the green
       resource.
 

@@ -99,11 +99,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "FILE_NAME",
         "MD5_HASH",
         "FILE_MAP",
+    ),
+    (
         "CREATE_DEPLOYMENT_INPUT",
         "CREATE_DEPLOYMENT_OUTPUT",
         "CREATE_DEPLOYMENT",
-    ),
-    (
         "UPLOAD_URL",
         "FILE_UPLOAD_URLS",
         "JOB_ID",
@@ -192,13 +192,13 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "GET_JOB_OUTPUT",
         "GET_JOB",
         "ARTIFACTS_URL",
+    ),
+    (
         "CONTEXT",
         "THUMBNAIL_NAME",
         "SCREENSHOTS",
         "STEP_NAME",
         "TEST_ARTIFACTS_URL",
-    ),
-    (
         "TEST_CONFIG_URL",
         "STEP",
         "STEPS",

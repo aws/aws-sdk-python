@@ -12,10 +12,10 @@ _sV = "smithy.api#enumValue"
 _m = "member"
 _N = "Name"
 _Va = "Value"
+_aQE = "aws.protocols#awsQueryError"
 _s = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _Ac = "Activity"
 _sO = "smithy.api#clientOptional"
@@ -225,9 +225,8 @@ _cUASGT = "com.amazonaws.autoscaling#UpdateAutoScalingGroupType"
 _UASGO = "UpdateAutoScalingGroupOutput"
 _UASG = "UpdateAutoScalingGroup"
 _A_ = "AutoScaling_2011_01_01"
-_aw = "aws.auth#sigv4"
+_aw = "aws.api#service"
 _aQ = "aws.protocols#awsQuery"
-_awsa = "aws.api#service"
 _sNm = "smithy.api#xmlNamespace"
 
 GET_PREDICTIVE_SCALING_FORECAST_INPUT: StaticSchema = (
@@ -320,11 +319,11 @@ IDEMPOTENT_CALL_IN_PROGRESS_FAULT: StaticSchema = (
     n0,
     _ICIPF,
     {
-        _s: _se,
-        _sE: 500,
         _aQE: MappingProxyType(
             {"code": "IdempotentCallInProgress", "httpResponseCode": 500}
         ),
+        _s: _se,
+        _sE: 500,
     },
     (_Mes,),
     ((lambda: schemas.XML_STRING_MAX_LEN255, 0),),
@@ -335,11 +334,11 @@ IDEMPOTENT_PARAMETER_MISMATCH_ERROR: StaticSchema = (
     n0,
     _IPME,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IdempotentParameterMismatch", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_Mes,),
     ((lambda: schemas.XML_STRING_MAX_LEN255, 0),),
@@ -772,11 +771,11 @@ IRREVERSIBLE_INSTANCE_REFRESH_FAULT: StaticSchema = (
     n0,
     _IIRF,
     {
-        _s: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "IrreversibleInstanceRefresh", "httpResponseCode": 400}
         ),
+        _s: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.XML_STRING_MAX_LEN255, 0),),
@@ -1105,9 +1104,7 @@ AUTO_SCALING_2011_01_01: StaticSchema = (
     n0,
     _A_,
     {
-        _aw: MappingProxyType({"name": "autoscaling"}),
-        _aQ: None,
-        _awsa: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Auto Scaling",
                 "arnNamespace": "autoscaling",
@@ -1117,6 +1114,7 @@ AUTO_SCALING_2011_01_01: StaticSchema = (
                 "endpointPrefix": "autoscaling",
             }
         ),
+        _aQ: None,
         _sNm: MappingProxyType(
             {"uri": "http://autoscaling.amazonaws.com/doc/2011-01-01/"}
         ),

@@ -11,18 +11,16 @@ n0 = "com.amazonaws.iam"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
 _DRI = "DelegationRequestId"
-_sm = "smithy.api#required"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _sV = "smithy.api#enumValue"
 _SN = "ServiceName"
 _me = "member"
-_smith = "smithy.api#sensitive"
 _UN = "UserName"
 _S = "Status"
 _CD = "CreateDate"
@@ -43,9 +41,6 @@ _IPN = "InstanceProfileName"
 _GN = "GroupName"
 _PN = "PolicyName"
 _PA = "PolicyArn"
-_USER = "USER"
-_GROUP = "GROUP"
-_ROLE = "ROLE"
 _CAAI = "CreateAccountAliasInput"
 _cCAAR = "com.amazonaws.iam#CreateAccountAliasRequest"
 _AA = "AccountAlias"
@@ -235,11 +230,15 @@ _EDn = "EnableDate"
 _CVMFADO = "CreateVirtualMFADeviceOutput"
 _cCVMFADRo = "com.amazonaws.iam#CreateVirtualMFADeviceResponse"
 _CVMFAD = "CreateVirtualMFADevice"
+_sCNT = "serverCertificateNameType"
+_SCN = "ServerCertificateName"
 _pKITr = "privateKeyIdType"
-_pOET = "policyOwnerEntityType"
-_PUT = "PolicyUsageType"
-_PPer = "PermissionsPolicy"
-_gLT = "groupListType"
+_cBT = "certificateBodyType"
+_cCT = "certificateChainType"
+_SCM = "ServerCertificateMetadata"
+_SCI = "ServerCertificateId"
+_UDp = "UploadDate"
+_Ex = "Expiration"
 
 CREATE_ACCOUNT_ALIAS_INPUT: StaticSchema = (
     18,
@@ -645,11 +644,11 @@ OPEN_ID_IDP_COMMUNICATION_ERROR_EXCEPTION: StaticSchema = (
     n0,
     _OIICEE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "OpenIdIdpCommunicationError", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((OPEN_ID_IDP_COMMUNICATION_ERROR_EXCEPTION_MESSAGE, 0),),
@@ -978,11 +977,11 @@ SERVICE_NOT_SUPPORTED_EXCEPTION: StaticSchema = (
     n0,
     _SNSE,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "NotSupportedService", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_m,),
     ((SERVICE_NOT_SUPPORTED_MESSAGE, 0),),
@@ -1106,24 +1105,26 @@ VIRTUAL_MFA_DEVICE: StaticSchema = (
     ),
 )
 
+SERVER_CERTIFICATE_NAME_TYPE: StaticSchema = (3, n0, _sCNT, 0)
+
 PRIVATE_KEY_ID_TYPE: StaticSchema = (3, n0, _pKITr, 0)
 
-POLICY_OWNER_ENTITY_TYPE: StaticSchema = (
-    14,
-    n0,
-    _pOET,
-    0,
-    (_USER, _ROLE, _GROUP),
-    ((-1, {_sV: _USER}), (-1, {_sV: _ROLE}), (-1, {_sV: _GROUP})),
-)
+CERTIFICATE_BODY_TYPE: StaticSchema = (3, n0, _cBT, 0)
 
-POLICY_USAGE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _PUT,
-    0,
-    (_PPer, _PB),
-    ((-1, {_sV: _PPer}), (-1, {_sV: _PB})),
-)
+CERTIFICATE_CHAIN_TYPE: StaticSchema = (3, n0, _cCT, 0)
 
-GROUP_LIST_TYPE: StaticSchema = (16, n0, _gLT, 0, (_me,), ((GROUP, 0),))
+SERVER_CERTIFICATE_METADATA: StaticSchema = (
+    18,
+    n0,
+    _SCM,
+    0,
+    (_Pa, _SCN, _SCI, _Ar, _UDp, _Ex),
+    (
+        (lambda: schemas.PATH_TYPE, 1),
+        (SERVER_CERTIFICATE_NAME_TYPE, 1),
+        (lambda: schemas.ID_TYPE, 1),
+        (lambda: schemas.ARN_TYPE, 1),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+    ),
+)

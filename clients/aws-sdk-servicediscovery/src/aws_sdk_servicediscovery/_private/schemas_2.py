@@ -10,13 +10,11 @@ from . import schemas
 n0 = "com.amazonaws.servicediscovery"
 _A = "Arn"
 _At = "Attributes"
-_s = "smithy.api#required"
 _m = "member"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _N = "Name"
 _CRI = "CreatorRequestId"
-_sT = "smithy.api#idempotencyToken"
 _D = "Description"
 _Ta = "Tags"
 _OI = "OperationId"
@@ -51,6 +49,7 @@ _Na = "Namespace"
 _SC = "ServiceCount"
 _TYPE = "TYPE"
 _RO_ = "RESOURCE_OWNER"
+_NF = "NamespaceFilter"
 _Va = "Values"
 _Co = "Condition"
 _NFa = "NamespaceFilters"
@@ -154,10 +153,22 @@ _USAO = "UpdateServiceAttributesOutput"
 _cUSARo = "com.amazonaws.servicediscovery#UpdateServiceAttributesResponse"
 _USA = "UpdateServiceAttributes"
 _Rv = "Route53AutoNaming_v20170314"
-_a = "aws.auth#sigv4"
-_sC = "smithy.protocols#rpcv2Cbor"
+_a = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aw = "aws.api#service"
+_sC = "smithy.protocols#rpcv2Cbor"
+
+NAMESPACE_FILTER: StaticSchema = (
+    18,
+    n0,
+    _NF,
+    0,
+    (_N, _Va, _Co),
+    (
+        (lambda: schemas.NAMESPACE_FILTER_NAME, 1),
+        (lambda: schemas.FILTER_VALUES, 1),
+        (lambda: schemas.FILTER_CONDITION, 0),
+    ),
+)
 
 NAMESPACE_FILTERS: StaticSchema = (
     16,
@@ -165,7 +176,7 @@ NAMESPACE_FILTERS: StaticSchema = (
     _NFa,
     0,
     (_m,),
-    ((lambda: schemas.NAMESPACE_FILTER, {_sN: _i}),),
+    ((NAMESPACE_FILTER, {_sN: _i}),),
 )
 
 LIST_NAMESPACES_INPUT: StaticSchema = (
@@ -823,10 +834,7 @@ ROUTE53_AUTO_NAMING_V20170314: StaticSchema = (
     n0,
     _Rv,
     {
-        _a: MappingProxyType({"name": "servicediscovery"}),
-        _sC: None,
-        _a_: None,
-        _aw: MappingProxyType(
+        _a: MappingProxyType(
             {
                 "sdkId": "ServiceDiscovery",
                 "arnNamespace": "servicediscovery",
@@ -835,5 +843,7 @@ ROUTE53_AUTO_NAMING_V20170314: StaticSchema = (
                 "endpointPrefix": "servicediscovery",
             }
         ),
+        _a_: None,
+        _sC: None,
     },
 )

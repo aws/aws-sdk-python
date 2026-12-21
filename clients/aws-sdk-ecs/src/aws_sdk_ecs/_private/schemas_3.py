@@ -39,7 +39,6 @@ _cI = "containerInsights"
 _rAe = "registeredAt"
 _com = "command"
 _inte = "interactive"
-_smithy = "smithy.api#sensitive"
 _cNo = "containerName"
 _cPo = "containerPort"
 _hP = "hostPort"
@@ -343,6 +342,8 @@ _dL = "dockerLabels"
 _rRes = "resourceRequirements"
 _cS = "credentialSpecs"
 _CDonta = "ContainerDefinitions"
+_ES = "EphemeralStorage"
+_sIGB = "sizeInGiB"
 _DTDO = "DeregisterTaskDefinitionOutput"
 _cDTDRo = "com.amazonaws.ecs#DeregisterTaskDefinitionResponse"
 _DTDe = "DeregisterTaskDefinition"
@@ -1496,4 +1497,13 @@ CONTAINER_DEFINITIONS: StaticSchema = (
     0,
     (_me,),
     ((CONTAINER_DEFINITION, 0),),
+)
+
+EPHEMERAL_STORAGE: StaticSchema = (
+    18,
+    n0,
+    _ES,
+    0,
+    (_sIGB,),
+    ((lambda: schemas.INTEGER, {_smi: 0, _sm: None}),),
 )

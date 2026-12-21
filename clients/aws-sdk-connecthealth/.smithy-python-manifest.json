@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
+    "README.md": "d10bf4b0fa0f28346c3fbc82ee001f865b13303f0cdcaf17532bde3280cfaf05",
+    "pyproject.toml": "8d60ca29d376f33c2f5057fed68676f99d5126fa6813203ff5ddf0499ae4d883",
+    "src/aws_sdk_connecthealth/__init__.py": "020f228c599514024e1b4056cc027e25d3ecacf9dfd2b47daf44ca9c5dc407bd",
+    "src/aws_sdk_connecthealth/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "src/aws_sdk_connecthealth/_private/endpoints.py": "d22153a3d2de720f6ab84c60f4799a9ae81f38778b4c783bbcb903b16ed8be70",
+    "src/aws_sdk_connecthealth/_private/schemas.py": "54aa2e9bd18829e5c5c0034ec1690ed6ff1b70ad26fd294faa7eed3b53b94876",
+    "src/aws_sdk_connecthealth/_private/schemas_0.py": "7960ee1a7a680d798945322117cbadcc5130cd8133ab7da498e27eef1e272e97",
+    "src/aws_sdk_connecthealth/_private/schemas_1.py": "eca9590674061145a314341530bedbada5f49395d938d2d2b56b8ccb2399a40d",
+    "src/aws_sdk_connecthealth/_private/schemas_2.py": "78756423ddf8d75be260dd50c37c034e11bea2a876a5e4048983e974626ce308",
+    "src/aws_sdk_connecthealth/aio/__init__.py": "cc607c52859a8ffbe4f808e547dca3600fc2000459db28a3f5c7abdd30c94f96",
+    "src/aws_sdk_connecthealth/aio/client.py": "19574eb43f4c75bfeca09b4ea7686033d765238bf7252d78cd7149dd0c4c19be",
+    "src/aws_sdk_connecthealth/aio/config.py": "fed7b1915126e7f84c45db966bd1a3eac95c40f039f3996bb99114ed91799c8f",
+    "src/aws_sdk_connecthealth/auth.py": "ce14d15c202544401770c3d96fad8c4aa0ce4c4e868713bc5c1b1b489697c243",
+    "src/aws_sdk_connecthealth/client.py": "ac0cc48ad36d30a1be98f472250d4fe65061bbae6f337fc9474d24dea2cdadf5",
+    "src/aws_sdk_connecthealth/config.py": "c8adcb2fc6c0b8271447630ad36812bd169d5e8c2ff9f7788e2c888041a7970d",
+    "src/aws_sdk_connecthealth/models.py": "42b33298143897bd28b71538a9d82777ee1c600d6b6032f24bbcc580450ddb1f",
+    "src/aws_sdk_connecthealth/models.pyi": "f02d52e0c6f72078825d14f654c52cf52f7ef1e8a5d39a98ccd15b67c18b3d57",
+    "src/aws_sdk_connecthealth/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/_typecheck.py": "e8cfd09e39cbdebabf7871aa176ebd36905638ccb6174c4f2d619d343424bd22",
+    "tests/smoke/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
+    "tests/smoke/conftest.py": "6def755360cc04c75b7e714cf4994c652f5ba4bc337313422252083f22cce64b",
+    "tests/smoke/test_smoke.py": "829f3b6ce9fb93897b453d51c43fb0cd912e42ed00a9251403b656de1c36379e",
+    "tests/test_endpoints.py": "ae1eec613c2c136a5e623e039c5e55ea565925c8ce4eb3db10c1cc9907bdf3fa",
+    "tests/test_model_conformance.py": "51f8b7d06eed23062c293c5a59cbeb31c9b111db117188b6d692344a0d30cc5b",
+    "tests/test_restjson_protocol.py": "6738c7274ed89e2ce996053ace37be6a9fd6ed6bc22f37491441965a71c4ea43"
+  },
+  "version": 1
+}

@@ -15,16 +15,28 @@ class HTTPAuthSchemeResolver:
     ) -> list[_smithy_core_interfaces_auth_AuthOption]:
         auth_options: list[_smithy_core_interfaces_auth_AuthOption] = []
 
-        if auth_parameters.operation == "GetCredentialsForIdentity":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentity#GetCredentialsForIdentity"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "GetId":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentity#GetId"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "GetOpenIdToken":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentity#GetOpenIdToken"
+        ):
             return auth_options
 
-        if auth_parameters.operation == "UnlinkIdentity":
+        if (
+            str(auth_parameters.operation.schema.id)
+            == "com.amazonaws.cognitoidentity#UnlinkIdentity"
+        ):
             return auth_options
 
         if (option := _generate_sigv4_option(auth_parameters)) is not None:

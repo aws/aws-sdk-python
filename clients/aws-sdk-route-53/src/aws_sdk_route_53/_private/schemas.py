@@ -88,7 +88,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "R_DATA",
         "RESOURCE_RECORD",
         "RESOURCE_RECORDS",
-        "RESOURCE_RECORD_SET_IDENTIFIER",
         "TRAFFIC_POLICY_INSTANCE_ID",
         "NO_SUCH_HEALTH_CHECK",
         "COLLECTION_NAME",
@@ -107,6 +106,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "PAGE_TRUNCATED",
     ),
     (
+        "RESOURCE_RECORD_SET_IDENTIFIER",
         "TTL",
         "RR_TYPE",
         "RESOURCE_RECORD_SET_WEIGHT",
@@ -207,11 +207,11 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "CHANGE_HISTORY_FEATURE",
         "FAILURE_REASON",
         "HOSTED_ZONE_FAILURE_REASONS",
-        "FEATURE_STATUS",
         "INCOMPATIBLE_VERSION",
         "PAGE_MARKER",
     ),
     (
+        "FEATURE_STATUS",
         "HOSTED_ZONE_FEATURES",
         "HOSTED_ZONE_RR_SET_COUNT",
         "HOSTED_ZONE",

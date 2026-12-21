@@ -26,6 +26,7 @@ _IT = "InstanceType"
 _iT = "instanceType"
 _AFNI = "AdditionalFlexibleNetworkInterfaces"
 _req = "required"
+_IPI = "IpamPoolId"
 _def = "default"
 _IPAI = "IpamPoolAllocationId"
 _IGI = "InternetGatewayId"
@@ -81,7 +82,6 @@ _smithy = "smithy.waiters#waitable"
 _UNSUPPORTED = "UNSUPPORTED"
 _lb__ = "legacy_bios"
 _lb___ = "legacy-bios"
-_xen = "xen"
 _is__ = "instance_store"
 _is___ = "instance-store"
 _ESna = "EnaSupport"
@@ -103,26 +103,7 @@ _manu = "manufacturer"
 _MIe = "MemoryInfo"
 _mIe = "memoryInfo"
 _FIpga = "FpgaInfo"
-_GPS = "GpuPartitionSize"
-_LGC = "LogicalGpuCount"
-_GDI = "GpuDeviceInfo"
-_lGC = "logicalGpuCount"
-_gPS = "gpuPartitionSize"
-_Wor = "Workloads"
-_WSo = "WorkloadSet"
-_wS = "workloadSet"
-_GDIL = "GpuDeviceInfoList"
-_tGM = "totalGpuMemory"
 _GIp = "GpuInfo"
-_Gp = "Gpus"
-_gpu = "gpus"
-_TGMIMB = "TotalGpuMemoryInMiB"
-_tGMIMB = "totalGpuMemoryInMiB"
-_HF = "HibernationFlag"
-_ITH = "InstanceTypeHypervisor"
-_NITRO = "NITRO"
-_nit = "nitro"
-_XEN = "XEN"
 _IDC = "InferenceDeviceCount"
 _IDMN = "InferenceDeviceManufacturerName"
 _IDMS = "InferenceDeviceMemorySize"
@@ -397,57 +378,15 @@ _cDIPARo = "com.amazonaws.ec2#DescribeIpamPoolAllocationsResult"
 _IPApam = "IpamPoolAllocations"
 _iPAS = "ipamPoolAllocationSet"
 _DIPA = "DescribeIpamPoolAllocations"
-
-GPU_DEVICE_INFO: StaticSchema = (
-    18,
-    n0,
-    _GDI,
-    0,
-    (_N, _Manu, _Cou, _LGC, _GPS, _Wor, _MIe),
-    (
-        (lambda: schemas.GPU_DEVICE_NAME, {_aQN: _N, _sN: _nam}),
-        (lambda: schemas.GPU_DEVICE_MANUFACTURER_NAME, {_aQN: _Manu, _sN: _manu}),
-        (lambda: schemas.GPU_DEVICE_COUNT, {_aQN: _Cou, _sN: _cou}),
-        (lambda: schemas.LOGICAL_GPU_COUNT, {_aQN: _LGC, _sN: _lGC}),
-        (lambda: schemas.GPU_PARTITION_SIZE, {_aQN: _GPS, _sN: _gPS}),
-        (lambda: schemas.WORKLOADS_LIST, {_aQN: _WSo, _sN: _wS}),
-        (lambda: schemas.GPU_DEVICE_MEMORY_INFO, {_aQN: _MIe, _sN: _mIe}),
-    ),
-)
-
-GPU_DEVICE_INFO_LIST: StaticSchema = (
-    16,
-    n0,
-    _GDIL,
-    0,
-    (_me,),
-    ((GPU_DEVICE_INFO, {_sN: _i}),),
-)
-
-TOTAL_GPU_MEMORY: StaticSchema = (7, n0, _tGM, 0)
-
-GPU_INFO: StaticSchema = (
-    18,
-    n0,
-    _GIp,
-    0,
-    (_Gp, _TGMIMB),
-    (
-        (GPU_DEVICE_INFO_LIST, {_aQN: _Gp, _sN: _gpu}),
-        (TOTAL_GPU_MEMORY, {_aQN: _TGMIMB, _sN: _tGMIMB}),
-    ),
-)
-
-HIBERNATION_FLAG: StaticSchema = (2, n0, _HF, 0)
-
-INSTANCE_TYPE_HYPERVISOR: StaticSchema = (
-    14,
-    n0,
-    _ITH,
-    0,
-    (_NITRO, _XEN),
-    ((-1, {_sV: _nit}), (-1, {_sV: _xen})),
-)
+_DIPIesc = "DescribeIpamPoolsInput"
+_cDIPRomamaz = "com.amazonaws.ec2#DescribeIpamPoolsRequest"
+_IPIpam = "IpamPoolIds"
+_IPSpamo = "IpamPoolSet"
+_DIPOesc = "DescribeIpamPoolsOutput"
+_cDIPRomamazo = "com.amazonaws.ec2#DescribeIpamPoolsResult"
+_IPpamoo = "IpamPools"
+_iPSpam = "ipamPoolSet"
+_DIPesc = "DescribeIpamPools"
 
 INFERENCE_DEVICE_COUNT: StaticSchema = (7, n0, _IDC, 0)
 
@@ -1173,7 +1112,7 @@ INSTANCE_TYPE_INFO: StaticSchema = (
         (ROOT_DEVICE_TYPE_LIST, {_aQN: _SRDT, _sN: _sRDT}),
         (VIRTUALIZATION_TYPE_LIST, {_aQN: _SVT, _sN: _sVT}),
         (lambda: schemas.BARE_METAL_FLAG, {_aQN: _BM, _sN: _bM}),
-        (INSTANCE_TYPE_HYPERVISOR, {_aQN: _Hy, _sN: _hy}),
+        (lambda: schemas.INSTANCE_TYPE_HYPERVISOR, {_aQN: _Hy, _sN: _hy}),
         (PROCESSOR_INFO, {_aQN: _PIro, _sN: _pIro}),
         (V_CPU_INFO, {_aQN: _VCIpu, _sN: _vCIpu}),
         (MEMORY_INFO, {_aQN: _MIe, _sN: _mIe}),
@@ -1181,11 +1120,11 @@ INSTANCE_TYPE_INFO: StaticSchema = (
         (INSTANCE_STORAGE_INFO, {_aQN: _ISIns, _sN: _iSIn}),
         (lambda: schemas.EBS_INFO, {_aQN: _EIb, _sN: _eIb}),
         (NETWORK_INFO, {_aQN: _NIetw, _sN: _nIet}),
-        (GPU_INFO, {_aQN: _GIp, _sN: _gIp}),
+        (lambda: schemas.GPU_INFO, {_aQN: _GIp, _sN: _gIp}),
         (lambda: schemas.FPGA_INFO, {_aQN: _FIpga, _sN: _fIp}),
         (PLACEMENT_GROUP_INFO, {_aQN: _PGIl, _sN: _pGIl}),
         (INFERENCE_ACCELERATOR_INFO, {_aQN: _IAIn, _sN: _iAIn}),
-        (HIBERNATION_FLAG, {_aQN: _HSi, _sN: _hSi}),
+        (lambda: schemas.HIBERNATION_FLAG, {_aQN: _HSi, _sN: _hSi}),
         (lambda: schemas.BURSTABLE_PERFORMANCE_FLAG, {_aQN: _BPS, _sN: _bPS}),
         (lambda: schemas.DEDICATED_HOST_FLAG, {_aQN: _DHS, _sN: _dHS}),
         (lambda: schemas.AUTO_RECOVERY_FLAG, {_aQN: _ARSut, _sN: _aRS}),
@@ -1526,5 +1465,42 @@ DESCRIBE_IPAM_POOL_ALLOCATIONS: StaticOperationSchema = (
     0,
     DESCRIBE_IPAM_POOL_ALLOCATIONS_INPUT,
     DESCRIBE_IPAM_POOL_ALLOCATIONS_OUTPUT,
+    (),
+)
+
+DESCRIBE_IPAM_POOLS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DIPIesc,
+    {_sSI: _cDIPRomamaz, _sm: None},
+    (_DR, _Fil, _MR, _NTex, _IPIpam),
+    (
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
+        (lambda: schemas.IPAM_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.VALUE_STRING_LIST, {_sN: _IPI}),
+    ),
+)
+
+DESCRIBE_IPAM_POOLS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DIPOesc,
+    {_sSI: _cDIPRomamazo, _smit: None},
+    (_NTex, _IPpamoo),
+    (
+        (lambda: schemas.NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
+        (lambda: schemas.IPAM_POOL_SET, {_aQN: _IPSpamo, _sN: _iPSpam}),
+    ),
+)
+
+DESCRIBE_IPAM_POOLS: StaticOperationSchema = (
+    23,
+    n0,
+    _DIPesc,
+    0,
+    DESCRIBE_IPAM_POOLS_INPUT,
+    DESCRIBE_IPAM_POOLS_OUTPUT,
     (),
 )

@@ -12,7 +12,6 @@ _pN = "policyName"
 _pT = "policyType"
 _sm = "smithy.api#default"
 _k = "key"
-_smi = "smithy.api#required"
 _v = "value"
 _n = "name"
 _aDA = "anomalyDetectorArn"
@@ -32,7 +31,6 @@ _ar = "arn"
 _lSN = "logStreamName"
 _lTA = "lookupTableArn"
 _rA = "roleArn"
-_DV = "DefaultValue"
 _LGIo = "LogGroupImpact"
 _cR = "currentRetention"
 _pRr = "proposedRetention"
@@ -205,13 +203,8 @@ _cDDRoma = "com.amazonaws.cloudwatchlogs#DescribeDeliveriesResponse"
 _deli = "deliveries"
 _DDes = "DescribeDeliveries"
 _FIN = "FieldIndexName"
-_PD = "PolicyDocument"
-_ILA = "IncludeLinkedAccounts"
-_Str = "String"
 _Po = "Policy"
 _dDP = "deliveryDestinationPolicy"
-
-DEFAULT_VALUE: StaticSchema = (10, n0, _DV, 0)
 
 LOG_GROUP_IMPACT: StaticSchema = (
     18,
@@ -1109,11 +1102,5 @@ DESCRIBE_DELIVERIES: StaticOperationSchema = (
 )
 
 FIELD_INDEX_NAME: StaticSchema = (3, n0, _FIN, 0)
-
-POLICY_DOCUMENT: StaticSchema = (3, n0, _PD, 0)
-
-INCLUDE_LINKED_ACCOUNTS: StaticSchema = (2, n0, _ILA, 0)
-
-STRING: StaticSchema = (3, n0, _Str, 0)
 
 POLICY: StaticSchema = (18, n0, _Po, 0, (_dDP,), ((DELIVERY_DESTINATION_POLICY, 0),))

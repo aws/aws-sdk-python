@@ -13,7 +13,6 @@ _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
 _sm = "smithy.api#required"
-_smi = "smithy.api#sensitive"
 _APPROVED = "APPROVED"
 _sV = "smithy.api#enumValue"
 _A = "Approved"
@@ -82,7 +81,6 @@ _Sc = "Schedule"
 _ST = "ScheduleTimezone"
 _Cu = "Cutoff"
 _AUT = "AllowUnassociatedTargets"
-_sT = "smithy.api#idempotencyToken"
 _MWI = "MaintenanceWindowId"
 _CMWO = "CreateMaintenanceWindowOutput"
 _cCMWRo = "com.amazonaws.ssm#CreateMaintenanceWindowResult"
@@ -288,6 +286,7 @@ _OU = "OrganizationalUnits"
 _RDSEAODS = "ResourceDataSyncEnableAllOpsDataSources"
 _RDSIFR = "ResourceDataSyncIncludeFutureRegions"
 _RDSSRe = "ResourceDataSyncSourceRegion"
+_RDSSRL = "ResourceDataSyncSourceRegionList"
 _OMNFE = "OpsMetadataNotFoundException"
 _PG = "PatchGroup"
 _MWTI = "MaintenanceWindowTargetId"
@@ -338,10 +337,10 @@ DOCUMENT_ALREADY_EXISTS: StaticSchema = (
     n0,
     _DAE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "DocumentAlreadyExists", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -352,8 +351,8 @@ NO_LONGER_SUPPORTED_EXCEPTION: StaticSchema = (
     n0,
     _NLSE,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "NoLongerSupported", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -436,10 +435,10 @@ IDEMPOTENT_PARAMETER_MISMATCH: StaticSchema = (
     n0,
     _IPM,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "IdempotentParameterMismatch", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -450,10 +449,10 @@ RESOURCE_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _RLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourceLimitExceededException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -610,10 +609,10 @@ OPS_ITEM_ACCESS_DENIED_EXCEPTION: StaticSchema = (
     n0,
     _OIADE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsItemAccessDeniedException", "httpResponseCode": 403}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -624,10 +623,10 @@ OPS_ITEM_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _OIAEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsItemAlreadyExistsException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M, _OII),
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
@@ -691,10 +690,10 @@ OPS_METADATA_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _OMAEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsMetadataAlreadyExistsException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -705,10 +704,10 @@ OPS_METADATA_INVALID_ARGUMENT_EXCEPTION: StaticSchema = (
     n0,
     _OMIAE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsMetadataInvalidArgumentException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -719,10 +718,10 @@ OPS_METADATA_LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _OMLEE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsMetadataLimitExceededException", "httpResponseCode": 429}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -733,10 +732,10 @@ OPS_METADATA_TOO_MANY_UPDATES_EXCEPTION: StaticSchema = (
     n0,
     _OMTMUE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsMetadataTooManyUpdatesException", "httpResponseCode": 429}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1101,15 +1100,24 @@ RESOURCE_DATA_SYNC_INCLUDE_FUTURE_REGIONS: StaticSchema = (
 
 RESOURCE_DATA_SYNC_SOURCE_REGION: StaticSchema = (3, n0, _RDSSRe, 0)
 
+RESOURCE_DATA_SYNC_SOURCE_REGION_LIST: StaticSchema = (
+    16,
+    n0,
+    _RDSSRL,
+    0,
+    (_m,),
+    ((RESOURCE_DATA_SYNC_SOURCE_REGION, 0),),
+)
+
 OPS_METADATA_NOT_FOUND_EXCEPTION: StaticSchema = (
     18,
     n0,
     _OMNFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "OpsMetadataNotFoundException", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_me,),
     ((lambda: schemas.STRING, 0),),
@@ -1126,10 +1134,10 @@ UNSUPPORTED_OPERATING_SYSTEM: StaticSchema = (
     n0,
     _UOS,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "UnsupportedOperatingSystem", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),

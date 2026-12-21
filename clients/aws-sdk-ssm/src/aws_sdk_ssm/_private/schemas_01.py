@@ -12,7 +12,6 @@ _S = "String"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
 _APPROVED = "APPROVED"
 _sV = "smithy.api#enumValue"
 _REJECTED = "REJECTED"
@@ -288,7 +287,6 @@ _SFt = "StepFunctions"
 _SF_ = "STEP_FUNCTIONS"
 _Lam = "Lambda"
 _LAMBDA = "LAMBDA"
-_MWTA = "MaintenanceWindowTaskArn"
 _SRe = "ServiceRole"
 _TE = "ThrottlingException"
 _VE = "ValidationException"
@@ -426,8 +424,8 @@ INVALID_DOCUMENT: StaticSchema = (
     n0,
     _ID,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidDocument", "httpResponseCode": 404}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -438,10 +436,10 @@ INVALID_DOCUMENT_VERSION: StaticSchema = (
     n0,
     _IDV,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidDocumentVersion", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -452,10 +450,10 @@ INVALID_OUTPUT_LOCATION: StaticSchema = (
     n0,
     _IOL,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidOutputLocation", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
 )
 
@@ -464,8 +462,8 @@ INVALID_SCHEDULE: StaticSchema = (
     n0,
     _IS,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidSchedule", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -475,7 +473,7 @@ INVALID_TAG: StaticSchema = (
     18,
     n0,
     _IT,
-    {_s: _c, _aQE: MappingProxyType({"code": "InvalidTag", "httpResponseCode": 400})},
+    {_aQE: MappingProxyType({"code": "InvalidTag", "httpResponseCode": 400}), _s: _c},
     (_M,),
     ((lambda: schemas.STRING, 0),),
 )
@@ -485,8 +483,8 @@ INVALID_TARGET: StaticSchema = (
     n0,
     _ITn,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidTarget", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -497,8 +495,8 @@ INVALID_TARGET_MAPS: StaticSchema = (
     n0,
     _ITM,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "InvalidTargetMaps", "httpResponseCode": 400}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -509,10 +507,10 @@ UNSUPPORTED_PLATFORM_TYPE: StaticSchema = (
     n0,
     _UPT,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "UnsupportedPlatformType", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -668,8 +666,8 @@ CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _CE,
     {
-        _s: _c,
         _aQE: MappingProxyType({"code": "ConflictException", "httpResponseCode": 409}),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1278,10 +1276,10 @@ DOCUMENT_LIMIT_EXCEEDED: StaticSchema = (
     n0,
     _DLE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "DocumentLimitExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1292,10 +1290,10 @@ INVALID_DOCUMENT_CONTENT: StaticSchema = (
     n0,
     _IDC,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidDocumentContent", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1306,10 +1304,10 @@ INVALID_DOCUMENT_SCHEMA_VERSION: StaticSchema = (
     n0,
     _IDSV,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidDocumentSchemaVersion", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1320,10 +1318,10 @@ MAX_DOCUMENT_SIZE_EXCEEDED: StaticSchema = (
     n0,
     _MDSE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "MaxDocumentSizeExceeded", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1334,10 +1332,10 @@ ASSOCIATION_DOES_NOT_EXIST: StaticSchema = (
     n0,
     _ADNE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "AssociationDoesNotExist", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1348,10 +1346,10 @@ RESOURCE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _RNFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ResourceNotFoundException", "httpResponseCode": 404}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1362,10 +1360,10 @@ INVALID_DOCUMENT_OPERATION: StaticSchema = (
     n0,
     _IDO,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidDocumentOperation", "httpResponseCode": 403}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1376,10 +1374,10 @@ INVALID_ASSOCIATION_VERSION: StaticSchema = (
     n0,
     _IAV,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidAssociationVersion", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1401,8 +1399,6 @@ MAINTENANCE_WINDOW_TASK_TYPE: StaticSchema = (
     ),
 )
 
-MAINTENANCE_WINDOW_TASK_ARN: StaticSchema = (3, n0, _MWTA, 0)
-
 SERVICE_ROLE: StaticSchema = (3, n0, _SRe, 0)
 
 THROTTLING_EXCEPTION: StaticSchema = (
@@ -1423,10 +1419,10 @@ VALIDATION_EXCEPTION: StaticSchema = (
     n0,
     _VE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "ValidationException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M, _RCea),
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),

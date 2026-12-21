@@ -14,6 +14,403 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "APPLY_GUARDRAIL",
+    "AccessDeniedException",
+    "AnyToolChoice",
+    "AppliedGuardrailDetails",
+    "ApplyGuardrailInput",
+    "ApplyGuardrailOutput",
+    "AsyncInvokeOutputDataConfig",
+    "AsyncInvokeOutputDataConfigS3OutputDataConfig",
+    "AsyncInvokeOutputDataConfigUnknown",
+    "AsyncInvokeS3OutputDataConfig",
+    "AsyncInvokeStatus",
+    "AsyncInvokeSummary",
+    "AudioBlock",
+    "AudioFormat",
+    "AudioSource",
+    "AudioSourceBytes",
+    "AudioSourceS3Location",
+    "AudioSourceUnknown",
+    "AutoToolChoice",
+    "BidirectionalInputPayloadPart",
+    "BidirectionalOutputPayloadPart",
+    "CONVERSE",
+    "CONVERSE_STREAM",
+    "COUNT_TOKENS",
+    "CacheDetail",
+    "CachePointBlock",
+    "CachePointType",
+    "CacheTTL",
+    "Citation",
+    "CitationGeneratedContent",
+    "CitationGeneratedContentText",
+    "CitationGeneratedContentUnknown",
+    "CitationLocation",
+    "CitationLocationDocumentChar",
+    "CitationLocationDocumentChunk",
+    "CitationLocationDocumentPage",
+    "CitationLocationSearchResultLocation",
+    "CitationLocationUnknown",
+    "CitationLocationWeb",
+    "CitationSourceContent",
+    "CitationSourceContentDelta",
+    "CitationSourceContentText",
+    "CitationSourceContentUnknown",
+    "CitationsConfig",
+    "CitationsContentBlock",
+    "CitationsDelta",
+    "ConflictException",
+    "ContentBlock",
+    "ContentBlockAudio",
+    "ContentBlockCachePoint",
+    "ContentBlockCitationsContent",
+    "ContentBlockDelta",
+    "ContentBlockDeltaCitation",
+    "ContentBlockDeltaEvent",
+    "ContentBlockDeltaImage",
+    "ContentBlockDeltaReasoningContent",
+    "ContentBlockDeltaText",
+    "ContentBlockDeltaToolResult",
+    "ContentBlockDeltaToolUse",
+    "ContentBlockDeltaUnknown",
+    "ContentBlockDocument",
+    "ContentBlockGuardContent",
+    "ContentBlockImage",
+    "ContentBlockReasoningContent",
+    "ContentBlockSearchResult",
+    "ContentBlockStart",
+    "ContentBlockStartEvent",
+    "ContentBlockStartImage",
+    "ContentBlockStartToolResult",
+    "ContentBlockStartToolUse",
+    "ContentBlockStartUnknown",
+    "ContentBlockStopEvent",
+    "ContentBlockText",
+    "ContentBlockToolAddition",
+    "ContentBlockToolRemoval",
+    "ContentBlockToolResult",
+    "ContentBlockToolUse",
+    "ContentBlockUnknown",
+    "ContentBlockVideo",
+    "ConversationRole",
+    "ConverseInput",
+    "ConverseMetrics",
+    "ConverseOperationOutput",
+    "ConverseOutput",
+    "ConverseOutputMessage",
+    "ConverseOutputUnknown",
+    "ConverseStreamInput",
+    "ConverseStreamMetadataEvent",
+    "ConverseStreamMetrics",
+    "ConverseStreamOperationOutput",
+    "ConverseStreamOutput",
+    "ConverseStreamOutputContentBlockDelta",
+    "ConverseStreamOutputContentBlockStart",
+    "ConverseStreamOutputContentBlockStop",
+    "ConverseStreamOutputInternalServerException",
+    "ConverseStreamOutputMessageStart",
+    "ConverseStreamOutputMessageStop",
+    "ConverseStreamOutputMetadata",
+    "ConverseStreamOutputModelStreamErrorException",
+    "ConverseStreamOutputServiceUnavailableException",
+    "ConverseStreamOutputThrottlingException",
+    "ConverseStreamOutputUnknown",
+    "ConverseStreamOutputValidationException",
+    "ConverseStreamTrace",
+    "ConverseTokensRequest",
+    "ConverseTrace",
+    "CountTokensInput",
+    "CountTokensInputConverse",
+    "CountTokensInputInvokeModel",
+    "CountTokensInputUnknown",
+    "CountTokensOperationInput",
+    "CountTokensOutput",
+    "DocumentBlock",
+    "DocumentCharLocation",
+    "DocumentChunkLocation",
+    "DocumentContentBlock",
+    "DocumentContentBlockText",
+    "DocumentContentBlockUnknown",
+    "DocumentFormat",
+    "DocumentPageLocation",
+    "DocumentSource",
+    "DocumentSourceBytes",
+    "DocumentSourceContent",
+    "DocumentSourceS3Location",
+    "DocumentSourceText",
+    "DocumentSourceUnknown",
+    "ErrorBlock",
+    "GET_ASYNC_INVOKE",
+    "GetAsyncInvokeInput",
+    "GetAsyncInvokeOutput",
+    "GuardrailAction",
+    "GuardrailAssessment",
+    "GuardrailAutomatedReasoningFinding",
+    "GuardrailAutomatedReasoningFindingImpossible",
+    "GuardrailAutomatedReasoningFindingInvalid",
+    "GuardrailAutomatedReasoningFindingNoTranslations",
+    "GuardrailAutomatedReasoningFindingSatisfiable",
+    "GuardrailAutomatedReasoningFindingTooComplex",
+    "GuardrailAutomatedReasoningFindingTranslationAmbiguous",
+    "GuardrailAutomatedReasoningFindingUnknown",
+    "GuardrailAutomatedReasoningFindingValid",
+    "GuardrailAutomatedReasoningImpossibleFinding",
+    "GuardrailAutomatedReasoningInputTextReference",
+    "GuardrailAutomatedReasoningInvalidFinding",
+    "GuardrailAutomatedReasoningLogicWarning",
+    "GuardrailAutomatedReasoningLogicWarningType",
+    "GuardrailAutomatedReasoningNoTranslationsFinding",
+    "GuardrailAutomatedReasoningPolicyAssessment",
+    "GuardrailAutomatedReasoningRule",
+    "GuardrailAutomatedReasoningSatisfiableFinding",
+    "GuardrailAutomatedReasoningScenario",
+    "GuardrailAutomatedReasoningStatement",
+    "GuardrailAutomatedReasoningTooComplexFinding",
+    "GuardrailAutomatedReasoningTranslation",
+    "GuardrailAutomatedReasoningTranslationAmbiguousFinding",
+    "GuardrailAutomatedReasoningTranslationOption",
+    "GuardrailAutomatedReasoningValidFinding",
+    "GuardrailChecksConfig",
+    "GuardrailChecksContentBlock",
+    "GuardrailChecksContentBlockText",
+    "GuardrailChecksContentBlockUnknown",
+    "GuardrailChecksContentFilterCategory",
+    "GuardrailChecksContentFilterCategoryConfig",
+    "GuardrailChecksContentFilterConfig",
+    "GuardrailChecksContentFilterResult",
+    "GuardrailChecksContentFilterResultEntry",
+    "GuardrailChecksContentFilterUsage",
+    "GuardrailChecksMessage",
+    "GuardrailChecksPromptAttackCategory",
+    "GuardrailChecksPromptAttackCategoryConfig",
+    "GuardrailChecksPromptAttackConfig",
+    "GuardrailChecksPromptAttackResult",
+    "GuardrailChecksPromptAttackResultEntry",
+    "GuardrailChecksPromptAttackUsage",
+    "GuardrailChecksResults",
+    "GuardrailChecksRole",
+    "GuardrailChecksSensitiveInformationConfig",
+    "GuardrailChecksSensitiveInformationEntityConfig",
+    "GuardrailChecksSensitiveInformationEntityType",
+    "GuardrailChecksSensitiveInformationResult",
+    "GuardrailChecksSensitiveInformationResultEntry",
+    "GuardrailChecksSensitiveInformationUsage",
+    "GuardrailChecksUsageResults",
+    "GuardrailConfiguration",
+    "GuardrailContentBlock",
+    "GuardrailContentBlockImage",
+    "GuardrailContentBlockText",
+    "GuardrailContentBlockUnknown",
+    "GuardrailContentFilter",
+    "GuardrailContentFilterConfidence",
+    "GuardrailContentFilterStrength",
+    "GuardrailContentFilterType",
+    "GuardrailContentPolicyAction",
+    "GuardrailContentPolicyAssessment",
+    "GuardrailContentQualifier",
+    "GuardrailContentSource",
+    "GuardrailContextualGroundingFilter",
+    "GuardrailContextualGroundingFilterType",
+    "GuardrailContextualGroundingPolicyAction",
+    "GuardrailContextualGroundingPolicyAssessment",
+    "GuardrailConverseContentBlock",
+    "GuardrailConverseContentBlockImage",
+    "GuardrailConverseContentBlockText",
+    "GuardrailConverseContentBlockUnknown",
+    "GuardrailConverseContentQualifier",
+    "GuardrailConverseImageBlock",
+    "GuardrailConverseImageFormat",
+    "GuardrailConverseImageSource",
+    "GuardrailConverseImageSourceBytes",
+    "GuardrailConverseImageSourceUnknown",
+    "GuardrailConverseTextBlock",
+    "GuardrailCoverage",
+    "GuardrailCustomWord",
+    "GuardrailImageBlock",
+    "GuardrailImageCoverage",
+    "GuardrailImageFormat",
+    "GuardrailImageSource",
+    "GuardrailImageSourceBytes",
+    "GuardrailImageSourceUnknown",
+    "GuardrailInvocationMetrics",
+    "GuardrailManagedWord",
+    "GuardrailManagedWordType",
+    "GuardrailOrigin",
+    "GuardrailOutputContent",
+    "GuardrailOutputScope",
+    "GuardrailOwnership",
+    "GuardrailPiiEntityFilter",
+    "GuardrailPiiEntityType",
+    "GuardrailRegexFilter",
+    "GuardrailSensitiveInformationPolicyAction",
+    "GuardrailSensitiveInformationPolicyAssessment",
+    "GuardrailStreamConfiguration",
+    "GuardrailStreamProcessingMode",
+    "GuardrailTextBlock",
+    "GuardrailTextCharactersCoverage",
+    "GuardrailTopic",
+    "GuardrailTopicPolicyAction",
+    "GuardrailTopicPolicyAssessment",
+    "GuardrailTopicType",
+    "GuardrailTrace",
+    "GuardrailTraceAssessment",
+    "GuardrailUsage",
+    "GuardrailWordPolicyAction",
+    "GuardrailWordPolicyAssessment",
+    "INVOKE_GUARDRAIL_CHECKS",
+    "INVOKE_MODEL",
+    "INVOKE_MODEL_WITH_BIDIRECTIONAL_STREAM",
+    "INVOKE_MODEL_WITH_RESPONSE_STREAM",
+    "ImageBlock",
+    "ImageBlockDelta",
+    "ImageBlockStart",
+    "ImageFormat",
+    "ImageSource",
+    "ImageSourceBytes",
+    "ImageSourceS3Location",
+    "ImageSourceUnknown",
+    "InferenceConfiguration",
+    "InternalServerException",
+    "InvokeGuardrailChecksInput",
+    "InvokeGuardrailChecksOutput",
+    "InvokeModelInput",
+    "InvokeModelOutput",
+    "InvokeModelTokensRequest",
+    "InvokeModelWithBidirectionalStreamInput",
+    "InvokeModelWithBidirectionalStreamInputChunk",
+    "InvokeModelWithBidirectionalStreamInputUnknown",
+    "InvokeModelWithBidirectionalStreamOperationInput",
+    "InvokeModelWithBidirectionalStreamOperationOutput",
+    "InvokeModelWithBidirectionalStreamOutput",
+    "InvokeModelWithBidirectionalStreamOutputChunk",
+    "InvokeModelWithBidirectionalStreamOutputInternalServerException",
+    "InvokeModelWithBidirectionalStreamOutputModelStreamErrorException",
+    "InvokeModelWithBidirectionalStreamOutputModelTimeoutException",
+    "InvokeModelWithBidirectionalStreamOutputServiceUnavailableException",
+    "InvokeModelWithBidirectionalStreamOutputThrottlingException",
+    "InvokeModelWithBidirectionalStreamOutputUnknown",
+    "InvokeModelWithBidirectionalStreamOutputValidationException",
+    "InvokeModelWithResponseStreamInput",
+    "InvokeModelWithResponseStreamOutput",
+    "JsonSchemaDefinition",
+    "LIST_ASYNC_INVOKES",
+    "ListAsyncInvokesInput",
+    "ListAsyncInvokesOutput",
+    "Message",
+    "MessageStartEvent",
+    "MessageStopEvent",
+    "ModelErrorException",
+    "ModelNotReadyException",
+    "ModelStreamErrorException",
+    "ModelTimeoutException",
+    "OutputConfig",
+    "OutputFormat",
+    "OutputFormatStructure",
+    "OutputFormatStructureJsonSchema",
+    "OutputFormatStructureUnknown",
+    "OutputFormatType",
+    "PayloadPart",
+    "PerformanceConfigLatency",
+    "PerformanceConfiguration",
+    "PromptRouterTrace",
+    "PromptVariableValues",
+    "PromptVariableValuesText",
+    "PromptVariableValuesUnknown",
+    "ReasoningContentBlock",
+    "ReasoningContentBlockDelta",
+    "ReasoningContentBlockDeltaRedactedContent",
+    "ReasoningContentBlockDeltaSignature",
+    "ReasoningContentBlockDeltaText",
+    "ReasoningContentBlockDeltaUnknown",
+    "ReasoningContentBlockReasoningText",
+    "ReasoningContentBlockRedactedContent",
+    "ReasoningContentBlockUnknown",
+    "ReasoningTextBlock",
+    "ResourceNotFoundException",
+    "ResponseStream",
+    "ResponseStreamChunk",
+    "ResponseStreamInternalServerException",
+    "ResponseStreamModelStreamErrorException",
+    "ResponseStreamModelTimeoutException",
+    "ResponseStreamServiceUnavailableException",
+    "ResponseStreamThrottlingException",
+    "ResponseStreamUnknown",
+    "ResponseStreamValidationException",
+    "S3Location",
+    "START_ASYNC_INVOKE",
+    "SearchResultBlock",
+    "SearchResultContentBlock",
+    "SearchResultLocation",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "ServiceTier",
+    "ServiceTierType",
+    "ServiceUnavailableException",
+    "SortAsyncInvocationBy",
+    "SortOrder",
+    "SpecificToolChoice",
+    "StartAsyncInvokeInput",
+    "StartAsyncInvokeOutput",
+    "StopReason",
+    "SystemContentBlock",
+    "SystemContentBlockCachePoint",
+    "SystemContentBlockGuardContent",
+    "SystemContentBlockText",
+    "SystemContentBlockUnknown",
+    "SystemTool",
+    "Tag",
+    "ThrottlingException",
+    "TokenUsage",
+    "Tool",
+    "ToolAdditionBlock",
+    "ToolCachePoint",
+    "ToolChoice",
+    "ToolChoiceAny",
+    "ToolChoiceAuto",
+    "ToolChoiceTool",
+    "ToolChoiceUnknown",
+    "ToolConfiguration",
+    "ToolInputSchema",
+    "ToolInputSchemaJson",
+    "ToolInputSchemaUnknown",
+    "ToolReference",
+    "ToolRemovalBlock",
+    "ToolResultBlock",
+    "ToolResultBlockDelta",
+    "ToolResultBlockDeltaJson",
+    "ToolResultBlockDeltaText",
+    "ToolResultBlockDeltaUnknown",
+    "ToolResultBlockStart",
+    "ToolResultContentBlock",
+    "ToolResultContentBlockDocument",
+    "ToolResultContentBlockImage",
+    "ToolResultContentBlockJson",
+    "ToolResultContentBlockSearchResult",
+    "ToolResultContentBlockText",
+    "ToolResultContentBlockUnknown",
+    "ToolResultContentBlockVideo",
+    "ToolResultStatus",
+    "ToolSpecification",
+    "ToolSystemTool",
+    "ToolToolSpec",
+    "ToolUnknown",
+    "ToolUseBlock",
+    "ToolUseBlockDelta",
+    "ToolUseBlockStart",
+    "ToolUseType",
+    "Trace",
+    "ValidationException",
+    "VideoBlock",
+    "VideoFormat",
+    "VideoSource",
+    "VideoSourceBytes",
+    "VideoSourceS3Location",
+    "VideoSourceUnknown",
+    "WebLocation",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -205,10 +602,7 @@ class AsyncInvokeS3OutputDataConfig(_SerdeShape):
     kms_key_id: str | None = ...
     """A KMS encryption key ID."""
     bucket_owner: str | None = ...
-    """
-    If the bucket belongs to another AWS account, specify that account's
-    ID.
-    """
+    """If the bucket belongs to another AWS account, specify that account's ID."""
 
 class AsyncInvokeS3OutputDataConfigDict(TypedDict, total=False):
     """Dictionary form of `AsyncInvokeS3OutputDataConfig`."""
@@ -218,10 +612,7 @@ class AsyncInvokeS3OutputDataConfigDict(TypedDict, total=False):
     kms_key_id: str | None
     """A KMS encryption key ID."""
     bucket_owner: str | None
-    """
-    If the bucket belongs to another AWS account, specify that account's
-    ID.
-    """
+    """If the bucket belongs to another AWS account, specify that account's ID."""
 
 class AsyncInvokeStatus(UnknownEnumMixin, StrEnum):
     IN_PROGRESS = "InProgress"
@@ -658,9 +1049,8 @@ class CitationsConfig(_SerdeShape):
     enabled: bool
     """
     Specifies whether citations from the selected document should be used in
-    the model's response. When set to true, the model can generate
-    citations that reference the source documents used to inform the
-    response.
+    the model's response. When set to true, the model can generate citations
+    that reference the source documents used to inform the response.
     """
 
 class CitationsConfigDict(TypedDict, total=False):
@@ -669,9 +1059,8 @@ class CitationsConfigDict(TypedDict, total=False):
     enabled: Required[bool]
     """
     Specifies whether citations from the selected document should be used in
-    the model's response. When set to true, the model can generate
-    citations that reference the source documents used to inform the
-    response.
+    the model's response. When set to true, the model can generate citations
+    that reference the source documents used to inform the response.
     """
 
 @dataclass(kw_only=True)
@@ -760,10 +1149,7 @@ class CitationSourceContentTextDict(TypedDict):
     """The text content from the source document that is being cited."""
 
 CitationSourceContentDict = Union[CitationSourceContentTextDict]
-"""
-Dictionary form of `CitationSourceContent`, setting exactly one
-variant.
-"""
+"""Dictionary form of `CitationSourceContent`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class CitationSourceContentDelta(_SerdeShape):
@@ -1196,29 +1582,25 @@ class ConverseInput(_SerdeShape):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, first purchase Provisioned Throughput for
       it. Then specify the ARN of the resulting provisioned model. For more
       information, see [Use a custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - To include a prompt that was defined in [Prompt
-      management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html),
+    management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html),
       specify the ARN of the prompt version to use.
 
     The Converse API doesn't support [imported
@@ -1278,8 +1660,8 @@ class ConverseInput(_SerdeShape):
     """
     Contains a map of variables in a prompt from Prompt management to
     objects containing the values to fill in for them when running model
-    invocation. This field is ignored if you don't specify a prompt
-    resource in the `modelId` field.
+    invocation. This field is ignored if you don't specify a prompt resource
+    in the `modelId` field.
     """
     additional_model_response_field_paths: list[str] | None = ...
     """
@@ -1323,29 +1705,25 @@ class ConverseInputDict(TypedDict, total=False):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, first purchase Provisioned Throughput for
       it. Then specify the ARN of the resulting provisioned model. For more
       information, see [Use a custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - To include a prompt that was defined in [Prompt
-      management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html),
+    management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html),
       specify the ARN of the prompt version to use.
 
     The Converse API doesn't support [imported
@@ -1407,8 +1785,8 @@ class ConverseInputDict(TypedDict, total=False):
     """
     Contains a map of variables in a prompt from Prompt management to
     objects containing the values to fill in for them when running model
-    invocation. This field is ignored if you don't specify a prompt
-    resource in the `modelId` field.
+    invocation. This field is ignored if you don't specify a prompt resource
+    in the `modelId` field.
     """
     additional_model_response_field_paths: Sequence[str] | None
     """
@@ -1523,29 +1901,25 @@ class ConverseStreamInput(_SerdeShape):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, first purchase Provisioned Throughput for
       it. Then specify the ARN of the resulting provisioned model. For more
       information, see [Use a custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - To include a prompt that was defined in [Prompt
-      management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html),
+    management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html),
       specify the ARN of the prompt version to use.
 
     The Converse API doesn't support [imported
@@ -1605,8 +1979,8 @@ class ConverseStreamInput(_SerdeShape):
     """
     Contains a map of variables in a prompt from Prompt management to
     objects containing the values to fill in for them when running model
-    invocation. This field is ignored if you don't specify a prompt
-    resource in the `modelId` field.
+    invocation. This field is ignored if you don't specify a prompt resource
+    in the `modelId` field.
     """
     additional_model_response_field_paths: list[str] | None = ...
     """
@@ -1650,29 +2024,25 @@ class ConverseStreamInputDict(TypedDict, total=False):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, first purchase Provisioned Throughput for
       it. Then specify the ARN of the resulting provisioned model. For more
       information, see [Use a custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - To include a prompt that was defined in [Prompt
-      management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html),
+    management](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html),
       specify the ARN of the prompt version to use.
 
     The Converse API doesn't support [imported
@@ -1736,8 +2106,8 @@ class ConverseStreamInputDict(TypedDict, total=False):
     """
     Contains a map of variables in a prompt from Prompt management to
     objects containing the values to fill in for them when running model
-    invocation. This field is ignored if you don't specify a prompt
-    resource in the `modelId` field.
+    invocation. This field is ignored if you don't specify a prompt resource
+    in the `modelId` field.
     """
     additional_model_response_field_paths: Sequence[str] | None
     """
@@ -2081,7 +2451,6 @@ class CountTokensOperationInput(_SerdeShape):
 
     - For `InvokeModel` requests, provide the request body in the
       `invokeModel` field
-
     - For `Converse` requests, provide the messages and system content in
       the `converse` field
 
@@ -2106,7 +2475,6 @@ class CountTokensOperationInputDict(TypedDict, total=False):
 
     - For `InvokeModel` requests, provide the request body in the
       `invokeModel` field
-
     - For `Converse` requests, provide the messages and system content in
       the `converse` field
 
@@ -2146,19 +2514,15 @@ class DocumentBlock(_SerdeShape):
     characters:
 
     - Alphanumeric characters
-
     - Whitespace characters (no more than one in a row)
-
     - Hyphens
-
     - Parentheses
-
     - Square brackets
 
     Note:
-        This field is vulnerable to prompt injections, because the model might
-        inadvertently interpret it as instructions. Therefore, we recommend that
-        you specify a neutral name.
+        This field is vulnerable to prompt injections, because the model
+        might inadvertently interpret it as instructions. Therefore, we
+        recommend that you specify a neutral name.
     """
     source: DocumentSource
     """Contains the content of the document."""
@@ -2184,19 +2548,15 @@ class DocumentBlockDict(TypedDict, total=False):
     characters:
 
     - Alphanumeric characters
-
     - Whitespace characters (no more than one in a row)
-
     - Hyphens
-
     - Parentheses
-
     - Square brackets
 
     Note:
-        This field is vulnerable to prompt injections, because the model might
-        inadvertently interpret it as instructions. Therefore, we recommend that
-        you specify a neutral name.
+        This field is vulnerable to prompt injections, because the model
+        might inadvertently interpret it as instructions. Therefore, we
+        recommend that you specify a neutral name.
     """
     source: Required[DocumentSource | DocumentSourceDict]
     """Contains the content of the document."""
@@ -2321,10 +2681,7 @@ class DocumentContentBlockTextDict(TypedDict):
     """The text content of the document."""
 
 DocumentContentBlockDict = Union[DocumentContentBlockTextDict]
-"""
-Dictionary form of `DocumentContentBlock`, setting exactly one
-variant.
-"""
+"""Dictionary form of `DocumentContentBlock`, setting exactly one variant."""
 
 class DocumentFormat(UnknownEnumMixin, StrEnum):
     PDF = "pdf"
@@ -2612,8 +2969,8 @@ class GuardrailAutomatedReasoningFindingTranslationAmbiguous(_SerdeShape):
 class GuardrailAutomatedReasoningFindingTooComplex(_SerdeShape):
     """
     Contains the result when the automated reasoning evaluation cannot
-    process the input due to its complexity or volume exceeding the
-    system's processing capacity for logical analysis.
+    process the input due to its complexity or volume exceeding the system's
+    processing capacity for logical analysis.
     """
 
     value: GuardrailAutomatedReasoningTooComplexFinding
@@ -3374,10 +3731,7 @@ class GuardrailContentBlockImageDict(TypedDict):
 GuardrailContentBlockDict = Union[
     GuardrailContentBlockTextDict | GuardrailContentBlockImageDict
 ]
-"""
-Dictionary form of `GuardrailContentBlock`, setting exactly one
-variant.
-"""
+"""Dictionary form of `GuardrailContentBlock`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class GuardrailContentFilter(_SerdeShape):
@@ -3529,8 +3883,8 @@ GuardrailConverseContentBlockDict = Union[
     GuardrailConverseContentBlockTextDict | GuardrailConverseContentBlockImageDict
 ]
 """
-Dictionary form of `GuardrailConverseContentBlock`, setting exactly
-one variant.
+Dictionary form of `GuardrailConverseContentBlock`, setting exactly one
+variant.
 """
 
 class GuardrailConverseContentQualifier(UnknownEnumMixin, StrEnum):
@@ -3735,10 +4089,7 @@ class GuardrailImageSourceBytesDict(TypedDict):
     """
 
 GuardrailImageSourceDict = Union[GuardrailImageSourceBytesDict]
-"""
-Dictionary form of `GuardrailImageSource`, setting exactly one
-variant.
-"""
+"""Dictionary form of `GuardrailImageSource`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class GuardrailInvocationMetrics(_SerdeShape):
@@ -4100,8 +4451,8 @@ class ImageFormat(UnknownEnumMixin, StrEnum):
 @dataclass
 class ImageSourceBytes(_SerdeShape):
     """
-    The raw image bytes for the image. If you use an AWS SDK, you don't
-    need to encode the image bytes in base64.
+    The raw image bytes for the image. If you use an AWS SDK, you don't need
+    to encode the image bytes in base64.
     """
 
     value: bytes
@@ -4135,8 +4486,8 @@ class _ImageSourceDeserializer:
 class ImageSourceBytesDict(TypedDict):
     bytes_: bytes
     """
-    The raw image bytes for the image. If you use an AWS SDK, you don't
-    need to encode the image bytes in base64.
+    The raw image bytes for the image. If you use an AWS SDK, you don't need
+    to encode the image bytes in base64.
     """
 
 class ImageSourceS3LocationDict(TypedDict):
@@ -4335,33 +4686,29 @@ class InvokeModelInput(_SerdeShape):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, specify the ARN of the custom model
       deployment (for on-demand inference) or the ARN of your provisioned
       model (for Provisioned Throughput). For more information, see [Use a
       custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an [imported
-      model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+    model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
       specify the ARN of the imported model. You can get the model ARN from
       a successful call to
-      [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
+    [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
       or from the Imported models page in the Amazon Bedrock console.
     """
     trace: str | None = ...
@@ -4378,10 +4725,8 @@ class InvokeModelInput(_SerdeShape):
 
     - You don't provide a guardrail identifier but you specify the
       `amazon-bedrock-guardrailConfig` field in the request body.
-
     - You enable the guardrail but the `contentType` isn't
       `application/json`.
-
     - You provide a guardrail identifier, but `guardrailVersion` isn't
       specified.
     """
@@ -4439,33 +4784,29 @@ class InvokeModelInputDict(TypedDict, total=False):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, specify the ARN of the custom model
       deployment (for on-demand inference) or the ARN of your provisioned
       model (for Provisioned Throughput). For more information, see [Use a
       custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an [imported
-      model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+    model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
       specify the ARN of the imported model. You can get the model ARN from
       a successful call to
-      [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
+    [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
       or from the Imported models page in the Amazon Bedrock console.
     """
     trace: str | None
@@ -4482,10 +4823,8 @@ class InvokeModelInputDict(TypedDict, total=False):
 
     - You don't provide a guardrail identifier but you specify the
       `amazon-bedrock-guardrailConfig` field in the request body.
-
     - You enable the guardrail but the `contentType` isn't
       `application/json`.
-
     - You provide a guardrail identifier, but `guardrailVersion` isn't
       specified.
     """
@@ -4544,9 +4883,9 @@ class InvokeModelTokensRequest(_SerdeShape):
 
     body: bytes
     """
-    The request body to count tokens for, formatted according to the
-    model's expected input format. To learn about the input format for
-    different models, see [Model inference parameters and
+    The request body to count tokens for, formatted according to the model's
+    expected input format. To learn about the input format for different
+    models, see [Model inference parameters and
     responses](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html).
     """
 
@@ -4555,9 +4894,9 @@ class InvokeModelTokensRequestDict(TypedDict, total=False):
 
     body: Required[bytes]
     """
-    The request body to count tokens for, formatted according to the
-    model's expected input format. To learn about the input format for
-    different models, see [Model inference parameters and
+    The request body to count tokens for, formatted according to the model's
+    expected input format. To learn about the input format for different
+    models, see [Model inference parameters and
     responses](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html).
     """
 
@@ -4738,33 +5077,29 @@ class InvokeModelWithResponseStreamInput(_SerdeShape):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, specify the ARN of the custom model
       deployment (for on-demand inference) or the ARN of your provisioned
       model (for Provisioned Throughput). For more information, see [Use a
       custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an [imported
-      model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+    model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
       specify the ARN of the imported model. You can get the model ARN from
       a successful call to
-      [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
+    [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
       or from the Imported models page in the Amazon Bedrock console.
     """
     trace: str | None = ...
@@ -4781,10 +5116,8 @@ class InvokeModelWithResponseStreamInput(_SerdeShape):
 
     - You don't provide a guardrail identifier but you specify the
       `amazon-bedrock-guardrailConfig` field in the request body.
-
     - You enable the guardrail but the `contentType` isn't
       `application/json`.
-
     - You provide a guardrail identifier, but `guardrailVersion` isn't
       specified.
     """
@@ -4842,33 +5175,29 @@ class InvokeModelWithResponseStreamInputDict(TypedDict, total=False):
     - If you use a base model, specify the model ID or its ARN. For a list
       of model IDs for base models, see [Amazon Bedrock base model IDs
       (on-demand
-      throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
+    throughput)](https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html#model-ids-arns)
       in the Amazon Bedrock User Guide.
-
     - If you use an inference profile, specify the inference profile ID or
       its ARN. For a list of inference profile IDs, see [Supported Regions
       and models for cross-region
-      inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
+    inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference-support.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a provisioned model, specify the ARN of the Provisioned
       Throughput. For more information, see [Run inference using a
       Provisioned
-      Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
+    Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use a custom model, specify the ARN of the custom model
       deployment (for on-demand inference) or the ARN of your provisioned
       model (for Provisioned Throughput). For more information, see [Use a
       custom model in Amazon
-      Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
+    Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html)
       in the Amazon Bedrock User Guide.
-
     - If you use an [imported
-      model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
+    model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html),
       specify the ARN of the imported model. You can get the model ARN from
       a successful call to
-      [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
+    [CreateModelImportJob](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreateModelImportJob.html)
       or from the Imported models page in the Amazon Bedrock console.
     """
     trace: str | None
@@ -4885,10 +5214,8 @@ class InvokeModelWithResponseStreamInputDict(TypedDict, total=False):
 
     - You don't provide a guardrail identifier but you specify the
       `amazon-bedrock-guardrailConfig` field in the request body.
-
     - You enable the guardrail but the `contentType` isn't
       `application/json`.
-
     - You provide a guardrail identifier, but `guardrailVersion` isn't
       specified.
     """
@@ -5038,13 +5365,10 @@ class Message(_SerdeShape):
 
     - You can include up to 20 images. Each image's size, height, and width
       must be no more than 3.75 MB, 8000 px, and 8000 px, respectively.
-
     - You can include up to five documents. Each document's size must be no
       more than 4.5 MB.
-
     - If you include a `ContentBlock` with a `document` field in the array,
       you must also include a `ContentBlock` with a `text` field.
-
     - You can only include images and documents if the `role` is `user`.
     """
 
@@ -5059,13 +5383,10 @@ class MessageDict(TypedDict, total=False):
 
     - You can include up to 20 images. Each image's size, height, and width
       must be no more than 3.75 MB, 8000 px, and 8000 px, respectively.
-
     - You can include up to five documents. Each document's size must be no
       more than 4.5 MB.
-
     - If you include a `ContentBlock` with a `document` field in the array,
       you must also include a `ContentBlock` with a `text` field.
-
     - You can only include images and documents if the `role` is `user`.
     """
 
@@ -5238,10 +5559,7 @@ class OutputFormatStructureJsonSchemaDict(TypedDict):
     """A JSON schema structure that the model's output must adhere to."""
 
 OutputFormatStructureDict = Union[OutputFormatStructureJsonSchemaDict]
-"""
-Dictionary form of `OutputFormatStructure`, setting exactly one
-variant.
-"""
+"""Dictionary form of `OutputFormatStructure`, setting exactly one variant."""
 
 class OutputFormatType(UnknownEnumMixin, StrEnum):
     """
@@ -5314,10 +5632,7 @@ class PromptVariableValuesTextDict(TypedDict):
     """The text value that the variable maps to."""
 
 PromptVariableValuesDict = Union[PromptVariableValuesTextDict]
-"""
-Dictionary form of `PromptVariableValues`, setting exactly one
-variant.
-"""
+"""Dictionary form of `PromptVariableValues`, setting exactly one variant."""
 
 @dataclass
 class ReasoningContentBlockReasoningText(_SerdeShape):
@@ -5375,10 +5690,7 @@ class ReasoningContentBlockRedactedContentDict(TypedDict):
 ReasoningContentBlockDict = Union[
     ReasoningContentBlockReasoningTextDict | ReasoningContentBlockRedactedContentDict
 ]
-"""
-Dictionary form of `ReasoningContentBlock`, setting exactly one
-variant.
-"""
+"""Dictionary form of `ReasoningContentBlock`, setting exactly one variant."""
 
 @dataclass
 class ReasoningContentBlockDeltaText(_SerdeShape):
@@ -5562,10 +5874,7 @@ class S3Location(_SerdeShape):
     uri: str
     """An object URI starting with `s3://`."""
     bucket_owner: str | None = ...
-    """
-    If the bucket belongs to another AWS account, specify that account's
-    ID.
-    """
+    """If the bucket belongs to another AWS account, specify that account's ID."""
 
 class S3LocationDict(TypedDict, total=False):
     """Dictionary form of `S3Location`."""
@@ -5573,10 +5882,7 @@ class S3LocationDict(TypedDict, total=False):
     uri: Required[str]
     """An object URI starting with `s3://`."""
     bucket_owner: str | None
-    """
-    If the bucket belongs to another AWS account, specify that account's
-    ID.
-    """
+    """If the bucket belongs to another AWS account, specify that account's ID."""
 
 @dataclass(kw_only=True)
 class SearchResultBlock(_SerdeShape):
@@ -6234,8 +6540,8 @@ class ToolResultBlock(_SerdeShape):
     The status for the tool result content block.
 
     Note:
-        This field is only supported by Amazon Nova and Anthropic Claude 3 and 4
-        models.
+        This field is only supported by Amazon Nova and Anthropic Claude 3
+        and 4 models.
     """
     type: str | None = ...
     """The type for the tool result content block."""
@@ -6252,8 +6558,8 @@ class ToolResultBlockDict(TypedDict, total=False):
     The status for the tool result content block.
 
     Note:
-        This field is only supported by Amazon Nova and Anthropic Claude 3 and 4
-        models.
+        This field is only supported by Amazon Nova and Anthropic Claude 3
+        and 4 models.
     """
     type: str | None
     """The type for the tool result content block."""
@@ -6329,8 +6635,8 @@ class ToolResultContentBlockImage(_SerdeShape):
     A tool result that is an image.
 
     Note:
-        This field is only supported by Amazon Nova and Anthropic Claude 3 and 4
-        models.
+        This field is only supported by Amazon Nova and Anthropic Claude 3
+        and 4 models.
     """
 
     value: ImageBlock
@@ -6398,8 +6704,8 @@ class ToolResultContentBlockImageDict(TypedDict):
     A tool result that is an image.
 
     Note:
-        This field is only supported by Amazon Nova and Anthropic Claude 3 and 4
-        models.
+        This field is only supported by Amazon Nova and Anthropic Claude 3
+        and 4 models.
     """
 
 class ToolResultContentBlockDocumentDict(TypedDict):

@@ -90,6 +90,7 @@ _cEO = "computeEnvironmentOrder"
 _sEO = "serviceEnvironmentOrder"
 _jSTLA = "jobStateTimeLimitActions"
 _jQA = "jobQueueArn"
+_cU = "capacityUnit"
 _qSN = "quotaShareName"
 _jQ = "jobQueue"
 _cL = "capacityLimits"
@@ -146,12 +147,13 @@ _sAc = "scheduledAt"
 _sRP = "serviceRequestPayload"
 _sJT = "serviceJobType"
 _tC = "timeoutConfig"
+_SJCUS = "ServiceJobCapacityUsageSummary"
+_SJCUSL = "ServiceJobCapacityUsageSummaryList"
 _SJSe = "ServiceJobSummary"
 _SJSL = "ServiceJobSummaryList"
 _LTFRI = "ListTagsForResourceInput"
 _cLTFRR = "com.amazonaws.batch#ListTagsForResourceRequest"
 _rA = "resourceArn"
-_sLm = "smithy.api#httpLabel"
 _LTFRO = "ListTagsForResourceOutput"
 _cLTFRRo = "com.amazonaws.batch#ListTagsForResourceResponse"
 _LTFR = "ListTagsForResource"
@@ -193,7 +195,6 @@ _CRTl = "ClientRequestToken"
 _SSJI = "SubmitServiceJobInput"
 _cSSJR = "com.amazonaws.batch#SubmitServiceJobRequest"
 _cTl = "clientToken"
-_sTm = "smithy.api#idempotencyToken"
 _SSJO = "SubmitServiceJobOutput"
 _cSSJRo = "com.amazonaws.batch#SubmitServiceJobResponse"
 _SSJ = "SubmitServiceJob"
@@ -277,10 +278,27 @@ _USJO = "UpdateServiceJobOutput"
 _cUSJRo = "com.amazonaws.batch#UpdateServiceJobResponse"
 _USJ = "UpdateServiceJob"
 _AWSBV = "AWSBatchV20160810"
-_awsa = "aws.auth#sigv4"
-_awsap = "aws.api#service"
-_sNm = "smithy.api#xmlNamespace"
+_awsa = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+_sNm = "smithy.api#xmlNamespace"
+
+SERVICE_JOB_CAPACITY_USAGE_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _SJCUS,
+    0,
+    (_cU, _q),
+    ((lambda: schemas.STRING, 0), (lambda: schemas.DOUBLE, 0)),
+)
+
+SERVICE_JOB_CAPACITY_USAGE_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _SJCUSL,
+    0,
+    (_m,),
+    ((SERVICE_JOB_CAPACITY_USAGE_SUMMARY, 0),),
+)
 
 SERVICE_JOB_SUMMARY: StaticSchema = (
     18,
@@ -290,7 +308,7 @@ SERVICE_JOB_SUMMARY: StaticSchema = (
     (_lA, _cUa, _cA, _jA, _jI, _jN, _sAc, _sJT, _sI, _qSN, _st, _sR, _sA, _sAt, _iTs),
     (
         (lambda: schemas.LATEST_SERVICE_JOB_ATTEMPT, 0),
-        (lambda: schemas.SERVICE_JOB_CAPACITY_USAGE_SUMMARY_LIST, 0),
+        (SERVICE_JOB_CAPACITY_USAGE_SUMMARY_LIST, 0),
         (lambda: schemas.LONG, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
@@ -1299,8 +1317,7 @@ AWS_BATCH_V20160810: StaticSchema = (
     n0,
     _AWSBV,
     {
-        _awsa: MappingProxyType({"name": "batch"}),
-        _awsap: MappingProxyType(
+        _awsa: MappingProxyType(
             {
                 "sdkId": "Batch",
                 "arnNamespace": "batch",
@@ -1309,7 +1326,7 @@ AWS_BATCH_V20160810: StaticSchema = (
                 "endpointPrefix": "batch",
             }
         ),
-        _sNm: MappingProxyType({"uri": "http://batch.amazonaws.com/doc/2016-08-10/"}),
         _aJ: None,
+        _sNm: MappingProxyType({"uri": "http://batch.amazonaws.com/doc/2016-08-10/"}),
     },
 )

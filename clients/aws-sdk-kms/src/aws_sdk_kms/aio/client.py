@@ -88,22 +88,23 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
     service. This guide describes the KMS operations that you can call
     programmatically. For general information about KMS, see the [*Key
     Management Service Developer
-    Guide*](https://docs.aws.amazon.com/kms/latest/developerguide/) .
+    Guide*](https://docs.aws.amazon.com/kms/latest/developerguide/).
 
     Note:
         KMS has replaced the term *customer master key (CMK)* with *Key
-        Management Service key* and *KMS key*. The concept has not changed. To
-        prevent breaking changes, KMS is keeping some variations of this term.
+        Management Service key* and *KMS key*. The concept has not changed.
+        To prevent breaking changes, KMS is keeping some variations of this
+        term.
 
-        Amazon Web Services provides SDKs that consist of libraries and sample
-        code for various programming languages and platforms (Java, Rust,
-        Python, Ruby, .Net, macOS, Android, etc.). The SDKs provide a convenient
-        way to create programmatic access to KMS and other Amazon Web Services
-        services. For example, the SDKs take care of tasks such as signing
-        requests (see below), managing errors, and retrying requests
-        automatically. For more information about the Amazon Web Services SDKs,
-        including how to download and install them, see [Tools for Amazon Web
-        Services](http://aws.amazon.com/tools/).
+        Amazon Web Services provides SDKs that consist of libraries and
+        sample code for various programming languages and platforms (Java,
+        Rust, Python, Ruby, .Net, macOS, Android, etc.). The SDKs provide a
+        convenient way to create programmatic access to KMS and other Amazon
+        Web Services services. For example, the SDKs take care of tasks such
+        as signing requests (see below), managing errors, and retrying
+        requests automatically. For more information about the Amazon Web
+        Services SDKs, including how to download and install them, see
+        [Tools for Amazon Web Services](http://aws.amazon.com/tools/).
 
     We recommend that you use the Amazon Web Services SDKs to make
     programmatic API calls to KMS.
@@ -127,19 +128,20 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
     7 and later support these modes.
 
     Note:
-        With current technology, brute force attacks on KMS TLS cipher suite key
-        exchange mechanisms are not feasible. However, cipher suites that use
-        Rivest--Shamir--Adleman (RSA) or Diffie-Hellman (DH) key exchange will
-        be susceptible if large-scale quantum computing becomes practical. [NIST
-        IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf)
+        With current technology, brute force attacks on KMS TLS cipher suite
+        key exchange mechanisms are not feasible. However, cipher suites
+        that use Rivest–Shamir–Adleman (RSA) or Diffie-Hellman (DH) key
+        exchange will be susceptible if large-scale quantum computing
+        becomes practical. [NIST IR
+    8547](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf)
         on the NIST website establishes a timeline to phase out
         quantum-vulnerable algorithms by 2030 and disallow them entirely by
-        2035. If your applications rely on the long-term confidentiality of KMS
-        API traffic, we recommend that you [use post-quantum TLS with
-        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html).
-        For more information about post-quantum cybersecurity, see [Post-Quantum
-        Cybersecurity
-        Resources](https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/)
+    2035. If your applications rely on the long-term confidentiality of
+        KMS API traffic, we recommend that you [use post-quantum TLS with
+    KMS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html).
+        For more information about post-quantum cybersecurity, see
+        [Post-Quantum Cybersecurity
+    Resources](https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/)
         on the National Security Agency (NSA) website.
 
     **Signing Requests**
@@ -171,19 +173,17 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
     following:
 
     - [Amazon Web Services Security
-      Credentials](https://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html) -
-      This topic provides general information about the types of credentials
-      used to access Amazon Web Services.
-
+    Credentials](https://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html)
+    - This topic provides general information about the types of
+      credentials used to access Amazon Web Services.
     - [Temporary Security
-      Credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html) -
-      This section of the *IAM User Guide* describes how to create and use
+    Credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html)
+    - This section of the *IAM User Guide* describes how to create and use
       temporary security credentials.
-
     - [Signature Version 4 Signing
-      Process](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html) -
-      This set of topics walks you through the process of signing a request
-      using an access key ID and a secret access key.
+    Process](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html)
+    - This set of topics walks you through the process of signing a
+      request using an access key ID and a secret access key.
 
     **Commonly Used API Operations**
 
@@ -193,11 +193,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
     policies, by using the console.
 
     - Encrypt
-
     - Decrypt
-
     - GenerateDataKey
-
     - GenerateDataKeyWithoutPlaintext
     """
 
@@ -384,13 +381,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations**
 
         - CreateCustomKeyStore
-
         - DeleteCustomKeyStore
-
         - DescribeCustomKeyStores
-
         - DisconnectCustomKeyStore
-
         - UpdateCustomKeyStore
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -439,10 +432,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         Creates a friendly name for a KMS key.
 
         Note:
-            Adding, deleting, or updating an alias can allow or deny permission to
-            the KMS key. For details, see [ABAC for
-            KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-            the *Key Management Service Developer Guide*.
+            Adding, deleting, or updating an alias can allow or deny permission
+            to the KMS key. For details, see [ABAC for
+        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+            in the *Key Management Service Developer Guide*.
 
         You can use an alias to identify a KMS key in the KMS console, in the
         DescribeKey operation and in [cryptographic
@@ -476,10 +469,11 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         **Required permissions**
 
-        - [kms:CreateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:CreateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           on the alias (IAM policy).
-
-        - [kms:CreateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:CreateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           on the KMS key (key policy).
 
         For details, see [Controlling access to
@@ -489,9 +483,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - DeleteAlias
-
         - ListAliases
-
         - UpdateAlias
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -574,9 +566,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           stores. If you include it, set it to the default value,
           `AWS_CLOUDHSM`. For help with failures, see [Troubleshooting an
           CloudHSM key
-          store](https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html)
+        store](https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html)
           in the *Key Management Service Developer Guide*.
-
         - To create an external key store, specify the `CustomKeyStoreName` and
           a `CustomKeyStoreType` of `EXTERNAL_KEY_STORE`. Also, specify values
           for `XksProxyConnectivity`, `XksProxyAuthenticationCredential`,
@@ -584,7 +575,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           `XksProxyConnectivity` value is `VPC_ENDPOINT_SERVICE`, specify the
           `XksProxyVpcEndpointServiceName` parameter. For help with failures,
           see [Troubleshooting an external key
-          store](https://docs.aws.amazon.com/kms/latest/developerguide/xks-troubleshooting.html)
+        store](https://docs.aws.amazon.com/kms/latest/developerguide/xks-troubleshooting.html)
           in the *Key Management Service Developer Guide*.
 
         Note:
@@ -594,11 +585,12 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             external key store. For details, see your external key manager
             documentation.
 
-            When creating an external key store in the KMS console, you can upload a
-            JSON-based proxy configuration file with the desired values. You cannot
-            use a proxy configuration with the `CreateCustomKeyStore` operation.
-            However, you can use the values in the file to help you determine the
-            correct values for the `CreateCustomKeyStore` parameters.
+            When creating an external key store in the KMS console, you can
+            upload a JSON-based proxy configuration file with the desired
+            values. You cannot use a proxy configuration with the
+            `CreateCustomKeyStore` operation. However, you can use the values in
+            the file to help you determine the correct values for the
+            `CreateCustomKeyStore` parameters.
 
         When the operation completes successfully, it returns the ID of the new
         custom key store. Before you can use your new custom key store, you need
@@ -619,13 +611,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - ConnectCustomKeyStore
-
         - DeleteCustomKeyStore
-
         - DescribeCustomKeyStores
-
         - DisconnectCustomKeyStore
-
         - UpdateCustomKeyStore
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -690,7 +678,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         For detailed information about grants, including grant terminology, see
         [Grants in
         KMS](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html)
-        in the Key Management Service Developer Guide . For examples of creating
+        in the
+
+        **Key Management Service Developer Guide** . For examples of creating
         grants in several programming languages, see [Use CreateGrant with an
         Amazon Web Services SDK or
         CLI](https://docs.aws.amazon.com/kms/latest/developerguide/example_kms_CreateGrant_section.html).
@@ -706,8 +696,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           However, to use the permissions in the grant immediately, use the
           `GrantToken` that `CreateGrant` returns. For details, see [Using a
           grant
-          token](https://docs.aws.amazon.com/kms/latest/developerguide/using-grant-token.html)
-          in the Key Management Service Developer Guide .
+        token](https://docs.aws.amazon.com/kms/latest/developerguide/using-grant-token.html)
+          in the **Key Management Service Developer Guide** .
 
         - The `CreateGrant` operation also returns a `GrantId`. You can use the
           `GrantId` and a key identifier to identify the grant in the
@@ -730,11 +720,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - ListGrants
-
         - ListRetirableGrants
-
         - RetireGrant
-
         - RevokeGrant
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -798,8 +785,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         Note:
             KMS has replaced the term *customer master key (CMK)* with *Key
-            Management Service key* and *KMS key*. The concept has not changed. To
-            prevent breaking changes, KMS is keeping some variations of this term.
+            Management Service key* and *KMS key*. The concept has not changed.
+            To prevent breaking changes, KMS is keeping some variations of this
+            term.
 
         To create different types of KMS keys, use the following guidance:
 
@@ -848,7 +836,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             messages, or derive shared secrets (you must choose one key usage
             type). For information about asymmetric KMS keys, see [Asymmetric
             KMS
-            keys](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html)
+        keys](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html)
             in the *Key Management Service Developer Guide*.
 
         HMAC KMS key
@@ -888,7 +876,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             a different Amazon Web Services Region without re-encrypting the
             data or making a cross-Region call. For more information about
             multi-Region keys, see [Multi-Region keys in
-            KMS](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
+        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
             in the *Key Management Service Developer Guide*.
 
         Imported key material
@@ -900,8 +888,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             token. Use the wrapping public key to encrypt your key material.
             Then, use ImportKeyMaterial with your import token to import the key
             material. For step-by-step instructions, see [Importing Key
-            Material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html)
-            in the Key Management Service Developer Guide .
+        Material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html)
+            in the **Key Management Service Developer Guide** .
 
             You can import key material into KMS keys of all supported KMS key
             types: symmetric encryption KMS keys, HMAC KMS keys, asymmetric
@@ -914,16 +902,16 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             the `MultiRegion` parameter with a value of `True`. To create
             replicas of the multi-Region primary key, use the ReplicateKey
             operation. For instructions, see [Importing key material step
-            1](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-create-cmk.html).
+        1](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-create-cmk.html).
             For more information about multi-Region keys, see [Multi-Region keys
             in
-            KMS](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
+        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
             in the *Key Management Service Developer Guide*.
 
         Custom key store
 
         :   A [custom key
-            store](https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html)
+        store](https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html)
             lets you protect your Amazon Web Services resources using keys in a
             backing key store that you own and manage. When you request a
             cryptographic operation with a KMS key in a custom key store, the
@@ -931,9 +919,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             cryptographic keys.
 
             KMS supports [CloudHSM key
-            stores](https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html)
+        stores](https://docs.aws.amazon.com/kms/latest/developerguide/keystore-cloudhsm.html)
             backed by an CloudHSM cluster and [external key
-            stores](https://docs.aws.amazon.com/kms/latest/developerguide/keystore-external.html)
+        stores](https://docs.aws.amazon.com/kms/latest/developerguide/keystore-external.html)
             backed by an external key manager outside of Amazon Web Services.
             When you create a KMS key in an CloudHSM key store, KMS generates an
             encryption key in the CloudHSM cluster and associates it with the
@@ -941,9 +929,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             specify an existing encryption key in the external key manager.
 
             Note:
-            Some external key managers provide a simpler method for creating a
-            KMS key in an external key store. For details, see your external key
-            manager documentation.
+                Some external key managers provide a simpler method for creating
+                a KMS key in an external key store. For details, see your
+                external key manager documentation.
+
             Before you create a KMS key in a custom key store, the
             `ConnectionState` of the key store must be `CONNECTED`. To connect
             the custom key store, use the ConnectCustomKeyStore operation. To
@@ -957,21 +946,21 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             type is supported in a custom key store.
 
             To create a KMS key in an [CloudHSM key
-            store](https://docs.aws.amazon.com/kms/latest/developerguide/create-cmk-keystore.html),
+        store](https://docs.aws.amazon.com/kms/latest/developerguide/create-cmk-keystore.html),
             use the `Origin` parameter with a value of `AWS_CLOUDHSM`. The
             CloudHSM cluster that is associated with the custom key store must
             have at least two active HSMs in different Availability Zones in the
             Amazon Web Services Region.
 
             To create a KMS key in an [external key
-            store](https://docs.aws.amazon.com/kms/latest/developerguide/create-xks-keys.html),
+        store](https://docs.aws.amazon.com/kms/latest/developerguide/create-xks-keys.html),
             use the `Origin` parameter with a value of `EXTERNAL_KEY_STORE` and
             an `XksKeyId` parameter that identifies an existing external key.
 
             Note:
-            Some external key managers provide a simpler method for creating a
-            KMS key in an external key store. For details, see your external key
-            manager documentation.
+                Some external key managers provide a simpler method for creating
+                a KMS key in an external key store. For details, see your
+                external key manager documentation.
 
         **Cross-account use**: No. You cannot use this operation to create a KMS
         key in a different Amazon Web Services account.
@@ -988,9 +977,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - DescribeKey
-
         - ListKeys
-
         - ScheduleKeyDeletion
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1053,13 +1040,14 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         to derive multiple keys and nonces.
 
         Warning:
-            `Decapsulate` returns an `InvalidCiphertextException` when the length of
-            the `SharedSecretCiphertextBlob` is inconsistent with the ML-KEM key
-            spec. In all other cases, `Decapsulate` returns a 32-byte pseudo-random
-            value. This is true even when the `SharedSecretCiphertextBlob` was
-            created using a different ML-KEM key or altered from its original value.
-            This behavior is a security feature called *implicit rejection* that
-            helps protect against chosen-ciphertext attacks.
+            `Decapsulate` returns an `InvalidCiphertextException` when the
+            length of the `SharedSecretCiphertextBlob` is inconsistent with the
+            ML-KEM key spec. In all other cases, `Decapsulate` returns a 32-byte
+            pseudo-random value. This is true even when the
+            `SharedSecretCiphertextBlob` was created using a different ML-KEM
+            key or altered from its original value. This behavior is a security
+            feature called *implicit rejection* that helps protect against
+            chosen-ciphertext attacks.
 
             Because a response does not indicate that the ciphertext and key are
             valid, confirm the two parties derived the same shared secret before
@@ -1081,11 +1069,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Encapsulate
-
         - CreateKey
-
         - GetPublicKey
-
         - DescribeKey
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1135,13 +1120,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         following operations:
 
         - Encrypt
-
         - GenerateDataKey
-
         - GenerateDataKeyPair
-
         - GenerateDataKeyWithoutPlaintext
-
         - GenerateDataKeyPairWithoutPlaintext
 
         You can use this operation to decrypt ciphertext that was encrypted
@@ -1224,11 +1205,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Encrypt
-
         - GenerateDataKey
-
         - GenerateDataKeyPair
-
         - ReEncrypt
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1277,10 +1255,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         Deletes the specified alias.
 
         Note:
-            Adding, deleting, or updating an alias can allow or deny permission to
-            the KMS key. For details, see [ABAC for
-            KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-            the *Key Management Service Developer Guide*.
+            Adding, deleting, or updating an alias can allow or deny permission
+            to the KMS key. For details, see [ABAC for
+        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+            in the *Key Management Service Developer Guide*.
 
         Because an alias is not a property of a KMS key, you can delete and
         change the aliases of a KMS key without affecting the KMS key. Also,
@@ -1297,10 +1275,11 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         **Required permissions**
 
-        - [kms:DeleteAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:DeleteAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           on the alias (IAM policy).
-
-        - [kms:DeleteAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:DeleteAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           on the KMS key (key policy).
 
         For details, see [Controlling access to
@@ -1310,9 +1289,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateAlias
-
         - ListAliases
-
         - UpdateAlias
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1409,13 +1386,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - ConnectCustomKeyStore
-
         - CreateCustomKeyStore
-
         - DescribeCustomKeyStores
-
         - DisconnectCustomKeyStore
-
         - UpdateCustomKeyStore
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1470,16 +1443,14 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         in the *Key Management Service Developer Guide*.
 
         When the specified KMS key is in the `PendingDeletion` state, this
-        operation does not change the KMS key's state. Otherwise, it changes
-        the KMS key's state to `PendingImport`.
+        operation does not change the KMS key's state. Otherwise, it changes the
+        KMS key's state to `PendingImport`.
 
         **Considerations for multi-Region symmetric encryption keys**
 
         - When you delete the key material of a primary Region key that is in
           `PENDING_ROTATION` or `PENDING_MULTI_REGION_IMPORT_AND_ROTATION`state,
-          you'll also be deleting the key materials for the replica Region
-          keys.
-
+          you'll also be deleting the key materials for the replica Region keys.
         - If you delete any key material of a replica Region key, the primary
           Region key and other replica Region keys remain unchanged.
 
@@ -1498,9 +1469,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - GetParametersForImport
-
         - ListKeyRotations
-
         - ImportKeyMaterial
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1568,41 +1537,41 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         The following workflow demonstrates how to establish key agreement over
         an insecure communication channel using DeriveSharedSecret.
 
-        1.  **Alice** calls CreateKey to create an asymmetric KMS key pair with
-            a `KeyUsage` value of `KEY_AGREEMENT`.
+        1. **Alice** calls CreateKey to create an asymmetric KMS key pair with a
+           `KeyUsage` value of `KEY_AGREEMENT`.
 
-            The asymmetric KMS key must use a NIST-standard elliptic curve (ECC)
-            or SM2 (China Regions only) key spec.
+           The asymmetric KMS key must use a NIST-standard elliptic curve (ECC)
+           or SM2 (China Regions only) key spec.
 
-        2.  **Bob** creates an elliptic curve key pair.
+        2. **Bob** creates an elliptic curve key pair.
 
-            Bob can call CreateKey to create an asymmetric KMS key pair or
-            generate a key pair outside of KMS. Bob's key pair must use the
-            same NIST-standard elliptic curve (ECC) or SM2 (China Regions ony)
-            curve as Alice.
+           Bob can call CreateKey to create an asymmetric KMS key pair or
+           generate a key pair outside of KMS. Bob's key pair must use the same
+           NIST-standard elliptic curve (ECC) or SM2 (China Regions ony) curve
+           as Alice.
 
-        3.  Alice and Bob **exchange their public keys** through an insecure
-            communication channel (like the internet).
+        3. Alice and Bob **exchange their public keys** through an insecure
+           communication channel (like the internet).
 
-            Use GetPublicKey to download the public key of your asymmetric KMS
-            key pair.
+           Use GetPublicKey to download the public key of your asymmetric KMS
+           key pair.
 
-            Note:
-            KMS strongly recommends verifying that the public key you receive
-            came from the expected party before using it to derive a shared
-            secret.
+           Note:
+               KMS strongly recommends verifying that the public key you receive
+               came from the expected party before using it to derive a shared
+               secret.
 
-        4.  **Alice** calls DeriveSharedSecret.
+        4. **Alice** calls DeriveSharedSecret.
 
-            KMS uses the private key from the KMS key pair generated in **Step
-            1**, Bob's public key, and the Elliptic Curve Cryptography Cofactor
-            Diffie-Hellman Primitive to derive the shared secret. The private
-            key in your KMS key pair never leaves KMS unencrypted.
-            DeriveSharedSecret returns the raw shared secret.
+           KMS uses the private key from the KMS key pair generated in **Step
+           1**, Bob's public key, and the Elliptic Curve Cryptography Cofactor
+           Diffie-Hellman Primitive to derive the shared secret. The private key
+           in your KMS key pair never leaves KMS unencrypted. DeriveSharedSecret
+           returns the raw shared secret.
 
-        5.  **Bob** uses the Elliptic Curve Cryptography Cofactor Diffie-Hellman
-            Primitive to calculate the same raw secret using his private key and
-            Alice's public key.
+        5. **Bob** uses the Elliptic Curve Cryptography Cofactor Diffie-Hellman
+           Primitive to calculate the same raw secret using his private key and
+           Alice's public key.
 
         To derive a shared secret you must provide a key agreement algorithm,
         the private key of the caller's asymmetric NIST-standard elliptic curve
@@ -1628,9 +1597,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateKey
-
         - GetPublicKey
-
         - DescribeKey
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1726,13 +1693,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - ConnectCustomKeyStore
-
         - CreateCustomKeyStore
-
         - DeleteCustomKeyStore
-
         - DisconnectCustomKeyStore
-
         - UpdateCustomKeyStore
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1873,16 +1836,13 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         - Aliases associated with the KMS key. To get this information, use
           ListAliases.
-
         - Whether automatic key rotation is enabled on the KMS key. To get this
           information, use GetKeyRotationStatus. Also, some key states prevent a
           KMS key from being automatically rotated. For details, see [How key
           rotation
-          works](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html#rotate-keys-how-it-works)
+        works](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html#rotate-keys-how-it-works)
           in the *Key Management Service Developer Guide*.
-
         - Tags on the KMS key. To get this information, use ListResourceTags.
-
         - Key policies and grants on the KMS key. To get this information, use
           GetKeyPolicy and ListGrants.
 
@@ -1903,17 +1863,11 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - GetKeyPolicy
-
         - GetKeyRotationStatus
-
         - ListAliases
-
         - ListGrants
-
         - ListKeys
-
         - ListResourceTags
-
         - ListRetirableGrants
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -1967,7 +1921,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         state. For more information about how key state affects the use of a KMS
         key, see [Key states of KMS
         keys](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html)
-        in the Key Management Service Developer Guide .
+        in the
+
+        **Key Management Service Developer Guide** .
 
         **Cross-account use**: No. You cannot perform this operation on a KMS
         key in a different Amazon Web Services account.
@@ -2050,9 +2006,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         varies.
 
         Note:
-            In May 2022, KMS changed the rotation schedule for Amazon Web Services
-            managed keys from every three years to every year. For details, see
-            EnableKeyRotation.
+            In May 2022, KMS changed the rotation schedule for Amazon Web
+            Services managed keys from every three years to every year. For
+            details, see EnableKeyRotation.
 
         The KMS key that you use for this operation must be in a compatible key
         state. For details, see [Key states of KMS
@@ -2069,11 +2025,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - EnableKeyRotation
-
         - GetKeyRotationStatus
-
         - ListKeyRotations
-
         - RotateKeyOnDemand
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -2139,7 +2092,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             While a custom key store is disconnected, all attempts to create KMS
             keys in the custom key store or to use existing KMS keys in
             [cryptographic
-            operations](https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html#cryptographic-operations)
+        operations](https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html#cryptographic-operations)
             will fail. This action can prevent users from storing and accessing
             sensitive data.
 
@@ -2160,13 +2113,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - ConnectCustomKeyStore
-
         - CreateCustomKeyStore
-
         - DeleteCustomKeyStore
-
         - DescribeCustomKeyStores
-
         - UpdateCustomKeyStore
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -2317,15 +2266,17 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         is managed by the Amazon Web Services service that owns the key.
 
         Note:
-            In May 2022, KMS changed the rotation schedule for Amazon Web Services
-            managed keys from every three years (approximately 1,095 days) to every
-            year (approximately 365 days).
+            In May 2022, KMS changed the rotation schedule for Amazon Web
+            Services managed keys from every three years (approximately 1,095
+            days) to every year (approximately 365 days).
 
-            New Amazon Web Services managed keys are automatically rotated one year
-            after they are created, and approximately every year thereafter.
+            New Amazon Web Services managed keys are automatically rotated one
+            year after they are created, and approximately every year
+            thereafter.
 
-            Existing Amazon Web Services managed keys are automatically rotated one
-            year after their most recent rotation, and every year thereafter.
+            Existing Amazon Web Services managed keys are automatically rotated
+            one year after their most recent rotation, and every year
+            thereafter.
 
         The KMS key that you use for this operation must be in a compatible key
         state. For details, see [Key states of KMS
@@ -2350,9 +2301,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         - RotateKeyOnDemand
 
           Note:
-            You can perform on-demand (RotateKeyOnDemand) rotation of the key
-            material in customer managed KMS keys, regardless of whether or not
-            automatic key rotation is enabled.
+              You can perform on-demand (RotateKeyOnDemand) rotation of the key
+              material in customer managed KMS keys, regardless of whether or
+              not automatic key rotation is enabled.
 
         **Eventual consistency**: The KMS API follows an eventual consistency
         model. For more information, see [KMS eventual
@@ -2427,13 +2378,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Decapsulate
-
         - DeriveSharedSecret
-
         - CreateKey
-
         - GetPublicKey
-
         - DescribeKey
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -2502,17 +2449,19 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         spec.
 
         Warning:
-            When you use an asymmetric KMS key to encrypt or reencrypt data, be sure
-            to record the KMS key and encryption algorithm that you choose. You will
-            be required to provide the same KMS key and encryption algorithm when
-            you decrypt the data. If the KMS key and algorithm do not match the
-            values used to encrypt the data, the decrypt operation fails.
+            When you use an asymmetric KMS key to encrypt or reencrypt data, be
+            sure to record the KMS key and encryption algorithm that you choose.
+            You will be required to provide the same KMS key and encryption
+            algorithm when you decrypt the data. If the KMS key and algorithm do
+            not match the values used to encrypt the data, the decrypt operation
+            fails.
 
-            You are not required to supply the key ID and encryption algorithm when
-            you decrypt with symmetric encryption KMS keys because KMS stores this
-            information in the ciphertext blob. KMS cannot store metadata in
-            ciphertext generated with asymmetric keys. The standard format for
-            asymmetric key ciphertext does not include configurable fields.
+            You are not required to supply the key ID and encryption algorithm
+            when you decrypt with symmetric encryption KMS keys because KMS
+            stores this information in the ciphertext blob. KMS cannot store
+            metadata in ciphertext generated with asymmetric keys. The standard
+            format for asymmetric key ciphertext does not include configurable
+            fields.
 
         The maximum size of the data that you can encrypt varies with the type
         of KMS key and the encryption algorithm that you choose.
@@ -2524,19 +2473,16 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         - `RSA_2048`
 
           - `RSAES_OAEP_SHA_1`: 214 bytes
-
           - `RSAES_OAEP_SHA_256`: 190 bytes
 
         - `RSA_3072`
 
           - `RSAES_OAEP_SHA_1`: 342 bytes
-
           - `RSAES_OAEP_SHA_256`: 318 bytes
 
         - `RSA_4096`
 
           - `RSAES_OAEP_SHA_1`: 470 bytes
-
           - `RSAES_OAEP_SHA_256`: 446 bytes
 
         - `SM2PKE`: 1024 bytes (China Regions only)
@@ -2557,9 +2503,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Decrypt
-
         - GenerateDataKey
-
         - GenerateDataKeyPair
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -2678,22 +2622,19 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         To encrypt data outside of KMS:
 
-        1.  Use the `GenerateDataKey` operation to get a data key.
-
-        2.  Use the plaintext data key (in the `Plaintext` field of the
-            response) to encrypt your data outside of KMS. Then erase the
-            plaintext data key from memory.
-
-        3.  Store the encrypted data key (in the `CiphertextBlob` field of the
-            response) with the encrypted data.
+        1. Use the `GenerateDataKey` operation to get a data key.
+        2. Use the plaintext data key (in the `Plaintext` field of the response)
+           to encrypt your data outside of KMS. Then erase the plaintext data
+           key from memory.
+        3. Store the encrypted data key (in the `CiphertextBlob` field of the
+           response) with the encrypted data.
 
         To decrypt data outside of KMS:
 
-        1.  Use the Decrypt operation to decrypt the encrypted data key. The
-            operation returns a plaintext copy of the data key.
-
-        2.  Use the plaintext data key to decrypt data outside of KMS, then
-            erase the plaintext data key from memory.
+        1. Use the Decrypt operation to decrypt the encrypted data key. The
+           operation returns a plaintext copy of the data key.
+        2. Use the plaintext data key to decrypt data outside of KMS, then erase
+           the plaintext data key from memory.
 
         **Cross-account use**: Yes. To perform this operation with a KMS key in
         a different Amazon Web Services account, specify the key ARN or alias
@@ -2706,13 +2647,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Decrypt
-
         - Encrypt
-
         - GenerateDataKeyPair
-
         - GenerateDataKeyPairWithoutPlaintext
-
         - GenerateDataKeyWithoutPlaintext
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -2803,9 +2740,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         5958](https://tools.ietf.org/html/rfc5958).
 
         Note:
-            For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains
-            the private key in seed format. As a result, the length of the private
-            key is the same for all ML-KEM key pair specs.
+            For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
+            contains the private key in seed format. As a result, the length of
+            the private key is the same for all ML-KEM key pair specs.
 
         `GenerateDataKeyPair` also supports [Amazon Web Services Nitro
         Enclaves](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitro-enclave.html),
@@ -2851,13 +2788,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Decrypt
-
         - Encrypt
-
         - GenerateDataKey
-
         - GenerateDataKeyPairWithoutPlaintext
-
         - GenerateDataKeyWithoutPlaintext
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -2936,9 +2869,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         5280](https://tools.ietf.org/html/rfc5280).
 
         Note:
-            For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo contains
-            the private key in seed format. As a result, the length of the private
-            key is the same for all ML-KEM key pair specs.
+            For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
+            contains the private key in seed format. As a result, the length of
+            the private key is the same for all ML-KEM key pair specs.
 
         You can use an optional encryption context to add additional security to
         the encryption operation. If you specify an `EncryptionContext`, you
@@ -2965,13 +2898,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Decrypt
-
         - Encrypt
-
         - GenerateDataKey
-
         - GenerateDataKeyPair
-
         - GenerateDataKeyWithoutPlaintext
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -3087,13 +3016,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Decrypt
-
         - Encrypt
-
         - GenerateDataKey
-
         - GenerateDataKeyPair
-
         - GenerateDataKeyPairWithoutPlaintext
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -3155,7 +3080,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         functions. This operation is part of KMS support for HMAC KMS keys. For
         details, see [HMAC keys in
         KMS](https://docs.aws.amazon.com/kms/latest/developerguide/hmac.html) in
-        the Key Management Service Developer Guide .
+        the **Key Management Service Developer Guide** .
 
         Note:
             Best practices recommend that you limit the time during which any
@@ -3316,12 +3241,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           used for a successful cryptographic operation since the
           `TrackingStartDate`. The response includes the operation type,
           timestamp, and associated CloudTrail event ID.
-
         - If the `KeyLastUsage` response element is *empty* and
           `KeyCreationDate` is on or after `TrackingStartDate`, the key has not
           been used for a successful cryptographic operation since it was
           created.
-
         - If the `KeyLastUsage` response element is *empty* and
           `KeyCreationDate` is before `TrackingStartDate`, there is no record of
           the key being used for a successful cryptographic operation since the
@@ -3339,14 +3262,14 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         respective key owner's account.
 
         Note:
-            Do not use `GetKeyLastUsage` as the sole indicator when scheduling a key
-            for deletion. Instead, first [disable the
-            key](https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html)
-            and monitor CloudTrail for `DisabledException` entries, as there could
-            be infrequent workflows that are dependent on the key. By looking for
-            this exception, you can identify potential dependencies and workload
-            failures before they occur. CloudTrail remains the authoritative source
-            for all API calls made to your key.
+            Do not use `GetKeyLastUsage` as the sole indicator when scheduling a
+            key for deletion. Instead, first [disable the
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html)
+            and monitor CloudTrail for `DisabledException` entries, as there
+            could be infrequent workflows that are dependent on the key. By
+            looking for this exception, you can identify potential dependencies
+            and workload failures before they occur. CloudTrail remains the
+            authoritative source for all API calls made to your key.
 
         **Cross-account use**: No. You cannot perform this operation on a KMS
         key in a different Amazon Web Services account.
@@ -3358,9 +3281,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - DescribeKey
-
         - DisableKey
-
         - ScheduleKeyDeletion
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -3519,9 +3440,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         rotations.
 
         Note:
-            In May 2022, KMS changed the rotation schedule for Amazon Web Services
-            managed keys from every three years to every year. For details, see
-            EnableKeyRotation.
+            In May 2022, KMS changed the rotation schedule for Amazon Web
+            Services managed keys from every three years to every year. For
+            details, see EnableKeyRotation.
 
         The KMS key that you use for this operation must be in a compatible key
         state. For details, see [Key states of KMS
@@ -3535,7 +3456,6 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           year, KMS rotates it immediately, and every year thereafter. If it's
           been less than a year since the key material in the re-enabled KMS key
           was rotated, the KMS key resumes its prior rotation schedule.
-
         - Pending deletion: While a KMS key is pending deletion, its key
           rotation status is `false` and KMS does not rotate the key material.
           If you cancel the deletion, the original key rotation status returns
@@ -3552,11 +3472,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - DisableKeyRotation
-
         - EnableKeyRotation
-
         - ListKeyRotations
-
         - RotateKeyOnDemand
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -3618,8 +3535,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         key, HMAC KMS key, asymmetric encryption KMS key, or asymmetric signing
         KMS key. You can also import key material into a [multi-Region
         key](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
-        of any supported type. However, you can't import key material into a
-        KMS key in a [custom key
+        of any supported type. However, you can't import key material into a KMS
+        key in a [custom key
         store](https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html).
         You can also use `GetParametersForImport` to get a public key and import
         token to [reimport the original key
@@ -3650,10 +3567,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         - The key ID of the KMS key for which you are importing the key
           material.
-
         - The key spec of the public key (\"wrapping key\") that you will use to
           encrypt your key material during import.
-
         - The wrapping algorithm that you will use with the public key to
           encrypt your key material.
 
@@ -3675,7 +3590,6 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - ImportKeyMaterial
-
         - DeleteImportedKeyMaterial
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -3742,18 +3656,19 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         returns important information about the public key in the response,
         including:
 
-        - [KeySpec](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-KeySpec):
+        -
+        [KeySpec](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-KeySpec):
           The type of key material in the public key, such as `RSA_4096` or
           `ECC_NIST_P521`.
-
-        - [KeyUsage](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-KeyUsage):
+        -
+        [KeyUsage](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-KeyUsage):
           Whether the key is used for encryption, signing, or deriving a shared
           secret.
-
-        - [EncryptionAlgorithms](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-EncryptionAlgorithms),
-          [KeyAgreementAlgorithms](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-KeyAgreementAlgorithms),
+        -
+        [EncryptionAlgorithms](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-EncryptionAlgorithms),
+        [KeyAgreementAlgorithms](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-KeyAgreementAlgorithms),
           or
-          [SigningAlgorithms](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-SigningAlgorithms):
+        [SigningAlgorithms](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html#KMS-GetPublicKey-response-SigningAlgorithms):
           A list of the encryption algorithms, key agreement algorithms, or
           signing algorithms for the key.
 
@@ -3850,17 +3765,16 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         Region keys. You cannot directly import new key material into the
         replica Region keys.
 
-        To import new key material for a multi-Region symmetric key, you'll need
+        To import new key material for a multi-Region symmetric key, you’ll need
         to complete the following:
 
-        1.  Call `ImportKeyMaterial` on the primary Region key with the
-            `ImportType`set to `NEW_KEY_MATERIAL`.
-
-        2.  Call `ImportKeyMaterial` on the replica Region key with the
-            `ImportType` set to `EXISTING_KEY_MATERIAL` using the same key
-            material imported to the primary Region key. You must do this for
-            every replica Region key before you can perform the
-            RotateKeyOnDemand operation on the primary Region key.
+        1. Call `ImportKeyMaterial` on the primary Region key with the
+           `ImportType`set to `NEW_KEY_MATERIAL`.
+        2. Call `ImportKeyMaterial` on the replica Region key with the
+           `ImportType` set to `EXISTING_KEY_MATERIAL` using the same key
+           material imported to the primary Region key. You must do this for
+           every replica Region key before you can perform the RotateKeyOnDemand
+           operation on the primary Region key.
 
         After you import key material, you can [reimport the same key
         material](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-import-key-material.html#reimport-key-material)
@@ -3889,10 +3803,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           symmetric encryption KMS key, HMAC KMS key, asymmetric encryption KMS
           key, asymmetric key agreement key, or asymmetric signing KMS key. You
           can also import key material into a [multi-Region
-          key](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
           of any supported type. However, you can't import key material into a
           KMS key in a [custom key
-          store](https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html).
+        store](https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html).
 
         - Call the GetParametersForImport operation to get a public key and
           import token set for importing key material.
@@ -3908,7 +3822,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           key material. Its `Origin` must be `EXTERNAL` and its `KeyState` must
           be `PendingImport` or `Enabled`. You cannot perform this operation on
           a KMS key in a [custom key
-          store](https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html),
+        store](https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html),
           or on a KMS key in a different Amazon Web Services account. To get the
           `Origin` and `KeyState` of a KMS key, call DescribeKey.
 
@@ -3919,7 +3833,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         - Whether the key material expires (`ExpirationModel`) and, if so, when
           (`ValidTo`). For help with this choice, see [Setting an expiration
-          time](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-import-key-material.html#importing-keys-expiration)
+        time](https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-import-key-material.html#importing-keys-expiration)
           in the *Key Management Service Developer Guide*.
 
           If you set an expiration date, KMS deletes the key material from the
@@ -3959,11 +3873,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - DeleteImportedKeyMaterial
-
         - GetParametersForImport
-
         - ListKeyRotations
-
         - RotateKeyOnDemand
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -4020,7 +3931,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         associated with your customer managed keys, and aliases that Amazon Web
         Services created and associated with Amazon Web Services managed keys in
         your account. You can recognize Amazon Web Services aliases because
-        their names have the format `aws/``<service-name>`{=html}, such as
+        their names have the format `aws/<service-name>`, such as
         `aws/dynamodb`.
 
         The response might also include aliases that have no `TargetKeyId`
@@ -4044,9 +3955,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateAlias
-
         - DeleteAlias
-
         - UpdateAlias
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -4161,25 +4070,28 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         For detailed information about grants, including grant terminology, see
         [Grants in
         KMS](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html)
-        in the Key Management Service Developer Guide . For examples of creating
+        in the
+
+        **Key Management Service Developer Guide** . For examples of creating
         grants in several programming languages, see [Use CreateGrant with an
         Amazon Web Services SDK or
         CLI](https://docs.aws.amazon.com/kms/latest/developerguide/example_kms_CreateGrant_section.html).
 
         Note:
             When a grant is created with the `GranteePrincipal` field, the
-            `ListGrants` response usually contains the user or role designated as
-            the grantee principal in the grant. However, if the grantee principal is
-            an Amazon Web Services service, the `GranteePrincipal` field contains an
-            Amazon Web Services [service
-            principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-services),
-            which might correspond to several different grantee principals, such as
-            an IAM user, IAM role, or Amazon Web Services account.
+            `ListGrants` response usually contains the user or role designated
+            as the grantee principal in the grant. However, if the grantee
+            principal is an Amazon Web Services service, the `GranteePrincipal`
+            field contains an Amazon Web Services [service
+        principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-services),
+            which might correspond to several different grantee principals, such
+            as an IAM user, IAM role, or Amazon Web Services account.
 
-            When a grant is created with the `GranteeServicePrincipal` field, the
-            `ListGrants` response always includes a `GranteeServicePrincipal` that
-            indicates the grantee is actually an Amazon Web Services [service
-            principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-services).
+            When a grant is created with the `GranteeServicePrincipal` field,
+            the `ListGrants` response always includes a
+            `GranteeServicePrincipal` that indicates the grantee is actually an
+            Amazon Web Services [service
+        principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-services).
 
         **Cross-account use**: Yes. To perform this operation on a KMS key in a
         different Amazon Web Services account, specify the key ARN in the value
@@ -4192,11 +4104,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateGrant
-
         - ListRetirableGrants
-
         - RetireGrant
-
         - RevokeGrant
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -4323,8 +4232,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - GetKeyPolicy
-
-        - [PutKeyPolicy](https://docs.aws.amazon.com/kms/latest/APIReference/API_PutKeyPolicy.html)
+        -
+        [PutKeyPolicy](https://docs.aws.amazon.com/kms/latest/APIReference/API_PutKeyPolicy.html)
 
         **Eventual consistency**: The KMS API follows an eventual consistency
         model. For more information, see [KMS eventual
@@ -4452,15 +4361,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - EnableKeyRotation
-
         - DeleteImportedKeyMaterial
-
         - DisableKeyRotation
-
         - GetKeyRotationStatus
-
         - ImportKeyMaterial
-
         - RotateKeyOnDemand
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -4589,12 +4493,11 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         in the *RAM User Guide*.
 
         **Cross-account use**: No. This operation doesn't take a KMS key
-        parameter, so you can't use it to list the KMS keys of a specific
-        Amazon Web Services account. The only KMS keys in other Amazon Web
-        Services accounts that `ListKeys` returns are the ones that other
-        accounts shared with the caller's Amazon Web Services account through
-        RAM. To list them, set the `ResourceOwners` parameter to include
-        `OTHER_ACCOUNTS_VIA_RAM`.
+        parameter, so you can't use it to list the KMS keys of a specific Amazon
+        Web Services account. The only KMS keys in other Amazon Web Services
+        accounts that `ListKeys` returns are the ones that other accounts shared
+        with the caller's Amazon Web Services account through RAM. To list them,
+        set the `ResourceOwners` parameter to include `OTHER_ACCOUNTS_VIA_RAM`.
 
         **Required permissions**:
         [kms:ListKeys](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
@@ -4608,11 +4511,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateKey
-
         - DescribeKey
-
         - ListAliases
-
         - ListResourceTags
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -4742,11 +4642,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateKey
-
         - ReplicateKey
-
         - TagResource
-
         - UntagResource
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -4867,7 +4764,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         For detailed information about grants, including grant terminology, see
         [Grants in
         KMS](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html)
-        in the Key Management Service Developer Guide . For examples of creating
+        in the
+
+        **Key Management Service Developer Guide** . For examples of creating
         grants in several programming languages, see [Use CreateGrant with an
         Amazon Web Services SDK or
         CLI](https://docs.aws.amazon.com/kms/latest/developerguide/example_kms_CreateGrant_section.html).
@@ -4888,10 +4787,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             When listing retirable grants by `RetiringPrincipal`, KMS authorizes
             `ListRetirableGrants` requests by evaluating the caller account's
             kms:ListRetirableGrants permissions. The authorized resource in
-            `ListRetirableGrants` calls is the retiring principal specified in the
-            request. KMS does not evaluate the caller's permissions to verify their
-            access to any KMS keys or grants that might be returned by the
-            `ListRetirableGrants` call.
+            `ListRetirableGrants` calls is the retiring principal specified in
+            the request. KMS does not evaluate the caller's permissions to
+            verify their access to any KMS keys or grants that might be returned
+            by the `ListRetirableGrants` call.
 
             The `RetiringServicePrincipal` filter is only usable by callers in a
             service principal.
@@ -4899,11 +4798,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateGrant
-
         - ListGrants
-
         - RetireGrant
-
         - RevokeGrant
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -5021,15 +4917,15 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         in the *Key Management Service Developer Guide*. For help writing and
         formatting a JSON policy document, see the [IAM JSON Policy
         Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html)
-        in the Identity and Access Management User Guide . For examples of
+        in the **Identity and Access Management User Guide** . For examples of
         adding a key policy in multiple programming languages, see [Use
         PutKeyPolicy with an Amazon Web Services SDK or
         CLI](https://docs.aws.amazon.com/kms/latest/developerguide/example_kms_PutKeyPolicy_section.html)
         in the *Key Management Service Developer Guide*.
 
         A KMS key can also have an `AWS_RAM` key policy, which Resource Access
-        Manager (RAM) manages for KMS keys that you share through RAM. You
-        can't use `PutKeyPolicy` to create, change, or delete the `AWS_RAM` key
+        Manager (RAM) manages for KMS keys that you share through RAM. You can't
+        use `PutKeyPolicy` to create, change, or delete the `AWS_RAM` key
         policy. If you set `PolicyName` to `AWS_RAM`, the request fails with a
         `ValidationException` and the message
         `The AWS_RAM policy can only be managed by the RAM service.` To view the
@@ -5146,18 +5042,19 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           choose must be compatible with the KMS key.
 
           Warning:
-            When you use an asymmetric KMS key to encrypt or reencrypt data, be
-            sure to record the KMS key and encryption algorithm that you choose.
-            You will be required to provide the same KMS key and encryption
-            algorithm when you decrypt the data. If the KMS key and algorithm do
-            not match the values used to encrypt the data, the decrypt operation
-            fails.
+              When you use an asymmetric KMS key to encrypt or reencrypt data,
+              be sure to record the KMS key and encryption algorithm that you
+              choose. You will be required to provide the same KMS key and
+              encryption algorithm when you decrypt the data. If the KMS key and
+              algorithm do not match the values used to encrypt the data, the
+              decrypt operation fails.
 
-            You are not required to supply the key ID and encryption algorithm
-            when you decrypt with symmetric encryption KMS keys because KMS stores
-            this information in the ciphertext blob. KMS cannot store metadata in
-            ciphertext generated with asymmetric keys. The standard format for
-            asymmetric key ciphertext does not include configurable fields.
+              You are not required to supply the key ID and encryption algorithm
+              when you decrypt with symmetric encryption KMS keys because KMS
+              stores this information in the ciphertext blob. KMS cannot store
+              metadata in ciphertext generated with asymmetric keys. The
+              standard format for asymmetric key ciphertext does not include
+              configurable fields.
 
         The KMS key that you use for this operation must be in a compatible key
         state. For details, see [Key states of KMS
@@ -5166,9 +5063,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         Note:
             When using grants with `SourceArn` constraints for `ReEncrypt`
-            operations, the grants on both the source KMS key (for `ReEncryptFrom`)
-            and the destination KMS key (for `ReEncryptTo`) must specify the same
-            `SourceArn` value.
+            operations, the grants on both the source KMS key (for
+            `ReEncryptFrom`) and the destination KMS key (for `ReEncryptTo`)
+            must specify the same `SourceArn` value.
 
         **Cross-account use**: Yes. The source KMS key and destination KMS key
         can be in different Amazon Web Services accounts. Either or both KMS
@@ -5185,14 +5082,15 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         **Required permissions**:
 
-        - [kms:ReEncryptFrom](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:ReEncryptFrom](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           permission on the source KMS key (key policy)
-
-        - [kms:ReEncryptTo](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:ReEncryptTo](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           permission on the destination KMS key (key policy)
 
         To permit reencryption from or to a KMS key, include the
-        `"kms:ReEncrypt*"` permission in your [key
+        `\"kms:ReEncrypt*\"` permission in your [key
         policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html).
         This permission is automatically included in the key policy when you use
         the console to create a KMS key. But you must include it manually when
@@ -5202,11 +5100,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - Decrypt
-
         - Encrypt
-
         - GenerateDataKey
-
         - GenerateDataKeyPair
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -5322,8 +5217,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         Note:
             `ReplicateKey` uses different default values for the `KeyPolicy` and
-            `Tags` parameters than those used in the KMS console. For details, see
-            the parameter descriptions.
+            `Tags` parameters than those used in the KMS console. For details,
+            see the parameter descriptions.
 
         **Cross-account use**: No. You cannot use this operation to create a
         replica key in a different Amazon Web Services account.
@@ -5332,16 +5227,13 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         - `kms:ReplicateKey` on the primary key (in the primary key's Region).
           Include this permission in the primary key's key policy.
-
         - `kms:CreateKey` in an IAM policy in the replica Region.
-
         - To use the `Tags` parameter, `kms:TagResource` in an IAM policy in the
           replica Region.
 
         **Related operations**
 
         - CreateKey
-
         - UpdatePrimaryRegion
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -5402,7 +5294,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         For detailed information about grants, including grant terminology, see
         [Grants in
         KMS](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html)
-        in the Key Management Service Developer Guide . For examples of creating
+        in the
+
+        **Key Management Service Developer Guide** . For examples of creating
         grants in several programming languages, see [Use CreateGrant with an
         Amazon Web Services SDK or
         CLI](https://docs.aws.amazon.com/kms/latest/developerguide/example_kms_CreateGrant_section.html).
@@ -5418,11 +5312,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateGrant
-
         - ListGrants
-
         - ListRetirableGrants
-
         - RevokeGrant
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -5472,19 +5363,23 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         permissions that the grant allows. For more information, see [Retiring
         and revoking
         grants](https://docs.aws.amazon.com/kms/latest/developerguide/grant-delete.html)
-        in the Key Management Service Developer Guide .
+        in the
+
+        **Key Management Service Developer Guide** .
 
         When you create, retire, or revoke a grant, there might be a brief
         delay, usually less than five minutes, until the grant is available
         throughout KMS. This state is known as *eventual consistency*. For
         details, see [Eventual
         consistency](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#terms-eventual-consistency)
-        in the Key Management Service Developer Guide .
+        in the **Key Management Service Developer Guide** .
 
         For detailed information about grants, including grant terminology, see
         [Grants in
         KMS](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html)
-        in the Key Management Service Developer Guide . For examples of creating
+        in the
+
+        **Key Management Service Developer Guide** . For examples of creating
         grants in several programming languages, see [Use CreateGrant with an
         Amazon Web Services SDK or
         CLI](https://docs.aws.amazon.com/kms/latest/developerguide/example_kms_CreateGrant_section.html).
@@ -5500,11 +5395,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateGrant
-
         - ListGrants
-
         - ListRetirableGrants
-
         - RetireGrant
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -5566,8 +5458,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         as scheduled, on April 14, 2024 and every 730 days thereafter.
 
         Note:
-            You can perform on-demand key rotation a **maximum of 25 times** per KMS
-            key. You can use the KMS console to view the number of remaining
+            You can perform on-demand key rotation a **maximum of 25 times** per
+            KMS key. You can use the KMS console to view the number of remaining
             on-demand rotations available for a KMS key.
 
         You can use GetKeyRotationStatus to identify any in progress on-demand
@@ -5618,13 +5510,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - EnableKeyRotation
-
         - DisableKeyRotation
-
         - GetKeyRotationStatus
-
         - ImportKeyMaterial
-
         - ListKeyRotations
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -5682,12 +5570,13 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         it, including all aliases that refer to it.
 
         Warning:
-            Deleting a KMS key is a destructive and potentially dangerous operation.
-            When a KMS key is deleted, all data that was encrypted under the KMS key
-            is unrecoverable. (The only exception is a [multi-Region replica
-            key](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-delete.html),
+            Deleting a KMS key is a destructive and potentially dangerous
+            operation. When a KMS key is deleted, all data that was encrypted
+            under the KMS key is unrecoverable. (The only exception is a
+            [multi-Region replica
+        key](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-delete.html),
             or an [asymmetric or HMAC KMS key with imported key
-            material](https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html#import-delete-key).)
+        material](https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html#import-delete-key).)
             To prevent the use of a KMS key without deleting it, use DisableKey.
 
         You can schedule the deletion of a multi-Region primary key and its
@@ -5737,7 +5626,6 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations**
 
         - CancelKeyDeletion
-
         - DisableKey
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -5805,26 +5693,26 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
           `KeyUsage` value of `SIGN_VERIFY`. To get the `KeyUsage` value of a
           KMS key, use the DescribeKey operation. The caller must have
           `kms:Sign` permission on the KMS key.
-
         - Use the `Message` parameter to specify the message or message digest
           to sign. You can submit messages of up to 4096 bytes. To sign a larger
           message, generate a hash digest of the message, and then provide the
           hash digest in the `Message` parameter. To indicate whether the
           message is a full message, a digest, or an ML-DSA EXTERNAL_MU, use the
           `MessageType` parameter.
-
         - Choose a signing algorithm that is compatible with the KMS key.
 
         Warning:
-            When signing a message, be sure to record the KMS key and the signing
-            algorithm. This information is required to verify the signature.
+            When signing a message, be sure to record the KMS key and the
+            signing algorithm. This information is required to verify the
+            signature.
+
         Note:
             Best practices recommend that you limit the time during which any
             signature is effective. This deters an attack where the actor uses a
             signed message to establish validity repeatedly or long after the
-            message is superseded. Signatures do not include a timestamp, but you
-            can include a timestamp in the signed message to help you detect when
-            its time to refresh the signature.
+            message is superseded. Signatures do not include a timestamp, but
+            you can include a timestamp in the signed message to help you detect
+            when its time to refresh the signature.
 
         To verify the signature that this operation generates, use the Verify
         operation. Or use the GetPublicKey operation to download the public key
@@ -5889,10 +5777,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-mgn-key).
 
         Note:
-            Tagging or untagging a KMS key can allow or deny permission to the KMS
-            key. For details, see [ABAC for
-            KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-            the *Key Management Service Developer Guide*.
+            Tagging or untagging a KMS key can allow or deny permission to the
+            KMS key. For details, see [ABAC for
+        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+            in the *Key Management Service Developer Guide*.
 
         Each tag consists of a tag key and a tag value, both of which are
         case-sensitive strings. The tag value can be an empty (null) string. To
@@ -5935,11 +5823,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations**
 
         - CreateKey
-
         - ListResourceTags
-
         - ReplicateKey
-
         - UntagResource
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -5990,10 +5875,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         To delete a tag, specify the tag key and the KMS key.
 
         Note:
-            Tagging or untagging a KMS key can allow or deny permission to the KMS
-            key. For details, see [ABAC for
-            KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-            the *Key Management Service Developer Guide*.
+            Tagging or untagging a KMS key can allow or deny permission to the
+            KMS key. For details, see [ABAC for
+        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+            in the *Key Management Service Developer Guide*.
 
         When it succeeds, the `UntagResource` operation doesn't return any
         output. Also, if the specified tag key isn't found on the KMS key, it
@@ -6022,11 +5907,8 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations**
 
         - CreateKey
-
         - ListResourceTags
-
         - ReplicateKey
-
         - TagResource
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -6078,10 +5960,10 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         Web Services account and Region.
 
         Note:
-            Adding, deleting, or updating an alias can allow or deny permission to
-            the KMS key. For details, see [ABAC for
-            KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html) in
-            the *Key Management Service Developer Guide*.
+            Adding, deleting, or updating an alias can allow or deny permission
+            to the KMS key. For details, see [ABAC for
+        KMS](https://docs.aws.amazon.com/kms/latest/developerguide/abac.html)
+            in the *Key Management Service Developer Guide*.
 
         The current and new KMS key must be the same type (both symmetric or
         both asymmetric or both HMAC), and they must have the same key usage.
@@ -6109,13 +5991,14 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         **Required permissions**
 
-        - [kms:UpdateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:UpdateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           on the alias (IAM policy).
-
-        - [kms:UpdateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:UpdateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           on the current KMS key (key policy).
-
-        - [kms:UpdateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
+        -
+        [kms:UpdateAlias](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html)
           on the new KMS key (key policy).
 
         For details, see [Controlling access to
@@ -6125,9 +6008,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - CreateAlias
-
         - DeleteAlias
-
         - ListAliases
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -6188,15 +6069,16 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         isolation and control of a key store that you own and manage.
 
         Warning:
-            When updating the properties of an external key store, verify that the
-            updated settings connect your key store, via the external key store
-            proxy, to the same external key manager as the previous settings, or to
-            a backup or snapshot of the external key manager with the same
-            cryptographic keys. If the updated connection settings fail, you can fix
-            them and retry, although an extended delay might disrupt Amazon Web
-            Services services. However, if KMS permanently loses its access to
-            cryptographic keys, ciphertext encrypted under those keys is
-            unrecoverable.
+            When updating the properties of an external key store, verify that
+            the updated settings connect your key store, via the external key
+            store proxy, to the same external key manager as the previous
+            settings, or to a backup or snapshot of the external key manager
+            with the same cryptographic keys. If the updated connection settings
+            fail, you can fix them and retry, although an extended delay might
+            disrupt Amazon Web Services services. However, if KMS permanently
+            loses its access to cryptographic keys, ciphertext encrypted under
+            those keys is unrecoverable.
+
         Note:
             For external key stores:
 
@@ -6204,11 +6086,12 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
             external key store. For details, see your external key manager
             documentation.
 
-            When updating an external key store in the KMS console, you can upload a
-            JSON-based proxy configuration file with the desired values. You cannot
-            upload the proxy configuration file to the `UpdateCustomKeyStore`
-            operation. However, you can use the file to help you determine the
-            correct values for the `UpdateCustomKeyStore` parameters.
+            When updating an external key store in the KMS console, you can
+            upload a JSON-based proxy configuration file with the desired
+            values. You cannot upload the proxy configuration file to the
+            `UpdateCustomKeyStore` operation. However, you can use the file to
+            help you determine the correct values for the `UpdateCustomKeyStore`
+            parameters.
 
         For an CloudHSM key store, you can use this operation to change the
         custom key store friendly name (`NewCustomKeyStoreName`), to tell KMS
@@ -6258,13 +6141,9 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations:**
 
         - ConnectCustomKeyStore
-
         - CreateCustomKeyStore
-
         - DeleteCustomKeyStore
-
         - DescribeCustomKeyStores
-
         - DisconnectCustomKeyStore
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -6329,7 +6208,6 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations**
 
         - CreateKey
-
         - DescribeKey
 
         **Eventual consistency**: The KMS API follows an eventual consistency
@@ -6411,8 +6289,7 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         origin](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-origin),
         and [automatic key
         rotation](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html).
-        It's the only key that can be replicated. You cannot [delete the
-        primary
+        It's the only key that can be replicated. You cannot [delete the primary
         key](https://docs.aws.amazon.com/kms/latest/APIReference/API_ScheduleKeyDeletion.html)
         until all replica keys are deleted.
 
@@ -6450,7 +6327,6 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
 
         - `kms:UpdatePrimaryRegion` on the current primary key (in the primary
           key's Region). Include this permission primary key's key policy.
-
         - `kms:UpdatePrimaryRegion` on the current replica key (in the replica
           key's Region). Include this permission in the replica key's key
           policy.
@@ -6458,7 +6334,6 @@ class AsyncKMSClient(AsyncAwsClient[AsyncKMSConfig]):
         **Related operations**
 
         - CreateKey
-
         - ReplicateKey
 
         **Eventual consistency**: The KMS API follows an eventual consistency

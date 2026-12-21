@@ -5,7 +5,6 @@ from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
 n0 = "com.amazonaws.codepipeline"
 _AKI = "AccessKeyId"
-_s = "smithy.api#sensitive"
 _AI = "AccountId"
 _JI = "JobId"
 _N = "Nonce"

@@ -3,8 +3,6 @@
 from ._private import schemas as _schemas
 from smithy_core._dynamic_models import ModelRegistry
 from smithy_core.exceptions import ModeledError
-from smithy_core.schemas import APIOperation
-from smithy_core.shapes import ShapeID
 
 
 class ServiceError(ModeledError):
@@ -397,8 +395,9 @@ _registry = ModelRegistry(
     ),
     service_error="ServiceError",
 )
+del _schemas, ModelRegistry, ModeledError
 
-_operation_data = {}
+_operation_data: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {}
 _operation_names = (
     "ANALYZE_DOCUMENT",
     "ANALYZE_EXPENSE",
@@ -439,28 +438,209 @@ _operation_names = (
     "UPDATE_BLUEPRINT",
     "UPDATE_PROJECT",
 )
-for _operation_name in _operation_names:
-    globals().pop(_operation_name, None)
 
-__all__ = [name for name in globals() if not name.startswith("_")]
-__all__.extend(_operation_names)
+_model_names: tuple[str, ...] = (
+    "ServiceError",
+    "AccessDeniedException",
+    "Adapter",
+    "AdapterOverview",
+    "AdaptersConfig",
+    "AdapterVersionDatasetConfig",
+    "AdapterVersionEvaluationMetric",
+    "AdapterVersionOverview",
+    "AdapterVersionStatus",
+    "AnalyzeDocumentInput",
+    "AnalyzeDocumentOutput",
+    "AnalyzeExpenseInput",
+    "AnalyzeExpenseOutput",
+    "AnalyzeIDDetections",
+    "AnalyzeIDInput",
+    "AnalyzeIDOutput",
+    "AutoUpdate",
+    "BadDocumentException",
+    "Block",
+    "BlockType",
+    "BlueprintFilter",
+    "BlueprintItem",
+    "BlueprintSummary",
+    "BoundingBox",
+    "BoundingBoxConfiguration",
+    "ConflictException",
+    "ContentClassifier",
+    "CreateAdapterInput",
+    "CreateAdapterOutput",
+    "CreateAdapterVersionInput",
+    "CreateAdapterVersionOutput",
+    "CreateBlueprintInput",
+    "CreateBlueprintOutput",
+    "CreateBlueprintVersionInput",
+    "CreateBlueprintVersionOutput",
+    "CreateProjectInput",
+    "CreateProjectOutput",
+    "CustomConfiguration",
+    "DeleteAdapterInput",
+    "DeleteAdapterOutput",
+    "DeleteAdapterVersionInput",
+    "DeleteAdapterVersionOutput",
+    "DeleteBlueprintInput",
+    "DeleteBlueprintOutput",
+    "DeleteProjectInput",
+    "DeleteProjectOutput",
+    "DetectDocumentTextInput",
+    "DetectDocumentTextOutput",
+    "DetectedSignature",
+    "Document",
+    "DocumentGroup",
+    "DocumentLocation",
+    "DocumentMetadata",
+    "DocumentTooLargeException",
+    "EncryptionConfiguration",
+    "EntityType",
+    "EvaluationMetric",
+    "EventBridgeConfiguration",
+    "ExpenseCurrency",
+    "ExpenseDetection",
+    "ExpenseDocument",
+    "ExpenseField",
+    "ExpenseGroupProperty",
+    "ExpenseType",
+    "Extraction",
+    "ExtractionConfiguration",
+    "ExtractionGranularity",
+    "ExtractionGranularityType",
+    "FeatureType",
+    "FigureCaptionConfiguration",
+    "GenerativeConfiguration",
+    "Geometry",
+    "GetAdapterInput",
+    "GetAdapterOutput",
+    "GetAdapterVersionInput",
+    "GetAdapterVersionOutput",
+    "GetBlueprintInput",
+    "GetBlueprintOutput",
+    "GetDocumentAnalysisInput",
+    "GetDocumentAnalysisOutput",
+    "GetDocumentInsightsInput",
+    "GetDocumentInsightsOutput",
+    "GetDocumentTextDetectionInput",
+    "GetDocumentTextDetectionOutput",
+    "GetExpenseAnalysisInput",
+    "GetExpenseAnalysisOutput",
+    "GetLendingAnalysisInput",
+    "GetLendingAnalysisOutput",
+    "GetLendingAnalysisSummaryInput",
+    "GetLendingAnalysisSummaryOutput",
+    "GetProjectInput",
+    "GetProjectOutput",
+    "HumanLoopActivationOutput",
+    "HumanLoopConfig",
+    "HumanLoopDataAttributes",
+    "HumanLoopQuotaExceededException",
+    "IdempotentParameterMismatchException",
+    "IdentityDocument",
+    "IdentityDocumentField",
+    "InputConfiguration",
+    "InternalServerError",
+    "InvalidJobIdException",
+    "InvalidKMSKeyException",
+    "InvalidParameterException",
+    "InvalidS3ObjectException",
+    "JobStatus",
+    "LendingDetection",
+    "LendingDocument",
+    "LendingField",
+    "LendingResult",
+    "LendingSummary",
+    "LimitExceededException",
+    "LineItemFields",
+    "LineItemGroup",
+    "ListAdaptersInput",
+    "ListAdaptersOutput",
+    "ListAdapterVersionsInput",
+    "ListAdapterVersionsOutput",
+    "ListBlueprintsInput",
+    "ListBlueprintsOutput",
+    "ListProjectsInput",
+    "ListProjectsOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "NormalizedValue",
+    "NotificationChannel",
+    "NotificationConfiguration",
+    "OutputAdditionalFileFormat",
+    "OutputConfig",
+    "OutputConfiguration",
+    "OutputFormat",
+    "OutputTextFormat",
+    "OutputTextFormatType",
+    "PageClassification",
+    "PIIEntitiesConfiguration",
+    "PIIEntityType",
+    "PIIRedactionMaskMode",
+    "Point",
+    "Prediction",
+    "ProjectFilter",
+    "ProjectStatus",
+    "ProjectSummary",
+    "ProvisionedThroughputExceededException",
+    "QueriesConfig",
+    "Query",
+    "Relationship",
+    "RelationshipType",
+    "ResourceNotFoundException",
+    "ResourceOwner",
+    "S3Object",
+    "SelectionStatus",
+    "SensitiveDataConfiguration",
+    "SensitiveDataDetectionMode",
+    "ServiceQuotaExceededException",
+    "SignatureDetection",
+    "SplitDocument",
+    "SplitterConfiguration",
+    "StartDocumentAnalysisInput",
+    "StartDocumentAnalysisOutput",
+    "StartDocumentInsightsInput",
+    "StartDocumentInsightsOutput",
+    "StartDocumentTextDetectionInput",
+    "StartDocumentTextDetectionOutput",
+    "StartExpenseAnalysisInput",
+    "StartExpenseAnalysisOutput",
+    "StartLendingAnalysisInput",
+    "StartLendingAnalysisOutput",
+    "State",
+    "SummarizationConfiguration",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TextType",
+    "ThrottlingException",
+    "UndetectedSignature",
+    "UnsupportedDocumentException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAdapterInput",
+    "UpdateAdapterOutput",
+    "UpdateBlueprintInput",
+    "UpdateBlueprintOutput",
+    "UpdateProjectInput",
+    "UpdateProjectOutput",
+    "ValidationException",
+    "ValueType",
+    "Warning",
+)
+
+__all__ = [*_model_names, *_operation_names]  # pyright: ignore[reportUnsupportedDunderAll]
 
 
 def __getattr__(name: str):
     if (data := _operation_data.get(name)) is not None:
-        schema_name, error_ids, auth_scheme_ids = data
-        operation = APIOperation(
-            static_schema=getattr(_schemas, schema_name),
-            model_registry=_registry,
-            error_ids=[ShapeID(shape_id) for shape_id in error_ids],
-            effective_auth_schemes=[ShapeID(shape_id) for shape_id in auth_scheme_ids],
-        )
-        return globals().setdefault(name, operation)
-    return _registry.build(name)
+        return globals().setdefault(name, _registry.build_operation(*data))
+    value = _registry.build(name)
+    globals()[name] = value
+    return value
 
 
 def __dir__():
-    return sorted({*globals(), *_operation_names})
+    return sorted({*globals(), *__all__})
 
 
 _operation_data["ANALYZE_DOCUMENT"] = (

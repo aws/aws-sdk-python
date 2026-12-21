@@ -273,12 +273,12 @@ class AuditImage(_SerdeShape):
     width returned is 0.1.
 
     Note:
-        The bounding box coordinates can have negative values. For example, if
-        Amazon Rekognition is able to detect a face that is at the image edge
-        and is only partially visible, the service can return coordinates that
-        are outside the image bounds and, depending on the image edge, you might
-        get negative values or values greater than 1 for the `left` or `top`
-        values.
+        The bounding box coordinates can have negative values. For example,
+        if Amazon Rekognition is able to detect a face that is at the image
+        edge and is only partially visible, the service can return
+        coordinates that are outside the image bounds and, depending on the
+        image edge, you might get negative values or values greater than 1
+        for the `left` or `top` values.
     """
 
 @dataclass(kw_only=True)
@@ -388,12 +388,12 @@ class BoundingBox(_SerdeShape):
     width returned is 0.1.
 
     Note:
-        The bounding box coordinates can have negative values. For example, if
-        Amazon Rekognition is able to detect a face that is at the image edge
-        and is only partially visible, the service can return coordinates that
-        are outside the image bounds and, depending on the image edge, you might
-        get negative values or values greater than 1 for the `left` or `top`
-        values.
+        The bounding box coordinates can have negative values. For example,
+        if Amazon Rekognition is able to detect a face that is at the image
+        edge and is only partially visible, the service can return
+        coordinates that are outside the image bounds and, depending on the
+        image edge, you might get negative values or values greater than 1
+        for the `left` or `top` values.
     """
 
     width: float | None = ...
@@ -436,8 +436,8 @@ class Celebrity(_SerdeShape):
     """A unique identifier for the celebrity."""
     face: ComparedFace | None = ...
     """
-    Provides information about the celebrity's face, such as its location
-    on the image.
+    Provides information about the celebrity's face, such as its location on
+    the image.
     """
     match_confidence: float | None = ...
     """
@@ -562,9 +562,9 @@ class ComparedFace(_SerdeShape):
     emotions: list[Emotion] | None = ...
     """
     The emotions that appear to be expressed on the face, and the confidence
-    level in the determination. Valid values include \"Happy\", \"Sad\",
-    \"Angry\", \"Confused\", \"Disgusted\", \"Surprised\", \"Calm\",
-    \"Unknown\", and \"Fear\".
+    level in the determination. Valid values include "Happy", "Sad",
+    "Angry", "Confused", "Disgusted", "Surprised", "Calm", "Unknown", and
+    "Fear".
     """
     smile: Smile | None = ...
     """
@@ -621,12 +621,12 @@ class CompareFacesInput(_SerdeShape):
     A filter that specifies a quality bar for how much filtering is done to
     identify faces. Filtered faces aren't compared. If you specify `AUTO`,
     Amazon Rekognition chooses the quality bar. If you specify `LOW`,
-    `MEDIUM`, or `HIGH`, filtering removes all faces that don't meet the
+    `MEDIUM`, or `HIGH`, filtering removes all faces that don’t meet the
     chosen quality bar. The quality bar is based on a variety of common use
     cases. Low-quality detections can occur for a number of reasons. Some
-    examples are an object that's misidentified as a face, a face that's
-    too blurry, or a face with a pose that's too extreme to use. If you
-    specify `NONE`, no filtering is performed. The default value is `NONE`.
+    examples are an object that's misidentified as a face, a face that's too
+    blurry, or a face with a pose that's too extreme to use. If you specify
+    `NONE`, no filtering is performed. The default value is `NONE`.
 
     To use quality filtering, the collection you are using must be
     associated with version 3 of the face model or higher.
@@ -665,12 +665,12 @@ class CompareFacesInputDict(TypedDict, total=False):
     A filter that specifies a quality bar for how much filtering is done to
     identify faces. Filtered faces aren't compared. If you specify `AUTO`,
     Amazon Rekognition chooses the quality bar. If you specify `LOW`,
-    `MEDIUM`, or `HIGH`, filtering removes all faces that don't meet the
+    `MEDIUM`, or `HIGH`, filtering removes all faces that don’t meet the
     chosen quality bar. The quality bar is based on a variety of common use
     cases. Low-quality detections can occur for a number of reasons. Some
-    examples are an object that's misidentified as a face, a face that's
-    too blurry, or a face with a pose that's too extreme to use. If you
-    specify `NONE`, no filtering is performed. The default value is `NONE`.
+    examples are an object that's misidentified as a face, a face that's too
+    blurry, or a face with a pose that's too extreme to use. If you specify
+    `NONE`, no filtering is performed. The default value is `NONE`.
 
     To use quality filtering, the collection you are using must be
     associated with version 3 of the face model or higher.
@@ -718,14 +718,14 @@ class CompareFacesOutput(_SerdeShape):
     The value of `SourceImageOrientationCorrection` is always null.
 
     If the input image is in .jpeg format, it might contain exchangeable
-    image file format (Exif) metadata that includes the image's
-    orientation. Amazon Rekognition uses this orientation information to
-    perform image correction. The bounding box coordinates are translated to
-    represent object locations after the orientation information in the Exif
-    metadata is used to correct the image orientation. Images in .png format
-    don't contain Exif metadata.
+    image file format (Exif) metadata that includes the image's orientation.
+    Amazon Rekognition uses this orientation information to perform image
+    correction. The bounding box coordinates are translated to represent
+    object locations after the orientation information in the Exif metadata
+    is used to correct the image orientation. Images in .png format don't
+    contain Exif metadata.
 
-    Amazon Rekognition doesn't perform image correction for images in .png
+    Amazon Rekognition doesn’t perform image correction for images in .png
     format and .jpeg images without orientation information in the image
     Exif metadata. The bounding box coordinates aren't translated and
     represent the object locations before the image is rotated.
@@ -735,14 +735,14 @@ class CompareFacesOutput(_SerdeShape):
     The value of `TargetImageOrientationCorrection` is always null.
 
     If the input image is in .jpeg format, it might contain exchangeable
-    image file format (Exif) metadata that includes the image's
-    orientation. Amazon Rekognition uses this orientation information to
-    perform image correction. The bounding box coordinates are translated to
-    represent object locations after the orientation information in the Exif
-    metadata is used to correct the image orientation. Images in .png format
-    don't contain Exif metadata.
+    image file format (Exif) metadata that includes the image's orientation.
+    Amazon Rekognition uses this orientation information to perform image
+    correction. The bounding box coordinates are translated to represent
+    object locations after the orientation information in the Exif metadata
+    is used to correct the image orientation. Images in .png format don't
+    contain Exif metadata.
 
-    Amazon Rekognition doesn't perform image correction for images in .png
+    Amazon Rekognition doesn’t perform image correction for images in .png
     format and .jpeg images without orientation information in the image
     Exif metadata. The bounding box coordinates aren't translated and
     represent the object locations before the image is rotated.
@@ -792,7 +792,7 @@ class ConnectedHomeSettings(_SerdeShape):
     """
     Specifies what you want to detect in the video, such as people,
     packages, or pets. The current valid labels you can include in this list
-    are: \"PERSON\", \"PET\", \"PACKAGE\", and \"ALL\".
+    are: "PERSON", "PET", "PACKAGE", and "ALL".
     """
     min_confidence: float | None = ...
     """The minimum confidence required to label an object in the video."""
@@ -804,7 +804,7 @@ class ConnectedHomeSettingsDict(TypedDict, total=False):
     """
     Specifies what you want to detect in the video, such as people,
     packages, or pets. The current valid labels you can include in this list
-    are: \"PERSON\", \"PET\", \"PACKAGE\", and \"ALL\".
+    are: "PERSON", "PET", "PACKAGE", and "ALL".
     """
     min_confidence: float | None
     """The minimum confidence required to label an object in the video."""
@@ -821,7 +821,7 @@ class ConnectedHomeSettingsForUpdate(_SerdeShape):
     """
     Specifies what you want to detect in the video, such as people,
     packages, or pets. The current valid labels you can include in this list
-    are: \"PERSON\", \"PET\", \"PACKAGE\", and \"ALL\".
+    are: "PERSON", "PET", "PACKAGE", and "ALL".
     """
     min_confidence: float | None = ...
     """The minimum confidence required to label an object in the video."""
@@ -833,7 +833,7 @@ class ConnectedHomeSettingsForUpdateDict(TypedDict, total=False):
     """
     Specifies what you want to detect in the video, such as people,
     packages, or pets. The current valid labels you can include in this list
-    are: \"PERSON\", \"PET\", \"PACKAGE\", and \"ALL\".
+    are: "PERSON", "PET", "PACKAGE", and "ALL".
     """
     min_confidence: float | None
     """The minimum confidence required to label an object in the video."""
@@ -942,11 +942,8 @@ class CopyProjectVersionInput(_SerdeShape):
     permissions on the KMS key.
 
     - kms:CreateGrant
-
     - kms:DescribeKey
-
     - kms:GenerateDataKey
-
     - kms:Decrypt
 
     If you don't specify a value for `KmsKeyId`, images copied into the
@@ -992,11 +989,8 @@ class CopyProjectVersionInputDict(TypedDict, total=False):
     permissions on the KMS key.
 
     - kms:CreateGrant
-
     - kms:DescribeKey
-
     - kms:GenerateDataKey
-
     - kms:Decrypt
 
     If you don't specify a value for `KmsKeyId`, images copied into the
@@ -1373,11 +1367,8 @@ class CreateProjectVersionInput(_SerdeShape):
     permissions on the KMS key.
 
     - kms:CreateGrant
-
     - kms:DescribeKey
-
     - kms:GenerateDataKey
-
     - kms:Decrypt
 
     If you don't specify a value for `KmsKeyId`, images copied into the
@@ -1442,11 +1433,8 @@ class CreateProjectVersionInputDict(TypedDict, total=False):
     permissions on the KMS key.
 
     - kms:CreateGrant
-
     - kms:DescribeKey
-
     - kms:GenerateDataKey
-
     - kms:Decrypt
 
     If you don't specify a value for `KmsKeyId`, images copied into the
@@ -2435,7 +2423,7 @@ class DescribeProjectVersionsInput(_SerdeShape):
     don't specify a value, all project version descriptions are returned. A
     version name is part of a project version ARN. For example,
     `my-model.2020-01-21T09.10.15` is the version name in the following ARN.
-    `arn:aws:rekognition:us-east-1:123456789012:project/getting-started/version/`*`my-model.2020-01-21T09.10.15`*`/1234567890123`.
+    `arn:aws:rekognition:us-east-1:123456789012:project/getting-started/version/my-model.2020-01-21T09.10.15/1234567890123`.
     """
     next_token: str | None = ...
     """
@@ -2466,7 +2454,7 @@ class DescribeProjectVersionsInputDict(TypedDict, total=False):
     don't specify a value, all project version descriptions are returned. A
     version name is part of a project version ARN. For example,
     `my-model.2020-01-21T09.10.15` is the version name in the following ARN.
-    `arn:aws:rekognition:us-east-1:123456789012:project/getting-started/version/`*`my-model.2020-01-21T09.10.15`*`/1234567890123`.
+    `arn:aws:rekognition:us-east-1:123456789012:project/getting-started/version/my-model.2020-01-21T09.10.15/1234567890123`.
     """
     next_token: str | None
     """
@@ -2745,17 +2733,17 @@ class DetectFacesInput(_SerdeShape):
     subset of facial attributes - `BoundingBox`, `Confidence`, `Pose`,
     `Quality`, and `Landmarks` - will always be returned. You can request
     for specific facial attributes (in addition to the default list) - by
-    using [`"DEFAULT", "FACE_OCCLUDED"`] or just [`"FACE_OCCLUDED"`].
-    You can request for all facial attributes by using [`"ALL"]`.
-    Requesting more attributes may increase response time.
+    using [`"DEFAULT", "FACE_OCCLUDED"`] or just [`"FACE_OCCLUDED"`]. You
+    can request for all facial attributes by using [`"ALL"]`. Requesting
+    more attributes may increase response time.
 
     If you provide both, `["ALL", "DEFAULT"]`, the service uses a logical
-    \"AND\" operator to determine which attributes to return (in this case,
+    "AND" operator to determine which attributes to return (in this case,
     all attributes).
 
     Note that while the FaceOccluded and EyeDirection attributes are
-    supported when using `DetectFaces`, they aren't supported when
-    analyzing videos with `StartFaceDetection` and `GetFaceDetection`.
+    supported when using `DetectFaces`, they aren't supported when analyzing
+    videos with `StartFaceDetection` and `GetFaceDetection`.
     """
 
 class DetectFacesInputDict(TypedDict, total=False):
@@ -2777,17 +2765,17 @@ class DetectFacesInputDict(TypedDict, total=False):
     subset of facial attributes - `BoundingBox`, `Confidence`, `Pose`,
     `Quality`, and `Landmarks` - will always be returned. You can request
     for specific facial attributes (in addition to the default list) - by
-    using [`"DEFAULT", "FACE_OCCLUDED"`] or just [`"FACE_OCCLUDED"`].
-    You can request for all facial attributes by using [`"ALL"]`.
-    Requesting more attributes may increase response time.
+    using [`"DEFAULT", "FACE_OCCLUDED"`] or just [`"FACE_OCCLUDED"`]. You
+    can request for all facial attributes by using [`"ALL"]`. Requesting
+    more attributes may increase response time.
 
     If you provide both, `["ALL", "DEFAULT"]`, the service uses a logical
-    \"AND\" operator to determine which attributes to return (in this case,
+    "AND" operator to determine which attributes to return (in this case,
     all attributes).
 
     Note that while the FaceOccluded and EyeDirection attributes are
-    supported when using `DetectFaces`, they aren't supported when
-    analyzing videos with `StartFaceDetection` and `GetFaceDetection`.
+    supported when using `DetectFaces`, they aren't supported when analyzing
+    videos with `StartFaceDetection` and `GetFaceDetection`.
     """
 
 @dataclass(kw_only=True)
@@ -2801,14 +2789,14 @@ class DetectFacesOutput(_SerdeShape):
     The value of `OrientationCorrection` is always null.
 
     If the input image is in .jpeg format, it might contain exchangeable
-    image file format (Exif) metadata that includes the image's
-    orientation. Amazon Rekognition uses this orientation information to
-    perform image correction. The bounding box coordinates are translated to
-    represent object locations after the orientation information in the Exif
-    metadata is used to correct the image orientation. Images in .png format
-    don't contain Exif metadata.
+    image file format (Exif) metadata that includes the image's orientation.
+    Amazon Rekognition uses this orientation information to perform image
+    correction. The bounding box coordinates are translated to represent
+    object locations after the orientation information in the Exif metadata
+    is used to correct the image orientation. Images in .png format don't
+    contain Exif metadata.
 
-    Amazon Rekognition doesn't perform image correction for images in .png
+    Amazon Rekognition doesn’t perform image correction for images in .png
     format and .jpeg images without orientation information in the image
     Exif metadata. The bounding box coordinates aren't translated and
     represent the object locations before the image is rotated.
@@ -2933,14 +2921,14 @@ class DetectLabelsImageProperties(_SerdeShape):
     """
     foreground: DetectLabelsImageForeground | None = ...
     """
-    Information about the properties of an image's foreground, including the
-    foreground's quality and dominant colors, including the quality and
+    Information about the properties of an image’s foreground, including the
+    foreground’s quality and dominant colors, including the quality and
     dominant colors of the image.
     """
     background: DetectLabelsImageBackground | None = ...
     """
-    Information about the properties of an image's background, including the
-    background's quality and dominant colors, including the quality and
+    Information about the properties of an image’s background, including the
+    background’s quality and dominant colors, including the quality and
     dominant colors of the image.
     """
 
@@ -3087,14 +3075,14 @@ class DetectLabelsOutput(_SerdeShape):
     The value of `OrientationCorrection` is always null.
 
     If the input image is in .jpeg format, it might contain exchangeable
-    image file format (Exif) metadata that includes the image's
-    orientation. Amazon Rekognition uses this orientation information to
-    perform image correction. The bounding box coordinates are translated to
-    represent object locations after the orientation information in the Exif
-    metadata is used to correct the image orientation. Images in .png format
-    don't contain Exif metadata.
+    image file format (Exif) metadata that includes the image's orientation.
+    Amazon Rekognition uses this orientation information to perform image
+    correction. The bounding box coordinates are translated to represent
+    object locations after the orientation information in the Exif metadata
+    is used to correct the image orientation. Images in .png format don't
+    contain Exif metadata.
 
-    Amazon Rekognition doesn't perform image correction for images in .png
+    Amazon Rekognition doesn’t perform image correction for images in .png
     format and .jpeg images without orientation information in the image
     Exif metadata. The bounding box coordinates aren't translated and
     represent the object locations before the image is rotated.
@@ -3161,8 +3149,8 @@ class DetectModerationLabelsInput(_SerdeShape):
     min_confidence: float | None = ...
     """
     Specifies the minimum confidence level for the labels to return. Amazon
-    Rekognition doesn't return any labels with a confidence level lower
-    than this specified value.
+    Rekognition doesn't return any labels with a confidence level lower than
+    this specified value.
 
     If you don't specify `MinConfidence`, the operation returns labels with
     confidence values greater than or equal to 50 percent.
@@ -3195,8 +3183,8 @@ class DetectModerationLabelsInputDict(TypedDict, total=False):
     min_confidence: float | None
     """
     Specifies the minimum confidence level for the labels to return. Amazon
-    Rekognition doesn't return any labels with a confidence level lower
-    than this specified value.
+    Rekognition doesn't return any labels with a confidence level lower than
+    this specified value.
 
     If you don't specify `MinConfidence`, the operation returns labels with
     confidence values greater than or equal to 50 percent.
@@ -3312,7 +3300,7 @@ class DetectTextFilters(_SerdeShape):
     """
     A set of optional parameters that you can use to set the criteria that
     the text must meet to be included in your response. `WordFilter` looks
-    at a word's height, width, and minimum confidence. `RegionOfInterest`
+    at a word’s height, width, and minimum confidence. `RegionOfInterest`
     lets you set a specific region of the image to look for text in.
     """
 
@@ -3547,7 +3535,7 @@ class Emotion(_SerdeShape):
     """
     The API returns a prediction of an emotion based on a person's facial
     expressions, along with the confidence level for the predicted emotion.
-    It is not a determination of the person's internal emotional state and
+    It is not a determination of the person’s internal emotional state and
     should not be used in such a way. For example, a person pretending to
     have a sad face might not be sad emotionally. The API is not intended to
     be used, and you may not use it, in a manner that violates the EU
@@ -3695,9 +3683,7 @@ class FaceDetail(_SerdeShape):
     operations don't have a `FaceAttributes` input parameter:
 
     - GetCelebrityRecognition
-
     - GetPersonTracking
-
     - GetFaceSearch
 
     The Amazon Rekognition Image DetectFaces and IndexFaces operations can
@@ -3754,9 +3740,9 @@ class FaceDetail(_SerdeShape):
     """
     The emotions that appear to be expressed on the face, and the confidence
     level in the determination. The API is only making a determination of
-    the physical appearance of a person's face. It is not a determination
-    of the person's internal emotional state and should not be used in such
-    a way. For example, a person pretending to have a sad face might not be
+    the physical appearance of a person's face. It is not a determination of
+    the person’s internal emotional state and should not be used in such a
+    way. For example, a person pretending to have a sad face might not be
     sad emotionally.
     """
     landmarks: list[Landmark] | None = ...
@@ -3775,10 +3761,10 @@ class FaceDetail(_SerdeShape):
     """
     face_occluded: FaceOccluded | None = ...
     """
-    `FaceOccluded` should return \"true\" with a high confidence score if a
-    detected face's eyes, nose, and mouth are partially captured or if they
+    `FaceOccluded` should return "true" with a high confidence score if a
+    detected face’s eyes, nose, and mouth are partially captured or if they
     are covered by masks, dark sunglasses, cell phones, hands, or other
-    objects. `FaceOccluded` should return \"false\" with a high confidence
+    objects. `FaceOccluded` should return "false" with a high confidence
     score if common occurrences that do not impact face verification are
     detected, such as eye glasses, lightly tinted sunglasses, strands of
     hair, and others.
@@ -3823,10 +3809,10 @@ class FaceMatch(_SerdeShape):
 @dataclass(kw_only=True)
 class FaceOccluded(_SerdeShape):
     """
-    `FaceOccluded` should return \"true\" with a high confidence score if a
-    detected face's eyes, nose, and mouth are partially captured or if they
+    `FaceOccluded` should return "true" with a high confidence score if a
+    detected face’s eyes, nose, and mouth are partially captured or if they
     are covered by masks, dark sunglasses, cell phones, hands, or other
-    objects. `FaceOccluded` should return \"false\" with a high confidence
+    objects. `FaceOccluded` should return "false" with a high confidence
     score if common occurrences that do not impact face verification are
     detected, such as eye glasses, lightly tinted sunglasses, strands of
     hair, and others.
@@ -3837,7 +3823,7 @@ class FaceOccluded(_SerdeShape):
 
     value: bool | None = ...
     """
-    True if a detected face's eyes, nose, and mouth are partially captured
+    True if a detected face’s eyes, nose, and mouth are partially captured
     or if they are covered by masks, dark sunglasses, cell phones, hands, or
     other objects. False if common occurrences that do not impact face
     verification are detected, such as eye glasses, lightly tinted
@@ -3937,7 +3923,7 @@ class Gender(_SerdeShape):
 
     Amazon Rekognition makes gender binary (male/female) predictions based
     on the physical appearance of a face in a particular image. This kind of
-    prediction is not designed to categorize a person's gender identity, and
+    prediction is not designed to categorize a person’s gender identity, and
     you shouldn't use Amazon Rekognition to make such a determination. For
     example, a male actor wearing a long-haired wig and earrings for a role
     might be predicted as female.
@@ -4013,8 +3999,8 @@ class Geometry(_SerdeShape):
 
     bounding_box: BoundingBox | None = ...
     """
-    An axis-aligned coarse representation of the detected item's location
-    on the image.
+    An axis-aligned coarse representation of the detected item's location on
+    the image.
     """
     polygon: list[Point] | None = ...
     """
@@ -5444,12 +5430,12 @@ class IndexFacesInput(_SerdeShape):
     A filter that specifies a quality bar for how much filtering is done to
     identify faces. Filtered faces aren't indexed. If you specify `AUTO`,
     Amazon Rekognition chooses the quality bar. If you specify `LOW`,
-    `MEDIUM`, or `HIGH`, filtering removes all faces that don't meet the
+    `MEDIUM`, or `HIGH`, filtering removes all faces that don’t meet the
     chosen quality bar. The default value is `AUTO`. The quality bar is
     based on a variety of common use cases. Low-quality detections can occur
     for a number of reasons. Some examples are an object that's
-    misidentified as a face, a face that's too blurry, or a face with a
-    pose that's too extreme to use. If you specify `NONE`, no filtering is
+    misidentified as a face, a face that's too blurry, or a face with a pose
+    that's too extreme to use. If you specify `NONE`, no filtering is
     performed.
 
     To use quality filtering, the collection you are using must be
@@ -5515,12 +5501,12 @@ class IndexFacesInputDict(TypedDict, total=False):
     A filter that specifies a quality bar for how much filtering is done to
     identify faces. Filtered faces aren't indexed. If you specify `AUTO`,
     Amazon Rekognition chooses the quality bar. If you specify `LOW`,
-    `MEDIUM`, or `HIGH`, filtering removes all faces that don't meet the
+    `MEDIUM`, or `HIGH`, filtering removes all faces that don’t meet the
     chosen quality bar. The default value is `AUTO`. The quality bar is
     based on a variety of common use cases. Low-quality detections can occur
     for a number of reasons. Some examples are an object that's
-    misidentified as a face, a face that's too blurry, or a face with a
-    pose that's too extreme to use. If you specify `NONE`, no filtering is
+    misidentified as a face, a face that's too blurry, or a face with a pose
+    that's too extreme to use. If you specify `NONE`, no filtering is
     performed.
 
     To use quality filtering, the collection you are using must be
@@ -5554,11 +5540,10 @@ class IndexFacesOutput(_SerdeShape):
       Exif metadata is used to correct the image orientation. Images in .png
       format don't contain Exif metadata. The value of
       `OrientationCorrection` is null.
-
     - If the image doesn't contain orientation information in its Exif
       metadata, Amazon Rekognition returns an estimated orientation
       (ROTATE_0, ROTATE_90, ROTATE_180, ROTATE_270). Amazon Rekognition
-      doesn't perform image correction for images. The bounding box
+      doesn’t perform image correction for images. The bounding box
       coordinates aren't translated and represent the object locations
       before the image is rotated.
 
@@ -6956,9 +6941,9 @@ class PersonDetail(_SerdeShape):
 class PersonDetection(_SerdeShape):
     """
     Details and path tracking information for a single time a person's path
-    is tracked in a video. Amazon Rekognition operations that track
-    people's paths return an array of `PersonDetection` objects with
-    elements for each time a person's path is tracked in a video.
+    is tracked in a video. Amazon Rekognition operations that track people's
+    paths return an array of `PersonDetection` objects with elements for
+    each time a person's path is tracked in a video.
 
     For more information, see GetPersonTracking in the Amazon Rekognition
     Developer Guide.
@@ -6966,10 +6951,9 @@ class PersonDetection(_SerdeShape):
 
     timestamp: int | None = ...
     """
-    The time, in milliseconds from the start of the video, that the
-    person's path was tracked. Note that `Timestamp` is not guaranteed to
-    be accurate to the individual frame where the person's path first
-    appears.
+    The time, in milliseconds from the start of the video, that the person's
+    path was tracked. Note that `Timestamp` is not guaranteed to be accurate
+    to the individual frame where the person's path first appears.
     """
     person: PersonDetail | None = ...
     """Details about a person whose path was tracked in a video."""

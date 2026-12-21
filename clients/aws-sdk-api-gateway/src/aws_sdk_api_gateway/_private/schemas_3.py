@@ -8,9 +8,8 @@ from . import schemas
 
 
 n0 = "com.amazonaws.apigateway"
-_sV = "smithy.api#enumValue"
-_m = "member"
 _s = "smithy.api#default"
+_m = "member"
 _v = "value"
 _i = "id"
 _n = "name"
@@ -18,7 +17,6 @@ _d = "description"
 _cD = "createdDate"
 _lUD = "lastUpdatedDate"
 _t = "tags"
-_sm = "smithy.api#required"
 _r = "required"
 _ty = "type"
 _rAI = "restApiId"
@@ -28,7 +26,6 @@ _smit = "smithy.api#input"
 _smith = "smithy.api#output"
 _sH = "smithy.api#httpHeader"
 _smithy = "smithy.api#http"
-_sL = "smithy.api#httpLabel"
 _dN = "domainName"
 _dNI = "domainNameId"
 _sQ = "smithy.api#httpQuery"
@@ -125,11 +122,7 @@ _it = "items"
 _sNm = "smithy.api#jsonName"
 _ite = "item"
 _em = "embed"
-_RO = "ResourceOwner"
-_SELF = "SELF"
-_OA = "OTHER_ACCOUNTS"
 _rO = "resourceOwner"
-_LODNAA = "ListOfDomainNameAccessAssociation"
 _GDNIe = "GetDomainNamesInput"
 _cGDNRo = "com.amazonaws.apigateway#GetDomainNamesRequest"
 _DN = "DomainName"
@@ -141,7 +134,6 @@ _GEI = "GetExportInput"
 _cGER = "com.amazonaws.apigateway#GetExportRequest"
 _eT = "exportType"
 _pa = "parameters"
-_sQP = "smithy.api#httpQueryParams"
 _ac = "accepts"
 _Ac = "Accept"
 _GEO = "GetExportOutput"
@@ -150,7 +142,6 @@ _CT_ = "Content-Type"
 _cDon = "contentDisposition"
 _CD_ = "Content-Disposition"
 _b = "body"
-_sPm = "smithy.api#httpPayload"
 _GE = "GetExport"
 _GGRI = "GetGatewayResponseInput"
 _cGGRR = "com.amazonaws.apigateway#GetGatewayResponseRequest"
@@ -268,24 +259,6 @@ _GSOet = "GetStagesOutput"
 _cSom = "com.amazonaws.apigateway#Stages"
 _GSet = "GetStages"
 
-RESOURCE_OWNER: StaticSchema = (
-    14,
-    n0,
-    _RO,
-    0,
-    (_SELF, _OA),
-    ((-1, {_sV: _SELF}), (-1, {_sV: _OA})),
-)
-
-LIST_OF_DOMAIN_NAME_ACCESS_ASSOCIATION: StaticSchema = (
-    16,
-    n0,
-    _LODNAA,
-    0,
-    (_m,),
-    ((lambda: schemas.DOMAIN_NAME_ACCESS_ASSOCIATION, 0),),
-)
-
 GET_DOMAIN_NAMES_INPUT: StaticSchema = (
     18,
     n0,
@@ -295,7 +268,7 @@ GET_DOMAIN_NAMES_INPUT: StaticSchema = (
     (
         (lambda: schemas.STRING, {_sQ: _pos}),
         (lambda: schemas.NULLABLE_INTEGER, {_sQ: _li}),
-        (RESOURCE_OWNER, {_sQ: _rO}),
+        (lambda: schemas.RESOURCE_OWNER, {_sQ: _rO}),
     ),
 )
 

@@ -167,8 +167,8 @@ class ListCapacityReservationsInput(_SerdeShape):
     filters: list[CapacityReservationFilter] | None = ...
     """
     A filter that returns only the reservations that match it. You can
-    specify one filter. If you don't specify a filter, the response
-    includes all reservations in your account.
+    specify one filter. If you don't specify a filter, the response includes
+    all reservations in your account.
     """
 
 class ListCapacityReservationsInputDict(TypedDict, total=False):
@@ -188,8 +188,8 @@ class ListCapacityReservationsInputDict(TypedDict, total=False):
     filters: Sequence[CapacityReservationFilter | CapacityReservationFilterDict] | None
     """
     A filter that returns only the reservations that match it. You can
-    specify one filter. If you don't specify a filter, the response
-    includes all reservations in your account.
+    specify one filter. If you don't specify a filter, the response includes
+    all reservations in your account.
     """
 
 @dataclass(kw_only=True)
@@ -364,8 +364,8 @@ class ListClusterExtensionsInput(_SerdeShape):
     """
     max_results: int | None = ...
     """
-    The maximum number of extensions to return in the response. If you
-    don't specify a value, SageMaker HyperPod returns up to 100 extensions.
+    The maximum number of extensions to return in the response. If you don't
+    specify a value, SageMaker HyperPod returns up to 100 extensions.
     """
     next_token: str | None = ...
     """
@@ -398,8 +398,8 @@ class ListClusterExtensionsInputDict(TypedDict, total=False):
     """
     max_results: int | None
     """
-    The maximum number of extensions to return in the response. If you
-    don't specify a value, SageMaker HyperPod returns up to 100 extensions.
+    The maximum number of extensions to return in the response. If you don't
+    specify a value, SageMaker HyperPod returns up to 100 extensions.
     """
     next_token: str | None
     """
@@ -523,12 +523,9 @@ class ListClusterNodesInput(_SerdeShape):
 
     - `YYYY-MM-DDThh:mm:ss.sssTZD` (UTC), for example,
       `2014-10-01T20:30:00.000Z`
-
     - `YYYY-MM-DDThh:mm:ss.sssTZD` (with offset), for example,
       `2014-10-01T12:30:00.000-08:00`
-
     - `YYYY-MM-DD`, for example, `2014-10-01`
-
     - Unix time in seconds, for example, `1412195400`. This is also referred
       to as Unix Epoch time and represents the number of seconds since
       midnight, January 1, 1970 UTC.
@@ -592,12 +589,9 @@ class ListClusterNodesInputDict(TypedDict, total=False):
 
     - `YYYY-MM-DDThh:mm:ss.sssTZD` (UTC), for example,
       `2014-10-01T20:30:00.000Z`
-
     - `YYYY-MM-DDThh:mm:ss.sssTZD` (with offset), for example,
       `2014-10-01T12:30:00.000-08:00`
-
     - `YYYY-MM-DD`, for example, `2014-10-01`
-
     - Unix time in seconds, for example, `1412195400`. This is also referred
       to as Unix Epoch time and represents the number of seconds since
       midnight, January 1, 1970 UTC.
@@ -896,12 +890,9 @@ class ListClustersInput(_SerdeShape):
 
     - `YYYY-MM-DDThh:mm:ss.sssTZD` (UTC), for example,
       `2014-10-01T20:30:00.000Z`
-
     - `YYYY-MM-DDThh:mm:ss.sssTZD` (with offset), for example,
       `2014-10-01T12:30:00.000-08:00`
-
     - `YYYY-MM-DD`, for example, `2014-10-01`
-
     - Unix time in seconds, for example, `1412195400`. This is also referred
       to as Unix Epoch time and represents the number of seconds since
       midnight, January 1, 1970 UTC.
@@ -945,7 +936,7 @@ class ListClustersInput(_SerdeShape):
     The Amazon Resource Name (ARN); of the training plan to filter clusters
     by. For more information about reserving GPU capacity for your SageMaker
     HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
 class ListClustersInputDict(TypedDict, total=False):
@@ -961,12 +952,9 @@ class ListClustersInputDict(TypedDict, total=False):
 
     - `YYYY-MM-DDThh:mm:ss.sssTZD` (UTC), for example,
       `2014-10-01T20:30:00.000Z`
-
     - `YYYY-MM-DDThh:mm:ss.sssTZD` (with offset), for example,
       `2014-10-01T12:30:00.000-08:00`
-
     - `YYYY-MM-DD`, for example, `2014-10-01`
-
     - Unix time in seconds, for example, `1412195400`. This is also referred
       to as Unix Epoch time and represents the number of seconds since
       midnight, January 1, 1970 UTC.
@@ -1010,7 +998,7 @@ class ListClustersInputDict(TypedDict, total=False):
     The Amazon Resource Name (ARN); of the training plan to filter clusters
     by. For more information about reserving GPU capacity for your SageMaker
     HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
 @dataclass(kw_only=True)
@@ -1126,13 +1114,9 @@ class ListCodeRepositoriesOutput(_SerdeShape):
     the following values for the repository:
 
     - Name
-
     - Amazon Resource Name (ARN)
-
     - Creation time
-
     - Last modified time
-
     - Configuration information, including the URL location of the
       repository and the ARN of the Amazon Web Services Secrets Manager
       secret that contains the credentials used to access the repository.
@@ -4932,7 +4916,6 @@ class ListModelMonitorExecutionsInput(_SerdeShape):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
     status_equals: str | None = ...
@@ -4964,7 +4947,6 @@ class ListModelMonitorExecutionsInputDict(TypedDict, total=False):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
     status_equals: str | None
@@ -5145,9 +5127,7 @@ class ListModelPackagesInput(_SerdeShape):
 
     - `UNVERSIONED` - List only unversioined models. This is the default
       value if no `ModelPackageType` is specified.
-
     - `VERSIONED` - List only versioned models.
-
     - `BOTH` - List both versioned and unversioned models.
     """
     next_token: str | None = ...
@@ -5201,9 +5181,7 @@ class ListModelPackagesInputDict(TypedDict, total=False):
 
     - `UNVERSIONED` - List only unversioined models. This is the default
       value if no `ModelPackageType` is specified.
-
     - `VERSIONED` - List only versioned models.
-
     - `BOTH` - List both versioned and unversioned models.
     """
     next_token: str | None
@@ -5973,8 +5951,8 @@ class ListNotebookInstancesInput(_SerdeShape):
 
     Note:
         You might specify a filter or a sort order in your request. When
-        response is truncated, you must use the same values for the filer and
-        sort order in the next request.
+        response is truncated, you must use the same values for the filer
+        and sort order in the next request.
     """
     max_results: int | None = ...
     """The maximum number of notebook instances to return."""
@@ -6041,8 +6019,8 @@ class ListNotebookInstancesInputDict(TypedDict, total=False):
 
     Note:
         You might specify a filter or a sort order in your request. When
-        response is truncated, you must use the same values for the filer and
-        sort order in the next request.
+        response is truncated, you must use the same values for the filer
+        and sort order in the next request.
     """
     max_results: int | None
     """The maximum number of notebook instances to return."""
@@ -7478,7 +7456,7 @@ class ListTrainingJobsInput(_SerdeShape):
     The Amazon Resource Name (ARN); of the training plan to filter training
     jobs by. For more information about reserving GPU capacity for your
     SageMaker training jobs using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
 class ListTrainingJobsInputDict(TypedDict, total=False):
@@ -7533,7 +7511,7 @@ class ListTrainingJobsInputDict(TypedDict, total=False):
     The Amazon Resource Name (ARN); of the training plan to filter training
     jobs by. For more information about reserving GPU capacity for your
     SageMaker training jobs using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
 @dataclass(kw_only=True)
@@ -7836,8 +7814,8 @@ class ListTrialComponentsInput(_SerdeShape):
     source_arn: str | None = ...
     """
     A filter that returns only components that have the specified source
-    Amazon Resource Name (ARN). If you specify `SourceArn`, you can't
-    filter by `ExperimentName` or `TrialName`.
+    Amazon Resource Name (ARN). If you specify `SourceArn`, you can't filter
+    by `ExperimentName` or `TrialName`.
     """
     created_after: datetime | None = ...
     """A filter that returns only components created after the specified time."""
@@ -7854,8 +7832,8 @@ class ListTrialComponentsInput(_SerdeShape):
     """
     next_token: str | None = ...
     """
-    If the previous call to `ListTrialComponents` didn't return the full
-    set of components, the call returns a token for getting the next set of
+    If the previous call to `ListTrialComponents` didn't return the full set
+    of components, the call returns a token for getting the next set of
     components.
     """
 
@@ -7877,8 +7855,8 @@ class ListTrialComponentsInputDict(TypedDict, total=False):
     source_arn: str | None
     """
     A filter that returns only components that have the specified source
-    Amazon Resource Name (ARN). If you specify `SourceArn`, you can't
-    filter by `ExperimentName` or `TrialName`.
+    Amazon Resource Name (ARN). If you specify `SourceArn`, you can't filter
+    by `ExperimentName` or `TrialName`.
     """
     created_after: datetime | None
     """A filter that returns only components created after the specified time."""
@@ -7895,8 +7873,8 @@ class ListTrialComponentsInputDict(TypedDict, total=False):
     """
     next_token: str | None
     """
-    If the previous call to `ListTrialComponents` didn't return the full
-    set of components, the call returns a token for getting the next set of
+    If the previous call to `ListTrialComponents` didn't return the full set
+    of components, the call returns a token for getting the next set of
     components.
     """
 
@@ -8378,8 +8356,8 @@ class MetricDatum(_SerdeShape):
 
     Note:
         For definitions of the standard metrics, see
-        [`Autopilot candidate metrics`](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-metrics)
-        .
+        [`Autopilot candidate
+    metrics`](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-metrics).
     """
     value: float | None = ...
     """The value of the metric."""
@@ -8458,12 +8436,9 @@ class MetricsConfig(_SerdeShape):
     - Container-level inference metrics scraped from the container's
       Prometheus endpoint (such as request latency, error counts, and
       throughput). Available metrics vary by framework.
-
     - Per-GPU metrics (utilization, memory, and temperature) attributed to
       individual inference components.
-
     - Per-instance host metrics (CPU, memory, and disk utilization).
-
     - Inference component placement metrics (copy count per Availability
       Zone).
 
@@ -8518,12 +8493,9 @@ class MetricsConfigDict(TypedDict, total=False):
     - Container-level inference metrics scraped from the container's
       Prometheus endpoint (such as request latency, error counts, and
       throughput). Available metrics vary by framework.
-
     - Per-GPU metrics (utilization, memory, and temperature) attributed to
       individual inference components.
-
     - Per-instance host metrics (CPU, memory, and disk utilization).
-
     - Inference component placement metrics (copy count per Availability
       Zone).
 
@@ -8840,14 +8812,13 @@ class ModelAccessConfig(_SerdeShape):
     `ModelAccessConfig`.
 
     - If you are a Jumpstart user, see the [End-user license
-      agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
+    agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
       section for more details on accepting the EULA.
-
     - If you are an AutoML user, see the *Optional Parameters* section of
       *Create an AutoML job to fine-tune text generation models using the
       API* for details on [How to set the EULA acceptance when fine-tuning a
       model using the AutoML
-      API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
+    API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
     """
 
     accept_eula: bool | None = ...
@@ -8996,11 +8967,8 @@ class ModelCard(_SerdeShape):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates should be made
       to the model card, but it can still be exported.
     """
@@ -9145,11 +9113,8 @@ class ModelCardSummary(_SerdeShape):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates should be made
       to the model card, but it can still be exported.
     """
@@ -9176,11 +9141,8 @@ class ModelCardVersionSummary(_SerdeShape):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates should be made
       to the model card, but it can still be exported.
     """
@@ -9453,7 +9415,8 @@ class ModelDeployConfig(_SerdeShape):
 
     Note:
         Specify the `EndpointName` if and only if you set
-        `AutoGenerateEndpointName` to `False`; otherwise a 400 error is thrown.
+        `AutoGenerateEndpointName` to `False`; otherwise a 400 error is
+        thrown.
     """
 
 class ModelDeployConfigDict(TypedDict, total=False):
@@ -9476,7 +9439,8 @@ class ModelDeployConfigDict(TypedDict, total=False):
 
     Note:
         Specify the `EndpointName` if and only if you set
-        `AutoGenerateEndpointName` to `False`; otherwise a 400 error is thrown.
+        `AutoGenerateEndpointName` to `False`; otherwise a 400 error is
+        thrown.
     """
 
 @dataclass(kw_only=True)

@@ -12,7 +12,6 @@ _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
 _RT = "ResourceType"
-_s = "snapshot"
 _rT = "resourceType"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -33,15 +32,12 @@ _RIe = "ResourceId"
 _rI = "resourceId"
 _OIw = "OwnerId"
 _oI = "ownerId"
-_en = "enabled"
 _C = "Code"
 _co = "code"
 _Me = "Message"
 _mes = "message"
 _TSag = "TagSet"
 _tS = "tagSet"
-_ena = "enabling"
-_disab = "disabling"
 _er = "error"
 _N = "Name"
 _nam = "name"
@@ -67,6 +63,7 @@ _desc = "description"
 _IF = "InstanceFamily"
 _CTl = "ClientToken"
 _cTl = "clientToken"
+_HI = "HostIds"
 _HIS = "HostIdSet"
 _hIS = "hostIdSet"
 _ASll = "AllocationStrategy"
@@ -101,9 +98,8 @@ _tTC = "totalTargetCapacity"
 _aSl = "allocationStrategy"
 _Ty = "Type"
 _ty = "type"
-_LTI = "LaunchTemplateId"
-_LTN = "LaunchTemplateName"
-_Ve = "Version"
+_HIo = "HostId"
+_hI = "hostId"
 _LTS = "LaunchTemplateSpecification"
 _Ov = "Overrides"
 _USs = "UsageStrategy"
@@ -136,9 +132,6 @@ _VF = "ValidFrom"
 _VU = "ValidUntil"
 _RUI = "ReplaceUnhealthyInstances"
 _Con = "Context"
-_lTI = "launchTemplateId"
-_lTN = "launchTemplateName"
-_ver = "version"
 _iF = "instanceFamily"
 _lTS = "launchTemplateSpecification"
 _ov = "overrides"
@@ -196,19 +189,9 @@ _NTex = "NextToken"
 _Attr = "Attribute"
 _MR = "MaxResults"
 _nT = "nextToken"
-_FLLTSR = "FastLaunchLaunchTemplateSpecificationResponse"
-_FLRTa = "FastLaunchResourceType"
-_SNAPSHOT = "SNAPSHOT"
-_FLSCR = "FastLaunchSnapshotConfigurationResponse"
-_TRC = "TargetResourceCount"
-_tRC = "targetResourceCount"
-_FLSC = "FastLaunchStateCode"
-_ef____ = "enabling_failed"
-_ef_____ = "enabling-failed"
-_ef______ = "enabled_failed"
-_ef_______ = "enabled-failed"
-_df________ = "disabling_failed"
-_df_________ = "disabling-failed"
+_TCo = "TotalCapacity"
+_tC = "totalCapacity"
+_mR = "maxResults"
 _DFLISI = "DescribeFastLaunchImagesSuccessItem"
 _SCn = "SnapshotConfiguration"
 _sCn = "snapshotConfiguration"
@@ -460,55 +443,20 @@ _DHROe = "DescribeHostReservationsOutput"
 _cDHRRo = "com.amazonaws.ec2#DescribeHostReservationsResult"
 _hRSo = "hostReservationSet"
 _DHR = "DescribeHostReservations"
+_DHIes = "DescribeHostsInput"
+_cDHR = "com.amazonaws.ec2#DescribeHostsRequest"
+_filt = "filter"
+_ICns = "InstanceCapacity"
+_ACv = "AvailableCapacity"
+_aCv = "availableCapacity"
+_DHO = "DescribeHostsOutput"
+_cDHRo = "com.amazonaws.ec2#DescribeHostsResult"
+_Host = "Hosts"
+_HSo = "HostSet"
+_hS = "hostSet"
+_DH = "DescribeHosts"
 
 FPGA_IMAGE_ID: StaticSchema = (3, n0, _FII, 0)
-
-FAST_LAUNCH_LAUNCH_TEMPLATE_SPECIFICATION_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _FLLTSR,
-    0,
-    (_LTI, _LTN, _Ve),
-    (
-        (lambda: schemas.LAUNCH_TEMPLATE_ID, {_aQN: _LTI, _sN: _lTI}),
-        (lambda: schemas.STRING, {_aQN: _LTN, _sN: _lTN}),
-        (lambda: schemas.STRING, {_aQN: _Ve, _sN: _ver}),
-    ),
-)
-
-FAST_LAUNCH_RESOURCE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _FLRTa,
-    0,
-    (_SNAPSHOT,),
-    ((-1, {_sV: _s}),),
-)
-
-FAST_LAUNCH_SNAPSHOT_CONFIGURATION_RESPONSE: StaticSchema = (
-    18,
-    n0,
-    _FLSCR,
-    0,
-    (_TRC,),
-    ((lambda: schemas.INTEGER, {_aQN: _TRC, _sN: _tRC}),),
-)
-
-FAST_LAUNCH_STATE_CODE: StaticSchema = (
-    14,
-    n0,
-    _FLSC,
-    0,
-    (_ena, _ef____, _en, _ef______, _disab, _df________),
-    (
-        (-1, {_sV: _ena}),
-        (-1, {_sV: _ef_____}),
-        (-1, {_sV: _en}),
-        (-1, {_sV: _ef_______}),
-        (-1, {_sV: _disab}),
-        (-1, {_sV: _df_________}),
-    ),
-)
 
 DESCRIBE_FAST_LAUNCH_IMAGES_SUCCESS_ITEM: StaticSchema = (
     18,
@@ -518,12 +466,18 @@ DESCRIBE_FAST_LAUNCH_IMAGES_SUCCESS_ITEM: StaticSchema = (
     (_IIm, _RT, _SCn, _LT, _MPLax, _OIw, _St, _STR, _STT),
     (
         (lambda: schemas.IMAGE_ID, {_aQN: _IIm, _sN: _iIm}),
-        (FAST_LAUNCH_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
-        (FAST_LAUNCH_SNAPSHOT_CONFIGURATION_RESPONSE, {_aQN: _SCn, _sN: _sCn}),
-        (FAST_LAUNCH_LAUNCH_TEMPLATE_SPECIFICATION_RESPONSE, {_aQN: _LT, _sN: _lT}),
+        (lambda: schemas.FAST_LAUNCH_RESOURCE_TYPE, {_aQN: _RT, _sN: _rT}),
+        (
+            lambda: schemas.FAST_LAUNCH_SNAPSHOT_CONFIGURATION_RESPONSE,
+            {_aQN: _SCn, _sN: _sCn},
+        ),
+        (
+            lambda: schemas.FAST_LAUNCH_LAUNCH_TEMPLATE_SPECIFICATION_RESPONSE,
+            {_aQN: _LT, _sN: _lT},
+        ),
         (lambda: schemas.INTEGER, {_aQN: _MPLax, _sN: _mPLa}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
-        (FAST_LAUNCH_STATE_CODE, {_aQN: _St, _sN: _st}),
+        (lambda: schemas.FAST_LAUNCH_STATE_CODE, {_aQN: _St, _sN: _st}),
         (lambda: schemas.STRING, {_aQN: _STR, _sN: _sTR}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _STT, _sN: _sTT}),
     ),
@@ -1569,4 +1523,53 @@ HOST_RESERVATION_SET: StaticSchema = (
     0,
     (_me,),
     ((HOST_RESERVATION, {_sN: _i}),),
+)
+
+DESCRIBE_HOSTS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DHIes,
+    {_sSI: _cDHR, _sm: None},
+    (_HI, _NTex, _MR, _Fi),
+    (
+        (lambda: schemas.REQUEST_HOST_ID_LIST, {_aQN: _HIo, _sN: _hI}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.FILTER_LIST, {_aQN: _Fi, _sN: _filt}),
+    ),
+)
+
+DESCRIBE_HOSTS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DHO,
+    {_sSI: _cDHRo, _smit: None},
+    (_Host, _NTex),
+    (
+        (lambda: schemas.HOST_LIST, {_aQN: _HSo, _sN: _hS}),
+        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
+    ),
+)
+
+DESCRIBE_HOSTS: StaticOperationSchema = (
+    23,
+    n0,
+    _DH,
+    0,
+    DESCRIBE_HOSTS_INPUT,
+    DESCRIBE_HOSTS_OUTPUT,
+    (),
+)
+
+INSTANCE_CAPACITY: StaticSchema = (
+    18,
+    n0,
+    _ICns,
+    0,
+    (_ACv, _IT, _TCo),
+    (
+        (lambda: schemas.INTEGER, {_aQN: _ACv, _sN: _aCv}),
+        (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
+        (lambda: schemas.INTEGER, {_aQN: _TCo, _sN: _tC}),
+    ),
 )

@@ -14,16 +14,15 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cADRR = "com.amazonaws.iam#AcceptDelegationRequestRequest"
 _s = "smithy.api#input"
 _DRI = "DelegationRequestId"
-_sm = "smithy.api#required"
 _ADRO = "AcceptDelegationRequestOutput"
 _sU = "smithy.api#Unit"
 _smi = "smithy.api#output"
 _CMM = "ConcurrentModificationMessage"
 _CME = "ConcurrentModificationException"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _m = "message"
 _nSEM = "noSuchEntityMessage"
 _NSEE = "NoSuchEntityException"
@@ -51,7 +50,6 @@ _ADc = "AccessDetails"
 _me = "member"
 _aKIT = "accessKeyIdType"
 _aKST = "accessKeySecretType"
-_smith = "smithy.api#sensitive"
 _sTt = "statusType"
 _A = "Active"
 _I = "Inactive"
@@ -262,11 +260,11 @@ CONCURRENT_MODIFICATION_EXCEPTION: StaticSchema = (
     n0,
     _CME,
     {
-        _smit: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "ConcurrentModification", "httpResponseCode": 409}
         ),
+        _smit: _c,
+        _sE: 409,
     },
     (_m,),
     ((CONCURRENT_MODIFICATION_MESSAGE, 0),),
@@ -279,9 +277,9 @@ NO_SUCH_ENTITY_EXCEPTION: StaticSchema = (
     n0,
     _NSEE,
     {
+        _aQE: MappingProxyType({"code": "NoSuchEntity", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "NoSuchEntity", "httpResponseCode": 404}),
     },
     (_m,),
     ((NO_SUCH_ENTITY_MESSAGE, 0),),
@@ -294,9 +292,9 @@ SERVICE_FAILURE_EXCEPTION: StaticSchema = (
     n0,
     _SFE,
     {
+        _aQE: MappingProxyType({"code": "ServiceFailure", "httpResponseCode": 500}),
         _smit: _se,
         _sE: 500,
-        _aQE: MappingProxyType({"code": "ServiceFailure", "httpResponseCode": 500}),
     },
     (_m,),
     ((SERVICE_FAILURE_EXCEPTION_MESSAGE, 0),),
@@ -589,11 +587,11 @@ ENTITY_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _EAEE,
     {
-        _smit: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "EntityAlreadyExists", "httpResponseCode": 409}
         ),
+        _smit: _c,
+        _sE: 409,
     },
     (_m,),
     ((ENTITY_ALREADY_EXISTS_MESSAGE, 0),),
@@ -606,9 +604,9 @@ INVALID_INPUT_EXCEPTION: StaticSchema = (
     n0,
     _IIE,
     {
+        _aQE: MappingProxyType({"code": "InvalidInput", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidInput", "httpResponseCode": 400}),
     },
     (_m,),
     ((INVALID_INPUT_MESSAGE, 0),),
@@ -621,9 +619,9 @@ LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _LEE,
     {
+        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 409}),
         _smit: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "LimitExceeded", "httpResponseCode": 409}),
     },
     (_m,),
     ((LIMIT_EXCEEDED_MESSAGE, 0),),
@@ -636,11 +634,11 @@ MALFORMED_POLICY_DOCUMENT_EXCEPTION: StaticSchema = (
     n0,
     _MPDE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "MalformedPolicyDocument", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((MALFORMED_POLICY_DOCUMENT_MESSAGE, 0),),
@@ -653,9 +651,9 @@ NAME_CONFLICT_EXCEPTION: StaticSchema = (
     n0,
     _NCE,
     {
+        _aQE: MappingProxyType({"code": "NameConflict", "httpResponseCode": 409}),
         _smit: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "NameConflict", "httpResponseCode": 409}),
     },
     (_m,),
     ((NAME_CONFLICT_MESSAGE, 0),),
@@ -668,9 +666,9 @@ ROLE_MODIFIED_EXCEPTION: StaticSchema = (
     n0,
     _RME,
     {
+        _aQE: MappingProxyType({"code": "RoleModified", "httpResponseCode": 409}),
         _smit: _c,
         _sE: 409,
-        _aQE: MappingProxyType({"code": "RoleModified", "httpResponseCode": 409}),
     },
     (_m,),
     ((ROLE_MODIFIED_MESSAGE, 0),),
@@ -683,11 +681,11 @@ ROLE_TEMPLATE_DISABLED_EXCEPTION: StaticSchema = (
     n0,
     _RTDE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "RoleTemplateDisabled", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((ROLE_TEMPLATE_DISABLED_MESSAGE, 0),),
@@ -779,9 +777,9 @@ UNMODIFIABLE_ENTITY_EXCEPTION: StaticSchema = (
     n0,
     _UEE,
     {
+        _aQE: MappingProxyType({"code": "UnmodifiableEntity", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "UnmodifiableEntity", "httpResponseCode": 400}),
     },
     (_m,),
     ((UNMODIFIABLE_ENTITY_MESSAGE, 0),),
@@ -919,11 +917,11 @@ POLICY_NOT_ATTACHABLE_EXCEPTION: StaticSchema = (
     n0,
     _PNAE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "PolicyNotAttachable", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((POLICY_NOT_ATTACHABLE_MESSAGE, 0),),
@@ -1036,11 +1034,11 @@ ENTITY_TEMPORARILY_UNMODIFIABLE_EXCEPTION: StaticSchema = (
     n0,
     _ETUE,
     {
-        _smit: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "EntityTemporarilyUnmodifiable", "httpResponseCode": 409}
         ),
+        _smit: _c,
+        _sE: 409,
     },
     (_m,),
     ((ENTITY_TEMPORARILY_UNMODIFIABLE_MESSAGE, 0),),
@@ -1053,9 +1051,9 @@ INVALID_USER_TYPE_EXCEPTION: StaticSchema = (
     n0,
     _IUTE,
     {
+        _aQE: MappingProxyType({"code": "InvalidUserType", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidUserType", "httpResponseCode": 400}),
     },
     (_m,),
     ((INVALID_USER_TYPE_MESSAGE, 0),),
@@ -1068,11 +1066,11 @@ PASSWORD_POLICY_VIOLATION_EXCEPTION: StaticSchema = (
     n0,
     _PPVE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "PasswordPolicyViolation", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_m,),
     ((PASSWORD_POLICY_VIOLATION_MESSAGE, 0),),

@@ -100,14 +100,15 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     the service.
 
     Note:
-        As an alternative to the API, you can use one of the Amazon Web Services
-        SDKs, which consist of libraries and sample code for various programming
-        languages and platforms (Java, Ruby, .NET, iOS, Android, etc.). The SDKs
-        provide programmatic access to CloudTrail. For example, the SDKs handle
-        cryptographically signing requests, managing errors, and retrying
-        requests automatically. For more information about the Amazon Web
-        Services SDKs, including how to download and install them, see [Tools to
-        Build on Amazon Web Services](http://aws.amazon.com/tools/).
+        As an alternative to the API, you can use one of the Amazon Web
+        Services SDKs, which consist of libraries and sample code for
+        various programming languages and platforms (Java, Ruby, .NET, iOS,
+        Android, etc.). The SDKs provide programmatic access to CloudTrail.
+        For example, the SDKs handle cryptographically signing requests,
+        managing errors, and retrying requests automatically. For more
+        information about the Amazon Web Services SDKs, including how to
+        download and install them, see [Tools to Build on Amazon Web
+        Services](http://aws.amazon.com/tools/).
 
     See the [CloudTrail User
     Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)
@@ -191,11 +192,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> CancelQueryOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Cancels a query if the query is not in a terminated state, such as
         `CANCELLED`, `FAILED`, `TIMED_OUT`, or `FINISHED`. You must specify an
@@ -243,11 +244,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> CreateChannelOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Creates a channel for CloudTrail to ingest events from a partner or
         external source. After you create a channel, a CloudTrail Lake event
@@ -293,11 +294,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> CreateDashboardOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Creates a custom dashboard or the Highlights dashboard.
 
@@ -305,7 +306,6 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
           any event data store type. You can add up to 10 widgets to a custom
           dashboard. You can manually refresh a custom dashboard, or you can set
           a refresh schedule.
-
         - **Highlights dashboard** - You can create the Highlights dashboard to
           see a summary of key user activities and API usage across all your
           event data stores. CloudTrail Lake manages the Highlights dashboard
@@ -374,11 +374,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> CreateEventDataStoreOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Creates a new event data store.
 
@@ -464,11 +464,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> DeleteChannelOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Deletes a channel.
 
@@ -512,11 +512,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> DeleteDashboardOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Deletes the specified dashboard. You cannot delete a dashboard that has
         termination protection enabled.
@@ -562,11 +562,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> DeleteEventDataStoreOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Disables the event data store specified by `EventDataStore`, which
         accepts an event data store ARN. After you run `DeleteEventDataStore`,
@@ -670,19 +670,20 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         in all Regions.
 
         Warning:
-            While deleting a CloudTrail trail is an irreversible action, CloudTrail
-            does not delete log files in the Amazon S3 bucket for that trail, the
-            Amazon S3 bucket itself, or the CloudWatchlog group to which the trail
-            delivers events. Deleting a multi-Region trail will stop logging of
-            events in all Amazon Web Services Regions enabled in your Amazon Web
-            Services account. Deleting a single-Region trail will stop logging of
-            events in that Region only. It will not stop logging of events in other
-            Regions even if the trails in those other Regions have identical names
-            to the deleted trail.
+            While deleting a CloudTrail trail is an irreversible action,
+            CloudTrail does not delete log files in the Amazon S3 bucket for
+            that trail, the Amazon S3 bucket itself, or the CloudWatchlog group
+            to which the trail delivers events. Deleting a multi-Region trail
+            will stop logging of events in all Amazon Web Services Regions
+            enabled in your Amazon Web Services account. Deleting a
+            single-Region trail will stop logging of events in that Region only.
+            It will not stop logging of events in other Regions even if the
+            trails in those other Regions have identical names to the deleted
+            trail.
 
-            For information about account closure and deletion of CloudTrail trails,
-            see
-            <https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-account-closure.html>.
+            For information about account closure and deletion of CloudTrail
+            trails, see
+        [https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-account-closure.html](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-account-closure.html).
 
         Args:
             plugins:
@@ -769,11 +770,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> DescribeQueryOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns metadata about a query, including query run time in
         milliseconds, number of events scanned and matched, and query status. If
@@ -867,11 +868,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> DisableFederationOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Disables Lake query federation on the specified event data store. When
         you disable federation, CloudTrail disables the integration with Glue,
@@ -921,11 +922,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> EnableFederationOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Enables Lake query federation on the specified event data store.
         Federating an event data store lets you view the metadata associated
@@ -989,11 +990,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> GenerateQueryOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Generates a query from a natural language prompt. This operation uses
         generative artificial intelligence (generative AI) to produce a
@@ -1001,8 +1002,8 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
 
         The prompt can be a question or a statement about the event data in your
         event data store. For example, you can enter prompts like \"What are my
-        top errors in the past month?\" and "Give me a list of users that used
-        SNS."
+        top errors in the past month?\" and “Give me a list of users that used
+        SNS.”
 
         The prompt must be in English. For information about limitations,
         permissions, and supported Regions, see [Create CloudTrail Lake queries
@@ -1011,8 +1012,8 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         in the *CloudTrail* user guide.
 
         Note:
-            Do not include any personally identifying, confidential, or sensitive
-            information in your prompts.
+            Do not include any personally identifying, confidential, or
+            sensitive information in your prompts.
 
             This feature uses generative AI large language models (LLMs); we
             recommend double-checking the LLM response.
@@ -1057,11 +1058,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> GetChannelOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns information about a specific channel.
 
@@ -1105,11 +1106,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> GetDashboardOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns the specified dashboard.
 
@@ -1198,11 +1199,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> GetEventDataStoreOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns information about an event data store specified as either an ARN
         or the ID portion of the ARN.
@@ -1253,12 +1254,9 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         - If your event selector includes read-only events, write-only events,
           or all events. This applies to management events, data events, and
           network activity events.
-
         - If your event selector includes management events.
-
         - If your event selector includes network activity events, the event
           sources for which you are logging network activity events.
-
         - If your event selector includes data events, the resources on which
           you are logging data events.
 
@@ -1267,13 +1265,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         Guide*:
 
         - [Logging management
-          events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html)
-
+        events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html)
         - [Logging data
-          events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html)
-
+        events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html)
         - [Logging network activity
-          events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-network-events-with-cloudtrail.html)
+        events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-network-events-with-cloudtrail.html)
 
         Args:
             plugins:
@@ -1315,11 +1311,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> GetImportOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns information about a specific import.
 
@@ -1420,11 +1416,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> GetQueryResultsOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Gets event data results of a query. You must specify the `QueryID` value
         returned by the `StartQuery` operation.
@@ -1657,11 +1653,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> ListChannelsOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Lists the channels in the current account, and their source names.
 
@@ -1765,11 +1761,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> ListDashboardsOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns information about all dashboards in the account, in the current
         Region.
@@ -1815,11 +1811,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> ListEventDataStoresOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns information about all event data stores in the account, in the
         current Region.
@@ -1925,11 +1921,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> ListImportFailuresOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns a list of failures for the specified import.
 
@@ -2040,11 +2036,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> ListImportsOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns information on all imports, or a select set of imports by
         `ImportStatus` or `Destination`.
@@ -2156,9 +2152,7 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         ListInsightsData supports the following Dimensions for Insights events:
 
         - Event ID
-
         - Event name
-
         - Event source
 
         All dimensions are optional. The default number of results returned is
@@ -2172,9 +2166,9 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         Note:
             For data event Insights on organization trails, only the management
             account and delegated administrator accounts can call
-            `ListInsightsData`. For these callers, the API returns Insights events
-            only for the caller's own account. Member accounts cannot call this API
-            on organization trails.
+            `ListInsightsData`. For these callers, the API returns Insights
+            events only for the caller's own account. Member accounts cannot
+            call this API on organization trails.
 
         Args:
             plugins:
@@ -2289,10 +2283,8 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
 
         - Data points with a period of 60 seconds (1-minute) are available for
           15 days.
-
         - Data points with a period of 300 seconds (5-minute) are available for
           63 days.
-
         - Data points with a period of 3600 seconds (1 hour) are available for
           90 days.
 
@@ -2305,7 +2297,6 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
           use this operation, you must have permissions to perform the
           `cloudtrail:LookupEvents` and `cloudtrail:ListInsightsData` action on
           the specific trail.
-
         - If `ListInsightsMetricData` is invoked without `TrailName` parameter,
           access to the `ListInsightsMetricData` API operation is linked to the
           `cloudtrail:LookupEvents` action only. To use this operation, you must
@@ -2314,9 +2305,9 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         Note:
             For data event Insights on organization trails, only the management
             account and delegated administrator accounts can call
-            `ListInsightsMetricData`. For these callers, the API returns Insights
-            metrics only for the caller's own account. Member accounts cannot call
-            this API on organization trails.
+            `ListInsightsMetricData`. For these callers, the API returns
+            Insights metrics only for the caller's own account. Member accounts
+            cannot call this API on organization trails.
 
         Args:
             plugins:
@@ -2424,10 +2415,10 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         key.
 
         Note:
-            CloudTrail uses different private and public key pairs per Region. Each
-            digest file is signed with a private key unique to its Region. When you
-            validate a digest file from a specific Region, you must look in the same
-            Region for its corresponding public key.
+            CloudTrail uses different private and public key pairs per Region.
+            Each digest file is signed with a private key unique to its Region.
+            When you validate a digest file from a specific Region, you must
+            look in the same Region for its corresponding public key.
 
         Args:
             plugins:
@@ -2530,11 +2521,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> ListQueriesOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Returns a list of queries and query statuses for the past seven days.
         You must specify an ARN value for `EventDataStore`. Optionally, to
@@ -2855,34 +2846,25 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
 
         Note:
             `LookupEvents` returns recent Insights events for trails that enable
-            Insights. To view Insights events for an event data store, you can run
-            queries on your Insights event data store, and you can also view the
-            Lake dashboard for Insights.
+            Insights. To view Insights events for an event data store, you can
+            run queries on your Insights event data store, and you can also view
+            the Lake dashboard for Insights.
 
         Lookup supports the following attributes for management events:
 
         - Amazon Web Services access key
-
         - Event ID
-
         - Event name
-
         - Event source
-
         - Read only
-
         - Resource name
-
         - Resource type
-
         - User name
 
         Lookup supports the following attributes for Insights events:
 
         - Event ID
-
         - Event name
-
         - Event source
 
         All attributes are optional. The default number of results returned is
@@ -2890,8 +2872,9 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         you can use to get the next page of results.
 
         Warning:
-            The rate of lookup requests is limited to two per second, per account,
-            per Region. If this limit is exceeded, a throttling error occurs.
+            The rate of lookup requests is limited to two per second, per
+            account, per Region. If this limit is exceeded, a throttling error
+            occurs.
 
         Args:
             plugins:
@@ -3051,9 +3034,7 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         for the following resource types:
 
         - `AWS::DynamoDB::Table`
-
         - `AWS::Lambda::Function`
-
         - `AWS::S3::Object`
 
         You can't use `EventSelectors` to log network activity events.
@@ -3070,24 +3051,20 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         When an event occurs in your account, CloudTrail evaluates the event
         selectors or advanced event selectors in all trails. For each trail, if
         the event matches any event selector, the trail processes and logs the
-        event. If the event doesn't match any event selector, the trail
-        doesn't log the event.
+        event. If the event doesn't match any event selector, the trail doesn't
+        log the event.
 
         Example
 
-        1.  You create an event selector for a trail and specify that you want
-            to log write-only events.
-
-        2.  The EC2 `GetConsoleOutput` and `RunInstances` API operations occur
-            in your account.
-
-        3.  CloudTrail evaluates whether the events match your event selectors.
-
-        4.  The `RunInstances` is a write-only event and it matches your event
-            selector. The trail logs the event.
-
-        5.  The `GetConsoleOutput` is a read-only event that doesn't match your
-            event selector. The trail doesn't log the event.
+        1. You create an event selector for a trail and specify that you want to
+           log write-only events.
+        2. The EC2 `GetConsoleOutput` and `RunInstances` API operations occur in
+           your account.
+        3. CloudTrail evaluates whether the events match your event selectors.
+        4. The `RunInstances` is a write-only event and it matches your event
+           selector. The trail logs the event.
+        5. The `GetConsoleOutput` is a read-only event that doesn't match your
+           event selector. The trail doesn't log the event.
 
         The `PutEventSelectors` operation must be called from the Region in
         which the trail was created; otherwise, an `InvalidHomeRegionException`
@@ -3157,7 +3134,8 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
 
         Note:
             Insights on data events are not supported on event data stores. For
-            event data stores, you can only enable Insights on management events.
+            event data stores, you can only enable Insights on management
+            events.
 
         To enable Insights on an event data store, you must specify the ARNs (or
         ID suffix of the ARNs) for the source event data store
@@ -3176,7 +3154,6 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
           call rate, the trail or event data store must log `write` management
           events. To log CloudTrail Insights on the API error rate, the trail or
           event data store must log `read` or `write` management events.
-
         - For Data events Insights: To log CloudTrail Insights on the API call
           rate or API error rate, the trail must log `read` or `write` data
           events. Data events Insights are not supported on event data store.
@@ -3278,7 +3255,7 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         **kwargs: _Unpack[_models.RegisterOrganizationDelegatedAdminInputDict],
     ) -> RegisterOrganizationDelegatedAdminOutput:
         """
-        Registers an organization's member account as the CloudTrail [delegated
+        Registers an organization’s member account as the CloudTrail [delegated
         administrator](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-delegated-administrator.html).
 
         Args:
@@ -3366,11 +3343,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> RestoreEventDataStoreOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Restores a deleted event data store specified by `EventDataStore`, which
         accepts an event data store ARN. You can only restore a deleted event
@@ -3419,11 +3396,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> SearchSampleQueriesOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Searches sample queries and returns a list of sample queries that are
         sorted by relevance. To search for sample queries, provide a natural
@@ -3470,11 +3447,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> StartDashboardRefreshOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Starts a refresh of the specified dashboard.
 
@@ -3528,11 +3505,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> StartEventDataStoreIngestionOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Starts the ingestion of live events on an event data store specified as
         either an ARN or the ID portion of the ARN. To start ingestion, the
@@ -3580,20 +3557,20 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> StartImportOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Starts an import of logged trail events from a source S3 bucket to a
         destination event data store. By default, CloudTrail only imports events
-        contained in the S3 bucket's `CloudTrail` prefix and the prefixes
-        inside the `CloudTrail` prefix, and does not check prefixes for other
-        Amazon Web Services services. If you want to import CloudTrail events
-        contained in another prefix, you must include the prefix in the
-        `S3LocationUri`. For more considerations about importing trail events,
-        see [Considerations for copying trail
+        contained in the S3 bucket's `CloudTrail` prefix and the prefixes inside
+        the `CloudTrail` prefix, and does not check prefixes for other Amazon
+        Web Services services. If you want to import CloudTrail events contained
+        in another prefix, you must include the prefix in the `S3LocationUri`.
+        For more considerations about importing trail events, see
+        [Considerations for copying trail
         events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-copy-trail-to-lake.html#cloudtrail-trail-copy-considerations)
         in the *CloudTrail User Guide*.
 
@@ -3607,9 +3584,9 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
         When you retry an import, the `ImportID` parameter is required.
 
         Note:
-            If the destination event data store is for an organization, you must use
-            the management account to import trail events. You cannot use the
-            delegated administrator account for the organization.
+            If the destination event data store is for an organization, you must
+            use the management account to import trail events. You cannot use
+            the delegated administrator account for the organization.
 
         Args:
             plugins:
@@ -3696,11 +3673,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> StartQueryOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Starts a CloudTrail Lake query. Use the `QueryStatement` parameter to
         provide your SQL query, enclosed in single quotation marks. Use the
@@ -3753,11 +3730,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> StopEventDataStoreIngestionOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Stops the ingestion of live events on an event data store specified as
         either an ARN or the ID portion of the ARN. To stop ingestion, the event
@@ -3804,11 +3781,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> StopImportOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Stops a specified import.
 
@@ -3900,11 +3877,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> UpdateChannelOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Updates a channel specified by a required channel ARN or UUID.
 
@@ -3948,11 +3925,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> UpdateDashboardOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Updates the specified dashboard.
 
@@ -4014,11 +3991,11 @@ class AsyncCloudTrailClient(AsyncAwsClient[AsyncCloudTrailConfig]):
     ) -> UpdateEventDataStoreOutput:
         """
         Warning:
-            CloudTrail Lake will no longer be open to new customers starting May 31,
-            2026. If you would like to use CloudTrail Lake, sign up prior to that
-            date. Existing customers can continue to use the service as normal. For
-            more information, see [CloudTrail Lake availability
-            change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
+            CloudTrail Lake will no longer be open to new customers starting May
+            31, 2026. If you would like to use CloudTrail Lake, sign up prior to
+            that date. Existing customers can continue to use the service as
+            normal. For more information, see [CloudTrail Lake availability
+        change](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html).
 
         Updates an event data store. The required `EventDataStore` value is an
         ARN or the ID portion of the ARN. Other parameters are optional, but at

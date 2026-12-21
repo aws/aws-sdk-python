@@ -190,9 +190,9 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         **kwargs: _Unpack[_models.CancelLifecycleExecutionInputDict],
     ) -> CancelLifecycleExecutionOutput:
         """
-        Cancels a lifecycle execution -- a single run of lifecycle actions that
-        a lifecycle policy or a StartResourceStateUpdate request started. You
-        can only cancel an execution that hasn't reached a terminal state.
+        Cancels a lifecycle execution – a single run of lifecycle actions that a
+        lifecycle policy or a StartResourceStateUpdate request started. You can
+        only cancel an execution that hasn't reached a terminal state.
         Cancellation is asynchronous and doesn't undo completed lifecycle
         actions.
 
@@ -240,7 +240,6 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         specify using exactly one of the following methods:
 
         - Inline, using the `data` property in the request body.
-
         - A URL that points to a YAML document file stored in Amazon S3, using
           the `uri` property in the request body.
 
@@ -789,15 +788,13 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         build with CancelImageCreation before you delete the image.
 
         - To deregister an EC2 Linux AMI, see [Deregister your Linux
-          AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/deregister-ami.html)
-          in the Amazon EC2 User Guide .
-
+        AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/deregister-ami.html)
+          in the **Amazon EC2 User Guide** .
         - To deregister an EC2 Windows AMI, see [Deregister your Windows
-          AMI](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/deregister-ami.html)
-          in the Amazon EC2 Windows Guide .
-
+        AMI](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/deregister-ami.html)
+          in the **Amazon EC2 Windows Guide** .
         - To delete a container image from Amazon ECR, see [Deleting an
-          image](https://docs.aws.amazon.com/AmazonECR/latest/userguide/delete_image.html)
+        image](https://docs.aws.amazon.com/AmazonECR/latest/userguide/delete_image.html)
           in the *Amazon ECR User Guide*.
 
         Args:
@@ -1637,7 +1634,7 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         **kwargs: _Unpack[_models.GetLifecycleExecutionInputDict],
     ) -> GetLifecycleExecutionOutput:
         """
-        Retrieves runtime information for a lifecycle execution -- a single run
+        Retrieves runtime information for a lifecycle execution – a single run
         of lifecycle actions that a lifecycle policy or a
         StartResourceStateUpdate request started.
 
@@ -2158,13 +2155,13 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
 
         Note:
             The semantic version has four nodes:
-            `<major>`{=html}.`<minor>`{=html}.`<patch>`{=html}/`<build>`{=html}. You
-            can assign values for the first three, and can filter on all of them.
+            `<major>`.`<minor>`.`<patch>`/`<build>`. You can assign values for
+            the first three, and can filter on all of them.
 
             **Filtering:** You can use wildcards (x) to specify the most recent
-            versions or nodes when selecting the base image or components for your
-            recipe. When you use a wildcard in any node, all nodes to the right of
-            the first wildcard must also be wildcards.
+            versions or nodes when selecting the base image or components for
+            your recipe. When you use a wildcard in any node, all nodes to the
+            right of the first wildcard must also be wildcards.
 
         Args:
             plugins:
@@ -3133,9 +3130,7 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         request:
 
         - `imageBuildVersionArn`
-
         - `imagePipelineArn`
-
         - `vulnerabilityId`
 
         Args:
@@ -4414,8 +4409,8 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         If you use the PutComponentPolicy operation instead, you must also call
         the RAM API
         [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html).
-        Otherwise, the resource isn't visible to the principals that it's
-        shared with.
+        Otherwise, the resource isn't visible to the principals that it's shared
+        with.
 
         Args:
             plugins:
@@ -4463,8 +4458,8 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         If you use the PutContainerRecipePolicy operation instead, you must also
         call the RAM API
         [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html).
-        Otherwise, the resource isn't visible to the principals that it's
-        shared with.
+        Otherwise, the resource isn't visible to the principals that it's shared
+        with.
 
         Args:
             plugins:
@@ -4511,8 +4506,8 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         If you use the PutImagePolicy operation instead, you must also call the
         RAM API
         [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html).
-        Otherwise, the resource isn't visible to the principals that it's
-        shared with.
+        Otherwise, the resource isn't visible to the principals that it's shared
+        with.
 
         Args:
             plugins:
@@ -4560,8 +4555,8 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         If you use the PutImageRecipePolicy operation instead, you must also
         call the RAM API
         [PromoteResourceShareCreatedFromPolicy](https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html).
-        Otherwise, the resource isn't visible to the principals that it's
-        shared with.
+        Otherwise, the resource isn't visible to the principals that it's shared
+        with.
 
         Args:
             plugins:
@@ -4874,10 +4869,10 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         accounts, and settings for each Region.
 
         Note:
-            This operation doesn't support selective updates. The request replaces
-            the entire distribution configuration, so include every setting that you
-            want to keep. Any optional property that you omit is removed or reset to
-            its default.
+            This operation doesn't support selective updates. The request
+            replaces the entire distribution configuration, so include every
+            setting that you want to keep. Any optional property that you omit
+            is removed or reset to its default.
 
         Args:
             plugins:
@@ -4926,10 +4921,10 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         current recipe.
 
         Note:
-            This operation doesn't support selective updates. The request replaces
-            the entire pipeline configuration, so include every setting that you
-            want to keep. Any optional property that you omit is removed or reset to
-            its default.
+            This operation doesn't support selective updates. The request
+            replaces the entire pipeline configuration, so include every setting
+            that you want to keep. Any optional property that you omit is
+            removed or reset to its default.
 
         Args:
             plugins:
@@ -4976,10 +4971,10 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         image.
 
         Note:
-            This operation doesn't support selective updates. The request replaces
-            the entire infrastructure configuration, so include every setting that
-            you want to keep. Any optional property that you omit is removed or
-            reset to its default.
+            This operation doesn't support selective updates. The request
+            replaces the entire infrastructure configuration, so include every
+            setting that you want to keep. Any optional property that you omit
+            is removed or reset to its default.
 
         Args:
             plugins:
@@ -5027,10 +5022,10 @@ class AsyncImagebuilderClient(AsyncAwsClient[AsyncImagebuilderConfig]):
         the existing policy's value.
 
         Note:
-            This operation doesn't support selective updates. The request replaces
-            the entire lifecycle policy configuration, so include every setting that
-            you want to keep. Any optional property that you omit is removed or
-            reset to its default.
+            This operation doesn't support selective updates. The request
+            replaces the entire lifecycle policy configuration, so include every
+            setting that you want to keep. Any optional property that you omit
+            is removed or reset to its default.
 
         Args:
             plugins:

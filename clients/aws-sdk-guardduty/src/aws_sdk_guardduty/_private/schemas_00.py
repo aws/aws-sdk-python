@@ -13,7 +13,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cAAIR = "com.amazonaws.guardduty#AcceptAdministratorInvitationRequest"
 _s = "smithy.api#input"
 _sm = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _AI = "AdministratorId"
 _sO = "smithy.api#clientOptional"
 _sN = "smithy.api#jsonName"
@@ -171,7 +170,6 @@ _AR = "AffectedResources"
 _aR = "affectedResources"
 _AIcc = "AccountId"
 _Em = "Email"
-_smithy = "smithy.api#sensitive"
 _AD = "AccountDetail"
 _aIc = "accountId"
 _e = "email"
@@ -449,6 +447,10 @@ _Pro = "Process"
 _pro = "process"
 _NES = "NonEmptyString"
 _Lon = "Long"
+_AEM = "AutoEnableMembers"
+_NEW = "NEW"
+_ALL = "ALL"
+_NONE = "NONE"
 _CTl = "ClientToken"
 _CE = "ConflictException"
 _FN = "FilterName"
@@ -1448,6 +1450,15 @@ ACTOR: StaticSchema = (
 NON_EMPTY_STRING: StaticSchema = (3, n0, _NES, 0)
 
 LONG: StaticSchema = (8, n0, _Lon, 0)
+
+AUTO_ENABLE_MEMBERS: StaticSchema = (
+    14,
+    n0,
+    _AEM,
+    0,
+    (_NEW, _ALL, _NONE),
+    ((-1, {_sV: _NEW}), (-1, {_sV: _ALL}), (-1, {_sV: _NONE})),
+)
 
 CLIENT_TOKEN: StaticSchema = (3, n0, _CTl, 0)
 

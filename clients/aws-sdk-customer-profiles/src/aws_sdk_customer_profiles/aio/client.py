@@ -157,10 +157,9 @@ logger = logging.getLogger(__name__)
 class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
     """
     - [Customer Profiles
-      actions](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html)
-
+    actions](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html)
     - [Customer Profiles data
-      types](https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Customer_Profiles.html)
+    types](https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Customer_Profiles.html)
 
     Connect Customer Customer Profiles is a unified customer profile for
     your contact center that has pre-built connectors powered by AppFlow
@@ -347,10 +346,10 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
         than one profile matches the search key, the operation returns a
         `BadRequestException`.
 
-        The operation supports partial success. Intents that can't be
-        generated, for example because the intent type isn't enabled in the
-        intent definition or the profile doesn't have enough recent activity,
-        are returned in `Errors`.
+        The operation supports partial success. Intents that can't be generated,
+        for example because the intent type isn't enabled in the intent
+        definition or the profile doesn't have enough recent activity, are
+        returned in `Errors`.
 
         Args:
             plugins:
@@ -560,9 +559,10 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
         Note:
             It is not possible to associate a Customer Profiles domain with an
             Amazon Connect Instance directly from the API. If you would like to
-            create a domain and associate a Customer Profiles domain, use the Amazon
-            Connect admin website. For more information, see [Enable Customer
-            Profiles](https://docs.aws.amazon.com/connect/latest/adminguide/enable-customer-profiles.html#enable-customer-profiles-step1).
+            create a domain and associate a Customer Profiles domain, use the
+            Amazon Connect admin website. For more information, see [Enable
+            Customer
+        Profiles](https://docs.aws.amazon.com/connect/latest/adminguide/enable-customer-profiles.html#enable-customer-profiles-step1).
 
             Each Amazon Connect instance can be associated with only one domain.
             Multiple Amazon Connect instances can be associated with one domain.
@@ -2051,11 +2051,11 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
 
         Warning:
             We strongly recommend you use this API to do a dry run of the
-            automerging process before running the Identity Resolution Job. Include
-            **at least** two matching attributes. If your matching list includes too
-            few attributes (such as only `FirstName` or only `LastName`), there may
-            be a large number of matches. This increases the chances of erroneous
-            merges.
+            automerging process before running the Identity Resolution Job.
+            Include **at least** two matching attributes. If your matching list
+            includes too few attributes (such as only `FirstName` or only
+            `LastName`), there may be a large number of matches. This increases
+            the chances of erroneous merges.
 
         Args:
             plugins:
@@ -2582,41 +2582,34 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
 
         Warning:
             The process of matching duplicate profiles. If `Matching` = `true`,
-            Amazon Connect Customer Profiles starts a weekly batch process called
-            Identity Resolution Job. If you do not specify a date and time for
-            Identity Resolution Job to run, by default it runs every Saturday at
-            12AM UTC to detect duplicate profiles in your domains.
+            Amazon Connect Customer Profiles starts a weekly batch process
+            called Identity Resolution Job. If you do not specify a date and
+            time for Identity Resolution Job to run, by default it runs every
+            Saturday at 12AM UTC to detect duplicate profiles in your domains.
 
             After the Identity Resolution Job completes, use the
-            [GetMatches](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html)
+        [GetMatches](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html)
             API to return and review the results. Or, if you have configured
-            `ExportingConfig` in the `MatchingRequest`, you can download the results
-            from S3.
+            `ExportingConfig` in the `MatchingRequest`, you can download the
+            results from S3.
 
         Amazon Connect uses the following profile attributes to identify
         matches:
 
         - PhoneNumber
-
         - HomePhoneNumber
-
         - BusinessPhoneNumber
-
         - MobilePhoneNumber
-
         - EmailAddress
-
         - PersonalEmailAddress
-
         - BusinessEmailAddress
-
         - FullName
 
-        For example, two or more profiles---with spelling mistakes such as
-        **John Doe** and **Jhn Doe**, or different casing email addresses such
-        as **JOHN_DOE@ANYCOMPANY.COM** and **johndoe@anycompany.com**, or
-        different phone number formats such as **555-010-0000** and
-        **+1-555-010-0000**---can be detected as belonging to the same customer
+        For example, two or more profiles—with spelling mistakes such as **John
+        Doe** and **Jhn Doe**, or different casing email addresses such as
+        **JOHN_DOE@ANYCOMPANY.COM** and **johndoe@anycompany.com**, or different
+        phone number formats such as **555-010-0000** and
+        **+1-555-010-0000**—can be detected as belonging to the same customer
         **John Doe** and merged into a unified profile.
 
         Args:
@@ -2670,8 +2663,8 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
         Note:
             You'll receive null values in two scenarios:
 
-            During the first period after enabling data vault (unless a calculation
-            cycle occurs, which happens once daily).
+            During the first period after enabling data vault (unless a
+            calculation cycle occurs, which happens once daily).
 
             For attributes that don't contain numeric values.
 
@@ -2804,7 +2797,7 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
         Returns the template information for a specific object type.
 
         A template is a predefined ProfileObjectType, such as
-        "Salesforce-Account" or "Salesforce-Contact." When a user sends a
+        “Salesforce-Account” or “Salesforce-Contact.” When a user sends a
         ProfileObject, using the PutProfileObject API, with an ObjectTypeName
         that matches one of the TemplateIds, it uses the mappings from the
         template.
@@ -5765,29 +5758,28 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
         """
         Runs an AWS Lambda job that does the following:
 
-        1.  All the profileKeys in the `ProfileToBeMerged` will be moved to the
-            main profile.
+        1. All the profileKeys in the `ProfileToBeMerged` will be moved to the
+           main profile.
 
-        2.  All the objects in the `ProfileToBeMerged` will be moved to the main
-            profile.
+        2. All the objects in the `ProfileToBeMerged` will be moved to the main
+           profile.
 
-        3.  All the `ProfileToBeMerged` will be deleted at the end.
+        3. All the `ProfileToBeMerged` will be deleted at the end.
 
-        4.  All the profileKeys in the `ProfileIdsToBeMerged` will be moved to
-            the main profile.
+        4. All the profileKeys in the `ProfileIdsToBeMerged` will be moved to
+           the main profile.
 
-        5.  Standard fields are merged as follows:
+        5. Standard fields are merged as follows:
 
-            1.  Fields are always \"union\"-ed if there are no conflicts in
-                standard fields or attributeKeys.
+           1. Fields are always \"union\"-ed if there are no conflicts in standard
+              fields or attributeKeys.
 
-            2.  When there are conflicting fields:
+           2. When there are conflicting fields:
 
-                1.  If no `SourceProfileIds` entry is specified, the main
-                    Profile value is always taken.
-
-                2.  If a `SourceProfileIds` entry is specified, the specified
-                    profileId is always taken, even if it is a NULL value.
+              1. If no `SourceProfileIds` entry is specified, the main Profile
+                 value is always taken.
+              2. If a `SourceProfileIds` entry is specified, the specified
+                 profileId is always taken, even if it is a NULL value.
 
         You can use MergeProfiles together with
         [GetMatches](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html),
@@ -5884,9 +5876,7 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
         An integration can belong to only one domain.
 
         To add or remove tags on an existing Integration, see
-        [TagResource](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html)
-        /
-        [UntagResource](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html).
+        [TagResource](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html)/[UntagResource](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html).
 
         Args:
             plugins:
@@ -6133,9 +6123,9 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
     ) -> SearchProfilesOutput:
         """
         Searches for profiles within a specific domain using one or more
-        predefined search keys (e.g., _fullName, _phone, _email, _account,
-        etc.) and/or custom-defined search keys. A search key is a data type
-        pair that consists of a `KeyName` and `Values` list.
+        predefined search keys (e.g., _fullName, _phone, _email, _account, etc.)
+        and/or custom-defined search keys. A search key is a data type pair that
+        consists of a `KeyName` and `Values` list.
 
         This operation supports searching for profiles with a minimum of 1
         key-value(s) pair and up to 5 key-value(s) pairs using either `AND` or
@@ -6404,8 +6394,8 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
         resources with certain tag values. In Connect Customer Profiles,
         domains, profile object types, and integrations can be tagged.
 
-        Tags don't have any semantic meaning to AWS and are interpreted
-        strictly as strings of characters.
+        Tags don't have any semantic meaning to AWS and are interpreted strictly
+        as strings of characters.
 
         You can use the TagResource action with a resource that already has
         tags. If you specify a new tag key, this tag is appended to the list of
@@ -6547,7 +6537,7 @@ class AsyncCustomerProfilesClient(AsyncAwsClient[AsyncCustomerProfilesConfig]):
         Updates the properties of a domain, including creating or selecting a
         dead letter queue or an encryption key.
 
-        After a domain is created, the name can't be changed.
+        After a domain is created, the name can’t be changed.
 
         Use this API or
         [CreateDomain](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomain.html)

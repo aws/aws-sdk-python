@@ -89,9 +89,9 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "SAGE_MAKER_PIPELINE_PARAMETERS",
         "MESSAGE_GROUP_ID",
         "SQS_PARAMETERS",
-        "TARGET",
     ),
     (
+        "TARGET",
         "CREATE_SCHEDULE_INPUT",
         "CREATE_SCHEDULE_OUTPUT",
         "CREATE_SCHEDULE",

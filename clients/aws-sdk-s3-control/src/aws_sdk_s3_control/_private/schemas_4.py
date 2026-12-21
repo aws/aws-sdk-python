@@ -20,7 +20,6 @@ _sN = "smithy.api#xmlName"
 _G = "Grantee"
 _P = "Permission"
 _AKI = "AccessKeyId"
-_smi = "smithy.api#sensitive"
 _A = "Alias"
 _AI = "AccountId"
 _AP = "AccessPoint"
@@ -34,9 +33,8 @@ _sH = "smithy.api#httpHeader"
 _xaai = "x-amz-account-id"
 _sP = "smithy.rules#contextParam"
 _smith = "smithy.api#output"
-_sCP = "smithy.rules#staticContextParams"
 _smithy = "smithy.api#http"
-_sCR = "smithy.api#httpChecksumRequired"
+_sCP = "smithy.rules#staticContextParams"
 _PABC = "PublicAccessBlockConfiguration"
 _Re = "Region"
 _PAB = "PublicAccessBlock"
@@ -49,7 +47,6 @@ _Pr = "Prefix"
 _sLm = "smithy.api#httpLabel"
 _READY = "READY"
 _St = "Status"
-_sPm = "smithy.api#httpPayload"
 _STANDARD = "STANDARD"
 _SI = "STANDARD_IA"
 _OI_ = "ONEZONE_IA"
@@ -249,7 +246,7 @@ GET_BUCKET_LIFECYCLE_CONFIGURATION_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -268,15 +265,15 @@ GET_BUCKET_LIFECYCLE_CONFIGURATION: StaticOperationSchema = (
     n0,
     _GBLC,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/bucket/{Bucket}/lifecycleconfiguration",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_LIFECYCLE_CONFIGURATION_INPUT,
@@ -439,7 +436,7 @@ GET_BUCKET_POLICY_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -458,11 +455,11 @@ GET_BUCKET_POLICY: StaticOperationSchema = (
     n0,
     _GBP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/bucket/{Bucket}/policy", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_POLICY_INPUT,
@@ -488,7 +485,7 @@ GET_BUCKET_REPLICATION_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -507,15 +504,15 @@ GET_BUCKET_REPLICATION: StaticOperationSchema = (
     n0,
     _GBR,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/bucket/{Bucket}/replication",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_REPLICATION_INPUT,
@@ -791,7 +788,7 @@ GET_BUCKET_TAGGING_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -810,11 +807,11 @@ GET_BUCKET_TAGGING: StaticOperationSchema = (
     n0,
     _GBT,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/bucket/{Bucket}/tagging", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_TAGGING_INPUT,
@@ -840,7 +837,7 @@ GET_BUCKET_VERSIONING_INPUT: StaticSchema = (
         ),
         (
             lambda: schemas.BUCKET_NAME,
-            {_sP: MappingProxyType({"name": "Bucket"}), _sm: None, _sLm: None},
+            {_sP: MappingProxyType({"name": "Bucket"}), _sLm: None, _sm: None},
         ),
     ),
 )
@@ -859,15 +856,15 @@ GET_BUCKET_VERSIONING: StaticOperationSchema = (
     n0,
     _GBV,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/bucket/{Bucket}/versioning",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_BUCKET_VERSIONING_INPUT,
@@ -958,9 +955,6 @@ GET_DATA_ACCESS: StaticOperationSchema = (
     n0,
     _GDA,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -968,7 +962,9 @@ GET_DATA_ACCESS: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_DATA_ACCESS_INPUT,
     GET_DATA_ACCESS_OUTPUT,
@@ -1029,11 +1025,11 @@ GET_JOB_TAGGING: StaticOperationSchema = (
     n0,
     _GJTe,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/jobs/{JobId}/tagging", "code": 200}
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_JOB_TAGGING_INPUT,
@@ -1079,13 +1075,12 @@ GET_MULTI_REGION_ACCESS_POINT: StaticOperationSchema = (
     n0,
     _GMRAP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {"method": "GET", "uri": "/v20180820/mrap/instances/{Name+}", "code": 200}
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_MULTI_REGION_ACCESS_POINT_INPUT,
     GET_MULTI_REGION_ACCESS_POINT_OUTPUT,
@@ -1182,9 +1177,6 @@ GET_MULTI_REGION_ACCESS_POINT_POLICY: StaticOperationSchema = (
     n0,
     _GMRAPP,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -1192,7 +1184,9 @@ GET_MULTI_REGION_ACCESS_POINT_POLICY: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_MULTI_REGION_ACCESS_POINT_POLICY_INPUT,
     GET_MULTI_REGION_ACCESS_POINT_POLICY_OUTPUT,
@@ -1263,9 +1257,6 @@ GET_MULTI_REGION_ACCESS_POINT_POLICY_STATUS: StaticOperationSchema = (
     n0,
     _GMRAPPS,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -1273,7 +1264,9 @@ GET_MULTI_REGION_ACCESS_POINT_POLICY_STATUS: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_MULTI_REGION_ACCESS_POINT_POLICY_STATUS_INPUT,
     GET_MULTI_REGION_ACCESS_POINT_POLICY_STATUS_OUTPUT,
@@ -1316,9 +1309,6 @@ GET_MULTI_REGION_ACCESS_POINT_ROUTES: StaticOperationSchema = (
     n0,
     _GMRAPR,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
@@ -1326,7 +1316,9 @@ GET_MULTI_REGION_ACCESS_POINT_ROUTES: StaticOperationSchema = (
                 "code": 200,
             }
         ),
-        _sCR: None,
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
+        ),
     },
     GET_MULTI_REGION_ACCESS_POINT_ROUTES_INPUT,
     GET_MULTI_REGION_ACCESS_POINT_ROUTES_OUTPUT,
@@ -1390,15 +1382,15 @@ GET_PUBLIC_ACCESS_BLOCK: StaticOperationSchema = (
     n0,
     _GPAB,
     {
-        _sCP: MappingProxyType(
-            {"RequiresAccountId": MappingProxyType({"value": True})}
-        ),
         _smithy: MappingProxyType(
             {
                 "method": "GET",
                 "uri": "/v20180820/configuration/publicAccessBlock",
                 "code": 200,
             }
+        ),
+        _sCP: MappingProxyType(
+            {"RequiresAccountId": MappingProxyType({"value": True})}
         ),
     },
     GET_PUBLIC_ACCESS_BLOCK_INPUT,

@@ -105,18 +105,18 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
     in the *Health User Guide*.
 
     Note:
-        When you use the Health API operations to return Health events, see the
-        following recommendations:
+        When you use the Health API operations to return Health events, see
+        the following recommendations:
 
         - Use the
-        [eventScopeCode](https://docs.aws.amazon.com/health/latest/APIReference/API_Event.html#AWSHealth-Type-Event-eventScopeCode)
-        parameter to specify whether to return Health events that are public
-        or account-specific.
-
-        - Use pagination to view all events from the response. For example, if
-        you call the `DescribeEventsForOrganization` operation to get all
-        events in your organization, you might receive several page results.
-        Specify the `nextToken` in the next request to return more results.
+    [eventScopeCode](https://docs.aws.amazon.com/health/latest/APIReference/API_Event.html#AWSHealth-Type-Event-eventScopeCode)
+          parameter to specify whether to return Health events that are
+          public or account-specific.
+        - Use pagination to view all events from the response. For example,
+          if you call the `DescribeEventsForOrganization` operation to get
+          all events in your organization, you might receive several page
+          results. Specify the `nextToken` in the next request to return
+          more results.
     """
 
     def __init__(
@@ -246,8 +246,8 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         operation from your organization's management account.
 
         Note:
-            This API operation uses pagination. Specify the `nextToken` parameter in
-            the next request to return more results.
+            This API operation uses pagination. Specify the `nextToken`
+            parameter in the next request to return more results.
 
         Args:
             plugins:
@@ -368,14 +368,13 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         At least one event ARN is required.
 
         Note:
-            - This API operation uses pagination. Specify the `nextToken` parameter
-            in the next request to return more results.
-
-            - This operation supports resource-level permissions. You can use this
-            operation to allow or deny access to specific Health events. For more
-            information, see [Resource- and action-based
-            conditions](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions)
-            in the *Health User Guide*.
+            - This API operation uses pagination. Specify the `nextToken`
+              parameter in the next request to return more results.
+            - This operation supports resource-level permissions. You can use
+              this operation to allow or deny access to specific Health events.
+              For more information, see [Resource- and action-based
+        conditions](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions)
+              in the *Health User Guide*.
 
         Args:
             plugins:
@@ -500,14 +499,14 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         operation from your organization's management account.
 
         Note:
-            - This API operation uses pagination. Specify the `nextToken` parameter
-            in the next request to return more results.
-
-            - This operation doesn't support resource-level permissions. You can't
-            use this operation to allow or deny access to specific Health events.
-            For more information, see [Resource- and action-based
-            conditions](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions)
-            in the *Health User Guide*.
+            - This API operation uses pagination. Specify the `nextToken`
+              parameter in the next request to return more results.
+            - This operation doesn't support resource-level permissions. You
+              can't use this operation to allow or deny access to specific
+              Health events. For more information, see [Resource- and
+              action-based
+        conditions](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions)
+              in the *Health User Guide*.
 
         Args:
             plugins:
@@ -714,8 +713,8 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         of all events in each category are returned.
 
         Note:
-            This API operation uses pagination. Specify the `nextToken` parameter in
-            the next request to return more results.
+            This API operation uses pagination. Specify the `nextToken`
+            parameter in the next request to return more results.
 
         Args:
             plugins:
@@ -840,9 +839,9 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
 
         Note:
             This operation supports resource-level permissions. You can use this
-            operation to allow or deny access to specific Health events. For more
-            information, see [Resource- and action-based
-            conditions](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions)
+            operation to allow or deny access to specific Health events. For
+            more information, see [Resource- and action-based
+        conditions](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions)
             in the *Health User Guide*.
 
         Args:
@@ -896,9 +895,9 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         operation.
 
         Note:
-            Before you can call this operation, you must first enable Health to work
-            with Organizations. To do this, call the
-            [EnableHealthServiceAccessForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_EnableHealthServiceAccessForOrganization.html)
+            Before you can call this operation, you must first enable Health to
+            work with Organizations. To do this, call the
+        [EnableHealthServiceAccessForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_EnableHealthServiceAccessForOrganization.html)
             operation from your organization's management account.
 
         When you call the `DescribeEventDetailsForOrganization` operation,
@@ -909,7 +908,6 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
           value for the `awsAccountId` parameter. If you specify an account ID
           for a public event, Health returns an error message because public
           events aren't specific to an account.
-
         - To return event details for an event that is specific to an account in
           your organization, you must specify the `awsAccountId` parameter in
           the request. If you don't specify an account ID, Health returns an
@@ -921,9 +919,9 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
 
         Note:
             This operation doesn't support resource-level permissions. You can't
-            use this operation to allow or deny access to specific Health events.
-            For more information, see [Resource- and action-based
-            conditions](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions)
+            use this operation to allow or deny access to specific Health
+            events. For more information, see [Resource- and action-based
+        conditions](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html#resource-action-based-conditions)
             in the *Health User Guide*.
 
         Args:
@@ -980,18 +978,17 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         are sorted by `lastModifiedTime`, starting with the most recent event.
 
         Note:
-            - When you call the `DescribeEvents` operation and specify an entity for
-            the `entityValues` parameter, Health might return public events that
-            aren't specific to that resource. For example, if you call
-            `DescribeEvents` and specify an ID for an Amazon Elastic Compute Cloud
-            (Amazon EC2) instance, Health might return events that aren't
-            specific to that resource or service. To get events that are specific
-            to a service, use the `services` parameter in the `filter` object. For
-            more information, see
-            [Event](https://docs.aws.amazon.com/health/latest/APIReference/API_Event.html).
-
-            - This API operation uses pagination. Specify the `nextToken` parameter
-            in the next request to return more results.
+            - When you call the `DescribeEvents` operation and specify an entity
+              for the `entityValues` parameter, Health might return public
+              events that aren't specific to that resource. For example, if you
+              call `DescribeEvents` and specify an ID for an Amazon Elastic
+              Compute Cloud (Amazon EC2) instance, Health might return events
+              that aren't specific to that resource or service. To get events
+              that are specific to a service, use the `services` parameter in
+              the `filter` object. For more information, see
+        [Event](https://docs.aws.amazon.com/health/latest/APIReference/API_Event.html).
+            - This API operation uses pagination. Specify the `nextToken`
+              parameter in the next request to return more results.
 
         Args:
             plugins:
@@ -1096,16 +1093,17 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         """
         Returns information about events across your organization in
         Organizations. You can use the`filters` parameter to specify the events
-        that you want to return. Events are returned in a summary form and
-        don't include the affected accounts, detailed description, any
-        additional metadata that depends on the event type, or any affected
-        resources. To retrieve that information, use the following operations:
+        that you want to return. Events are returned in a summary form and don't
+        include the affected accounts, detailed description, any additional
+        metadata that depends on the event type, or any affected resources. To
+        retrieve that information, use the following operations:
 
-        - [DescribeAffectedAccountsForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedAccountsForOrganization.html)
-
-        - [DescribeEventDetailsForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventDetailsForOrganization.html)
-
-        - [DescribeAffectedEntitiesForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntitiesForOrganization.html)
+        -
+        [DescribeAffectedAccountsForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedAccountsForOrganization.html)
+        -
+        [DescribeEventDetailsForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventDetailsForOrganization.html)
+        -
+        [DescribeAffectedEntitiesForOrganization](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntitiesForOrganization.html)
 
         If you don't specify a `filter`, the `DescribeEventsForOrganizations`
         returns all events across your organization. Results are sorted by
@@ -1120,8 +1118,8 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         operation from your organization's management account.
 
         Note:
-            This API operation uses pagination. Specify the `nextToken` parameter in
-            the next request to return more results.
+            This API operation uses pagination. Specify the `nextToken`
+            parameter in the next request to return more results.
 
         Args:
             plugins:
@@ -1243,8 +1241,8 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         event types, in no particular order.
 
         Note:
-            This API operation uses pagination. Specify the `nextToken` parameter in
-            the next request to return more results.
+            This API operation uses pagination. Specify the `nextToken`
+            parameter in the next request to return more results.
 
         Args:
             plugins:
@@ -1913,12 +1911,12 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
         Note:
             You can also disable the organizational feature by using the
             Organizations
-            [DisableAWSServiceAccess](https://docs.aws.amazon.com/organizations/latest/APIReference/API_DisableAWSServiceAccess.html)
-            API operation. After you call this operation, Health stops aggregating
-            events for all other Amazon Web Services accounts in your organization.
-            If you call the Health API operations for organizational view, Health
-            returns an error. Health continues to aggregate health events for your
-            Amazon Web Services account.
+        [DisableAWSServiceAccess](https://docs.aws.amazon.com/organizations/latest/APIReference/API_DisableAWSServiceAccess.html)
+            API operation. After you call this operation, Health stops
+            aggregating events for all other Amazon Web Services accounts in
+            your organization. If you call the Health API operations for
+            organizational view, Health returns an error. Health continues to
+            aggregate health events for your Amazon Web Services account.
 
         Args:
             plugins:
@@ -2058,18 +2056,18 @@ class AsyncHealthClient(AsyncAwsClient[AsyncHealthConfig]):
             To call this operation, you must meet the following requirements:
 
             - You must have a Amazon Web Services Business Support+, Amazon Web
-            Services Enterprise Support, or Amazon Web Services Unified Operations
-            plan from [Amazon Web Services
-            Support](http://aws.amazon.com/premiumsupport/) to use the Health API.
-            If you call the Health API from an Amazon Web Services account that
-            doesn't have a Amazon Web Services Business Support+, Amazon Web
-            Services Enterprise Support, or Amazon Web Services Unified Operations
-            plan, you receive a `SubscriptionRequiredException` error.
-
+              Services Enterprise Support, or Amazon Web Services Unified
+              Operations plan from [Amazon Web Services
+              Support](http://aws.amazon.com/premiumsupport/) to use the Health
+              API. If you call the Health API from an Amazon Web Services
+              account that doesn't have a Amazon Web Services Business Support+,
+              Amazon Web Services Enterprise Support, or Amazon Web Services
+              Unified Operations plan, you receive a
+              `SubscriptionRequiredException` error.
             - You must have permission to call this operation from the
-            organization's management account. For example IAM policies, see
-            [Health identity-based policy
-            examples](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html).
+              organization's management account. For example IAM policies, see
+              [Health identity-based policy
+        examples](https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html).
 
         If you don't have the required support plan, you can instead use the
         Health console to enable the organizational view feature. For more

@@ -613,6 +613,7 @@ _CIGN = "ClusterInstanceGroupName"
 _IGN = "InstanceGroupName"
 _ACTIVE = "ACTIVE"
 _EVd = "EdgeVersion"
+_AIBJA = "AIBenchmarkJobArn"
 _AIEN = "AIEntityName"
 _ISN = "InferenceSpecificationName"
 _AIRJA = "AIRecommendationJobArn"
@@ -642,6 +643,7 @@ _Fl = "Float"
 _AMLJA = "AutoMLJobArn"
 _AMLJN = "AutoMLJobName"
 _AZv = "AvailabilityZone"
+_AZI = "AvailabilityZoneId"
 _AICv = "AvailableInstanceCount"
 _AMHLRS = "AwsManagedHumanLoopRequestSource"
 _RDMLIV = "REKOGNITION_DETECT_MODERATION_LABELS_IMAGE_V3"
@@ -699,8 +701,6 @@ _WA = "WorkteamArn"
 _GIGS = "GlobalInferenceGatewayStatus"
 _HTUN = "HumanTaskUiName"
 _HPTJN = "HyperParameterTuningJobName"
-_SMIVAag = "SageMakerImageVersionAliases"
-_MA = "ModelArn"
 
 INTEGER: StaticSchema = (7, n0, _I, 0)
 
@@ -1542,6 +1542,8 @@ CLUSTER_INSTANCE_GROUP_NAME: StaticSchema = (3, n0, _CIGN, 0)
 
 EDGE_VERSION: StaticSchema = (3, n0, _EVd, 0)
 
+AI_BENCHMARK_JOB_ARN: StaticSchema = (3, n0, _AIBJA, 0)
+
 AI_ENTITY_NAME: StaticSchema = (3, n0, _AIEN, 0)
 
 AI_RECOMMENDATION_JOB_ARN: StaticSchema = (3, n0, _AIRJA, 0)
@@ -1596,6 +1598,8 @@ AUTO_ML_JOB_ARN: StaticSchema = (3, n0, _AMLJA, 0)
 AUTO_ML_JOB_NAME: StaticSchema = (3, n0, _AMLJN, 0)
 
 AVAILABILITY_ZONE: StaticSchema = (3, n0, _AZv, 0)
+
+AVAILABILITY_ZONE_ID: StaticSchema = (3, n0, _AZI, 0)
 
 AVAILABLE_INSTANCE_COUNT: StaticSchema = (7, n0, _AICv, 0)
 
@@ -1717,14 +1721,3 @@ HUMAN_TASK_UI_NAME: StaticSchema = (3, n0, _HTUN, 0)
 HYPER_PARAMETER_TUNING_JOB_NAME: StaticSchema = (3, n0, _HPTJN, 0)
 
 SAGE_MAKER_IMAGE_VERSION_ALIAS: StaticSchema = (3, n0, _SMIVAa, 0)
-
-SAGE_MAKER_IMAGE_VERSION_ALIASES: StaticSchema = (
-    16,
-    n0,
-    _SMIVAag,
-    0,
-    (_me,),
-    ((SAGE_MAKER_IMAGE_VERSION_ALIAS, 0),),
-)
-
-MODEL_ARN: StaticSchema = (3, n0, _MA, 0)

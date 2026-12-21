@@ -66,7 +66,6 @@ _AIs = "AssociationId"
 _aIs = "associationId"
 _CTl = "ClientToken"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _NGAa = "NatGatewayAddresses"
 _NGASa = "NatGatewayAddressSet"
 _nGAS = "natGatewayAddressSet"
@@ -427,7 +426,7 @@ DISASSOCIATE_NAT_GATEWAY_ADDRESS_INPUT: StaticSchema = (
     (_NGI, _AIsso, _MDDS, _DR),
     (
         (lambda: schemas.NAT_GATEWAY_ID, {_sO: None, _smi: None}),
-        (EIP_ASSOCIATION_ID_LIST, {_sN: _AIs, _sO: None, _smi: None}),
+        (EIP_ASSOCIATION_ID_LIST, {_sO: None, _sN: _AIs, _smi: None}),
         (DRAIN_SECONDS, 0),
         (lambda: schemas.BOOLEAN, 0),
     ),
@@ -549,7 +548,7 @@ DISASSOCIATE_ROUTE_TABLE_INPUT: StaticSchema = (
     (_DR, _AIs),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (ROUTE_TABLE_ASSOCIATION_ID, {_aQN: _AIs, _sN: _aIs, _sO: None, _smi: None}),
+        (ROUTE_TABLE_ASSOCIATION_ID, {_aQN: _AIs, _sO: None, _sN: _aIs, _smi: None}),
     ),
 )
 
@@ -613,7 +612,7 @@ DISASSOCIATE_SUBNET_CIDR_BLOCK_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.SUBNET_CIDR_ASSOCIATION_ID,
-            {_aQN: _AIs, _sN: _aIs, _sO: None, _smi: None},
+            {_aQN: _AIs, _sO: None, _sN: _aIs, _smi: None},
         ),
     ),
 )
@@ -790,7 +789,7 @@ DISASSOCIATE_VPC_CIDR_BLOCK_INPUT: StaticSchema = (
     _DVCBI,
     {_sSI: _cDVCBR, _sm: None},
     (_AIs,),
-    ((VPC_CIDR_ASSOCIATION_ID, {_aQN: _AIs, _sN: _aIs, _sO: None, _smi: None}),),
+    ((VPC_CIDR_ASSOCIATION_ID, {_aQN: _AIs, _sO: None, _sN: _aIs, _smi: None}),),
 )
 
 DISASSOCIATE_VPC_CIDR_BLOCK_OUTPUT: StaticSchema = (
@@ -1173,7 +1172,7 @@ ENABLE_FAST_SNAPSHOT_RESTORES_INPUT: StaticSchema = (
     (
         (lambda: schemas.AVAILABILITY_ZONE_STRING_LIST, {_sN: _AZ}),
         (lambda: schemas.AVAILABILITY_ZONE_ID_STRING_LIST, {_sN: _AZI}),
-        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sN: _SSI, _sO: None, _smi: None}),
+        (lambda: schemas.SNAPSHOT_ID_STRING_LIST, {_sO: None, _sN: _SSI, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
     ),
 )
@@ -1429,7 +1428,7 @@ ENABLE_INSTANCE_SQL_HA_STANDBY_DETECTIONS_INPUT: StaticSchema = (
     (
         (
             lambda: schemas.INSTANCE_ID_UPDATE_STRING_LIST,
-            {_sN: _II, _sO: None, _smi: None},
+            {_sO: None, _sN: _II, _smi: None},
         ),
         (SECRET_ARN, 0),
         (lambda: schemas.BOOLEAN, 0),

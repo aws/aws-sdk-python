@@ -150,7 +150,8 @@ class RecommendationJobContainerConfig(_SerdeShape):
     The machine learning task that the model accomplishes.
 
     Valid Values:
-    `IMAGE_CLASSIFICATION | OBJECT_DETECTION | TEXT_GENERATION | IMAGE_SEGMENTATION | FILL_MASK | CLASSIFICATION | REGRESSION | OTHER`
+    `IMAGE_CLASSIFICATION | OBJECT_DETECTION | TEXT_GENERATION |
+    IMAGE_SEGMENTATION | FILL_MASK | CLASSIFICATION | REGRESSION | OTHER`
     """
     framework: str | None = ...
     """
@@ -171,7 +172,10 @@ class RecommendationJobContainerConfig(_SerdeShape):
     SageMaker Inference Recommender that matches your model.
 
     Valid Values:
-    `efficientnetb7 | unet | xgboost | faster-rcnn-resnet101 | nasnetlarge | vgg16 | inception-v3 | mask-rcnn | sagemaker-scikit-learn | densenet201-gluon | resnet18v2-gluon | xception | densenet201 | yolov4 | resnet152 | bert-base-cased | xceptionV1-keras | resnet50 | retinanet`
+    `efficientnetb7 | unet | xgboost | faster-rcnn-resnet101 | nasnetlarge |
+    vgg16 | inception-v3 | mask-rcnn | sagemaker-scikit-learn |
+    densenet201-gluon | resnet18v2-gluon | xception | densenet201 | yolov4 |
+    resnet152 | bert-base-cased | xceptionV1-keras | resnet50 | retinanet`
     """
     supported_instance_types: list[str] | None = ...
     """
@@ -211,7 +215,8 @@ class RecommendationJobContainerConfigDict(TypedDict, total=False):
     The machine learning task that the model accomplishes.
 
     Valid Values:
-    `IMAGE_CLASSIFICATION | OBJECT_DETECTION | TEXT_GENERATION | IMAGE_SEGMENTATION | FILL_MASK | CLASSIFICATION | REGRESSION | OTHER`
+    `IMAGE_CLASSIFICATION | OBJECT_DETECTION | TEXT_GENERATION |
+    IMAGE_SEGMENTATION | FILL_MASK | CLASSIFICATION | REGRESSION | OTHER`
     """
     framework: str | None
     """
@@ -234,7 +239,10 @@ class RecommendationJobContainerConfigDict(TypedDict, total=False):
     SageMaker Inference Recommender that matches your model.
 
     Valid Values:
-    `efficientnetb7 | unet | xgboost | faster-rcnn-resnet101 | nasnetlarge | vgg16 | inception-v3 | mask-rcnn | sagemaker-scikit-learn | densenet201-gluon | resnet18v2-gluon | xception | densenet201 | yolov4 | resnet152 | bert-base-cased | xceptionV1-keras | resnet50 | retinanet`
+    `efficientnetb7 | unet | xgboost | faster-rcnn-resnet101 | nasnetlarge |
+    vgg16 | inception-v3 | mask-rcnn | sagemaker-scikit-learn |
+    densenet201-gluon | resnet18v2-gluon | xception | densenet201 | yolov4 |
+    resnet152 | bert-base-cased | xceptionV1-keras | resnet50 | retinanet`
     """
     supported_instance_types: Sequence[str] | None
     """
@@ -328,7 +336,7 @@ class RecommendationJobInputConfig(_SerdeShape):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:<region>:<account>:key/<key-id-12ab-34cd-56ef-1234567890ab>"`
+    `"arn:aws:kms:<region>:<account>:key/<key-id-12ab-34cd-56ef-1234567890ab>"`
 
     - // KMS Key Alias
 
@@ -404,7 +412,7 @@ class RecommendationJobInputConfigDict(TypedDict, total=False):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:<region>:<account>:key/<key-id-12ab-34cd-56ef-1234567890ab>"`
+    `"arn:aws:kms:<region>:<account>:key/<key-id-12ab-34cd-56ef-1234567890ab>"`
 
     - // KMS Key Alias
 
@@ -460,7 +468,7 @@ class RecommendationJobOutputConfig(_SerdeShape):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:<region>:<account>:key/<key-id-12ab-34cd-56ef-1234567890ab>"`
+    `"arn:aws:kms:<region>:<account>:key/<key-id-12ab-34cd-56ef-1234567890ab>"`
 
     - // KMS Key Alias
 
@@ -499,7 +507,7 @@ class RecommendationJobOutputConfigDict(TypedDict, total=False):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:<region>:<account>:key/<key-id-12ab-34cd-56ef-1234567890ab>"`
+    `"arn:aws:kms:<region>:<account>:key/<key-id-12ab-34cd-56ef-1234567890ab>"`
 
     - // KMS Key Alias
 
@@ -1124,7 +1132,7 @@ class ReservedCapacityOffering(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
     reserved_capacity_type: str | None = ...
@@ -1180,7 +1188,7 @@ class ReservedCapacitySummary(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
     reserved_capacity_arn: str | None = ...
@@ -1268,11 +1276,8 @@ class ResourceAssociation(_SerdeShape):
 
     - `Pending`: SageMaker is associating the plan with the target resource.
       This can take several minutes.
-
     - `Active`: The target resource can use the plan's capacity.
-
     - `Failed`: The association didn't complete. You can try again.
-
     - `Deleting`: SageMaker is removing the target resource from the plan.
     """
 
@@ -1365,18 +1370,18 @@ class ResourceConfig(_SerdeShape):
     training job.
 
     Note:
-        Certain Nitro-based instances include local storage, dependent on the
-        instance type. Local storage volumes are encrypted using a hardware
-        module on the instance. You can't request a `VolumeKmsKeyId` when using
-        an instance type with local storage.
+        Certain Nitro-based instances include local storage, dependent on
+        the instance type. Local storage volumes are encrypted using a
+        hardware module on the instance. You can't request a
+        `VolumeKmsKeyId` when using an instance type with local storage.
 
-        For a list of instance types that support local instance storage, see
-        [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+        For a list of instance types that support local instance storage,
+        see [Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
 
-        For more information about local instance storage encryption, see [SSD
-        Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
+        For more information about local instance storage encryption, see
+        [SSD Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
 
     The `VolumeKmsKeyId` can be in any of the following formats:
 
@@ -1386,7 +1391,7 @@ class ResourceConfig(_SerdeShape):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
     """
     keep_alive_period_in_seconds: int | None = ...
     """
@@ -1422,10 +1427,9 @@ class ResourceConfig(_SerdeShape):
     """
     The instance type that SageMaker selected for the job from the provided
     `InstancePreferences`. The job is billed for this instance type and
-    count. Returned by
-    ` `[`DescribeTrainingJob`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingJob.html)` `
-    after an instance type is selected. This field is read-only and isn't
-    accepted in `CreateTrainingJob` requests.
+    count. Returned by ` DescribeTrainingJob ` after an instance type is
+    selected. This field is read-only and isn't accepted in
+    `CreateTrainingJob` requests.
     """
     selected_instance_count: int | None = ...
     """
@@ -1488,18 +1492,18 @@ class ResourceConfigDict(TypedDict, total=False):
     training job.
 
     Note:
-        Certain Nitro-based instances include local storage, dependent on the
-        instance type. Local storage volumes are encrypted using a hardware
-        module on the instance. You can't request a `VolumeKmsKeyId` when using
-        an instance type with local storage.
+        Certain Nitro-based instances include local storage, dependent on
+        the instance type. Local storage volumes are encrypted using a
+        hardware module on the instance. You can't request a
+        `VolumeKmsKeyId` when using an instance type with local storage.
 
-        For a list of instance types that support local instance storage, see
-        [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+        For a list of instance types that support local instance storage,
+        see [Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
 
-        For more information about local instance storage encryption, see [SSD
-        Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
+        For more information about local instance storage encryption, see
+        [SSD Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
 
     The `VolumeKmsKeyId` can be in any of the following formats:
 
@@ -1509,7 +1513,7 @@ class ResourceConfigDict(TypedDict, total=False):
 
     - // Amazon Resource Name (ARN) of a KMS Key
 
-      `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
+    `"arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"`
     """
     keep_alive_period_in_seconds: int | None
     """
@@ -1547,10 +1551,9 @@ class ResourceConfigDict(TypedDict, total=False):
     """
     The instance type that SageMaker selected for the job from the provided
     `InstancePreferences`. The job is billed for this instance type and
-    count. Returned by
-    ` `[`DescribeTrainingJob`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingJob.html)` `
-    after an instance type is selected. This field is read-only and isn't
-    accepted in `CreateTrainingJob` requests.
+    count. Returned by ` DescribeTrainingJob ` after an instance type is
+    selected. This field is read-only and isn't accepted in
+    `CreateTrainingJob` requests.
     """
     selected_instance_count: int | None
     """
@@ -1668,9 +1671,7 @@ class ResourceSharingConfig(_SerdeShape):
     following are the options of strategies.
 
     - `DontLend`: entities do not lend idle compute.
-
     - `Lend`: entities can lend idle compute to entities that can borrow.
-
     - `LendandBorrow`: entities can lend idle compute and borrow idle
       compute from other entities.
 
@@ -1700,9 +1701,7 @@ class ResourceSharingConfigDict(TypedDict, total=False):
     following are the options of strategies.
 
     - `DontLend`: entities do not lend idle compute.
-
     - `Lend`: entities can lend idle compute to entities that can borrow.
-
     - `LendandBorrow`: entities can lend idle compute and borrow idle
       compute from other entities.
 
@@ -1737,12 +1736,13 @@ class ResourceSpec(_SerdeShape):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
 
     sage_maker_image_arn: str | None = ...
@@ -2149,10 +2149,9 @@ class RoutingTarget(_SerdeShape):
     setting to make the routing target asynchronous. If you omit it, the
     routing target serves real-time requests.
 
-    Asynchronous routing targets aren't available in all Amazon Web
-    Services Regions. For information about asynchronous routing targets and
-    Region availability, see [Send asynchronous requests through an
-    inference
+    Asynchronous routing targets aren't available in all Amazon Web Services
+    Regions. For information about asynchronous routing targets and Region
+    availability, see [Send asynchronous requests through an inference
     router](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-async.html).
 
     Because `UpdateInferenceRouter` replaces all routing targets, include
@@ -2215,10 +2214,9 @@ class RoutingTargetDict(TypedDict, total=False):
     setting to make the routing target asynchronous. If you omit it, the
     routing target serves real-time requests.
 
-    Asynchronous routing targets aren't available in all Amazon Web
-    Services Regions. For information about asynchronous routing targets and
-    Region availability, see [Send asynchronous requests through an
-    inference
+    Asynchronous routing targets aren't available in all Amazon Web Services
+    Regions. For information about asynchronous routing targets and Region
+    availability, see [Send asynchronous requests through an inference
     router](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-async.html).
 
     Because `UpdateInferenceRouter` replaces all routing targets, include
@@ -2349,8 +2347,8 @@ class RoutingTargetAsyncInferenceOutputConfig(_SerdeShape):
     """
     The output settings for the asynchronous requests of a routing target.
     Every destination writes to the same locations. `CreateInferenceRouter`
-    and `UpdateInferenceRouter` don't check who owns the buckets. If
-    another account owns the output bucket, requests fail.
+    and `UpdateInferenceRouter` don't check who owns the buckets. If another
+    account owns the output bucket, requests fail.
     """
 
     s3_output_path: str | None = ...
@@ -2420,12 +2418,13 @@ class RSessionAppSettings(_SerdeShape):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     custom_images: list[CustomImage] | None = ...
     """
@@ -2442,12 +2441,13 @@ class RSessionAppSettingsDict(TypedDict, total=False):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     custom_images: Sequence[CustomImage | CustomImageDict] | None
     """
@@ -2474,8 +2474,8 @@ class RStudioServerProAppSettings(_SerdeShape):
     user_group: str | None = ...
     """
     The level of permissions that the user has within the `RStudioServerPro`
-    app. This value defaults to `User`. The `Admin` value allows the
-    user access to the RStudio Administrative Dashboard.
+    app. This value defaults to `User`. The `Admin` value allows the user
+    access to the RStudio Administrative Dashboard.
     """
 
 class RStudioServerProAppSettingsDict(TypedDict, total=False):
@@ -2489,8 +2489,8 @@ class RStudioServerProAppSettingsDict(TypedDict, total=False):
     user_group: str | None
     """
     The level of permissions that the user has within the `RStudioServerPro`
-    app. This value defaults to `User`. The `Admin` value allows the
-    user access to the RStudio Administrative Dashboard.
+    app. This value defaults to `User`. The `Admin` value allows the user
+    access to the RStudio Administrative Dashboard.
     """
 
 @dataclass(kw_only=True)
@@ -2515,12 +2515,13 @@ class RStudioServerProDomainSettings(_SerdeShape):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
 
 class RStudioServerProDomainSettingsDict(TypedDict, total=False):
@@ -2541,12 +2542,13 @@ class RStudioServerProDomainSettingsDict(TypedDict, total=False):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
 
 @dataclass(kw_only=True)
@@ -2564,12 +2566,13 @@ class RStudioServerProDomainSettingsForUpdate(_SerdeShape):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     r_studio_connect_url: str | None = ...
     """A URL pointing to an RStudio Connect server."""
@@ -2587,12 +2590,13 @@ class RStudioServerProDomainSettingsForUpdateDict(TypedDict, total=False):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     r_studio_connect_url: str | None
     """A URL pointing to an RStudio Connect server."""
@@ -2732,14 +2736,13 @@ class S3DataSource(_SerdeShape):
     `ModelAccessConfig`.
 
     - If you are a Jumpstart user, see the [End-user license
-      agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
+    agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
       section for more details on accepting the EULA.
-
     - If you are an AutoML user, see the *Optional Parameters* section of
       *Create an AutoML job to fine-tune text generation models using the
       API* for details on [How to set the EULA acceptance when fine-tuning a
       model using the AutoML
-      API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
+    API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
     """
     hub_access_config: HubAccessConfig | None = ...
     """
@@ -2858,14 +2861,13 @@ class S3DataSourceDict(TypedDict, total=False):
     `ModelAccessConfig`.
 
     - If you are a Jumpstart user, see the [End-user license
-      agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
+    agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
       section for more details on accepting the EULA.
-
     - If you are an AutoML user, see the *Optional Parameters* section of
       *Create an AutoML job to fine-tune text generation models using the
       API* for details on [How to set the EULA acceptance when fine-tuning a
       model using the AutoML
-      API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
+    API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
     """
     hub_access_config: HubAccessConfig | HubAccessConfigDict | None
     """
@@ -2981,13 +2983,9 @@ class S3ModelDataSource(_SerdeShape):
     - Do not use any of the following as file names or directory names:
 
       - An empty or blank string
-
       - A string which contains null bytes
-
       - A string longer than 255 bytes
-
       - A single dot (`.`)
-
       - A double dot (`..`)
 
     - Ambiguous file names will result in model deployment failure. For
@@ -2999,7 +2997,7 @@ class S3ModelDataSource(_SerdeShape):
       `/opt/ml/model/weights/` (a directory).
 
     - Do not organize the model artifacts in [S3 console using
-      folders](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-folders.html).
+    folders](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-folders.html).
       When you create a folder in S3 console, S3 creates a 0-byte object
       with a key set to the folder name you provide. They key of the 0-byte
       object ends with a slash (/) which violates SageMaker restrictions on
@@ -3079,13 +3077,9 @@ class S3ModelDataSourceDict(TypedDict, total=False):
     - Do not use any of the following as file names or directory names:
 
       - An empty or blank string
-
       - A string which contains null bytes
-
       - A string longer than 255 bytes
-
       - A single dot (`.`)
-
       - A double dot (`..`)
 
     - Ambiguous file names will result in model deployment failure. For
@@ -3097,7 +3091,7 @@ class S3ModelDataSourceDict(TypedDict, total=False):
       `/opt/ml/model/weights/` (a directory).
 
     - Do not organize the model artifacts in [S3 console using
-      folders](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-folders.html).
+    folders](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-folders.html).
       When you create a folder in S3 console, S3 creates a 0-byte object
       with a key set to the folder name you provide. They key of the 0-byte
       object ends with a slash (/) which violates SageMaker restrictions on
@@ -3325,7 +3319,6 @@ class ScheduleConfig(_SerdeShape):
     For example, the following are valid cron expressions:
 
     - Daily at noon UTC: `cron(0 12 ? * * *)`
-
     - Daily at midnight UTC: `cron(0 0 ? * * *)`
 
     To support running every 6, 12 hours, the following are also supported:
@@ -3335,17 +3328,15 @@ class ScheduleConfig(_SerdeShape):
     For example, the following are valid cron expressions:
 
     - Every 12 hours, starting at 5pm UTC: `cron(0 17/12 ? * * *)`
-
     - Every two hours starting at midnight: `cron(0 0/2 ? * * *)`
 
     Note:
-        - Even though the cron expression is set to start at 5PM UTC, note that
-        there could be a delay of 0-20 minutes from the actual requested time
-        to run the execution.
-
+        - Even though the cron expression is set to start at 5PM UTC, note
+          that there could be a delay of 0-20 minutes from the actual
+          requested time to run the execution.
         - We recommend that if you would like a daily schedule, you do not
-        provide this parameter. Amazon SageMaker AI will pick a time for
-        running every day.
+          provide this parameter. Amazon SageMaker AI will pick a time for
+          running every day.
 
     You can also specify the keyword `NOW` to run the monitoring job
     immediately, one time, without recurring.
@@ -3406,7 +3397,6 @@ class ScheduleConfigDict(TypedDict, total=False):
     For example, the following are valid cron expressions:
 
     - Daily at noon UTC: `cron(0 12 ? * * *)`
-
     - Daily at midnight UTC: `cron(0 0 ? * * *)`
 
     To support running every 6, 12 hours, the following are also supported:
@@ -3416,17 +3406,15 @@ class ScheduleConfigDict(TypedDict, total=False):
     For example, the following are valid cron expressions:
 
     - Every 12 hours, starting at 5pm UTC: `cron(0 17/12 ? * * *)`
-
     - Every two hours starting at midnight: `cron(0 0/2 ? * * *)`
 
     Note:
-        - Even though the cron expression is set to start at 5PM UTC, note that
-        there could be a delay of 0-20 minutes from the actual requested time
-        to run the execution.
-
+        - Even though the cron expression is set to start at 5PM UTC, note
+          that there could be a delay of 0-20 minutes from the actual
+          requested time to run the execution.
         - We recommend that if you would like a daily schedule, you do not
-        provide this parameter. Amazon SageMaker AI will pick a time for
-        running every day.
+          provide this parameter. Amazon SageMaker AI will pick a time for
+          running every day.
 
     You can also specify the keyword `NOW` to run the monitoring job
     immediately, one time, without recurring.
@@ -3582,15 +3570,12 @@ class SearchExpression(_SerdeShape):
     - A list of `Filter` objects. Each filter defines a simple Boolean
       expression comprised of a resource property name, Boolean operator,
       and value.
-
     - A list of `NestedFilter` objects. Each nested filter defines a list of
       Boolean expressions using a list of resource properties. A nested
       filter is satisfied if a single object in the list satisfies all
       Boolean expressions.
-
     - A list of `SearchExpression` objects. A search expression object can
       be nested in a list of search expression objects.
-
     - A Boolean operator: `And` or `Or`.
     """
 
@@ -3777,13 +3762,11 @@ class SearchRecord(_SerdeShape):
     model package type can be one of the following.
 
     - Versioned model: A part of a model package group in Model Registry.
-
     - Unversioned model: Not part of a model package group and used in
       Amazon Web Services Marketplace.
 
     For more information, see
-    [`CreateModelPackage`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModelPackage.html)
-    .
+    [`CreateModelPackage`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModelPackage.html).
     """
     model_package_group: ModelPackageGroup | None = ...
     """A group of versioned models in the Model Registry."""
@@ -3871,13 +3854,10 @@ class SearchTrainingPlanOfferingsInput(_SerdeShape):
 
     - SageMaker training jobs use the capacity to schedule and run training
       jobs.
-
     - HyperPod clusters use the capacity to provide compute resources to a
       cluster's instance group.
-
     - SageMaker endpoints use the capacity to provide compute resources for
       model deployment.
-
     - Studio apps use the capacity to launch JupyterLab and Code Editor
       apps.
 
@@ -3939,13 +3919,10 @@ class SearchTrainingPlanOfferingsInputDict(TypedDict, total=False):
 
     - SageMaker training jobs use the capacity to schedule and run training
       jobs.
-
     - HyperPod clusters use the capacity to provide compute resources to a
       cluster's instance group.
-
     - SageMaker endpoints use the capacity to provide compute resources for
       model deployment.
-
     - Studio apps use the capacity to launch JupyterLab and Code Editor
       apps.
 
@@ -3969,9 +3946,8 @@ class SearchTrainingPlanOfferingsOutput(_SerdeShape):
     training_plan_extension_offerings: list[TrainingPlanExtensionOffering] | None = ...
     """
     A list of extension offerings available for the specified training plan.
-    These offerings can be used with the
-    ` `[`ExtendTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ExtendTrainingPlan.html)` `
-    API to extend an existing training plan.
+    These offerings can be used with the ` ExtendTrainingPlan ` API to
+    extend an existing training plan.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -4023,13 +3999,10 @@ class SecondaryStatusTransition(_SerdeShape):
     InProgress
 
     :   - `Starting` - Starting the training job.
-
         - `Downloading` - An optional stage for algorithms that support
           `File` training input mode. It indicates that data is being
           downloaded to the ML storage volumes.
-
         - `Training` - Training is in progress.
-
         - `Uploading` - Training is complete and the model artifacts are
           being uploaded to the S3 location.
 
@@ -4047,7 +4020,6 @@ class SecondaryStatusTransition(_SerdeShape):
 
     :   - `MaxRuntimeExceeded` - The job stopped because it exceeded the
           maximum allowed runtime.
-
         - `Stopped` - The training job has stopped.
 
     Stopping
@@ -4057,9 +4029,7 @@ class SecondaryStatusTransition(_SerdeShape):
     We no longer support the following secondary statuses:
 
     - `LaunchingMLInstances`
-
     - `PreparingTrainingStack`
-
     - `DownloadingTrainingImage`
     """
     start_time: datetime | None = ...
@@ -4083,14 +4053,10 @@ class SecondaryStatusTransition(_SerdeShape):
     Starting
 
     :   - Starting the training job.
-
         - Launching requested ML instances.
-
         - Insufficient capacity error from EC2 while launching instances,
           retrying!
-
         - Launched instance was unhealthy, replacing it!
-
         - Preparing the instances for training.
 
     Training
@@ -4109,9 +4075,7 @@ class SecondaryStatusTransition(_SerdeShape):
     job, you might see the following:
 
     - `TrainingJobStatus` - InProgress
-
     - `SecondaryStatus` - Training
-
     - `StatusMessage` - Downloading the training image
     """
 
@@ -4314,9 +4278,9 @@ class ServerlessJobConfig(_SerdeShape):
     for the base model that you specify. The value must be an integer value
     from `1K` to `1024K` (for example, `32K`).
 
-    If you don't specify a value, SageMaker selects a training
-    configuration based on the other values that you specify. The selection
-    is not restricted to a particular sequence length.
+    If you don't specify a value, SageMaker selects a training configuration
+    based on the other values that you specify. The selection is not
+    restricted to a particular sequence length.
     """
 
 class ServerlessJobConfigDict(TypedDict, total=False):
@@ -4362,9 +4326,9 @@ class ServerlessJobConfigDict(TypedDict, total=False):
     for the base model that you specify. The value must be an integer value
     from `1K` to `1024K` (for example, `32K`).
 
-    If you don't specify a value, SageMaker selects a training
-    configuration based on the other values that you specify. The selection
-    is not restricted to a particular sequence length.
+    If you don't specify a value, SageMaker selects a training configuration
+    based on the other values that you specify. The selection is not
+    restricted to a particular sequence length.
     """
 
 class ServerlessJobType(UnknownEnumMixin, StrEnum):
@@ -4387,20 +4351,16 @@ class ServiceCatalogProvisionedProductDetails(_SerdeShape):
 
     - `AVAILABLE` - Stable state, ready to perform any operation. The most
       recent operation succeeded and completed.
-
     - `UNDER_CHANGE` - Transitive state. Operations performed might not have
       valid results. Wait for an AVAILABLE status before performing
       operations.
-
     - `TAINTED` - Stable state, ready to perform any operation. The stack
       has completed the requested operation but is not exactly what was
       requested. For example, a request to update to a new version failed
       and the stack rolled back to the current version.
-
     - `ERROR` - An unexpected error occurred. The provisioned product exists
       but the stack is not running. For example, CloudFormation received a
       parameter value that was not valid and could not launch the stack.
-
     - `PLAN_IN_PROGRESS` - Transitive state. The plan operations were
       performed to provision a new product, but resources have not yet been
       created. After reviewing the list of resources to be created, execute
@@ -4661,11 +4621,9 @@ class SlurmHealthMetadata(_SerdeShape):
 
     - `DaemonDown`: The daemon is not running, so job accounting records are
       not being written.
-
     - `DaemonDisabled`: The daemon is running and its accounting database is
       responding, but the daemon is not enabled to start automatically. Job
       accounting stops the next time the controller node restarts.
-
     - `DbUnreachable`: The daemon is running, but its accounting database
       did not respond. Job accounting records might not be written.
 
@@ -4783,8 +4741,8 @@ class SourceAlgorithm(_SerdeShape):
     tar archive (`.tar.gz` suffix).
 
     Note:
-        The model artifacts must be in an S3 bucket that is in the same Amazon
-        Web Services region as the algorithm.
+        The model artifacts must be in an S3 bucket that is in the same
+        Amazon Web Services region as the algorithm.
     """
     model_data_source: ModelDataSource | None = ...
     """
@@ -4811,8 +4769,8 @@ class SourceAlgorithmDict(TypedDict, total=False):
     tar archive (`.tar.gz` suffix).
 
     Note:
-        The model artifacts must be in an S3 bucket that is in the same Amazon
-        Web Services region as the algorithm.
+        The model artifacts must be in an S3 bucket that is in the same
+        Amazon Web Services region as the algorithm.
     """
     model_data_source: ModelDataSource | ModelDataSourceDict | None
     """
@@ -4862,8 +4820,8 @@ class SourceIpConfig(_SerdeShape):
     Maximum: Ten CIDR values
 
     Note:
-        The following Length Constraints apply to individual CIDR values in the
-        CIDR value list.
+        The following Length Constraints apply to individual CIDR values in
+        the CIDR value list.
     """
 
 class SourceIpConfigDict(TypedDict, total=False):
@@ -4878,8 +4836,8 @@ class SourceIpConfigDict(TypedDict, total=False):
     Maximum: Ten CIDR values
 
     Note:
-        The following Length Constraints apply to individual CIDR values in the
-        CIDR value list.
+        The following Length Constraints apply to individual CIDR values in
+        the CIDR value list.
     """
 
 @dataclass(kw_only=True)
@@ -4908,12 +4866,13 @@ class SpaceCodeEditorAppSettings(_SerdeShape):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     app_lifecycle_management: SpaceAppLifecycleManagement | None = ...
     """
@@ -4930,12 +4889,13 @@ class SpaceCodeEditorAppSettingsDict(TypedDict, total=False):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     app_lifecycle_management: (
         SpaceAppLifecycleManagement | SpaceAppLifecycleManagementDict | None
@@ -5002,12 +4962,13 @@ class SpaceJupyterLabAppSettings(_SerdeShape):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     code_repositories: list[CodeRepository] | None = ...
     """
@@ -5029,12 +4990,13 @@ class SpaceJupyterLabAppSettingsDict(TypedDict, total=False):
     version, and the instance type that the version runs on.
 
     Note:
-        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are passed,
-        `SageMakerImageVersionArn` is used. Any updates to `SageMakerImageArn`
-        will not take effect if `SageMakerImageVersionArn` already exists in the
-        `ResourceSpec` because `SageMakerImageVersionArn` always takes
-        precedence. To clear the value set for `SageMakerImageVersionArn`, pass
-        `None` as the value.
+        When both `SageMakerImageVersionArn` and `SageMakerImageArn` are
+        passed, `SageMakerImageVersionArn` is used. Any updates to
+        `SageMakerImageArn` will not take effect if
+        `SageMakerImageVersionArn` already exists in the `ResourceSpec`
+        because `SageMakerImageVersionArn` always takes precedence. To clear
+        the value set for `SageMakerImageVersionArn`, pass `None` as the
+        value.
     """
     code_repositories: Sequence[CodeRepository | CodeRepositoryDict] | None
     """
@@ -5078,7 +5040,6 @@ class SpaceSettings(_SerdeShape):
     on your behalf when you create the space:
 
     - The user profile that possesses the space.
-
     - The app that the space contains.
     """
     custom_file_systems: list[CustomFileSystem] | None = ...
@@ -5130,7 +5091,6 @@ class SpaceSettingsDict(TypedDict, total=False):
     on your behalf when you create the space:
 
     - The user profile that possesses the space.
-
     - The app that the space contains.
     """
     custom_file_systems: Sequence[CustomFileSystem | CustomFileSystemDict] | None
@@ -5472,10 +5432,9 @@ class StartPipelineExecutionInput(_SerdeShape):
     """The MLflow experiment name of the pipeline execution."""
     pipeline_version_alias: str | None = ...
     """
-    The alias of the pipeline version to start the execution from. You
-    can't specify this with `PipelineVersionId`. If no version of the
-    pipeline has this alias, the request fails with a `ResourceNotFound`
-    error.
+    The alias of the pipeline version to start the execution from. You can't
+    specify this with `PipelineVersionId`. If no version of the pipeline has
+    this alias, the request fails with a `ResourceNotFound` error.
     """
     role_arn: str | None = ...
     """
@@ -5525,10 +5484,9 @@ class StartPipelineExecutionInputDict(TypedDict, total=False):
     """The MLflow experiment name of the pipeline execution."""
     pipeline_version_alias: str | None
     """
-    The alias of the pipeline version to start the execution from. You
-    can't specify this with `PipelineVersionId`. If no version of the
-    pipeline has this alias, the request fails with a `ResourceNotFound`
-    error.
+    The alias of the pipeline version to start the execution from. You can't
+    specify this with `PipelineVersionId`. If no version of the pipeline has
+    this alias, the request fails with a `ResourceNotFound` error.
     """
     role_arn: str | None
     """
@@ -5807,9 +5765,7 @@ class StopInferenceExperimentInput(_SerdeShape):
     possible actions are the following:
 
     - `Promote` - Promote the shadow variant to a production variant
-
     - `Remove` - Delete the variant
-
     - `Retain` - Keep the variant as it is
     """
     desired_model_variants: list[ModelVariantConfig] | None = ...
@@ -5825,7 +5781,6 @@ class StopInferenceExperimentInput(_SerdeShape):
     are the following:
 
     - `Completed`: The experiment completed successfully
-
     - `Cancelled`: The experiment was canceled
     """
     reason: str | None = ...
@@ -5842,9 +5797,7 @@ class StopInferenceExperimentInputDict(TypedDict, total=False):
     possible actions are the following:
 
     - `Promote` - Promote the shadow variant to a production variant
-
     - `Remove` - Delete the variant
-
     - `Retain` - Keep the variant as it is
     """
     desired_model_variants: Sequence[ModelVariantConfig | ModelVariantConfigDict] | None
@@ -5860,7 +5813,6 @@ class StopInferenceExperimentInputDict(TypedDict, total=False):
     are the following:
 
     - `Completed`: The experiment completed successfully
-
     - `Cancelled`: The experiment was canceled
     """
     reason: str | None
@@ -6124,30 +6076,30 @@ class StoppingCondition(_SerdeShape):
 
     Note:
         When working with training jobs that use capacity from [training
-        plans](https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html),
-        not all `Pending` job states count against the `MaxPendingTimeInSeconds`
-        limit. The following scenarios do not increment the
-        `MaxPendingTimeInSeconds` counter:
+    plans](https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html),
+        not all `Pending` job states count against the
+        `MaxPendingTimeInSeconds` limit. The following scenarios do not
+        increment the `MaxPendingTimeInSeconds` counter:
 
-        - The plan is in a `Scheduled` state: Jobs queued (in `Pending` status)
-        before a plan's start date (waiting for scheduled start time)
-
+        - The plan is in a `Scheduled` state: Jobs queued (in `Pending`
+          status) before a plan's start date (waiting for scheduled start
+          time)
         - Between capacity reservations: Jobs temporarily back to `Pending`
-        status between two capacity reservation periods
+          status between two capacity reservation periods
 
-        `MaxPendingTimeInSeconds` only increments when jobs are actively waiting
-        for capacity in an `Active` plan.
+        `MaxPendingTimeInSeconds` only increments when jobs are actively
+        waiting for capacity in an `Active` plan.
+
     Note:
         - `MaxPendingTimeInSeconds` takes effect only for jobs that request
-        accelerated computing instance types, such as instances in the `ml.p`,
-        `ml.g`, and `ml.trn` families. It has no effect on jobs that request
-        CPU-only instance types.
-
-        - If the job specifies `InstancePreferences`, `MaxPendingTimeInSeconds`
-        bounds the total time SageMaker spends working through your list of
-        instance types. It is not applied per instance type preference, and
-        takes effect only when the list includes at least one accelerated
-        computing instance type.
+          accelerated computing instance types, such as instances in the
+          `ml.p`, `ml.g`, and `ml.trn` families. It has no effect on jobs
+          that request CPU-only instance types.
+        - If the job specifies `InstancePreferences`,
+          `MaxPendingTimeInSeconds` bounds the total time SageMaker spends
+          working through your list of instance types. It is not applied per
+          instance type preference, and takes effect only when the list
+          includes at least one accelerated computing instance type.
     """
 
 class StoppingConditionDict(TypedDict, total=False):
@@ -6191,30 +6143,30 @@ class StoppingConditionDict(TypedDict, total=False):
 
     Note:
         When working with training jobs that use capacity from [training
-        plans](https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html),
-        not all `Pending` job states count against the `MaxPendingTimeInSeconds`
-        limit. The following scenarios do not increment the
-        `MaxPendingTimeInSeconds` counter:
+    plans](https://docs.aws.amazon.com/sagemaker/latest/dg/reserve-capacity-with-training-plans.html),
+        not all `Pending` job states count against the
+        `MaxPendingTimeInSeconds` limit. The following scenarios do not
+        increment the `MaxPendingTimeInSeconds` counter:
 
-        - The plan is in a `Scheduled` state: Jobs queued (in `Pending` status)
-        before a plan's start date (waiting for scheduled start time)
-
+        - The plan is in a `Scheduled` state: Jobs queued (in `Pending`
+          status) before a plan's start date (waiting for scheduled start
+          time)
         - Between capacity reservations: Jobs temporarily back to `Pending`
-        status between two capacity reservation periods
+          status between two capacity reservation periods
 
-        `MaxPendingTimeInSeconds` only increments when jobs are actively waiting
-        for capacity in an `Active` plan.
+        `MaxPendingTimeInSeconds` only increments when jobs are actively
+        waiting for capacity in an `Active` plan.
+
     Note:
         - `MaxPendingTimeInSeconds` takes effect only for jobs that request
-        accelerated computing instance types, such as instances in the `ml.p`,
-        `ml.g`, and `ml.trn` families. It has no effect on jobs that request
-        CPU-only instance types.
-
-        - If the job specifies `InstancePreferences`, `MaxPendingTimeInSeconds`
-        bounds the total time SageMaker spends working through your list of
-        instance types. It is not applied per instance type preference, and
-        takes effect only when the list includes at least one accelerated
-        computing instance type.
+          accelerated computing instance types, such as instances in the
+          `ml.p`, `ml.g`, and `ml.trn` families. It has no effect on jobs
+          that request CPU-only instance types.
+        - If the job specifies `InstancePreferences`,
+          `MaxPendingTimeInSeconds` bounds the total time SageMaker spends
+          working through your list of instance types. It is not applied per
+          instance type preference, and takes effect only when the list
+          includes at least one accelerated computing instance type.
     """
 
 @dataclass(kw_only=True)
@@ -6439,9 +6391,7 @@ class StudioWebPortalSettings(_SerdeShape):
     values:
 
     - `RemoteAccess` - Hides the remote access option for a space.
-
     - `QuickStartTemplates` - Hides the space templates.
-
     - `SharedSpaceCreation` - Hides the option to create shared spaces.
 
     Hiding a feature changes only what Studio displays. It does not restrict
@@ -6484,9 +6434,7 @@ class StudioWebPortalSettingsDict(TypedDict, total=False):
     values:
 
     - `RemoteAccess` - Hides the remote access option for a space.
-
     - `QuickStartTemplates` - Hides the space templates.
-
     - `SharedSpaceCreation` - Hides the option to create shared spaces.
 
     Hiding a feature changes only what Studio displays. It does not restrict
@@ -6629,7 +6577,7 @@ class TabularJobConfig(_SerdeShape):
     Note:
         You must either specify the type of supervised learning problem in
         `ProblemType` and provide the
-        [AutoMLJobObjective](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html#sagemaker-CreateAutoMLJobV2-request-AutoMLJobObjective)
+    [AutoMLJobObjective](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html#sagemaker-CreateAutoMLJobV2-request-AutoMLJobObjective)
         metric, or none at all.
     """
     target_attribute_name: str | None = ...
@@ -6745,7 +6693,7 @@ class TabularJobConfigDict(TypedDict, total=False):
     Note:
         You must either specify the type of supervised learning problem in
         `ProblemType` and provide the
-        [AutoMLJobObjective](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html#sagemaker-CreateAutoMLJobV2-request-AutoMLJobObjective)
+    [AutoMLJobObjective](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html#sagemaker-CreateAutoMLJobV2-request-AutoMLJobObjective)
         metric, or none at all.
     """
     target_attribute_name: str | None
@@ -6874,7 +6822,6 @@ class TargetPlatform(_SerdeShape):
     Specifies a target platform OS.
 
     - `LINUX`: Linux-based operating systems.
-
     - `ANDROID`: Android operating systems. Android API level can be
       specified using the `ANDROID_PLATFORM` compiler option. For example,
       `"CompilerOptions": {'ANDROID_PLATFORM': 28}`
@@ -6884,13 +6831,9 @@ class TargetPlatform(_SerdeShape):
     Specifies a target platform architecture.
 
     - `X86_64`: 64-bit version of the x86 instruction set.
-
     - `X86`: 32-bit version of the x86 instruction set.
-
     - `ARM64`: ARMv8 64-bit CPU.
-
     - `ARM_EABIHF`: ARMv7 32-bit, Hard Float.
-
     - `ARM_EABI`: ARMv7 32-bit, Soft Float. Used by Android 32-bit ARM
       platform.
     """
@@ -6900,9 +6843,7 @@ class TargetPlatform(_SerdeShape):
 
     - `NVIDIA`: Nvidia graphics processing unit. It also requires
       `gpu-code`, `trt-ver`, `cuda-ver` compiler options
-
     - `MALI`: ARM Mali graphics processor
-
     - `INTEL_GRAPHICS`: Integrated Intel graphics
     """
 
@@ -6914,7 +6855,6 @@ class TargetPlatformDict(TypedDict, total=False):
     Specifies a target platform OS.
 
     - `LINUX`: Linux-based operating systems.
-
     - `ANDROID`: Android operating systems. Android API level can be
       specified using the `ANDROID_PLATFORM` compiler option. For example,
       `"CompilerOptions": {'ANDROID_PLATFORM': 28}`
@@ -6924,13 +6864,9 @@ class TargetPlatformDict(TypedDict, total=False):
     Specifies a target platform architecture.
 
     - `X86_64`: 64-bit version of the x86 instruction set.
-
     - `X86`: 32-bit version of the x86 instruction set.
-
     - `ARM64`: ARMv8 64-bit CPU.
-
     - `ARM_EABIHF`: ARMv7 32-bit, Hard Float.
-
     - `ARM_EABI`: ARMv7 32-bit, Soft Float. Used by Android 32-bit ARM
       platform.
     """
@@ -6940,9 +6876,7 @@ class TargetPlatformDict(TypedDict, total=False):
 
     - `NVIDIA`: Nvidia graphics processing unit. It also requires
       `gpu-code`, `trt-ver`, `cuda-ver` compiler options
-
     - `MALI`: ARM Mali graphics processor
-
     - `INTEL_GRAPHICS`: Integrated Intel graphics
     """
 

@@ -19,10 +19,10 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _NT = "NodeType"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _M = "Mode"
 _Ro = "Roles"
@@ -181,7 +181,6 @@ _SCIe = "SecondaryClusterInfo"
 _CNl = "ClusterNodes"
 _PAL = "PendingActionsList"
 _SSe = "SensitiveString"
-_smith = "smithy.api#sensitive"
 _PMV = "PendingModifiedValues"
 _MUP = "MasterUserPassword"
 _CT = "ClusterType"
@@ -275,11 +274,11 @@ DEPENDENT_SERVICE_REQUEST_THROTTLING_FAULT: StaticSchema = (
     n0,
     _DSRTF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "DependentServiceRequestThrottlingFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -407,11 +406,11 @@ BATCH_DELETE_REQUEST_SIZE_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _BDRSEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "BatchDeleteRequestSizeExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -457,14 +456,14 @@ BATCH_MODIFY_CLUSTER_SNAPSHOTS_LIMIT_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _BMCSLEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "BatchModifyClusterSnapshotsLimitExceededFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -484,11 +483,11 @@ BUCKET_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _BNFF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "BucketNotFoundFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -597,9 +596,9 @@ RESIZE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RNFF,
     {
+        _aQE: MappingProxyType({"code": "ResizeNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "ResizeNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1163,11 +1162,11 @@ CLUSTER_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _CAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ClusterAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1234,11 +1233,11 @@ CLUSTER_ON_LATEST_REVISION_FAULT: StaticSchema = (
     n0,
     _COLRF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ClusterOnLatestRevision", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1249,11 +1248,11 @@ CLUSTER_PARAMETER_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _CPGAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ClusterParameterGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1264,11 +1263,11 @@ CLUSTER_PARAMETER_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _CPGQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ClusterParameterGroupQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1279,11 +1278,11 @@ CLUSTER_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _CQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ClusterQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1294,11 +1293,11 @@ CLUSTER_SECURITY_GROUP_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _CSGAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ClusterSecurityGroupAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1318,11 +1317,11 @@ CLUSTER_SECURITY_GROUP_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _CSGQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "QuotaExceeded.ClusterSecurityGroup", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1342,11 +1341,11 @@ CLUSTER_SNAPSHOT_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _CSAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ClusterSnapshotAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1357,11 +1356,11 @@ CLUSTER_SNAPSHOT_QUOTA_EXCEEDED_FAULT: StaticSchema = (
     n0,
     _CSQEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "ClusterSnapshotQuotaExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1392,11 +1391,11 @@ INSUFFICIENT_CLUSTER_CAPACITY_FAULT: StaticSchema = (
     n0,
     _ICCF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InsufficientClusterCapacity", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1407,11 +1406,11 @@ UNSUPPORTED_OPTION_FAULT: StaticSchema = (
     n0,
     _UOFn,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "UnsupportedOptionFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

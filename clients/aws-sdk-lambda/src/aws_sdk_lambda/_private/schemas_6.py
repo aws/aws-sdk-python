@@ -17,7 +17,6 @@ _AU = "AccountUsage"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _LN = "LayerName"
-_sL = "smithy.api#httpLabel"
 _RI = "RevisionId"
 _sQ = "smithy.api#httpQuery"
 _smit = "smithy.api#output"
@@ -179,6 +178,7 @@ _cFEIC = "com.amazonaws.lambda#FunctionEventInvokeConfig"
 _GFEIC = "GetFunctionEventInvokeConfig"
 _GRPI = "GetResourcePolicyInput"
 _cGRPR = "com.amazonaws.lambda#GetResourcePolicyRequest"
+_RP = "ResourcePolicy"
 _GRPO = "GetResourcePolicyOutput"
 _cGRPRo = "com.amazonaws.lambda#GetResourcePolicyResponse"
 _GRP = "GetResourcePolicy"
@@ -1251,7 +1251,7 @@ GET_RESOURCE_POLICY_OUTPUT: StaticSchema = (
     _GRPO,
     {_sSI: _cGRPRo, _smit: None},
     (_Po, _RI),
-    ((lambda: schemas.RESOURCE_POLICY, 0), (lambda: schemas.REVISION_ID, 0)),
+    ((lambda: RESOURCE_POLICY, 0), (lambda: schemas.REVISION_ID, 0)),
 )
 
 GET_RESOURCE_POLICY: StaticOperationSchema = (
@@ -1276,6 +1276,8 @@ GET_RESOURCE_POLICY: StaticOperationSchema = (
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),
 )
+
+RESOURCE_POLICY: StaticSchema = (3, n0, _RP, 0)
 
 CREATE_LAYER_INPUT: StaticSchema = (
     18,
@@ -1429,6 +1431,9 @@ GET_LAYER: StaticOperationSchema = (
     n0,
     _GL,
     {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/2018-10-31/layers/{LayerName}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "LayerActive": MappingProxyType(
@@ -1546,9 +1551,6 @@ GET_LAYER: StaticOperationSchema = (
                     }
                 ),
             }
-        ),
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/2018-10-31/layers/{LayerName}", "code": 200}
         ),
     },
     GET_LAYER_INPUT,

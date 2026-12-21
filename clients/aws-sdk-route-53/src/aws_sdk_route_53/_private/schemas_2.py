@@ -9,12 +9,16 @@ from . import schemas
 
 n0 = "com.amazonaws.route53"
 _ARS = "AcceleratedRecoveryStatus"
+_ENABLING = "ENABLING"
+_sV = "smithy.api#enumValue"
+_ENABLED = "ENABLED"
+_DISABLING = "DISABLING"
+_DISABLED = "DISABLED"
 _T = "Type"
 _s = "smithy.api#required"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _HZI = "HostedZoneId"
-_sL = "smithy.api#httpLabel"
 _N = "Name"
 _CI = "ChangeInfo"
 _I = "Id"
@@ -42,6 +46,7 @@ _LS = "LinkedService"
 _HCSS = "HealthCheckSourceStatus"
 _CGh = "ChangeGuardrails"
 _DSe = "DelegationSet"
+_FS = "FeatureStatus"
 _HZF = "HostedZoneFeatures"
 _PDNSFS = "PublicDNSFallbackStatus"
 _CH = "ChangeHistory"
@@ -194,6 +199,20 @@ _DKSKOe = "DeleteKeySigningKeyOutput"
 _cDKSKRoma = "com.amazonaws.route53#DeleteKeySigningKeyResponse"
 _DKSKe = "DeleteKeySigningKey"
 
+FEATURE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _FS,
+    0,
+    (_ENABLED, _DISABLED, _ENABLING, _DISABLING),
+    (
+        (-1, {_sV: _ENABLED}),
+        (-1, {_sV: _DISABLED}),
+        (-1, {_sV: _ENABLING}),
+        (-1, {_sV: _DISABLING}),
+    ),
+)
+
 HOSTED_ZONE_FEATURES: StaticSchema = (
     18,
     n0,
@@ -202,7 +221,7 @@ HOSTED_ZONE_FEATURES: StaticSchema = (
     (_ARS, _PDNSFS, _CH, _FRa, _CGh),
     (
         (lambda: schemas.ACCELERATED_RECOVERY_STATUS, 0),
-        (lambda: schemas.FEATURE_STATUS, 0),
+        (FEATURE_STATUS, 0),
         (lambda: schemas.CHANGE_HISTORY_FEATURE, 0),
         (lambda: schemas.HOSTED_ZONE_FAILURE_REASONS, 0),
         (lambda: schemas.CHANGE_GUARDRAILS, 0),
@@ -577,11 +596,11 @@ INVALID_RESOURCE_RECORD_SET_PROTECTION_BATCH: StaticSchema = (
     n0,
     _IRRSPB,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidResourceRecordSetProtectionBatch", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_M, _E),
     ((lambda: schemas.ERROR_MESSAGE, 0), (PROTECTION_ERRORS, 1)),
@@ -592,11 +611,11 @@ PROTECTION_ALREADY_EXISTS: StaticSchema = (
     n0,
     _PAE,
     {
-        _smit: _c,
-        _sE: 409,
         _aQE: MappingProxyType(
             {"code": "ProtectionAlreadyExists", "httpResponseCode": 409}
         ),
+        _smit: _c,
+        _sE: 409,
     },
     (_M, _E),
     ((lambda: schemas.ERROR_MESSAGE, 0), (PROTECTION_ERRORS, 1)),

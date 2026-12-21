@@ -29,10 +29,10 @@ _cTLM = "com.amazonaws.elasticache#TagListMessage"
 _smi = "smithy.api#output"
 _EM = "ExceptionMessage"
 _CCNFF = "CacheClusterNotFoundFault"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _CPGNFF = "CacheParameterGroupNotFoundFault"
 _CSGNFF = "CacheSecurityGroupNotFoundFault"
@@ -350,11 +350,11 @@ CACHE_CLUSTER_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CCNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "CacheClusterNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -365,11 +365,11 @@ CACHE_PARAMETER_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CPGNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "CacheParameterGroupNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -380,11 +380,11 @@ CACHE_SECURITY_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CSGNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "CacheSecurityGroupNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -395,11 +395,11 @@ CACHE_SUBNET_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _CSGNFFa,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CacheSubnetGroupNotFoundFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -410,11 +410,11 @@ GLOBAL_REPLICATION_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _GRGNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "GlobalReplicationGroupNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -425,9 +425,9 @@ INVALID_ARN_FAULT: StaticSchema = (
     n0,
     _IARNF,
     {
+        _aQE: MappingProxyType({"code": "InvalidARN", "httpResponseCode": 400}),
         _smit: _c,
         _sE: 400,
-        _aQE: MappingProxyType({"code": "InvalidARN", "httpResponseCode": 400}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -440,11 +440,11 @@ INVALID_PARAMETER_VALUE_EXCEPTION: StaticSchema = (
     n0,
     _IPVE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidParameterValue", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((AWS_QUERY_ERROR_MESSAGE, 0),),
@@ -455,11 +455,11 @@ INVALID_REPLICATION_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IRGSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidReplicationGroupState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -470,14 +470,14 @@ INVALID_SERVERLESS_CACHE_SNAPSHOT_STATE_FAULT: StaticSchema = (
     n0,
     _ISCSSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {
                 "code": "InvalidServerlessCacheSnapshotStateFault",
                 "httpResponseCode": 400,
             }
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -488,11 +488,11 @@ INVALID_SERVERLESS_CACHE_STATE_FAULT: StaticSchema = (
     n0,
     _ISCSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidServerlessCacheStateFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -503,11 +503,11 @@ REPLICATION_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RGNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReplicationGroupNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -518,11 +518,11 @@ RESERVED_CACHE_NODE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RCNNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedCacheNodeNotFound", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -533,11 +533,11 @@ SERVERLESS_CACHE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SCNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ServerlessCacheNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -548,11 +548,11 @@ SERVERLESS_CACHE_SNAPSHOT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SCSNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ServerlessCacheSnapshotNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -563,11 +563,11 @@ SNAPSHOT_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "SnapshotNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -578,11 +578,11 @@ TAG_QUOTA_PER_RESOURCE_EXCEEDED: StaticSchema = (
     n0,
     _TQPRE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TagQuotaPerResourceExceeded", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -593,9 +593,9 @@ USER_GROUP_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _UGNFF,
     {
+        _aQE: MappingProxyType({"code": "UserGroupNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "UserGroupNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -606,9 +606,9 @@ USER_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _UNFF,
     {
+        _aQE: MappingProxyType({"code": "UserNotFound", "httpResponseCode": 404}),
         _smit: _c,
         _sE: 404,
-        _aQE: MappingProxyType({"code": "UserNotFound", "httpResponseCode": 404}),
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -621,11 +621,11 @@ AUTHORIZATION_ALREADY_EXISTS_FAULT: StaticSchema = (
     n0,
     _AAEF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AuthorizationAlreadyExists", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -701,11 +701,11 @@ INVALID_CACHE_SECURITY_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _ICSGSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidCacheSecurityGroupState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -716,11 +716,11 @@ INVALID_PARAMETER_COMBINATION_EXCEPTION: StaticSchema = (
     n0,
     _IPCE,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidParameterCombination", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((AWS_QUERY_ERROR_MESSAGE, 0),),
@@ -825,11 +825,11 @@ SERVICE_UPDATE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _SUNFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ServiceUpdateNotFoundFault", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1354,11 +1354,11 @@ INVALID_CACHE_PARAMETER_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _ICPGSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidCacheParameterGroupState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),
@@ -1369,11 +1369,11 @@ INVALID_GLOBAL_REPLICATION_GROUP_STATE_FAULT: StaticSchema = (
     n0,
     _IGRGSF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidGlobalReplicationGroupState", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((EXCEPTION_MESSAGE, 0),),

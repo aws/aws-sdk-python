@@ -8,7 +8,6 @@ from . import schemas
 n0 = "com.amazonaws.iam"
 _sSI = "smithy.synthetic#originalShapeId"
 _s = "smithy.api#input"
-_sm = "smithy.api#required"
 _smi = "smithy.api#output"
 _sV = "smithy.api#enumValue"
 _SN = "ServiceName"

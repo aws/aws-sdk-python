@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.bedrockagent"
 _sV = "smithy.api#enumValue"
 _m = "message"
-_sm = "smithy.api#sensitive"
 _d = "description"
 _smi = "smithy.api#required"
 _na = "name"
@@ -18,10 +17,8 @@ _me = "member"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _aI = "agentId"
-_sL = "smithy.api#httpLabel"
 _aV = "agentVersion"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _cA = "createdAt"
 _uA = "updatedAt"
 _smith = "smithy.api#output"
@@ -185,10 +182,8 @@ _VFD = "ValidateFlowDefinition"
 _CFr = "CreateFlow"
 _UFp = "UpdateFlow"
 _ABABTL = "AmazonBedrockAgentBuildTimeLambda"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
-_smithyap = "smithy.api#cors"
 
 PUT_RESOURCE_POLICY_INPUT: StaticSchema = (
     18,
@@ -1131,8 +1126,7 @@ AMAZON_BEDROCK_AGENT_BUILD_TIME_LAMBDA: StaticSchema = (
     n0,
     _ABABTL,
     {
-        _aw: MappingProxyType({"name": "bedrock"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Bedrock Agent",
                 "arnNamespace": "bedrock",
@@ -1141,23 +1135,5 @@ AMAZON_BEDROCK_AGENT_BUILD_TIME_LAMBDA: StaticSchema = (
             }
         ),
         _aJ: None,
-        _smithyap: MappingProxyType(
-            {
-                "additionalAllowedHeaders": (
-                    "*",
-                    "content-type",
-                    "x-amz-content-sha256",
-                    "x-amz-user-agent",
-                    "x-amzn-platform-id",
-                    "x-amzn-trace-id",
-                ),
-                "additionalExposedHeaders": (
-                    "x-amzn-errortype",
-                    "x-amzn-requestid",
-                    "x-amzn-trace-id",
-                ),
-                "maxAge": 86400,
-            }
-        ),
     },
 )

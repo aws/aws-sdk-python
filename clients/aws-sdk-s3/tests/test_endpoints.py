@@ -31,9 +31,6 @@ _TEST_CONFIG: dict[str, Any] = {
     ),
     "use_fips_endpoint": None,
     "use_dualstack_endpoint": None,
-    "use_arn_region": None,
-    "disable_multi_region_access_points": None,
-    "disable_s3_express_session_auth": None,
 }
 
 

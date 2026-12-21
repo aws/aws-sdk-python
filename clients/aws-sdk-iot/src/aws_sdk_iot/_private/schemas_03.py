@@ -9,13 +9,11 @@ from . import schemas
 
 n0 = "com.amazonaws.iot"
 _sV = "smithy.api#enumValue"
-_s = "smithy.api#required"
 _m = "member"
 _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _cI = "certificateId"
-_sL = "smithy.api#httpLabel"
 _sAA = "setAsActive"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
@@ -50,7 +48,6 @@ _bGN = "billingGroupName"
 _bGA = "billingGroupArn"
 _pol = "policies"
 _cTl = "clientToken"
-_sTm = "smithy.api#idempotencyToken"
 _rI = "resourceId"
 _jI = "jobId"
 _com = "comment"
@@ -108,6 +105,7 @@ _CDMATO = "CancelDetectMitigationActionsTaskOutput"
 _cCDMATRo = "com.amazonaws.iot#CancelDetectMitigationActionsTaskResponse"
 _CDMAT = "CancelDetectMitigationActionsTask"
 _FF = "ForceFlag"
+_RC = "ReasonCode"
 _CJI = "CancelJobInput"
 _cCJR = "com.amazonaws.iot#CancelJobRequest"
 _rC = "reasonCode"
@@ -139,6 +137,7 @@ _CTRDO = "ConfirmTopicRuleDestinationOutput"
 _cCTRDRo = "com.amazonaws.iot#ConfirmTopicRuleDestinationResponse"
 _IE = "InternalException"
 _CTRD = "ConfirmTopicRuleDestination"
+_CRT = "ClientRequestToken"
 _CASI = "CreateAuditSuppressionInput"
 _cCASR = "com.amazonaws.iot#CreateAuditSuppressionRequest"
 _cRT = "clientRequestToken"
@@ -242,6 +241,12 @@ _MT = "MimeType"
 _CPom = "CommandPayload"
 _cont = "content"
 _CPTS = "CommandPayloadTemplateString"
+_LL = "LogLevel"
+_DEBUG = "DEBUG"
+_INFO = "INFO"
+_ERROR = "ERROR"
+_WARN = "WARN"
+_DISABLED = "DISABLED"
 _DFe = "DeprecationFlag"
 _NCE = "NotConfiguredException"
 
@@ -471,6 +476,8 @@ CANCEL_DETECT_MITIGATION_ACTIONS_TASK: StaticOperationSchema = (
 
 FORCE_FLAG: StaticSchema = (2, n0, _FF, {_sm: False})
 
+REASON_CODE: StaticSchema = (3, n0, _RC, 0)
+
 CANCEL_JOB_INPUT: StaticSchema = (
     18,
     n0,
@@ -479,7 +486,7 @@ CANCEL_JOB_INPUT: StaticSchema = (
     (_jI, _rC, _com, _fo),
     (
         (lambda: schemas.JOB_ID, 9),
-        (lambda: schemas.REASON_CODE, 0),
+        (REASON_CODE, 0),
         (lambda: schemas.COMMENT, 0),
         (FORCE_FLAG, {_sm: False, _sQ: _fo}),
     ),
@@ -670,6 +677,8 @@ INTERNAL_EXCEPTION: StaticSchema = (
     ((lambda: schemas.ERROR_MESSAGE2, 0),),
 )
 
+CLIENT_REQUEST_TOKEN: StaticSchema = (3, n0, _CRT, 0)
+
 CREATE_AUDIT_SUPPRESSION_INPUT: StaticSchema = (
     18,
     n0,
@@ -682,7 +691,7 @@ CREATE_AUDIT_SUPPRESSION_INPUT: StaticSchema = (
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.SUPPRESS_INDEFINITELY, 0),
         (lambda: schemas.AUDIT_DESCRIPTION, 0),
-        (lambda: schemas.CLIENT_REQUEST_TOKEN, 3),
+        (CLIENT_REQUEST_TOKEN, 3),
     ),
 )
 
@@ -1135,6 +1144,21 @@ COMMAND_PAYLOAD: StaticSchema = (
 )
 
 COMMAND_PAYLOAD_TEMPLATE_STRING: StaticSchema = (3, n0, _CPTS, 0)
+
+LOG_LEVEL: StaticSchema = (
+    14,
+    n0,
+    _LL,
+    0,
+    (_DEBUG, _INFO, _ERROR, _WARN, _DISABLED),
+    (
+        (-1, {_sV: _DEBUG}),
+        (-1, {_sV: _INFO}),
+        (-1, {_sV: _ERROR}),
+        (-1, {_sV: _WARN}),
+        (-1, {_sV: _DISABLED}),
+    ),
+)
 
 DEPRECATION_FLAG: StaticSchema = (2, n0, _DFe, 0)
 

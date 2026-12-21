@@ -171,7 +171,7 @@ class AdvancedEventSelector(_SerdeShape):
     name: str | None = ...
     """
     An optional, descriptive name for an advanced event selector, such as
-    \"Log data events for only two S3 buckets\".
+    "Log data events for only two S3 buckets".
     """
     field_selectors: list[AdvancedFieldSelector]
     """Contains all selector statements in an advanced event selector."""
@@ -182,7 +182,7 @@ class AdvancedEventSelectorDict(TypedDict, total=False):
     name: str | None
     """
     An optional, descriptive name for an advanced event selector, such as
-    \"Log data events for only two S3 buckets\".
+    "Log data events for only two S3 buckets".
     """
     field_selectors: Required[
         Sequence[AdvancedFieldSelector | AdvancedFieldSelectorDict]
@@ -208,8 +208,8 @@ class AdvancedFieldSelector(_SerdeShape):
     Note:
         Selectors don't support the use of wildcards like `*` . To match
         multiple values with a single condition, you may use `StartsWith`,
-        `EndsWith`, `NotStartsWith`, or `NotEndsWith` to explicitly match the
-        beginning or end of the event field.
+        `EndsWith`, `NotStartsWith`, or `NotEndsWith` to explicitly match
+        the beginning or end of the event field.
     """
     equals: list[str] | None = ...
     """
@@ -262,8 +262,8 @@ class AdvancedFieldSelectorDict(TypedDict, total=False):
     Note:
         Selectors don't support the use of wildcards like `*` . To match
         multiple values with a single condition, you may use `StartsWith`,
-        `EndsWith`, `NotStartsWith`, or `NotEndsWith` to explicitly match the
-        beginning or end of the event field.
+        `EndsWith`, `NotStartsWith`, or `NotEndsWith` to explicitly match
+        the beginning or end of the event field.
     """
     equals: Sequence[str] | None
     """
@@ -847,12 +847,12 @@ class CreateEventDataStoreInput(_SerdeShape):
     remove events when the `eventTime` is older than 90 days.
 
     Note:
-        If you plan to copy trail events to this event data store, we recommend
-        that you consider both the age of the events that you want to copy as
-        well as how long you want to keep the copied events in your event data
-        store. For example, if you copy trail events that are 5 years old and
-        specify a retention period of 7 years, the event data store will retain
-        those events for two years.
+        If you plan to copy trail events to this event data store, we
+        recommend that you consider both the age of the events that you want
+        to copy as well as how long you want to keep the copied events in
+        your event data store. For example, if you copy trail events that
+        are 5 years old and specify a retention period of 7 years, the event
+        data store will retain those events for two years.
     """
     termination_protection_enabled: bool | None = ...
     """
@@ -870,13 +870,14 @@ class CreateEventDataStoreInput(_SerdeShape):
     unique identifier.
 
     Warning:
-        Disabling or deleting the KMS key, or removing CloudTrail permissions on
-        the key, prevents CloudTrail from logging events to the event data
-        store, and prevents users from querying the data in the event data store
-        that was encrypted with the key. After you associate an event data store
-        with a KMS key, the KMS key cannot be removed or changed. Before you
-        disable or delete a KMS key that you are using with an event data store,
-        delete or back up your event data store.
+        Disabling or deleting the KMS key, or removing CloudTrail
+        permissions on the key, prevents CloudTrail from logging events to
+        the event data store, and prevents users from querying the data in
+        the event data store that was encrypted with the key. After you
+        associate an event data store with a KMS key, the KMS key cannot be
+        removed or changed. Before you disable or delete a KMS key that you
+        are using with an event data store, delete or back up your event
+        data store.
 
     CloudTrail also supports KMS multi-Region keys. For more information
     about multi-Region keys, see [Using multi-Region
@@ -886,11 +887,9 @@ class CreateEventDataStoreInput(_SerdeShape):
     Examples:
 
     - `alias/MyAliasName`
-
     - `arn:aws:kms:us-east-2:123456789012:alias/MyAliasName`
-
-    - `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    -
+    `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
     - `12345678-1234-1234-1234-123456789012`
     """
     start_ingestion: bool | None = ...
@@ -910,7 +909,6 @@ class CreateEventDataStoreInput(_SerdeShape):
       recommended if you want a flexible retention period of up to 3653 days
       (about 10 years). The default retention period for this billing mode
       is 366 days.
-
     - `FIXED_RETENTION_PRICING` - This billing mode is recommended if you
       expect to ingest more than 25 TB of event data per month and need a
       retention period of up to 2557 days (about 7 years). The default
@@ -978,12 +976,12 @@ class CreateEventDataStoreInputDict(TypedDict, total=False):
     remove events when the `eventTime` is older than 90 days.
 
     Note:
-        If you plan to copy trail events to this event data store, we recommend
-        that you consider both the age of the events that you want to copy as
-        well as how long you want to keep the copied events in your event data
-        store. For example, if you copy trail events that are 5 years old and
-        specify a retention period of 7 years, the event data store will retain
-        those events for two years.
+        If you plan to copy trail events to this event data store, we
+        recommend that you consider both the age of the events that you want
+        to copy as well as how long you want to keep the copied events in
+        your event data store. For example, if you copy trail events that
+        are 5 years old and specify a retention period of 7 years, the event
+        data store will retain those events for two years.
     """
     termination_protection_enabled: bool | None
     """
@@ -1001,13 +999,14 @@ class CreateEventDataStoreInputDict(TypedDict, total=False):
     unique identifier.
 
     Warning:
-        Disabling or deleting the KMS key, or removing CloudTrail permissions on
-        the key, prevents CloudTrail from logging events to the event data
-        store, and prevents users from querying the data in the event data store
-        that was encrypted with the key. After you associate an event data store
-        with a KMS key, the KMS key cannot be removed or changed. Before you
-        disable or delete a KMS key that you are using with an event data store,
-        delete or back up your event data store.
+        Disabling or deleting the KMS key, or removing CloudTrail
+        permissions on the key, prevents CloudTrail from logging events to
+        the event data store, and prevents users from querying the data in
+        the event data store that was encrypted with the key. After you
+        associate an event data store with a KMS key, the KMS key cannot be
+        removed or changed. Before you disable or delete a KMS key that you
+        are using with an event data store, delete or back up your event
+        data store.
 
     CloudTrail also supports KMS multi-Region keys. For more information
     about multi-Region keys, see [Using multi-Region
@@ -1017,11 +1016,9 @@ class CreateEventDataStoreInputDict(TypedDict, total=False):
     Examples:
 
     - `alias/MyAliasName`
-
     - `arn:aws:kms:us-east-2:123456789012:alias/MyAliasName`
-
-    - `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    -
+    `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
     - `12345678-1234-1234-1234-123456789012`
     """
     start_ingestion: bool | None
@@ -1041,7 +1038,6 @@ class CreateEventDataStoreInputDict(TypedDict, total=False):
       recommended if you want a flexible retention period of up to 3653 days
       (about 10 years). The default retention period for this billing mode
       is 366 days.
-
     - `FIXED_RETENTION_PRICING` - This billing mode is recommended if you
       expect to ingest more than 25 TB of event data per month and need a
       retention period of up to 2557 days (about 7 years). The default
@@ -1126,14 +1122,10 @@ class CreateTrailInput(_SerdeShape):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
     """
     s3_bucket_name: str | None = ...
@@ -1178,14 +1170,14 @@ class CreateTrailInput(_SerdeShape):
 
     Note:
         When you disable log file integrity validation, the chain of digest
-        files is broken after one hour. CloudTrail does not create digest files
-        for log files that were delivered during a period in which log file
-        integrity validation was disabled. For example, if you enable log file
-        integrity validation at noon on January 1, disable it at noon on January
-        2, and re-enable it at noon on January 10, digest files will not be
-        created for the log files delivered from noon on January 2 to noon on
-        January 10. The same applies whenever you stop CloudTrail logging or
-        delete a trail.
+        files is broken after one hour. CloudTrail does not create digest
+        files for log files that were delivered during a period in which log
+        file integrity validation was disabled. For example, if you enable
+        log file integrity validation at noon on January 1, disable it at
+        noon on January 2, and re-enable it at noon on January 10, digest
+        files will not be created for the log files delivered from noon on
+        January 2 to noon on January 10. The same applies whenever you stop
+        CloudTrail logging or delete a trail.
     """
     cloud_watch_logs_log_group_arn: str | None = ...
     """
@@ -1215,11 +1207,9 @@ class CreateTrailInput(_SerdeShape):
     Examples:
 
     - `alias/MyAliasName`
-
     - `arn:aws:kms:us-east-2:123456789012:alias/MyAliasName`
-
-    - `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    -
+    `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
     - `12345678-1234-1234-1234-123456789012`
     """
     is_organization_trail: bool | None = ...
@@ -1251,14 +1241,10 @@ class CreateTrailInputDict(TypedDict, total=False):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
     """
     s3_bucket_name: Required[str]
@@ -1303,14 +1289,14 @@ class CreateTrailInputDict(TypedDict, total=False):
 
     Note:
         When you disable log file integrity validation, the chain of digest
-        files is broken after one hour. CloudTrail does not create digest files
-        for log files that were delivered during a period in which log file
-        integrity validation was disabled. For example, if you enable log file
-        integrity validation at noon on January 1, disable it at noon on January
-        2, and re-enable it at noon on January 10, digest files will not be
-        created for the log files delivered from noon on January 2 to noon on
-        January 10. The same applies whenever you stop CloudTrail logging or
-        delete a trail.
+        files is broken after one hour. CloudTrail does not create digest
+        files for log files that were delivered during a period in which log
+        file integrity validation was disabled. For example, if you enable
+        log file integrity validation at noon on January 1, disable it at
+        noon on January 2, and re-enable it at noon on January 10, digest
+        files will not be created for the log files delivered from noon on
+        January 2 to noon on January 10. The same applies whenever you stop
+        CloudTrail logging or delete a trail.
     """
     cloud_watch_logs_log_group_arn: str | None
     """
@@ -1340,11 +1326,9 @@ class CreateTrailInputDict(TypedDict, total=False):
     Examples:
 
     - `alias/MyAliasName`
-
     - `arn:aws:kms:us-east-2:123456789012:alias/MyAliasName`
-
-    - `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
-
+    -
+    `arn:aws:kms:us-east-2:123456789012:key/12345678-1234-1234-1234-123456789012`
     - `12345678-1234-1234-1234-123456789012`
     """
     is_organization_trail: bool | None
@@ -1473,9 +1457,7 @@ class DataResource(_SerdeShape):
     events for the following three resource types:
 
     - `AWS::DynamoDB::Table`
-
     - `AWS::Lambda::Function`
-
     - `AWS::S3::Object`
 
     To log data events for all other resource types including objects stored
@@ -1490,9 +1472,9 @@ class DataResource(_SerdeShape):
     ARNs for which you want to log data events.
 
     Note:
-        The total number of allowed data resources is 250. This number can be
-        distributed between 1 and 5 event selectors, but the total cannot exceed
-        250 across all selectors for the trail.
+        The total number of allowed data resources is 250. This number can
+        be distributed between 1 and 5 event selectors, but the total cannot
+        exceed 250 across all selectors for the trail.
 
     The following example demonstrates how logging works when you configure
     logging of all data events for a general purpose bucket named
@@ -1500,39 +1482,34 @@ class DataResource(_SerdeShape):
     an empty prefix, and the option to log both `Read` and `Write` data
     events.
 
-    1.  A user uploads an image file to `amzn-s3-demo-bucket1`.
-
-    2.  The `PutObject` API operation is an Amazon S3 object-level API. It
-        is recorded as a data event in CloudTrail. Because the CloudTrail
-        user specified an S3 bucket with an empty prefix, events that occur
-        on any object in that bucket are logged. The trail processes and
-        logs the event.
-
-    3.  A user uploads an object to an Amazon S3 bucket named
-        `arn:aws:s3:::amzn-s3-demo-bucket1`.
-
-    4.  The `PutObject` API operation occurred for an object in an S3 bucket
-        that the CloudTrail user didn't specify for the trail. The trail
-        doesn't log the event.
+    1. A user uploads an image file to `amzn-s3-demo-bucket1`.
+    2. The `PutObject` API operation is an Amazon S3 object-level API. It is
+       recorded as a data event in CloudTrail. Because the CloudTrail user
+       specified an S3 bucket with an empty prefix, events that occur on any
+       object in that bucket are logged. The trail processes and logs the
+       event.
+    3. A user uploads an object to an Amazon S3 bucket named
+       `arn:aws:s3:::amzn-s3-demo-bucket1`.
+    4. The `PutObject` API operation occurred for an object in an S3 bucket
+       that the CloudTrail user didn't specify for the trail. The trail
+       doesn’t log the event.
 
     The following example demonstrates how logging works when you configure
     logging of Lambda data events for a Lambda function named
     *MyLambdaFunction*, but not for all Lambda functions.
 
-    1.  A user runs a script that includes a call to the *MyLambdaFunction*
-        function and the *MyOtherLambdaFunction* function.
-
-    2.  The `Invoke` API operation on *MyLambdaFunction* is an Lambda API.
-        It is recorded as a data event in CloudTrail. Because the CloudTrail
-        user specified logging data events for *MyLambdaFunction*, any
-        invocations of that function are logged. The trail processes and
-        logs the event.
-
-    3.  The `Invoke` API operation on *MyOtherLambdaFunction* is an Lambda
-        API. Because the CloudTrail user did not specify logging data events
-        for all Lambda functions, the `Invoke` operation for
-        *MyOtherLambdaFunction* does not match the function specified for
-        the trail. The trail doesn't log the event.
+    1. A user runs a script that includes a call to the *MyLambdaFunction*
+       function and the *MyOtherLambdaFunction* function.
+    2. The `Invoke` API operation on *MyLambdaFunction* is an Lambda API. It
+       is recorded as a data event in CloudTrail. Because the CloudTrail
+       user specified logging data events for *MyLambdaFunction*, any
+       invocations of that function are logged. The trail processes and logs
+       the event.
+    3. The `Invoke` API operation on *MyOtherLambdaFunction* is an Lambda
+       API. Because the CloudTrail user did not specify logging data events
+       for all Lambda functions, the `Invoke` operation for
+       *MyOtherLambdaFunction* does not match the function specified for the
+       trail. The trail doesn’t log the event.
     """
 
     type: str | None = ...
@@ -1541,9 +1518,7 @@ class DataResource(_SerdeShape):
     the following *basic* event selector resource types:
 
     - `AWS::DynamoDB::Table`
-
     - `AWS::Lambda::Function`
-
     - `AWS::S3::Object`
 
     Additional resource types are available through *advanced* event
@@ -1559,10 +1534,10 @@ class DataResource(_SerdeShape):
       Web Services account, specify the prefix as `arn:aws:s3`.
 
       Note:
-        This also enables logging of data event activity performed by any user
-        or role in your Amazon Web Services account, even if that activity is
-        performed on a bucket that belongs to another Amazon Web Services
-        account.
+          This also enables logging of data event activity performed by any
+          user or role in your Amazon Web Services account, even if that
+          activity is performed on a bucket that belongs to another Amazon
+          Web Services account.
 
     - To log data events for all objects in an S3 bucket, specify the bucket
       and an empty object prefix such as
@@ -1578,21 +1553,22 @@ class DataResource(_SerdeShape):
       Services account, specify the prefix as `arn:aws:lambda`.
 
       Note:
-        This also enables logging of `Invoke` activity performed by any user
-        or role in your Amazon Web Services account, even if that activity is
-        performed on a function that belongs to another Amazon Web Services
-        account.
+          This also enables logging of `Invoke` activity performed by any
+          user or role in your Amazon Web Services account, even if that
+          activity is performed on a function that belongs to another Amazon
+          Web Services account.
 
     - To log data events for a specific Lambda function, specify the
       function ARN.
 
       Note:
-        Lambda function ARNs are exact. For example, if you specify a function
-        ARN *arn:aws:lambda:us-west-2:111111111111:function:helloworld*, data
-        events will only be logged for
-        *arn:aws:lambda:us-west-2:111111111111:function:helloworld*. They will
-        not be logged for
-        *arn:aws:lambda:us-west-2:111111111111:function:helloworld2*.
+          Lambda function ARNs are exact. For example, if you specify a
+          function ARN
+          *arn:aws:lambda:us-west-2:111111111111:function:helloworld*, data
+          events will only be logged for
+          *arn:aws:lambda:us-west-2:111111111111:function:helloworld*. They
+          will not be logged for
+          *arn:aws:lambda:us-west-2:111111111111:function:helloworld2*.
 
     - To log data events for all DynamoDB tables in your Amazon Web Services
       account, specify the prefix as `arn:aws:dynamodb`.
@@ -1607,9 +1583,7 @@ class DataResourceDict(TypedDict, total=False):
     the following *basic* event selector resource types:
 
     - `AWS::DynamoDB::Table`
-
     - `AWS::Lambda::Function`
-
     - `AWS::S3::Object`
 
     Additional resource types are available through *advanced* event
@@ -1625,10 +1599,10 @@ class DataResourceDict(TypedDict, total=False):
       Web Services account, specify the prefix as `arn:aws:s3`.
 
       Note:
-        This also enables logging of data event activity performed by any user
-        or role in your Amazon Web Services account, even if that activity is
-        performed on a bucket that belongs to another Amazon Web Services
-        account.
+          This also enables logging of data event activity performed by any
+          user or role in your Amazon Web Services account, even if that
+          activity is performed on a bucket that belongs to another Amazon
+          Web Services account.
 
     - To log data events for all objects in an S3 bucket, specify the bucket
       and an empty object prefix such as
@@ -1644,21 +1618,22 @@ class DataResourceDict(TypedDict, total=False):
       Services account, specify the prefix as `arn:aws:lambda`.
 
       Note:
-        This also enables logging of `Invoke` activity performed by any user
-        or role in your Amazon Web Services account, even if that activity is
-        performed on a function that belongs to another Amazon Web Services
-        account.
+          This also enables logging of `Invoke` activity performed by any
+          user or role in your Amazon Web Services account, even if that
+          activity is performed on a function that belongs to another Amazon
+          Web Services account.
 
     - To log data events for a specific Lambda function, specify the
       function ARN.
 
       Note:
-        Lambda function ARNs are exact. For example, if you specify a function
-        ARN *arn:aws:lambda:us-west-2:111111111111:function:helloworld*, data
-        events will only be logged for
-        *arn:aws:lambda:us-west-2:111111111111:function:helloworld*. They will
-        not be logged for
-        *arn:aws:lambda:us-west-2:111111111111:function:helloworld2*.
+          Lambda function ARNs are exact. For example, if you specify a
+          function ARN
+          *arn:aws:lambda:us-west-2:111111111111:function:helloworld*, data
+          events will only be logged for
+          *arn:aws:lambda:us-west-2:111111111111:function:helloworld*. They
+          will not be logged for
+          *arn:aws:lambda:us-west-2:111111111111:function:helloworld2*.
 
     - To log data events for all DynamoDB tables in your Amazon Web Services
       account, specify the prefix as `arn:aws:dynamodb`.
@@ -1984,16 +1959,15 @@ class DescribeTrailsInput(_SerdeShape):
 
     - If an empty list is specified and `IncludeShadowTrails` is false, then
       information for all trails in the current Region is returned.
-
     - If an empty list is specified and IncludeShadowTrails is null or true,
       then information for all trails in the current Region and any
       associated shadow trails in other Regions is returned.
 
     Note:
-        If one or more trail names are specified, information is returned only
-        if the names match the names of trails belonging only to the current
-        Region and current account. To return information about a trail in
-        another Region, you must specify its trail ARN.
+        If one or more trail names are specified, information is returned
+        only if the names match the names of trails belonging only to the
+        current Region and current account. To return information about a
+        trail in another Region, you must specify its trail ARN.
     """
     include_shadow_trails: bool | None = ...
     """
@@ -2020,16 +1994,15 @@ class DescribeTrailsInputDict(TypedDict, total=False):
 
     - If an empty list is specified and `IncludeShadowTrails` is false, then
       information for all trails in the current Region is returned.
-
     - If an empty list is specified and IncludeShadowTrails is null or true,
       then information for all trails in the current Region and any
       associated shadow trails in other Regions is returned.
 
     Note:
-        If one or more trail names are specified, information is returned only
-        if the names match the names of trails belonging only to the current
-        Region and current account. To return information about a trail in
-        another Region, you must specify its trail ARN.
+        If one or more trail names are specified, information is returned
+        only if the names match the names of trails belonging only to the
+        current Region and current account. To return information about a
+        trail in another Region, you must specify its trail ARN.
     """
     include_shadow_trails: bool | None
     """
@@ -2051,9 +2024,9 @@ class DescribeTrailsOutput(_SerdeShape):
     trail_list: list[Trail] | None = ...
     """
     The list of trail objects. Trail objects with string values are only
-    returned if values for the objects exist in a trail's configuration.
-    For example, `SNSTopicName` and `SNSTopicARN` are only returned in
-    results if a trail is configured to send SNS notifications. Similarly,
+    returned if values for the objects exist in a trail's configuration. For
+    example, `SNSTopicName` and `SNSTopicARN` are only returned in results
+    if a trail is configured to send SNS notifications. Similarly,
     `KMSKeyId` only appears in results if a trail's log files are encrypted
     with KMS customer managed keys.
     """
@@ -2450,13 +2423,13 @@ class EventSelector(_SerdeShape):
     in the *CloudTrail User Guide*.
 
     Note:
-        To log data events for all other resource types including objects stored
-        in [directory
-        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html),
+        To log data events for all other resource types including objects
+        stored in [directory
+    buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html),
         you must use
-        [AdvancedEventSelectors](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AdvancedEventSelector.html).
-        You must also use `AdvancedEventSelectors` if you want to filter on the
-        `eventName` field.
+    [AdvancedEventSelectors](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AdvancedEventSelector.html).
+        You must also use `AdvancedEventSelectors` if you want to filter on
+        the `eventName` field.
     """
     exclude_management_event_sources: list[str] | None = ...
     """
@@ -2514,13 +2487,13 @@ class EventSelectorDict(TypedDict, total=False):
     in the *CloudTrail User Guide*.
 
     Note:
-        To log data events for all other resource types including objects stored
-        in [directory
-        buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html),
+        To log data events for all other resource types including objects
+        stored in [directory
+    buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html),
         you must use
-        [AdvancedEventSelectors](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AdvancedEventSelector.html).
-        You must also use `AdvancedEventSelectors` if you want to filter on the
-        `eventName` field.
+    [AdvancedEventSelectors](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AdvancedEventSelector.html).
+        You must also use `AdvancedEventSelectors` if you want to filter on
+        the `eventName` field.
     """
     exclude_management_event_sources: Sequence[str] | None
     """
@@ -2878,14 +2851,10 @@ class GetEventSelectorsInput(_SerdeShape):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
 
     If you specify a trail ARN, it must be in the format:
@@ -2903,14 +2872,10 @@ class GetEventSelectorsInputDict(TypedDict, total=False):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
 
     If you specify a trail ARN, it must be in the format:
@@ -3003,14 +2968,10 @@ class GetInsightSelectorsInput(_SerdeShape):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
 
     If you specify a trail ARN, it must be in the format:
@@ -3037,14 +2998,10 @@ class GetInsightSelectorsInputDict(TypedDict, total=False):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
 
     If you specify a trail ARN, it must be in the format:
@@ -3275,9 +3232,9 @@ class GetTrailStatusInput(_SerdeShape):
     `arn:aws:cloudtrail:us-east-2:123456789012:trail/MyTrail`
 
     Note:
-        If the trail is an organization trail and you are a member account in
-        the organization in Organizations, you must provide the full ARN of that
-        trail, and not just the name.
+        If the trail is an organization trail and you are a member account
+        in the organization in Organizations, you must provide the full ARN
+        of that trail, and not just the name.
     """
 
 class GetTrailStatusInputDict(TypedDict, total=False):
@@ -3293,9 +3250,9 @@ class GetTrailStatusInputDict(TypedDict, total=False):
     `arn:aws:cloudtrail:us-east-2:123456789012:trail/MyTrail`
 
     Note:
-        If the trail is an organization trail and you are a member account in
-        the organization in Organizations, you must provide the full ARN of that
-        trail, and not just the name.
+        If the trail is an organization trail and you are a member account
+        in the organization in Organizations, you must provide the full ARN
+        of that trail, and not just the name.
     """
 
 @dataclass(kw_only=True)
@@ -3319,12 +3276,12 @@ class GetTrailStatusOutput(_SerdeShape):
     in the Amazon S3 API Reference.
 
     Note:
-        This error occurs only when there is a problem with the destination S3
-        bucket, and does not occur for requests that time out. To resolve the
-        issue, fix the [bucket
-        policy](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html)
-        so that CloudTrail can write to the bucket; or create a new bucket and
-        call `UpdateTrail` to specify the new bucket.
+        This error occurs only when there is a problem with the destination
+        S3 bucket, and does not occur for requests that time out. To resolve
+        the issue, fix the [bucket
+    policy](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html)
+        so that CloudTrail can write to the bucket; or create a new bucket
+        and call `UpdateTrail` to specify the new bucket.
     """
     latest_notification_error: str | None = ...
     """
@@ -3378,12 +3335,12 @@ class GetTrailStatusOutput(_SerdeShape):
     in the Amazon S3 API Reference.
 
     Note:
-        This error occurs only when there is a problem with the destination S3
-        bucket, and does not occur for requests that time out. To resolve the
-        issue, fix the [bucket
-        policy](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html)
-        so that CloudTrail can write to the bucket; or create a new bucket and
-        call `UpdateTrail` to specify the new bucket.
+        This error occurs only when there is a problem with the destination
+        S3 bucket, and does not occur for requests that time out. To resolve
+        the issue, fix the [bucket
+    policy](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html)
+        so that CloudTrail can write to the bucket; or create a new bucket
+        and call `UpdateTrail` to specify the new bucket.
     """
     latest_delivery_attempt_time: str | None = ...
     """This field is no longer in use."""
@@ -3589,7 +3546,6 @@ class InsightSelector(_SerdeShape):
 
     - If EventCategories is not provided, the specified Insights types are
       enabled on management API calls by default.
-
     - If EventCategories is provided, the given event categories will
       overwrite the existing ones. For example, if a trail already has
       Insights enabled on management events, and then a PutInsightSelectors
@@ -3619,7 +3575,6 @@ class InsightSelectorDict(TypedDict, total=False):
 
     - If EventCategories is not provided, the specified Insights types are
       enabled on management API calls by default.
-
     - If EventCategories is provided, the given event categories will
       overwrite the existing ones. For example, if a trail already has
       Insights enabled on management events, and then a PutInsightSelectors
@@ -3820,16 +3775,13 @@ class InvalidEventSelectorsException(ServiceError, _SerdeShape):
     You can:
 
     - Specify a valid number of event selectors (1 to 5) for a trail.
-
     - Specify a valid number of data resources (1 to 250) for an event
       selector. The limit of number of resources on an individual event
       selector is configurable up to 250. However, this upper limit is
       allowed only if the total number of data resources does not exceed 250
       across all event selectors for a trail.
-
     - Specify up to 500 values for all conditions in all advanced event
       selectors for a trail.
-
     - Specify a valid value for a parameter. For example, specifying the
       `ReadWriteType` parameter with a value of `read-only` is not valid.
     """
@@ -4113,14 +4065,10 @@ class InvalidTrailNameException(ServiceError, _SerdeShape):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
     """
 
@@ -4187,8 +4135,8 @@ class ListChannelsInput(_SerdeShape):
     The token to use to get the next page of results after a previous API
     call. This token must be passed in with the same parameters that were
     specified in the original call. For example, if the original call
-    specified an AttributeKey of 'Username' with a value of 'root', the
-    call with NextToken should include those same parameters.
+    specified an AttributeKey of 'Username' with a value of 'root', the call
+    with NextToken should include those same parameters.
     """
 
 class ListChannelsInputDict(TypedDict, total=False):
@@ -4201,8 +4149,8 @@ class ListChannelsInputDict(TypedDict, total=False):
     The token to use to get the next page of results after a previous API
     call. This token must be passed in with the same parameters that were
     specified in the original call. For example, if the original call
-    specified an AttributeKey of 'Username' with a value of 'root', the
-    call with NextToken should include those same parameters.
+    specified an AttributeKey of 'Username' with a value of 'root', the call
+    with NextToken should include those same parameters.
     """
 
 @dataclass(kw_only=True)
@@ -4939,8 +4887,8 @@ class ListTrailsInput(_SerdeShape):
     The token to use to get the next page of results after a previous API
     call. This token must be passed in with the same parameters that were
     specified in the original call. For example, if the original call
-    specified an AttributeKey of 'Username' with a value of 'root', the
-    call with NextToken should include those same parameters.
+    specified an AttributeKey of 'Username' with a value of 'root', the call
+    with NextToken should include those same parameters.
     """
 
 class ListTrailsInputDict(TypedDict, total=False):
@@ -4951,8 +4899,8 @@ class ListTrailsInputDict(TypedDict, total=False):
     The token to use to get the next page of results after a previous API
     call. This token must be passed in with the same parameters that were
     specified in the original call. For example, if the original call
-    specified an AttributeKey of 'Username' with a value of 'root', the
-    call with NextToken should include those same parameters.
+    specified an AttributeKey of 'Username' with a value of 'root', the call
+    with NextToken should include those same parameters.
     """
 
 @dataclass(kw_only=True)
@@ -4989,7 +4937,7 @@ class LookupAttribute(_SerdeShape):
     Specifies a value for the specified `AttributeKey`.
 
     The maximum length for the `AttributeValue` is 2000 characters. The
-    following characters ('`_`', '` `', '`,`', '`\\\\n`') count as two
+    following characters ('`_`', ' ', '`,`', '`\\\\n`') count as two
     characters towards the 2000 character limit.
     """
 
@@ -5003,7 +4951,7 @@ class LookupAttributeDict(TypedDict, total=False):
     Specifies a value for the specified `AttributeKey`.
 
     The maximum length for the `AttributeValue` is 2000 characters. The
-    following characters ('`_`', '` `', '`,`', '`\\\\n`') count as two
+    following characters ('`_`', ' ', '`,`', '`\\\\n`') count as two
     characters towards the 2000 character limit.
     """
 
@@ -5055,8 +5003,8 @@ class LookupEventsInput(_SerdeShape):
     The token to use to get the next page of results after a previous API
     call. This token must be passed in with the same parameters that were
     specified in the original call. For example, if the original call
-    specified an AttributeKey of 'Username' with a value of 'root', the
-    call with NextToken should include those same parameters.
+    specified an AttributeKey of 'Username' with a value of 'root', the call
+    with NextToken should include those same parameters.
     """
 
 class LookupEventsInputDict(TypedDict, total=False):
@@ -5096,8 +5044,8 @@ class LookupEventsInputDict(TypedDict, total=False):
     The token to use to get the next page of results after a previous API
     call. This token must be passed in with the same parameters that were
     specified in the original call. For example, if the original call
-    specified an AttributeKey of 'Username' with a value of 'root', the
-    call with NextToken should include those same parameters.
+    specified an AttributeKey of 'Username' with a value of 'root', the call
+    with NextToken should include those same parameters.
     """
 
 @dataclass(kw_only=True)
@@ -5384,14 +5332,10 @@ class PutEventSelectorsInput(_SerdeShape):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
 
     If you specify a trail ARN, it must be in the following format.
@@ -5405,9 +5349,7 @@ class PutEventSelectorsInput(_SerdeShape):
     resource types:
 
     - `AWS::DynamoDB::Table`
-
     - `AWS::Lambda::Function`
-
     - `AWS::S3::Object`
 
     You can't use event selectors to log network activity events.
@@ -5445,14 +5387,10 @@ class PutEventSelectorsInputDict(TypedDict, total=False):
 
     - Contain only ASCII letters (a-z, A-Z), numbers (0-9), periods (.),
       underscores (_), or dashes (-)
-
     - Start with a letter or number, and end with a letter or number
-
     - Be between 3 and 128 characters
-
     - Have no adjacent periods, underscores or dashes. Names like
       `my-_namespace` and `my--namespace` are not valid.
-
     - Not be in IP address format (for example, 192.168.5.4)
 
     If you specify a trail ARN, it must be in the following format.
@@ -5466,9 +5404,7 @@ class PutEventSelectorsInputDict(TypedDict, total=False):
     resource types:
 
     - `AWS::DynamoDB::Table`
-
     - `AWS::Lambda::Function`
-
     - `AWS::S3::Object`
 
     You can't use event selectors to log network activity events.
@@ -6034,8 +5970,8 @@ class RequestWidget(_SerdeShape):
     stores exist in your account.
 
     Note:
-        When a query uses `?` with `eventTime`, `?` must be surrounded by single
-        quotes as follows: `'?'`.
+        When a query uses `?` with `eventTime`, `?` must be surrounded by
+        single quotes as follows: `'?'`.
     """
     query_parameters: list[str] | None = ...
     """
@@ -6060,8 +5996,8 @@ class RequestWidgetDict(TypedDict, total=False):
     stores exist in your account.
 
     Note:
-        When a query uses `?` with `eventTime`, `?` must be surrounded by single
-        quotes as follows: `'?'`.
+        When a query uses `?` with `eventTime`, `?` must be surrounded by
+        single quotes as follows: `'?'`.
     """
     query_parameters: Sequence[str] | None
     """
@@ -6094,8 +6030,8 @@ class Resource(_SerdeShape):
     """
     The name of the resource referenced by the event returned. These are
     user-created names whose values will depend on the environment. For
-    example, the resource name might be \"auto-scaling-test-group\" for an
-    Auto Scaling Group or \"i-1234567\" for an EC2 Instance.
+    example, the resource name might be "auto-scaling-test-group" for an
+    Auto Scaling Group or "i-1234567" for an EC2 Instance.
     """
 
 @dataclass(kw_only=True)

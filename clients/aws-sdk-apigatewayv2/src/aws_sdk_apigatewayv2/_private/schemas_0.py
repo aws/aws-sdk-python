@@ -453,35 +453,33 @@ _H = "Header"
 _h = "header"
 _VG = "ValueGlob"
 _vG = "valueGlob"
-_lORRMHV = "__listOfRoutingRuleMatchHeaderValue"
-_RRMH = "RoutingRuleMatchHeaders"
 
-__BOOLEAN: StaticSchema = (2, n0, _b, 0)
+BOOLEAN: StaticSchema = (2, n0, _b, 0)
 
-__DOUBLE: StaticSchema = (10, n0, _d, 0)
+DOUBLE: StaticSchema = (10, n0, _d, 0)
 
-__INTEGER: StaticSchema = (7, n0, _i, 0)
+INTEGER: StaticSchema = (7, n0, _i, 0)
 
-__STRING: StaticSchema = (3, n0, _s, 0)
+STRING: StaticSchema = (3, n0, _s, 0)
 
-__LIST_OF__STRING: StaticSchema = (16, n0, _ls, 0, (_m,), ((__STRING, 0),))
+LIST_OF_STRING: StaticSchema = (16, n0, _ls, 0, (_m,), ((STRING, 0),))
 
-__STRING_MIN20_MAX2048: StaticSchema = (3, n0, _sMM, 0)
+STRING_MIN20_MAX2048: StaticSchema = (3, n0, _sMM, 0)
 
-__LIST_OF__STRING_MIN20_MAX2048: StaticSchema = (
+LIST_OF_STRING_MIN20_MAX2048: StaticSchema = (
     16,
     n0,
     _ls_,
     0,
     (_m,),
-    ((__STRING_MIN20_MAX2048, 0),),
+    ((STRING_MIN20_MAX2048, 0),),
 )
 
 ID: StaticSchema = (3, n0, _I, 0)
 
 SELECTION_EXPRESSION: StaticSchema = (3, n0, _SE, 0)
 
-CORS_HEADER_LIST: StaticSchema = (16, n0, _CHL, 0, (_m,), ((__STRING, 0),))
+CORS_HEADER_LIST: StaticSchema = (16, n0, _CHL, 0, (_m,), ((STRING, 0),))
 
 STRING_WITH_LENGTH_BETWEEN1_AND64: StaticSchema = (3, n0, _SWLBA, 0)
 
@@ -494,7 +492,7 @@ CORS_METHOD_LIST: StaticSchema = (
     ((STRING_WITH_LENGTH_BETWEEN1_AND64, 0),),
 )
 
-CORS_ORIGIN_LIST: StaticSchema = (16, n0, _COL, 0, (_m,), ((__STRING, 0),))
+CORS_ORIGIN_LIST: StaticSchema = (16, n0, _COL, 0, (_m,), ((STRING, 0),))
 
 INTEGER_WITH_LENGTH_BETWEEN_MINUS1_AND86400: StaticSchema = (7, n0, _IWLBMA, 0)
 
@@ -505,7 +503,7 @@ CORS: StaticSchema = (
     0,
     (_AC, _AH, _AM, _AO, _EH, _MA),
     (
-        (__BOOLEAN, {_sN: _aC}),
+        (BOOLEAN, {_sN: _aC}),
         (CORS_HEADER_LIST, {_sN: _aH}),
         (CORS_METHOD_LIST, {_sN: _aM}),
         (CORS_ORIGIN_LIST, {_sN: _aO}),
@@ -514,7 +512,7 @@ CORS: StaticSchema = (
     ),
 )
 
-__TIMESTAMP_ISO8601: StaticSchema = (4, n0, _tI, {_sF: _dt})
+TIMESTAMP_ISO8601: StaticSchema = (4, n0, _tI, {_sF: _dt})
 
 STRING_WITH_LENGTH_BETWEEN0_AND1024: StaticSchema = (3, n0, _SWLBAt, 0)
 
@@ -546,7 +544,7 @@ TAGS: StaticSchema = (
     _T,
     0,
     (_k, _v),
-    ((__STRING, 0), (STRING_WITH_LENGTH_BETWEEN1_AND1600, 0)),
+    ((STRING, 0), (STRING_WITH_LENGTH_BETWEEN1_AND1600, 0)),
 )
 
 API: StaticSchema = (
@@ -574,27 +572,27 @@ API: StaticSchema = (
         _W,
     ),
     (
-        (__STRING, {_sN: _aE}),
-        (__BOOLEAN, {_sN: _aGM}),
+        (STRING, {_sN: _aE}),
+        (BOOLEAN, {_sN: _aGM}),
         (ID, {_sN: _aI}),
         (SELECTION_EXPRESSION, {_sN: _aKSE}),
         (CORS, {_sN: _cC}),
-        (__TIMESTAMP_ISO8601, {_sN: _cD}),
+        (TIMESTAMP_ISO8601, {_sN: _cD}),
         (STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _de}),
-        (__BOOLEAN, {_sN: _dSV}),
-        (__BOOLEAN, {_sN: _dEAE}),
-        (__LIST_OF__STRING, {_sN: _iI}),
+        (BOOLEAN, {_sN: _dSV}),
+        (BOOLEAN, {_sN: _dEAE}),
+        (LIST_OF_STRING, {_sN: _iI}),
         (IP_ADDRESS_TYPE, {_sN: _iAT}),
         (STRING_WITH_LENGTH_BETWEEN1_AND128, {_sO: None, _sN: _n, _sm: None}),
         (PROTOCOL_TYPE, {_sO: None, _sN: _pT, _sm: None}),
         (SELECTION_EXPRESSION, {_sO: None, _sN: _rSE, _sm: None}),
         (TAGS, {_sN: _t}),
         (STRING_WITH_LENGTH_BETWEEN1_AND64, {_sN: _ve}),
-        (__LIST_OF__STRING, {_sN: _w}),
+        (LIST_OF_STRING, {_sN: _w}),
     ),
 )
 
-__LIST_OF_API: StaticSchema = (16, n0, _lOA, 0, (_m,), ((API, 0),))
+LIST_OF_API: StaticSchema = (16, n0, _lOA, 0, (_m,), ((API, 0),))
 
 SELECTION_KEY: StaticSchema = (3, n0, _SK, 0)
 
@@ -612,7 +610,7 @@ API_MAPPING: StaticSchema = (
     ),
 )
 
-__LIST_OF_API_MAPPING: StaticSchema = (16, n0, _lOAM, 0, (_m,), ((API_MAPPING, 0),))
+LIST_OF_API_MAPPING: StaticSchema = (16, n0, _lOAM, 0, (_m,), ((API_MAPPING, 0),))
 
 ARN: StaticSchema = (3, n0, _Ar, 0)
 
@@ -629,7 +627,7 @@ AUTHORIZER_TYPE: StaticSchema = (
 
 URI_WITH_LENGTH_BETWEEN1_AND2048: StaticSchema = (3, n0, _UWLBA, 0)
 
-IDENTITY_SOURCE_LIST: StaticSchema = (16, n0, _ISL, 0, (_m,), ((__STRING, 0),))
+IDENTITY_SOURCE_LIST: StaticSchema = (16, n0, _ISL, 0, (_m,), ((STRING, 0),))
 
 JWT_CONFIGURATION: StaticSchema = (
     18,
@@ -637,7 +635,7 @@ JWT_CONFIGURATION: StaticSchema = (
     _JWTC,
     0,
     (_Au, _Is),
-    ((__LIST_OF__STRING, {_sN: _a}), (URI_WITH_LENGTH_BETWEEN1_AND2048, {_sN: _is})),
+    ((LIST_OF_STRING, {_sN: _a}), (URI_WITH_LENGTH_BETWEEN1_AND2048, {_sN: _is})),
 )
 
 AUTHORIZER: StaticSchema = (
@@ -653,7 +651,7 @@ AUTHORIZER: StaticSchema = (
         (INTEGER_WITH_LENGTH_BETWEEN0_AND3600, {_sN: _aRTIS}),
         (AUTHORIZER_TYPE, {_sN: _aT}),
         (URI_WITH_LENGTH_BETWEEN1_AND2048, {_sN: _aU}),
-        (__BOOLEAN, {_sN: _eSR}),
+        (BOOLEAN, {_sN: _eSR}),
         (IDENTITY_SOURCE_LIST, {_sN: _iS}),
         (STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _iVE}),
         (JWT_CONFIGURATION, {_sN: _jC}),
@@ -661,7 +659,7 @@ AUTHORIZER: StaticSchema = (
     ),
 )
 
-__LIST_OF_AUTHORIZER: StaticSchema = (16, n0, _lOAi, 0, (_m,), ((AUTHORIZER, 0),))
+LIST_OF_AUTHORIZER: StaticSchema = (16, n0, _lOAi, 0, (_m,), ((AUTHORIZER, 0),))
 
 DEPLOYMENT_STATUS: StaticSchema = (
     14,
@@ -679,16 +677,16 @@ DEPLOYMENT: StaticSchema = (
     0,
     (_AD, _CD, _DI, _DS, _DSM, _D),
     (
-        (__BOOLEAN, {_sN: _aD}),
-        (__TIMESTAMP_ISO8601, {_sN: _cD}),
+        (BOOLEAN, {_sN: _aD}),
+        (TIMESTAMP_ISO8601, {_sN: _cD}),
         (ID, {_sN: _dI}),
         (DEPLOYMENT_STATUS, {_sN: _dS}),
-        (__STRING, {_sN: _dSM}),
+        (STRING, {_sN: _dSM}),
         (STRING_WITH_LENGTH_BETWEEN0_AND1024, {_sN: _de}),
     ),
 )
 
-__LIST_OF_DEPLOYMENT: StaticSchema = (16, n0, _lOD, 0, (_m,), ((DEPLOYMENT, 0),))
+LIST_OF_DEPLOYMENT: StaticSchema = (16, n0, _lOD, 0, (_m,), ((DEPLOYMENT, 0),))
 
 STRING_WITH_LENGTH_BETWEEN1_AND512: StaticSchema = (3, n0, _SWLBAtrin, 0)
 
@@ -731,14 +729,14 @@ DOMAIN_NAME_CONFIGURATION: StaticSchema = (
     0,
     (_AGDN, _CA, _CN, _CUD, _DNS, _DNSM, _ET, _HZI, _IAT, _SP, _OVCA),
     (
-        (__STRING, {_sN: _aGDN}),
+        (STRING, {_sN: _aGDN}),
         (ARN, {_sN: _cA}),
         (STRING_WITH_LENGTH_BETWEEN1_AND128, {_sN: _cN}),
-        (__TIMESTAMP_ISO8601, {_sN: _cUD}),
+        (TIMESTAMP_ISO8601, {_sN: _cUD}),
         (DOMAIN_NAME_STATUS, {_sN: _dNS}),
-        (__STRING, {_sN: _dNSM}),
+        (STRING, {_sN: _dNSM}),
         (ENDPOINT_TYPE, {_sN: _eT}),
-        (__STRING, {_sN: _hZI}),
+        (STRING, {_sN: _hZI}),
         (IP_ADDRESS_TYPE, {_sN: _iAT}),
         (SECURITY_POLICY, {_sN: _sP}),
         (ARN, {_sN: _oVCA}),
@@ -763,7 +761,7 @@ MUTUAL_TLS_AUTHENTICATION: StaticSchema = (
     (
         (URI_WITH_LENGTH_BETWEEN1_AND2048, {_sN: _tU}),
         (STRING_WITH_LENGTH_BETWEEN1_AND64, {_sN: _tV}),
-        (__LIST_OF__STRING, {_sN: _tW}),
+        (LIST_OF_STRING, {_sN: _tW}),
     ),
 )
 
@@ -793,7 +791,7 @@ DOMAIN_NAME: StaticSchema = (
     ),
 )
 
-__LIST_OF_DOMAIN_NAME: StaticSchema = (16, n0, _lODN, 0, (_m,), ((DOMAIN_NAME, 0),))
+LIST_OF_DOMAIN_NAME: StaticSchema = (16, n0, _lODN, 0, (_m,), ((DOMAIN_NAME, 0),))
 
 STRING_WITH_LENGTH_BETWEEN1_AND1024: StaticSchema = (3, n0, _SWLBAtring, 0)
 
@@ -845,7 +843,7 @@ INTEGRATION_PARAMETERS: StaticSchema = (
     _IP,
     0,
     (_k, _v),
-    ((__STRING, 0), (STRING_WITH_LENGTH_BETWEEN1_AND512, 0)),
+    ((STRING, 0), (STRING_WITH_LENGTH_BETWEEN1_AND512, 0)),
 )
 
 STRING_WITH_LENGTH_BETWEEN0_AND32_K: StaticSchema = (3, n0, _SWLBAK, 0)
@@ -856,7 +854,7 @@ TEMPLATE_MAP: StaticSchema = (
     _TM,
     0,
     (_k, _v),
-    ((__STRING, 0), (STRING_WITH_LENGTH_BETWEEN0_AND32_K, 0)),
+    ((STRING, 0), (STRING_WITH_LENGTH_BETWEEN0_AND32_K, 0)),
 )
 
 RESPONSE_PARAMETERS: StaticSchema = (
@@ -865,7 +863,7 @@ RESPONSE_PARAMETERS: StaticSchema = (
     _RP,
     0,
     (_k, _v),
-    ((__STRING, 0), (INTEGRATION_PARAMETERS, 0)),
+    ((STRING, 0), (INTEGRATION_PARAMETERS, 0)),
 )
 
 INTEGER_WITH_LENGTH_BETWEEN50_AND30000: StaticSchema = (7, n0, _IWLBAn, 0)
@@ -907,7 +905,7 @@ INTEGRATION: StaticSchema = (
         _TC,
     ),
     (
-        (__BOOLEAN, {_sN: _aGM}),
+        (BOOLEAN, {_sN: _aGM}),
         (STRING_WITH_LENGTH_BETWEEN1_AND1024, {_sN: _cI}),
         (CONNECTION_TYPE, {_sN: _cT}),
         (CONTENT_HANDLING_STRATEGY, {_sN: _cHS}),
@@ -930,7 +928,7 @@ INTEGRATION: StaticSchema = (
     ),
 )
 
-__LIST_OF_INTEGRATION: StaticSchema = (16, n0, _lOI, 0, (_m,), ((INTEGRATION, 0),))
+LIST_OF_INTEGRATION: StaticSchema = (16, n0, _lOI, 0, (_m,), ((INTEGRATION, 0),))
 
 INTEGRATION_RESPONSE: StaticSchema = (
     18,
@@ -948,7 +946,7 @@ INTEGRATION_RESPONSE: StaticSchema = (
     ),
 )
 
-__LIST_OF_INTEGRATION_RESPONSE: StaticSchema = (
+LIST_OF_INTEGRATION_RESPONSE: StaticSchema = (
     16,
     n0,
     _lOIR,
@@ -974,13 +972,13 @@ MODEL: StaticSchema = (
     ),
 )
 
-__LIST_OF_MODEL: StaticSchema = (16, n0, _lOM, 0, (_m,), ((MODEL, 0),))
+LIST_OF_MODEL: StaticSchema = (16, n0, _lOM, 0, (_m,), ((MODEL, 0),))
 
-__STRING_MIN0_MAX1024: StaticSchema = (3, n0, _sMMt, 0)
+STRING_MIN0_MAX1024: StaticSchema = (3, n0, _sMMt, 0)
 
-__STRING_MIN1_MAX255: StaticSchema = (3, n0, _sMMtr, 0)
+STRING_MIN1_MAX255: StaticSchema = (3, n0, _sMMtr, 0)
 
-__STRING_MIN10_MAX30_PATTERN_AZ09: StaticSchema = (3, n0, _sMMPAZ, 0)
+STRING_MIN10_MAX30_PATTERN_AZ09: StaticSchema = (3, n0, _sMMPAZ, 0)
 
 PORTAL_PRODUCT_SUMMARY: StaticSchema = (
     18,
@@ -989,16 +987,16 @@ PORTAL_PRODUCT_SUMMARY: StaticSchema = (
     0,
     (_D, _DNi, _LM, _PPA, _PPI, _T),
     (
-        (__STRING_MIN0_MAX1024, {_sO: None, _sN: _de, _sm: None}),
-        (__STRING_MIN1_MAX255, {_sO: None, _sN: _dNi, _sm: None}),
-        (__TIMESTAMP_ISO8601, {_sO: None, _sN: _lM, _sm: None}),
-        (__STRING_MIN20_MAX2048, {_sO: None, _sN: _pPA, _sm: None}),
-        (__STRING_MIN10_MAX30_PATTERN_AZ09, {_sO: None, _sN: _pPI, _sm: None}),
+        (STRING_MIN0_MAX1024, {_sO: None, _sN: _de, _sm: None}),
+        (STRING_MIN1_MAX255, {_sO: None, _sN: _dNi, _sm: None}),
+        (TIMESTAMP_ISO8601, {_sO: None, _sN: _lM, _sm: None}),
+        (STRING_MIN20_MAX2048, {_sO: None, _sN: _pPA, _sm: None}),
+        (STRING_MIN10_MAX30_PATTERN_AZ09, {_sO: None, _sN: _pPI, _sm: None}),
         (TAGS, {_sN: _t}),
     ),
 )
 
-__LIST_OF_PORTAL_PRODUCT_SUMMARY: StaticSchema = (
+LIST_OF_PORTAL_PRODUCT_SUMMARY: StaticSchema = (
     16,
     n0,
     _lOPPS,
@@ -1007,7 +1005,7 @@ __LIST_OF_PORTAL_PRODUCT_SUMMARY: StaticSchema = (
     ((PORTAL_PRODUCT_SUMMARY, 0),),
 )
 
-__STRING_MIN1_MAX256: StaticSchema = (3, n0, _sMMtri, 0)
+STRING_MIN1_MAX256: StaticSchema = (3, n0, _sMMtri, 0)
 
 COGNITO_CONFIG: StaticSchema = (
     18,
@@ -1016,9 +1014,9 @@ COGNITO_CONFIG: StaticSchema = (
     0,
     (_ACI, _UPA, _UPD),
     (
-        (__STRING_MIN1_MAX256, {_sO: None, _sN: _aCI, _sm: None}),
-        (__STRING_MIN20_MAX2048, {_sO: None, _sN: _uPA, _sm: None}),
-        (__STRING_MIN20_MAX2048, {_sO: None, _sN: _uPD, _sm: None}),
+        (STRING_MIN1_MAX256, {_sO: None, _sN: _aCI, _sm: None}),
+        (STRING_MIN20_MAX2048, {_sO: None, _sN: _uPA, _sm: None}),
+        (STRING_MIN20_MAX2048, {_sO: None, _sN: _uPD, _sm: None}),
     ),
 )
 
@@ -1033,11 +1031,11 @@ AUTHORIZATION: StaticSchema = (
     ((COGNITO_CONFIG, {_sN: _cCo}), (NONE, {_sN: _no})),
 )
 
-__STRING_MIN10_MAX2048: StaticSchema = (3, n0, _sMMtrin, 0)
+STRING_MIN10_MAX2048: StaticSchema = (3, n0, _sMMtrin, 0)
 
-__STRING_MIN3_MAX256: StaticSchema = (3, n0, _sMMtring, 0)
+STRING_MIN3_MAX256: StaticSchema = (3, n0, _sMMtring, 0)
 
-__STRING_MIN1_MAX64: StaticSchema = (3, n0, _sMMtringi, 0)
+STRING_MIN1_MAX64: StaticSchema = (3, n0, _sMMtringi, 0)
 
 ENDPOINT_CONFIGURATION_RESPONSE: StaticSchema = (
     18,
@@ -1046,16 +1044,16 @@ ENDPOINT_CONFIGURATION_RESPONSE: StaticSchema = (
     0,
     (_CA, _DN, _PDDN, _PDHZI),
     (
-        (__STRING_MIN10_MAX2048, {_sN: _cA}),
-        (__STRING_MIN3_MAX256, {_sN: _dN}),
-        (__STRING_MIN3_MAX256, {_sO: None, _sN: _pDDN, _sm: None}),
-        (__STRING_MIN1_MAX64, {_sO: None, _sN: _pDHZI, _sm: None}),
+        (STRING_MIN10_MAX2048, {_sN: _cA}),
+        (STRING_MIN3_MAX256, {_sN: _dN}),
+        (STRING_MIN3_MAX256, {_sO: None, _sN: _pDDN, _sm: None}),
+        (STRING_MIN1_MAX64, {_sO: None, _sN: _pDHZI, _sm: None}),
     ),
 )
 
-__STRING_MIN3_MAX255: StaticSchema = (3, n0, _sMMtringin, 0)
+STRING_MIN3_MAX255: StaticSchema = (3, n0, _sMMtringin, 0)
 
-__STRING_MIN1_MAX16: StaticSchema = (3, n0, _sMMtringina, 0)
+STRING_MIN1_MAX16: StaticSchema = (3, n0, _sMMtringina, 0)
 
 CUSTOM_COLORS: StaticSchema = (
     18,
@@ -1064,12 +1062,12 @@ CUSTOM_COLORS: StaticSchema = (
     0,
     (_ACc, _BC, _EVC, _HC, _NC, _TCe),
     (
-        (__STRING_MIN1_MAX16, {_sO: None, _sN: _aCc, _sm: None}),
-        (__STRING_MIN1_MAX16, {_sO: None, _sN: _bC, _sm: None}),
-        (__STRING_MIN1_MAX16, {_sO: None, _sN: _eVC, _sm: None}),
-        (__STRING_MIN1_MAX16, {_sO: None, _sN: _hC, _sm: None}),
-        (__STRING_MIN1_MAX16, {_sO: None, _sN: _nC, _sm: None}),
-        (__STRING_MIN1_MAX16, {_sO: None, _sN: _tCe, _sm: None}),
+        (STRING_MIN1_MAX16, {_sO: None, _sN: _aCc, _sm: None}),
+        (STRING_MIN1_MAX16, {_sO: None, _sN: _bC, _sm: None}),
+        (STRING_MIN1_MAX16, {_sO: None, _sN: _eVC, _sm: None}),
+        (STRING_MIN1_MAX16, {_sO: None, _sN: _hC, _sm: None}),
+        (STRING_MIN1_MAX16, {_sO: None, _sN: _nC, _sm: None}),
+        (STRING_MIN1_MAX16, {_sO: None, _sN: _tCe, _sm: None}),
     ),
 )
 
@@ -1081,7 +1079,7 @@ PORTAL_THEME: StaticSchema = (
     (_CCu, _LLU),
     (
         (CUSTOM_COLORS, {_sO: None, _sN: _cCu, _sm: None}),
-        (__TIMESTAMP_ISO8601, {_sN: _lLU}),
+        (TIMESTAMP_ISO8601, {_sN: _lLU}),
     ),
 )
 
@@ -1092,8 +1090,8 @@ PORTAL_CONTENT: StaticSchema = (
     0,
     (_D, _DNi, _Th),
     (
-        (__STRING_MIN0_MAX1024, {_sN: _de}),
-        (__STRING_MIN3_MAX255, {_sO: None, _sN: _dNi, _sm: None}),
+        (STRING_MIN0_MAX1024, {_sN: _de}),
+        (STRING_MIN3_MAX255, {_sO: None, _sN: _dNi, _sm: None}),
         (PORTAL_THEME, {_sO: None, _sN: _th, _sm: None}),
     ),
 )
@@ -1107,7 +1105,7 @@ PREVIEW_STATUS: StaticSchema = (
     ((-1, {_sV: _PIP}), (-1, {_sV: _PF}), (-1, {_sV: _PR})),
 )
 
-__STRING_MIN1_MAX2048: StaticSchema = (3, n0, _sMMtringinax, 0)
+STRING_MIN1_MAX2048: StaticSchema = (3, n0, _sMMtringinax, 0)
 
 STATUS_EXCEPTION: StaticSchema = (
     18,
@@ -1115,7 +1113,7 @@ STATUS_EXCEPTION: StaticSchema = (
     _SEt,
     0,
     (_E, _Me),
-    ((__STRING_MIN1_MAX256, {_sN: _e}), (__STRING_MIN1_MAX2048, {_sN: _me})),
+    ((STRING_MIN1_MAX256, {_sN: _e}), (STRING_MIN1_MAX2048, {_sN: _me})),
 )
 
 PREVIEW: StaticSchema = (
@@ -1126,7 +1124,7 @@ PREVIEW: StaticSchema = (
     (_PS, _PU, _SEt),
     (
         (PREVIEW_STATUS, {_sO: None, _sN: _pS, _sm: None}),
-        (__STRING, {_sN: _pU}),
+        (STRING, {_sN: _pU}),
         (STATUS_EXCEPTION, {_sN: _sE}),
     ),
 )
@@ -1147,7 +1145,7 @@ PUBLISH_STATUS: StaticSchema = (
     ),
 )
 
-__STRING_MIN0_MAX255: StaticSchema = (3, n0, _sMMtringinax_, 0)
+STRING_MIN0_MAX255: StaticSchema = (3, n0, _sMMtringinax_, 0)
 
 PORTAL_SUMMARY: StaticSchema = (
     18,
@@ -1158,29 +1156,22 @@ PORTAL_SUMMARY: StaticSchema = (
     (
         (AUTHORIZATION, {_sO: None, _sN: _au, _sm: None}),
         (ENDPOINT_CONFIGURATION_RESPONSE, {_sO: None, _sN: _eC, _sm: None}),
-        (__LIST_OF__STRING_MIN20_MAX2048, {_sO: None, _sN: _iPPA, _sm: None}),
-        (__TIMESTAMP_ISO8601, {_sO: None, _sN: _lM, _sm: None}),
-        (__TIMESTAMP_ISO8601, {_sN: _lP}),
-        (__STRING_MIN0_MAX1024, {_sN: _lPD}),
-        (__STRING_MIN20_MAX2048, {_sO: None, _sN: _pA, _sm: None}),
+        (LIST_OF_STRING_MIN20_MAX2048, {_sO: None, _sN: _iPPA, _sm: None}),
+        (TIMESTAMP_ISO8601, {_sO: None, _sN: _lM, _sm: None}),
+        (TIMESTAMP_ISO8601, {_sN: _lP}),
+        (STRING_MIN0_MAX1024, {_sN: _lPD}),
+        (STRING_MIN20_MAX2048, {_sO: None, _sN: _pA, _sm: None}),
         (PORTAL_CONTENT, {_sO: None, _sN: _pC, _sm: None}),
-        (__STRING_MIN10_MAX30_PATTERN_AZ09, {_sO: None, _sN: _pI, _sm: None}),
+        (STRING_MIN10_MAX30_PATTERN_AZ09, {_sO: None, _sN: _pI, _sm: None}),
         (PREVIEW, {_sN: _p}),
         (PUBLISH_STATUS, {_sN: _pSu}),
-        (__STRING_MIN0_MAX255, {_sN: _rAMN}),
+        (STRING_MIN0_MAX255, {_sN: _rAMN}),
         (STATUS_EXCEPTION, {_sN: _sE}),
         (TAGS, {_sN: _t}),
     ),
 )
 
-__LIST_OF_PORTAL_SUMMARY: StaticSchema = (
-    16,
-    n0,
-    _lOPS,
-    0,
-    (_m,),
-    ((PORTAL_SUMMARY, 0),),
-)
+LIST_OF_PORTAL_SUMMARY: StaticSchema = (16, n0, _lOPS, 0, (_m,), ((PORTAL_SUMMARY, 0),))
 
 PRODUCT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
     18,
@@ -1189,14 +1180,14 @@ PRODUCT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
     0,
     (_LM, _PTa, _PPAr, _PPIr),
     (
-        (__TIMESTAMP_ISO8601, {_sO: None, _sN: _lM, _sm: None}),
-        (__STRING_MIN1_MAX255, {_sO: None, _sN: _pTa, _sm: None}),
-        (__STRING_MIN20_MAX2048, {_sO: None, _sN: _pPAr, _sm: None}),
-        (__STRING_MIN10_MAX30_PATTERN_AZ09, {_sO: None, _sN: _pPIr, _sm: None}),
+        (TIMESTAMP_ISO8601, {_sO: None, _sN: _lM, _sm: None}),
+        (STRING_MIN1_MAX255, {_sO: None, _sN: _pTa, _sm: None}),
+        (STRING_MIN20_MAX2048, {_sO: None, _sN: _pPAr, _sm: None}),
+        (STRING_MIN10_MAX30_PATTERN_AZ09, {_sO: None, _sN: _pPIr, _sm: None}),
     ),
 )
 
-__LIST_OF_PRODUCT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
+LIST_OF_PRODUCT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
     16,
     n0,
     _lOPPSNB,
@@ -1205,15 +1196,15 @@ __LIST_OF_PRODUCT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
     ((PRODUCT_PAGE_SUMMARY_NO_BODY, 0),),
 )
 
-__STRING_MIN1_MAX1024: StaticSchema = (3, n0, _sMMtringinax__, 0)
+STRING_MIN1_MAX1024: StaticSchema = (3, n0, _sMMtringinax__, 0)
 
-__STRING_MIN1_MAX20: StaticSchema = (3, n0, _sMMtringinax___, 0)
+STRING_MIN1_MAX20: StaticSchema = (3, n0, _sMMtringinax___, 0)
 
-__STRING_MIN1_MAX4096: StaticSchema = (3, n0, _sMMtringinax____, 0)
+STRING_MIN1_MAX4096: StaticSchema = (3, n0, _sMMtringinax____, 0)
 
-__STRING_MIN1_MAX50: StaticSchema = (3, n0, _sMMtringinax_____, 0)
+STRING_MIN1_MAX50: StaticSchema = (3, n0, _sMMtringinax_____, 0)
 
-__STRING_MIN1_MAX128: StaticSchema = (3, n0, _sMMtringinax______, 0)
+STRING_MIN1_MAX128: StaticSchema = (3, n0, _sMMtringinax______, 0)
 
 IDENTIFIER_PARTS: StaticSchema = (
     18,
@@ -1222,10 +1213,10 @@ IDENTIFIER_PARTS: StaticSchema = (
     0,
     (_Met, _Pa, _RAI, _S),
     (
-        (__STRING_MIN1_MAX20, {_sO: None, _sN: _met, _sm: None}),
-        (__STRING_MIN1_MAX4096, {_sO: None, _sN: _pa, _sm: None}),
-        (__STRING_MIN1_MAX50, {_sO: None, _sN: _rAI, _sm: None}),
-        (__STRING_MIN1_MAX128, {_sO: None, _sN: _st, _sm: None}),
+        (STRING_MIN1_MAX20, {_sO: None, _sN: _met, _sm: None}),
+        (STRING_MIN1_MAX4096, {_sO: None, _sN: _pa, _sm: None}),
+        (STRING_MIN1_MAX50, {_sO: None, _sN: _rAI, _sm: None}),
+        (STRING_MIN1_MAX128, {_sO: None, _sN: _st, _sm: None}),
     ),
 )
 
@@ -1263,11 +1254,11 @@ PRODUCT_REST_ENDPOINT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
     0,
     (_En, _LM, _ON, _PREPA, _PREPI, _REI, _St, _SEt, _TIS),
     (
-        (__STRING_MIN1_MAX1024, {_sO: None, _sN: _en, _sm: None}),
-        (__TIMESTAMP_ISO8601, {_sO: None, _sN: _lM, _sm: None}),
-        (__STRING_MIN1_MAX255, {_sN: _oN}),
-        (__STRING_MIN20_MAX2048, {_sO: None, _sN: _pREPA, _sm: None}),
-        (__STRING_MIN10_MAX30_PATTERN_AZ09, {_sO: None, _sN: _pREPI, _sm: None}),
+        (STRING_MIN1_MAX1024, {_sO: None, _sN: _en, _sm: None}),
+        (TIMESTAMP_ISO8601, {_sO: None, _sN: _lM, _sm: None}),
+        (STRING_MIN1_MAX255, {_sN: _oN}),
+        (STRING_MIN20_MAX2048, {_sO: None, _sN: _pREPA, _sm: None}),
+        (STRING_MIN10_MAX30_PATTERN_AZ09, {_sO: None, _sN: _pREPI, _sm: None}),
         (REST_ENDPOINT_IDENTIFIER, {_sO: None, _sN: _rEI, _sm: None}),
         (STATUS, {_sO: None, _sN: _sta, _sm: None}),
         (STATUS_EXCEPTION, {_sN: _sE}),
@@ -1275,7 +1266,7 @@ PRODUCT_REST_ENDPOINT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
     ),
 )
 
-__LIST_OF_PRODUCT_REST_ENDPOINT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
+LIST_OF_PRODUCT_REST_ENDPOINT_PAGE_SUMMARY_NO_BODY: StaticSchema = (
     16,
     n0,
     _lOPREPSNB,
@@ -1308,17 +1299,10 @@ ROUTE_MODELS: StaticSchema = (
     _RMo,
     0,
     (_k, _v),
-    ((__STRING, 0), (STRING_WITH_LENGTH_BETWEEN1_AND128, 0)),
+    ((STRING, 0), (STRING_WITH_LENGTH_BETWEEN1_AND128, 0)),
 )
 
-PARAMETER_CONSTRAINTS: StaticSchema = (
-    18,
-    n0,
-    _PCa,
-    0,
-    (_R,),
-    ((__BOOLEAN, {_sN: _r}),),
-)
+PARAMETER_CONSTRAINTS: StaticSchema = (18, n0, _PCa, 0, (_R,), ((BOOLEAN, {_sN: _r}),))
 
 ROUTE_PARAMETERS: StaticSchema = (
     17,
@@ -1326,7 +1310,7 @@ ROUTE_PARAMETERS: StaticSchema = (
     _RPo,
     0,
     (_k, _v),
-    ((__STRING, 0), (PARAMETER_CONSTRAINTS, 0)),
+    ((STRING, 0), (PARAMETER_CONSTRAINTS, 0)),
 )
 
 ROUTE: StaticSchema = (
@@ -1336,8 +1320,8 @@ ROUTE: StaticSchema = (
     0,
     (_AGM, _AKR, _AS, _ATu, _AIu, _MSE, _ON, _RMe, _RPe, _RI, _RK, _RRSE, _Ta),
     (
-        (__BOOLEAN, {_sN: _aGM}),
-        (__BOOLEAN, {_sN: _aKR}),
+        (BOOLEAN, {_sN: _aGM}),
+        (BOOLEAN, {_sN: _aKR}),
         (AUTHORIZATION_SCOPES, {_sN: _aS}),
         (AUTHORIZATION_TYPE, {_sN: _aTu}),
         (ID, {_sN: _aIu}),
@@ -1352,7 +1336,7 @@ ROUTE: StaticSchema = (
     ),
 )
 
-__LIST_OF_ROUTE: StaticSchema = (16, n0, _lOR, 0, (_m,), ((ROUTE, 0),))
+LIST_OF_ROUTE: StaticSchema = (16, n0, _lOR, 0, (_m,), ((ROUTE, 0),))
 
 ROUTE_RESPONSE: StaticSchema = (
     18,
@@ -1369,14 +1353,7 @@ ROUTE_RESPONSE: StaticSchema = (
     ),
 )
 
-__LIST_OF_ROUTE_RESPONSE: StaticSchema = (
-    16,
-    n0,
-    _lORR,
-    0,
-    (_m,),
-    ((ROUTE_RESPONSE, 0),),
-)
+LIST_OF_ROUTE_RESPONSE: StaticSchema = (16, n0, _lORR, 0, (_m,), ((ROUTE_RESPONSE, 0),))
 
 ROUTING_RULE_ACTION_INVOKE_API: StaticSchema = (
     18,
@@ -1387,7 +1364,7 @@ ROUTING_RULE_ACTION_INVOKE_API: StaticSchema = (
     (
         (ID, {_sO: None, _sN: _aI, _sm: None}),
         (STRING_WITH_LENGTH_BETWEEN1_AND128, {_sO: None, _sN: _st, _sm: None}),
-        (__BOOLEAN, {_sN: _sBP}),
+        (BOOLEAN, {_sN: _sBP}),
     ),
 )
 
@@ -1400,7 +1377,7 @@ ROUTING_RULE_ACTION: StaticSchema = (
     ((ROUTING_RULE_ACTION_INVOKE_API, {_sO: None, _sN: _iA, _sm: None}),),
 )
 
-__LIST_OF_ROUTING_RULE_ACTION: StaticSchema = (
+LIST_OF_ROUTING_RULE_ACTION: StaticSchema = (
     16,
     n0,
     _lORRA,
@@ -1409,7 +1386,7 @@ __LIST_OF_ROUTING_RULE_ACTION: StaticSchema = (
     ((ROUTING_RULE_ACTION, 0),),
 )
 
-__LIST_OF_SELECTION_KEY: StaticSchema = (16, n0, _lOSK, 0, (_m,), ((SELECTION_KEY, 0),))
+LIST_OF_SELECTION_KEY: StaticSchema = (16, n0, _lOSK, 0, (_m,), ((SELECTION_KEY, 0),))
 
 ROUTING_RULE_MATCH_BASE_PATHS: StaticSchema = (
     18,
@@ -1417,7 +1394,7 @@ ROUTING_RULE_MATCH_BASE_PATHS: StaticSchema = (
     _RRMBP,
     0,
     (_AOn,),
-    ((__LIST_OF_SELECTION_KEY, {_sO: None, _sN: _aOn, _sm: None}),),
+    ((LIST_OF_SELECTION_KEY, {_sO: None, _sN: _aOn, _sm: None}),),
 )
 
 ROUTING_RULE_MATCH_HEADER_VALUE: StaticSchema = (
@@ -1430,22 +1407,4 @@ ROUTING_RULE_MATCH_HEADER_VALUE: StaticSchema = (
         (SELECTION_KEY, {_sO: None, _sN: _h, _sm: None}),
         (SELECTION_EXPRESSION, {_sO: None, _sN: _vG, _sm: None}),
     ),
-)
-
-__LIST_OF_ROUTING_RULE_MATCH_HEADER_VALUE: StaticSchema = (
-    16,
-    n0,
-    _lORRMHV,
-    0,
-    (_m,),
-    ((ROUTING_RULE_MATCH_HEADER_VALUE, 0),),
-)
-
-ROUTING_RULE_MATCH_HEADERS: StaticSchema = (
-    18,
-    n0,
-    _RRMH,
-    0,
-    (_AOn,),
-    ((__LIST_OF_ROUTING_RULE_MATCH_HEADER_VALUE, {_sO: None, _sN: _aOn, _sm: None}),),
 )

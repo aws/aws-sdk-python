@@ -431,16 +431,16 @@ class Attribute(_SerdeShape):
     """
     The name of the attribute. The `name` must contain between 1 and 128
     characters. The name may contain letters (uppercase and lowercase),
-    numbers, hyphens (-), underscores (_), forward slashes (/), back
-    slashes (\\), or periods (.).
+    numbers, hyphens (-), underscores (_), forward slashes (/), back slashes
+    (\\), or periods (.).
     """
     value: str | None = ...
     """
     The value of the attribute. The `value` must contain between 1 and 128
     characters. It can contain letters (uppercase and lowercase), numbers,
-    hyphens (-), underscores (_), periods (.), at signs (@), forward
-    slashes (/), back slashes (\\), colons (:), or spaces. The value can't
-    start or end with a space.
+    hyphens (-), underscores (_), periods (.), at signs (@), forward slashes
+    (/), back slashes (\\), colons (:), or spaces. The value can't start or
+    end with a space.
     """
     target_type: str | None = ...
     """
@@ -461,16 +461,16 @@ class AttributeDict(TypedDict, total=False):
     """
     The name of the attribute. The `name` must contain between 1 and 128
     characters. The name may contain letters (uppercase and lowercase),
-    numbers, hyphens (-), underscores (_), forward slashes (/), back
-    slashes (\\), or periods (.).
+    numbers, hyphens (-), underscores (_), forward slashes (/), back slashes
+    (\\), or periods (.).
     """
     value: str | None
     """
     The value of the attribute. The `value` must contain between 1 and 128
     characters. It can contain letters (uppercase and lowercase), numbers,
-    hyphens (-), underscores (_), periods (.), at signs (@), forward
-    slashes (/), back slashes (\\), colons (:), or spaces. The value can't
-    start or end with a space.
+    hyphens (-), underscores (_), periods (.), at signs (@), forward slashes
+    (/), back slashes (\\), colons (:), or spaces. The value can't start or
+    end with a space.
     """
     target_type: str | None
     """
@@ -558,8 +558,8 @@ class AutoScalingGroupProvider(_SerdeShape):
     has managed termination protection. The default is off.
 
     Warning:
-        When using managed termination protection, managed scaling must also be
-        used otherwise managed termination protection doesn't work.
+        When using managed termination protection, managed scaling must also
+        be used otherwise managed termination protection doesn't work.
 
     When managed termination protection is on, Amazon ECS prevents the
     Amazon EC2 instances in an Auto Scaling group that contain tasks from
@@ -570,8 +570,7 @@ class AutoScalingGroupProvider(_SerdeShape):
     in the *Auto Scaling User Guide*.
 
     When managed termination protection is off, your Amazon EC2 instances
-    aren't protected from termination when the Auto Scaling group scales
-    in.
+    aren't protected from termination when the Auto Scaling group scales in.
     """
     managed_draining: str | None = ...
     """
@@ -601,8 +600,8 @@ class AutoScalingGroupProviderDict(TypedDict, total=False):
     has managed termination protection. The default is off.
 
     Warning:
-        When using managed termination protection, managed scaling must also be
-        used otherwise managed termination protection doesn't work.
+        When using managed termination protection, managed scaling must also
+        be used otherwise managed termination protection doesn't work.
 
     When managed termination protection is on, Amazon ECS prevents the
     Amazon EC2 instances in an Auto Scaling group that contain tasks from
@@ -613,8 +612,7 @@ class AutoScalingGroupProviderDict(TypedDict, total=False):
     in the *Auto Scaling User Guide*.
 
     When managed termination protection is off, your Amazon EC2 instances
-    aren't protected from termination when the Auto Scaling group scales
-    in.
+    aren't protected from termination when the Auto Scaling group scales in.
     """
     managed_draining: str | None
     """
@@ -640,8 +638,8 @@ class AutoScalingGroupProviderUpdate(_SerdeShape):
     has managed termination protection.
 
     Warning:
-        When using managed termination protection, managed scaling must also be
-        used otherwise managed termination protection doesn't work.
+        When using managed termination protection, managed scaling must also
+        be used otherwise managed termination protection doesn't work.
 
     When managed termination protection is on, Amazon ECS prevents the
     Amazon EC2 instances in an Auto Scaling group that contain tasks from
@@ -652,8 +650,7 @@ class AutoScalingGroupProviderUpdate(_SerdeShape):
     in the *Auto Scaling User Guide*.
 
     When managed termination protection is off, your Amazon EC2 instances
-    aren't protected from termination when the Auto Scaling group scales
-    in.
+    aren't protected from termination when the Auto Scaling group scales in.
     """
     managed_draining: str | None = ...
     """
@@ -678,8 +675,8 @@ class AutoScalingGroupProviderUpdateDict(TypedDict, total=False):
     has managed termination protection.
 
     Warning:
-        When using managed termination protection, managed scaling must also be
-        used otherwise managed termination protection doesn't work.
+        When using managed termination protection, managed scaling must also
+        be used otherwise managed termination protection doesn't work.
 
     When managed termination protection is on, Amazon ECS prevents the
     Amazon EC2 instances in an Auto Scaling group that contain tasks from
@@ -690,8 +687,7 @@ class AutoScalingGroupProviderUpdateDict(TypedDict, total=False):
     in the *Auto Scaling User Guide*.
 
     When managed termination protection is off, your Amazon EC2 instances
-    aren't protected from termination when the Auto Scaling group scales
-    in.
+    aren't protected from termination when the Auto Scaling group scales in.
     """
     managed_draining: str | None
     """
@@ -725,8 +721,7 @@ class AwsVpcConfiguration(_SerdeShape):
     """
     The IDs of the security groups associated with the task or service. If
     you don't specify a security group, the default security group for the
-    VPC is used. There's a limit of 5 security groups that can be
-    specified.
+    VPC is used. There's a limit of 5 security groups that can be specified.
 
     Note:
         All specified security groups must be from the same VPC.
@@ -740,7 +735,6 @@ class AwsVpcConfiguration(_SerdeShape):
 
     - When you use `create-service` or `update-service`, the default is
       `DISABLED`.
-
     - When the service `deploymentController` is `ECS`, the value must be
       `DISABLED`.
     """
@@ -760,8 +754,7 @@ class AwsVpcConfigurationDict(TypedDict, total=False):
     """
     The IDs of the security groups associated with the task or service. If
     you don't specify a security group, the default security group for the
-    VPC is used. There's a limit of 5 security groups that can be
-    specified.
+    VPC is used. There's a limit of 5 security groups that can be specified.
 
     Note:
         All specified security groups must be from the same VPC.
@@ -775,7 +768,6 @@ class AwsVpcConfigurationDict(TypedDict, total=False):
 
     - When you use `create-service` or `update-service`, the default is
       `DISABLED`.
-
     - When the service `deploymentController` is `ECS`, the value must be
       `DISABLED`.
     """
@@ -948,22 +940,16 @@ class CapacityProvider(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -1045,22 +1031,17 @@ class CapacityProviderStrategyItem(_SerdeShape):
     Weight value characteristics:
 
     - Weight is considered after the base value is satisfied
-
     - The default value is `0` if not specified
-
     - The valid range is 0 to 1,000
-
     - At least one capacity provider must have a weight greater than zero
-
     - Capacity providers with weight of `0` cannot place tasks
 
     Task distribution logic:
 
-    1.  Base satisfaction: The minimum number of tasks specified by the base
-        value are placed on that capacity provider
-
-    2.  Weight distribution: After base requirements are met, additional
-        tasks are distributed according to weight ratios
+    1. Base satisfaction: The minimum number of tasks specified by the base
+       value are placed on that capacity provider
+    2. Weight distribution: After base requirements are met, additional
+       tasks are distributed according to weight ratios
 
     Examples:
 
@@ -1081,11 +1062,8 @@ class CapacityProviderStrategyItem(_SerdeShape):
     Base value characteristics:
 
     - Only one capacity provider in a strategy can have a base defined
-
     - The default value is `0` if not specified
-
     - The valid range is 0 to 100,000
-
     - Base requirements are satisfied first before weight distribution
     """
 
@@ -1112,22 +1090,17 @@ class CapacityProviderStrategyItemDict(TypedDict, total=False):
     Weight value characteristics:
 
     - Weight is considered after the base value is satisfied
-
     - The default value is `0` if not specified
-
     - The valid range is 0 to 1,000
-
     - At least one capacity provider must have a weight greater than zero
-
     - Capacity providers with weight of `0` cannot place tasks
 
     Task distribution logic:
 
-    1.  Base satisfaction: The minimum number of tasks specified by the base
-        value are placed on that capacity provider
-
-    2.  Weight distribution: After base requirements are met, additional
-        tasks are distributed according to weight ratios
+    1. Base satisfaction: The minimum number of tasks specified by the base
+       value are placed on that capacity provider
+    2. Weight distribution: After base requirements are met, additional
+       tasks are distributed according to weight ratios
 
     Examples:
 
@@ -1148,11 +1121,8 @@ class CapacityProviderStrategyItemDict(TypedDict, total=False):
     Base value characteristics:
 
     - Only one capacity provider in a strategy can have a base defined
-
     - The default value is `0` if not specified
-
     - The valid range is 0 to 100,000
-
     - Base requirements are satisfied first before weight distribution
     """
 
@@ -1199,12 +1169,10 @@ class CapacityReservationRequest(_SerdeShape):
     - `RESERVATIONS_ONLY` - Exclusively launch instances into capacity
       reservations that match the instance requirements configured for the
       capacity provider. If none exist, instances will fail to provision.
-
     - `RESERVATIONS_FIRST` - Prefer to launch instances into a capacity
       reservation if any exist that match the instance requirements
       configured for the capacity provider. If none exist, fall back to
       launching instances On-Demand.
-
     - `RESERVATIONS_EXCLUDED` - Avoid using capacity reservations and launch
       exclusively On-Demand.
     """
@@ -1226,12 +1194,10 @@ class CapacityReservationRequestDict(TypedDict, total=False):
     - `RESERVATIONS_ONLY` - Exclusively launch instances into capacity
       reservations that match the instance requirements configured for the
       capacity provider. If none exist, instances will fail to provision.
-
     - `RESERVATIONS_FIRST` - Prefer to launch instances into a capacity
       reservation if any exist that match the instance requirements
       configured for the capacity provider. If none exist, fall back to
       launching instances On-Demand.
-
     - `RESERVATIONS_EXCLUDED` - Avoid using capacity reservations and launch
       exclusively On-Demand.
     """
@@ -1303,8 +1269,8 @@ class Cluster(_SerdeShape):
 
     :   The cluster has been deleted. Clusters with an `INACTIVE` status may
         remain discoverable in your account for a period of time. However,
-        this behavior is subject to change in the future. We don't
-        recommend that you rely on `INACTIVE` clusters persisting.
+        this behavior is subject to change in the future. We don't recommend
+        that you rely on `INACTIVE` clusters persisting.
     """
     registered_container_instances_count: int | None = ...
     """
@@ -1327,19 +1293,12 @@ class Cluster(_SerdeShape):
     type. They include the following:
 
     - runningEC2TasksCount
-
     - RunningFargateTasksCount
-
     - pendingEC2TasksCount
-
     - pendingFargateTasksCount
-
     - activeEC2ServiceCount
-
     - activeFargateServiceCount
-
     - drainingEC2ServiceCount
-
     - drainingFargateServiceCount
     """
     tags: list[Tag] | None = ...
@@ -1351,22 +1310,16 @@ class Cluster(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -1527,8 +1480,8 @@ class ClusterField(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class ClusterNotFoundException(ServiceError, _SerdeShape):
     """
-    The specified cluster wasn't found. You can view your available
-    clusters with
+    The specified cluster wasn't found. You can view your available clusters
+    with
     [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html).
     Amazon ECS clusters are Region specific.
     """
@@ -1566,8 +1519,8 @@ class ClusterServiceConnectDefaults(_SerdeShape):
     namespace: str | None = ...
     """
     The namespace name or full Amazon Resource Name (ARN) of the Cloud Map
-    namespace. When you create a service and don't specify a Service
-    Connect configuration, this namespace is used.
+    namespace. When you create a service and don't specify a Service Connect
+    configuration, this namespace is used.
     """
 
 @dataclass(kw_only=True)
@@ -1598,15 +1551,15 @@ class ClusterServiceConnectDefaultsRequest(_SerdeShape):
     namespace that's used when you create a service and don't specify a
     Service Connect configuration. The namespace name can include up to 1024
     characters. The name is case-sensitive. The name can't include greater
-    than (>), less than (<), double quotation marks (\"), or slash (/).
+    than (>), less than (<), double quotation marks ("), or slash (/).
 
     If you enter an existing namespace name or ARN, then that namespace will
     be used. Any namespace type is supported. The namespace must be in this
     account and this Amazon Web Services Region.
 
     If you enter a new name, a Cloud Map namespace will be created. Amazon
-    ECS creates a Cloud Map namespace with the \"API calls\" method of
-    instance discovery only. This instance discovery method is the \"HTTP\"
+    ECS creates a Cloud Map namespace with the "API calls" method of
+    instance discovery only. This instance discovery method is the "HTTP"
     namespace type in the Command Line Interface. Other types of instance
     discovery aren't used by Service Connect.
 
@@ -1629,15 +1582,15 @@ class ClusterServiceConnectDefaultsRequestDict(TypedDict, total=False):
     namespace that's used when you create a service and don't specify a
     Service Connect configuration. The namespace name can include up to 1024
     characters. The name is case-sensitive. The name can't include greater
-    than (>), less than (<), double quotation marks (\"), or slash (/).
+    than (>), less than (<), double quotation marks ("), or slash (/).
 
     If you enter an existing namespace name or ARN, then that namespace will
     be used. Any namespace type is supported. The namespace must be in this
     account and this Amazon Web Services Region.
 
     If you enter a new name, a Cloud Map namespace will be created. Amazon
-    ECS creates a Cloud Map namespace with the \"API calls\" method of
-    instance discovery only. This instance discovery method is the \"HTTP\"
+    ECS creates a Cloud Map namespace with the "API calls" method of
+    instance discovery only. This instance discovery method is the "HTTP"
     namespace type in the Command Line Interface. Other types of instance
     discovery aren't used by Service Connect.
 
@@ -1838,37 +1791,32 @@ class ContainerDefinition(_SerdeShape):
     The image used to start a container. This string is passed directly to
     the Docker daemon. By default, images in the Docker Hub registry are
     available. Other repositories are specified with either
-    ` `*`repository-url`*`/`*`image`*`:`*`tag`*` ` or
-    ` `*`repository-url`*`/`*`image`*`@`*`digest`*` `. For images using tags
-    (repository-url/image:tag), up to 255 characters total are allowed,
-    including letters (uppercase and lowercase), numbers, hyphens,
-    underscores, colons, periods, forward slashes, and number signs (#). For
-    images using digests (repository-url/image@digest), the 255 character
-    limit applies only to the repository URL and image name (everything
-    before the @ sign). The only supported hash function is sha256, and the
-    hash value after sha256: must be exactly 64 characters (only letters
-    A-F, a-f, and numbers 0-9 are allowed). This parameter maps to `Image`
-    in the docker container create command and the `IMAGE` parameter of
-    docker run.
+    ` repository-url/image:tag ` or ` repository-url/image@digest `. For
+    images using tags (repository-url/image:tag), up to 255 characters total
+    are allowed, including letters (uppercase and lowercase), numbers,
+    hyphens, underscores, colons, periods, forward slashes, and number signs
+    (#). For images using digests (repository-url/image@digest), the 255
+    character limit applies only to the repository URL and image name
+    (everything before the @ sign). The only supported hash function is
+    sha256, and the hash value after sha256: must be exactly 64 characters
+    (only letters A-F, a-f, and numbers 0-9 are allowed). This parameter
+    maps to `Image` in the docker container create command and the `IMAGE`
+    parameter of docker run.
 
     - When a new task starts, the Amazon ECS container agent pulls the
       latest version of the specified image and tag for the container to
       use. However, subsequent updates to a repository image aren't
       propagated to already running tasks.
-
     - Images in Amazon ECR repositories can be specified by either using the
       full `registry/repository:tag` or `registry/repository@digest`. For
       example,
-      `012345678910.dkr.ecr.<region-name>.amazonaws.com/<repository-name>:latest`
+    `012345678910.dkr.ecr.<region-name>.amazonaws.com/<repository-name>:latest`
       or
-      `012345678910.dkr.ecr.<region-name>.amazonaws.com/<repository-name>@sha256:94afd1f2e64d908bc90dbca0035a5b567EXAMPLE`.
-
+    `012345678910.dkr.ecr.<region-name>.amazonaws.com/<repository-name>@sha256:94afd1f2e64d908bc90dbca0035a5b567EXAMPLE`.
     - Images in official repositories on Docker Hub use a single name (for
       example, `ubuntu` or `mongo`).
-
     - Images in other repositories on Docker Hub are qualified with an
       organization name (for example, `amazon/amazon-ecs-agent`).
-
     - Images in other online repositories are qualified further by a domain
       name (for example, `quay.io/assemblyline/ubuntu`).
     """
@@ -1886,9 +1834,10 @@ class ContainerDefinition(_SerdeShape):
 
     Note:
         You can determine the number of CPU units that are available per EC2
-        instance type by multiplying the vCPUs listed for that instance type on
-        the [Amazon EC2 Instances](http://aws.amazon.com/ec2/instance-types/)
-        detail page by 1,024.
+        instance type by multiplying the vCPUs listed for that instance type
+        on the [Amazon EC2
+        Instances](http://aws.amazon.com/ec2/instance-types/) detail page by
+        1,024.
 
     Linux containers share unallocated CPU units with other containers on
     the container instance with the same ratio as their allocated amount.
@@ -1915,10 +1864,8 @@ class ContainerDefinition(_SerdeShape):
       values are passed to Docker as 0, which Docker then converts to 1,024
       CPU shares. CPU values of 1 are passed to Docker as 1, which the Linux
       kernel converts to two CPU shares.
-
     - **Agent versions greater than or equal to 1.2.0:** Null, zero, and CPU
       values of 1 are passed to Docker as 2.
-
     - **Agent versions greater than or equal to 1.84.0:** CPU values greater
       than 256 vCPU are passed to Docker as 256, which is equivalent to
       262144 CPU shares.
@@ -2004,11 +1951,12 @@ class ContainerDefinition(_SerdeShape):
 
     Note:
         This parameter is not supported for Windows containers.
+
     Warning:
         Containers that are collocated on a single container instance may be
-        able to communicate with each other without requiring links or host port
-        mappings. Network isolation is achieved on the container instance using
-        security groups and VPC settings.
+        able to communicate with each other without requiring links or host
+        port mappings. Network isolation is achieved on the container
+        instance using security groups and VPC settings.
     """
     port_mappings: list[PortMapping] | None = ...
     """
@@ -2032,12 +1980,12 @@ class ContainerDefinition(_SerdeShape):
     container port in the port mapping.
 
     Note:
-        After a task reaches the `RUNNING` status, manual and automatic host and
-        container port assignments are visible in the **Network Bindings**
-        section of a container description for a selected task in the Amazon ECS
-        console. The assignments are also visible in the `networkBindings`
-        section
-        [DescribeTasks](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTasks.html)
+        After a task reaches the `RUNNING` status, manual and automatic host
+        and container port assignments are visible in the **Network
+        Bindings** section of a container description for a selected task in
+        the Amazon ECS console. The assignments are also visible in the
+        `networkBindings` section
+    [DescribeTasks](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTasks.html)
         responses.
     """
     essential: bool | None = ...
@@ -2069,10 +2017,10 @@ class ContainerDefinition(_SerdeShape):
     entry_point: list[str] | None = ...
     """
     Warning:
-        Early versions of the Amazon ECS container agent don't properly handle
-        `entryPoint` parameters. If you have problems using `entryPoint`, update
-        your container agent or enter your commands and arguments as `command`
-        array items instead.
+        Early versions of the Amazon ECS container agent don't properly
+        handle `entryPoint` parameters. If you have problems using
+        `entryPoint`, update your container agent or enter your commands and
+        arguments as `command` array items instead.
 
     The entry point that's passed to the container. This parameter maps to
     `Entrypoint` in the docker container create command and the
@@ -2080,9 +2028,9 @@ class ContainerDefinition(_SerdeShape):
     """
     command: list[str] | None = ...
     """
-    The command that's passed to the container. This parameter maps to
-    `Cmd` in the docker container create command and the `COMMAND` parameter
-    to docker run. If there are multiple arguments, each argument is a
+    The command that's passed to the container. This parameter maps to `Cmd`
+    in the docker container create command and the `COMMAND` parameter to
+    docker run. If there are multiple arguments, each argument is a
     separated string in the array.
     """
     environment: list[KeyValuePair] | None = ...
@@ -2174,7 +2122,6 @@ class ContainerDefinition(_SerdeShape):
     the following platforms:
 
     - Linux platform version `1.3.0` or later.
-
     - Windows platform version `1.0.0` or later.
     """
     start_timeout: int | None = ...
@@ -2189,14 +2136,13 @@ class ContainerDefinition(_SerdeShape):
 
     Note:
         When the `ECS_CONTAINER_START_TIMEOUT` container agent configuration
-        variable is used, it's enforced independently from this start timeout
-        value.
+        variable is used, it's enforced independently from this start
+        timeout value.
 
     For tasks using the Fargate launch type, the task or service requires
     the following platforms:
 
     - Linux platform version `1.3.0` or later.
-
     - Windows platform version `1.0.0` or later.
 
     For tasks using the EC2 launch type, your container instances require at
@@ -2225,7 +2171,6 @@ class ContainerDefinition(_SerdeShape):
     the following platforms:
 
     - Linux platform version `1.3.0` or later.
-
     - Windows platform version `1.0.0` or later.
 
     For tasks that use the Fargate launch type, the max stop timeout value
@@ -2274,8 +2219,8 @@ class ContainerDefinition(_SerdeShape):
     option to docker run.
 
     Note:
-        The `hostname` parameter is not supported if you're using the `awsvpc`
-        network mode.
+        The `hostname` parameter is not supported if you're using the
+        `awsvpc` network mode.
     """
     user: str | None = ...
     """
@@ -2284,23 +2229,18 @@ class ContainerDefinition(_SerdeShape):
     run.
 
     Warning:
-        When running tasks using the `host` network mode, don't run containers
-        using the root user (UID 0). We recommend using a non-root user for
-        better security.
+        When running tasks using the `host` network mode, don't run
+        containers using the root user (UID 0). We recommend using a
+        non-root user for better security.
 
     You can specify the `user` using the following formats. If specifying a
     UID or GID, you must specify it as a positive integer.
 
     - `user`
-
     - `user:group`
-
     - `uid`
-
     - `uid:gid`
-
     - `user:gid`
-
     - `uid:group`
 
     Note:
@@ -2329,8 +2269,8 @@ class ContainerDefinition(_SerdeShape):
     and the `--privileged` option to docker run
 
     Note:
-        This parameter is not supported for Windows containers or tasks run on
-        Fargate.
+        This parameter is not supported for Windows containers or tasks run
+        on Fargate.
     """
     readonly_root_filesystem: bool | None = ...
     """
@@ -2368,8 +2308,8 @@ class ContainerDefinition(_SerdeShape):
     docker run.
 
     Note:
-        This parameter isn't supported for Windows containers or tasks that use
-        the `awsvpc` network mode.
+        This parameter isn't supported for Windows containers or tasks that
+        use the `awsvpc` network mode.
     """
     docker_security_options: list[str] | None = ...
     """
@@ -2397,11 +2337,11 @@ class ContainerDefinition(_SerdeShape):
         `ECS_APPARMOR_CAPABLE=true` environment variables before containers
         placed on that instance can use these security options. For more
         information, see [Amazon ECS Container Agent
-        Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+    Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
 
-    Valid values: \"no-new-privileges\" | \"apparmor:PROFILE\" |
-    \"label:value\" | \"credentialspec:CredentialSpecFilePath\"
+    Valid values: "no-new-privileges" | "apparmor:PROFILE" | "label:value" |
+    "credentialspec:CredentialSpecFilePath"
     """
     interactive: bool | None = ...
     """
@@ -2466,11 +2406,11 @@ class ContainerDefinition(_SerdeShape):
     different log server for remote logging options).
 
     Note:
-        Amazon ECS currently supports a subset of the logging drivers available
-        to the Docker daemon (shown in the
-        [LogConfiguration](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_LogConfiguration.html)
-        data type). Additional log drivers may be available in future releases
-        of the Amazon ECS container agent.
+        Amazon ECS currently supports a subset of the logging drivers
+        available to the Docker daemon (shown in the
+    [LogConfiguration](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_LogConfiguration.html)
+        data type). Additional log drivers may be available in future
+        releases of the Amazon ECS container agent.
 
     This parameter requires version 1.18 of the Docker Remote API or greater
     on your container instance. To check the Docker Remote API version on
@@ -2481,10 +2421,10 @@ class ContainerDefinition(_SerdeShape):
     Note:
         The Amazon ECS container agent running on a container instance must
         register the logging drivers available on that instance with the
-        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before containers
-        placed on that instance can use these log configuration options. For
-        more information, see [Amazon ECS Container Agent
-        Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before
+        containers placed on that instance can use these log configuration
+        options. For more information, see [Amazon ECS Container Agent
+    Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     health_check: HealthCheck | None = ...
@@ -2549,11 +2489,11 @@ class ContainerDefinition(_SerdeShape):
     If you provide a `credentialspecdomainless:MyARN`, the `credspec` must
     provide a ARN in Secrets Manager for a secret containing the username,
     password, and the domain to connect to. For better security, the
-    instance isn't joined to the domain for domainless authentication.
-    Other applications on the instance can't use the domainless
-    credentials. You can use this parameter to run tasks on the same
-    instance, even it the tasks need to join different domains. For more
-    information, see [Using gMSAs for Windows
+    instance isn't joined to the domain for domainless authentication. Other
+    applications on the instance can't use the domainless credentials. You
+    can use this parameter to run tasks on the same instance, even it the
+    tasks need to join different domains. For more information, see [Using
+    gMSAs for Windows
     Containers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows-gmsa.html)
     and [Using gMSAs for Linux
     Containers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/linux-gmsa.html).
@@ -2576,37 +2516,32 @@ class ContainerDefinitionDict(TypedDict, total=False):
     The image used to start a container. This string is passed directly to
     the Docker daemon. By default, images in the Docker Hub registry are
     available. Other repositories are specified with either
-    ` `*`repository-url`*`/`*`image`*`:`*`tag`*` ` or
-    ` `*`repository-url`*`/`*`image`*`@`*`digest`*` `. For images using tags
-    (repository-url/image:tag), up to 255 characters total are allowed,
-    including letters (uppercase and lowercase), numbers, hyphens,
-    underscores, colons, periods, forward slashes, and number signs (#). For
-    images using digests (repository-url/image@digest), the 255 character
-    limit applies only to the repository URL and image name (everything
-    before the @ sign). The only supported hash function is sha256, and the
-    hash value after sha256: must be exactly 64 characters (only letters
-    A-F, a-f, and numbers 0-9 are allowed). This parameter maps to `Image`
-    in the docker container create command and the `IMAGE` parameter of
-    docker run.
+    ` repository-url/image:tag ` or ` repository-url/image@digest `. For
+    images using tags (repository-url/image:tag), up to 255 characters total
+    are allowed, including letters (uppercase and lowercase), numbers,
+    hyphens, underscores, colons, periods, forward slashes, and number signs
+    (#). For images using digests (repository-url/image@digest), the 255
+    character limit applies only to the repository URL and image name
+    (everything before the @ sign). The only supported hash function is
+    sha256, and the hash value after sha256: must be exactly 64 characters
+    (only letters A-F, a-f, and numbers 0-9 are allowed). This parameter
+    maps to `Image` in the docker container create command and the `IMAGE`
+    parameter of docker run.
 
     - When a new task starts, the Amazon ECS container agent pulls the
       latest version of the specified image and tag for the container to
       use. However, subsequent updates to a repository image aren't
       propagated to already running tasks.
-
     - Images in Amazon ECR repositories can be specified by either using the
       full `registry/repository:tag` or `registry/repository@digest`. For
       example,
-      `012345678910.dkr.ecr.<region-name>.amazonaws.com/<repository-name>:latest`
+    `012345678910.dkr.ecr.<region-name>.amazonaws.com/<repository-name>:latest`
       or
-      `012345678910.dkr.ecr.<region-name>.amazonaws.com/<repository-name>@sha256:94afd1f2e64d908bc90dbca0035a5b567EXAMPLE`.
-
+    `012345678910.dkr.ecr.<region-name>.amazonaws.com/<repository-name>@sha256:94afd1f2e64d908bc90dbca0035a5b567EXAMPLE`.
     - Images in official repositories on Docker Hub use a single name (for
       example, `ubuntu` or `mongo`).
-
     - Images in other repositories on Docker Hub are qualified with an
       organization name (for example, `amazon/amazon-ecs-agent`).
-
     - Images in other online repositories are qualified further by a domain
       name (for example, `quay.io/assemblyline/ubuntu`).
     """
@@ -2624,9 +2559,10 @@ class ContainerDefinitionDict(TypedDict, total=False):
 
     Note:
         You can determine the number of CPU units that are available per EC2
-        instance type by multiplying the vCPUs listed for that instance type on
-        the [Amazon EC2 Instances](http://aws.amazon.com/ec2/instance-types/)
-        detail page by 1,024.
+        instance type by multiplying the vCPUs listed for that instance type
+        on the [Amazon EC2
+        Instances](http://aws.amazon.com/ec2/instance-types/) detail page by
+        1,024.
 
     Linux containers share unallocated CPU units with other containers on
     the container instance with the same ratio as their allocated amount.
@@ -2653,10 +2589,8 @@ class ContainerDefinitionDict(TypedDict, total=False):
       values are passed to Docker as 0, which Docker then converts to 1,024
       CPU shares. CPU values of 1 are passed to Docker as 1, which the Linux
       kernel converts to two CPU shares.
-
     - **Agent versions greater than or equal to 1.2.0:** Null, zero, and CPU
       values of 1 are passed to Docker as 2.
-
     - **Agent versions greater than or equal to 1.84.0:** CPU values greater
       than 256 vCPU are passed to Docker as 256, which is equivalent to
       262144 CPU shares.
@@ -2742,11 +2676,12 @@ class ContainerDefinitionDict(TypedDict, total=False):
 
     Note:
         This parameter is not supported for Windows containers.
+
     Warning:
         Containers that are collocated on a single container instance may be
-        able to communicate with each other without requiring links or host port
-        mappings. Network isolation is achieved on the container instance using
-        security groups and VPC settings.
+        able to communicate with each other without requiring links or host
+        port mappings. Network isolation is achieved on the container
+        instance using security groups and VPC settings.
     """
     port_mappings: Sequence[PortMapping | PortMappingDict] | None
     """
@@ -2770,12 +2705,12 @@ class ContainerDefinitionDict(TypedDict, total=False):
     container port in the port mapping.
 
     Note:
-        After a task reaches the `RUNNING` status, manual and automatic host and
-        container port assignments are visible in the **Network Bindings**
-        section of a container description for a selected task in the Amazon ECS
-        console. The assignments are also visible in the `networkBindings`
-        section
-        [DescribeTasks](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTasks.html)
+        After a task reaches the `RUNNING` status, manual and automatic host
+        and container port assignments are visible in the **Network
+        Bindings** section of a container description for a selected task in
+        the Amazon ECS console. The assignments are also visible in the
+        `networkBindings` section
+    [DescribeTasks](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTasks.html)
         responses.
     """
     essential: bool | None
@@ -2807,10 +2742,10 @@ class ContainerDefinitionDict(TypedDict, total=False):
     entry_point: Sequence[str] | None
     """
     Warning:
-        Early versions of the Amazon ECS container agent don't properly handle
-        `entryPoint` parameters. If you have problems using `entryPoint`, update
-        your container agent or enter your commands and arguments as `command`
-        array items instead.
+        Early versions of the Amazon ECS container agent don't properly
+        handle `entryPoint` parameters. If you have problems using
+        `entryPoint`, update your container agent or enter your commands and
+        arguments as `command` array items instead.
 
     The entry point that's passed to the container. This parameter maps to
     `Entrypoint` in the docker container create command and the
@@ -2818,9 +2753,9 @@ class ContainerDefinitionDict(TypedDict, total=False):
     """
     command: Sequence[str] | None
     """
-    The command that's passed to the container. This parameter maps to
-    `Cmd` in the docker container create command and the `COMMAND` parameter
-    to docker run. If there are multiple arguments, each argument is a
+    The command that's passed to the container. This parameter maps to `Cmd`
+    in the docker container create command and the `COMMAND` parameter to
+    docker run. If there are multiple arguments, each argument is a
     separated string in the array.
     """
     environment: Sequence[KeyValuePair | KeyValuePairDict] | None
@@ -2912,7 +2847,6 @@ class ContainerDefinitionDict(TypedDict, total=False):
     the following platforms:
 
     - Linux platform version `1.3.0` or later.
-
     - Windows platform version `1.0.0` or later.
     """
     start_timeout: int | None
@@ -2927,14 +2861,13 @@ class ContainerDefinitionDict(TypedDict, total=False):
 
     Note:
         When the `ECS_CONTAINER_START_TIMEOUT` container agent configuration
-        variable is used, it's enforced independently from this start timeout
-        value.
+        variable is used, it's enforced independently from this start
+        timeout value.
 
     For tasks using the Fargate launch type, the task or service requires
     the following platforms:
 
     - Linux platform version `1.3.0` or later.
-
     - Windows platform version `1.0.0` or later.
 
     For tasks using the EC2 launch type, your container instances require at
@@ -2963,7 +2896,6 @@ class ContainerDefinitionDict(TypedDict, total=False):
     the following platforms:
 
     - Linux platform version `1.3.0` or later.
-
     - Windows platform version `1.0.0` or later.
 
     For tasks that use the Fargate launch type, the max stop timeout value
@@ -3012,8 +2944,8 @@ class ContainerDefinitionDict(TypedDict, total=False):
     option to docker run.
 
     Note:
-        The `hostname` parameter is not supported if you're using the `awsvpc`
-        network mode.
+        The `hostname` parameter is not supported if you're using the
+        `awsvpc` network mode.
     """
     user: str | None
     """
@@ -3022,23 +2954,18 @@ class ContainerDefinitionDict(TypedDict, total=False):
     run.
 
     Warning:
-        When running tasks using the `host` network mode, don't run containers
-        using the root user (UID 0). We recommend using a non-root user for
-        better security.
+        When running tasks using the `host` network mode, don't run
+        containers using the root user (UID 0). We recommend using a
+        non-root user for better security.
 
     You can specify the `user` using the following formats. If specifying a
     UID or GID, you must specify it as a positive integer.
 
     - `user`
-
     - `user:group`
-
     - `uid`
-
     - `uid:gid`
-
     - `user:gid`
-
     - `uid:group`
 
     Note:
@@ -3067,8 +2994,8 @@ class ContainerDefinitionDict(TypedDict, total=False):
     and the `--privileged` option to docker run
 
     Note:
-        This parameter is not supported for Windows containers or tasks run on
-        Fargate.
+        This parameter is not supported for Windows containers or tasks run
+        on Fargate.
     """
     readonly_root_filesystem: bool | None
     """
@@ -3106,8 +3033,8 @@ class ContainerDefinitionDict(TypedDict, total=False):
     docker run.
 
     Note:
-        This parameter isn't supported for Windows containers or tasks that use
-        the `awsvpc` network mode.
+        This parameter isn't supported for Windows containers or tasks that
+        use the `awsvpc` network mode.
     """
     docker_security_options: Sequence[str] | None
     """
@@ -3135,11 +3062,11 @@ class ContainerDefinitionDict(TypedDict, total=False):
         `ECS_APPARMOR_CAPABLE=true` environment variables before containers
         placed on that instance can use these security options. For more
         information, see [Amazon ECS Container Agent
-        Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+    Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
 
-    Valid values: \"no-new-privileges\" | \"apparmor:PROFILE\" |
-    \"label:value\" | \"credentialspec:CredentialSpecFilePath\"
+    Valid values: "no-new-privileges" | "apparmor:PROFILE" | "label:value" |
+    "credentialspec:CredentialSpecFilePath"
     """
     interactive: bool | None
     """
@@ -3204,11 +3131,11 @@ class ContainerDefinitionDict(TypedDict, total=False):
     different log server for remote logging options).
 
     Note:
-        Amazon ECS currently supports a subset of the logging drivers available
-        to the Docker daemon (shown in the
-        [LogConfiguration](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_LogConfiguration.html)
-        data type). Additional log drivers may be available in future releases
-        of the Amazon ECS container agent.
+        Amazon ECS currently supports a subset of the logging drivers
+        available to the Docker daemon (shown in the
+    [LogConfiguration](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_LogConfiguration.html)
+        data type). Additional log drivers may be available in future
+        releases of the Amazon ECS container agent.
 
     This parameter requires version 1.18 of the Docker Remote API or greater
     on your container instance. To check the Docker Remote API version on
@@ -3219,10 +3146,10 @@ class ContainerDefinitionDict(TypedDict, total=False):
     Note:
         The Amazon ECS container agent running on a container instance must
         register the logging drivers available on that instance with the
-        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before containers
-        placed on that instance can use these log configuration options. For
-        more information, see [Amazon ECS Container Agent
-        Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
+        `ECS_AVAILABLE_LOGGING_DRIVERS` environment variable before
+        containers placed on that instance can use these log configuration
+        options. For more information, see [Amazon ECS Container Agent
+    Configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html)
         in the *Amazon Elastic Container Service Developer Guide*.
     """
     health_check: HealthCheck | HealthCheckDict | None
@@ -3289,11 +3216,11 @@ class ContainerDefinitionDict(TypedDict, total=False):
     If you provide a `credentialspecdomainless:MyARN`, the `credspec` must
     provide a ARN in Secrets Manager for a secret containing the username,
     password, and the domain to connect to. For better security, the
-    instance isn't joined to the domain for domainless authentication.
-    Other applications on the instance can't use the domainless
-    credentials. You can use this parameter to run tasks on the same
-    instance, even it the tasks need to join different domains. For more
-    information, see [Using gMSAs for Windows
+    instance isn't joined to the domain for domainless authentication. Other
+    applications on the instance can't use the domainless credentials. You
+    can use this parameter to run tasks on the same instance, even it the
+    tasks need to join different domains. For more information, see [Using
+    gMSAs for Windows
     Containers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows-gmsa.html)
     and [Using gMSAs for Linux
     Containers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/linux-gmsa.html).
@@ -3322,11 +3249,10 @@ class ContainerDependency(_SerdeShape):
     in the *Amazon Elastic Container Service Developer Guide*.
 
     Note:
-        For tasks that use the Fargate launch type, the task or service requires
-        the following platforms:
+        For tasks that use the Fargate launch type, the task or service
+        requires the following platforms:
 
         - Linux platform version `1.3.0` or later.
-
         - Windows platform version `1.0.0` or later.
 
     For more information about how to create a container dependency, see
@@ -3345,16 +3271,13 @@ class ContainerDependency(_SerdeShape):
     - `START` - This condition emulates the behavior of links and volumes
       today. It validates that a dependent container is started before
       permitting other containers to start.
-
     - `COMPLETE` - This condition validates that a dependent container runs
       to completion (exits) before permitting other containers to start.
       This can be useful for nonessential containers that run a script and
       then exit. This condition can't be set on an essential container.
-
     - `SUCCESS` - This condition is the same as `COMPLETE`, but it also
       requires that the container exits with a `zero` status. This condition
       can't be set on an essential container.
-
     - `HEALTHY` - This condition validates that the dependent container
       passes its Docker health check before permitting other containers to
       start. This requires that the dependent container has health checks
@@ -3374,16 +3297,13 @@ class ContainerDependencyDict(TypedDict, total=False):
     - `START` - This condition emulates the behavior of links and volumes
       today. It validates that a dependent container is started before
       permitting other containers to start.
-
     - `COMPLETE` - This condition validates that a dependent container runs
       to completion (exits) before permitting other containers to start.
       This can be useful for nonessential containers that run a script and
       then exit. This condition can't be set on an essential container.
-
     - `SUCCESS` - This condition is the same as `COMPLETE`, but it also
       requires that the container exits with a `zero` status. This condition
       can't be set on an essential container.
-
     - `HEALTHY` - This condition validates that the dependent container
       passes its Docker health check before permitting other containers to
       start. This requires that the dependent container has health checks
@@ -3550,22 +3470,16 @@ class ContainerInstance(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -3841,7 +3755,6 @@ class ContinueServiceDeploymentInput(_SerdeShape):
     The action to take on the paused lifecycle hook. Valid values are:
 
     - `CONTINUE` - Proceeds the deployment to the next lifecycle stage.
-
     - `ROLLBACK` - Rolls back the deployment to the previous service
       revision.
 
@@ -3866,7 +3779,6 @@ class ContinueServiceDeploymentInputDict(TypedDict, total=False):
     The action to take on the paused lifecycle hook. Valid values are:
 
     - `CONTINUE` - Proceeds the deployment to the next lifecycle stage.
-
     - `ROLLBACK` - Rolls back the deployment to the previous service
       revision.
 
@@ -3905,7 +3817,7 @@ class CreateCapacityProviderInput(_SerdeShape):
     The name of the capacity provider. Up to 255 characters are allowed.
     They include letters (both upper and lowercase letters), numbers,
     underscores (_), and hyphens (-). The name can't be prefixed with
-    \"`aws`\", \"`ecs`\", or \"`fargate`\".
+    "`aws`", "`ecs`", or "`fargate`".
     """
     cluster: str | None = ...
     """
@@ -3931,22 +3843,16 @@ class CreateCapacityProviderInput(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -3962,7 +3868,7 @@ class CreateCapacityProviderInputDict(TypedDict, total=False):
     The name of the capacity provider. Up to 255 characters are allowed.
     They include letters (both upper and lowercase letters), numbers,
     underscores (_), and hyphens (-). The name can't be prefixed with
-    \"`aws`\", \"`ecs`\", or \"`fargate`\".
+    "`aws`", "`ecs`", or "`fargate`".
     """
     cluster: str | None
     """
@@ -3994,22 +3900,16 @@ class CreateCapacityProviderInputDict(TypedDict, total=False):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -4033,7 +3933,7 @@ class CreateCapacityProviderOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CreateClusterInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateClusterInput structure."""
 
     cluster_name: str | None = ...
     """
@@ -4051,22 +3951,16 @@ class CreateClusterInput(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -4123,8 +4017,8 @@ class CreateClusterInput(_SerdeShape):
     APIs with no capacity provider strategy or launch type specified, the
     default capacity provider strategy for the cluster is used.
 
-    If a default capacity provider strategy isn't defined for a cluster
-    when it was created, it can be defined later with the
+    If a default capacity provider strategy isn't defined for a cluster when
+    it was created, it can be defined later with the
     [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html)
     API operation.
     """
@@ -4168,22 +4062,16 @@ class CreateClusterInputDict(TypedDict, total=False):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -4242,8 +4130,8 @@ class CreateClusterInputDict(TypedDict, total=False):
     APIs with no capacity provider strategy or launch type specified, the
     default capacity provider strategy for the cluster is used.
 
-    If a default capacity provider strategy isn't defined for a cluster
-    when it was created, it can be defined later with the
+    If a default capacity provider strategy isn't defined for a cluster when
+    it was created, it can be defined later with the
     [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html)
     API operation.
     """
@@ -4274,7 +4162,7 @@ class CreateClusterInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class CreateClusterOutput(_SerdeShape):
-    """"""
+    """Dataclass for CreateClusterOutput structure."""
 
     cluster: Cluster | None = ...
     """The full description of your new cluster."""
@@ -4323,22 +4211,16 @@ class CreateDaemonInput(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -4348,9 +4230,9 @@ class CreateDaemonInput(_SerdeShape):
     propagate_tags: str | None = ...
     """
     Specifies whether to propagate the tags from the daemon to the daemon
-    tasks. If you don't specify a value, the tags aren't propagated. You
-    can only propagate tags to daemon tasks during task creation. To add
-    tags to a task after task creation, use the
+    tasks. If you don't specify a value, the tags aren't propagated. You can
+    only propagate tags to daemon tasks during task creation. To add tags to
+    a task after task creation, use the
     [TagResource](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TagResource.html)
     API action.
     """
@@ -4381,9 +4263,9 @@ class CreateDaemonInput(_SerdeShape):
     parameter is `false`, the daemon task failure doesn't affect the other
     tasks on the instance. The default value is `true`.
 
-    A non-critical daemon doesn't block instance registration. The
-    container instance becomes active and continues to run your other tasks,
-    whether the daemon task fails during scale-out or during a deployment.
+    A non-critical daemon doesn't block instance registration. The container
+    instance becomes active and continues to run your other tasks, whether
+    the daemon task fails during scale-out or during a deployment.
 
     Amazon ECS emits an EventBridge event when a daemon task fails to start,
     for both critical and non-critical daemons.
@@ -4431,22 +4313,16 @@ class CreateDaemonInputDict(TypedDict, total=False):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -4456,9 +4332,9 @@ class CreateDaemonInputDict(TypedDict, total=False):
     propagate_tags: str | None
     """
     Specifies whether to propagate the tags from the daemon to the daemon
-    tasks. If you don't specify a value, the tags aren't propagated. You
-    can only propagate tags to daemon tasks during task creation. To add
-    tags to a task after task creation, use the
+    tasks. If you don't specify a value, the tags aren't propagated. You can
+    only propagate tags to daemon tasks during task creation. To add tags to
+    a task after task creation, use the
     [TagResource](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TagResource.html)
     API action.
     """
@@ -4489,9 +4365,9 @@ class CreateDaemonInputDict(TypedDict, total=False):
     parameter is `false`, the daemon task failure doesn't affect the other
     tasks on the instance. The default value is `true`.
 
-    A non-critical daemon doesn't block instance registration. The
-    container instance becomes active and continues to run your other tasks,
-    whether the daemon task fails during scale-out or during a deployment.
+    A non-critical daemon doesn't block instance registration. The container
+    instance becomes active and continues to run your other tasks, whether
+    the daemon task fails during scale-out or during a deployment.
 
     Amazon ECS emits an EventBridge event when a daemon task fails to start,
     for both critical and non-critical daemons.
@@ -4674,7 +4550,6 @@ class CreateExpressGatewayServiceInput(_SerdeShape):
     Valid values:
 
     - `X86_64` - The x86 64-bit architecture.
-
     - `ARM64` - The 64-bit ARM architecture.
 
     Ensure that the container image you specify supports the architecture
@@ -4834,7 +4709,6 @@ class CreateExpressGatewayServiceInputDict(TypedDict, total=False):
     Valid values:
 
     - `X86_64` - The x86 64-bit architecture.
-
     - `ARM64` - The 64-bit ARM architecture.
 
     Ensure that the container image you specify supports the architecture
@@ -5118,7 +4992,7 @@ class CreateManagedInstancesProviderConfigurationDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class CreateServiceInput(_SerdeShape):
-    """"""
+    """Dataclass for CreateServiceInput structure."""
 
     cluster: str | None = ...
     """
@@ -5152,7 +5026,7 @@ class CreateServiceInput(_SerdeShape):
     For more information, see [Balancing an Amazon ECS service across
     Availability
     Zones](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html)
-    in the Amazon Elastic Container Service Developer Guide .
+    in the **Amazon Elastic Container Service Developer Guide** .
 
     The default behavior of `AvailabilityZoneRebalancing` differs between
     create and update requests:
@@ -5160,10 +5034,9 @@ class CreateServiceInput(_SerdeShape):
     - For create service requests, when no value is specified for
       `AvailabilityZoneRebalancing`, Amazon ECS defaults the value to
       `ENABLED`.
-
     - For update service requests, when no value is specified for
       `AvailabilityZoneRebalancing`, Amazon ECS defaults to the existing
-      service's `AvailabilityZoneRebalancing` value. If the service never
+      service’s `AvailabilityZoneRebalancing` value. If the service never
       had an `AvailabilityZoneRebalancing` value set, Amazon ECS treats this
       as `DISABLED`.
     """
@@ -5236,8 +5109,7 @@ class CreateServiceInput(_SerdeShape):
     and keep running in your service.
 
     This is required if `schedulingStrategy` is `REPLICA` or isn't
-    specified. If `schedulingStrategy` is `DAEMON` then this isn't
-    required.
+    specified. If `schedulingStrategy` is `DAEMON` then this isn't required.
     """
     client_token: str | None = ...
     """
@@ -5254,16 +5126,17 @@ class CreateServiceInput(_SerdeShape):
 
     Note:
         If you want to use Amazon ECS Managed Instances, you must use the
-        `capacityProviderStrategy` request parameter and omit the `launchType`
-        request parameter.
+        `capacityProviderStrategy` request parameter and omit the
+        `launchType` request parameter.
 
     The `FARGATE` launch type runs your tasks on Fargate On-Demand
     infrastructure.
 
     Note:
-        Fargate Spot infrastructure is available for use but a capacity provider
-        strategy must be used. For more information, see [Fargate capacity
-        providers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html)
+        Fargate Spot infrastructure is available for use but a capacity
+        provider strategy must be used. For more information, see [Fargate
+        capacity
+    providers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html)
         in the *Amazon ECS Developer Guide*.
 
     The `EC2` launch type runs your tasks on Amazon EC2 instances registered
@@ -5282,8 +5155,8 @@ class CreateServiceInput(_SerdeShape):
 
     Note:
         If you want to use Amazon ECS Managed Instances, you must use the
-        `capacityProviderStrategy` request parameter and omit the `launchType`
-        request parameter.
+        `capacityProviderStrategy` request parameter and omit the
+        `launchType` request parameter.
 
     If a `capacityProviderStrategy` is specified, the `launchType` parameter
     must be omitted. If no `capacityProviderStrategy` or `launchType` is
@@ -5297,8 +5170,8 @@ class CreateServiceInput(_SerdeShape):
     """
     The platform version that your tasks in the service are running on. A
     platform version is specified only for tasks using the Fargate launch
-    type. If one isn't specified, the `LATEST` platform version is used.
-    For more information, see [Fargate platform
+    type. If one isn't specified, the `LATEST` platform version is used. For
+    more information, see [Fargate platform
     versions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
@@ -5312,14 +5185,15 @@ class CreateServiceInput(_SerdeShape):
     balancer object with the `loadBalancers` parameter.
 
     Warning:
-        If your account has already created the Amazon ECS service-linked role,
-        that role is used for your service unless you specify a role here. The
-        service-linked role is required if your task definition uses the
-        `awsvpc` network mode or if the service is configured to use service
-        discovery, an external deployment controller, multiple target groups, or
-        Elastic Inference accelerators in which case you don't specify a role
-        here. For more information, see [Using service-linked roles for Amazon
-        ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html)
+        If your account has already created the Amazon ECS service-linked
+        role, that role is used for your service unless you specify a role
+        here. The service-linked role is required if your task definition
+        uses the `awsvpc` network mode or if the service is configured to
+        use service discovery, an external deployment controller, multiple
+        target groups, or Elastic Inference accelerators in which case you
+        don't specify a role here. For more information, see [Using
+        service-linked roles for Amazon
+    ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html)
         in the *Amazon Elastic Container Service Developer Guide*.
 
     If your specified role has a path other than `/`, then you must either
@@ -5387,15 +5261,15 @@ class CreateServiceInput(_SerdeShape):
       each active container instance that meets all of the task placement
       constraints that you specify in your cluster. The service scheduler
       also evaluates the task placement constraints for running tasks and
-      will stop tasks that don't meet the placement constraints. When
-      you're using this strategy, you don't need to specify a desired
-      number of tasks, a task placement strategy, or use Service Auto
-      Scaling policies.
+      will stop tasks that don't meet the placement constraints. When you're
+      using this strategy, you don't need to specify a desired number of
+      tasks, a task placement strategy, or use Service Auto Scaling
+      policies.
 
       Note:
-        Tasks using the Fargate launch type or the `CODE_DEPLOY` or `EXTERNAL`
-        deployment controller types don't support the `DAEMON` scheduling
-        strategy.
+          Tasks using the Fargate launch type or the `CODE_DEPLOY` or
+          `EXTERNAL` deployment controller types don't support the `DAEMON`
+          scheduling strategy.
     """
     deployment_controller: DeploymentController | None = ...
     """
@@ -5412,22 +5286,16 @@ class CreateServiceInput(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -5537,7 +5405,7 @@ class CreateServiceInputDict(TypedDict, total=False):
     For more information, see [Balancing an Amazon ECS service across
     Availability
     Zones](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html)
-    in the Amazon Elastic Container Service Developer Guide .
+    in the **Amazon Elastic Container Service Developer Guide** .
 
     The default behavior of `AvailabilityZoneRebalancing` differs between
     create and update requests:
@@ -5545,10 +5413,9 @@ class CreateServiceInputDict(TypedDict, total=False):
     - For create service requests, when no value is specified for
       `AvailabilityZoneRebalancing`, Amazon ECS defaults the value to
       `ENABLED`.
-
     - For update service requests, when no value is specified for
       `AvailabilityZoneRebalancing`, Amazon ECS defaults to the existing
-      service's `AvailabilityZoneRebalancing` value. If the service never
+      service’s `AvailabilityZoneRebalancing` value. If the service never
       had an `AvailabilityZoneRebalancing` value set, Amazon ECS treats this
       as `DISABLED`.
     """
@@ -5621,8 +5488,7 @@ class CreateServiceInputDict(TypedDict, total=False):
     and keep running in your service.
 
     This is required if `schedulingStrategy` is `REPLICA` or isn't
-    specified. If `schedulingStrategy` is `DAEMON` then this isn't
-    required.
+    specified. If `schedulingStrategy` is `DAEMON` then this isn't required.
     """
     client_token: str | None
     """
@@ -5639,16 +5505,17 @@ class CreateServiceInputDict(TypedDict, total=False):
 
     Note:
         If you want to use Amazon ECS Managed Instances, you must use the
-        `capacityProviderStrategy` request parameter and omit the `launchType`
-        request parameter.
+        `capacityProviderStrategy` request parameter and omit the
+        `launchType` request parameter.
 
     The `FARGATE` launch type runs your tasks on Fargate On-Demand
     infrastructure.
 
     Note:
-        Fargate Spot infrastructure is available for use but a capacity provider
-        strategy must be used. For more information, see [Fargate capacity
-        providers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html)
+        Fargate Spot infrastructure is available for use but a capacity
+        provider strategy must be used. For more information, see [Fargate
+        capacity
+    providers](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html)
         in the *Amazon ECS Developer Guide*.
 
     The `EC2` launch type runs your tasks on Amazon EC2 instances registered
@@ -5669,8 +5536,8 @@ class CreateServiceInputDict(TypedDict, total=False):
 
     Note:
         If you want to use Amazon ECS Managed Instances, you must use the
-        `capacityProviderStrategy` request parameter and omit the `launchType`
-        request parameter.
+        `capacityProviderStrategy` request parameter and omit the
+        `launchType` request parameter.
 
     If a `capacityProviderStrategy` is specified, the `launchType` parameter
     must be omitted. If no `capacityProviderStrategy` or `launchType` is
@@ -5684,8 +5551,8 @@ class CreateServiceInputDict(TypedDict, total=False):
     """
     The platform version that your tasks in the service are running on. A
     platform version is specified only for tasks using the Fargate launch
-    type. If one isn't specified, the `LATEST` platform version is used.
-    For more information, see [Fargate platform
+    type. If one isn't specified, the `LATEST` platform version is used. For
+    more information, see [Fargate platform
     versions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html)
     in the *Amazon Elastic Container Service Developer Guide*.
     """
@@ -5699,14 +5566,15 @@ class CreateServiceInputDict(TypedDict, total=False):
     balancer object with the `loadBalancers` parameter.
 
     Warning:
-        If your account has already created the Amazon ECS service-linked role,
-        that role is used for your service unless you specify a role here. The
-        service-linked role is required if your task definition uses the
-        `awsvpc` network mode or if the service is configured to use service
-        discovery, an external deployment controller, multiple target groups, or
-        Elastic Inference accelerators in which case you don't specify a role
-        here. For more information, see [Using service-linked roles for Amazon
-        ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html)
+        If your account has already created the Amazon ECS service-linked
+        role, that role is used for your service unless you specify a role
+        here. The service-linked role is required if your task definition
+        uses the `awsvpc` network mode or if the service is configured to
+        use service discovery, an external deployment controller, multiple
+        target groups, or Elastic Inference accelerators in which case you
+        don't specify a role here. For more information, see [Using
+        service-linked roles for Amazon
+    ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html)
         in the *Amazon Elastic Container Service Developer Guide*.
 
     If your specified role has a path other than `/`, then you must either
@@ -5778,15 +5646,15 @@ class CreateServiceInputDict(TypedDict, total=False):
       each active container instance that meets all of the task placement
       constraints that you specify in your cluster. The service scheduler
       also evaluates the task placement constraints for running tasks and
-      will stop tasks that don't meet the placement constraints. When
-      you're using this strategy, you don't need to specify a desired
-      number of tasks, a task placement strategy, or use Service Auto
-      Scaling policies.
+      will stop tasks that don't meet the placement constraints. When you're
+      using this strategy, you don't need to specify a desired number of
+      tasks, a task placement strategy, or use Service Auto Scaling
+      policies.
 
       Note:
-        Tasks using the Fargate launch type or the `CODE_DEPLOY` or `EXTERNAL`
-        deployment controller types don't support the `DAEMON` scheduling
-        strategy.
+          Tasks using the Fargate launch type or the `CODE_DEPLOY` or
+          `EXTERNAL` deployment controller types don't support the `DAEMON`
+          scheduling strategy.
     """
     deployment_controller: DeploymentController | DeploymentControllerDict | None
     """
@@ -5803,22 +5671,16 @@ class CreateServiceInputDict(TypedDict, total=False):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -5901,7 +5763,7 @@ class CreateServiceInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class CreateServiceOutput(_SerdeShape):
-    """"""
+    """Dataclass for CreateServiceOutput structure."""
 
     service: Service | None = ...
     """
@@ -6042,22 +5904,16 @@ class CreateTaskSetInput(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -6176,22 +6032,16 @@ class CreateTaskSetInputDict(TypedDict, total=False):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -6299,8 +6149,7 @@ class DaemonContainerDefinition(_SerdeShape):
     The image used to start the container. This string is passed directly to
     the Docker daemon. Images in the Docker Hub registry are available by
     default. Other repositories are specified with either
-    ` `*`repository-url`*`/`*`image`*`:`*`tag`*` ` or
-    ` `*`repository-url`*`/`*`image`*`@`*`digest`*` `.
+    ` repository-url/image:tag ` or ` repository-url/image@digest `.
     """
     memory: int | None = ...
     """
@@ -6413,8 +6262,7 @@ class DaemonContainerDefinitionDict(TypedDict, total=False):
     The image used to start the container. This string is passed directly to
     the Docker daemon. Images in the Docker Hub registry are available by
     default. Other repositories are specified with either
-    ` `*`repository-url`*`/`*`image`*`:`*`tag`*` ` or
-    ` `*`repository-url`*`/`*`image`*`@`*`digest`*` `.
+    ` repository-url/image:tag ` or ` repository-url/image@digest `.
     """
     memory: int | None
     """
@@ -6684,8 +6532,8 @@ class DaemonDeploymentRevisionDetail(_SerdeShape):
     total_without_daemon_instance_count: int | None = ...
     """
     The total number of instances running without the daemon task for this
-    revision, across all capacity providers. These instances aren't
-    included in `totalRunningInstanceCount`.
+    revision, across all capacity providers. These instances aren't included
+    in `totalRunningInstanceCount`.
     """
     total_draining_instance_count: int | None = ...
     """
@@ -6918,8 +6766,8 @@ class DaemonRevisionDetail(_SerdeShape):
     total_without_daemon_count: int | None = ...
     """
     The total number of instances running without the daemon task for this
-    revision, across all capacity providers. These instances aren't
-    included in `totalRunningCount`.
+    revision, across all capacity providers. These instances aren't included
+    in `totalRunningCount`.
     """
 
 @dataclass(kw_only=True)
@@ -7203,7 +7051,7 @@ class DeleteAccountSettingOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteAttributesInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteAttributesInput structure."""
 
     cluster: str | None = ...
     """
@@ -7240,7 +7088,7 @@ class DeleteAttributesInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DeleteAttributesOutput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteAttributesOutput structure."""
 
     attributes: list[Attribute] | None = ...
     """
@@ -7302,7 +7150,7 @@ class DeleteCapacityProviderOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteClusterInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteClusterInput structure."""
 
     cluster: str | None = ...
     """
@@ -7321,7 +7169,7 @@ class DeleteClusterInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DeleteClusterOutput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteClusterOutput structure."""
 
     cluster: Cluster | None = ...
     """The full description of the deleted cluster."""
@@ -7482,7 +7330,7 @@ class DeleteGatewayOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeleteServiceInput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteServiceInput structure."""
 
     cluster: str | None = ...
     """
@@ -7519,7 +7367,7 @@ class DeleteServiceInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DeleteServiceOutput(_SerdeShape):
-    """"""
+    """Dataclass for DeleteServiceOutput structure."""
 
     service: Service | None = ...
     """The full description of the deleted service."""
@@ -7678,13 +7526,14 @@ class Deployment(_SerdeShape):
     failed_tasks: int | None = ...
     """
     The number of consecutively failed tasks in the deployment. A task is
-    considered a failure if the service scheduler can't launch the task,
-    the task doesn't transition to a `RUNNING` state, or if it fails any of
-    its defined health checks and is stopped.
+    considered a failure if the service scheduler can't launch the task, the
+    task doesn't transition to a `RUNNING` state, or if it fails any of its
+    defined health checks and is stopped.
 
     Note:
-        Once a service deployment has one or more successfully running tasks,
-        the failed task count resets to zero and stops being evaluated.
+        Once a service deployment has one or more successfully running
+        tasks, the failed task count resets to zero and stops being
+        evaluated.
     """
     created_at: datetime | None = ...
     """The Unix timestamp for the time when the service deployment was created."""
@@ -7729,9 +7578,9 @@ class Deployment(_SerdeShape):
     rollout_state: str | None = ...
     """
     Note:
-        The `rolloutState` of a service is only returned for services that use
-        the rolling update (`ECS`) deployment type that aren't behind a Classic
-        Load Balancer.
+        The `rolloutState` of a service is only returned for services that
+        use the rolling update (`ECS`) deployment type that aren't behind a
+        Classic Load Balancer.
 
     The rollout state of the deployment. When a service deployment is
     started, it begins in an `IN_PROGRESS` state. When the service reaches a
@@ -7797,11 +7646,11 @@ class DeploymentAlarms(_SerdeShape):
 
     For more information, see [Rolling
     update](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html)
-    in the Amazon Elastic Container Service Developer Guide .
+    in the **Amazon Elastic Container Service Developer Guide** .
     """
 
     alarm_names: list[str]
-    """One or more CloudWatch alarm names. Use a \",\" to separate the alarms."""
+    """One or more CloudWatch alarm names. Use a "," to separate the alarms."""
     rollback: bool | None = ...
     """
     Determines whether to configure Amazon ECS to roll back the service if a
@@ -7819,7 +7668,7 @@ class DeploymentAlarmsDict(TypedDict, total=False):
     """Dictionary form of `DeploymentAlarms`."""
 
     alarm_names: Required[Sequence[str]]
-    """One or more CloudWatch alarm names. Use a \",\" to separate the alarms."""
+    """One or more CloudWatch alarm names. Use a "," to separate the alarms."""
     rollback: bool | None
     """
     Determines whether to configure Amazon ECS to roll back the service if a
@@ -7837,12 +7686,12 @@ class DeploymentAlarmsDict(TypedDict, total=False):
 class DeploymentCircuitBreaker(_SerdeShape):
     """
     Note:
-        The deployment circuit breaker can only be used for services using the
-        rolling update (`ECS`) deployment type.
+        The deployment circuit breaker can only be used for services using
+        the rolling update (`ECS`) deployment type.
 
     The **deployment circuit breaker** determines whether a service
-    deployment will fail if the service can't reach a steady state. If it
-    is turned on, a service deployment will transition to a failed state and
+    deployment will fail if the service can't reach a steady state. If it is
+    turned on, a service deployment will transition to a failed state and
     stop launching new tasks. You can also configure Amazon ECS to roll back
     your service to the last completed deployment after a failure. For more
     information, see [Rolling
@@ -7921,8 +7770,8 @@ class DeploymentConfiguration(_SerdeShape):
     deployment_circuit_breaker: DeploymentCircuitBreaker | None = ...
     """
     Note:
-        The deployment circuit breaker can only be used for services using the
-        rolling update (`ECS`) deployment type.
+        The deployment circuit breaker can only be used for services using
+        the rolling update (`ECS`) deployment type.
 
     The **deployment circuit breaker** determines whether a service
     deployment will fail if the service can't reach a steady state. If you
@@ -7987,9 +7836,9 @@ class DeploymentConfiguration(_SerdeShape):
 
     If any tasks are unhealthy and if `maximumPercent` doesn't allow the
     Amazon ECS scheduler to start replacement tasks, the scheduler stops the
-    unhealthy tasks one-by-one --- using the `minimumHealthyPercent` as a
-    constraint --- to clear up capacity to launch replacement tasks. For
-    more information about how the scheduler replaces unhealthy tasks, see
+    unhealthy tasks one-by-one — using the `minimumHealthyPercent` as a
+    constraint — to clear up capacity to launch replacement tasks. For more
+    information about how the scheduler replaces unhealthy tasks, see
     [Amazon ECS
     services](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html).
 
@@ -7998,12 +7847,10 @@ class DeploymentConfiguration(_SerdeShape):
 
     - A service is considered healthy if all essential containers within the
       tasks in the service pass their health checks.
-
     - If a task has no essential containers with a health check defined, the
       service scheduler will wait for 40 seconds after a task reaches a
       `RUNNING` state before the task is counted towards the minimum healthy
       percent total.
-
     - If a task has one or more essential containers with a health check
       defined, the service scheduler will wait for the task to reach a
       healthy status before counting it towards the minimum healthy percent
@@ -8019,7 +7866,6 @@ class DeploymentConfiguration(_SerdeShape):
       service scheduler will wait for the load balancer target group health
       check to return a healthy status before counting the task towards the
       minimum healthy percent total.
-
     - If a task has an essential container with a health check defined, the
       service scheduler will wait for both the task to reach a healthy
       status and the load balancer target group health check to return a
@@ -8044,9 +7890,10 @@ class DeploymentConfiguration(_SerdeShape):
     state while the container instances are in the `DRAINING` state.
 
     Note:
-        You can't specify a custom `minimumHealthyPercent` value for a service
-        that uses either the blue/green (`CODE_DEPLOY`) or `EXTERNAL` deployment
-        types and has tasks that use the EC2 launch type.
+        You can't specify a custom `minimumHealthyPercent` value for a
+        service that uses either the blue/green (`CODE_DEPLOY`) or
+        `EXTERNAL` deployment types and has tasks that use the EC2 launch
+        type.
 
     If a service is using either the blue/green (`CODE_DEPLOY`) or
     `EXTERNAL` deployment types and is running tasks that use the Fargate
@@ -8064,7 +7911,6 @@ class DeploymentConfiguration(_SerdeShape):
       replaces the currently running tasks with new tasks. The number of
       tasks that Amazon ECS adds or removes from the service during a
       rolling update is controlled by the service deployment configuration.
-
     - `BLUE_GREEN` - A blue/green deployment strategy (`BLUE_GREEN`) is a
       release methodology that reduces downtime and risk by running two
       identical production environments called blue and green. With Amazon
@@ -8072,13 +7918,11 @@ class DeploymentConfiguration(_SerdeShape):
       before directing production traffic to them. This approach provides a
       safer way to deploy changes with the ability to quickly roll back if
       needed.
-
     - `LINEAR` - A *linear* deployment strategy (`LINEAR`) gradually shifts
       traffic from the current production environment to a new environment
       in equal percentages over time. With Amazon ECS linear deployments,
       you can control the pace of traffic shifting and validate new service
       revisions with increasing amounts of production traffic.
-
     - `CANARY` - A *canary* deployment strategy (`CANARY`) shifts a small
       percentage of traffic to the new service revision first, then shifts
       the remaining traffic all at once after a specified time period. This
@@ -8129,8 +7973,8 @@ class DeploymentConfigurationDict(TypedDict, total=False):
     )
     """
     Note:
-        The deployment circuit breaker can only be used for services using the
-        rolling update (`ECS`) deployment type.
+        The deployment circuit breaker can only be used for services using
+        the rolling update (`ECS`) deployment type.
 
     The **deployment circuit breaker** determines whether a service
     deployment will fail if the service can't reach a steady state. If you
@@ -8195,9 +8039,9 @@ class DeploymentConfigurationDict(TypedDict, total=False):
 
     If any tasks are unhealthy and if `maximumPercent` doesn't allow the
     Amazon ECS scheduler to start replacement tasks, the scheduler stops the
-    unhealthy tasks one-by-one --- using the `minimumHealthyPercent` as a
-    constraint --- to clear up capacity to launch replacement tasks. For
-    more information about how the scheduler replaces unhealthy tasks, see
+    unhealthy tasks one-by-one — using the `minimumHealthyPercent` as a
+    constraint — to clear up capacity to launch replacement tasks. For more
+    information about how the scheduler replaces unhealthy tasks, see
     [Amazon ECS
     services](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html).
 
@@ -8206,12 +8050,10 @@ class DeploymentConfigurationDict(TypedDict, total=False):
 
     - A service is considered healthy if all essential containers within the
       tasks in the service pass their health checks.
-
     - If a task has no essential containers with a health check defined, the
       service scheduler will wait for 40 seconds after a task reaches a
       `RUNNING` state before the task is counted towards the minimum healthy
       percent total.
-
     - If a task has one or more essential containers with a health check
       defined, the service scheduler will wait for the task to reach a
       healthy status before counting it towards the minimum healthy percent
@@ -8227,7 +8069,6 @@ class DeploymentConfigurationDict(TypedDict, total=False):
       service scheduler will wait for the load balancer target group health
       check to return a healthy status before counting the task towards the
       minimum healthy percent total.
-
     - If a task has an essential container with a health check defined, the
       service scheduler will wait for both the task to reach a healthy
       status and the load balancer target group health check to return a
@@ -8252,9 +8093,10 @@ class DeploymentConfigurationDict(TypedDict, total=False):
     state while the container instances are in the `DRAINING` state.
 
     Note:
-        You can't specify a custom `minimumHealthyPercent` value for a service
-        that uses either the blue/green (`CODE_DEPLOY`) or `EXTERNAL` deployment
-        types and has tasks that use the EC2 launch type.
+        You can't specify a custom `minimumHealthyPercent` value for a
+        service that uses either the blue/green (`CODE_DEPLOY`) or
+        `EXTERNAL` deployment types and has tasks that use the EC2 launch
+        type.
 
     If a service is using either the blue/green (`CODE_DEPLOY`) or
     `EXTERNAL` deployment types and is running tasks that use the Fargate
@@ -8272,7 +8114,6 @@ class DeploymentConfigurationDict(TypedDict, total=False):
       replaces the currently running tasks with new tasks. The number of
       tasks that Amazon ECS adds or removes from the service during a
       rolling update is controlled by the service deployment configuration.
-
     - `BLUE_GREEN` - A blue/green deployment strategy (`BLUE_GREEN`) is a
       release methodology that reduces downtime and risk by running two
       identical production environments called blue and green. With Amazon
@@ -8280,13 +8121,11 @@ class DeploymentConfigurationDict(TypedDict, total=False):
       before directing production traffic to them. This approach provides a
       safer way to deploy changes with the ability to quickly roll back if
       needed.
-
     - `LINEAR` - A *linear* deployment strategy (`LINEAR`) gradually shifts
       traffic from the current production environment to a new environment
       in equal percentages over time. With Amazon ECS linear deployments,
       you can control the pace of traffic shifting and validate new service
       revisions with increasing amounts of production traffic.
-
     - `CANARY` - A *canary* deployment strategy (`CANARY`) shifts a small
       percentage of traffic to the new service revision first, then shifts
       the remaining traffic all at once after a specified time period. This
@@ -8361,29 +8200,22 @@ class DeploymentController(_SerdeShape):
 
         - Gradual service updates: You need to update your service
           incrementally without taking the entire service offline at once.
-
         - Limited resource requirements: You want to avoid the additional
           resource costs of running two complete environments simultaneously
           (as required by blue/green deployments).
-
         - Acceptable deployment time: Your application can tolerate a longer
           deployment process, as rolling updates replace tasks one by one.
-
         - No need for instant roll back: Your service can tolerate a
           rollback process that takes minutes rather than seconds.
-
         - Simple deployment process: You prefer a straightforward deployment
           approach without the complexity of managing multiple environments,
           target groups, and listeners.
-
         - No load balancer requirement: Your service doesn't use or require
           a load balancer, Application Load Balancer, Network Load Balancer,
           or Service Connect (which are required for blue/green
           deployments).
-
         - Stateful applications: Your application maintains state that makes
           it difficult to run two parallel environments.
-
         - Cost sensitivity: You want to minimize deployment costs by not
           running duplicate environments during deployment.
 
@@ -8404,13 +8236,10 @@ class DeploymentController(_SerdeShape):
 
         - Service validation: When you need to validate new service
           revisions before directing production traffic to them
-
         - Zero downtime: When your service requires zero-downtime
           deployments
-
         - Instant roll back: When you need the ability to quickly roll back
           if issues are detected
-
         - Load balancer requirement: When your service uses Application Load
           Balancer, Network Load Balancer, or Service Connect
 
@@ -8455,29 +8284,22 @@ class DeploymentControllerDict(TypedDict, total=False):
 
         - Gradual service updates: You need to update your service
           incrementally without taking the entire service offline at once.
-
         - Limited resource requirements: You want to avoid the additional
           resource costs of running two complete environments simultaneously
           (as required by blue/green deployments).
-
         - Acceptable deployment time: Your application can tolerate a longer
           deployment process, as rolling updates replace tasks one by one.
-
         - No need for instant roll back: Your service can tolerate a
           rollback process that takes minutes rather than seconds.
-
         - Simple deployment process: You prefer a straightforward deployment
           approach without the complexity of managing multiple environments,
           target groups, and listeners.
-
         - No load balancer requirement: Your service doesn't use or require
           a load balancer, Application Load Balancer, Network Load Balancer,
           or Service Connect (which are required for blue/green
           deployments).
-
         - Stateful applications: Your application maintains state that makes
           it difficult to run two parallel environments.
-
         - Cost sensitivity: You want to minimize deployment costs by not
           running duplicate environments during deployment.
 
@@ -8498,13 +8320,10 @@ class DeploymentControllerDict(TypedDict, total=False):
 
         - Service validation: When you need to validate new service
           revisions before directing production traffic to them
-
         - Zero downtime: When your service requires zero-downtime
           deployments
-
         - Instant roll back: When you need the ability to quickly roll back
           if issues are detected
-
         - Load balancer requirement: When your service uses Application Load
           Balancer, Network Load Balancer, or Service Connect
 
@@ -8567,13 +8386,12 @@ class DeploymentEarlySuccessCriteria(_SerdeShape):
     """
     source_service_revision_cleanup: str | None = ...
     """
-    The time when Amazon ECS removes the source revisions' tasks relative
-    to deployment completion. The valid values are:
+    The time when Amazon ECS removes the source revisions' tasks relative to
+    deployment completion. The valid values are:
 
-    - `BLOCKING`---Amazon ECS removes the previous tasks before it marks the
+    - `BLOCKING`—Amazon ECS removes the previous tasks before it marks the
       deployment as successful.
-
-    - `DEFERRED`---Amazon ECS marks the deployment successful, and then
+    - `DEFERRED`—Amazon ECS marks the deployment successful, and then
       removes the previous tasks in the background.
     """
 
@@ -8606,13 +8424,12 @@ class DeploymentEarlySuccessCriteriaDict(TypedDict, total=False):
     """
     source_service_revision_cleanup: str | None
     """
-    The time when Amazon ECS removes the source revisions' tasks relative
-    to deployment completion. The valid values are:
+    The time when Amazon ECS removes the source revisions' tasks relative to
+    deployment completion. The valid values are:
 
-    - `BLOCKING`---Amazon ECS removes the previous tasks before it marks the
+    - `BLOCKING`—Amazon ECS removes the previous tasks before it marks the
       deployment as successful.
-
-    - `DEFERRED`---Amazon ECS marks the deployment successful, and then
+    - `DEFERRED`—Amazon ECS marks the deployment successful, and then
       removes the previous tasks in the background.
     """
 
@@ -8644,7 +8461,6 @@ class DeploymentLifecycleHook(_SerdeShape):
 
     - `AWS_LAMBDA` - Invokes a Lambda function at the specified lifecycle
       stage. This is the default value.
-
     - `PAUSE` - Pauses the deployment at the specified lifecycle stage until
       you call `ContinueServiceDeployment` to continue or roll back.
 
@@ -8764,7 +8580,6 @@ class DeploymentLifecycleHookDict(TypedDict, total=False):
 
     - `AWS_LAMBDA` - Invokes a Lambda function at the specified lifecycle
       stage. This is the default value.
-
     - `PAUSE` - Pauses the deployment at the specified lifecycle stage until
       you call `ContinueServiceDeployment` to continue or roll back.
 
@@ -8969,7 +8784,6 @@ class DeploymentLifecycleHookTimeoutConfiguration(_SerdeShape):
     values are:
 
     - `CONTINUE` - Proceeds the deployment to the next lifecycle stage.
-
     - `ROLLBACK` - Rolls back the deployment to the previous service
       revision.
 
@@ -8992,7 +8806,6 @@ class DeploymentLifecycleHookTimeoutConfigurationDict(TypedDict, total=False):
     values are:
 
     - `CONTINUE` - Proceeds the deployment to the next lifecycle stage.
-
     - `ROLLBACK` - Rolls back the deployment to the previous service
       revision.
 
@@ -9012,7 +8825,7 @@ class DeploymentStrategy(UnknownEnumMixin, StrEnum):
 
 @dataclass(kw_only=True)
 class DeregisterContainerInstanceInput(_SerdeShape):
-    """"""
+    """Dataclass for DeregisterContainerInstanceInput structure."""
 
     cluster: str | None = ...
     """
@@ -9081,7 +8894,7 @@ class DeregisterContainerInstanceInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DeregisterContainerInstanceOutput(_SerdeShape):
-    """"""
+    """Dataclass for DeregisterContainerInstanceOutput structure."""
 
     container_instance: ContainerInstance | None = ...
     """The container instance that was deregistered."""
@@ -9095,7 +8908,7 @@ class DeregisterContainerInstanceOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DeregisterTaskDefinitionInput(_SerdeShape):
-    """"""
+    """Dataclass for DeregisterTaskDefinitionInput structure."""
 
     task_definition: str | None = ...
     """
@@ -9116,7 +8929,7 @@ class DeregisterTaskDefinitionInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DeregisterTaskDefinitionOutput(_SerdeShape):
-    """"""
+    """Dataclass for DeregisterTaskDefinitionOutput structure."""
 
     task_definition: TaskDefinition | None = ...
     """The full description of the deregistered task."""
@@ -9171,9 +8984,9 @@ class DescribeCapacityProvidersInput(_SerdeShape):
     the end of the previous results that returned the `nextToken` value.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 class DescribeCapacityProvidersInputDict(TypedDict, total=False):
@@ -9218,9 +9031,9 @@ class DescribeCapacityProvidersInputDict(TypedDict, total=False):
     the end of the previous results that returned the `nextToken` value.
 
     Note:
-        This token should be treated as an opaque identifier that is only used
-        to retrieve the next items in a list and not for other programmatic
-        purposes.
+        This token should be treated as an opaque identifier that is only
+        used to retrieve the next items in a list and not for other
+        programmatic purposes.
     """
 
 @dataclass(kw_only=True)
@@ -9248,7 +9061,7 @@ class DescribeCapacityProvidersOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeClustersInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClustersInput structure."""
 
     clusters: list[str] | None = ...
     """
@@ -9311,7 +9124,7 @@ class DescribeClustersInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeClustersOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeClustersOutput structure."""
 
     clusters: list[Cluster] | None = ...
     """The list of clusters."""
@@ -9327,7 +9140,7 @@ class DescribeClustersOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeContainerInstancesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeContainerInstancesInput structure."""
 
     cluster: str | None = ...
     """
@@ -9378,7 +9191,7 @@ class DescribeContainerInstancesInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeContainerInstancesOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeContainerInstancesOutput structure."""
 
     container_instances: list[ContainerInstance] | None = ...
     """The list of container instances."""
@@ -9856,7 +9669,7 @@ class DescribeServiceRevisionsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeServicesInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeServicesInput structure."""
 
     cluster: str | None = ...
     """
@@ -9903,7 +9716,7 @@ class DescribeServicesInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeServicesOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeServicesOutput structure."""
 
     services: list[Service] | None = ...
     """The list of services described."""
@@ -9919,7 +9732,7 @@ class DescribeServicesOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeTaskDefinitionInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeTaskDefinitionInput structure."""
 
     task_definition: str | None = ...
     """
@@ -9952,7 +9765,7 @@ class DescribeTaskDefinitionInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeTaskDefinitionOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeTaskDefinitionOutput structure."""
 
     task_definition: TaskDefinition | None = ...
     """The full task definition description."""
@@ -9965,22 +9778,16 @@ class DescribeTaskDefinitionOutput(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -10058,7 +9865,7 @@ class DescribeTaskSetsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DescribeTasksInput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeTasksInput structure."""
 
     cluster: str | None = ...
     """
@@ -10095,7 +9902,7 @@ class DescribeTasksInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DescribeTasksOutput(_SerdeShape):
-    """"""
+    """Dataclass for DescribeTasksOutput structure."""
 
     tasks: list[Task] | None = ...
     """The list of tasks."""
@@ -10195,7 +10002,7 @@ class DisassociateGatewayFromClusterOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class DiscoverPollEndpointInput(_SerdeShape):
-    """"""
+    """Dataclass for DiscoverPollEndpointInput structure."""
 
     container_instance: str | None = ...
     """
@@ -10228,7 +10035,7 @@ class DiscoverPollEndpointInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class DiscoverPollEndpointOutput(_SerdeShape):
-    """"""
+    """Dataclass for DiscoverPollEndpointOutput structure."""
 
     endpoint: str | None = ...
     """The endpoint for the Amazon ECS agent to poll."""
@@ -10526,9 +10333,9 @@ class EFSVolumeConfiguration(_SerdeShape):
     as omitting this parameter.
 
     Warning:
-        If an EFS access point is specified in the `authorizationConfig`, the
-        root directory parameter must either be omitted or set to `/` which will
-        enforce the path set on the EFS access point.
+        If an EFS access point is specified in the `authorizationConfig`,
+        the root directory parameter must either be omitted or set to `/`
+        which will enforce the path set on the EFS access point.
     """
     transit_encryption: str | None = ...
     """
@@ -10565,9 +10372,9 @@ class EFSVolumeConfigurationDict(TypedDict, total=False):
     as omitting this parameter.
 
     Warning:
-        If an EFS access point is specified in the `authorizationConfig`, the
-        root directory parameter must either be omitted or set to `/` which will
-        enforce the path set on the EFS access point.
+        If an EFS access point is specified in the `authorizationConfig`,
+        the root directory parameter must either be omitted or set to `/`
+        which will enforce the path set on the EFS access point.
     """
     transit_encryption: str | None
     """
@@ -10638,9 +10445,7 @@ class EnvironmentFile(_SerdeShape):
     Consider the following when using the Fargate launch type:
 
     - The file is handled like a native Docker env-file.
-
     - There is no support for shell escape handling.
-
     - The container entry point interperts the `VARIABLE` values.
     """
 
@@ -10683,8 +10488,8 @@ class EphemeralStorage(_SerdeShape):
     in the *Amazon ECS Developer Guide;*.
 
     Note:
-        For tasks using the Fargate launch type, the task requires the following
-        platforms:
+        For tasks using the Fargate launch type, the task requires the
+        following platforms:
 
         - Linux platform version `1.4.0` or later.
     """
@@ -10721,12 +10526,10 @@ class ExecuteCommandConfiguration(_SerdeShape):
     results. The following log settings are available.
 
     - `NONE`: The execute command session is not logged.
-
     - `DEFAULT`: The `awslogs` configuration in the task definition is used.
       If no logging parameter is specified, it defaults to this value. If no
       `awslogs` log driver is configured in the task definition, the output
       won't be logged.
-
     - `OVERRIDE`: Specify the logging details as a part of
       `logConfiguration`. If the `OVERRIDE` logging option is specified, the
       `logConfiguration` is required.
@@ -10752,12 +10555,10 @@ class ExecuteCommandConfigurationDict(TypedDict, total=False):
     results. The following log settings are available.
 
     - `NONE`: The execute command session is not logged.
-
     - `DEFAULT`: The `awslogs` configuration in the task definition is used.
       If no logging parameter is specified, it defaults to this value. If no
       `awslogs` log driver is configured in the task definition, the output
       won't be logged.
-
     - `OVERRIDE`: Specify the logging details as a part of
       `logConfiguration`. If the `OVERRIDE` logging option is specified, the
       `logConfiguration` is required.
@@ -11135,7 +10936,6 @@ class ExpressGatewayServiceConfiguration(_SerdeShape):
     Valid values:
 
     - `X86_64` - The x86 64-bit architecture.
-
     - `ARM64` - The 64-bit ARM architecture.
 
     Different service revisions can report different architectures. This
@@ -11242,7 +11042,8 @@ class FirelensConfiguration(_SerdeShape):
     in the *Amazon Elastic Container Service Developer Guide*.
 
     Note:
-        Tasks hosted on Fargate only support the `file` configuration file type.
+        Tasks hosted on Fargate only support the `file` configuration file
+        type.
     """
 
 class FirelensConfigurationDict(TypedDict, total=False):
@@ -11264,7 +11065,8 @@ class FirelensConfigurationDict(TypedDict, total=False):
     in the *Amazon Elastic Container Service Developer Guide*.
 
     Note:
-        Tasks hosted on Fargate only support the `file` configuration file type.
+        Tasks hosted on Fargate only support the `file` configuration file
+        type.
     """
 
 class FirelensConfigurationType(UnknownEnumMixin, StrEnum):
@@ -11528,18 +11330,15 @@ class GatewayConfigurationHostSharedAlbDict(TypedDict):
     """
 
 GatewayConfigurationDict = Union[GatewayConfigurationHostSharedAlbDict]
-"""
-Dictionary form of `GatewayConfiguration`, setting exactly one
-variant.
-"""
+"""Dictionary form of `GatewayConfiguration`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class GatewayConnection(_SerdeShape):
     """
     A gateway-managed connection for a service revision. A connection
-    represents the association between the service's gateway connector and
-    a specific gateway, along with the infrastructure that the gateway
-    created for it.
+    represents the association between the service's gateway connector and a
+    specific gateway, along with the infrastructure that the gateway created
+    for it.
     """
 
     gateway_arn: str | None = ...
@@ -11560,7 +11359,6 @@ class GatewayConnection(_SerdeShape):
     Valid values:
 
     - `PUBLIC` - The ingress path is publicly accessible.
-
     - `PRIVATE` - The ingress path is only accessible privately.
     """
     status: str | None = ...
@@ -11728,7 +11526,6 @@ class GatewayConnectorFilters(_SerdeShape):
     The access type can be one of the following values:
 
     - `PUBLIC` - The ingress path is publicly accessible.
-
     - `PRIVATE` - The ingress path is only accessible privately.
     """
 
@@ -11743,6 +11540,5 @@ class GatewayConnectorFiltersDict(TypedDict, total=False):
     The access type can be one of the following values:
 
     - `PUBLIC` - The ingress path is publicly accessible.
-
     - `PRIVATE` - The ingress path is only accessible privately.
     """

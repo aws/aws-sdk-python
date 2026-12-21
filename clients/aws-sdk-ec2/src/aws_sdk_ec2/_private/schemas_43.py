@@ -71,7 +71,6 @@ _sMt = "statusMessage"
 _desc = "description"
 _PIo = "PoolId"
 _CTl = "ClientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _CAe = "CertificateArn"
 _CSBN = "CertificateS3BucketName"
@@ -547,7 +546,7 @@ ENABLE_VOLUME_IO_INPUT: StaticSchema = (
     (_DR, _VIo),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.VOLUME_ID, {_aQN: _VIo, _sN: _vIo, _sO: None, _smi: None}),
+        (lambda: schemas.VOLUME_ID, {_aQN: _VIo, _sO: None, _sN: _vIo, _smi: None}),
     ),
 )
 
@@ -571,7 +570,7 @@ ENABLE_VPC_CLASSIC_LINK_INPUT: StaticSchema = (
     (_DR, _VI),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.VPC_ID, {_aQN: _VI, _sN: _vI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ID, {_aQN: _VI, _sO: None, _sN: _vI, _smi: None}),
     ),
 )
 

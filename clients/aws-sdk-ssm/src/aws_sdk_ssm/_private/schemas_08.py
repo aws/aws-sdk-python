@@ -11,8 +11,6 @@ n0 = "com.amazonaws.ssm"
 _s = "smithy.api#error"
 _c = "client"
 _M = "Message"
-_sm = "smithy.api#required"
-_smi = "smithy.api#sensitive"
 _ARI = "AccessRequestId"
 _ARS = "AccessRequestStatus"
 _sV = "smithy.api#enumValue"
@@ -295,7 +293,6 @@ _SOUt = "StandardOutputUrl"
 _SEU = "StandardErrorUrl"
 _GCI = "GetCommandInvocation"
 _smithyw = "smithy.waiters#waitable"
-_IAEn = "InvalidAggregatorException"
 
 DESCRIBE_PATCH_BASELINES_INPUT: StaticSchema = (
     18,
@@ -728,13 +725,13 @@ OPS_ITEM_RELATED_ITEM_ASSOCIATION_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _OIRIANFE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {
                 "code": "OpsItemRelatedItemAssociationNotFoundException",
                 "httpResponseCode": 400,
             }
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -985,10 +982,10 @@ INVALID_DOCUMENT_TYPE: StaticSchema = (
     n0,
     _IDT,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "InvalidDocumentType", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -999,10 +996,10 @@ UNSUPPORTED_CALENDAR_EXCEPTION: StaticSchema = (
     n0,
     _UCE,
     {
-        _s: _c,
         _aQE: MappingProxyType(
             {"code": "UnsupportedCalendarException", "httpResponseCode": 400}
         ),
+        _s: _c,
     },
     (_M,),
     ((lambda: schemas.STRING, 0),),
@@ -1316,15 +1313,3 @@ COMMAND_INVOCATION_STATUS: StaticSchema = (
 )
 
 STATUS_DETAILS: StaticSchema = (3, n0, _SDt, 0)
-
-INVALID_AGGREGATOR_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _IAEn,
-    {
-        _s: _c,
-        _aQE: MappingProxyType({"code": "InvalidAggregator", "httpResponseCode": 400}),
-    },
-    (_M,),
-    ((lambda: schemas.STRING, 0),),
-)

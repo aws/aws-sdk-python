@@ -12,6 +12,307 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "AccountScope",
+    "AnalysisDetails",
+    "AnalysisNotFoundException",
+    "AnalysisStatus",
+    "AnalysisSummary",
+    "AnalysisType",
+    "Anomaly",
+    "AnomalyDateInterval",
+    "AnomalyFeedbackType",
+    "AnomalyMonitor",
+    "AnomalyScore",
+    "AnomalySubscription",
+    "AnomalySubscriptionFrequency",
+    "ApproximationDimension",
+    "BackfillLimitExceededException",
+    "BillExpirationException",
+    "BillingViewHealthStatusException",
+    "CREATE_ANOMALY_MONITOR",
+    "CREATE_ANOMALY_SUBSCRIPTION",
+    "CREATE_COST_CATEGORY_DEFINITION",
+    "CommitmentPurchaseAnalysisConfiguration",
+    "ComparisonMetricValue",
+    "Context",
+    "CostAllocationTag",
+    "CostAllocationTagBackfillRequest",
+    "CostAllocationTagBackfillStatus",
+    "CostAllocationTagStatus",
+    "CostAllocationTagStatusEntry",
+    "CostAllocationTagType",
+    "CostAndUsageComparison",
+    "CostCategory",
+    "CostCategoryInheritedValueDimension",
+    "CostCategoryInheritedValueDimensionName",
+    "CostCategoryProcessingStatus",
+    "CostCategoryReference",
+    "CostCategoryResourceAssociation",
+    "CostCategoryRule",
+    "CostCategoryRuleType",
+    "CostCategoryRuleVersion",
+    "CostCategorySplitChargeMethod",
+    "CostCategorySplitChargeRule",
+    "CostCategorySplitChargeRuleParameter",
+    "CostCategorySplitChargeRuleParameterType",
+    "CostCategoryStatus",
+    "CostCategoryStatusComponent",
+    "CostCategoryValues",
+    "CostComparisonDriver",
+    "CostDriver",
+    "Coverage",
+    "CoverageByTime",
+    "CoverageCost",
+    "CoverageHours",
+    "CoverageNormalizedUnits",
+    "CreateAnomalyMonitorInput",
+    "CreateAnomalyMonitorOutput",
+    "CreateAnomalySubscriptionInput",
+    "CreateAnomalySubscriptionOutput",
+    "CreateCostCategoryDefinitionInput",
+    "CreateCostCategoryDefinitionOutput",
+    "CurrentInstance",
+    "DELETE_ANOMALY_MONITOR",
+    "DELETE_ANOMALY_SUBSCRIPTION",
+    "DELETE_COST_CATEGORY_DEFINITION",
+    "DESCRIBE_COST_CATEGORY_DEFINITION",
+    "DataUnavailableException",
+    "DateInterval",
+    "DeleteAnomalyMonitorInput",
+    "DeleteAnomalyMonitorOutput",
+    "DeleteAnomalySubscriptionInput",
+    "DeleteAnomalySubscriptionOutput",
+    "DeleteCostCategoryDefinitionInput",
+    "DeleteCostCategoryDefinitionOutput",
+    "DescribeCostCategoryDefinitionInput",
+    "DescribeCostCategoryDefinitionOutput",
+    "Dimension",
+    "DimensionValues",
+    "DimensionValuesWithAttributes",
+    "DiskResourceUtilization",
+    "DynamoDBCapacityDetails",
+    "EBSResourceUtilization",
+    "EC2InstanceDetails",
+    "EC2ResourceDetails",
+    "EC2ResourceUtilization",
+    "EC2Specification",
+    "ESInstanceDetails",
+    "ElastiCacheInstanceDetails",
+    "ErrorCode",
+    "Expression",
+    "FindingReasonCode",
+    "ForecastResult",
+    "GET_ANOMALIES",
+    "GET_ANOMALY_MONITORS",
+    "GET_ANOMALY_SUBSCRIPTIONS",
+    "GET_APPROXIMATE_USAGE_RECORDS",
+    "GET_COMMITMENT_PURCHASE_ANALYSIS",
+    "GET_COST_AND_USAGE",
+    "GET_COST_AND_USAGE_COMPARISONS",
+    "GET_COST_AND_USAGE_WITH_RESOURCES",
+    "GET_COST_CATEGORIES",
+    "GET_COST_COMPARISON_DRIVERS",
+    "GET_COST_FORECAST",
+    "GET_DIMENSION_VALUES",
+    "GET_RESERVATION_COVERAGE",
+    "GET_RESERVATION_PURCHASE_RECOMMENDATION",
+    "GET_RESERVATION_UTILIZATION",
+    "GET_RIGHTSIZING_RECOMMENDATION",
+    "GET_SAVINGS_PLANS_COVERAGE",
+    "GET_SAVINGS_PLANS_PURCHASE_RECOMMENDATION",
+    "GET_SAVINGS_PLANS_UTILIZATION",
+    "GET_SAVINGS_PLANS_UTILIZATION_DETAILS",
+    "GET_SAVINGS_PLAN_PURCHASE_RECOMMENDATION_DETAILS",
+    "GET_TAGS",
+    "GET_USAGE_FORECAST",
+    "GenerationExistsException",
+    "GenerationStatus",
+    "GenerationSummary",
+    "GetAnomaliesInput",
+    "GetAnomaliesOutput",
+    "GetAnomalyMonitorsInput",
+    "GetAnomalyMonitorsOutput",
+    "GetAnomalySubscriptionsInput",
+    "GetAnomalySubscriptionsOutput",
+    "GetApproximateUsageRecordsInput",
+    "GetApproximateUsageRecordsOutput",
+    "GetCommitmentPurchaseAnalysisInput",
+    "GetCommitmentPurchaseAnalysisOutput",
+    "GetCostAndUsageComparisonsInput",
+    "GetCostAndUsageComparisonsOutput",
+    "GetCostAndUsageInput",
+    "GetCostAndUsageOutput",
+    "GetCostAndUsageWithResourcesInput",
+    "GetCostAndUsageWithResourcesOutput",
+    "GetCostCategoriesInput",
+    "GetCostCategoriesOutput",
+    "GetCostComparisonDriversInput",
+    "GetCostComparisonDriversOutput",
+    "GetCostForecastInput",
+    "GetCostForecastOutput",
+    "GetDimensionValuesInput",
+    "GetDimensionValuesOutput",
+    "GetReservationCoverageInput",
+    "GetReservationCoverageOutput",
+    "GetReservationPurchaseRecommendationInput",
+    "GetReservationPurchaseRecommendationOutput",
+    "GetReservationUtilizationInput",
+    "GetReservationUtilizationOutput",
+    "GetRightsizingRecommendationInput",
+    "GetRightsizingRecommendationOutput",
+    "GetSavingsPlanPurchaseRecommendationDetailsInput",
+    "GetSavingsPlanPurchaseRecommendationDetailsOutput",
+    "GetSavingsPlansCoverageInput",
+    "GetSavingsPlansCoverageOutput",
+    "GetSavingsPlansPurchaseRecommendationInput",
+    "GetSavingsPlansPurchaseRecommendationOutput",
+    "GetSavingsPlansUtilizationDetailsInput",
+    "GetSavingsPlansUtilizationDetailsOutput",
+    "GetSavingsPlansUtilizationInput",
+    "GetSavingsPlansUtilizationOutput",
+    "GetTagsInput",
+    "GetTagsOutput",
+    "GetUsageForecastInput",
+    "GetUsageForecastOutput",
+    "Granularity",
+    "Group",
+    "GroupDefinition",
+    "GroupDefinitionType",
+    "Impact",
+    "InstanceDetails",
+    "InvalidNextTokenException",
+    "LIST_COMMITMENT_PURCHASE_ANALYSES",
+    "LIST_COST_ALLOCATION_TAGS",
+    "LIST_COST_ALLOCATION_TAG_BACKFILL_HISTORY",
+    "LIST_COST_CATEGORY_DEFINITIONS",
+    "LIST_COST_CATEGORY_RESOURCE_ASSOCIATIONS",
+    "LIST_SAVINGS_PLANS_PURCHASE_RECOMMENDATION_GENERATION",
+    "LIST_TAGS_FOR_RESOURCE",
+    "LimitExceededException",
+    "ListCommitmentPurchaseAnalysesInput",
+    "ListCommitmentPurchaseAnalysesOutput",
+    "ListCostAllocationTagBackfillHistoryInput",
+    "ListCostAllocationTagBackfillHistoryOutput",
+    "ListCostAllocationTagsInput",
+    "ListCostAllocationTagsOutput",
+    "ListCostCategoryDefinitionsInput",
+    "ListCostCategoryDefinitionsOutput",
+    "ListCostCategoryResourceAssociationsInput",
+    "ListCostCategoryResourceAssociationsOutput",
+    "ListSavingsPlansPurchaseRecommendationGenerationInput",
+    "ListSavingsPlansPurchaseRecommendationGenerationOutput",
+    "ListTagsForResourceInput",
+    "ListTagsForResourceOutput",
+    "LookbackPeriodInDays",
+    "MatchOption",
+    "MemoryDBInstanceDetails",
+    "Metric",
+    "MetricValue",
+    "ModifyRecommendationDetail",
+    "MonitorDimension",
+    "MonitorType",
+    "NetworkResourceUtilization",
+    "NumericOperator",
+    "OfferingClass",
+    "PROVIDE_ANOMALY_FEEDBACK",
+    "PaymentOption",
+    "PlatformDifference",
+    "ProductAttributeValues",
+    "ProvideAnomalyFeedbackInput",
+    "ProvideAnomalyFeedbackOutput",
+    "RDSInstanceDetails",
+    "RecommendationDetailData",
+    "RecommendationDetailHourlyMetrics",
+    "RecommendationTarget",
+    "RedshiftInstanceDetails",
+    "RequestChangedException",
+    "ReservationAggregates",
+    "ReservationCoverageGroup",
+    "ReservationPurchaseRecommendation",
+    "ReservationPurchaseRecommendationDetail",
+    "ReservationPurchaseRecommendationMetadata",
+    "ReservationPurchaseRecommendationSummary",
+    "ReservationUtilizationGroup",
+    "ReservedCapacityDetails",
+    "ResourceDetails",
+    "ResourceNotFoundException",
+    "ResourceTag",
+    "ResourceUtilization",
+    "ResultByTime",
+    "RightsizingRecommendation",
+    "RightsizingRecommendationConfiguration",
+    "RightsizingRecommendationMetadata",
+    "RightsizingRecommendationSummary",
+    "RightsizingType",
+    "RootCause",
+    "RootCauseImpact",
+    "START_COMMITMENT_PURCHASE_ANALYSIS",
+    "START_COST_ALLOCATION_TAG_BACKFILL",
+    "START_SAVINGS_PLANS_PURCHASE_RECOMMENDATION_GENERATION",
+    "SavingsPlans",
+    "SavingsPlansAmortizedCommitment",
+    "SavingsPlansCoverage",
+    "SavingsPlansCoverageData",
+    "SavingsPlansDataType",
+    "SavingsPlansDetails",
+    "SavingsPlansPurchaseAnalysisConfiguration",
+    "SavingsPlansPurchaseAnalysisDetails",
+    "SavingsPlansPurchaseRecommendation",
+    "SavingsPlansPurchaseRecommendationDetail",
+    "SavingsPlansPurchaseRecommendationMetadata",
+    "SavingsPlansPurchaseRecommendationSummary",
+    "SavingsPlansSavings",
+    "SavingsPlansUtilization",
+    "SavingsPlansUtilizationAggregates",
+    "SavingsPlansUtilizationByTime",
+    "SavingsPlansUtilizationDetail",
+    "ServiceError",
+    "ServiceQuotaExceededException",
+    "ServiceSpecification",
+    "SortDefinition",
+    "SortOrder",
+    "StartCommitmentPurchaseAnalysisInput",
+    "StartCommitmentPurchaseAnalysisOutput",
+    "StartCostAllocationTagBackfillInput",
+    "StartCostAllocationTagBackfillOutput",
+    "StartSavingsPlansPurchaseRecommendationGenerationInput",
+    "StartSavingsPlansPurchaseRecommendationGenerationOutput",
+    "Subscriber",
+    "SubscriberStatus",
+    "SubscriberType",
+    "SupportedSavingsPlansType",
+    "TAG_RESOURCE",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "TagValues",
+    "TargetInstance",
+    "TermInYears",
+    "TerminateRecommendationDetail",
+    "TooManyTagsException",
+    "TotalImpactFilter",
+    "UNTAG_RESOURCE",
+    "UPDATE_ANOMALY_MONITOR",
+    "UPDATE_ANOMALY_SUBSCRIPTION",
+    "UPDATE_COST_ALLOCATION_TAGS_STATUS",
+    "UPDATE_COST_CATEGORY_DEFINITION",
+    "UnknownMonitorException",
+    "UnknownSubscriptionException",
+    "UnresolvableUsageUnitException",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateAnomalyMonitorInput",
+    "UpdateAnomalyMonitorOutput",
+    "UpdateAnomalySubscriptionInput",
+    "UpdateAnomalySubscriptionOutput",
+    "UpdateCostAllocationTagsStatusError",
+    "UpdateCostAllocationTagsStatusInput",
+    "UpdateCostAllocationTagsStatusOutput",
+    "UpdateCostCategoryDefinitionInput",
+    "UpdateCostCategoryDefinitionOutput",
+    "UtilizationByTime",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -71,10 +372,7 @@ class AnalysisSummary(_SerdeShape):
     error_code: str | None = ...
     """The error code used for the analysis."""
     analysis_id: str | None = ...
-    """
-    The analysis ID that's associated with the commitment purchase
-    analysis.
-    """
+    """The analysis ID that's associated with the commitment purchase analysis."""
     commitment_purchase_analysis_configuration: (
         CommitmentPurchaseAnalysisConfiguration | None
     ) = ...
@@ -196,23 +494,22 @@ class AnomalyMonitor(_SerdeShape):
 
     - If MonitorDimension is `SERVICE` or `LINKED_ACCOUNT`, do not specify
       this field
-
     - If MonitorDimension is `TAG`, set this field to
       `{ "Tags": { "Key": "your tag key" } }`
-
     - If MonitorDimension is `COST_CATEGORY`, set this field to
       `{ "CostCategories": { "Key": "your cost category key" } }`
 
     For customer managed monitors:
 
     - To track linked accounts, set this field to
-      `{ "Dimensions": { "Key": "LINKED_ACCOUNT", "Values": [ "your list of up to 10 account IDs" ] } } `
-
+      `{ "Dimensions": { "Key": "LINKED_ACCOUNT", "Values": [ "your list of
+    up to 10 account IDs" ] } } `
     - To track cost allocation tags, set this field to
-      `{ "Tags": { "Key": "your tag key", "Values": [ "your list of up to 10 tag values" ] } } `
-
+      `{ "Tags": { "Key": "your tag key", "Values": [ "your list of up to 10
+    tag values" ] } } `
     - To track cost categories, set this field
-      to`{ "CostCategories": { "Key": "your cost category key", "Values": [ "your cost category value" ] } } `
+      to`{ "CostCategories": { "Key": "your cost category key", "Values": [
+    "your cost category value" ] } } `
     """
     dimensional_value_count: int | None = ...
     """The value for evaluated dimensions."""
@@ -268,33 +565,29 @@ class AnomalyMonitorDict(TypedDict, total=False):
 
     - If MonitorDimension is `SERVICE` or `LINKED_ACCOUNT`, do not specify
       this field
-
     - If MonitorDimension is `TAG`, set this field to
       `{ "Tags": { "Key": "your tag key" } }`
-
     - If MonitorDimension is `COST_CATEGORY`, set this field to
       `{ "CostCategories": { "Key": "your cost category key" } }`
 
     For customer managed monitors:
 
     - To track linked accounts, set this field to
-      `{ "Dimensions": { "Key": "LINKED_ACCOUNT", "Values": [ "your list of up to 10 account IDs" ] } } `
-
+      `{ "Dimensions": { "Key": "LINKED_ACCOUNT", "Values": [ "your list of
+    up to 10 account IDs" ] } } `
     - To track cost allocation tags, set this field to
-      `{ "Tags": { "Key": "your tag key", "Values": [ "your list of up to 10 tag values" ] } } `
-
+      `{ "Tags": { "Key": "your tag key", "Values": [ "your list of up to 10
+    tag values" ] } } `
     - To track cost categories, set this field
-      to`{ "CostCategories": { "Key": "your cost category key", "Values": [ "your cost category value" ] } } `
+      to`{ "CostCategories": { "Key": "your cost category key", "Values": [
+    "your cost category value" ] } } `
     """
     dimensional_value_count: int | None
     """The value for evaluated dimensions."""
 
 @dataclass(kw_only=True)
 class AnomalyScore(_SerdeShape):
-    """
-    Quantifies the anomaly. The higher score means that it's more
-    anomalous.
-    """
+    """Quantifies the anomaly. The higher score means that it's more anomalous."""
 
     max_score: float | None = ...
     """The maximum score that's observed during the `AnomalyDateInterval`."""
@@ -317,7 +610,7 @@ class AnomalySubscription(_SerdeShape):
     those associated monitors. You can also configure a threshold to further
     control which anomalies are included in the notifications.
 
-    Anomalies that don't exceed the chosen threshold and therefore don't
+    Anomalies that don’t exceed the chosen threshold and therefore don’t
     trigger notifications from an anomaly subscription will still be
     available on the console and from the
     [`GetAnomalies`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetAnomalies.html)
@@ -365,7 +658,7 @@ class AnomalySubscription(_SerdeShape):
     object used to specify the anomalies that you want to generate alerts
     for. This supports dimensions and nested expressions. The supported
     dimensions are `ANOMALY_TOTAL_IMPACT_ABSOLUTE` and
-    `ANOMALY_TOTAL_IMPACT_PERCENTAGE`, corresponding to an anomaly's
+    `ANOMALY_TOTAL_IMPACT_PERCENTAGE`, corresponding to an anomaly’s
     TotalImpact and TotalImpactPercentage, respectively (see
     [Impact](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Impact.html)
     for more details). The supported nested expression types are `AND` and
@@ -378,16 +671,23 @@ class AnomalySubscription(_SerdeShape):
     The following are examples of valid ThresholdExpressions:
 
     - Absolute threshold:
-      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
-
+      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
     - Percentage threshold:
-      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
-
+      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
     - `AND` two thresholds together:
-      `{ "And": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ] }`
-
+      `{ "And": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, {
+    "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ]
+    }`
     - `OR` two thresholds together:
-      `{ "Or": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ] }`
+      `{ "Or": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, {
+    "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ]
+    }`
     """
 
 class AnomalySubscriptionDict(TypedDict, total=False):
@@ -434,7 +734,7 @@ class AnomalySubscriptionDict(TypedDict, total=False):
     object used to specify the anomalies that you want to generate alerts
     for. This supports dimensions and nested expressions. The supported
     dimensions are `ANOMALY_TOTAL_IMPACT_ABSOLUTE` and
-    `ANOMALY_TOTAL_IMPACT_PERCENTAGE`, corresponding to an anomaly's
+    `ANOMALY_TOTAL_IMPACT_PERCENTAGE`, corresponding to an anomaly’s
     TotalImpact and TotalImpactPercentage, respectively (see
     [Impact](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Impact.html)
     for more details). The supported nested expression types are `AND` and
@@ -447,16 +747,23 @@ class AnomalySubscriptionDict(TypedDict, total=False):
     The following are examples of valid ThresholdExpressions:
 
     - Absolute threshold:
-      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
-
+      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
     - Percentage threshold:
-      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
-
+      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
     - `AND` two thresholds together:
-      `{ "And": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ] }`
-
+      `{ "And": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, {
+    "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ]
+    }`
     - `OR` two thresholds together:
-      `{ "Or": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ] }`
+      `{ "Or": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, {
+    "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ]
+    }`
     """
 
 class AnomalySubscriptionFrequency(UnknownEnumMixin, StrEnum):
@@ -471,10 +778,10 @@ class ApproximationDimension(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class BackfillLimitExceededException(ServiceError, _SerdeShape):
     """
-    The error that's returned when a backfill request is already in
-    progress or was made less than 24 hours ago. Wait until the current
-    request finishes and 24 hours have passed since your last request, then
-    try again.
+    The error that's returned when a backfill request is already in progress
+    or was made less than 24 hours ago. Wait until the current request
+    finishes and 24 hours have passed since your last request, then try
+    again.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -674,14 +981,10 @@ class CostAndUsageComparison(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -689,8 +992,7 @@ class CostAndUsageComparison(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -699,10 +1001,9 @@ class CostAndUsageComparison(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -711,37 +1012,43 @@ class CostAndUsageComparison(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -898,13 +1205,13 @@ class CostCategoryResourceAssociation(_SerdeShape):
     """
     The unique identifier for an associated resource. For benefit level
     sharing, the ARN is
-    `arn:aws:billing::``<accountid>`{=html}`:benefitlevelsharing/``<ri|sp>`{=html}`/``<benefitid>`{=html}`/``<prioritized|restricted>`{=html}
+    `arn:aws:billing::<accountId>:benefitlevelsharing/<ri|sp>/<benefitId>/<prioritized|restricted>`
     or
-    `arn:aws:billing::``<payeraccountid>`{=html}`:benefitlevelsharing/credit/``<creditid>`{=html}.
-    For a Reserved Instance, `<accountid>`{=html} is the management account.
-    For a Savings Plan, it's the account that owns the Savings Plan. For
-    benefit group sharing, the ARN is
-    `arn:aws:billing::``<payeraccountid>`{=html}`:benefitgroupsharing/``<risp|credit>`{=html}`/``<payeraccountid>`{=html}.
+    `arn:aws:billing::<payerAccountId>:benefitlevelsharing/credit/<creditId>`.
+    For a Reserved Instance, `<accountId>` is the management account. For a
+    Savings Plan, it's the account that owns the Savings Plan. For benefit
+    group sharing, the ARN is
+    `arn:aws:billing::<payerAccountId>:benefitgroupsharing/<risp|credit>/<payerAccountId>`.
     """
     cost_category_name: str | None = ...
     """The unique name of the cost category."""
@@ -963,8 +1270,8 @@ class CostCategoryRule(_SerdeShape):
 
     `RECORD_TYPE` is a dimension used for Cost Explorer APIs, and is also
     supported for cost category expressions. This dimension uses different
-    terms, depending on whether you're using the console or API/JSON
-    editor. For a detailed comparison, see [Term
+    terms, depending on whether you're using the console or API/JSON editor.
+    For a detailed comparison, see [Term
     Comparisons](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-terms)
     in the *Billing and Cost Management User Guide*.
     """
@@ -1032,8 +1339,8 @@ class CostCategoryRuleDict(TypedDict, total=False):
 
     `RECORD_TYPE` is a dimension used for Cost Explorer APIs, and is also
     supported for cost category expressions. This dimension uses different
-    terms, depending on whether you're using the console or API/JSON
-    editor. For a detailed comparison, see [Term
+    terms, depending on whether you're using the console or API/JSON editor.
+    For a detailed comparison, see [Term
     Comparisons](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-terms)
     in the *Billing and Cost Management User Guide*.
     """
@@ -1081,8 +1388,8 @@ class CostCategorySplitChargeRule(_SerdeShape):
 
     source: str
     """
-    The cost category value that you want to split. That value can't be
-    used as a source or a target in other split charge rules. To indicate
+    The cost category value that you want to split. That value can't be used
+    as a source or a target in other split charge rules. To indicate
     uncategorized costs, you can use an empty string as the source.
     """
     targets: list[str]
@@ -1095,13 +1402,13 @@ class CostCategorySplitChargeRule(_SerdeShape):
     The method that's used to define how to split your source costs across
     your targets.
 
-    `Proportional` -- Allocates charges across your targets based on the
+    `Proportional` – Allocates charges across your targets based on the
     proportional weighted cost of each target.
 
-    `Fixed` -- Allocates charges across your targets based on your defined
+    `Fixed` – Allocates charges across your targets based on your defined
     allocation percentage.
 
-    `Even` -- Allocates costs evenly across all targets.
+    `Even` – Allocates costs evenly across all targets.
     """
     parameters: list[CostCategorySplitChargeRuleParameter] | None = ...
     """
@@ -1119,8 +1426,8 @@ class CostCategorySplitChargeRuleDict(TypedDict, total=False):
 
     source: Required[str]
     """
-    The cost category value that you want to split. That value can't be
-    used as a source or a target in other split charge rules. To indicate
+    The cost category value that you want to split. That value can't be used
+    as a source or a target in other split charge rules. To indicate
     uncategorized costs, you can use an empty string as the source.
     """
     targets: Required[Sequence[str]]
@@ -1133,13 +1440,13 @@ class CostCategorySplitChargeRuleDict(TypedDict, total=False):
     The method that's used to define how to split your source costs across
     your targets.
 
-    `Proportional` -- Allocates charges across your targets based on the
+    `Proportional` – Allocates charges across your targets based on the
     proportional weighted cost of each target.
 
-    `Fixed` -- Allocates charges across your targets based on your defined
+    `Fixed` – Allocates charges across your targets based on your defined
     allocation percentage.
 
-    `Even` -- Allocates costs evenly across all targets.
+    `Even` – Allocates costs evenly across all targets.
     """
     parameters: (
         Sequence[
@@ -1228,9 +1535,7 @@ class CostCategoryValues(_SerdeShape):
     supports the following values:
 
     - `EQUALS` - Matches values exactly.
-
     - `ABSENT` - Matches costs that don't have a value for the key.
-
     - `CASE_SENSITIVE` - Matches values with case sensitivity.
 
     The default values for `MatchOptions` are `EQUALS` and `CASE_SENSITIVE`.
@@ -1251,9 +1556,7 @@ class CostCategoryValuesDict(TypedDict, total=False):
     supports the following values:
 
     - `EQUALS` - Matches values exactly.
-
     - `ABSENT` - Matches costs that don't have a value for the key.
-
     - `CASE_SENSITIVE` - Matches values with case sensitivity.
 
     The default values for `MatchOptions` are `EQUALS` and `CASE_SENSITIVE`.
@@ -1282,14 +1585,10 @@ class CostComparisonDriver(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -1297,8 +1596,7 @@ class CostComparisonDriver(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -1307,10 +1605,9 @@ class CostComparisonDriver(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -1319,37 +1616,43 @@ class CostComparisonDriver(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -1403,8 +1706,8 @@ class Coverage(_SerdeShape):
     """
     coverage_cost: CoverageCost | None = ...
     """
-    The cost of the On-Demand Instance usage that reservations didn't
-    cover, at public On-Demand rates.
+    The cost of the On-Demand Instance usage that reservations didn't cover,
+    at public On-Demand rates.
     """
 
 @dataclass(kw_only=True)
@@ -1420,10 +1723,7 @@ class CoverageByTime(_SerdeShape):
 
 @dataclass(kw_only=True)
 class CoverageCost(_SerdeShape):
-    """
-    The cost of the On-Demand Instance usage that reservations didn't
-    cover.
-    """
+    """The cost of the On-Demand Instance usage that reservations didn't cover."""
 
     on_demand_cost: str | None = ...
     """
@@ -1488,9 +1788,9 @@ class CreateAnomalyMonitorInput(_SerdeShape):
     resource_tags: list[ResourceTag] | None = ...
     """
     An optional list of tags to associate with the specified
-    [`AnomalyMonitor`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalyMonitor.html)
-    . You can use resource tags to control access to your `monitor` using
-    IAM policies.
+    [`AnomalyMonitor`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalyMonitor.html).
+    You can use resource tags to control access to your `monitor` using IAM
+    policies.
 
     Each tag consists of a key and a value, and each key must be unique for
     the resource. The following restrictions apply to resource tags:
@@ -1498,19 +1798,13 @@ class CreateAnomalyMonitorInput(_SerdeShape):
     - Although the maximum number of array members is 200, you can assign a
       maximum of 50 user-tags to one resource. The remaining are reserved
       for Amazon Web Services use
-
     - The maximum length of a key is 128 characters
-
     - The maximum length of a value is 256 characters
-
     - Keys and values can only contain alphanumeric characters, spaces, and
       any of the following: `_.:/=+@-`
-
     - Keys and values are case sensitive
-
     - Keys and values are trimmed for any leading or trailing whitespaces
-
-    - Don't use `aws:` as a prefix for your keys. This prefix is reserved
+    - Don’t use `aws:` as a prefix for your keys. This prefix is reserved
       for Amazon Web Services use
     """
 
@@ -1522,9 +1816,9 @@ class CreateAnomalyMonitorInputDict(TypedDict, total=False):
     resource_tags: Sequence[ResourceTag | ResourceTagDict] | None
     """
     An optional list of tags to associate with the specified
-    [`AnomalyMonitor`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalyMonitor.html)
-    . You can use resource tags to control access to your `monitor` using
-    IAM policies.
+    [`AnomalyMonitor`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalyMonitor.html).
+    You can use resource tags to control access to your `monitor` using IAM
+    policies.
 
     Each tag consists of a key and a value, and each key must be unique for
     the resource. The following restrictions apply to resource tags:
@@ -1532,19 +1826,13 @@ class CreateAnomalyMonitorInputDict(TypedDict, total=False):
     - Although the maximum number of array members is 200, you can assign a
       maximum of 50 user-tags to one resource. The remaining are reserved
       for Amazon Web Services use
-
     - The maximum length of a key is 128 characters
-
     - The maximum length of a value is 256 characters
-
     - Keys and values can only contain alphanumeric characters, spaces, and
       any of the following: `_.:/=+@-`
-
     - Keys and values are case sensitive
-
     - Keys and values are trimmed for any leading or trailing whitespaces
-
-    - Don't use `aws:` as a prefix for your keys. This prefix is reserved
+    - Don’t use `aws:` as a prefix for your keys. This prefix is reserved
       for Amazon Web Services use
     """
 
@@ -1574,9 +1862,9 @@ class CreateAnomalySubscriptionInput(_SerdeShape):
     resource_tags: list[ResourceTag] | None = ...
     """
     An optional list of tags to associate with the specified
-    [`AnomalySubscription`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html)
-    . You can use resource tags to control access to your `subscription`
-    using IAM policies.
+    [`AnomalySubscription`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html).
+    You can use resource tags to control access to your `subscription` using
+    IAM policies.
 
     Each tag consists of a key and a value, and each key must be unique for
     the resource. The following restrictions apply to resource tags:
@@ -1584,19 +1872,13 @@ class CreateAnomalySubscriptionInput(_SerdeShape):
     - Although the maximum number of array members is 200, you can assign a
       maximum of 50 user-tags to one resource. The remaining are reserved
       for Amazon Web Services use
-
     - The maximum length of a key is 128 characters
-
     - The maximum length of a value is 256 characters
-
     - Keys and values can only contain alphanumeric characters, spaces, and
       any of the following: `_.:/=+@-`
-
     - Keys and values are case sensitive
-
     - Keys and values are trimmed for any leading or trailing whitespaces
-
-    - Don't use `aws:` as a prefix for your keys. This prefix is reserved
+    - Don’t use `aws:` as a prefix for your keys. This prefix is reserved
       for Amazon Web Services use
     """
 
@@ -1608,9 +1890,9 @@ class CreateAnomalySubscriptionInputDict(TypedDict, total=False):
     resource_tags: Sequence[ResourceTag | ResourceTagDict] | None
     """
     An optional list of tags to associate with the specified
-    [`AnomalySubscription`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html)
-    . You can use resource tags to control access to your `subscription`
-    using IAM policies.
+    [`AnomalySubscription`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html).
+    You can use resource tags to control access to your `subscription` using
+    IAM policies.
 
     Each tag consists of a key and a value, and each key must be unique for
     the resource. The following restrictions apply to resource tags:
@@ -1618,19 +1900,13 @@ class CreateAnomalySubscriptionInputDict(TypedDict, total=False):
     - Although the maximum number of array members is 200, you can assign a
       maximum of 50 user-tags to one resource. The remaining are reserved
       for Amazon Web Services use
-
     - The maximum length of a key is 128 characters
-
     - The maximum length of a value is 256 characters
-
     - Keys and values can only contain alphanumeric characters, spaces, and
       any of the following: `_.:/=+@-`
-
     - Keys and values are case sensitive
-
     - Keys and values are trimmed for any leading or trailing whitespaces
-
-    - Don't use `aws:` as a prefix for your keys. This prefix is reserved
+    - Don’t use `aws:` as a prefix for your keys. This prefix is reserved
       for Amazon Web Services use
     """
 
@@ -1656,9 +1932,9 @@ class CreateCostCategoryDefinitionInput(_SerdeShape):
     """The unique name of the cost category."""
     effective_start: str | None = ...
     """
-    The cost category's effective start date. It can only be a billing
-    start date (first day of the month). If the date isn't provided, it's
-    the first day of the current month. Dates can't be before the previous
+    The cost category's effective start date. It can only be a billing start
+    date (first day of the month). If the date isn't provided, it's the
+    first day of the current month. Dates can't be before the previous
     twelve months, or in the future.
     """
     rule_version: str | None = ...
@@ -1679,8 +1955,8 @@ class CreateCostCategoryDefinitionInput(_SerdeShape):
     resource_tags: list[ResourceTag] | None = ...
     """
     An optional list of tags to associate with the specified
-    [`CostCategory`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategory.html)
-    . You can use resource tags to control access to your `cost category`
+    [`CostCategory`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategory.html).
+    You can use resource tags to control access to your `cost category`
     using IAM policies.
 
     Each tag consists of a key and a value, and each key must be unique for
@@ -1689,19 +1965,13 @@ class CreateCostCategoryDefinitionInput(_SerdeShape):
     - Although the maximum number of array members is 200, you can assign a
       maximum of 50 user-tags to one resource. The remaining are reserved
       for Amazon Web Services use
-
     - The maximum length of a key is 128 characters
-
     - The maximum length of a value is 256 characters
-
     - Keys and values can only contain alphanumeric characters, spaces, and
       any of the following: `_.:/=+@-`
-
     - Keys and values are case sensitive
-
     - Keys and values are trimmed for any leading or trailing whitespaces
-
-    - Don't use `aws:` as a prefix for your keys. This prefix is reserved
+    - Don’t use `aws:` as a prefix for your keys. This prefix is reserved
       for Amazon Web Services use
     """
 
@@ -1712,9 +1982,9 @@ class CreateCostCategoryDefinitionInputDict(TypedDict, total=False):
     """The unique name of the cost category."""
     effective_start: str | None
     """
-    The cost category's effective start date. It can only be a billing
-    start date (first day of the month). If the date isn't provided, it's
-    the first day of the current month. Dates can't be before the previous
+    The cost category's effective start date. It can only be a billing start
+    date (first day of the month). If the date isn't provided, it's the
+    first day of the current month. Dates can't be before the previous
     twelve months, or in the future.
     """
     rule_version: Required[str]
@@ -1737,8 +2007,8 @@ class CreateCostCategoryDefinitionInputDict(TypedDict, total=False):
     resource_tags: Sequence[ResourceTag | ResourceTagDict] | None
     """
     An optional list of tags to associate with the specified
-    [`CostCategory`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategory.html)
-    . You can use resource tags to control access to your `cost category`
+    [`CostCategory`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategory.html).
+    You can use resource tags to control access to your `cost category`
     using IAM policies.
 
     Each tag consists of a key and a value, and each key must be unique for
@@ -1747,19 +2017,13 @@ class CreateCostCategoryDefinitionInputDict(TypedDict, total=False):
     - Although the maximum number of array members is 200, you can assign a
       maximum of 50 user-tags to one resource. The remaining are reserved
       for Amazon Web Services use
-
     - The maximum length of a key is 128 characters
-
     - The maximum length of a value is 256 characters
-
     - Keys and values can only contain alphanumeric characters, spaces, and
       any of the following: `_.:/=+@-`
-
     - Keys and values are case sensitive
-
     - Keys and values are trimmed for any leading or trailing whitespaces
-
-    - Don't use `aws:` as a prefix for your keys. This prefix is reserved
+    - Don’t use `aws:` as a prefix for your keys. This prefix is reserved
       for Amazon Web Services use
     """
 
@@ -1771,8 +2035,8 @@ class CreateCostCategoryDefinitionOutput(_SerdeShape):
     """The unique identifier for your newly created cost category."""
     effective_start: str | None = ...
     """
-    The cost category's effective start date. It can only be a billing
-    start date (first day of the month).
+    The cost category's effective start date. It can only be a billing start
+    date (first day of the month).
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1809,8 +2073,8 @@ class CurrentInstance(_SerdeShape):
     """
     savings_plans_covered_hours_in_lookback_period: str | None = ...
     """
-    The number of hours during the lookback period that's covered by
-    Savings Plans.
+    The number of hours during the lookback period that's covered by Savings
+    Plans.
     """
     on_demand_hours_in_lookback_period: str | None = ...
     """
@@ -2373,14 +2637,10 @@ class Expression(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -2388,8 +2648,7 @@ class Expression(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -2398,10 +2657,9 @@ class Expression(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -2410,37 +2668,43 @@ class Expression(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -2470,8 +2734,7 @@ class Expression(_SerdeShape):
     information, see
     [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html).
     For the supported services and keys, see
-    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-    .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
     """
 
 class ExpressionDict(TypedDict, total=False):
@@ -2500,8 +2763,7 @@ class ExpressionDict(TypedDict, total=False):
     information, see
     [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html).
     For the supported services and keys, see
-    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-    .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
     """
 
 class FindingReasonCode(UnknownEnumMixin, StrEnum):
@@ -2831,19 +3093,13 @@ class GetCommitmentPurchaseAnalysisInput(_SerdeShape):
     """Dataclass for GetCommitmentPurchaseAnalysisInput structure."""
 
     analysis_id: str | None = ...
-    """
-    The analysis ID that's associated with the commitment purchase
-    analysis.
-    """
+    """The analysis ID that's associated with the commitment purchase analysis."""
 
 class GetCommitmentPurchaseAnalysisInputDict(TypedDict, total=False):
     """Dictionary form of `GetCommitmentPurchaseAnalysisInput`."""
 
     analysis_id: Required[str]
-    """
-    The analysis ID that's associated with the commitment purchase
-    analysis.
-    """
+    """The analysis ID that's associated with the commitment purchase analysis."""
 
 @dataclass(kw_only=True)
 class GetCommitmentPurchaseAnalysisOutput(_SerdeShape):
@@ -2856,10 +3112,7 @@ class GetCommitmentPurchaseAnalysisOutput(_SerdeShape):
     analysis_started_time: str
     """The start time of the analysis."""
     analysis_id: str
-    """
-    The analysis ID that's associated with the commitment purchase
-    analysis.
-    """
+    """The analysis ID that's associated with the commitment purchase analysis."""
     analysis_status: str
     """The status of the analysis."""
     error_code: str | None = ...
@@ -2925,14 +3178,10 @@ class GetCostAndUsageComparisonsInput(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -2940,8 +3189,7 @@ class GetCostAndUsageComparisonsInput(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -2950,10 +3198,9 @@ class GetCostAndUsageComparisonsInput(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -2962,37 +3209,43 @@ class GetCostAndUsageComparisonsInput(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -3056,14 +3309,10 @@ class GetCostAndUsageComparisonsInputDict(TypedDict, total=False):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -3071,8 +3320,7 @@ class GetCostAndUsageComparisonsInputDict(TypedDict, total=False):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -3081,10 +3329,9 @@ class GetCostAndUsageComparisonsInputDict(TypedDict, total=False):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -3093,37 +3340,43 @@ class GetCostAndUsageComparisonsInputDict(TypedDict, total=False):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -3213,7 +3466,7 @@ class GetCostAndUsageInput(_SerdeShape):
     metrics: list[str] | None = ...
     """
     Which metrics are returned in the query. For more information about
-    blended and unblended rates, see [Why does the \"blended\" annotation
+    blended and unblended rates, see [Why does the "blended" annotation
     appear on some line items in my
     bill?](http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/).
 
@@ -3237,11 +3490,11 @@ class GetCostAndUsageInput(_SerdeShape):
 
     Note:
         If you return the `UsageQuantity` metric, the service aggregates all
-        usage numbers without taking into account the units. For example, if you
-        aggregate `usageQuantity` across all of Amazon EC2, the results aren't
-        meaningful because Amazon EC2 compute hours and data transfer are
-        measured in different units (for example, hours and GB). To get more
-        meaningful `UsageQuantity` metrics, filter by `UsageType` or
+        usage numbers without taking into account the units. For example, if
+        you aggregate `usageQuantity` across all of Amazon EC2, the results
+        aren't meaningful because Amazon EC2 compute hours and data transfer
+        are measured in different units (for example, hours and GB). To get
+        more meaningful `UsageQuantity` metrics, filter by `UsageType` or
         `UsageTypeGroups`.
 
     `Metrics` is required for `GetCostAndUsage` requests.
@@ -3260,12 +3513,10 @@ class GetCostAndUsageInput(_SerdeShape):
     In requests that filter on an AI usage type group, the `DIMENSION` type
     also accepts the following values:
 
-    - IAM_PRINCIPAL -- The IAM principal that made your AI requests.
-
-    - IDENTITY_CENTER_GROUP -- The IAM Identity Center group ID on your AI
+    - IAM_PRINCIPAL – The IAM principal that made your AI requests.
+    - IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI
       usage.
-
-    - IDENTITY_CENTER_USER -- The IAM Identity Center user ID on your AI
+    - IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI
       usage.
 
     These requests support only one group. For more information about these
@@ -3352,7 +3603,7 @@ class GetCostAndUsageInputDict(TypedDict, total=False):
     metrics: Required[Sequence[str]]
     """
     Which metrics are returned in the query. For more information about
-    blended and unblended rates, see [Why does the \"blended\" annotation
+    blended and unblended rates, see [Why does the "blended" annotation
     appear on some line items in my
     bill?](http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/).
 
@@ -3376,11 +3627,11 @@ class GetCostAndUsageInputDict(TypedDict, total=False):
 
     Note:
         If you return the `UsageQuantity` metric, the service aggregates all
-        usage numbers without taking into account the units. For example, if you
-        aggregate `usageQuantity` across all of Amazon EC2, the results aren't
-        meaningful because Amazon EC2 compute hours and data transfer are
-        measured in different units (for example, hours and GB). To get more
-        meaningful `UsageQuantity` metrics, filter by `UsageType` or
+        usage numbers without taking into account the units. For example, if
+        you aggregate `usageQuantity` across all of Amazon EC2, the results
+        aren't meaningful because Amazon EC2 compute hours and data transfer
+        are measured in different units (for example, hours and GB). To get
+        more meaningful `UsageQuantity` metrics, filter by `UsageType` or
         `UsageTypeGroups`.
 
     `Metrics` is required for `GetCostAndUsage` requests.
@@ -3399,12 +3650,10 @@ class GetCostAndUsageInputDict(TypedDict, total=False):
     In requests that filter on an AI usage type group, the `DIMENSION` type
     also accepts the following values:
 
-    - IAM_PRINCIPAL -- The IAM principal that made your AI requests.
-
-    - IDENTITY_CENTER_GROUP -- The IAM Identity Center group ID on your AI
+    - IAM_PRINCIPAL – The IAM principal that made your AI requests.
+    - IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI
       usage.
-
-    - IDENTITY_CENTER_USER -- The IAM Identity Center user ID on your AI
+    - IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI
       usage.
 
     These requests support only one group. For more information about these
@@ -3522,7 +3771,7 @@ class GetCostAndUsageWithResourcesInput(_SerdeShape):
     metrics: list[str] | None = ...
     """
     Which metrics are returned in the query. For more information about
-    blended and unblended rates, see [Why does the \"blended\" annotation
+    blended and unblended rates, see [Why does the "blended" annotation
     appear on some line items in my
     bill?](http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/).
 
@@ -3538,11 +3787,11 @@ class GetCostAndUsageWithResourcesInput(_SerdeShape):
 
     Note:
         If you return the `UsageQuantity` metric, the service aggregates all
-        usage numbers without taking the units into account. For example, if you
-        aggregate `usageQuantity` across all of Amazon EC2, the results aren't
-        meaningful because Amazon EC2 compute hours and data transfer are
-        measured in different units (for example, hour or GB). To get more
-        meaningful `UsageQuantity` metrics, filter by `UsageType` or
+        usage numbers without taking the units into account. For example, if
+        you aggregate `usageQuantity` across all of Amazon EC2, the results
+        aren't meaningful because Amazon EC2 compute hours and data transfer
+        are measured in different units (for example, hour or GB). To get
+        more meaningful `UsageQuantity` metrics, filter by `UsageType` or
         `UsageTypeGroups`.
 
     `Metrics` is required for `GetCostAndUsageWithResources` requests.
@@ -3554,8 +3803,8 @@ class GetCostAndUsageWithResourcesInput(_SerdeShape):
 
     `PRODUCT_ATTRIBUTE` groups work the same way as in
     [GetCostAndUsage](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html).
-    A `PRODUCT_ATTRIBUTE` group or a `ProductAttributes` filter doesn't
-    meet the requirement to group by or filter by a `ResourceId`.
+    A `PRODUCT_ATTRIBUTE` group or a `ProductAttributes` filter doesn't meet
+    the requirement to group by or filter by a `ResourceId`.
     """
     billing_view_arn: str | None = ...
     """
@@ -3620,7 +3869,7 @@ class GetCostAndUsageWithResourcesInputDict(TypedDict, total=False):
     metrics: Sequence[str] | None
     """
     Which metrics are returned in the query. For more information about
-    blended and unblended rates, see [Why does the \"blended\" annotation
+    blended and unblended rates, see [Why does the "blended" annotation
     appear on some line items in my
     bill?](http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/).
 
@@ -3636,11 +3885,11 @@ class GetCostAndUsageWithResourcesInputDict(TypedDict, total=False):
 
     Note:
         If you return the `UsageQuantity` metric, the service aggregates all
-        usage numbers without taking the units into account. For example, if you
-        aggregate `usageQuantity` across all of Amazon EC2, the results aren't
-        meaningful because Amazon EC2 compute hours and data transfer are
-        measured in different units (for example, hour or GB). To get more
-        meaningful `UsageQuantity` metrics, filter by `UsageType` or
+        usage numbers without taking the units into account. For example, if
+        you aggregate `usageQuantity` across all of Amazon EC2, the results
+        aren't meaningful because Amazon EC2 compute hours and data transfer
+        are measured in different units (for example, hour or GB). To get
+        more meaningful `UsageQuantity` metrics, filter by `UsageType` or
         `UsageTypeGroups`.
 
     `Metrics` is required for `GetCostAndUsageWithResources` requests.
@@ -3652,8 +3901,8 @@ class GetCostAndUsageWithResourcesInputDict(TypedDict, total=False):
 
     `PRODUCT_ATTRIBUTE` groups work the same way as in
     [GetCostAndUsage](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html).
-    A `PRODUCT_ATTRIBUTE` group or a `ProductAttributes` filter doesn't
-    meet the requirement to group by or filter by a `ResourceId`.
+    A `PRODUCT_ATTRIBUTE` group or a `ProductAttributes` filter doesn't meet
+    the requirement to group by or filter by a `ResourceId`.
     """
     billing_view_arn: str | None
     """
@@ -3734,14 +3983,10 @@ class GetCostCategoriesInput(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -3749,8 +3994,7 @@ class GetCostCategoriesInput(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -3759,10 +4003,9 @@ class GetCostCategoriesInput(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -3771,37 +4014,43 @@ class GetCostCategoriesInput(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -3815,27 +4064,16 @@ class GetCostCategoriesInput(_SerdeShape):
     supported:
 
     - `BlendedCost`
-
     - `UnblendedCost`
-
     - `AmortizedCost`
-
     - `NetAmortizedCost`
-
     - `NetUnblendedCost`
-
     - `UsageQuantity`
-
     - `NormalizedUsageAmount`
-
     - `BilledCost`
-
     - `ContractedCost`
-
     - `ListCost`
-
     - `PublicEquivalentBilledCost`
-
     - `PublicOnDemandCost`
 
     The supported key values for the `SortOrder` value are `ASCENDING` and
@@ -3905,14 +4143,10 @@ class GetCostCategoriesInputDict(TypedDict, total=False):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -3920,8 +4154,7 @@ class GetCostCategoriesInputDict(TypedDict, total=False):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -3930,10 +4163,9 @@ class GetCostCategoriesInputDict(TypedDict, total=False):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -3942,37 +4174,43 @@ class GetCostCategoriesInputDict(TypedDict, total=False):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -3986,27 +4224,16 @@ class GetCostCategoriesInputDict(TypedDict, total=False):
     supported:
 
     - `BlendedCost`
-
     - `UnblendedCost`
-
     - `AmortizedCost`
-
     - `NetAmortizedCost`
-
     - `NetUnblendedCost`
-
     - `UsageQuantity`
-
     - `NormalizedUsageAmount`
-
     - `BilledCost`
-
     - `ContractedCost`
-
     - `ListCost`
-
     - `PublicEquivalentBilledCost`
-
     - `PublicOnDemandCost`
 
     The supported key values for the `SortOrder` value are `ASCENDING` and
@@ -4131,14 +4358,10 @@ class GetCostComparisonDriversInput(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -4146,8 +4369,7 @@ class GetCostComparisonDriversInput(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -4156,10 +4378,9 @@ class GetCostComparisonDriversInput(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -4168,37 +4389,43 @@ class GetCostComparisonDriversInput(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -4263,14 +4490,10 @@ class GetCostComparisonDriversInputDict(TypedDict, total=False):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -4278,8 +4501,7 @@ class GetCostComparisonDriversInputDict(TypedDict, total=False):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -4288,10 +4510,9 @@ class GetCostComparisonDriversInputDict(TypedDict, total=False):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -4300,37 +4521,43 @@ class GetCostComparisonDriversInputDict(TypedDict, total=False):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -4381,19 +4608,15 @@ class GetCostForecastInput(_SerdeShape):
     """
     Which metric Cost Explorer uses to create your forecast. For more
     information about blended and unblended rates, see [Why does the
-    \"blended\" annotation appear on some line items in my
+    "blended" annotation appear on some line items in my
     bill?](http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/).
 
     Valid values for a `GetCostForecast` call are the following:
 
     - AMORTIZED_COST
-
     - BLENDED_COST
-
     - NET_AMORTIZED_COST
-
     - NET_UNBLENDED_COST
-
     - UNBLENDED_COST
     """
     granularity: str | None = ...
@@ -4410,47 +4633,26 @@ class GetCostForecastInput(_SerdeShape):
     `GetCostForecast` API supports filtering by the following dimensions:
 
     - `AZ`
-
     - `INSTANCE_TYPE`
-
     - `LINKED_ACCOUNT`
-
     - `OPERATION`
-
     - `PURCHASE_TYPE`
-
     - `REGION`
-
     - `SERVICE`
-
     - `USAGE_TYPE`
-
     - `USAGE_TYPE_GROUP`
-
     - `RECORD_TYPE`
-
     - `OPERATING_SYSTEM`
-
     - `TENANCY`
-
     - `SCOPE`
-
     - `PLATFORM`
-
     - `SUBSCRIPTION_ID`
-
     - `LEGAL_ENTITY_NAME`
-
     - `DEPLOYMENT_OPTION`
-
     - `DATABASE_ENGINE`
-
     - `INSTANCE_TYPE_FAMILY`
-
     - `BILLING_ENTITY`
-
     - `RESERVATION_ID`
-
     - `SAVINGS_PLAN_ARN`
     """
     billing_view_arn: str | None = ...
@@ -4484,19 +4686,15 @@ class GetCostForecastInputDict(TypedDict, total=False):
     """
     Which metric Cost Explorer uses to create your forecast. For more
     information about blended and unblended rates, see [Why does the
-    \"blended\" annotation appear on some line items in my
+    "blended" annotation appear on some line items in my
     bill?](http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/).
 
     Valid values for a `GetCostForecast` call are the following:
 
     - AMORTIZED_COST
-
     - BLENDED_COST
-
     - NET_AMORTIZED_COST
-
     - NET_UNBLENDED_COST
-
     - UNBLENDED_COST
     """
     granularity: Required[str]
@@ -4513,47 +4711,26 @@ class GetCostForecastInputDict(TypedDict, total=False):
     `GetCostForecast` API supports filtering by the following dimensions:
 
     - `AZ`
-
     - `INSTANCE_TYPE`
-
     - `LINKED_ACCOUNT`
-
     - `OPERATION`
-
     - `PURCHASE_TYPE`
-
     - `REGION`
-
     - `SERVICE`
-
     - `USAGE_TYPE`
-
     - `USAGE_TYPE_GROUP`
-
     - `RECORD_TYPE`
-
     - `OPERATING_SYSTEM`
-
     - `TENANCY`
-
     - `SCOPE`
-
     - `PLATFORM`
-
     - `SUBSCRIPTION_ID`
-
     - `LEGAL_ENTITY_NAME`
-
     - `DEPLOYMENT_OPTION`
-
     - `DATABASE_ENGINE`
-
     - `INSTANCE_TYPE_FAMILY`
-
     - `BILLING_ENTITY`
-
     - `RESERVATION_ID`
-
     - `SAVINGS_PLAN_ARN`
     """
     billing_view_arn: str | None
@@ -4662,13 +4839,13 @@ class GetDimensionValuesInput(_SerdeShape):
     - BILLING_ENTITY - The Amazon Web Services seller that your account is
       with. Possible values are the following:
 
-      \\- Amazon Web Services(Amazon Web Services): The entity that sells
+      - Amazon Web Services(Amazon Web Services): The entity that sells
       Amazon Web Services services.
 
-      \\- AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity
+      - AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity
       that's an acting reseller for Amazon Web Services services in India.
 
-      \\- Amazon Web Services Marketplace: The entity that supports the sale
+      - Amazon Web Services Marketplace: The entity that supports the sale
       of solutions that are built on Amazon Web Services by third-party
       software providers.
 
@@ -4734,7 +4911,7 @@ class GetDimensionValuesInput(_SerdeShape):
       attribute. Examples include GB and Hrs.
 
     - USAGE_TYPE_GROUP - The grouping of common usage types. An example is
-      Amazon EC2: CloudWatch -- Alarms. The response for this operation
+      Amazon EC2: CloudWatch – Alarms. The response for this operation
       includes a unit attribute.
 
     - REGION - The Amazon Web Services Region.
@@ -4747,15 +4924,15 @@ class GetDimensionValuesInput(_SerdeShape):
       opt-in feature that is available for the last 14 days, for the
       services that you opt in to in Cost Management Console preferences.
 
-    - IAM_PRINCIPAL -- The IAM principal that made your AI requests. Cost
+    - IAM_PRINCIPAL – The IAM principal that made your AI requests. Cost
       Explorer removes the session name from an assumed role, and keeps it
       for an IAM Identity Center session.
 
-    - IDENTITY_CENTER_GROUP -- The IAM Identity Center group ID on your AI
+    - IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI
       usage. Your usage counts under every group that its IAM Identity
       Center user belongs to.
 
-    - IDENTITY_CENTER_USER -- The IAM Identity Center user ID on your AI
+    - IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI
       usage.
 
     Dimension values are case-sensitive and must match exactly when you use
@@ -4766,31 +4943,23 @@ class GetDimensionValuesInput(_SerdeShape):
     dimensions for searching:
 
     - AZ - The Availability Zone. An example is `us-east-1a`.
-
     - INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
       `m4.xlarge`.
-
     - INSTANCE_TYPE_FAMILY - The family of the instance type. An example is
       `m5`.
-
     - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
       `name` attribute contains the full name of the member account.
-
     - PLATFORM - The platform of the reservation. For Amazon EC2, examples
       are `Linux/UNIX`, `Windows`, and `Red Hat Enterprise Linux`. For
       Amazon Relational Database Service and Amazon ElastiCache, the value
       is the engine, such as `MySQL` or `Redis`. These values can differ
       from the `COST_AND_USAGE` values, for example `Windows` instead of
       `Windows (Amazon VPC)`.
-
     - REGION - The Amazon Web Services Region.
-
     - SCOPE (Utilization only) - The scope of a Reserved Instance (RI).
       Values are `Region` and `Availability Zone`.
-
     - SERVICE - The Amazon Web Services service of the reservation, such as
       Amazon Relational Database Service.
-
     - TENANCY - The tenancy of the reservation. Values are `Shared` and
       `Dedicated`.
 
@@ -4800,17 +4969,12 @@ class GetDimensionValuesInput(_SerdeShape):
     - SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are
       `ComputeSavingsPlans`, `EC2InstanceSavingsPlans`,
       `SageMakerSavingsPlans`, and `DatabaseSavingsPlans`.
-
     - PAYMENT_OPTION - The payment option for the given Savings Plans (for
       example, All Upfront)
-
     - REGION - The Amazon Web Services Region.
-
     - INSTANCE_TYPE_FAMILY - The family of instances (For example, `m5`)
-
     - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
       `name` attribute contains the full name of the member account.
-
     - SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.
     """
     filter: Expression | None = ...
@@ -4825,10 +4989,8 @@ class GetDimensionValuesInput(_SerdeShape):
     - `COST_AND_USAGE` without `SortBy`: a single `Dimensions`, `Tags`, or
       `CostCategories` expression, or one `And` of such expressions. `Or`,
       `Not`, and an `And` inside another `And` aren't supported.
-
     - `COST_AND_USAGE` with `SortBy`: `And`, `Or`, and `Not` are supported,
       nested up to four levels.
-
     - `RESERVATIONS` and `SAVINGS_PLANS`: a single `Dimensions` expression,
       a `Not` expression that contains one `Dimensions` expression, or one
       `And` of such expressions. Each dimension can appear only once. `Or`,
@@ -4845,27 +5007,16 @@ class GetDimensionValuesInput(_SerdeShape):
     supported:
 
     - `BlendedCost`
-
     - `UnblendedCost`
-
     - `AmortizedCost`
-
     - `NetAmortizedCost`
-
     - `NetUnblendedCost`
-
     - `UsageQuantity`
-
     - `NormalizedUsageAmount`
-
     - `BilledCost`
-
     - `ContractedCost`
-
     - `ListCost`
-
     - `PublicEquivalentBilledCost`
-
     - `PublicOnDemandCost`
 
     The supported values for the `SortOrder` key are `ASCENDING` or
@@ -4887,10 +5038,10 @@ class GetDimensionValuesInput(_SerdeShape):
     max_results: int | None = ...
     """
     The maximum number of objects that are returned for this request. If
-    MaxResults isn't specified with SortBy, the request returns 1000
-    results as the default value for this parameter. This field takes effect
-    only when you specify SortBy in the request. If you don't specify
-    SortBy, Cost Explorer ignores MaxResults.
+    MaxResults isn't specified with SortBy, the request returns 1000 results
+    as the default value for this parameter. This field takes effect only
+    when you specify SortBy in the request. If you don't specify SortBy,
+    Cost Explorer ignores MaxResults.
 
     For `GetDimensionValues`, MaxResults has an upper limit of 1000.
     """
@@ -4969,13 +5120,13 @@ class GetDimensionValuesInputDict(TypedDict, total=False):
     - BILLING_ENTITY - The Amazon Web Services seller that your account is
       with. Possible values are the following:
 
-      \\- Amazon Web Services(Amazon Web Services): The entity that sells
+      - Amazon Web Services(Amazon Web Services): The entity that sells
       Amazon Web Services services.
 
-      \\- AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity
+      - AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity
       that's an acting reseller for Amazon Web Services services in India.
 
-      \\- Amazon Web Services Marketplace: The entity that supports the sale
+      - Amazon Web Services Marketplace: The entity that supports the sale
       of solutions that are built on Amazon Web Services by third-party
       software providers.
 
@@ -5041,7 +5192,7 @@ class GetDimensionValuesInputDict(TypedDict, total=False):
       attribute. Examples include GB and Hrs.
 
     - USAGE_TYPE_GROUP - The grouping of common usage types. An example is
-      Amazon EC2: CloudWatch -- Alarms. The response for this operation
+      Amazon EC2: CloudWatch – Alarms. The response for this operation
       includes a unit attribute.
 
     - REGION - The Amazon Web Services Region.
@@ -5054,15 +5205,15 @@ class GetDimensionValuesInputDict(TypedDict, total=False):
       opt-in feature that is available for the last 14 days, for the
       services that you opt in to in Cost Management Console preferences.
 
-    - IAM_PRINCIPAL -- The IAM principal that made your AI requests. Cost
+    - IAM_PRINCIPAL – The IAM principal that made your AI requests. Cost
       Explorer removes the session name from an assumed role, and keeps it
       for an IAM Identity Center session.
 
-    - IDENTITY_CENTER_GROUP -- The IAM Identity Center group ID on your AI
+    - IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI
       usage. Your usage counts under every group that its IAM Identity
       Center user belongs to.
 
-    - IDENTITY_CENTER_USER -- The IAM Identity Center user ID on your AI
+    - IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI
       usage.
 
     Dimension values are case-sensitive and must match exactly when you use
@@ -5073,31 +5224,23 @@ class GetDimensionValuesInputDict(TypedDict, total=False):
     dimensions for searching:
 
     - AZ - The Availability Zone. An example is `us-east-1a`.
-
     - INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
       `m4.xlarge`.
-
     - INSTANCE_TYPE_FAMILY - The family of the instance type. An example is
       `m5`.
-
     - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
       `name` attribute contains the full name of the member account.
-
     - PLATFORM - The platform of the reservation. For Amazon EC2, examples
       are `Linux/UNIX`, `Windows`, and `Red Hat Enterprise Linux`. For
       Amazon Relational Database Service and Amazon ElastiCache, the value
       is the engine, such as `MySQL` or `Redis`. These values can differ
       from the `COST_AND_USAGE` values, for example `Windows` instead of
       `Windows (Amazon VPC)`.
-
     - REGION - The Amazon Web Services Region.
-
     - SCOPE (Utilization only) - The scope of a Reserved Instance (RI).
       Values are `Region` and `Availability Zone`.
-
     - SERVICE - The Amazon Web Services service of the reservation, such as
       Amazon Relational Database Service.
-
     - TENANCY - The tenancy of the reservation. Values are `Shared` and
       `Dedicated`.
 
@@ -5107,17 +5250,12 @@ class GetDimensionValuesInputDict(TypedDict, total=False):
     - SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are
       `ComputeSavingsPlans`, `EC2InstanceSavingsPlans`,
       `SageMakerSavingsPlans`, and `DatabaseSavingsPlans`.
-
     - PAYMENT_OPTION - The payment option for the given Savings Plans (for
       example, All Upfront)
-
     - REGION - The Amazon Web Services Region.
-
     - INSTANCE_TYPE_FAMILY - The family of instances (For example, `m5`)
-
     - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
       `name` attribute contains the full name of the member account.
-
     - SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.
     """
     filter: Expression | ExpressionDict | None
@@ -5132,10 +5270,8 @@ class GetDimensionValuesInputDict(TypedDict, total=False):
     - `COST_AND_USAGE` without `SortBy`: a single `Dimensions`, `Tags`, or
       `CostCategories` expression, or one `And` of such expressions. `Or`,
       `Not`, and an `And` inside another `And` aren't supported.
-
     - `COST_AND_USAGE` with `SortBy`: `And`, `Or`, and `Not` are supported,
       nested up to four levels.
-
     - `RESERVATIONS` and `SAVINGS_PLANS`: a single `Dimensions` expression,
       a `Not` expression that contains one `Dimensions` expression, or one
       `And` of such expressions. Each dimension can appear only once. `Or`,
@@ -5152,27 +5288,16 @@ class GetDimensionValuesInputDict(TypedDict, total=False):
     supported:
 
     - `BlendedCost`
-
     - `UnblendedCost`
-
     - `AmortizedCost`
-
     - `NetAmortizedCost`
-
     - `NetUnblendedCost`
-
     - `UsageQuantity`
-
     - `NormalizedUsageAmount`
-
     - `BilledCost`
-
     - `ContractedCost`
-
     - `ListCost`
-
     - `PublicEquivalentBilledCost`
-
     - `PublicOnDemandCost`
 
     The supported values for the `SortOrder` key are `ASCENDING` or
@@ -5194,10 +5319,10 @@ class GetDimensionValuesInputDict(TypedDict, total=False):
     max_results: int | None
     """
     The maximum number of objects that are returned for this request. If
-    MaxResults isn't specified with SortBy, the request returns 1000
-    results as the default value for this parameter. This field takes effect
-    only when you specify SortBy in the request. If you don't specify
-    SortBy, Cost Explorer ignores MaxResults.
+    MaxResults isn't specified with SortBy, the request returns 1000 results
+    as the default value for this parameter. This field takes effect only
+    when you specify SortBy in the request. If you don't specify SortBy,
+    Cost Explorer ignores MaxResults.
 
     For `GetDimensionValues`, MaxResults has an upper limit of 1000.
     """
@@ -5221,47 +5346,34 @@ class GetDimensionValuesOutput(_SerdeShape):
     dimensions for searching:
 
     - AZ - The Availability Zone. An example is `us-east-1a`.
-
     - DATABASE_ENGINE - The Amazon Relational Database Service database
       engine. Examples are `Aurora MySQL`, `Aurora PostgreSQL`, and `MySQL`.
-
     - INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
       `m4.xlarge`.
-
     - LEGAL_ENTITY_NAME - The name of the organization that sells you Amazon
       Web Services services, such as Amazon Web Services.
-
     - LINKED_ACCOUNT - The description in the attribute map that includes
       the full name of the member account. The value field contains the
       Amazon Web Services ID of the member account.
-
     - OPERATING_SYSTEM - The operating system. Examples are `Linux/UNIX`,
       `Windows (Amazon VPC)`, and `Red Hat Enterprise Linux`.
-
     - OPERATION - The action performed. Examples include `RunInstance` and
       `CreateBucket`.
-
     - PLATFORM - The operating system or platform of the usage. Examples are
       `Linux/UNIX`, `Windows (Amazon VPC)`, and `Red Hat Enterprise Linux`.
-
     - PURCHASE_TYPE - The reservation type of the purchase to which this
       usage is related. Examples include `On Demand Instances`,
       `Standard Reserved Instances`, `Spot Instances`, and `Savings Plans`.
-
     - SERVICE - The Amazon Web Services service such as Amazon DynamoDB.
-
     - USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes.
       The response for the `GetDimensionValues` operation includes a unit
       attribute. Examples include GB and Hrs.
-
     - USAGE_TYPE_GROUP - The grouping of common usage types. An example is
-      Amazon EC2: CloudWatch -- Alarms. The response for this operation
+      Amazon EC2: CloudWatch – Alarms. The response for this operation
       includes a unit attribute.
-
     - RECORD_TYPE - The different types of charges such as RI fees, usage
       costs, tax refunds, and credits. Examples include `Usage`, `Credit`,
       `Tax`, `Recurring`, `Upfront`, and `Support`.
-
     - RESOURCE_ID - The unique identifier of the resource. ResourceId is an
       opt-in feature that is available for the last 14 days. You can opt in
       by enabling resource-level data for the services that you want in Cost
@@ -5271,31 +5383,23 @@ class GetDimensionValuesOutput(_SerdeShape):
     dimensions for searching:
 
     - AZ - The Availability Zone. An example is `us-east-1a`.
-
     - INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
       `m4.xlarge`.
-
     - INSTANCE_TYPE_FAMILY - The family of the instance type. An example is
       `m5`.
-
     - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
       `name` attribute contains the full name of the member account.
-
     - PLATFORM - The platform of the reservation. For Amazon EC2, examples
       are `Linux/UNIX`, `Windows`, and `Red Hat Enterprise Linux`. For
       Amazon Relational Database Service and Amazon ElastiCache, the value
       is the engine, such as `MySQL` or `Redis`. These values can differ
       from the `COST_AND_USAGE` values, for example `Windows` instead of
       `Windows (Amazon VPC)`.
-
     - REGION - The Amazon Web Services Region.
-
     - SCOPE (Utilization only) - The scope of a Reserved Instance (RI).
       Values are `Region` and `Availability Zone`.
-
     - SERVICE - The Amazon Web Services service of the reservation, such as
       Amazon Relational Database Service.
-
     - TENANCY - The tenancy of the reservation. Values are `Shared` and
       `Dedicated`.
 
@@ -5305,17 +5409,12 @@ class GetDimensionValuesOutput(_SerdeShape):
     - SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are
       `ComputeSavingsPlans`, `EC2InstanceSavingsPlans`,
       `SageMakerSavingsPlans`, and `DatabaseSavingsPlans`.
-
     - PAYMENT_OPTION - Payment option for the given Savings Plans (for
       example, All Upfront)
-
     - REGION - The Amazon Web Services Region.
-
     - INSTANCE_TYPE_FAMILY - The family of instances (For example, `m5`)
-
     - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
       `name` attribute contains the full name of the member account.
-
     - SAVINGS_PLAN_ARN - The unique identifier for your Savings Plan
     """
     return_size: int
@@ -5369,13 +5468,10 @@ class GetReservationCoverageInput(_SerdeShape):
     - Amazon Elastic Compute Cloud - Compute: `AZ`, `INSTANCE_TYPE`,
       `INSTANCE_TYPE_FAMILY`, `LINKED_ACCOUNT`, `PLATFORM`, `REGION`, and
       `TENANCY`
-
     - Amazon Relational Database Service: `AZ`, `DATABASE_ENGINE`,
       `DEPLOYMENT_OPTION`, `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
-
     - Amazon ElastiCache and Amazon MemoryDB: `AZ`, `CACHE_ENGINE`,
       `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
-
     - Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch
       Service: `AZ`, `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
 
@@ -5388,9 +5484,9 @@ class GetReservationCoverageInput(_SerdeShape):
     The granularity of the Amazon Web Services cost data for the
     reservation. Valid values are `MONTHLY` and `DAILY`.
 
-    If `GroupBy` is set, `Granularity` can't be set. If `Granularity`
-    isn't set, the response object doesn't include `Granularity`, either
-    `MONTHLY` or `DAILY`.
+    If `GroupBy` is set, `Granularity` can't be set. If `Granularity` isn't
+    set, the response object doesn't include `Granularity`, either `MONTHLY`
+    or `DAILY`.
 
     The `GetReservationCoverage` operation supports only `DAILY` and
     `MONTHLY` granularities.
@@ -5421,10 +5517,11 @@ class GetReservationCoverageInput(_SerdeShape):
     - SERVICE
 
       Note:
-        Supported values for `SERVICE` are Amazon Elastic Compute Cloud -
-        Compute, Amazon Relational Database Service, Amazon ElastiCache,
-        Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, and
-        Amazon OpenSearch Service. You can specify up to two `SERVICE` values.
+          Supported values for `SERVICE` are Amazon Elastic Compute Cloud -
+          Compute, Amazon Relational Database Service, Amazon ElastiCache,
+          Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service,
+          and Amazon OpenSearch Service. You can specify up to two `SERVICE`
+          values.
 
     - TAG
 
@@ -5443,8 +5540,8 @@ class GetReservationCoverageInput(_SerdeShape):
     object as the other operations, with the following limits. `Filter`
     accepts one `Dimensions`, `Tags`, or `CostCategories` expression, a
     `Not` of one of these expressions, or one `And` of two or more of these.
-    The operation doesn't support `Or`, an `And` inside an `And`, or a
-    `Not` around any other expression.
+    The operation doesn't support `Or`, an `And` inside an `And`, or a `Not`
+    around any other expression.
 
     Each dimension can appear only once in a filter, including inside a
     `Not`. `Tags` is the only exception: you can filter on more than one tag
@@ -5477,23 +5574,14 @@ class GetReservationCoverageInput(_SerdeShape):
     The following values are supported for `Key`:
 
     - `OnDemandCost`
-
     - `CoverageHoursPercentage`
-
     - `OnDemandHours`
-
     - `ReservedHours`
-
     - `TotalRunningHours`
-
     - `CoverageNormalizedUnitsPercentage`
-
     - `OnDemandNormalizedUnits`
-
     - `ReservedNormalizedUnits`
-
     - `TotalRunningNormalizedUnits`
-
     - `Time`
 
     If you specify `SortBy`, you must also specify `SortOrder`. There is no
@@ -5531,13 +5619,10 @@ class GetReservationCoverageInputDict(TypedDict, total=False):
     - Amazon Elastic Compute Cloud - Compute: `AZ`, `INSTANCE_TYPE`,
       `INSTANCE_TYPE_FAMILY`, `LINKED_ACCOUNT`, `PLATFORM`, `REGION`, and
       `TENANCY`
-
     - Amazon Relational Database Service: `AZ`, `DATABASE_ENGINE`,
       `DEPLOYMENT_OPTION`, `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
-
     - Amazon ElastiCache and Amazon MemoryDB: `AZ`, `CACHE_ENGINE`,
       `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
-
     - Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch
       Service: `AZ`, `INSTANCE_TYPE`, `LINKED_ACCOUNT`, and `REGION`
 
@@ -5550,9 +5635,9 @@ class GetReservationCoverageInputDict(TypedDict, total=False):
     The granularity of the Amazon Web Services cost data for the
     reservation. Valid values are `MONTHLY` and `DAILY`.
 
-    If `GroupBy` is set, `Granularity` can't be set. If `Granularity`
-    isn't set, the response object doesn't include `Granularity`, either
-    `MONTHLY` or `DAILY`.
+    If `GroupBy` is set, `Granularity` can't be set. If `Granularity` isn't
+    set, the response object doesn't include `Granularity`, either `MONTHLY`
+    or `DAILY`.
 
     The `GetReservationCoverage` operation supports only `DAILY` and
     `MONTHLY` granularities.
@@ -5583,10 +5668,11 @@ class GetReservationCoverageInputDict(TypedDict, total=False):
     - SERVICE
 
       Note:
-        Supported values for `SERVICE` are Amazon Elastic Compute Cloud -
-        Compute, Amazon Relational Database Service, Amazon ElastiCache,
-        Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, and
-        Amazon OpenSearch Service. You can specify up to two `SERVICE` values.
+          Supported values for `SERVICE` are Amazon Elastic Compute Cloud -
+          Compute, Amazon Relational Database Service, Amazon ElastiCache,
+          Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service,
+          and Amazon OpenSearch Service. You can specify up to two `SERVICE`
+          values.
 
     - TAG
 
@@ -5605,8 +5691,8 @@ class GetReservationCoverageInputDict(TypedDict, total=False):
     object as the other operations, with the following limits. `Filter`
     accepts one `Dimensions`, `Tags`, or `CostCategories` expression, a
     `Not` of one of these expressions, or one `And` of two or more of these.
-    The operation doesn't support `Or`, an `And` inside an `And`, or a
-    `Not` around any other expression.
+    The operation doesn't support `Or`, an `And` inside an `And`, or a `Not`
+    around any other expression.
 
     Each dimension can appear only once in a filter, including inside a
     `Not`. `Tags` is the only exception: you can filter on more than one tag
@@ -5639,23 +5725,14 @@ class GetReservationCoverageInputDict(TypedDict, total=False):
     The following values are supported for `Key`:
 
     - `OnDemandCost`
-
     - `CoverageHoursPercentage`
-
     - `OnDemandHours`
-
     - `ReservedHours`
-
     - `TotalRunningHours`
-
     - `CoverageNormalizedUnitsPercentage`
-
     - `OnDemandNormalizedUnits`
-
     - `ReservedNormalizedUnits`
-
     - `TotalRunningNormalizedUnits`
-
     - `Time`
 
     If you specify `SortBy`, you must also specify `SortOrder`. There is no
@@ -5716,14 +5793,10 @@ class GetReservationPurchaseRecommendationInput(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -5731,8 +5804,7 @@ class GetReservationPurchaseRecommendationInput(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -5741,10 +5813,9 @@ class GetReservationPurchaseRecommendationInput(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -5753,37 +5824,43 @@ class GetReservationPurchaseRecommendationInput(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -5846,14 +5923,10 @@ class GetReservationPurchaseRecommendationInputDict(TypedDict, total=False):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -5861,8 +5934,7 @@ class GetReservationPurchaseRecommendationInputDict(TypedDict, total=False):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -5871,10 +5943,9 @@ class GetReservationPurchaseRecommendationInputDict(TypedDict, total=False):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -5883,37 +5954,43 @@ class GetReservationPurchaseRecommendationInputDict(TypedDict, total=False):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -5990,9 +6067,9 @@ class GetReservationUtilizationInput(_SerdeShape):
     """Groups only by `SUBSCRIPTION_ID`. Metadata is included."""
     granularity: str | None = ...
     """
-    If `GroupBy` is set, `Granularity` can't be set. If `Granularity`
-    isn't set, the response object doesn't include `Granularity`, either
-    `MONTHLY` or `DAILY`. If both `GroupBy` and `Granularity` aren't set,
+    If `GroupBy` is set, `Granularity` can't be set. If `Granularity` isn't
+    set, the response object doesn't include `Granularity`, either `MONTHLY`
+    or `DAILY`. If both `GroupBy` and `Granularity` aren't set,
     `GetReservationUtilization` defaults to `DAILY`.
 
     The `GetReservationUtilization` operation supports only `DAILY` and
@@ -6018,11 +6095,11 @@ class GetReservationUtilizationInput(_SerdeShape):
     - SERVICE
 
       Note:
-        If not specified, the `SERVICE` filter defaults to Amazon Elastic
-        Compute Cloud - Compute. Supported values for `SERVICE` are Amazon
-        Elastic Compute Cloud - Compute, Amazon Relational Database Service,
-        Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon
-        Elasticsearch Service, and Amazon OpenSearch Service.
+          If not specified, the `SERVICE` filter defaults to Amazon Elastic
+          Compute Cloud - Compute. Supported values for `SERVICE` are Amazon
+          Elastic Compute Cloud - Compute, Amazon Relational Database
+          Service, Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift,
+          Amazon Elasticsearch Service, and Amazon OpenSearch Service.
 
     - SCOPE
 
@@ -6031,14 +6108,13 @@ class GetReservationUtilizationInput(_SerdeShape):
 
       - `Region` - Matches reservations that aren't tied to an Availability
         Zone.
-
       - `Availability Zone` - Matches reservations for a specific
         Availability Zone.
 
     - SUBSCRIPTION_ID
 
       Note:
-        Values for `SUBSCRIPTION_ID` must contain only digits.
+          Values for `SUBSCRIPTION_ID` must contain only digits.
 
     - TENANCY
 
@@ -6061,37 +6137,21 @@ class GetReservationUtilizationInput(_SerdeShape):
     The following values are supported for `Key`:
 
     - `UtilizationPercentage`
-
     - `UtilizationPercentageInUnits`
-
     - `PurchasedHours`
-
     - `PurchasedUnits`
-
     - `TotalActualHours`
-
     - `TotalActualUnits`
-
     - `UnusedHours`
-
     - `UnusedUnits`
-
     - `OnDemandCostOfRIHoursUsed`
-
     - `NetRISavings`
-
     - `TotalPotentialRISavings`
-
     - `AmortizedUpfrontFee`
-
     - `AmortizedRecurringFee`
-
     - `TotalAmortizedFee`
-
     - `RICostForUnusedHours`
-
     - `RealizedSavings`
-
     - `UnrealizedSavings`
 
     `SortBy` applies only when you set `GroupBy`. If you don't set
@@ -6130,9 +6190,9 @@ class GetReservationUtilizationInputDict(TypedDict, total=False):
     """Groups only by `SUBSCRIPTION_ID`. Metadata is included."""
     granularity: str | None
     """
-    If `GroupBy` is set, `Granularity` can't be set. If `Granularity`
-    isn't set, the response object doesn't include `Granularity`, either
-    `MONTHLY` or `DAILY`. If both `GroupBy` and `Granularity` aren't set,
+    If `GroupBy` is set, `Granularity` can't be set. If `Granularity` isn't
+    set, the response object doesn't include `Granularity`, either `MONTHLY`
+    or `DAILY`. If both `GroupBy` and `Granularity` aren't set,
     `GetReservationUtilization` defaults to `DAILY`.
 
     The `GetReservationUtilization` operation supports only `DAILY` and
@@ -6158,11 +6218,11 @@ class GetReservationUtilizationInputDict(TypedDict, total=False):
     - SERVICE
 
       Note:
-        If not specified, the `SERVICE` filter defaults to Amazon Elastic
-        Compute Cloud - Compute. Supported values for `SERVICE` are Amazon
-        Elastic Compute Cloud - Compute, Amazon Relational Database Service,
-        Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon
-        Elasticsearch Service, and Amazon OpenSearch Service.
+          If not specified, the `SERVICE` filter defaults to Amazon Elastic
+          Compute Cloud - Compute. Supported values for `SERVICE` are Amazon
+          Elastic Compute Cloud - Compute, Amazon Relational Database
+          Service, Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift,
+          Amazon Elasticsearch Service, and Amazon OpenSearch Service.
 
     - SCOPE
 
@@ -6171,14 +6231,13 @@ class GetReservationUtilizationInputDict(TypedDict, total=False):
 
       - `Region` - Matches reservations that aren't tied to an Availability
         Zone.
-
       - `Availability Zone` - Matches reservations for a specific
         Availability Zone.
 
     - SUBSCRIPTION_ID
 
       Note:
-        Values for `SUBSCRIPTION_ID` must contain only digits.
+          Values for `SUBSCRIPTION_ID` must contain only digits.
 
     - TENANCY
 
@@ -6201,37 +6260,21 @@ class GetReservationUtilizationInputDict(TypedDict, total=False):
     The following values are supported for `Key`:
 
     - `UtilizationPercentage`
-
     - `UtilizationPercentageInUnits`
-
     - `PurchasedHours`
-
     - `PurchasedUnits`
-
     - `TotalActualHours`
-
     - `TotalActualUnits`
-
     - `UnusedHours`
-
     - `UnusedUnits`
-
     - `OnDemandCostOfRIHoursUsed`
-
     - `NetRISavings`
-
     - `TotalPotentialRISavings`
-
     - `AmortizedUpfrontFee`
-
     - `AmortizedRecurringFee`
-
     - `TotalAmortizedFee`
-
     - `RICostForUnusedHours`
-
     - `RealizedSavings`
-
     - `UnrealizedSavings`
 
     `SortBy` applies only when you set `GroupBy`. If you don't set
@@ -6297,14 +6340,10 @@ class GetRightsizingRecommendationInput(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -6312,8 +6351,7 @@ class GetRightsizingRecommendationInput(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -6322,10 +6360,9 @@ class GetRightsizingRecommendationInput(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -6334,37 +6371,43 @@ class GetRightsizingRecommendationInput(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -6382,7 +6425,7 @@ class GetRightsizingRecommendationInput(_SerdeShape):
     service: str | None = ...
     """
     The specific service that you want recommendations for. The only valid
-    value for `GetRightsizingRecommendation` is \"`AmazonEC2`\".
+    value for `GetRightsizingRecommendation` is "`AmazonEC2`".
     """
     page_size: int | None = ...
     """
@@ -6414,14 +6457,10 @@ class GetRightsizingRecommendationInputDict(TypedDict, total=False):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -6429,8 +6468,7 @@ class GetRightsizingRecommendationInputDict(TypedDict, total=False):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -6439,10 +6477,9 @@ class GetRightsizingRecommendationInputDict(TypedDict, total=False):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -6451,37 +6488,43 @@ class GetRightsizingRecommendationInputDict(TypedDict, total=False):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -6503,7 +6546,7 @@ class GetRightsizingRecommendationInputDict(TypedDict, total=False):
     service: Required[str]
     """
     The specific service that you want recommendations for. The only valid
-    value for `GetRightsizingRecommendation` is \"`AmazonEC2`\".
+    value for `GetRightsizingRecommendation` is "`AmazonEC2`".
     """
     page_size: int | None
     """
@@ -6613,11 +6656,8 @@ class GetSavingsPlansCoverageInput(_SerdeShape):
     for Savings Plans usage with the following dimensions:
 
     - `LINKED_ACCOUNT`
-
     - `REGION`
-
     - `SERVICE`
-
     - `INSTANCE_TYPE_FAMILY`
 
     `GetSavingsPlansCoverage` uses the same
@@ -6626,16 +6666,14 @@ class GetSavingsPlansCoverageInput(_SerdeShape):
     following shapes:
 
     - A `Dimensions` or `CostCategories` expression.
-
     - A `Not` expression that contains one `Dimensions` or `CostCategories`
       expression.
-
     - An `And` expression with two or more operands, where each operand has
       one of the two shapes above.
 
-    `Or` and `Tags` expressions aren't supported. An `And` expression
-    can't contain another `And`, and a `Not` expression can't contain an
-    `And` or another `Not`.
+    `Or` and `Tags` expressions aren't supported. An `And` expression can't
+    contain another `And`, and a `Not` expression can't contain an `And` or
+    another `Not`.
 
     Each dimension can appear only once in the filter, including inside
     `Not`, and you can use only one `CostCategories` expression. To filter
@@ -6665,17 +6703,11 @@ class GetSavingsPlansCoverageInput(_SerdeShape):
     The following values are supported for `Key`:
 
     - `SpendCoveredBySavingsPlan`
-
     - `OnDemandCost`
-
     - `CoveragePercentage`
-
     - `TotalCost`
-
     - `InstanceFamily`
-
     - `Region`
-
     - `Service`
 
     The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
@@ -6710,11 +6742,8 @@ class GetSavingsPlansCoverageInputDict(TypedDict, total=False):
     for Savings Plans usage with the following dimensions:
 
     - `LINKED_ACCOUNT`
-
     - `REGION`
-
     - `SERVICE`
-
     - `INSTANCE_TYPE_FAMILY`
 
     `GetSavingsPlansCoverage` uses the same
@@ -6723,16 +6752,14 @@ class GetSavingsPlansCoverageInputDict(TypedDict, total=False):
     following shapes:
 
     - A `Dimensions` or `CostCategories` expression.
-
     - A `Not` expression that contains one `Dimensions` or `CostCategories`
       expression.
-
     - An `And` expression with two or more operands, where each operand has
       one of the two shapes above.
 
-    `Or` and `Tags` expressions aren't supported. An `And` expression
-    can't contain another `And`, and a `Not` expression can't contain an
-    `And` or another `Not`.
+    `Or` and `Tags` expressions aren't supported. An `And` expression can't
+    contain another `And`, and a `Not` expression can't contain an `And` or
+    another `Not`.
 
     Each dimension can appear only once in the filter, including inside
     `Not`, and you can use only one `CostCategories` expression. To filter
@@ -6762,17 +6789,11 @@ class GetSavingsPlansCoverageInputDict(TypedDict, total=False):
     The following values are supported for `Key`:
 
     - `SpendCoveredBySavingsPlan`
-
     - `OnDemandCost`
-
     - `CoveragePercentage`
-
     - `TotalCost`
-
     - `InstanceFamily`
-
     - `Region`
-
     - `Service`
 
     The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
@@ -6944,15 +6965,10 @@ class GetSavingsPlansUtilizationDetailsInput(_SerdeShape):
     dimensions. You can filter data with the following dimensions:
 
     - `LINKED_ACCOUNT`
-
     - `SAVINGS_PLAN_ARN`
-
     - `SAVINGS_PLANS_TYPE`
-
     - `REGION`
-
     - `PAYMENT_OPTION`
-
     - `INSTANCE_TYPE_FAMILY`
 
     `GetSavingsPlansUtilizationDetails` uses the same
@@ -6961,9 +6977,7 @@ class GetSavingsPlansUtilizationDetailsInput(_SerdeShape):
     following shapes:
 
     - A `Dimensions` expression.
-
     - A `Not` expression that contains one `Dimensions` expression.
-
     - An `And` expression with two or more operands, where each operand has
       one of the two shapes above.
 
@@ -6996,17 +7010,11 @@ class GetSavingsPlansUtilizationDetailsInput(_SerdeShape):
     The following values are supported for `Key`:
 
     - `UtilizationPercentage`
-
     - `TotalCommitment`
-
     - `UsedCommitment`
-
     - `UnusedCommitment`
-
     - `NetSavings`
-
     - `AmortizedRecurringCommitment`
-
     - `AmortizedUpfrontCommitment`
 
     The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
@@ -7031,15 +7039,10 @@ class GetSavingsPlansUtilizationDetailsInputDict(TypedDict, total=False):
     dimensions. You can filter data with the following dimensions:
 
     - `LINKED_ACCOUNT`
-
     - `SAVINGS_PLAN_ARN`
-
     - `SAVINGS_PLANS_TYPE`
-
     - `REGION`
-
     - `PAYMENT_OPTION`
-
     - `INSTANCE_TYPE_FAMILY`
 
     `GetSavingsPlansUtilizationDetails` uses the same
@@ -7048,9 +7051,7 @@ class GetSavingsPlansUtilizationDetailsInputDict(TypedDict, total=False):
     following shapes:
 
     - A `Dimensions` expression.
-
     - A `Not` expression that contains one `Dimensions` expression.
-
     - An `And` expression with two or more operands, where each operand has
       one of the two shapes above.
 
@@ -7083,17 +7084,11 @@ class GetSavingsPlansUtilizationDetailsInputDict(TypedDict, total=False):
     The following values are supported for `Key`:
 
     - `UtilizationPercentage`
-
     - `TotalCommitment`
-
     - `UsedCommitment`
-
     - `UnusedCommitment`
-
     - `NetSavings`
-
     - `AmortizedRecurringCommitment`
-
     - `AmortizedUpfrontCommitment`
 
     The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
@@ -7169,15 +7164,10 @@ class GetSavingsPlansUtilizationInput(_SerdeShape):
     dimensions. You can filter data with the following dimensions:
 
     - `LINKED_ACCOUNT`
-
     - `SAVINGS_PLAN_ARN`
-
     - `SAVINGS_PLANS_TYPE`
-
     - `REGION`
-
     - `PAYMENT_OPTION`
-
     - `INSTANCE_TYPE_FAMILY`
 
     `GetSavingsPlansUtilization` uses the same
@@ -7186,9 +7176,7 @@ class GetSavingsPlansUtilizationInput(_SerdeShape):
     following shapes:
 
     - A `Dimensions` expression.
-
     - A `Not` expression that contains one `Dimensions` expression.
-
     - An `And` expression with two or more operands, where each operand has
       one of the two shapes above.
 
@@ -7208,13 +7196,9 @@ class GetSavingsPlansUtilizationInput(_SerdeShape):
     The following values are supported for `Key`:
 
     - `UtilizationPercentage`
-
     - `TotalCommitment`
-
     - `UsedCommitment`
-
     - `UnusedCommitment`
-
     - `NetSavings`
 
     The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
@@ -7252,15 +7236,10 @@ class GetSavingsPlansUtilizationInputDict(TypedDict, total=False):
     dimensions. You can filter data with the following dimensions:
 
     - `LINKED_ACCOUNT`
-
     - `SAVINGS_PLAN_ARN`
-
     - `SAVINGS_PLANS_TYPE`
-
     - `REGION`
-
     - `PAYMENT_OPTION`
-
     - `INSTANCE_TYPE_FAMILY`
 
     `GetSavingsPlansUtilization` uses the same
@@ -7269,9 +7248,7 @@ class GetSavingsPlansUtilizationInputDict(TypedDict, total=False):
     following shapes:
 
     - A `Dimensions` expression.
-
     - A `Not` expression that contains one `Dimensions` expression.
-
     - An `And` expression with two or more operands, where each operand has
       one of the two shapes above.
 
@@ -7291,13 +7268,9 @@ class GetSavingsPlansUtilizationInputDict(TypedDict, total=False):
     The following values are supported for `Key`:
 
     - `UtilizationPercentage`
-
     - `TotalCommitment`
-
     - `UsedCommitment`
-
     - `UnusedCommitment`
-
     - `NetSavings`
 
     The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
@@ -7357,14 +7330,10 @@ class GetTagsInput(_SerdeShape):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -7372,8 +7341,7 @@ class GetTagsInput(_SerdeShape):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -7382,10 +7350,9 @@ class GetTagsInput(_SerdeShape):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -7394,37 +7361,43 @@ class GetTagsInput(_SerdeShape):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -7438,27 +7411,16 @@ class GetTagsInput(_SerdeShape):
     supported:
 
     - `BlendedCost`
-
     - `UnblendedCost`
-
     - `AmortizedCost`
-
     - `NetAmortizedCost`
-
     - `NetUnblendedCost`
-
     - `UsageQuantity`
-
     - `NormalizedUsageAmount`
-
     - `BilledCost`
-
     - `ContractedCost`
-
     - `ListCost`
-
     - `PublicEquivalentBilledCost`
-
     - `PublicOnDemandCost`
 
     The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
@@ -7478,9 +7440,9 @@ class GetTagsInput(_SerdeShape):
     max_results: int | None = ...
     """
     The maximum number of objects that are returned for this request. If
-    MaxResults isn't specified with SortBy, the request returns 1000
-    results as the default value for this parameter. You can use this field
-    only when you specify SortBy in the request. If you specify a nonzero
+    MaxResults isn't specified with SortBy, the request returns 1000 results
+    as the default value for this parameter. You can use this field only
+    when you specify SortBy in the request. If you specify a nonzero
     MaxResults without SortBy, the request fails with a
     `ValidationException`.
 
@@ -7524,14 +7486,10 @@ class GetTagsInputDict(TypedDict, total=False):
 
         - Specify the `CostCategories` field to define a filter that acts on
           Cost Categories.
-
         - Specify the `Tags` field to define a filter that acts on Cost
           Allocation Tags.
-
         - Specify the `Dimensions` field to define a filter that acts on the
-          [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html)
-          .
-
+    [`DimensionValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html).
         - Specify the `ProductAttributes` field to define a filter that acts
           on the product attributes of supported services, such as Amazon
           Bedrock. Only `GetCostAndUsage`, `GetCostAndUsageWithResources`,
@@ -7539,8 +7497,7 @@ class GetTagsInputDict(TypedDict, total=False):
           `GetCostCategories`, and `CostCategoryRule` support
           `ProductAttributes`. For the supported services, keys and
           `SERVICE` filter rules, see
-          [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-          .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
       - For each filter type, you can set the dimension name and values for
         the filters that you plan to use.
@@ -7549,10 +7506,9 @@ class GetTagsInputDict(TypedDict, total=False):
           `REGION==us-east-1 OR REGION==us-west-1`. For
           `GetRightsizingRecommendation`, the Region is a full name (for
           example, `REGION==US East (N. Virginia)`.
-
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }`
-
+          `{ "Dimensions": { "Key": "REGION", "Values": [ "us-east-1",
+    "us-west-1" ] } }`
         - As shown in the previous example, lists of dimension values are
           combined with `OR` when applying the filter.
 
@@ -7561,37 +7517,43 @@ class GetTagsInputDict(TypedDict, total=False):
         documentation for each specific API to see what is supported.
 
         - For example, you can filter for linked account names that start
-          with \"a\".
-
+          with "a".
         - The corresponding `Expression` for this example is as follows:
-          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ], "Values": [ "a" ] } }`
+          `{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [
+    "STARTS_WITH" ], "Values": [ "a" ] } }`
 
     - Compound `Expression` types with logical operations.
 
       - You can use multiple `Expression` types and the logical operators
         `AND/OR/NOT` to create a list of one or more `Expression` objects.
         By doing this, you can filter by more advanced options.
-
       - For example, you can filter by
-        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)`.
-
+        `((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type ==
+    Type1)) AND (USAGE_TYPE != DataTransfer)`.
       - The corresponding `Expression` for this example is as follows:
-        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] } `
+        `{ "And": [ {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [
+    "us-east-1", "us-west-1" ] }}, {"Tags": { "Key": "TagName", "Values":
+    ["Value1"] } } ]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE",
+    "Values": ["DataTransfer"] }}} ] } `
 
       Note:
-        Because each `Expression` can have only one operator, the service
-        returns an error if more than one is specified. The following example
-        shows an `Expression` object that creates an error:
-        ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values": [ "DataTransfer" ] } } `
+          Because each `Expression` can have only one operator, the service
+          returns an error if more than one is specified. The following
+          example shows an `Expression` object that creates an error:
+          ` { "And": [ ... ], "Dimensions": { "Key": "USAGE_TYPE", "Values":
+    [ "DataTransfer" ] } } `
 
-        The following is an example of the corresponding error message:
-        `"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"`
+          The following is an example of the corresponding error message:
+          `"Expression has more than one roots. Only one root operator is
+    allowed for each expression: And, Or, Not, Dimensions, Tags,
+    CostCategories"`
 
     Note:
-        For the `GetRightsizingRecommendation` action, a combination of OR and
-        NOT isn't supported. OR isn't supported between different dimensions,
-        or dimensions and tags. NOT operators aren't supported. Dimensions are
-        also limited to `LINKED_ACCOUNT`, `REGION`, or `RIGHTSIZING_TYPE`.
+        For the `GetRightsizingRecommendation` action, a combination of OR
+        and NOT isn't supported. OR isn't supported between different
+        dimensions, or dimensions and tags. NOT operators aren't supported.
+        Dimensions are also limited to `LINKED_ACCOUNT`, `REGION`, or
+        `RIGHTSIZING_TYPE`.
 
         For the `GetReservationPurchaseRecommendation` action, only NOT is
         supported. AND and OR aren't supported. Dimensions are limited to
@@ -7605,27 +7567,16 @@ class GetTagsInputDict(TypedDict, total=False):
     supported:
 
     - `BlendedCost`
-
     - `UnblendedCost`
-
     - `AmortizedCost`
-
     - `NetAmortizedCost`
-
     - `NetUnblendedCost`
-
     - `UsageQuantity`
-
     - `NormalizedUsageAmount`
-
     - `BilledCost`
-
     - `ContractedCost`
-
     - `ListCost`
-
     - `PublicEquivalentBilledCost`
-
     - `PublicOnDemandCost`
 
     The supported values for `SortOrder` are `ASCENDING` and `DESCENDING`.
@@ -7645,9 +7596,9 @@ class GetTagsInputDict(TypedDict, total=False):
     max_results: int | None
     """
     The maximum number of objects that are returned for this request. If
-    MaxResults isn't specified with SortBy, the request returns 1000
-    results as the default value for this parameter. You can use this field
-    only when you specify SortBy in the request. If you specify a nonzero
+    MaxResults isn't specified with SortBy, the request returns 1000 results
+    as the default value for this parameter. You can use this field only
+    when you specify SortBy in the request. If you specify a nonzero
     MaxResults without SortBy, the request fails with a
     `ValidationException`.
 
@@ -7711,7 +7662,6 @@ class GetUsageForecastInput(_SerdeShape):
     Valid values for a `GetUsageForecast` call are the following:
 
     - USAGE_QUANTITY
-
     - NORMALIZED_USAGE_AMOUNT
     """
     granularity: str | None = ...
@@ -7728,49 +7678,27 @@ class GetUsageForecastInput(_SerdeShape):
     `GetUsageForecast` API supports filtering by the following dimensions:
 
     - `AZ`
-
     - `INSTANCE_TYPE`
-
     - `LINKED_ACCOUNT`
-
     - `LINKED_ACCOUNT_NAME`
-
     - `OPERATION`
-
     - `PURCHASE_TYPE`
-
     - `REGION`
-
     - `SERVICE`
-
     - `USAGE_TYPE`
-
     - `USAGE_TYPE_GROUP`
-
     - `RECORD_TYPE`
-
     - `OPERATING_SYSTEM`
-
     - `TENANCY`
-
     - `SCOPE`
-
     - `PLATFORM`
-
     - `SUBSCRIPTION_ID`
-
     - `LEGAL_ENTITY_NAME`
-
     - `DEPLOYMENT_OPTION`
-
     - `DATABASE_ENGINE`
-
     - `INSTANCE_TYPE_FAMILY`
-
     - `BILLING_ENTITY`
-
     - `RESERVATION_ID`
-
     - `SAVINGS_PLAN_ARN`
     """
     billing_view_arn: str | None = ...
@@ -7812,7 +7740,6 @@ class GetUsageForecastInputDict(TypedDict, total=False):
     Valid values for a `GetUsageForecast` call are the following:
 
     - USAGE_QUANTITY
-
     - NORMALIZED_USAGE_AMOUNT
     """
     granularity: Required[str]
@@ -7829,49 +7756,27 @@ class GetUsageForecastInputDict(TypedDict, total=False):
     `GetUsageForecast` API supports filtering by the following dimensions:
 
     - `AZ`
-
     - `INSTANCE_TYPE`
-
     - `LINKED_ACCOUNT`
-
     - `LINKED_ACCOUNT_NAME`
-
     - `OPERATION`
-
     - `PURCHASE_TYPE`
-
     - `REGION`
-
     - `SERVICE`
-
     - `USAGE_TYPE`
-
     - `USAGE_TYPE_GROUP`
-
     - `RECORD_TYPE`
-
     - `OPERATING_SYSTEM`
-
     - `TENANCY`
-
     - `SCOPE`
-
     - `PLATFORM`
-
     - `SUBSCRIPTION_ID`
-
     - `LEGAL_ENTITY_NAME`
-
     - `DEPLOYMENT_OPTION`
-
     - `DATABASE_ENGINE`
-
     - `INSTANCE_TYPE_FAMILY`
-
     - `BILLING_ENTITY`
-
     - `RESERVATION_ID`
-
     - `SAVINGS_PLAN_ARN`
     """
     billing_view_arn: str | None
@@ -8400,7 +8305,10 @@ class ListSavingsPlansPurchaseRecommendationGenerationInput(_SerdeShape):
     """The token to retrieve the next set of results."""
 
 class ListSavingsPlansPurchaseRecommendationGenerationInputDict(TypedDict, total=False):
-    """Dictionary form of `ListSavingsPlansPurchaseRecommendationGenerationInput`."""
+    """
+    Dictionary form of
+    `ListSavingsPlansPurchaseRecommendationGenerationInput`.
+    """
 
     generation_status: str | None
     """The status of the recommendation generation."""
@@ -8611,13 +8519,10 @@ class ProductAttributeValues(_SerdeShape):
 
       - `provider` - The model provider, such as `Anthropic`, `Cohere`, or
         `OpenAI`.
-
       - `model` - The model, such as `Claude Sonnet 5` or
         `Claude Haiku 4.5`.
-
       - `inferenceType` - The type of inference usage, such as
         `Input tokens` or `Output tokens`.
-
       - `feature` - The feature that was used, such as `On-demand Inference`
         or `Reranker`.
 
@@ -8636,10 +8541,8 @@ class ProductAttributeValues(_SerdeShape):
     operation:
 
     - `GetCostAndUsage` and `GetCostAndUsageWithResources` - Optional.
-
     - `GetDimensionValues` - Required when the filter includes
       `ProductAttributes`, for any `Dimension`. Otherwise, optional.
-
     - `GetTags` and `GetCostCategories` - Required when the filter includes
       `ProductAttributes`.
 
@@ -8655,7 +8558,8 @@ class ProductAttributeValues(_SerdeShape):
 
     For example, the following `Expression` filters for the costs of one
     model:
-    `{ "ProductAttributes": { "Key": "model", "Values": [ "Claude Sonnet 5" ], "MatchOptions": [ "EQUALS" ] } }`
+    `{ "ProductAttributes": { "Key": "model", "Values": [ "Claude Sonnet 5"
+    ], "MatchOptions": [ "EQUALS" ] } }`
     """
 
     key: str
@@ -8663,8 +8567,7 @@ class ProductAttributeValues(_SerdeShape):
     The name of the product attribute, such as `model`. The keys that are
     available depend on the service. For the keys of each supported service,
     see
-    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-    .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
     Keys are case-sensitive. A key that doesn't exist doesn't return an
     error: `EQUALS` matches no costs, and `ABSENT` matches all costs of
@@ -8685,10 +8588,8 @@ class ProductAttributeValues(_SerdeShape):
     The match options that you can use to filter your results. Valid values:
 
     - `EQUALS` - Matches the values that you specify.
-
     - `ABSENT` - Matches costs that have no value for the key. Omit
       `Values`.
-
     - `CASE_SENSITIVE` - Use only with `EQUALS`. Values are always matched
       case-sensitively.
 
@@ -8703,8 +8604,7 @@ class ProductAttributeValuesDict(TypedDict, total=False):
     The name of the product attribute, such as `model`. The keys that are
     available depend on the service. For the keys of each supported service,
     see
-    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html)
-    .
+    [`ProductAttributeValues`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html).
 
     Keys are case-sensitive. A key that doesn't exist doesn't return an
     error: `EQUALS` matches no costs, and `ABSENT` matches all costs of
@@ -8725,10 +8625,8 @@ class ProductAttributeValuesDict(TypedDict, total=False):
     The match options that you can use to filter your results. Valid values:
 
     - `EQUALS` - Matches the values that you specify.
-
     - `ABSENT` - Matches costs that have no value for the key. Omit
       `Values`.
-
     - `CASE_SENSITIVE` - Use only with `EQUALS`. Values are always matched
       case-sensitively.
 
@@ -8847,10 +8745,7 @@ class RecommendationDetailData(_SerdeShape):
     region: str | None = ...
     """The region the recommendation is generated for."""
     offering_id: str | None = ...
-    """
-    The unique ID that's used to distinguish Savings Plans from one
-    another.
-    """
+    """The unique ID that's used to distinguish Savings Plans from one another."""
     generation_timestamp: str | None = ...
     """The period of time that you want the usage and costs for."""
     latest_usage_timestamp: str | None = ...
@@ -9203,30 +9098,46 @@ class ReservationPurchaseRecommendationDetail(_SerdeShape):
     reserved_capacity_details: ReservedCapacityDetails | None = ...
     """
     Details about the reservations that Amazon Web Services recommends that
-    you purchase.
+    you
+
+    purchase.
     """
     recommended_number_of_capacity_units_to_purchase: str | None = ...
     """
     The number of reserved capacity units that Amazon Web Services
-    recommends that you purchase.
+    recommends that you
+
+    purchase.
     """
     minimum_number_of_capacity_units_used_per_hour: str | None = ...
     """
     The minimum number of provisioned capacity units that you used in an
-    hour during the historical period. Amazon Web Services uses this to
-    calculate your recommended reservation purchases.
+    hour during the
+
+    historical period. Amazon Web Services uses this to calculate your
+    recommended
+
+    reservation purchases.
     """
     maximum_number_of_capacity_units_used_per_hour: str | None = ...
     """
     The maximum number of provisioned capacity units that you used in an
-    hour during the historical period. Amazon Web Services uses this to
-    calculate your recommended reservation purchases.
+    hour during the
+
+    historical period. Amazon Web Services uses this to calculate your
+    recommended
+
+    reservation purchases.
     """
     average_number_of_capacity_units_used_per_hour: str | None = ...
     """
     The average number of provisioned capacity units that you used in an
-    hour during the historical period. Amazon Web Services uses this to
-    calculate your recommended reservation purchases.
+    hour during the
+
+    historical period. Amazon Web Services uses this to calculate your
+    recommended
+
+    reservation purchases.
     """
 
 @dataclass(kw_only=True)
@@ -9281,7 +9192,9 @@ class ReservationUtilizationGroup(_SerdeShape):
 class ReservedCapacityDetails(_SerdeShape):
     """
     Details about the reservations that Amazon Web Services recommends that
-    you purchase.
+    you
+
+    purchase.
     """
 
     dynamo_db_capacity_details: DynamoDBCapacityDetails | None = ...
@@ -9318,12 +9231,9 @@ class ResourceTag(_SerdeShape):
     Note:
         Tagging is supported only for the following Cost Explorer resource
         types:
-        [`AnomalyMonitor`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalyMonitor.html)
-        ,
-        [`AnomalySubscription`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html)
-        ,
-        [`CostCategory`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategory.html)
-        .
+    [`AnomalyMonitor`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalyMonitor.html),
+    [`AnomalySubscription`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AnomalySubscription.html),
+    [`CostCategory`](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategory.html).
     """
 
     key: str
@@ -9591,8 +9501,8 @@ class SavingsPlansCoverageData(_SerdeShape):
 
     spend_covered_by_savings_plans: str | None = ...
     """
-    The amount of your Amazon Web Services usage that's covered by a
-    Savings Plans.
+    The amount of your Amazon Web Services usage that's covered by a Savings
+    Plans.
     """
     on_demand_cost: str | None = ...
     """The cost of your Amazon Web Services usage at the public On-Demand rate."""
@@ -9627,10 +9537,7 @@ class SavingsPlansDetails(_SerdeShape):
     instance_family: str | None = ...
     """A group of instance types that Savings Plans applies to."""
     offering_id: str | None = ...
-    """
-    The unique ID that's used to distinguish Savings Plans from one
-    another.
-    """
+    """The unique ID that's used to distinguish Savings Plans from one another."""
 
 @dataclass(kw_only=True)
 class SavingsPlansPurchaseAnalysisConfiguration(_SerdeShape):
@@ -9957,9 +9864,9 @@ class SavingsPlansSavings(_SerdeShape):
 
     net_savings: str | None = ...
     """
-    The savings amount that you're accumulating for the usage that's
-    covered by a Savings Plans, when compared to the On-Demand equivalent of
-    the same usage.
+    The savings amount that you're accumulating for the usage that's covered
+    by a Savings Plans, when compared to the On-Demand equivalent of the
+    same usage.
     """
     on_demand_cost_equivalent: str | None = ...
     """
@@ -9973,8 +9880,8 @@ class SavingsPlansUtilization(_SerdeShape):
 
     total_commitment: str | None = ...
     """
-    The total amount of Savings Plans commitment that's been purchased in
-    an account (or set of accounts).
+    The total amount of Savings Plans commitment that's been purchased in an
+    account (or set of accounts).
     """
     used_commitment: str | None = ...
     """
@@ -10003,8 +9910,8 @@ class SavingsPlansUtilizationAggregates(_SerdeShape):
     """
     savings: SavingsPlansSavings | None = ...
     """
-    The amount that's saved by using existing Savings Plans. Savings
-    returns both net savings from Savings Plans and also the
+    The amount that's saved by using existing Savings Plans. Savings returns
+    both net savings from Savings Plans and also the
     `onDemandCostEquivalent` of the Savings Plans when considering the
     utilization rate.
     """
@@ -10027,8 +9934,8 @@ class SavingsPlansUtilizationByTime(_SerdeShape):
     """
     savings: SavingsPlansSavings | None = ...
     """
-    The amount that's saved by using existing Savings Plans. Savings
-    returns both net savings from Savings Plans and also the
+    The amount that's saved by using existing Savings Plans. Savings returns
+    both net savings from Savings Plans and also the
     `onDemandCostEquivalent` of the Savings Plans when considering the
     utilization rate.
     """
@@ -10149,10 +10056,7 @@ class StartCommitmentPurchaseAnalysisOutput(_SerdeShape):
     """Dataclass for StartCommitmentPurchaseAnalysisOutput structure."""
 
     analysis_id: str
-    """
-    The analysis ID that's associated with the commitment purchase
-    analysis.
-    """
+    """The analysis ID that's associated with the commitment purchase analysis."""
     analysis_started_time: str
     """The start time of the analysis."""
     estimated_completion_time: str
@@ -10173,8 +10077,8 @@ class StartCostAllocationTagBackfillInput(_SerdeShape):
     """
     The date you want the backfill to start from. The date must be the first
     day of a month at 00:00:00 UTC, for example `2024-02-01T00:00:00Z`. You
-    can choose the current month or any of the previous 12 months. You
-    can't choose a future month.
+    can choose the current month or any of the previous 12 months. You can't
+    choose a future month.
     """
 
 class StartCostAllocationTagBackfillInputDict(TypedDict, total=False):
@@ -10184,8 +10088,8 @@ class StartCostAllocationTagBackfillInputDict(TypedDict, total=False):
     """
     The date you want the backfill to start from. The date must be the first
     day of a month at 00:00:00 UTC, for example `2024-02-01T00:00:00Z`. You
-    can choose the current month or any of the previous 12 months. You
-    can't choose a future month.
+    can choose the current month or any of the previous 12 months. You can't
+    choose a future month.
     """
 
 @dataclass(kw_only=True)
@@ -10212,7 +10116,10 @@ class StartSavingsPlansPurchaseRecommendationGenerationInput(_SerdeShape):
 class StartSavingsPlansPurchaseRecommendationGenerationInputDict(
     TypedDict, total=False
 ):
-    """Dictionary form of `StartSavingsPlansPurchaseRecommendationGenerationInput`."""
+    """
+    Dictionary form of
+    `StartSavingsPlansPurchaseRecommendationGenerationInput`.
+    """
 
 @dataclass(kw_only=True)
 class StartSavingsPlansPurchaseRecommendationGenerationOutput(_SerdeShape):
@@ -10296,19 +10203,13 @@ class TagResourceInput(_SerdeShape):
     - Although the maximum number of array members is 200, you can assign a
       maximum of 50 user-tags to one resource. The remaining are reserved
       for Amazon Web Services use
-
     - The maximum length of a key is 128 characters
-
     - The maximum length of a value is 256 characters
-
     - Keys and values can only contain alphanumeric characters, spaces, and
       any of the following: `_.:/=+@-`
-
     - Keys and values are case sensitive
-
     - Keys and values are trimmed for any leading or trailing whitespaces
-
-    - Don't use `aws:` as a prefix for your keys. This prefix is reserved
+    - Don’t use `aws:` as a prefix for your keys. This prefix is reserved
       for Amazon Web Services use
     """
 
@@ -10331,19 +10232,13 @@ class TagResourceInputDict(TypedDict, total=False):
     - Although the maximum number of array members is 200, you can assign a
       maximum of 50 user-tags to one resource. The remaining are reserved
       for Amazon Web Services use
-
     - The maximum length of a key is 128 characters
-
     - The maximum length of a value is 256 characters
-
     - Keys and values can only contain alphanumeric characters, spaces, and
       any of the following: `_.:/=+@-`
-
     - Keys and values are case sensitive
-
     - Keys and values are trimmed for any leading or trailing whitespaces
-
-    - Don't use `aws:` as a prefix for your keys. This prefix is reserved
+    - Don’t use `aws:` as a prefix for your keys. This prefix is reserved
       for Amazon Web Services use
     """
 
@@ -10399,9 +10294,7 @@ class TagValues(_SerdeShape):
     supports the following values:
 
     - `EQUALS` - Matches values exactly.
-
     - `ABSENT` - Matches costs that don't have a value for the key.
-
     - `CASE_SENSITIVE` - Matches values with case sensitivity.
 
     The default values for `MatchOptions` are `EQUALS` and `CASE_SENSITIVE`.
@@ -10428,9 +10321,7 @@ class TagValuesDict(TypedDict, total=False):
     supports the following values:
 
     - `EQUALS` - Matches values exactly.
-
     - `ABSENT` - Matches costs that don't have a value for the key.
-
     - `CASE_SENSITIVE` - Matches values with case sensitivity.
 
     The default values for `MatchOptions` are `EQUALS` and `CASE_SENSITIVE`.
@@ -10672,7 +10563,7 @@ class UpdateAnomalySubscriptionInput(_SerdeShape):
     object used to specify the anomalies that you want to generate alerts
     for. This supports dimensions and nested expressions. The supported
     dimensions are `ANOMALY_TOTAL_IMPACT_ABSOLUTE` and
-    `ANOMALY_TOTAL_IMPACT_PERCENTAGE`, corresponding to an anomaly's
+    `ANOMALY_TOTAL_IMPACT_PERCENTAGE`, corresponding to an anomaly’s
     TotalImpact and TotalImpactPercentage, respectively (see
     [Impact](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Impact.html)
     for more details). The supported nested expression types are `AND` and
@@ -10684,16 +10575,23 @@ class UpdateAnomalySubscriptionInput(_SerdeShape):
     The following are examples of valid ThresholdExpressions:
 
     - Absolute threshold:
-      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
-
+      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
     - Percentage threshold:
-      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
-
+      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
     - `AND` two thresholds together:
-      `{ "And": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ] }`
-
+      `{ "And": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, {
+    "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ]
+    }`
     - `OR` two thresholds together:
-      `{ "Or": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ] }`
+      `{ "Or": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, {
+    "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ]
+    }`
     """
 
 class UpdateAnomalySubscriptionInputDict(TypedDict, total=False):
@@ -10731,7 +10629,7 @@ class UpdateAnomalySubscriptionInputDict(TypedDict, total=False):
     object used to specify the anomalies that you want to generate alerts
     for. This supports dimensions and nested expressions. The supported
     dimensions are `ANOMALY_TOTAL_IMPACT_ABSOLUTE` and
-    `ANOMALY_TOTAL_IMPACT_PERCENTAGE`, corresponding to an anomaly's
+    `ANOMALY_TOTAL_IMPACT_PERCENTAGE`, corresponding to an anomaly’s
     TotalImpact and TotalImpactPercentage, respectively (see
     [Impact](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Impact.html)
     for more details). The supported nested expression types are `AND` and
@@ -10743,16 +10641,23 @@ class UpdateAnomalySubscriptionInputDict(TypedDict, total=False):
     The following are examples of valid ThresholdExpressions:
 
     - Absolute threshold:
-      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
-
+      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
     - Percentage threshold:
-      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
-
+      `{ "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }`
     - `AND` two thresholds together:
-      `{ "And": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ] }`
-
+      `{ "And": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, {
+    "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ]
+    }`
     - `OR` two thresholds together:
-      `{ "Or": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE", "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ] }`
+      `{ "Or": [ { "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } }, {
+    "Dimensions": { "Key": "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+    "MatchOptions": [ "GREATER_THAN_OR_EQUAL" ], "Values": [ "100" ] } } ]
+    }`
     """
 
 @dataclass(kw_only=True)
@@ -10811,8 +10716,8 @@ class UpdateCostAllocationTagsStatusOutput(_SerdeShape):
     errors: list[UpdateCostAllocationTagsStatusError] | None = ...
     """
     A list of `UpdateCostAllocationTagsStatusError` objects with error
-    details about each cost allocation tag that can't be updated. If
-    there's no failure, an empty array returns.
+    details about each cost allocation tag that can't be updated. If there's
+    no failure, an empty array returns.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -10830,9 +10735,9 @@ class UpdateCostCategoryDefinitionInput(_SerdeShape):
     """The unique identifier for your cost category."""
     effective_start: str | None = ...
     """
-    The cost category's effective start date. It can only be a billing
-    start date (first day of the month). If the date isn't provided, it's
-    the first day of the current month. Dates can't be before the previous
+    The cost category's effective start date. It can only be a billing start
+    date (first day of the month). If the date isn't provided, it's the
+    first day of the current month. Dates can't be before the previous
     twelve months, or in the future.
     """
     rule_version: str | None = ...
@@ -10841,8 +10746,7 @@ class UpdateCostCategoryDefinitionInput(_SerdeShape):
     """
     The `Expression` object used to categorize costs. For more information,
     see
-    [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html)
-    .
+    [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html).
     """
     default_value: str | None = ...
     """The default value for the cost category."""
@@ -10859,9 +10763,9 @@ class UpdateCostCategoryDefinitionInputDict(TypedDict, total=False):
     """The unique identifier for your cost category."""
     effective_start: str | None
     """
-    The cost category's effective start date. It can only be a billing
-    start date (first day of the month). If the date isn't provided, it's
-    the first day of the current month. Dates can't be before the previous
+    The cost category's effective start date. It can only be a billing start
+    date (first day of the month). If the date isn't provided, it's the
+    first day of the current month. Dates can't be before the previous
     twelve months, or in the future.
     """
     rule_version: Required[str]
@@ -10870,8 +10774,7 @@ class UpdateCostCategoryDefinitionInputDict(TypedDict, total=False):
     """
     The `Expression` object used to categorize costs. For more information,
     see
-    [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html)
-    .
+    [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html).
     """
     default_value: str | None
     """The default value for the cost category."""
@@ -10891,8 +10794,8 @@ class UpdateCostCategoryDefinitionOutput(_SerdeShape):
     """The unique identifier for your cost category."""
     effective_start: str | None = ...
     """
-    The cost category's effective start date. It can only be a billing
-    start date (first day of the month).
+    The cost category's effective start date. It can only be a billing start
+    date (first day of the month).
     """
     response_metadata: ResponseMetadata = ...
     """

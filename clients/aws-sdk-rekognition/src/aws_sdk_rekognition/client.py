@@ -121,161 +121,167 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
     **Amazon Rekognition Image**
 
-    - [AssociateFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_AssociateFaces.html)
-
-    - [CompareFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CompareFaces.html)
-
-    - [CreateCollection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateCollection.html)
-
-    - [CreateUser](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateUser.html)
-
-    - [DeleteCollection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteCollection.html)
-
-    - [DeleteFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteFaces.html)
-
-    - [DeleteUser](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteUser.html)
-
-    - [DescribeCollection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeCollection.html)
-
-    - [DetectFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectFaces.html)
-
-    - [DetectLabels](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectLabels.html)
-
-    - [DetectModerationLabels](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectModerationLabels.html)
-
-    - [DetectProtectiveEquipment](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectProtectiveEquipment.html)
-
-    - [DetectText](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectText.html)
-
-    - [DisassociateFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DisassociateFaces.html)
-
-    - [GetCelebrityInfo](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetCelebrityInfo.html)
-
-    - [IndexFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_IndexFaces.html)
-
-    - [ListCollections](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListCollections.html)
-
-    - [ListFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListFaces.html)
-
-    - [ListUsers](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListFaces.html)
-
-    - [RecognizeCelebrities](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_RecognizeCelebrities.html)
-
-    - [SearchFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchFaces.html)
-
-    - [SearchFacesByImage](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchFacesByImage.html)
-
-    - [SearchUsers](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchUsers.html)
-
-    - [SearchUsersByImage](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchUsersByImage.html)
+    -
+    [AssociateFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_AssociateFaces.html)
+    -
+    [CompareFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CompareFaces.html)
+    -
+    [CreateCollection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateCollection.html)
+    -
+    [CreateUser](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateUser.html)
+    -
+    [DeleteCollection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteCollection.html)
+    -
+    [DeleteFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteFaces.html)
+    -
+    [DeleteUser](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteUser.html)
+    -
+    [DescribeCollection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeCollection.html)
+    -
+    [DetectFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectFaces.html)
+    -
+    [DetectLabels](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectLabels.html)
+    -
+    [DetectModerationLabels](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectModerationLabels.html)
+    -
+    [DetectProtectiveEquipment](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectProtectiveEquipment.html)
+    -
+    [DetectText](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectText.html)
+    -
+    [DisassociateFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DisassociateFaces.html)
+    -
+    [GetCelebrityInfo](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetCelebrityInfo.html)
+    -
+    [IndexFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_IndexFaces.html)
+    -
+    [ListCollections](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListCollections.html)
+    -
+    [ListFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListFaces.html)
+    -
+    [ListUsers](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListFaces.html)
+    -
+    [RecognizeCelebrities](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_RecognizeCelebrities.html)
+    -
+    [SearchFaces](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchFaces.html)
+    -
+    [SearchFacesByImage](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchFacesByImage.html)
+    -
+    [SearchUsers](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchUsers.html)
+    -
+    [SearchUsersByImage](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_SearchUsersByImage.html)
 
     **Amazon Rekognition Bulk Image Analysis**
 
-    - [GetMediaAnalysisJob](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetMediaAnalysisJob.html)
-
-    - [ListMediaAnalysisJob](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListMediaAnalysisJob.html)
-
-    - [StartMediaAnalysisJob](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartMediaAnalysisJob.html)
+    -
+    [GetMediaAnalysisJob](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetMediaAnalysisJob.html)
+    -
+    [ListMediaAnalysisJob](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListMediaAnalysisJob.html)
+    -
+    [StartMediaAnalysisJob](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartMediaAnalysisJob.html)
 
     **Amazon Rekognition Custom Labels**
 
-    - [CopyProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CopyProjectVersion.html)
-
-    - [CreateDataset](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateDataset.html)
-
-    - [CreateProject](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateProject.html)
-
-    - [CreateProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateProjectVersion.html)
-
-    - [DeleteDataset](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteDataset.html)
-
-    - [DeleteProject](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteProject.html)
-
-    - [DeleteProjectPolicy](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteProjectPolicy.html)
-
-    - [DeleteProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteProjectVersion.html)
-
-    - [DescribeDataset](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeDataset.html)
-
-    - [DescribeProjects](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeProjects.html)
-
-    - [DescribeProjectVersions](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeProjectVersions.html)
-
-    - [DetectCustomLabels](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectCustomLabels.html)
-
-    - [DistributeDatasetEntries](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DistributeDatasetEntries.html)
-
-    - [ListDatasetEntries](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListDatasetEntries.html)
-
-    - [ListDatasetLabels](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListDatasetLabels.html)
-
-    - [ListProjectPolicies](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListProjectPolicies.html)
-
-    - [PutProjectPolicy](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_PutProjectPolicy.html)
-
-    - [StartProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartProjectVersion.html)
-
-    - [StopProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StopProjectVersion.html)
-
-    - [UpdateDatasetEntries](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_UpdateDatasetEntries.html)
+    -
+    [CopyProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CopyProjectVersion.html)
+    -
+    [CreateDataset](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateDataset.html)
+    -
+    [CreateProject](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateProject.html)
+    -
+    [CreateProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateProjectVersion.html)
+    -
+    [DeleteDataset](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteDataset.html)
+    -
+    [DeleteProject](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteProject.html)
+    -
+    [DeleteProjectPolicy](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteProjectPolicy.html)
+    -
+    [DeleteProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteProjectVersion.html)
+    -
+    [DescribeDataset](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeDataset.html)
+    -
+    [DescribeProjects](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeProjects.html)
+    -
+    [DescribeProjectVersions](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeProjectVersions.html)
+    -
+    [DetectCustomLabels](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectCustomLabels.html)
+    -
+    [DistributeDatasetEntries](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DistributeDatasetEntries.html)
+    -
+    [ListDatasetEntries](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListDatasetEntries.html)
+    -
+    [ListDatasetLabels](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListDatasetLabels.html)
+    -
+    [ListProjectPolicies](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListProjectPolicies.html)
+    -
+    [PutProjectPolicy](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_PutProjectPolicy.html)
+    -
+    [StartProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartProjectVersion.html)
+    -
+    [StopProjectVersion](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StopProjectVersion.html)
+    -
+    [UpdateDatasetEntries](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_UpdateDatasetEntries.html)
 
     **Amazon Rekognition Stored Video**
 
-    - [GetCelebrityRecognition](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetCelebrityRecognition.html)
-
-    - [GetContentModeration](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetContentModeration.html)
-
-    - [GetFaceDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceDetection.html)
-
-    - [GetFaceSearch](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceSearch.html)
-
-    - [GetLabelDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetLabelDetection.html)
-
-    - [GetPersonTracking](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetPersonTracking.html)
-
-    - [GetSegmentDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetSegmentDetection.html)
-
-    - [GetTextDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetTextDetection.html)
-
-    - [StartCelebrityRecognition](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartCelebrityRecognition.html)
-
-    - [StartContentModeration](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartContentModeration.html)
-
-    - [StartFaceDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartFaceDetection.html)
-
-    - [StartFaceSearch](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartFaceSearch.html)
-
-    - [StartLabelDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartLabelDetection.html)
-
-    - [StartPersonTracking](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartPersonTracking.html)
-
-    - [StartSegmentDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartSegmentDetection.html)
-
-    - [StartTextDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartTextDetection.html)
+    -
+    [GetCelebrityRecognition](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetCelebrityRecognition.html)
+    -
+    [GetContentModeration](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetContentModeration.html)
+    -
+    [GetFaceDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceDetection.html)
+    -
+    [GetFaceSearch](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceSearch.html)
+    -
+    [GetLabelDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetLabelDetection.html)
+    -
+    [GetPersonTracking](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetPersonTracking.html)
+    -
+    [GetSegmentDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetSegmentDetection.html)
+    -
+    [GetTextDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetTextDetection.html)
+    -
+    [StartCelebrityRecognition](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartCelebrityRecognition.html)
+    -
+    [StartContentModeration](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartContentModeration.html)
+    -
+    [StartFaceDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartFaceDetection.html)
+    -
+    [StartFaceSearch](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartFaceSearch.html)
+    -
+    [StartLabelDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartLabelDetection.html)
+    -
+    [StartPersonTracking](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartPersonTracking.html)
+    -
+    [StartSegmentDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartSegmentDetection.html)
+    -
+    [StartTextDetection](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartTextDetection.html)
 
     **Amazon Rekognition Face Liveness**
 
-    - [CreateFaceLivenessSession](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateFaceLivenessSession.html)
-
-    - [GetFaceLivenessSessionResults](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceLivenessSessionResults.html)
-
-    - [StartFaceLivenessSession](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_rekognitionstreaming_StartFaceLivenessSession.html)
+    -
+    [CreateFaceLivenessSession](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateFaceLivenessSession.html)
+    -
+    [GetFaceLivenessSessionResults](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceLivenessSessionResults.html)
+    -
+    [StartFaceLivenessSession](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_rekognitionstreaming_StartFaceLivenessSession.html)
 
     **Amazon Rekognition Streaming Video**
 
-    - [CreateStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateStreamProcessor.html)
-
-    - [DeleteStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteStreamProcessor.html)
-
-    - [DescribeStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeStreamProcessor.html)
-
-    - [ListStreamProcessors](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListStreamProcessors.html)
-
-    - [StartStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartStreamProcessor.html)
-
-    - [StopStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StopStreamProcessor.html)
-
-    - [UpdateStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_UpdateStreamProcessor.html)
+    -
+    [CreateStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateStreamProcessor.html)
+    -
+    [DeleteStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DeleteStreamProcessor.html)
+    -
+    [DescribeStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DescribeStreamProcessor.html)
+    -
+    [ListStreamProcessors](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_ListStreamProcessors.html)
+    -
+    [StartStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StartStreamProcessor.html)
+    -
+    [StopStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_StopStreamProcessor.html)
+    -
+    [UpdateStreamProcessor](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_UpdateStreamProcessor.html)
     """
 
     def __init__(
@@ -325,7 +331,7 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         associated `FaceIds` is returned. If a given face is already associated
         with the given `UserID`, it will be ignored and will not be returned in
         the response. If a given face is already associated to a different
-        `UserID`, isn't found in the collection, doesn't meet the
+        `UserID`, isn't found in the collection, doesn’t meet the
         `UserMatchThreshold`, or there are already 100 faces associated with the
         `UserID`, it will be returned as part of an array of
         `UnsuccessfulFaceAssociations.`
@@ -336,10 +342,8 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         - ACTIVE - All associations or disassociations of FaceID(s) for a UserID
           are complete.
-
         - CREATED - A UserID has been created, but has no FaceID(s) associated
           with it.
-
         - UPDATING - A UserID is being updated and there are current
           associations or disassociations of FaceID(s) taking place.
 
@@ -390,20 +394,20 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         image.
 
         Note:
-            CompareFaces uses machine learning algorithms, which are probabilistic.
-            A false negative is an incorrect prediction that a face in the target
-            image has a low similarity confidence score when compared to the face in
-            the source image. To reduce the probability of false negatives, we
-            recommend that you compare the target image against multiple source
-            images. If you plan to use `CompareFaces` to make a decision that
-            impacts an individual's rights, privacy, or access to services, we
-            recommend that you pass the result to a human for review and further
-            validation before taking action.
+            CompareFaces uses machine learning algorithms, which are
+            probabilistic. A false negative is an incorrect prediction that a
+            face in the target image has a low similarity confidence score when
+            compared to the face in the source image. To reduce the probability
+            of false negatives, we recommend that you compare the target image
+            against multiple source images. If you plan to use `CompareFaces` to
+            make a decision that impacts an individual's rights, privacy, or
+            access to services, we recommend that you pass the result to a human
+            for review and further validation before taking action.
 
         You pass the input and target images either as base64-encoded image
         bytes or as references to images in an Amazon S3 bucket. If you use the
-        AWS CLI to call Amazon Rekognition operations, passing image bytes
-        isn't supported. The image must be formatted as a PNG or JPEG file.
+        AWS CLI to call Amazon Rekognition operations, passing image bytes isn't
+        supported. The image must be formatted as a PNG or JPEG file.
 
         In response, the operation returns an array of face matches ordered by
         similarity score in descending order. For each face match, the response
@@ -414,9 +418,9 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         which indicates how closely the faces match.
 
         Note:
-            By default, only faces with a similarity score of greater than or equal
-            to 80% are returned in the response. You can change this value by
-            specifying the `SimilarityThreshold` parameter.
+            By default, only faces with a similarity score of greater than or
+            equal to 80% are returned in the response. You can change this value
+            by specifying the `SimilarityThreshold` parameter.
 
         `CompareFaces` also returns an array of faces that don't match the
         source image. For each face, it returns a bounding box, confidence
@@ -425,7 +429,7 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         box of the face and confidence value.
 
         The `QualityFilter` input parameter allows you to filter out detected
-        faces that don't meet a required quality bar. The quality bar is based
+        faces that don’t meet a required quality bar. The quality bar is based
         on a variety of common use cases. Use `QualityFilter` to set the quality
         bar by specifying `LOW`, `MEDIUM`, or `HIGH`. If you do not want to
         filter detected faces, specify `NONE`. The default value is `NONE`.
@@ -819,21 +823,21 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         `rekognition:CreateProjectVersion` action.
 
         Note:
-            *The following applies only to projects with Amazon Rekognition Custom
-            Labels as the chosen feature:*
+            *The following applies only to projects with Amazon Rekognition
+            Custom Labels as the chosen feature:*
 
             You can train a model in a project that doesn't have associated
             datasets by specifying manifest files in the `TrainingData` and
             `TestingData` fields.
 
             If you open the console after training a model with manifest files,
-            Amazon Rekognition Custom Labels creates the datasets for you using the
-            most recent manifest files. You can no longer train a model version for
-            the project by specifying manifest files.
+            Amazon Rekognition Custom Labels creates the datasets for you using
+            the most recent manifest files. You can no longer train a model
+            version for the project by specifying manifest files.
 
             Instead of training with a project without associated datasets, we
-            recommend that you use the manifest files to create training and test
-            datasets for the project.
+            recommend that you use the manifest files to create training and
+            test datasets for the project.
 
         Args:
             plugins:
@@ -876,10 +880,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> CreateStreamProcessorOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -898,7 +902,6 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
           contains the faces you want to recognize. After you have finished
           analyzing a streaming video, use StopStreamProcessor to stop
           processing.
-
         - If you are creating a stream processor to detect labels, you provide
           as input a Kinesis video stream (`Input`), Amazon S3 bucket
           information (`Output`), and an Amazon SNS topic ARN
@@ -1314,10 +1317,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> DeleteStreamProcessorOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -1881,10 +1884,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> DescribeStreamProcessorOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -1956,17 +1959,18 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         To filter labels that are returned, specify a value for `MinConfidence`.
         `DetectCustomLabelsLabels` only returns labels with a confidence that's
-        higher than the specified value. The value of `MinConfidence` maps to
-        the assumed threshold values created during training. For more
-        information, see *Assumed threshold* in the Amazon Rekognition Custom
-        Labels Developer Guide. Amazon Rekognition Custom Labels metrics
-        expresses an assumed threshold as a floating point value between 0-1.
-        The range of `MinConfidence` normalizes the threshold value to a
-        percentage value (0-100). Confidence responses from `DetectCustomLabels`
-        are also returned as a percentage. You can use `MinConfidence` to change
-        the precision and recall or your model. For more information, see
-        *Analyzing an image* in the Amazon Rekognition Custom Labels Developer
-        Guide.
+        higher than the specified value.
+
+        The value of `MinConfidence` maps to the assumed threshold values
+        created during training. For more information, see *Assumed threshold*
+        in the Amazon Rekognition Custom Labels Developer Guide. Amazon
+        Rekognition Custom Labels metrics expresses an assumed threshold as a
+        floating point value between 0-1. The range of `MinConfidence`
+        normalizes the threshold value to a percentage value (0-100). Confidence
+        responses from `DetectCustomLabels` are also returned as a percentage.
+        You can use `MinConfidence` to change the precision and recall or your
+        model. For more information, see *Analyzing an image* in the Amazon
+        Rekognition Custom Labels Developer Guide.
 
         If you don't specify a value for `MinConfidence`, `DetectCustomLabels`
         returns labels based on the assumed threshold of each label.
@@ -2124,10 +2128,8 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         The API returns the following types of information about labels:
 
         - Name - The name of the detected label.
-
         - Confidence - The level of confidence in the label assigned to a
           detected object.
-
         - Parents - The ancestor labels for a detected label. DetectLabels
           returns a hierarchical taxonomy of detected labels. For example, a
           detected car might be assigned the label car. The label car has two
@@ -2136,12 +2138,9 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
           where every ancestor is a unique label. In the previous example, Car,
           Vehicle, and Transportation are returned as unique labels in the
           response.
-
         - Aliases - Possible Aliases for the label.
-
         - Categories - The label categories that the detected label belongs to.
-
-        - BoundingBox --- Bounding boxes are described for all instances of
+        - BoundingBox — Bounding boxes are described for all instances of
           detected common object labels, returned in an array of Instance
           objects. An Instance object contains a BoundingBox object, describing
           the location of the label on the input image. It also includes the
@@ -2153,14 +2152,11 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         - Quality - Information about the Sharpness, Brightness, and Contrast of
           the input image, scored between 0 to 100. Image quality is returned
           for the entire image, as well as the background and the foreground.
-
         - Dominant Color - An array of the dominant colors in the image.
-
         - Foreground - Information about the sharpness, brightness, and dominant
-          colors of the input image's foreground.
-
+          colors of the input image’s foreground.
         - Background - Information about the sharpness, brightness, and dominant
-          colors of the input image's background.
+          colors of the input image’s background.
 
         The list of returned labels will include at least one label for every
         detected object, along with information about that label. In the
@@ -2188,8 +2184,8 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         flower as a tulip.
 
         Note:
-            If the object detected is a person, the operation doesn't provide the
-            same facial details that the DetectFaces operation provides.
+            If the object detected is a person, the operation doesn't provide
+            the same facial details that the DetectFaces operation provides.
 
         This is a stateless API operation that doesn't return any data.
 
@@ -2299,9 +2295,7 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         an image. Amazon Rekognition can detect the following types of PPE.
 
         - Face cover
-
         - Hand cover
-
         - Head cover
 
         You pass the input image as base64-encoded image bytes or as a reference
@@ -2325,10 +2319,8 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         - The persons detected as wearing all of the types of PPE that you
           specify.
-
         - The persons detected as not wearing all of the types PPE that you
           specify.
-
         - The persons detected where PPE adornment could not be determined.
 
         This is a stateless API operation. That is, the operation does not
@@ -2394,11 +2386,11 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         spaces. `DetectText` can detect up to 100 words in an image.
 
         A line is a string of equally spaced words. A line isn't necessarily a
-        complete sentence. For example, a driver's license number is detected
-        as a line. A line ends when there is no aligned text after it. Also, a
-        line ends when there is a large gap between words, relative to the
-        length of the words. This means, depending on the gap between words,
-        Amazon Rekognition may detect multiple lines in text aligned in the same
+        complete sentence. For example, a driver's license number is detected as
+        a line. A line ends when there is no aligned text after it. Also, a line
+        ends when there is a large gap between words, relative to the length of
+        the words. This means, depending on the gap between words, Amazon
+        Rekognition may detect multiple lines in text aligned in the same
         direction. Periods don't represent the end of a line. If a sentence
         spans multiple lines, the `DetectText` operation returns multiple lines.
 
@@ -2642,11 +2634,11 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         Note:
             `GetCelebrityRecognition` only returns the default facial attributes
-            (`BoundingBox`, `Confidence`, `Landmarks`, `Pose`, and `Quality`). The
-            `BoundingBox` field only applies to the detected face instance. The
-            other facial attributes listed in the `Face` object of the following
-            response syntax are not returned. For more information, see FaceDetail
-            in the Amazon Rekognition Developer Guide.
+            (`BoundingBox`, `Confidence`, `Landmarks`, `Pose`, and `Quality`).
+            The `BoundingBox` field only applies to the detected face instance.
+            The other facial attributes listed in the `Face` object of the
+            following response syntax are not returned. For more information,
+            see FaceDetail in the Amazon Rekognition Developer Guide.
 
         By default, the `Celebrities` array is sorted by time (milliseconds from
         the start of the video). You can also sort the array by celebrity by
@@ -3115,10 +3107,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         Note:
             `GetFaceSearch` only returns the default facial attributes
-            (`BoundingBox`, `Confidence`, `Landmarks`, `Pose`, and `Quality`). The
-            other facial attributes listed in the `Face` object of the following
-            response syntax are not returned. For more information, see FaceDetail
-            in the Amazon Rekognition Developer Guide.
+            (`BoundingBox`, `Confidence`, `Landmarks`, `Pose`, and `Quality`).
+            The other facial attributes listed in the `Face` object of the
+            following response syntax are not returned. For more information,
+            see FaceDetail in the Amazon Rekognition Developer Guide.
 
         By default, the `Persons` array is sorted by the time, in milliseconds
         from the start of the video, persons are matched. You can also sort by
@@ -3250,10 +3242,8 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         The returned Labels array may include the following attributes:
 
         - Name - The name of the detected label.
-
         - Confidence - The level of confidence in the label assigned to a
           detected object.
-
         - Parents - The ancestor labels for a detected label. GetLabelDetection
           returns a hierarchical taxonomy of detected labels. For example, a
           detected car might be assigned the label car. The label car has two
@@ -3262,27 +3252,23 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
           where every ancestor is a unique label. In the previous example, Car,
           Vehicle, and Transportation are returned as unique labels in the
           response.
-
         - Aliases - Possible Aliases for the label.
-
         - Categories - The label categories that the detected label belongs to.
-
-        - BoundingBox --- Bounding boxes are described for all instances of
+        - BoundingBox — Bounding boxes are described for all instances of
           detected common object labels, returned in an array of Instance
           objects. An Instance object contains a BoundingBox object, describing
           the location of the label on the input image. It also includes the
           confidence for the accuracy of the detected bounding box.
-
         - Timestamp - Time, in milliseconds from the start of the video, that
           the label was detected. For aggregation by `SEGMENTS`, the
           `StartTimestampMillis`, `EndTimestampMillis`, and `DurationMillis`
-          structures are what define a segment. Although the "Timestamp"
+          structures are what define a segment. Although the “Timestamp”
           structure is still returned with each label, its value is set to be
           the same as `StartTimestampMillis`.
 
         Timestamp and Bounding box information are returned for detected
         Instances, only if aggregation is done by `TIMESTAMPS`. If aggregating
-        by `SEGMENTS`, information about detected instances isn't returned.
+        by `SEGMENTS`, information about detected instances isn’t returned.
 
         The version of the label model used for the detection is also returned.
 
@@ -3401,10 +3387,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> GetMediaAnalysisJobOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -3453,10 +3439,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         """
         Note:
             *End of support notice:* On October 31, 2025, AWS will discontinue
-            support for Amazon Rekognition People Pathing. After October 31, 2025,
-            you will no longer be able to use the Rekognition People Pathing
-            capability. For more information, visit this [blog
-            post](https://aws.amazon.com/blogs/machine-learning/transitioning-from-amazon-rekognition-people-pathing-exploring-other-alternatives/).
+            support for Amazon Rekognition People Pathing. After October 31,
+            2025, you will no longer be able to use the Rekognition People
+            Pathing capability. For more information, visit this [blog
+        post](https://aws.amazon.com/blogs/machine-learning/transitioning-from-amazon-rekognition-people-pathing-exploring-other-alternatives/).
 
         Gets the path tracking results of a Amazon Rekognition Video analysis
         started by StartPersonTracking.
@@ -3477,12 +3463,12 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         Note:
             `GetPersonTracking` only returns the default facial attributes
-            (`BoundingBox`, `Confidence`, `Landmarks`, `Pose`, and `Quality`). The
-            other facial attributes listed in the `Face` object of the following
-            response syntax are not returned.
+            (`BoundingBox`, `Confidence`, `Landmarks`, `Pose`, and `Quality`).
+            The other facial attributes listed in the `Face` object of the
+            following response syntax are not returned.
 
-            For more information, see FaceDetail in the Amazon Rekognition Developer
-            Guide.
+            For more information, see FaceDetail in the Amazon Rekognition
+            Developer Guide.
 
         By default, the array is sorted by the time(s) a person's path is
         tracked in the video. You can sort by tracked persons by specifying
@@ -3903,7 +3889,7 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         belonging to people standing in the background.
 
         The `QualityFilter` input parameter allows you to filter out detected
-        faces that don't meet a required quality bar. The quality bar is based
+        faces that don’t meet a required quality bar. The quality bar is based
         on a variety of common use cases. By default, `IndexFaces` chooses the
         quality bar that's used to filter faces. You can also explicitly choose
         the quality bar. Use `QualityFilter`, to set the quality bar by
@@ -3911,9 +3897,9 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         detected faces, specify `NONE`.
 
         Note:
-            To use quality filtering, you need a collection associated with version
-            3 of the face model or higher. To get the version of the face model
-            associated with a collection, call DescribeCollection.
+            To use quality filtering, you need a collection associated with
+            version 3 of the face model or higher. To get the version of the
+            face model associated with a collection, call DescribeCollection.
 
         Information about faces detected in an image, but not indexed, is
         returned in an array of UnindexedFace objects, `UnindexedFaces`. Faces
@@ -3921,28 +3907,20 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         - The number of faces detected exceeds the value of the `MaxFaces`
           request parameter.
-
         - The face is too small compared to the image dimensions.
-
         - The face is too blurry.
-
         - The image is too dark.
-
         - The face has an extreme pose.
-
-        - The face doesn't have enough detail to be suitable for face search.
+        - The face doesn’t have enough detail to be suitable for face search.
 
         In response, the `IndexFaces` operation returns an array of metadata for
         all detected faces, `FaceRecords`. This includes:
 
         - The bounding box, `BoundingBox`, of the detected face.
-
         - A confidence value, `Confidence`, which indicates the confidence that
           the bounding box contains a face.
-
         - A face ID, `FaceId`, assigned by the service for each face that's
           detected and stored.
-
         - An image ID, `ImageId`, assigned by the service for the input image.
 
         If you request `ALL` or specific facial attributes (e.g.,
@@ -3957,8 +3935,8 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         The input image is passed either as base64-encoded image bytes, or as a
         reference to an image in an Amazon S3 bucket. If you use the AWS CLI to
-        call Amazon Rekognition operations, passing image bytes isn't
-        supported. The image must be formatted as a PNG or JPEG file.
+        call Amazon Rekognition operations, passing image bytes isn't supported.
+        The image must be formatted as a PNG or JPEG file.
 
         This operation requires permissions to perform the
         `rekognition:IndexFaces` action.
@@ -4460,10 +4438,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> ListMediaAnalysisJobsOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -4686,10 +4664,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> ListStreamProcessorsOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -5029,8 +5007,8 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         For each celebrity recognized, `RecognizeCelebrities` returns a
         `Celebrity` object. The `Celebrity` object contains the celebrity name,
         ID, URL links to additional information, match confidence, and a
-        `ComparedFace` object that you can use to locate the celebrity's face
-        on the image.
+        `ComparedFace` object that you can use to locate the celebrity's face on
+        the image.
 
         Amazon Rekognition doesn't retain information about which images a
         celebrity has been recognized in. Your application must store this
@@ -5158,12 +5136,12 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
 
         Note:
             To search for all faces in an input image, you might first call the
-            IndexFaces operation, and then use the face IDs returned in subsequent
-            calls to the SearchFaces operation.
+            IndexFaces operation, and then use the face IDs returned in
+            subsequent calls to the SearchFaces operation.
 
-            You can also call the `DetectFaces` operation and use the bounding boxes
-            in the response to make face crops, which then you can pass in to the
-            `SearchFacesByImage` operation.
+            You can also call the `DetectFaces` operation and use the bounding
+            boxes in the response to make face crops, which then you can pass in
+            to the `SearchFacesByImage` operation.
 
         You pass the input image either as base64-encoded image bytes or as a
         reference to an image in an Amazon S3 bucket. If you use the AWS CLI to
@@ -5185,16 +5163,16 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         Rekognition Developer Guide.
 
         The `QualityFilter` input parameter allows you to filter out detected
-        faces that don't meet a required quality bar. The quality bar is based
+        faces that don’t meet a required quality bar. The quality bar is based
         on a variety of common use cases. Use `QualityFilter` to set the quality
         bar for filtering by specifying `LOW`, `MEDIUM`, or `HIGH`. If you do
         not want to filter detected faces, specify `NONE`. The default value is
         `NONE`.
 
         Note:
-            To use quality filtering, you need a collection associated with version
-            3 of the face model or higher. To get the version of the face model
-            associated with a collection, call DescribeCollection.
+            To use quality filtering, you need a collection associated with
+            version 3 of the face model or higher. To get the version of the
+            face model associated with a collection, call DescribeCollection.
 
         This operation requires permissions to perform the
         `rekognition:SearchFacesByImage` action.
@@ -5639,10 +5617,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> StartMediaAnalysisJobOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -5693,10 +5671,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
         """
         Note:
             *End of support notice:* On October 31, 2025, AWS will discontinue
-            support for Amazon Rekognition People Pathing. After October 31, 2025,
-            you will no longer be able to use the Rekognition People Pathing
-            capability. For more information, visit this [blog
-            post](https://aws.amazon.com/blogs/machine-learning/transitioning-from-amazon-rekognition-people-pathing-exploring-other-alternatives/).
+            support for Amazon Rekognition People Pathing. After October 31,
+            2025, you will no longer be able to use the Rekognition People
+            Pathing capability. For more information, visit this [blog
+        post](https://aws.amazon.com/blogs/machine-learning/transitioning-from-amazon-rekognition-people-pathing-exploring-other-alternatives/).
 
         Starts the asynchronous tracking of a person's path in a stored video.
 
@@ -5875,10 +5853,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> StartStreamProcessorOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -6036,10 +6014,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> StopStreamProcessorOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**
@@ -6254,10 +6232,10 @@ class RekognitionClient(AwsClient[RekognitionConfig]):
     ) -> UpdateStreamProcessorOutput:
         """
         Warning:
-            Service availability notice: Streaming Video and Bulk Image Analysis is
-            no longer available to new customers. For more information, see
+            Service availability notice: Streaming Video and Bulk Image Analysis
+            is no longer available to new customers. For more information, see
             [Rekognition feature availability
-            changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
+        changes](https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html).
 
             **This change does not impact the availability of other Amazon
             Rekognition features.**

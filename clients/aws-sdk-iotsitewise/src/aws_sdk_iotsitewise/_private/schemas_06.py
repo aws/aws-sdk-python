@@ -10,7 +10,6 @@ from . import schemas
 n0 = "com.amazonaws.iotsitewise"
 _m = "message"
 _i = "id"
-_sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _lUD = "lastUpdateDate"
 _me = "member"
@@ -39,9 +38,7 @@ _ve = "version"
 _UNKNOWN = "UNKNOWN"
 _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
-_sL = "smithy.api#httpLabel"
 _cT = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _sU = "smithy.api#Unit"
 _smith = "smithy.api#output"
 _smithy = "smithy.api#endpoint"
@@ -65,7 +62,6 @@ _sTta = "startTime"
 _rAo = "roleArn"
 _eTn = "endTime"
 _gI = "gatewayId"
-_smithyap = "smithy.api#sensitive"
 _cNN = "computeNodeName"
 _tN = "taskName"
 _eV = "environmentVariables"
@@ -810,6 +806,9 @@ DESCRIBE_PORTAL: StaticOperationSchema = (
     _DPesc,
     {
         _smithy: MappingProxyType({"hostPrefix": "monitor."}),
+        _smithya: MappingProxyType(
+            {"method": "GET", "uri": "/portals/{portalId}", "code": 200}
+        ),
         _smithyw: MappingProxyType(
             {
                 "PortalActive": MappingProxyType(
@@ -851,9 +850,6 @@ DESCRIBE_PORTAL: StaticOperationSchema = (
                     }
                 ),
             }
-        ),
-        _smithya: MappingProxyType(
-            {"method": "GET", "uri": "/portals/{portalId}", "code": 200}
         ),
     },
     DESCRIBE_PORTAL_INPUT,

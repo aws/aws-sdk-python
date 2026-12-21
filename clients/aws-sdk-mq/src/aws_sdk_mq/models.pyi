@@ -13,6 +13,131 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "ActionRequired",
+    "AuthenticationStrategy",
+    "AvailabilityZone",
+    "BadRequestException",
+    "BrokerEngineType",
+    "BrokerInstance",
+    "BrokerInstanceOption",
+    "BrokerState",
+    "BrokerStorageType",
+    "BrokerSummary",
+    "CREATE_BROKER",
+    "CREATE_CONFIGURATION",
+    "CREATE_TAGS",
+    "CREATE_USER",
+    "ChangeType",
+    "Configuration",
+    "ConfigurationId",
+    "ConfigurationRevision",
+    "Configurations",
+    "ConflictException",
+    "CreateBrokerInput",
+    "CreateBrokerOutput",
+    "CreateConfigurationInput",
+    "CreateConfigurationOutput",
+    "CreateTagsInput",
+    "CreateTagsOutput",
+    "CreateUserInput",
+    "CreateUserOutput",
+    "DELETE_BROKER",
+    "DELETE_CONFIGURATION",
+    "DELETE_TAGS",
+    "DELETE_USER",
+    "DESCRIBE_BROKER",
+    "DESCRIBE_BROKER_ENGINE_TYPES",
+    "DESCRIBE_BROKER_INSTANCE_OPTIONS",
+    "DESCRIBE_CONFIGURATION",
+    "DESCRIBE_CONFIGURATION_REVISION",
+    "DESCRIBE_SHARED_RESOURCES",
+    "DESCRIBE_USER",
+    "DataReplicationCounterpart",
+    "DataReplicationMetadataOutput",
+    "DataReplicationMode",
+    "DayOfWeek",
+    "DeleteBrokerInput",
+    "DeleteBrokerOutput",
+    "DeleteConfigurationInput",
+    "DeleteConfigurationOutput",
+    "DeleteTagsInput",
+    "DeleteTagsOutput",
+    "DeleteUserInput",
+    "DeleteUserOutput",
+    "DeploymentMode",
+    "DescribeBrokerEngineTypesInput",
+    "DescribeBrokerEngineTypesOutput",
+    "DescribeBrokerInput",
+    "DescribeBrokerInstanceOptionsInput",
+    "DescribeBrokerInstanceOptionsOutput",
+    "DescribeBrokerOutput",
+    "DescribeConfigurationInput",
+    "DescribeConfigurationOutput",
+    "DescribeConfigurationRevisionInput",
+    "DescribeConfigurationRevisionOutput",
+    "DescribeSharedResourcesInput",
+    "DescribeSharedResourcesOutput",
+    "DescribeUserInput",
+    "DescribeUserOutput",
+    "EncryptionOptions",
+    "EngineType",
+    "EngineVersion",
+    "ForbiddenException",
+    "InternalServerErrorException",
+    "LIST_BROKERS",
+    "LIST_CONFIGURATIONS",
+    "LIST_CONFIGURATION_REVISIONS",
+    "LIST_TAGS",
+    "LIST_USERS",
+    "LdapServerMetadataInput",
+    "LdapServerMetadataOutput",
+    "ListBrokersInput",
+    "ListBrokersOutput",
+    "ListConfigurationRevisionsInput",
+    "ListConfigurationRevisionsOutput",
+    "ListConfigurationsInput",
+    "ListConfigurationsOutput",
+    "ListTagsInput",
+    "ListTagsOutput",
+    "ListUsersInput",
+    "ListUsersOutput",
+    "Logs",
+    "LogsSummary",
+    "NotFoundException",
+    "PROMOTE",
+    "PendingLogs",
+    "PromoteInput",
+    "PromoteMode",
+    "PromoteOutput",
+    "REBOOT_BROKER",
+    "RebootBrokerInput",
+    "RebootBrokerOutput",
+    "ResourceShareError",
+    "SanitizationWarning",
+    "SanitizationWarningReason",
+    "ServiceError",
+    "SharedResource",
+    "SharedResourceError",
+    "SharedResourceErrorCode",
+    "SharedResourceStatus",
+    "SharedResourceType",
+    "UPDATE_BROKER",
+    "UPDATE_CONFIGURATION",
+    "UPDATE_USER",
+    "UnauthorizedException",
+    "UpdateBrokerInput",
+    "UpdateBrokerOutput",
+    "UpdateConfigurationInput",
+    "UpdateConfigurationOutput",
+    "UpdateUserInput",
+    "UpdateUserOutput",
+    "User",
+    "UserPendingChanges",
+    "UserSummary",
+    "WeeklyStartTime",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -204,8 +329,8 @@ class Configuration(_SerdeShape):
     name: str | None = ...
     """
     Required. The name of the configuration. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 1-150 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 1-150 characters long.
     """
     tags: dict[str, str] | None = ...
     """The list of all tags associated with this configuration."""
@@ -282,8 +407,8 @@ class CreateBrokerInput(_SerdeShape):
     reboot. Set to true by default, if no value is specified.
 
     Note:
-        Must be set to true for ActiveMQ brokers version 5.18 and above and for
-        RabbitMQ brokers version 3.13 and above.
+        Must be set to true for ActiveMQ brokers version 5.18 and above and
+        for RabbitMQ brokers version 3.13 and above.
     """
     broker_name: str | None = ...
     """
@@ -294,10 +419,10 @@ class CreateBrokerInput(_SerdeShape):
 
     Warning:
         Do not add personally identifiable information (PII) or other
-        confidential or sensitive information in broker names. Broker names are
-        accessible to other Amazon Web Services services, including CloudWatch
-        Logs. Broker names are not intended to be used for private or sensitive
-        data.
+        confidential or sensitive information in broker names. Broker names
+        are accessible to other Amazon Web Services services, including
+        CloudWatch Logs. Broker names are not intended to be used for
+        private or sensitive data.
     """
     configuration: ConfigurationId | None = ...
     """A list of information about the configuration."""
@@ -308,8 +433,8 @@ class CreateBrokerInput(_SerdeShape):
 
     Note:
         We recommend using a Universally Unique Identifier (UUID) for the
-        creatorRequestId. You may omit the creatorRequestId if your application
-        doesn't require idempotency.
+        creatorRequestId. You may omit the creatorRequestId if your
+        application doesn't require idempotency.
 
     This field is autopopulated if not provided.
     """
@@ -372,11 +497,11 @@ class CreateBrokerInput(_SerdeShape):
 
     Warning:
         If you specify subnets in a [shared
-        VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html)
-        for a RabbitMQ broker, the associated VPC to which the specified subnets
-        belong must be owned by your Amazon Web Services account. Amazon MQ will
-        not be able to create VPC endpoints in VPCs that are not owned by your
-        Amazon Web Services account.
+    VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html)
+        for a RabbitMQ broker, the associated VPC to which the specified
+        subnets belong must be owned by your Amazon Web Services account.
+        Amazon MQ will not be able to create VPC endpoints in VPCs that are
+        not owned by your Amazon Web Services account.
     """
     tags: dict[str, str] | None = ...
     """Create tags when creating the broker."""
@@ -415,8 +540,8 @@ class CreateBrokerInputDict(TypedDict, total=False):
     reboot. Set to true by default, if no value is specified.
 
     Note:
-        Must be set to true for ActiveMQ brokers version 5.18 and above and for
-        RabbitMQ brokers version 3.13 and above.
+        Must be set to true for ActiveMQ brokers version 5.18 and above and
+        for RabbitMQ brokers version 3.13 and above.
     """
     broker_name: str | None
     """
@@ -427,10 +552,10 @@ class CreateBrokerInputDict(TypedDict, total=False):
 
     Warning:
         Do not add personally identifiable information (PII) or other
-        confidential or sensitive information in broker names. Broker names are
-        accessible to other Amazon Web Services services, including CloudWatch
-        Logs. Broker names are not intended to be used for private or sensitive
-        data.
+        confidential or sensitive information in broker names. Broker names
+        are accessible to other Amazon Web Services services, including
+        CloudWatch Logs. Broker names are not intended to be used for
+        private or sensitive data.
     """
     configuration: ConfigurationId | ConfigurationIdDict | None
     """A list of information about the configuration."""
@@ -441,8 +566,8 @@ class CreateBrokerInputDict(TypedDict, total=False):
 
     Note:
         We recommend using a Universally Unique Identifier (UUID) for the
-        creatorRequestId. You may omit the creatorRequestId if your application
-        doesn't require idempotency.
+        creatorRequestId. You may omit the creatorRequestId if your
+        application doesn't require idempotency.
 
     This field is autopopulated if not provided.
     """
@@ -505,11 +630,11 @@ class CreateBrokerInputDict(TypedDict, total=False):
 
     Warning:
         If you specify subnets in a [shared
-        VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html)
-        for a RabbitMQ broker, the associated VPC to which the specified subnets
-        belong must be owned by your Amazon Web Services account. Amazon MQ will
-        not be able to create VPC endpoints in VPCs that are not owned by your
-        Amazon Web Services account.
+    VPC](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html)
+        for a RabbitMQ broker, the associated VPC to which the specified
+        subnets belong must be owned by your Amazon Web Services account.
+        Amazon MQ will not be able to create VPC endpoints in VPCs that are
+        not owned by your Amazon Web Services account.
     """
     tags: Mapping[str, str] | None
     """Create tags when creating the broker."""
@@ -578,8 +703,8 @@ class CreateConfigurationInput(_SerdeShape):
     name: str | None = ...
     """
     Required. The name of the configuration. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 1-150 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 1-150 characters long.
     """
     tags: dict[str, str] | None = ...
     """Create tags when creating the configuration."""
@@ -610,8 +735,8 @@ class CreateConfigurationInputDict(TypedDict, total=False):
     name: str | None
     """
     Required. The name of the configuration. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 1-150 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 1-150 characters long.
     """
     tags: Mapping[str, str] | None
     """Create tags when creating the configuration."""
@@ -636,8 +761,8 @@ class CreateConfigurationOutput(_SerdeShape):
     name: str | None = ...
     """
     Required. The name of the configuration. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 1-150 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 1-150 characters long.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -700,8 +825,8 @@ class CreateUserInput(_SerdeShape):
     username: str | None = ...
     """
     The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
     replication_user: bool | None = ...
     """Defines if this user is intended for CRDR replication purposes."""
@@ -729,8 +854,8 @@ class CreateUserInputDict(TypedDict, total=False):
     username: Required[str]
     """
     The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
     replication_user: bool | None
     """Defines if this user is intended for CRDR replication purposes."""
@@ -883,8 +1008,8 @@ class DeleteUserInput(_SerdeShape):
     username: str | None = ...
     """
     The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
 
 class DeleteUserInputDict(TypedDict, total=False):
@@ -895,8 +1020,8 @@ class DeleteUserInputDict(TypedDict, total=False):
     username: Required[str]
     """
     The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
 
 @dataclass(kw_only=True)
@@ -1079,10 +1204,10 @@ class DescribeBrokerOutput(_SerdeShape):
     """A list of information about allocated brokers."""
     broker_name: str | None = ...
     """
-    The broker's name. This value must be unique in your Amazon Web
-    Services account account, 1-50 characters long, must contain only
-    letters, numbers, dashes, and underscores, and must not contain white
-    spaces, brackets, wildcard characters, or special characters.
+    The broker's name. This value must be unique in your Amazon Web Services
+    account account, 1-50 characters long, must contain only letters,
+    numbers, dashes, and underscores, and must not contain white spaces,
+    brackets, wildcard characters, or special characters.
     """
     broker_state: str | None = ...
     """The broker's status."""
@@ -1252,8 +1377,8 @@ class DescribeConfigurationOutput(_SerdeShape):
     name: str | None = ...
     """
     Required. The name of the configuration. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 1-150 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 1-150 characters long.
     """
     tags: dict[str, str] | None = ...
     """The list of all tags associated with this configuration."""
@@ -1366,8 +1491,8 @@ class DescribeUserInput(_SerdeShape):
     username: str | None = ...
     """
     The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
 
 class DescribeUserInputDict(TypedDict, total=False):
@@ -1378,8 +1503,8 @@ class DescribeUserInputDict(TypedDict, total=False):
     username: Required[str]
     """
     The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
 
 @dataclass(kw_only=True)
@@ -1402,8 +1527,8 @@ class DescribeUserOutput(_SerdeShape):
     username: str | None = ...
     """
     Required. The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
     replication_user: bool | None = ...
     """Describes whether the user is intended for data replication"""
@@ -2245,8 +2370,8 @@ class UpdateBrokerInput(_SerdeShape):
     reboot.
 
     Note:
-        Must be set to true for ActiveMQ brokers version 5.18 and above and for
-        RabbitMQ brokers version 3.13 and above.
+        Must be set to true for ActiveMQ brokers version 5.18 and above and
+        for RabbitMQ brokers version 3.13 and above.
     """
     broker_id: str | None = ...
     """The unique ID that Amazon MQ generates for the broker."""
@@ -2262,9 +2387,9 @@ class UpdateBrokerInput(_SerdeShape):
     sections in the Amazon MQ Developer Guide.
 
     Note:
-        When upgrading to ActiveMQ version 5.18 and above or RabbitMQ version
-        3.13 and above, you must have autoMinorVersionUpgrade set to true for
-        the broker.
+        When upgrading to ActiveMQ version 5.18 and above or RabbitMQ
+        version 3.13 and above, you must have autoMinorVersionUpgrade set to
+        true for the broker.
     """
     host_instance_type: str | None = ...
     """
@@ -2309,8 +2434,8 @@ class UpdateBrokerInputDict(TypedDict, total=False):
     reboot.
 
     Note:
-        Must be set to true for ActiveMQ brokers version 5.18 and above and for
-        RabbitMQ brokers version 3.13 and above.
+        Must be set to true for ActiveMQ brokers version 5.18 and above and
+        for RabbitMQ brokers version 3.13 and above.
     """
     broker_id: Required[str]
     """The unique ID that Amazon MQ generates for the broker."""
@@ -2326,9 +2451,9 @@ class UpdateBrokerInputDict(TypedDict, total=False):
     sections in the Amazon MQ Developer Guide.
 
     Note:
-        When upgrading to ActiveMQ version 5.18 and above or RabbitMQ version
-        3.13 and above, you must have autoMinorVersionUpgrade set to true for
-        the broker.
+        When upgrading to ActiveMQ version 5.18 and above or RabbitMQ
+        version 3.13 and above, you must have autoMinorVersionUpgrade set to
+        true for the broker.
     """
     host_instance_type: str | None
     """
@@ -2520,8 +2645,8 @@ class UpdateUserInput(_SerdeShape):
     username: str | None = ...
     """
     The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
     replication_user: bool | None = ...
     """Defines whether the user is intended for data replication."""
@@ -2549,8 +2674,8 @@ class UpdateUserInputDict(TypedDict, total=False):
     username: Required[str]
     """
     The username of the ActiveMQ user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
     replication_user: bool | None
     """Defines whether the user is intended for data replication."""
@@ -2606,18 +2731,17 @@ class User(_SerdeShape):
 
     - para>For Amazon MQ for RabbitMQ brokers, this value can contain only
       alphanumeric characters, dashes, periods, underscores (- . _). This
-      value must not contain a tilde (~) character. Amazon MQ prohibts
-      using guest as a valid usename. This value must be 2-100 characters
-      long.
+      value must not contain a tilde (~) character. Amazon MQ prohibts using
+      guest as a valid usename. This value must be 2-100 characters long.
 
-      </para>
+      `</para>`
 
     Warning:
         Do not add personally identifiable information (PII) or other
         confidential or sensitive information in broker usernames. Broker
         usernames are accessible to other Amazon Web Services services,
-        including CloudWatch Logs. Broker usernames are not intended to be used
-        for private or sensitive data.
+        including CloudWatch Logs. Broker usernames are not intended to be
+        used for private or sensitive data.
     """
     replication_user: bool | None = ...
     """Defines if this user is intended for CRDR replication purposes."""
@@ -2654,18 +2778,17 @@ class UserDict(TypedDict, total=False):
 
     - para>For Amazon MQ for RabbitMQ brokers, this value can contain only
       alphanumeric characters, dashes, periods, underscores (- . _). This
-      value must not contain a tilde (~) character. Amazon MQ prohibts
-      using guest as a valid usename. This value must be 2-100 characters
-      long.
+      value must not contain a tilde (~) character. Amazon MQ prohibts using
+      guest as a valid usename. This value must be 2-100 characters long.
 
-      </para>
+      `</para>`
 
     Warning:
         Do not add personally identifiable information (PII) or other
         confidential or sensitive information in broker usernames. Broker
         usernames are accessible to other Amazon Web Services services,
-        including CloudWatch Logs. Broker usernames are not intended to be used
-        for private or sensitive data.
+        including CloudWatch Logs. Broker usernames are not intended to be
+        used for private or sensitive data.
     """
     replication_user: bool | None
     """Defines if this user is intended for CRDR replication purposes."""
@@ -2698,8 +2821,8 @@ class UserSummary(_SerdeShape):
     username: str | None = ...
     """
     Required. The username of the broker user. This value can contain only
-    alphanumeric characters, dashes, periods, underscores, and tildes (- .
-    _ ~). This value must be 2-100 characters long.
+    alphanumeric characters, dashes, periods, underscores, and tildes (- . _
+    ~). This value must be 2-100 characters long.
     """
 
 @dataclass(kw_only=True)

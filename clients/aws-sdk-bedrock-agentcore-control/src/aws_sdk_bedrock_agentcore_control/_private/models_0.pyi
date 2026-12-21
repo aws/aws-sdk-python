@@ -611,10 +611,7 @@ AgentRuntimeArtifactDict = Union[
     AgentRuntimeArtifactContainerConfigurationDict
     | AgentRuntimeArtifactCodeConfigurationDict
 ]
-"""
-Dictionary form of `AgentRuntimeArtifact`, setting exactly one
-variant.
-"""
+"""Dictionary form of `AgentRuntimeArtifact`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class AgentRuntimeEndpoint(_SerdeShape):
@@ -828,7 +825,6 @@ class AmazonPayConfigurationInput(_SerdeShape):
 
     - `MANAGED` - AgentCore stores the authorization token that you provide
       in `authorizationToken`.
-
     - `EXTERNAL` - The authorization token is in your own Amazon Web
       Services Secrets Manager secret, referenced by
       `authorizationTokenConfig`.
@@ -843,7 +839,6 @@ class AmazonPayConfigurationInput(_SerdeShape):
     The Amazon Pay environment of the merchant account.
 
     - `LIVE` - The Amazon Pay production environment.
-
     - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
     """
     amazon_pay_region: str
@@ -852,7 +847,6 @@ class AmazonPayConfigurationInput(_SerdeShape):
     to. AgentCore uses it to select the Amazon Pay API endpoint.
 
     - `NA` - North America.
-
     - `EU` - Europe.
     """
 
@@ -877,7 +871,6 @@ class AmazonPayConfigurationInputDict(TypedDict, total=False):
 
     - `MANAGED` - AgentCore stores the authorization token that you provide
       in `authorizationToken`.
-
     - `EXTERNAL` - The authorization token is in your own Amazon Web
       Services Secrets Manager secret, referenced by
       `authorizationTokenConfig`.
@@ -892,7 +885,6 @@ class AmazonPayConfigurationInputDict(TypedDict, total=False):
     The Amazon Pay environment of the merchant account.
 
     - `LIVE` - The Amazon Pay production environment.
-
     - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
     """
     amazon_pay_region: Required[str]
@@ -901,7 +893,6 @@ class AmazonPayConfigurationInputDict(TypedDict, total=False):
     to. AgentCore uses it to select the Amazon Pay API endpoint.
 
     - `NA` - North America.
-
     - `EU` - Europe.
     """
 
@@ -929,7 +920,6 @@ class AmazonPayConfigurationOutput(_SerdeShape):
     Where the authorization token is stored.
 
     - `MANAGED` - AgentCore stores the authorization token.
-
     - `EXTERNAL` - The authorization token is in your own Amazon Web
       Services Secrets Manager secret.
     """
@@ -938,7 +928,6 @@ class AmazonPayConfigurationOutput(_SerdeShape):
     The Amazon Pay environment of the merchant account.
 
     - `LIVE` - The Amazon Pay production environment.
-
     - `SANDBOX` - The Amazon Pay sandbox environment, for testing.
     """
     amazon_pay_region: str | None = ...
@@ -947,7 +936,6 @@ class AmazonPayConfigurationOutput(_SerdeShape):
     to.
 
     - `NA` - North America.
-
     - `EU` - Europe.
     """
 
@@ -1382,8 +1370,8 @@ class AwsBillingConnectorConfiguration(_SerdeShape):
     The configuration for an Amazon Web Services Billing payment connector.
     Payments made through an Amazon Web Services Billing payment connector
     are charged to the Amazon Web Services account that owns the payment
-    manager, and appear on that account's Amazon Web Services bill as
-    Amazon Web Services Marketplace charges.
+    manager, and appear on that account's Amazon Web Services bill as Amazon
+    Web Services Marketplace charges.
     """
 
     iam_role_arn: str
@@ -1802,22 +1790,16 @@ class CapacityProviderStatus(UnknownEnumMixin, StrEnum):
     """
     The status of a capacity provider. Possible values:
 
-    - `CREATING` -- The service is creating the capacity provider and
+    - `CREATING` – The service is creating the capacity provider and
       validating its configuration.
-
-    - `CREATE_FAILED` -- The service could not create the capacity provider.
+    - `CREATE_FAILED` – The service could not create the capacity provider.
       For details, see `statusCode` and `statusReason`.
-
-    - `UPDATING` -- The service is updating the capacity provider.
-
-    - `UPDATE_FAILED` -- The service could not update the capacity provider.
+    - `UPDATING` – The service is updating the capacity provider.
+    - `UPDATE_FAILED` – The service could not update the capacity provider.
       For details, see `statusCode` and `statusReason`.
-
-    - `READY` -- The capacity provider is available for use.
-
-    - `DELETING` -- The service is deleting the capacity provider.
-
-    - `DELETE_FAILED` -- The service could not delete the capacity provider.
+    - `READY` – The capacity provider is available for use.
+    - `DELETING` – The service is deleting the capacity provider.
+    - `DELETE_FAILED` – The service could not delete the capacity provider.
       You can retry the deletion.
     """
 
@@ -1834,16 +1816,13 @@ class CapacityProviderStatusCode(UnknownEnumMixin, StrEnum):
     A reason code for a capacity provider that is not in the `READY` state.
     Possible values:
 
-    - `VALIDATION_ERROR` -- A configuration error prevented the operation.
+    - `VALIDATION_ERROR` – A configuration error prevented the operation.
       For example, missing permissions, invalid parameters, or a naming
       conflict.
-
-    - `QUOTA_EXCEEDED` -- An Amazon EC2 resource quota was exceeded. Request
+    - `QUOTA_EXCEEDED` – An Amazon EC2 resource quota was exceeded. Request
       a limit increase or remove unused resources.
-
-    - `THROTTLED` -- The request was throttled. Retry after a short delay.
-
-    - `INTERNAL_SERVER_EXCEPTION` -- An internal error occurred.
+    - `THROTTLED` – The request was throttled. Retry after a short delay.
+    - `INTERNAL_SERVER_EXCEPTION` – An internal error occurred.
     """
 
     VALIDATION_ERROR = "VALIDATION_ERROR"
@@ -2200,7 +2179,6 @@ The value or values to match for.
 
   - Use `CONTAINS` to yield a match if the claim field value is in the
     array.
-
   - Use `CONTAINS_ANY` to yield a match if the claim field value
     contains any of the strings in the array.
 """
@@ -2295,10 +2273,9 @@ class CloudWatchOutputConfig(_SerdeShape):
     """
     The destination where evaluation results are written. Valid values:
 
-    - `DEDICATED_LOG_GROUP` (default) -- Writes results to a dedicated
-      result log group.
-
-    - `SOURCE_LOG_GROUP` -- Writes results back to the log group that the
+    - `DEDICATED_LOG_GROUP` (default) – Writes results to a dedicated result
+      log group.
+    - `SOURCE_LOG_GROUP` – Writes results back to the log group that the
       agent traces were read from. If you use this value, don't specify
       `logGroupName`.
     """
@@ -2326,10 +2303,9 @@ class CloudWatchOutputConfigDict(TypedDict, total=False):
     """
     The destination where evaluation results are written. Valid values:
 
-    - `DEDICATED_LOG_GROUP` (default) -- Writes results to a dedicated
-      result log group.
-
-    - `SOURCE_LOG_GROUP` -- Writes results back to the log group that the
+    - `DEDICATED_LOG_GROUP` (default) – Writes results to a dedicated result
+      log group.
+    - `SOURCE_LOG_GROUP` – Writes results back to the log group that the
       agent traces were read from. If you use this value, don't specify
       `logGroupName`.
     """
@@ -2547,8 +2523,8 @@ class CodeInterpreterSummary(_SerdeShape):
 @dataclass(kw_only=True)
 class CoinbaseCdpConfigurationInput(_SerdeShape):
     """
-    Coinbase CDP configuration --- credentials provided by Coinbase
-    Developer Platform.
+    Coinbase CDP configuration — credentials provided by Coinbase Developer
+    Platform.
     """
 
     api_key_id: str
@@ -2675,7 +2651,6 @@ class CoinbaseCdpRotationTargets(_SerdeShape):
     - `API_KEY` - The API key that the payment connector uses to call
       Coinbase CDP. Rotate it as routine maintenance, or if you suspect that
       it is compromised.
-
     - `WALLET_SECRET` - The wallet secret that signs transactions. Rotate it
       only if it is lost or compromised. Coinbase CDP allows one wallet
       secret per project, so it is replaced in place and signing can be
@@ -2693,7 +2668,6 @@ class CoinbaseCdpRotationTargetsDict(TypedDict, total=False):
     - `API_KEY` - The API key that the payment connector uses to call
       Coinbase CDP. Rotate it as routine maintenance, or if you suspect that
       it is compromised.
-
     - `WALLET_SECRET` - The wallet secret that signs transactions. Rotate it
       only if it is lost or compromised. Coinbase CDP allows one wallet
       secret per project, so it is replaced in place and signing can be
@@ -2753,10 +2727,7 @@ class ComputeConfigurationEc2ConfigurationDict(TypedDict):
     """The Amazon EC2 compute configuration for the capacity provider."""
 
 ComputeConfigurationDict = Union[ComputeConfigurationEc2ConfigurationDict]
-"""
-Dictionary form of `ComputeConfiguration`, setting exactly one
-variant.
-"""
+"""Dictionary form of `ComputeConfiguration`, setting exactly one variant."""
 
 @dataclass(kw_only=True)
 class ConcurrentModificationException(ServiceError, _SerdeShape):
@@ -3064,8 +3035,8 @@ class ConnectorSource(_SerdeShape):
     """
     version: str | None = ...
     """
-    The version of the connector to use (for example, `1.1.0`). If you
-    don't specify a version, the service uses the latest available version.
+    The version of the connector to use (for example, `1.1.0`). If you don't
+    specify a version, the service uses the latest available version.
     """
 
 class ConnectorSourceDict(TypedDict, total=False):
@@ -3078,8 +3049,8 @@ class ConnectorSourceDict(TypedDict, total=False):
     """
     version: str | None
     """
-    The version of the connector to use (for example, `1.1.0`). If you
-    don't specify a version, the service uses the latest available version.
+    The version of the connector to use (for example, `1.1.0`). If you don't
+    specify a version, the service uses the latest available version.
     """
 
 @dataclass(kw_only=True)
@@ -3349,11 +3320,10 @@ class CpuOptions(_SerdeShape):
     Specifies whether your agents can use hardware virtualization on their
     instances. The following values are possible:
 
-    - `ENABLED` -- Your agents can use hardware virtualization on their
+    - `ENABLED` – Your agents can use hardware virtualization on their
       instances. To use this value, choose the `LINUX_X86_64` operating
       system and instance types that support nested virtualization.
-
-    - `DISABLED` -- Your agents can't use hardware virtualization on their
+    - `DISABLED` – Your agents can't use hardware virtualization on their
       instances. This is the default.
     """
 
@@ -3365,11 +3335,10 @@ class CpuOptionsDict(TypedDict, total=False):
     Specifies whether your agents can use hardware virtualization on their
     instances. The following values are possible:
 
-    - `ENABLED` -- Your agents can use hardware virtualization on their
+    - `ENABLED` – Your agents can use hardware virtualization on their
       instances. To use this value, choose the `LINUX_X86_64` operating
       system and instance types that support nested virtualization.
-
-    - `DISABLED` -- Your agents can't use hardware virtualization on their
+    - `DISABLED` – Your agents can't use hardware virtualization on their
       instances. This is the default.
     """
 
@@ -3495,8 +3464,8 @@ class CreateAgentRuntimeInput(_SerdeShape):
     """
     The lifecycle hooks configuration for the AgentCore Runtime. Use
     lifecycle hooks to run actions in the agent's container at fixed points
-    in the runtime's lifecycle, such as warming up the agent before
-    sessions are created.
+    in the runtime's lifecycle, such as warming up the agent before sessions
+    are created.
     """
     environment_variables: dict[str, str] | None = ...
     """Environment variables to set in the AgentCore Runtime environment."""
@@ -3596,8 +3565,8 @@ class CreateAgentRuntimeInputDict(TypedDict, total=False):
     """
     The lifecycle hooks configuration for the AgentCore Runtime. Use
     lifecycle hooks to run actions in the agent's container at fixed points
-    in the runtime's lifecycle, such as warming up the agent before
-    sessions are created.
+    in the runtime's lifecycle, such as warming up the agent before sessions
+    are created.
     """
     environment_variables: Mapping[str, str] | None
     """Environment variables to set in the AgentCore Runtime environment."""
@@ -4014,8 +3983,8 @@ class CreateCapacityProviderInput(_SerdeShape):
     """
     description: str | None = ...
     """
-    An optional description of the capacity provider. If you don't specify
-    a description, the service creates the capacity provider without one.
+    An optional description of the capacity provider. If you don't specify a
+    description, the service creates the capacity provider without one.
     """
     permissions_configuration: PermissionsConfiguration | None = ...
     """
@@ -4056,8 +4025,8 @@ class CreateCapacityProviderInputDict(TypedDict, total=False):
     """
     description: str | None
     """
-    An optional description of the capacity provider. If you don't specify
-    a description, the service creates the capacity provider without one.
+    An optional description of the capacity provider. If you don't specify a
+    description, the service creates the capacity provider without one.
     """
     permissions_configuration: Required[
         PermissionsConfiguration | PermissionsConfigurationDict
@@ -4784,9 +4753,7 @@ class CreateGatewayInput(_SerdeShape):
     The type of authorizer to use for the gateway.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
-
     - `NONE` - No authorization
     """
     authorizer_configuration: AuthorizerConfiguration | None = ...
@@ -4819,7 +4786,6 @@ class CreateGatewayInput(_SerdeShape):
 
     - If the value is `DEBUG`, granular exception messages are returned to
       help a user debug the gateway.
-
     - If the value is omitted, a generic error message is returned to the
       end user.
     """
@@ -4876,9 +4842,7 @@ class CreateGatewayInputDict(TypedDict, total=False):
     The type of authorizer to use for the gateway.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
-
     - `NONE` - No authorization
     """
     authorizer_configuration: (
@@ -4918,7 +4882,6 @@ class CreateGatewayInputDict(TypedDict, total=False):
 
     - If the value is `DEBUG`, granular exception messages are returned to
       help a user debug the gateway.
-
     - If the value is omitted, a generic error message is returned to the
       end user.
     """
@@ -4996,7 +4959,6 @@ class CreateGatewayOutput(_SerdeShape):
 
     - If the value is `DEBUG`, granular exception messages are returned to
       help a user debug the gateway.
-
     - If the value is omitted, a generic error message is returned to the
       end user.
     """
@@ -5057,8 +5019,8 @@ class CreateGatewayRateLimitInput(_SerdeShape):
     dimension_keys: list[str] | None = ...
     """
     The ordered list of dimension key names that define the scope of this
-    rate limit. Must be unique per gateway---no two rate limits can share
-    the same dimension keys.
+    rate limit. Must be unique per gateway—no two rate limits can share the
+    same dimension keys.
     """
     entries: list[LimitEntry] | None = ...
     """The rule entries that map dimension values to rate configurations."""
@@ -5092,8 +5054,8 @@ class CreateGatewayRateLimitInputDict(TypedDict, total=False):
     dimension_keys: Required[Sequence[str]]
     """
     The ordered list of dimension key names that define the scope of this
-    rate limit. Must be unique per gateway---no two rate limits can share
-    the same dimension keys.
+    rate limit. Must be unique per gateway—no two rate limits can share the
+    same dimension keys.
     """
     entries: Required[Sequence[LimitEntry | LimitEntryDict]]
     """The rule entries that map dimension values to rate configurations."""
@@ -6139,7 +6101,6 @@ class CreatePaymentConnectorInput(_SerdeShape):
 
     - `MANUAL` - You provide the credential provider configurations
       directly.
-
     - `QUICK_CREATE` - The service orchestrates OAuth consent and provisions
       the credential provider for you.
     """
@@ -6195,7 +6156,6 @@ class CreatePaymentConnectorInputDict(TypedDict, total=False):
 
     - `MANUAL` - You provide the credential provider configurations
       directly.
-
     - `QUICK_CREATE` - The service orchestrates OAuth consent and provisions
       the credential provider for you.
     """
@@ -6322,7 +6282,6 @@ class CreatePaymentManagerInput(_SerdeShape):
     The type of authorizer to use for the payment manager.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
     """
     authorizer_configuration: AuthorizerConfiguration | None = ...
@@ -6365,7 +6324,6 @@ class CreatePaymentManagerInputDict(TypedDict, total=False):
     The type of authorizer to use for the payment manager.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
     """
     authorizer_configuration: (
@@ -6458,11 +6416,11 @@ class CreatePolicyEngineInput(_SerdeShape):
     """
     A human-readable description of the policy engine's purpose and scope
     (1-4,096 characters). This helps administrators understand the policy
-    engine's role in the overall governance strategy. Document which
-    Gateway this engine will be associated with, what types of tools or
-    workflows it governs, and the team or service responsible for
-    maintaining it. Clear descriptions are essential when managing multiple
-    policy engines across different services or environments.
+    engine's role in the overall governance strategy. Document which Gateway
+    this engine will be associated with, what types of tools or workflows it
+    governs, and the team or service responsible for maintaining it. Clear
+    descriptions are essential when managing multiple policy engines across
+    different services or environments.
     """
     client_token: str | None = ...
     """
@@ -6531,11 +6489,11 @@ class CreatePolicyEngineInputDict(TypedDict, total=False):
     """
     A human-readable description of the policy engine's purpose and scope
     (1-4,096 characters). This helps administrators understand the policy
-    engine's role in the overall governance strategy. Document which
-    Gateway this engine will be associated with, what types of tools or
-    workflows it governs, and the team or service responsible for
-    maintaining it. Clear descriptions are essential when managing multiple
-    policy engines across different services or environments.
+    engine's role in the overall governance strategy. Document which Gateway
+    this engine will be associated with, what types of tools or workflows it
+    governs, and the team or service responsible for maintaining it. Clear
+    descriptions are essential when managing multiple policy engines across
+    different services or environments.
     """
     client_token: str | None
     """
@@ -6694,12 +6652,12 @@ class CreatePolicyInformationProviderConfiguration(_SerdeShape):
     Netskope
 
     :   The API URL of your Netskope tenant,
-        `https://`*`tenant`*`.goskope.com/api/v2`. Required.
+        `https://tenant.goskope.com/api/v2`. Required.
 
     PromptSecurity
 
     :   The regional host name of your Prompt Security tenant,
-        `https://`*`region`*`.prompt.security`. The default is
+        `https://region.prompt.security`. The default is
         `https://useast.prompt.security`.
 
     Rubrik
@@ -6740,12 +6698,12 @@ class CreatePolicyInformationProviderConfigurationDict(TypedDict, total=False):
     Netskope
 
     :   The API URL of your Netskope tenant,
-        `https://`*`tenant`*`.goskope.com/api/v2`. Required.
+        `https://tenant.goskope.com/api/v2`. Required.
 
     PromptSecurity
 
     :   The regional host name of your Prompt Security tenant,
-        `https://`*`region`*`.prompt.security`. The default is
+        `https://region.prompt.security`. The default is
         `https://useast.prompt.security`.
 
     Rubrik
@@ -6975,7 +6933,6 @@ class CreateRegistryInput(_SerdeShape):
     record management used by administrators.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
     """
     authorizer_configuration: AuthorizerConfiguration | None = ...
@@ -7020,7 +6977,6 @@ class CreateRegistryInputDict(TypedDict, total=False):
     record management used by administrators.
 
     - `CUSTOM_JWT` - Authorize with a bearer token.
-
     - `AWS_IAM` - Authorize with your Amazon Web Services IAM credentials.
     """
     authorizer_configuration: (
@@ -7082,12 +7038,9 @@ class CreateRegistryRecordInput(_SerdeShape):
 
     - `MCP` - Model Context Protocol descriptor for MCP-compatible servers
       and tools.
-
     - `A2A` - Agent-to-Agent protocol descriptor.
-
     - `CUSTOM` - Custom descriptor type for resources such as APIs, Lambda
       functions, or servers not conforming to a standard protocol.
-
     - `AGENT_SKILLS` - Agent skills descriptor for defining agent skill
       definitions.
     """
@@ -7143,12 +7096,9 @@ class CreateRegistryRecordInputDict(TypedDict, total=False):
 
     - `MCP` - Model Context Protocol descriptor for MCP-compatible servers
       and tools.
-
     - `A2A` - Agent-to-Agent protocol descriptor.
-
     - `CUSTOM` - Custom descriptor type for resources such as APIs, Lambda
       functions, or servers not conforming to a standard protocol.
-
     - `AGENT_SKILLS` - Agent skills descriptor for defining agent skill
       definitions.
     """
@@ -7636,7 +7586,6 @@ class CustomClaimValidationType(_SerdeShape):
 
     - Use `STRING` if you want to find an exact match to a string you
       define.
-
     - Use `STRING_ARRAY` if you want to fnd a match to at least one value in
       an array you define.
     """
@@ -7657,7 +7606,6 @@ class CustomClaimValidationTypeDict(TypedDict, total=False):
 
     - Use `STRING` if you want to find an exact match to a string you
       define.
-
     - Use `STRING_ARRAY` if you want to fnd a match to at least one value in
       an array you define.
     """
@@ -8056,8 +8004,8 @@ CustomExtractionConfigurationInputDict = Union[
     | CustomExtractionConfigurationInputEpisodicExtractionOverrideDict
 ]
 """
-Dictionary form of `CustomExtractionConfigurationInput`, setting
-exactly one variant.
+Dictionary form of `CustomExtractionConfigurationInput`, setting exactly
+one variant.
 """
 
 @dataclass(kw_only=True)
@@ -8492,8 +8440,8 @@ CustomReflectionConfigurationInputDict = Union[
     CustomReflectionConfigurationInputEpisodicReflectionOverrideDict
 ]
 """
-Dictionary form of `CustomReflectionConfigurationInput`, setting
-exactly one variant.
+Dictionary form of `CustomReflectionConfigurationInput`, setting exactly
+one variant.
 """
 
 @dataclass(kw_only=True)

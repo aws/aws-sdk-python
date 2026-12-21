@@ -27,10 +27,7 @@ _eSCv = "eventScopeCode"
 _smith = "smithy.api#error"
 _cl = "client"
 _me = "message"
-_eAnt = "entityArns"
-_eVn = "entityValues"
 _l = "locale"
-_aAIw = "awsAccountIds"
 _eTC = "eventTypeCategory"
 _AR = "ACTION_REQUIRED"
 _AMBR = "ACTION_MAY_BE_REQUIRED"
@@ -45,7 +42,6 @@ _eTCv = "eventTypeCodes"
 _ser = "services"
 _re = "regions"
 _eTCve = "eventTypeCategories"
-_eSCven = "eventStatusCodes"
 _p = "personas"
 _eTCven = "eventTypeCode"
 _ar = "arn"
@@ -53,7 +49,6 @@ _sTt = "startTime"
 _eTn = "endTime"
 _act = "actionability"
 _eve = "events"
-_OEF = "OrganizationEventFilter"
 _DEFOI = "DescribeEventsForOrganizationInput"
 _cDEFOR = "com.amazonaws.health#DescribeEventsForOrganizationRequest"
 _OE = "OrganizationEvent"
@@ -166,49 +161,9 @@ _ETFOI = "EnableTagsForOrganizationInput"
 _ETFOO = "EnableTagsForOrganizationOutput"
 _ETFO = "EnableTagsForOrganization"
 _A = "AWSHealth_20160804"
-_aw = "aws.auth#sigv4"
-_sCm = "smithy.protocols#rpcv2Cbor"
+_aw = "aws.api#service"
 _a_ = "aws.protocols#awsJson1_1"
-_aws = "aws.api#service"
-
-ORGANIZATION_EVENT_FILTER: StaticSchema = (
-    18,
-    n0,
-    _OEF,
-    0,
-    (
-        _ac,
-        _eTCv,
-        _aAIw,
-        _ser,
-        _re,
-        _sTt,
-        _eTn,
-        _lUT,
-        _eAnt,
-        _eVn,
-        _eTCve,
-        _eSCven,
-        _p,
-        _ta,
-    ),
-    (
-        (lambda: schemas.EVENT_ACTIONABILITY_LIST, 0),
-        (lambda: schemas.EVENT_TYPE_LIST2, 0),
-        (lambda: schemas.AWS_ACCOUNT_IDS_LIST, 0),
-        (lambda: schemas.SERVICE_LIST, 0),
-        (lambda: schemas.REGION_LIST, 0),
-        (lambda: schemas.DATE_TIME_RANGE, 0),
-        (lambda: schemas.DATE_TIME_RANGE, 0),
-        (lambda: schemas.DATE_TIME_RANGE, 0),
-        (lambda: schemas.ENTITY_ARN_LIST, 0),
-        (lambda: schemas.ENTITY_VALUE_LIST, 0),
-        (lambda: schemas.EVENT_TYPE_CATEGORY_LIST2, 0),
-        (lambda: schemas.EVENT_STATUS_CODE_LIST, 0),
-        (lambda: schemas.EVENT_PERSONA_LIST, 0),
-        (lambda: schemas.ORGANIZATION_EVENT_TAG_FILTER, 0),
-    ),
-)
+_sCm = "smithy.protocols#rpcv2Cbor"
 
 DESCRIBE_EVENTS_FOR_ORGANIZATION_INPUT: StaticSchema = (
     18,
@@ -217,7 +172,7 @@ DESCRIBE_EVENTS_FOR_ORGANIZATION_INPUT: StaticSchema = (
     {_sSI: _cDEFOR, _smi: None},
     (_f, _nT, _mR, _l),
     (
-        (ORGANIZATION_EVENT_FILTER, 0),
+        (lambda: schemas.ORGANIZATION_EVENT_FILTER, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
         (lambda: schemas.MAX_RESULTS_LOWER_RANGE, 0),
         (lambda: schemas.LOCALE, 0),
@@ -889,10 +844,7 @@ AWS_HEALTH_20160804: StaticSchema = (
     n0,
     _A,
     {
-        _aw: MappingProxyType({"name": "health"}),
-        _sCm: None,
-        _a_: None,
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Health",
                 "arnNamespace": "health",
@@ -901,5 +853,7 @@ AWS_HEALTH_20160804: StaticSchema = (
                 "endpointPrefix": "health",
             }
         ),
+        _a_: None,
+        _sCm: None,
     },
 )

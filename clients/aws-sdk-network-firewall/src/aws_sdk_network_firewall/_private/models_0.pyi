@@ -91,22 +91,14 @@ class AcceptNetworkFirewallTransitGatewayAttachmentOutput(_SerdeShape):
     The current status of the transit gateway attachment. Valid values are:
 
     - `CREATING` - The attachment is being created
-
     - `DELETING` - The attachment is being deleted
-
     - `DELETED` - The attachment has been deleted
-
     - `FAILED` - The attachment creation has failed and cannot be recovered
-
     - `ERROR` - The attachment is in an error state that might be
       recoverable
-
     - `READY` - The attachment is active and processing traffic
-
     - `PENDING_ACCEPTANCE` - The attachment is waiting to be accepted
-
     - `REJECTING` - The attachment is in the process of being rejected
-
     - `REJECTED` - The attachment has been rejected
     """
     response_metadata: ResponseMetadata = ...
@@ -176,14 +168,11 @@ class Address(_SerdeShape):
 
     - To configure Network Firewall to inspect for the IP address
       192.0.2.44, specify `192.0.2.44/32`.
-
     - To configure Network Firewall to inspect for IP addresses from
       192.0.2.0 to 192.0.2.255, specify `192.0.2.0/24`.
-
     - To configure Network Firewall to inspect for the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - To configure Network Firewall to inspect for IP addresses from
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -207,14 +196,11 @@ class AddressDict(TypedDict, total=False):
 
     - To configure Network Firewall to inspect for the IP address
       192.0.2.44, specify `192.0.2.44/32`.
-
     - To configure Network Firewall to inspect for IP addresses from
       192.0.2.0 to 192.0.2.255, specify `192.0.2.0/24`.
-
     - To configure Network Firewall to inspect for the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - To configure Network Firewall to inspect for IP addresses from
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -304,9 +290,9 @@ class AnalysisResult(_SerdeShape):
     - `STATELESS_RULE_FORWARDING_ASYMMETRICALLY`
 
       Cause: One or more stateless rules with the action `pass` or `forward`
-      are forwarding traffic asymmetrically. Specifically, the rule's set
-      of source IP addresses or their associated port numbers, don't match
-      the set of destination IP addresses or their associated port numbers.
+      are forwarding traffic asymmetrically. Specifically, the rule's set of
+      source IP addresses or their associated port numbers, don't match the
+      set of destination IP addresses or their associated port numbers.
 
       To mitigate: Make sure that there's an existing return path. For
       example, if the rule allows traffic from source 10.1.0.0/24 to
@@ -323,7 +309,6 @@ class AnalysisResult(_SerdeShape):
       following these actions:
 
       - Remove unnecessary TCP flag inspections from the rules.
-
       - If you need to inspect TCP flags, check that the rules correctly
         account for changes in TCP flags throughout the TCP connection
         cycle, for example `SYN` and `ACK` flags used in a 3-way TCP
@@ -410,7 +395,6 @@ class AssociateAvailabilityZonesInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -469,7 +453,6 @@ class AssociateAvailabilityZonesInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -569,7 +552,6 @@ class AssociateFirewallPolicyInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -623,7 +605,6 @@ class AssociateFirewallPolicyInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -721,8 +702,7 @@ class AssociateSubnetsInput(_SerdeShape):
     subnet must be in the firewall's VPC and can't be one of the firewall
     endpoint subnets.
 
-    You can't specify this for a firewall that isn't a proxy mode
-    firewall.
+    You can't specify this for a firewall that isn't a proxy mode firewall.
     """
 
 class AssociateSubnetsInputDict(TypedDict, total=False):
@@ -774,8 +754,7 @@ class AssociateSubnetsInputDict(TypedDict, total=False):
     subnet must be in the firewall's VPC and can't be one of the firewall
     endpoint subnets.
 
-    You can't specify this for a firewall that isn't a proxy mode
-    firewall.
+    You can't specify this for a firewall that isn't a proxy mode firewall.
     """
 
 @dataclass(kw_only=True)
@@ -831,7 +810,6 @@ class Attachment(_SerdeShape):
     - For `Firewall.SubnetMappings`, this `Attachment` is part of the
       `FirewallStatus` sync states information. You define firewall subnets
       using `CreateFirewall` and `AssociateSubnets`.
-
     - For `VpcEndpointAssociation`, this `Attachment` is part of the
       `VpcEndpointAssociationStatus` sync states information. You define
       these subnets using `CreateVpcEndpointAssociation`.
@@ -839,8 +817,8 @@ class Attachment(_SerdeShape):
 
     subnet_id: str | None = ...
     """
-    The unique identifier of the subnet that you've specified to be used
-    for a firewall endpoint.
+    The unique identifier of the subnet that you've specified to be used for
+    a firewall endpoint.
     """
     endpoint_id: str | None = ...
     """
@@ -879,7 +857,7 @@ class Attachment(_SerdeShape):
     The proxy DNS name of a proxy mode firewall. Your clients send proxy
     requests to the firewall at this name. It's your `ProxySettings`
     `DomainName` if you specified one, or a name that Network Firewall
-    generates in the format `proxy-`*`id`*`.nfw.`*`region`*`.amazonaws.com`.
+    generates in the format `proxy-id.nfw.region.amazonaws.com`.
 
     The firewall has one proxy DNS name for every Availability Zone and VPC
     that it serves. In each Availability Zone, the name resolves to the
@@ -958,7 +936,6 @@ class AZSyncState(_SerdeShape):
     - For `Firewall.SubnetMappings`, this `Attachment` is part of the
       `FirewallStatus` sync states information. You define firewall subnets
       using `CreateFirewall` and `AssociateSubnets`.
-
     - For `VpcEndpointAssociation`, this `Attachment` is part of the
       `VpcEndpointAssociationStatus` sync states information. You define
       these subnets using `CreateVpcEndpointAssociation`.
@@ -993,10 +970,8 @@ class CheckCertificateRevocationStatusActions(_SerdeShape):
 
     - **PASS** - Allow the connection to continue, and pass subsequent
       packets to the stateful engine for inspection.
-
     - **DROP** - Network Firewall closes the connection and drops subsequent
       packets for that connection.
-
     - **REJECT** - Network Firewall sends a TCP reject packet back to your
       client. The service closes the connection and drops subsequent packets
       for that connection. `REJECT` is available only for TCP traffic.
@@ -1011,10 +986,8 @@ class CheckCertificateRevocationStatusActions(_SerdeShape):
 
     - **PASS** - Allow the connection to continue, and pass subsequent
       packets to the stateful engine for inspection.
-
     - **DROP** - Network Firewall closes the connection and drops subsequent
       packets for that connection.
-
     - **REJECT** - Network Firewall sends a TCP reject packet back to your
       client. The service closes the connection and drops subsequent packets
       for that connection. `REJECT` is available only for TCP traffic.
@@ -1031,10 +1004,8 @@ class CheckCertificateRevocationStatusActionsDict(TypedDict, total=False):
 
     - **PASS** - Allow the connection to continue, and pass subsequent
       packets to the stateful engine for inspection.
-
     - **DROP** - Network Firewall closes the connection and drops subsequent
       packets for that connection.
-
     - **REJECT** - Network Firewall sends a TCP reject packet back to your
       client. The service closes the connection and drops subsequent packets
       for that connection. `REJECT` is available only for TCP traffic.
@@ -1049,10 +1020,8 @@ class CheckCertificateRevocationStatusActionsDict(TypedDict, total=False):
 
     - **PASS** - Allow the connection to continue, and pass subsequent
       packets to the stateful engine for inspection.
-
     - **DROP** - Network Firewall closes the connection and drops subsequent
       packets for that connection.
-
     - **REJECT** - Network Firewall sends a TCP reject packet back to your
       client. The service closes the connection and drops subsequent packets
       for that connection. `REJECT` is available only for TCP traffic.
@@ -1133,25 +1102,19 @@ class ContainerAttribute(_SerdeShape):
     - An asterisk (`*`) matches zero or more characters. For example,
       `payments-*` matches `payments-`, `payments-api`, and
       `payments-api-v2`, and `*-prod` matches `web-prod`.
-
     - The pattern must match the entire value. For example, `payments-*`
       doesn't match `my-payments-api`. To match a value that contains
       `payments` anywhere, use `*payments*`.
-
     - Matching is case sensitive. For example, `Payments-*` doesn't match
       `payments-api`.
-
     - To match a literal asterisk, escape it with a backslash (`\\*`). To
       match a literal backslash, use `\\\\`. A backslash followed by any other
       character matches a literal backslash followed by that character.
-
     - A wildcard pattern matches only containers that have the attribute.
       For example, a filter with key `app` and value `*` matches every
       container that has an `app` label, but doesn't match a container
       without an `app` label.
-
-    - A value that doesn't contain `*` or `\\` matches only that exact
-      value.
+    - A value that doesn't contain `*` or `\\` matches only that exact value.
 
     A value can contain at most 10 unescaped asterisks. Escaped asterisks
     (`\\*`) don't count toward this limit. A value can't end with a single
@@ -1186,25 +1149,19 @@ class ContainerAttributeDict(TypedDict, total=False):
     - An asterisk (`*`) matches zero or more characters. For example,
       `payments-*` matches `payments-`, `payments-api`, and
       `payments-api-v2`, and `*-prod` matches `web-prod`.
-
     - The pattern must match the entire value. For example, `payments-*`
       doesn't match `my-payments-api`. To match a value that contains
       `payments` anywhere, use `*payments*`.
-
     - Matching is case sensitive. For example, `Payments-*` doesn't match
       `payments-api`.
-
     - To match a literal asterisk, escape it with a backslash (`\\*`). To
       match a literal backslash, use `\\\\`. A backslash followed by any other
       character matches a literal backslash followed by that character.
-
     - A wildcard pattern matches only containers that have the attribute.
       For example, a filter with key `app` and value `*` matches every
       container that has an `app` label, but doesn't match a container
       without an `app` label.
-
-    - A value that doesn't contain `*` or `\\` matches only that exact
-      value.
+    - A value that doesn't contain `*` or `\\` matches only that exact value.
 
     A value can contain at most 10 unescaped asterisks. Escaped asterisks
     (`\\*`) don't count toward this limit. A value can't end with a single
@@ -1270,25 +1227,19 @@ class ContainerAttributePredicate(_SerdeShape):
     - An asterisk (`*`) matches zero or more characters. For example,
       `payments-*` matches `payments-`, `payments-api`, and
       `payments-api-v2`, and `*-prod` matches `web-prod`.
-
     - The pattern must match the entire value. For example, `payments-*`
       doesn't match `my-payments-api`. To match a value that contains
       `payments` anywhere, use `*payments*`.
-
     - Matching is case sensitive. For example, `Payments-*` doesn't match
       `payments-api`.
-
     - To match a literal asterisk, escape it with a backslash (`\\*`). To
       match a literal backslash, use `\\\\`. A backslash followed by any other
       character matches a literal backslash followed by that character.
-
     - A wildcard pattern matches only containers that have the attribute.
       For example, a filter with key `app` and value `*` matches every
       container that has an `app` label, but doesn't match a container
       without an `app` label.
-
-    - A value that doesn't contain `*` or `\\` matches only that exact
-      value.
+    - A value that doesn't contain `*` or `\\` matches only that exact value.
 
     A value can contain at most 10 unescaped asterisks. Escaped asterisks
     (`\\*`) don't count toward this limit. A value can't end with a single
@@ -1340,25 +1291,19 @@ class ContainerAttributePredicateDict(TypedDict, total=False):
     - An asterisk (`*`) matches zero or more characters. For example,
       `payments-*` matches `payments-`, `payments-api`, and
       `payments-api-v2`, and `*-prod` matches `web-prod`.
-
     - The pattern must match the entire value. For example, `payments-*`
       doesn't match `my-payments-api`. To match a value that contains
       `payments` anywhere, use `*payments*`.
-
     - Matching is case sensitive. For example, `Payments-*` doesn't match
       `payments-api`.
-
     - To match a literal asterisk, escape it with a backslash (`\\*`). To
       match a literal backslash, use `\\\\`. A backslash followed by any other
       character matches a literal backslash followed by that character.
-
     - A wildcard pattern matches only containers that have the attribute.
       For example, a filter with key `app` and value `*` matches every
       container that has an `app` label, but doesn't match a container
       without an `app` label.
-
-    - A value that doesn't contain `*` or `\\` matches only that exact
-      value.
+    - A value that doesn't contain `*` or `\\` matches only that exact value.
 
     A value can contain at most 10 unescaped asterisks. Escaped asterisks
     (`\\*`) don't count toward this limit. A value can't end with a single
@@ -1483,11 +1428,8 @@ class ContextFilters(_SerdeShape):
 
     - `SecurityGroup` - Security groups. Reported with the `SegmentId`
       context type.
-
     - `VPC` - VPCs. Reported with the `ResourceId` context type.
-
     - `Subnet` - Subnets. Reported with the `Subnet` context type.
-
     - `TGWAttachment` - Transit gateway attachments. Reported with the
       `Attachment` context type.
     """
@@ -1507,11 +1449,8 @@ class ContextFiltersDict(TypedDict, total=False):
 
     - `SecurityGroup` - Security groups. Reported with the `SegmentId`
       context type.
-
     - `VPC` - VPCs. Reported with the `ResourceId` context type.
-
     - `Subnet` - Subnets. Reported with the `Subnet` context type.
-
     - `TGWAttachment` - Transit gateway attachments. Reported with the
       `Attachment` context type.
     """
@@ -1564,26 +1503,21 @@ class ContextStore(_SerdeShape):
 class ContextStoreSyncState(_SerdeShape):
     """
     The synchronization state of a firewall's context sets with its context
-    store. This indicates whether the resource identifiers in the
-    firewall's context sets resolve to resources that the context store
-    records.
+    store. This indicates whether the resource identifiers in the firewall's
+    context sets resolve to resources that the context store records.
     """
 
     sync_status: str | None = ...
     """
-    The synchronization status of the firewall's context sets. Valid
-    values:
+    The synchronization status of the firewall's context sets. Valid values:
 
     - `SYNCING` - The firewall is applying the latest context store data.
-
     - `FULLY_RESOLVED` - All resource identifiers in the firewall's context
       sets resolve to resources in the context store.
-
     - `PARTIALLY_RESOLVED` - Some resource identifiers in the firewall's
       context sets don't resolve to resources in the context store.
-
-    - `SYNC_FAILED` - The firewall couldn't sync with the context store.
-      For details, see `StatusMessage`.
+    - `SYNC_FAILED` - The firewall couldn't sync with the context store. For
+      details, see `StatusMessage`.
     """
     status_message: str | None = ...
     """
@@ -1621,7 +1555,6 @@ class CreateContainerAssociationInput(_SerdeShape):
     after creation. Valid values:
 
     - `ECS` - Amazon Elastic Container Service
-
     - `EKS` - Amazon Elastic Kubernetes Service
     """
     container_monitoring_configurations: (
@@ -1651,7 +1584,6 @@ class CreateContainerAssociationInputDict(TypedDict, total=False):
     after creation. Valid values:
 
     - `ECS` - Amazon Elastic Container Service
-
     - `EKS` - Amazon Elastic Kubernetes Service
     """
     container_monitoring_configurations: Required[
@@ -1682,7 +1614,6 @@ class CreateContainerAssociationOutput(_SerdeShape):
     The container type. Valid values:
 
     - `ECS` - Amazon Elastic Container Service
-
     - `EKS` - Amazon Elastic Kubernetes Service
     """
     container_monitoring_configurations: (
@@ -1792,8 +1723,8 @@ class CreateFirewallInput(_SerdeShape):
 
     Warning:
         After creating the firewall, you cannot change the transit gateway
-        association. To use a different transit gateway, you must create a new
-        firewall.
+        association. To use a different transit gateway, you must create a
+        new firewall.
 
     For information about creating firewalls, see CreateFirewall. For
     specific guidance about transit gateway-attached firewalls, see
@@ -1881,12 +1812,11 @@ class CreateFirewallInput(_SerdeShape):
     transparent_filtering_nat_scope: str | None = ...
     """
     How a proxy mode firewall handles traffic that isn't sent to its proxy
-    listener. If you don't specify a value, the firewall uses `NAT_ALL`.
-    You can choose from the following values:
+    listener. If you don't specify a value, the firewall uses `NAT_ALL`. You
+    can choose from the following values:
 
     - `NAT_ALL` - After inspection, the firewall sends this traffic out
       through its NAT gateway, which translates the source address.
-
     - `NAT_NONE` - After inspection, the firewall returns this traffic to
       the firewall endpoint without address translation.
 
@@ -1969,8 +1899,8 @@ class CreateFirewallInputDict(TypedDict, total=False):
 
     Warning:
         After creating the firewall, you cannot change the transit gateway
-        association. To use a different transit gateway, you must create a new
-        firewall.
+        association. To use a different transit gateway, you must create a
+        new firewall.
 
     For information about creating firewalls, see CreateFirewall. For
     specific guidance about transit gateway-attached firewalls, see
@@ -2064,12 +1994,11 @@ class CreateFirewallInputDict(TypedDict, total=False):
     transparent_filtering_nat_scope: str | None
     """
     How a proxy mode firewall handles traffic that isn't sent to its proxy
-    listener. If you don't specify a value, the firewall uses `NAT_ALL`.
-    You can choose from the following values:
+    listener. If you don't specify a value, the firewall uses `NAT_ALL`. You
+    can choose from the following values:
 
     - `NAT_ALL` - After inspection, the firewall sends this traffic out
       through its NAT gateway, which translates the source address.
-
     - `NAT_NONE` - After inspection, the firewall returns this traffic to
       the firewall endpoint without address translation.
 
@@ -2193,12 +2122,12 @@ class CreateFirewallPolicyOutput(_SerdeShape):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_response: FirewallPolicyResponse
     """
@@ -2220,8 +2149,8 @@ class CreateFirewallPolicyV2Input(_SerdeShape):
 
     firewall_policy_v2_name: str | None = ...
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
     """
     firewall_policy_v2: FirewallPolicyV2 | None = ...
     """
@@ -2259,8 +2188,8 @@ class CreateFirewallPolicyV2InputDict(TypedDict, total=False):
 
     firewall_policy_v2_name: Required[str]
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
     """
     firewall_policy_v2: Required[FirewallPolicyV2 | FirewallPolicyV2Dict]
     """
@@ -2306,12 +2235,12 @@ class CreateFirewallPolicyV2Output(_SerdeShape):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_v2_response: FirewallPolicyV2Response
     """
@@ -2342,8 +2271,8 @@ class CreateRuleGroupInput(_SerdeShape):
     An object that defines the rule group rules.
 
     Note:
-        You must provide either this rule group setting or a `Rules` setting,
-        but not both.
+        You must provide either this rule group setting or a `Rules`
+        setting, but not both.
     """
     firewall_rule_group: FirewallRuleGroup | None = ...
     """
@@ -2362,8 +2291,8 @@ class CreateRuleGroupInput(_SerdeShape):
     Suricata compatible rule groups.
 
     Note:
-        You must provide either this rules setting or a populated `RuleGroup`
-        setting, but not both.
+        You must provide either this rules setting or a populated
+        `RuleGroup` setting, but not both.
 
     You can provide your rule group specification in Suricata flat format
     through this setting when you create or update your rule group. The call
@@ -2376,13 +2305,10 @@ class CreateRuleGroupInput(_SerdeShape):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
     """
     description: str | None = ...
@@ -2413,20 +2339,16 @@ class CreateRuleGroupInput(_SerdeShape):
     capacity requirement values of each of the rule's match settings:
 
     - A match setting with no criteria specified has a value of 1.
-
     - A match setting with `Any` specified has a value of 1.
-
     - All other match settings have a value equal to the number of elements
-      provided in the setting. For example, a protocol setting [\"UDP\"]
-      and a source setting [\"10.0.0.0/24\"] each have a value of 1. A
-      protocol setting [\"UDP\",\"TCP\"] has a value of 2. A source
-      setting [\"10.0.0.0/24\",\"10.0.0.1/24\",\"10.0.0.2/24\"] has a
-      value of 3.
+      provided in the setting. For example, a protocol setting ["UDP"] and a
+      source setting ["10.0.0.0/24"] each have a value of 1. A protocol
+      setting ["UDP","TCP"] has a value of 2. A source setting
+      ["10.0.0.0/24","10.0.0.1/24","10.0.0.2/24"] has a value of 3.
 
     A rule with no criteria specified in any of its match settings has a
-    capacity requirement of 1. A rule with protocol setting
-    [\"UDP\",\"TCP\"], source setting
-    [\"10.0.0.0/24\",\"10.0.0.1/24\",\"10.0.0.2/24\"], and a single
+    capacity requirement of 1. A rule with protocol setting ["UDP","TCP"],
+    source setting ["10.0.0.0/24","10.0.0.1/24","10.0.0.2/24"], and a single
     specification or no specification for each of the other match settings
     has a capacity requirement of 6.
 
@@ -2479,9 +2401,7 @@ class CreateRuleGroupInput(_SerdeShape):
     returned in response to `DescribeRuleGroupSummary`.
 
     - `Metadata` - returns
-
     - `Msg`
-
     - `SID`
     """
 
@@ -2498,8 +2418,8 @@ class CreateRuleGroupInputDict(TypedDict, total=False):
     An object that defines the rule group rules.
 
     Note:
-        You must provide either this rule group setting or a `Rules` setting,
-        but not both.
+        You must provide either this rule group setting or a `Rules`
+        setting, but not both.
     """
     firewall_rule_group: FirewallRuleGroup | FirewallRuleGroupDict | None
     """
@@ -2518,8 +2438,8 @@ class CreateRuleGroupInputDict(TypedDict, total=False):
     Suricata compatible rule groups.
 
     Note:
-        You must provide either this rules setting or a populated `RuleGroup`
-        setting, but not both.
+        You must provide either this rules setting or a populated
+        `RuleGroup` setting, but not both.
 
     You can provide your rule group specification in Suricata flat format
     through this setting when you create or update your rule group. The call
@@ -2532,13 +2452,10 @@ class CreateRuleGroupInputDict(TypedDict, total=False):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
     """
     description: str | None
@@ -2569,20 +2486,16 @@ class CreateRuleGroupInputDict(TypedDict, total=False):
     capacity requirement values of each of the rule's match settings:
 
     - A match setting with no criteria specified has a value of 1.
-
     - A match setting with `Any` specified has a value of 1.
-
     - All other match settings have a value equal to the number of elements
-      provided in the setting. For example, a protocol setting [\"UDP\"]
-      and a source setting [\"10.0.0.0/24\"] each have a value of 1. A
-      protocol setting [\"UDP\",\"TCP\"] has a value of 2. A source
-      setting [\"10.0.0.0/24\",\"10.0.0.1/24\",\"10.0.0.2/24\"] has a
-      value of 3.
+      provided in the setting. For example, a protocol setting ["UDP"] and a
+      source setting ["10.0.0.0/24"] each have a value of 1. A protocol
+      setting ["UDP","TCP"] has a value of 2. A source setting
+      ["10.0.0.0/24","10.0.0.1/24","10.0.0.2/24"] has a value of 3.
 
     A rule with no criteria specified in any of its match settings has a
-    capacity requirement of 1. A rule with protocol setting
-    [\"UDP\",\"TCP\"], source setting
-    [\"10.0.0.0/24\",\"10.0.0.1/24\",\"10.0.0.2/24\"], and a single
+    capacity requirement of 1. A rule with protocol setting ["UDP","TCP"],
+    source setting ["10.0.0.0/24","10.0.0.1/24","10.0.0.2/24"], and a single
     specification or no specification for each of the other match settings
     has a capacity requirement of 6.
 
@@ -2637,9 +2550,7 @@ class CreateRuleGroupInputDict(TypedDict, total=False):
     returned in response to `DescribeRuleGroupSummary`.
 
     - `Metadata` - returns
-
     - `Msg`
-
     - `SID`
     """
 
@@ -2789,8 +2700,8 @@ class CreateTLSInspectionConfigurationOutput(_SerdeShape):
 
     To make changes to the TLS inspection configuration, you provide the
     token in your request. Network Firewall uses the token to ensure that
-    the TLS inspection configuration hasn't changed since you last
-    retrieved it. If it has changed, the operation fails with an
+    the TLS inspection configuration hasn't changed since you last retrieved
+    it. If it has changed, the operation fails with an
     `InvalidTokenException`. If this happens, retrieve the TLS inspection
     configuration again to get a current copy of it with a current token.
     Reapply your changes as needed, then try the operation again using the
@@ -2900,7 +2811,6 @@ class CustomAction(_SerdeShape):
       `StatelessRulesAndCustomActions` where you define them. You can use
       them for your stateless rule actions to specify what to do with a
       packet that matches the rule's match attributes.
-
     - In a FirewallPolicy specification, in `StatelessCustomActions`. The
       custom actions are available for use inside the policy where you
       define them. You can use them for the policy's default stateless
@@ -3009,7 +2919,6 @@ class DeleteFirewallInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -3025,7 +2934,6 @@ class DeleteFirewallInput(_SerdeShape):
 
     - `FALSE` - Network Firewall detaches the NAT gateways from the firewall
       and keeps them. This is the default.
-
     - `TRUE` - Network Firewall also deletes the NAT gateways. The firewall
       status stays `DELETING` until they're deleted. You need permission to
       call the Amazon EC2 `DeleteNatGateway` action.
@@ -3057,7 +2965,6 @@ class DeleteFirewallInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -3073,7 +2980,6 @@ class DeleteFirewallInputDict(TypedDict, total=False):
 
     - `FALSE` - Network Firewall detaches the NAT gateways from the firewall
       and keeps them. This is the default.
-
     - `TRUE` - Network Firewall also deletes the NAT gateways. The firewall
       status stays `DELETING` until they're deleted. You need permission to
       call the Amazon EC2 `DeleteNatGateway` action.
@@ -3188,8 +3094,8 @@ class DeleteFirewallPolicyV2Input(_SerdeShape):
     """
     firewall_policy_v2_name: str | None = ...
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
 
     You must specify the ARN or the name, and you can specify both.
     """
@@ -3205,8 +3111,8 @@ class DeleteFirewallPolicyV2InputDict(TypedDict, total=False):
     """
     firewall_policy_v2_name: str | None
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
 
     You must specify the ARN or the name, and you can specify both.
     """
@@ -3266,22 +3172,14 @@ class DeleteNetworkFirewallTransitGatewayAttachmentOutput(_SerdeShape):
     Valid values are:
 
     - `CREATING` - The attachment is being created
-
     - `DELETING` - The attachment is being deleted
-
     - `DELETED` - The attachment has been deleted
-
     - `FAILED` - The attachment creation has failed and cannot be recovered
-
     - `ERROR` - The attachment is in an error state that might be
       recoverable
-
     - `READY` - The attachment is active and processing traffic
-
     - `PENDING_ACCEPTANCE` - The attachment is waiting to be accepted
-
     - `REJECTING` - The attachment is in the process of being rejected
-
     - `REJECTED` - The attachment has been rejected
     """
     response_metadata: ResponseMetadata = ...
@@ -3406,13 +3304,10 @@ class DeleteRuleGroupInput(_SerdeShape):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -3442,13 +3337,10 @@ class DeleteRuleGroupInputDict(TypedDict, total=False):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -3614,7 +3506,6 @@ class DescribeContainerAssociationOutput(_SerdeShape):
     The container type. Valid values:
 
     - `ECS` - Amazon Elastic Container Service
-
     - `EKS` - Amazon Elastic Kubernetes Service
     """
     container_monitoring_configurations: (
@@ -3678,7 +3569,6 @@ class DescribeFirewallInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -3710,7 +3600,6 @@ class DescribeFirewallInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -3871,12 +3760,12 @@ class DescribeFirewallPolicyOutput(_SerdeShape):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_response: FirewallPolicyResponse
     """
@@ -3906,8 +3795,8 @@ class DescribeFirewallPolicyV2Input(_SerdeShape):
     """
     firewall_policy_v2_name: str | None = ...
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
 
     You must specify the ARN or the name, and you can specify both.
     """
@@ -3932,8 +3821,8 @@ class DescribeFirewallPolicyV2InputDict(TypedDict, total=False):
     """
     firewall_policy_v2_name: str | None
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
 
     You must specify the ARN or the name, and you can specify both.
     """
@@ -3958,12 +3847,12 @@ class DescribeFirewallPolicyV2Output(_SerdeShape):
     of the policy resource at the time of the request.
 
     To make changes to the policy, you provide the token in your request.
-    Network Firewall uses the token to ensure that the policy hasn't
-    changed since you last retrieved it. If it has changed, the operation
-    fails with an `InvalidTokenException`. If this happens, retrieve the
-    firewall policy again to get a current copy of it with current token.
-    Reapply your changes as needed, then try the operation again using the
-    new token.
+    Network Firewall uses the token to ensure that the policy hasn't changed
+    since you last retrieved it. If it has changed, the operation fails with
+    an `InvalidTokenException`. If this happens, retrieve the firewall
+    policy again to get a current copy of it with current token. Reapply
+    your changes as needed, then try the operation again using the new
+    token.
     """
     firewall_policy_v2_response: FirewallPolicyV2Response
     """
@@ -4133,7 +4022,6 @@ class DescribeLoggingConfigurationInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -4165,7 +4053,6 @@ class DescribeLoggingConfigurationInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -4362,13 +4249,10 @@ class DescribeRuleGroupInput(_SerdeShape):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -4388,14 +4272,12 @@ class DescribeRuleGroupInput(_SerdeShape):
 
     - `FIREWALL_RULES` - Returns the rules as structured `FirewallRule`
       objects.
-
     - `RULES_STRING` - Returns the rules as a Suricata-compatible
       firewall-mode rule string.
 
-    If you don't specify a format, Network Firewall returns the rules in
-    the format you provided them in. This setting applies only to `FIREWALL`
-    and `IPS` rule groups; IPS engine rule groups support only
-    `RULES_STRING`.
+    If you don't specify a format, Network Firewall returns the rules in the
+    format you provided them in. This setting applies only to `FIREWALL` and
+    `IPS` rule groups; IPS engine rule groups support only `RULES_STRING`.
     """
 
 class DescribeRuleGroupInputDict(TypedDict, total=False):
@@ -4420,13 +4302,10 @@ class DescribeRuleGroupInputDict(TypedDict, total=False):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -4446,14 +4325,12 @@ class DescribeRuleGroupInputDict(TypedDict, total=False):
 
     - `FIREWALL_RULES` - Returns the rules as structured `FirewallRule`
       objects.
-
     - `RULES_STRING` - Returns the rules as a Suricata-compatible
       firewall-mode rule string.
 
-    If you don't specify a format, Network Firewall returns the rules in
-    the format you provided them in. This setting applies only to `FIREWALL`
-    and `IPS` rule groups; IPS engine rule groups support only
-    `RULES_STRING`.
+    If you don't specify a format, Network Firewall returns the rules in the
+    format you provided them in. This setting applies only to `FIREWALL` and
+    `IPS` rule groups; IPS engine rule groups support only `RULES_STRING`.
     """
 
 @dataclass(kw_only=True)
@@ -4480,13 +4357,10 @@ class DescribeRuleGroupMetadataInput(_SerdeShape):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -4517,13 +4391,10 @@ class DescribeRuleGroupMetadataInputDict(TypedDict, total=False):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -4557,13 +4428,10 @@ class DescribeRuleGroupMetadataOutput(_SerdeShape):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
 
     Note:
@@ -4740,9 +4608,7 @@ class DescribeRuleGroupSummaryOutput(_SerdeShape):
     The response might include:
 
     - Rule identifiers
-
     - Rule descriptions
-
     - Any metadata fields that you specified in your SummaryConfiguration
     """
     response_metadata: ResponseMetadata = ...
@@ -4801,8 +4667,8 @@ class DescribeTLSInspectionConfigurationOutput(_SerdeShape):
 
     To make changes to the TLS inspection configuration, you provide the
     token in your request. Network Firewall uses the token to ensure that
-    the TLS inspection configuration hasn't changed since you last
-    retrieved it. If it has changed, the operation fails with an
+    the TLS inspection configuration hasn't changed since you last retrieved
+    it. If it has changed, the operation fails with an
     `InvalidTokenException`. If this happens, retrieve the TLS inspection
     configuration again to get a current copy of it with a current token.
     Reapply your changes as needed, then try the operation again using the
@@ -4958,7 +4824,6 @@ class DisassociateAvailabilityZonesInput(_SerdeShape):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -5017,7 +4882,6 @@ class DisassociateAvailabilityZonesInputDict(TypedDict, total=False):
 
     - `IGW_FIREWALL` - An internet gateway firewall, which Amazon Web
       Services Network Security Manager creates and manages for a VPC.
-
     - `FIREWALL` - A standard Network Firewall firewall.
 
     If you specify the firewall ARN, the type must match the resource type
@@ -5244,9 +5108,9 @@ class EncryptionConfiguration(_SerdeShape):
     """
     The ID of the Amazon Web Services Key Management Service (KMS) customer
     managed key. You can use any of the key identifiers that KMS supports,
-    unless you're using a key that's managed by another account. If
-    you're using a key managed by another account, then specify the key
-    ARN. For more information, see [Key
+    unless you're using a key that's managed by another account. If you're
+    using a key managed by another account, then specify the key ARN. For
+    more information, see [Key
     ID](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id)
     in the *Amazon Web Services KMS Developer Guide*.
     """
@@ -5263,9 +5127,9 @@ class EncryptionConfigurationDict(TypedDict, total=False):
     """
     The ID of the Amazon Web Services Key Management Service (KMS) customer
     managed key. You can use any of the key identifiers that KMS supports,
-    unless you're using a key that's managed by another account. If
-    you're using a key managed by another account, then specify the key
-    ARN. For more information, see [Key
+    unless you're using a key that's managed by another account. If you're
+    using a key managed by another account, then specify the key ARN. For
+    more information, see [Key
     ID](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id)
     in the *Amazon Web Services KMS Developer Guide*.
     """
@@ -5367,7 +5231,6 @@ class Firewall(_SerdeShape):
     firewall_id: str
     """The unique identifier for the firewall."""
     tags: list[Tag] | None = ...
-    """"""
     encryption_configuration: EncryptionConfiguration | None = ...
     """
     A complex type that contains the Amazon Web Services KMS encryption
@@ -5488,9 +5351,9 @@ class FirewallPolicy(_SerdeShape):
     """
     stateless_default_actions: list[str]
     """
-    The actions to take on a packet if it doesn't match any of the
-    stateless rules in the policy. If you want non-matching packets to be
-    forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+    The actions to take on a packet if it doesn't match any of the stateless
+    rules in the policy. If you want non-matching packets to be forwarded
+    for stateful inspection, specify `aws:forward_to_sfe`.
 
     You must specify one of the standard actions: `aws:pass`, `aws:drop`, or
     `aws:forward_to_sfe`. In addition, you can specify custom actions that
@@ -5537,19 +5400,12 @@ class FirewallPolicy(_SerdeShape):
     Valid values of the stateful default action:
 
     - aws:drop_strict
-
     - aws:drop_established
-
     - aws:alert_strict
-
     - aws:alert_established
-
     - aws:drop_established_app_layer
-
     - aws:alert_established_app_layer
-
     - aws:drop_established_app_layer_to_server
-
     - aws:alert_established_app_layer_to_server
 
     For more information, see [Strict evaluation
@@ -5578,8 +5434,8 @@ class FirewallPolicy(_SerdeShape):
     route53_resolved_ip_validation: Route53ResolvedIPValidation | None = ...
     """
     The settings that enable resolved IP validation for the policy. Resolved
-    IP validation verifies that a connection's destination IP address is
-    one that the Amazon Route 53 Resolver returned in a DNS response for a
+    IP validation verifies that a connection's destination IP address is one
+    that the Amazon Route 53 Resolver returned in a DNS response for a
     domain. A VPC that's associated with the Route 53 Resolver DNS Firewall
     rule group that you specify must send the response. This checks how the
     destination IP address was obtained, instead of relying only on the
@@ -5600,9 +5456,9 @@ class FirewallPolicyDict(TypedDict, total=False):
     """
     stateless_default_actions: Required[Sequence[str]]
     """
-    The actions to take on a packet if it doesn't match any of the
-    stateless rules in the policy. If you want non-matching packets to be
-    forwarded for stateful inspection, specify `aws:forward_to_sfe`.
+    The actions to take on a packet if it doesn't match any of the stateless
+    rules in the policy. If you want non-matching packets to be forwarded
+    for stateful inspection, specify `aws:forward_to_sfe`.
 
     You must specify one of the standard actions: `aws:pass`, `aws:drop`, or
     `aws:forward_to_sfe`. In addition, you can specify custom actions that
@@ -5651,19 +5507,12 @@ class FirewallPolicyDict(TypedDict, total=False):
     Valid values of the stateful default action:
 
     - aws:drop_strict
-
     - aws:drop_established
-
     - aws:alert_strict
-
     - aws:alert_established
-
     - aws:drop_established_app_layer
-
     - aws:alert_established_app_layer
-
     - aws:drop_established_app_layer_to_server
-
     - aws:alert_established_app_layer_to_server
 
     For more information, see [Strict evaluation
@@ -5694,8 +5543,8 @@ class FirewallPolicyDict(TypedDict, total=False):
     )
     """
     The settings that enable resolved IP validation for the policy. Resolved
-    IP validation verifies that a connection's destination IP address is
-    one that the Amazon Route 53 Resolver returned in a DNS response for a
+    IP validation verifies that a connection's destination IP address is one
+    that the Amazon Route 53 Resolver returned in a DNS response for a
     domain. A VPC that's associated with the Route 53 Resolver DNS Firewall
     rule group that you specify must send the response. This checks how the
     destination IP address was obtained, instead of relying only on the
@@ -5716,17 +5565,16 @@ class FirewallPolicyError(_SerdeShape):
     The error code identifies the type of error. Valid values are the
     following:
 
-    - `DNS_FIREWALL_RULE_GROUP_UNAVAILABLE` -- The Amazon Route 53 Resolver
+    - `DNS_FIREWALL_RULE_GROUP_UNAVAILABLE` – The Amazon Route 53 Resolver
       DNS Firewall rule group that resolved IP validation references is
       unavailable, for example, because it was deleted or is no longer
       accessible from your account. Update the rule group ID or remove the
       resolved IP validation configuration.
-
-    - `ROUTE53_RESOLVED_IP_VALIDATION_MISSING` -- An associated stateful
-      rule group uses the `aws_route_53_resolved_domain` keyword, but the
-      policy doesn't have resolved IP validation configured. The affected
-      rules are inactive until you add resolved IP validation to the policy
-      or remove the keyword rules.
+    - `ROUTE53_RESOLVED_IP_VALIDATION_MISSING` – An associated stateful rule
+      group uses the `aws_route_53_resolved_domain` keyword, but the policy
+      doesn't have resolved IP validation configured. The affected rules are
+      inactive until you add resolved IP validation to the policy or remove
+      the keyword rules.
     """
     message: str
     """A description of the error and how to resolve it."""
@@ -5777,8 +5625,8 @@ class FirewallPolicyResponse(_SerdeShape):
 
     Note:
         If this response is for a create request that had `DryRun` set to
-        `TRUE`, then this ARN is a placeholder that isn't attached to a valid
-        resource.
+        `TRUE`, then this ARN is a placeholder that isn't attached to a
+        valid resource.
     """
     firewall_policy_id: str
     """The unique identifier for the firewall policy."""
@@ -5795,7 +5643,7 @@ class FirewallPolicyResponse(_SerdeShape):
     Additional detail about the firewall policy's current status, when
     applicable. For example, while an Amazon Route 53 Resolver DNS Firewall
     rule group change is in progress, the status is `UPDATING` and this
-    message is \"A DNS Firewall rule group change is in progress.\"
+    message is "A DNS Firewall rule group change is in progress."
     """
     tags: list[Tag] | None = ...
     """The key:value pairs to associate with the resource."""
@@ -5806,8 +5654,8 @@ class FirewallPolicyResponse(_SerdeShape):
     """
     consumed_stateful_rule_capacity: int | None = ...
     """
-    The number of capacity units currently consumed by the policy's
-    stateful rules.
+    The number of capacity units currently consumed by the policy's stateful
+    rules.
     """
     consumed_stateful_domain_capacity: int | None = ...
     """
@@ -5851,14 +5699,14 @@ class FirewallPolicyV2(_SerdeShape):
 
     firewall_rule_group_entries: list[FirewallRuleGroupEntry] | None = ...
     """
-    The firewall section of the policy---the rule groups that the firewall
+    The firewall section of the policy—the rule groups that the firewall
     engine evaluates. Each entry references an existing firewall engine rule
     group or embeds a rule group directly in the policy, and each entry has
     a unique priority that sets its evaluation order within the section.
     """
     ips_rule_group_entries: list[IpsRuleGroupEntry] | None = ...
     """
-    The IPS section of the policy---the rule groups that the IPS engine
+    The IPS section of the policy—the rule groups that the IPS engine
     evaluates. Each entry references an existing IPS engine rule group or
     embeds a rule group directly in the policy. IPS section entries don't
     use a priority.
@@ -5881,12 +5729,9 @@ class FirewallPolicyV2(_SerdeShape):
     default. You can set the default action to one of the following:
 
     - `DROP` - Block the traffic.
-
     - `ACCEPT` - Allow the traffic.
-
     - `REJECT` - Block the traffic and send a TCP reset packet back to the
       client.
-
     - `ALERT` - Allow the traffic and generate an alert log for the traffic
       that reaches the default action at every hook. This is distinct from
       setting the policy mode to `MONITOR`.
@@ -5934,14 +5779,14 @@ class FirewallPolicyV2Dict(TypedDict, total=False):
         Sequence[FirewallRuleGroupEntry | FirewallRuleGroupEntryDict] | None
     )
     """
-    The firewall section of the policy---the rule groups that the firewall
+    The firewall section of the policy—the rule groups that the firewall
     engine evaluates. Each entry references an existing firewall engine rule
     group or embeds a rule group directly in the policy, and each entry has
     a unique priority that sets its evaluation order within the section.
     """
     ips_rule_group_entries: Sequence[IpsRuleGroupEntry | IpsRuleGroupEntryDict] | None
     """
-    The IPS section of the policy---the rule groups that the IPS engine
+    The IPS section of the policy—the rule groups that the IPS engine
     evaluates. Each entry references an existing IPS engine rule group or
     embeds a rule group directly in the policy. IPS section entries don't
     use a priority.
@@ -5964,12 +5809,9 @@ class FirewallPolicyV2Dict(TypedDict, total=False):
     default. You can set the default action to one of the following:
 
     - `DROP` - Block the traffic.
-
     - `ACCEPT` - Allow the traffic.
-
     - `REJECT` - Block the traffic and send a TCP reset packet back to the
       client.
-
     - `ALERT` - Allow the traffic and generate an alert log for the traffic
       that reaches the default action at every hook. This is distinct from
       setting the policy mode to `MONITOR`.
@@ -6018,14 +5860,14 @@ class FirewallPolicyV2Dict(TypedDict, total=False):
 class FirewallPolicyV2Metadata(_SerdeShape):
     """
     High-level information about a Next Generation policy, returned in a
-    list of policies. To retrieve the policy's full properties, rule
-    groups, and settings, use the Next Generation policy describe operation.
+    list of policies. To retrieve the policy's full properties, rule groups,
+    and settings, use the Next Generation policy describe operation.
     """
 
     name: str | None = ...
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
     """
     arn: str | None = ...
     """The Amazon Resource Name (ARN) of the Next Generation policy."""
@@ -6042,8 +5884,8 @@ class FirewallPolicyV2Response(_SerdeShape):
 
     firewall_policy_v2_name: str
     """
-    The descriptive name of the Next Generation policy. You can't change
-    the name of a firewall policy after you create it.
+    The descriptive name of the Next Generation policy. You can't change the
+    name of a firewall policy after you create it.
     """
     firewall_policy_v2_arn: str
     """The Amazon Resource Name (ARN) of the Next Generation policy."""
@@ -6124,15 +5966,11 @@ class FirewallRule(_SerdeShape):
     rule. The firewall engine supports the following actions:
 
     - `ACCEPT` - Allow the traffic.
-
     - `DROP` - Block the traffic and discontinue inspection.
-
     - `REJECT` - Block the traffic and send a TCP reset packet back to the
       client.
-
     - `REJECT_DST` - Block the traffic and send a TCP reset packet to the
       destination.
-
     - `REJECT_BOTH` - Block the traffic and send a TCP reset packet to both
       the client and the destination.
 
@@ -6152,13 +5990,10 @@ class FirewallRule(_SerdeShape):
     support only `PACKET` and `FLOW`.
 
     - `PACKET` - The current packet only.
-
     - `HOOK` - The current hook only. The firewall engine evaluates the
       connection again at the next hook.
-
     - `TX` - The current transaction. The firewall engine continues to
       evaluate later transactions on the connection.
-
     - `FLOW` - The entire connection. For an accept action, the connection
       skips the firewall engine's remaining hooks and advances to the IPS
       engine.
@@ -6210,13 +6045,13 @@ class FirewallRule(_SerdeShape):
     accept_prior_hooks: bool | None = ...
     """
     Whether Network Firewall automatically accepts the earlier
-    application-layer hooks that a connection must pass to reach this
-    rule's hook. Because the firewall engine is drop by default, accepting
-    prior hooks lets you author a single rule for the hook you care about,
-    instead of also authoring a rule for each earlier hook. This setting
-    accepts the earlier application-layer hooks only; it doesn't accept the
-    TCP layer. For more information, see [Rule groups for a firewall using a
-    Next Generation
+    application-layer hooks that a connection must pass to reach this rule's
+    hook. Because the firewall engine is drop by default, accepting prior
+    hooks lets you author a single rule for the hook you care about, instead
+    of also authoring a rule for each earlier hook. This setting accepts the
+    earlier application-layer hooks only; it doesn't accept the TCP layer.
+    For more information, see [Rule groups for a firewall using a Next
+    Generation
     policy](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html)
     in the *Network Firewall Developer Guide*.
     """
@@ -6256,15 +6091,11 @@ class FirewallRuleDict(TypedDict, total=False):
     rule. The firewall engine supports the following actions:
 
     - `ACCEPT` - Allow the traffic.
-
     - `DROP` - Block the traffic and discontinue inspection.
-
     - `REJECT` - Block the traffic and send a TCP reset packet back to the
       client.
-
     - `REJECT_DST` - Block the traffic and send a TCP reset packet to the
       destination.
-
     - `REJECT_BOTH` - Block the traffic and send a TCP reset packet to both
       the client and the destination.
 
@@ -6284,13 +6115,10 @@ class FirewallRuleDict(TypedDict, total=False):
     support only `PACKET` and `FLOW`.
 
     - `PACKET` - The current packet only.
-
     - `HOOK` - The current hook only. The firewall engine evaluates the
       connection again at the next hook.
-
     - `TX` - The current transaction. The firewall engine continues to
       evaluate later transactions on the connection.
-
     - `FLOW` - The entire connection. For an accept action, the connection
       skips the firewall engine's remaining hooks and advances to the IPS
       engine.
@@ -6342,13 +6170,13 @@ class FirewallRuleDict(TypedDict, total=False):
     accept_prior_hooks: bool | None
     """
     Whether Network Firewall automatically accepts the earlier
-    application-layer hooks that a connection must pass to reach this
-    rule's hook. Because the firewall engine is drop by default, accepting
-    prior hooks lets you author a single rule for the hook you care about,
-    instead of also authoring a rule for each earlier hook. This setting
-    accepts the earlier application-layer hooks only; it doesn't accept the
-    TCP layer. For more information, see [Rule groups for a firewall using a
-    Next Generation
+    application-layer hooks that a connection must pass to reach this rule's
+    hook. Because the firewall engine is drop by default, accepting prior
+    hooks lets you author a single rule for the hook you care about, instead
+    of also authoring a rule for each earlier hook. This setting accepts the
+    earlier application-layer hooks only; it doesn't accept the TCP layer.
+    For more information, see [Rule groups for a firewall using a Next
+    Generation
     policy](https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html)
     in the *Network Firewall Developer Guide*.
     """
@@ -6438,8 +6266,7 @@ class FirewallRuleGroupEntry(_SerdeShape):
     A single entry in the firewall section of a Next Generation policy. An
     entry either references an existing firewall engine rule group by ARN or
     embeds a rule group directly in the policy, and it carries the priority
-    that sets the rule group's evaluation order within the firewall
-    section.
+    that sets the rule group's evaluation order within the firewall section.
     """
 
     priority: int | None = ...
@@ -6631,8 +6458,8 @@ class FirewallStatus(_SerdeShape):
     sync_states: dict[str, SyncState] | None = ...
     """
     Status for the subnets that you've configured in the firewall. This
-    contains one array element per Availability Zone where you've
-    configured a subnet in the firewall.
+    contains one array element per Availability Zone where you've configured
+    a subnet in the firewall.
 
     These objects provide detailed information for the settings
     `ConfigurationSyncStateSummary` and `Status`.
@@ -7039,14 +6866,11 @@ class Header(_SerdeShape):
 
     - To configure Network Firewall to inspect for the IP address
       192.0.2.44, specify `192.0.2.44/32`.
-
     - To configure Network Firewall to inspect for IP addresses from
       192.0.2.0 to 192.0.2.255, specify `192.0.2.0/24`.
-
     - To configure Network Firewall to inspect for the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - To configure Network Firewall to inspect for IP addresses from
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -7083,14 +6907,11 @@ class Header(_SerdeShape):
 
     - To configure Network Firewall to inspect for the IP address
       192.0.2.44, specify `192.0.2.44/32`.
-
     - To configure Network Firewall to inspect for IP addresses from
       192.0.2.0 to 192.0.2.255, specify `192.0.2.0/24`.
-
     - To configure Network Firewall to inspect for the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - To configure Network Firewall to inspect for IP addresses from
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -7128,14 +6949,11 @@ class HeaderDict(TypedDict, total=False):
 
     - To configure Network Firewall to inspect for the IP address
       192.0.2.44, specify `192.0.2.44/32`.
-
     - To configure Network Firewall to inspect for IP addresses from
       192.0.2.0 to 192.0.2.255, specify `192.0.2.0/24`.
-
     - To configure Network Firewall to inspect for the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - To configure Network Firewall to inspect for IP addresses from
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -7172,14 +6990,11 @@ class HeaderDict(TypedDict, total=False):
 
     - To configure Network Firewall to inspect for the IP address
       192.0.2.44, specify `192.0.2.44/32`.
-
     - To configure Network Firewall to inspect for IP addresses from
       192.0.2.0 to 192.0.2.255, specify `192.0.2.0/24`.
-
     - To configure Network Firewall to inspect for the IP address
       1111:0000:0000:0000:0000:0000:0000:0111, specify
       `1111:0000:0000:0000:0000:0000:0000:0111/128`.
-
     - To configure Network Firewall to inspect for IP addresses from
       1111:0000:0000:0000:0000:0000:0000:0000 to
       1111:0000:0000:0000:ffff:ffff:ffff:ffff, specify
@@ -7471,8 +7286,8 @@ class InternalServerError(ServiceError, _SerdeShape):
 @dataclass(kw_only=True)
 class InvalidOperationException(ServiceError, _SerdeShape):
     """
-    The operation failed because it's not valid. For example, you might
-    have tried to delete a rule group or firewall policy that's in use.
+    The operation failed because it's not valid. For example, you might have
+    tried to delete a rule group or firewall policy that's in use.
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -7490,10 +7305,8 @@ class InvalidRequestException(ServiceError, _SerdeShape):
     include:
 
     - You specified an unsupported parameter name or value.
-
     - You tried to update a property with a value that isn't among the
       available types.
-
     - Your request references an ARN that is malformed, or corresponds to a
       resource that isn't valid in the context of the request.
     """
@@ -8144,7 +7957,6 @@ class ListFirewallsInput(_SerdeShape):
     - `IGW_FIREWALL` - Returns only internet gateway firewalls, which Amazon
       Web Services Network Security Manager creates and manages for your
       VPCs.
-
     - `FIREWALL` - Returns only standard Network Firewall firewalls.
 
     If you don't specify a type, the default is to return firewalls of both
@@ -8183,7 +7995,6 @@ class ListFirewallsInputDict(TypedDict, total=False):
     - `IGW_FIREWALL` - Returns only internet gateway firewalls, which Amazon
       Web Services Network Security Manager creates and manages for your
       VPCs.
-
     - `FIREWALL` - Returns only standard Network Firewall firewalls.
 
     If you don't specify a type, the default is to return firewalls of both
@@ -8329,9 +8140,7 @@ class ListFlowOperationResultsOutput(_SerdeShape):
     example, `use2-az1`.
     """
     vpc_endpoint_association_arn: str | None = ...
-    """"""
     vpc_endpoint_id: str | None = ...
-    """"""
     flow_operation_id: str | None = ...
     """
     A unique identifier for the flow operation. This ID is returned in the
@@ -8940,15 +8749,13 @@ class LogDestinationConfig(_SerdeShape):
       have an action that sends an alert. A stateful rule sends alerts for
       the rule actions DROP, ALERT, and REJECT. For more information, see
       StatefulRule.
-
     - `FLOW` - Standard network traffic flow logs. The stateful rules engine
       records flow logs for all network traffic that it receives. Each flow
       log record captures the network flow for a specific standard stateless
       rule group.
-
     - `TLS` - Logs for events that are related to TLS inspection. For more
       information, see [Inspecting SSL/TLS traffic with TLS inspection
-      configurations](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-configurations.html)
+    configurations](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-configurations.html)
       in the *Network Firewall Developer Guide*.
     """
     log_destination_type: str
@@ -8968,7 +8775,8 @@ class LogDestinationConfig(_SerdeShape):
       The following example specifies an Amazon S3 bucket named
       `DOC-EXAMPLE-BUCKET` and the prefix `alerts`:
 
-      `"LogDestination": { "bucketName": "DOC-EXAMPLE-BUCKET", "prefix": "alerts" }`
+      `"LogDestination": { "bucketName": "DOC-EXAMPLE-BUCKET", "prefix":
+    "alerts" }`
 
     - For a CloudWatch log group, provide the name of the CloudWatch log
       group, with key `logGroup`. The following example specifies a log
@@ -8995,15 +8803,13 @@ class LogDestinationConfigDict(TypedDict, total=False):
       have an action that sends an alert. A stateful rule sends alerts for
       the rule actions DROP, ALERT, and REJECT. For more information, see
       StatefulRule.
-
     - `FLOW` - Standard network traffic flow logs. The stateful rules engine
       records flow logs for all network traffic that it receives. Each flow
       log record captures the network flow for a specific standard stateless
       rule group.
-
     - `TLS` - Logs for events that are related to TLS inspection. For more
       information, see [Inspecting SSL/TLS traffic with TLS inspection
-      configurations](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-configurations.html)
+    configurations](https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection-configurations.html)
       in the *Network Firewall Developer Guide*.
     """
     log_destination_type: Required[str]
@@ -9023,7 +8829,8 @@ class LogDestinationConfigDict(TypedDict, total=False):
       The following example specifies an Amazon S3 bucket named
       `DOC-EXAMPLE-BUCKET` and the prefix `alerts`:
 
-      `"LogDestination": { "bucketName": "DOC-EXAMPLE-BUCKET", "prefix": "alerts" }`
+      `"LogDestination": { "bucketName": "DOC-EXAMPLE-BUCKET", "prefix":
+    "alerts" }`
 
     - For a CloudWatch log group, provide the name of the CloudWatch log
       group, with key `logGroup`. The following example specifies a log
@@ -9439,17 +9246,16 @@ class ProxySettings(_SerdeShape):
     """
     domain_name: str | None = ...
     """
-    The domain name that your clients use to reach the firewall's proxy.
-    The name must have at least two labels and at most 253 characters. It
-    can't contain a wildcard or use the
-    `proxy-`*`id`*`.nfw.`*`region`*`.amazonaws.com` format, and the
-    certificate in `CertificateArn` must cover it. If you don't specify
-    this, Network Firewall generates a domain name.
+    The domain name that your clients use to reach the firewall's proxy. The
+    name must have at least two labels and at most 253 characters. It can't
+    contain a wildcard or use the `proxy-id.nfw.region.amazonaws.com`
+    format, and the certificate in `CertificateArn` must cover it. If you
+    don't specify this, Network Firewall generates a domain name.
 
     Network Firewall creates the Route 53 private hosted zones that resolve
-    this name to the firewall endpoints, so you don't need to configure
-    DNS. A VPC can have only one private hosted zone with a given name. If a
-    VPC that the firewall serves already has one with this name, Network
+    this name to the firewall endpoints, so you don't need to configure DNS.
+    A VPC can have only one private hosted zone with a given name. If a VPC
+    that the firewall serves already has one with this name, Network
     Firewall can't set up the Availability Zones in that VPC.
 
     If you specify `DomainName`, you must also specify `CertificateArn`. You
@@ -9492,17 +9298,16 @@ class ProxySettingsDict(TypedDict, total=False):
     """
     domain_name: str | None
     """
-    The domain name that your clients use to reach the firewall's proxy.
-    The name must have at least two labels and at most 253 characters. It
-    can't contain a wildcard or use the
-    `proxy-`*`id`*`.nfw.`*`region`*`.amazonaws.com` format, and the
-    certificate in `CertificateArn` must cover it. If you don't specify
-    this, Network Firewall generates a domain name.
+    The domain name that your clients use to reach the firewall's proxy. The
+    name must have at least two labels and at most 253 characters. It can't
+    contain a wildcard or use the `proxy-id.nfw.region.amazonaws.com`
+    format, and the certificate in `CertificateArn` must cover it. If you
+    don't specify this, Network Firewall generates a domain name.
 
     Network Firewall creates the Route 53 private hosted zones that resolve
-    this name to the firewall endpoints, so you don't need to configure
-    DNS. A VPC can have only one private hosted zone with a given name. If a
-    VPC that the firewall serves already has one with this name, Network
+    this name to the firewall endpoints, so you don't need to configure DNS.
+    A VPC can have only one private hosted zone with a given name. If a VPC
+    that the firewall serves already has one with this name, Network
     Firewall can't set up the Availability Zones in that VPC.
 
     If you specify `DomainName`, you must also specify `CertificateArn`. You
@@ -9527,13 +9332,11 @@ class PublishMetricAction(_SerdeShape):
     """
 
     dimensions: list[Dimension]
-    """"""
 
 class PublishMetricActionDict(TypedDict, total=False):
     """Dictionary form of `PublishMetricAction`."""
 
     dimensions: Required[Sequence[Dimension | DimensionDict]]
-    """"""
 
 @dataclass(kw_only=True)
 class PutResourcePolicyInput(_SerdeShape):
@@ -9554,25 +9357,20 @@ class PutResourcePolicyInput(_SerdeShape):
     the Actions section of the statement:
 
     - network-firewall:CreateFirewallPolicy
-
     - network-firewall:UpdateFirewallPolicy
-
     - network-firewall:ListRuleGroups
 
     For a firewall policy resource, you can specify the following operations
     in the Actions section of the statement:
 
     - network-firewall:AssociateFirewallPolicy
-
     - network-firewall:ListFirewallPolicies
 
     For a firewall resource, you can specify the following operations in the
     Actions section of the statement:
 
     - network-firewall:CreateVpcEndpointAssociation
-
     - network-firewall:DescribeFirewallMetadata
-
     - network-firewall:ListFirewalls
 
     In the Resource section of the statement, you specify the ARNs for the
@@ -9598,25 +9396,20 @@ class PutResourcePolicyInputDict(TypedDict, total=False):
     the Actions section of the statement:
 
     - network-firewall:CreateFirewallPolicy
-
     - network-firewall:UpdateFirewallPolicy
-
     - network-firewall:ListRuleGroups
 
     For a firewall policy resource, you can specify the following operations
     in the Actions section of the statement:
 
     - network-firewall:AssociateFirewallPolicy
-
     - network-firewall:ListFirewallPolicies
 
     For a firewall resource, you can specify the following operations in the
     Actions section of the statement:
 
     - network-firewall:CreateVpcEndpointAssociation
-
     - network-firewall:DescribeFirewallMetadata
-
     - network-firewall:ListFirewalls
 
     In the Resource section of the statement, you specify the ARNs for the
@@ -9690,22 +9483,14 @@ class RejectNetworkFirewallTransitGatewayAttachmentOutput(_SerdeShape):
     The current status of the transit gateway attachment. Valid values are:
 
     - `CREATING` - The attachment is being created
-
     - `DELETING` - The attachment is being deleted
-
     - `DELETED` - The attachment has been deleted
-
     - `FAILED` - The attachment creation has failed and cannot be recovered
-
     - `ERROR` - The attachment is in an error state that might be
       recoverable
-
     - `READY` - The attachment is active and processing traffic
-
     - `PENDING_ACCEPTANCE` - The attachment is waiting to be accepted
-
     - `REJECTING` - The attachment is in the process of being rejected
-
     - `REJECTED` - The attachment has been rejected
 
     For information about troubleshooting endpoint failures, see
@@ -9734,11 +9519,8 @@ class ResourceContext(_SerdeShape):
     Valid values:
 
     - `ResourceId` - A VPC.
-
     - `SegmentId` - A security group.
-
     - `Subnet` - A subnet.
-
     - `Attachment` - A transit gateway attachment.
     """
     region: str | None = ...
@@ -9821,10 +9603,11 @@ class Route53ResolvedIPValidation(_SerdeShape):
 
     Warning:
         Enabling or disabling resolved IP validation, or changing
-        `DNSFirewallRuleGroupId`, may require a restart of the stateful engine
-        in order to apply the change. When this occurs, existing connections
-        will be treated according to your stream exception policy configuration.
-        Changes to `Action`, `DNSExpiryExceptionPolicy`, `SourceIPRanges`, and
+        `DNSFirewallRuleGroupId`, may require a restart of the stateful
+        engine in order to apply the change. When this occurs, existing
+        connections will be treated according to your stream exception
+        policy configuration. Changes to `Action`,
+        `DNSExpiryExceptionPolicy`, `SourceIPRanges`, and
         `BypassDestinationValidationIPRanges` don't require a restart.
     """
 
@@ -9835,14 +9618,12 @@ class Route53ResolvedIPValidation(_SerdeShape):
     address fails validation when the Route 53 Resolver didn't return it in
     a DNS response in an associated VPC. Valid values are the following:
 
-    - `ALERT` -- Tags the matching connection in the firewall's flow logs
+    - `ALERT` – Tags the matching connection in the firewall's flow logs
       without blocking it, when you enable logging. Use this to observe the
       effect of resolved IP validation before you enforce it.
-
-    - `DROP` -- Silently blocks the connection without sending any response
+    - `DROP` – Silently blocks the connection without sending any response
       to the client.
-
-    - `REJECT` -- Blocks the connection and sends a TCP reset (RST) to the
+    - `REJECT` – Blocks the connection and sends a TCP reset (RST) to the
       client. Because a TCP reset applies only to TCP connections, Network
       Firewall drops non-TCP traffic instead of resetting it.
     """
@@ -9874,13 +9655,11 @@ class Route53ResolvedIPValidation(_SerdeShape):
     after the expiry. Network Firewall keeps a resolution for longer than
     the DNS record's time to live (TTL). Valid values are the following:
 
-    - `CONTINUE` -- Treats the expired resolution as still valid and
-      doesn't block the connection because of expiry.
-
-    - `DROP` -- Silently blocks traffic to the IP address after its
+    - `CONTINUE` – Treats the expired resolution as still valid and doesn't
+      block the connection because of expiry.
+    - `DROP` – Silently blocks traffic to the IP address after its
       resolution has expired, without sending any response to the client.
-
-    - `REJECT` -- Blocks traffic to the IP address after its resolution has
+    - `REJECT` – Blocks traffic to the IP address after its resolution has
       expired and sends a TCP reset (RST) to the client. Network Firewall
       drops non-TCP traffic instead of resetting it.
     """
@@ -9924,14 +9703,12 @@ class Route53ResolvedIPValidationDict(TypedDict, total=False):
     address fails validation when the Route 53 Resolver didn't return it in
     a DNS response in an associated VPC. Valid values are the following:
 
-    - `ALERT` -- Tags the matching connection in the firewall's flow logs
+    - `ALERT` – Tags the matching connection in the firewall's flow logs
       without blocking it, when you enable logging. Use this to observe the
       effect of resolved IP validation before you enforce it.
-
-    - `DROP` -- Silently blocks the connection without sending any response
+    - `DROP` – Silently blocks the connection without sending any response
       to the client.
-
-    - `REJECT` -- Blocks the connection and sends a TCP reset (RST) to the
+    - `REJECT` – Blocks the connection and sends a TCP reset (RST) to the
       client. Because a TCP reset applies only to TCP connections, Network
       Firewall drops non-TCP traffic instead of resetting it.
     """
@@ -9963,13 +9740,11 @@ class Route53ResolvedIPValidationDict(TypedDict, total=False):
     after the expiry. Network Firewall keeps a resolution for longer than
     the DNS record's time to live (TTL). Valid values are the following:
 
-    - `CONTINUE` -- Treats the expired resolution as still valid and
-      doesn't block the connection because of expiry.
-
-    - `DROP` -- Silently blocks traffic to the IP address after its
+    - `CONTINUE` – Treats the expired resolution as still valid and doesn't
+      block the connection because of expiry.
+    - `DROP` – Silently blocks traffic to the IP address after its
       resolution has expired, without sending any response to the client.
-
-    - `REJECT` -- Blocks traffic to the IP address after its resolution has
+    - `REJECT` – Blocks traffic to the IP address after its resolution has
       expired and sends a TCP reset (RST) to the client. Network Firewall
       drops non-TCP traffic instead of resetting it.
     """
@@ -10031,33 +9806,31 @@ class RuleDefinition(_SerdeShape):
     you can add custom actions.
 
     Note:
-        Network Firewall only forwards a packet for stateful rule inspection if
-        you specify `aws:forward_to_sfe` for a rule that the packet matches, or
-        if the packet doesn't match any stateless rule and you specify
-        `aws:forward_to_sfe` for the `StatelessDefaultActions` setting for the
-        FirewallPolicy.
+        Network Firewall only forwards a packet for stateful rule inspection
+        if you specify `aws:forward_to_sfe` for a rule that the packet
+        matches, or if the packet doesn't match any stateless rule and you
+        specify `aws:forward_to_sfe` for the `StatelessDefaultActions`
+        setting for the FirewallPolicy.
 
     For every rule, you must specify exactly one of the following standard
     actions.
 
     - **aws:pass** - Discontinues all inspection of the packet and permits
       it to go to its intended destination.
-
     - **aws:drop** - Discontinues all inspection of the packet and blocks it
       from going to its intended destination.
-
     - **aws:forward_to_sfe** - Discontinues stateless inspection of the
       packet and forwards it to the stateful rule engine for inspection.
 
     Additionally, you can specify a custom action. To do this, you define a
-    custom action by name and type, then provide the name you've assigned
-    to the action in this `Actions` setting. For information about the
-    options, see CustomAction.
+    custom action by name and type, then provide the name you've assigned to
+    the action in this `Actions` setting. For information about the options,
+    see CustomAction.
 
     To provide more than one action in this setting, separate the settings
     with a comma. For example, if you have a custom `PublishMetrics` action
-    that you've named `MyMetricsAction`, then you could specify the
-    standard action `aws:pass` and the custom action with
+    that you've named `MyMetricsAction`, then you could specify the standard
+    action `aws:pass` and the custom action with
     `[“aws:pass”, “MyMetricsAction”]`.
     """
 
@@ -10078,33 +9851,31 @@ class RuleDefinitionDict(TypedDict, total=False):
     you can add custom actions.
 
     Note:
-        Network Firewall only forwards a packet for stateful rule inspection if
-        you specify `aws:forward_to_sfe` for a rule that the packet matches, or
-        if the packet doesn't match any stateless rule and you specify
-        `aws:forward_to_sfe` for the `StatelessDefaultActions` setting for the
-        FirewallPolicy.
+        Network Firewall only forwards a packet for stateful rule inspection
+        if you specify `aws:forward_to_sfe` for a rule that the packet
+        matches, or if the packet doesn't match any stateless rule and you
+        specify `aws:forward_to_sfe` for the `StatelessDefaultActions`
+        setting for the FirewallPolicy.
 
     For every rule, you must specify exactly one of the following standard
     actions.
 
     - **aws:pass** - Discontinues all inspection of the packet and permits
       it to go to its intended destination.
-
     - **aws:drop** - Discontinues all inspection of the packet and blocks it
       from going to its intended destination.
-
     - **aws:forward_to_sfe** - Discontinues stateless inspection of the
       packet and forwards it to the stateful rule engine for inspection.
 
     Additionally, you can specify a custom action. To do this, you define a
-    custom action by name and type, then provide the name you've assigned
-    to the action in this `Actions` setting. For information about the
-    options, see CustomAction.
+    custom action by name and type, then provide the name you've assigned to
+    the action in this `Actions` setting. For information about the options,
+    see CustomAction.
 
     To provide more than one action in this setting, separate the settings
     with a comma. For example, if you have a custom `PublishMetrics` action
-    that you've named `MyMetricsAction`, then you could specify the
-    standard action `aws:pass` and the custom action with
+    that you've named `MyMetricsAction`, then you could specify the standard
+    action `aws:pass` and the custom action with
     `[“aws:pass”, “MyMetricsAction”]`.
     """
 
@@ -10202,8 +9973,8 @@ class RuleGroupResponse(_SerdeShape):
 
     Note:
         If this response is for a create request that had `DryRun` set to
-        `TRUE`, then this ARN is a placeholder that isn't attached to a valid
-        resource.
+        `TRUE`, then this ARN is a placeholder that isn't attached to a
+        valid resource.
     """
     rule_group_name: str
     """
@@ -10220,13 +9991,10 @@ class RuleGroupResponse(_SerdeShape):
 
     - `STATELESS` - Stateless rules, for use in a Classic Network Firewall
       policy.
-
     - `STATEFUL` - Stateful rules, for use in a Classic Network Firewall
       policy.
-
     - `FIREWALL` - Firewall engine rules, for use in a Next Generation
       policy.
-
     - `IPS` - IPS engine rules, for use in a Next Generation policy.
     """
     capacity: int | None = ...
@@ -10290,7 +10058,6 @@ class RuleGroupResponse(_SerdeShape):
     DescribeRuleGroupSummary.
 
     - The `RuleOptions` specified in SummaryConfiguration
-
     - Rule metadata organization preferences
     """
 
@@ -10314,8 +10081,8 @@ class RuleMetadata(_SerdeShape):
     """
     Specifies whether the rule is active. The default is `TRUE`. When you
     set this to `FALSE`, Network Firewall keeps the rule in the rule group
-    but doesn't evaluate it against traffic and doesn't count it toward
-    the rule group's consumed capacity.
+    but doesn't evaluate it against traffic and doesn't count it toward the
+    rule group's consumed capacity.
     """
     rule_description: str | None = ...
     """
@@ -10331,8 +10098,8 @@ class RuleMetadataDict(TypedDict, total=False):
     """
     Specifies whether the rule is active. The default is `TRUE`. When you
     set this to `FALSE`, Network Firewall keeps the rule in the rule group
-    but doesn't evaluate it against traffic and doesn't count it toward
-    the rule group's consumed capacity.
+    but doesn't evaluate it against traffic and doesn't count it toward the
+    rule group's consumed capacity.
     """
     rule_description: str | None
     """
@@ -10489,7 +10256,6 @@ class RulesSourceList(_SerdeShape):
 
     - Explicit names. For example, `abc.example.com` matches only the domain
       `abc.example.com`.
-
     - Names that use a domain wildcard, which you indicate with an initial
       '`.`'. For example,`.example.com` matches `example.com` and matches
       all subdomains of `example.com`, such as `abc.example.com` and
@@ -10500,14 +10266,12 @@ class RulesSourceList(_SerdeShape):
     The types of matching to perform against the domains in `Targets`. You
     can specify any combination of the following:
 
-    - `AWS_ROUTE_53_RESOLVED_DOMAIN` -- Match the domain against the domain
+    - `AWS_ROUTE_53_RESOLVED_DOMAIN` – Match the domain against the domain
       that the Amazon Route 53 Resolver resolved the connection's
       destination IP address for.
-
-    - `HTTP_HOST` -- Match the domain against the `Host` header of HTTP
+    - `HTTP_HOST` – Match the domain against the `Host` header of HTTP
       traffic.
-
-    - `TLS_SNI` -- Match the domain against the Server Name Indication (SNI)
+    - `TLS_SNI` – Match the domain against the Server Name Indication (SNI)
       of HTTPS traffic.
 
     `AWS_ROUTE_53_RESOLVED_DOMAIN` matches on how the destination IP address
@@ -10525,14 +10289,12 @@ class RulesSourceList(_SerdeShape):
       `Host` header matches the domain, **and** the Route 53 Resolver
       resolved the destination IP address for that domain. Network Firewall
       allows the traffic only when both conditions match, so it blocks
-      traffic that matches just one---for example, a spoofed `Host` header
+      traffic that matches just one—for example, a spoofed `Host` header
       sent to an unresolved IP address.
-
     - In a `DENYLIST`, or when `AWS_ROUTE_53_RESOLVED_DOMAIN` is the only
       target type, Network Firewall evaluates each condition independently:
       a match on either the domain (SNI or `Host`) or the resolved
       destination IP address triggers the rule.
-
     - When you don't include `AWS_ROUTE_53_RESOLVED_DOMAIN`, the generated
       rules match only on the SNI or `Host` header, without checking how the
       destination IP address was resolved.
@@ -10550,10 +10312,10 @@ class RulesSourceList(_SerdeShape):
     domains in your target list.
 
     Note:
-        When logging is enabled and you choose Alert, traffic that matches the
-        domain specifications generates an alert in the firewall's logs. Then,
-        traffic either passes, is rejected, or drops based on other rules in the
-        firewall policy.
+        When logging is enabled and you choose Alert, traffic that matches
+        the domain specifications generates an alert in the firewall's logs.
+        Then, traffic either passes, is rejected, or drops based on other
+        rules in the firewall policy.
     """
 
 class RulesSourceListDict(TypedDict, total=False):
@@ -10566,7 +10328,6 @@ class RulesSourceListDict(TypedDict, total=False):
 
     - Explicit names. For example, `abc.example.com` matches only the domain
       `abc.example.com`.
-
     - Names that use a domain wildcard, which you indicate with an initial
       '`.`'. For example,`.example.com` matches `example.com` and matches
       all subdomains of `example.com`, such as `abc.example.com` and
@@ -10577,14 +10338,12 @@ class RulesSourceListDict(TypedDict, total=False):
     The types of matching to perform against the domains in `Targets`. You
     can specify any combination of the following:
 
-    - `AWS_ROUTE_53_RESOLVED_DOMAIN` -- Match the domain against the domain
+    - `AWS_ROUTE_53_RESOLVED_DOMAIN` – Match the domain against the domain
       that the Amazon Route 53 Resolver resolved the connection's
       destination IP address for.
-
-    - `HTTP_HOST` -- Match the domain against the `Host` header of HTTP
+    - `HTTP_HOST` – Match the domain against the `Host` header of HTTP
       traffic.
-
-    - `TLS_SNI` -- Match the domain against the Server Name Indication (SNI)
+    - `TLS_SNI` – Match the domain against the Server Name Indication (SNI)
       of HTTPS traffic.
 
     `AWS_ROUTE_53_RESOLVED_DOMAIN` matches on how the destination IP address
@@ -10602,14 +10361,12 @@ class RulesSourceListDict(TypedDict, total=False):
       `Host` header matches the domain, **and** the Route 53 Resolver
       resolved the destination IP address for that domain. Network Firewall
       allows the traffic only when both conditions match, so it blocks
-      traffic that matches just one---for example, a spoofed `Host` header
+      traffic that matches just one—for example, a spoofed `Host` header
       sent to an unresolved IP address.
-
     - In a `DENYLIST`, or when `AWS_ROUTE_53_RESOLVED_DOMAIN` is the only
       target type, Network Firewall evaluates each condition independently:
       a match on either the domain (SNI or `Host`) or the resolved
       destination IP address triggers the rule.
-
     - When you don't include `AWS_ROUTE_53_RESOLVED_DOMAIN`, the generated
       rules match only on the SNI or `Host` header, without checking how the
       destination IP address was resolved.
@@ -10627,10 +10384,10 @@ class RulesSourceListDict(TypedDict, total=False):
     domains in your target list.
 
     Note:
-        When logging is enabled and you choose Alert, traffic that matches the
-        domain specifications generates an alert in the firewall's logs. Then,
-        traffic either passes, is rejected, or drops based on other rules in the
-        firewall policy.
+        When logging is enabled and you choose Alert, traffic that matches
+        the domain specifications generates an alert in the firewall's logs.
+        Then, traffic either passes, is rejected, or drops based on other
+        rules in the firewall policy.
     """
 
 @dataclass(kw_only=True)
@@ -10639,9 +10396,7 @@ class RuleSummary(_SerdeShape):
     A complex type containing details about a Suricata rule. Contains:
 
     - `SID`
-
     - `Msg`
-
     - `Metadata`
 
     Summaries are available for rule groups you manage and for active threat
@@ -10733,8 +10488,8 @@ class ServerCertificateConfiguration(_SerdeShape):
 
     Note:
         If a server certificate that's associated with your
-        TLSInspectionConfiguration is revoked, deleted, or expired it can result
-        in client-side TLS errors.
+        TLSInspectionConfiguration is revoked, deleted, or expired it can
+        result in client-side TLS errors.
     """
 
     server_certificates: list[ServerCertificate] | None = ...
@@ -10751,7 +10506,6 @@ class ServerCertificateConfiguration(_SerdeShape):
 
     - You can use CA certificates that you imported into ACM, but you can't
       generate CA certificates with ACM.
-
     - You can't use certificates issued by Private Certificate Authority.
 
     For more information about configuring certificates for outbound
@@ -10776,13 +10530,12 @@ class ServerCertificateConfiguration(_SerdeShape):
     """
     default_decryption_behavior: str | None = ...
     """
-    What the firewall does with SSL/TLS traffic that doesn't match any
-    scope in this server certificate configuration. This setting applies
-    only to proxy mode firewalls. If you don't specify a value, the
-    firewall uses `BYPASS`. You can choose from the following values:
+    What the firewall does with SSL/TLS traffic that doesn't match any scope
+    in this server certificate configuration. This setting applies only to
+    proxy mode firewalls. If you don't specify a value, the firewall uses
+    `BYPASS`. You can choose from the following values:
 
     - `BYPASS` - The firewall doesn't decrypt the traffic.
-
     - `DECRYPT` - The firewall decrypts the traffic for inspection. You can
       use `DECRYPT` only if every scope in the configuration sets
       `DeploymentMode` to `EXPLICIT_PROXY_ONLY`.
@@ -10805,7 +10558,6 @@ class ServerCertificateConfigurationDict(TypedDict, total=False):
 
     - You can use CA certificates that you imported into ACM, but you can't
       generate CA certificates with ACM.
-
     - You can't use certificates issued by Private Certificate Authority.
 
     For more information about configuring certificates for outbound
@@ -10832,13 +10584,12 @@ class ServerCertificateConfigurationDict(TypedDict, total=False):
     """
     default_decryption_behavior: str | None
     """
-    What the firewall does with SSL/TLS traffic that doesn't match any
-    scope in this server certificate configuration. This setting applies
-    only to proxy mode firewalls. If you don't specify a value, the
-    firewall uses `BYPASS`. You can choose from the following values:
+    What the firewall does with SSL/TLS traffic that doesn't match any scope
+    in this server certificate configuration. This setting applies only to
+    proxy mode firewalls. If you don't specify a value, the firewall uses
+    `BYPASS`. You can choose from the following values:
 
     - `BYPASS` - The firewall doesn't decrypt the traffic.
-
     - `DECRYPT` - The firewall decrypts the traffic for inspection. You can
       use `DECRYPT` only if every scope in the configuration sets
       `DeploymentMode` to `EXPLICIT_PROXY_ONLY`.
@@ -10904,7 +10655,6 @@ class ServerCertificateScope(_SerdeShape):
     choose from the following values:
 
     - `DECRYPT` - The firewall decrypts the traffic for inspection.
-
     - `BYPASS` - The firewall doesn't decrypt the traffic.
     """
     deployment_mode: str | None = ...
@@ -10915,10 +10665,8 @@ class ServerCertificateScope(_SerdeShape):
 
     - `ALL` - The scope applies to both transparent firewalls and proxy mode
       firewalls.
-
     - `TRANSPARENT_FIREWALL_ONLY` - The scope applies only to transparent
       firewalls.
-
     - `EXPLICIT_PROXY_ONLY` - The scope applies only to proxy mode
       firewalls. A scope that specifies `DomainMatch` must use this value.
     """
@@ -10978,7 +10726,6 @@ class ServerCertificateScopeDict(TypedDict, total=False):
     choose from the following values:
 
     - `DECRYPT` - The firewall decrypts the traffic for inspection.
-
     - `BYPASS` - The firewall doesn't decrypt the traffic.
     """
     deployment_mode: str | None
@@ -10989,10 +10736,8 @@ class ServerCertificateScopeDict(TypedDict, total=False):
 
     - `ALL` - The scope applies to both transparent firewalls and proxy mode
       firewalls.
-
     - `TRANSPARENT_FIREWALL_ONLY` - The scope applies only to transparent
       firewalls.
-
     - `EXPLICIT_PROXY_ONLY` - The scope applies only to proxy mode
       firewalls. A scope that specifies `DomainMatch` must use this value.
     """

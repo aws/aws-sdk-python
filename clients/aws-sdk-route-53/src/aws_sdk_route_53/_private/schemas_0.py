@@ -36,7 +36,6 @@ _sSI = "smithy.synthetic#originalShapeId"
 _cAKSKR = "com.amazonaws.route53#ActivateKeySigningKeyRequest"
 _sm = "smithy.api#input"
 _HZI = "HostedZoneId"
-_sL = "smithy.api#httpLabel"
 _N = "Name"
 _RD = "ResourceDescription"
 _CS = "ChangeStatus"
@@ -248,7 +247,6 @@ _RRSR = "ResourceRecordSetRegion"
 _RDa = "RData"
 _RR = "ResourceRecord"
 _RRe = "ResourceRecords"
-_RRSI = "ResourceRecordSetIdentifier"
 _TPII = "TrafficPolicyInstanceId"
 _NSHC = "NoSuchHealthCheck"
 _CNo = "CollectionName"
@@ -1096,8 +1094,6 @@ RESOURCE_RECORDS: StaticSchema = (
     (_me,),
     ((RESOURCE_RECORD, {_sN: _RR}),),
 )
-
-RESOURCE_RECORD_SET_IDENTIFIER: StaticSchema = (3, n0, _RRSI, 0)
 
 TRAFFIC_POLICY_INSTANCE_ID: StaticSchema = (3, n0, _TPII, 0)
 

@@ -137,9 +137,9 @@ class LogStream(_SerdeShape):
 
     Warning:
         The sequence token is now ignored in `PutLogEvents` actions.
-        `PutLogEvents` actions are always accepted regardless of receiving an
-        invalid sequence token. You don't need to obtain `uploadSequenceToken`
-        to use a `PutLogEvents` action.
+        `PutLogEvents` actions are always accepted regardless of receiving
+        an invalid sequence token. You don't need to obtain
+        `uploadSequenceToken` to use a `PutLogEvents` action.
     """
     arn: str | None = ...
     """The Amazon Resource Name (ARN) of the log stream."""
@@ -376,19 +376,20 @@ class MetricTransformation(_SerdeShape):
 
     Warning:
         Metrics extracted from log events are charged as custom metrics. To
-        prevent unexpected high charges, do not specify high-cardinality fields
-        such as `IPAddress` or `requestID` as dimensions. Each different value
-        found for a dimension is treated as a separate metric and accrues
-        charges as a separate custom metric.
+        prevent unexpected high charges, do not specify high-cardinality
+        fields such as `IPAddress` or `requestID` as dimensions. Each
+        different value found for a dimension is treated as a separate
+        metric and accrues charges as a separate custom metric.
 
-        CloudWatch Logs disables a metric filter if it generates 1000 different
-        name/value pairs for your specified dimensions within a certain amount
-        of time. This helps to prevent accidental high charges.
+        CloudWatch Logs disables a metric filter if it generates 1000
+        different name/value pairs for your specified dimensions within a
+        certain amount of time. This helps to prevent accidental high
+        charges.
 
         You can also set up a billing alarm to alert you if your charges are
         higher than expected. For more information, see [Creating a Billing
         Alarm to Monitor Your Estimated Amazon Web Services
-        Charges](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html).
+    Charges](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html).
     """
     unit: str | None = ...
     """
@@ -424,19 +425,20 @@ class MetricTransformationDict(TypedDict, total=False):
 
     Warning:
         Metrics extracted from log events are charged as custom metrics. To
-        prevent unexpected high charges, do not specify high-cardinality fields
-        such as `IPAddress` or `requestID` as dimensions. Each different value
-        found for a dimension is treated as a separate metric and accrues
-        charges as a separate custom metric.
+        prevent unexpected high charges, do not specify high-cardinality
+        fields such as `IPAddress` or `requestID` as dimensions. Each
+        different value found for a dimension is treated as a separate
+        metric and accrues charges as a separate custom metric.
 
-        CloudWatch Logs disables a metric filter if it generates 1000 different
-        name/value pairs for your specified dimensions within a certain amount
-        of time. This helps to prevent accidental high charges.
+        CloudWatch Logs disables a metric filter if it generates 1000
+        different name/value pairs for your specified dimensions within a
+        certain amount of time. This helps to prevent accidental high
+        charges.
 
         You can also set up a billing alarm to alert you if your charges are
         higher than expected. For more information, see [Creating a Billing
         Alarm to Monitor Your Estimated Amazon Web Services
-        Charges](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html).
+    Charges](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html).
     """
     unit: str | None
     """
@@ -767,10 +769,10 @@ class OpenSearchResourceConfig(_SerdeShape):
     permission to for viewing the dashboards.
 
     Warning:
-        In addition to specifying these users here, you must also grant them the
-        **CloudWatchOpenSearchDashboardAccess** IAM policy. For more
+        In addition to specifying these users here, you must also grant them
+        the **CloudWatchOpenSearchDashboardAccess** IAM policy. For more
         information, see [IAM policies for
-        users](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/OpenSearch-Dashboards-UserRoles.html).
+    users](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/OpenSearch-Dashboards-UserRoles.html).
     """
     application_arn: str | None = ...
     """
@@ -812,10 +814,10 @@ class OpenSearchResourceConfigDict(TypedDict, total=False):
     permission to for viewing the dashboards.
 
     Warning:
-        In addition to specifying these users here, you must also grant them the
-        **CloudWatchOpenSearchDashboardAccess** IAM policy. For more
+        In addition to specifying these users here, you must also grant them
+        the **CloudWatchOpenSearchDashboardAccess** IAM policy. For more
         information, see [IAM policies for
-        users](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/OpenSearch-Dashboards-UserRoles.html).
+    users](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/OpenSearch-Dashboards-UserRoles.html).
     """
     application_arn: str | None
     """
@@ -1102,7 +1104,7 @@ class ParsePostgresDict(TypedDict, total=False):
 @dataclass(kw_only=True)
 class ParseRoute53(_SerdeShape):
     """
-    Use this processor to parse Route 53 vended logs, extract fields, and
+    Use this processor to parse Route 53 vended logs, extract fields, and
     and convert them into a JSON format. This processor always processes the
     entire log event message. For more information about this processor
     including examples, see
@@ -1646,7 +1648,7 @@ class PutAccountPolicyInput(_SerdeShape):
       lists the types of sensitive data that you want to mask. For more
       information about the available options, see [Types of data that you
       can
-      mask](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html).
+    mask](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html).
 
       The `Operation` property with an `Audit` action is required to find
       the sensitive data terms. This `Audit` action must contain a
@@ -1689,15 +1691,12 @@ class PutAccountPolicyInput(_SerdeShape):
 
       - An Kinesis Data Streams data stream in the same account as the
         subscription policy, for same-account delivery.
-
       - An Firehose data stream in the same account as the subscription
         policy, for same-account delivery.
-
       - A Lambda function in the same account as the subscription policy,
         for same-account delivery.
-
       - A logical destination in a different account created with
-        [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html),
+    [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html),
         for cross-account delivery. Kinesis Data Streams and Firehose are
         supported as logical destinations.
 
@@ -1728,7 +1727,6 @@ class PutAccountPolicyInput(_SerdeShape):
     JSON block:
 
     - **Fields** The array of field indexes to create.
-
     - **FieldsV2** The object of field indexes to create along with it's
       type.
 
@@ -1737,7 +1735,9 @@ class PutAccountPolicyInput(_SerdeShape):
     The following is an example of an index policy document that creates
     indexes with different types.
 
-    `"policyDocument": "{ \\"Fields\\": [ \\"TransactionId\\" ], \\"FieldsV2\\": {\\"RequestId\\": {\\"type\\": \\"FIELD_INDEX\\"}, \\"APIName\\": {\\"type\\": \\"FACET\\"}, \\"StatusCode\\": {\\"type\\": \\"FACET\\"}}}"`
+    `"policyDocument": "{ \\"Fields\\": [ \\"TransactionId\\" ], \\"FieldsV2\\":
+    {\\"RequestId\\": {\\"type\\": \\"FIELD_INDEX\\"}, \\"APIName\\": {\\"type\\":
+    \\"FACET\\"}, \\"StatusCode\\": {\\"type\\": \\"FACET\\"}}}"`
 
     You can use `FieldsV2` to specify the type for each field. Supported
     types are `FIELD_INDEX` and `FACET`. Field names within `Fields` and
@@ -1770,7 +1770,8 @@ class PutAccountPolicyInput(_SerdeShape):
 
     The following is an example of a retention policy document.
 
-    `"policyDocument": "{\\"retentionInDays\\": 90, \\"enforcementMode\\": \\"RETROACTIVE\\"}"`
+    `"policyDocument": "{\\"retentionInDays\\": 90, \\"enforcementMode\\":
+    \\"RETROACTIVE\\"}"`
     """
     policy_type: str | None = ...
     """The type of policy that you're creating or updating."""
@@ -1799,7 +1800,6 @@ class PutAccountPolicyInput(_SerdeShape):
       `selectionCriteria` filters are:
 
       - `LogGroupNamePrefix`
-
       - `DataSourceName` AND `DataSourceType`
 
       When you specify `selectionCriteria` for a field index policy you can
@@ -1852,7 +1852,7 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
       lists the types of sensitive data that you want to mask. For more
       information about the available options, see [Types of data that you
       can
-      mask](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html).
+    mask](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html).
 
       The `Operation` property with an `Audit` action is required to find
       the sensitive data terms. This `Audit` action must contain a
@@ -1895,15 +1895,12 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
 
       - An Kinesis Data Streams data stream in the same account as the
         subscription policy, for same-account delivery.
-
       - An Firehose data stream in the same account as the subscription
         policy, for same-account delivery.
-
       - A Lambda function in the same account as the subscription policy,
         for same-account delivery.
-
       - A logical destination in a different account created with
-        [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html),
+    [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html),
         for cross-account delivery. Kinesis Data Streams and Firehose are
         supported as logical destinations.
 
@@ -1934,7 +1931,6 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
     JSON block:
 
     - **Fields** The array of field indexes to create.
-
     - **FieldsV2** The object of field indexes to create along with it's
       type.
 
@@ -1943,7 +1939,9 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
     The following is an example of an index policy document that creates
     indexes with different types.
 
-    `"policyDocument": "{ \\"Fields\\": [ \\"TransactionId\\" ], \\"FieldsV2\\": {\\"RequestId\\": {\\"type\\": \\"FIELD_INDEX\\"}, \\"APIName\\": {\\"type\\": \\"FACET\\"}, \\"StatusCode\\": {\\"type\\": \\"FACET\\"}}}"`
+    `"policyDocument": "{ \\"Fields\\": [ \\"TransactionId\\" ], \\"FieldsV2\\":
+    {\\"RequestId\\": {\\"type\\": \\"FIELD_INDEX\\"}, \\"APIName\\": {\\"type\\":
+    \\"FACET\\"}, \\"StatusCode\\": {\\"type\\": \\"FACET\\"}}}"`
 
     You can use `FieldsV2` to specify the type for each field. Supported
     types are `FIELD_INDEX` and `FACET`. Field names within `Fields` and
@@ -1976,7 +1974,8 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
 
     The following is an example of a retention policy document.
 
-    `"policyDocument": "{\\"retentionInDays\\": 90, \\"enforcementMode\\": \\"RETROACTIVE\\"}"`
+    `"policyDocument": "{\\"retentionInDays\\": 90, \\"enforcementMode\\":
+    \\"RETROACTIVE\\"}"`
     """
     policy_type: Required[str]
     """The type of policy that you're creating or updating."""
@@ -2005,7 +2004,6 @@ class PutAccountPolicyInputDict(TypedDict, total=False):
       `selectionCriteria` filters are:
 
       - `LogGroupNamePrefix`
-
       - `DataSourceName` AND `DataSourceType`
 
       When you specify `selectionCriteria` for a field index policy you can
@@ -2134,7 +2132,7 @@ class PutDataProtectionPolicyInput(_SerdeShape):
       lists the types of sensitive data that you want to mask. For more
       information about the available options, see [Types of data that you
       can
-      mask](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html).
+    mask](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html).
 
       The `Operation` property with an `Audit` action is required to find
       the sensitive data terms. This `Audit` action must contain a
@@ -2182,7 +2180,7 @@ class PutDataProtectionPolicyInputDict(TypedDict, total=False):
       lists the types of sensitive data that you want to mask. For more
       information about the available options, see [Types of data that you
       can
-      mask](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html).
+    mask](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html).
 
       The `Operation` property with an `Audit` action is required to find
       the sensitive data terms. This `Audit` action must contain a
@@ -2250,10 +2248,10 @@ class PutDeliveryDestinationInput(_SerdeShape):
 
     Note:
         `deliveryDestinationConfiguration` is required for CloudWatch Logs,
-        Amazon S3, Firehose log delivery destinations and not required for X-Ray
-        trace delivery destinations. `deliveryDestinationType` is needed for
-        X-Ray trace delivery destinations but not required for other logs
-        delivery destinations.
+        Amazon S3, Firehose log delivery destinations and not required for
+        X-Ray trace delivery destinations. `deliveryDestinationType` is
+        needed for X-Ray trace delivery destinations but not required for
+        other logs delivery destinations.
     """
     delivery_destination_type: str | None = ...
     """
@@ -2261,11 +2259,8 @@ class PutDeliveryDestinationInput(_SerdeShape):
     service where log data will be delivered. Valid values include:
 
     - `S3` - Amazon S3 for long-term storage and analytics
-
     - `CWL` - CloudWatch Logs for centralized log management
-
     - `FH` - Amazon Kinesis Data Firehose for real-time data streaming
-
     - `XRAY` - Amazon Web Services X-Ray for distributed tracing and
       application monitoring
 
@@ -2306,10 +2301,10 @@ class PutDeliveryDestinationInputDict(TypedDict, total=False):
 
     Note:
         `deliveryDestinationConfiguration` is required for CloudWatch Logs,
-        Amazon S3, Firehose log delivery destinations and not required for X-Ray
-        trace delivery destinations. `deliveryDestinationType` is needed for
-        X-Ray trace delivery destinations but not required for other logs
-        delivery destinations.
+        Amazon S3, Firehose log delivery destinations and not required for
+        X-Ray trace delivery destinations. `deliveryDestinationType` is
+        needed for X-Ray trace delivery destinations but not required for
+        other logs delivery destinations.
     """
     delivery_destination_type: str | None
     """
@@ -2317,11 +2312,8 @@ class PutDeliveryDestinationInputDict(TypedDict, total=False):
     service where log data will be delivered. Valid values include:
 
     - `S3` - Amazon S3 for long-term storage and analytics
-
     - `CWL` - CloudWatch Logs for centralized log management
-
     - `FH` - Amazon Kinesis Data Firehose for real-time data streaming
-
     - `XRAY` - Amazon Web Services X-Ray for distributed tracing and
       application monitoring
 
@@ -2422,112 +2414,75 @@ class PutDeliverySourceInput(_SerdeShape):
 
     - For Amazon Web Services Amplify, the valid values are `ACCESS_LOGS`
       and `WAF_LOGS`.
-
     - For Application Load Balancer, the valid values are `ALB_ACCESS_LOGS`,
       `ALB_CONNECTION_LOGS`, and `ALB_HEALTH_CHECK_LOGS`.
-
     - For Amazon Bedrock AgentCore Gateway, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For Amazon Bedrock AgentCore Identity, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For Amazon Bedrock AgentCore Memory, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For Amazon Bedrock AgentCore Payments, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For Amazon Bedrock AgentCore Runtime, the valid values are
       `APPLICATION_LOGS`, `USAGE_LOGS`, and `TRACES`.
-
     - For Amazon Bedrock AgentCore Tools, the valid values are
       `APPLICATION_LOGS`, `USAGE_LOGS`, and `TRACES`.
-
     - For Amazon Bedrock Agents, the valid values are `APPLICATION_LOGS` and
       `EVENT_LOGS`.
-
     - For Amazon Bedrock Knowledge Bases, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For CloudFront, the valid value is `ACCESS_LOGS`.
-
     - For query execution logs from CloudWatch Logs Insights, the valid
       value is `INSIGHTS_QUERY_LOGS`.
-
     - For Amazon CodeWhisperer, the valid value is `EVENT_LOGS`.
-
     - For DevOps Agent, the valid value is `APPLICATION_LOGS`.
-
     - For Amazon EKS Auto Mode, the valid values are
       `AUTO_MODE_BLOCK_STORAGE_LOGS`, `AUTO_MODE_COMPUTE_LOGS`,
       `AUTO_MODE_IPAM_LOGS`, and `AUTO_MODE_LOAD_BALANCING_LOGS`.
-
     - For Amazon EKS Capability Logs, the valid values are
       `EKS_CAPABILITY_ACK_LOGS`, `EKS_CAPABILITY_ARGOCD_APPLICATION_LOGS`,
       `EKS_CAPABILITY_ARGOCD_APPLICATIONSET_LOGS`,
       `EKS_CAPABILITY_ARGOCD_COMMITSERVER_LOGS`,
       `EKS_CAPABILITY_ARGOCD_REPOSERVER_LOGS`,
       `EKS_CAPABILITY_ARGOCD_SERVER_LOGS`, and `EKS_CAPABILITY_KRO_LOGS`.
-
     - For Amazon Web Services Elemental Inference, the valid value is
       `APPLICATION_LOGS`.
-
     - For Elemental MediaPackage, the valid values are `EGRESS_ACCESS_LOGS`
       and `INGRESS_ACCESS_LOGS`.
-
     - For Elemental MediaTailor, the valid values are
       `AD_DECISION_SERVER_LOGS`, `MANIFEST_SERVICE_LOGS`, and
       `TRANSCODE_LOGS`.
-
     - For Amazon ECS, the valid value is `ACTION_LOGS`.
-
     - For Entity Resolution, the valid value is `WORKFLOW_LOGS`.
-
     - For Amazon EventBridge Event Bus (Custom), the valid values are
       `INFO_LOGS` and `ERROR_LOGS`.
-
     - For IAM Identity Center, the valid value is `ERROR_LOGS`.
-
     - For Network Firewall Proxy, the valid values are `ALERT_LOGS`,
       `ALLOW_LOGS`, and `DENY_LOGS`.
-
     - For Network Load Balancer, the valid value is `NLB_ACCESS_LOGS`.
-
     - For PCS, the valid values are `PCS_SCHEDULER_LOGS`,
       `PCS_JOBCOMP_LOGS`, `PCS_SCHEDULER_AUDIT_LOGS`, and
       `PCS_SCALING_LOGS`.
-
     - For Amazon Q, the valid values are `EVENT_LOGS` and `SYNC_JOB_LOGS`.
-
     - For Amazon Q in Connect AI agents, the valid value is `EVENT_LOGS`.
-
     - For Quick, the valid values are `AGENT_HOURS_LOGS`,
       `AGENT_METADATA_LOGS`, `CHAT_LOGS`, `DLP_LOGS`, `FEEDBACK_LOGS`,
       `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
-
-    - For Route 53 Global Resolver, the valid value is
+    - For Route 53 Global Resolver, the valid value is
       `GLOBAL_RESOLVER_LOGS`.
-
     - For Amazon Web Services RTB Fabric, the valid value is
       `APPLICATION_LOGS`.
-
     - For Amazon S3, the valid value is `S3_SERVER_ACCESS_LOGS`.
-
     - For Amazon Web Services Security Hub, the valid value is
       `SECURITY_FINDING_LOGS`.
-
     - For Amazon Web Services Security Hub CSPM, the valid value is
       `SECURITY_FINDING_LOGS`.
-
     - For Amazon SES mail manager, the valid values are `APPLICATION_LOGS`
       and `TRAFFIC_POLICY_DEBUG_LOGS`.
-
     - For Amazon Web Services Shield Advanced, the valid value is
       `FLOW_LOGS`.
-
     - For Amazon VPC Route Server, the valid value is `EVENT_LOGS`.
-
     - For Amazon WorkMail, the valid values are `ACCESS_CONTROL_LOGS`,
       `AUTHENTICATION_LOGS`, `WORKMAIL_AVAILABILITY_PROVIDER_LOGS`,
       `WORKMAIL_MAILBOX_ACCESS_LOGS`, and
@@ -2577,112 +2532,75 @@ class PutDeliverySourceInputDict(TypedDict, total=False):
 
     - For Amazon Web Services Amplify, the valid values are `ACCESS_LOGS`
       and `WAF_LOGS`.
-
     - For Application Load Balancer, the valid values are `ALB_ACCESS_LOGS`,
       `ALB_CONNECTION_LOGS`, and `ALB_HEALTH_CHECK_LOGS`.
-
     - For Amazon Bedrock AgentCore Gateway, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For Amazon Bedrock AgentCore Identity, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For Amazon Bedrock AgentCore Memory, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For Amazon Bedrock AgentCore Payments, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For Amazon Bedrock AgentCore Runtime, the valid values are
       `APPLICATION_LOGS`, `USAGE_LOGS`, and `TRACES`.
-
     - For Amazon Bedrock AgentCore Tools, the valid values are
       `APPLICATION_LOGS`, `USAGE_LOGS`, and `TRACES`.
-
     - For Amazon Bedrock Agents, the valid values are `APPLICATION_LOGS` and
       `EVENT_LOGS`.
-
     - For Amazon Bedrock Knowledge Bases, the valid values are
       `APPLICATION_LOGS` and `TRACES`.
-
     - For CloudFront, the valid value is `ACCESS_LOGS`.
-
     - For query execution logs from CloudWatch Logs Insights, the valid
       value is `INSIGHTS_QUERY_LOGS`.
-
     - For Amazon CodeWhisperer, the valid value is `EVENT_LOGS`.
-
     - For DevOps Agent, the valid value is `APPLICATION_LOGS`.
-
     - For Amazon EKS Auto Mode, the valid values are
       `AUTO_MODE_BLOCK_STORAGE_LOGS`, `AUTO_MODE_COMPUTE_LOGS`,
       `AUTO_MODE_IPAM_LOGS`, and `AUTO_MODE_LOAD_BALANCING_LOGS`.
-
     - For Amazon EKS Capability Logs, the valid values are
       `EKS_CAPABILITY_ACK_LOGS`, `EKS_CAPABILITY_ARGOCD_APPLICATION_LOGS`,
       `EKS_CAPABILITY_ARGOCD_APPLICATIONSET_LOGS`,
       `EKS_CAPABILITY_ARGOCD_COMMITSERVER_LOGS`,
       `EKS_CAPABILITY_ARGOCD_REPOSERVER_LOGS`,
       `EKS_CAPABILITY_ARGOCD_SERVER_LOGS`, and `EKS_CAPABILITY_KRO_LOGS`.
-
     - For Amazon Web Services Elemental Inference, the valid value is
       `APPLICATION_LOGS`.
-
     - For Elemental MediaPackage, the valid values are `EGRESS_ACCESS_LOGS`
       and `INGRESS_ACCESS_LOGS`.
-
     - For Elemental MediaTailor, the valid values are
       `AD_DECISION_SERVER_LOGS`, `MANIFEST_SERVICE_LOGS`, and
       `TRANSCODE_LOGS`.
-
     - For Amazon ECS, the valid value is `ACTION_LOGS`.
-
     - For Entity Resolution, the valid value is `WORKFLOW_LOGS`.
-
     - For Amazon EventBridge Event Bus (Custom), the valid values are
       `INFO_LOGS` and `ERROR_LOGS`.
-
     - For IAM Identity Center, the valid value is `ERROR_LOGS`.
-
     - For Network Firewall Proxy, the valid values are `ALERT_LOGS`,
       `ALLOW_LOGS`, and `DENY_LOGS`.
-
     - For Network Load Balancer, the valid value is `NLB_ACCESS_LOGS`.
-
     - For PCS, the valid values are `PCS_SCHEDULER_LOGS`,
       `PCS_JOBCOMP_LOGS`, `PCS_SCHEDULER_AUDIT_LOGS`, and
       `PCS_SCALING_LOGS`.
-
     - For Amazon Q, the valid values are `EVENT_LOGS` and `SYNC_JOB_LOGS`.
-
     - For Amazon Q in Connect AI agents, the valid value is `EVENT_LOGS`.
-
     - For Quick, the valid values are `AGENT_HOURS_LOGS`,
       `AGENT_METADATA_LOGS`, `CHAT_LOGS`, `DLP_LOGS`, `FEEDBACK_LOGS`,
       `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
-
-    - For Route 53 Global Resolver, the valid value is
+    - For Route 53 Global Resolver, the valid value is
       `GLOBAL_RESOLVER_LOGS`.
-
     - For Amazon Web Services RTB Fabric, the valid value is
       `APPLICATION_LOGS`.
-
     - For Amazon S3, the valid value is `S3_SERVER_ACCESS_LOGS`.
-
     - For Amazon Web Services Security Hub, the valid value is
       `SECURITY_FINDING_LOGS`.
-
     - For Amazon Web Services Security Hub CSPM, the valid value is
       `SECURITY_FINDING_LOGS`.
-
     - For Amazon SES mail manager, the valid values are `APPLICATION_LOGS`
       and `TRAFFIC_POLICY_DEBUG_LOGS`.
-
     - For Amazon Web Services Shield Advanced, the valid value is
       `FLOW_LOGS`.
-
     - For Amazon VPC Route Server, the valid value is `EVENT_LOGS`.
-
     - For Amazon WorkMail, the valid values are `ACCESS_CONTROL_LOGS`,
       `AUTHENTICATION_LOGS`, `WORKMAIL_AVAILABILITY_PROVIDER_LOGS`,
       `WORKMAIL_MAILBOX_ACCESS_LOGS`, and
@@ -2863,7 +2781,9 @@ class PutIndexPolicyInput(_SerdeShape):
     The index policy document, in JSON format. The following is an example
     of an index policy document that creates indexes with different types.
 
-    `"policyDocument": "{"Fields": [ "TransactionId" ], "FieldsV2": {"RequestId": {"type": "FIELD_INDEX"}, "APIName": {"type": "FACET"}, "StatusCode": {"type": "FACET"}}}"`
+    `"policyDocument": "{"Fields": [ "TransactionId" ], "FieldsV2":
+    {"RequestId": {"type": "FIELD_INDEX"}, "APIName": {"type": "FACET"},
+    "StatusCode": {"type": "FACET"}}}"`
 
     You can use `FieldsV2` to specify the type for each field. Supported
     types are `FIELD_INDEX` and `FACET`. Field names within `Fields` and
@@ -2890,7 +2810,9 @@ class PutIndexPolicyInputDict(TypedDict, total=False):
     The index policy document, in JSON format. The following is an example
     of an index policy document that creates indexes with different types.
 
-    `"policyDocument": "{"Fields": [ "TransactionId" ], "FieldsV2": {"RequestId": {"type": "FIELD_INDEX"}, "APIName": {"type": "FACET"}, "StatusCode": {"type": "FACET"}}}"`
+    `"policyDocument": "{"Fields": [ "TransactionId" ], "FieldsV2":
+    {"RequestId": {"type": "FIELD_INDEX"}, "APIName": {"type": "FACET"},
+    "StatusCode": {"type": "FACET"}}}"`
 
     You can use `FieldsV2` to specify the type for each field. Supported
     types are `FIELD_INDEX` and `FACET`. Field names within `Fields` and
@@ -2986,10 +2908,10 @@ class PutLogEventsInput(_SerdeShape):
     `PutLogEvents` call.
 
     Warning:
-        The `sequenceToken` parameter is now ignored in `PutLogEvents` actions.
-        `PutLogEvents` actions are now accepted and never return
-        `InvalidSequenceTokenException` or `DataAlreadyAcceptedException` even
-        if the sequence token is not valid.
+        The `sequenceToken` parameter is now ignored in `PutLogEvents`
+        actions. `PutLogEvents` actions are now accepted and never return
+        `InvalidSequenceTokenException` or `DataAlreadyAcceptedException`
+        even if the sequence token is not valid.
     """
     entity: Entity | None = ...
     """The entity associated with the log events."""
@@ -3009,10 +2931,10 @@ class PutLogEventsInputDict(TypedDict, total=False):
     `PutLogEvents` call.
 
     Warning:
-        The `sequenceToken` parameter is now ignored in `PutLogEvents` actions.
-        `PutLogEvents` actions are now accepted and never return
-        `InvalidSequenceTokenException` or `DataAlreadyAcceptedException` even
-        if the sequence token is not valid.
+        The `sequenceToken` parameter is now ignored in `PutLogEvents`
+        actions. `PutLogEvents` actions are now accepted and never return
+        `InvalidSequenceTokenException` or `DataAlreadyAcceptedException`
+        even if the sequence token is not valid.
     """
     entity: Entity | EntityDict | None
     """The entity associated with the log events."""
@@ -3029,10 +2951,11 @@ class PutLogEventsOutput(_SerdeShape):
         This field has been deprecated.
 
         The sequence token is now ignored in `PutLogEvents` actions.
-        `PutLogEvents` actions are always accepted even if the sequence token is
-        not valid. You can use parallel `PutLogEvents` actions on the same log
-        stream and you do not need to wait for the response of a previous
-        `PutLogEvents` action to obtain the `nextSequenceToken` value.
+        `PutLogEvents` actions are always accepted even if the sequence
+        token is not valid. You can use parallel `PutLogEvents` actions on
+        the same log stream and you do not need to wait for the response of
+        a previous `PutLogEvents` action to obtain the `nextSequenceToken`
+        value.
     """
     rejected_log_events_info: RejectedLogEventsInfo | None = ...
     """The rejected events."""
@@ -3373,11 +3296,16 @@ class PutResourcePolicyInput(_SerdeShape):
     condition context keys.
 
     In the example resource policy, you would replace the value of
-    `SourceArn` with the resource making the call from Route 53 to
+    `SourceArn` with the resource making the call from Route 53 to
     CloudWatch Logs. You would also replace the value of `SourceAccount`
     with the Amazon Web Services account ID making that call.
 
-    `{ "Version": "2012-10-17", "Statement": [ { "Sid": "Route53LogsToCloudWatchLogs", "Effect": "Allow", "Principal": { "Service": [ "route53.amazonaws.com" ] }, "Action": "logs:PutLogEvents", "Resource": "logArn", "Condition": { "ArnLike": { "aws:SourceArn": "myRoute53ResourceArn" }, "StringEquals": { "aws:SourceAccount": "myAwsAccountId" } } } ] }`
+    `{ "Version": "2012-10-17", "Statement": [ { "Sid":
+    "Route53LogsToCloudWatchLogs", "Effect": "Allow", "Principal": {
+    "Service": [ "route53.amazonaws.com" ] }, "Action": "logs:PutLogEvents",
+    "Resource": "logArn", "Condition": { "ArnLike": { "aws:SourceArn":
+    "myRoute53ResourceArn" }, "StringEquals": { "aws:SourceAccount":
+    "myAwsAccountId" } } } ] }`
     """
     resource_arn: str | None = ...
     """
@@ -3414,11 +3342,16 @@ class PutResourcePolicyInputDict(TypedDict, total=False):
     condition context keys.
 
     In the example resource policy, you would replace the value of
-    `SourceArn` with the resource making the call from Route 53 to
+    `SourceArn` with the resource making the call from Route 53 to
     CloudWatch Logs. You would also replace the value of `SourceAccount`
     with the Amazon Web Services account ID making that call.
 
-    `{ "Version": "2012-10-17", "Statement": [ { "Sid": "Route53LogsToCloudWatchLogs", "Effect": "Allow", "Principal": { "Service": [ "route53.amazonaws.com" ] }, "Action": "logs:PutLogEvents", "Resource": "logArn", "Condition": { "ArnLike": { "aws:SourceArn": "myRoute53ResourceArn" }, "StringEquals": { "aws:SourceAccount": "myAwsAccountId" } } } ] }`
+    `{ "Version": "2012-10-17", "Statement": [ { "Sid":
+    "Route53LogsToCloudWatchLogs", "Effect": "Allow", "Principal": {
+    "Service": [ "route53.amazonaws.com" ] }, "Action": "logs:PutLogEvents",
+    "Resource": "logArn", "Condition": { "ArnLike": { "aws:SourceArn":
+    "myRoute53ResourceArn" }, "StringEquals": { "aws:SourceAccount":
+    "myAwsAccountId" } } } ] }`
     """
     resource_arn: str | None
     """
@@ -3563,7 +3496,7 @@ class PutSubscriptionFilterInput(_SerdeShape):
       If you're setting up a cross-account subscription, the destination
       must have an IAM policy associated with it. The IAM policy must allow
       the sender to send logs to the destination. For more information, see
-      [PutDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestinationPolicy.html).
+    [PutDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestinationPolicy.html).
 
     - A Kinesis Data Firehose delivery stream belonging to the same account
       as the subscription filter, for same-account delivery.
@@ -3574,8 +3507,8 @@ class PutSubscriptionFilterInput(_SerdeShape):
     role_arn: str | None = ...
     """
     The ARN of an IAM role that grants CloudWatch Logs permissions to
-    deliver ingested log events to the destination stream. You don't need
-    to provide the ARN when you are working with a logical destination for
+    deliver ingested log events to the destination stream. You don't need to
+    provide the ARN when you are working with a logical destination for
     cross-account delivery.
     """
     distribution: str | None = ...
@@ -3642,7 +3575,7 @@ class PutSubscriptionFilterInputDict(TypedDict, total=False):
       If you're setting up a cross-account subscription, the destination
       must have an IAM policy associated with it. The IAM policy must allow
       the sender to send logs to the destination. For more information, see
-      [PutDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestinationPolicy.html).
+    [PutDestinationPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestinationPolicy.html).
 
     - A Kinesis Data Firehose delivery stream belonging to the same account
       as the subscription filter, for same-account delivery.
@@ -3653,8 +3586,8 @@ class PutSubscriptionFilterInputDict(TypedDict, total=False):
     role_arn: str | None
     """
     The ARN of an IAM role that grants CloudWatch Logs permissions to
-    deliver ingested log events to the destination stream. You don't need
-    to provide the ARN when you are working with a logical destination for
+    deliver ingested log events to the destination stream. You don't need to
+    provide the ARN when you are working with a logical destination for
     cross-account delivery.
     """
     distribution: str | None
@@ -4567,8 +4500,8 @@ class StartLiveTailInput(_SerdeShape):
     `logStreamNamePrefixes` field.
 
     Note:
-        You can specify this parameter only if you specify only one log group in
-        `logGroupIdentifiers`.
+        You can specify this parameter only if you specify only one log
+        group in `logGroupIdentifiers`.
     """
     log_stream_name_prefixes: list[str] | None = ...
     """
@@ -4580,8 +4513,8 @@ class StartLiveTailInput(_SerdeShape):
     field.
 
     Note:
-        You can specify this parameter only if you specify only one log group in
-        `logGroupIdentifiers`.
+        You can specify this parameter only if you specify only one log
+        group in `logGroupIdentifiers`.
     """
     log_event_filter_pattern: str | None = ...
     """
@@ -4621,8 +4554,8 @@ class StartLiveTailInputDict(TypedDict, total=False):
     `logStreamNamePrefixes` field.
 
     Note:
-        You can specify this parameter only if you specify only one log group in
-        `logGroupIdentifiers`.
+        You can specify this parameter only if you specify only one log
+        group in `logGroupIdentifiers`.
     """
     log_stream_name_prefixes: Sequence[str] | None
     """
@@ -4634,8 +4567,8 @@ class StartLiveTailInputDict(TypedDict, total=False):
     field.
 
     Note:
-        You can specify this parameter only if you specify only one log group in
-        `logGroupIdentifiers`.
+        You can specify this parameter only if you specify only one log
+        group in `logGroupIdentifiers`.
     """
     log_event_filter_pattern: str | None
     """
@@ -4739,10 +4672,10 @@ class StartQueryInput(_SerdeShape):
 
     Note:
         A `StartQuery` operation must include exactly one of the following
-        parameters: `logGroupName`, `logGroupNames`, or `logGroupIdentifiers`.
-        The exception is queries using the OpenSearch Service SQL query
-        language, where you specify the log group names inside the `querystring`
-        instead of here.
+        parameters: `logGroupName`, `logGroupNames`, or
+        `logGroupIdentifiers`. The exception is queries using the OpenSearch
+        Service SQL query language, where you specify the log group names
+        inside the `querystring` instead of here.
     """
     log_group_names: list[str] | None = ...
     """
@@ -4751,10 +4684,10 @@ class StartQueryInput(_SerdeShape):
 
     Note:
         A `StartQuery` operation must include exactly one of the following
-        parameters: `logGroupName`, `logGroupNames`, or `logGroupIdentifiers`.
-        The exception is queries using the OpenSearch Service SQL query
-        language, where you specify the log group names inside the `querystring`
-        instead of here.
+        parameters: `logGroupName`, `logGroupNames`, or
+        `logGroupIdentifiers`. The exception is queries using the OpenSearch
+        Service SQL query language, where you specify the log group names
+        inside the `querystring` instead of here.
     """
     log_group_identifiers: list[str] | None = ...
     """
@@ -4820,10 +4753,10 @@ class StartQueryInputDict(TypedDict, total=False):
 
     Note:
         A `StartQuery` operation must include exactly one of the following
-        parameters: `logGroupName`, `logGroupNames`, or `logGroupIdentifiers`.
-        The exception is queries using the OpenSearch Service SQL query
-        language, where you specify the log group names inside the `querystring`
-        instead of here.
+        parameters: `logGroupName`, `logGroupNames`, or
+        `logGroupIdentifiers`. The exception is queries using the OpenSearch
+        Service SQL query language, where you specify the log group names
+        inside the `querystring` instead of here.
     """
     log_group_names: Sequence[str] | None
     """
@@ -4832,10 +4765,10 @@ class StartQueryInputDict(TypedDict, total=False):
 
     Note:
         A `StartQuery` operation must include exactly one of the following
-        parameters: `logGroupName`, `logGroupNames`, or `logGroupIdentifiers`.
-        The exception is queries using the OpenSearch Service SQL query
-        language, where you specify the log group names inside the `querystring`
-        instead of here.
+        parameters: `logGroupName`, `logGroupNames`, or
+        `logGroupIdentifiers`. The exception is queries using the OpenSearch
+        Service SQL query language, where you specify the log group names
+        inside the `querystring` instead of here.
     """
     log_group_identifiers: Sequence[str] | None
     """
@@ -4958,7 +4891,6 @@ class SubscriptionFilter(_SerdeShape):
     destination_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the destination."""
     role_arn: str | None = ...
-    """"""
     distribution: str | None = ...
     """
     The method used to distribute log data to the destination, which can be
@@ -4996,7 +4928,7 @@ class SubscriptionFilter(_SerdeShape):
 @dataclass(kw_only=True)
 class SubstituteString(_SerdeShape):
     """
-    This processor matches a key's value against a regular expression and
+    This processor matches a key’s value against a regular expression and
     replaces all matches with a replacement string.
 
     For more information about this processor including examples, see
@@ -5032,8 +4964,8 @@ class SubstituteStringEntry(_SerdeShape):
     from_: str
     """
     The regular expression string to be replaced. Special regex characters
-    such as [ and ] must be escaped using \\\\ when using double quotes
-    and with \\ when using single quotes. For more information, see [Class
+    such as [ and ] must be escaped using \\\\ when using double quotes and
+    with \\ when using single quotes. For more information, see [Class
     Pattern](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html)
     on the Oracle web site.
     """
@@ -5048,8 +4980,8 @@ class SubstituteStringEntryDict(TypedDict, total=False):
     from_: Required[str]
     """
     The regular expression string to be replaced. Special regex characters
-    such as [ and ] must be escaped using \\\\ when using double quotes
-    and with \\ when using single quotes. For more information, see [Class
+    such as [ and ] must be escaped using \\\\ when using double quotes and
+    with \\ when using single quotes. For more information, see [Class
     Pattern](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html)
     on the Oracle web site.
     """
@@ -5133,16 +5065,12 @@ class TagFilter(_SerdeShape):
     - If you specify a filter that contains more than one value for a key,
       the response returns log groups that match any of the specified values
       for that key.
-
     - If you don't specify values, the response returns all log groups that
       are tagged with that key, with any or no value.
-
     - Use `*` for wildcard matching. For example, `prod*` matches values
       that start with `prod`.
-
     - Use `!` as a prefix for negation. For example, `!prod` matches values
       that are not `prod`.
-
     - Exact matching and negation are case-sensitive. Wildcard matching is
       case-insensitive.
     """
@@ -5159,16 +5087,12 @@ class TagFilterDict(TypedDict, total=False):
     - If you specify a filter that contains more than one value for a key,
       the response returns log groups that match any of the specified values
       for that key.
-
     - If you don't specify values, the response returns all log groups that
       are tagged with that key, with any or no value.
-
     - Use `*` for wildcard matching. For example, `prod*` matches values
       that start with `prod`.
-
     - Use `!` as a prefix for negation. For example, `!prod` matches values
       that are not `prod`.
-
     - Exact matching and negation are case-sensitive. Wildcard matching is
       case-insensitive.
     """
@@ -5211,10 +5135,10 @@ class TagResourceInput(_SerdeShape):
     The ARN of the resource that you're adding tags to.
 
     The ARN format of a log group is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:log-group:`*`log-group-name`*` `
+    `arn:aws:logs:Region:account-id:log-group:log-group-name `
 
     The ARN format of a destination is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:destination:`*`destination-name`*` `
+    `arn:aws:logs:Region:account-id:destination:destination-name `
 
     For more information about ARN format, see [CloudWatch Logs resources
     and
@@ -5231,10 +5155,10 @@ class TagResourceInputDict(TypedDict, total=False):
     The ARN of the resource that you're adding tags to.
 
     The ARN format of a log group is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:log-group:`*`log-group-name`*` `
+    `arn:aws:logs:Region:account-id:log-group:log-group-name `
 
     The ARN format of a destination is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:destination:`*`destination-name`*` `
+    `arn:aws:logs:Region:account-id:destination:destination-name `
 
     For more information about ARN format, see [CloudWatch Logs resources
     and
@@ -5538,10 +5462,10 @@ class UntagResourceInput(_SerdeShape):
     The ARN of the CloudWatch Logs resource that you're removing tags from.
 
     The ARN format of a log group is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:log-group:`*`log-group-name`*` `
+    `arn:aws:logs:Region:account-id:log-group:log-group-name `
 
     The ARN format of a destination is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:destination:`*`destination-name`*` `
+    `arn:aws:logs:Region:account-id:destination:destination-name `
 
     For more information about ARN format, see [CloudWatch Logs resources
     and
@@ -5558,10 +5482,10 @@ class UntagResourceInputDict(TypedDict, total=False):
     The ARN of the CloudWatch Logs resource that you're removing tags from.
 
     The ARN format of a log group is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:log-group:`*`log-group-name`*` `
+    `arn:aws:logs:Region:account-id:log-group:log-group-name `
 
     The ARN format of a destination is
-    `arn:aws:logs:`*`Region`*`:`*`account-id`*`:destination:`*`destination-name`*` `
+    `arn:aws:logs:Region:account-id:destination:destination-name `
 
     For more information about ARN format, see [CloudWatch Logs resources
     and
@@ -5686,8 +5610,8 @@ class UpdateDeliveryConfigurationInput(_SerdeShape):
     record_fields: list[str] | None = ...
     """
     The list of record fields to be delivered to the destination, in order.
-    If the delivery's log source has mandatory fields, they must be
-    included in this list.
+    If the delivery's log source has mandatory fields, they must be included
+    in this list.
     """
     field_delimiter: str | None = ...
     """
@@ -5708,8 +5632,8 @@ class UpdateDeliveryConfigurationInputDict(TypedDict, total=False):
     record_fields: Sequence[str] | None
     """
     The list of record fields to be delivered to the destination, in order.
-    If the delivery's log source has mandatory fields, they must be
-    included in this list.
+    If the delivery's log source has mandatory fields, they must be included
+    in this list.
     """
     field_delimiter: str | None
     """

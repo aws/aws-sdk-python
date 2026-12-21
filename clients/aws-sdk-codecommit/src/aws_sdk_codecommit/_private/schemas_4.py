@@ -169,7 +169,6 @@ _cLFCHR = "com.amazonaws.codecommit#ListFileCommitHistoryRequest"
 _RC = "RevisionChildren"
 _FV = "FileVersion"
 _rCev = "revisionChildren"
-_RDe = "RevisionDag"
 _LFCHO = "ListFileCommitHistoryOutput"
 _cLFCHRo = "com.amazonaws.codecommit#ListFileCommitHistoryResponse"
 _rDe = "revisionDag"
@@ -1153,7 +1152,7 @@ LIST_FILE_COMMIT_HISTORY_OUTPUT: StaticSchema = (
     _LFCHO,
     {_sSI: _cLFCHRo, _smith: None},
     (_rDe, _nT),
-    ((lambda: REVISION_DAG, 1), (lambda: schemas.NEXT_TOKEN, 0)),
+    ((lambda: schemas.REVISION_DAG, 1), (lambda: schemas.NEXT_TOKEN, 0)),
 )
 
 LIST_FILE_COMMIT_HISTORY: StaticOperationSchema = (
@@ -1203,5 +1202,3 @@ FILE_VERSION: StaticSchema = (
         (REVISION_CHILDREN, 0),
     ),
 )
-
-REVISION_DAG: StaticSchema = (16, n0, _RDe, 0, (_me,), ((FILE_VERSION, 0),))

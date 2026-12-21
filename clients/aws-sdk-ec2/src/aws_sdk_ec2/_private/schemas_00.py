@@ -1168,7 +1168,7 @@ ACCEPT_RESERVED_INSTANCES_EXCHANGE_QUOTE_INPUT: StaticSchema = (
     (_DR, _RIIe, _TC),
     (
         (BOOLEAN, 0),
-        (RESERVED_INSTANCE_ID_SET, {_sN: _RII, _sO: None, _smi: None}),
+        (RESERVED_INSTANCE_ID_SET, {_sO: None, _sN: _RII, _smi: None}),
         (TARGET_CONFIGURATION_REQUEST_SET, {_sN: _TCa}),
     ),
 )

@@ -13,7 +13,6 @@ _a = "application/json"
 _s = "smithy.api#sensitive"
 _A = "Action"
 _aI = "actionId"
-_sm = "smithy.api#required"
 _p = "properties"
 _AI = "ActionId"
 _AIc = "ActionImpression"
@@ -93,8 +92,7 @@ _u = "users"
 _PUO = "PutUsersOutput"
 _PU = "PutUsers"
 _APE = "AmazonPersonalizeEvents"
-_aw = "aws.auth#sigv4"
-_aws = "aws.api#service"
+_aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
 
 STRING_TYPE: StaticSchema = (3, n0, _ST, 0)
@@ -378,8 +376,7 @@ AMAZON_PERSONALIZE_EVENTS: StaticSchema = (
     n0,
     _APE,
     {
-        _aw: MappingProxyType({"name": "personalize"}),
-        _aws: MappingProxyType(
+        _aw: MappingProxyType(
             {
                 "sdkId": "Personalize Events",
                 "arnNamespace": "personalize",

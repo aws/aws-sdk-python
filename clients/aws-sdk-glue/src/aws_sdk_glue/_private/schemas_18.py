@@ -8,7 +8,6 @@ from . import schemas
 
 
 n0 = "com.amazonaws.glue"
-_sm = "smithy.api#sensitive"
 _k = "key"
 _v = "value"
 _JN = "JobName"
@@ -16,7 +15,6 @@ _CN = "CrawlerName"
 _m = "member"
 _sV = "smithy.api#enumValue"
 _C = "Column"
-_smi = "smithy.api#required"
 _N = "Name"
 _D = "Description"
 _L = "Label"

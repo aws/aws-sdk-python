@@ -4,8 +4,6 @@ from types import MappingProxyType
 
 from smithy_core._schema_compact import StaticOperationSchema, StaticSchema
 
-from . import schemas
-
 
 n0 = "com.amazonaws.connecthealth"
 _ADE = "AccessDeniedException"
@@ -18,8 +16,6 @@ _SI = "SubscriptionId"
 _ASI = "ActivateSubscriptionInput"
 _sm = "smithy.api#input"
 _dI = "domainId"
-_smi = "smithy.api#required"
-_sL = "smithy.api#httpLabel"
 _sI = "subscriptionId"
 _SA = "SubscriptionArn"
 _SS = "SubscriptionStatus"
@@ -61,7 +57,6 @@ _AO = "AudioOffset"
 _BSS = "BoundedSafeString"
 _CI = "ChecklistId"
 _CIK = "ChecklistItemKey"
-_smithya = "smithy.api#sensitive"
 _CIS = "ChecklistItemStatus"
 _DISCUSSED = "DISCUSSED"
 _PD = "PARTIALLY_DISCUSSED"
@@ -117,7 +112,6 @@ _CDI = "CreateDatasetInput"
 _n = "name"
 _co = "config"
 _cTl = "clientToken"
-_sT = "smithy.api#idempotencyToken"
 _DA = "DatasetArn"
 _DIa = "DatasetId"
 _DS = "DatasetStatus"
@@ -175,12 +169,6 @@ _DD = "DeleteDataset"
 _DDIe = "DeleteDomainInput"
 _DDOe = "DeleteDomainOutput"
 _DDe = "DeleteDomain"
-_GDI = "GetDatasetInput"
-_GDO = "GetDatasetOutput"
-_sD = "statusDetails"
-_ar = "artifacts"
-_uA = "updatedAt"
-_GD = "GetDataset"
 
 ACCESS_DENIED_EXCEPTION: StaticSchema = (
     18,
@@ -852,57 +840,4 @@ DELETE_DOMAIN: StaticOperationSchema = (
     DELETE_DOMAIN_INPUT,
     DELETE_DOMAIN_OUTPUT,
     (RESOURCE_NOT_FOUND_EXCEPTION,),
-)
-
-GET_DATASET_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GDI,
-    {_sm: None},
-    (_dI, _dIa),
-    ((DOMAIN_ID, 9), (DATASET_ID, 9)),
-)
-
-GET_DATASET_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GDO,
-    {_smit: None},
-    (_a, _dIa, _n, _t, _co, _st, _sD, _ar, _cA, _uA),
-    (
-        (DATASET_ARN, 1),
-        (DATASET_ID, 1),
-        (BOUNDED_SAFE_STRING, 1),
-        (DATASET_TYPE, 1),
-        (DATASET_CONFIG, 1),
-        (DATASET_STATUS, 1),
-        (BOUNDED_SAFE_STRING, 0),
-        (lambda: schemas.DATASET_ARTIFACTS, 0),
-        (4, 1),
-        (4, 1),
-    ),
-)
-
-GET_DATASET: StaticOperationSchema = (
-    23,
-    n0,
-    _GD,
-    {
-        _smithy: MappingProxyType(
-            {
-                "code": 200,
-                "method": "GET",
-                "uri": "/domains/{domainId}/datasets/{datasetId}",
-            }
-        )
-    },
-    GET_DATASET_INPUT,
-    GET_DATASET_OUTPUT,
-    (
-        ACCESS_DENIED_EXCEPTION,
-        INTERNAL_SERVER_EXCEPTION,
-        RESOURCE_NOT_FOUND_EXCEPTION,
-        THROTTLING_EXCEPTION,
-        VALIDATION_EXCEPTION,
-    ),
 )

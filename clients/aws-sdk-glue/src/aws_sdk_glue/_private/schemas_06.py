@@ -67,6 +67,8 @@ _GV = "GlueVersion"
 _AND = "AND"
 _LO = "LogicalOperator"
 _Cond = "Condition"
+_JSON = "JSON"
+_AVRO = "AVRO"
 _ECx = "ExecutionClass"
 _MCR = "MaxConcurrentRuns"
 _JM = "JobMode"
@@ -77,12 +79,6 @@ _tN = "tableName"
 _ty = "type"
 _En = "Entries"
 _er = "error"
-_CSon = "ConfigurationSource"
-_CATALOG = "CATALOG"
-_ca = "catalog"
-_TABLE = "TABLE"
-_tab = "table"
-_dH = "dpuHours"
 _dDIH = "dpuDurationInHour"
 _mC = "metricCounts"
 _dC = "dpuCounts"
@@ -289,18 +285,15 @@ _ROe = "RequestOrigin"
 _CSO = "CancelStatementOutput"
 _cCSRo = "com.amazonaws.glue#CancelStatementResponse"
 _CSan = "CancelStatement"
+_DFa = "DataFormat"
+_PROTOBUF = "PROTOBUF"
+_SDSc = "SchemaDefinitionString"
+_SCNc = "SchemaCheckpointNumber"
+_AVAILABLE = "AVAILABLE"
+_PENDING = "PENDING"
+_SVS = "SchemaVersionStatus"
+_FAILURE = "FAILURE"
 _OPS = "OrchestrationPageSize200"
-
-CONFIGURATION_SOURCE: StaticSchema = (
-    14,
-    n0,
-    _CSon,
-    0,
-    (_CATALOG, _TABLE),
-    ((-1, {_sV: _ca}), (-1, {_sV: _tab})),
-)
-
-DPU_HOURS: StaticSchema = (10, n0, _dH, {_smit: 0})
 
 DPU_DURATION_IN_HOUR: StaticSchema = (10, n0, _dDIH, {_smit: 0})
 
@@ -317,7 +310,7 @@ ICEBERG_COMPACTION_METRICS: StaticSchema = (
     (
         (METRIC_COUNTS, {_smit: 0}),
         (METRIC_COUNTS, {_smit: 0}),
-        (DPU_HOURS, {_smit: 0}),
+        (lambda: schemas.DPU_HOURS, {_smit: 0}),
         (DPU_COUNTS, {_smit: 0}),
         (DPU_DURATION_IN_HOUR, {_smit: 0}),
     ),
@@ -365,7 +358,7 @@ ICEBERG_ORPHAN_FILE_DELETION_METRICS: StaticSchema = (
     (_NOOFD, _DH, _NOD, _JDIH),
     (
         (METRIC_COUNTS, {_smit: 0}),
-        (DPU_HOURS, {_smit: 0}),
+        (lambda: schemas.DPU_HOURS, {_smit: 0}),
         (DPU_COUNTS, {_smit: 0}),
         (DPU_DURATION_IN_HOUR, {_smit: 0}),
     ),
@@ -390,7 +383,7 @@ ICEBERG_RETENTION_METRICS: StaticSchema = (
         (METRIC_COUNTS, {_smit: 0}),
         (METRIC_COUNTS, {_smit: 0}),
         (METRIC_COUNTS, {_smit: 0}),
-        (DPU_HOURS, {_smit: 0}),
+        (lambda: schemas.DPU_HOURS, {_smit: 0}),
         (DPU_COUNTS, {_smit: 0}),
         (DPU_DURATION_IN_HOUR, {_smit: 0}),
     ),
@@ -434,7 +427,7 @@ TABLE_OPTIMIZER: StaticSchema = (
         (lambda: schemas.TABLE_OPTIMIZER_TYPE, 0),
         (lambda: schemas.TABLE_OPTIMIZER_CONFIGURATION, 0),
         (TABLE_OPTIMIZER_RUN, 0),
-        (CONFIGURATION_SOURCE, 0),
+        (lambda: schemas.CONFIGURATION_SOURCE, 0),
     ),
 )
 
@@ -1303,6 +1296,33 @@ CANCEL_STATEMENT: StaticOperationSchema = (
         lambda: schemas.INTERNAL_SERVICE_EXCEPTION,
         lambda: schemas.INVALID_INPUT_EXCEPTION,
         lambda: schemas.OPERATION_TIMEOUT_EXCEPTION,
+    ),
+)
+
+DATA_FORMAT: StaticSchema = (
+    14,
+    n0,
+    _DFa,
+    0,
+    (_AVRO, _JSON, _PROTOBUF),
+    ((-1, {_sV: _AVRO}), (-1, {_sV: _JSON}), (-1, {_sV: _PROTOBUF})),
+)
+
+SCHEMA_DEFINITION_STRING: StaticSchema = (3, n0, _SDSc, 0)
+
+SCHEMA_CHECKPOINT_NUMBER: StaticSchema = (8, n0, _SCNc, 0)
+
+SCHEMA_VERSION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SVS,
+    0,
+    (_AVAILABLE, _PENDING, _FAILURE, _DELETING),
+    (
+        (-1, {_sV: _AVAILABLE}),
+        (-1, {_sV: _PENDING}),
+        (-1, {_sV: _FAILURE}),
+        (-1, {_sV: _DELETING}),
     ),
 )
 

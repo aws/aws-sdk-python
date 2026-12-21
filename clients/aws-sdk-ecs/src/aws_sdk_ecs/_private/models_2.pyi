@@ -112,7 +112,8 @@ class TaskDefinitionPlacementConstraint(_SerdeShape):
     in the *Amazon Elastic Container Service Developer Guide*.
 
     Note:
-        Task placement constraints aren't supported for tasks run on Fargate.
+        Task placement constraints aren't supported for tasks run on
+        Fargate.
     """
 
     type: str | None = ...
@@ -210,10 +211,10 @@ class TaskManagedEBSVolumeConfiguration(_SerdeShape):
     tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ebs-kms-encryption.html).
 
     Warning:
-        Amazon Web Services authenticates the Amazon Web Services Key Management
-        Service key asynchronously. Therefore, if you specify an ID, alias, or
-        ARN that is invalid, the action can appear to complete, but eventually
-        fails.
+        Amazon Web Services authenticates the Amazon Web Services Key
+        Management Service key asynchronously. Therefore, if you specify an
+        ID, alias, or ARN that is invalid, the action can appear to
+        complete, but eventually fails.
     """
     volume_type: str | None = ...
     """
@@ -238,7 +239,7 @@ class TaskManagedEBSVolumeConfiguration(_SerdeShape):
     - Magnetic: `standard`
 
       Note:
-        The magnetic volume type is not supported on Fargate.
+          The magnetic volume type is not supported on Fargate.
     """
     size_in_gi_b: int | None = ...
     """
@@ -253,11 +254,8 @@ class TaskManagedEBSVolumeConfiguration(_SerdeShape):
     The following are the supported volume size values for each volume type.
 
     - `gp2` and `gp3`: 1-16,384
-
     - `io1` and `io2`: 4-16,384
-
     - `st1` and `sc1`: 125-16,384
-
     - `standard`: 1-1,024
     """
     snapshot_id: str | None = ...
@@ -288,9 +286,7 @@ class TaskManagedEBSVolumeConfiguration(_SerdeShape):
     The following are the supported values for each volume type.
 
     - `gp3`: 3,000 - 16,000 IOPS
-
     - `io1`: 100 - 64,000 IOPS
-
     - `io2`: 100 - 256,000 IOPS
 
     This parameter is required for `io1` and `io2` volume types. The default
@@ -375,10 +371,10 @@ class TaskManagedEBSVolumeConfigurationDict(TypedDict, total=False):
     tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ebs-kms-encryption.html).
 
     Warning:
-        Amazon Web Services authenticates the Amazon Web Services Key Management
-        Service key asynchronously. Therefore, if you specify an ID, alias, or
-        ARN that is invalid, the action can appear to complete, but eventually
-        fails.
+        Amazon Web Services authenticates the Amazon Web Services Key
+        Management Service key asynchronously. Therefore, if you specify an
+        ID, alias, or ARN that is invalid, the action can appear to
+        complete, but eventually fails.
     """
     volume_type: str | None
     """
@@ -403,7 +399,7 @@ class TaskManagedEBSVolumeConfigurationDict(TypedDict, total=False):
     - Magnetic: `standard`
 
       Note:
-        The magnetic volume type is not supported on Fargate.
+          The magnetic volume type is not supported on Fargate.
     """
     size_in_gi_b: int | None
     """
@@ -418,11 +414,8 @@ class TaskManagedEBSVolumeConfigurationDict(TypedDict, total=False):
     The following are the supported volume size values for each volume type.
 
     - `gp2` and `gp3`: 1-16,384
-
     - `io1` and `io2`: 4-16,384
-
     - `st1` and `sc1`: 125-16,384
-
     - `standard`: 1-1,024
     """
     snapshot_id: str | None
@@ -453,9 +446,7 @@ class TaskManagedEBSVolumeConfigurationDict(TypedDict, total=False):
     The following are the supported values for each volume type.
 
     - `gp3`: 3,000 - 16,000 IOPS
-
     - `io1`: 100 - 64,000 IOPS
-
     - `io2`: 100 - 256,000 IOPS
 
     This parameter is required for `io1` and `io2` volume types. The default
@@ -577,8 +568,8 @@ class TaskOverride(_SerdeShape):
     The ephemeral storage setting override for the task.
 
     Note:
-        This parameter is only supported for tasks hosted on Fargate that use
-        the following platform versions:
+        This parameter is only supported for tasks hosted on Fargate that
+        use the following platform versions:
 
         - Linux platform version `1.4.0` or later.
     """
@@ -616,8 +607,8 @@ class TaskOverrideDict(TypedDict, total=False):
     The ephemeral storage setting override for the task.
 
     Note:
-        This parameter is only supported for tasks hosted on Fargate that use
-        the following platform versions:
+        This parameter is only supported for tasks hosted on Fargate that
+        use the following platform versions:
 
         - Linux platform version `1.4.0` or later.
     """
@@ -751,12 +742,9 @@ class TaskSet(_SerdeShape):
     `STEADY_STATE`:
 
     - The task `runningCount` is equal to the `computedDesiredCount`.
-
     - The `pendingCount` is `0`.
-
     - There are no tasks that are running on container instances in the
       `DRAINING` status.
-
     - All tasks are reporting a healthy status from the load balancers,
       service discovery, and container health checks.
 
@@ -777,22 +765,16 @@ class TaskSet(_SerdeShape):
     The following basic restrictions apply to tags:
 
     - Maximum number of tags per resource - 50
-
     - For each resource, each tag key must be unique, and each tag key can
       have only one value.
-
     - Maximum key length - 128 Unicode characters in UTF-8
-
     - Maximum value length - 256 Unicode characters in UTF-8
-
     - If your tagging schema is used across multiple services and resources,
       remember that other services may have restrictions on allowed
       characters. Generally allowed characters are: letters, numbers, and
-      spaces representable in UTF-8, and the following characters: + - = .
-      _ : / @.
-
+      spaces representable in UTF-8, and the following characters: + - = . _
+      : / @.
     - Tag keys and values are case-sensitive.
-
     - Do not use `aws:`, `AWS:`, or any upper or lowercase combination of
       such as a prefix for either keys or values as it is reserved for
       Amazon Web Services use. You cannot edit or delete tag keys or values
@@ -954,9 +936,9 @@ class TimeoutConfiguration(_SerdeShape):
     Connect.
 
     Note:
-        If `idleTimeout` is set to a time that is less than `perRequestTimeout`,
-        the connection will close when the `idleTimeout` is reached and not the
-        `perRequestTimeout`.
+        If `idleTimeout` is set to a time that is less than
+        `perRequestTimeout`, the connection will close when the
+        `idleTimeout` is reached and not the `perRequestTimeout`.
     """
 
     idle_timeout_seconds: int | None = ...
@@ -1011,7 +993,13 @@ class Tmpfs(_SerdeShape):
     The list of tmpfs volume mount options.
 
     Valid values:
-    `"defaults" | "ro" | "rw" | "suid" | "nosuid" | "dev" | "nodev" | "exec" | "noexec" | "sync" | "async" | "dirsync" | "remount" | "mand" | "nomand" | "atime" | "noatime" | "diratime" | "nodiratime" | "bind" | "rbind" | "unbindable" | "runbindable" | "private" | "rprivate" | "shared" | "rshared" | "slave" | "rslave" | "relatime" | "norelatime" | "strictatime" | "nostrictatime" | "mode" | "uid" | "gid" | "nr_inodes" | "nr_blocks" | "mpol"`
+    `"defaults" | "ro" | "rw" | "suid" | "nosuid" | "dev" | "nodev" | "exec"
+    | "noexec" | "sync" | "async" | "dirsync" | "remount" | "mand" |
+    "nomand" | "atime" | "noatime" | "diratime" | "nodiratime" | "bind" |
+    "rbind" | "unbindable" | "runbindable" | "private" | "rprivate" |
+    "shared" | "rshared" | "slave" | "rslave" | "relatime" | "norelatime" |
+    "strictatime" | "nostrictatime" | "mode" | "uid" | "gid" | "nr_inodes" |
+    "nr_blocks" | "mpol"`
     """
 
 class TmpfsDict(TypedDict, total=False):
@@ -1026,7 +1014,13 @@ class TmpfsDict(TypedDict, total=False):
     The list of tmpfs volume mount options.
 
     Valid values:
-    `"defaults" | "ro" | "rw" | "suid" | "nosuid" | "dev" | "nodev" | "exec" | "noexec" | "sync" | "async" | "dirsync" | "remount" | "mand" | "nomand" | "atime" | "noatime" | "diratime" | "nodiratime" | "bind" | "rbind" | "unbindable" | "runbindable" | "private" | "rprivate" | "shared" | "rshared" | "slave" | "rslave" | "relatime" | "norelatime" | "strictatime" | "nostrictatime" | "mode" | "uid" | "gid" | "nr_inodes" | "nr_blocks" | "mpol"`
+    `"defaults" | "ro" | "rw" | "suid" | "nosuid" | "dev" | "nodev" | "exec"
+    | "noexec" | "sync" | "async" | "dirsync" | "remount" | "mand" |
+    "nomand" | "atime" | "noatime" | "diratime" | "nodiratime" | "bind" |
+    "rbind" | "unbindable" | "runbindable" | "private" | "rprivate" |
+    "shared" | "rshared" | "slave" | "rslave" | "relatime" | "norelatime" |
+    "strictatime" | "nostrictatime" | "mode" | "uid" | "gid" | "nr_inodes" |
+    "nr_blocks" | "mpol"`
     """
 
 @dataclass(kw_only=True)
@@ -1074,7 +1068,8 @@ class TrustedExecutionConfiguration(_SerdeShape):
     configuration when you register a task definition.
 
     Note:
-        Trusted execution is supported only for Amazon ECS Managed Instances.
+        Trusted execution is supported only for Amazon ECS Managed
+        Instances.
     """
 
     isolation_mode: str
@@ -1085,25 +1080,23 @@ class TrustedExecutionConfiguration(_SerdeShape):
 
     - `SHARED`: The task shares the underlying Amazon EC2 instance with
       other tasks. This is the default isolation mode.
-
     - `ISOLATED_SANDBOX`: The task runs in its own [Nitro
-      Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
+    Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
       which is a lightweight virtual machine that is isolated by the Amazon
       Web Services Nitro System. Each task's sandbox is isolated from every
       other task's sandbox on the same Amazon EC2 instance, so one task
       can't access another task's memory or storage. For more information,
       see [Isolated and confidential
-      tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
+    tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
       in *Amazon Elastic Container Service Developer Guide*.
-
     - `CONFIDENTIAL_SANDBOX`: The task runs in its own [Nitro
-      Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
+    Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
       which is a lightweight virtual machine that is isolated by the Amazon
       Web Services Nitro System, with cryptographic attestation. The host
       can't access the sandbox's memory or storage, and only the approved
       workload can decrypt data that you encrypt with your Key Management
       Service key. For more information, see [Isolated and confidential
-      tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
+    tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
       in *Amazon Elastic Container Service Developer Guide*.
     """
     attestation_policy: str | None = ...
@@ -1125,25 +1118,23 @@ class TrustedExecutionConfigurationDict(TypedDict, total=False):
 
     - `SHARED`: The task shares the underlying Amazon EC2 instance with
       other tasks. This is the default isolation mode.
-
     - `ISOLATED_SANDBOX`: The task runs in its own [Nitro
-      Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
+    Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
       which is a lightweight virtual machine that is isolated by the Amazon
       Web Services Nitro System. Each task's sandbox is isolated from every
       other task's sandbox on the same Amazon EC2 instance, so one task
       can't access another task's memory or storage. For more information,
       see [Isolated and confidential
-      tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
+    tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
       in *Amazon Elastic Container Service Developer Guide*.
-
     - `CONFIDENTIAL_SANDBOX`: The task runs in its own [Nitro
-      Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
+    Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
       which is a lightweight virtual machine that is isolated by the Amazon
       Web Services Nitro System, with cryptographic attestation. The host
       can't access the sandbox's memory or storage, and only the approved
       workload can decrypt data that you encrypt with your Key Management
       Service key. For more information, see [Isolated and confidential
-      tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
+    tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
       in *Amazon Elastic Container Service Developer Guide*.
     """
     attestation_policy: str | None
@@ -1165,7 +1156,8 @@ class TrustedExecutionSummary(_SerdeShape):
     policy itself.
 
     Note:
-        Trusted execution is supported only for Amazon ECS Managed Instances.
+        Trusted execution is supported only for Amazon ECS Managed
+        Instances.
     """
 
     isolation_mode: str
@@ -1176,25 +1168,23 @@ class TrustedExecutionSummary(_SerdeShape):
 
     - `SHARED`: The task shares the underlying Amazon EC2 instance with
       other tasks. This is the default isolation mode.
-
     - `ISOLATED_SANDBOX`: The task runs in its own [Nitro
-      Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
+    Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
       which is a lightweight virtual machine that is isolated by the Amazon
       Web Services Nitro System. Each task's sandbox is isolated from every
       other task's sandbox on the same Amazon EC2 instance, so one task
       can't access another task's memory or storage. For more information,
       see [Isolated and confidential
-      tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
+    tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
       in *Amazon Elastic Container Service Developer Guide*.
-
     - `CONFIDENTIAL_SANDBOX`: The task runs in its own [Nitro
-      Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
+    Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html),
       which is a lightweight virtual machine that is isolated by the Amazon
       Web Services Nitro System, with cryptographic attestation. The host
       can't access the sandbox's memory or storage, and only the approved
       workload can decrypt data that you encrypt with your Key Management
       Service key. For more information, see [Isolated and confidential
-      tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
+    tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html)
       in *Amazon Elastic Container Service Developer Guide*.
     """
     attestation_policy_status: str | None = ...
@@ -1480,10 +1470,10 @@ class UpdateClusterSettingsInput(_SerdeShape):
     Warning:
         Currently, if you delete an existing cluster that does not have
         Container Insights turned on, and then create a new cluster with the
-        same name with Container Insights tuned on, Container Insights will not
-        actually be turned on. If you want to preserve the same name for your
-        existing cluster and turn on Container Insights, you must wait 7 days
-        before you can re-create it.
+        same name with Container Insights tuned on, Container Insights will
+        not actually be turned on. If you want to preserve the same name for
+        your existing cluster and turn on Container Insights, you must wait
+        7 days before you can re-create it.
     """
 
 class UpdateClusterSettingsInputDict(TypedDict, total=False):
@@ -1503,10 +1493,10 @@ class UpdateClusterSettingsInputDict(TypedDict, total=False):
     Warning:
         Currently, if you delete an existing cluster that does not have
         Container Insights turned on, and then create a new cluster with the
-        same name with Container Insights tuned on, Container Insights will not
-        actually be turned on. If you want to preserve the same name for your
-        existing cluster and turn on Container Insights, you must wait 7 days
-        before you can re-create it.
+        same name with Container Insights tuned on, Container Insights will
+        not actually be turned on. If you want to preserve the same name for
+        your existing cluster and turn on Container Insights, you must wait
+        7 days before you can re-create it.
     """
 
 @dataclass(kw_only=True)
@@ -1525,7 +1515,7 @@ class UpdateClusterSettingsOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class UpdateContainerAgentInput(_SerdeShape):
-    """"""
+    """Dataclass for UpdateContainerAgentInput structure."""
 
     cluster: str | None = ...
     """
@@ -1556,7 +1546,7 @@ class UpdateContainerAgentInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class UpdateContainerAgentOutput(_SerdeShape):
-    """"""
+    """Dataclass for UpdateContainerAgentOutput structure."""
 
     container_instance: ContainerInstance | None = ...
     """The container instance that the container agent was updated for."""
@@ -1570,7 +1560,7 @@ class UpdateContainerAgentOutput(_SerdeShape):
 
 @dataclass(kw_only=True)
 class UpdateContainerInstancesStateInput(_SerdeShape):
-    """"""
+    """Dataclass for UpdateContainerInstancesStateInput structure."""
 
     cluster: str | None = ...
     """
@@ -1613,7 +1603,7 @@ class UpdateContainerInstancesStateInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class UpdateContainerInstancesStateOutput(_SerdeShape):
-    """"""
+    """Dataclass for UpdateContainerInstancesStateOutput structure."""
 
     container_instances: list[ContainerInstance] | None = ...
     """The list of container instances."""
@@ -1652,8 +1642,8 @@ class UpdateDaemonInput(_SerdeShape):
     propagate_tags: str | None = ...
     """
     Specifies whether to propagate the tags from the daemon to the daemon
-    tasks. If you don't specify a value, the tags aren't propagated. You
-    can only propagate tags to daemon tasks during task creation.
+    tasks. If you don't specify a value, the tags aren't propagated. You can
+    only propagate tags to daemon tasks during task creation.
     """
     enable_ecs_managed_tags: bool | None = ...
     """
@@ -1676,9 +1666,9 @@ class UpdateDaemonInput(_SerdeShape):
     parameter is `false`, the daemon task failure doesn't affect the other
     tasks on the instance. The default value is `true`.
 
-    A non-critical daemon doesn't block instance registration. The
-    container instance becomes active and continues to run your other tasks,
-    whether the daemon task fails during scale-out or during a deployment.
+    A non-critical daemon doesn't block instance registration. The container
+    instance becomes active and continues to run your other tasks, whether
+    the daemon task fails during scale-out or during a deployment.
 
     Amazon ECS emits an EventBridge event when a daemon task fails to start,
     for both critical and non-critical daemons.
@@ -1714,8 +1704,8 @@ class UpdateDaemonInputDict(TypedDict, total=False):
     propagate_tags: str | None
     """
     Specifies whether to propagate the tags from the daemon to the daemon
-    tasks. If you don't specify a value, the tags aren't propagated. You
-    can only propagate tags to daemon tasks during task creation.
+    tasks. If you don't specify a value, the tags aren't propagated. You can
+    only propagate tags to daemon tasks during task creation.
     """
     enable_ecs_managed_tags: bool | None
     """
@@ -1738,9 +1728,9 @@ class UpdateDaemonInputDict(TypedDict, total=False):
     parameter is `false`, the daemon task failure doesn't affect the other
     tasks on the instance. The default value is `true`.
 
-    A non-critical daemon doesn't block instance registration. The
-    container instance becomes active and continues to run your other tasks,
-    whether the daemon task fails during scale-out or during a deployment.
+    A non-critical daemon doesn't block instance registration. The container
+    instance becomes active and continues to run your other tasks, whether
+    the daemon task fails during scale-out or during a deployment.
 
     Amazon ECS emits an EventBridge event when a daemon task fails to start,
     for both critical and non-critical daemons.
@@ -1840,7 +1830,6 @@ class UpdateExpressGatewayServiceInput(_SerdeShape):
     Valid values:
 
     - `X86_64` - The x86 64-bit architecture.
-
     - `ARM64` - The 64-bit ARM architecture.
 
     Changing the architecture starts a new deployment that replaces the
@@ -1908,7 +1897,6 @@ class UpdateExpressGatewayServiceInputDict(TypedDict, total=False):
     Valid values:
 
     - `X86_64` - The x86 64-bit architecture.
-
     - `ARM64` - The 64-bit ARM architecture.
 
     Changing the architecture starts a new deployment that replaces the
@@ -2139,8 +2127,8 @@ class UpdateGatewayNetworkConfiguration(_SerdeShape):
     """
     The ID of a security group that you provide to control inbound traffic
     to the load balancers that the gateway manages. When you specify a
-    security group, the gateway doesn't create inbound rules on the
-    security group it manages.
+    security group, the gateway doesn't create inbound rules on the security
+    group it manages.
     """
 
 class UpdateGatewayNetworkConfigurationDict(TypedDict, total=False):
@@ -2150,8 +2138,8 @@ class UpdateGatewayNetworkConfigurationDict(TypedDict, total=False):
     """
     The ID of a security group that you provide to control inbound traffic
     to the load balancers that the gateway manages. When you specify a
-    security group, the gateway doesn't create inbound rules on the
-    security group it manages.
+    security group, the gateway doesn't create inbound rules on the security
+    group it manages.
     """
 
 @dataclass(kw_only=True)
@@ -2278,7 +2266,7 @@ class UpdateManagedInstancesProviderConfigurationDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class UpdateServiceInput(_SerdeShape):
-    """"""
+    """Dataclass for UpdateServiceInput structure."""
 
     cluster: str | None = ...
     """
@@ -2363,7 +2351,7 @@ class UpdateServiceInput(_SerdeShape):
     For more information, see [Balancing an Amazon ECS service across
     Availability
     Zones](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html)
-    in the Amazon Elastic Container Service Developer Guide .
+    in the **Amazon Elastic Container Service Developer Guide** .
 
     The default behavior of `AvailabilityZoneRebalancing` differs between
     create and update requests:
@@ -2371,10 +2359,9 @@ class UpdateServiceInput(_SerdeShape):
     - For create service requests, when no value is specified for
       `AvailabilityZoneRebalancing`, Amazon ECS defaults the value to
       `ENABLED`.
-
     - For update service requests, when no value is specified for
       `AvailabilityZoneRebalancing`, Amazon ECS defaults to the existing
-      service's `AvailabilityZoneRebalancing` value. If the service never
+      service’s `AvailabilityZoneRebalancing` value. If the service never
       had an `AvailabilityZoneRebalancing` value set, Amazon ECS treats this
       as `DISABLED`.
 
@@ -2499,10 +2486,9 @@ class UpdateServiceInput(_SerdeShape):
     to a single target group.
 
     For services that use blue/green deployments, you can update Elastic
-    Load Balancing target groups by using
-    ` `[`CreateDeployment`](https://docs.aws.amazon.com/codedeploy/latest/APIReference/API_CreateDeployment.html)` `
-    through CodeDeploy. Note that multiple target groups are not supported
-    for blue/green deployments. For more information see [Register multiple
+    Load Balancing target groups by using ` CreateDeployment ` through
+    CodeDeploy. Note that multiple target groups are not supported for
+    blue/green deployments. For more information see [Register multiple
     target groups with a
     service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/register-multiple-targetgroups.html)
     in the *Amazon Elastic Container Service Developer Guide*.
@@ -2539,8 +2525,7 @@ class UpdateServiceInput(_SerdeShape):
 
         For more information about the role see the `CreateService` request
         parameter
-        [`role`](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html#ECS-CreateService-request-role)
-        .
+    [`role`](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html#ECS-CreateService-request-role).
 
     The details for the service discovery registries to assign to this
     service. For more information, see [Service
@@ -2696,7 +2681,7 @@ class UpdateServiceInputDict(TypedDict, total=False):
     For more information, see [Balancing an Amazon ECS service across
     Availability
     Zones](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html)
-    in the Amazon Elastic Container Service Developer Guide .
+    in the **Amazon Elastic Container Service Developer Guide** .
 
     The default behavior of `AvailabilityZoneRebalancing` differs between
     create and update requests:
@@ -2704,10 +2689,9 @@ class UpdateServiceInputDict(TypedDict, total=False):
     - For create service requests, when no value is specified for
       `AvailabilityZoneRebalancing`, Amazon ECS defaults the value to
       `ENABLED`.
-
     - For update service requests, when no value is specified for
       `AvailabilityZoneRebalancing`, Amazon ECS defaults to the existing
-      service's `AvailabilityZoneRebalancing` value. If the service never
+      service’s `AvailabilityZoneRebalancing` value. If the service never
       had an `AvailabilityZoneRebalancing` value set, Amazon ECS treats this
       as `DISABLED`.
 
@@ -2834,10 +2818,9 @@ class UpdateServiceInputDict(TypedDict, total=False):
     to a single target group.
 
     For services that use blue/green deployments, you can update Elastic
-    Load Balancing target groups by using
-    ` `[`CreateDeployment`](https://docs.aws.amazon.com/codedeploy/latest/APIReference/API_CreateDeployment.html)` `
-    through CodeDeploy. Note that multiple target groups are not supported
-    for blue/green deployments. For more information see [Register multiple
+    Load Balancing target groups by using ` CreateDeployment ` through
+    CodeDeploy. Note that multiple target groups are not supported for
+    blue/green deployments. For more information see [Register multiple
     target groups with a
     service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/register-multiple-targetgroups.html)
     in the *Amazon Elastic Container Service Developer Guide*.
@@ -2874,8 +2857,7 @@ class UpdateServiceInputDict(TypedDict, total=False):
 
         For more information about the role see the `CreateService` request
         parameter
-        [`role`](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html#ECS-CreateService-request-role)
-        .
+    [`role`](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html#ECS-CreateService-request-role).
 
     The details for the service discovery registries to assign to this
     service. For more information, see [Service
@@ -2949,7 +2931,7 @@ class UpdateServiceInputDict(TypedDict, total=False):
 
 @dataclass(kw_only=True)
 class UpdateServiceOutput(_SerdeShape):
-    """"""
+    """Dataclass for UpdateServiceOutput structure."""
 
     service: Service | None = ...
     """
@@ -3047,7 +3029,7 @@ class UpdateTaskProtectionInput(_SerdeShape):
     After this time period lapses, `protectionEnabled` will be reset to
     `false`.
 
-    If you don't specify the time, then the task is automatically protected
+    If you don’t specify the time, then the task is automatically protected
     for 120 minutes (2 hours).
     """
 
@@ -3075,7 +3057,7 @@ class UpdateTaskProtectionInputDict(TypedDict, total=False):
     After this time period lapses, `protectionEnabled` will be reset to
     `false`.
 
-    If you don't specify the time, then the task is automatically protected
+    If you don’t specify the time, then the task is automatically protected
     for 120 minutes (2 hours).
     """
 
@@ -3088,11 +3070,9 @@ class UpdateTaskProtectionOutput(_SerdeShape):
     A list of tasks with the following information.
 
     - `taskArn`: The task ARN.
-
     - `protectionEnabled`: The protection status of the task. If scale-in
       protection is turned on for a task, the value is `true`. Otherwise, it
       is `false`.
-
     - `expirationDate`: The epoch time when protection for the task will
       expire.
     """
@@ -3278,10 +3258,10 @@ class Volume(_SerdeShape):
     """
     This parameter is specified when you use bind mount host volumes. The
     contents of the `host` parameter determine whether your bind mount host
-    volume persists on the host container instance and where it's stored.
-    If the `host` parameter is empty, then the Docker daemon assigns a host
-    path for your data volume. However, the data isn't guaranteed to
-    persist after the containers that are associated with it stop running.
+    volume persists on the host container instance and where it's stored. If
+    the `host` parameter is empty, then the Docker daemon assigns a host
+    path for your data volume. However, the data isn't guaranteed to persist
+    after the containers that are associated with it stop running.
 
     Windows containers can mount whole directories on the same drive as
     `$env:ProgramData`. Windows containers can't mount directories on a
@@ -3355,10 +3335,10 @@ class VolumeDict(TypedDict, total=False):
     """
     This parameter is specified when you use bind mount host volumes. The
     contents of the `host` parameter determine whether your bind mount host
-    volume persists on the host container instance and where it's stored.
-    If the `host` parameter is empty, then the Docker daemon assigns a host
-    path for your data volume. However, the data isn't guaranteed to
-    persist after the containers that are associated with it stop running.
+    volume persists on the host container instance and where it's stored. If
+    the `host` parameter is empty, then the Docker daemon assigns a host
+    path for your data volume. However, the data isn't guaranteed to persist
+    after the containers that are associated with it stop running.
 
     Windows containers can mount whole directories on the same drive as
     `$env:ProgramData`. Windows containers can't mount directories on a

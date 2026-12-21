@@ -13,6 +13,119 @@ from smithy_core.schemas import APIOperation
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.types import UnknownEnumMixin
 
+__all__ = [
+    "APIErrorType",
+    "ASSOCIATE_CROSS_ACCOUNT_REPLICA",
+    "AssociateCrossAccountReplicaInput",
+    "AssociateCrossAccountReplicaOutput",
+    "BATCH_GET_SECRET_VALUE",
+    "BatchGetSecretValueInput",
+    "BatchGetSecretValueOutput",
+    "CANCEL_ROTATE_SECRET",
+    "CREATE_SECRET",
+    "CancelRotateSecretInput",
+    "CancelRotateSecretOutput",
+    "CreateSecretInput",
+    "CreateSecretOutput",
+    "CrossAccountPrimaryType",
+    "CrossAccountReplicaEntry",
+    "DELETE_RESOURCE_POLICY",
+    "DELETE_SECRET",
+    "DESCRIBE_SECRET",
+    "DISASSOCIATE_CROSS_ACCOUNT_REPLICA",
+    "DecryptionFailure",
+    "DeleteResourcePolicyInput",
+    "DeleteResourcePolicyOutput",
+    "DeleteSecretInput",
+    "DeleteSecretOutput",
+    "DescribeSecretInput",
+    "DescribeSecretOutput",
+    "DisassociateCrossAccountReplicaInput",
+    "DisassociateCrossAccountReplicaOutput",
+    "EncryptionFailure",
+    "ExternalSecretRotationMetadataItem",
+    "Filter",
+    "FilterNameStringType",
+    "GET_RANDOM_PASSWORD",
+    "GET_RESOURCE_POLICY",
+    "GET_SECRET_VALUE",
+    "GetRandomPasswordInput",
+    "GetRandomPasswordOutput",
+    "GetResourcePolicyInput",
+    "GetResourcePolicyOutput",
+    "GetSecretValueInput",
+    "GetSecretValueOutput",
+    "InternalServiceError",
+    "InvalidNextTokenException",
+    "InvalidParameterException",
+    "InvalidRequestException",
+    "LIST_RESOURCE_POLICIES",
+    "LIST_SECRETS",
+    "LIST_SECRET_VERSION_IDS",
+    "LimitExceededException",
+    "ListResourcePoliciesInput",
+    "ListResourcePoliciesOutput",
+    "ListSecretVersionIdsInput",
+    "ListSecretVersionIdsOutput",
+    "ListSecretsInput",
+    "ListSecretsOutput",
+    "MalformedPolicyDocumentException",
+    "PUT_RESOURCE_POLICY",
+    "PUT_SECRET_VALUE",
+    "PreconditionNotMetException",
+    "PublicPolicyException",
+    "PutResourcePolicyInput",
+    "PutResourcePolicyOutput",
+    "PutSecretValueInput",
+    "PutSecretValueOutput",
+    "REMOVE_REGIONS_FROM_REPLICATION",
+    "REPLICATE_SECRET_TO_REGIONS",
+    "RESTORE_SECRET",
+    "ROTATE_SECRET",
+    "RemoveRegionsFromReplicationInput",
+    "RemoveRegionsFromReplicationOutput",
+    "ReplicaRegionType",
+    "ReplicaRestrictionType",
+    "ReplicateSecretToRegionsInput",
+    "ReplicateSecretToRegionsOutput",
+    "ReplicationStatusType",
+    "ResourceExistsException",
+    "ResourceNotFoundException",
+    "ResourcePolicySummary",
+    "RestoreSecretInput",
+    "RestoreSecretOutput",
+    "RotateSecretInput",
+    "RotateSecretOutput",
+    "RotationRulesType",
+    "STOP_REPLICATION_TO_REPLICA",
+    "SecretListEntry",
+    "SecretValueEntry",
+    "SecretVersionsListEntry",
+    "ServiceError",
+    "SortByType",
+    "SortOrderType",
+    "StatusType",
+    "StopReplicationToReplicaInput",
+    "StopReplicationToReplicaOutput",
+    "TAG_RESOURCE",
+    "Tag",
+    "TagResourceInput",
+    "TagResourceOutput",
+    "UNTAG_RESOURCE",
+    "UPDATE_SECRET",
+    "UPDATE_SECRET_VERSION_STAGE",
+    "UntagResourceInput",
+    "UntagResourceOutput",
+    "UpdateSecretInput",
+    "UpdateSecretOutput",
+    "UpdateSecretVersionStageInput",
+    "UpdateSecretVersionStageOutput",
+    "VALIDATE_RESOURCE_POLICY",
+    "ValidateResourcePolicyInput",
+    "ValidateResourcePolicyOutput",
+    "ValidationErrorsEntry",
+]
+
 class _SerdeShape:
     def serialize(self, serializer: ShapeSerializer) -> None: ...
     def serialize_members(self, serializer: ShapeSerializer) -> None: ...
@@ -74,16 +187,15 @@ class AssociateCrossAccountReplicaInput(_SerdeShape):
 
     - `SameOrg`, which requires the replica account to be in the same
       organization as the primary account. This is the default.
-
     - `NoRestriction`, which allows the replica account to be in any
       organization.
     """
     replication_role_arn: str | None = ...
     """
     The ARN of an IAM role in the primary account that Secrets Manager
-    assumes to perform replication. If you don't include this field,
-    Secrets Manager replicates using the credentials of caller who updates
-    the primary secret. For more information, see [Cross-account replication
+    assumes to perform replication. If you don't include this field, Secrets
+    Manager replicates using the credentials of caller who updates the
+    primary secret. For more information, see [Cross-account replication
     permissions](https://docs.aws.amazon.com/secretsmanager/latest/userguide/cross-account-replicate-permissions.html).
     """
 
@@ -113,16 +225,15 @@ class AssociateCrossAccountReplicaInputDict(TypedDict, total=False):
 
     - `SameOrg`, which requires the replica account to be in the same
       organization as the primary account. This is the default.
-
     - `NoRestriction`, which allows the replica account to be in any
       organization.
     """
     replication_role_arn: str | None
     """
     The ARN of an IAM role in the primary account that Secrets Manager
-    assumes to perform replication. If you don't include this field,
-    Secrets Manager replicates using the credentials of caller who updates
-    the primary secret. For more information, see [Cross-account replication
+    assumes to perform replication. If you don't include this field, Secrets
+    Manager replicates using the credentials of caller who updates the
+    primary secret. For more information, see [Cross-account replication
     permissions](https://docs.aws.amazon.com/secretsmanager/latest/userguide/cross-account-replicate-permissions.html).
     """
 
@@ -140,15 +251,11 @@ class AssociateCrossAccountReplicaOutput(_SerdeShape):
 
     - `InSync`, which indicates that replication to the replica completed
       successfully and the replica is up to date.
-
     - `Failed`, which indicates that replication to the replica did not
       succeed.
-
     - `InProgress`, which indicates that Secrets Manager is replicating to
       the replica.
-
     - `Pending`, which indicates that replication has not yet started.
-
     - `Detached`, which indicates that primary secret is no longer linked to
       the replica secret.
     """
@@ -319,10 +426,10 @@ class CreateSecretInput(_SerdeShape):
     the unique identifier for the new version.
 
     Note:
-        If you use the Amazon Web Services CLI or one of the Amazon Web Services
-        SDKs to call this operation, then you can leave this parameter empty.
-        The CLI or SDK generates a random UUID for you and includes it as the
-        value for this parameter in the request.
+        If you use the Amazon Web Services CLI or one of the Amazon Web
+        Services SDKs to call this operation, then you can leave this
+        parameter empty. The CLI or SDK generates a random UUID for you and
+        includes it as the value for this parameter in the request.
 
     If you generate a raw HTTP request to the Secrets Manager service
     endpoint, then you must generate a `ClientRequestToken` and include it
@@ -336,11 +443,9 @@ class CreateSecretInput(_SerdeShape):
 
     - If the `ClientRequestToken` value isn't already associated with a
       version of the secret then a new version of the secret is created.
-
     - If a version with this value already exists and the version
       `SecretString` and `SecretBinary` values are the same as those in the
       request, then the request is ignored.
-
     - If a version with this value already exists and that version's
       `SecretString` and `SecretBinary` values are different from those in
       the request, then the request fails because you cannot modify an
@@ -412,7 +517,7 @@ class CreateSecretInput(_SerdeShape):
     `[{"Key":"CostCenter","Value":"12345"},{"Key":"environment","Value":"production"}]`
 
     Secrets Manager tag key names are case sensitive. A tag with the key
-    \"ABC\" is a different tag from one with key \"abc\".
+    "ABC" is a different tag from one with key "abc".
 
     If you check tags in permissions policies as part of your security
     strategy, then adding or removing a tag can change permissions. If the
@@ -482,10 +587,10 @@ class CreateSecretInputDict(TypedDict, total=False):
     the unique identifier for the new version.
 
     Note:
-        If you use the Amazon Web Services CLI or one of the Amazon Web Services
-        SDKs to call this operation, then you can leave this parameter empty.
-        The CLI or SDK generates a random UUID for you and includes it as the
-        value for this parameter in the request.
+        If you use the Amazon Web Services CLI or one of the Amazon Web
+        Services SDKs to call this operation, then you can leave this
+        parameter empty. The CLI or SDK generates a random UUID for you and
+        includes it as the value for this parameter in the request.
 
     If you generate a raw HTTP request to the Secrets Manager service
     endpoint, then you must generate a `ClientRequestToken` and include it
@@ -499,11 +604,9 @@ class CreateSecretInputDict(TypedDict, total=False):
 
     - If the `ClientRequestToken` value isn't already associated with a
       version of the secret then a new version of the secret is created.
-
     - If a version with this value already exists and the version
       `SecretString` and `SecretBinary` values are the same as those in the
       request, then the request is ignored.
-
     - If a version with this value already exists and that version's
       `SecretString` and `SecretBinary` values are different from those in
       the request, then the request fails because you cannot modify an
@@ -575,7 +678,7 @@ class CreateSecretInputDict(TypedDict, total=False):
     `[{"Key":"CostCenter","Value":"12345"},{"Key":"environment","Value":"production"}]`
 
     Secrets Manager tag key names are case sensitive. A tag with the key
-    \"ABC\" is a different tag from one with key \"abc\".
+    "ABC" is a different tag from one with key "abc".
 
     If you check tags in permissions policies as part of your security
     strategy, then adding or removing a tag can change permissions. If the
@@ -644,10 +747,8 @@ class CreateSecretOutput(_SerdeShape):
     A list of the replicas of this secret and their status:
 
     - `Failed`, which indicates that the replica was not created.
-
     - `InProgress`, which indicates that Secrets Manager is in the process
       of creating the replica.
-
     - `InSync`, which indicates that the replica was created.
     """
     response_metadata: ResponseMetadata = ...
@@ -675,15 +776,11 @@ class CrossAccountPrimaryType(_SerdeShape):
     status can be:
 
     - `InSync`: Replication to the replica secret is complete.
-
     - `Failed`: Replication to the replica secret was unable to be
       completed.
-
     - `InProgress`: Replication to the replica secret has started but is not
       complete.
-
     - `Pending`: Replication has not yet started for the replica secret.
-
     - `Detached`: Replication to the replica secret was stopped by the
       primary.
     """
@@ -712,13 +809,10 @@ class CrossAccountReplicaEntry(_SerdeShape):
     The status of replication from this primary secret. The status can be:
 
     - `InSync`: Replication from the primary secret is complete.
-
     - `Failed`: Replication from the primary secret was unable to be
       completed.
-
     - `InProgress`: Replication from the primary secret has started but is
       not complete.
-
     - `Detached`: Replication from the primary secret was stopped by the
       replica.
     """
@@ -828,8 +922,8 @@ class DeleteSecretInput(_SerdeShape):
     """
     Specifies whether to delete the secret without any recovery window. You
     can't use both this parameter and `RecoveryWindowInDays` in the same
-    call. If you don't use either, then by default Secrets Manager uses a
-    30 day recovery window.
+    call. If you don't use either, then by default Secrets Manager uses a 30
+    day recovery window.
 
     Secrets Manager performs the actual deletion with an asynchronous
     background process, so there might be a short delay before the secret is
@@ -840,12 +934,12 @@ class DeleteSecretInput(_SerdeShape):
     operation does not return `ResourceNotFoundException`.
 
     Warning:
-        Use this parameter with caution. This parameter causes the operation to
-        skip the normal recovery window before the permanent deletion that
-        Secrets Manager would normally impose with the `RecoveryWindowInDays`
-        parameter. If you delete a secret with the `ForceDeleteWithoutRecovery`
-        parameter, then you have no opportunity to recover the secret. You lose
-        the secret permanently.
+        Use this parameter with caution. This parameter causes the operation
+        to skip the normal recovery window before the permanent deletion
+        that Secrets Manager would normally impose with the
+        `RecoveryWindowInDays` parameter. If you delete a secret with the
+        `ForceDeleteWithoutRecovery` parameter, then you have no opportunity
+        to recover the secret. You lose the secret permanently.
     """
 
 class DeleteSecretInputDict(TypedDict, total=False):
@@ -870,8 +964,8 @@ class DeleteSecretInputDict(TypedDict, total=False):
     """
     Specifies whether to delete the secret without any recovery window. You
     can't use both this parameter and `RecoveryWindowInDays` in the same
-    call. If you don't use either, then by default Secrets Manager uses a
-    30 day recovery window.
+    call. If you don't use either, then by default Secrets Manager uses a 30
+    day recovery window.
 
     Secrets Manager performs the actual deletion with an asynchronous
     background process, so there might be a short delay before the secret is
@@ -882,12 +976,12 @@ class DeleteSecretInputDict(TypedDict, total=False):
     operation does not return `ResourceNotFoundException`.
 
     Warning:
-        Use this parameter with caution. This parameter causes the operation to
-        skip the normal recovery window before the permanent deletion that
-        Secrets Manager would normally impose with the `RecoveryWindowInDays`
-        parameter. If you delete a secret with the `ForceDeleteWithoutRecovery`
-        parameter, then you have no opportunity to recover the secret. You lose
-        the secret permanently.
+        Use this parameter with caution. This parameter causes the operation
+        to skip the normal recovery window before the permanent deletion
+        that Secrets Manager would normally impose with the
+        `RecoveryWindowInDays` parameter. If you delete a secret with the
+        `ForceDeleteWithoutRecovery` parameter, then you have no opportunity
+        to recover the secret. You lose the secret permanently.
     """
 
 @dataclass(kw_only=True)
@@ -1087,10 +1181,8 @@ class DescribeSecretOutput(_SerdeShape):
     A list of the replicas of this secret and their status:
 
     - `Failed`, which indicates that the replica was not created.
-
     - `InProgress`, which indicates that Secrets Manager is in the process
       of creating the replica.
-
     - `InSync`, which indicates that the replica was created.
     """
     cross_account_primary: CrossAccountPrimaryType | None = ...
@@ -1219,17 +1311,11 @@ class Filter(_SerdeShape):
     The following are keys you can use:
 
     - **description**: Prefix match, not case-sensitive.
-
     - **name**: Prefix match, case-sensitive.
-
     - **tag-key**: Prefix match, case-sensitive.
-
     - **tag-value**: Prefix match, case-sensitive.
-
     - **primary-region**: Prefix match, case-sensitive.
-
     - **owning-service**: Prefix match, case-sensitive.
-
     - **all**: Breaks the filter value string into words and then searches
       all attributes for matches. Not case-sensitive.
     """
@@ -1249,17 +1335,11 @@ class FilterDict(TypedDict, total=False):
     The following are keys you can use:
 
     - **description**: Prefix match, not case-sensitive.
-
     - **name**: Prefix match, case-sensitive.
-
     - **tag-key**: Prefix match, case-sensitive.
-
     - **tag-value**: Prefix match, case-sensitive.
-
     - **primary-region**: Prefix match, case-sensitive.
-
     - **owning-service**: Prefix match, case-sensitive.
-
     - **all**: Breaks the filter value string into words and then searches
       all attributes for matches. Not case-sensitive.
     """
@@ -1300,8 +1380,8 @@ class GetRandomPasswordInput(_SerdeShape):
     """
     Specifies whether to exclude the following punctuation characters from
     the password:
-    `` ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] ^ _ ` { | } ~ ``.
-    If you don't include this switch, the password can contain punctuation.
+    ``! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] ^ _ ` { | } ~``. If
+    you don't include this switch, the password can contain punctuation.
     """
     exclude_uppercase: bool | None = ...
     """
@@ -1344,8 +1424,8 @@ class GetRandomPasswordInputDict(TypedDict, total=False):
     """
     Specifies whether to exclude the following punctuation characters from
     the password:
-    `` ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] ^ _ ` { | } ~ ``.
-    If you don't include this switch, the password can contain punctuation.
+    ``! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] ^ _ ` { | } ~``. If
+    you don't include this switch, the password can contain punctuation.
     """
     exclude_uppercase: bool | None
     """
@@ -1623,15 +1703,13 @@ class InvalidRequestException(ServiceError, _SerdeShape):
     Possible causes:
 
     - The secret is scheduled for deletion.
-
     - You tried to enable rotation on a secret that doesn't already have a
-      Lambda function ARN configured and you didn't include such an ARN as
-      a parameter in this call.
-
+      Lambda function ARN configured and you didn't include such an ARN as a
+      parameter in this call.
     - The secret is managed by another service, and you must use that
       service to update it. For more information, see [Secrets managed by
       other Amazon Web Services
-      services](https://docs.aws.amazon.com/secretsmanager/latest/userguide/service-linked-secrets.html).
+    services](https://docs.aws.amazon.com/secretsmanager/latest/userguide/service-linked-secrets.html).
     """
 
     response_metadata: ErrorResponseMetadata = ...
@@ -1981,20 +2059,20 @@ class PutResourcePolicyInput(_SerdeShape):
 
     Warning:
         Resource policy validation and the BlockPublicPolicy parameter help
-        protect your resources by preventing public access from being granted
-        through the resource policies that are directly attached to your
-        secrets. In addition to using these features, carefully inspect the
-        following policies to confirm that they do not grant public access:
+        protect your resources by preventing public access from being
+        granted through the resource policies that are directly attached to
+        your secrets. In addition to using these features, carefully inspect
+        the following policies to confirm that they do not grant public
+        access:
 
         - Identity-based policies attached to associated Amazon Web Services
-        principals (for example, IAM roles)
-
+          principals (for example, IAM roles)
         - Resource-based policies attached to associated Amazon Web Services
-        resources (for example, Key Management Service (KMS) keys)
+          resources (for example, Key Management Service (KMS) keys)
 
         To review permissions to your secrets, see [Determine who has
         permissions to your
-        secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/determine-acccess_examine-iam-policies.html).
+    secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/determine-acccess_examine-iam-policies.html).
     """
 
 class PutResourcePolicyInputDict(TypedDict, total=False):
@@ -2029,20 +2107,20 @@ class PutResourcePolicyInputDict(TypedDict, total=False):
 
     Warning:
         Resource policy validation and the BlockPublicPolicy parameter help
-        protect your resources by preventing public access from being granted
-        through the resource policies that are directly attached to your
-        secrets. In addition to using these features, carefully inspect the
-        following policies to confirm that they do not grant public access:
+        protect your resources by preventing public access from being
+        granted through the resource policies that are directly attached to
+        your secrets. In addition to using these features, carefully inspect
+        the following policies to confirm that they do not grant public
+        access:
 
         - Identity-based policies attached to associated Amazon Web Services
-        principals (for example, IAM roles)
-
+          principals (for example, IAM roles)
         - Resource-based policies attached to associated Amazon Web Services
-        resources (for example, Key Management Service (KMS) keys)
+          resources (for example, Key Management Service (KMS) keys)
 
         To review permissions to your secrets, see [Determine who has
         permissions to your
-        secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/determine-acccess_examine-iam-policies.html).
+    secrets](https://docs.aws.amazon.com/secretsmanager/latest/userguide/determine-acccess_examine-iam-policies.html).
     """
 
 @dataclass(kw_only=True)
@@ -2085,10 +2163,10 @@ class PutSecretValueInput(_SerdeShape):
     A unique identifier for the new version of the secret.
 
     Note:
-        If you use the Amazon Web Services CLI or one of the Amazon Web Services
-        SDKs to call this operation, then you can leave this parameter empty.
-        The CLI or SDK generates a random UUID for you and includes it as the
-        value for this parameter in the request.
+        If you use the Amazon Web Services CLI or one of the Amazon Web
+        Services SDKs to call this operation, then you can leave this
+        parameter empty. The CLI or SDK generates a random UUID for you and
+        includes it as the value for this parameter in the request.
 
     If you generate a raw HTTP request to the Secrets Manager service
     endpoint, then you must generate a `ClientRequestToken` and include it
@@ -2102,11 +2180,9 @@ class PutSecretValueInput(_SerdeShape):
 
     - If the `ClientRequestToken` value isn't already associated with a
       version of the secret then a new version of the secret is created.
-
     - If a version with this value already exists and that version's
       `SecretString` or `SecretBinary` values are the same as those in the
       request then the request is ignored. The operation is idempotent.
-
     - If a version with this value already exists and the version of the
       `SecretString` and `SecretBinary` values are different from those in
       the request, then the request fails because you can't modify a secret
@@ -2157,8 +2233,8 @@ class PutSecretValueInput(_SerdeShape):
     then Secrets Manager also moves the staging label `AWSPREVIOUS` to the
     version that `AWSCURRENT` was removed from.
 
-    If you don't include `VersionStages`, then Secrets Manager
-    automatically moves the staging label `AWSCURRENT` to this version.
+    If you don't include `VersionStages`, then Secrets Manager automatically
+    moves the staging label `AWSCURRENT` to this version.
     """
     rotation_token: str | None = ...
     """
@@ -2196,10 +2272,10 @@ class PutSecretValueInputDict(TypedDict, total=False):
     A unique identifier for the new version of the secret.
 
     Note:
-        If you use the Amazon Web Services CLI or one of the Amazon Web Services
-        SDKs to call this operation, then you can leave this parameter empty.
-        The CLI or SDK generates a random UUID for you and includes it as the
-        value for this parameter in the request.
+        If you use the Amazon Web Services CLI or one of the Amazon Web
+        Services SDKs to call this operation, then you can leave this
+        parameter empty. The CLI or SDK generates a random UUID for you and
+        includes it as the value for this parameter in the request.
 
     If you generate a raw HTTP request to the Secrets Manager service
     endpoint, then you must generate a `ClientRequestToken` and include it
@@ -2213,11 +2289,9 @@ class PutSecretValueInputDict(TypedDict, total=False):
 
     - If the `ClientRequestToken` value isn't already associated with a
       version of the secret then a new version of the secret is created.
-
     - If a version with this value already exists and that version's
       `SecretString` or `SecretBinary` values are the same as those in the
       request then the request is ignored. The operation is idempotent.
-
     - If a version with this value already exists and the version of the
       `SecretString` and `SecretBinary` values are different from those in
       the request, then the request fails because you can't modify a secret
@@ -2268,8 +2342,8 @@ class PutSecretValueInputDict(TypedDict, total=False):
     then Secrets Manager also moves the staging label `AWSPREVIOUS` to the
     version that `AWSCURRENT` was removed from.
 
-    If you don't include `VersionStages`, then Secrets Manager
-    automatically moves the staging label `AWSCURRENT` to this version.
+    If you don't include `VersionStages`, then Secrets Manager automatically
+    moves the staging label `AWSCURRENT` to this version.
     """
     rotation_token: str | None
     """
@@ -2440,8 +2514,8 @@ class ReplicationStatusType(_SerdeShape):
     """The status can be `InProgress`, `Failed`, or `InSync`."""
     status_message: str | None = ...
     """
-    Status message such as \"*Secret with this name already exists in this
-    region*\".
+    Status message such as "*Secret with this name already exists in this
+    region*".
     """
     last_accessed_date: datetime | None = ...
     """
@@ -2547,10 +2621,10 @@ class RotateSecretInput(_SerdeShape):
     twice.
 
     Note:
-        If you use the Amazon Web Services CLI or one of the Amazon Web Services
-        SDKs to call this operation, then you can leave this parameter empty.
-        The CLI or SDK generates a random UUID for you and includes it as the
-        value for this parameter in the request.
+        If you use the Amazon Web Services CLI or one of the Amazon Web
+        Services SDKs to call this operation, then you can leave this
+        parameter empty. The CLI or SDK generates a random UUID for you and
+        includes it as the value for this parameter in the request.
 
     If you generate a raw HTTP request to the Secrets Manager service
     endpoint, then you must generate a `ClientRequestToken` and include it
@@ -2583,10 +2657,9 @@ class RotateSecretInput(_SerdeShape):
         `RotateImmediately` to `false`:
 
         - If using `AutomaticallyAfterDays` or a `ScheduleExpression` with
-        `rate()`, the previously scheduled rotation might still occur.
-
+          `rate()`, the previously scheduled rotation might still occur.
         - To prevent unintended rotations, use a `ScheduleExpression` with
-        `cron()` for granular control over rotation windows.
+          `cron()` for granular control over rotation windows.
     """
     external_secret_rotation_metadata: (
         list[ExternalSecretRotationMetadataItem] | None
@@ -2611,8 +2684,8 @@ class RotateSecretInput(_SerdeShape):
     next scheduled rotation window. The rotation schedule is defined in
     RotateSecretRequest$RotationRules.
 
-    The default for `RotateImmediately` is `true`. If you don't specify
-    this value, Secrets Manager rotates the secret immediately.
+    The default for `RotateImmediately` is `true`. If you don't specify this
+    value, Secrets Manager rotates the secret immediately.
 
     If you set `RotateImmediately` to `false`, Secrets Manager tests the
     rotation configuration by running the [`testSecret`
@@ -2625,7 +2698,6 @@ class RotateSecretInput(_SerdeShape):
 
     - If using `AutomaticallyAfterDays` or a `ScheduleExpression` with
       `rate()`, the previously scheduled rotation might still occur.
-
     - To prevent unintended rotations, use a `ScheduleExpression` with
       `cron()` for granular control over rotation windows.
 
@@ -2653,10 +2725,10 @@ class RotateSecretInputDict(TypedDict, total=False):
     twice.
 
     Note:
-        If you use the Amazon Web Services CLI or one of the Amazon Web Services
-        SDKs to call this operation, then you can leave this parameter empty.
-        The CLI or SDK generates a random UUID for you and includes it as the
-        value for this parameter in the request.
+        If you use the Amazon Web Services CLI or one of the Amazon Web
+        Services SDKs to call this operation, then you can leave this
+        parameter empty. The CLI or SDK generates a random UUID for you and
+        includes it as the value for this parameter in the request.
 
     If you generate a raw HTTP request to the Secrets Manager service
     endpoint, then you must generate a `ClientRequestToken` and include it
@@ -2689,10 +2761,9 @@ class RotateSecretInputDict(TypedDict, total=False):
         `RotateImmediately` to `false`:
 
         - If using `AutomaticallyAfterDays` or a `ScheduleExpression` with
-        `rate()`, the previously scheduled rotation might still occur.
-
+          `rate()`, the previously scheduled rotation might still occur.
         - To prevent unintended rotations, use a `ScheduleExpression` with
-        `cron()` for granular control over rotation windows.
+          `cron()` for granular control over rotation windows.
     """
     external_secret_rotation_metadata: (
         Sequence[
@@ -2720,8 +2791,8 @@ class RotateSecretInputDict(TypedDict, total=False):
     next scheduled rotation window. The rotation schedule is defined in
     RotateSecretRequest$RotationRules.
 
-    The default for `RotateImmediately` is `true`. If you don't specify
-    this value, Secrets Manager rotates the secret immediately.
+    The default for `RotateImmediately` is `true`. If you don't specify this
+    value, Secrets Manager rotates the secret immediately.
 
     If you set `RotateImmediately` to `false`, Secrets Manager tests the
     rotation configuration by running the [`testSecret`
@@ -2734,7 +2805,6 @@ class RotateSecretInputDict(TypedDict, total=False):
 
     - If using `AutomaticallyAfterDays` or a `ScheduleExpression` with
       `rate()`, the previously scheduled rotation might still occur.
-
     - To prevent unintended rotations, use a `ScheduleExpression` with
       `cron()` for granular control over rotation windows.
 
@@ -2920,8 +2990,7 @@ class SecretListEntry(_SerdeShape):
     The ARN of an Amazon Web Services Lambda function invoked by Secrets
     Manager to rotate and expire the secret either automatically per the
     schedule or manually by a call to
-    [`RotateSecret`](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_RotateSecret.html)
-    .
+    [`RotateSecret`](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_RotateSecret.html).
     """
     rotation_rules: RotationRulesType | None = ...
     """A structure that defines the rotation configuration for the secret."""
@@ -2945,8 +3014,8 @@ class SecretListEntry(_SerdeShape):
     last_rotated_date: datetime | None = ...
     """
     The most recent date and time that the Secrets Manager rotation process
-    was successfully completed. This value is null if the secret hasn't
-    ever rotated.
+    was successfully completed. This value is null if the secret hasn't ever
+    rotated.
     """
     last_changed_date: datetime | None = ...
     """The last date and time that this secret was modified in any way."""
@@ -2974,10 +3043,9 @@ class SecretListEntry(_SerdeShape):
     """
     The list of user-defined tags associated with the secret. To add tags to
     a secret, use
-    [`TagResource`](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_TagResource.html)
-    . To remove tags, use
-    [`UntagResource`](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_UntagResource.html)
-    .
+    [`TagResource`](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_TagResource.html).
+    To remove tags, use
+    [`UntagResource`](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_UntagResource.html).
     """
     secret_versions_to_stages: dict[str, list[str]] | None = ...
     """
@@ -2988,8 +3056,8 @@ class SecretListEntry(_SerdeShape):
 
     Note:
         A version that does not have any `SecretVersionStage` is considered
-        deprecated and subject to deletion. Such versions are not included in
-        this list.
+        deprecated and subject to deletion. Such versions are not included
+        in this list.
     """
     owning_service: str | None = ...
     """Returns the name of the service that created the secret."""
@@ -3208,8 +3276,8 @@ class UntagResourceInput(_SerdeShape):
     """
     tag_keys: list[str] | None = ...
     """
-    A list of tag key names to remove from the secret. You don't specify
-    the value. Both the key and its associated value are removed.
+    A list of tag key names to remove from the secret. You don't specify the
+    value. Both the key and its associated value are removed.
 
     This parameter requires a JSON text string argument.
 
@@ -3233,8 +3301,8 @@ class UntagResourceInputDict(TypedDict, total=False):
     """
     tag_keys: Required[Sequence[str]]
     """
-    A list of tag key names to remove from the secret. You don't specify
-    the value. Both the key and its associated value are removed.
+    A list of tag key names to remove from the secret. You don't specify the
+    value. Both the key and its associated value are removed.
 
     This parameter requires a JSON text string argument.
 
@@ -3276,10 +3344,10 @@ class UpdateSecretInput(_SerdeShape):
     unique identifier for the new version.
 
     Note:
-        If you use the Amazon Web Services CLI or one of the Amazon Web Services
-        SDKs to call this operation, then you can leave this parameter empty.
-        The CLI or SDK generates a random UUID for you and includes it as the
-        value for this parameter in the request.
+        If you use the Amazon Web Services CLI or one of the Amazon Web
+        Services SDKs to call this operation, then you can leave this
+        parameter empty. The CLI or SDK generates a random UUID for you and
+        includes it as the value for this parameter in the request.
 
     If you generate a raw HTTP request to the Secrets Manager service
     endpoint, then you must generate a `ClientRequestToken` and include it
@@ -3300,8 +3368,8 @@ class UpdateSecretInput(_SerdeShape):
     The ARN, key ID, or alias of the KMS key that Secrets Manager uses to
     encrypt new secret versions as well as any existing versions with the
     staging labels `AWSCURRENT`, `AWSPENDING`, or `AWSPREVIOUS`. If you
-    don't have `kms:Encrypt` permission to the new key, Secrets Manager
-    does not re-encrypt existing secret versions with the new key. For more
+    don't have `kms:Encrypt` permission to the new key, Secrets Manager does
+    not re-encrypt existing secret versions with the new key. For more
     information about versions and staging labels, see [Concepts:
     Version](https://docs.aws.amazon.com/secretsmanager/latest/userguide/getting-started.html#term_version).
 
@@ -3319,12 +3387,12 @@ class UpdateSecretInput(_SerdeShape):
 
     Warning:
         You can only use the Amazon Web Services managed key
-        `aws/secretsmanager` if you call this operation using credentials from
-        the same Amazon Web Services account that owns the secret. If the secret
-        is in a different account, then you must use a customer managed key and
-        provide the ARN of that KMS key in this field. The user making the call
-        must have permissions to both the secret and the KMS key in their
-        respective accounts.
+        `aws/secretsmanager` if you call this operation using credentials
+        from the same Amazon Web Services account that owns the secret. If
+        the secret is in a different account, then you must use a customer
+        managed key and provide the ARN of that KMS key in this field. The
+        user making the call must have permissions to both the secret and
+        the KMS key in their respective accounts.
     """
     secret_binary: bytes | None = ...
     """
@@ -3377,10 +3445,10 @@ class UpdateSecretInputDict(TypedDict, total=False):
     unique identifier for the new version.
 
     Note:
-        If you use the Amazon Web Services CLI or one of the Amazon Web Services
-        SDKs to call this operation, then you can leave this parameter empty.
-        The CLI or SDK generates a random UUID for you and includes it as the
-        value for this parameter in the request.
+        If you use the Amazon Web Services CLI or one of the Amazon Web
+        Services SDKs to call this operation, then you can leave this
+        parameter empty. The CLI or SDK generates a random UUID for you and
+        includes it as the value for this parameter in the request.
 
     If you generate a raw HTTP request to the Secrets Manager service
     endpoint, then you must generate a `ClientRequestToken` and include it
@@ -3401,8 +3469,8 @@ class UpdateSecretInputDict(TypedDict, total=False):
     The ARN, key ID, or alias of the KMS key that Secrets Manager uses to
     encrypt new secret versions as well as any existing versions with the
     staging labels `AWSCURRENT`, `AWSPENDING`, or `AWSPREVIOUS`. If you
-    don't have `kms:Encrypt` permission to the new key, Secrets Manager
-    does not re-encrypt existing secret versions with the new key. For more
+    don't have `kms:Encrypt` permission to the new key, Secrets Manager does
+    not re-encrypt existing secret versions with the new key. For more
     information about versions and staging labels, see [Concepts:
     Version](https://docs.aws.amazon.com/secretsmanager/latest/userguide/getting-started.html#term_version).
 
@@ -3420,12 +3488,12 @@ class UpdateSecretInputDict(TypedDict, total=False):
 
     Warning:
         You can only use the Amazon Web Services managed key
-        `aws/secretsmanager` if you call this operation using credentials from
-        the same Amazon Web Services account that owns the secret. If the secret
-        is in a different account, then you must use a customer managed key and
-        provide the ARN of that KMS key in this field. The user making the call
-        must have permissions to both the secret and the KMS key in their
-        respective accounts.
+        `aws/secretsmanager` if you call this operation using credentials
+        from the same Amazon Web Services account that owns the secret. If
+        the secret is in a different account, then you must use a customer
+        managed key and provide the ARN of that KMS key in this field. The
+        user making the call must have permissions to both the secret and
+        the KMS key in their respective accounts.
     """
     secret_binary: bytes | None
     """

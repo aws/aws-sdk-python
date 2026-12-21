@@ -81,6 +81,7 @@ _SCt = "StoppingCondition"
 _DI = "DomainId"
 _SLCA = "StudioLifecycleConfigArn"
 _SN = "SpaceName"
+_ASpp = "AppSpecification"
 _CB = "CreatedBy"
 _TRAINING = "TRAINING"
 _AMLJA = "AutoMLJobArn"
@@ -119,6 +120,8 @@ _DF__ = "DELETE_FAILED"
 _DFel = "DeleteFailed"
 _RUe = "RepositoryUrl"
 _PIroj = "ProjectId"
+_NCe = "NetworkConfig"
+_PJN = "ProcessingJobName"
 _ENI = "EnableNetworkIsolation"
 _Trai = "Training"
 _STANDARD = "STANDARD"
@@ -128,7 +131,12 @@ _NTe = "NextToken"
 _RSe = "RetryStrategy"
 _EMST = "EnableManagedSpotTraining"
 _LJA = "LabelingJobArn"
+_MSA = "MonitoringScheduleArn"
 _ECxp = "ExperimentConfig"
+_PIroce = "ProcessingInputs"
+_POC = "ProcessingOutputConfig"
+_PRr = "ProcessingResources"
+_PJA = "ProcessingJobArn"
 _RCe = "RepositoryConfig"
 _SCPD = "ServiceCatalogProvisioningDetails"
 _PNr = "ProjectName"
@@ -185,8 +193,15 @@ _SST = "SecondaryStatusTransitions"
 _DIPel = "DeleteInProgress"
 _DC_ = "DELETE_COMPLETED"
 _DCelete = "DeleteCompleted"
+_DPJIe = "DescribeProcessingJobInput"
+_cDPJRo = "com.amazonaws.sagemaker#DescribeProcessingJobRequest"
 _EMx = "ExitMessage"
 _PJS = "ProcessingJobStatus"
+_DPJOe = "DescribeProcessingJobOutput"
+_cDPJRom = "com.amazonaws.sagemaker#DescribeProcessingJobResponse"
+_PET = "ProcessingEndTime"
+_PST = "ProcessingStartTime"
+_DPJe = "DescribeProcessingJob"
 _DPIesc = "DescribeProjectInput"
 _PRU = "ProjectRepositoryUrl"
 _PSM = "ProjectStatusMessage"
@@ -324,21 +339,6 @@ _UFpf = "UpfrontFee"
 _TUSC = "TotalUltraServerCount"
 _TRar = "TargetResources"
 _DTP = "DescribeTrainingPlan"
-_DTPEHI = "DescribeTrainingPlanExtensionHistoryInput"
-_cDTPEHR = "com.amazonaws.sagemaker#DescribeTrainingPlanExtensionHistoryRequest"
-_TPEDH = "TrainingPlanExtensionDurationHours"
-_TPEOI = "TrainingPlanExtensionOfferingId"
-_TPE = "TrainingPlanExtension"
-_EAxt = "ExtendedAt"
-_SDtar = "StartDate"
-_EDn = "EndDate"
-_PSay = "PaymentStatus"
-_TPEr = "TrainingPlanExtensions"
-_DTPEHO = "DescribeTrainingPlanExtensionHistoryOutput"
-_cDTPEHRo = "com.amazonaws.sagemaker#DescribeTrainingPlanExtensionHistoryResponse"
-_DTPEH = "DescribeTrainingPlanExtensionHistory"
-
-AVAILABILITY_ZONE_ID: StaticSchema = (3, n0, _AZI, 0)
 
 AVAILABLE_SPARE_INSTANCE_COUNT: StaticSchema = (7, n0, _ASIC, 0)
 
@@ -347,6 +347,147 @@ TRAINING_PLAN_NAME: StaticSchema = (3, n0, _TPN, 0)
 TRAINING_PLAN_OFFERING_ID: StaticSchema = (3, n0, _TPOI, 0)
 
 CURRENCY_CODE: StaticSchema = (3, n0, _CCur, 0)
+
+DESCRIBE_PROCESSING_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DPJIe,
+    {_sSI: _cDPJRo, _sm: None},
+    (_PJN,),
+    ((lambda: schemas.PROCESSING_JOB_NAME, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_PROCESSING_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DPJOe,
+    {_sSI: _cDPJRom, _smi: None},
+    (
+        _PIroce,
+        _POC,
+        _PJN,
+        _PRr,
+        _SCt,
+        _ASpp,
+        _En,
+        _NCe,
+        _RA,
+        _ECxp,
+        _PJA,
+        _PJS,
+        _EMx,
+        _FR,
+        _PET,
+        _PST,
+        _LMT,
+        _CT,
+        _MSA,
+        _AMLJA,
+        _TJA,
+    ),
+    (
+        (lambda: schemas.PROCESSING_INPUTS, 0),
+        (lambda: schemas.PROCESSING_OUTPUT_CONFIG, 0),
+        (lambda: schemas.PROCESSING_JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.PROCESSING_RESOURCES, {_sO: None, _s: None}),
+        (lambda: schemas.PROCESSING_STOPPING_CONDITION, 0),
+        (lambda: schemas.APP_SPECIFICATION, {_sO: None, _s: None}),
+        (lambda: schemas.PROCESSING_ENVIRONMENT_MAP, 0),
+        (lambda: schemas.NETWORK_CONFIG, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.EXPERIMENT_CONFIG, 0),
+        (lambda: schemas.PROCESSING_JOB_ARN, {_sO: None, _s: None}),
+        (lambda: PROCESSING_JOB_STATUS, {_sO: None, _s: None}),
+        (lambda: EXIT_MESSAGE, 0),
+        (lambda: schemas.FAILURE_REASON, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.MONITORING_SCHEDULE_ARN, 0),
+        (lambda: schemas.AUTO_ML_JOB_ARN, 0),
+        (lambda: schemas.TRAINING_JOB_ARN, 0),
+    ),
+)
+
+DESCRIBE_PROCESSING_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _DPJe,
+    {
+        _smithy: MappingProxyType(
+            {
+                "ProcessingJobCompletedOrStopped": MappingProxyType(
+                    {
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ProcessingJobStatus",
+                                                    "expected": "Completed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ProcessingJobStatus",
+                                                    "expected": "Stopped",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "ProcessingJobStatus",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {"errorType": "ValidationException"}
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 60,
+                        "maxDelay": 3600,
+                    }
+                )
+            }
+        )
+    },
+    DESCRIBE_PROCESSING_JOB_INPUT,
+    DESCRIBE_PROCESSING_JOB_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
 
 EXIT_MESSAGE: StaticSchema = (3, n0, _EMx, 0)
 
@@ -539,7 +680,7 @@ DESCRIBE_RESERVED_CAPACITY_OUTPUT: StaticSchema = (
         (lambda: RESERVED_CAPACITY_TYPE, 0),
         (lambda: RESERVED_CAPACITY_STATUS, 0),
         (lambda: schemas.AVAILABILITY_ZONE, 0),
-        (AVAILABILITY_ZONE_ID, 0),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
         (lambda: RESERVED_CAPACITY_DURATION_HOURS, 0),
         (lambda: RESERVED_CAPACITY_DURATION_MINUTES, 0),
         (lambda: schemas.TIMESTAMP, 0),
@@ -1249,7 +1390,7 @@ RESERVED_CAPACITY_SUMMARY: StaticSchema = (
         (lambda: schemas.TOTAL_INSTANCE_COUNT, {_sO: None, _s: None}),
         (RESERVED_CAPACITY_STATUS, {_sO: None, _s: None}),
         (lambda: schemas.AVAILABILITY_ZONE, 0),
-        (AVAILABILITY_ZONE_ID, 0),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
         (RESERVED_CAPACITY_DURATION_HOURS, 0),
         (RESERVED_CAPACITY_DURATION_MINUTES, 0),
         (lambda: schemas.TIMESTAMP, 0),
@@ -1329,73 +1470,4 @@ SAGE_MAKER_RESOURCE_NAMES: StaticSchema = (
     0,
     (_me,),
     ((SAGE_MAKER_RESOURCE_NAME, 0),),
-)
-
-DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTPEHI,
-    {_sSI: _cDTPEHR, _sm: None},
-    (_TPA, _NTe, _MRa),
-    (
-        (lambda: schemas.TRAINING_PLAN_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-    ),
-)
-
-DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DTPEHO,
-    {_sSI: _cDTPEHRo, _smi: None},
-    (_TPEr, _NTe),
-    (
-        (lambda: TRAINING_PLAN_EXTENSIONS, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY: StaticOperationSchema = (
-    23,
-    n0,
-    _DTPEH,
-    0,
-    DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_INPUT,
-    DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-TRAINING_PLAN_EXTENSION_DURATION_HOURS: StaticSchema = (7, n0, _TPEDH, 0)
-
-TRAINING_PLAN_EXTENSION_OFFERING_ID: StaticSchema = (3, n0, _TPEOI, 0)
-
-TRAINING_PLAN_EXTENSION: StaticSchema = (
-    18,
-    n0,
-    _TPE,
-    0,
-    (_TPEOI, _EAxt, _SDtar, _EDn, _S, _PSay, _AZv, _AZI, _DHu, _UFpf, _CCur),
-    (
-        (TRAINING_PLAN_EXTENSION_OFFERING_ID, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.STRING256, 0),
-        (lambda: schemas.STRING256, 0),
-        (lambda: schemas.STRING256, 0),
-        (AVAILABILITY_ZONE_ID, 0),
-        (TRAINING_PLAN_EXTENSION_DURATION_HOURS, 0),
-        (lambda: schemas.STRING256, 0),
-        (CURRENCY_CODE, 0),
-    ),
-)
-
-TRAINING_PLAN_EXTENSIONS: StaticSchema = (
-    16,
-    n0,
-    _TPEr,
-    0,
-    (_me,),
-    ((TRAINING_PLAN_EXTENSION, 0),),
 )

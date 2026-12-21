@@ -171,13 +171,9 @@ class AlreadyExistsException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     creator_request_id: str | None = ...
-    """"""
     arn: str | None = ...
-    """"""
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -340,26 +336,19 @@ class BackupJob(_SerdeShape):
 
     - Amazon Aurora, Amazon DocumentDB, and Amazon Neptune do not have this
       value populate from the operation `GetBackupJobStatus`.
-
     - For Amazon DynamoDB with advanced features, this value refers to the
       size of the recovery point (backup).
-
     - Amazon EC2 and Amazon EBS show volume size (provisioned storage)
       returned as part of this value. Amazon EBS does not return backup size
       information; snapshot size will have the same value as the original
       resource that was backed up.
-
     - For Amazon EFS, this value refers to the delta bytes transferred
       during a backup.
-
     - For Amazon EKS, this value refers to the size of your nested EKS
       recovery point.
-
     - Amazon FSx does not populate this value from the operation
       `GetBackupJobStatus` for FSx file systems.
-
     - An Amazon RDS instance will show as `0`.
-
     - For virtual machines running VMware, this value is passed to Backup
       through an asynchronous workflow, which can mean this displayed value
       can under-represent the actual backup size.
@@ -751,9 +740,9 @@ class BackupRule(_SerdeShape):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold.
 
     Resource types that can transition to cold storage are listed in the
@@ -872,9 +861,9 @@ class BackupRuleInput(_SerdeShape):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold storage.
 
     Resource types that can transition to cold storage are listed in the
@@ -912,7 +901,6 @@ class BackupRuleInput(_SerdeShape):
     for each BackupRule. Valid values:
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
     """
     scan_actions: list[ScanAction] | None = ...
@@ -994,9 +982,9 @@ class BackupRuleInputDict(TypedDict, total=False):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold storage.
 
     Resource types that can transition to cold storage are listed in the
@@ -1034,7 +1022,6 @@ class BackupRuleInputDict(TypedDict, total=False):
     for each BackupRule. Valid values:
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
     """
     scan_actions: Sequence[ScanAction | ScanActionDict] | None
@@ -1098,16 +1085,17 @@ class BackupSelection(_SerdeShape):
     (OR logic).
 
     Note:
-        When using wildcards in ARN patterns for backup selections, the asterisk
-        (*) must appear at the end of the ARN string (prefix pattern). For
-        example, `arn:aws:s3:::my-bucket-*` is valid, but `arn:aws:s3:::*-logs`
-        is not supported.
+        When using wildcards in ARN patterns for backup selections, the
+        asterisk (*) must appear at the end of the ARN string (prefix
+        pattern). For example, `arn:aws:s3:::my-bucket-*` is valid, but
+        `arn:aws:s3:::*-logs` is not supported.
     """
     list_of_tags: list[Condition] | None = ...
     """
     The conditions that you define to assign resources to your backup plans
     using tags. For example,
-    `"StringEquals": { "ConditionKey": "backup", "ConditionValue": "daily"}`.
+    `"StringEquals": { "ConditionKey": "backup", "ConditionValue":
+    "daily"}`.
 
     `ListOfTags` supports only `StringEquals`. Condition operators are case
     sensitive.
@@ -1129,7 +1117,8 @@ class BackupSelection(_SerdeShape):
     """
     The conditions that you define to assign resources to your backup plans
     using tags. For example,
-    `"StringEquals": { "ConditionKey": "aws:ResourceTag/backup", "ConditionValue": "daily" }`.
+    `"StringEquals": { "ConditionKey": "aws:ResourceTag/backup",
+    "ConditionValue": "daily" }`.
 
     `Conditions` supports `StringEquals`, `StringLike`, `StringNotEquals`,
     and `StringNotLike`. Condition operators are case sensitive.
@@ -1166,16 +1155,17 @@ class BackupSelectionDict(TypedDict, total=False):
     (OR logic).
 
     Note:
-        When using wildcards in ARN patterns for backup selections, the asterisk
-        (*) must appear at the end of the ARN string (prefix pattern). For
-        example, `arn:aws:s3:::my-bucket-*` is valid, but `arn:aws:s3:::*-logs`
-        is not supported.
+        When using wildcards in ARN patterns for backup selections, the
+        asterisk (*) must appear at the end of the ARN string (prefix
+        pattern). For example, `arn:aws:s3:::my-bucket-*` is valid, but
+        `arn:aws:s3:::*-logs` is not supported.
     """
     list_of_tags: Sequence[Condition | ConditionDict] | None
     """
     The conditions that you define to assign resources to your backup plans
     using tags. For example,
-    `"StringEquals": { "ConditionKey": "backup", "ConditionValue": "daily"}`.
+    `"StringEquals": { "ConditionKey": "backup", "ConditionValue":
+    "daily"}`.
 
     `ListOfTags` supports only `StringEquals`. Condition operators are case
     sensitive.
@@ -1197,7 +1187,8 @@ class BackupSelectionDict(TypedDict, total=False):
     """
     The conditions that you define to assign resources to your backup plans
     using tags. For example,
-    `"StringEquals": { "ConditionKey": "aws:ResourceTag/backup", "ConditionValue": "daily" }`.
+    `"StringEquals": { "ConditionKey": "aws:ResourceTag/backup",
+    "ConditionValue": "daily" }`.
 
     `Conditions` supports `StringEquals`, `StringLike`, `StringNotEquals`,
     and `StringNotLike`. Condition operators are case sensitive.
@@ -1407,9 +1398,9 @@ class CalculatedLifecycle(_SerdeShape):
     automatically according to the lifecycle that you define.
 
     Backups transitioned to cold storage must be stored in cold storage for
-    a minimum of 90 days. Therefore, the "retention" setting must be 90 days
-    greater than the "transition to cold after days" setting. The
-    "transition to cold after days" setting cannot be changed after a backup
+    a minimum of 90 days. Therefore, the “retention” setting must be 90 days
+    greater than the “transition to cold after days” setting. The
+    “transition to cold after days” setting cannot be changed after a backup
     has been transitioned to cold.
 
     Resource types that can transition to cold storage are listed in the
@@ -1472,10 +1463,9 @@ class Condition(_SerdeShape):
     An operation applied to a key-value pair used to assign resources to
     your backup plan. Condition only supports `StringEquals`. For more
     flexible assignment options, including `StringLike` and the ability to
-    exclude resources from your backup plan, use `Conditions` (with an \"s\"
+    exclude resources from your backup plan, use `Conditions` (with an "s"
     on the end) for your
-    [`BackupSelection`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_BackupSelection.html)
-    .
+    [`BackupSelection`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_BackupSelection.html).
     """
     condition_key: str
     """
@@ -1496,10 +1486,9 @@ class ConditionDict(TypedDict, total=False):
     An operation applied to a key-value pair used to assign resources to
     your backup plan. Condition only supports `StringEquals`. For more
     flexible assignment options, including `StringLike` and the ability to
-    exclude resources from your backup plan, use `Conditions` (with an \"s\"
+    exclude resources from your backup plan, use `Conditions` (with an "s"
     on the end) for your
-    [`BackupSelection`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_BackupSelection.html)
-    .
+    [`BackupSelection`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_BackupSelection.html).
     """
     condition_key: Required[str]
     """
@@ -1557,19 +1546,19 @@ class Conditions(_SerdeShape):
     string_equals: list[ConditionParameter] | None = ...
     """
     Filters the values of your tagged resources for only those resources
-    that you tagged with the same value. Also called \"exact matching.\"
+    that you tagged with the same value. Also called "exact matching."
     """
     string_not_equals: list[ConditionParameter] | None = ...
     """
     Filters the values of your tagged resources for only those resources
-    that you tagged that do not have the same value. Also called \"negated
-    matching.\"
+    that you tagged that do not have the same value. Also called "negated
+    matching."
     """
     string_like: list[ConditionParameter] | None = ...
     """
     Filters the values of your tagged resources for matching tag values with
-    the use of a wildcard character (*) anywhere in the string. For
-    example, \"prod*\" or \"*rod*\" matches the tag value \"production\".
+    the use of a wildcard character (*) anywhere in the string. For example,
+    "prod*" or "*rod*" matches the tag value "production".
     """
     string_not_like: list[ConditionParameter] | None = ...
     """
@@ -1583,19 +1572,19 @@ class ConditionsDict(TypedDict, total=False):
     string_equals: Sequence[ConditionParameter | ConditionParameterDict] | None
     """
     Filters the values of your tagged resources for only those resources
-    that you tagged with the same value. Also called \"exact matching.\"
+    that you tagged with the same value. Also called "exact matching."
     """
     string_not_equals: Sequence[ConditionParameter | ConditionParameterDict] | None
     """
     Filters the values of your tagged resources for only those resources
-    that you tagged that do not have the same value. Also called \"negated
-    matching.\"
+    that you tagged that do not have the same value. Also called "negated
+    matching."
     """
     string_like: Sequence[ConditionParameter | ConditionParameterDict] | None
     """
     Filters the values of your tagged resources for matching tag values with
-    the use of a wildcard character (*) anywhere in the string. For
-    example, \"prod*\" or \"*rod*\" matches the tag value \"production\".
+    the use of a wildcard character (*) anywhere in the string. For example,
+    "prod*" or "*rod*" matches the tag value "production".
     """
     string_not_like: Sequence[ConditionParameter | ConditionParameterDict] | None
     """
@@ -1615,9 +1604,7 @@ class ConflictException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -1630,9 +1617,9 @@ class ConflictException(ServiceError, _SerdeShape):
 class ControlInputParameter(_SerdeShape):
     """
     The parameters for a control. A control can have zero, one, or more than
-    one parameter. An example of a control with two parameters is: \"backup
+    one parameter. An example of a control with two parameters is: "backup
     plan frequency is at least `daily` and the retention period is at least
-    `1 year`\". The first parameter is `daily`. The second parameter is
+    `1 year`". The first parameter is `daily`. The second parameter is
     `1 year`.
     """
 
@@ -1660,8 +1647,8 @@ class ControlScope(_SerdeShape):
     configuration.
 
     Note:
-        To set a control scope that includes all of a particular resource, leave
-        the `ControlScope` empty or do not pass it when calling
+        To set a control scope that includes all of a particular resource,
+        leave the `ControlScope` empty or do not pass it when calling
         `CreateFramework`.
     """
 
@@ -2468,8 +2455,8 @@ class CreateLegalHoldInput(_SerdeShape):
     """
     Optional tags to include. A tag is a key-value pair you can use to
     manage, filter, and search for your resources. Allowed characters
-    include UTF-8 letters, numbers, spaces, and the following
-    characters: + - = . _ : /.
+    include UTF-8 letters, numbers, spaces, and the following characters: +
+    - = . _ : /.
     """
 
 class CreateLegalHoldInputDict(TypedDict, total=False):
@@ -2496,8 +2483,8 @@ class CreateLegalHoldInputDict(TypedDict, total=False):
     """
     Optional tags to include. A tag is a key-value pair you can use to
     manage, filter, and search for your resources. Allowed characters
-    include UTF-8 letters, numbers, spaces, and the following
-    characters: + - = . _ : /.
+    include UTF-8 letters, numbers, spaces, and the following characters: +
+    - = . _ : /.
     """
 
 @dataclass(kw_only=True)
@@ -2778,7 +2765,9 @@ class CreateReportPlanInput(_SerdeShape):
     Identifies the report template for the report. Reports are built using a
     report template. The report templates are:
 
-    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT | SCAN_JOB_REPORT `
+    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT |
+    BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT |
+    SCAN_JOB_REPORT `
 
     If the report template is `RESOURCE_COMPLIANCE_REPORT` or
     `CONTROL_COMPLIANCE_REPORT`, this API resource also describes the report
@@ -2821,7 +2810,9 @@ class CreateReportPlanInputDict(TypedDict, total=False):
     Identifies the report template for the report. Reports are built using a
     report template. The report templates are:
 
-    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT | SCAN_JOB_REPORT `
+    `RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT |
+    BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT |
+    SCAN_JOB_REPORT `
 
     If the report template is `RESOURCE_COMPLIANCE_REPORT` or
     `CONTROL_COMPLIANCE_REPORT`, this API resource also describes the report
@@ -3046,12 +3037,11 @@ class CreateRestoreTestingSelectionInput(_SerdeShape):
     and one of the following:
 
     - `ProtectedResourceArns`
-
     - `ProtectedResourceConditions`
 
     Each protected resource type can have one single value.
 
-    A restore testing selection can include a wildcard value (\"*\") for
+    A restore testing selection can include a wildcard value ("*") for
     `ProtectedResourceArns` along with `ProtectedResourceConditions`.
     Alternatively, you can include up to 30 specific protected resource ARNs
     in `ProtectedResourceArns`.
@@ -3080,12 +3070,11 @@ class CreateRestoreTestingSelectionInputDict(TypedDict, total=False):
     and one of the following:
 
     - `ProtectedResourceArns`
-
     - `ProtectedResourceConditions`
 
     Each protected resource type can have one single value.
 
-    A restore testing selection can include a wildcard value (\"*\") for
+    A restore testing selection can include a wildcard value ("*") for
     `ProtectedResourceArns` along with `ProtectedResourceConditions`.
     Alternatively, you can include up to 30 specific protected resource ARNs
     in `ProtectedResourceArns`.
@@ -3683,9 +3672,7 @@ class DependencyFailureException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -3900,26 +3887,19 @@ class DescribeBackupJobOutput(_SerdeShape):
 
     - Amazon Aurora, Amazon DocumentDB, and Amazon Neptune do not have this
       value populate from the operation `GetBackupJobStatus`.
-
     - For Amazon DynamoDB with advanced features, this value refers to the
       size of the recovery point (backup).
-
     - Amazon EC2 and Amazon EBS show volume size (provisioned storage)
       returned as part of this value. Amazon EBS does not return backup size
       information; snapshot size will have the same value as the original
       resource that was backed up.
-
     - For Amazon EFS, this value refers to the delta bytes transferred
       during a backup.
-
     - For Amazon EKS, this value refers to the size of your nested EKS
       recovery point.
-
     - Amazon FSx does not populate this value from the operation
       `GetBackupJobStatus` for FSx file systems.
-
     - An Amazon RDS instance will show as `0`.
-
     - For virtual machines running VMware, this value is passed to Backup
       through an asynchronous workflow, which can mean this displayed value
       can under-represent the actual backup size.
@@ -4242,7 +4222,8 @@ class DescribeFrameworkOutput(_SerdeShape):
     """
     The deployment status of a framework. The statuses are:
 
-    `CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS | COMPLETED | FAILED`
+    `CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS |
+    COMPLETED | FAILED`
     """
     framework_status: str | None = ...
     """
@@ -4253,13 +4234,10 @@ class DescribeFrameworkOutput(_SerdeShape):
 
     - `ACTIVE` when recording is turned on for all resources governed by the
       framework.
-
     - `PARTIALLY_ACTIVE` when recording is turned off for at least one
       resource governed by the framework.
-
     - `INACTIVE` when recording is turned off for all resources governed by
       the framework.
-
     - `UNAVAILABLE` when Backup is unable to validate recording status at
       this time.
     """
@@ -4297,11 +4275,9 @@ class DescribeGlobalSettingsOutput(_SerdeShape):
 
     - `isCrossAccountBackupEnabled`: Allow accounts in your organization to
       copy backups to other accounts.
-
     - `isMpaEnabled`: Add cross-account access to your organization with the
       option to assign a Multi-party approval team to a logically air-gapped
       vault.
-
     - `isDelegatedAdministratorEnabled`: Allow Backup to automatically
       synchronize delegated administrator permissions with Organizations.
     """
@@ -4492,7 +4468,7 @@ class DescribeRecoveryPointOutput(_SerdeShape):
       retention period, but Backup lacks permission or is otherwise unable
       to delete it. To manually delete these recovery points, see [Step 3:
       Delete the recovery
-      points](https://docs.aws.amazon.com/aws-backup/latest/devguide/gs-cleanup-resources.html#cleanup-backups)
+    points](https://docs.aws.amazon.com/aws-backup/latest/devguide/gs-cleanup-resources.html#cleanup-backups)
       in the *Clean up resources* section of *Getting started*.
 
     - `STOPPED` status occurs on a continuous backup where a user has taken
@@ -4550,9 +4526,9 @@ class DescribeRecoveryPointOutput(_SerdeShape):
     automatically according to the lifecycle that you define.
 
     Backups that are transitioned to cold storage must be stored in cold
-    storage for a minimum of 90 days. Therefore, the "retention" setting
-    must be 90 days greater than the "transition to cold after days"
-    setting. The "transition to cold after days" setting cannot be changed
+    storage for a minimum of 90 days. Therefore, the “retention” setting
+    must be 90 days greater than the “transition to cold after days”
+    setting. The “transition to cold after days” setting cannot be changed
     after a backup has been transitioned to cold.
 
     Resource types that can transition to cold storage are listed in the
@@ -5211,7 +5187,8 @@ class Framework(_SerdeShape):
     """
     The deployment status of a framework. The statuses are:
 
-    `CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS | COMPLETED | FAILED`
+    `CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS |
+    COMPLETED | FAILED`
     """
 
 @dataclass(kw_only=True)
@@ -6055,38 +6032,22 @@ class GetSupportedResourceTypesOutput(_SerdeShape):
     Contains a string with the supported Amazon Web Services resource types:
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     response_metadata: ResponseMetadata = ...
@@ -6146,7 +6107,6 @@ class IndexAction(_SerdeShape):
     Valid values:
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
     """
 
@@ -6160,7 +6120,6 @@ class IndexActionDict(TypedDict, total=False):
     Valid values:
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
     """
 
@@ -6200,7 +6159,6 @@ class IndexedRecoveryPoint(_SerdeShape):
     The resource type of the indexed recovery point.
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
     """
     index_creation_date: datetime | None = ...
@@ -6243,15 +6201,13 @@ class IndexStatus(UnknownEnumMixin, StrEnum):
 @dataclass(kw_only=True)
 class InvalidParameterValueException(ServiceError, _SerdeShape):
     """
-    Indicates that something is wrong with a parameter's value. For
-    example, the value is out of range.
+    Indicates that something is wrong with a parameter's value. For example,
+    the value is out of range.
     """
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -6269,9 +6225,7 @@ class InvalidRequestException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -6290,9 +6244,7 @@ class InvalidResourceStateException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -6509,9 +6461,7 @@ class LimitExceededException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -6801,38 +6751,22 @@ class ListBackupJobsInput(_SerdeShape):
     Returns only backup jobs for the specified resources:
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     by_account_id: str | None = ...
@@ -6921,38 +6855,22 @@ class ListBackupJobsInputDict(TypedDict, total=False):
     Returns only backup jobs for the specified resources:
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     by_account_id: str | None
@@ -7090,9 +7008,7 @@ class ListBackupJobSummariesInput(_SerdeShape):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     max_results: int | None = ...
@@ -7182,9 +7098,7 @@ class ListBackupJobSummariesInputDict(TypedDict, total=False):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     max_results: int | None
@@ -7212,9 +7126,7 @@ class ListBackupJobSummariesOutput(_SerdeShape):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     next_token: str | None = ...
@@ -7541,38 +7453,22 @@ class ListCopyJobsInput(_SerdeShape):
     Returns only backup jobs for the specified resources:
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     by_destination_vault_arn: str | None = ...
@@ -7646,38 +7542,22 @@ class ListCopyJobsInputDict(TypedDict, total=False):
     Returns only backup jobs for the specified resources:
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     by_destination_vault_arn: str | None
@@ -7808,9 +7688,7 @@ class ListCopyJobSummariesInput(_SerdeShape):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     max_results: int | None = ...
@@ -7887,9 +7765,7 @@ class ListCopyJobSummariesInputDict(TypedDict, total=False):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     max_results: int | None
@@ -7921,9 +7797,7 @@ class ListCopyJobSummariesOutput(_SerdeShape):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     next_token: str | None = ...
@@ -8033,7 +7907,6 @@ class ListIndexedRecoveryPointsInput(_SerdeShape):
     Accepted values include:
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
     """
     index_status: str | None = ...
@@ -8083,7 +7956,6 @@ class ListIndexedRecoveryPointsInputDict(TypedDict, total=False):
     Accepted values include:
 
     - `EBS` for Amazon Elastic Block Store
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
     """
     index_status: str | None
@@ -8328,38 +8200,22 @@ class ListRecoveryPointsByBackupVaultInput(_SerdeShape):
     Returns only recovery points that match the specified resource type(s):
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     by_backup_plan_id: str | None = ...
@@ -8414,38 +8270,22 @@ class ListRecoveryPointsByBackupVaultInputDict(TypedDict, total=False):
     Returns only recovery points that match the specified resource type(s):
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     by_backup_plan_id: str | None
@@ -8627,7 +8467,8 @@ class ListRecoveryPointsByResourceOutput(_SerdeShape):
     points of the specified resource type.
 
     Note:
-        Only Amazon EFS and Amazon EC2 recovery points return BackupVaultName.
+        Only Amazon EFS and Amazon EC2 recovery points return
+        BackupVaultName.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -8962,38 +8803,22 @@ class ListRestoreJobsInput(_SerdeShape):
     resources:
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     by_created_before: datetime | None = ...
@@ -9046,38 +8871,22 @@ class ListRestoreJobsInputDict(TypedDict, total=False):
     resources:
 
     - `Aurora` for Amazon Aurora
-
     - `CloudFormation` for CloudFormation
-
     - `DocumentDB` for Amazon DocumentDB (with MongoDB compatibility)
-
     - `DynamoDB` for Amazon DynamoDB
-
     - `EBS` for Amazon Elastic Block Store
-
     - `EC2` for Amazon Elastic Compute Cloud
-
     - `EFS` for Amazon Elastic File System
-
     - `EKS` for Amazon Elastic Kubernetes Service
-
     - `FSx` for Amazon FSx
-
     - `Neptune` for Amazon Neptune
-
     - `RDS` for Amazon Relational Database Service
-
     - `Redshift` for Amazon Redshift
-
     - `S3` for Amazon Simple Storage Service (Amazon S3)
-
     - `SAP HANA on Amazon EC2` for SAP HANA databases on Amazon Elastic
       Compute Cloud instances
-
     - `Storage Gateway` for Storage Gateway
-
     - `Timestream` for Amazon Timestream
-
     - `VirtualMachine` for VMware virtual machines
     """
     by_created_before: datetime | None
@@ -9178,9 +8987,7 @@ class ListRestoreJobSummariesInput(_SerdeShape):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     max_results: int | None = ...
@@ -9243,9 +9050,7 @@ class ListRestoreJobSummariesInputDict(TypedDict, total=False):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     max_results: int | None
@@ -9277,9 +9082,7 @@ class ListRestoreJobSummariesOutput(_SerdeShape):
     The period for the returned results.
 
     - `ONE_DAY` - The daily job count for the prior 14 days.
-
     - `SEVEN_DAYS` - The aggregated job count for the prior 7 days.
-
     - `FOURTEEN_DAYS` - The aggregated job count for prior 14 days.
     """
     next_token: str | None = ...
@@ -9460,9 +9263,7 @@ class ListScanJobsInput(_SerdeShape):
     name.
 
     - `EBS`for Amazon Elastic Block Store
-
     - `EC2`for Amazon Elastic Compute Cloud
-
     - `S3`for Amazon Simple Storage Service (Amazon S3)
 
     Pattern: `^[a-zA-Z0-9\\-\\_\\.]{1,50}$`
@@ -9472,7 +9273,6 @@ class ListScanJobsInput(_SerdeShape):
     Returns only the scan jobs for the specified scan results:
 
     - `THREATS_FOUND`
-
     - `NO_THREATS_FOUND`
     """
     by_state: str | None = ...
@@ -9544,9 +9344,7 @@ class ListScanJobsInputDict(TypedDict, total=False):
     name.
 
     - `EBS`for Amazon Elastic Block Store
-
     - `EC2`for Amazon Elastic Compute Cloud
-
     - `S3`for Amazon Simple Storage Service (Amazon S3)
 
     Pattern: `^[a-zA-Z0-9\\-\\_\\.]{1,50}$`
@@ -9556,7 +9354,6 @@ class ListScanJobsInputDict(TypedDict, total=False):
     Returns only the scan jobs for the specified scan results:
 
     - `THREATS_FOUND`
-
     - `NO_THREATS_FOUND`
     """
     by_state: str | None
@@ -9643,9 +9440,7 @@ class ListScanJobSummariesInput(_SerdeShape):
     The period for the returned results.
 
     - `ONE_DAY`The daily job count for the prior 1 day.
-
     - `SEVEN_DAYS`The daily job count for the prior 7 days.
-
     - `FOURTEEN_DAYS`The daily job count for the prior 14 days.
     """
     max_results: int | None = ...
@@ -9705,9 +9500,7 @@ class ListScanJobSummariesInputDict(TypedDict, total=False):
     The period for the returned results.
 
     - `ONE_DAY`The daily job count for the prior 1 day.
-
     - `SEVEN_DAYS`The daily job count for the prior 7 days.
-
     - `FOURTEEN_DAYS`The daily job count for the prior 14 days.
     """
     max_results: int | None
@@ -9735,9 +9528,7 @@ class ListScanJobSummariesOutput(_SerdeShape):
     The period for the returned results.
 
     - `ONE_DAY`The daily job count for the prior 1 day.
-
     - `SEVEN_DAYS`The daily job count for the prior 7 days.
-
     - `FOURTEEN_DAYS`The daily job count for the prior 14 days.
 
     Valid Values: `'ONE_DAY'` | `'SEVEN_DAYS'` | `'FOURTEEN_DAYS'`
@@ -9945,9 +9736,7 @@ class MissingParameterValueException(ServiceError, _SerdeShape):
 
     code: str | None = ...
     type: str | None = ...
-    """"""
     context: str | None = ...
-    """"""
     response_metadata: ErrorResponseMetadata = ...
     """
     Metadata about the response that produced this error. Use this to read
@@ -10011,13 +9800,13 @@ class ProtectedResourceConditions(_SerdeShape):
     string_equals: list[KeyValue] | None = ...
     """
     Filters the values of your tagged resources for only those resources
-    that you tagged with the same value. Also called \"exact matching.\"
+    that you tagged with the same value. Also called "exact matching."
     """
     string_not_equals: list[KeyValue] | None = ...
     """
     Filters the values of your tagged resources for only those resources
-    that you tagged that do not have the same value. Also called \"negated
-    matching.\"
+    that you tagged that do not have the same value. Also called "negated
+    matching."
     """
 
 class ProtectedResourceConditionsDict(TypedDict, total=False):
@@ -10026,13 +9815,13 @@ class ProtectedResourceConditionsDict(TypedDict, total=False):
     string_equals: Sequence[KeyValue | KeyValueDict] | None
     """
     Filters the values of your tagged resources for only those resources
-    that you tagged with the same value. Also called \"exact matching.\"
+    that you tagged with the same value. Also called "exact matching."
     """
     string_not_equals: Sequence[KeyValue | KeyValueDict] | None
     """
     Filters the values of your tagged resources for only those resources
-    that you tagged that do not have the same value. Also called \"negated
-    matching.\"
+    that you tagged that do not have the same value. Also called "negated
+    matching."
     """
 
 @dataclass(kw_only=True)

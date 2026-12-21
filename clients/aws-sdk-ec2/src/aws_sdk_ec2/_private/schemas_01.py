@@ -519,14 +519,39 @@ _ipv = "ipv4"
 _ipv_ = "ipv6"
 _suc = "succeeded"
 _IRDAI = "IpamResourceDiscoveryAssociationId"
+_rip = "restore-in-progress"
 _LGRI = "LocalGatewayRoutetableId"
+_df___ = "delete_failed"
+_df____ = "delete-failed"
+_cip = "create_in_progress"
+_cip_ = "create-in-progress"
+_cc_ = "create_complete"
+_cc__ = "create-complete"
+_cf________________________ = "create_failed"
+_cf_________________________ = "create-failed"
+_dip_ = "delete_in_progress"
+_dip__ = "delete-in-progress"
+_dc_ = "delete_complete"
+_dc__ = "delete-complete"
 _ISI = "IpamScopeId"
+_mip__ = "modify_in_progress"
+_mip___ = "modify-in-progress"
+_mc__ = "modify_complete"
+_mc___ = "modify-complete"
+_mf__________________________ = "modify_failed"
+_mf___________________________ = "modify-failed"
+_rip_ = "restore_in_progress"
 _Ri = "Rir"
 _ripe = "ripe"
 _apn = "apnic"
 _ari = "arin"
 _lac = "lacnic"
 _nic = "nicbr"
+_PLS = "PrefixListState"
+_rc_ = "restore_complete"
+_rc__ = "restore-complete"
+_rf____________ = "restore_failed"
+_rf_____________ = "restore-failed"
 _MPa = "MatchPaths"
 _EP = "ExcludePaths"
 _NIAS = "NetworkInsightsAccessScope"
@@ -544,7 +569,6 @@ _ePS = "excludePathSet"
 _NIPI = "NetworkInsightsPathId"
 _NIAI = "NetworkInsightsAnalysisId"
 _ru = "running"
-_RHILe = "RequestHostIdList"
 _ASn = "AnalysisStatus"
 _UILn = "UnsuccessfulItemList"
 
@@ -566,7 +590,7 @@ ACCEPT_VPC_ENDPOINT_CONNECTIONS_INPUT: StaticSchema = (
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VPC_ENDPOINT_SERVICE_ID, {_sO: None, _smi: None}),
-        (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sN: _VEI, _sO: None, _smi: None}),
+        (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sO: None, _sN: _VEI, _smi: None}),
         (TRANSIT_GATEWAY_ATTACHMENT_ID_LIST, {_sN: _TGAI}),
     ),
 )
@@ -635,7 +659,7 @@ ACCEPT_VPC_PEERING_CONNECTION_INPUT: StaticSchema = (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
             VPC_PEERING_CONNECTION_ID_WITH_RESOLVER,
-            {_aQN: _VPCI, _sN: _vPCI, _sO: None, _smi: None},
+            {_aQN: _VPCI, _sO: None, _sN: _vPCI, _smi: None},
         ),
     ),
 )
@@ -1652,6 +1676,41 @@ RIR: StaticSchema = (
     ),
 )
 
+PREFIX_LIST_STATE: StaticSchema = (
+    14,
+    n0,
+    _PLS,
+    0,
+    (
+        _cip,
+        _cc_,
+        _cf________________________,
+        _mip__,
+        _mc__,
+        _mf__________________________,
+        _rip_,
+        _rc_,
+        _rf____________,
+        _dip_,
+        _dc_,
+        _df___,
+    ),
+    (
+        (-1, {_sV: _cip_}),
+        (-1, {_sV: _cc__}),
+        (-1, {_sV: _cf_________________________}),
+        (-1, {_sV: _mip___}),
+        (-1, {_sV: _mc___}),
+        (-1, {_sV: _mf___________________________}),
+        (-1, {_sV: _rip}),
+        (-1, {_sV: _rc__}),
+        (-1, {_sV: _rf_____________}),
+        (-1, {_sV: _dip__}),
+        (-1, {_sV: _dc__}),
+        (-1, {_sV: _df____}),
+    ),
+)
+
 NETWORK_INSIGHTS_ACCESS_SCOPE: StaticSchema = (
     18,
     n0,
@@ -1683,15 +1742,6 @@ NETWORK_INSIGHTS_ACCESS_SCOPE_CONTENT: StaticSchema = (
 NETWORK_INSIGHTS_PATH_ID: StaticSchema = (3, n0, _NIPI, 0)
 
 NETWORK_INSIGHTS_ANALYSIS_ID: StaticSchema = (3, n0, _NIAI, 0)
-
-REQUEST_HOST_ID_LIST: StaticSchema = (
-    16,
-    n0,
-    _RHILe,
-    0,
-    (_me,),
-    ((lambda: schemas.DEDICATED_HOST_ID, {_sN: _i}),),
-)
 
 ANALYSIS_STATUS: StaticSchema = (
     14,

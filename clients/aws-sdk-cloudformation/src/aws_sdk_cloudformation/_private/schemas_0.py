@@ -38,10 +38,10 @@ _AOAO = "ActivateOrganizationsAccessOutput"
 _sm = "smithy.api#output"
 _EM = "ErrorMessage"
 _IOE = "InvalidOperationException"
+_aQE = "aws.protocols#awsQueryError"
 _smi = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _M = "Message"
 _ONFE = "OperationNotFoundException"
 _AOA = "ActivateOrganizationsAccess"
@@ -317,11 +317,11 @@ INVALID_OPERATION_EXCEPTION: StaticSchema = (
     n0,
     _IOE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidOperationException", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -332,11 +332,11 @@ OPERATION_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _ONFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "OperationNotFoundException", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -429,11 +429,11 @@ CFN_REGISTRY_EXCEPTION: StaticSchema = (
     n0,
     _CFNRE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "CFNRegistryException", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -444,11 +444,11 @@ TYPE_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _TNFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "TypeNotFoundException", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -478,11 +478,11 @@ ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _AEE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "AlreadyExistsException", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -698,11 +698,11 @@ TYPE_CONFIGURATION_NOT_FOUND_EXCEPTION: StaticSchema = (
     n0,
     _TCNFE,
     {
-        _smi: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "TypeConfigurationNotFoundException", "httpResponseCode": 404}
         ),
+        _smi: _c,
+        _sE: 404,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -775,11 +775,11 @@ TOKEN_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     n0,
     _TAEE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TokenAlreadyExistsException", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -992,11 +992,11 @@ LIMIT_EXCEEDED_EXCEPTION: StaticSchema = (
     n0,
     _LEE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "LimitExceededException", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),
@@ -1013,11 +1013,11 @@ INVALID_CHANGE_SET_STATUS_EXCEPTION: StaticSchema = (
     n0,
     _ICSSE,
     {
-        _smi: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidChangeSetStatus", "httpResponseCode": 400}
         ),
+        _smi: _c,
+        _sE: 400,
     },
     (_M,),
     ((ERROR_MESSAGE, 0),),

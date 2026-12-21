@@ -444,7 +444,7 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         automatically manages the shards in order to provide the necessary
         throughput.
 
-        If you'd still like to proactively scale your on-demand data stream's
+        If you'd still like to proactively scale your on-demand data stream’s
         capacity, you can unlock the warm throughput feature for on-demand data
         streams by enabling `MinimumThroughputBillingCommitment` for your
         account. Once your account has `MinimumThroughputBillingCommitment`
@@ -476,7 +476,6 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
 
         - Have more than five streams in the `CREATING` state at any point in
           time.
-
         - Create more shards than are authorized for your account.
 
         For the default shard or on-demand throughput limits for an Amazon Web
@@ -495,7 +494,7 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         setting the `Tags` parameter. If you pass the `Tags` parameter, in
         addition to having the `kinesis:CreateStream` permission, you must also
         have the `kinesis:AddTagsToStream` permission for the stream that will
-        be created. The `kinesis:TagResource` permission won't work to tag
+        be created. The `kinesis:TagResource` permission won’t work to tag
         streams on creation. Tags will take effect from the `CREATING` status of
         the stream, but you can't make any updates to the tags until the stream
         is in `ACTIVE` state.
@@ -704,10 +703,8 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         Request patterns can be one of the following:
 
         - Data stream pattern: `arn:aws.*:kinesis:.*:\\d{12}:.*stream/\\S+`
-
         - Consumer pattern:
-          `^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+`
-
+        `^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+`
         - Queue pattern: `arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+`
 
         Args:
@@ -821,8 +818,8 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         To deregister a consumer, provide its ARN. Alternatively, you can
         provide the ARN of the data stream and the name you gave the consumer
         when you registered it. You may also provide all three parameters, as
-        long as they don't conflict with each other. If you don't know the
-        name or ARN of the consumer that you want to deregister, you can use the
+        long as they don't conflict with each other. If you don't know the name
+        or ARN of the consumer that you want to deregister, you can use the
         ListStreamConsumers operation to get a list of the descriptions of all
         the consumers that are currently registered with a given data stream.
         The description of a consumer contains its name and ARN.
@@ -1131,8 +1128,10 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         Note:
             This API has been revised. It's highly recommended that you use the
             DescribeStreamSummary API to get a summarized description of the
-            specified Kinesis data stream and the ListShards API to list the shards
-            in a specified data stream and obtain information about each shard.
+            specified Kinesis data stream and the ListShards API to list the
+            shards in a specified data stream and obtain information about each
+            shard.
+
         Note:
             When invoking this API, you must use either the `StreamARN` or the
             `StreamName` parameter, or both. It is recommended that you use the
@@ -1581,8 +1580,8 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         more information about how large records are handled, see [Large
         records](https://docs.aws.amazon.com/streams/latest/dev/large-records.html).
         Each shard can read up to 2 MiB per second. You can ensure that your
-        calls don't exceed the maximum supported size or throughput by using
-        the `Limit` parameter to specify the maximum number of records that
+        calls don't exceed the maximum supported size or throughput by using the
+        `Limit` parameter to specify the maximum number of records that
         GetRecords can return. Consider your average record size when
         determining this limit. The maximum number of records that can be
         returned per call is 10,000.
@@ -1597,10 +1596,10 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         `ProvisionedThroughputExceededException`. If there is insufficient
         provisioned throughput on the stream, subsequent calls made within the
         next 1 second throw `ProvisionedThroughputExceededException`. GetRecords
-        doesn't return any data when it throws an exception. For this reason,
-        we recommend that you wait 1 second between calls to GetRecords.
-        However, it's possible that the application will get exceptions for
-        longer than 1 second.
+        doesn't return any data when it throws an exception. For this reason, we
+        recommend that you wait 1 second between calls to GetRecords. However,
+        it's possible that the application will get exceptions for longer than 1
+        second.
 
         To detect whether the application is falling behind in processing, you
         can use the `MillisBehindLatest` response attribute. You can also
@@ -1664,10 +1663,8 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         queue. Request patterns can be one of the following:
 
         - Data stream pattern: `arn:aws.*:kinesis:.*:\\d{12}:.*stream/\\S+`
-
         - Consumer pattern:
-          `^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+`
-
+        `^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+`
         - Queue pattern: `arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+`
 
         Args:
@@ -2086,12 +2083,12 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         Reshard](https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-after-resharding.html#kinesis-using-sdk-java-resharding-data-routing).
 
         Warning:
-            This API is a new operation that is used by the Amazon Kinesis Client
-            Library (KCL). If you have a fine-grained IAM policy that only allows
-            specific operations, you must update your policy to allow calls to this
-            API. For more information, see [Controlling Access to Amazon Kinesis
-            Data Streams Resources Using
-            IAM](https://docs.aws.amazon.com/streams/latest/dev/controlling-access.html).
+            This API is a new operation that is used by the Amazon Kinesis
+            Client Library (KCL). If you have a fine-grained IAM policy that
+            only allows specific operations, you must update your policy to
+            allow calls to this API. For more information, see [Controlling
+            Access to Amazon Kinesis Data Streams Resources Using
+        IAM](https://docs.aws.amazon.com/streams/latest/dev/controlling-access.html).
 
         Args:
             plugins:
@@ -2587,8 +2584,8 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         in the *Amazon Kinesis Data Streams Developer Guide*.
 
         Warning:
-            After you write a record to a stream, you cannot modify that record or
-            its order within the stream.
+            After you write a record to a stream, you cannot modify that record
+            or its order within the stream.
 
         If a `PutRecord` request cannot be processed because of insufficient
         provisioned throughput on the shard involved in the request, `PutRecord`
@@ -2709,8 +2706,8 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         in the *Amazon Kinesis Data Streams Developer Guide*.
 
         Warning:
-            After you write a record to a stream, you cannot modify that record or
-            its order within the stream.
+            After you write a record to a stream, you cannot modify that record
+            or its order within the stream.
 
         By default, data records are accessible for 24 hours from the time that
         they are added to a stream. You can use IncreaseStreamRetentionPeriod or
@@ -2768,10 +2765,8 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         Request patterns can be one of the following:
 
         - Data stream pattern: `arn:aws.*:kinesis:.*:\\d{12}:.*stream/\\S+`
-
         - Consumer pattern:
-          `^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+`
-
+        `^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+`
         - Queue pattern: `arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+`
 
         For more information, see [Controlling Access to Amazon Kinesis Data
@@ -3528,14 +3523,13 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
 
         Updating account settings is a synchronous operation. Upon receiving the
         request, Kinesis Data Streams will return immediately with your
-        account's updated settings.
+        account’s updated settings.
 
         **API limits**
 
         - Certain account configurations have minimum commitment windows.
           Attempting to update your settings prior to the end of the minimum
           commitment window might have certain restrictions.
-
         - This API has a call limit of 5 transactions per second (TPS) for each
           Amazon Web Services account. TPS over 5 will initiate the
           `LimitExceededException`.
@@ -3872,18 +3866,12 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         do the following:
 
         - Scale more than ten times per rolling 24-hour period per stream
-
         - Scale up to more than double your current shard count for a stream
-
         - Scale down below half your current shard count for a stream
-
         - Scale up to more than 10000 shards in a stream
-
         - Scale a stream with more than 10000 shards down unless the result is
           less than 10000 shards
-
         - Scale up to more than the shard limit for your account
-
         - Make over 10 TPS. TPS over 10 will trigger the LimitExceededException
 
         For the default limits for an Amazon Web Services account, see [Streams
@@ -3936,7 +3924,7 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         Streams, you can choose between an **on-demand** capacity mode and a
         **provisioned** capacity mode for your data stream.
 
-        If you'd still like to proactively scale your on-demand data stream's
+        If you'd still like to proactively scale your on-demand data stream’s
         capacity, you can unlock the warm throughput feature for on-demand data
         streams by enabling `MinimumThroughputBillingCommitment` for your
         account. Once your account has `MinimumThroughputBillingCommitment`
@@ -4000,13 +3988,11 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         takes effect immediately without downtime, data loss, or disruption to
         producer or consumer applications:
 
-        - `AUTO` -- Amazon Kinesis Data Streams distributes records evenly
-          across shards using service-managed algorithms, and ignores any
-          partition key and `ExplicitHashKey` that a producer provides. Use this
-          strategy for stateless workloads that do not require partition-key
-          ordering.
-
-        - `USER_PARTITION_KEY` -- Producers must provide a partition key, and
+        - `AUTO` – Amazon Kinesis Data Streams distributes records evenly across
+          shards using service-managed algorithms, and ignores any partition key
+          and `ExplicitHashKey` that a producer provides. Use this strategy for
+          stateless workloads that do not require partition-key ordering.
+        - `USER_PARTITION_KEY` – Producers must provide a partition key, and
           Amazon Kinesis Data Streams uses the partition key to determine shard
           placement. Records that share a partition key are sent to the same
           shard. This is the default strategy.
@@ -4094,7 +4080,6 @@ class AsyncKinesisClient(AsyncAwsClient[AsyncKinesisConfig]):
         do the following:
 
         - Scale to more than 10 GiBps for an on-demand stream.
-
         - This API has a call limit of 5 transactions per second (TPS) for each
           Amazon Web Services account. TPS over 5 will initiate the
           `LimitExceededException`.

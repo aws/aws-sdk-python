@@ -29,10 +29,10 @@ _St = "State"
 _OT = "OfferingType"
 _RCe = "RecurringCharges"
 _smi = "smithy.api#output"
+_aQE = "aws.protocols#awsQueryError"
 _smit = "smithy.api#error"
 _c = "client"
 _sE = "smithy.api#httpError"
-_aQE = "aws.protocols#awsQueryError"
 _me = "message"
 _M = "Mode"
 _AI = "AccountId"
@@ -590,11 +590,11 @@ RESERVED_NODE_EXCHANGE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _RNENFF,
     {
-        _smit: _c,
-        _sE: 404,
         _aQE: MappingProxyType(
             {"code": "ReservedNodeExchangeNotFond", "httpResponseCode": 404}
         ),
+        _smit: _c,
+        _sE: 404,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1110,11 +1110,11 @@ TABLE_RESTORE_NOT_FOUND_FAULT: StaticSchema = (
     n0,
     _TRNFF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "TableRestoreNotFoundFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1321,11 +1321,11 @@ SNAPSHOT_COPY_ALREADY_DISABLED_FAULT: StaticSchema = (
     n0,
     _SCADF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "SnapshotCopyAlreadyDisabledFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1430,11 +1430,11 @@ INSUFFICIENT_S3_BUCKET_POLICY_FAULT: StaticSchema = (
     n0,
     _ISBPF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InsufficientS3BucketPolicyFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),
@@ -1445,11 +1445,11 @@ INVALID_S3_BUCKET_NAME_FAULT: StaticSchema = (
     n0,
     _ISBNF,
     {
-        _smit: _c,
-        _sE: 400,
         _aQE: MappingProxyType(
             {"code": "InvalidS3BucketNameFault", "httpResponseCode": 400}
         ),
+        _smit: _c,
+        _sE: 400,
     },
     (_me,),
     ((lambda: schemas.EXCEPTION_MESSAGE, 0),),

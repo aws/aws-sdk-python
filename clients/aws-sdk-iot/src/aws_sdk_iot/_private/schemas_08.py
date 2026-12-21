@@ -16,7 +16,6 @@ _sm = "smithy.api#default"
 _sSI = "smithy.synthetic#originalShapeId"
 _smi = "smithy.api#input"
 _cI = "certificateId"
-_sL = "smithy.api#httpLabel"
 _sQ = "smithy.api#httpQuery"
 _sU = "smithy.api#Unit"
 _smit = "smithy.api#output"
@@ -173,7 +172,6 @@ _cDCACRom = "com.amazonaws.iot#DescribeCACertificateRequest"
 _CM = "CertificateMode"
 _SO = "SNI_ONLY"
 _CVu = "CustomerVersion"
-_GI = "GenerationId"
 _CVe = "CertificateValidity"
 _nB = "notBefore"
 _nA = "notAfter"
@@ -197,7 +195,6 @@ _REVOKED = "REVOKED"
 _PT_ = "PENDING_TRANSFER"
 _RI_ = "REGISTER_INACTIVE"
 _PA_ = "PENDING_ACTIVATION"
-_Mes = "Message"
 _TDr = "TransferData"
 _tM = "transferMessage"
 _rRe = "rejectReason"
@@ -830,8 +827,6 @@ CERTIFICATE_MODE: StaticSchema = (
 
 CUSTOMER_VERSION: StaticSchema = (7, n0, _CVu, 0)
 
-GENERATION_ID: StaticSchema = (3, n0, _GI, 0)
-
 CERTIFICATE_VALIDITY: StaticSchema = (
     18,
     n0,
@@ -857,7 +852,7 @@ CA_CERTIFICATE_DESCRIPTION: StaticSchema = (
         (AUTO_REGISTRATION_STATUS, 0),
         (lambda: schemas.DATE_TYPE, 0),
         (CUSTOMER_VERSION, 0),
-        (GENERATION_ID, 0),
+        (lambda: schemas.GENERATION_ID, 0),
         (CERTIFICATE_VALIDITY, 0),
         (CERTIFICATE_MODE, 0),
     ),
@@ -931,8 +926,6 @@ CERTIFICATE_STATUS: StaticSchema = (
     ),
 )
 
-MESSAGE: StaticSchema = (3, n0, _Mes, 0)
-
 TRANSFER_DATA: StaticSchema = (
     18,
     n0,
@@ -940,8 +933,8 @@ TRANSFER_DATA: StaticSchema = (
     0,
     (_tM, _rRe, _tD, _aDcc, _rDe),
     (
-        (MESSAGE, 0),
-        (MESSAGE, 0),
+        (lambda: schemas.MESSAGE, 0),
+        (lambda: schemas.MESSAGE, 0),
         (lambda: schemas.DATE_TYPE, 0),
         (lambda: schemas.DATE_TYPE, 0),
         (lambda: schemas.DATE_TYPE, 0),
@@ -966,7 +959,7 @@ CERTIFICATE_DESCRIPTION: StaticSchema = (
         (lambda: schemas.DATE_TYPE, 0),
         (CUSTOMER_VERSION, 0),
         (TRANSFER_DATA, 0),
-        (GENERATION_ID, 0),
+        (lambda: schemas.GENERATION_ID, 0),
         (CERTIFICATE_VALIDITY, 0),
         (CERTIFICATE_MODE, 0),
     ),

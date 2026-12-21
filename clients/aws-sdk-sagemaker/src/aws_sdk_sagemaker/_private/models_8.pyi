@@ -277,9 +277,10 @@ class TextGenerationJobConfig(_SerdeShape):
 
     Note:
         The text generation models that support fine-tuning in Autopilot are
-        currently accessible exclusively in regions supported by Canvas. Refer
-        to the documentation of Canvas for the [full list of its supported
-        Regions](https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html).
+        currently accessible exclusively in regions supported by Canvas.
+        Refer to the documentation of Canvas for the [full list of its
+        supported
+    Regions](https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html).
     """
 
     completion_criteria: AutoMLJobCompletionCriteria | None = ...
@@ -309,24 +310,22 @@ class TextGenerationJobConfig(_SerdeShape):
 
     - `"epochCount"`: The number of times the model goes through the entire
       training dataset. Its value should be a string containing an integer
-      value within the range of \"1\" to \"10\".
-
+      value within the range of "1" to "10".
     - `"batchSize"`: The number of data samples used in each iteration of
       training. Its value should be a string containing an integer value
-      within the range of \"1\" to \"64\".
-
+      within the range of "1" to "64".
     - `"learningRate"`: The step size at which a model's parameters are
       updated during training. Its value should be a string containing a
-      floating-point value within the range of \"0\" to \"1\".
-
+      floating-point value within the range of "0" to "1".
     - `"learningRateWarmupSteps"`: The number of training steps during which
       the learning rate gradually increases before reaching its target or
       maximum value. Its value should be a string containing an integer
-      value within the range of \"0\" to \"250\".
+      value within the range of "0" to "250".
 
     Here is an example where all four hyperparameters are configured.
 
-    `{ "epochCount":"5", "learningRate":"0.5", "batchSize": "32", "learningRateWarmupSteps": "10" }`
+    `{ "epochCount":"5", "learningRate":"0.5", "batchSize": "32",
+    "learningRateWarmupSteps": "10" }`
     """
     model_access_config: ModelAccessConfig | None = ...
     """
@@ -335,14 +334,13 @@ class TextGenerationJobConfig(_SerdeShape):
     `ModelAccessConfig`.
 
     - If you are a Jumpstart user, see the [End-user license
-      agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
+    agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
       section for more details on accepting the EULA.
-
     - If you are an AutoML user, see the *Optional Parameters* section of
       *Create an AutoML job to fine-tune text generation models using the
       API* for details on [How to set the EULA acceptance when fine-tuning a
       model using the AutoML
-      API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
+    API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
     """
 
 class TextGenerationJobConfigDict(TypedDict, total=False):
@@ -377,24 +375,22 @@ class TextGenerationJobConfigDict(TypedDict, total=False):
 
     - `"epochCount"`: The number of times the model goes through the entire
       training dataset. Its value should be a string containing an integer
-      value within the range of \"1\" to \"10\".
-
+      value within the range of "1" to "10".
     - `"batchSize"`: The number of data samples used in each iteration of
       training. Its value should be a string containing an integer value
-      within the range of \"1\" to \"64\".
-
+      within the range of "1" to "64".
     - `"learningRate"`: The step size at which a model's parameters are
       updated during training. Its value should be a string containing a
-      floating-point value within the range of \"0\" to \"1\".
-
+      floating-point value within the range of "0" to "1".
     - `"learningRateWarmupSteps"`: The number of training steps during which
       the learning rate gradually increases before reaching its target or
       maximum value. Its value should be a string containing an integer
-      value within the range of \"0\" to \"250\".
+      value within the range of "0" to "250".
 
     Here is an example where all four hyperparameters are configured.
 
-    `{ "epochCount":"5", "learningRate":"0.5", "batchSize": "32", "learningRateWarmupSteps": "10" }`
+    `{ "epochCount":"5", "learningRate":"0.5", "batchSize": "32",
+    "learningRateWarmupSteps": "10" }`
     """
     model_access_config: ModelAccessConfig | ModelAccessConfigDict | None
     """
@@ -403,14 +399,13 @@ class TextGenerationJobConfigDict(TypedDict, total=False):
     `ModelAccessConfig`.
 
     - If you are a Jumpstart user, see the [End-user license
-      agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
+    agreements](https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula)
       section for more details on accepting the EULA.
-
     - If you are an AutoML user, see the *Optional Parameters* section of
       *Create an AutoML job to fine-tune text generation models using the
       API* for details on [How to set the EULA acceptance when fine-tuning a
       model using the AutoML
-      API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
+    API](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-create-experiment-finetune-llms.html#autopilot-llms-finetuning-api-optional-params).
     """
 
 @dataclass(kw_only=True)
@@ -540,8 +535,7 @@ class ThroughputConfigUpdate(_SerdeShape):
     Target throughput mode of the feature group. Throughput update is an
     asynchronous operation, and the outcome should be monitored by polling
     `LastUpdateStatus` field in `DescribeFeatureGroup` response. You cannot
-    update a feature group's throughput while another update is in
-    progress.
+    update a feature group's throughput while another update is in progress.
     """
     provisioned_read_capacity_units: int | None = ...
     """
@@ -563,8 +557,7 @@ class ThroughputConfigUpdateDict(TypedDict, total=False):
     Target throughput mode of the feature group. Throughput update is an
     asynchronous operation, and the outcome should be monitored by polling
     `LastUpdateStatus` field in `DescribeFeatureGroup` response. You cannot
-    update a feature group's throughput while another update is in
-    progress.
+    update a feature group's throughput while another update is in progress.
     """
     provisioned_read_capacity_units: int | None
     """
@@ -664,7 +657,8 @@ class TimeSeriesForecastingJobConfig(_SerdeShape):
     `text`, and `datetime`.
 
     Note:
-        These column keys must not include any column set in `TimeSeriesConfig`.
+        These column keys must not include any column set in
+        `TimeSeriesConfig`.
     """
     completion_criteria: AutoMLJobCompletionCriteria | None = ...
     """
@@ -684,15 +678,10 @@ class TimeSeriesForecastingJobConfig(_SerdeShape):
     The valid values for each frequency are the following:
 
     - Minute - 1-59
-
     - Hour - 1-23
-
     - Day - 1-6
-
     - Week - 1-4
-
     - Month - 1-11
-
     - Year - 1
     """
     forecast_horizon: int | None = ...
@@ -754,7 +743,8 @@ class TimeSeriesForecastingJobConfigDict(TypedDict, total=False):
     `text`, and `datetime`.
 
     Note:
-        These column keys must not include any column set in `TimeSeriesConfig`.
+        These column keys must not include any column set in
+        `TimeSeriesConfig`.
     """
     completion_criteria: (
         AutoMLJobCompletionCriteria | AutoMLJobCompletionCriteriaDict | None
@@ -776,15 +766,10 @@ class TimeSeriesForecastingJobConfigDict(TypedDict, total=False):
     The valid values for each frequency are the following:
 
     - Minute - 1-59
-
     - Hour - 1-23
-
     - Day - 1-6
-
     - Week - 1-4
-
     - Month - 1-11
-
     - Year - 1
     """
     forecast_horizon: int | None
@@ -884,17 +869,14 @@ class TimeSeriesTransformations(_SerdeShape):
     The supported filling methods and their corresponding options are:
 
     - `frontfill`: `none` (Supported only for target column)
-
     - `middlefill`: `zero`, `value`, `median`, `mean`, `min`, `max`
-
     - `backfill`: `zero`, `value`, `median`, `mean`, `min`, `max`
-
     - `futurefill`: `zero`, `value`, `median`, `mean`, `min`, `max`
 
     To set a filling method to a specific value, set the fill parameter to
     the chosen filling method value (for example `"backfill" : "value"`),
     and define the filling value in an additional parameter prefixed with
-    \"_value\". For example, to set `backfill` to a value of `2`, you must
+    "_value". For example, to set `backfill` to a value of `2`, you must
     include two parameters: `"backfill": "value"` and
     `"backfill_value":"2"`.
     """
@@ -922,17 +904,14 @@ class TimeSeriesTransformationsDict(TypedDict, total=False):
     The supported filling methods and their corresponding options are:
 
     - `frontfill`: `none` (Supported only for target column)
-
     - `middlefill`: `zero`, `value`, `median`, `mean`, `min`, `max`
-
     - `backfill`: `zero`, `value`, `median`, `mean`, `min`, `max`
-
     - `futurefill`: `zero`, `value`, `median`, `mean`, `min`, `max`
 
     To set a filling method to a specific value, set the fill parameter to
     the chosen filling method value (for example `"backfill" : "value"`),
     and define the filling value in an additional parameter prefixed with
-    \"_value\". For example, to set `backfill` to a value of `2`, you must
+    "_value". For example, to set `backfill` to a value of `2`, you must
     include two parameters: `"backfill": "value"` and
     `"backfill_value":"2"`.
     """
@@ -971,7 +950,6 @@ class TotalHits(_SerdeShape):
     total number of matching results. Possible values are:
 
     - `EqualTo`: The `Value` is the exact count of matching results.
-
     - `GreaterThanOrEqualTo`: The `Value` is a lower bound of the actual
       count of matching results.
     """
@@ -984,8 +962,8 @@ class TracingConfig(_SerdeShape):
     CloudWatch Logs log group
     `/aws/sagemaker/Endpoints/<endpoint-name>/traces`.
 
-    You can't enable tracing together with data capture (`EnableCapture`
-    set to `True` in `DataCaptureConfig`), with serverless variants, or with
+    You can't enable tracing together with data capture (`EnableCapture` set
+    to `True` in `DataCaptureConfig`), with serverless variants, or with
     multi-model endpoints.
     """
 
@@ -1016,13 +994,10 @@ class TracingConfig(_SerdeShape):
     The `KmsKeyId` can be any of the following formats, in the endpoint's
     Region:
 
-    - Key ID -- the unique identifier of the key
-
-    - Key ARN -- the Amazon Resource Name (ARN) of the key
-
-    - Alias name -- an alias for the key, starting with `alias/`
-
-    - Alias ARN -- the ARN of the alias
+    - Key ID – the unique identifier of the key
+    - Key ARN – the Amazon Resource Name (ARN) of the key
+    - Alias name – an alias for the key, starting with `alias/`
+    - Alias ARN – the ARN of the alias
     """
 
 class TracingConfigDict(TypedDict, total=False):
@@ -1055,13 +1030,10 @@ class TracingConfigDict(TypedDict, total=False):
     The `KmsKeyId` can be any of the following formats, in the endpoint's
     Region:
 
-    - Key ID -- the unique identifier of the key
-
-    - Key ARN -- the Amazon Resource Name (ARN) of the key
-
-    - Alias name -- an alias for the key, starting with `alias/`
-
-    - Alias ARN -- the ARN of the alias
+    - Key ID – the unique identifier of the key
+    - Key ARN – the Amazon Resource Name (ARN) of the key
+    - Alias name – an alias for the key, starting with `alias/`
+    - Alias ARN – the ARN of the alias
     """
 
 class TrackingServerMaintenanceStatus(UnknownEnumMixin, StrEnum):
@@ -1146,11 +1118,9 @@ class TrafficRoutingConfig(_SerdeShape):
 
     - `ALL_AT_ONCE`: Endpoint traffic shifts to the new fleet in a single
       step.
-
     - `CANARY`: Endpoint traffic shifts to the new fleet in two steps. The
       first step is the canary, which is a small portion of the traffic. The
       second step is the remainder of the traffic.
-
     - `LINEAR`: Endpoint traffic shifts to the new fleet in n steps of a
       configurable size.
     """
@@ -1180,11 +1150,9 @@ class TrafficRoutingConfigDict(TypedDict, total=False):
 
     - `ALL_AT_ONCE`: Endpoint traffic shifts to the new fleet in a single
       step.
-
     - `CANARY`: Endpoint traffic shifts to the new fleet in two steps. The
       first step is the canary, which is a small portion of the traffic. The
       second step is the remainder of the traffic.
-
     - `LINEAR`: Endpoint traffic shifts to the new fleet in n steps of a
       configurable size.
     """
@@ -1552,15 +1520,11 @@ class TrainingJob(_SerdeShape):
     Training job statuses are:
 
     - `InProgress` - The training is in progress.
-
     - `Completed` - The training job has completed.
-
     - `Failed` - The training job has failed. To see the reason for the
       failure, see the `FailureReason` field in the response to a
       `DescribeTrainingJobResponse` call.
-
     - `Stopping` - The training job is stopping.
-
     - `Stopped` - The training job has stopped.
 
     For more detailed information, see `SecondaryStatus`.
@@ -1578,13 +1542,10 @@ class TrainingJob(_SerdeShape):
     InProgress
 
     :   - `Starting` - Starting the training job.
-
         - `Downloading` - An optional stage for algorithms that support
           `File` training input mode. It indicates that data is being
           downloaded to the ML storage volumes.
-
         - `Training` - Training is in progress.
-
         - `Uploading` - Training is complete and the model artifacts are
           being uploaded to the S3 location.
 
@@ -1602,7 +1563,6 @@ class TrainingJob(_SerdeShape):
 
     :   - `MaxRuntimeExceeded` - The job stopped because it exceeded the
           maximum allowed runtime.
-
         - `Stopped` - The training job has stopped.
 
     Stopping
@@ -1615,9 +1575,7 @@ class TrainingJob(_SerdeShape):
     We no longer support the following secondary statuses:
 
     - `LaunchingMLInstances`
-
     - `PreparingTrainingStack`
-
     - `DownloadingTrainingImage`
     """
     failure_reason: str | None = ...
@@ -1752,11 +1710,12 @@ class TrainingJob(_SerdeShape):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
     debug_rule_configurations: list[DebugRuleConfiguration] | None = ...
     """Information about the debug rule configuration."""
@@ -2033,7 +1992,7 @@ class TrainingJobSummary(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
 @dataclass(kw_only=True)
@@ -2076,9 +2035,8 @@ class TrainingPlanExtension(_SerdeShape):
 class TrainingPlanExtensionOffering(_SerdeShape):
     """
     Details about an available extension offering for a training plan. Use
-    the offering ID with the
-    ` `[`ExtendTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ExtendTrainingPlan.html)` `
-    API to extend a training plan.
+    the offering ID with the ` ExtendTrainingPlan ` API to extend a training
+    plan.
     """
 
     training_plan_extension_offering_id: str | None = ...
@@ -2103,7 +2061,7 @@ class TrainingPlanFilter(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
     name: str | None = ...
@@ -2129,7 +2087,7 @@ class TrainingPlanOffering(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
     training_plan_offering_id: str | None = ...
@@ -2145,13 +2103,10 @@ class TrainingPlanOffering(_SerdeShape):
 
     - SageMaker training jobs use the capacity to schedule and run training
       jobs.
-
     - HyperPod clusters use the capacity to provide compute resources to a
       cluster's instance group.
-
     - SageMaker endpoints use the capacity to provide compute resources for
       model deployment.
-
     - Studio apps use the capacity to launch JupyterLab and Code Editor
       apps.
     """
@@ -2215,7 +2170,7 @@ class TrainingPlanSummary(_SerdeShape):
 
     For more information about how to reserve GPU capacity for your
     SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see
-    ` `[`CreateTrainingPlan`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html)` `.
+    ` CreateTrainingPlan `.
     """
 
     training_plan_arn: str | None = ...
@@ -2227,8 +2182,7 @@ class TrainingPlanSummary(_SerdeShape):
     The current status of the training plan (e.g., Pending, Active,
     Expired). To see the complete list of status values available for a
     training plan, refer to the `Status` attribute within the
-    ` `[`TrainingPlanSummary`](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_TrainingPlanSummary.html)` `
-    object.
+    ` TrainingPlanSummary ` object.
     """
     status_message: str | None = ...
     """
@@ -2272,13 +2226,10 @@ class TrainingPlanSummary(_SerdeShape):
 
     - SageMaker training jobs use the capacity to schedule and run training
       jobs.
-
     - HyperPod clusters use the capacity to provide compute resources to a
       cluster's instance group.
-
     - SageMaker endpoints use the capacity to provide compute resources for
       model deployment.
-
     - Studio apps use the capacity to launch JupyterLab and Code Editor
       apps.
 
@@ -2640,7 +2591,6 @@ class TransformInput(_SerdeShape):
     record formats are:
 
     - RecordIO
-
     - TFRecord
 
     When splitting is enabled, the size of a mini-batch depends on the
@@ -2651,18 +2601,18 @@ class TransformInput(_SerdeShape):
     SageMaker sends individual records in each request.
 
     Note:
-        Some data formats represent a record as a binary payload wrapped with
-        extra padding bytes. When splitting is applied to a binary data format,
-        padding is removed if the value of `BatchStrategy` is set to
-        `SingleRecord`. Padding is not removed if the value of `BatchStrategy`
-        is set to `MultiRecord`.
+        Some data formats represent a record as a binary payload wrapped
+        with extra padding bytes. When splitting is applied to a binary data
+        format, padding is removed if the value of `BatchStrategy` is set to
+        `SingleRecord`. Padding is not removed if the value of
+        `BatchStrategy` is set to `MultiRecord`.
 
         For more information about `RecordIO`, see [Create a Dataset Using
         RecordIO](https://mxnet.apache.org/api/faq/recordio) in the MXNet
         documentation. For more information about `TFRecord`, see [Consuming
         TFRecord
-        data](https://www.tensorflow.org/guide/data#consuming_tfrecord_data) in
-        the TensorFlow documentation.
+        data](https://www.tensorflow.org/guide/data#consuming_tfrecord_data)
+        in the TensorFlow documentation.
     """
 
 class TransformInputDict(TypedDict, total=False):
@@ -2699,7 +2649,6 @@ class TransformInputDict(TypedDict, total=False):
     record formats are:
 
     - RecordIO
-
     - TFRecord
 
     When splitting is enabled, the size of a mini-batch depends on the
@@ -2710,18 +2659,18 @@ class TransformInputDict(TypedDict, total=False):
     SageMaker sends individual records in each request.
 
     Note:
-        Some data formats represent a record as a binary payload wrapped with
-        extra padding bytes. When splitting is applied to a binary data format,
-        padding is removed if the value of `BatchStrategy` is set to
-        `SingleRecord`. Padding is not removed if the value of `BatchStrategy`
-        is set to `MultiRecord`.
+        Some data formats represent a record as a binary payload wrapped
+        with extra padding bytes. When splitting is applied to a binary data
+        format, padding is removed if the value of `BatchStrategy` is set to
+        `SingleRecord`. Padding is not removed if the value of
+        `BatchStrategy` is set to `MultiRecord`.
 
         For more information about `RecordIO`, see [Create a Dataset Using
         RecordIO](https://mxnet.apache.org/api/faq/recordio) in the MXNet
         documentation. For more information about `TFRecord`, see [Consuming
         TFRecord
-        data](https://www.tensorflow.org/guide/data#consuming_tfrecord_data) in
-        the TensorFlow documentation.
+        data](https://www.tensorflow.org/guide/data#consuming_tfrecord_data)
+        in the TensorFlow documentation.
     """
 
 class TransformInstanceType(UnknownEnumMixin, StrEnum):
@@ -2861,15 +2810,11 @@ class TransformJob(_SerdeShape):
     Transform job statuses are:
 
     - `InProgress` - The job is in progress.
-
     - `Completed` - The job has completed.
-
     - `Failed` - The transform job has failed. To see the reason for the
       failure, see the `FailureReason` field in the response to a
       `DescribeTransformJob` call.
-
     - `Stopping` - The transform job is stopping.
-
     - `Stopped` - The transform job has stopped.
     """
     failure_reason: str | None = ...
@@ -2974,11 +2919,12 @@ class TransformJob(_SerdeShape):
     Associates a SageMaker job as a trial component with an experiment and
     trial. Specified when you call the following APIs:
 
-    - [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-
-    - [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-
-    - [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
     """
     tags: list[Tag] | None = ...
     """A list of tags associated with the transform job."""
@@ -3129,13 +3075,13 @@ class TransformOutput(_SerdeShape):
     `s3://bucket-name/input-name-prefix/dataset01/data.csv`, batch transform
     stores the transformed data at
     `s3://bucket-name/output-name-prefix/input-name-prefix/data.csv.out`.
-    Batch transform doesn't upload partially processed objects. For an
-    input S3 object that contains multiple records, it creates an .`out`
-    file only if the transform job succeeds on the entire file. When the
-    input contains multiple S3 objects, the batch transform job processes
-    the listed S3 objects and uploads only the output for successfully
-    processed objects. If any object fails in the transform job batch
-    transform marks the job as failed to prompt investigation.
+    Batch transform doesn't upload partially processed objects. For an input
+    S3 object that contains multiple records, it creates an .`out` file only
+    if the transform job succeeds on the entire file. When the input
+    contains multiple S3 objects, the batch transform job processes the
+    listed S3 objects and uploads only the output for successfully processed
+    objects. If any object fails in the transform job batch transform marks
+    the job as failed to prompt investigation.
     """
     accept: str | None = ...
     """
@@ -3157,18 +3103,15 @@ class TransformOutput(_SerdeShape):
     following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
 
-    If you don't provide a KMS key ID, Amazon SageMaker uses the default
-    KMS key for Amazon S3 for your role's account. For more information,
-    see [KMS-Managed Encryption
+    If you don't provide a KMS key ID, Amazon SageMaker uses the default KMS
+    key for Amazon S3 for your role's account. For more information, see
+    [KMS-Managed Encryption
     Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingKMSEncryption.html)
     in the *Amazon Simple Storage Service Developer Guide.*
 
@@ -3196,13 +3139,13 @@ class TransformOutputDict(TypedDict, total=False):
     `s3://bucket-name/input-name-prefix/dataset01/data.csv`, batch transform
     stores the transformed data at
     `s3://bucket-name/output-name-prefix/input-name-prefix/data.csv.out`.
-    Batch transform doesn't upload partially processed objects. For an
-    input S3 object that contains multiple records, it creates an .`out`
-    file only if the transform job succeeds on the entire file. When the
-    input contains multiple S3 objects, the batch transform job processes
-    the listed S3 objects and uploads only the output for successfully
-    processed objects. If any object fails in the transform job batch
-    transform marks the job as failed to prompt investigation.
+    Batch transform doesn't upload partially processed objects. For an input
+    S3 object that contains multiple records, it creates an .`out` file only
+    if the transform job succeeds on the entire file. When the input
+    contains multiple S3 objects, the batch transform job processes the
+    listed S3 objects and uploads only the output for successfully processed
+    objects. If any object fails in the transform job batch transform marks
+    the job as failed to prompt investigation.
     """
     accept: str | None
     """
@@ -3224,18 +3167,15 @@ class TransformOutputDict(TypedDict, total=False):
     following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
 
-    If you don't provide a KMS key ID, Amazon SageMaker uses the default
-    KMS key for Amazon S3 for your role's account. For more information,
-    see [KMS-Managed Encryption
+    If you don't provide a KMS key ID, Amazon SageMaker uses the default KMS
+    key for Amazon S3 for your role's account. For more information, see
+    [KMS-Managed Encryption
     Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingKMSEncryption.html)
     in the *Amazon Simple Storage Service Developer Guide.*
 
@@ -3275,28 +3215,25 @@ class TransformResources(_SerdeShape):
     transform job.
 
     Note:
-        Certain Nitro-based instances include local storage, dependent on the
-        instance type. Local storage volumes are encrypted using a hardware
-        module on the instance. You can't request a `VolumeKmsKeyId` when using
-        an instance type with local storage.
+        Certain Nitro-based instances include local storage, dependent on
+        the instance type. Local storage volumes are encrypted using a
+        hardware module on the instance. You can't request a
+        `VolumeKmsKeyId` when using an instance type with local storage.
 
-        For a list of instance types that support local instance storage, see
-        [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+        For a list of instance types that support local instance storage,
+        see [Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
 
-        For more information about local instance storage encryption, see [SSD
-        Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
+        For more information about local instance storage encryption, see
+        [SSD Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
 
     The `VolumeKmsKeyId` can be any of the following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
     """
@@ -3309,13 +3246,11 @@ class TransformResources(_SerdeShape):
     al2-ami-sagemaker-batch-gpu-470
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 470
 
     al2-ami-sagemaker-batch-gpu-535
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 535
     """
 
@@ -3342,28 +3277,25 @@ class TransformResourcesDict(TypedDict, total=False):
     transform job.
 
     Note:
-        Certain Nitro-based instances include local storage, dependent on the
-        instance type. Local storage volumes are encrypted using a hardware
-        module on the instance. You can't request a `VolumeKmsKeyId` when using
-        an instance type with local storage.
+        Certain Nitro-based instances include local storage, dependent on
+        the instance type. Local storage volumes are encrypted using a
+        hardware module on the instance. You can't request a
+        `VolumeKmsKeyId` when using an instance type with local storage.
 
-        For a list of instance types that support local instance storage, see
-        [Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
+        For a list of instance types that support local instance storage,
+        see [Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).
 
-        For more information about local instance storage encryption, see [SSD
-        Instance Store
-        Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
+        For more information about local instance storage encryption, see
+        [SSD Instance Store
+    Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).
 
     The `VolumeKmsKeyId` can be any of the following formats:
 
     - Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`
-
     - Key ARN:
-      `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
-
+    `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
     - Alias name: `alias/ExampleAlias`
-
     - Alias name ARN:
       `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias`
     """
@@ -3376,13 +3308,11 @@ class TransformResourcesDict(TypedDict, total=False):
     al2-ami-sagemaker-batch-gpu-470
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 470
 
     al2-ami-sagemaker-batch-gpu-535
 
     :   - Accelerator: GPU
-
         - NVIDIA driver version: 535
     """
 
@@ -3790,10 +3720,7 @@ class TrialComponentSourceDetail(_SerdeShape):
     source_arn: str | None = ...
     """The Amazon Resource Name (ARN) of the source."""
     training_job: TrainingJob | None = ...
-    """
-    Information about a training job that's the source of a trial
-    component.
-    """
+    """Information about a training job that's the source of a trial component."""
     processing_job: ProcessingJob | None = ...
     """
     Information about a processing job that's the source of a trial
@@ -3850,9 +3777,7 @@ class TrialComponentSummary(_SerdeShape):
     The status of the component. States include:
 
     - InProgress
-
     - Completed
-
     - Failed
     """
     start_time: datetime | None = ...
@@ -3922,7 +3847,6 @@ class TrustedIdentityPropagationSettings(_SerdeShape):
 
     - User identities from IAM Identity Center are propagated through the
       application to TIP enabled Amazon Web Services services.
-
     - New applications or existing applications that are automatically
       patched, will use the domain level configuration.
     """
@@ -3941,7 +3865,6 @@ class TrustedIdentityPropagationSettingsDict(TypedDict, total=False):
 
     - User identities from IAM Identity Center are propagated through the
       application to TIP enabled Amazon Web Services services.
-
     - New applications or existing applications that are automatically
       patched, will use the domain level configuration.
     """
@@ -4070,29 +3993,34 @@ class UiConfig(_SerdeShape):
     Use this `HumanTaskUiArn` for 3D point cloud object detection and 3D
     point cloud object detection adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudObjectDetection`
+    -
+    `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudObjectDetection`
 
     Use this `HumanTaskUiArn` for 3D point cloud object tracking and 3D
     point cloud object tracking adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudObjectTracking`
+    -
+    `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudObjectTracking`
 
     Use this `HumanTaskUiArn` for 3D point cloud semantic segmentation and
     3D point cloud semantic segmentation adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudSemanticSegmentation`
+    -
+    `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudSemanticSegmentation`
 
     **Video Frame HumanTaskUiArns**
 
     Use this `HumanTaskUiArn` for video frame object detection and video
     frame object detection adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:region:394669845002:human-task-ui/VideoObjectDetection`
+    -
+    `arn:aws:sagemaker:region:394669845002:human-task-ui/VideoObjectDetection`
 
     Use this `HumanTaskUiArn` for video frame object tracking and video
     frame object tracking adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/VideoObjectTracking`
+    -
+    `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/VideoObjectTracking`
     """
 
 class UiConfigDict(TypedDict, total=False):
@@ -4131,29 +4059,34 @@ class UiConfigDict(TypedDict, total=False):
     Use this `HumanTaskUiArn` for 3D point cloud object detection and 3D
     point cloud object detection adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudObjectDetection`
+    -
+    `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudObjectDetection`
 
     Use this `HumanTaskUiArn` for 3D point cloud object tracking and 3D
     point cloud object tracking adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudObjectTracking`
+    -
+    `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudObjectTracking`
 
     Use this `HumanTaskUiArn` for 3D point cloud semantic segmentation and
     3D point cloud semantic segmentation adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudSemanticSegmentation`
+    -
+    `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/PointCloudSemanticSegmentation`
 
     **Video Frame HumanTaskUiArns**
 
     Use this `HumanTaskUiArn` for video frame object detection and video
     frame object detection adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:region:394669845002:human-task-ui/VideoObjectDetection`
+    -
+    `arn:aws:sagemaker:region:394669845002:human-task-ui/VideoObjectDetection`
 
     Use this `HumanTaskUiArn` for video frame object tracking and video
     frame object tracking adjustment labeling jobs.
 
-    - `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/VideoObjectTracking`
+    -
+    `arn:aws:sagemaker:aws-region:394669845002:human-task-ui/VideoObjectTracking`
     """
 
 @dataclass(kw_only=True)
@@ -4276,8 +4209,8 @@ class UnifiedStudioSettings(_SerdeShape):
     domain_account_id: str | None = ...
     """
     The ID of the Amazon Web Services account that has the Amazon SageMaker
-    Unified Studio domain. The default value, if you don't specify an ID,
-    is the ID of the account that has the Amazon SageMaker AI domain.
+    Unified Studio domain. The default value, if you don't specify an ID, is
+    the ID of the account that has the Amazon SageMaker AI domain.
     """
     domain_region: str | None = ...
     """
@@ -4336,8 +4269,8 @@ class UnifiedStudioSettingsDict(TypedDict, total=False):
     domain_account_id: str | None
     """
     The ID of the Amazon Web Services account that has the Amazon SageMaker
-    Unified Studio domain. The default value, if you don't specify an ID,
-    is the ID of the account that has the Amazon SageMaker AI domain.
+    Unified Studio domain. The default value, if you don't specify an ID, is
+    the ID of the account that has the Amazon SageMaker AI domain.
     """
     domain_region: str | None
     """
@@ -4789,19 +4722,15 @@ class UpdateClusterSoftwareInput(_SerdeShape):
     using one of the following options:
 
     - `HyperPodPublicAmiId`: Use a HyperPod public AMI
-
     - `CustomAmiId`: Use your custom AMI
-
     - `default`: Use the default latest system image
 
     If you choose to use a custom AMI (`CustomAmiId`), ensure it meets the
     following requirements:
 
     - Encryption: The custom AMI must be unencrypted.
-
     - Ownership: The custom AMI must be owned by the same Amazon Web
       Services account that is creating the HyperPod cluster.
-
     - Volume support: Only the primary AMI snapshot volume is supported;
       additional AMI volumes are not supported.
 
@@ -4837,19 +4766,15 @@ class UpdateClusterSoftwareInputDict(TypedDict, total=False):
     using one of the following options:
 
     - `HyperPodPublicAmiId`: Use a HyperPod public AMI
-
     - `CustomAmiId`: Use your custom AMI
-
     - `default`: Use the default latest system image
 
     If you choose to use a custom AMI (`CustomAmiId`), ensure it meets the
     following requirements:
 
     - Encryption: The custom AMI must be unencrypted.
-
     - Ownership: The custom AMI must be owned by the same Amazon Web
       Services account that is creating the HyperPod cluster.
-
     - Volume support: Only the primary AMI snapshot volume is supported;
       additional AMI volumes are not supported.
 
@@ -4918,7 +4843,7 @@ class UpdateCodeRepositoryInput(_SerdeShape):
     secret must have a staging label of `AWSCURRENT` and must be in the
     following format:
 
-    `{"username": `*`UserName`*`, "password": `*`Password`*`}`
+    `{"username": UserName, "password": Password}`
     """
 
 class UpdateCodeRepositoryInputDict(TypedDict, total=False):
@@ -4934,7 +4859,7 @@ class UpdateCodeRepositoryInputDict(TypedDict, total=False):
     secret must have a staging label of `AWSCURRENT` and must be in the
     following format:
 
-    `{"username": `*`UserName`*`, "password": `*`Password`*`}`
+    `{"username": UserName, "password": Password}`
     """
 
 @dataclass(kw_only=True)
@@ -5071,10 +4996,10 @@ class UpdateDeviceFleetInput(_SerdeShape):
     """
     Whether to create an Amazon Web Services IoT Role Alias during device
     fleet creation. The name of the role alias generated will match this
-    pattern: \"SageMakerEdge-{DeviceFleetName}\".
+    pattern: "SageMakerEdge-{DeviceFleetName}".
 
-    For example, if your device fleet is called \"demo-fleet\", the name of
-    the role alias will be \"SageMakerEdge-demo-fleet\".
+    For example, if your device fleet is called "demo-fleet", the name of
+    the role alias will be "SageMakerEdge-demo-fleet".
     """
 
 class UpdateDeviceFleetInputDict(TypedDict, total=False):
@@ -5092,10 +5017,10 @@ class UpdateDeviceFleetInputDict(TypedDict, total=False):
     """
     Whether to create an Amazon Web Services IoT Role Alias during device
     fleet creation. The name of the role alias generated will match this
-    pattern: \"SageMakerEdge-{DeviceFleetName}\".
+    pattern: "SageMakerEdge-{DeviceFleetName}".
 
-    For example, if your device fleet is called \"demo-fleet\", the name of
-    the role alias will be \"SageMakerEdge-demo-fleet\".
+    For example, if your device fleet is called "demo-fleet", the name of
+    the role alias will be "SageMakerEdge-demo-fleet".
     """
 
 @dataclass(kw_only=True)
@@ -5173,7 +5098,6 @@ class UpdateDomainInput(_SerdeShape):
 
     - `PublicInternetOnly` - Non-EFS traffic is through a VPC managed by
       Amazon SageMaker AI, which allows direct internet access.
-
     - `VpcOnly` - All Studio traffic is through the specified VPC and
       subnets.
 
@@ -5241,7 +5165,6 @@ class UpdateDomainInputDict(TypedDict, total=False):
 
     - `PublicInternetOnly` - Non-EFS traffic is through a VPC managed by
       Amazon SageMaker AI, which allows direct internet access.
-
     - `VpcOnly` - All Studio traffic is through the specified VPC and
       subnets.
 
@@ -5425,8 +5348,7 @@ class UpdateExperimentInput(_SerdeShape):
     display_name: str | None = ...
     """
     The name of the experiment as displayed. The name doesn't need to be
-    unique. If `DisplayName` isn't specified, `ExperimentName` is
-    displayed.
+    unique. If `DisplayName` isn't specified, `ExperimentName` is displayed.
     """
     description: str | None = ...
     """The description of the experiment."""
@@ -5439,8 +5361,7 @@ class UpdateExperimentInputDict(TypedDict, total=False):
     display_name: str | None
     """
     The name of the experiment as displayed. The name doesn't need to be
-    unique. If `DisplayName` isn't specified, `ExperimentName` is
-    displayed.
+    unique. If `DisplayName` isn't specified, `ExperimentName` is displayed.
     """
     description: str | None
     """The description of the experiment."""
@@ -5899,13 +5820,10 @@ class UpdateImageVersionInput(_SerdeShape):
 
     - `NOT_PROVIDED`: The maintainers did not provide a status for image
       version stability.
-
     - `STABLE`: The image version is stable.
-
     - `TO_BE_ARCHIVED`: The image version is set to be archived. Custom
       image versions that are set to be archived are automatically archived
       after three months.
-
     - `ARCHIVED`: The image version is archived. Archived image versions are
       not searchable and are no longer actively supported.
     """
@@ -5915,10 +5833,8 @@ class UpdateImageVersionInput(_SerdeShape):
 
     - `TRAINING`: The image version is compatible with SageMaker AI training
       jobs.
-
     - `INFERENCE`: The image version is compatible with SageMaker AI
       inference jobs.
-
     - `NOTEBOOK_KERNEL`: The image version is compatible with SageMaker AI
       notebook kernels.
     """
@@ -5931,7 +5847,6 @@ class UpdateImageVersionInput(_SerdeShape):
     Indicates CPU or GPU compatibility.
 
     - `CPU`: The image version is compatible with CPU.
-
     - `GPU`: The image version is compatible with GPU.
     """
     horovod: bool | None = ...
@@ -5958,13 +5873,10 @@ class UpdateImageVersionInputDict(TypedDict, total=False):
 
     - `NOT_PROVIDED`: The maintainers did not provide a status for image
       version stability.
-
     - `STABLE`: The image version is stable.
-
     - `TO_BE_ARCHIVED`: The image version is set to be archived. Custom
       image versions that are set to be archived are automatically archived
       after three months.
-
     - `ARCHIVED`: The image version is archived. Archived image versions are
       not searchable and are no longer actively supported.
     """
@@ -5974,10 +5886,8 @@ class UpdateImageVersionInputDict(TypedDict, total=False):
 
     - `TRAINING`: The image version is compatible with SageMaker AI training
       jobs.
-
     - `INFERENCE`: The image version is compatible with SageMaker AI
       inference jobs.
-
     - `NOTEBOOK_KERNEL`: The image version is compatible with SageMaker AI
       notebook kernels.
     """
@@ -5990,7 +5900,6 @@ class UpdateImageVersionInputDict(TypedDict, total=False):
     Indicates CPU or GPU compatibility.
 
     - `CPU`: The image version is compatible with CPU.
-
     - `GPU`: The image version is compatible with GPU.
     """
     horovod: bool | None
@@ -6471,11 +6380,8 @@ class UpdateModelCardInput(_SerdeShape):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates should be made
       to the model card, but it can still be exported.
     """
@@ -6501,11 +6407,8 @@ class UpdateModelCardInputDict(TypedDict, total=False):
     review and approval.
 
     - `Draft`: The model card is a work in progress.
-
     - `PendingReview`: The model card is pending review.
-
     - `Approved`: The model card is approved.
-
     - `Archived`: The model card is archived. No more updates should be made
       to the model card, but it can still be exported.
     """
@@ -6534,7 +6437,6 @@ class UpdateModelMonitorConfigInput(_SerdeShape):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
     evaluation_config: EvaluationConfig | None = ...
@@ -6561,7 +6463,6 @@ class UpdateModelMonitorConfigInput(_SerdeShape):
 
     - `true` - Resume the configuration. The status becomes `Active`, and
       the configuration runs on its schedule.
-
     - `false` - Pause the configuration. The status becomes `Inactive`. The
       configuration keeps its schedule but doesn't run.
 
@@ -6588,7 +6489,6 @@ class UpdateModelMonitorConfigInputDict(TypedDict, total=False):
     configuration. Specify one of the following:
 
     - The name of the model monitor configuration.
-
     - The Amazon Resource Name (ARN) of the model monitor configuration.
     """
     evaluation_config: EvaluationConfig | EvaluationConfigDict | None
@@ -6615,7 +6515,6 @@ class UpdateModelMonitorConfigInputDict(TypedDict, total=False):
 
     - `true` - Resume the configuration. The status becomes `Active`, and
       the configuration runs on its schedule.
-
     - `false` - Pause the configuration. The status becomes `Inactive`. The
       configuration keeps its schedule but doesn't run.
 
@@ -6647,9 +6546,8 @@ class UpdateModelMonitorConfigOutput(_SerdeShape):
     status: str | None = ...
     """
     The status of the model monitor configuration after the update is
-    applied: `Active` if the configuration is enabled, or `Inactive` if
-    it's disabled. Use this field to confirm that a pause or resume took
-    effect.
+    applied: `Active` if the configuration is enabled, or `Inactive` if it's
+    disabled. Use this field to confirm that a pause or resume took effect.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -6696,10 +6594,8 @@ class UpdateModelPackageInput(_SerdeShape):
 
     - The Amazon ECR paths of containers that contain the inference code and
       model artifacts.
-
     - The instance types that the model package supports for transform jobs
       and real-time endpoints used for inference.
-
     - The input and output content formats that the model package supports
       for inference.
     """
@@ -6764,10 +6660,8 @@ class UpdateModelPackageInputDict(TypedDict, total=False):
 
     - The Amazon ECR paths of containers that contain the inference code and
       model artifacts.
-
     - The instance types that the model package supports for transform jobs
       and real-time endpoints used for inference.
-
     - The input and output content formats that the model package supports
       for inference.
     """
@@ -7021,8 +6915,8 @@ class UpdateNotebookInstanceInput(_SerdeShape):
 
     Note:
         If you set this to `Disabled`, users don't have root access on the
-        notebook instance, but lifecycle configuration scripts still run with
-        root permissions.
+        notebook instance, but lifecycle configuration scripts still run
+        with root permissions.
     """
     instance_metadata_service_configuration: (
         InstanceMetadataServiceConfiguration | None
@@ -7145,8 +7039,8 @@ class UpdateNotebookInstanceInputDict(TypedDict, total=False):
 
     Note:
         If you set this to `Disabled`, users don't have root access on the
-        notebook instance, but lifecycle configuration scripts still run with
-        root permissions.
+        notebook instance, but lifecycle configuration scripts still run
+        with root permissions.
     """
     instance_metadata_service_configuration: (
         InstanceMetadataServiceConfiguration
@@ -7249,7 +7143,6 @@ class UpdatePartnerAppInput(_SerdeShape):
 
     - `IAM`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM identity.
-
     - `IDC`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM Identity Center identity. Specify the Identity Center
       instance to use in `IdcConfig`.
@@ -7314,7 +7207,6 @@ class UpdatePartnerAppInputDict(TypedDict, total=False):
 
     - `IAM`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM identity.
-
     - `IDC`: Users access the SageMaker Partner AI App with their Amazon Web
       Services IAM Identity Center identity. Specify the Identity Center
       instance to use in `IdcConfig`.
@@ -8109,7 +8001,7 @@ class UpdateWorkteamInput(_SerdeShape):
     create a workforce. All of the `CognitoMemberDefinition` objects that
     make up the member definition must have the same `ClientId` and
     `UserPool` values. To add a Amazon Cognito user group to an existing
-    worker pool, see [Adding groups to a User Pool](). For more information
+    worker pool, see Adding groups to a User Pool. For more information
     about user pools, see [Amazon Cognito User
     Pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html).
 
@@ -8154,7 +8046,7 @@ class UpdateWorkteamInputDict(TypedDict, total=False):
     create a workforce. All of the `CognitoMemberDefinition` objects that
     make up the member definition must have the same `ClientId` and
     `UserPool` values. To add a Amazon Cognito user group to an existing
-    worker pool, see [Adding groups to a User Pool](). For more information
+    worker pool, see Adding groups to a User Pool. For more information
     about user pools, see [Amazon Cognito User
     Pools](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html).
 
@@ -8356,7 +8248,6 @@ class UserSettings(_SerdeShape):
 
     - `studio::`: Indicates that Studio is the default experience. This
       value can only be passed if `StudioWebPortal` is set to `ENABLED`.
-
     - `app:JupyterServer:`: Indicates that Studio Classic is the default
       experience.
     """
@@ -8496,7 +8387,6 @@ class UserSettingsDict(TypedDict, total=False):
 
     - `studio::`: Indicates that Studio is the default experience. This
       value can only be passed if `StudioWebPortal` is set to `ENABLED`.
-
     - `app:JupyterServer:`: Indicates that Studio Classic is the default
       experience.
     """
@@ -8566,12 +8456,10 @@ class VariantProperty(_SerdeShape):
 
     - `DesiredInstanceCount`: Overrides the existing variant instance counts
       using the `InitialInstanceCount` values in the `ProductionVariants` of
-      [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html).
-
+    [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html).
     - `DesiredWeight`: Overrides the existing variant weights using the
       `InitialVariantWeight` values in the `ProductionVariants` of
-      [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html).
-
+    [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html).
     - `DataCaptureConfig`: (Not currently supported.)
     """
 
@@ -8584,12 +8472,10 @@ class VariantPropertyDict(TypedDict, total=False):
 
     - `DesiredInstanceCount`: Overrides the existing variant instance counts
       using the `InitialInstanceCount` values in the `ProductionVariants` of
-      [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html).
-
+    [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html).
     - `DesiredWeight`: Overrides the existing variant weights using the
       `InitialVariantWeight` values in the `ProductionVariants` of
-      [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html).
-
+    [CreateEndpointConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html).
     - `DataCaptureConfig`: (Not currently supported.)
     """
 
@@ -8746,12 +8632,9 @@ class WarmPoolStatus(_SerdeShape):
     The status of the warm pool.
 
     - `InUse`: The warm pool is in use for the training job.
-
     - `Available`: The warm pool is available to reuse for a matching
       training job.
-
     - `Reused`: The warm pool moved to a matching training job for reuse.
-
     - `Terminated`: The warm pool is no longer available. Warm pools are
       unavailable if they are terminated by a user, terminated for a patch
       update, or terminated for exceeding the specified
