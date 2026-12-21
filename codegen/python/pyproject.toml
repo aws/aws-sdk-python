@@ -1,0 +1,22 @@
+[project]
+name = "aws-sdk-python-codegen"
+version = "0.0.0"
+description = "aws-sdk-python's integrations for the smithy-python Python generator"
+requires-python = ">=3.12"
+dependencies = ["smithy-python"]
+
+[project.entry-points."smithy_python.integrations"]
+package-files = "aws_sdk_python_codegen:PackageFilesIntegration"
+route53-ids = "aws_sdk_python_codegen:Route53IdPrefixIntegration"
+s3-bucket-label = "aws_sdk_python_codegen:S3BucketLabelIntegration"
+s3-control-account-id = "aws_sdk_python_codegen:S3ControlAccountIdIntegration"
+s3-head-not-found = "aws_sdk_python_codegen:S3HeadNotFoundIntegration"
+smoke-client = "aws_sdk_python_codegen:SmokeClientIntegration"
+sts-idp-communication-error = "aws_sdk_python_codegen:StsIdpCommunicationErrorIntegration"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aws_sdk_python_codegen"]

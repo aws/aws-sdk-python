@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Regenerate aws-sdk-python clients from service models via smithy-python codegen.
 
-Usage: python codegen/gen_client.py (--all | <name>...) [--pinned] [--batch-size N]
+Usage: python codegen/gen_client.py (--all | <name>...) [--pinned] [--jobs N]
+       python codegen/gen_client.py (--all | <name>...) --java [--pinned] [--batch-size N]
   <name> accepts dynamodb, aws_sdk_dynamodb, aws-sdk-dynamodb, or bedrock-runtime forms.
-  --pinned builds codegen from the smithy-python commit in codegen/smithy-python.toml;
-  without it, the codegen last published to the local Maven cache is used.
+  The Python generator runs one client per job, from the smithy-python checkout in
+  $SMITHY_PYTHON, or with --pinned from the commit in codegen/smithy-python.toml.
+  --java runs the Java generator instead, which no make target uses. With --pinned it
+  builds from the pinned commit; without it, from the local Maven cache.
 """
 
 import argparse
@@ -14,8 +17,10 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import tomllib
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -77,21 +82,29 @@ def main() -> None:
     group.add_argument("names", nargs="*", default=[])
     parser.add_argument("-b", "--batch-size", type=int, default=DEFAULT_BATCH_SIZE)
     parser.add_argument("--pinned", action="store_true")
+    parser.add_argument("--java", action="store_true")
+    parser.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 1)
     args = parser.parse_args()
     if args.batch_size < 1:
         sys.exit("--batch-size must be at least 1")
-
+    if args.jobs < 1:
+        sys.exit("--jobs must be at least 1")
     services = (
         load_services() if args.all else [_resolve_service(n) for n in args.names]
     )
     if not services:
         sys.exit("no clients selected")
 
-    if args.pinned:
+    if args.java and args.pinned:
         with _pinned_codegen(_pinned_commit()) as gradle_args:
             _generate(services, args.batch_size, gradle_args)
-    else:
+    elif args.java:
         _generate(services, args.batch_size, [])
+    elif args.pinned:
+        with _pinned_checkout(_pinned_commit()):
+            _generate_python(services, args.jobs)
+    else:
+        _generate_python(services, args.jobs)
 
 
 def _generate(services: list[Service], batch_size: int, gradle_args: list[str]) -> None:
@@ -100,6 +113,63 @@ def _generate(services: list[Service], batch_size: int, gradle_args: list[str]) 
         _build(batch, gradle_args)
         for service in batch:
             _install_client(service.slug)
+
+
+def _generate_python(services: list[Service], jobs: int) -> None:
+    started = time.monotonic()
+    # Running uv once up front syncs the checkout, so the workers don't race to.
+    subprocess.run(
+        [*_python_codegen(), "--version"], check=True, stdout=subprocess.DEVNULL
+    )
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        timings = list(pool.map(_generate_python_client, services))
+    for slug, seconds in sorted(timings, key=lambda t: t[1], reverse=True)[:5]:
+        print(f"slowest: {slug} {seconds:.1f}s")
+    print(f"generated {len(services)} client(s) in {time.monotonic() - started:.1f}s")
+
+
+def _generate_python_client(service: Service) -> tuple[str, float]:
+    started = time.monotonic()
+    output = CODEGEN_DIR / "build" / "python" / service.slug
+    shutil.rmtree(output, ignore_errors=True)
+    subprocess.run(
+        [
+            *_python_codegen(),
+            "generate",
+            "client",
+            "--service",
+            service.shape_id,
+            "--model",
+            str(service.model),
+            "--output",
+            str(output),
+            "--package",
+            _module(service.slug),
+            "--package-version",
+            _client_version(service.slug),
+        ],
+        check=True,
+    )
+    _install_client(service.slug, output)
+    return service.slug, time.monotonic() - started
+
+
+def _python_codegen() -> list[str]:
+    smithy_python = _smithy_python()
+    # CAUTION: the integrations depend on smithy-python, which uv would otherwise
+    # resolve from PyPI into the overlay, shadowing the checkout's generator.
+    return [
+        "uv",
+        "run",
+        "--project",
+        str(smithy_python),
+        "--frozen",
+        "--with-editable",
+        str(smithy_python / "packages" / "smithy-python"),
+        "--with-editable",
+        str(CODEGEN_DIR / "python"),
+        "smithy-python",
+    ]
 
 
 def _pinned_commit() -> str:
@@ -112,30 +182,11 @@ def _pinned_commit() -> str:
 
 @contextmanager
 def _pinned_codegen(commit: str) -> Iterator[list[str]]:
-    colocated = _smithy_python()
-    if not (colocated / ".git").exists():
-        sys.exit(f"no smithy-python checkout at {colocated}")
-    git = ["git", "-C", str(colocated)]
-    if subprocess.run([*git, "cat-file", "-e", f"{commit}^{{commit}}"]).returncode:
-        subprocess.run([*git, "fetch", "origin", commit], check=True)
-
-    worktree = PINNED_DIR / commit
-    subprocess.run([*git, "worktree", "prune"], check=True)
-    if worktree.exists():
-        subprocess.run(
-            [*git, "worktree", "remove", "--force", str(worktree)], check=True
-        )
-    subprocess.run(
-        [*git, "worktree", "add", "--detach", str(worktree), commit], check=True
-    )
-
     # Every develop commit carries the same nominal version, so a shared ~/.m2 is
     # last-publish-wins; a private repo guarantees the jars come from this commit.
     m2 = PINNED_DIR / "m2"
     gradle_args = [f"-Dmaven.repo.local={m2}"]
-    previous = os.environ.get("SMITHY_PYTHON")
-    os.environ["SMITHY_PYTHON"] = str(worktree)
-    try:
+    with _pinned_checkout(commit) as worktree:
         marker = m2 / "smithy-python-commit"
         if not (marker.exists() and marker.read_text() == commit):
             print(f"publishing smithy-python codegen at {commit}")
@@ -154,6 +205,31 @@ def _pinned_codegen(commit: str) -> Iterator[list[str]]:
             )
             marker.write_text(commit)
         yield gradle_args
+
+
+@contextmanager
+def _pinned_checkout(commit: str) -> Iterator[Path]:
+    colocated = _smithy_python()
+    if not (colocated / ".git").exists():
+        sys.exit(f"no smithy-python checkout at {colocated}")
+    git = ["git", "-C", str(colocated)]
+    if subprocess.run([*git, "cat-file", "-e", f"{commit}^{{commit}}"]).returncode:
+        subprocess.run([*git, "fetch", "origin", commit], check=True)
+
+    worktree = PINNED_DIR / commit
+    subprocess.run([*git, "worktree", "prune"], check=True)
+    if worktree.exists():
+        subprocess.run(
+            [*git, "worktree", "remove", "--force", str(worktree)], check=True
+        )
+    subprocess.run(
+        [*git, "worktree", "add", "--detach", str(worktree), commit], check=True
+    )
+
+    previous = os.environ.get("SMITHY_PYTHON")
+    os.environ["SMITHY_PYTHON"] = str(worktree)
+    try:
+        yield worktree
     finally:
         if previous is None:
             os.environ.pop("SMITHY_PYTHON")
@@ -267,9 +343,9 @@ def _build(services: list[Service], gradle_args: list[str]) -> None:
     )
 
 
-def _install_client(slug: str) -> None:
+def _install_client(slug: str, projection: Path | None = None) -> None:
     name = f"aws-sdk-{slug}"
-    projection = (
+    projection = projection or (
         CODEGEN_DIR
         / "build"
         / "smithyprojections"
