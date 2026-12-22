@@ -6,10 +6,12 @@
 
 # Docs build: generated projects and sites
 /build/docs/
+/build/verify-wheels/
 /site/
 
 # Virtual environments
 .venv
+.venv-project-checks
 .venv-verify
 venv
 
