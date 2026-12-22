@@ -38,6 +38,7 @@ awscrt = [
 test = [
     "pytest>=9.0.3,<10.0.0",
     "pytest-asyncio>=1.3.0,<2.0.0",
+    "pytest-xdist>=3.9.0,<4.0.0",
     "smithy-test~=0.8.0"
 ]
 
