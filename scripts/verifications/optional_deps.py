@@ -4,12 +4,12 @@
 """Ensures every module works, or fails clearly, when no optional dependencies are installed.
 
 Our venv always has every extra installed, so nothing here ever runs the way a
-customer's minimal install does. In a temporary venv holding every package but
-no extras, each shipped module is imported. A module that needs no extra must
-import. A module that needs one may fail, but only with an error that tells the
-customer which extra to install (smithy-core's ``MissingDependencyError``, or an
-``ImportError`` that names the extra); a bare ``No module named 'awscrt'`` leaves
-them guessing.
+customer's minimal install does. In a temporary venv holding every package's
+wheel but no extras, each shipped module is imported. A module that needs no
+extra must import. A module that needs one may fail, but only with an error
+that tells the customer which extra to install (smithy-core's
+``MissingDependencyError``, or an ``ImportError`` that names the extra); a bare
+``No module named 'awscrt'`` leaves them guessing.
 """
 
 import tempfile
@@ -18,10 +18,10 @@ from pathlib import Path
 from _common import (
     Finding,
     all_runtime_module_names,
+    built_wheels,
     import_to_dists,
     main,
     make_venv,
-    packages,
     probe,
     runtime_modules,
 )
@@ -33,8 +33,8 @@ def check() -> list[Finding]:
     mapping = import_to_dists()
     modules = {m.name: m for m in runtime_modules()}
     with tempfile.TemporaryDirectory(prefix="optional-deps-") as tmp:
-        editable = [arg for p in packages() for arg in ("-e", str(p.dir))]
-        python = make_venv(Path(tmp) / "venv", *editable)
+        # Wheels, as customers install them; editable installs add a path entry per package.
+        python = make_venv(Path(tmp) / "venv", *map(str, built_wheels()))
         reports = probe(all_runtime_module_names(), python)
     for name, report in sorted(reports.items()):
         if report["ok"]:

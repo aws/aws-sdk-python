@@ -1,0 +1,4 @@
+{
+  "type": "breaking",
+  "description": "`aws_sdk_ec2.models` no longer accepts lowercase spellings of model names. Import the name that starts with an uppercase letter, for example `Scope` instead of `scope`. This affects `scope`."
+}

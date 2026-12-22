@@ -5,7 +5,7 @@ PYTHON_VERSION := 3.12
 SMITHY_PYTHON ?= ../smithy-python
 
 .PHONY: docs docs-generate docs-serve docs-clean docs-install docs-lock venv gen clients fragments alignment-fragments what-will-release wwr wwr-json pypi-existence publish-codegen aio-check meta-package-check static-analysis test-unit test-functional test-integration test-smoke test-integration-record \
-	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv api-snapshot \
+	check-imports check-conventions check-api check-dependencies check-packaging check-import-stability verify-venv wheels import-probes api-snapshot \
 	canonical-imports dunder-all source-order dynamic-imports banned-imports docstrings declared-deps import-cycles \
 	dep-specifiers package-metadata package-metadata-fix version-consistency export-names exception-hierarchy secret-repr import-hygiene \
 	import-deprecations import-side-effects import-cost wheel-contents type-completeness optional-deps lowest-bounds
@@ -33,6 +33,8 @@ UV_RUN = uv run --python $(PYTHON_VERSION) $(SMITHY_RUNTIME_WITH) --project
 VERIFY_VENV := .venv-verify
 VERIFY_STAMP := $(VERIFY_VENV)/.installed
 VERIFY = $(VERIFY_VENV)/bin/python scripts/verifications
+# Wheels static-analysis builds once for every check that reads them.
+VERIFY_WHEELS_DIR := build/verify-wheels
 
 # Q Business is sunsetting; new application creation is unavailable.
 # Lex Runtime V2 builds a live bot in each run. The account quota allows 5
@@ -47,9 +49,10 @@ static-analysis:
 	$(MAKE) aio-check
 	$(MAKE) check-imports
 	$(MAKE) check-conventions
-	$(MAKE) check-api
-	$(MAKE) check-dependencies
-	$(MAKE) check-packaging
+	$(MAKE) wheels
+	VERIFY_WHEELS=$(abspath $(VERIFY_WHEELS_DIR)) $(MAKE) check-api
+	VERIFY_WHEELS=$(abspath $(VERIFY_WHEELS_DIR)) $(MAKE) check-dependencies
+	VERIFY_WHEELS=$(abspath $(VERIFY_WHEELS_DIR)) $(MAKE) check-packaging
 	$(MAKE) check-import-stability
 
 test-unit: ## Runs each package's unit tests and the release tooling's tests, so CI checks them without AWS calls.
@@ -225,9 +228,7 @@ check-packaging: ## Keeps what we publish to PyPI consistent across packages.
 	$(MAKE) wheel-contents
 
 check-import-stability: ## Keeps importing our packages cheap and free of side effects.
-	$(MAKE) import-hygiene
-	$(MAKE) import-deprecations
-	$(MAKE) import-side-effects
+	$(MAKE) import-probes
 	$(MAKE) import-cost
 
 $(VERIFY_STAMP): $(addsuffix /pyproject.toml,$(PROJECTS))
@@ -241,6 +242,10 @@ api-snapshot: $(VERIFY_STAMP) ## Records the public API surface and dual-mode mi
 	$(VERIFY_VENV)/bin/python scripts/api-snapshot/api_snapshot.py
 
 verify-venv: $(VERIFY_STAMP) ## Installs every client and package into the shared verification venv.
+
+wheels: $(VERIFY_STAMP) ## Builds a wheel of every package into build/verify-wheels.
+	rm -rf $(VERIFY_WHEELS_DIR)
+	$(VERIFY)/build_wheels.py $(VERIFY_WHEELS_DIR)
 
 canonical-imports: $(VERIFY_STAMP) ## Prevents re-export imports, which hide where symbols live and invite cycles.
 	$(VERIFY)/canonical_imports.py
@@ -286,6 +291,9 @@ exception-hierarchy: $(VERIFY_STAMP) ## Lets customers catch every SDK error wit
 
 secret-repr: $(VERIFY_STAMP) ## Keeps credentials out of logs and tracebacks.
 	$(VERIFY)/secret_repr.py
+
+import-probes: $(VERIFY_STAMP) ## Runs import-hygiene, import-deprecations and import-side-effects from one probe pass.
+	$(VERIFY)/import_probes.py
 
 import-hygiene: $(VERIFY_STAMP) ## Catches modules that only import after a sibling has warmed sys.modules.
 	$(VERIFY)/import_hygiene.py
