@@ -1,0 +1,4 @@
+{
+  "type": "breaking",
+  "description": "`aws_sdk_iam.models` no longer accepts lowercase spellings of model names. Import the name that starts with an uppercase letter, for example `AssertionEncryptionModeType` instead of `assertionEncryptionModeType`. This affects `assertionEncryptionModeType`, `assignmentStatusType`, `encodingType`, `globalEndpointTokenVersion`, `jobStatusType`, `managedByTypeType`, `parameterTypeType`, `permissionCheckResultType`, `permissionCheckStatusType`, `policyOwnerEntityType`, `policyScopeType`, `policyType`, `sortKeyType`, `stateType`, `statusType`, `summaryKeyType`, `summaryStateType`, `workloadIdentityOutboundSignerDeletionStatusType`, `workloadIdentityOutboundSignerStatusType`, `workloadIdentityOutboundSignerTypeType`, `workloadIdentityProviderSchemeType`, and `workloadIdentityProviderScopeType`."
+}

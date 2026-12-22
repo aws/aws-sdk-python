@@ -1,0 +1,4 @@
+{
+  "type": "breaking",
+  "description": "`aws_sdk_health.models` no longer accepts lowercase spellings of model names. Import the name that starts with an uppercase letter, for example `EntityStatusCode` instead of `entityStatusCode`. This affects `entityStatusCode`, `eventAggregateField`, `eventScopeCode`, `eventStatusCode`, and `eventTypeCategory`."
+}

@@ -1,0 +1,4 @@
+{
+  "type": "breaking",
+  "description": "`aws_sdk_customer_profiles.models` no longer accepts lowercase spellings of model names. Import the name that starts with an uppercase letter, for example `LogicalOperator` instead of `logicalOperator`. This affects `logicalOperator`."
+}

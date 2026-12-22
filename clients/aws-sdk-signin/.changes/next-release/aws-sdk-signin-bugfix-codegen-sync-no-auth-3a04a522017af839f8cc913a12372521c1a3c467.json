@@ -1,0 +1,4 @@
+{
+  "type": "bugfix",
+  "description": "Operations that the service model marks as not using SigV4 are no longer signed, so they work without AWS credentials. Previously the client signed them like every other operation and raised `IdentityChainError` when no credentials were configured. This affects `CreateOAuth2Token` and `CreateOAuth2TokenWithTokenExchange`."
+}
