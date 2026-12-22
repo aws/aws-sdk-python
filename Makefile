@@ -55,67 +55,77 @@ static-analysis:
 	VERIFY_WHEELS=$(abspath $(VERIFY_WHEELS_DIR)) $(MAKE) check-packaging
 	$(MAKE) check-import-stability
 
-test-unit:
-	@set -e; for p in $(PROJECTS); do \
-		[ -d $$p/tests/unit ] || continue; \
-		echo "== $$p"; \
-		$(UV_RUN) $$p --group test pytest $$p/tests/unit; \
-	done
-	uv run --no-project --python $(PYTHON_VERSION) --with pytest python -m pytest scripts/release/tests -q
+test-unit: ## Runs each package's unit tests and the release tooling's tests, so CI checks them without AWS calls.
+	$(call run_suite,test-unit,$(addprefix unit/,$(UNIT_PROJECTS) scripts/release),unit,$(TEST_JOBS))
 
-test-functional:
-	# Generated smoke tests call live services, so test-smoke runs them instead.
-	# pytest exits 5 when a generated protocol test file has no cases.
-	@set -e; for p in $(PROJECTS); do \
-		[ -n "$$(find $$p/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' -not -path '*/tests/smoke/*' 2>/dev/null)" ] || continue; \
-		echo "== $$p"; \
-		$(UV_RUN) $$p --group test pytest $$p/tests --ignore=$$p/tests/unit --ignore=$$p/tests/integration --ignore=$$p/tests/smoke || [ $$? -eq 5 ]; \
-	done
-
-# Each project tests its own service, so projects run at once. -k runs every project
-# even after one fails; make still exits non-zero if any failed.
-INTEGRATION_JOBS ?= 4
+# Each project runs in its own pytest process, several at a time. -k runs every
+# project even after one fails; make still exits non-zero if any failed.
+TEST_JOBS ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 # playback answers from committed recordings. Tests without recordings still call AWS.
 INTEGRATION_MODE ?= playback
+# Live suites slow enough to split across pytest-xdist workers within the client,
+# which declares pytest-xdist in its test group.
+INTEGRATION_WORKERS_clients/aws-sdk-s3 ?= 8
+TEST_RESULTS := build/test-results
+UNIT_PROJECTS := $(patsubst %/tests/unit,%,$(wildcard $(addsuffix /tests/unit,$(PROJECTS))))
+FUNCTIONAL_PROJECTS = $(foreach p,$(PROJECTS),$(if $(shell find $(p)/tests -name 'test_*.py' -not -path '*/tests/unit/*' -not -path '*/tests/integration/*' -not -path '*/tests/smoke/*' 2>/dev/null | head -1),$(p)))
 INTEGRATION_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/integration,%,$(wildcard $(addsuffix /tests/integration,$(PROJECTS)))))
 SMOKE_PROJECTS := $(filter-out $(INTEGRATION_SKIP),$(patsubst %/tests/smoke,%,$(wildcard $(addsuffix /tests/smoke,$(PROJECTS)))))
-# Keeps each project's output together; needs GNU make 4.0 or later.
+# Keeps each project's status line whole; needs GNU make 4.0 or later.
 OUTPUT_SYNC := $(if $(filter output-sync,$(.FEATURES)),--output-sync=target)
 
-test-integration: ## Runs the integration tests against their recordings, and live where a test can't be recorded, then test-smoke, so CI checks each client.
+# For target $(1), runs the per-project targets $(2) of suites $(3), $(4) at a time,
+# then prints the results under $(TEST_RESULTS) in project order.
+define run_suite
 	@start=$$(date +%s); \
-	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $(addprefix integration/,$(INTEGRATION_PROJECTS)); \
+	rm -rf $(addprefix $(TEST_RESULTS)/,$(3)); \
+	$(MAKE) --no-print-directory -k -j$(4) $(OUTPUT_SYNC) $(2); \
 	status=$$?; \
-	$(MAKE) --no-print-directory test-smoke || status=1; \
-	echo "== test-integration finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
+	echo "== $(1) results"; \
+	uv run --no-project --python $(PYTHON_VERSION) python scripts/test-results/report.py $(addprefix $(TEST_RESULTS)/,$(3)) || status=1; \
+	echo "== $(1) finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
 	exit $$status
+endef
+
+# Runs command $(1) for target $@, then $(2), writing the output to
+# $(TEST_RESULTS)/$@.log and the exit code and seconds to $@.exit.
+define run_project
+	@mkdir -p $(dir $(TEST_RESULTS)/$@); \
+	start=$$(date +%s); \
+	$(1) > $(TEST_RESULTS)/$@.log 2>&1; \
+	status=$$?; \
+	$(2) \
+	echo "$$status $$(( $$(date +%s) - start ))" > $(TEST_RESULTS)/$@.exit; \
+	echo "== $@ finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
+	exit $$status
+endef
+
+# Generated smoke tests call live services, so test-smoke runs them instead.
+test-functional: ## Runs each client's and package's functional tests against in-process fakes, so CI checks them without AWS calls.
+	$(call run_suite,test-functional,$(addprefix functional/,$(FUNCTIONAL_PROJECTS)),functional,$(TEST_JOBS))
+
+test-integration: ## Runs the integration tests against their recordings, and live where a test can't be recorded, together with the smoke tests, so CI checks each client.
+	$(call run_suite,test-integration,$(addprefix integration/,$(INTEGRATION_PROJECTS)) $(addprefix smoke/,$(SMOKE_PROJECTS)),integration smoke,$(TEST_JOBS))
 
 # Smoke tests can't be recorded, so they always call the live service.
 test-smoke: ## Runs the generated smoke tests against live services with your AWS credentials, to check that each client reaches its service.
-	@start=$$(date +%s); \
-	$(MAKE) --no-print-directory -k -j$(INTEGRATION_JOBS) $(OUTPUT_SYNC) $(addprefix smoke/,$(SMOKE_PROJECTS)); \
-	status=$$?; \
-	echo "== test-smoke finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
-	exit $$status
+	$(call run_suite,test-smoke,$(addprefix smoke/,$(SMOKE_PROJECTS)),smoke,$(TEST_JOBS))
+
+unit/scripts/release: FORCE
+	$(call run_project,uv run --no-project --python $(PYTHON_VERSION) --with pytest python -m pytest scripts/release/tests)
+
+unit/%: FORCE
+	$(call run_project,$(UV_RUN) $* --group test pytest $*/tests/unit)
+
+# pytest exits 5 when a generated protocol test file has no cases.
+functional/%: FORCE
+	$(call run_project,$(UV_RUN) $* --group test pytest $*/tests --ignore=$*/tests/unit --ignore=$*/tests/integration --ignore=$*/tests/smoke,[ $$status -eq 5 ] && status=0;)
 
 smoke/%: FORCE
-	@start=$$(date +%s); \
-	echo "== $*"; \
-	$(UV_RUN) $* --group test --all-extras pytest $*/tests/smoke --durations=5; \
-	status=$$?; \
-	echo "== $* finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
-	exit $$status
+	$(call run_project,$(UV_RUN) $* --group test --all-extras pytest $*/tests/smoke --durations=5)
 
 integration/%: FORCE
-	@start=$$(date +%s); \
-	echo "== $*"; \
-	SMITHY_PYTHON_TEST_MODE=$(INTEGRATION_MODE) $(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5; \
-	status=$$?; \
-	if [ "$(INTEGRATION_MODE)" = record ] && [ -d $*/tests/integration/recordings ]; then \
-		uvx ruff@$(RUFF_VERSION) format --quiet --config $*/pyproject.toml $*/tests/integration/recordings; \
-	fi; \
-	echo "== $* finished in $$(( $$(date +%s) - start ))s (exit $$status)"; \
-	exit $$status
+	$(call run_project,SMITHY_PYTHON_TEST_MODE=$(INTEGRATION_MODE) $(UV_RUN) $* --group test --all-extras pytest $*/tests/integration --durations=5 $(if $(INTEGRATION_WORKERS_$*),-n $(INTEGRATION_WORKERS_$*)),if [ "$(INTEGRATION_MODE)" = record ] && [ -d $*/tests/integration/recordings ]; then uvx ruff@$(RUFF_VERSION) format --quiet --config $*/pyproject.toml $*/tests/integration/recordings; fi;)
 
 test-integration-record: ## Runs the integration tests against live services with your AWS credentials and rewrites their recordings, formatted for commit, after writing or changing a test.
 	@$(MAKE) --no-print-directory test-integration INTEGRATION_MODE=record

@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Final
 
 from smithy_python import model as _model
-from smithy_python.dependencies import SMITHY_CORE, SMITHY_HTTP
+from smithy_python.dependencies import SMITHY_CORE, SMITHY_HTTP, Dependency
 from smithy_python.integrations import ClientMode, CodegenIntegration
 from smithy_python.symbols import TypeReference
 
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from smithy_python.clients import ClientPlan, OperationPlan
     from smithy_python.generation import ClientSettings, GenerationContext
 
-__all__ = ["S3HeadNotFoundIntegration"]
+__all__ = ["S3HeadNotFoundIntegration", "S3IntegrationTestWorkersIntegration"]
 
 
 class S3HeadNotFoundIntegration(CodegenIntegration):
@@ -80,11 +80,30 @@ class S3HeadNotFoundIntegration(CodegenIntegration):
                 writer.line("config.interceptors.append(", interceptor, "())")
 
 
+class S3IntegrationTestWorkersIntegration(CodegenIntegration):
+    """pytest-xdist for S3's live integration tests, which `make test-integration` splits across workers."""
+
+    def matches(self, service: _model.ServiceShape) -> bool:
+        trait = service.get_trait(_SERVICE)
+        return isinstance(trait, Mapping) and trait.get("sdkId") == "S3"
+
+    def write_files(
+        self,
+        context: GenerationContext[ClientSettings],
+        plan: ClientPlan,
+        modes: tuple[ClientMode, ClientMode],
+    ) -> None:
+        context.dependencies.add(_PYTEST_XDIST)
+
+
 def _module(package: str, mode: ClientMode) -> str:
     return f"{package}.{mode.directory.replace('/', '.')}{_FILE}"
 
 
 _SERVICE: Final = _model.ShapeId("aws.api", "service")
+_PYTEST_XDIST: Final = Dependency(
+    package="pytest-xdist", specifier=">=3.9.0,<4.0.0", group="test"
+)
 _NOT_FOUND: Final = _model.ShapeId("com.amazonaws.s3", "NotFound")
 _FILE: Final = "head_errors"
 _PLUGIN: Final = "head_not_found_plugin"

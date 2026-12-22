@@ -6,6 +6,9 @@
 
 # Docs build: generated projects and sites
 /build/docs/
+
+# Per-project test logs that test-functional, test-integration and test-smoke report from
+/build/test-results/
 /build/verify-wheels/
 /site/
 
