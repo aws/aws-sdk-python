@@ -201,12 +201,20 @@ def _parse_expiration(expiration: object) -> datetime | None:
 def _validate_allowed_url(uri: URI) -> None:
     if uri.scheme == "https" or _is_loopback(uri.host):
         return
-    if uri.host not in _CONTAINER_METADATA_ALLOWED_HOSTS:
+    if _normalize_host(uri.host) not in _CONTAINER_METADATA_ALLOWED_HOSTS:
         raise SmithyIdentityError(
             f"Unsupported host '{uri.host}'. "
             f"Can only retrieve metadata from an HTTPS endpoint, a loopback "
             f"address, or one of: {', '.join(_CONTAINER_METADATA_ALLOWED_HOSTS)}"
         )
+
+
+def _normalize_host(hostname: str) -> str:
+    # Compare IP addresses by value, so a spelled-out IPv6 form matches too.
+    try:
+        return str(ipaddress.ip_address(hostname))
+    except ValueError:
+        return hostname
 
 
 def _is_loopback(hostname: str) -> bool:
