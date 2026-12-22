@@ -182,7 +182,8 @@
     "WebIdentityConfig": "rex-class",
     "env_config": "rex-function",
     "is_assume_role_profile": "rex-function",
-    "profile_config": "rex-function"
+    "profile_config": "rex-function",
+    "profile_feature_ids": "rex-function"
   },
   "aws_credentials_sts.aio.resolvers": {
     "AssumeRoleConfigurationError": "rex-exception",
@@ -211,7 +212,8 @@
     "WebIdentityCredentialsResolver": "rex-class",
     "env_config": "rex-function",
     "is_assume_role_profile": "rex-function",
-    "profile_config": "rex-function"
+    "profile_config": "rex-function",
+    "profile_feature_ids": "rex-function"
   },
   "aws_credentials_sts.resolvers": {
     "AssumeRoleConfigurationError": "rex-exception",

@@ -6,7 +6,7 @@ from smithy_aws_core.identity.chain import Standard, StandardProvider
 from smithy_aws_core.identity.chain.provider import ChainSetup
 from smithy_core.interfaces.identity import Identity
 
-from ._assume_role import is_assume_role_profile
+from ._assume_role import is_assume_role_profile, profile_feature_ids
 from ._web_identity import (
     ENV_FEATURE_IDS,
     PROFILE_FEATURE_IDS,
@@ -22,6 +22,9 @@ from .resolvers import (
 
 class ProfileAssumeRoleProvider:
     """Adds an STS AssumeRole resolver to the credential chain."""
+
+    feature_ids: tuple[AwsFeatureId, ...] = ()
+    """The features recorded for the resolver, set by ``setup`` from the profile."""
 
     @property
     def name(self) -> str:
@@ -42,6 +45,7 @@ class ProfileAssumeRoleProvider:
         if profile_name is None or config_file is None:
             return
         if is_assume_role_profile(config_file, profile_name):
+            self.feature_ids = profile_feature_ids(config_file, profile_name)
             setup.add_terminal_resolver(
                 ProfileAssumeRoleCredentialsResolver(
                     profile_name=profile_name,

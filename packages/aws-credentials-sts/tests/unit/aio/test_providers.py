@@ -8,6 +8,7 @@ import pytest
 from aws_credentials_sts.aio.providers import AsyncProfileAssumeRoleProvider
 from aws_credentials_sts.aio.resolvers import AsyncProfileAssumeRoleCredentialsResolver
 from smithy_aws_core.aio.identity.chain.provider import AsyncChainSetup
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity
@@ -122,4 +123,9 @@ async def test_registers_terminal_resolver_for_role_arn(
     assert len(setup.resolvers) == 1
     assert isinstance(
         setup.resolvers[0].resolver, AsyncProfileAssumeRoleCredentialsResolver
+    )
+    assert setup.resolvers[0].feature_ids == (
+        AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE,
+        AwsFeatureId.CREDENTIALS_PROFILE,
+        AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE,
     )
