@@ -51,6 +51,12 @@ chain reads these settings from the environment or the shared config file:
 | `max_attempts` | `AWS_METADATA_SERVICE_NUM_ATTEMPTS` | `metadata_service_num_attempts` |
 | `timeout` | `AWS_METADATA_SERVICE_TIMEOUT` | `metadata_service_timeout` |
 
+## Containers
+
+Containers may need a higher IMDSv2 hop limit to reach IMDS. See [Change the PUT
+response hop limit](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-existing-instances.html#modify-PUT-response-hop-limit)
+in the Amazon EC2 User Guide.
+
 ## Standalone
 
 The resolver can also be used on its own to fetch credentials directly:
