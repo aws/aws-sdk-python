@@ -101,6 +101,10 @@ one JSON fragment for each:
 Skip changes that do not reach generated clients, such as test, CI and design doc
 changes. Leave out a feature that does not work yet, and say so in the PR description.
 
+Omit a fragment from the clients it does not apply to. For example, a fragment about
+paginators goes only to clients that have a `paginate_<operation>` method, and not to
+clients with no paginated operations.
+
 Each fragment is a `type` and a one-line `description` written for the customer. Start
 the description with a link to the smithy-python range only if it helps locate the
 change.
@@ -115,8 +119,9 @@ change.
 Save the fragments in a scratch directory, named `<type>-codegen-sync-<topic>-<commit>.json`
 with the full target commit hash, for example
 `enhancement-codegen-sync-retries-c0102363b952a390f7aca8f9201ae1e3ab5ab21c.json`. Then
-copy each one into the `.changes/next-release/` folder of every client, prefixing the
-file name with the client name:
+copy each one into the `.changes/next-release/` folder of each client it applies to,
+prefixing the file name with the client name. This example copies a fragment to every
+client, so skip the clients it does not apply to:
 
 ```
 for client in clients/*/; do
