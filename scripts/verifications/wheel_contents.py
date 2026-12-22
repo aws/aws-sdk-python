@@ -10,14 +10,12 @@ them. It also flags private modules that nothing imports: in a wheel those are
 dead weight that can't be reached without reaching into private paths.
 """
 
-import tempfile
 import zipfile
-from pathlib import Path
 
 from _common import (
     Finding,
     Package,
-    build_wheels,
+    built_wheels,
     main,
     packages,
     resolve_from,
@@ -29,17 +27,16 @@ _ALLOWED_SUFFIXES = (".py", ".pyi", ".so", ".pyd")
 
 def check() -> list[Finding]:
     findings: list[Finding] = []
-    with tempfile.TemporaryDirectory(prefix="wheel-contents-") as tmp:
-        wheels = build_wheels(Path(tmp))
-        by_dist = {w.name.split("-")[0].replace("_", "-").lower(): w for w in wheels}
-        for package in packages():
-            wheel = by_dist.get(package.dist)
-            if wheel is None:
-                findings.append(Finding(f"{package.dist}: no wheel built", package.dir))
-                continue
-            with zipfile.ZipFile(wheel) as archive:
-                names = set(archive.namelist())
-            findings.extend(_inspect(package, wheel.name, names))
+    wheels = built_wheels()
+    by_dist = {w.name.split("-")[0].replace("_", "-").lower(): w for w in wheels}
+    for package in packages():
+        wheel = by_dist.get(package.dist)
+        if wheel is None:
+            findings.append(Finding(f"{package.dist}: no wheel built", package.dir))
+            continue
+        with zipfile.ZipFile(wheel) as archive:
+            names = set(archive.namelist())
+        findings.extend(_inspect(package, wheel.name, names))
     findings.extend(_unreferenced_private_modules())
     return findings
 

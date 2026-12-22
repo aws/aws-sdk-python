@@ -9,9 +9,9 @@ import at a time, and nobody notices until it shows up as latency. The count of
 our own modules loaded is fixed by our code alone, so it is snapshotted in
 import-cost.json and any change must be reviewed like the API snapshot. Stdlib
 and third-party module counts and wall time vary with dependency versions,
-platform and host, so they are printed alongside but not gated. Our native
-extensions are blocked so every host measures the same pure-Python fallback,
-whether or not it has a compiled build.
+platform and host, so they are printed alongside but not gated, and each import
+is timed once. Our native extensions are blocked so every host measures the same
+pure-Python fallback, whether or not it has a compiled build.
 """
 
 import json
@@ -78,11 +78,11 @@ def check() -> list[Finding]:
             if isinstance(measured, str):
                 findings.append(Finding(f"import {label} failed: {measured}"))
                 continue
-            counts[label], others, fastest = measured
+            counts[label], others, elapsed = measured
             findings.append(
                 Finding(
                     f"{label}: {counts[label]} of our modules, {others} other modules, "
-                    f"{fastest * 1000:.1f} ms",
+                    f"{elapsed * 1000:.1f} ms",
                     severity="info",
                 )
             )
@@ -107,15 +107,12 @@ def check() -> list[Finding]:
 
 
 def _measure(roots: str, targets: list[str]) -> tuple[int, int, float] | str:
-    """Our and other new module counts and the fastest of three wall times, or the error output."""
-    samples: list[tuple[int, int, float]] = []
-    for _ in range(3):
-        proc = run([sys.executable, "-c", _SCRIPT, roots, *targets])
-        if proc.returncode != 0:
-            return proc.stderr.strip()[-300:]
-        ours, others, elapsed = proc.stdout.split()
-        samples.append((int(ours), int(others), float(elapsed)))
-    return samples[0][0], samples[0][1], min(s[2] for s in samples)
+    """Our and other new module counts and the import's wall time, or the error output."""
+    proc = run([sys.executable, "-c", _SCRIPT, roots, *targets])
+    if proc.returncode != 0:
+        return proc.stderr.strip()[-300:]
+    ours, others, elapsed = proc.stdout.split()
+    return int(ours), int(others), float(elapsed)
 
 
 if __name__ == "__main__":
