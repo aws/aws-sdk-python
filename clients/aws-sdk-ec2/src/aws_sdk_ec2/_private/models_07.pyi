@@ -331,6 +331,7 @@ class GetIpamPolicyAllocationRulesInput(_SerdeShape):
 
     - Elastic IP addresses
     - Application Load Balancers
+    - Network Load Balancers
     - Amazon RDS
     - NAT gateways in regional availability mode
     - Lambda Network Connector
@@ -367,6 +368,7 @@ class GetIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
 
     - Elastic IP addresses
     - Application Load Balancers
+    - Network Load Balancers
     - Amazon RDS
     - NAT gateways in regional availability mode
     - Lambda Network Connector

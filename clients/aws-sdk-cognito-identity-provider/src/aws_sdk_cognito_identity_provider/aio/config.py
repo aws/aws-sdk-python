@@ -117,8 +117,12 @@ if TYPE_CHECKING:
         AdminUpdateUserAttributesOutput,
         AdminUserGlobalSignOutInput,
         AdminUserGlobalSignOutOutput,
+        AssociateManagedLoginBrandingInput,
+        AssociateManagedLoginBrandingOutput,
         AssociateSoftwareTokenInput,
         AssociateSoftwareTokenOutput,
+        AssociateTermsInput,
+        AssociateTermsOutput,
         CancelPointInTimeRecoveryInput,
         CancelPointInTimeRecoveryOutput,
         ChangePasswordInput,
@@ -207,6 +211,10 @@ if TYPE_CHECKING:
         DescribeUserPoolDomainOutput,
         DescribeUserPoolInput,
         DescribeUserPoolOutput,
+        DisassociateManagedLoginBrandingInput,
+        DisassociateManagedLoginBrandingOutput,
+        DisassociateTermsInput,
+        DisassociateTermsOutput,
         ForgetDeviceInput,
         ForgetDeviceOutput,
         ForgotPasswordInput,
@@ -261,12 +269,18 @@ if TYPE_CHECKING:
         ListGroupsOutput,
         ListIdentityProvidersInput,
         ListIdentityProvidersOutput,
+        ListManagedLoginBrandingAssociationsInput,
+        ListManagedLoginBrandingAssociationsOutput,
+        ListManagedLoginBrandingsInput,
+        ListManagedLoginBrandingsOutput,
         ListPointInTimeRecoveriesInput,
         ListPointInTimeRecoveriesOutput,
         ListResourceServersInput,
         ListResourceServersOutput,
         ListTagsForResourceInput,
         ListTagsForResourceOutput,
+        ListTermsAssociationsInput,
+        ListTermsAssociationsOutput,
         ListTermsInput,
         ListTermsOutput,
         ListUserImportJobsInput,
@@ -438,8 +452,15 @@ if TYPE_CHECKING:
             AdminUserGlobalSignOutInput, AdminUserGlobalSignOutOutput, Any, Any
         ],
         Interceptor[
+            AssociateManagedLoginBrandingInput,
+            AssociateManagedLoginBrandingOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
             AssociateSoftwareTokenInput, AssociateSoftwareTokenOutput, Any, Any
         ],
+        Interceptor[AssociateTermsInput, AssociateTermsOutput, Any, Any],
         Interceptor[
             CancelPointInTimeRecoveryInput, CancelPointInTimeRecoveryOutput, Any, Any
         ],
@@ -528,6 +549,13 @@ if TYPE_CHECKING:
         Interceptor[
             DescribeUserPoolDomainInput, DescribeUserPoolDomainOutput, Any, Any
         ],
+        Interceptor[
+            DisassociateManagedLoginBrandingInput,
+            DisassociateManagedLoginBrandingOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[DisassociateTermsInput, DisassociateTermsOutput, Any, Any],
         Interceptor[ForgetDeviceInput, ForgetDeviceOutput, Any, Any],
         Interceptor[ForgotPasswordInput, ForgotPasswordOutput, Any, Any],
         Interceptor[GetClientTokenInput, GetClientTokenOutput, Any, Any],
@@ -590,11 +618,21 @@ if TYPE_CHECKING:
         Interceptor[ListGroupsInput, ListGroupsOutput, Any, Any],
         Interceptor[ListIdentityProvidersInput, ListIdentityProvidersOutput, Any, Any],
         Interceptor[
+            ListManagedLoginBrandingAssociationsInput,
+            ListManagedLoginBrandingAssociationsOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            ListManagedLoginBrandingsInput, ListManagedLoginBrandingsOutput, Any, Any
+        ],
+        Interceptor[
             ListPointInTimeRecoveriesInput, ListPointInTimeRecoveriesOutput, Any, Any
         ],
         Interceptor[ListResourceServersInput, ListResourceServersOutput, Any, Any],
         Interceptor[ListTagsForResourceInput, ListTagsForResourceOutput, Any, Any],
         Interceptor[ListTermsInput, ListTermsOutput, Any, Any],
+        Interceptor[ListTermsAssociationsInput, ListTermsAssociationsOutput, Any, Any],
         Interceptor[ListUserImportJobsInput, ListUserImportJobsOutput, Any, Any],
         Interceptor[ListUserPoolClientsInput, ListUserPoolClientsOutput, Any, Any],
         Interceptor[

@@ -170,6 +170,11 @@ _MPSul = "MultiplexProgramSettings"
 _mPSu = "multiplexProgramSettings"
 _PIM = "PacketIdentifiersMap"
 _pIM = "packetIdentifiersMap"
+_CNIr = "CreateNodeInput"
+_cCNRom = "com.amazonaws.medialive#CreateNodeRequest"
+_CNOr = "CreateNodeOutput"
+_cCNRoma = "com.amazonaws.medialive#CreateNodeResponse"
+_CNre = "CreateNode"
 _CNRSI = "CreateNodeRegistrationScriptInput"
 _cCNRSR = "com.amazonaws.medialive#CreateNodeRegistrationScriptRequest"
 _CNRSO = "CreateNodeRegistrationScriptOutput"
@@ -336,6 +341,65 @@ _cDCRomamaz = "com.amazonaws.medialive#DescribeClusterRequest"
 _DCOesc = "DescribeClusterOutput"
 _cDCRomamazo = "com.amazonaws.medialive#DescribeClusterResponse"
 _DCesc = "DescribeCluster"
+
+CREATE_NODE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CNIr,
+    {_sSIm: _cCNRom, _smi: None},
+    (_CIl, _N, _NIMod, _RIeq, _Rol, _Ta),
+    (
+        (lambda: schemas.STRING, 9),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_NODE_INTERFACE_MAPPING_CREATE_REQUEST, {_sN: _nIMo}),
+        (lambda: schemas.STRING, {_sN: _rIeq, _sTm: None}),
+        (lambda: schemas.NODE_ROLE, {_sN: _rol}),
+        (lambda: schemas.TAGS, {_sN: _ta}),
+    ),
+)
+
+CREATE_NODE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CNOr,
+    {_sSIm: _cCNRoma, _smit: None},
+    (_Ar, _CPG, _CIl, _CSon, _Id, _IAns, _N, _NIMod, _Rol, _St, _SSMd),
+    (
+        (lambda: schemas.STRING, {_sN: _ar}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _cPG}),
+        (lambda: schemas.STRING, {_sN: _cIl}),
+        (lambda: schemas.NODE_CONNECTION_STATE, {_sN: _cSon}),
+        (lambda: schemas.STRING, {_sN: _id}),
+        (lambda: schemas.STRING, {_sN: _iAn}),
+        (lambda: schemas.STRING, {_sN: _n}),
+        (lambda: schemas.LIST_OF_NODE_INTERFACE_MAPPING, {_sN: _nIMo}),
+        (lambda: schemas.NODE_ROLE, {_sN: _rol}),
+        (lambda: schemas.NODE_STATE, {_sN: _st}),
+        (lambda: schemas.SDI_SOURCE_MAPPINGS, {_sN: _sSM}),
+    ),
+)
+
+CREATE_NODE: StaticOperationSchema = (
+    23,
+    n0,
+    _CNre,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/prod/clusters/{ClusterId}/nodes", "code": 201}
+        )
+    },
+    CREATE_NODE_INPUT,
+    CREATE_NODE_OUTPUT,
+    (
+        lambda: schemas.BAD_GATEWAY_EXCEPTION,
+        lambda: schemas.BAD_REQUEST_EXCEPTION,
+        lambda: schemas.FORBIDDEN_EXCEPTION,
+        lambda: schemas.GATEWAY_TIMEOUT_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_ERROR_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+        lambda: schemas.UNPROCESSABLE_ENTITY_EXCEPTION,
+    ),
+)
 
 CREATE_NODE_REGISTRATION_SCRIPT_INPUT: StaticSchema = (
     18,

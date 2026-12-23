@@ -1539,6 +1539,8 @@ if TYPE_CHECKING:
         ModifyReservedInstancesOutput,
         ModifyRouteServerInput,
         ModifyRouteServerOutput,
+        ModifySecurityGroupAttributeInput,
+        ModifySecurityGroupAttributeOutput,
         ModifySecurityGroupRulesInput,
         ModifySecurityGroupRulesOutput,
         ModifySnapshotAttributeInput,
@@ -1715,6 +1717,8 @@ if TYPE_CHECKING:
         ResetInstanceAttributeOutput,
         ResetNetworkInterfaceAttributeInput,
         ResetNetworkInterfaceAttributeOutput,
+        ResetSecurityGroupAttributeInput,
+        ResetSecurityGroupAttributeOutput,
         ResetSnapshotAttributeInput,
         ResetSnapshotAttributeOutput,
         RestoreAddressToClassicInput,
@@ -4786,6 +4790,12 @@ if TYPE_CHECKING:
         ],
         Interceptor[ModifyRouteServerInput, ModifyRouteServerOutput, Any, Any],
         Interceptor[
+            ModifySecurityGroupAttributeInput,
+            ModifySecurityGroupAttributeOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
             ModifySecurityGroupRulesInput, ModifySecurityGroupRulesOutput, Any, Any
         ],
         Interceptor[
@@ -5121,6 +5131,12 @@ if TYPE_CHECKING:
         Interceptor[
             ResetNetworkInterfaceAttributeInput,
             ResetNetworkInterfaceAttributeOutput,
+            Any,
+            Any,
+        ],
+        Interceptor[
+            ResetSecurityGroupAttributeInput,
+            ResetSecurityGroupAttributeOutput,
             Any,
             Any,
         ],

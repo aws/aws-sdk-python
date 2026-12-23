@@ -1105,6 +1105,8 @@ from aws_sdk_bedrock_agentcore_control.models import (
     TokenBasedTriggerInputDict,
     TokenExchangeGrantTypeConfigType,
     TokenExchangeGrantTypeConfigTypeDict,
+    TokenRefreshConfigType,
+    TokenRefreshConfigTypeDict,
     ToolDefinition,
     ToolDefinitionDict,
     ToolSchemaDict,
@@ -2525,6 +2527,7 @@ TimeBasedTriggerInput()
 TokenBasedTrigger()
 TokenBasedTriggerInput()
 TokenExchangeGrantTypeConfigType(actor_token_content=_)
+TokenRefreshConfigType(refresh_before_expiry_seconds=_)
 ToolDefinition(name=_, description=_, input_schema=_)
 ToolsDefinition()
 TrafficSplitEntry(name=_, weight=_, configuration_bundle=_)
@@ -3437,123 +3440,124 @@ _params_469: TargetTrafficSplitEntryDict = {"target_name": _, "name": _, "weight
 _params_470: TimeBasedTriggerInputDict = {}
 _params_471: TokenBasedTriggerInputDict = {}
 _params_472: TokenExchangeGrantTypeConfigTypeDict = {"actor_token_content": _}
-_params_473: ToolDefinitionDict = {"name": _, "description": _, "input_schema": _}
-_params_474: ToolSchemaDict = {"s3": _}
-_params_475: ToolsDefinitionDict = {}
-_params_476: ToolsFileSystemConfigurationDict = {"s3_files_configuration": _}
-_params_477: TrafficSplitEntryDict = {"name": _, "weight": _, "configuration_bundle": _}
-_params_478: TriggerConditionInputDict = {"message_based_trigger": _}
-_params_479: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
-_params_480: UpdateAgentInsightStoreInputDict = {"agent_insight_store_id": _}
-_params_481: UpdateAgentRuntimeEndpointInputDict = {
+_params_473: TokenRefreshConfigTypeDict = {"refresh_before_expiry_seconds": _}
+_params_474: ToolDefinitionDict = {"name": _, "description": _, "input_schema": _}
+_params_475: ToolSchemaDict = {"s3": _}
+_params_476: ToolsDefinitionDict = {}
+_params_477: ToolsFileSystemConfigurationDict = {"s3_files_configuration": _}
+_params_478: TrafficSplitEntryDict = {"name": _, "weight": _, "configuration_bundle": _}
+_params_479: TriggerConditionInputDict = {"message_based_trigger": _}
+_params_480: UntagResourceInputDict = {"resource_arn": _, "tag_keys": _}
+_params_481: UpdateAgentInsightStoreInputDict = {"agent_insight_store_id": _}
+_params_482: UpdateAgentRuntimeEndpointInputDict = {
     "agent_runtime_id": _,
     "endpoint_name": _,
 }
-_params_482: UpdateAgentRuntimeInputDict = {
+_params_483: UpdateAgentRuntimeInputDict = {
     "agent_runtime_id": _,
     "agent_runtime_artifact": _,
     "role_arn": _,
 }
-_params_483: UpdateApiKeyCredentialProviderInputDict = {"name": _}
-_params_484: UpdateCapacityProviderInputDict = {"capacity_provider_id": _}
-_params_485: UpdateConfigurationBundleInputDict = {
+_params_484: UpdateApiKeyCredentialProviderInputDict = {"name": _}
+_params_485: UpdateCapacityProviderInputDict = {"capacity_provider_id": _}
+_params_486: UpdateConfigurationBundleInputDict = {
     "bundle_id": _,
     "parent_version_ids": _,
     "commit_message": _,
 }
-_params_486: UpdateConsentPortalInputDict = {"consent_portal_identifier": _}
-_params_487: UpdatedA2aDescriptorDict = {}
-_params_488: UpdatedAgentSkillsDescriptorDict = {}
-_params_489: UpdatedAgentSkillsDescriptorFieldsDict = {}
-_params_490: UpdatedApprovalConfigurationDict = {}
-_params_491: UpdateDatasetExamplesInputDict = {"dataset_id": _, "examples": _}
-_params_492: UpdateDatasetInputDict = {"dataset_id": _}
-_params_493: UpdatedAuthorizerConfigurationDict = {}
-_params_494: UpdatedCustomDescriptorDict = {}
-_params_495: UpdatedDescriptionDict = {}
-_params_496: UpdatedDescriptorsDict = {}
-_params_497: UpdatedDescriptorsUnionDict = {}
-_params_498: UpdatedHarnessEnvironmentArtifactDict = {}
-_params_499: UpdatedHarnessMemoryConfigurationDict = {}
-_params_500: UpdatedMcpDescriptorDict = {}
-_params_501: UpdatedMcpDescriptorFieldsDict = {}
-_params_502: UpdatedPolicyInformationProviderConfigurationDict = {}
-_params_503: UpdatedPolicyInformationProviderUrlDict = {}
-_params_504: UpdatedServerDefinitionDict = {}
-_params_505: UpdatedSkillDefinitionDict = {}
-_params_506: UpdatedSkillMdDefinitionDict = {}
-_params_507: UpdatedSynchronizationConfigurationDict = {}
-_params_508: UpdatedSynchronizationTypeDict = {}
-_params_509: UpdatedToolsDefinitionDict = {}
-_params_510: UpdateEvaluatorInputDict = {"evaluator_id": _}
-_params_511: UpdateGatewayInputDict = {
+_params_487: UpdateConsentPortalInputDict = {"consent_portal_identifier": _}
+_params_488: UpdatedA2aDescriptorDict = {}
+_params_489: UpdatedAgentSkillsDescriptorDict = {}
+_params_490: UpdatedAgentSkillsDescriptorFieldsDict = {}
+_params_491: UpdatedApprovalConfigurationDict = {}
+_params_492: UpdateDatasetExamplesInputDict = {"dataset_id": _, "examples": _}
+_params_493: UpdateDatasetInputDict = {"dataset_id": _}
+_params_494: UpdatedAuthorizerConfigurationDict = {}
+_params_495: UpdatedCustomDescriptorDict = {}
+_params_496: UpdatedDescriptionDict = {}
+_params_497: UpdatedDescriptorsDict = {}
+_params_498: UpdatedDescriptorsUnionDict = {}
+_params_499: UpdatedHarnessEnvironmentArtifactDict = {}
+_params_500: UpdatedHarnessMemoryConfigurationDict = {}
+_params_501: UpdatedMcpDescriptorDict = {}
+_params_502: UpdatedMcpDescriptorFieldsDict = {}
+_params_503: UpdatedPolicyInformationProviderConfigurationDict = {}
+_params_504: UpdatedPolicyInformationProviderUrlDict = {}
+_params_505: UpdatedServerDefinitionDict = {}
+_params_506: UpdatedSkillDefinitionDict = {}
+_params_507: UpdatedSkillMdDefinitionDict = {}
+_params_508: UpdatedSynchronizationConfigurationDict = {}
+_params_509: UpdatedSynchronizationTypeDict = {}
+_params_510: UpdatedToolsDefinitionDict = {}
+_params_511: UpdateEvaluatorInputDict = {"evaluator_id": _}
+_params_512: UpdateGatewayInputDict = {
     "gateway_identifier": _,
     "name": _,
     "role_arn": _,
     "authorizer_type": _,
 }
-_params_512: UpdateGatewayRateLimitInputDict = {
+_params_513: UpdateGatewayRateLimitInputDict = {
     "gateway_identifier": _,
     "rate_limit_id": _,
     "entries": _,
 }
-_params_513: UpdateGatewayRuleInputDict = {"gateway_identifier": _, "rule_id": _}
-_params_514: UpdateGatewayTargetInputDict = {
+_params_514: UpdateGatewayRuleInputDict = {"gateway_identifier": _, "rule_id": _}
+_params_515: UpdateGatewayTargetInputDict = {
     "gateway_identifier": _,
     "target_id": _,
     "target_configuration": _,
 }
-_params_515: UpdateHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
-_params_516: UpdateHarnessInputDict = {"harness_id": _}
-_params_517: UpdateMemoryInputDict = {"memory_id": _}
-_params_518: UpdateOauth2CredentialProviderInputDict = {
+_params_516: UpdateHarnessEndpointInputDict = {"harness_id": _, "endpoint_name": _}
+_params_517: UpdateHarnessInputDict = {"harness_id": _}
+_params_518: UpdateMemoryInputDict = {"memory_id": _}
+_params_519: UpdateOauth2CredentialProviderInputDict = {
     "name": _,
     "credential_provider_vendor": _,
     "oauth2_provider_config_input": _,
 }
-_params_519: UpdateOnlineEvaluationConfigInputDict = {"online_evaluation_config_id": _}
-_params_520: UpdatePaymentConnectorInputDict = {
+_params_520: UpdateOnlineEvaluationConfigInputDict = {"online_evaluation_config_id": _}
+_params_521: UpdatePaymentConnectorInputDict = {
     "payment_manager_id": _,
     "payment_connector_id": _,
 }
-_params_521: UpdatePaymentCredentialProviderInputDict = {
+_params_522: UpdatePaymentCredentialProviderInputDict = {
     "name": _,
     "credential_provider_vendor": _,
     "provider_configuration_input": _,
 }
-_params_522: UpdatePaymentManagerInputDict = {"payment_manager_id": _}
-_params_523: UpdatePolicyEngineInputDict = {"policy_engine_id": _}
-_params_524: UpdatePolicyInformationProviderConfigurationDict = {}
-_params_525: UpdatePolicyInputDict = {"policy_engine_id": _, "policy_id": _}
-_params_526: UpdateRegistryInputDict = {"registry_id": _}
-_params_527: UpdateRegistryRecordInputDict = {"registry_id": _, "record_id": _}
-_params_528: UpdateRegistryRecordStatusInputDict = {
+_params_523: UpdatePaymentManagerInputDict = {"payment_manager_id": _}
+_params_524: UpdatePolicyEngineInputDict = {"policy_engine_id": _}
+_params_525: UpdatePolicyInformationProviderConfigurationDict = {}
+_params_526: UpdatePolicyInputDict = {"policy_engine_id": _, "policy_id": _}
+_params_527: UpdateRegistryInputDict = {"registry_id": _}
+_params_528: UpdateRegistryRecordInputDict = {"registry_id": _, "record_id": _}
+_params_529: UpdateRegistryRecordStatusInputDict = {
     "registry_id": _,
     "record_id": _,
     "status": _,
     "status_reason": _,
 }
-_params_529: UpdateWorkloadIdentityInputDict = {"name": _}
-_params_530: UserPreferenceMemoryStrategyInputDict = {"name": _}
-_params_531: UserPreferenceOverrideConfigurationInputDict = {}
-_params_532: UserPreferenceOverrideConsolidationConfigurationInputDict = {
+_params_530: UpdateWorkloadIdentityInputDict = {"name": _}
+_params_531: UserPreferenceMemoryStrategyInputDict = {"name": _}
+_params_532: UserPreferenceOverrideConfigurationInputDict = {}
+_params_533: UserPreferenceOverrideConsolidationConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_533: UserPreferenceOverrideExtractionConfigurationInputDict = {
+_params_534: UserPreferenceOverrideExtractionConfigurationInputDict = {
     "append_to_prompt": _,
     "model_id": _,
 }
-_params_534: ValidationDict = {"string_validation": _}
-_params_535: VersionCreatedBySourceDict = {"name": _}
-_params_536: VersionFilterDict = {}
-_params_537: VolumeConfigurationDict = {"ebs_configuration": _}
-_params_538: VpcConfigDict = {"security_groups": _, "subnets": _}
-_params_539: VpcConfigurationDict = {"subnets": _, "security_groups": _}
-_params_540: WafConfigurationDict = {}
-_params_541: WeightedOverrideDict = {"traffic_split": _}
-_params_542: WeightedRouteDict = {"traffic_split": _}
-_params_543: UnitDict = {}
+_params_535: ValidationDict = {"string_validation": _}
+_params_536: VersionCreatedBySourceDict = {"name": _}
+_params_537: VersionFilterDict = {}
+_params_538: VolumeConfigurationDict = {"ebs_configuration": _}
+_params_539: VpcConfigDict = {"security_groups": _, "subnets": _}
+_params_540: VpcConfigurationDict = {"subnets": _, "security_groups": _}
+_params_541: WafConfigurationDict = {}
+_params_542: WeightedOverrideDict = {"traffic_split": _}
+_params_543: WeightedRouteDict = {"traffic_split": _}
+_params_544: UnitDict = {}
 
 
 def _request[T](form: type[T]) -> T:

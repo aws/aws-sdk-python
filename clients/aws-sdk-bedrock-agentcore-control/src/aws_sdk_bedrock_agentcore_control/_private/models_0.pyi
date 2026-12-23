@@ -203,6 +203,8 @@ from ..models import (
     SystemManagedBlock,
     TargetConfiguration,
     TargetConfigurationDict,
+    TokenRefreshConfigType,
+    TokenRefreshConfigTypeDict,
     ToolsFileSystemConfiguration,
     ToolsFileSystemConfigurationDict,
     UserPreferenceConsolidationOverride,
@@ -8236,6 +8238,12 @@ class CustomOauth2ProviderConfigInput(_SerdeShape):
     authentication flows that use RFC 8693 token exchange or RFC 7523 JWT
     authorization grants.
     """
+    token_refresh_config: TokenRefreshConfigType | None = ...
+    """
+    The configuration for access token refresh. This controls how long
+    before an access token expires, AgentCore Identity attempts to obtain a
+    new access token.
+    """
     client_authentication_method: str | None = ...
     """
     The client authentication method to use when authenticating with the
@@ -8298,6 +8306,12 @@ class CustomOauth2ProviderConfigInputDict(TypedDict, total=False):
     authentication flows that use RFC 8693 token exchange or RFC 7523 JWT
     authorization grants.
     """
+    token_refresh_config: TokenRefreshConfigType | TokenRefreshConfigTypeDict | None
+    """
+    The configuration for access token refresh. This controls how long
+    before an access token expires, AgentCore Identity attempts to obtain a
+    new access token.
+    """
     client_authentication_method: str | None
     """
     The client authentication method to use when authenticating with the
@@ -8344,6 +8358,12 @@ class CustomOauth2ProviderConfigOutput(_SerdeShape):
     """The client ID for the custom OAuth2 provider."""
     on_behalf_of_token_exchange_config: OnBehalfOfTokenExchangeConfigType | None = ...
     """The configuration for on-behalf-of token exchange."""
+    token_refresh_config: TokenRefreshConfigType | None = ...
+    """
+    The configuration for access token refresh. This controls how long
+    before an access token expires, AgentCore Identity attempts to obtain a
+    new access token.
+    """
     client_authentication_method: str | None = ...
     """
     The client authentication method used when authenticating with the token

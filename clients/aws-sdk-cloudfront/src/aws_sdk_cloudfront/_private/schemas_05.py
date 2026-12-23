@@ -14,7 +14,6 @@ _c = "client"
 _sE = "smithy.api#httpError"
 _Me = "Message"
 _smi = "smithy.api#required"
-_ATS = "ActiveTrustedSigners"
 _IAT = "IpAddressType"
 _St = "Status"
 _Id = "Id"
@@ -35,7 +34,6 @@ _OPP = "OriginProtocolPolicy"
 _OSP = "OriginSslProtocols"
 _HTTPP = "HTTPPort"
 _HTTPSP = "HTTPSPort"
-_DN = "DomainName"
 _L = "Location"
 _ARN = "ARN"
 _sP = "smithy.api#httpPayload"
@@ -43,10 +41,14 @@ _Tag = "Tags"
 _CTr = "CreatedTime"
 _DI = "DistributionId"
 _SDC = "StreamingDistributionConfig"
+_CSDI = "CreateStreamingDistributionInput"
+_cCSDR = "com.amazonaws.cloudfront#CreateStreamingDistributionRequest"
 _SD = "StreamingDistribution"
+_CSDO = "CreateStreamingDistributionOutput"
+_cCSDRo = "com.amazonaws.cloudfront#CreateStreamingDistributionResult"
 _SDAE = "StreamingDistributionAlreadyExists"
-_TMSDCNAME = "TooManyStreamingDistributionCNAMEs"
 _TMSD = "TooManyStreamingDistributions"
+_CSD = "CreateStreamingDistribution"
 _SDCWT = "StreamingDistributionConfigWithTags"
 _CSDWTI = "CreateStreamingDistributionWithTagsInput"
 _cCSDWTR = "com.amazonaws.cloudfront#CreateStreamingDistributionWithTagsRequest"
@@ -162,27 +164,59 @@ _cDRHPR = "com.amazonaws.cloudfront#DeleteResponseHeadersPolicyRequest"
 _DRHPO = "DeleteResponseHeadersPolicyOutput"
 _RHPIU = "ResponseHeadersPolicyInUse"
 _DRHP = "DeleteResponseHeadersPolicy"
-_DSDI = "DeleteStreamingDistributionInput"
-_cDSDR = "com.amazonaws.cloudfront#DeleteStreamingDistributionRequest"
-_DSDO = "DeleteStreamingDistributionOutput"
-_NSSD = "NoSuchStreamingDistribution"
-_SDND = "StreamingDistributionNotDisabled"
-_DSD = "DeleteStreamingDistribution"
 
-STREAMING_DISTRIBUTION: StaticSchema = (
+CREATE_STREAMING_DISTRIBUTION_INPUT: StaticSchema = (
     18,
     n0,
-    _SD,
-    0,
-    (_Id, _ARN, _St, _LMT, _DN, _ATS, _SDC),
+    _CSDI,
+    {_sSI: _cCSDR, _smit: None},
+    (_SDC,),
     (
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.STRING, 1),
-        (lambda: schemas.ACTIVE_TRUSTED_SIGNERS, 1),
-        (lambda: schemas.STREAMING_DISTRIBUTION_CONFIG, 1),
+        (
+            lambda: schemas.STREAMING_DISTRIBUTION_CONFIG,
+            {_sN: _SDC, _sP: None, _smi: None},
+        ),
+    ),
+)
+
+CREATE_STREAMING_DISTRIBUTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CSDO,
+    {_sSI: _cCSDRo, _smith: None},
+    (_SD, _L, _ET),
+    (
+        (lambda: schemas.STREAMING_DISTRIBUTION, 16),
+        (lambda: schemas.STRING, {_sH: _L}),
+        (lambda: schemas.STRING, {_sH: _ET}),
+    ),
+)
+
+CREATE_STREAMING_DISTRIBUTION: StaticOperationSchema = (
+    23,
+    n0,
+    _CSD,
+    {
+        _smithy: MappingProxyType(
+            {"method": "POST", "uri": "/2020-05-31/streaming-distribution", "code": 201}
+        )
+    },
+    CREATE_STREAMING_DISTRIBUTION_INPUT,
+    CREATE_STREAMING_DISTRIBUTION_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED,
+        lambda: schemas.CNAME_ALREADY_EXISTS,
+        lambda: schemas.INCONSISTENT_QUANTITIES,
+        lambda: schemas.INVALID_ARGUMENT,
+        lambda: schemas.INVALID_ORIGIN,
+        lambda: schemas.INVALID_ORIGIN_ACCESS_CONTROL,
+        lambda: schemas.INVALID_ORIGIN_ACCESS_IDENTITY,
+        lambda: schemas.MISSING_BODY,
+        lambda: STREAMING_DISTRIBUTION_ALREADY_EXISTS,
+        lambda: schemas.TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES,
+        lambda: TOO_MANY_STREAMING_DISTRIBUTIONS,
+        lambda: schemas.TOO_MANY_TRUSTED_SIGNERS,
+        lambda: schemas.TRUSTED_SIGNER_DOES_NOT_EXIST,
     ),
 )
 
@@ -191,15 +225,6 @@ STREAMING_DISTRIBUTION_ALREADY_EXISTS: StaticSchema = (
     n0,
     _SDAE,
     {_sm: _c, _sE: 409},
-    (_Me,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES: StaticSchema = (
-    18,
-    n0,
-    _TMSDCNAME,
-    {_sm: _c, _sE: 400},
     (_Me,),
     ((lambda: schemas.STRING, 0),),
 )
@@ -238,7 +263,7 @@ CREATE_STREAMING_DISTRIBUTION_WITH_TAGS_OUTPUT: StaticSchema = (
     {_sSI: _cCSDWTRo, _smith: None},
     (_SD, _L, _ET),
     (
-        (STREAMING_DISTRIBUTION, 16),
+        (lambda: schemas.STREAMING_DISTRIBUTION, 16),
         (lambda: schemas.STRING, {_sH: _L}),
         (lambda: schemas.STRING, {_sH: _ET}),
     ),
@@ -270,7 +295,7 @@ CREATE_STREAMING_DISTRIBUTION_WITH_TAGS: StaticOperationSchema = (
         lambda: schemas.INVALID_TAGGING,
         lambda: schemas.MISSING_BODY,
         STREAMING_DISTRIBUTION_ALREADY_EXISTS,
-        TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES,
+        lambda: schemas.TOO_MANY_STREAMING_DISTRIBUTION_CNAM_ES,
         TOO_MANY_STREAMING_DISTRIBUTIONS,
         lambda: schemas.TOO_MANY_TRUSTED_SIGNERS,
         lambda: schemas.TRUSTED_SIGNER_DOES_NOT_EXIST,
@@ -1263,64 +1288,6 @@ RESPONSE_HEADERS_POLICY_IN_USE: StaticSchema = (
     18,
     n0,
     _RHPIU,
-    {_sm: _c, _sE: 409},
-    (_Me,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-DELETE_STREAMING_DISTRIBUTION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DSDI,
-    {_sSI: _cDSDR, _smit: None},
-    (_Id, _IM),
-    ((lambda: schemas.STRING, 9), (lambda: schemas.STRING, {_sH: _IM_})),
-)
-
-DELETE_STREAMING_DISTRIBUTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DSDO,
-    {_sSI: _sU, _smith: None},
-)
-
-DELETE_STREAMING_DISTRIBUTION: StaticOperationSchema = (
-    23,
-    n0,
-    _DSD,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "DELETE",
-                "uri": "/2020-05-31/streaming-distribution/{Id}",
-                "code": 204,
-            }
-        )
-    },
-    DELETE_STREAMING_DISTRIBUTION_INPUT,
-    DELETE_STREAMING_DISTRIBUTION_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED,
-        lambda: schemas.INVALID_IF_MATCH_VERSION,
-        lambda: NO_SUCH_STREAMING_DISTRIBUTION,
-        lambda: schemas.PRECONDITION_FAILED,
-        lambda: STREAMING_DISTRIBUTION_NOT_DISABLED,
-    ),
-)
-
-NO_SUCH_STREAMING_DISTRIBUTION: StaticSchema = (
-    18,
-    n0,
-    _NSSD,
-    {_sm: _c, _sE: 404},
-    (_Me,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-STREAMING_DISTRIBUTION_NOT_DISABLED: StaticSchema = (
-    18,
-    n0,
-    _SDND,
     {_sm: _c, _sE: 409},
     (_Me,),
     ((lambda: schemas.STRING, 0),),

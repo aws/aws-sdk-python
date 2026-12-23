@@ -262,10 +262,12 @@ _CSS = "CreateSecondarySubnet"
 _CSGI = "CreateSecurityGroupInput"
 _cCSGR = "com.amazonaws.ec2#CreateSecurityGroupRequest"
 _GD = "GroupDescription"
+_MR = "MaxRules"
 _CSGO = "CreateSecurityGroupOutput"
 _cCSGRo = "com.amazonaws.ec2#CreateSecurityGroupResult"
 _SGA = "SecurityGroupArn"
 _sGA = "securityGroupArn"
+_mR = "maxRules"
 _CSG = "CreateSecurityGroup"
 _CSIr = "CreateSnapshotInput"
 _cCSRom = "com.amazonaws.ec2#CreateSnapshotRequest"
@@ -970,12 +972,13 @@ CREATE_SECURITY_GROUP_INPUT: StaticSchema = (
     n0,
     _CSGI,
     {_sSI: _cCSGR, _sm: None},
-    (_Des, _GN, _VI, _TSa, _DR),
+    (_Des, _GN, _VI, _TSa, _MR, _DR),
     (
         (lambda: schemas.STRING, {_sO: None, _sN: _GD, _smi: None}),
         (lambda: schemas.STRING, {_sO: None, _smi: None}),
         (lambda: schemas.VPC_ID, 0),
         (lambda: schemas.TAG_SPECIFICATION_LIST, {_sN: _TS}),
+        (lambda: schemas.BOXED_INTEGER, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
     ),
 )
@@ -985,11 +988,12 @@ CREATE_SECURITY_GROUP_OUTPUT: StaticSchema = (
     n0,
     _CSGO,
     {_sSI: _cCSGRo, _smit: None},
-    (_GIr, _Tag, _SGA),
+    (_GIr, _Tag, _SGA, _MR),
     (
         (lambda: schemas.STRING, {_aQN: _GIr, _sN: _gIr}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
         (lambda: schemas.STRING, {_aQN: _SGA, _sN: _sGA}),
+        (lambda: schemas.BOXED_INTEGER, {_aQN: _MR, _sN: _mR}),
     ),
 )
 

@@ -25,14 +25,16 @@ _GN = "GroupName"
 _sU = "smithy.api#Unit"
 _CM = "ClientMetadata"
 _EMAIL = "EMAIL"
+_SUPPRESS = "SUPPRESS"
 _UA = "UserAttributes"
+_MAe = "MessageAction"
+_DM = "DeliveryMedium"
+_AN = "AttributeName"
 _E = "Enabled"
 _MFAO = "MFAOptions"
 _DK = "DeviceKey"
-_DTe = "DeviceType"
 _IA = "IpAddress"
 _ED = "EncodedData"
-_STe = "SessionType"
 _AM = "AnalyticsMetadata"
 _CD = "ContextData"
 _Se = "Session"
@@ -42,32 +44,18 @@ _CP = "ChallengeParameters"
 _AR = "AuthenticationResult"
 _AC = "AvailableChallenges"
 _RA = "RoleArn"
+_CDr = "CreationDate"
 _Pa = "Password"
-_C = "City"
-_Co = "Country"
 _FV = "FeedbackValue"
 _EIv = "EventId"
 _CRh = "ChallengeResponses"
-_SLCT = "SessionLocationCityType"
-_SLCTe = "SessionLocationCountryType"
-_SLT = "SessionLocationType"
-_SIT = "SessionIdType"
-_STT = "SessionTypeType"
-_TOKEN = "TOKEN"
-_SSO = "SSO"
-_SDTe = "SessionDescriptionType"
 _SIe = "SessionId"
-_CDre = "CreateDate"
-_LAD = "LastActiveDate"
-_LIPA = "LastIPAddress"
-_LL = "LastLocation"
-_OSI = "OriginSessionId"
-_ICS = "IsCurrentSession"
-_SLTe = "SessionsListType"
 _ARUFGI = "AdminRemoveUserFromGroupInput"
 _cARUFGR = "com.amazonaws.cognitoidentityprovider#AdminRemoveUserFromGroupRequest"
 _ARUFGO = "AdminRemoveUserFromGroupOutput"
 _ARUFG = "AdminRemoveUserFromGroup"
+_ARUPMAT = "AdminResetUserPasswordMessageActionType"
+_SEND = "SEND"
 _ARUPI = "AdminResetUserPasswordInput"
 _cARUPR = "com.amazonaws.cognitoidentityprovider#AdminResetUserPasswordRequest"
 _ARUPO = "AdminResetUserPasswordOutput"
@@ -199,15 +187,30 @@ _Ex = "Extension"
 _By = "Bytes"
 _RI = "ResourceId"
 _ALTs = "AssetListType"
+_AMLBI = "AssociateManagedLoginBrandingInput"
+_cAMLBR = "com.amazonaws.cognitoidentityprovider#AssociateManagedLoginBrandingRequest"
+_MLBI = "ManagedLoginBrandingId"
+_AMLBO = "AssociateManagedLoginBrandingOutput"
+_cAMLBRo = "com.amazonaws.cognitoidentityprovider#AssociateManagedLoginBrandingResponse"
+_MLBA = "ManagedLoginBrandingAssociation"
+_CMEo = "ConcurrentModificationException"
+_AMLB = "AssociateManagedLoginBranding"
 _ASTI = "AssociateSoftwareTokenInput"
 _cASTR = "com.amazonaws.cognitoidentityprovider#AssociateSoftwareTokenRequest"
 _SCT = "SecretCodeType"
 _ASTO = "AssociateSoftwareTokenOutput"
 _cASTRo = "com.amazonaws.cognitoidentityprovider#AssociateSoftwareTokenResponse"
 _SCe = "SecretCode"
-_CMEo = "ConcurrentModificationException"
 _FE = "ForbiddenException"
 _AST = "AssociateSoftwareToken"
+_ATI = "AssociateTermsInput"
+_cATR = "com.amazonaws.cognitoidentityprovider#AssociateTermsRequest"
+_TI = "TermsId"
+_TAT = "TermsAssociationType"
+_ATO = "AssociateTermsOutput"
+_cATRo = "com.amazonaws.cognitoidentityprovider#AssociateTermsResponse"
+_TA = "TermsAssociation"
+_ATss = "AssociateTerms"
 _AMKTt = "AttributeMappingKeyType"
 _AMTt = "AttributeMappingType"
 _VAT = "VerifiedAttributeType"
@@ -236,11 +239,6 @@ _RESTORING = "RESTORING"
 _RC_ = "RESTORE_COMPLETED"
 _TIESSC = "TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE"
 _AA_ = "AWS_ABORTED"
-_RTes = "RestorationType"
-_RS = "RestoreStatus"
-_RTest = "RestoreTimestamp"
-_TTr = "TriggerTimestamp"
-_RP = "RestorePreview"
 _CPITRO = "CancelPointInTimeRecoveryOutput"
 _cCPITRRo = "com.amazonaws.cognitoidentityprovider#CancelPointInTimeRecoveryResponse"
 _Re = "Restoration"
@@ -248,62 +246,10 @@ _CPITR = "CancelPointInTimeRecovery"
 _CCT = "ConfirmationCodeType"
 _SHT = "SecretHashType"
 _UCDT = "UserContextDataType"
-_MLBIT = "ManagedLoginBrandingIdType"
 _DTo = "DomainType"
 _UIPE = "UnsupportedIdentityProviderException"
-
-SESSION_LOCATION_CITY_TYPE: StaticSchema = (3, n0, _SLCT, 0)
-
-SESSION_LOCATION_COUNTRY_TYPE: StaticSchema = (3, n0, _SLCTe, 0)
-
-SESSION_LOCATION_TYPE: StaticSchema = (
-    18,
-    n0,
-    _SLT,
-    0,
-    (_C, _Co),
-    ((SESSION_LOCATION_CITY_TYPE, 0), (SESSION_LOCATION_COUNTRY_TYPE, 0)),
-)
-
-SESSION_ID_TYPE: StaticSchema = (3, n0, _SIT, 0)
-
-SESSION_TYPE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _STT,
-    0,
-    (_TOKEN, _SSO),
-    ((-1, {_sV: _TOKEN}), (-1, {_sV: _SSO})),
-)
-
-SESSION_DESCRIPTION_TYPE: StaticSchema = (
-    18,
-    n0,
-    _SDTe,
-    0,
-    (_SIe, _STe, _CI, _CDre, _LAD, _DTe, _LIPA, _LL, _OSI, _ICS),
-    (
-        (SESSION_ID_TYPE, 0),
-        (SESSION_TYPE_TYPE, 0),
-        (lambda: schemas.CLIENT_ID_TYPE, 0),
-        (lambda: schemas.DATE_TYPE, 0),
-        (lambda: schemas.DATE_TYPE, 0),
-        (lambda: schemas.SESSION_DEVICE_TYPE, 0),
-        (lambda: schemas.SESSION_IP_ADDRESS_TYPE, 0),
-        (SESSION_LOCATION_TYPE, 0),
-        (SESSION_ID_TYPE, 0),
-        (lambda: schemas.WRAPPED_BOOLEAN_TYPE, 0),
-    ),
-)
-
-SESSIONS_LIST_TYPE: StaticSchema = (
-    16,
-    n0,
-    _SLTe,
-    0,
-    (_me,),
-    ((SESSION_DESCRIPTION_TYPE, 0),),
-)
+_CDDT = "CodeDeliveryDetailsType"
+_Dest = "Destination"
 
 ADMIN_REMOVE_USER_FROM_GROUP_INPUT: StaticSchema = (
     18,
@@ -343,16 +289,26 @@ ADMIN_REMOVE_USER_FROM_GROUP: StaticOperationSchema = (
     ),
 )
 
+ADMIN_RESET_USER_PASSWORD_MESSAGE_ACTION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _ARUPMAT,
+    0,
+    (_SEND, _SUPPRESS),
+    ((-1, {_sV: _SEND}), (-1, {_sV: _SUPPRESS})),
+)
+
 ADMIN_RESET_USER_PASSWORD_INPUT: StaticSchema = (
     18,
     n0,
     _ARUPI,
     {_sSI: _cARUPR, _smit: None},
-    (_UPI, _U, _CM),
+    (_UPI, _U, _CM, _MAe),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
         (lambda: schemas.USERNAME_TYPE, 1),
         (lambda: schemas.CLIENT_METADATA_TYPE, 0),
+        (ADMIN_RESET_USER_PASSWORD_MESSAGE_ACTION_TYPE, 0),
     ),
 )
 
@@ -518,7 +474,7 @@ ADMIN_REVOKE_USER_SESSION_INPUT: StaticSchema = (
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
         (lambda: schemas.USERNAME_TYPE, 1),
-        (SESSION_ID_TYPE, 1),
+        (lambda: schemas.SESSION_ID_TYPE, 1),
         (REVOKE_ASSOCIATED_SESSIONS_TYPE, 0),
     ),
 )
@@ -1023,6 +979,55 @@ ASSET_TYPE: StaticSchema = (
 
 ASSET_LIST_TYPE: StaticSchema = (16, n0, _ALTs, 0, (_me,), ((ASSET_TYPE, 0),))
 
+ASSOCIATE_MANAGED_LOGIN_BRANDING_INPUT: StaticSchema = (
+    18,
+    n0,
+    _AMLBI,
+    {_sSI: _cAMLBR, _smit: None},
+    (_UPI, _MLBI, _CI),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (lambda: schemas.MANAGED_LOGIN_BRANDING_ID_TYPE, 1),
+        (lambda: schemas.CLIENT_ID_TYPE, 1),
+    ),
+)
+
+ASSOCIATE_MANAGED_LOGIN_BRANDING_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _AMLBO,
+    {_sSI: _cAMLBRo, _smith: None},
+    (_MLBA,),
+    ((lambda: schemas.MANAGED_LOGIN_BRANDING_ASSOCIATION_TYPE, 1),),
+)
+
+ASSOCIATE_MANAGED_LOGIN_BRANDING: StaticOperationSchema = (
+    23,
+    n0,
+    _AMLB,
+    0,
+    ASSOCIATE_MANAGED_LOGIN_BRANDING_INPUT,
+    ASSOCIATE_MANAGED_LOGIN_BRANDING_OUTPUT,
+    (
+        lambda: CONCURRENT_MODIFICATION_EXCEPTION,
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+CONCURRENT_MODIFICATION_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _CMEo,
+    {_s: _c, _sE: 400},
+    (_m,),
+    ((lambda: schemas.MESSAGE_TYPE, 0),),
+)
+
 ASSOCIATE_SOFTWARE_TOKEN_INPUT: StaticSchema = (
     18,
     n0,
@@ -1049,7 +1054,7 @@ ASSOCIATE_SOFTWARE_TOKEN: StaticOperationSchema = (
     ASSOCIATE_SOFTWARE_TOKEN_INPUT,
     ASSOCIATE_SOFTWARE_TOKEN_OUTPUT,
     (
-        lambda: CONCURRENT_MODIFICATION_EXCEPTION,
+        CONCURRENT_MODIFICATION_EXCEPTION,
         lambda: FORBIDDEN_EXCEPTION,
         lambda: schemas.INTERNAL_ERROR_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
@@ -1062,15 +1067,6 @@ ASSOCIATE_SOFTWARE_TOKEN: StaticOperationSchema = (
 
 SECRET_CODE_TYPE: StaticSchema = (3, n0, _SCT, 4)
 
-CONCURRENT_MODIFICATION_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _CMEo,
-    {_s: _c, _sE: 400},
-    (_m,),
-    ((lambda: schemas.MESSAGE_TYPE, 0),),
-)
-
 FORBIDDEN_EXCEPTION: StaticSchema = (
     18,
     n0,
@@ -1078,6 +1074,60 @@ FORBIDDEN_EXCEPTION: StaticSchema = (
     {_s: _c, _sE: 403},
     (_m,),
     ((lambda: schemas.MESSAGE_TYPE, 0),),
+)
+
+ASSOCIATE_TERMS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _ATI,
+    {_sSI: _cATR, _smit: None},
+    (_UPI, _TI, _CI),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (lambda: schemas.TERMS_ID_TYPE, 1),
+        (lambda: schemas.CLIENT_ID_TYPE, 1),
+    ),
+)
+
+ASSOCIATE_TERMS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ATO,
+    {_sSI: _cATRo, _smith: None},
+    (_TA,),
+    ((lambda: TERMS_ASSOCIATION_TYPE, 1),),
+)
+
+ASSOCIATE_TERMS: StaticOperationSchema = (
+    23,
+    n0,
+    _ATss,
+    0,
+    ASSOCIATE_TERMS_INPUT,
+    ASSOCIATE_TERMS_OUTPUT,
+    (
+        CONCURRENT_MODIFICATION_EXCEPTION,
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+TERMS_ASSOCIATION_TYPE: StaticSchema = (
+    18,
+    n0,
+    _TAT,
+    0,
+    (_UPI, _TI, _CI, _CDr),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (lambda: schemas.TERMS_ID_TYPE, 1),
+        (lambda: schemas.CLIENT_ID_TYPE, 1),
+        (lambda: schemas.DATE_TYPE, 1),
+    ),
 )
 
 ATTRIBUTE_MAPPING_KEY_TYPE: StaticSchema = (3, n0, _AMKTt, 0)
@@ -1134,7 +1184,7 @@ CANCEL_POINT_IN_TIME_RECOVERY_OUTPUT: StaticSchema = (
     _CPITRO,
     {_sSI: _cCPITRRo, _smith: None},
     (_Re,),
-    ((lambda: RESTORATION_TYPE, 0),),
+    ((lambda: schemas.RESTORATION_TYPE, 0),),
 )
 
 CANCEL_POINT_IN_TIME_RECOVERY: StaticOperationSchema = (
@@ -1198,21 +1248,6 @@ RESTORE_STATUS_TYPE: StaticSchema = (
     ),
 )
 
-RESTORATION_TYPE: StaticSchema = (
-    18,
-    n0,
-    _RTes,
-    0,
-    (_RIe, _RS, _RTest, _TTr, _RP),
-    (
-        (RESTORE_ID_TYPE, 0),
-        (RESTORE_STATUS_TYPE, 0),
-        (lambda: schemas.DATE_TYPE, 0),
-        (lambda: schemas.DATE_TYPE, 0),
-        (RESTORE_PREVIEW_LIST_TYPE, 0),
-    ),
-)
-
 CONFIRMATION_CODE_TYPE: StaticSchema = (3, n0, _CCT, 0)
 
 SECRET_HASH_TYPE: StaticSchema = (3, n0, _SHT, 4)
@@ -1226,8 +1261,6 @@ USER_CONTEXT_DATA_TYPE: StaticSchema = (
     ((lambda: schemas.STRING_TYPE, 0), (lambda: schemas.STRING_TYPE, 0)),
 )
 
-MANAGED_LOGIN_BRANDING_ID_TYPE: StaticSchema = (3, n0, _MLBIT, 0)
-
 DOMAIN_TYPE: StaticSchema = (3, n0, _DTo, 0)
 
 UNSUPPORTED_IDENTITY_PROVIDER_EXCEPTION: StaticSchema = (
@@ -1237,4 +1270,17 @@ UNSUPPORTED_IDENTITY_PROVIDER_EXCEPTION: StaticSchema = (
     {_s: _c, _sE: 400},
     (_m,),
     ((lambda: schemas.MESSAGE_TYPE, 0),),
+)
+
+CODE_DELIVERY_DETAILS_TYPE: StaticSchema = (
+    18,
+    n0,
+    _CDDT,
+    0,
+    (_Dest, _DM, _AN),
+    (
+        (lambda: schemas.STRING_TYPE, 0),
+        (lambda: schemas.DELIVERY_MEDIUM_TYPE, 0),
+        (lambda: schemas.ATTRIBUTE_NAME_TYPE, 0),
+    ),
 )

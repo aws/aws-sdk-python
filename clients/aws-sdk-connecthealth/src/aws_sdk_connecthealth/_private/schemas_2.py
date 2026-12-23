@@ -40,7 +40,7 @@ _te = "text"
 _pC = "patientContext"
 _eCn = "encounterContext"
 _oDC = "outputDataConfig"
-_smithyap = "smithy.api#endpoint"
+_smithyapi = "smithy.api#endpoint"
 _sIes = "sessionId"
 _cIh = "channelId"
 _e = "enabled"
@@ -58,6 +58,7 @@ _iDC = "inputDataConfig"
 _sQ = "smithy.api#httpQuery"
 _nT = "nextToken"
 _mR = "maxResults"
+_DSL = "DatasetSummaryList"
 _LDIi = "ListDomainsInput"
 _DSom = "DomainSummary"
 _DSLo = "DomainSummaryList"
@@ -93,7 +94,7 @@ _MSSCET = "MedicalScribeSessionControlEventType"
 _EOS = "END_OF_SESSION"
 _MSSCE = "MedicalScribeSessionControlEvent"
 _MSIS = "MedicalScribeInputStream"
-_smithyapi = "smithy.api#streaming"
+_smithyapis = "smithy.api#streaming"
 _aE = "audioEvent"
 _bAE = "binaryAudioEvent"
 _sCE = "sessionControlEvent"
@@ -209,6 +210,15 @@ _UR = "UntagResource"
 _CH = "ConnectHealth"
 _aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+
+DATASET_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _DSL,
+    0,
+    (_me,),
+    ((lambda: schemas.DATASET_SUMMARY, 0),),
+)
 
 LIST_DOMAINS_INPUT: StaticSchema = (
     18,
@@ -368,7 +378,7 @@ START_MEDICAL_CODING_JOB: StaticOperationSchema = (
     n0,
     _SMCJ,
     {
-        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithyapi: MappingProxyType({"hostPrefix": "runtime."}),
         _smithy: MappingProxyType(
             {
                 "code": 200,
@@ -483,7 +493,7 @@ MEDICAL_SCRIBE_INPUT_STREAM: StaticSchema = (
     19,
     n0,
     _MSIS,
-    {_smithyapi: None},
+    {_smithyapis: None},
     (_aE, _bAE, _sCE, _cE),
     (
         (MEDICAL_SCRIBE_AUDIO_EVENT, 0),
@@ -536,7 +546,7 @@ START_MEDICAL_SCRIBE_LISTENING_SESSION: StaticOperationSchema = (
     n0,
     _SMSLS,
     {
-        _smithyap: MappingProxyType({"hostPrefix": "streaming."}),
+        _smithyapi: MappingProxyType({"hostPrefix": "streaming."}),
         _smithy: MappingProxyType({"uri": "/medical-scribe-stream/", "method": "POST"}),
     },
     START_MEDICAL_SCRIBE_LISTENING_SESSION_INPUT,
@@ -721,7 +731,7 @@ MEDICAL_SCRIBE_OUTPUT_STREAM: StaticSchema = (
     19,
     n0,
     _MSOS,
-    {_smithyapi: None},
+    {_smithyapis: None},
     (_tE, _iFE, _vE, _pCE, _cEh),
     (
         (MEDICAL_SCRIBE_TRANSCRIPT_EVENT, 0),
@@ -764,7 +774,7 @@ START_PATIENT_INSIGHTS_JOB: StaticOperationSchema = (
     n0,
     _SPIJ,
     {
-        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithyapi: MappingProxyType({"hostPrefix": "runtime."}),
         _smithy: MappingProxyType(
             {
                 "code": 200,
@@ -823,7 +833,7 @@ SUBMIT_FEEDBACK: StaticOperationSchema = (
     n0,
     _SF,
     {
-        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithyapi: MappingProxyType({"hostPrefix": "runtime."}),
         _smithy: MappingProxyType(
             {"code": 202, "method": "POST", "uri": "/domain/{domainId}/feedback"}
         ),

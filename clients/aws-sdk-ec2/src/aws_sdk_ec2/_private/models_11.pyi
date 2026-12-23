@@ -10,6 +10,7 @@ from smithy_core.response import ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    AddressAttribute,
     AssociatedKmsKey,
     BlockDeviceMapping,
     BlockDeviceMappingDict,
@@ -90,6 +91,7 @@ from ..models import (
     LoadBalancersConfigDict,
     LocalGatewayRoute,
     ManagedPrefixList,
+    MaxRulesUpdate,
     NetworkInsightsAccessScopeAnalysis,
     NetworkInsightsAnalysis,
     OperatorRequest,
@@ -117,6 +119,82 @@ from ..models import (
     UserIdGroupPair,
     _SerdeShape,
 )
+
+class ReservedInstanceState(UnknownEnumMixin, StrEnum):
+    PAYMENT_PENDING = "payment-pending"
+    ACTIVE = "active"
+    PAYMENT_FAILED = "payment-failed"
+    RETIRED = "retired"
+    QUEUED = "queued"
+    QUEUED_DELETED = "queued-deleted"
+
+@dataclass(kw_only=True)
+class ResetAddressAttributeInput(_SerdeShape):
+    """Dataclass for ResetAddressAttributeInput structure."""
+
+    allocation_id: str | None = ...
+    """[EC2-VPC] The allocation ID."""
+    attribute: str | None = ...
+    """The attribute of the IP address."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class ResetAddressAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `ResetAddressAttributeInput`."""
+
+    allocation_id: str | None
+    """[EC2-VPC] The allocation ID."""
+    attribute: str | None
+    """The attribute of the IP address."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class ResetAddressAttributeOutput(_SerdeShape):
+    """Dataclass for ResetAddressAttributeOutput structure."""
+
+    address: AddressAttribute | None = ...
+    """Information about the IP address."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ResetEbsDefaultKmsKeyIdInput(_SerdeShape):
+    """Dataclass for ResetEbsDefaultKmsKeyIdInput structure."""
+
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class ResetEbsDefaultKmsKeyIdInputDict(TypedDict, total=False):
+    """Dictionary form of `ResetEbsDefaultKmsKeyIdInput`."""
+
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
 
 @dataclass(kw_only=True)
 class ResetEbsDefaultKmsKeyIdOutput(_SerdeShape):
@@ -325,6 +403,53 @@ class ResetNetworkInterfaceAttributeInputDict(TypedDict, total=False):
 class ResetNetworkInterfaceAttributeOutput(_SerdeShape):
     """Dataclass for ResetNetworkInterfaceAttributeOutput structure."""
 
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ResetSecurityGroupAttributeInput(_SerdeShape):
+    """Dataclass for ResetSecurityGroupAttributeInput structure."""
+
+    group_id: str | None = ...
+    """The ID of the security group."""
+    attribute: str | None = ...
+    """The name of the attribute to reset. Specify `maxRules`."""
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class ResetSecurityGroupAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `ResetSecurityGroupAttributeInput`."""
+
+    group_id: str | None
+    """The ID of the security group."""
+    attribute: str | None
+    """The name of the attribute to reset. Specify `maxRules`."""
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class ResetSecurityGroupAttributeOutput(_SerdeShape):
+    """Dataclass for ResetSecurityGroupAttributeOutput structure."""
+
+    group_id: str | None = ...
+    """The ID of the security group."""
+    max_rules_update: MaxRulesUpdate | None = ...
+    """The status of the update."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -2088,6 +2213,10 @@ class RunInstancesInput(_SerdeShape):
     """
     The ID of the AMI. An AMI ID is required to launch an instance and must
     be specified here or in a launch template.
+
+    You can no longer use an Amazon S3-backed AMI to launch an instance,
+    whether specified directly here or through a launch template. Use an
+    Amazon EBS-backed AMI instead.
     """
     instance_type: str | None = ...
     """
@@ -2233,6 +2362,7 @@ class RunInstancesInput(_SerdeShape):
     - Volumes
     - Spot Instance requests
     - Network interfaces
+    - Secondary interfaces
 
     To tag a resource after it has been created, see
     [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
@@ -2430,6 +2560,10 @@ class RunInstancesInputDict(TypedDict, total=False):
     """
     The ID of the AMI. An AMI ID is required to launch an instance and must
     be specified here or in a launch template.
+
+    You can no longer use an Amazon S3-backed AMI to launch an instance,
+    whether specified directly here or through a launch template. Use an
+    Amazon EBS-backed AMI instead.
     """
     instance_type: str | None
     """
@@ -2579,6 +2713,7 @@ class RunInstancesInputDict(TypedDict, total=False):
     - Volumes
     - Spot Instance requests
     - Network interfaces
+    - Secondary interfaces
 
     To tag a resource after it has been created, see
     [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
@@ -5012,6 +5147,16 @@ class SecurityGroup(_SerdeShape):
     """The ID of the VPC for the security group."""
     security_group_arn: str | None = ...
     """The ARN of the security group."""
+    max_rules: int | None = ...
+    """The maximum number of inbound or outbound rules for the security group."""
+    max_rules_update: MaxRulesUpdate | None = ...
+    """
+    The status of the most recent update to `MaxRules` for the security
+    group. This information is present while an update is in progress and
+    for a limited time after it completes or fails. Setting `MaxRules` when
+    you create a security group also counts as an update. To find the
+    current value, check `maxRules`.
+    """
     owner_id: str | None = ...
     """The Amazon Web Services account ID of the owner of the security group."""
     group_name: str | None = ...
@@ -5020,6 +5165,9 @@ class SecurityGroup(_SerdeShape):
     """A description of the security group."""
     ip_permissions: list[IpPermission] | None = ...
     """The inbound rules associated with the security group."""
+
+class SecurityGroupAttributeName(UnknownEnumMixin, StrEnum):
+    MAX_RULES = "maxRules"
 
 @dataclass(kw_only=True)
 class SecurityGroupForVpc(_SerdeShape):
@@ -5037,6 +5185,8 @@ class SecurityGroupForVpc(_SerdeShape):
     """The security group tags."""
     primary_vpc_id: str | None = ...
     """The VPC ID in which the security group was created."""
+    max_rules: int | None = ...
+    """The maximum number of inbound or outbound rules for the security group."""
 
 @dataclass(kw_only=True)
 class SecurityGroupIdentifier(_SerdeShape):
@@ -8802,65 +8952,3 @@ class Subscription(_SerdeShape):
     """The statistic used for the subscription."""
     period: str | None = ...
     """The data aggregation time for the subscription."""
-
-@dataclass(kw_only=True)
-class SuccessfulAssociationResponseObject(_SerdeShape):
-    """Describes a successful application status check association."""
-
-    application_status_check_id: str | None = ...
-    """The ID of the application status check."""
-    association_type: str | None = ...
-    """The type of association. Valid values: `EC2TAG` and `INSTANCE_ID`."""
-    association_value: str | None = ...
-    """
-    The association value. For `EC2TAG`, the value is formatted as
-    `key=value`. For `INSTANCE_ID`, the value is the instance ID.
-    """
-
-@dataclass(kw_only=True)
-class SuccessfulInstanceCreditSpecificationItem(_SerdeShape):
-    """
-    Describes the burstable performance instance whose credit option for CPU
-    usage was successfully modified.
-    """
-
-    instance_id: str | None = ...
-    """The ID of the instance."""
-
-@dataclass(kw_only=True)
-class SuccessfulQueuedPurchaseDeletion(_SerdeShape):
-    """
-    Describes a Reserved Instance whose queued purchase was successfully
-    deleted.
-    """
-
-    reserved_instances_id: str | None = ...
-    """The ID of the Reserved Instance."""
-
-@dataclass(kw_only=True)
-class SuccessfulSuppressionResponseObject(_SerdeShape):
-    """Describes a successful application status check suppression."""
-
-    instance_id: str | None = ...
-    """The ID of the instance."""
-    suppress_at: datetime | None = ...
-    """The date and time when suppression started."""
-    resume_at: datetime | None = ...
-    """The date and time when suppression ends and health checks resume."""
-
-class SummaryStatus(UnknownEnumMixin, StrEnum):
-    OK = "ok"
-    IMPAIRED = "impaired"
-    INSUFFICIENT_DATA = "insufficient-data"
-    NOT_APPLICABLE = "not-applicable"
-    INITIALIZING = "initializing"
-
-class SupportabilityMarketType(UnknownEnumMixin, StrEnum):
-    ON_DEMAND = "on-demand"
-    SPOT = "spot"
-
-class SupportabilityScore(UnknownEnumMixin, StrEnum):
-    HIGH = "high"
-    MEDIUM = "medium"
-    LOW = "low"
-    UNSUPPORTED = "unsupported"

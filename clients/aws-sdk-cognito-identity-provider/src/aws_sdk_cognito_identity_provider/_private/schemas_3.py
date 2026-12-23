@@ -39,6 +39,15 @@ _Pa = "Password"
 _DN = "DeviceName"
 _IP = "InProgress"
 _NONE = "NONE"
+_MLBI = "ManagedLoginBrandingId"
+_TI = "TermsId"
+_RIe = "RestoreId"
+_LT = "LongType"
+_RTes = "RestorationType"
+_RS = "RestoreStatus"
+_RTest = "RestoreTimestamp"
+_TTr = "TriggerTimestamp"
+_RP = "RestorePreview"
 _CPI = "ChangePasswordInput"
 _cCPR = "com.amazonaws.cognitoidentityprovider#ChangePasswordRequest"
 _PP = "PreviousPassword"
@@ -93,6 +102,7 @@ _cCCIMDPR = "com.amazonaws.cognitoidentityprovider#CreateCIMDPolicyRequest"
 _PNo = "PolicyName"
 _CDa = "CacheDuration"
 _URLP = "URLPatterns"
+_CIMDPIT = "CIMDPolicyIdType"
 _CIMDPT = "CIMDPolicyType"
 _CIMDPI = "CIMDPolicyId"
 _CCIMDPO = "CreateCIMDPolicyOutput"
@@ -110,6 +120,13 @@ _IIT = "IdpIdentifierType"
 _IILT = "IdpIdentifiersListType"
 _PDT = "ProviderDetailsType"
 _PNTV = "ProviderNameTypeV2"
+_IPTT = "IdentityProviderTypeType"
+_SAML = "SAML"
+_Fac = "Facebook"
+_Go = "Google"
+_LWA = "LoginWithAmazon"
+_SIWA = "SignInWithApple"
+_OIDC = "OIDC"
 _CIPI = "CreateIdentityProviderInput"
 _cCIPR = "com.amazonaws.cognitoidentityprovider#CreateIdentityProviderRequest"
 _PTro = "ProviderType"
@@ -123,18 +140,22 @@ _cCIPRo = "com.amazonaws.cognitoidentityprovider#CreateIdentityProviderResponse"
 _IPd = "IdentityProvider"
 _DPE = "DuplicateProviderException"
 _CIP = "CreateIdentityProvider"
+_OCIT = "OptionalClientIdType"
+_MLBNT = "ManagedLoginBrandingNameType"
 _CMLBI = "CreateManagedLoginBrandingInput"
 _cCMLBR = "com.amazonaws.cognitoidentityprovider#CreateManagedLoginBrandingRequest"
+_v_ = ""
+_MLBN = "ManagedLoginBrandingName"
 _UCPV = "UseCognitoProvidedValues"
 _Set = "Settings"
 _As = "Assets"
 _MLBT = "ManagedLoginBrandingType"
-_MLBI = "ManagedLoginBrandingId"
 _CMLBO = "CreateManagedLoginBrandingOutput"
 _cCMLBRo = "com.amazonaws.cognitoidentityprovider#CreateManagedLoginBrandingResponse"
 _MLB = "ManagedLoginBranding"
 _MLBEE = "ManagedLoginBrandingExistsException"
 _CMLB = "CreateManagedLoginBranding"
+_RSIT = "ResourceServerIdentifierType"
 _RSNT = "ResourceServerNameType"
 _RSSDT = "ResourceServerScopeDescriptionType"
 _RSSNT = "ResourceServerScopeNameType"
@@ -168,7 +189,6 @@ _TS = "TermsSource"
 _Enf = "Enforcement"
 _Li = "Links"
 _TTe = "TermsType"
-_TI = "TermsId"
 _CTO = "CreateTermsOutput"
 _cCTRo = "com.amazonaws.cognitoidentityprovider#CreateTermsResponse"
 _Te = "Terms"
@@ -213,6 +233,28 @@ _CUIJ = "CreateUserImportJob"
 _VALT = "VerifiedAttributesListType"
 _STc = "ScopeType"
 _SLTc = "ScopeListType"
+_OAFT = "OAuthFlowType"
+_co = "code"
+_i = "implicit"
+_cc = "client_credentials"
+_MURLT = "MetadataURLType"
+
+LONG_TYPE: StaticSchema = (8, n0, _LT, {_smi: 0})
+
+RESTORATION_TYPE: StaticSchema = (
+    18,
+    n0,
+    _RTes,
+    0,
+    (_RIe, _RS, _RTest, _TTr, _RP),
+    (
+        (lambda: schemas.RESTORE_ID_TYPE, 0),
+        (lambda: schemas.RESTORE_STATUS_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: schemas.RESTORE_PREVIEW_LIST_TYPE, 0),
+    ),
+)
 
 CHANGE_PASSWORD_INPUT: StaticSchema = (
     18,
@@ -587,6 +629,8 @@ CREATE_CIMD_POLICY: StaticOperationSchema = (
     ),
 )
 
+CIMD_POLICY_ID_TYPE: StaticSchema = (3, n0, _CIMDPIT, 0)
+
 CIMD_POLICY_TYPE: StaticSchema = (
     18,
     n0,
@@ -595,7 +639,7 @@ CIMD_POLICY_TYPE: StaticSchema = (
     (_UPI, _CIMDPI, _CI, _PNo, _CDa, _URLP, _CDr, _LMD),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.CIMD_POLICY_ID_TYPE, 1),
+        (CIMD_POLICY_ID_TYPE, 1),
         (lambda: schemas.CLIENT_ID_TYPE, 0),
         (CIMD_POLICY_NAME_TYPE, 1),
         (CACHE_DURATION_TYPE, 0),
@@ -679,6 +723,22 @@ PROVIDER_DETAILS_TYPE: StaticSchema = (
 
 PROVIDER_NAME_TYPE_V2: StaticSchema = (3, n0, _PNTV, 0)
 
+IDENTITY_PROVIDER_TYPE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _IPTT,
+    0,
+    (_SAML, _Fac, _Go, _LWA, _SIWA, _OIDC),
+    (
+        (-1, {_sV: _SAML}),
+        (-1, {_sV: _Fac}),
+        (-1, {_sV: _Go}),
+        (-1, {_sV: _LWA}),
+        (-1, {_sV: _SIWA}),
+        (-1, {_sV: _OIDC}),
+    ),
+)
+
 CREATE_IDENTITY_PROVIDER_INPUT: StaticSchema = (
     18,
     n0,
@@ -688,7 +748,7 @@ CREATE_IDENTITY_PROVIDER_INPUT: StaticSchema = (
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
         (PROVIDER_NAME_TYPE_V2, 1),
-        (lambda: schemas.IDENTITY_PROVIDER_TYPE_TYPE, 1),
+        (IDENTITY_PROVIDER_TYPE_TYPE, 1),
         (PROVIDER_DETAILS_TYPE, 1),
         (lambda: schemas.ATTRIBUTE_MAPPING_TYPE, 0),
         (IDP_IDENTIFIERS_LIST_TYPE, 0),
@@ -732,7 +792,7 @@ IDENTITY_PROVIDER_TYPE: StaticSchema = (
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 0),
         (lambda: schemas.PROVIDER_NAME_TYPE, 0),
-        (lambda: schemas.IDENTITY_PROVIDER_TYPE_TYPE, 0),
+        (IDENTITY_PROVIDER_TYPE_TYPE, 0),
         (PROVIDER_DETAILS_TYPE, 0),
         (lambda: schemas.ATTRIBUTE_MAPPING_TYPE, 0),
         (IDP_IDENTIFIERS_LIST_TYPE, 0),
@@ -751,15 +811,20 @@ DUPLICATE_PROVIDER_EXCEPTION: StaticSchema = (
     ((lambda: schemas.MESSAGE_TYPE, 0),),
 )
 
+OPTIONAL_CLIENT_ID_TYPE: StaticSchema = (3, n0, _OCIT, 0)
+
+MANAGED_LOGIN_BRANDING_NAME_TYPE: StaticSchema = (3, n0, _MLBNT, 0)
+
 CREATE_MANAGED_LOGIN_BRANDING_INPUT: StaticSchema = (
     18,
     n0,
     _CMLBI,
     {_sSI: _cCMLBR, _smit: None},
-    (_UPI, _CI, _UCPV, _Set, _As),
+    (_UPI, _CI, _MLBN, _UCPV, _Set, _As),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
+        (OPTIONAL_CLIENT_ID_TYPE, {_smi: _v_}),
+        (MANAGED_LOGIN_BRANDING_NAME_TYPE, 0),
         (lambda: schemas.BOOLEAN_TYPE, {_smi: False}),
         (DOCUMENT, 0),
         (lambda: schemas.ASSET_LIST_TYPE, 0),
@@ -800,9 +865,10 @@ MANAGED_LOGIN_BRANDING_TYPE: StaticSchema = (
     n0,
     _MLBT,
     0,
-    (_MLBI, _UPI, _UCPV, _Set, _As, _CDr, _LMD),
+    (_MLBI, _MLBN, _UPI, _UCPV, _Set, _As, _CDr, _LMD),
     (
         (lambda: schemas.MANAGED_LOGIN_BRANDING_ID_TYPE, 0),
+        (MANAGED_LOGIN_BRANDING_NAME_TYPE, 0),
         (lambda: schemas.USER_POOL_ID_TYPE, 0),
         (lambda: schemas.BOOLEAN_TYPE, {_smi: False}),
         (DOCUMENT, 0),
@@ -820,6 +886,8 @@ MANAGED_LOGIN_BRANDING_EXISTS_EXCEPTION: StaticSchema = (
     (_m,),
     ((lambda: schemas.MESSAGE_TYPE, 0),),
 )
+
+RESOURCE_SERVER_IDENTIFIER_TYPE: StaticSchema = (3, n0, _RSIT, 0)
 
 RESOURCE_SERVER_NAME_TYPE: StaticSchema = (3, n0, _RSNT, 0)
 
@@ -853,7 +921,7 @@ CREATE_RESOURCE_SERVER_INPUT: StaticSchema = (
     (_UPI, _Id, _N, _Sc),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.RESOURCE_SERVER_IDENTIFIER_TYPE, 1),
+        (RESOURCE_SERVER_IDENTIFIER_TYPE, 1),
         (RESOURCE_SERVER_NAME_TYPE, 1),
         (RESOURCE_SERVER_SCOPE_LIST_TYPE, 0),
     ),
@@ -903,7 +971,7 @@ RESOURCE_SERVER_TYPE: StaticSchema = (
     (_UPI, _Id, _N, _Sc, _MB),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 0),
-        (lambda: schemas.RESOURCE_SERVER_IDENTIFIER_TYPE, 0),
+        (RESOURCE_SERVER_IDENTIFIER_TYPE, 0),
         (RESOURCE_SERVER_NAME_TYPE, 0),
         (RESOURCE_SERVER_SCOPE_LIST_TYPE, 0),
         (RESOURCE_SERVER_MANAGED_BY_TYPE, 0),
@@ -944,7 +1012,7 @@ CREATE_TERMS_INPUT: StaticSchema = (
     (_UPI, _CI, _TN, _TS, _Enf, _Li),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
+        (OPTIONAL_CLIENT_ID_TYPE, {_smi: _v_}),
         (TERMS_NAME_TYPE, 1),
         (TERMS_SOURCE_TYPE, 1),
         (TERMS_ENFORCEMENT_TYPE, 1),
@@ -990,7 +1058,7 @@ TERMS_TYPE: StaticSchema = (
     (
         (lambda: schemas.TERMS_ID_TYPE, 1),
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.CLIENT_ID_TYPE, 1),
+        (OPTIONAL_CLIENT_ID_TYPE, {_smi: _v_}),
         (TERMS_NAME_TYPE, 1),
         (TERMS_SOURCE_TYPE, 1),
         (TERMS_ENFORCEMENT_TYPE, 1),
@@ -1122,9 +1190,9 @@ USER_IMPORT_JOB_TYPE: StaticSchema = (
         (lambda: schemas.DATE_TYPE, 0),
         (USER_IMPORT_JOB_STATUS_TYPE, 0),
         (lambda: schemas.ARN_TYPE, 0),
-        (lambda: schemas.LONG_TYPE, {_smi: 0}),
-        (lambda: schemas.LONG_TYPE, {_smi: 0}),
-        (lambda: schemas.LONG_TYPE, {_smi: 0}),
+        (LONG_TYPE, {_smi: 0}),
+        (LONG_TYPE, {_smi: 0}),
+        (LONG_TYPE, {_smi: 0}),
         (COMPLETION_MESSAGE_TYPE, 0),
         (PASSWORD_HASHING_ALGORITHM_TYPE, 0),
     ),
@@ -1142,3 +1210,14 @@ VERIFIED_ATTRIBUTES_LIST_TYPE: StaticSchema = (
 SCOPE_TYPE: StaticSchema = (3, n0, _STc, 0)
 
 SCOPE_LIST_TYPE: StaticSchema = (16, n0, _SLTc, 0, (_me,), ((SCOPE_TYPE, 0),))
+
+O_AUTH_FLOW_TYPE: StaticSchema = (
+    14,
+    n0,
+    _OAFT,
+    0,
+    (_co, _i, _cc),
+    ((-1, {_sV: _co}), (-1, {_sV: _i}), (-1, {_sV: _cc})),
+)
+
+METADATA_URL_TYPE: StaticSchema = (3, n0, _MURLT, 0)

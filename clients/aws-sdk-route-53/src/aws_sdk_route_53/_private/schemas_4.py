@@ -57,6 +57,10 @@ _CBS = "ChangeBatchSummary"
 _O = "Operation"
 _SB = "SubmittedBy"
 _RIeq = "RequestId"
+_HZCo = "HostedZoneCount"
+_HZLT = "HostedZoneLimitType"
+_MRBZ = "MAX_RRSETS_BY_ZONE"
+_MVABZ = "MAX_VPCS_ASSOCIATED_BY_ZONE"
 _GHZLI = "GetHostedZoneLimitInput"
 _cGHZLR = "com.amazonaws.route53#GetHostedZoneLimitRequest"
 _HZL = "HostedZoneLimit"
@@ -237,13 +241,24 @@ _LRRSCO = "ListResourceRecordSetChangesOutput"
 _cLRRSCRo = "com.amazonaws.route53#ListResourceRecordSetChangesResponse"
 _LRRSC = "ListResourceRecordSetChanges"
 
+HOSTED_ZONE_COUNT: StaticSchema = (8, n0, _HZCo, 0)
+
+HOSTED_ZONE_LIMIT_TYPE: StaticSchema = (
+    14,
+    n0,
+    _HZLT,
+    0,
+    (_MRBZ, _MVABZ),
+    ((-1, {_sV: _MRBZ}), (-1, {_sV: _MVABZ})),
+)
+
 GET_HOSTED_ZONE_LIMIT_INPUT: StaticSchema = (
     18,
     n0,
     _GHZLI,
     {_sSI: _cGHZLR, _sm: None},
     (_T, _HZI),
-    ((lambda: schemas.HOSTED_ZONE_LIMIT_TYPE, 9), (lambda: schemas.RESOURCE_ID, 9)),
+    ((HOSTED_ZONE_LIMIT_TYPE, 9), (lambda: schemas.RESOURCE_ID, 9)),
 )
 
 GET_HOSTED_ZONE_LIMIT_OUTPUT: StaticSchema = (
@@ -286,7 +301,7 @@ HOSTED_ZONE_LIMIT: StaticSchema = (
     _HZL,
     0,
     (_T, _V),
-    ((lambda: schemas.HOSTED_ZONE_LIMIT_TYPE, 1), (lambda: schemas.LIMIT_VALUE, 1)),
+    ((HOSTED_ZONE_LIMIT_TYPE, 1), (lambda: schemas.LIMIT_VALUE, 1)),
 )
 
 HOSTED_ZONE_NOT_PRIVATE: StaticSchema = (
@@ -1223,7 +1238,7 @@ LIST_RESOURCE_RECORD_SET_CHANGES_OUTPUT: StaticSchema = (
     _LRRSCO,
     {_sSI: _cLRRSCRo, _smi: None},
     (_RRSCes, _NT),
-    ((lambda: RESOURCE_RECORD_SET_CHANGES, 1), (PAGINATION_TOKEN, 0)),
+    ((lambda: schemas.RESOURCE_RECORD_SET_CHANGES, 1), (PAGINATION_TOKEN, 0)),
 )
 
 LIST_RESOURCE_RECORD_SET_CHANGES: StaticOperationSchema = (
@@ -1264,13 +1279,4 @@ RESOURCE_RECORD_SET_CHANGE: StaticSchema = (
         (lambda: schemas.CHANGE_ACTION, 1),
         (lambda: schemas.RESOURCE_RECORD_SET, 1),
     ),
-)
-
-RESOURCE_RECORD_SET_CHANGES: StaticSchema = (
-    16,
-    n0,
-    _RRSCes,
-    0,
-    (_me,),
-    ((RESOURCE_RECORD_SET_CHANGE, {_sN: _RRSCe}),),
 )

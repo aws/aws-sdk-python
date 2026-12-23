@@ -155,9 +155,13 @@ _PKJC = "PrivateKeyJwtConfig"
 _pKS = "privateKeySource"
 _aHC = "additionalHeaderClaims"
 _aPC = "additionalPayloadClaims"
+_RBES = "RefreshBeforeExpirySeconds"
+_TRCT = "TokenRefreshConfigType"
+_rBES = "refreshBeforeExpirySeconds"
 _COPCI = "CustomOauth2ProviderConfigInput"
 _oD = "oauthDiscovery"
 _oBOTEC = "onBehalfOfTokenExchangeConfig"
+_tRC = "tokenRefreshConfig"
 _pKJC = "privateKeyJwtConfig"
 _GOPCI = "GithubOauth2ProviderConfigInput"
 _GOPCIo = "GoogleOauth2ProviderConfigInput"
@@ -236,9 +240,6 @@ _MONTHLY = "MONTHLY"
 _CFL = "ClusteringFrequencyList"
 _CCl = "ClusteringConfig"
 _fre = "frequencies"
-_LGNP = "LogGroupNamePrefix"
-_LGNPL = "LogGroupNamePrefixList"
-_LGN = "LogGroupName"
 
 MODIFY_SELF_MANAGED_CONFIGURATION: StaticSchema = (
     18,
@@ -587,12 +588,23 @@ PRIVATE_KEY_JWT_CONFIG: StaticSchema = (
     ),
 )
 
+REFRESH_BEFORE_EXPIRY_SECONDS: StaticSchema = (7, n0, _RBES, 0)
+
+TOKEN_REFRESH_CONFIG_TYPE: StaticSchema = (
+    18,
+    n0,
+    _TRCT,
+    0,
+    (_rBES,),
+    ((REFRESH_BEFORE_EXPIRY_SECONDS, 1),),
+)
+
 CUSTOM_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
     18,
     n0,
     _COPCI,
     0,
-    (_oD, _cIl, _cS, _cSC, _cSS, _oBOTEC, _cAM, _pKJC, _pE, _pEO, _cCe),
+    (_oD, _cIl, _cS, _cSC, _cSS, _oBOTEC, _tRC, _cAM, _pKJC, _pE, _pEO, _cCe),
     (
         (OAUTH2_DISCOVERY, 1),
         (DEFAULT_CLIENT_ID_TYPE, {_smi: _v_}),
@@ -600,6 +612,7 @@ CUSTOM_OAUTH2_PROVIDER_CONFIG_INPUT: StaticSchema = (
         (lambda: schemas.SECRET_REFERENCE, 0),
         (lambda: schemas.SECRET_SOURCE_TYPE, 0),
         (ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG_TYPE, 0),
+        (TOKEN_REFRESH_CONFIG_TYPE, 0),
         (CLIENT_AUTHENTICATION_METHOD_TYPE, 0),
         (PRIVATE_KEY_JWT_CONFIG, 0),
         (lambda: schemas.PRIVATE_ENDPOINT, 0),
@@ -809,11 +822,12 @@ CUSTOM_OAUTH2_PROVIDER_CONFIG_OUTPUT: StaticSchema = (
     n0,
     _COPCO,
     0,
-    (_oD, _cIl, _oBOTEC, _cAM, _pE, _pEO, _cCe, _pKJC),
+    (_oD, _cIl, _oBOTEC, _tRC, _cAM, _pE, _pEO, _cCe, _pKJC),
     (
         (OAUTH2_DISCOVERY, 1),
         (CLIENT_ID_TYPE, 0),
         (ON_BEHALF_OF_TOKEN_EXCHANGE_CONFIG_TYPE, 0),
+        (TOKEN_REFRESH_CONFIG_TYPE, 0),
         (CLIENT_AUTHENTICATION_METHOD_TYPE, 0),
         (lambda: schemas.PRIVATE_ENDPOINT, 0),
         (lambda: schemas.PRIVATE_ENDPOINT_OVERRIDES, 0),
@@ -1164,16 +1178,3 @@ CLUSTERING_CONFIG: StaticSchema = (
     (_fre,),
     ((CLUSTERING_FREQUENCY_LIST, 1),),
 )
-
-LOG_GROUP_NAME_PREFIX: StaticSchema = (3, n0, _LGNP, 0)
-
-LOG_GROUP_NAME_PREFIX_LIST: StaticSchema = (
-    16,
-    n0,
-    _LGNPL,
-    0,
-    (_mem,),
-    ((LOG_GROUP_NAME_PREFIX, 0),),
-)
-
-LOG_GROUP_NAME: StaticSchema = (3, n0, _LGN, 0)

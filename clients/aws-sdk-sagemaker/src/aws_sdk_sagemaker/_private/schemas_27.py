@@ -9,6 +9,7 @@ from . import schemas
 
 n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
+_T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _MP = "ML_P4D_24XLARGE"
@@ -60,40 +61,51 @@ _smi = "smithy.api#output"
 _FR = "FailureReason"
 _V = "Value"
 _LA = "LeaderboardArn"
+_Na = "Name"
 _ACTIVE = "ACTIVE"
+_Ar = "Arn"
 _Ur = "Url"
 _En = "Environment"
+_Ve = "Version"
 _ETn = "EndTime"
 _VCp = "VpcConfig"
+_MRA = "MlflowResourceArn"
+_MEN = "MlflowExperimentName"
 _MCl = "MlflowConfig"
 _IDC = "InputDataConfig"
-_MN = "MetricName"
+_MNe = "MetricName"
 _ASl = "AlgorithmSpecification"
 _PENDING = "PENDING"
 _Pe = "Pending"
 _DELETING = "DELETING"
 _Del = "Deleting"
-_HP = "HyperParameters"
+_HPy = "HyperParameters"
+_KKI = "KmsKeyId"
 _ODC = "OutputDataConfig"
-_TPA = "TrainingPlanArn"
-_RC = "ResourceConfig"
+_RCe = "ResourceConfig"
 _SCt = "StoppingCondition"
+_PVA = "PipelineVersionAlias"
 _DI = "DomainId"
 _SLCA = "StudioLifecycleConfigArn"
 _SN = "SpaceName"
+_AApp = "ApplicationArn"
 _ASpp = "AppSpecification"
+_TN = "TrialName"
 _CB = "CreatedBy"
-_TRAINING = "TRAINING"
+_Suc = "Succeeded"
 _AMLJA = "AutoMLJobArn"
 _EICTE = "EnableInterContainerTrafficEncryption"
-_STARTING = "STARTING"
-_Star = "Starting"
 _AZv = "AvailabilityZone"
 _AZI = "AvailabilityZoneId"
 _AICv = "AvailableInstanceCount"
 _ASIC = "AvailableSpareInstanceCount"
+_AUv = "AvailableUpgrade"
+_Cod = "Code"
 _BTIS = "BillableTimeInSeconds"
 _BTC = "BillableTokenCount"
+_PEA = "PipelineExecutionArn"
+_SPEA = "SourcePipelineExecutionArn"
+_ERA = "ExecutionRoleArn"
 _SCHEDULED = "SCHEDULED"
 _Sch = "Scheduled"
 _Act = "Active"
@@ -107,11 +119,12 @@ _IUIC = "InUseInstanceCount"
 _SM = "StatusMessage"
 _CTPD = "CfnTemplateProviderDetail"
 _CCh = "CheckpointConfig"
+_SNt = "StepName"
+_Rea = "Reason"
 _Ins = "Instance"
+_Er = "Error"
 _INSTANCE = "INSTANCE"
-_UPDATING = "UPDATING"
-_Up = "Updating"
-_TPS = "TrainingPlanStatus"
+_SUCCEEDED = "SUCCEEDED"
 _CF_ = "CREATE_FAILED"
 _CFr = "CreateFailed"
 _UF = "UPDATE_FAILED"
@@ -123,21 +136,36 @@ _PIroj = "ProjectId"
 _NCe = "NetworkConfig"
 _PJN = "ProcessingJobName"
 _ENI = "EnableNetworkIsolation"
-_Trai = "Training"
+_ENxp = "ExperimentName"
 _STANDARD = "STANDARD"
 _WA = "WorkteamArn"
 _MRa = "MaxResults"
 _NTe = "NextToken"
-_RSe = "RetryStrategy"
+_RSet = "RetryStrategy"
 _EMST = "EnableManagedSpotTraining"
 _LJA = "LabelingJobArn"
 _MSA = "MonitoringScheduleArn"
+_IAns = "InstanceArn"
+_MCai = "MaintenanceConfig"
+_Tie = "Tier"
+_ACp = "ApplicationConfig"
+_ICd = "IdcConfig"
+_ATu = "AuthType"
+_EISBI = "EnableIamSessionBasedIdentity"
+_EAMVU = "EnableAutoMinorVersionUpgrade"
+_PCar = "ParallelismConfiguration"
+_PD = "PipelineDefinition"
+_PDi = "PipelineDescription"
+_PNi = "PipelineName"
+_PDN = "PipelineDisplayName"
+_PVAi = "PipelineVersionAliases"
+_PAi = "PipelineArn"
 _ECxp = "ExperimentConfig"
 _PIroce = "ProcessingInputs"
 _POC = "ProcessingOutputConfig"
 _PRr = "ProcessingResources"
 _PJA = "ProcessingJobArn"
-_RCe = "RepositoryConfig"
+_RCep = "RepositoryConfig"
 _SCPD = "ServiceCatalogProvisioningDetails"
 _PNr = "ProjectName"
 _PDr = "ProjectDescription"
@@ -163,9 +191,6 @@ _SJC = "ServerlessJobConfig"
 _TBOC = "TensorBoardOutputConfig"
 _TJN = "TrainingJobName"
 _TJA = "TrainingJobArn"
-_TPN = "TrainingPlanName"
-_TPOI = "TrainingPlanOfferingId"
-_CCur = "CurrencyCode"
 _RES = "RuleEvaluationStatus"
 _SDtat = "StatusDetails"
 _REJA = "RuleEvaluationJobArn"
@@ -173,26 +198,64 @@ _DRESe = "DebugRuleEvaluationStatuses"
 _LMB = "LastModifiedBy"
 _MAo = "ModelArtifacts"
 _smithy = "smithy.waiters#waitable"
-_AVAILABLE = "AVAILABLE"
-_Ava = "Available"
 _TJS = "TrainingJobStatus"
 _TSTr = "TrainingStartTime"
 _TET = "TrainingEndTime"
-_DOWNLOADING = "DOWNLOADING"
-_Dow = "Downloading"
-_UPLOADING = "UPLOADING"
-_Upl = "Uploading"
-_MRE = "MAX_RUNTIME_EXCEEDED"
-_MREa = "MaxRuntimeExceeded"
-_INTERRUPTED = "INTERRUPTED"
-_Inte = "Interrupted"
-_RESTARTING = "RESTARTING"
-_Rest = "Restarting"
+_EXECUTING = "EXECUTING"
+_Exe = "Executing"
 _SSe = "SecondaryStatus"
 _SST = "SecondaryStatusTransitions"
 _DIPel = "DeleteInProgress"
 _DC_ = "DELETE_COMPLETED"
 _DCelete = "DeleteCompleted"
+_DPAIe = "DescribePartnerAppInput"
+_cDPARom = "com.amazonaws.sagemaker#DescribePartnerAppRequest"
+_IAU = "IncludeAvailableUpgrade"
+_EIr = "ErrorInfo"
+_ICO = "IdcConfigOutput"
+_DPAOe = "DescribePartnerAppOutput"
+_cDPARoma = "com.amazonaws.sagemaker#DescribePartnerAppResponse"
+_BU = "BaseUrl"
+_CVED = "CurrentVersionEolDate"
+_DPAe = "DescribePartnerApp"
+_PNOA = "PipelineNameOrArn"
+_PVI = "PipelineVersionId"
+_DPIes = "DescribePipelineInput"
+_cDPRom = "com.amazonaws.sagemaker#DescribePipelineRequest"
+_PSi = "PipelineStatus"
+_PVD = "PipelineVersionDescription"
+_PVN = "PipelineVersionName"
+_DPOes = "DescribePipelineOutput"
+_cDPRoma = "com.amazonaws.sagemaker#DescribePipelineResponse"
+_LRT = "LastRunTime"
+_PVDN = "PipelineVersionDisplayName"
+_DPes = "DescribePipeline"
+_DPDFEI = "DescribePipelineDefinitionForExecutionInput"
+_cDPDFER = "com.amazonaws.sagemaker#DescribePipelineDefinitionForExecutionRequest"
+_DPDFEO = "DescribePipelineDefinitionForExecutionOutput"
+_cDPDFERo = "com.amazonaws.sagemaker#DescribePipelineDefinitionForExecutionResponse"
+_DPDFE = "DescribePipelineDefinitionForExecution"
+_DPEI = "DescribePipelineExecutionInput"
+_cDPER = "com.amazonaws.sagemaker#DescribePipelineExecutionRequest"
+_PEFR = "PipelineExecutionFailureReason"
+_MEEN = "MlflowExperimentEntityName"
+_MLA = "MLflowArn"
+_MLCf = "MLflowConfiguration"
+_PED = "PipelineExecutionDescription"
+_PENi = "PipelineExecutionName"
+_PES = "PipelineExecutionStatus"
+_CWF = "COMPLETED_WITH_FAILURES"
+_CWFo = "CompletedWithFailures"
+_PEC = "PipelineExperimentConfig"
+_SSel = "SelectedStep"
+_SSL = "SelectedStepList"
+_SECe = "SelectiveExecutionConfig"
+_SSele = "SelectedSteps"
+_DPEO = "DescribePipelineExecutionOutput"
+_cDPERo = "com.amazonaws.sagemaker#DescribePipelineExecutionResponse"
+_PEDN = "PipelineExecutionDisplayName"
+_MLCfl = "MLflowConfig"
+_DPE = "DescribePipelineExecution"
 _DPJIe = "DescribeProcessingJobInput"
 _cDPJRo = "com.amazonaws.sagemaker#DescribeProcessingJobRequest"
 _EMx = "ExitMessage"
@@ -279,74 +342,350 @@ _PRES = "ProfilerRuleEvaluationStatus"
 _PRESr = "ProfilerRuleEvaluationStatuses"
 _PSrof = "ProfilingStatus"
 _TEI = "TrainingEpochIndex"
-_TSI = "TrainingStepIndex"
-_TEC = "TrainingEpochCount"
-_TSCPE = "TotalStepCountPerEpoch"
-_TPI = "TrainingProgressInfo"
-_CSu = "CurrentStep"
-_CEur = "CurrentEpoch"
-_MEa = "MaxEpoch"
-_LMI_ = "LAUNCHING_ML_INSTANCES"
-_LMLI = "LaunchingMLInstances"
-_PTS = "PREPARING_TRAINING_STACK"
-_PTSr = "PreparingTrainingStack"
-_DTI_ = "DOWNLOADING_TRAINING_IMAGE"
-_DTIo = "DownloadingTrainingImage"
-_MWTE = "MAX_WAIT_TIME_EXCEEDED"
-_MWTEa = "MaxWaitTimeExceeded"
-_SSTe = "SecondaryStatusTransition"
 _TTIS = "TrainingTimeInSeconds"
-_RRBTIS = "ResourceRetainedBillableTimeInSeconds"
-_WPRS = "WarmPoolResourceStatus"
-_TERMINATED = "TERMINATED"
-_Ter = "Terminated"
-_REUSED = "REUSED"
-_Reu = "Reused"
-_INUSE = "INUSE"
-_IUn = "InUse"
 _WPS = "WarmPoolStatus"
-_RBJ = "ReusedByJob"
 _DTJOe = "DescribeTrainingJobOutput"
 _cDTJRom = "com.amazonaws.sagemaker#DescribeTrainingJobResponse"
 _TJAu = "TuningJobArn"
 _PIrog = "ProgressInfo"
 _OMPA = "OutputModelPackageArn"
 _DTJe = "DescribeTrainingJob"
-_TPNOA = "TrainingPlanNameOrArn"
-_DTPI = "DescribeTrainingPlanInput"
-_cDTPR = "com.amazonaws.sagemaker#DescribeTrainingPlanRequest"
-_TPDH = "TrainingPlanDurationHours"
-_TPDM = "TrainingPlanDurationMinutes"
-_RCSe = "ReservedCapacitySummary"
-_RCSes = "ReservedCapacitySummaries"
-_RAS = "ResourceAssociationStatus"
-_SMRN = "SageMakerResourceName"
-_TJ = "TRAINING_JOB"
-_tj = "training-job"
-_HC__ = "HYPERPOD_CLUSTER"
-_hc = "hyperpod-cluster"
-_ENDPOINT = "ENDPOINT"
-_end = "endpoint"
-_SA___ = "STUDIO_APPS"
-_sa__ = "studio-apps"
-_RAesour = "ResourceAssociation"
-_TRa = "TargetResource"
-_TPSM = "TrainingPlanStatusMessage"
-_SMRNa = "SageMakerResourceNames"
-_DTPO = "DescribeTrainingPlanOutput"
-_cDTPRo = "com.amazonaws.sagemaker#DescribeTrainingPlanResponse"
-_UFpf = "UpfrontFee"
-_TUSC = "TotalUltraServerCount"
-_TRar = "TargetResources"
-_DTP = "DescribeTrainingPlan"
 
 AVAILABLE_SPARE_INSTANCE_COUNT: StaticSchema = (7, n0, _ASIC, 0)
 
-TRAINING_PLAN_NAME: StaticSchema = (3, n0, _TPN, 0)
+DESCRIBE_PARTNER_APP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DPAIe,
+    {_sSI: _cDPARom, _sm: None},
+    (_Ar, _IAU),
+    (
+        (lambda: schemas.PARTNER_APP_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
 
-TRAINING_PLAN_OFFERING_ID: StaticSchema = (3, n0, _TPOI, 0)
+DESCRIBE_PARTNER_APP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DPAOe,
+    {_sSI: _cDPARoma, _smi: None},
+    (
+        _Ar,
+        _Na,
+        _T,
+        _S,
+        _CT,
+        _LMT,
+        _ERA,
+        _KKI,
+        _BU,
+        _MCai,
+        _Tie,
+        _Ve,
+        _ACp,
+        _ATu,
+        _EISBI,
+        _Er,
+        _EAMVU,
+        _CVED,
+        _AUv,
+        _ICd,
+    ),
+    (
+        (lambda: schemas.PARTNER_APP_ARN, 0),
+        (lambda: schemas.PARTNER_APP_NAME, 0),
+        (lambda: schemas.PARTNER_APP_TYPE, 0),
+        (lambda: schemas.PARTNER_APP_STATUS, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (lambda: schemas.STRING2048, 0),
+        (lambda: schemas.PARTNER_APP_MAINTENANCE_CONFIG, 0),
+        (lambda: schemas.NON_EMPTY_STRING64, 0),
+        (lambda: schemas.NON_EMPTY_STRING64, 0),
+        (lambda: schemas.PARTNER_APP_CONFIG, 0),
+        (lambda: schemas.PARTNER_APP_AUTH_TYPE, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: ERROR_INFO, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.AVAILABLE_UPGRADE, 0),
+        (lambda: IDC_CONFIG_OUTPUT, 0),
+    ),
+)
 
-CURRENCY_CODE: StaticSchema = (3, n0, _CCur, 0)
+DESCRIBE_PARTNER_APP: StaticOperationSchema = (
+    23,
+    n0,
+    _DPAe,
+    0,
+    DESCRIBE_PARTNER_APP_INPUT,
+    DESCRIBE_PARTNER_APP_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+ERROR_INFO: StaticSchema = (
+    18,
+    n0,
+    _EIr,
+    0,
+    (_Cod, _Rea),
+    ((lambda: schemas.NON_EMPTY_STRING64, 0), (lambda: schemas.NON_EMPTY_STRING256, 0)),
+)
+
+IDC_CONFIG_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _ICO,
+    0,
+    (_IAns, _AApp),
+    ((lambda: schemas.INSTANCE_ARN, 1), (lambda: schemas.APPLICATION_ARN, 0)),
+)
+
+PIPELINE_NAME_OR_ARN: StaticSchema = (3, n0, _PNOA, 0)
+
+DESCRIBE_PIPELINE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DPIes,
+    {_sSI: _cDPRom, _sm: None},
+    (_PNi, _PVI, _PVA),
+    (
+        (PIPELINE_NAME_OR_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.PIPELINE_VERSION_ID, 0),
+        (lambda: schemas.PIPELINE_VERSION_ALIAS, 0),
+    ),
+)
+
+DESCRIBE_PIPELINE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DPOes,
+    {_sSI: _cDPRoma, _smi: None},
+    (
+        _PAi,
+        _PNi,
+        _PDN,
+        _PD,
+        _PDi,
+        _RA,
+        _PSi,
+        _CT,
+        _LMT,
+        _LRT,
+        _CB,
+        _LMB,
+        _PCar,
+        _PVDN,
+        _PVD,
+        _PVAi,
+    ),
+    (
+        (lambda: schemas.PIPELINE_ARN, 0),
+        (lambda: schemas.PIPELINE_NAME, 0),
+        (lambda: schemas.PIPELINE_NAME, 0),
+        (lambda: schemas.PIPELINE_DEFINITION, 0),
+        (lambda: schemas.PIPELINE_DESCRIPTION, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: PIPELINE_STATUS, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.PARALLELISM_CONFIGURATION, 0),
+        (lambda: PIPELINE_VERSION_NAME, 0),
+        (lambda: PIPELINE_VERSION_DESCRIPTION, 0),
+        (lambda: schemas.PIPELINE_VERSION_ALIAS_LIST, 0),
+    ),
+)
+
+DESCRIBE_PIPELINE: StaticOperationSchema = (
+    23,
+    n0,
+    _DPes,
+    0,
+    DESCRIBE_PIPELINE_INPUT,
+    DESCRIBE_PIPELINE_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+PIPELINE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _PSi,
+    0,
+    (_ACTIVE, _DELETING),
+    ((-1, {_sV: _Act}), (-1, {_sV: _Del})),
+)
+
+PIPELINE_VERSION_DESCRIPTION: StaticSchema = (3, n0, _PVD, 0)
+
+PIPELINE_VERSION_NAME: StaticSchema = (3, n0, _PVN, 0)
+
+DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DPDFEI,
+    {_sSI: _cDPDFER, _sm: None},
+    (_PEA,),
+    ((lambda: schemas.PIPELINE_EXECUTION_ARN, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DPDFEO,
+    {_sSI: _cDPDFERo, _smi: None},
+    (_PD, _CT),
+    ((lambda: schemas.PIPELINE_DEFINITION, 0), (lambda: schemas.TIMESTAMP, 0)),
+)
+
+DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION: StaticOperationSchema = (
+    23,
+    n0,
+    _DPDFE,
+    0,
+    DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION_INPUT,
+    DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+DESCRIBE_PIPELINE_EXECUTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DPEI,
+    {_sSI: _cDPER, _sm: None},
+    (_PEA,),
+    ((lambda: schemas.PIPELINE_EXECUTION_ARN, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_PIPELINE_EXECUTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DPEO,
+    {_sSI: _cDPERo, _smi: None},
+    (
+        _PAi,
+        _PEA,
+        _PEDN,
+        _PES,
+        _PED,
+        _PEC,
+        _FR,
+        _CT,
+        _LMT,
+        _CB,
+        _LMB,
+        _PCar,
+        _SECe,
+        _PVI,
+        _MLCfl,
+        _PVAi,
+        _RA,
+    ),
+    (
+        (lambda: schemas.PIPELINE_ARN, 0),
+        (lambda: schemas.PIPELINE_EXECUTION_ARN, 0),
+        (lambda: PIPELINE_EXECUTION_NAME, 0),
+        (lambda: PIPELINE_EXECUTION_STATUS, 0),
+        (lambda: PIPELINE_EXECUTION_DESCRIPTION, 0),
+        (lambda: PIPELINE_EXPERIMENT_CONFIG, 0),
+        (lambda: PIPELINE_EXECUTION_FAILURE_REASON, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.PARALLELISM_CONFIGURATION, 0),
+        (lambda: SELECTIVE_EXECUTION_CONFIG, 0),
+        (lambda: schemas.PIPELINE_VERSION_ID, 0),
+        (lambda: M_LFLOW_CONFIGURATION, 0),
+        (lambda: schemas.PIPELINE_VERSION_ALIAS_LIST, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+    ),
+)
+
+DESCRIBE_PIPELINE_EXECUTION: StaticOperationSchema = (
+    23,
+    n0,
+    _DPE,
+    0,
+    DESCRIBE_PIPELINE_EXECUTION_INPUT,
+    DESCRIBE_PIPELINE_EXECUTION_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+PIPELINE_EXECUTION_FAILURE_REASON: StaticSchema = (3, n0, _PEFR, 0)
+
+MLFLOW_EXPERIMENT_ENTITY_NAME: StaticSchema = (3, n0, _MEEN, 0)
+
+M_LFLOW_ARN: StaticSchema = (3, n0, _MLA, 0)
+
+M_LFLOW_CONFIGURATION: StaticSchema = (
+    18,
+    n0,
+    _MLCf,
+    0,
+    (_MRA, _MEN),
+    ((M_LFLOW_ARN, 0), (MLFLOW_EXPERIMENT_ENTITY_NAME, 0)),
+)
+
+PIPELINE_EXECUTION_DESCRIPTION: StaticSchema = (3, n0, _PED, 0)
+
+PIPELINE_EXECUTION_NAME: StaticSchema = (3, n0, _PENi, 0)
+
+PIPELINE_EXECUTION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _PES,
+    0,
+    (_EXECUTING, _STOPPING, _STOPPED, _FAILED, _SUCCEEDED, _CWF),
+    (
+        (-1, {_sV: _Exe}),
+        (-1, {_sV: _Sto}),
+        (-1, {_sV: _Stop}),
+        (-1, {_sV: _F}),
+        (-1, {_sV: _Suc}),
+        (-1, {_sV: _CWFo}),
+    ),
+)
+
+PIPELINE_EXPERIMENT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _PEC,
+    0,
+    (_ENxp, _TN),
+    (
+        (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
+        (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
+    ),
+)
+
+SELECTED_STEP: StaticSchema = (
+    18,
+    n0,
+    _SSel,
+    0,
+    (_SNt,),
+    ((lambda: schemas.STRING256, {_sO: None, _s: None}),),
+)
+
+SELECTED_STEP_LIST: StaticSchema = (16, n0, _SSL, 0, (_me,), ((SELECTED_STEP, 0),))
+
+SELECTIVE_EXECUTION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _SECe,
+    0,
+    (_SPEA, _SSele),
+    (
+        (lambda: schemas.PIPELINE_EXECUTION_ARN, 0),
+        (SELECTED_STEP_LIST, {_sO: None, _s: None}),
+    ),
+)
 
 DESCRIBE_PROCESSING_JOB_INPUT: StaticSchema = (
     18,
@@ -573,7 +912,7 @@ PROJECT_CONFIG_DETAILS: StaticSchema = (
     n0,
     _PCD,
     0,
-    (_RCe, _RUe, _LA, _SM),
+    (_RCep, _RUe, _LA, _SM),
     (
         (lambda: schemas.REPOSITORY_CONFIG, 0),
         (PROJECT_REPOSITORY_URL, 0),
@@ -945,12 +1284,12 @@ DESCRIBE_TRAINING_JOB_OUTPUT: StaticSchema = (
         _TJS,
         _SSe,
         _FR,
-        _HP,
+        _HPy,
         _ASl,
         _RA,
         _IDC,
         _ODC,
-        _RC,
+        _RCe,
         _WPS,
         _VCp,
         _SCt,
@@ -977,7 +1316,7 @@ DESCRIBE_TRAINING_JOB_OUTPUT: StaticSchema = (
         _PRESr,
         _PSrof,
         _En,
-        _RSe,
+        _RSet,
         _RDC,
         _ICC,
         _SJC,
@@ -996,7 +1335,7 @@ DESCRIBE_TRAINING_JOB_OUTPUT: StaticSchema = (
         (lambda: schemas.AUTO_ML_JOB_ARN, 0),
         (lambda: schemas.MODEL_ARTIFACTS, {_sO: None, _s: None}),
         (lambda: schemas.TRAINING_JOB_STATUS, {_sO: None, _s: None}),
-        (lambda: SECONDARY_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.SECONDARY_STATUS, {_sO: None, _s: None}),
         (lambda: schemas.FAILURE_REASON, 0),
         (lambda: schemas.HYPER_PARAMETERS, 0),
         (lambda: schemas.ALGORITHM_SPECIFICATION, 0),
@@ -1004,20 +1343,20 @@ DESCRIBE_TRAINING_JOB_OUTPUT: StaticSchema = (
         (lambda: schemas.INPUT_DATA_CONFIG, 0),
         (lambda: schemas.OUTPUT_DATA_CONFIG, 0),
         (lambda: schemas.RESOURCE_CONFIG, 0),
-        (lambda: WARM_POOL_STATUS, 0),
+        (lambda: schemas.WARM_POOL_STATUS, 0),
         (lambda: schemas.VPC_CONFIG, 0),
         (lambda: schemas.STOPPING_CONDITION, {_sO: None, _s: None}),
         (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.TIMESTAMP, 0),
-        (lambda: SECONDARY_STATUS_TRANSITIONS, 0),
+        (lambda: schemas.SECONDARY_STATUS_TRANSITIONS, 0),
         (lambda: FINAL_METRIC_DATA_LIST, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.CHECKPOINT_CONFIG, 0),
-        (lambda: TRAINING_TIME_IN_SECONDS, 0),
+        (lambda: schemas.TRAINING_TIME_IN_SECONDS, 0),
         (lambda: schemas.BILLABLE_TIME_IN_SECONDS, 0),
         (lambda: schemas.BILLABLE_TOKEN_COUNT, 0),
         (lambda: schemas.DEBUG_HOOK_CONFIG, 0),
@@ -1037,7 +1376,7 @@ DESCRIBE_TRAINING_JOB_OUTPUT: StaticSchema = (
         (lambda: schemas.MLFLOW_CONFIG, 0),
         (lambda: schemas.MODEL_PACKAGE_CONFIG, 0),
         (lambda: MLFLOW_DETAILS, 0),
-        (lambda: TRAINING_PROGRESS_INFO, 0),
+        (lambda: schemas.TRAINING_PROGRESS_INFO, 0),
         (lambda: schemas.MODEL_PACKAGE_ARN, 0),
         (lambda: schemas.DETAILED_OBSERVABILITY_CONFIG, 0),
     ),
@@ -1127,7 +1466,7 @@ METRIC_DATA: StaticSchema = (
     n0,
     _MDetri,
     0,
-    (_MN, _V, _Ti),
+    (_MNe, _V, _Ti),
     (
         (lambda: schemas.METRIC_NAME, 0),
         (lambda: schemas.FLOAT, 0),
@@ -1184,290 +1523,3 @@ PROFILING_STATUS: StaticSchema = (
 )
 
 TRAINING_EPOCH_INDEX: StaticSchema = (8, n0, _TEI, 0)
-
-TRAINING_STEP_INDEX: StaticSchema = (8, n0, _TSI, 0)
-
-TRAINING_EPOCH_COUNT: StaticSchema = (8, n0, _TEC, 0)
-
-TOTAL_STEP_COUNT_PER_EPOCH: StaticSchema = (8, n0, _TSCPE, 0)
-
-TRAINING_PROGRESS_INFO: StaticSchema = (
-    18,
-    n0,
-    _TPI,
-    0,
-    (_TSCPE, _CSu, _CEur, _MEa),
-    (
-        (TOTAL_STEP_COUNT_PER_EPOCH, 0),
-        (TRAINING_STEP_INDEX, 0),
-        (TRAINING_EPOCH_INDEX, 0),
-        (TRAINING_EPOCH_COUNT, 0),
-    ),
-)
-
-SECONDARY_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SSe,
-    0,
-    (
-        _STARTING,
-        _LMI_,
-        _PTS,
-        _DOWNLOADING,
-        _DTI_,
-        _TRAINING,
-        _UPLOADING,
-        _STOPPING,
-        _STOPPED,
-        _MRE,
-        _COMPLETED,
-        _FAILED,
-        _INTERRUPTED,
-        _MWTE,
-        _UPDATING,
-        _RESTARTING,
-        _PENDING,
-    ),
-    (
-        (-1, {_sV: _Star}),
-        (-1, {_sV: _LMLI}),
-        (-1, {_sV: _PTSr}),
-        (-1, {_sV: _Dow}),
-        (-1, {_sV: _DTIo}),
-        (-1, {_sV: _Trai}),
-        (-1, {_sV: _Upl}),
-        (-1, {_sV: _Sto}),
-        (-1, {_sV: _Stop}),
-        (-1, {_sV: _MREa}),
-        (-1, {_sV: _Co}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _Inte}),
-        (-1, {_sV: _MWTEa}),
-        (-1, {_sV: _Up}),
-        (-1, {_sV: _Rest}),
-        (-1, {_sV: _Pe}),
-    ),
-)
-
-STATUS_MESSAGE: StaticSchema = (3, n0, _SM, 0)
-
-SECONDARY_STATUS_TRANSITION: StaticSchema = (
-    18,
-    n0,
-    _SSTe,
-    0,
-    (_S, _STt, _ETn, _SM),
-    (
-        (SECONDARY_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-        (STATUS_MESSAGE, 0),
-    ),
-)
-
-SECONDARY_STATUS_TRANSITIONS: StaticSchema = (
-    16,
-    n0,
-    _SST,
-    0,
-    (_me,),
-    ((SECONDARY_STATUS_TRANSITION, 0),),
-)
-
-TRAINING_TIME_IN_SECONDS: StaticSchema = (7, n0, _TTIS, 0)
-
-RESOURCE_RETAINED_BILLABLE_TIME_IN_SECONDS: StaticSchema = (7, n0, _RRBTIS, 0)
-
-WARM_POOL_RESOURCE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _WPRS,
-    0,
-    (_AVAILABLE, _TERMINATED, _REUSED, _INUSE),
-    ((-1, {_sV: _Ava}), (-1, {_sV: _Ter}), (-1, {_sV: _Reu}), (-1, {_sV: _IUn})),
-)
-
-WARM_POOL_STATUS: StaticSchema = (
-    18,
-    n0,
-    _WPS,
-    0,
-    (_S, _RRBTIS, _RBJ),
-    (
-        (WARM_POOL_RESOURCE_STATUS, {_sO: None, _s: None}),
-        (RESOURCE_RETAINED_BILLABLE_TIME_IN_SECONDS, 0),
-        (lambda: schemas.TRAINING_JOB_NAME, 0),
-    ),
-)
-
-TRAINING_PLAN_NAME_OR_ARN: StaticSchema = (3, n0, _TPNOA, 0)
-
-DESCRIBE_TRAINING_PLAN_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTPI,
-    {_sSI: _cDTPR, _sm: None},
-    (_TPN,),
-    ((TRAINING_PLAN_NAME_OR_ARN, {_sO: None, _s: None}),),
-)
-
-DESCRIBE_TRAINING_PLAN_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DTPO,
-    {_sSI: _cDTPRo, _smi: None},
-    (
-        _TPA,
-        _TPN,
-        _S,
-        _SM,
-        _DHu,
-        _DMu,
-        _STt,
-        _ETn,
-        _UFpf,
-        _CCur,
-        _TICo,
-        _AICv,
-        _IUIC,
-        _UIC,
-        _ASIC,
-        _TUSC,
-        _TRar,
-        _RAesou,
-        _RCSes,
-    ),
-    (
-        (lambda: schemas.TRAINING_PLAN_ARN, {_sO: None, _s: None}),
-        (TRAINING_PLAN_NAME, {_sO: None, _s: None}),
-        (lambda: TRAINING_PLAN_STATUS, {_sO: None, _s: None}),
-        (lambda: TRAINING_PLAN_STATUS_MESSAGE, 0),
-        (lambda: TRAINING_PLAN_DURATION_HOURS, 0),
-        (lambda: TRAINING_PLAN_DURATION_MINUTES, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.STRING256, 0),
-        (CURRENCY_CODE, 0),
-        (lambda: schemas.TOTAL_INSTANCE_COUNT, 0),
-        (lambda: schemas.AVAILABLE_INSTANCE_COUNT, 0),
-        (lambda: schemas.IN_USE_INSTANCE_COUNT, 0),
-        (UNHEALTHY_INSTANCE_COUNT, 0),
-        (AVAILABLE_SPARE_INSTANCE_COUNT, 0),
-        (ULTRA_SERVER_COUNT, 0),
-        (lambda: SAGE_MAKER_RESOURCE_NAMES, 0),
-        (lambda: RESOURCE_ASSOCIATIONS, 0),
-        (lambda: RESERVED_CAPACITY_SUMMARIES, 0),
-    ),
-)
-
-DESCRIBE_TRAINING_PLAN: StaticOperationSchema = (
-    23,
-    n0,
-    _DTP,
-    0,
-    DESCRIBE_TRAINING_PLAN_INPUT,
-    DESCRIBE_TRAINING_PLAN_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-TRAINING_PLAN_DURATION_HOURS: StaticSchema = (8, n0, _TPDH, 0)
-
-TRAINING_PLAN_DURATION_MINUTES: StaticSchema = (8, n0, _TPDM, 0)
-
-RESERVED_CAPACITY_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _RCSe,
-    0,
-    (_RCA, _RCT, _UST, _USC, _IT, _TICo, _S, _AZv, _AZI, _DHu, _DMu, _STt, _ETn),
-    (
-        (RESERVED_CAPACITY_ARN, {_sO: None, _s: None}),
-        (RESERVED_CAPACITY_TYPE, 0),
-        (ULTRA_SERVER_TYPE, 0),
-        (ULTRA_SERVER_COUNT, 0),
-        (RESERVED_CAPACITY_INSTANCE_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.TOTAL_INSTANCE_COUNT, {_sO: None, _s: None}),
-        (RESERVED_CAPACITY_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.AVAILABILITY_ZONE, 0),
-        (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
-        (RESERVED_CAPACITY_DURATION_HOURS, 0),
-        (RESERVED_CAPACITY_DURATION_MINUTES, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-RESERVED_CAPACITY_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _RCSes,
-    0,
-    (_me,),
-    ((RESERVED_CAPACITY_SUMMARY, 0),),
-)
-
-RESOURCE_ASSOCIATION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _RAS,
-    0,
-    (_PENDING, _ACTIVE, _FAILED, _DELETING),
-    ((-1, {_sV: _Pe}), (-1, {_sV: _Act}), (-1, {_sV: _F}), (-1, {_sV: _Del})),
-)
-
-SAGE_MAKER_RESOURCE_NAME: StaticSchema = (
-    14,
-    n0,
-    _SMRN,
-    0,
-    (_TJ, _HC__, _ENDPOINT, _SA___),
-    ((-1, {_sV: _tj}), (-1, {_sV: _hc}), (-1, {_sV: _end}), (-1, {_sV: _sa__})),
-)
-
-RESOURCE_ASSOCIATION: StaticSchema = (
-    18,
-    n0,
-    _RAesour,
-    0,
-    (_TRa, _S),
-    (
-        (SAGE_MAKER_RESOURCE_NAME, {_sO: None, _s: None}),
-        (RESOURCE_ASSOCIATION_STATUS, {_sO: None, _s: None}),
-    ),
-)
-
-RESOURCE_ASSOCIATIONS: StaticSchema = (
-    16,
-    n0,
-    _RAesou,
-    0,
-    (_me,),
-    ((RESOURCE_ASSOCIATION, 0),),
-)
-
-TRAINING_PLAN_STATUS: StaticSchema = (
-    14,
-    n0,
-    _TPS,
-    0,
-    (_PENDING, _ACTIVE, _SCHEDULED, _EXPIRED, _FAILED),
-    (
-        (-1, {_sV: _Pe}),
-        (-1, {_sV: _Act}),
-        (-1, {_sV: _Sch}),
-        (-1, {_sV: _Exp}),
-        (-1, {_sV: _F}),
-    ),
-)
-
-TRAINING_PLAN_STATUS_MESSAGE: StaticSchema = (3, n0, _TPSM, 0)
-
-SAGE_MAKER_RESOURCE_NAMES: StaticSchema = (
-    16,
-    n0,
-    _SMRNa,
-    0,
-    (_me,),
-    ((SAGE_MAKER_RESOURCE_NAME, 0),),
-)

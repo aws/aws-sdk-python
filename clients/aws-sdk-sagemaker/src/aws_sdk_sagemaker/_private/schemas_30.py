@@ -12,17 +12,28 @@ _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _me = "member"
 _RA = "RoleArn"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
 _S = "Status"
+_IP = "IN_PROGRESS"
+_IPn = "InProgress"
 _COMPLETED = "COMPLETED"
 _Co = "Completed"
+_FAILED = "FAILED"
+_F = "Failed"
+_STOPPING = "STOPPING"
+_Sto = "Stopping"
+_STOPPED = "STOPPED"
+_Stop = "Stopped"
 _CT = "CreationTime"
 _LMT = "LastModifiedTime"
+_E = "Enabled"
+_D = "Disabled"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
 _FR = "FailureReason"
 _V = "Value"
-_Met = "Metrics"
 _DN = "DisplayName"
 _CA = "ClusterArn"
 _N = "Namespace"
@@ -36,18 +47,20 @@ _Im = "Image"
 _De = "Description"
 _Tag = "Tags"
 _Ve = "Version"
-_ETn = "EndTime"
 _End = "Endpoint"
 _Metr = "Metric"
+_RL = "ResourceLimits"
 _CT__ = "CREATION_TIME"
+_PENDING = "PENDING"
+_Pe = "Pending"
 _TJD = "TrainingJobDefinition"
-_ACLA = "AnnotationConsolidationLambdaArn"
 _IAm = "ImageArn"
 _IVAm = "ImageVersionArn"
 _CB = "CreatedBy"
 _STATUS = "STATUS"
 _ASCENDING = "ASCENDING"
 _DESCENDING = "DESCENDING"
+_MPGN = "ModelPackageGroupName"
 _SAe = "SecretArn"
 _RT = "ResourceType"
 _IVS = "ImageVersionStatus"
@@ -55,13 +68,11 @@ _IN = "ImageName"
 _LMT_ = "LAST_MODIFIED_TIME"
 _Stra = "Strategy"
 _ENn = "EndpointName"
-_ICnp = "InputConfig"
 _MPVA = "ModelPackageVersionArn"
 _MNod = "ModelName"
 _EAn = "EndpointArn"
 _VN = "VariantName"
 _HTUA = "HumanTaskUiArn"
-_WA = "WorkteamArn"
 _HD = "HubDescription"
 _HDN = "HubDisplayName"
 _HN = "HubName"
@@ -72,7 +83,6 @@ _MODEL = "MODEL"
 _Mode = "Model"
 _SMPHCA = "SageMakerPublicHubContentArn"
 _HTUN = "HumanTaskUiName"
-_RLes = "ResourceLimits"
 _HPTJC = "HyperParameterTuningJobConfig"
 _HPTJN = "HyperParameterTuningJobName"
 _TJDra = "TrainingJobDefinitions"
@@ -86,16 +96,12 @@ _SPU = "SamplePayloadUrl"
 _JNo = "JobName"
 _JDo = "JobDescription"
 _JA = "JobArn"
-_IRN = "InferenceRouterName"
-_IRA = "InferenceRouterArn"
-_JC = "JobCategory"
-_JCD = "JobConfigDocument"
-_JCSV = "JobConfigSchemaVersion"
-_NOHWPDO = "NumberOfHumanWorkersPerDataObject"
-_PHTLA = "PreHumanTaskLambdaArn"
-_LJN = "LabelingJobName"
-_LJA = "LabelingJobArn"
+_ECVv = "EvalCriteriaVersion"
+_MMCN = "ModelMonitorConfigName"
+_MMCA = "ModelMonitorConfigArn"
 _MCod = "ModelCard"
+_EAv = "EvaluatorArn"
+_MMCNOA = "ModelMonitorConfigNameOrArn"
 _RIec = "RecommendationId"
 _LMB = "LastModifiedBy"
 _HS = "HubStatus"
@@ -124,19 +130,6 @@ _Can = "Cancelled"
 _SRta = "StatusReason"
 _CTompl = "CompletionTime"
 _MLo = "ModelLatency"
-_IETn = "InvocationEndTime"
-_IST = "InvocationStartTime"
-_MCodel = "ModelConfiguration"
-_ECndp = "EndpointConfiguration"
-_JSob = "JobStatus"
-_JSS = "JobSecondaryStatus"
-_SSe = "SecondaryStatus"
-_SST = "SecondaryStatusTransitions"
-_JRC = "JobReferenceCode"
-_LCab = "LabelCounters"
-_HL = "HumanLabeled"
-_LJO = "LabelingJobOutput"
-_LJS = "LabelingJobStatus"
 _TJ = "TRAINING_JOB"
 _ENDPOINT = "ENDPOINT"
 _DSCy = "DynamicScalingConfiguration"
@@ -144,8 +137,64 @@ _Exper = "Experiment"
 _FG = "FeatureGroup"
 _FMe = "FeatureMetadata"
 _RPN = "ResourcePropertyName"
-_Ind = "Index"
+_RPes = "ResourcePolicy"
+_MMCSR = "ModelMonitorConfigStatusReason"
+_MMCV = "ModelMonitorConfigVersion"
+_GMMEI = "GetModelMonitorExecutionInput"
+_cGMMER = "com.amazonaws.sagemaker#GetModelMonitorExecutionRequest"
+_SAc = "ScheduledAt"
+_MMCVo = "ModelMonitorCriteriaVersion"
+_MMEFR = "ModelMonitorExecutionFailureReason"
+_MMEA = "ModelMonitorEvaluatorArn"
+_MMEC = "ModelMonitorExecutionCount"
+_MMSS = "ModelMonitorScorerStat"
+_SIR = "ScorerInvocationsRun"
+_SISc = "ScorerInvocationsSucceeded"
+_SIF = "ScorerInvocationsFailed"
+_FK = "FailureKind"
+_MMSSL = "ModelMonitorScorerStatList"
+_MMERC = "ModelMonitorExecutionReasonCode"
+_NT_ = "NO_TRAFFIC"
+_NTor = "NoTraffic"
+_MU_ = "MOSTLY_UNPARSABLE"
+_MUo = "MostlyUnparsable"
+_SMTI = "SPANS_MISSING_TRACE_ID"
+_SMTIp = "SpansMissingTraceId"
+_NUS = "NO_USABLE_SPANS"
+_NUSo = "NoUsableSpans"
+_TI_ = "TRACES_INCOMPLETE"
+_TIra = "TracesIncomplete"
+_SEA_ = "SAMPLING_EXCLUDED_ALL"
+_SEAa = "SamplingExcludedAll"
+_AU_ = "ALL_UNEVALUABLE"
+_AUl = "AllUnevaluable"
+_TFNS = "TRACE_FORMAT_NOT_SUPPORTED"
+_TFNSr = "TraceFormatNotSupported"
+_MMSCo = "ModelMonitorScorerCount"
+_MMES = "ModelMonitorExecutionStatus"
+_GMMEO = "GetModelMonitorExecutionOutput"
+_cGMMERo = "com.amazonaws.sagemaker#GetModelMonitorExecutionResponse"
+_CVon = "ConfigVersion"
+_SAt = "StartedAt"
+_EAnd = "EndedAt"
+_RCea = "ReasonCode"
+_TRr = "TracesRead"
+_TSra = "TracesSampled"
+_SCco = "ScorerCount"
+_PSe = "PerScorer"
+_GMME = "GetModelMonitorExecution"
+_GMPGPI = "GetModelPackageGroupPolicyInput"
+_PSo = "PolicyString"
+_GMPGPO = "GetModelPackageGroupPolicyOutput"
+_GMPGP = "GetModelPackageGroupPolicy"
+_GSSPSI = "GetSagemakerServicecatalogPortfolioStatusInput"
+_SSSa = "SagemakerServicecatalogStatus"
+_GSSPSO = "GetSagemakerServicecatalogPortfolioStatusOutput"
+_GSSPS = "GetSagemakerServicecatalogPortfolioStatus"
 _SPO = "ScalingPolicyObjective"
+_MIPM = "MinInvocationsPerMinute"
+_MIPMa = "MaxInvocationsPerMinute"
+_UPPC = "UtilizationPercentagePerCore"
 _GSCRI = "GetScalingConfigurationRecommendationInput"
 _cGSCRR = "com.amazonaws.sagemaker#GetScalingConfigurationRecommendationRequest"
 _IRJN = "InferenceRecommendationsJobName"
@@ -262,36 +311,225 @@ _IEL = "InferenceExperimentList"
 _IESDS = "InferenceExperimentStopDesiredState"
 _IRJ = "InferenceRecommendationsJob"
 _IRJn = "InferenceRecommendationsJobs"
-_RFR = "RecommendationFailureReason"
-_RJIB = "RecommendationJobInferenceBenchmark"
-_EMndp = "EndpointMetrics"
-_RST = "RecommendationStepType"
-_BENCHMARK = "BENCHMARK"
-_IRJS = "InferenceRecommendationsJobStep"
-_STte = "StepType"
-_IB = "InferenceBenchmark"
-_IRJSn = "InferenceRecommendationsJobSteps"
-_IRSnf = "InferenceRouterSummary"
-_IRSL = "InferenceRouterSummaryList"
-_String____ = "String12800"
-_ICt = "IterationContext"
-_PSN = "ParentStepName"
-_It = "Item"
-_JCSVS = "JobConfigSchemaVersionSummary"
-_JCSo = "JobConfigSchemas"
-_JRCC = "JobReferenceCodeContains"
-_JSM = "JobStepMetadata"
-_JSobu = "JobSummary"
-_JSobum = "JobSummaries"
-_LCFW = "LabelCountersForWorkteam"
-_PH = "PendingHuman"
-_To = "Total"
-_LJFWS = "LabelingJobForWorkteamSummary"
-_WRAI = "WorkRequesterAccountId"
-_LJFWSL = "LabelingJobForWorkteamSummaryList"
-_LJSa = "LabelingJobSummary"
+
+MODEL_MONITOR_CONFIG_NAME_OR_ARN: StaticSchema = (3, n0, _MMCNOA, 0)
 
 RESOURCE_PROPERTY_NAME: StaticSchema = (3, n0, _RPN, 0)
+
+MODEL_MONITOR_CONFIG_STATUS_REASON: StaticSchema = (3, n0, _MMCSR, 0)
+
+MODEL_MONITOR_CONFIG_VERSION: StaticSchema = (8, n0, _MMCV, 0)
+
+GET_MODEL_MONITOR_EXECUTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GMMEI,
+    {_sSI: _cGMMER, _sm: None},
+    (_MMCNOA, _SAc),
+    (
+        (MODEL_MONITOR_CONFIG_NAME_OR_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+    ),
+)
+
+GET_MODEL_MONITOR_EXECUTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GMMEO,
+    {_sSI: _cGMMERo, _smi: None},
+    (
+        _MMCA,
+        _MMCN,
+        _CVon,
+        _SAc,
+        _SAt,
+        _EAnd,
+        _S,
+        _FR,
+        _RCea,
+        _TRr,
+        _TSra,
+        _SCco,
+        _SIR,
+        _SISc,
+        _SIF,
+        _PSe,
+        _ECVv,
+    ),
+    (
+        (lambda: schemas.MODEL_MONITOR_CONFIG_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_MONITOR_CONFIG_NAME, {_sO: None, _s: None}),
+        (MODEL_MONITOR_CONFIG_VERSION, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: MODEL_MONITOR_EXECUTION_STATUS, {_sO: None, _s: None}),
+        (lambda: MODEL_MONITOR_EXECUTION_FAILURE_REASON, 0),
+        (lambda: MODEL_MONITOR_EXECUTION_REASON_CODE, 0),
+        (lambda: MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (lambda: MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (lambda: MODEL_MONITOR_SCORER_COUNT, 0),
+        (lambda: MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (lambda: MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (lambda: MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (lambda: MODEL_MONITOR_SCORER_STAT_LIST, 0),
+        (lambda: MODEL_MONITOR_CRITERIA_VERSION, 0),
+    ),
+)
+
+GET_MODEL_MONITOR_EXECUTION: StaticOperationSchema = (
+    23,
+    n0,
+    _GMME,
+    0,
+    GET_MODEL_MONITOR_EXECUTION_INPUT,
+    GET_MODEL_MONITOR_EXECUTION_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+MODEL_MONITOR_CRITERIA_VERSION: StaticSchema = (3, n0, _MMCVo, 0)
+
+MODEL_MONITOR_EXECUTION_FAILURE_REASON: StaticSchema = (3, n0, _MMEFR, 0)
+
+MODEL_MONITOR_EVALUATOR_ARN: StaticSchema = (3, n0, _MMEA, 0)
+
+MODEL_MONITOR_EXECUTION_COUNT: StaticSchema = (8, n0, _MMEC, 0)
+
+MODEL_MONITOR_SCORER_STAT: StaticSchema = (
+    18,
+    n0,
+    _MMSS,
+    0,
+    (_EAv, _SIR, _SISc, _SIF, _FK),
+    (
+        (MODEL_MONITOR_EVALUATOR_ARN, 0),
+        (MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (MODEL_MONITOR_EXECUTION_COUNT, 0),
+        (lambda: schemas.STRING, 0),
+    ),
+)
+
+MODEL_MONITOR_SCORER_STAT_LIST: StaticSchema = (
+    16,
+    n0,
+    _MMSSL,
+    0,
+    (_me,),
+    ((MODEL_MONITOR_SCORER_STAT, 0),),
+)
+
+MODEL_MONITOR_EXECUTION_REASON_CODE: StaticSchema = (
+    14,
+    n0,
+    _MMERC,
+    0,
+    (_NT_, _MU_, _SMTI, _NUS, _TI_, _SEA_, _AU_, _TFNS),
+    (
+        (-1, {_sV: _NTor}),
+        (-1, {_sV: _MUo}),
+        (-1, {_sV: _SMTIp}),
+        (-1, {_sV: _NUSo}),
+        (-1, {_sV: _TIra}),
+        (-1, {_sV: _SEAa}),
+        (-1, {_sV: _AUl}),
+        (-1, {_sV: _TFNSr}),
+    ),
+)
+
+MODEL_MONITOR_SCORER_COUNT: StaticSchema = (7, n0, _MMSCo, 0)
+
+MODEL_MONITOR_EXECUTION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MMES,
+    0,
+    (_PENDING, _IP, _COMPLETED, _FAILED, _STOPPING, _STOPPED),
+    (
+        (-1, {_sV: _Pe}),
+        (-1, {_sV: _IPn}),
+        (-1, {_sV: _Co}),
+        (-1, {_sV: _F}),
+        (-1, {_sV: _Sto}),
+        (-1, {_sV: _Stop}),
+    ),
+)
+
+GET_MODEL_PACKAGE_GROUP_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GMPGPI,
+    {_sm: None},
+    (_MPGN,),
+    ((lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),),
+)
+
+GET_MODEL_PACKAGE_GROUP_POLICY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GMPGPO,
+    {_smi: None},
+    (_RPes,),
+    ((lambda: POLICY_STRING, {_sO: None, _s: None}),),
+)
+
+GET_MODEL_PACKAGE_GROUP_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _GMPGP,
+    0,
+    GET_MODEL_PACKAGE_GROUP_POLICY_INPUT,
+    GET_MODEL_PACKAGE_GROUP_POLICY_OUTPUT,
+    (),
+)
+
+POLICY_STRING: StaticSchema = (3, n0, _PSo, 0)
+
+GET_SAGEMAKER_SERVICECATALOG_PORTFOLIO_STATUS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GSSPSI,
+    {_sm: None},
+)
+
+GET_SAGEMAKER_SERVICECATALOG_PORTFOLIO_STATUS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GSSPSO,
+    {_smi: None},
+    (_S,),
+    ((lambda: SAGEMAKER_SERVICECATALOG_STATUS, 0),),
+)
+
+GET_SAGEMAKER_SERVICECATALOG_PORTFOLIO_STATUS: StaticOperationSchema = (
+    23,
+    n0,
+    _GSSPS,
+    0,
+    GET_SAGEMAKER_SERVICECATALOG_PORTFOLIO_STATUS_INPUT,
+    GET_SAGEMAKER_SERVICECATALOG_PORTFOLIO_STATUS_OUTPUT,
+    (),
+)
+
+SAGEMAKER_SERVICECATALOG_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SSSa,
+    0,
+    (_ENABLED, _DISABLED),
+    ((-1, {_sV: _E}), (-1, {_sV: _D})),
+)
+
+SCALING_POLICY_OBJECTIVE: StaticSchema = (
+    18,
+    n0,
+    _SPO,
+    0,
+    (_MIPM, _MIPMa),
+    ((lambda: schemas.INTEGER, 0), (lambda: schemas.INTEGER, 0)),
+)
+
+UTILIZATION_PERCENTAGE_PER_CORE: StaticSchema = (7, n0, _UPPC, 0)
 
 GET_SCALING_CONFIGURATION_RECOMMENDATION_INPUT: StaticSchema = (
     18,
@@ -303,8 +541,8 @@ GET_SCALING_CONFIGURATION_RECOMMENDATION_INPUT: StaticSchema = (
         (lambda: schemas.RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.ENDPOINT_NAME, 0),
-        (lambda: schemas.UTILIZATION_PERCENTAGE_PER_CORE, 0),
-        (lambda: schemas.SCALING_POLICY_OBJECTIVE, 0),
+        (UTILIZATION_PERCENTAGE_PER_CORE, 0),
+        (SCALING_POLICY_OBJECTIVE, 0),
     ),
 )
 
@@ -318,8 +556,8 @@ GET_SCALING_CONFIGURATION_RECOMMENDATION_OUTPUT: StaticSchema = (
         (lambda: schemas.RECOMMENDATION_JOB_NAME, 0),
         (lambda: schemas.STRING, 0),
         (lambda: schemas.ENDPOINT_NAME, 0),
-        (lambda: schemas.UTILIZATION_PERCENTAGE_PER_CORE, 0),
-        (lambda: schemas.SCALING_POLICY_OBJECTIVE, 0),
+        (UTILIZATION_PERCENTAGE_PER_CORE, 0),
+        (SCALING_POLICY_OBJECTIVE, 0),
         (lambda: SCALING_POLICY_METRIC, 0),
         (lambda: schemas.DYNAMIC_SCALING_CONFIGURATION, 0),
     ),
@@ -827,7 +1065,7 @@ HYPER_PARAMETER_TUNING_JOB_SUMMARY: StaticSchema = (
     n0,
     _HPTJSype,
     0,
-    (_HPTJN, _HPTJA, _HPTJSy, _Stra, _CT, _HPTET, _LMT, _TJSCr, _OSCbj, _RLes),
+    (_HPTJN, _HPTJA, _HPTJSy, _Stra, _CT, _HPTET, _LMT, _TJSCr, _OSCbj, _RL),
     (
         (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_NAME, {_sO: None, _s: None}),
         (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_ARN, {_sO: None, _s: None}),
@@ -1107,222 +1345,4 @@ INFERENCE_RECOMMENDATIONS_JOBS: StaticSchema = (
     0,
     (_me,),
     ((INFERENCE_RECOMMENDATIONS_JOB, 0),),
-)
-
-RECOMMENDATION_FAILURE_REASON: StaticSchema = (3, n0, _RFR, 0)
-
-RECOMMENDATION_JOB_INFERENCE_BENCHMARK: StaticSchema = (
-    18,
-    n0,
-    _RJIB,
-    0,
-    (_Met, _EMndp, _ECndp, _MCodel, _FR, _IETn, _IST),
-    (
-        (lambda: schemas.RECOMMENDATION_METRICS, 0),
-        (lambda: schemas.INFERENCE_METRICS, 0),
-        (lambda: schemas.ENDPOINT_OUTPUT_CONFIGURATION, 0),
-        (lambda: schemas.MODEL_CONFIGURATION, {_sO: None, _s: None}),
-        (RECOMMENDATION_FAILURE_REASON, 0),
-        (lambda: schemas.INVOCATION_END_TIME, 0),
-        (lambda: schemas.INVOCATION_START_TIME, 0),
-    ),
-)
-
-RECOMMENDATION_STEP_TYPE: StaticSchema = (
-    14,
-    n0,
-    _RST,
-    0,
-    (_BENCHMARK,),
-    ((-1, {_sV: _BENCHMARK}),),
-)
-
-INFERENCE_RECOMMENDATIONS_JOB_STEP: StaticSchema = (
-    18,
-    n0,
-    _IRJS,
-    0,
-    (_STte, _JNo, _S, _IB),
-    (
-        (RECOMMENDATION_STEP_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.RECOMMENDATION_JOB_STATUS, {_sO: None, _s: None}),
-        (RECOMMENDATION_JOB_INFERENCE_BENCHMARK, 0),
-    ),
-)
-
-INFERENCE_RECOMMENDATIONS_JOB_STEPS: StaticSchema = (
-    16,
-    n0,
-    _IRJSn,
-    0,
-    (_me,),
-    ((INFERENCE_RECOMMENDATIONS_JOB_STEP, 0),),
-)
-
-INFERENCE_ROUTER_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _IRSnf,
-    0,
-    (_IRN, _IRA, _CT, _LMT),
-    (
-        (lambda: schemas.INFERENCE_ROUTER_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.INFERENCE_ROUTER_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-    ),
-)
-
-INFERENCE_ROUTER_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _IRSL,
-    0,
-    (_me,),
-    ((INFERENCE_ROUTER_SUMMARY, 0),),
-)
-
-STRING12800: StaticSchema = (3, n0, _String____, 0)
-
-ITERATION_CONTEXT: StaticSchema = (
-    18,
-    n0,
-    _ICt,
-    0,
-    (_PSN, _Ind, _It),
-    ((lambda: schemas.STRING256, 0), (lambda: schemas.INTEGER, 0), (STRING12800, 0)),
-)
-
-JOB: StaticSchema = (
-    18,
-    n0,
-    _Jo,
-    0,
-    (_JNo, _JA, _RA, _JC, _JCSV, _JCD, _CT, _LMT, _ETn, _JSob, _SSe, _SST, _FR, _Tag),
-    (
-        (lambda: schemas.JOB_NAME, 0),
-        (lambda: schemas.JOB_ARN, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.JOB_CATEGORY, 0),
-        (lambda: schemas.JOB_SCHEMA_VERSION, 0),
-        (lambda: schemas.JOB_CONFIG_DOCUMENT, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.JOB_STATUS, 0),
-        (lambda: schemas.JOB_SECONDARY_STATUS, 0),
-        (lambda: schemas.JOB_SECONDARY_STATUS_TRANSITIONS, 0),
-        (lambda: schemas.FAILURE_REASON, 0),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-JOB_CONFIG_SCHEMA_VERSION_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _JCSVS,
-    0,
-    (_JCSV,),
-    ((lambda: schemas.JOB_SCHEMA_VERSION, {_sO: None, _s: None}),),
-)
-
-JOB_CONFIG_SCHEMAS: StaticSchema = (
-    16,
-    n0,
-    _JCSo,
-    0,
-    (_me,),
-    ((JOB_CONFIG_SCHEMA_VERSION_SUMMARY, 0),),
-)
-
-JOB_REFERENCE_CODE_CONTAINS: StaticSchema = (3, n0, _JRCC, 0)
-
-JOB_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _JSM,
-    0,
-    (_Ar,),
-    ((lambda: schemas.STRING1024, 0),),
-)
-
-JOB_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _JSobu,
-    0,
-    (_JA, _JNo, _JC, _JSob, _JSS, _CT, _LMT, _ETn),
-    (
-        (lambda: schemas.JOB_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.JOB_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.JOB_CATEGORY, {_sO: None, _s: None}),
-        (lambda: schemas.JOB_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.JOB_SECONDARY_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-JOB_SUMMARIES: StaticSchema = (16, n0, _JSobum, 0, (_me,), ((JOB_SUMMARY, 0),))
-
-LABEL_COUNTERS_FOR_WORKTEAM: StaticSchema = (
-    18,
-    n0,
-    _LCFW,
-    0,
-    (_HL, _PH, _To),
-    (
-        (lambda: schemas.LABEL_COUNTER, 0),
-        (lambda: schemas.LABEL_COUNTER, 0),
-        (lambda: schemas.LABEL_COUNTER, 0),
-    ),
-)
-
-LABELING_JOB_FOR_WORKTEAM_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _LJFWS,
-    0,
-    (_LJN, _JRC, _WRAI, _CT, _LCab, _NOHWPDO),
-    (
-        (lambda: schemas.LABELING_JOB_NAME, 0),
-        (lambda: schemas.JOB_REFERENCE_CODE, {_sO: None, _s: None}),
-        (lambda: schemas.ACCOUNT_ID, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (LABEL_COUNTERS_FOR_WORKTEAM, 0),
-        (lambda: schemas.NUMBER_OF_HUMAN_WORKERS_PER_DATA_OBJECT, 0),
-    ),
-)
-
-LABELING_JOB_FOR_WORKTEAM_SUMMARY_LIST: StaticSchema = (
-    16,
-    n0,
-    _LJFWSL,
-    0,
-    (_me,),
-    ((LABELING_JOB_FOR_WORKTEAM_SUMMARY, 0),),
-)
-
-LABELING_JOB_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _LJSa,
-    0,
-    (_LJN, _LJA, _CT, _LMT, _LJS, _LCab, _WA, _PHTLA, _ACLA, _FR, _LJO, _ICnp),
-    (
-        (lambda: schemas.LABELING_JOB_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.LABELING_JOB_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.LABELING_JOB_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.LABEL_COUNTERS, {_sO: None, _s: None}),
-        (lambda: schemas.WORKTEAM_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.LAMBDA_FUNCTION_ARN, 0),
-        (lambda: schemas.LAMBDA_FUNCTION_ARN, 0),
-        (lambda: schemas.FAILURE_REASON, 0),
-        (lambda: schemas.LABELING_JOB_OUTPUT, 0),
-        (lambda: schemas.LABELING_JOB_INPUT_CONFIG, 0),
-    ),
 )

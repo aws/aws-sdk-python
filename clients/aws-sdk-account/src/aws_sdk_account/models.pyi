@@ -17,12 +17,16 @@ __all__ = [
     "AcceptPrimaryEmailUpdateOutput",
     "AccessDeniedException",
     "AlternateContact",
+    "ConfigurationRequestDetails",
     "ConflictException",
     "ContactInformation",
     "DELETE_ALTERNATE_CONTACT",
+    "DELETE_MPA_CONFIGURATION",
     "DISABLE_REGION",
     "DeleteAlternateContactInput",
     "DeleteAlternateContactOutput",
+    "DeleteMpaConfigurationInput",
+    "DeleteMpaConfigurationOutput",
     "DisableRegionInput",
     "DisableRegionOutput",
     "ENABLE_REGION",
@@ -32,6 +36,7 @@ __all__ = [
     "GET_ALTERNATE_CONTACT",
     "GET_CONTACT_INFORMATION",
     "GET_GOV_CLOUD_ACCOUNT_INFORMATION",
+    "GET_MPA_CONFIGURATION",
     "GET_PRIMARY_EMAIL",
     "GET_PRIMARY_EMAIL_UPDATE_STATUS",
     "GET_REGION_OPT_STATUS",
@@ -43,6 +48,8 @@ __all__ = [
     "GetContactInformationOutput",
     "GetGovCloudAccountInformationInput",
     "GetGovCloudAccountInformationOutput",
+    "GetMpaConfigurationInput",
+    "GetMpaConfigurationOutput",
     "GetPrimaryEmailInput",
     "GetPrimaryEmailOutput",
     "GetPrimaryEmailUpdateStatusInput",
@@ -56,12 +63,16 @@ __all__ = [
     "PUT_ACCOUNT_NAME",
     "PUT_ALTERNATE_CONTACT",
     "PUT_CONTACT_INFORMATION",
+    "PUT_MPA_CONFIGURATION",
+    "PrimaryEmailMpaStatus",
     "PutAccountNameInput",
     "PutAccountNameOutput",
     "PutAlternateContactInput",
     "PutAlternateContactOutput",
     "PutContactInformationInput",
     "PutContactInformationOutput",
+    "PutMpaConfigurationInput",
+    "PutMpaConfigurationOutput",
     "Region",
     "ResourceNotFoundException",
     "ResourceUnavailableException",
@@ -118,6 +129,11 @@ class AcceptPrimaryEmailUpdateInput(_SerdeShape):
     This operation can only be called from the management account or the
     delegated administrator account of an organization for a member account.
 
+    The `AccountId` is optional. If you omit it, the operation applies to
+    the calling account. Omitting `AccountId` is supported when the caller
+    is the management account of an organization that has multi-party
+    approval enabled.
+
     Note:
         The management account can't specify its own `AccountId`.
     """
@@ -132,11 +148,18 @@ class AcceptPrimaryEmailUpdateInput(_SerdeShape):
     The OTP code sent to the `PrimaryEmail` specified on the
     `StartPrimaryEmailUpdate` API call.
     """
+    requester_comment: str | None = ...
+    """
+    An optional comment, up to 200 characters. When multi-party approval
+    protects the account, accepting the update starts an approval session
+    for the associated team, and the approvers see this comment with the
+    approval request.
+    """
 
 class AcceptPrimaryEmailUpdateInputDict(TypedDict, total=False):
     """Dictionary form of `AcceptPrimaryEmailUpdateInput`."""
 
-    account_id: Required[str]
+    account_id: str | None
     """
     Specifies the 12-digit account ID number of the Amazon Web Services
     account that you want to access or modify with this operation. To use
@@ -156,6 +179,11 @@ class AcceptPrimaryEmailUpdateInputDict(TypedDict, total=False):
     This operation can only be called from the management account or the
     delegated administrator account of an organization for a member account.
 
+    The `AccountId` is optional. If you omit it, the operation applies to
+    the calling account. Omitting `AccountId` is supported when the caller
+    is the management account of an organization that has multi-party
+    approval enabled.
+
     Note:
         The management account can't specify its own `AccountId`.
     """
@@ -170,13 +198,35 @@ class AcceptPrimaryEmailUpdateInputDict(TypedDict, total=False):
     The OTP code sent to the `PrimaryEmail` specified on the
     `StartPrimaryEmailUpdate` API call.
     """
+    requester_comment: str | None
+    """
+    An optional comment, up to 200 characters. When multi-party approval
+    protects the account, accepting the update starts an approval session
+    for the associated team, and the approvers see this comment with the
+    approval request.
+    """
 
 @dataclass(kw_only=True)
 class AcceptPrimaryEmailUpdateOutput(_SerdeShape):
     """Dataclass for AcceptPrimaryEmailUpdateOutput structure."""
 
     status: str | None = ...
-    """Retrieves the status of the accepted primary email update request."""
+    """
+    Retrieves the status of the accepted primary email update request. When
+    the account is protected by multi-party approval, accepting the update
+    starts an approval session and the status is `PENDING_APPROVAL`, which
+    means the update is waiting for approval from the account's multi-party
+    approval team. The primary email address changes only after the approval
+    session is approved.
+    """
+    mpa_session_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the approval session started for the
+    associated team. This member is present only when the update requires
+    approval. When the update requires approval, the `Status` is
+    `PENDING_APPROVAL` and the primary email address changes only after the
+    session is approved.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -224,13 +274,71 @@ class AlternateContact(_SerdeShape):
     """The type of alternate contact."""
 
 @dataclass(kw_only=True)
+class ConfigurationRequestDetails(_SerdeShape):
+    """
+    Describes a request to change the multi-party approval configuration of
+    an account.
+    """
+
+    current_team_session_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the approval session for the team that
+    was associated with the account when the request started. This member is
+    omitted when the request enables multi-party approval.
+    """
+    new_team_session_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the approval session for the requested
+    team. This member is omitted for `DeleteMpaConfiguration`.
+    """
+    operation: str | None = ...
+    """
+    The operation that created the request, either `PutMpaConfiguration` or
+    `DeleteMpaConfiguration`.
+    """
+    status: str | None = ...
+    """
+    The status of the configuration request. Valid values:
+
+    - `PENDING`: The request is waiting for one or more approvals.
+    - `APPROVED`: The request received every required approval, and the
+      change took effect.
+    - `FAILED` or `CANCELLED`: The request ended without the change taking
+      effect.
+    """
+    requested_team_arn: str | None = ...
+    """
+    For `PutMpaConfiguration`, the Amazon Resource Name (ARN) of the team
+    that the request associates with the account. This member is omitted for
+    `DeleteMpaConfiguration`.
+    """
+    requested_protected_actions_version: str | None = ...
+    """
+    For `PutMpaConfiguration`, the version of protected actions that the
+    request applies.
+    """
+    started_at: datetime | None = ...
+    """The date and time when the request started, in ISO 8601 format."""
+    completed_at: datetime | None = ...
+    """
+    The date and time when the request ended, in ISO 8601 format. This
+    member is omitted while the request is pending.
+    """
+
+@dataclass(kw_only=True)
 class ConflictException(ServiceError, _SerdeShape):
     """
     The request could not be processed because of a conflict in the current
-    status of the resource. For example, this happens if you try to enable a
-    Region that is currently being disabled (in a status of DISABLING) or if
-    you try to change an account’s root user email to an email address which
-    is already in use.
+    status of the resource. This happens in cases such as the following:
+
+    - You try to enable a Region that is currently being disabled (in a
+      status of DISABLING).
+    - You try to change an account’s root user email to an email address
+      that is already in use.
+    - The primary contact phone number changes after you call
+      `SendPhoneNumberVerification` and before you call `VerifyPhoneNumber`.
+    - You call `PutMpaConfiguration` or `DeleteMpaConfiguration` while the
+      account has a pending multi-party approval configuration request.
     """
 
     error_type: str | None = ...
@@ -415,6 +523,68 @@ class DeleteAlternateContactInputDict(TypedDict, total=False):
 class DeleteAlternateContactOutput(_SerdeShape):
     """Dataclass for DeleteAlternateContactOutput structure."""
 
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class DeleteMpaConfigurationInput(_SerdeShape):
+    """Dataclass for DeleteMpaConfigurationInput structure."""
+
+    client_token: str | None = ...
+    """
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. If you retry a request with the same client
+    token and the same parameters, the operation returns the result of the
+    original request without an error and doesn't start a new approval
+    session. If you use the same client token with different parameters, the
+    operation returns a `ConflictException`. Amazon Web Services SDKs
+    generate a client token for you if you don't specify one.
+
+    This field is autopopulated if not provided.
+    """
+    requester_comment: str | None = ...
+    """
+    An optional comment, up to 200 characters, that the approvers see with
+    the approval request. Use it to explain why you're removing multi-party
+    approval.
+    """
+
+class DeleteMpaConfigurationInputDict(TypedDict, total=False):
+    """Dictionary form of `DeleteMpaConfigurationInput`."""
+
+    client_token: str | None
+    """
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. If you retry a request with the same client
+    token and the same parameters, the operation returns the result of the
+    original request without an error and doesn't start a new approval
+    session. If you use the same client token with different parameters, the
+    operation returns a `ConflictException`. Amazon Web Services SDKs
+    generate a client token for you if you don't specify one.
+
+    This field is autopopulated if not provided.
+    """
+    requester_comment: str | None
+    """
+    An optional comment, up to 200 characters, that the approvers see with
+    the approval request. Use it to explain why you're removing multi-party
+    approval.
+    """
+
+@dataclass(kw_only=True)
+class DeleteMpaConfigurationOutput(_SerdeShape):
+    """Dataclass for DeleteMpaConfigurationOutput structure."""
+
+    mpa_session_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the approval session for the currently
+    associated team.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -726,8 +896,6 @@ class GetAccountInformationOutput(_SerdeShape):
     The state of the account. Each account state represents a specific phase
     in the account lifecycle. Use this information to manage account access,
     automate workflows, or trigger actions based on account state changes.
-
-    Valid values: `PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED`
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -907,16 +1075,19 @@ class GetContactInformationOutput(_SerdeShape):
     """
     verification_status: str | None = ...
     """
-    The verification status of the phone number in the primary contact
-    information associated with an Amazon Web Services account. Valid
-    values:
+    The verification status of the primary contact phone number that is
+    currently associated with the account. Valid values:
 
-    - `PENDING` – A one-time passcode has been sent and is waiting to be
-      submitted.
-    - `VERIFIED` – The phone number has been verified.
-    - `UNVERIFIED` – The phone number has not been verified.
-    - `NOT_SUPPORTED` – Phone number verification isn't available for this
+    - `VERIFIED`: The phone number currently on file is verified.
+    - `UNVERIFIED`: The phone number currently on file isn't verified. If
+      you change the phone number, the status describes the new number.
+    - `NOT_SUPPORTED`: Phone number verification isn't available for this
       account.
+
+    This operation doesn't return `PENDING`. After you call
+    SendPhoneNumberVerification, the status remains `UNVERIFIED` until
+    VerifyPhoneNumber succeeds. In partitions where phone number
+    verification isn't offered, the response doesn't include this field.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1014,6 +1185,42 @@ class GetGovCloudAccountInformationOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class GetMpaConfigurationInput(_SerdeShape):
+    """Dataclass for GetMpaConfigurationInput structure."""
+
+class GetMpaConfigurationInputDict(TypedDict, total=False):
+    """Dictionary form of `GetMpaConfigurationInput`."""
+
+@dataclass(kw_only=True)
+class GetMpaConfigurationOutput(_SerdeShape):
+    """Dataclass for GetMpaConfigurationOutput structure."""
+
+    mpa_approval_team_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the multi-party approval team
+    associated with the account. This member is omitted when multi-party
+    approval isn't enabled.
+    """
+    protected_actions_version: str | None = ...
+    """
+    The version of protected actions in effect for the account. This member
+    is omitted when multi-party approval isn't enabled.
+    """
+    configuration_request: ConfigurationRequestDetails | None = ...
+    """
+    The pending configuration request, if one exists. Otherwise, the most
+    recent completed configuration request. This member is omitted if the
+    account has never made a configuration request.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class GetPrimaryEmailInput(_SerdeShape):
     """Dataclass for GetPrimaryEmailInput structure."""
 
@@ -1037,6 +1244,11 @@ class GetPrimaryEmailInput(_SerdeShape):
     This operation can only be called from the management account or the
     delegated administrator account of an organization for a member account.
 
+    The `AccountId` is optional. If you omit it, the operation returns the
+    primary email address of the calling account. Omitting `AccountId` is
+    supported when the caller is the management account of an organization
+    that has multi-party approval enabled.
+
     Note:
         The management account can't specify its own `AccountId`.
     """
@@ -1044,7 +1256,7 @@ class GetPrimaryEmailInput(_SerdeShape):
 class GetPrimaryEmailInputDict(TypedDict, total=False):
     """Dictionary form of `GetPrimaryEmailInput`."""
 
-    account_id: Required[str]
+    account_id: str | None
     """
     Specifies the 12-digit account ID number of the Amazon Web Services
     account that you want to access or modify with this operation. To use
@@ -1063,6 +1275,11 @@ class GetPrimaryEmailInputDict(TypedDict, total=False):
 
     This operation can only be called from the management account or the
     delegated administrator account of an organization for a member account.
+
+    The `AccountId` is optional. If you omit it, the operation returns the
+    primary email address of the calling account. Omitting `AccountId` is
+    supported when the caller is the management account of an organization
+    that has multi-party approval enabled.
 
     Note:
         The management account can't specify its own `AccountId`.
@@ -1109,6 +1326,10 @@ class GetPrimaryEmailUpdateStatusInput(_SerdeShape):
     This operation can only be called from the management account or the
     delegated administrator account of an organization for a member account.
 
+    The `AccountId` is optional. If you omit it, the operation returns the
+    status of the most recent primary email update request for the calling
+    account.
+
     Note:
         The management account can't specify its own `AccountId`.
     """
@@ -1136,6 +1357,10 @@ class GetPrimaryEmailUpdateStatusInputDict(TypedDict, total=False):
     This operation can only be called from the management account or the
     delegated administrator account of an organization for a member account.
 
+    The `AccountId` is optional. If you omit it, the operation returns the
+    status of the most recent primary email update request for the calling
+    account.
+
     Note:
         The management account can't specify its own `AccountId`.
     """
@@ -1145,11 +1370,21 @@ class GetPrimaryEmailUpdateStatusOutput(_SerdeShape):
     """Dataclass for GetPrimaryEmailUpdateStatusOutput structure."""
 
     status: str
-    """The status of the most recent primary email update request."""
+    """
+    The status of the most recent primary email update request. A status of
+    `PENDING_APPROVAL` means the update is waiting for approval from the
+    account's multi-party approval team.
+    """
     updated_at: datetime | None = ...
     """
     The date and time that the most recent primary email update status was
     last changed.
+    """
+    mpa_status: PrimaryEmailMpaStatus | None = ...
+    """
+    The approval session for the primary email update, with its Amazon
+    Resource Name (ARN) and status. This member is present only when the
+    update required multi-party approval.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1417,6 +1652,27 @@ class ListRegionsOutput(_SerdeShape):
     recover the request identifiers a service's support team needs in order
     to investigate a call. Members of the metadata are individually
     optional.
+    """
+
+@dataclass(kw_only=True)
+class PrimaryEmailMpaStatus(_SerdeShape):
+    """
+    Describes the multi-party approval status of a primary email update.
+    This structure is present only when the update required multi-party
+    approval.
+    """
+
+    session_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the approval session."""
+    status: str | None = ...
+    """
+    The status of the approval session. Valid values:
+
+    - `PENDING_APPROVAL`: The approval session is waiting for a decision
+      from the account's multi-party approval team.
+    - `APPROVED`: The approval session ended with the team's approval.
+    - `CANCELLED`: The approval session was canceled.
+    - `FAILED`: The approval session failed.
     """
 
 @dataclass(kw_only=True)
@@ -1699,6 +1955,101 @@ class PutContactInformationOutput(_SerdeShape):
     """
 
 @dataclass(kw_only=True)
+class PutMpaConfigurationInput(_SerdeShape):
+    """Dataclass for PutMpaConfigurationInput structure."""
+
+    mpa_approval_team_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the multi-party approval team to
+    associate with the account. The team must be an `AWS::MPA::ApprovalTeam`
+    in the calling account, must be active, and must not be pending
+    deletion. It must be different from the team that is currently
+    associated with the account.
+    """
+    protected_actions_version: str | None = ...
+    """
+    The version of protected actions to apply to the account. When you
+    enable multi-party approval, including when you re-enable it after
+    removing it, you must specify the newest version (`V1`). When you change
+    an existing configuration, you can keep the current version or move to a
+    newer version. You can't move to an older version.
+    """
+    client_token: str | None = ...
+    """
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. If you retry a request with the same client
+    token and the same parameters, the operation returns the result of the
+    original request without an error and doesn't start new approval
+    sessions. If you use the same client token with different parameters,
+    the operation returns a `ConflictException`. Amazon Web Services SDKs
+    generate a client token for you if you don't specify one.
+
+    This field is autopopulated if not provided.
+    """
+    requester_comment: str | None = ...
+    """
+    An optional comment, up to 200 characters, that the approvers see with
+    the approval request. Use it to explain why you're making the change.
+    """
+
+class PutMpaConfigurationInputDict(TypedDict, total=False):
+    """Dictionary form of `PutMpaConfigurationInput`."""
+
+    mpa_approval_team_arn: Required[str]
+    """
+    The Amazon Resource Name (ARN) of the multi-party approval team to
+    associate with the account. The team must be an `AWS::MPA::ApprovalTeam`
+    in the calling account, must be active, and must not be pending
+    deletion. It must be different from the team that is currently
+    associated with the account.
+    """
+    protected_actions_version: Required[str]
+    """
+    The version of protected actions to apply to the account. When you
+    enable multi-party approval, including when you re-enable it after
+    removing it, you must specify the newest version (`V1`). When you change
+    an existing configuration, you can keep the current version or move to a
+    newer version. You can't move to an older version.
+    """
+    client_token: str | None
+    """
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the request. If you retry a request with the same client
+    token and the same parameters, the operation returns the result of the
+    original request without an error and doesn't start new approval
+    sessions. If you use the same client token with different parameters,
+    the operation returns a `ConflictException`. Amazon Web Services SDKs
+    generate a client token for you if you don't specify one.
+
+    This field is autopopulated if not provided.
+    """
+    requester_comment: str | None
+    """
+    An optional comment, up to 200 characters, that the approvers see with
+    the approval request. Use it to explain why you're making the change.
+    """
+
+@dataclass(kw_only=True)
+class PutMpaConfigurationOutput(_SerdeShape):
+    """Dataclass for PutMpaConfigurationOutput structure."""
+
+    current_team_session_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the approval session for the currently
+    associated team. This member is present only when you change an existing
+    team.
+    """
+    new_team_session_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the approval session for the new team."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
 class Region(_SerdeShape):
     """
     This is a structure that expresses the Region for a given account,
@@ -1830,15 +2181,10 @@ class SendPhoneNumberVerificationOutput(_SerdeShape):
 
     status: str | None = ...
     """
-    The verification status of the phone number in the primary contact
-    information after the one-time passcode is sent. Valid values:
-
-    - `PENDING` – A one-time passcode has been sent and is waiting to be
-      submitted.
-    - `VERIFIED` – The phone number has been verified.
-    - `UNVERIFIED` – The phone number has not been verified.
-    - `NOT_SUPPORTED` – Phone number verification isn't available for this
-      account.
+    The verification status of the phone number. On a successful call, the
+    value is `PENDING`: a verification code has been sent to the account's
+    primary contact phone number and is awaiting entry through
+    VerifyPhoneNumber.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -1872,6 +2218,11 @@ class StartPrimaryEmailUpdateInput(_SerdeShape):
     This operation can only be called from the management account or the
     delegated administrator account of an organization for a member account.
 
+    The `AccountId` is optional. If you omit it, the operation applies to
+    the calling account. Omitting `AccountId` is supported when the caller
+    is the management account of an organization that has multi-party
+    approval enabled.
+
     Note:
         The management account can't specify its own `AccountId`.
     """
@@ -1884,7 +2235,7 @@ class StartPrimaryEmailUpdateInput(_SerdeShape):
 class StartPrimaryEmailUpdateInputDict(TypedDict, total=False):
     """Dictionary form of `StartPrimaryEmailUpdateInput`."""
 
-    account_id: Required[str]
+    account_id: str | None
     """
     Specifies the 12-digit account ID number of the Amazon Web Services
     account that you want to access or modify with this operation. To use
@@ -1903,6 +2254,11 @@ class StartPrimaryEmailUpdateInputDict(TypedDict, total=False):
 
     This operation can only be called from the management account or the
     delegated administrator account of an organization for a member account.
+
+    The `AccountId` is optional. If you omit it, the operation applies to
+    the calling account. Omitting `AccountId` is supported when the caller
+    is the management account of an organization that has multi-party
+    approval enabled.
 
     Note:
         The management account can't specify its own `AccountId`.
@@ -2012,8 +2368,11 @@ class VerifyPhoneNumberInput(_SerdeShape):
     """
     otp: str | None = ...
     """
-    The one-time passcode sent to the phone number in the primary contact
-    information by the `SendPhoneNumberVerification` operation.
+    The one-time passcode (OTP) that was sent by SMS to the account's
+    primary contact phone number by a call to SendPhoneNumberVerification.
+    The code expires 5 minutes after it is sent. If you call
+    SendPhoneNumberVerification again, codes that were sent earlier no
+    longer work.
     """
 
 class VerifyPhoneNumberInputDict(TypedDict, total=False):
@@ -2052,8 +2411,11 @@ class VerifyPhoneNumberInputDict(TypedDict, total=False):
     """
     otp: Required[str]
     """
-    The one-time passcode sent to the phone number in the primary contact
-    information by the `SendPhoneNumberVerification` operation.
+    The one-time passcode (OTP) that was sent by SMS to the account's
+    primary contact phone number by a call to SendPhoneNumberVerification.
+    The code expires 5 minutes after it is sent. If you call
+    SendPhoneNumberVerification again, codes that were sent earlier no
+    longer work.
     """
 
 @dataclass(kw_only=True)
@@ -2062,16 +2424,9 @@ class VerifyPhoneNumberOutput(_SerdeShape):
 
     status: str | None = ...
     """
-    The verification status of the phone number in the primary contact
-    information after the submitted one-time passcode is evaluated. Valid
-    values:
-
-    - `PENDING` – A one-time passcode has been sent and is waiting to be
-      submitted.
-    - `VERIFIED` – The phone number has been verified.
-    - `UNVERIFIED` – The phone number has not been verified.
-    - `NOT_SUPPORTED` – Phone number verification isn't available for this
-      account.
+    The verification status of the phone number. On a successful call, the
+    value is `VERIFIED`: the passcode matched and the account's primary
+    contact phone number is now verified.
     """
     response_metadata: ResponseMetadata = ...
     """
@@ -2087,6 +2442,9 @@ ACCEPT_PRIMARY_EMAIL_UPDATE: APIOperation[
 DELETE_ALTERNATE_CONTACT: APIOperation[
     DeleteAlternateContactInput, DeleteAlternateContactOutput
 ]
+DELETE_MPA_CONFIGURATION: APIOperation[
+    DeleteMpaConfigurationInput, DeleteMpaConfigurationOutput
+]
 DISABLE_REGION: APIOperation[DisableRegionInput, DisableRegionOutput]
 ENABLE_REGION: APIOperation[EnableRegionInput, EnableRegionOutput]
 GET_ACCOUNT_INFORMATION: APIOperation[
@@ -2099,6 +2457,7 @@ GET_CONTACT_INFORMATION: APIOperation[
 GET_GOV_CLOUD_ACCOUNT_INFORMATION: APIOperation[
     GetGovCloudAccountInformationInput, GetGovCloudAccountInformationOutput
 ]
+GET_MPA_CONFIGURATION: APIOperation[GetMpaConfigurationInput, GetMpaConfigurationOutput]
 GET_PRIMARY_EMAIL: APIOperation[GetPrimaryEmailInput, GetPrimaryEmailOutput]
 GET_PRIMARY_EMAIL_UPDATE_STATUS: APIOperation[
     GetPrimaryEmailUpdateStatusInput, GetPrimaryEmailUpdateStatusOutput
@@ -2110,6 +2469,7 @@ PUT_ALTERNATE_CONTACT: APIOperation[PutAlternateContactInput, PutAlternateContac
 PUT_CONTACT_INFORMATION: APIOperation[
     PutContactInformationInput, PutContactInformationOutput
 ]
+PUT_MPA_CONFIGURATION: APIOperation[PutMpaConfigurationInput, PutMpaConfigurationOutput]
 SEND_PHONE_NUMBER_VERIFICATION: APIOperation[
     SendPhoneNumberVerificationInput, SendPhoneNumberVerificationOutput
 ]

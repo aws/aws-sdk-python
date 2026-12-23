@@ -14,34 +14,36 @@ _me = "member"
 _RA = "RoleArn"
 _ACC = "AccessControlConfiguration"
 _ADS = "AccountDefaultStatus"
+_UNKNOWN = "UNKNOWN"
+_U = "Unknown"
 _IP = "IN_PROGRESS"
 _IPn = "InProgress"
 _COMPLETED = "COMPLETED"
 _Co = "Completed"
 _FAILED = "FAILED"
 _F = "Failed"
-_k = "key"
-_v = "value"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
-_ECA = "EvalCriteriaArn"
+_smit = "smithy.api#error"
+_c = "client"
+_Me = "Message"
 _CN = "CriterionName"
 _CTl = "ClientToken"
 _Na = "Name"
 _Ar = "Arn"
-_SUr = "S3Uri"
 _MSU = "ManifestS3Uri"
 _SDS = "S3DataSource"
 _En = "Environment"
-_CTon = "ContentType"
 _De = "Description"
 _Con = "Containers"
+_RAes = "ResourceArn"
 _Tag = "Tags"
+_Sub = "Subnets"
 _VCp = "VpcConfig"
+_SGIe = "SecurityGroupIds"
 _DS = "DataSource"
 _IU = "ImageUri"
-_Cons = "Constraints"
 _DELETING = "DELETING"
 _Del = "Deleting"
 _KKI = "KmsKeyId"
@@ -50,21 +52,24 @@ _VKKI = "VolumeKmsKeyId"
 _SCt = "StoppingCondition"
 _ACCn = "AnnotationConsolidationConfig"
 _Dele = "Deleted"
+_CCo = "ContainerConfig"
 _STA = "SnsTopicArn"
+_STu = "SuccessTopic"
+_ETr = "ErrorTopic"
+_NC = "NotificationConfig"
+_SFP = "S3FailurePath"
+_AIC = "AsyncInferenceConfig"
+_CCli = "ClientConfig"
 _OCu = "OutputConfig"
-_Ex = "Explainability"
 _SCe = "SecurityConfig"
 _Mo = "Mode"
 _APPROVED = "APPROVED"
 _Ap = "Approved"
 _BTI = "BatchTransformInput"
-_CD = "ContentDigest"
-_Bi = "Bias"
-_Rep = "Report"
 _ERA = "ExecutionRoleArn"
+_Endp = "Endpoints"
 _CREATING = "CREATING"
 _Cr = "Creating"
-_SEc = "ScheduleExpression"
 _UPDATING = "UPDATING"
 _Up = "Updating"
 _CF_ = "CREATE_FAILED"
@@ -80,8 +85,8 @@ _DFel = "DeleteFailed"
 _DELETED = "DELETED"
 _CConte = "ContentClassifiers"
 _NCe = "NetworkConfig"
-_ENn = "EndpointName"
 _ICnp = "InputConfig"
+_MPVA = "ModelPackageVersionArn"
 _BJN = "BaseliningJobName"
 _CRon = "ConstraintsResource"
 _EIn = "EndpointInput"
@@ -90,8 +95,8 @@ _JDN = "JobDefinitionName"
 _JR = "JobResources"
 _JDA = "JobDefinitionArn"
 _MNod = "ModelName"
-_SPa = "SamplingPercentage"
-_VN = "VariantName"
+_DEFAULT = "DEFAULT"
+_Def = "Default"
 _HTUA = "HumanTaskUiArn"
 _PWTP = "PublicWorkforceTaskPrice"
 _WA = "WorkteamArn"
@@ -101,10 +106,86 @@ _TALIS = "TaskAvailabilityLifetimeInSeconds"
 _TTLIS = "TaskTimeLimitInSeconds"
 _TKa = "TaskKeywords"
 _Conte = "Content"
+_JTo = "JobType"
 _ARCHIVED = "ARCHIVED"
+_Dest = "Destination"
+_JDIS = "JobDurationInSeconds"
+_Pha = "Phases"
+_Stai = "Stairs"
+_TTr = "TrafficType"
+_PHASES = "PHASES"
+_STAIRS = "STAIRS"
+_TPr = "TrafficPattern"
+_RJVSGI = "RecommendationJobVpcSecurityGroupId"
+_RJVSGIe = "RecommendationJobVpcSecurityGroupIds"
+_RJVSI = "RecommendationJobVpcSubnetId"
+_RJVS = "RecommendationJobVpcSubnets"
+_RJVC = "RecommendationJobVpcConfig"
+_RJIC = "RecommendationJobInputConfig"
+_RLes = "ResourceLimit"
+_ECnd = "EndpointConfigurations"
+_RJD = "RecommendationJobDescription"
+_RJT = "RecommendationJobType"
+_ADVANCED = "ADVANCED"
+_Adva = "Advanced"
+_RJCOC = "RecommendationJobCompiledOutputConfig"
+_SOU = "S3OutputUri"
+_RJOC = "RecommendationJobOutputConfig"
+_COCom = "CompiledOutputConfig"
+_FI = "FlatInvocations"
+_CONTINUE = "CONTINUE"
+_Contin = "Continue"
+_STOP = "STOP"
+_Stop_ = "Stop"
+_MLT = "ModelLatencyThreshold"
+_Perce = "Percentile"
+_VIM = "ValueInMilliseconds"
+_MLTo = "ModelLatencyThresholds"
+_RJSC = "RecommendationJobStoppingConditions"
+_MIax = "MaxInvocations"
+_CIRJI = "CreateInferenceRecommendationsJobInput"
+_cCIRJR = "com.amazonaws.sagemaker#CreateInferenceRecommendationsJobRequest"
 _JNo = "JobName"
+_JDo = "JobDescription"
 _SCto = "StoppingConditions"
+_RJA = "RecommendationJobArn"
+_CIRJO = "CreateInferenceRecommendationsJobOutput"
+_cCIRJRo = "com.amazonaws.sagemaker#CreateInferenceRecommendationsJobResponse"
 _JA = "JobArn"
+_CIRJ = "CreateInferenceRecommendationsJob"
+_IRCT = "InferenceRouterClientToken"
+_IRN = "InferenceRouterName"
+_IRMTIBS = "InferenceRouterMaxTimeInBacklogSeconds"
+_RTAICC = "RoutingTargetAsyncInferenceClientConfig"
+_MTIBS = "MaxTimeInBacklogSeconds"
+_IRSTA = "InferenceRouterSnsTopicArn"
+_RTAINC = "RoutingTargetAsyncInferenceNotificationConfig"
+_IRSU = "InferenceRouterS3Uri"
+_RTAIOC = "RoutingTargetAsyncInferenceOutputConfig"
+_RTAIC = "RoutingTargetAsyncInferenceConfig"
+_DRA = "DestinationResourceArn"
+_RSou = "RoutingStatus"
+_ROUTABLE = "ROUTABLE"
+_Routa = "Routable"
+_UNROUTABLE = "UNROUTABLE"
+_Unr = "Unroutable"
+_DLe = "DestinationList"
+_RTN = "RoutingTargetName"
+_IRRP = "InferenceRouterRoutingPreference"
+_LRF = "LOCAL_REGION_FIRST"
+_LRFo = "LocalRegionFirst"
+_IPO = "INSTANCE_POOL_ORDER"
+_IPOn = "InstancePoolOrder"
+_RTo = "RoutingTarget"
+_Desti = "Destinations"
+_RPo = "RoutingPreference"
+_RTL = "RoutingTargetList"
+_CIRI = "CreateInferenceRouterInput"
+_RTou = "RoutingTargets"
+_IRA = "InferenceRouterArn"
+_CIRO = "CreateInferenceRouterOutput"
+_RAE = "ResourceAlreadyExists"
+_CIRr = "CreateInferenceRouter"
 _JC = "JobCategory"
 _AR = "AGENT_RFT"
 _ARFT = "AgentRFT"
@@ -164,7 +245,7 @@ _LD = "LeaderboardDescription"
 _LN = "LeaderboardName"
 _LMNL = "LeaderboardMetricNameList"
 _LRMe = "LeaderboardRequiredMetric"
-_MNe = "MetricNames"
+_MNet = "MetricNames"
 _LRML = "LeaderboardRequiredMetricList"
 _LTe = "LeaderboardType"
 _CM_ = "CUSTOMER_MODEL"
@@ -255,69 +336,340 @@ _cCMCEJRo = "com.amazonaws.sagemaker#CreateModelCardExportJobResponse"
 _CMCEJ = "CreateModelCardExportJob"
 _MEAS = "ModelExplainabilityAppSpecification"
 _MEBC = "ModelExplainabilityBaselineConfig"
-_MEJI = "ModelExplainabilityJobInput"
-_CMEJDI = "CreateModelExplainabilityJobDefinitionInput"
-_cCMEJDR = "com.amazonaws.sagemaker#CreateModelExplainabilityJobDefinitionRequest"
-_MEJOC = "ModelExplainabilityJobOutputConfig"
-_CMEJDO = "CreateModelExplainabilityJobDefinitionOutput"
-_cCMEJDRo = "com.amazonaws.sagemaker#CreateModelExplainabilityJobDefinitionResponse"
-_CMEJD = "CreateModelExplainabilityJobDefinition"
-_MMCT = "ModelMonitorClientToken"
-_MMSMR = "ModelMonitorSamplingMaxRecords"
-_MMSP = "ModelMonitorSamplingPercentage"
-_MMS = "ModelMonitorSampling"
-_MRaxe = "MaxRecords"
-_ECC = "EvalCriteriaConfig"
-_ECVv = "EvalCriteriaVersion"
-_Sa = "Sampling"
-_ECCL = "EvalCriteriaConfigList"
-_ECv = "EvaluationConfig"
-_ECva = "EvalCriteria"
-_ECL = "EvalCriteriaList"
-_MMCN = "ModelMonitorConfigName"
-_SMES = "SageMakerEndpointSource"
-_MSon = "MonitoringSource"
-_SME = "SageMakerEndpoint"
-_BMe = "BedrockModel"
-_MMSC = "ModelMonitorScheduleConfig"
-_CMMCI = "CreateModelMonitorConfigInput"
-_cCMMCR = "com.amazonaws.sagemaker#CreateModelMonitorConfigRequest"
-_SCche = "ScheduleConfig"
-_MMCA = "ModelMonitorConfigArn"
-_CMMCO = "CreateModelMonitorConfigOutput"
-_cCMMCRo = "com.amazonaws.sagemaker#CreateModelMonitorConfigResponse"
-_CMMC = "CreateModelMonitorConfig"
-_CMK = "CustomerMetadataKey"
-_CMV = "CustomerMetadataValue"
-_CMM = "CustomerMetadataMap"
-_FSi = "FileSource"
-_DCB = "DriftCheckBias"
-_CFo = "ConfigFile"
-_PTCr = "PreTrainingConstraints"
-_PTCo = "PostTrainingConstraints"
-_DCE = "DriftCheckExplainability"
-_DCMDQ = "DriftCheckModelDataQuality"
-_Stati = "Statistics"
-_DCMQ = "DriftCheckModelQuality"
-_DCBr = "DriftCheckBaselines"
-_MQ = "ModelQuality"
-_MDQ = "ModelDataQuality"
-_MPMC = "ModelPackageModelCard"
-_SDta = "StageDescription"
-_MLC = "ModelLifeCycle"
-_Stage = "Stage"
-_SSt = "StageStatus"
-_MMo = "ModelMetrics"
-_MPSC = "ModelPackageSecurityConfig"
-_MPSU = "ModelPackageSourceUri"
 _TSU = "TrackingServerUrl"
 _MASl = "MlflowAppStatus"
-_IDnc = "IncludedData"
-_AD___ = "ALL_DATA"
-_ADll = "AllData"
-_MO_ = "METADATA_ONLY"
-_MOe = "MetadataOnly"
 _MCEJS = "ModelCardExportJobStatus"
+
+TRAFFIC_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TTr,
+    0,
+    (_PHASES, _STAIRS),
+    ((-1, {_sV: _PHASES}), (-1, {_sV: _STAIRS})),
+)
+
+TRAFFIC_PATTERN: StaticSchema = (
+    18,
+    n0,
+    _TPr,
+    0,
+    (_TTr, _Pha, _Stai),
+    ((TRAFFIC_TYPE, 0), (lambda: schemas.PHASES, 0), (lambda: schemas.STAIRS, 0)),
+)
+
+RECOMMENDATION_JOB_VPC_SECURITY_GROUP_ID: StaticSchema = (3, n0, _RJVSGI, 0)
+
+RECOMMENDATION_JOB_VPC_SECURITY_GROUP_IDS: StaticSchema = (
+    16,
+    n0,
+    _RJVSGIe,
+    0,
+    (_me,),
+    ((RECOMMENDATION_JOB_VPC_SECURITY_GROUP_ID, 0),),
+)
+
+RECOMMENDATION_JOB_VPC_SUBNET_ID: StaticSchema = (3, n0, _RJVSI, 0)
+
+RECOMMENDATION_JOB_VPC_SUBNETS: StaticSchema = (
+    16,
+    n0,
+    _RJVS,
+    0,
+    (_me,),
+    ((RECOMMENDATION_JOB_VPC_SUBNET_ID, 0),),
+)
+
+RECOMMENDATION_JOB_VPC_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RJVC,
+    0,
+    (_SGIe, _Sub),
+    (
+        (RECOMMENDATION_JOB_VPC_SECURITY_GROUP_IDS, {_sO: None, _s: None}),
+        (RECOMMENDATION_JOB_VPC_SUBNETS, {_sO: None, _s: None}),
+    ),
+)
+
+RECOMMENDATION_JOB_INPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RJIC,
+    0,
+    (_MPVA, _MNod, _JDIS, _TPr, _RLes, _ECnd, _VKKI, _CCo, _Endp, _VCp),
+    (
+        (lambda: schemas.MODEL_PACKAGE_ARN, 0),
+        (lambda: schemas.MODEL_NAME, 0),
+        (lambda: schemas.JOB_DURATION_IN_SECONDS, 0),
+        (TRAFFIC_PATTERN, 0),
+        (lambda: schemas.RECOMMENDATION_JOB_RESOURCE_LIMIT, 0),
+        (lambda: schemas.ENDPOINT_INPUT_CONFIGURATIONS, 0),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (lambda: schemas.RECOMMENDATION_JOB_CONTAINER_CONFIG, 0),
+        (lambda: schemas.ENDPOINTS, 0),
+        (RECOMMENDATION_JOB_VPC_CONFIG, 0),
+    ),
+)
+
+RECOMMENDATION_JOB_DESCRIPTION: StaticSchema = (3, n0, _RJD, 0)
+
+RECOMMENDATION_JOB_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RJT,
+    0,
+    (_DEFAULT, _ADVANCED),
+    ((-1, {_sV: _Def}), (-1, {_sV: _Adva})),
+)
+
+RECOMMENDATION_JOB_COMPILED_OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RJCOC,
+    0,
+    (_SOU,),
+    ((lambda: schemas.S3_URI, 0),),
+)
+
+RECOMMENDATION_JOB_OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RJOC,
+    0,
+    (_KKI, _COCom),
+    ((lambda: schemas.KMS_KEY_ID, 0), (RECOMMENDATION_JOB_COMPILED_OUTPUT_CONFIG, 0)),
+)
+
+FLAT_INVOCATIONS: StaticSchema = (
+    14,
+    n0,
+    _FI,
+    0,
+    (_CONTINUE, _STOP),
+    ((-1, {_sV: _Contin}), (-1, {_sV: _Stop_})),
+)
+
+MODEL_LATENCY_THRESHOLD: StaticSchema = (
+    18,
+    n0,
+    _MLT,
+    0,
+    (_Perce, _VIM),
+    ((lambda: schemas.STRING64, 0), (lambda: schemas.INTEGER, 0)),
+)
+
+MODEL_LATENCY_THRESHOLDS: StaticSchema = (
+    16,
+    n0,
+    _MLTo,
+    0,
+    (_me,),
+    ((MODEL_LATENCY_THRESHOLD, 0),),
+)
+
+RECOMMENDATION_JOB_STOPPING_CONDITIONS: StaticSchema = (
+    18,
+    n0,
+    _RJSC,
+    0,
+    (_MIax, _MLTo, _FI),
+    (
+        (lambda: schemas.INTEGER, 0),
+        (MODEL_LATENCY_THRESHOLDS, 0),
+        (FLAT_INVOCATIONS, 0),
+    ),
+)
+
+CREATE_INFERENCE_RECOMMENDATIONS_JOB_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CIRJI,
+    {_sSI: _cCIRJR, _sm: None},
+    (_JNo, _JTo, _RA, _ICnp, _JDo, _SCto, _OCu, _Tag),
+    (
+        (lambda: schemas.RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
+        (RECOMMENDATION_JOB_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (RECOMMENDATION_JOB_INPUT_CONFIG, {_sO: None, _s: None}),
+        (RECOMMENDATION_JOB_DESCRIPTION, 0),
+        (RECOMMENDATION_JOB_STOPPING_CONDITIONS, 0),
+        (RECOMMENDATION_JOB_OUTPUT_CONFIG, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_INFERENCE_RECOMMENDATIONS_JOB_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CIRJO,
+    {_sSI: _cCIRJRo, _smi: None},
+    (_JA,),
+    ((lambda: RECOMMENDATION_JOB_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_INFERENCE_RECOMMENDATIONS_JOB: StaticOperationSchema = (
+    23,
+    n0,
+    _CIRJ,
+    0,
+    CREATE_INFERENCE_RECOMMENDATIONS_JOB_INPUT,
+    CREATE_INFERENCE_RECOMMENDATIONS_JOB_OUTPUT,
+    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
+)
+
+RECOMMENDATION_JOB_ARN: StaticSchema = (3, n0, _RJA, 0)
+
+INFERENCE_ROUTER_CLIENT_TOKEN: StaticSchema = (3, n0, _IRCT, 0)
+
+INFERENCE_ROUTER_NAME: StaticSchema = (3, n0, _IRN, 0)
+
+INFERENCE_ROUTER_MAX_TIME_IN_BACKLOG_SECONDS: StaticSchema = (7, n0, _IRMTIBS, 0)
+
+ROUTING_TARGET_ASYNC_INFERENCE_CLIENT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RTAICC,
+    0,
+    (_MTIBS,),
+    ((INFERENCE_ROUTER_MAX_TIME_IN_BACKLOG_SECONDS, 0),),
+)
+
+INFERENCE_ROUTER_SNS_TOPIC_ARN: StaticSchema = (3, n0, _IRSTA, 0)
+
+ROUTING_TARGET_ASYNC_INFERENCE_NOTIFICATION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RTAINC,
+    0,
+    (_STu, _ETr),
+    ((INFERENCE_ROUTER_SNS_TOPIC_ARN, 0), (INFERENCE_ROUTER_SNS_TOPIC_ARN, 0)),
+)
+
+INFERENCE_ROUTER_S3_URI: StaticSchema = (3, n0, _IRSU, 0)
+
+ROUTING_TARGET_ASYNC_INFERENCE_OUTPUT_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RTAIOC,
+    0,
+    (_SOP, _SFP, _KKI, _NC),
+    (
+        (INFERENCE_ROUTER_S3_URI, {_sO: None, _s: None}),
+        (INFERENCE_ROUTER_S3_URI, {_sO: None, _s: None}),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (ROUTING_TARGET_ASYNC_INFERENCE_NOTIFICATION_CONFIG, 0),
+    ),
+)
+
+ROUTING_TARGET_ASYNC_INFERENCE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _RTAIC,
+    0,
+    (_OCu, _CCli),
+    (
+        (ROUTING_TARGET_ASYNC_INFERENCE_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (ROUTING_TARGET_ASYNC_INFERENCE_CLIENT_CONFIG, 0),
+    ),
+)
+
+DESTINATION_RESOURCE_ARN: StaticSchema = (3, n0, _DRA, 0)
+
+ROUTING_STATUS: StaticSchema = (
+    14,
+    n0,
+    _RSou,
+    0,
+    (_ROUTABLE, _UNROUTABLE, _UNKNOWN),
+    ((-1, {_sV: _Routa}), (-1, {_sV: _Unr}), (-1, {_sV: _U})),
+)
+
+DESTINATION: StaticSchema = (
+    18,
+    n0,
+    _Dest,
+    0,
+    (_RAes, _RSou),
+    ((DESTINATION_RESOURCE_ARN, {_sO: None, _s: None}), (ROUTING_STATUS, 0)),
+)
+
+DESTINATION_LIST: StaticSchema = (16, n0, _DLe, 0, (_me,), ((DESTINATION, 0),))
+
+ROUTING_TARGET_NAME: StaticSchema = (3, n0, _RTN, 0)
+
+INFERENCE_ROUTER_ROUTING_PREFERENCE: StaticSchema = (
+    14,
+    n0,
+    _IRRP,
+    0,
+    (_LRF, _IPO),
+    ((-1, {_sV: _LRFo}), (-1, {_sV: _IPOn})),
+)
+
+ROUTING_TARGET: StaticSchema = (
+    18,
+    n0,
+    _RTo,
+    0,
+    (_Na, _Desti, _AIC, _RPo),
+    (
+        (ROUTING_TARGET_NAME, {_sO: None, _s: None}),
+        (DESTINATION_LIST, {_sO: None, _s: None}),
+        (ROUTING_TARGET_ASYNC_INFERENCE_CONFIG, 0),
+        (INFERENCE_ROUTER_ROUTING_PREFERENCE, 0),
+    ),
+)
+
+ROUTING_TARGET_LIST: StaticSchema = (16, n0, _RTL, 0, (_me,), ((ROUTING_TARGET, 0),))
+
+CREATE_INFERENCE_ROUTER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CIRI,
+    {_sm: None},
+    (_IRN, _RTou, _CTl, _Tag),
+    (
+        (INFERENCE_ROUTER_NAME, {_sO: None, _s: None}),
+        (ROUTING_TARGET_LIST, {_sO: None, _s: None}),
+        (INFERENCE_ROUTER_CLIENT_TOKEN, 2),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_INFERENCE_ROUTER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CIRO,
+    {_smi: None},
+    (_IRA,),
+    ((lambda: INFERENCE_ROUTER_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_INFERENCE_ROUTER: StaticOperationSchema = (
+    23,
+    n0,
+    _CIRr,
+    0,
+    CREATE_INFERENCE_ROUTER_INPUT,
+    CREATE_INFERENCE_ROUTER_OUTPUT,
+    (
+        lambda: schemas.CONFLICT_EXCEPTION,
+        lambda: RESOURCE_ALREADY_EXISTS,
+        lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
+    ),
+)
+
+INFERENCE_ROUTER_ARN: StaticSchema = (3, n0, _IRA, 0)
+
+RESOURCE_ALREADY_EXISTS: StaticSchema = (
+    18,
+    n0,
+    _RAE,
+    {_smit: _c},
+    (_Me,),
+    ((lambda: schemas.FAILURE_REASON, 0),),
+)
 
 JOB_CATEGORY: StaticSchema = (
     14,
@@ -591,7 +943,7 @@ LEADERBOARD_REQUIRED_METRIC: StaticSchema = (
     n0,
     _LRMe,
     0,
-    (_CN, _MNe),
+    (_CN, _MNet),
     (
         (lambda: schemas.LEADERBOARD_CRITERION_NAME, {_sO: None, _s: None}),
         (LEADERBOARD_METRIC_NAME_LIST, {_sO: None, _s: None}),
@@ -643,7 +995,7 @@ CREATE_LEADERBOARD: StaticOperationSchema = (
     CREATE_LEADERBOARD_OUTPUT,
     (
         lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_ALREADY_EXISTS,
+        RESOURCE_ALREADY_EXISTS,
         lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
     ),
 )
@@ -1028,331 +1380,6 @@ MODEL_EXPLAINABILITY_BASELINE_CONFIG: StaticSchema = (
     ),
 )
 
-MODEL_EXPLAINABILITY_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _MEJI,
-    0,
-    (_EIn, _BTI),
-    ((lambda: schemas.ENDPOINT_INPUT, 0), (lambda: schemas.BATCH_TRANSFORM_INPUT, 0)),
-)
-
-CREATE_MODEL_EXPLAINABILITY_JOB_DEFINITION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CMEJDI,
-    {_sSI: _cCMEJDR, _sm: None},
-    (_JDN, _MEBC, _MEAS, _MEJI, _MEJOC, _JR, _NCe, _RA, _SCt, _Tag),
-    (
-        (lambda: schemas.MONITORING_JOB_DEFINITION_NAME, {_sO: None, _s: None}),
-        (MODEL_EXPLAINABILITY_BASELINE_CONFIG, 0),
-        (MODEL_EXPLAINABILITY_APP_SPECIFICATION, {_sO: None, _s: None}),
-        (MODEL_EXPLAINABILITY_JOB_INPUT, {_sO: None, _s: None}),
-        (lambda: schemas.MONITORING_OUTPUT_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.MONITORING_RESOURCES, {_sO: None, _s: None}),
-        (lambda: schemas.MONITORING_NETWORK_CONFIG, 0),
-        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.MONITORING_STOPPING_CONDITION, 0),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-CREATE_MODEL_EXPLAINABILITY_JOB_DEFINITION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CMEJDO,
-    {_sSI: _cCMEJDRo, _smi: None},
-    (_JDA,),
-    ((lambda: schemas.MONITORING_JOB_DEFINITION_ARN, {_sO: None, _s: None}),),
-)
-
-CREATE_MODEL_EXPLAINABILITY_JOB_DEFINITION: StaticOperationSchema = (
-    23,
-    n0,
-    _CMEJD,
-    0,
-    CREATE_MODEL_EXPLAINABILITY_JOB_DEFINITION_INPUT,
-    CREATE_MODEL_EXPLAINABILITY_JOB_DEFINITION_OUTPUT,
-    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
-)
-
-MODEL_MONITOR_CLIENT_TOKEN: StaticSchema = (3, n0, _MMCT, 0)
-
-MODEL_MONITOR_SAMPLING_MAX_RECORDS: StaticSchema = (7, n0, _MMSMR, 0)
-
-MODEL_MONITOR_SAMPLING_PERCENTAGE: StaticSchema = (10, n0, _MMSP, 0)
-
-MODEL_MONITOR_SAMPLING: StaticSchema = (
-    18,
-    n0,
-    _MMS,
-    0,
-    (_SPa, _MRaxe),
-    (
-        (MODEL_MONITOR_SAMPLING_PERCENTAGE, {_sO: None, _s: None}),
-        (MODEL_MONITOR_SAMPLING_MAX_RECORDS, 0),
-    ),
-)
-
-EVAL_CRITERIA_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _ECC,
-    0,
-    (_ECA, _ECVv, _Sa),
-    (
-        (lambda: schemas.STRING, {_sO: None, _s: None}),
-        (lambda: schemas.STRING, 0),
-        (MODEL_MONITOR_SAMPLING, {_sO: None, _s: None}),
-    ),
-)
-
-EVAL_CRITERIA_CONFIG_LIST: StaticSchema = (
-    16,
-    n0,
-    _ECCL,
-    0,
-    (_me,),
-    ((EVAL_CRITERIA_CONFIG, 0),),
-)
-
-EVALUATION_CONFIG: StaticSchema = (
-    19,
-    n0,
-    _ECv,
-    0,
-    (_ECva, _ECL),
-    ((EVAL_CRITERIA_CONFIG, 0), (EVAL_CRITERIA_CONFIG_LIST, 0)),
-)
-
-MODEL_MONITOR_CONFIG_NAME: StaticSchema = (3, n0, _MMCN, 0)
-
-SAGE_MAKER_ENDPOINT_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _SMES,
-    0,
-    (_ENn, _VN),
-    ((lambda: schemas.STRING, {_sO: None, _s: None}), (lambda: schemas.STRING, 0)),
-)
-
-MONITORING_SOURCE: StaticSchema = (
-    19,
-    n0,
-    _MSon,
-    0,
-    (_SME, _BMe),
-    ((SAGE_MAKER_ENDPOINT_SOURCE, 0), (lambda: schemas.BEDROCK_MODEL_SOURCE, 0)),
-)
-
-MODEL_MONITOR_SCHEDULE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _MMSC,
-    0,
-    (_SEc,),
-    ((lambda: schemas.STRING, {_sO: None, _s: None}),),
-)
-
-CREATE_MODEL_MONITOR_CONFIG_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CMMCI,
-    {_sSI: _cCMMCR, _sm: None},
-    (_MMCN, _MSon, _ECv, _SCche, _RA, _Tag, _CTl),
-    (
-        (MODEL_MONITOR_CONFIG_NAME, {_sO: None, _s: None}),
-        (MONITORING_SOURCE, {_sO: None, _s: None}),
-        (EVALUATION_CONFIG, 0),
-        (MODEL_MONITOR_SCHEDULE_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.TAG_LIST, 0),
-        (MODEL_MONITOR_CLIENT_TOKEN, 2),
-    ),
-)
-
-CREATE_MODEL_MONITOR_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CMMCO,
-    {_sSI: _cCMMCRo, _smi: None},
-    (_MMCA,),
-    ((lambda: MODEL_MONITOR_CONFIG_ARN, {_sO: None, _s: None}),),
-)
-
-CREATE_MODEL_MONITOR_CONFIG: StaticOperationSchema = (
-    23,
-    n0,
-    _CMMC,
-    0,
-    CREATE_MODEL_MONITOR_CONFIG_INPUT,
-    CREATE_MODEL_MONITOR_CONFIG_OUTPUT,
-    (
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_IN_USE,
-        lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
-        lambda: schemas.RESOURCE_NOT_FOUND,
-    ),
-)
-
-MODEL_MONITOR_CONFIG_ARN: StaticSchema = (3, n0, _MMCA, 0)
-
-CUSTOMER_METADATA_KEY: StaticSchema = (3, n0, _CMK, 0)
-
-CUSTOMER_METADATA_VALUE: StaticSchema = (3, n0, _CMV, 0)
-
-CUSTOMER_METADATA_MAP: StaticSchema = (
-    17,
-    n0,
-    _CMM,
-    0,
-    (_k, _v),
-    ((CUSTOMER_METADATA_KEY, 0), (CUSTOMER_METADATA_VALUE, 0)),
-)
-
-FILE_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _FSi,
-    0,
-    (_CTon, _CD, _SUr),
-    (
-        (lambda: schemas.CONTENT_TYPE, 0),
-        (lambda: schemas.CONTENT_DIGEST, 0),
-        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
-    ),
-)
-
-DRIFT_CHECK_BIAS: StaticSchema = (
-    18,
-    n0,
-    _DCB,
-    0,
-    (_CFo, _PTCr, _PTCo),
-    (
-        (FILE_SOURCE, 0),
-        (lambda: schemas.METRICS_SOURCE, 0),
-        (lambda: schemas.METRICS_SOURCE, 0),
-    ),
-)
-
-DRIFT_CHECK_EXPLAINABILITY: StaticSchema = (
-    18,
-    n0,
-    _DCE,
-    0,
-    (_Cons, _CFo),
-    ((lambda: schemas.METRICS_SOURCE, 0), (FILE_SOURCE, 0)),
-)
-
-DRIFT_CHECK_MODEL_DATA_QUALITY: StaticSchema = (
-    18,
-    n0,
-    _DCMDQ,
-    0,
-    (_Stati, _Cons),
-    ((lambda: schemas.METRICS_SOURCE, 0), (lambda: schemas.METRICS_SOURCE, 0)),
-)
-
-DRIFT_CHECK_MODEL_QUALITY: StaticSchema = (
-    18,
-    n0,
-    _DCMQ,
-    0,
-    (_Stati, _Cons),
-    ((lambda: schemas.METRICS_SOURCE, 0), (lambda: schemas.METRICS_SOURCE, 0)),
-)
-
-DRIFT_CHECK_BASELINES: StaticSchema = (
-    18,
-    n0,
-    _DCBr,
-    0,
-    (_Bi, _Ex, _MQ, _MDQ),
-    (
-        (DRIFT_CHECK_BIAS, 0),
-        (DRIFT_CHECK_EXPLAINABILITY, 0),
-        (DRIFT_CHECK_MODEL_QUALITY, 0),
-        (DRIFT_CHECK_MODEL_DATA_QUALITY, 0),
-    ),
-)
-
-MODEL_PACKAGE_MODEL_CARD: StaticSchema = (
-    18,
-    n0,
-    _MPMC,
-    0,
-    (_MCCo, _MCSo),
-    ((MODEL_CARD_CONTENT, 0), (MODEL_CARD_STATUS, 0)),
-)
-
-STAGE_DESCRIPTION: StaticSchema = (3, n0, _SDta, 0)
-
-MODEL_LIFE_CYCLE: StaticSchema = (
-    18,
-    n0,
-    _MLC,
-    0,
-    (_Stage, _SSt, _SDta),
-    (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (STAGE_DESCRIPTION, 0),
-    ),
-)
-
-EXPLAINABILITY: StaticSchema = (
-    18,
-    n0,
-    _Ex,
-    0,
-    (_Rep,),
-    ((lambda: schemas.METRICS_SOURCE, 0),),
-)
-
-MODEL_DATA_QUALITY: StaticSchema = (
-    18,
-    n0,
-    _MDQ,
-    0,
-    (_Stati, _Cons),
-    ((lambda: schemas.METRICS_SOURCE, 0), (lambda: schemas.METRICS_SOURCE, 0)),
-)
-
-MODEL_QUALITY: StaticSchema = (
-    18,
-    n0,
-    _MQ,
-    0,
-    (_Stati, _Cons),
-    ((lambda: schemas.METRICS_SOURCE, 0), (lambda: schemas.METRICS_SOURCE, 0)),
-)
-
-MODEL_METRICS: StaticSchema = (
-    18,
-    n0,
-    _MMo,
-    0,
-    (_MQ, _MDQ, _Bi, _Ex),
-    (
-        (MODEL_QUALITY, 0),
-        (MODEL_DATA_QUALITY, 0),
-        (lambda: schemas.BIAS, 0),
-        (EXPLAINABILITY, 0),
-    ),
-)
-
-MODEL_PACKAGE_SECURITY_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _MPSC,
-    0,
-    (_KKI,),
-    ((lambda: schemas.KMS_KEY_ID, {_sO: None, _s: None}),),
-)
-
-MODEL_PACKAGE_SOURCE_URI: StaticSchema = (3, n0, _MPSU, 0)
-
 TRACKING_SERVER_URL: StaticSchema = (3, n0, _TSU, 0)
 
 MLFLOW_APP_STATUS: StaticSchema = (
@@ -1372,15 +1399,6 @@ MLFLOW_APP_STATUS: StaticSchema = (
         (-1, {_sV: _DFel}),
         (-1, {_sV: _Dele}),
     ),
-)
-
-INCLUDED_DATA: StaticSchema = (
-    14,
-    n0,
-    _IDnc,
-    0,
-    (_AD___, _MO_),
-    ((-1, {_sV: _ADll}), (-1, {_sV: _MOe})),
 )
 
 MODEL_CARD_EXPORT_JOB_STATUS: StaticSchema = (

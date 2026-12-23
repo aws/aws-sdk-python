@@ -1,0 +1,4 @@
+{
+  "type": "api-change",
+  "description": "Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster."
+}

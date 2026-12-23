@@ -255,6 +255,7 @@ _CPSL = "CachePolicySummaryList"
 _CPL = "CachePolicyList"
 _CTC = "CacheTagConfig"
 _HN = "HeaderName"
+_CCIPKF = "CannotChangeImmutablePublicKeyFields"
 _CDEWIU = "CannotDeleteEntityWhileInUse"
 _cl = "cloudfront"
 _CR = "CallerReference"
@@ -292,7 +293,6 @@ _NOCC = "NumberOfCaCertificates"
 _Rea = "Reason"
 _NSCFOAI = "NoSuchCloudFrontOriginAccessIdentity"
 _RIU = "ResourceInUse"
-_NSR = "NoSuchResource"
 
 STRING: StaticSchema = (3, n0, _s, 0)
 
@@ -1237,6 +1237,15 @@ CACHE_POLICY_LIST: StaticSchema = (
 
 CACHE_TAG_CONFIG: StaticSchema = (18, n0, _CTC, 0, (_HN,), ((STRING, 1),))
 
+CANNOT_CHANGE_IMMUTABLE_PUBLIC_KEY_FIELDS: StaticSchema = (
+    18,
+    n0,
+    _CCIPKF,
+    {_sm: _c, _sE: 400},
+    (_Me,),
+    ((STRING, 0),),
+)
+
 CANNOT_DELETE_ENTITY_WHILE_IN_USE: StaticSchema = (
     18,
     n0,
@@ -1406,15 +1415,6 @@ RESOURCE_IN_USE: StaticSchema = (
     n0,
     _RIU,
     {_sm: _c, _sE: 409},
-    (_Me,),
-    ((STRING, 0),),
-)
-
-NO_SUCH_RESOURCE: StaticSchema = (
-    18,
-    n0,
-    _NSR,
-    {_sm: _c, _sE: 404},
     (_Me,),
     ((STRING, 0),),
 )

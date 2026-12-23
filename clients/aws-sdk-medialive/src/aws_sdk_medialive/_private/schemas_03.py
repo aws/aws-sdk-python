@@ -432,37 +432,6 @@ _lOISR = "__listOfInputSourceRequest"
 _IWRC = "InputWhitelistRuleCidr"
 _lOIWRC = "__listOfInputWhitelistRuleCidr"
 _IMCR = "InterfaceMappingCreateRequest"
-_lOIMCR = "__listOfInterfaceMappingCreateRequest"
-_IMUR = "InterfaceMappingUpdateRequest"
-_AB = "AvailBlanking"
-_ACv = "AvailConfiguration"
-_BSl = "BlackoutSlate"
-_CCS = "ColorCorrectionSettings"
-_FAe = "FeatureActivations"
-_GC = "GlobalConfiguration"
-_MGC = "MotionGraphicsConfiguration"
-_NCi = "NielsenConfiguration"
-_TCh = "ThumbnailConfiguration"
-_TCi = "TimecodeConfig"
-_ESn = "EncoderSettings"
-_ADud = "AudioDescriptions"
-_aDu = "audioDescriptions"
-_aB = "availBlanking"
-_aCv = "availConfiguration"
-_bSl = "blackoutSlate"
-_CDap = "CaptionDescriptions"
-_cDap = "captionDescriptions"
-_fAe = "featureActivations"
-_gC = "globalConfiguration"
-_mGC = "motionGraphicsConfiguration"
-_nC = "nielsenConfiguration"
-_OGu = "OutputGroups"
-_oG = "outputGroups"
-_tCi = "timecodeConfig"
-_VDi = "VideoDescriptions"
-_vD = "videoDescriptions"
-_tCh = "thumbnailConfiguration"
-_cCS = "colorCorrectionSettings"
 
 DESCRIBE_NETWORK_SUMMARY: StaticSchema = (
     18,
@@ -1710,61 +1679,4 @@ INTERFACE_MAPPING_CREATE_REQUEST: StaticSchema = (
     0,
     (_LINo, _NIe),
     ((lambda: schemas.STRING, {_sN: _lINo}), (lambda: schemas.STRING, {_sN: _nIe})),
-)
-
-LIST_OF_INTERFACE_MAPPING_CREATE_REQUEST: StaticSchema = (
-    16,
-    n0,
-    _lOIMCR,
-    0,
-    (_m,),
-    ((INTERFACE_MAPPING_CREATE_REQUEST, 0),),
-)
-
-INTERFACE_MAPPING_UPDATE_REQUEST: StaticSchema = (
-    18,
-    n0,
-    _IMUR,
-    0,
-    (_LINo, _NIe),
-    ((lambda: schemas.STRING, {_sN: _lINo}), (lambda: schemas.STRING, {_sN: _nIe})),
-)
-
-ENCODER_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _ESn,
-    0,
-    (
-        _ADud,
-        _AB,
-        _ACv,
-        _BSl,
-        _CDap,
-        _FAe,
-        _GC,
-        _MGC,
-        _NCi,
-        _OGu,
-        _TCi,
-        _VDi,
-        _TCh,
-        _CCS,
-    ),
-    (
-        (lambda: schemas.LIST_OF_AUDIO_DESCRIPTION, {_sO: None, _sN: _aDu, _sm: None}),
-        (lambda: schemas.AVAIL_BLANKING, {_sN: _aB}),
-        (lambda: schemas.AVAIL_CONFIGURATION, {_sN: _aCv}),
-        (lambda: schemas.BLACKOUT_SLATE, {_sN: _bSl}),
-        (lambda: schemas.LIST_OF_CAPTION_DESCRIPTION, {_sN: _cDap}),
-        (lambda: schemas.FEATURE_ACTIVATIONS, {_sN: _fAe}),
-        (lambda: schemas.GLOBAL_CONFIGURATION, {_sN: _gC}),
-        (lambda: schemas.MOTION_GRAPHICS_CONFIGURATION, {_sN: _mGC}),
-        (lambda: schemas.NIELSEN_CONFIGURATION, {_sN: _nC}),
-        (lambda: schemas.LIST_OF_OUTPUT_GROUP, {_sO: None, _sN: _oG, _sm: None}),
-        (lambda: schemas.TIMECODE_CONFIG, {_sO: None, _sN: _tCi, _sm: None}),
-        (lambda: schemas.LIST_OF_VIDEO_DESCRIPTION, {_sO: None, _sN: _vD, _sm: None}),
-        (lambda: schemas.THUMBNAIL_CONFIGURATION, {_sN: _tCh}),
-        (lambda: schemas.COLOR_CORRECTION_SETTINGS, {_sN: _cCS}),
-    ),
 )

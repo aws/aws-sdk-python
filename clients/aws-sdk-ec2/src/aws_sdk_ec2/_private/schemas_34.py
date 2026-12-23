@@ -119,13 +119,13 @@ _PIu = "PublicIps"
 _Fil = "Filters"
 _NTex = "NextToken"
 _Attr = "Attribute"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _Statu = "Statuses"
 _SSta = "StatusSet"
 _sSt = "statusSet"
 _smithy = "smithy.waiters#waitable"
-_mR = "maxResults"
+_mRa = "maxResults"
 _PIoo = "PoolIds"
 _tags = "tags"
 _filt = "filter"
@@ -396,13 +396,16 @@ DESCRIBE_MOVING_ADDRESSES_INPUT: StaticSchema = (
     n0,
     _DMAI,
     {_sSI: _cDMAR, _sm: None},
-    (_DR, _PIu, _NTex, _Fil, _MR),
+    (_DR, _PIu, _NTex, _Fil, _MRa),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (lambda: schemas.VALUE_STRING_LIST, {_aQN: _PI, _sN: _pI}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
         (lambda: schemas.FILTER_LIST, {_aQN: _Fi, _sN: _filt}),
-        (lambda: schemas.DESCRIBE_MOVING_ADDRESSES_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
+        (
+            lambda: schemas.DESCRIBE_MOVING_ADDRESSES_MAX_RESULTS,
+            {_aQN: _MRa, _sN: _mRa},
+        ),
     ),
 )
 
@@ -474,7 +477,7 @@ DESCRIBE_NAT_GATEWAYS_INPUT: StaticSchema = (
     n0,
     _DNGIe,
     {_sSI: _cDNGRom, _sm: None},
-    (_DR, _Fi, _MR, _NGIa, _NTex),
+    (_DR, _Fi, _MRa, _NGIa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, 0),
@@ -646,7 +649,7 @@ DESCRIBE_NETWORK_ACLS_INPUT: StaticSchema = (
     n0,
     _DNAIe,
     {_sSI: _cDNARo, _sm: None},
-    (_NTex, _MR, _DR, _NAIe, _Fil),
+    (_NTex, _MRa, _DR, _NAIe, _Fil),
     (
         (lambda: schemas.STRING, 0),
         (DESCRIBE_NETWORK_ACLS_MAX_RESULTS, 0),
@@ -703,7 +706,7 @@ DESCRIBE_NETWORKING_FLEX_COST_ALLOCATION_POLICIES_INPUT: StaticSchema = (
     n0,
     _DNFCAPIe,
     {_sSI: _cDNFCAPRom, _sm: None},
-    (_FPIc, _MR, _Fil, _NTex, _DR),
+    (_FPIc, _MRa, _Fil, _NTex, _DR),
     (
         (FLEX_COST_ALLOCATION_POLICY_ID_SET, 0),
         (DESCRIBE_FLEX_COST_ALLOCATION_POLICIES_MAX_RESULTS, 0),
@@ -805,7 +808,7 @@ DESCRIBE_NETWORKING_FLEX_COST_ALLOCATION_POLICY_ASSOCIATIONS_INPUT: StaticSchema
     n0,
     _DNFCAPAI,
     {_sSI: _cDNFCAPAR, _sm: None},
-    (_FPAIc, _MR, _Fil, _NTex, _DR),
+    (_FPAIc, _MRa, _Fil, _NTex, _DR),
     (
         (lambda: schemas.FLEX_COST_ALLOCATION_POLICY_ASSOCIATION_ID_LIST, 0),
         (DESCRIBE_FLEX_COST_ALLOCATION_POLICIES_MAX_RESULTS, 0),
@@ -856,7 +859,7 @@ DESCRIBE_NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSES_INPUT: StaticSchema = (
     n0,
     _DNIASAIe,
     {_sSI: _cDNIASARom, _sm: None},
-    (_NIASAIe, _NIASI, _ASTB, _ASTE, _Fil, _MR, _DR, _NTex),
+    (_NIASAIe, _NIASI, _ASTB, _ASTE, _Fil, _MRa, _DR, _NTex),
     (
         (NETWORK_INSIGHTS_ACCESS_SCOPE_ANALYSIS_ID_LIST, {_sN: _NIASAI}),
         (lambda: schemas.NETWORK_INSIGHTS_ACCESS_SCOPE_ID, 0),
@@ -950,7 +953,7 @@ DESCRIBE_NETWORK_INSIGHTS_ACCESS_SCOPES_INPUT: StaticSchema = (
     n0,
     _DNIASIe,
     {_sSI: _cDNIASRom, _sm: None},
-    (_NIASIe, _Fil, _MR, _DR, _NTex),
+    (_NIASIe, _Fil, _MRa, _DR, _NTex),
     (
         (NETWORK_INSIGHTS_ACCESS_SCOPE_ID_LIST, {_sN: _NIASI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1005,7 +1008,7 @@ DESCRIBE_NETWORK_INSIGHTS_ANALYSES_INPUT: StaticSchema = (
     n0,
     _DNIAIe,
     {_sSI: _cDNIARom, _sm: None},
-    (_NIAIe, _NIPI, _AST, _AET, _Fil, _MR, _DR, _NTex),
+    (_NIAIe, _NIPI, _AST, _AET, _Fil, _MRa, _DR, _NTex),
     (
         (NETWORK_INSIGHTS_ANALYSIS_ID_LIST, {_sN: _NIAI}),
         (lambda: schemas.NETWORK_INSIGHTS_PATH_ID, 0),
@@ -1117,7 +1120,7 @@ DESCRIBE_NETWORK_INSIGHTS_PATHS_INPUT: StaticSchema = (
     n0,
     _DNIPIes,
     {_sSI: _cDNIPRomam, _sm: None},
-    (_NIPIet, _Fil, _MR, _DR, _NTex),
+    (_NIPIet, _Fil, _MRa, _DR, _NTex),
     (
         (NETWORK_INSIGHTS_PATH_ID_LIST, {_sN: _NIPI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1231,7 +1234,7 @@ DESCRIBE_NETWORK_INTERFACE_PERMISSIONS_INPUT: StaticSchema = (
     n0,
     _DNIPIesc,
     {_sSI: _cDNIPRomamaz, _sm: None},
-    (_NIPIetw, _Fil, _NTex, _MR),
+    (_NIPIetw, _Fil, _NTex, _MRa),
     (
         (NETWORK_INTERFACE_PERMISSION_ID_LIST, {_sN: _NIPIe}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1287,7 +1290,7 @@ DESCRIBE_NETWORK_INTERFACES_INPUT: StaticSchema = (
     n0,
     _DNIIes,
     {_sSI: _cDNIRo, _sm: None},
-    (_NTex, _MR, _IMR, _DR, _NIIe, _Fil),
+    (_NTex, _MRa, _IMR, _DR, _NIIe, _Fil),
     (
         (lambda: schemas.STRING, 0),
         (DESCRIBE_NETWORK_INTERFACES_MAX_RESULTS, 0),
@@ -1383,7 +1386,7 @@ DESCRIBE_OUTPOST_LAGS_INPUT: StaticSchema = (
     n0,
     _DOLI,
     {_sSI: _cDOLR, _sm: None},
-    (_OLIu, _Fil, _MR, _NTex, _DR),
+    (_OLIu, _Fil, _MRa, _NTex, _DR),
     (
         (OUTPOST_LAG_ID_SET, {_sN: _OLI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1522,7 +1525,7 @@ DESCRIBE_PREFIX_LISTS_INPUT: StaticSchema = (
     n0,
     _DPLIe,
     {_sSI: _cDPLR, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _PLIr),
+    (_DR, _Fil, _MRa, _NTex, _PLIr),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1585,7 +1588,7 @@ DESCRIBE_PRINCIPAL_ID_FORMAT_INPUT: StaticSchema = (
     n0,
     _DPIFI,
     {_sSI: _cDPIFR, _sm: None},
-    (_DR, _Res, _MR, _NTex),
+    (_DR, _Res, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (RESOURCE_LIST, {_sN: _Reso}),
@@ -1653,7 +1656,7 @@ DESCRIBE_PUBLIC_IPV4_POOLS_INPUT: StaticSchema = (
     n0,
     _DPIPIe,
     {_sSI: _cDPIPRom, _sm: None},
-    (_PIoo, _NTex, _MR, _Fil),
+    (_PIoo, _NTex, _MRa, _Fil),
     (
         (PUBLIC_IPV4_POOL_ID_STRING_LIST, {_sN: _PIo}),
         (lambda: schemas.NEXT_TOKEN, 0),

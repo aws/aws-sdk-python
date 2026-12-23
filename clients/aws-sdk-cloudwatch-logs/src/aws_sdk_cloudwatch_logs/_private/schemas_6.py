@@ -16,6 +16,7 @@ _sm = "smithy.api#default"
 _k = "key"
 _oIE = "overwriteIfExists"
 _e = "entries"
+_n = "name"
 _t = "timestamp"
 _aDA = "anomalyDetectorArn"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -23,6 +24,7 @@ _smit = "smithy.api#input"
 _lGN = "logGroupName"
 _smith = "smithy.api#output"
 _ty = "type"
+_i = "identifier"
 _cT = "creationTime"
 _fD = "fieldDelimiter"
 _S_ = "S3"
@@ -42,6 +44,7 @@ _lGCo = "logGroupClass"
 _qI = "queryId"
 _dI = "destinationIdentifier"
 _lGI = "logGroupIdentifiers"
+_sQA = "scheduledQueryArn"
 _del = "delimiter"
 _eST = "expectedSequenceToken"
 _lGIo = "logGroupIdentifier"
@@ -58,8 +61,13 @@ _iLA = "includeLinkedAccounts"
 _lGA = "logGroupArn"
 _lG = "logGroups"
 _mR = "maxResults"
+_sTt = "startTime"
+_eTn = "endTime"
 _iTn = "integrationType"
 _iSn = "integrationStatus"
+_GSQHI = "GetScheduledQueryHistoryInput"
+_cGSQHR = "com.amazonaws.cloudwatchlogs#GetScheduledQueryHistoryRequest"
+_eS = "executionStatuses"
 _SQDT = "ScheduledQueryDestinationType"
 _LT_ = "LOOKUP_TABLE"
 _SQDc = "ScheduledQueryDestination"
@@ -70,6 +78,10 @@ _THR = "TriggerHistoryRecord"
 _eSx = "executionStatus"
 _tTr = "triggeredTimestamp"
 _THRL = "TriggerHistoryRecordList"
+_GSQHO = "GetScheduledQueryHistoryOutput"
+_cGSQHRo = "com.amazonaws.cloudwatchlogs#GetScheduledQueryHistoryResponse"
+_tH = "triggerHistory"
+_GSQH = "GetScheduledQueryHistory"
 _GSTPI = "GetStorageTierPolicyInput"
 _cGSTPR = "com.amazonaws.cloudwatchlogs#GetStorageTierPolicyRequest"
 _STt = "StorageTier"
@@ -141,7 +153,7 @@ _TC = "TypeConverter"
 _UCSWK = "UpperCaseStringWithKeys"
 _UCS = "UpperCaseString"
 _Pr = "Processor"
-_aK = "addKeys"
+_aKd = "addKeys"
 _cV = "copyValue"
 _cs = "csv"
 _dTC = "dateTimeConverter"
@@ -239,7 +251,52 @@ _cLLGFQR = "com.amazonaws.cloudwatchlogs#ListLogGroupsForQueryRequest"
 _LLGFQO = "ListLogGroupsForQueryOutput"
 _cLLGFQRo = "com.amazonaws.cloudwatchlogs#ListLogGroupsForQueryResponse"
 _LLGFQ = "ListLogGroupsForQuery"
-_LSQMR = "ListScheduledQueriesMaxResults"
+
+GET_SCHEDULED_QUERY_HISTORY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GSQHI,
+    {_sSI: _cGSQHR, _smit: None},
+    (_i, _sTt, _eTn, _eS, _mR, _nT),
+    (
+        (lambda: schemas.SCHEDULED_QUERY_IDENTIFIER, 1),
+        (lambda: schemas.TIMESTAMP, 1),
+        (lambda: schemas.TIMESTAMP, 1),
+        (lambda: schemas.EXECUTION_STATUS_LIST, 0),
+        (lambda: schemas.GET_SCHEDULED_QUERY_HISTORY_MAX_RESULTS, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_SCHEDULED_QUERY_HISTORY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GSQHO,
+    {_sSI: _cGSQHRo, _smith: None},
+    (_n, _sQA, _tH, _nT),
+    (
+        (lambda: schemas.SCHEDULED_QUERY_NAME, 0),
+        (lambda: schemas.ARN, 0),
+        (lambda: TRIGGER_HISTORY_RECORD_LIST, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+GET_SCHEDULED_QUERY_HISTORY: StaticOperationSchema = (
+    23,
+    n0,
+    _GSQH,
+    0,
+    GET_SCHEDULED_QUERY_HISTORY_INPUT,
+    GET_SCHEDULED_QUERY_HISTORY_OUTPUT,
+    (
+        lambda: schemas.ACCESS_DENIED_EXCEPTION,
+        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
 
 SCHEDULED_QUERY_DESTINATION_TYPE: StaticSchema = (
     14,
@@ -651,7 +708,7 @@ PROCESSOR: StaticSchema = (
     _Pr,
     0,
     (
-        _aK,
+        _aKd,
         _cV,
         _cs,
         _dTC,
@@ -1052,5 +1109,3 @@ LIST_LOG_GROUPS_FOR_QUERY: StaticOperationSchema = (
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
     ),
 )
-
-LIST_SCHEDULED_QUERIES_MAX_RESULTS: StaticSchema = (7, n0, _LSQMR, 0)

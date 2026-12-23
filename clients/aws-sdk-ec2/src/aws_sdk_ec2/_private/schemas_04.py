@@ -434,6 +434,10 @@ _cCBTR = "com.amazonaws.ec2#CancelBundleTaskRequest"
 _CBTO = "CancelBundleTaskOutput"
 _cCBTRo = "com.amazonaws.ec2#CancelBundleTaskResult"
 _CBT = "CancelBundleTask"
+_ACC = "ApplyCancellationCharges"
+_CWD = "COMMITMENT_WIND_DOWN"
+_cwd = "commitment-wind-down"
+_CRCQI = "CapacityReservationCancellationQuoteId"
 _DTe = "DeletionTime"
 _dT = "deletionTime"
 _BL = "BoxedLong"
@@ -1615,6 +1619,17 @@ CANCEL_BUNDLE_TASK: StaticOperationSchema = (
     CANCEL_BUNDLE_TASK_OUTPUT,
     (),
 )
+
+APPLY_CANCELLATION_CHARGES: StaticSchema = (
+    14,
+    n0,
+    _ACC,
+    0,
+    (_CWD,),
+    ((-1, {_sV: _cwd}),),
+)
+
+CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID: StaticSchema = (3, n0, _CRCQI, 0)
 
 BOXED_LONG: StaticSchema = (8, n0, _BL, 0)
 

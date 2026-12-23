@@ -96,13 +96,21 @@ from ._private.models_0 import (
     AIModelSourceS3 as AIModelSourceS3,
     AIModelSourceS3Dict as AIModelSourceS3Dict,
     AIRecommendation as AIRecommendation,
+    AIRecommendationAcceleratorLimit as AIRecommendationAcceleratorLimit,
+    AIRecommendationAcceleratorLimitDict as AIRecommendationAcceleratorLimitDict,
     AIRecommendationAdapterDetails as AIRecommendationAdapterDetails,
+    AIRecommendationClusterConfig as AIRecommendationClusterConfig,
+    AIRecommendationClusterConfigDict as AIRecommendationClusterConfigDict,
+    AIRecommendationComputeAllowance as AIRecommendationComputeAllowance,
+    AIRecommendationComputeAllowanceDict as AIRecommendationComputeAllowanceDict,
     AIRecommendationComputeSpec as AIRecommendationComputeSpec,
     AIRecommendationComputeSpecDict as AIRecommendationComputeSpecDict,
     AIRecommendationConstraint as AIRecommendationConstraint,
     AIRecommendationConstraintDict as AIRecommendationConstraintDict,
+    AIRecommendationCurrency as AIRecommendationCurrency,
     AIRecommendationDeploymentConfiguration as AIRecommendationDeploymentConfiguration,
     AIRecommendationDeploymentS3Channel as AIRecommendationDeploymentS3Channel,
+    AIRecommendationEstimatedCost as AIRecommendationEstimatedCost,
     AIRecommendationInferenceFramework as AIRecommendationInferenceFramework,
     AIRecommendationInferenceSpecification as AIRecommendationInferenceSpecification,
     AIRecommendationInferenceSpecificationDict as AIRecommendationInferenceSpecificationDict,
@@ -112,6 +120,10 @@ from ._private.models_0 import (
     AIRecommendationJobSummary as AIRecommendationJobSummary,
     AIRecommendationMetric as AIRecommendationMetric,
     AIRecommendationModelDetails as AIRecommendationModelDetails,
+    AIRecommendationNodeLimit as AIRecommendationNodeLimit,
+    AIRecommendationNodeLimitDict as AIRecommendationNodeLimitDict,
+    AIRecommendationNodeSelector as AIRecommendationNodeSelector,
+    AIRecommendationNodeSelectorDict as AIRecommendationNodeSelectorDict,
     AIRecommendationOptimizationDetail as AIRecommendationOptimizationDetail,
     AIRecommendationOptimizationType as AIRecommendationOptimizationType,
     AIRecommendationOutputConfig as AIRecommendationOutputConfig,
@@ -120,6 +132,16 @@ from ._private.models_0 import (
     AIRecommendationPerformanceMetric as AIRecommendationPerformanceMetric,
     AIRecommendationPerformanceTarget as AIRecommendationPerformanceTarget,
     AIRecommendationPerformanceTargetDict as AIRecommendationPerformanceTargetDict,
+    AIRecommendationPriceFilter as AIRecommendationPriceFilter,
+    AIRecommendationPriceSource as AIRecommendationPriceSource,
+    AIRecommendationResourceLimits as AIRecommendationResourceLimits,
+    AIRecommendationResourceLimitsDict as AIRecommendationResourceLimitsDict,
+    AIRecommendationRoutingConfig as AIRecommendationRoutingConfig,
+    AIRecommendationRoutingStrategy as AIRecommendationRoutingStrategy,
+    AIRecommendationStat as AIRecommendationStat,
+    AIRecommendationTargetEvaluation as AIRecommendationTargetEvaluation,
+    AIRecommendationTargetEvaluationMetric as AIRecommendationTargetEvaluationMetric,
+    AIRecommendationTargetResult as AIRecommendationTargetResult,
     AIWorkloadConfigs as AIWorkloadConfigs,
     AIWorkloadConfigsDict as AIWorkloadConfigsDict,
     AIWorkloadConfigSummary as AIWorkloadConfigSummary,
@@ -372,6 +394,9 @@ from ._private.models_0 import (
     CategoricalParameterDict as CategoricalParameterDict,
     CategoricalParameterRange as CategoricalParameterRange,
     CategoricalParameterRangeDict as CategoricalParameterRangeDict,
+)
+
+from ._private.models_1 import (
     CategoricalParameterRangeSpecification as CategoricalParameterRangeSpecification,
     CategoricalParameterRangeSpecificationDict as CategoricalParameterRangeSpecificationDict,
     CfnCreateTemplateProvider as CfnCreateTemplateProvider,
@@ -399,9 +424,6 @@ from ._private.models_0 import (
     ClarifyInferenceConfigDict as ClarifyInferenceConfigDict,
     ClarifyShapBaselineConfig as ClarifyShapBaselineConfig,
     ClarifyShapBaselineConfigDict as ClarifyShapBaselineConfigDict,
-)
-
-from ._private.models_1 import (
     ClarifyShapConfig as ClarifyShapConfig,
     ClarifyShapConfigDict as ClarifyShapConfigDict,
     ClarifyTextConfig as ClarifyTextConfig,
@@ -754,6 +776,9 @@ from ._private.models_1 import (
     CreatePartnerAppOutput as CreatePartnerAppOutput,
     CreatePartnerAppPresignedUrlInput as CreatePartnerAppPresignedUrlInput,
     CreatePartnerAppPresignedUrlInputDict as CreatePartnerAppPresignedUrlInputDict,
+)
+
+from ._private.models_2 import (
     CreatePartnerAppPresignedUrlOutput as CreatePartnerAppPresignedUrlOutput,
     CreatePipelineInput as CreatePipelineInput,
     CreatePipelineInputDict as CreatePipelineInputDict,
@@ -778,9 +803,6 @@ from ._private.models_1 import (
     CreateProjectOutput as CreateProjectOutput,
     CreateSpaceInput as CreateSpaceInput,
     CreateSpaceInputDict as CreateSpaceInputDict,
-)
-
-from ._private.models_2 import (
     CreateSpaceOutput as CreateSpaceOutput,
     CreateStudioLifecycleConfigInput as CreateStudioLifecycleConfigInput,
     CreateStudioLifecycleConfigInputDict as CreateStudioLifecycleConfigInputDict,
@@ -1152,6 +1174,9 @@ from ._private.models_2 import (
     DescribeClusterOperationInputDict as DescribeClusterOperationInputDict,
     DescribeClusterOperationOutput as DescribeClusterOperationOutput,
     DescribeClusterOutput as DescribeClusterOutput,
+)
+
+from ._private.models_3 import (
     DescribeClusterSchedulerConfigInput as DescribeClusterSchedulerConfigInput,
     DescribeClusterSchedulerConfigInputDict as DescribeClusterSchedulerConfigInputDict,
     DescribeClusterSchedulerConfigOutput as DescribeClusterSchedulerConfigOutput,
@@ -1176,9 +1201,6 @@ from ._private.models_2 import (
     DescribeDeviceInput as DescribeDeviceInput,
     DescribeDeviceInputDict as DescribeDeviceInputDict,
     DescribeDeviceOutput as DescribeDeviceOutput,
-)
-
-from ._private.models_3 import (
     DescribeDomainInput as DescribeDomainInput,
     DescribeDomainInputDict as DescribeDomainInputDict,
     DescribeDomainOutput as DescribeDomainOutput,
@@ -1526,6 +1548,9 @@ from ._private.models_3 import (
     FeatureParameterDict as FeatureParameterDict,
     FeatureStatus as FeatureStatus,
     FeatureType as FeatureType,
+)
+
+from ._private.models_4 import (
     FileSource as FileSource,
     FileSourceDict as FileSourceDict,
     FileSystemAccessMode as FileSystemAccessMode,
@@ -1547,9 +1572,6 @@ from ._private.models_3 import (
     ForEachSelectorResult as ForEachSelectorResult,
     ForEachStatus as ForEachStatus,
     ForEachStepMetadata as ForEachStepMetadata,
-)
-
-from ._private.models_4 import (
     Framework as Framework,
     FSxLustreConfig as FSxLustreConfig,
     FSxLustreConfigDict as FSxLustreConfigDict,
@@ -1888,6 +1910,9 @@ from ._private.models_4 import (
     ListAIWorkloadConfigsSortBy as ListAIWorkloadConfigsSortBy,
     ListAlgorithmsInput as ListAlgorithmsInput,
     ListAlgorithmsInputDict as ListAlgorithmsInputDict,
+)
+
+from ._private.models_5 import (
     ListAlgorithmsOutput as ListAlgorithmsOutput,
     ListAliasesInput as ListAliasesInput,
     ListAliasesInputDict as ListAliasesInputDict,
@@ -1912,9 +1937,6 @@ from ._private.models_4 import (
     ListCandidatesForAutoMLJobOutput as ListCandidatesForAutoMLJobOutput,
     ListCandidatesInput as ListCandidatesInput,
     ListCandidatesInputDict as ListCandidatesInputDict,
-)
-
-from ._private.models_5 import (
     ListCandidatesOutput as ListCandidatesOutput,
     ListCapacityReservationsInput as ListCapacityReservationsInput,
     ListCapacityReservationsInputDict as ListCapacityReservationsInputDict,
@@ -2257,6 +2279,9 @@ from ._private.models_5 import (
     ModelCardStatus as ModelCardStatus,
     ModelCardSummary as ModelCardSummary,
     ModelCardVersionSortBy as ModelCardVersionSortBy,
+)
+
+from ._private.models_6 import (
     ModelCardVersionSummary as ModelCardVersionSummary,
     ModelClientConfig as ModelClientConfig,
     ModelClientConfigDict as ModelClientConfigDict,
@@ -2279,9 +2304,6 @@ from ._private.models_5 import (
     ModelDigests as ModelDigests,
     ModelExplainabilityAppSpecification as ModelExplainabilityAppSpecification,
     ModelExplainabilityAppSpecificationDict as ModelExplainabilityAppSpecificationDict,
-)
-
-from ._private.models_6 import (
     ModelExplainabilityBaselineConfig as ModelExplainabilityBaselineConfig,
     ModelExplainabilityBaselineConfigDict as ModelExplainabilityBaselineConfigDict,
     ModelExplainabilityJobInput as ModelExplainabilityJobInput,
@@ -2641,6 +2663,9 @@ from ._private.models_6 import (
     ProjectSortOrder as ProjectSortOrder,
     ProjectStatus as ProjectStatus,
     ProjectSummary as ProjectSummary,
+)
+
+from ._private.models_7 import (
     ProjectType as ProjectType,
     PropertyNameQuery as PropertyNameQuery,
     PropertyNameQueryDict as PropertyNameQueryDict,
@@ -2666,9 +2691,6 @@ from ._private.models_6 import (
     RealTimeInferenceRecommendation as RealTimeInferenceRecommendation,
     RecommendationJobCompiledOutputConfig as RecommendationJobCompiledOutputConfig,
     RecommendationJobCompiledOutputConfigDict as RecommendationJobCompiledOutputConfigDict,
-)
-
-from ._private.models_7 import (
     RecommendationJobContainerConfig as RecommendationJobContainerConfig,
     RecommendationJobContainerConfigDict as RecommendationJobContainerConfigDict,
     RecommendationJobInferenceBenchmark as RecommendationJobInferenceBenchmark,
@@ -3009,6 +3031,9 @@ from ._private.models_7 import (
     StudioWebPortal as StudioWebPortal,
     StudioWebPortalSettings as StudioWebPortalSettings,
     StudioWebPortalSettingsDict as StudioWebPortalSettingsDict,
+)
+
+from ._private.models_8 import (
     SubscribedWorkteam as SubscribedWorkteam,
     SuggestionQuery as SuggestionQuery,
     SuggestionQueryDict as SuggestionQueryDict,
@@ -3031,9 +3056,6 @@ from ._private.models_7 import (
     TensorBoardAppSettingsDict as TensorBoardAppSettingsDict,
     TensorBoardOutputConfig as TensorBoardOutputConfig,
     TensorBoardOutputConfigDict as TensorBoardOutputConfigDict,
-)
-
-from ._private.models_8 import (
     TextClassificationJobConfig as TextClassificationJobConfig,
     TextClassificationJobConfigDict as TextClassificationJobConfigDict,
     TextGenerationJobConfig as TextGenerationJobConfig,
@@ -3392,11 +3414,16 @@ __all__ = [
     "AIModelSourceUnknown",
     "AIModelSource_S3",
     "AIRecommendation",
+    "AIRecommendationAcceleratorLimit",
     "AIRecommendationAdapterDetails",
+    "AIRecommendationClusterConfig",
+    "AIRecommendationComputeAllowance",
     "AIRecommendationComputeSpec",
     "AIRecommendationConstraint",
+    "AIRecommendationCurrency",
     "AIRecommendationDeploymentConfiguration",
     "AIRecommendationDeploymentS3Channel",
+    "AIRecommendationEstimatedCost",
     "AIRecommendationInferenceFramework",
     "AIRecommendationInferenceSpecification",
     "AIRecommendationInstanceDetail",
@@ -3405,12 +3432,23 @@ __all__ = [
     "AIRecommendationJobSummary",
     "AIRecommendationMetric",
     "AIRecommendationModelDetails",
+    "AIRecommendationNodeLimit",
+    "AIRecommendationNodeSelector",
     "AIRecommendationOptimizationDetail",
     "AIRecommendationOptimizationType",
     "AIRecommendationOutputConfig",
     "AIRecommendationOutputResult",
     "AIRecommendationPerformanceMetric",
     "AIRecommendationPerformanceTarget",
+    "AIRecommendationPriceFilter",
+    "AIRecommendationPriceSource",
+    "AIRecommendationResourceLimits",
+    "AIRecommendationRoutingConfig",
+    "AIRecommendationRoutingStrategy",
+    "AIRecommendationStat",
+    "AIRecommendationTargetEvaluation",
+    "AIRecommendationTargetEvaluationMetric",
+    "AIRecommendationTargetResult",
     "AIWorkloadConfigSummary",
     "AIWorkloadConfigs",
     "AIWorkloadDataSource",

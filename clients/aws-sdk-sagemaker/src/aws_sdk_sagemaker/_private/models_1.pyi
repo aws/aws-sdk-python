@@ -47,8 +47,6 @@ from ..models import (
     AlgorithmValidationSpecificationDict,
     AppLifecycleManagement,
     AppLifecycleManagementDict,
-    AppSpecification,
-    AppSpecificationDict,
     ArtifactSource,
     ArtifactSourceDict,
     AsyncInferenceConfig,
@@ -74,10 +72,6 @@ from ..models import (
     AutoMLSecurityConfigDict,
     Autotune,
     AutotuneDict,
-    ClarifyShapBaselineConfig,
-    ClarifyShapBaselineConfigDict,
-    CreateTemplateProvider,
-    CreateTemplateProviderDict,
     CrossRegionTrafficConfig,
     CrossRegionTrafficConfigDict,
     CustomImage,
@@ -90,6 +84,8 @@ from ..models import (
     DataQualityBaselineConfigDict,
     DataQualityJobInput,
     DataQualityJobInputDict,
+    DataSource,
+    DataSourceDict,
     DefaultSpaceSettings,
     DefaultSpaceSettingsDict,
     DeploymentConfig,
@@ -112,8 +108,6 @@ from ..models import (
     EvaluationConfig,
     EvaluationConfigDict,
     EventDetails,
-    ExperimentConfig,
-    ExperimentConfigDict,
     ExplainerConfig,
     ExplainerConfigDict,
     FSxLustreConfig,
@@ -244,8 +238,6 @@ from ..models import (
     MultiModelConfigDict,
     NeoVpcConfig,
     NeoVpcConfigDict,
-    NetworkConfig,
-    NetworkConfigDict,
     NotebookInstanceLifecycleHook,
     NotebookInstanceLifecycleHookDict,
     OfflineStoreConfig,
@@ -262,30 +254,14 @@ from ..models import (
     OptimizationVpcConfigDict,
     OutputConfig,
     OutputConfigDict,
-    OwnershipSettings,
-    OwnershipSettingsDict,
-    ParallelismConfiguration,
-    ParallelismConfigurationDict,
     PartnerAppConfig,
     PartnerAppConfigDict,
     PartnerAppMaintenanceConfig,
     PartnerAppMaintenanceConfigDict,
-    PipelineDefinitionS3Location,
-    PipelineDefinitionS3LocationDict,
     PresignedUrlAccessConfig,
     PresignedUrlAccessConfigDict,
-    ProcessingInput,
-    ProcessingInputDict,
-    ProcessingOutputConfig,
-    ProcessingOutputConfigDict,
-    ProcessingResources,
-    ProcessingResourcesDict,
-    ProcessingStoppingCondition,
-    ProcessingStoppingConditionDict,
     ProductionVariant,
     ProductionVariantDict,
-    ProjectConfig,
-    ProjectConfigDict,
     RecommendationJobInputConfig,
     RecommendationJobInputConfigDict,
     RecommendationJobOutputConfig,
@@ -302,17 +278,13 @@ from ..models import (
     ScheduledUpdateConfigDict,
     SchedulerConfig,
     SchedulerConfigDict,
-    ServiceCatalogProvisioningDetails,
-    ServiceCatalogProvisioningDetailsDict,
     ServiceError,
     ShadowModeConfig,
     ShadowModeConfigDict,
+    ShuffleConfig,
+    ShuffleConfigDict,
     SourceAlgorithmSpecification,
     SourceAlgorithmSpecificationDict,
-    SpaceSettings,
-    SpaceSettingsDict,
-    SpaceSharingSettings,
-    SpaceSharingSettingsDict,
     StoppingCondition,
     StoppingConditionDict,
     Tag,
@@ -334,6 +306,776 @@ from ..models import (
     VpcConfigDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class CategoricalParameterRangeSpecification(_SerdeShape):
+    """Defines the possible values for a categorical hyperparameter."""
+
+    values: list[str] | None = ...
+    """The allowed categories for the hyperparameter."""
+
+class CategoricalParameterRangeSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `CategoricalParameterRangeSpecification`."""
+
+    values: Sequence[str] | None
+    """The allowed categories for the hyperparameter."""
+
+@dataclass(kw_only=True)
+class CfnCreateTemplateProvider(_SerdeShape):
+    """
+    The CloudFormation template provider configuration for creating
+    infrastructure resources.
+    """
+
+    template_name: str | None = ...
+    """A unique identifier for the template within the project."""
+    template_url: str | None = ...
+    """The Amazon S3 URL of the CloudFormation template."""
+    role_arn: str | None = ...
+    """The IAM role that CloudFormation assumes when creating the stack."""
+    parameters: list[CfnStackCreateParameter] | None = ...
+    """An array of CloudFormation stack parameters."""
+
+class CfnCreateTemplateProviderDict(TypedDict, total=False):
+    """Dictionary form of `CfnCreateTemplateProvider`."""
+
+    template_name: str | None
+    """A unique identifier for the template within the project."""
+    template_url: str | None
+    """The Amazon S3 URL of the CloudFormation template."""
+    role_arn: str | None
+    """The IAM role that CloudFormation assumes when creating the stack."""
+    parameters: Sequence[CfnStackCreateParameter | CfnStackCreateParameterDict] | None
+    """An array of CloudFormation stack parameters."""
+
+@dataclass(kw_only=True)
+class CfnStackCreateParameter(_SerdeShape):
+    """
+    A key-value pair that represents a parameter for the CloudFormation
+    stack.
+    """
+
+    key: str | None = ...
+    """The name of the CloudFormation parameter."""
+    value: str | None = ...
+    """The value of the CloudFormation parameter."""
+
+class CfnStackCreateParameterDict(TypedDict, total=False):
+    """Dictionary form of `CfnStackCreateParameter`."""
+
+    key: str | None
+    """The name of the CloudFormation parameter."""
+    value: str | None
+    """The value of the CloudFormation parameter."""
+
+@dataclass(kw_only=True)
+class CfnStackDetail(_SerdeShape):
+    """Details about the CloudFormation stack."""
+
+    name: str | None = ...
+    """The name of the CloudFormation stack."""
+    id: str | None = ...
+    """The unique identifier of the CloudFormation stack."""
+    status_message: str | None = ...
+    """A human-readable message about the stack's current status."""
+
+@dataclass(kw_only=True)
+class CfnStackParameter(_SerdeShape):
+    """
+    A key-value pair representing a parameter used in the CloudFormation
+    stack.
+    """
+
+    key: str | None = ...
+    """The name of the CloudFormation parameter."""
+    value: str | None = ...
+    """The value of the CloudFormation parameter."""
+
+@dataclass(kw_only=True)
+class CfnStackUpdateParameter(_SerdeShape):
+    """
+    A key-value pair representing a parameter used in the CloudFormation
+    stack.
+    """
+
+    key: str | None = ...
+    """The name of the CloudFormation parameter."""
+    value: str | None = ...
+    """The value of the CloudFormation parameter."""
+
+class CfnStackUpdateParameterDict(TypedDict, total=False):
+    """Dictionary form of `CfnStackUpdateParameter`."""
+
+    key: str | None
+    """The name of the CloudFormation parameter."""
+    value: str | None
+    """The value of the CloudFormation parameter."""
+
+@dataclass(kw_only=True)
+class CfnTemplateProviderDetail(_SerdeShape):
+    """
+    Details about a CloudFormation template provider configuration and
+    associated provisioning information.
+    """
+
+    template_name: str | None = ...
+    """The unique identifier of the template within the project."""
+    template_url: str | None = ...
+    """The Amazon S3 URL of the CloudFormation template."""
+    role_arn: str | None = ...
+    """The IAM role used by CloudFormation to create the stack."""
+    parameters: list[CfnStackParameter] | None = ...
+    """An array of CloudFormation stack parameters."""
+    stack_detail: CfnStackDetail | None = ...
+    """
+    Information about the CloudFormation stack created by the template
+    provider.
+    """
+
+@dataclass(kw_only=True)
+class CfnUpdateTemplateProvider(_SerdeShape):
+    """
+    Contains configuration details for updating an existing CloudFormation
+    template provider in the project.
+    """
+
+    template_name: str | None = ...
+    """The unique identifier of the template to update within the project."""
+    template_url: str | None = ...
+    """The Amazon S3 URL of the CloudFormation template."""
+    parameters: list[CfnStackUpdateParameter] | None = ...
+    """An array of CloudFormation stack parameters."""
+
+class CfnUpdateTemplateProviderDict(TypedDict, total=False):
+    """Dictionary form of `CfnUpdateTemplateProvider`."""
+
+    template_name: str | None
+    """The unique identifier of the template to update within the project."""
+    template_url: str | None
+    """The Amazon S3 URL of the CloudFormation template."""
+    parameters: Sequence[CfnStackUpdateParameter | CfnStackUpdateParameterDict] | None
+    """An array of CloudFormation stack parameters."""
+
+@dataclass(kw_only=True)
+class Channel(_SerdeShape):
+    """A channel is a named input source that training algorithms can consume."""
+
+    channel_name: str | None = ...
+    """The name of the channel."""
+    data_source: DataSource | None = ...
+    """The location of the channel data."""
+    content_type: str | None = ...
+    """The MIME type of the data."""
+    compression_type: str | None = ...
+    """
+    If training data is compressed, the compression type. The default value
+    is `None`. `CompressionType` is used only in Pipe input mode. In File
+    mode, leave this field unset or set it to None.
+    """
+    record_wrapper_type: str | None = ...
+    """
+    Specify RecordIO as the value when input data is in raw format but the
+    training algorithm requires the RecordIO format. In this case, SageMaker
+    wraps each individual S3 object in a RecordIO record. If the input data
+    is already in RecordIO format, you don't need to set this attribute. For
+    more information, see [Create a Dataset Using
+    RecordIO](https://mxnet.apache.org/api/architecture/note_data_loading#data-format).
+
+    In File mode, leave this field unset or set it to None.
+    """
+    input_mode: str | None = ...
+    """
+    (Optional) The input mode to use for the data channel in a training job.
+    If you don't set a value for `InputMode`, SageMaker uses the value set
+    for `TrainingInputMode`. Use this parameter to override the
+    `TrainingInputMode` setting in a
+    [AlgorithmSpecification](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AlgorithmSpecification.html)
+    request when you have a channel that needs a different input mode from
+    the training job's general setting. To download the data from Amazon
+    Simple Storage Service (Amazon S3) to the provisioned ML storage volume,
+    and mount the directory to a Docker volume, use `File` input mode. To
+    stream data directly from Amazon S3 to the container, choose `Pipe`
+    input mode.
+
+    To use a model for incremental training, choose `File` input model.
+    """
+    shuffle_config: ShuffleConfig | None = ...
+    """
+    A configuration for a shuffle option for input data in a channel. If you
+    use `S3Prefix` for `S3DataType`, this shuffles the results of the S3 key
+    prefix matches. If you use `ManifestFile`, the order of the S3 object
+    references in the `ManifestFile` is shuffled. If you use
+    `AugmentedManifestFile`, the order of the JSON lines in the
+    `AugmentedManifestFile` is shuffled. The shuffling order is determined
+    using the `Seed` value.
+
+    For Pipe input mode, shuffling is done at the start of every epoch. With
+    large datasets this ensures that the order of the training data is
+    different for each epoch, it helps reduce bias and possible overfitting.
+    In a multi-node training job when ShuffleConfig is combined with
+    `S3DataDistributionType` of `ShardedByS3Key`, the data is shuffled
+    across nodes so that the content sent to a particular node on the first
+    epoch might be sent to a different node on the second epoch.
+    """
+
+class ChannelDict(TypedDict, total=False):
+    """Dictionary form of `Channel`."""
+
+    channel_name: str | None
+    """The name of the channel."""
+    data_source: DataSource | DataSourceDict | None
+    """The location of the channel data."""
+    content_type: str | None
+    """The MIME type of the data."""
+    compression_type: str | None
+    """
+    If training data is compressed, the compression type. The default value
+    is `None`. `CompressionType` is used only in Pipe input mode. In File
+    mode, leave this field unset or set it to None.
+    """
+    record_wrapper_type: str | None
+    """
+    Specify RecordIO as the value when input data is in raw format but the
+    training algorithm requires the RecordIO format. In this case, SageMaker
+    wraps each individual S3 object in a RecordIO record. If the input data
+    is already in RecordIO format, you don't need to set this attribute. For
+    more information, see [Create a Dataset Using
+    RecordIO](https://mxnet.apache.org/api/architecture/note_data_loading#data-format).
+
+    In File mode, leave this field unset or set it to None.
+    """
+    input_mode: str | None
+    """
+    (Optional) The input mode to use for the data channel in a training job.
+    If you don't set a value for `InputMode`, SageMaker uses the value set
+    for `TrainingInputMode`. Use this parameter to override the
+    `TrainingInputMode` setting in a
+    [AlgorithmSpecification](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AlgorithmSpecification.html)
+    request when you have a channel that needs a different input mode from
+    the training job's general setting. To download the data from Amazon
+    Simple Storage Service (Amazon S3) to the provisioned ML storage volume,
+    and mount the directory to a Docker volume, use `File` input mode. To
+    stream data directly from Amazon S3 to the container, choose `Pipe`
+    input mode.
+
+    To use a model for incremental training, choose `File` input model.
+    """
+    shuffle_config: ShuffleConfig | ShuffleConfigDict | None
+    """
+    A configuration for a shuffle option for input data in a channel. If you
+    use `S3Prefix` for `S3DataType`, this shuffles the results of the S3 key
+    prefix matches. If you use `ManifestFile`, the order of the S3 object
+    references in the `ManifestFile` is shuffled. If you use
+    `AugmentedManifestFile`, the order of the JSON lines in the
+    `AugmentedManifestFile` is shuffled. The shuffling order is determined
+    using the `Seed` value.
+
+    For Pipe input mode, shuffling is done at the start of every epoch. With
+    large datasets this ensures that the order of the training data is
+    different for each epoch, it helps reduce bias and possible overfitting.
+    In a multi-node training job when ShuffleConfig is combined with
+    `S3DataDistributionType` of `ShardedByS3Key`, the data is shuffled
+    across nodes so that the content sent to a particular node on the first
+    epoch might be sent to a different node on the second epoch.
+    """
+
+@dataclass(kw_only=True)
+class ChannelSpecification(_SerdeShape):
+    """
+    Defines a named input source, called a channel, to be used by an
+    algorithm.
+    """
+
+    name: str | None = ...
+    """The name of the channel."""
+    description: str | None = ...
+    """A brief description of the channel."""
+    is_required: bool | None = ...
+    """Indicates whether the channel is required by the algorithm."""
+    supported_content_types: list[str] | None = ...
+    """The supported MIME types for the data."""
+    supported_compression_types: list[str] | None = ...
+    """The allowed compression types, if data compression is used."""
+    supported_input_modes: list[str] | None = ...
+    """
+    The allowed input mode, either FILE or PIPE.
+
+    In FILE mode, Amazon SageMaker copies the data from the input source
+    onto the local Amazon Elastic Block Store (Amazon EBS) volumes before
+    starting your training algorithm. This is the most commonly used input
+    mode.
+
+    In PIPE mode, Amazon SageMaker streams input data from the source
+    directly to your algorithm without using the EBS volume.
+    """
+
+class ChannelSpecificationDict(TypedDict, total=False):
+    """Dictionary form of `ChannelSpecification`."""
+
+    name: str | None
+    """The name of the channel."""
+    description: str | None
+    """A brief description of the channel."""
+    is_required: bool | None
+    """Indicates whether the channel is required by the algorithm."""
+    supported_content_types: Sequence[str] | None
+    """The supported MIME types for the data."""
+    supported_compression_types: Sequence[str] | None
+    """The allowed compression types, if data compression is used."""
+    supported_input_modes: Sequence[str] | None
+    """
+    The allowed input mode, either FILE or PIPE.
+
+    In FILE mode, Amazon SageMaker copies the data from the input source
+    onto the local Amazon Elastic Block Store (Amazon EBS) volumes before
+    starting your training algorithm. This is the most commonly used input
+    mode.
+
+    In PIPE mode, Amazon SageMaker streams input data from the source
+    directly to your algorithm without using the EBS volume.
+    """
+
+@dataclass(kw_only=True)
+class CheckpointConfig(_SerdeShape):
+    """
+    Contains information about the output location for managed spot training
+    checkpoint data.
+    """
+
+    s3_uri: str | None = ...
+    """
+    Identifies the S3 path where you want SageMaker to store checkpoints.
+    For example, `s3://bucket-name/key-name-prefix`.
+    """
+    local_path: str | None = ...
+    """
+    (Optional) The local directory where checkpoints are written. The
+    default directory is `/opt/ml/checkpoints/`.
+    """
+
+class CheckpointConfigDict(TypedDict, total=False):
+    """Dictionary form of `CheckpointConfig`."""
+
+    s3_uri: str | None
+    """
+    Identifies the S3 path where you want SageMaker to store checkpoints.
+    For example, `s3://bucket-name/key-name-prefix`.
+    """
+    local_path: str | None
+    """
+    (Optional) The local directory where checkpoints are written. The
+    default directory is `/opt/ml/checkpoints/`.
+    """
+
+@dataclass(kw_only=True)
+class ClarifyCheckStepMetadata(_SerdeShape):
+    """
+    The container for the metadata for the ClarifyCheck step. For more
+    information, see the topic on [ClarifyCheck
+    step](https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html#step-type-clarify-check)
+    in the *Amazon SageMaker Developer Guide*.
+    """
+
+    check_type: str | None = ...
+    """The type of the Clarify Check step"""
+    baseline_used_for_drift_check_constraints: str | None = ...
+    """
+    The Amazon S3 URI of baseline constraints file to be used for the drift
+    check.
+    """
+    calculated_baseline_constraints: str | None = ...
+    """The Amazon S3 URI of the newly calculated baseline constraints file."""
+    model_package_group_name: str | None = ...
+    """The model package group name."""
+    violation_report: str | None = ...
+    """The Amazon S3 URI of the violation report if violations are detected."""
+    check_job_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the check processing job that was run
+    by this step's execution.
+    """
+    skip_check: bool | None = ...
+    """
+    This flag indicates if the drift check against the previous baseline
+    will be skipped or not. If it is set to `False`, the previous baseline
+    of the configured check type must be available.
+    """
+    register_new_baseline: bool | None = ...
+    """
+    This flag indicates if a newly calculated baseline can be accessed
+    through step properties `BaselineUsedForDriftCheckConstraints` and
+    `BaselineUsedForDriftCheckStatistics`. If it is set to `False`, the
+    previous baseline of the configured check type must also be available.
+    These can be accessed through the `BaselineUsedForDriftCheckConstraints`
+    property.
+    """
+
+@dataclass(kw_only=True)
+class ClarifyExplainerConfig(_SerdeShape):
+    """The configuration parameters for the SageMaker Clarify explainer."""
+
+    enable_explanations: str | None = ...
+    """
+    A JMESPath boolean expression used to filter which records to explain.
+    Explanations are activated by default. See
+    [`EnableExplanations`](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html#clarify-online-explainability-create-endpoint-enable)for
+    additional information.
+    """
+    inference_config: ClarifyInferenceConfig | None = ...
+    """The inference configuration parameter for the model container."""
+    shap_config: ClarifyShapConfig | None = ...
+    """The configuration for SHAP analysis."""
+
+class ClarifyExplainerConfigDict(TypedDict, total=False):
+    """Dictionary form of `ClarifyExplainerConfig`."""
+
+    enable_explanations: str | None
+    """
+    A JMESPath boolean expression used to filter which records to explain.
+    Explanations are activated by default. See
+    [`EnableExplanations`](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html#clarify-online-explainability-create-endpoint-enable)for
+    additional information.
+    """
+    inference_config: ClarifyInferenceConfig | ClarifyInferenceConfigDict | None
+    """The inference configuration parameter for the model container."""
+    shap_config: ClarifyShapConfig | ClarifyShapConfigDict | None
+    """The configuration for SHAP analysis."""
+
+class ClarifyFeatureType(UnknownEnumMixin, StrEnum):
+    NUMERICAL = "numerical"
+    CATEGORICAL = "categorical"
+    TEXT = "text"
+
+@dataclass(kw_only=True)
+class ClarifyInferenceConfig(_SerdeShape):
+    """The inference configuration parameter for the model container."""
+
+    features_attribute: str | None = ...
+    """
+    Provides the JMESPath expression to extract the features from a model
+    container input in JSON Lines format. For example, if
+    `FeaturesAttribute` is the JMESPath expression `'myfeatures'`, it
+    extracts a list of features `[1,2,3]` from request data
+    `'{"myfeatures":[1,2,3]}'`.
+    """
+    content_template: str | None = ...
+    """
+    A template string used to format a JSON record into an acceptable model
+    container input. For example, a `ContentTemplate` string
+    `'{"myfeatures":$features}'` will format a list of features `[1,2,3]`
+    into the record string `'{"myfeatures":[1,2,3]}'`. Required only when
+    the model container input is in JSON Lines format.
+    """
+    max_record_count: int | None = ...
+    """
+    The maximum number of records in a request that the model container can
+    process when querying the model container for the predictions of a
+    [synthetic
+    dataset](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html#clarify-online-explainability-create-endpoint-synthetic).
+    A record is a unit of input data that inference can be made on, for
+    example, a single line in CSV data. If `MaxRecordCount` is `1`, the
+    model container expects one record per request. A value of 2 or greater
+    means that the model expects batch requests, which can reduce overhead
+    and speed up the inferencing process. If this parameter is not provided,
+    the explainer will tune the record count per request according to the
+    model container's capacity at runtime.
+    """
+    max_payload_in_mb: int | None = ...
+    """
+    The maximum payload size (MB) allowed of a request from the explainer to
+    the model container. Defaults to `6` MB.
+    """
+    probability_index: int | None = ...
+    """
+    A zero-based index used to extract a probability value (score) or list
+    from model container output in CSV format. If this value is not
+    provided, the entire model container output will be treated as a
+    probability value (score) or list.
+
+    **Example for a single class model:** If the model container output
+    consists of a string-formatted prediction label followed by its
+    probability: `'1,0.6'`, set `ProbabilityIndex` to `1` to select the
+    probability value `0.6`.
+
+    **Example for a multiclass model:** If the model container output
+    consists of a string-formatted prediction label followed by its
+    probability: `'"[\\'cat\\',\\'dog\\',\\'fish\\']","[0.1,0.6,0.3]"'`, set
+    `ProbabilityIndex` to `1` to select the probability values
+    `[0.1,0.6,0.3]`.
+    """
+    label_index: int | None = ...
+    """
+    A zero-based index used to extract a label header or list of label
+    headers from model container output in CSV format.
+
+    **Example for a multiclass model:** If the model container output
+    consists of label headers followed by probabilities:
+    `'"[\\'cat\\',\\'dog\\',\\'fish\\']","[0.1,0.6,0.3]"'`, set `LabelIndex` to
+    `0` to select the label headers `['cat','dog','fish']`.
+    """
+    probability_attribute: str | None = ...
+    """
+    A JMESPath expression used to extract the probability (or score) from
+    the model container output if the model container is in JSON Lines
+    format.
+
+    **Example**: If the model container output of a single request is
+    `'{"predicted_label":1,"probability":0.6}'`, then set
+    `ProbabilityAttribute` to `'probability'`.
+    """
+    label_attribute: str | None = ...
+    """
+    A JMESPath expression used to locate the list of label headers in the
+    model container output.
+
+    **Example**: If the model container output of a batch request is
+    `'{"labels":["cat","dog","fish"],"probability":[0.6,0.3,0.1]}'`, then
+    set `LabelAttribute` to `'labels'` to extract the list of label headers
+    `["cat","dog","fish"]`
+    """
+    label_headers: list[str] | None = ...
+    """
+    For multiclass classification problems, the label headers are the names
+    of the classes. Otherwise, the label header is the name of the predicted
+    label. These are used to help readability for the output of the
+    `InvokeEndpoint` API. See the
+    [response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information. If there are no label headers in the model container
+    output, provide them manually using this parameter.
+    """
+    feature_headers: list[str] | None = ...
+    """
+    The names of the features. If provided, these are included in the
+    endpoint response payload to help readability of the `InvokeEndpoint`
+    output. See the
+    [Response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information.
+    """
+    feature_types: list[str] | None = ...
+    """
+    A list of data types of the features (optional). Applicable only to NLP
+    explainability. If provided, `FeatureTypes` must have at least one
+    `'text'` string (for example, `['text']`). If `FeatureTypes` is not
+    provided, the explainer infers the feature types based on the baseline
+    data. The feature types are included in the endpoint response payload.
+    For additional information see the
+    [response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information.
+    """
+
+class ClarifyInferenceConfigDict(TypedDict, total=False):
+    """Dictionary form of `ClarifyInferenceConfig`."""
+
+    features_attribute: str | None
+    """
+    Provides the JMESPath expression to extract the features from a model
+    container input in JSON Lines format. For example, if
+    `FeaturesAttribute` is the JMESPath expression `'myfeatures'`, it
+    extracts a list of features `[1,2,3]` from request data
+    `'{"myfeatures":[1,2,3]}'`.
+    """
+    content_template: str | None
+    """
+    A template string used to format a JSON record into an acceptable model
+    container input. For example, a `ContentTemplate` string
+    `'{"myfeatures":$features}'` will format a list of features `[1,2,3]`
+    into the record string `'{"myfeatures":[1,2,3]}'`. Required only when
+    the model container input is in JSON Lines format.
+    """
+    max_record_count: int | None
+    """
+    The maximum number of records in a request that the model container can
+    process when querying the model container for the predictions of a
+    [synthetic
+    dataset](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html#clarify-online-explainability-create-endpoint-synthetic).
+    A record is a unit of input data that inference can be made on, for
+    example, a single line in CSV data. If `MaxRecordCount` is `1`, the
+    model container expects one record per request. A value of 2 or greater
+    means that the model expects batch requests, which can reduce overhead
+    and speed up the inferencing process. If this parameter is not provided,
+    the explainer will tune the record count per request according to the
+    model container's capacity at runtime.
+    """
+    max_payload_in_mb: int | None
+    """
+    The maximum payload size (MB) allowed of a request from the explainer to
+    the model container. Defaults to `6` MB.
+    """
+    probability_index: int | None
+    """
+    A zero-based index used to extract a probability value (score) or list
+    from model container output in CSV format. If this value is not
+    provided, the entire model container output will be treated as a
+    probability value (score) or list.
+
+    **Example for a single class model:** If the model container output
+    consists of a string-formatted prediction label followed by its
+    probability: `'1,0.6'`, set `ProbabilityIndex` to `1` to select the
+    probability value `0.6`.
+
+    **Example for a multiclass model:** If the model container output
+    consists of a string-formatted prediction label followed by its
+    probability: `'"[\\'cat\\',\\'dog\\',\\'fish\\']","[0.1,0.6,0.3]"'`, set
+    `ProbabilityIndex` to `1` to select the probability values
+    `[0.1,0.6,0.3]`.
+    """
+    label_index: int | None
+    """
+    A zero-based index used to extract a label header or list of label
+    headers from model container output in CSV format.
+
+    **Example for a multiclass model:** If the model container output
+    consists of label headers followed by probabilities:
+    `'"[\\'cat\\',\\'dog\\',\\'fish\\']","[0.1,0.6,0.3]"'`, set `LabelIndex` to
+    `0` to select the label headers `['cat','dog','fish']`.
+    """
+    probability_attribute: str | None
+    """
+    A JMESPath expression used to extract the probability (or score) from
+    the model container output if the model container is in JSON Lines
+    format.
+
+    **Example**: If the model container output of a single request is
+    `'{"predicted_label":1,"probability":0.6}'`, then set
+    `ProbabilityAttribute` to `'probability'`.
+    """
+    label_attribute: str | None
+    """
+    A JMESPath expression used to locate the list of label headers in the
+    model container output.
+
+    **Example**: If the model container output of a batch request is
+    `'{"labels":["cat","dog","fish"],"probability":[0.6,0.3,0.1]}'`, then
+    set `LabelAttribute` to `'labels'` to extract the list of label headers
+    `["cat","dog","fish"]`
+    """
+    label_headers: Sequence[str] | None
+    """
+    For multiclass classification problems, the label headers are the names
+    of the classes. Otherwise, the label header is the name of the predicted
+    label. These are used to help readability for the output of the
+    `InvokeEndpoint` API. See the
+    [response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information. If there are no label headers in the model container
+    output, provide them manually using this parameter.
+    """
+    feature_headers: Sequence[str] | None
+    """
+    The names of the features. If provided, these are included in the
+    endpoint response payload to help readability of the `InvokeEndpoint`
+    output. See the
+    [Response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information.
+    """
+    feature_types: Sequence[str] | None
+    """
+    A list of data types of the features (optional). Applicable only to NLP
+    explainability. If provided, `FeatureTypes` must have at least one
+    `'text'` string (for example, `['text']`). If `FeatureTypes` is not
+    provided, the explainer infers the feature types based on the baseline
+    data. The feature types are included in the endpoint response payload.
+    For additional information see the
+    [response](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-invoke-endpoint.html#clarify-online-explainability-response)
+    section under **Invoke the endpoint** in the Developer Guide for more
+    information.
+    """
+
+@dataclass(kw_only=True)
+class ClarifyShapBaselineConfig(_SerdeShape):
+    """
+    The configuration for the [SHAP
+    baseline](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-feature-attribute-shap-baselines.html)
+    (also called the background or reference dataset) of the Kernal SHAP
+    algorithm.
+
+    Note:
+        - The number of records in the baseline data determines the size of
+          the synthetic dataset, which has an impact on latency of
+          explainability requests. For more information, see the **Synthetic
+          data** of [Configure and create an
+    endpoint](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability-create-endpoint.html).
+        - `ShapBaseline` and `ShapBaselineUri` are mutually exclusive
+          parameters. One or the either is required to configure a SHAP
+          baseline.
+    """
+
+    mime_type: str | None = ...
+    """
+    The MIME type of the baseline data. Choose from `'text/csv'` or
+    `'application/jsonlines'`. Defaults to `'text/csv'`.
+    """
+    shap_baseline: str | None = ...
+    """
+    The inline SHAP baseline data in string format. `ShapBaseline` can have
+    one or multiple records to be used as the baseline dataset. The format
+    of the SHAP baseline file should be the same format as the training
+    dataset. For example, if the training dataset is in CSV format and each
+    record contains four features, and all features are numerical, then the
+    format of the baseline data should also share these characteristics. For
+    natural language processing (NLP) of text columns, the baseline value
+    should be the value used to replace the unit of text specified by the
+    `Granularity` of the `TextConfig` parameter. The size limit for
+    `ShapBasline` is 4 KB. Use the `ShapBaselineUri` parameter if you want
+    to provide more than 4 KB of baseline data.
+    """
+    shap_baseline_uri: str | None = ...
+    """
+    The uniform resource identifier (URI) of the S3 bucket where the SHAP
+    baseline file is stored. The format of the SHAP baseline file should be
+    the same format as the format of the training dataset. For example, if
+    the training dataset is in CSV format, and each record in the training
+    dataset has four features, and all features are numerical, then the
+    baseline file should also have this same format. Each record should
+    contain only the features. If you are using a virtual private cloud
+    (VPC), the `ShapBaselineUri` should be accessible to the VPC. For more
+    information about setting up endpoints with Amazon Virtual Private
+    Cloud, see [Give SageMaker access to Resources in your Amazon Virtual
+    Private
+    Cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/infrastructure-give-access.html).
+    """
+
+class ClarifyShapBaselineConfigDict(TypedDict, total=False):
+    """Dictionary form of `ClarifyShapBaselineConfig`."""
+
+    mime_type: str | None
+    """
+    The MIME type of the baseline data. Choose from `'text/csv'` or
+    `'application/jsonlines'`. Defaults to `'text/csv'`.
+    """
+    shap_baseline: str | None
+    """
+    The inline SHAP baseline data in string format. `ShapBaseline` can have
+    one or multiple records to be used as the baseline dataset. The format
+    of the SHAP baseline file should be the same format as the training
+    dataset. For example, if the training dataset is in CSV format and each
+    record contains four features, and all features are numerical, then the
+    format of the baseline data should also share these characteristics. For
+    natural language processing (NLP) of text columns, the baseline value
+    should be the value used to replace the unit of text specified by the
+    `Granularity` of the `TextConfig` parameter. The size limit for
+    `ShapBasline` is 4 KB. Use the `ShapBaselineUri` parameter if you want
+    to provide more than 4 KB of baseline data.
+    """
+    shap_baseline_uri: str | None
+    """
+    The uniform resource identifier (URI) of the S3 bucket where the SHAP
+    baseline file is stored. The format of the SHAP baseline file should be
+    the same format as the format of the training dataset. For example, if
+    the training dataset is in CSV format, and each record in the training
+    dataset has four features, and all features are numerical, then the
+    baseline file should also have this same format. Each record should
+    contain only the features. If you are using a virtual private cloud
+    (VPC), the `ShapBaselineUri` should be accessible to the VPC. For more
+    information about setting up endpoints with Amazon Virtual Private
+    Cloud, see [Give SageMaker access to Resources in your Amazon Virtual
+    Private
+    Cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/infrastructure-give-access.html).
+    """
 
 @dataclass(kw_only=True)
 class ClarifyShapConfig(_SerdeShape):
@@ -4425,14 +5167,18 @@ class CreateAIRecommendationJobInput(_SerdeShape):
     """
     performance_target: AIRecommendationPerformanceTarget | None = ...
     """
-    The performance targets for the recommendation job. Specify constraints
-    on metrics such as time to first token (`ttft-ms`), `throughput`, or
-    `cost`.
+    The performance targets for the recommendation job. Specify a constraint
+    on a metric such as time to first token (`ttft-ms`), `throughput`, or
+    `cost`. Where numeric performance targets are enabled, you can also set
+    a `Target` on the constraint, such as a p90 `ttft-ms` of at most 300
+    milliseconds, and the service lists the recommendations that meet it
+    first.
     """
     role_arn: str | None = ...
     """
     The Amazon Resource Name (ARN) of an IAM role that enables Amazon
-    SageMaker AI to perform tasks on your behalf.
+    SageMaker AI to perform tasks on your behalf. You must use a role in
+    your account.
     """
     inference_specification: AIRecommendationInferenceSpecification | None = ...
     """
@@ -4442,20 +5188,31 @@ class CreateAIRecommendationJobInput(_SerdeShape):
     optimize_model: bool | None = ...
     """
     Whether to allow model optimization techniques such as quantization,
-    speculative decoding, and kernel tuning. The default is `true`.
+    speculative decoding, and kernel tuning. The default is `true`. For a
+    numeric performance target on `requests-per-second`, model optimization
+    can use your dataset to train a speculative-decoding draft model. Before
+    you set `OptimizeModel` to `true` with such a target, create the
+    AIWorkloadConfig with a `DatasetConfig`. Otherwise, the service rejects
+    the request or the job fails. To run without a dataset, set
+    `OptimizeModel` to `false`.
     """
     compute_spec: AIRecommendationComputeSpec | None = ...
     """
     The compute resource specification for the recommendation job. You can
     specify up to 3 instance types to consider, and optionally provide
-    capacity reservation configuration.
+    capacity reservation configuration. Use `ResourceLimits` to cap the
+    accelerator devices that a recommended deployment can use on each
+    instance type. To run the job on a SageMaker HyperPod cluster, use
+    `ClusterConfig`.
     """
     adapter_source: AIAdapterSource | None = ...
     """
     The LoRA adapter source for the recommendation job. Specify either a
     list of model package ARNs or Amazon S3 URIs for your LoRA adapters.
     When this parameter is absent, the recommendation job runs without LoRA
-    adapter support.
+    adapter support. With LoRA adapters, a `Target` on `ttft-ms`,
+    `throughput`, or `cost` isn't applied, and a `Target` on any other
+    metric is rejected.
     """
     tags: list[Tag] | None = ...
     """
@@ -4494,14 +5251,18 @@ class CreateAIRecommendationJobInputDict(TypedDict, total=False):
         AIRecommendationPerformanceTarget | AIRecommendationPerformanceTargetDict | None
     )
     """
-    The performance targets for the recommendation job. Specify constraints
-    on metrics such as time to first token (`ttft-ms`), `throughput`, or
-    `cost`.
+    The performance targets for the recommendation job. Specify a constraint
+    on a metric such as time to first token (`ttft-ms`), `throughput`, or
+    `cost`. Where numeric performance targets are enabled, you can also set
+    a `Target` on the constraint, such as a p90 `ttft-ms` of at most 300
+    milliseconds, and the service lists the recommendations that meet it
+    first.
     """
     role_arn: str | None
     """
     The Amazon Resource Name (ARN) of an IAM role that enables Amazon
-    SageMaker AI to perform tasks on your behalf.
+    SageMaker AI to perform tasks on your behalf. You must use a role in
+    your account.
     """
     inference_specification: (
         AIRecommendationInferenceSpecification
@@ -4515,20 +5276,31 @@ class CreateAIRecommendationJobInputDict(TypedDict, total=False):
     optimize_model: bool | None
     """
     Whether to allow model optimization techniques such as quantization,
-    speculative decoding, and kernel tuning. The default is `true`.
+    speculative decoding, and kernel tuning. The default is `true`. For a
+    numeric performance target on `requests-per-second`, model optimization
+    can use your dataset to train a speculative-decoding draft model. Before
+    you set `OptimizeModel` to `true` with such a target, create the
+    AIWorkloadConfig with a `DatasetConfig`. Otherwise, the service rejects
+    the request or the job fails. To run without a dataset, set
+    `OptimizeModel` to `false`.
     """
     compute_spec: AIRecommendationComputeSpec | AIRecommendationComputeSpecDict | None
     """
     The compute resource specification for the recommendation job. You can
     specify up to 3 instance types to consider, and optionally provide
-    capacity reservation configuration.
+    capacity reservation configuration. Use `ResourceLimits` to cap the
+    accelerator devices that a recommended deployment can use on each
+    instance type. To run the job on a SageMaker HyperPod cluster, use
+    `ClusterConfig`.
     """
     adapter_source: AIAdapterSource | AIAdapterSourceDict | None
     """
     The LoRA adapter source for the recommendation job. Specify either a
     list of model package ARNs or Amazon S3 URIs for your LoRA adapters.
     When this parameter is absent, the recommendation job runs without LoRA
-    adapter support.
+    adapter support. With LoRA adapters, a `Target` on `ttft-ms`,
+    `throughput`, or `cost` isn't applied, and a `Target` on any other
+    metric is rejected.
     """
     tags: Sequence[Tag | TagDict] | None
     """
@@ -11395,666 +12167,3 @@ class CreatePartnerAppPresignedUrlInputDict(TypedDict, total=False):
     Indicates how long the Amazon SageMaker Partner AI App session can be
     accessed for after logging in.
     """
-
-@dataclass(kw_only=True)
-class CreatePartnerAppPresignedUrlOutput(_SerdeShape):
-    """Dataclass for CreatePartnerAppPresignedUrlOutput structure."""
-
-    url: str | None = ...
-    """
-    The presigned URL that you can use to access the SageMaker Partner AI
-    App.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePipelineInput(_SerdeShape):
-    """Dataclass for CreatePipelineInput structure."""
-
-    pipeline_name: str | None = ...
-    """The name of the pipeline."""
-    pipeline_display_name: str | None = ...
-    """The display name of the pipeline."""
-    pipeline_definition: str | None = ...
-    """
-    The [JSON pipeline
-    definition](https://aws-sagemaker-mlops.github.io/sagemaker-model-building-pipeline-definition-JSON-schema/)
-    of the pipeline.
-    """
-    pipeline_definition_s3_location: PipelineDefinitionS3Location | None = ...
-    """
-    The location of the pipeline definition stored in Amazon S3. If
-    specified, SageMaker will retrieve the pipeline definition from this
-    location.
-    """
-    pipeline_description: str | None = ...
-    """A description of the pipeline."""
-    client_request_token: str | None = ...
-    """
-    A unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the operation. An idempotent operation completes no more
-    than one time.
-
-    This field is autopopulated if not provided.
-    """
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the role used by the pipeline to
-    access and create resources.
-    """
-    tags: list[Tag] | None = ...
-    """A list of tags to apply to the created pipeline."""
-    parallelism_configuration: ParallelismConfiguration | None = ...
-    """
-    This is the configuration that controls the parallelism of the pipeline.
-    If specified, it applies to all runs of this pipeline by default.
-    """
-    pipeline_version_aliases: list[str] | None = ...
-    """
-    The aliases to assign to the first version of the pipeline. You can use
-    an alias instead of a pipeline version ID to start an execution,
-    describe the pipeline, or list its executions. Each alias can contain
-    1-128 letters, numbers, periods (.), hyphens (-), and underscores (_),
-    and can't consist of numbers only. An alias must be unique within the
-    pipeline, and a version can have up to 10 aliases.
-    """
-
-class CreatePipelineInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePipelineInput`."""
-
-    pipeline_name: str | None
-    """The name of the pipeline."""
-    pipeline_display_name: str | None
-    """The display name of the pipeline."""
-    pipeline_definition: str | None
-    """
-    The [JSON pipeline
-    definition](https://aws-sagemaker-mlops.github.io/sagemaker-model-building-pipeline-definition-JSON-schema/)
-    of the pipeline.
-    """
-    pipeline_definition_s3_location: (
-        PipelineDefinitionS3Location | PipelineDefinitionS3LocationDict | None
-    )
-    """
-    The location of the pipeline definition stored in Amazon S3. If
-    specified, SageMaker will retrieve the pipeline definition from this
-    location.
-    """
-    pipeline_description: str | None
-    """A description of the pipeline."""
-    client_request_token: str | None
-    """
-    A unique, case-sensitive identifier that you provide to ensure the
-    idempotency of the operation. An idempotent operation completes no more
-    than one time.
-
-    This field is autopopulated if not provided.
-    """
-    role_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of the role used by the pipeline to
-    access and create resources.
-    """
-    tags: Sequence[Tag | TagDict] | None
-    """A list of tags to apply to the created pipeline."""
-    parallelism_configuration: (
-        ParallelismConfiguration | ParallelismConfigurationDict | None
-    )
-    """
-    This is the configuration that controls the parallelism of the pipeline.
-    If specified, it applies to all runs of this pipeline by default.
-    """
-    pipeline_version_aliases: Sequence[str] | None
-    """
-    The aliases to assign to the first version of the pipeline. You can use
-    an alias instead of a pipeline version ID to start an execution,
-    describe the pipeline, or list its executions. Each alias can contain
-    1-128 letters, numbers, periods (.), hyphens (-), and underscores (_),
-    and can't consist of numbers only. An alias must be unique within the
-    pipeline, and a version can have up to 10 aliases.
-    """
-
-@dataclass(kw_only=True)
-class CreatePipelineOutput(_SerdeShape):
-    """Dataclass for CreatePipelineOutput structure."""
-
-    pipeline_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the created pipeline."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedDomainUrlInput(_SerdeShape):
-    """Dataclass for CreatePresignedDomainUrlInput structure."""
-
-    domain_id: str | None = ...
-    """The domain ID."""
-    user_profile_name: str | None = ...
-    """The name of the UserProfile to sign-in as."""
-    session_expiration_duration_in_seconds: int | None = ...
-    """
-    The session expiration duration in seconds. This value defaults to
-    43200.
-    """
-    expires_in_seconds: int | None = ...
-    """
-    The number of seconds until the pre-signed URL expires. This value
-    defaults to 300.
-    """
-    space_name: str | None = ...
-    """The name of the space."""
-    landing_uri: str | None = ...
-    """
-    The landing page that the user is directed to when accessing the
-    presigned URL. Using this value, users can access Studio or Studio
-    Classic, even if it is not the default experience for the domain. The
-    supported values are:
-
-    - `studio::relative/path`: Directs users to the relative path in Studio.
-    - `app:JupyterServer:relative/path`: Directs users to the relative path
-      in the Studio Classic application.
-    - `app:JupyterLab:relative/path`: Directs users to the relative path in
-      the JupyterLab application.
-    - `app:RStudioServerPro:relative/path`: Directs users to the relative
-      path in the RStudio application.
-    - `app:CodeEditor:relative/path`: Directs users to the relative path in
-      the Code Editor, based on Code-OSS, Visual Studio Code - Open Source
-      application.
-    - `app:Canvas:relative/path`: Directs users to the relative path in the
-      Canvas application.
-    """
-
-class CreatePresignedDomainUrlInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePresignedDomainUrlInput`."""
-
-    domain_id: str | None
-    """The domain ID."""
-    user_profile_name: str | None
-    """The name of the UserProfile to sign-in as."""
-    session_expiration_duration_in_seconds: int | None
-    """
-    The session expiration duration in seconds. This value defaults to
-    43200.
-    """
-    expires_in_seconds: int | None
-    """
-    The number of seconds until the pre-signed URL expires. This value
-    defaults to 300.
-    """
-    space_name: str | None
-    """The name of the space."""
-    landing_uri: str | None
-    """
-    The landing page that the user is directed to when accessing the
-    presigned URL. Using this value, users can access Studio or Studio
-    Classic, even if it is not the default experience for the domain. The
-    supported values are:
-
-    - `studio::relative/path`: Directs users to the relative path in Studio.
-    - `app:JupyterServer:relative/path`: Directs users to the relative path
-      in the Studio Classic application.
-    - `app:JupyterLab:relative/path`: Directs users to the relative path in
-      the JupyterLab application.
-    - `app:RStudioServerPro:relative/path`: Directs users to the relative
-      path in the RStudio application.
-    - `app:CodeEditor:relative/path`: Directs users to the relative path in
-      the Code Editor, based on Code-OSS, Visual Studio Code - Open Source
-      application.
-    - `app:Canvas:relative/path`: Directs users to the relative path in the
-      Canvas application.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedDomainUrlOutput(_SerdeShape):
-    """Dataclass for CreatePresignedDomainUrlOutput structure."""
-
-    authorized_url: str | None = ...
-    """The presigned URL."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedMlflowAppUrlInput(_SerdeShape):
-    """Dataclass for CreatePresignedMlflowAppUrlInput structure."""
-
-    arn: str | None = ...
-    """The ARN of the MLflow App to connect to your MLflow UI."""
-    expires_in_seconds: int | None = ...
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-    session_expiration_duration_in_seconds: int | None = ...
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-
-class CreatePresignedMlflowAppUrlInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePresignedMlflowAppUrlInput`."""
-
-    arn: str | None
-    """The ARN of the MLflow App to connect to your MLflow UI."""
-    expires_in_seconds: int | None
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-    session_expiration_duration_in_seconds: int | None
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedMlflowAppUrlOutput(_SerdeShape):
-    """Dataclass for CreatePresignedMlflowAppUrlOutput structure."""
-
-    authorized_url: str | None = ...
-    """A presigned URL with an authorization token."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedMlflowTrackingServerUrlInput(_SerdeShape):
-    """Dataclass for CreatePresignedMlflowTrackingServerUrlInput structure."""
-
-    tracking_server_name: str | None = ...
-    """The name of the tracking server to connect to your MLflow UI."""
-    expires_in_seconds: int | None = ...
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-    session_expiration_duration_in_seconds: int | None = ...
-    """The duration in seconds that your MLflow UI session is valid."""
-
-class CreatePresignedMlflowTrackingServerUrlInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePresignedMlflowTrackingServerUrlInput`."""
-
-    tracking_server_name: str | None
-    """The name of the tracking server to connect to your MLflow UI."""
-    expires_in_seconds: int | None
-    """
-    The duration in seconds that your presigned URL is valid. The presigned
-    URL can be used only once.
-    """
-    session_expiration_duration_in_seconds: int | None
-    """The duration in seconds that your MLflow UI session is valid."""
-
-@dataclass(kw_only=True)
-class CreatePresignedMlflowTrackingServerUrlOutput(_SerdeShape):
-    """Dataclass for CreatePresignedMlflowTrackingServerUrlOutput structure."""
-
-    authorized_url: str | None = ...
-    """A presigned URL with an authorization token."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreatePresignedNotebookInstanceUrlInput(_SerdeShape):
-    """Dataclass for CreatePresignedNotebookInstanceUrlInput structure."""
-
-    notebook_instance_name: str | None = ...
-    """The name of the notebook instance."""
-    session_expiration_duration_in_seconds: int | None = ...
-    """The duration of the session, in seconds. The default is 12 hours."""
-
-class CreatePresignedNotebookInstanceUrlInputDict(TypedDict, total=False):
-    """Dictionary form of `CreatePresignedNotebookInstanceUrlInput`."""
-
-    notebook_instance_name: str | None
-    """The name of the notebook instance."""
-    session_expiration_duration_in_seconds: int | None
-    """The duration of the session, in seconds. The default is 12 hours."""
-
-@dataclass(kw_only=True)
-class CreatePresignedNotebookInstanceUrlOutput(_SerdeShape):
-    """Dataclass for CreatePresignedNotebookInstanceUrlOutput structure."""
-
-    authorized_url: str | None = ...
-    """A JSON object that contains the URL string."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateProcessingJobInput(_SerdeShape):
-    """Dataclass for CreateProcessingJobInput structure."""
-
-    processing_inputs: list[ProcessingInput] | None = ...
-    """
-    An array of inputs configuring the data to download into the processing
-    container.
-    """
-    processing_output_config: ProcessingOutputConfig | None = ...
-    """Output configuration for the processing job."""
-    processing_job_name: str | None = ...
-    """
-    The name of the processing job. The name must be unique within an Amazon
-    Web Services Region in the Amazon Web Services account.
-    """
-    processing_resources: ProcessingResources | None = ...
-    """
-    Identifies the resources, ML compute instances, and ML storage volumes
-    to deploy for a processing job. In distributed training, you specify
-    more than one instance.
-    """
-    stopping_condition: ProcessingStoppingCondition | None = ...
-    """The time limit for how long the processing job is allowed to run."""
-    app_specification: AppSpecification | None = ...
-    """Configures the processing job to run a specified Docker container image."""
-    environment: dict[str, str] | None = ...
-    """
-    The environment variables to set in the Docker container. Up to 100 key
-    and values entries in the map are supported.
-
-    Warning:
-        Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any environment fields. As part of
-        the shared responsibility model, you are responsible for any
-        potential exposure, unauthorized access, or compromise of your
-        sensitive data if caused by security-sensitive information included
-        in the request environment variable or plain text fields.
-    """
-    network_config: NetworkConfig | None = ...
-    """
-    Networking options for a processing job, such as whether to allow
-    inbound and outbound network calls to and from processing containers,
-    and the VPC subnets and security groups to use for VPC-enabled
-    processing jobs.
-    """
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker can
-    assume to perform tasks on your behalf.
-    """
-    tags: list[Tag] | None = ...
-    """
-    (Optional) An array of key-value pairs. For more information, see [Using
-    Cost Allocation
-    Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL)
-    in the *Amazon Web Services Billing and Cost Management User Guide*.
-
-    Warning:
-        Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any tags. As part of the shared
-        responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data
-        if caused by security-sensitive information included in the request
-        tag variable or plain text fields.
-    """
-    experiment_config: ExperimentConfig | None = ...
-    """
-    Associates a SageMaker job as a trial component with an experiment and
-    trial. Specified when you call the following APIs:
-
-    -
-    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-    -
-    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-    -
-    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
-    """
-
-class CreateProcessingJobInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateProcessingJobInput`."""
-
-    processing_inputs: Sequence[ProcessingInput | ProcessingInputDict] | None
-    """
-    An array of inputs configuring the data to download into the processing
-    container.
-    """
-    processing_output_config: ProcessingOutputConfig | ProcessingOutputConfigDict | None
-    """Output configuration for the processing job."""
-    processing_job_name: str | None
-    """
-    The name of the processing job. The name must be unique within an Amazon
-    Web Services Region in the Amazon Web Services account.
-    """
-    processing_resources: ProcessingResources | ProcessingResourcesDict | None
-    """
-    Identifies the resources, ML compute instances, and ML storage volumes
-    to deploy for a processing job. In distributed training, you specify
-    more than one instance.
-    """
-    stopping_condition: (
-        ProcessingStoppingCondition | ProcessingStoppingConditionDict | None
-    )
-    """The time limit for how long the processing job is allowed to run."""
-    app_specification: AppSpecification | AppSpecificationDict | None
-    """Configures the processing job to run a specified Docker container image."""
-    environment: Mapping[str, str] | None
-    """
-    The environment variables to set in the Docker container. Up to 100 key
-    and values entries in the map are supported.
-
-    Warning:
-        Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any environment fields. As part of
-        the shared responsibility model, you are responsible for any
-        potential exposure, unauthorized access, or compromise of your
-        sensitive data if caused by security-sensitive information included
-        in the request environment variable or plain text fields.
-    """
-    network_config: NetworkConfig | NetworkConfigDict | None
-    """
-    Networking options for a processing job, such as whether to allow
-    inbound and outbound network calls to and from processing containers,
-    and the VPC subnets and security groups to use for VPC-enabled
-    processing jobs.
-    """
-    role_arn: str | None
-    """
-    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker can
-    assume to perform tasks on your behalf.
-    """
-    tags: Sequence[Tag | TagDict] | None
-    """
-    (Optional) An array of key-value pairs. For more information, see [Using
-    Cost Allocation
-    Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL)
-    in the *Amazon Web Services Billing and Cost Management User Guide*.
-
-    Warning:
-        Do not include any security-sensitive information including account
-        access IDs, secrets, or tokens in any tags. As part of the shared
-        responsibility model, you are responsible for any potential
-        exposure, unauthorized access, or compromise of your sensitive data
-        if caused by security-sensitive information included in the request
-        tag variable or plain text fields.
-    """
-    experiment_config: ExperimentConfig | ExperimentConfigDict | None
-    """
-    Associates a SageMaker job as a trial component with an experiment and
-    trial. Specified when you call the following APIs:
-
-    -
-    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
-    -
-    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
-    -
-    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
-    """
-
-@dataclass(kw_only=True)
-class CreateProcessingJobOutput(_SerdeShape):
-    """Dataclass for CreateProcessingJobOutput structure."""
-
-    processing_job_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the processing job."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateProjectInput(_SerdeShape):
-    """Dataclass for CreateProjectInput structure."""
-
-    project_name: str | None = ...
-    """The name of the project."""
-    project_description: str | None = ...
-    """A description for the project."""
-    service_catalog_provisioning_details: ServiceCatalogProvisioningDetails | None = ...
-    """
-    The product ID and provisioning artifact ID to provision a service
-    catalog. The provisioning artifact ID will default to the latest
-    provisioning artifact ID of the product, if you don't provide the
-    provisioning artifact ID. For more information, see [What is Amazon Web
-    Services Service
-    Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
-    """
-    tags: list[Tag] | None = ...
-    """
-    An array of key-value pairs that you want to use to organize and track
-    your Amazon Web Services resource costs. For more information, see
-    [Tagging Amazon Web Services
-    resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html)
-    in the *Amazon Web Services General Reference Guide*.
-    """
-    template_providers: list[CreateTemplateProvider] | None = ...
-    """
-    An array of template provider configurations for creating infrastructure
-    resources for the project.
-    """
-    project_config: ProjectConfig | None = ...
-    """
-    The configuration for a `STANDARD` project. Specify this to create a
-    `STANDARD` project. You can't specify `ProjectConfig` together with
-    `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
-    """
-
-class CreateProjectInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateProjectInput`."""
-
-    project_name: str | None
-    """The name of the project."""
-    project_description: str | None
-    """A description for the project."""
-    service_catalog_provisioning_details: (
-        ServiceCatalogProvisioningDetails | ServiceCatalogProvisioningDetailsDict | None
-    )
-    """
-    The product ID and provisioning artifact ID to provision a service
-    catalog. The provisioning artifact ID will default to the latest
-    provisioning artifact ID of the product, if you don't provide the
-    provisioning artifact ID. For more information, see [What is Amazon Web
-    Services Service
-    Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
-    """
-    tags: Sequence[Tag | TagDict] | None
-    """
-    An array of key-value pairs that you want to use to organize and track
-    your Amazon Web Services resource costs. For more information, see
-    [Tagging Amazon Web Services
-    resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html)
-    in the *Amazon Web Services General Reference Guide*.
-    """
-    template_providers: (
-        Sequence[CreateTemplateProvider | CreateTemplateProviderDict] | None
-    )
-    """
-    An array of template provider configurations for creating infrastructure
-    resources for the project.
-    """
-    project_config: ProjectConfig | ProjectConfigDict | None
-    """
-    The configuration for a `STANDARD` project. Specify this to create a
-    `STANDARD` project. You can't specify `ProjectConfig` together with
-    `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
-    """
-
-@dataclass(kw_only=True)
-class CreateProjectOutput(_SerdeShape):
-    """Dataclass for CreateProjectOutput structure."""
-
-    project_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the project."""
-    project_id: str | None = ...
-    """The ID of the new project."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class CreateSpaceInput(_SerdeShape):
-    """Dataclass for CreateSpaceInput structure."""
-
-    domain_id: str | None = ...
-    """The ID of the associated domain."""
-    space_name: str | None = ...
-    """The name of the space."""
-    tags: list[Tag] | None = ...
-    """
-    Tags to associated with the space. Each tag consists of a key and an
-    optional value. Tag keys must be unique for each resource. Tags are
-    searchable using the `Search` API.
-    """
-    space_settings: SpaceSettings | None = ...
-    """A collection of space settings."""
-    ownership_settings: OwnershipSettings | None = ...
-    """A collection of ownership settings."""
-    space_sharing_settings: SpaceSharingSettings | None = ...
-    """A collection of space sharing settings."""
-    space_display_name: str | None = ...
-    """The name of the space that appears in the SageMaker Studio UI."""
-
-class CreateSpaceInputDict(TypedDict, total=False):
-    """Dictionary form of `CreateSpaceInput`."""
-
-    domain_id: str | None
-    """The ID of the associated domain."""
-    space_name: str | None
-    """The name of the space."""
-    tags: Sequence[Tag | TagDict] | None
-    """
-    Tags to associated with the space. Each tag consists of a key and an
-    optional value. Tag keys must be unique for each resource. Tags are
-    searchable using the `Search` API.
-    """
-    space_settings: SpaceSettings | SpaceSettingsDict | None
-    """A collection of space settings."""
-    ownership_settings: OwnershipSettings | OwnershipSettingsDict | None
-    """A collection of ownership settings."""
-    space_sharing_settings: SpaceSharingSettings | SpaceSharingSettingsDict | None
-    """A collection of space sharing settings."""
-    space_display_name: str | None
-    """The name of the space that appears in the SageMaker Studio UI."""

@@ -3163,6 +3163,8 @@ from ._private.models_09 import (
     ManagedResourceDefaultVisibility as ManagedResourceDefaultVisibility,
     ManagedResourceVisibilitySettings as ManagedResourceVisibilitySettings,
     MarketType as MarketType,
+    MaxRulesUpdate as MaxRulesUpdate,
+    MaxRulesUpdateStatusCode as MaxRulesUpdateStatusCode,
     MediaAcceleratorInfo as MediaAcceleratorInfo,
     MediaDeviceInfo as MediaDeviceInfo,
     MediaDeviceMemoryInfo as MediaDeviceMemoryInfo,
@@ -3334,6 +3336,9 @@ from ._private.models_09 import (
     ModifyRouteServerInput as ModifyRouteServerInput,
     ModifyRouteServerInputDict as ModifyRouteServerInputDict,
     ModifyRouteServerOutput as ModifyRouteServerOutput,
+    ModifySecurityGroupAttributeInput as ModifySecurityGroupAttributeInput,
+    ModifySecurityGroupAttributeInputDict as ModifySecurityGroupAttributeInputDict,
+    ModifySecurityGroupAttributeOutput as ModifySecurityGroupAttributeOutput,
     ModifySecurityGroupRulesInput as ModifySecurityGroupRulesInput,
     ModifySecurityGroupRulesInputDict as ModifySecurityGroupRulesInputDict,
     ModifySecurityGroupRulesOutput as ModifySecurityGroupRulesOutput,
@@ -3517,13 +3522,13 @@ from ._private.models_09 import (
     NatGatewayApplianceState as NatGatewayApplianceState,
     NatGatewayApplianceType as NatGatewayApplianceType,
     NatGatewayAttachedAppliance as NatGatewayAttachedAppliance,
+)
+
+from ._private.models_10 import (
     NatGatewayState as NatGatewayState,
     NativeApplicationOidcOptions as NativeApplicationOidcOptions,
     NestedVirtualizationSpecification as NestedVirtualizationSpecification,
     NetworkAcl as NetworkAcl,
-)
-
-from ._private.models_10 import (
     NetworkAclAssociation as NetworkAclAssociation,
     NetworkAclEntry as NetworkAclEntry,
     NetworkBandwidthGbps as NetworkBandwidthGbps,
@@ -3848,15 +3853,15 @@ from ._private.models_10 import (
     ReservedInstancesModification as ReservedInstancesModification,
     ReservedInstancesModificationResult as ReservedInstancesModificationResult,
     ReservedInstancesOffering as ReservedInstancesOffering,
+)
+
+from ._private.models_11 import (
     ReservedInstanceState as ReservedInstanceState,
     ResetAddressAttributeInput as ResetAddressAttributeInput,
     ResetAddressAttributeInputDict as ResetAddressAttributeInputDict,
     ResetAddressAttributeOutput as ResetAddressAttributeOutput,
     ResetEbsDefaultKmsKeyIdInput as ResetEbsDefaultKmsKeyIdInput,
     ResetEbsDefaultKmsKeyIdInputDict as ResetEbsDefaultKmsKeyIdInputDict,
-)
-
-from ._private.models_11 import (
     ResetEbsDefaultKmsKeyIdOutput as ResetEbsDefaultKmsKeyIdOutput,
     ResetFpgaImageAttributeInput as ResetFpgaImageAttributeInput,
     ResetFpgaImageAttributeInputDict as ResetFpgaImageAttributeInputDict,
@@ -3872,6 +3877,9 @@ from ._private.models_11 import (
     ResetNetworkInterfaceAttributeInput as ResetNetworkInterfaceAttributeInput,
     ResetNetworkInterfaceAttributeInputDict as ResetNetworkInterfaceAttributeInputDict,
     ResetNetworkInterfaceAttributeOutput as ResetNetworkInterfaceAttributeOutput,
+    ResetSecurityGroupAttributeInput as ResetSecurityGroupAttributeInput,
+    ResetSecurityGroupAttributeInputDict as ResetSecurityGroupAttributeInputDict,
+    ResetSecurityGroupAttributeOutput as ResetSecurityGroupAttributeOutput,
     ResetSnapshotAttributeInput as ResetSnapshotAttributeInput,
     ResetSnapshotAttributeInputDict as ResetSnapshotAttributeInputDict,
     ResetSnapshotAttributeOutput as ResetSnapshotAttributeOutput,
@@ -4043,6 +4051,7 @@ from ._private.models_11 import (
     SecureBlobAttributeValue as SecureBlobAttributeValue,
     SecureBlobAttributeValueDict as SecureBlobAttributeValueDict,
     SecurityGroup as SecurityGroup,
+    SecurityGroupAttributeName as SecurityGroupAttributeName,
     SecurityGroupForVpc as SecurityGroupForVpc,
     SecurityGroupIdentifier as SecurityGroupIdentifier,
     SecurityGroupReference as SecurityGroupReference,
@@ -4170,6 +4179,9 @@ from ._private.models_11 import (
     SubnetIpv6CidrBlockAssociation as SubnetIpv6CidrBlockAssociation,
     SubnetState as SubnetState,
     Subscription as Subscription,
+)
+
+from ._private.models_12 import (
     SuccessfulAssociationResponseObject as SuccessfulAssociationResponseObject,
     SuccessfulInstanceCreditSpecificationItem as SuccessfulInstanceCreditSpecificationItem,
     SuccessfulQueuedPurchaseDeletion as SuccessfulQueuedPurchaseDeletion,
@@ -4177,9 +4189,6 @@ from ._private.models_11 import (
     SummaryStatus as SummaryStatus,
     SupportabilityMarketType as SupportabilityMarketType,
     SupportabilityScore as SupportabilityScore,
-)
-
-from ._private.models_12 import (
     SupportedAdditionalProcessorFeature as SupportedAdditionalProcessorFeature,
     SupportedRegionDetail as SupportedRegionDetail,
     Tag as Tag,
@@ -4469,6 +4478,9 @@ from ._private.models_12 import (
     VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict as VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestDict,
     VirtualEdgeNetworkRouteServerPeerEndpoint as VirtualEdgeNetworkRouteServerPeerEndpoint,
     VirtualEdgeNetworkRouteServerPeerLivenessDetection as VirtualEdgeNetworkRouteServerPeerLivenessDetection,
+)
+
+from ._private.models_13 import (
     VirtualEdgeNetworkRouteServerPeerState as VirtualEdgeNetworkRouteServerPeerState,
     VirtualizationType as VirtualizationType,
     Volume as Volume,
@@ -4477,9 +4489,6 @@ from ._private.models_12 import (
     VolumeAttributeName as VolumeAttributeName,
     VolumeDetail as VolumeDetail,
     VolumeDetailDict as VolumeDetailDict,
-)
-
-from ._private.models_13 import (
     VolumeFailoverInfo as VolumeFailoverInfo,
     VolumeModification as VolumeModification,
     VolumeModificationState as VolumeModificationState,
@@ -7548,6 +7557,7 @@ __all__ = [
     "MODIFY_PUBLIC_IP_DNS_NAME_OPTIONS",
     "MODIFY_RESERVED_INSTANCES",
     "MODIFY_ROUTE_SERVER",
+    "MODIFY_SECURITY_GROUP_ATTRIBUTE",
     "MODIFY_SECURITY_GROUP_RULES",
     "MODIFY_SNAPSHOT_ATTRIBUTE",
     "MODIFY_SNAPSHOT_TIER",
@@ -7606,6 +7616,8 @@ __all__ = [
     "ManagedResourceDefaultVisibility",
     "ManagedResourceVisibilitySettings",
     "MarketType",
+    "MaxRulesUpdate",
+    "MaxRulesUpdateStatusCode",
     "MediaAcceleratorInfo",
     "MediaDeviceInfo",
     "MediaDeviceMemoryInfo",
@@ -7724,6 +7736,8 @@ __all__ = [
     "ModifyReservedInstancesOutput",
     "ModifyRouteServerInput",
     "ModifyRouteServerOutput",
+    "ModifySecurityGroupAttributeInput",
+    "ModifySecurityGroupAttributeOutput",
     "ModifySecurityGroupRulesInput",
     "ModifySecurityGroupRulesOutput",
     "ModifySnapshotAttributeInput",
@@ -8039,6 +8053,7 @@ __all__ = [
     "RESET_IMAGE_ATTRIBUTE",
     "RESET_INSTANCE_ATTRIBUTE",
     "RESET_NETWORK_INTERFACE_ATTRIBUTE",
+    "RESET_SECURITY_GROUP_ATTRIBUTE",
     "RESET_SNAPSHOT_ATTRIBUTE",
     "RESTORE_ADDRESS_TO_CLASSIC",
     "RESTORE_IMAGE_FROM_RECYCLE_BIN",
@@ -8167,6 +8182,8 @@ __all__ = [
     "ResetInstanceAttributeOutput",
     "ResetNetworkInterfaceAttributeInput",
     "ResetNetworkInterfaceAttributeOutput",
+    "ResetSecurityGroupAttributeInput",
+    "ResetSecurityGroupAttributeOutput",
     "ResetSnapshotAttributeInput",
     "ResetSnapshotAttributeOutput",
     "ResourceStatement",
@@ -8309,6 +8326,7 @@ __all__ = [
     "SecondarySubnetState",
     "SecureBlobAttributeValue",
     "SecurityGroup",
+    "SecurityGroupAttributeName",
     "SecurityGroupForVpc",
     "SecurityGroupIdentifier",
     "SecurityGroupReference",
@@ -10876,6 +10894,9 @@ MODIFY_RESERVED_INSTANCES: APIOperation[
     ModifyReservedInstancesInput, ModifyReservedInstancesOutput
 ]
 MODIFY_ROUTE_SERVER: APIOperation[ModifyRouteServerInput, ModifyRouteServerOutput]
+MODIFY_SECURITY_GROUP_ATTRIBUTE: APIOperation[
+    ModifySecurityGroupAttributeInput, ModifySecurityGroupAttributeOutput
+]
 MODIFY_SECURITY_GROUP_RULES: APIOperation[
     ModifySecurityGroupRulesInput, ModifySecurityGroupRulesOutput
 ]
@@ -11125,6 +11146,9 @@ RESET_INSTANCE_ATTRIBUTE: APIOperation[
 ]
 RESET_NETWORK_INTERFACE_ATTRIBUTE: APIOperation[
     ResetNetworkInterfaceAttributeInput, ResetNetworkInterfaceAttributeOutput
+]
+RESET_SECURITY_GROUP_ATTRIBUTE: APIOperation[
+    ResetSecurityGroupAttributeInput, ResetSecurityGroupAttributeOutput
 ]
 RESET_SNAPSHOT_ATTRIBUTE: APIOperation[
     ResetSnapshotAttributeInput, ResetSnapshotAttributeOutput

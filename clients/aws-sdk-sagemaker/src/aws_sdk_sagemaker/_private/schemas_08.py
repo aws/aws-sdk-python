@@ -7,50 +7,197 @@ from . import schemas
 
 n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
+_T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
-_IC = "InstanceCount"
+_IT = "InstanceType"
 _me = "member"
 _S = "Status"
-_FAILED = "FAILED"
-_F = "Failed"
+_AI = "AccountId"
 _STOPPED = "STOPPED"
 _Stop = "Stopped"
+_CT = "CreationTime"
+_k = "key"
+_v = "value"
+_FR = "FailureReason"
 _K = "Key"
 _V = "Value"
-_IGN = "InstanceGroupName"
-_CA = "ClusterArn"
 _Na = "Name"
+_ACTIVE = "ACTIVE"
+_Ar = "Arn"
 _Id_ = "Id"
-_AEd = "AdditionalEnis"
+_SUr = "S3Uri"
+_CTon = "ContentType"
 _De = "Description"
 _SCT = "SupportedContentTypes"
-_SIu = "SubnetId"
-_SGIe = "SecurityGroupIds"
-_End = "Endpoint"
-_DC = "DeploymentConfiguration"
-_DELETING = "DELETING"
-_Del = "Deleting"
-_ro = "ro"
-_Se = "Seed"
-_IG = "InstanceGroup"
-_VSIGB = "VolumeSizeInGB"
-_VKKI = "VolumeKmsKeyId"
+_ETn = "EndTime"
+_CRO = "CAPACITY_RESERVATIONS_ONLY"
+_cro = "capacity-reservations-only"
+_CRP = "CapacityReservationPreference"
+_PENDING = "PENDING"
+_Pe = "Pending"
 _MPIMB = "MaxPayloadInMB"
-_IS = "InService"
-_CNl = "ClusterName"
-_Mo = "Mode"
+_STATUS = "STATUS"
+_AZv = "AvailabilityZone"
 _AZI = "AvailabilityZoneId"
-_EC = "ErrorCode"
-_NLI = "NodeLogicalId"
 _MPGN = "ModelPackageGroupName"
 _FA = "FeaturesAttribute"
 _PA = "ProbabilityAttribute"
+_BRMK = "BedrockRequestMetadataKey"
+_BRMV = "BedrockRequestMetadataValue"
+_BRM = "BedrockRequestMetadata"
+_BMS = "BedrockModelSource"
+_MIode = "ModelId"
+_RMeq = "RequestMetadata"
+_BPMTM = "BedrockProvisionedModelThroughputMetadata"
+_MNOTJNI = "MaxNumberOfTrainingJobsNotImproving"
+_BONI = "BestObjectiveNotImproving"
+_CD = "ContentDigest"
+_MS = "MetricsSource"
+_Bi = "Bias"
+_Rep = "Report"
+_PTR = "PreTrainingReport"
+_PTRo = "PostTrainingReport"
+_BTIS = "BillableTimeInSeconds"
+_BTC = "BillableTokenCount"
+_JLa = "JavaLong"
+_BTU = "BillableTokenUsage"
+_PTC = "PrefillTokenCount"
+_STC = "SampleTokenCount"
+_TTC = "TrainingTokenCount"
+_METIS = "MaximumExecutionTimeoutInSeconds"
+_TWIS = "TerminationWaitInSeconds"
+_CSTa = "CapacitySizeType"
+_IC__ = "INSTANCE_COUNT"
+_CP_ = "CAPACITY_PERCENT"
+_CSV = "CapacitySizeValue"
+_CSap = "CapacitySize"
+_TRCT = "TrafficRoutingConfigType"
+_AAO_ = "ALL_AT_ONCE"
+_CANARY = "CANARY"
+_LINEAR = "LINEAR"
 _WIIS = "WaitIntervalInSeconds"
+_TRC = "TrafficRoutingConfig"
+_CSan = "CanarySize"
+_LSS = "LinearStepSize"
+_BGUP = "BlueGreenUpdatePolicy"
+_TRCr = "TrafficRoutingConfiguration"
+_BO = "BooleanOperator"
+_AND = "AND"
+_An = "And"
+_OR = "OR"
+_O = "Or"
+_CHR = "CacheHitResult"
+_SPEA = "SourcePipelineExecutionArn"
+_CTa = "CallbackToken"
+_OP = "OutputParameter"
+_OPL = "OutputParameterList"
+_CSM = "CallbackStepMetadata"
+_SQU = "SqsQueueUrl"
+_OPu = "OutputParameters"
+_CSB = "CandidateSortBy"
+_FOMV = "FinalObjectiveMetricValue"
+_DDS = "DirectDeploySettings"
+_ESS = "EmrServerlessSettings"
+_ERA = "ExecutionRoleArn"
+_GAS = "GenerativeAiSettings"
+_ABRA = "AmazonBedrockRoleArn"
+_DSN = "DataSourceName"
+_SG = "SalesforceGenie"
+_Sn = "Snowflake"
 _SAe = "SecretArn"
+_IPOAS = "IdentityProviderOAuthSetting"
+_IPOASd = "IdentityProviderOAuthSettings"
+_KSen = "KendraSettings"
+_MRS = "ModelRegisterSettings"
+_CAMRRA = "CrossAccountModelRegisterRoleArn"
+_TSFS = "TimeSeriesForecastingSettings"
+_AFRA = "AmazonForecastRoleArn"
+_WSo = "WorkspaceSettings"
+_SAP = "S3ArtifactPath"
+_SKKI = "S3KmsKeyId"
+_CAS = "CanvasAppSettings"
+_CRT = "CapacityReservationType"
+_ODCR = "ODCR"
+_CRG = "CRG"
 _CR = "CapacityReservation"
+_CRA = "CapacityReservationArn"
+_CRAZI = "CapacityReservationAvailabilityZoneId"
+_CRIT = "CapacityReservationInstanceType"
+_SMCRI = "SageMakerCapacityReservationId"
+_CRS = "CapacityReservationStatus"
+_SCHEDULED = "SCHEDULED"
+_Sch = "Scheduled"
+_Act = "Active"
+_EXPIRED = "EXPIRED"
+_Exp = "Expired"
+_TICo = "TotalInstanceCount"
+_CRD = "CapacityReservationDetail"
+_SMCRA = "SMCapacityReservationArn"
+_SMCRIa = "SMCapacityReservationId"
+_Ow = "Owner"
+_STt = "StartTime"
+_CRES = "CapacityReservationEndpointSharing"
+_SE_ = "SINGLE_ENDPOINT"
+_SEi = "SingleEndpoint"
+_ME_ = "MULTIPLE_ENDPOINTS"
+_MEu = "MultipleEndpoints"
+_CRMC = "CapacityReservationMatchCriteria"
+_OPEN = "OPEN"
+_Op = "Open"
+_TARGETED = "TARGETED"
+_Targ = "Targeted"
+_MRAle = "MlReservationArn"
+_CRMRI = "CapacityReservationMlReservationId"
+_CROIS = "CapacityReservationOptInStatus"
+_INACTIVE = "INACTIVE"
+_Ina = "Inactive"
+_CREA = "CapacityReservationEndpointsAssociation"
+_MRI = "MlReservationId"
+_MCat = "MatchCriteria"
+_ES = "EndpointSharing"
+_ATsso = "AssociatedTime"
+_CRFN = "CapacityReservationFilterName"
+_CRFV = "CapacityReservationFilterValue"
+_CRFVa = "CapacityReservationFilterValues"
+_CRF = "CapacityReservationFilter"
 _Val = "Values"
+_CRFa = "CapacityReservationFilters"
+_CRHPCA = "CapacityReservationHyperPodClustersAssociation"
+_IUIC = "InUseInstanceCount"
+_CRRT = "CapacityReservationResourceType"
+_HC_ = "HYPERPOD_CLUSTERS"
+_HPC = "HyperPodClusters"
+_ENDPOINTS = "ENDPOINTS"
+_Endp = "Endpoints"
+_CRRU = "CapacityReservationResourceUsage"
 _RT = "ResourceType"
+_CRRUS = "CapacityReservationResourceUsageSet"
+_CRIU = "CapacityReservationInstanceUsage"
+_RU = "ResourcesUsage"
+_CRIUS = "CapacityReservationInstanceUsageSet"
+_CRRA = "CapacityReservationResourceAssociation"
+_CRRAa = "CapacityReservationResourceAssociations"
+_CRSa = "CapacityReservationSummary"
+_CRSap = "CapacityReservationSummaries"
+_NUT = "NodeUnavailabilityType"
+_CP__ = "CAPACITY_PERCENTAGE"
+_NUV = "NodeUnavailabilityValue"
+_CSC = "CapacitySizeConfig"
+_CCT = "CsvContentType"
+_CCTs = "CsvContentTypes"
+_JCT = "JsonContentType"
+_JCTs = "JsonContentTypes"
+_CCTH = "CaptureContentTypeHeader"
+_CMa = "CaptureMode"
+_INPUT = "INPUT"
+_Inp = "Input"
+_OUTPUT = "OUTPUT"
+_Ou = "Output"
+_IAO = "INPUT_AND_OUTPUT"
+_IAOn = "InputAndOutput"
+_CO = "CaptureOption"
+_COL = "CaptureOptionList"
 _CSapt = "CaptureStatus"
 _STARTED = "STARTED"
 _Start = "Started"
@@ -62,6 +209,7 @@ _CPR = "CategoricalParameterRange"
 _CPRa = "CategoricalParameterRanges"
 _CPRS = "CategoricalParameterRangeSpecification"
 _CPat = "CategoricalParameters"
+_CFM = "CertifyForMarketplace"
 _CSPK = "CfnStackParameterKey"
 _CSPV = "CfnStackParameterValue"
 _CSCP = "CfnStackCreateParameter"
@@ -146,292 +294,659 @@ _SENTENCE = "SENTENCE"
 _se = "sentence"
 _PARAGRAPH = "PARAGRAPH"
 _pa = "paragraph"
-_CTL = "ClarifyTextLanguage"
-_AFRIKAANS = "AFRIKAANS"
-_af = "af"
-_ALBANIAN = "ALBANIAN"
-_sq = "sq"
-_ARABIC = "ARABIC"
-_ar_ = "ar"
-_ARMENIAN = "ARMENIAN"
-_h = "hy"
-_BASQUE = "BASQUE"
-_eu = "eu"
-_BENGALI = "BENGALI"
-_bn = "bn"
-_BULGARIAN = "BULGARIAN"
-_bg = "bg"
-_CATALAN = "CATALAN"
-_ca_ = "ca"
-_CHINESE = "CHINESE"
-_z = "zh"
-_CROATIAN = "CROATIAN"
-_hr = "hr"
-_CZECH = "CZECH"
-_cs = "cs"
-_DANISH = "DANISH"
-_da = "da"
-_DUTCH = "DUTCH"
-_nl = "nl"
-_ENGLISH = "ENGLISH"
-_en = "en"
-_ESTONIAN = "ESTONIAN"
-_et_ = "et"
-_FINNISH = "FINNISH"
-_fi = "fi"
-_FRENCH = "FRENCH"
-_fr_ = "fr"
-_GERMAN = "GERMAN"
-_de_ = "de"
-_GREEK = "GREEK"
-_el = "el"
-_GUJARATI = "GUJARATI"
-_g = "gu"
-_HEBREW = "HEBREW"
-_he = "he"
-_HINDI = "HINDI"
-_hi = "hi"
-_HUNGARIAN = "HUNGARIAN"
-_hu = "hu"
-_ICELANDIC = "ICELANDIC"
-_i = "is"
-_INDONESIAN = "INDONESIAN"
-_id = "id"
-_IRISH = "IRISH"
-_ga = "ga"
-_ITALIAN = "ITALIAN"
-_it = "it"
-_KANNADA = "KANNADA"
-_kn = "kn"
-_KYRGYZ = "KYRGYZ"
-_ky = "ky"
-_LATVIAN = "LATVIAN"
-_lv = "lv"
-_LITHUANIAN = "LITHUANIAN"
-_lt = "lt"
-_LUXEMBOURGISH = "LUXEMBOURGISH"
-_lb = "lb"
-_MACEDONIAN = "MACEDONIAN"
-_mk = "mk"
-_MALAYALAM = "MALAYALAM"
-_ml_ = "ml"
-_MARATHI = "MARATHI"
-_mr = "mr"
-_NEPALI = "NEPALI"
-_ne = "ne"
-_NB = "NORWEGIAN_BOKMAL"
-_nb = "nb"
-_PERSIAN = "PERSIAN"
-_fa_ = "fa"
-_POLISH = "POLISH"
-_pl = "pl"
-_PORTUGUESE = "PORTUGUESE"
-_pt = "pt"
-_ROMANIAN = "ROMANIAN"
-_RUSSIAN = "RUSSIAN"
-_ru = "ru"
-_SANSKRIT = "SANSKRIT"
-_sa = "sa"
-_SERBIAN = "SERBIAN"
-_sr = "sr"
-_SETSWANA = "SETSWANA"
-_tn = "tn"
-_SINHALA = "SINHALA"
-_si = "si"
-_SLOVAK = "SLOVAK"
-_sk = "sk"
-_SLOVENIAN = "SLOVENIAN"
-_sl = "sl"
-_SPANISH = "SPANISH"
-_es = "es"
-_SWEDISH = "SWEDISH"
-_sv = "sv"
-_TAGALOG = "TAGALOG"
-_tl = "tl"
-_TAMIL = "TAMIL"
-_ta = "ta"
-_TATAR = "TATAR"
-_tt = "tt"
-_TELUGU = "TELUGU"
-_te_ = "te"
-_TURKISH = "TURKISH"
-_tr_ = "tr"
-_UKRAINIAN = "UKRAINIAN"
-_u = "uk"
-_URDU = "URDU"
-_ur = "ur"
-_YORUBA = "YORUBA"
-_y = "yo"
-_LIGURIAN = "LIGURIAN"
-_li = "lij"
-_ML = "MULTI_LANGUAGE"
-_xx = "xx"
-_CTC = "ClarifyTextConfig"
-_La = "Language"
-_Gr = "Granularity"
-_CSUL = "ClarifyShapUseLogit"
-_CSCl = "ClarifyShapConfig"
-_SBC = "ShapBaselineConfig"
-_NOS = "NumberOfSamples"
-_UL = "UseLogit"
-_TCex = "TextConfig"
-_CEC = "ClarifyExplainerConfig"
-_EEn = "EnableExplanations"
-_ICnfe = "InferenceConfig"
-_SCh = "ShapConfig"
-_CFEC = "CleanupFailureErrorCode"
-_CE_ = "CLIENT_ERROR"
-_CEl = "ClientError"
-_IF = "INTERNAL_FAILURE"
-_IFn = "InternalFailure"
-_CF = "CleanupFailure"
-_SNt = "StepName"
-_EMr = "ErrorMessage"
-_CFL = "CleanupFailureList"
-_CSNL = "CleanupStepNameList"
-_CSMl = "CleanupStepMetadata"
-_CSl = "CleanedSteps"
-_FSa = "FailedSteps"
-_SS = "SkippedSteps"
-_CSli = "ClientSecret"
-_CADE = "ClusterAccountingDatabaseEndpoint"
-_CADN = "ClusterAccountingDatabaseName"
-_CADP = "ClusterAccountingDatabasePort"
-_CADSA = "ClusterAccountingDatabaseSecretArn"
-_CAD = "ClusterAccountingDatabase"
-_Po = "Port"
-_RDP = "RollingDeploymentPolicy"
-_MBS = "MaximumBatchSize"
-_RMBS = "RollbackMaximumBatchSize"
-_WTIIS = "WaitTimeIntervalInSeconds"
-_RUP = "RollingUpdatePolicy"
-_ARCu = "AutoRollbackConfiguration"
-_DTISV = "DrainTimeoutInSecondsValue"
-_CODT = "ClusterOnDrainTimeout"
-_FORCE = "FORCE"
-_Fo = "Force"
-_SKIP = "SKIP"
-_Sk = "Skip"
-_CDP = "ClusterDrainPolicy"
-_DTIS = "DrainTimeoutInSeconds"
-_ODT = "OnDrainTimeout"
-_IWWISV = "IdleWaitWindowInSecondsValue"
-_CPS = "ClusterPatchingStrategy"
-_WI = "WHEN_IDLE"
-_WIh = "WhenIdle"
-_WAI = "WHEN_ALL_IDLE"
-_WAIh = "WhenAllIdle"
-_DF_ = "DRAIN_FIRST"
-_DFr = "DrainFirst"
-_CPSl = "ClusterPatchSchedule"
-_NPD = "NextPatchDate"
-_CAPC = "ClusterAutoPatchConfig"
-_PSa = "PatchingStrategy"
-_PSat = "PatchSchedule"
-_DCe = "DeploymentConfig"
-_IWWIS = "IdleWaitWindowInSeconds"
-_DPr = "DrainPolicy"
-_CPSD = "ClusterPatchScheduleDetails"
-_CAPCD = "ClusterAutoPatchConfigDetails"
-_CPSu = "CurrentPatchSchedule"
-_DPS = "DesiredPatchSchedule"
-_CAST = "ClusterAutoScalerType"
-_KARPENTER = "KARPENTER"
-_Ka = "Karpenter"
-_CASM = "ClusterAutoScalingMode"
-_ENABLE = "ENABLE"
-_Ena = "Enable"
-_DISABLE = "DISABLE"
-_Dis = "Disable"
-_CASC = "ClusterAutoScalingConfig"
-_ASTu = "AutoScalerType"
-_CASS = "ClusterAutoScalingStatus"
-_INSERVICE = "INSERVICE"
-_CREATING = "CREATING"
-_Cr = "Creating"
-_CASCO = "ClusterAutoScalingConfigOutput"
-_FMa = "FailureMessage"
-_CAZI = "ClusterAvailabilityZoneId"
-_CODO = "ClusterOnDemandOptions"
-_CSO = "ClusterSpotOptions"
-_CCR = "ClusterCapacityRequirements"
-_Sp = "Spot"
-_ODn = "OnDemand"
-_CCTlu = "ClusterCapacityType"
-_SPOT = "SPOT"
-_OD_ = "ON_DEMAND"
-_CCM = "ClusterConfigMode"
-_CDN = "ClusterDnsName"
-_CEVSIGB = "ClusterEbsVolumeSizeInGB"
-_CEVC = "ClusterEbsVolumeConfig"
-_RV = "RootVolume"
-_ERAE = "EksRoleAccessEntries"
-_CMl = "ClusterMetadata"
-_SAE = "SlrAccessEntry"
-_DCRS = "DatabaseConfigurationRollbackStatus"
-_NA = "NOT_APPLICABLE"
-_NAo = "NotApplicable"
-_REVERTED = "REVERTED"
-_Rev = "Reverted"
-_RF = "REVERT_FAILED"
-_RFe = "RevertFailed"
-_DCM = "DatabaseConfigurationMetadata"
-_RSo = "RollbackStatus"
-_Adv = "Advisory"
-_IREC = "InstanceRequirementsEniConfiguration"
-_CEu = "CustomerEni"
-_IRECn = "InstanceRequirementsEniConfigurations"
-_IMns = "InstanceMetadata"
-_LES = "LcsExecutionState"
-_IGM = "InstanceGroupMetadata"
-_AOm = "AmiOverride"
-_TCa = "TargetCount"
-_IGSM = "InstanceGroupScalingMetadata"
-_MCi = "MinCount"
-_SHC = "SlurmHealthComponent"
-_SLURMDBD = "SLURMDBD"
-_Sl = "Slurmdbd"
-_SHR = "SlurmHealthReason"
-_DD = "DAEMON_DOWN"
-_DDa = "DaemonDown"
-_DD_ = "DAEMON_DISABLED"
-_DDae = "DaemonDisabled"
-_DU_ = "DB_UNREACHABLE"
-_DUb = "DbUnreachable"
-_SHS = "SlurmHealthStatus"
-_HEALTHY = "HEALTHY"
-_He = "Healthy"
-_UNHEALTHY = "UNHEALTHY"
-_Unh = "Unhealthy"
-_SHM = "SlurmHealthMetadata"
-_Com = "Component"
-_Rea = "Reason"
-_EMv = "EventMetadata"
-_Cl = "Cluster"
-_IGS = "InstanceGroupScaling"
-_Ins = "Instance"
-_DCa = "DatabaseConfiguration"
-_SH = "SlurmHealth"
-_EDv = "EventDetails"
-_EI = "EventId"
-_CEL = "ClusterEventLevel"
-_INFO = "INFO"
-_Inf = "Info"
-_WARN = "WARN"
-_W = "Warn"
-_ERROR = "ERROR"
-_Er = "Error"
-_CERT = "ClusterEventResourceType"
-_CLUSTER = "CLUSTER"
-_IG_ = "INSTANCE_GROUP"
-_INSTANCE = "INSTANCE"
-_CED = "ClusterEventDetail"
-_IIn = "InstanceId"
-_ETv = "EventTime"
-_ELv = "EventLevel"
-_OI = "OperationId"
-_CEMR = "ClusterEventMaxResults"
-_CESl = "ClusterEventSummary"
+
+BEDROCK_REQUEST_METADATA_KEY: StaticSchema = (3, n0, _BRMK, 0)
+
+BEDROCK_REQUEST_METADATA_VALUE: StaticSchema = (3, n0, _BRMV, 0)
+
+BEDROCK_REQUEST_METADATA: StaticSchema = (
+    17,
+    n0,
+    _BRM,
+    0,
+    (_k, _v),
+    ((BEDROCK_REQUEST_METADATA_KEY, 0), (BEDROCK_REQUEST_METADATA_VALUE, 0)),
+)
+
+BEDROCK_MODEL_SOURCE: StaticSchema = (
+    18,
+    n0,
+    _BMS,
+    0,
+    (_MIode, _RMeq),
+    ((lambda: schemas.STRING, {_sO: None, _s: None}), (BEDROCK_REQUEST_METADATA, 0)),
+)
+
+BEDROCK_PROVISIONED_MODEL_THROUGHPUT_METADATA: StaticSchema = (
+    18,
+    n0,
+    _BPMTM,
+    0,
+    (_Ar,),
+    ((lambda: schemas.STRING1024, 0),),
+)
+
+MAX_NUMBER_OF_TRAINING_JOBS_NOT_IMPROVING: StaticSchema = (7, n0, _MNOTJNI, 0)
+
+BEST_OBJECTIVE_NOT_IMPROVING: StaticSchema = (
+    18,
+    n0,
+    _BONI,
+    0,
+    (_MNOTJNI,),
+    ((MAX_NUMBER_OF_TRAINING_JOBS_NOT_IMPROVING, 0),),
+)
+
+CONTENT_DIGEST: StaticSchema = (3, n0, _CD, 0)
+
+METRICS_SOURCE: StaticSchema = (
+    18,
+    n0,
+    _MS,
+    0,
+    (_CTon, _CD, _SUr),
+    (
+        (lambda: schemas.CONTENT_TYPE, {_sO: None, _s: None}),
+        (CONTENT_DIGEST, 0),
+        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
+    ),
+)
+
+BIAS: StaticSchema = (
+    18,
+    n0,
+    _Bi,
+    0,
+    (_Rep, _PTR, _PTRo),
+    ((METRICS_SOURCE, 0), (METRICS_SOURCE, 0), (METRICS_SOURCE, 0)),
+)
+
+BILLABLE_TIME_IN_SECONDS: StaticSchema = (7, n0, _BTIS, 0)
+
+BILLABLE_TOKEN_COUNT: StaticSchema = (8, n0, _BTC, 0)
+
+JAVA_LONG: StaticSchema = (8, n0, _JLa, 0)
+
+BILLABLE_TOKEN_USAGE: StaticSchema = (
+    18,
+    n0,
+    _BTU,
+    0,
+    (_PTC, _STC, _TTC),
+    ((JAVA_LONG, 0), (JAVA_LONG, 0), (JAVA_LONG, 0)),
+)
+
+MAXIMUM_EXECUTION_TIMEOUT_IN_SECONDS: StaticSchema = (7, n0, _METIS, 0)
+
+TERMINATION_WAIT_IN_SECONDS: StaticSchema = (7, n0, _TWIS, 0)
+
+CAPACITY_SIZE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CSTa,
+    0,
+    (_IC__, _CP_),
+    ((-1, {_sV: _IC__}), (-1, {_sV: _CP_})),
+)
+
+CAPACITY_SIZE_VALUE: StaticSchema = (7, n0, _CSV, 0)
+
+CAPACITY_SIZE: StaticSchema = (
+    18,
+    n0,
+    _CSap,
+    0,
+    (_T, _V),
+    (
+        (CAPACITY_SIZE_TYPE, {_sO: None, _s: None}),
+        (CAPACITY_SIZE_VALUE, {_sO: None, _s: None}),
+    ),
+)
+
+TRAFFIC_ROUTING_CONFIG_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TRCT,
+    0,
+    (_AAO_, _CANARY, _LINEAR),
+    ((-1, {_sV: _AAO_}), (-1, {_sV: _CANARY}), (-1, {_sV: _LINEAR})),
+)
+
+WAIT_INTERVAL_IN_SECONDS: StaticSchema = (7, n0, _WIIS, 0)
+
+TRAFFIC_ROUTING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _TRC,
+    0,
+    (_T, _WIIS, _CSan, _LSS),
+    (
+        (TRAFFIC_ROUTING_CONFIG_TYPE, {_sO: None, _s: None}),
+        (WAIT_INTERVAL_IN_SECONDS, {_sO: None, _s: None}),
+        (CAPACITY_SIZE, 0),
+        (CAPACITY_SIZE, 0),
+    ),
+)
+
+BLUE_GREEN_UPDATE_POLICY: StaticSchema = (
+    18,
+    n0,
+    _BGUP,
+    0,
+    (_TRCr, _TWIS, _METIS),
+    (
+        (TRAFFIC_ROUTING_CONFIG, {_sO: None, _s: None}),
+        (TERMINATION_WAIT_IN_SECONDS, 0),
+        (MAXIMUM_EXECUTION_TIMEOUT_IN_SECONDS, 0),
+    ),
+)
+
+BOOLEAN_OPERATOR: StaticSchema = (
+    14,
+    n0,
+    _BO,
+    0,
+    (_AND, _OR),
+    ((-1, {_sV: _An}), (-1, {_sV: _O})),
+)
+
+CACHE_HIT_RESULT: StaticSchema = (
+    18,
+    n0,
+    _CHR,
+    0,
+    (_SPEA,),
+    ((lambda: schemas.PIPELINE_EXECUTION_ARN, 0),),
+)
+
+OUTPUT_PARAMETER: StaticSchema = (
+    18,
+    n0,
+    _OP,
+    0,
+    (_Na, _V),
+    (
+        (lambda: schemas.STRING256, {_sO: None, _s: None}),
+        (lambda: schemas.STRING1024, {_sO: None, _s: None}),
+    ),
+)
+
+OUTPUT_PARAMETER_LIST: StaticSchema = (
+    16,
+    n0,
+    _OPL,
+    0,
+    (_me,),
+    ((OUTPUT_PARAMETER, 0),),
+)
+
+CALLBACK_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _CSM,
+    0,
+    (_CTa, _SQU, _OPu),
+    (
+        (lambda: schemas.CALLBACK_TOKEN, 0),
+        (lambda: schemas.STRING256, 0),
+        (OUTPUT_PARAMETER_LIST, 0),
+    ),
+)
+
+CANDIDATE_SORT_BY: StaticSchema = (
+    14,
+    n0,
+    _CSB,
+    0,
+    (_CT, _S, _FOMV),
+    ((-1, {_sV: _CT}), (-1, {_sV: _S}), (-1, {_sV: _FOMV})),
+)
+
+DIRECT_DEPLOY_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _DDS,
+    0,
+    (_S,),
+    ((lambda: schemas.FEATURE_STATUS, 0),),
+)
+
+EMR_SERVERLESS_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _ESS,
+    0,
+    (_ERA, _S),
+    ((lambda: schemas.ROLE_ARN, 0), (lambda: schemas.FEATURE_STATUS, 0)),
+)
+
+GENERATIVE_AI_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _GAS,
+    0,
+    (_ABRA,),
+    ((lambda: schemas.ROLE_ARN, 0),),
+)
+
+DATA_SOURCE_NAME: StaticSchema = (
+    14,
+    n0,
+    _DSN,
+    0,
+    (_SG, _Sn),
+    ((-1, {_sV: _SG}), (-1, {_sV: _Sn})),
+)
+
+IDENTITY_PROVIDER_O_AUTH_SETTING: StaticSchema = (
+    18,
+    n0,
+    _IPOAS,
+    0,
+    (_DSN, _S, _SAe),
+    (
+        (DATA_SOURCE_NAME, 0),
+        (lambda: schemas.FEATURE_STATUS, 0),
+        (lambda: schemas.SECRET_ARN, 0),
+    ),
+)
+
+IDENTITY_PROVIDER_O_AUTH_SETTINGS: StaticSchema = (
+    16,
+    n0,
+    _IPOASd,
+    0,
+    (_me,),
+    ((IDENTITY_PROVIDER_O_AUTH_SETTING, 0),),
+)
+
+KENDRA_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _KSen,
+    0,
+    (_S,),
+    ((lambda: schemas.FEATURE_STATUS, 0),),
+)
+
+MODEL_REGISTER_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MRS,
+    0,
+    (_S, _CAMRRA),
+    ((lambda: schemas.FEATURE_STATUS, 0), (lambda: schemas.ROLE_ARN, 0)),
+)
+
+TIME_SERIES_FORECASTING_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _TSFS,
+    0,
+    (_S, _AFRA),
+    ((lambda: schemas.FEATURE_STATUS, 0), (lambda: schemas.ROLE_ARN, 0)),
+)
+
+WORKSPACE_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _WSo,
+    0,
+    (_SAP, _SKKI),
+    ((lambda: schemas.S3_URI, 0), (lambda: schemas.KMS_KEY_ID, 0)),
+)
+
+CANVAS_APP_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _CAS,
+    0,
+    (_TSFS, _MRS, _WSo, _IPOASd, _DDS, _KSen, _GAS, _ESS),
+    (
+        (TIME_SERIES_FORECASTING_SETTINGS, 0),
+        (MODEL_REGISTER_SETTINGS, 0),
+        (WORKSPACE_SETTINGS, 0),
+        (IDENTITY_PROVIDER_O_AUTH_SETTINGS, 0),
+        (DIRECT_DEPLOY_SETTINGS, 0),
+        (KENDRA_SETTINGS, 0),
+        (GENERATIVE_AI_SETTINGS, 0),
+        (EMR_SERVERLESS_SETTINGS, 0),
+    ),
+)
+
+CAPACITY_RESERVATION_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CRT,
+    0,
+    (_ODCR, _CRG),
+    ((-1, {_sV: _ODCR}), (-1, {_sV: _CRG})),
+)
+
+CAPACITY_RESERVATION: StaticSchema = (
+    18,
+    n0,
+    _CR,
+    0,
+    (_Ar, _T),
+    ((3, 0), (CAPACITY_RESERVATION_TYPE, 0)),
+)
+
+CAPACITY_RESERVATION_ARN: StaticSchema = (3, n0, _CRA, 0)
+
+CAPACITY_RESERVATION_AVAILABILITY_ZONE_ID: StaticSchema = (3, n0, _CRAZI, 0)
+
+CAPACITY_RESERVATION_INSTANCE_TYPE: StaticSchema = (3, n0, _CRIT, 0)
+
+SAGE_MAKER_CAPACITY_RESERVATION_ID: StaticSchema = (3, n0, _SMCRI, 0)
+
+CAPACITY_RESERVATION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _CRS,
+    0,
+    (_SCHEDULED, _ACTIVE, _EXPIRED),
+    ((-1, {_sV: _Sch}), (-1, {_sV: _Act}), (-1, {_sV: _Exp})),
+)
+
+TOTAL_INSTANCE_COUNT: StaticSchema = (7, n0, _TICo, 0)
+
+CAPACITY_RESERVATION_DETAIL: StaticSchema = (
+    18,
+    n0,
+    _CRD,
+    0,
+    (_SMCRA, _SMCRIa, _Ow, _S, _IT, _AZv, _AZI, _TICo, _STt, _ETn, _CT),
+    (
+        (CAPACITY_RESERVATION_ARN, {_sO: None, _s: None}),
+        (SAGE_MAKER_CAPACITY_RESERVATION_ID, {_sO: None, _s: None}),
+        (lambda: schemas.ACCOUNT_ID, {_sO: None, _s: None}),
+        (CAPACITY_RESERVATION_STATUS, {_sO: None, _s: None}),
+        (CAPACITY_RESERVATION_INSTANCE_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.AVAILABILITY_ZONE, 0),
+        (CAPACITY_RESERVATION_AVAILABILITY_ZONE_ID, {_sO: None, _s: None}),
+        (TOTAL_INSTANCE_COUNT, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+    ),
+)
+
+CAPACITY_RESERVATION_ENDPOINT_SHARING: StaticSchema = (
+    14,
+    n0,
+    _CRES,
+    0,
+    (_SE_, _ME_),
+    ((-1, {_sV: _SEi}), (-1, {_sV: _MEu})),
+)
+
+CAPACITY_RESERVATION_MATCH_CRITERIA: StaticSchema = (
+    14,
+    n0,
+    _CRMC,
+    0,
+    (_OPEN, _TARGETED),
+    ((-1, {_sV: _Op}), (-1, {_sV: _Targ})),
+)
+
+ML_RESERVATION_ARN: StaticSchema = (3, n0, _MRAle, 0)
+
+CAPACITY_RESERVATION_ML_RESERVATION_ID: StaticSchema = (3, n0, _CRMRI, 0)
+
+CAPACITY_RESERVATION_OPT_IN_STATUS: StaticSchema = (
+    14,
+    n0,
+    _CROIS,
+    0,
+    (_PENDING, _ACTIVE, _INACTIVE),
+    ((-1, {_sV: _Pe}), (-1, {_sV: _Act}), (-1, {_sV: _Ina})),
+)
+
+CAPACITY_RESERVATION_ENDPOINTS_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _CREA,
+    0,
+    (_MRI, _S, _MCat, _ES, _MRAle, _FR, _ATsso),
+    (
+        (CAPACITY_RESERVATION_ML_RESERVATION_ID, 0),
+        (CAPACITY_RESERVATION_OPT_IN_STATUS, {_sO: None, _s: None}),
+        (CAPACITY_RESERVATION_MATCH_CRITERIA, 0),
+        (CAPACITY_RESERVATION_ENDPOINT_SHARING, 0),
+        (ML_RESERVATION_ARN, 0),
+        (lambda: schemas.FAILURE_REASON, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+    ),
+)
+
+CAPACITY_RESERVATION_FILTER_NAME: StaticSchema = (
+    14,
+    n0,
+    _CRFN,
+    0,
+    (_STATUS,),
+    ((-1, {_sV: _S}),),
+)
+
+CAPACITY_RESERVATION_FILTER_VALUE: StaticSchema = (3, n0, _CRFV, 0)
+
+CAPACITY_RESERVATION_FILTER_VALUES: StaticSchema = (
+    16,
+    n0,
+    _CRFVa,
+    0,
+    (_me,),
+    ((CAPACITY_RESERVATION_FILTER_VALUE, 0),),
+)
+
+CAPACITY_RESERVATION_FILTER: StaticSchema = (
+    18,
+    n0,
+    _CRF,
+    0,
+    (_Na, _Val),
+    (
+        (CAPACITY_RESERVATION_FILTER_NAME, {_sO: None, _s: None}),
+        (CAPACITY_RESERVATION_FILTER_VALUES, {_sO: None, _s: None}),
+    ),
+)
+
+CAPACITY_RESERVATION_FILTERS: StaticSchema = (
+    16,
+    n0,
+    _CRFa,
+    0,
+    (_me,),
+    ((CAPACITY_RESERVATION_FILTER, 0),),
+)
+
+CAPACITY_RESERVATION_HYPER_POD_CLUSTERS_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _CRHPCA,
+    0,
+    (_S, _FR, _ATsso),
+    (
+        (CAPACITY_RESERVATION_OPT_IN_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.FAILURE_REASON, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+    ),
+)
+
+IN_USE_INSTANCE_COUNT: StaticSchema = (7, n0, _IUIC, 0)
+
+CAPACITY_RESERVATION_RESOURCE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CRRT,
+    0,
+    (_HC_, _ENDPOINTS),
+    ((-1, {_sV: _HPC}), (-1, {_sV: _Endp})),
+)
+
+CAPACITY_RESERVATION_RESOURCE_USAGE: StaticSchema = (
+    18,
+    n0,
+    _CRRU,
+    0,
+    (_RT, _IUIC),
+    (
+        (CAPACITY_RESERVATION_RESOURCE_TYPE, {_sO: None, _s: None}),
+        (IN_USE_INSTANCE_COUNT, {_sO: None, _s: None}),
+    ),
+)
+
+CAPACITY_RESERVATION_RESOURCE_USAGE_SET: StaticSchema = (
+    16,
+    n0,
+    _CRRUS,
+    0,
+    (_me,),
+    ((CAPACITY_RESERVATION_RESOURCE_USAGE, 0),),
+)
+
+CAPACITY_RESERVATION_INSTANCE_USAGE: StaticSchema = (
+    18,
+    n0,
+    _CRIU,
+    0,
+    (_AI, _IUIC, _RU),
+    (
+        (lambda: schemas.ACCOUNT_ID, {_sO: None, _s: None}),
+        (IN_USE_INSTANCE_COUNT, {_sO: None, _s: None}),
+        (CAPACITY_RESERVATION_RESOURCE_USAGE_SET, {_sO: None, _s: None}),
+    ),
+)
+
+CAPACITY_RESERVATION_INSTANCE_USAGE_SET: StaticSchema = (
+    16,
+    n0,
+    _CRIUS,
+    0,
+    (_me,),
+    ((CAPACITY_RESERVATION_INSTANCE_USAGE, 0),),
+)
+
+CAPACITY_RESERVATION_PREFERENCE: StaticSchema = (
+    14,
+    n0,
+    _CRP,
+    0,
+    (_CRO,),
+    ((-1, {_sV: _cro}),),
+)
+
+CAPACITY_RESERVATION_RESOURCE_ASSOCIATION: StaticSchema = (
+    19,
+    n0,
+    _CRRA,
+    0,
+    (_HPC, _Endp),
+    (
+        (CAPACITY_RESERVATION_HYPER_POD_CLUSTERS_ASSOCIATION, 0),
+        (CAPACITY_RESERVATION_ENDPOINTS_ASSOCIATION, 0),
+    ),
+)
+
+CAPACITY_RESERVATION_RESOURCE_ASSOCIATIONS: StaticSchema = (
+    16,
+    n0,
+    _CRRAa,
+    0,
+    (_me,),
+    ((CAPACITY_RESERVATION_RESOURCE_ASSOCIATION, 0),),
+)
+
+CAPACITY_RESERVATION_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _CRSa,
+    0,
+    (_SMCRA, _SMCRIa, _Ow, _S, _IT, _AZv, _AZI, _TICo, _STt, _ETn, _CT),
+    (
+        (CAPACITY_RESERVATION_ARN, {_sO: None, _s: None}),
+        (SAGE_MAKER_CAPACITY_RESERVATION_ID, {_sO: None, _s: None}),
+        (lambda: schemas.ACCOUNT_ID, {_sO: None, _s: None}),
+        (CAPACITY_RESERVATION_STATUS, {_sO: None, _s: None}),
+        (CAPACITY_RESERVATION_INSTANCE_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.AVAILABILITY_ZONE, 0),
+        (CAPACITY_RESERVATION_AVAILABILITY_ZONE_ID, {_sO: None, _s: None}),
+        (TOTAL_INSTANCE_COUNT, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+    ),
+)
+
+CAPACITY_RESERVATION_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _CRSap,
+    0,
+    (_me,),
+    ((CAPACITY_RESERVATION_SUMMARY, 0),),
+)
+
+NODE_UNAVAILABILITY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _NUT,
+    0,
+    (_IC__, _CP__),
+    ((-1, {_sV: _IC__}), (-1, {_sV: _CP__})),
+)
+
+NODE_UNAVAILABILITY_VALUE: StaticSchema = (7, n0, _NUV, 0)
+
+CAPACITY_SIZE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _CSC,
+    0,
+    (_T, _V),
+    (
+        (NODE_UNAVAILABILITY_TYPE, {_sO: None, _s: None}),
+        (NODE_UNAVAILABILITY_VALUE, {_sO: None, _s: None}),
+    ),
+)
+
+CSV_CONTENT_TYPE: StaticSchema = (3, n0, _CCT, 0)
+
+CSV_CONTENT_TYPES: StaticSchema = (16, n0, _CCTs, 0, (_me,), ((CSV_CONTENT_TYPE, 0),))
+
+JSON_CONTENT_TYPE: StaticSchema = (3, n0, _JCT, 0)
+
+JSON_CONTENT_TYPES: StaticSchema = (16, n0, _JCTs, 0, (_me,), ((JSON_CONTENT_TYPE, 0),))
+
+CAPTURE_CONTENT_TYPE_HEADER: StaticSchema = (
+    18,
+    n0,
+    _CCTH,
+    0,
+    (_CCTs, _JCTs),
+    ((CSV_CONTENT_TYPES, 0), (JSON_CONTENT_TYPES, 0)),
+)
+
+CAPTURE_MODE: StaticSchema = (
+    14,
+    n0,
+    _CMa,
+    0,
+    (_INPUT, _OUTPUT, _IAO),
+    ((-1, {_sV: _Inp}), (-1, {_sV: _Ou}), (-1, {_sV: _IAOn})),
+)
+
+CAPTURE_OPTION: StaticSchema = (
+    18,
+    n0,
+    _CO,
+    0,
+    (_CMa,),
+    ((CAPTURE_MODE, {_sO: None, _s: None}),),
+)
+
+CAPTURE_OPTION_LIST: StaticSchema = (16, n0, _COL, 0, (_me,), ((CAPTURE_OPTION, 0),))
 
 CAPTURE_STATUS: StaticSchema = (
     14,
@@ -512,6 +1027,8 @@ CATEGORICAL_PARAMETERS: StaticSchema = (
     (_me,),
     ((CATEGORICAL_PARAMETER, 0),),
 )
+
+CERTIFY_FOR_MARKETPLACE: StaticSchema = (2, n0, _CFM, 0)
 
 CFN_STACK_PARAMETER_KEY: StaticSchema = (3, n0, _CSPK, 0)
 
@@ -795,671 +1312,4 @@ CLARIFY_TEXT_GRANULARITY: StaticSchema = (
     0,
     (_TOKEN, _SENTENCE, _PARAGRAPH),
     ((-1, {_sV: _to}), (-1, {_sV: _se}), (-1, {_sV: _pa})),
-)
-
-CLARIFY_TEXT_LANGUAGE: StaticSchema = (
-    14,
-    n0,
-    _CTL,
-    0,
-    (
-        _AFRIKAANS,
-        _ALBANIAN,
-        _ARABIC,
-        _ARMENIAN,
-        _BASQUE,
-        _BENGALI,
-        _BULGARIAN,
-        _CATALAN,
-        _CHINESE,
-        _CROATIAN,
-        _CZECH,
-        _DANISH,
-        _DUTCH,
-        _ENGLISH,
-        _ESTONIAN,
-        _FINNISH,
-        _FRENCH,
-        _GERMAN,
-        _GREEK,
-        _GUJARATI,
-        _HEBREW,
-        _HINDI,
-        _HUNGARIAN,
-        _ICELANDIC,
-        _INDONESIAN,
-        _IRISH,
-        _ITALIAN,
-        _KANNADA,
-        _KYRGYZ,
-        _LATVIAN,
-        _LITHUANIAN,
-        _LUXEMBOURGISH,
-        _MACEDONIAN,
-        _MALAYALAM,
-        _MARATHI,
-        _NEPALI,
-        _NB,
-        _PERSIAN,
-        _POLISH,
-        _PORTUGUESE,
-        _ROMANIAN,
-        _RUSSIAN,
-        _SANSKRIT,
-        _SERBIAN,
-        _SETSWANA,
-        _SINHALA,
-        _SLOVAK,
-        _SLOVENIAN,
-        _SPANISH,
-        _SWEDISH,
-        _TAGALOG,
-        _TAMIL,
-        _TATAR,
-        _TELUGU,
-        _TURKISH,
-        _UKRAINIAN,
-        _URDU,
-        _YORUBA,
-        _LIGURIAN,
-        _ML,
-    ),
-    (
-        (-1, {_sV: _af}),
-        (-1, {_sV: _sq}),
-        (-1, {_sV: _ar_}),
-        (-1, {_sV: _h}),
-        (-1, {_sV: _eu}),
-        (-1, {_sV: _bn}),
-        (-1, {_sV: _bg}),
-        (-1, {_sV: _ca_}),
-        (-1, {_sV: _z}),
-        (-1, {_sV: _hr}),
-        (-1, {_sV: _cs}),
-        (-1, {_sV: _da}),
-        (-1, {_sV: _nl}),
-        (-1, {_sV: _en}),
-        (-1, {_sV: _et_}),
-        (-1, {_sV: _fi}),
-        (-1, {_sV: _fr_}),
-        (-1, {_sV: _de_}),
-        (-1, {_sV: _el}),
-        (-1, {_sV: _g}),
-        (-1, {_sV: _he}),
-        (-1, {_sV: _hi}),
-        (-1, {_sV: _hu}),
-        (-1, {_sV: _i}),
-        (-1, {_sV: _id}),
-        (-1, {_sV: _ga}),
-        (-1, {_sV: _it}),
-        (-1, {_sV: _kn}),
-        (-1, {_sV: _ky}),
-        (-1, {_sV: _lv}),
-        (-1, {_sV: _lt}),
-        (-1, {_sV: _lb}),
-        (-1, {_sV: _mk}),
-        (-1, {_sV: _ml_}),
-        (-1, {_sV: _mr}),
-        (-1, {_sV: _ne}),
-        (-1, {_sV: _nb}),
-        (-1, {_sV: _fa_}),
-        (-1, {_sV: _pl}),
-        (-1, {_sV: _pt}),
-        (-1, {_sV: _ro}),
-        (-1, {_sV: _ru}),
-        (-1, {_sV: _sa}),
-        (-1, {_sV: _sr}),
-        (-1, {_sV: _tn}),
-        (-1, {_sV: _si}),
-        (-1, {_sV: _sk}),
-        (-1, {_sV: _sl}),
-        (-1, {_sV: _es}),
-        (-1, {_sV: _sv}),
-        (-1, {_sV: _tl}),
-        (-1, {_sV: _ta}),
-        (-1, {_sV: _tt}),
-        (-1, {_sV: _te_}),
-        (-1, {_sV: _tr_}),
-        (-1, {_sV: _u}),
-        (-1, {_sV: _ur}),
-        (-1, {_sV: _y}),
-        (-1, {_sV: _li}),
-        (-1, {_sV: _xx}),
-    ),
-)
-
-CLARIFY_TEXT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CTC,
-    0,
-    (_La, _Gr),
-    (
-        (CLARIFY_TEXT_LANGUAGE, {_sO: None, _s: None}),
-        (CLARIFY_TEXT_GRANULARITY, {_sO: None, _s: None}),
-    ),
-)
-
-CLARIFY_SHAP_USE_LOGIT: StaticSchema = (2, n0, _CSUL, 0)
-
-CLARIFY_SHAP_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CSCl,
-    0,
-    (_SBC, _NOS, _UL, _Se, _TCex),
-    (
-        (CLARIFY_SHAP_BASELINE_CONFIG, {_sO: None, _s: None}),
-        (CLARIFY_SHAP_NUMBER_OF_SAMPLES, 0),
-        (CLARIFY_SHAP_USE_LOGIT, 0),
-        (CLARIFY_SHAP_SEED, 0),
-        (CLARIFY_TEXT_CONFIG, 0),
-    ),
-)
-
-CLARIFY_EXPLAINER_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CEC,
-    0,
-    (_EEn, _ICnfe, _SCh),
-    (
-        (CLARIFY_ENABLE_EXPLANATIONS, 0),
-        (CLARIFY_INFERENCE_CONFIG, 0),
-        (CLARIFY_SHAP_CONFIG, {_sO: None, _s: None}),
-    ),
-)
-
-CLEANUP_FAILURE_ERROR_CODE: StaticSchema = (
-    14,
-    n0,
-    _CFEC,
-    0,
-    (_CE_, _IF),
-    ((-1, {_sV: _CEl}), (-1, {_sV: _IFn})),
-)
-
-CLEANUP_FAILURE: StaticSchema = (
-    18,
-    n0,
-    _CF,
-    0,
-    (_SNt, _EC, _EMr),
-    (
-        (lambda: schemas.STRING256, 0),
-        (CLEANUP_FAILURE_ERROR_CODE, 0),
-        (lambda: schemas.STRING2048, 0),
-    ),
-)
-
-CLEANUP_FAILURE_LIST: StaticSchema = (16, n0, _CFL, 0, (_me,), ((CLEANUP_FAILURE, 0),))
-
-CLEANUP_STEP_NAME_LIST: StaticSchema = (
-    16,
-    n0,
-    _CSNL,
-    0,
-    (_me,),
-    ((lambda: schemas.STRING256, 0),),
-)
-
-CLEANUP_STEP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _CSMl,
-    0,
-    (_CSl, _FSa, _SS),
-    (
-        (CLEANUP_STEP_NAME_LIST, 0),
-        (CLEANUP_FAILURE_LIST, 0),
-        (CLEANUP_STEP_NAME_LIST, 0),
-    ),
-)
-
-CLIENT_SECRET: StaticSchema = (3, n0, _CSli, 4)
-
-CLUSTER_ACCOUNTING_DATABASE_ENDPOINT: StaticSchema = (3, n0, _CADE, 0)
-
-CLUSTER_ACCOUNTING_DATABASE_NAME: StaticSchema = (3, n0, _CADN, 0)
-
-CLUSTER_ACCOUNTING_DATABASE_PORT: StaticSchema = (7, n0, _CADP, 0)
-
-CLUSTER_ACCOUNTING_DATABASE_SECRET_ARN: StaticSchema = (3, n0, _CADSA, 0)
-
-CLUSTER_ACCOUNTING_DATABASE: StaticSchema = (
-    18,
-    n0,
-    _CAD,
-    0,
-    (_End, _Po, _Na, _SAe),
-    (
-        (CLUSTER_ACCOUNTING_DATABASE_ENDPOINT, 1),
-        (CLUSTER_ACCOUNTING_DATABASE_PORT, 0),
-        (CLUSTER_ACCOUNTING_DATABASE_NAME, 0),
-        (CLUSTER_ACCOUNTING_DATABASE_SECRET_ARN, 1),
-    ),
-)
-
-ROLLING_DEPLOYMENT_POLICY: StaticSchema = (
-    18,
-    n0,
-    _RDP,
-    0,
-    (_MBS, _RMBS),
-    (
-        (lambda: schemas.CAPACITY_SIZE_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.CAPACITY_SIZE_CONFIG, 0),
-    ),
-)
-
-WAIT_TIME_INTERVAL_IN_SECONDS: StaticSchema = (7, n0, _WTIIS, 0)
-
-DEPLOYMENT_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _DC,
-    0,
-    (_RUP, _WIIS, _ARCu),
-    (
-        (ROLLING_DEPLOYMENT_POLICY, 0),
-        (WAIT_TIME_INTERVAL_IN_SECONDS, 0),
-        (lambda: schemas.AUTO_ROLLBACK_ALARMS, 0),
-    ),
-)
-
-DRAIN_TIMEOUT_IN_SECONDS_VALUE: StaticSchema = (7, n0, _DTISV, 0)
-
-CLUSTER_ON_DRAIN_TIMEOUT: StaticSchema = (
-    14,
-    n0,
-    _CODT,
-    0,
-    (_FORCE, _SKIP),
-    ((-1, {_sV: _Fo}), (-1, {_sV: _Sk})),
-)
-
-CLUSTER_DRAIN_POLICY: StaticSchema = (
-    18,
-    n0,
-    _CDP,
-    0,
-    (_DTIS, _ODT),
-    ((DRAIN_TIMEOUT_IN_SECONDS_VALUE, 0), (CLUSTER_ON_DRAIN_TIMEOUT, 0)),
-)
-
-IDLE_WAIT_WINDOW_IN_SECONDS_VALUE: StaticSchema = (7, n0, _IWWISV, 0)
-
-CLUSTER_PATCHING_STRATEGY: StaticSchema = (
-    14,
-    n0,
-    _CPS,
-    0,
-    (_WI, _WAI, _DF_),
-    ((-1, {_sV: _WIh}), (-1, {_sV: _WAIh}), (-1, {_sV: _DFr})),
-)
-
-CLUSTER_PATCH_SCHEDULE: StaticSchema = (
-    18,
-    n0,
-    _CPSl,
-    0,
-    (_NPD,),
-    ((lambda: schemas.TIMESTAMP, 0),),
-)
-
-CLUSTER_AUTO_PATCH_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CAPC,
-    0,
-    (_PSa, _PSat, _DCe, _IWWIS, _DPr),
-    (
-        (CLUSTER_PATCHING_STRATEGY, 1),
-        (CLUSTER_PATCH_SCHEDULE, 0),
-        (DEPLOYMENT_CONFIGURATION, 0),
-        (IDLE_WAIT_WINDOW_IN_SECONDS_VALUE, 0),
-        (CLUSTER_DRAIN_POLICY, 0),
-    ),
-)
-
-CLUSTER_PATCH_SCHEDULE_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CPSD,
-    0,
-    (_NPD,),
-    ((lambda: schemas.TIMESTAMP, 0),),
-)
-
-CLUSTER_AUTO_PATCH_CONFIG_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _CAPCD,
-    0,
-    (_PSa, _CPSu, _DPS, _DCe, _IWWIS, _DPr),
-    (
-        (CLUSTER_PATCHING_STRATEGY, 0),
-        (CLUSTER_PATCH_SCHEDULE_DETAILS, 0),
-        (CLUSTER_PATCH_SCHEDULE_DETAILS, 0),
-        (DEPLOYMENT_CONFIGURATION, 0),
-        (IDLE_WAIT_WINDOW_IN_SECONDS_VALUE, 0),
-        (CLUSTER_DRAIN_POLICY, 0),
-    ),
-)
-
-CLUSTER_AUTO_SCALER_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CAST,
-    0,
-    (_KARPENTER,),
-    ((-1, {_sV: _Ka}),),
-)
-
-CLUSTER_AUTO_SCALING_MODE: StaticSchema = (
-    14,
-    n0,
-    _CASM,
-    0,
-    (_ENABLE, _DISABLE),
-    ((-1, {_sV: _Ena}), (-1, {_sV: _Dis})),
-)
-
-CLUSTER_AUTO_SCALING_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CASC,
-    0,
-    (_Mo, _ASTu),
-    ((CLUSTER_AUTO_SCALING_MODE, 1), (CLUSTER_AUTO_SCALER_TYPE, 0)),
-)
-
-CLUSTER_AUTO_SCALING_STATUS: StaticSchema = (
-    14,
-    n0,
-    _CASS,
-    0,
-    (_INSERVICE, _FAILED, _CREATING, _DELETING),
-    ((-1, {_sV: _IS}), (-1, {_sV: _F}), (-1, {_sV: _Cr}), (-1, {_sV: _Del})),
-)
-
-CLUSTER_AUTO_SCALING_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CASCO,
-    0,
-    (_Mo, _ASTu, _S, _FMa),
-    (
-        (CLUSTER_AUTO_SCALING_MODE, 1),
-        (CLUSTER_AUTO_SCALER_TYPE, 0),
-        (CLUSTER_AUTO_SCALING_STATUS, 1),
-        (3, {_sO: None}),
-    ),
-)
-
-CLUSTER_AVAILABILITY_ZONE_ID: StaticSchema = (3, n0, _CAZI, 0)
-
-CLUSTER_ON_DEMAND_OPTIONS: StaticSchema = (18, n0, _CODO, 0)
-
-CLUSTER_SPOT_OPTIONS: StaticSchema = (18, n0, _CSO, 0)
-
-CLUSTER_CAPACITY_REQUIREMENTS: StaticSchema = (
-    18,
-    n0,
-    _CCR,
-    0,
-    (_Sp, _ODn),
-    ((CLUSTER_SPOT_OPTIONS, 0), (CLUSTER_ON_DEMAND_OPTIONS, 0)),
-)
-
-CLUSTER_CAPACITY_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CCTlu,
-    0,
-    (_SPOT, _OD_),
-    ((-1, {_sV: _Sp}), (-1, {_sV: _ODn})),
-)
-
-CLUSTER_CONFIG_MODE: StaticSchema = (
-    14,
-    n0,
-    _CCM,
-    0,
-    (_ENABLE, _DISABLE),
-    ((-1, {_sV: _Ena}), (-1, {_sV: _Dis})),
-)
-
-CLUSTER_DNS_NAME: StaticSchema = (3, n0, _CDN, 0)
-
-CLUSTER_EBS_VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _CEVSIGB, 0)
-
-CLUSTER_EBS_VOLUME_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CEVC,
-    0,
-    (_VSIGB, _VKKI, _RV),
-    (
-        (CLUSTER_EBS_VOLUME_SIZE_IN_GB, {_sO: None}),
-        (lambda: schemas.KMS_KEY_ID, {_sO: None}),
-        (lambda: schemas.BOOLEAN, {_sO: None}),
-    ),
-)
-
-EKS_ROLE_ACCESS_ENTRIES: StaticSchema = (16, n0, _ERAE, 0, (_me,), ((3, 0),))
-
-CLUSTER_METADATA: StaticSchema = (
-    18,
-    n0,
-    _CMl,
-    0,
-    (_FMa, _ERAE, _SAE),
-    ((3, 0), (EKS_ROLE_ACCESS_ENTRIES, 0), (3, 0)),
-)
-
-DATABASE_CONFIGURATION_ROLLBACK_STATUS: StaticSchema = (
-    14,
-    n0,
-    _DCRS,
-    0,
-    (_NA, _REVERTED, _RF),
-    ((-1, {_sV: _NAo}), (-1, {_sV: _Rev}), (-1, {_sV: _RFe})),
-)
-
-DATABASE_CONFIGURATION_METADATA: StaticSchema = (
-    18,
-    n0,
-    _DCM,
-    0,
-    (_RSo, _Adv, _FMa),
-    ((DATABASE_CONFIGURATION_ROLLBACK_STATUS, 0), (3, 0), (3, 0)),
-)
-
-INSTANCE_REQUIREMENTS_ENI_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _IREC,
-    0,
-    (_CEu, _AEd),
-    ((3, 0), (lambda: schemas.ADDITIONAL_ENIS, 0)),
-)
-
-INSTANCE_REQUIREMENTS_ENI_CONFIGURATIONS: StaticSchema = (
-    16,
-    n0,
-    _IRECn,
-    0,
-    (_me,),
-    ((INSTANCE_REQUIREMENTS_ENI_CONFIGURATION, 0),),
-)
-
-INSTANCE_METADATA: StaticSchema = (
-    18,
-    n0,
-    _IMns,
-    0,
-    (_CEu, _AEd, _IRECn, _CR, _FMa, _LES, _NLI),
-    (
-        (3, 0),
-        (lambda: schemas.ADDITIONAL_ENIS, 0),
-        (INSTANCE_REQUIREMENTS_ENI_CONFIGURATIONS, 0),
-        (lambda: schemas.CAPACITY_RESERVATION, 0),
-        (3, 0),
-        (3, 0),
-        (lambda: schemas.CLUSTER_NODE_LOGICAL_ID, 0),
-    ),
-)
-
-INSTANCE_GROUP_METADATA: StaticSchema = (
-    18,
-    n0,
-    _IGM,
-    0,
-    (_FMa, _AZI, _CR, _SIu, _SGIe, _AOm),
-    (
-        (3, 0),
-        (3, 0),
-        (lambda: schemas.CAPACITY_RESERVATION, 0),
-        (3, 0),
-        (lambda: schemas.SECURITY_GROUP_IDS, 0),
-        (3, 0),
-    ),
-)
-
-TARGET_COUNT: StaticSchema = (7, n0, _TCa, 0)
-
-INSTANCE_GROUP_SCALING_METADATA: StaticSchema = (
-    18,
-    n0,
-    _IGSM,
-    0,
-    (_IC, _TCa, _MCi, _FMa),
-    (
-        (lambda: schemas.INSTANCE_COUNT, 0),
-        (TARGET_COUNT, 0),
-        (lambda: schemas.INSTANCE_COUNT, 0),
-        (3, 0),
-    ),
-)
-
-SLURM_HEALTH_COMPONENT: StaticSchema = (
-    14,
-    n0,
-    _SHC,
-    0,
-    (_SLURMDBD,),
-    ((-1, {_sV: _Sl}),),
-)
-
-SLURM_HEALTH_REASON: StaticSchema = (
-    14,
-    n0,
-    _SHR,
-    0,
-    (_DD, _DD_, _DU_),
-    ((-1, {_sV: _DDa}), (-1, {_sV: _DDae}), (-1, {_sV: _DUb})),
-)
-
-SLURM_HEALTH_STATUS: StaticSchema = (
-    14,
-    n0,
-    _SHS,
-    0,
-    (_HEALTHY, _UNHEALTHY),
-    ((-1, {_sV: _He}), (-1, {_sV: _Unh})),
-)
-
-SLURM_HEALTH_METADATA: StaticSchema = (
-    18,
-    n0,
-    _SHM,
-    0,
-    (_Com, _S, _Rea),
-    (
-        (SLURM_HEALTH_COMPONENT, {_sO: None, _s: None}),
-        (SLURM_HEALTH_STATUS, {_sO: None, _s: None}),
-        (SLURM_HEALTH_REASON, 0),
-    ),
-)
-
-EVENT_METADATA: StaticSchema = (
-    19,
-    n0,
-    _EMv,
-    0,
-    (_Cl, _IG, _IGS, _Ins, _DCa, _SH),
-    (
-        (CLUSTER_METADATA, 0),
-        (INSTANCE_GROUP_METADATA, 0),
-        (INSTANCE_GROUP_SCALING_METADATA, 0),
-        (INSTANCE_METADATA, 0),
-        (DATABASE_CONFIGURATION_METADATA, 0),
-        (SLURM_HEALTH_METADATA, 0),
-    ),
-)
-
-EVENT_DETAILS: StaticSchema = (18, n0, _EDv, 0, (_EMv,), ((EVENT_METADATA, 0),))
-
-EVENT_ID: StaticSchema = (3, n0, _EI, 0)
-
-CLUSTER_EVENT_LEVEL: StaticSchema = (
-    14,
-    n0,
-    _CEL,
-    0,
-    (_INFO, _WARN, _ERROR),
-    ((-1, {_sV: _Inf}), (-1, {_sV: _W}), (-1, {_sV: _Er})),
-)
-
-CLUSTER_EVENT_RESOURCE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CERT,
-    0,
-    (_CLUSTER, _IG_, _INSTANCE),
-    ((-1, {_sV: _Cl}), (-1, {_sV: _IG}), (-1, {_sV: _Ins})),
-)
-
-CLUSTER_EVENT_DETAIL: StaticSchema = (
-    18,
-    n0,
-    _CED,
-    0,
-    (_EI, _CA, _CNl, _IGN, _IIn, _RT, _ETv, _EDv, _De, _ELv, _OI),
-    (
-        (EVENT_ID, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 0),
-        (3, 0),
-        (CLUSTER_EVENT_RESOURCE_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (EVENT_DETAILS, 0),
-        (3, 0),
-        (CLUSTER_EVENT_LEVEL, 0),
-        (lambda: schemas.CLUSTER_OPERATION_ID, 0),
-    ),
-)
-
-CLUSTER_EVENT_MAX_RESULTS: StaticSchema = (7, n0, _CEMR, 0)
-
-CLUSTER_EVENT_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _CESl,
-    0,
-    (_EI, _CA, _CNl, _IGN, _IIn, _RT, _ETv, _De, _ELv, _OI),
-    (
-        (EVENT_ID, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_INSTANCE_GROUP_NAME, 0),
-        (3, 0),
-        (CLUSTER_EVENT_RESOURCE_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (3, 0),
-        (CLUSTER_EVENT_LEVEL, 0),
-        (lambda: schemas.CLUSTER_OPERATION_ID, 0),
-    ),
 )

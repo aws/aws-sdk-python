@@ -56,7 +56,9 @@ if TYPE_CHECKING:
         AdminUpdateDeviceStatusOutput,
         AdminUpdateUserAttributesOutput,
         AdminUserGlobalSignOutOutput,
+        AssociateManagedLoginBrandingOutput,
         AssociateSoftwareTokenOutput,
+        AssociateTermsOutput,
         CancelPointInTimeRecoveryOutput,
         ChangePasswordOutput,
         CompleteWebAuthnRegistrationOutput,
@@ -101,6 +103,8 @@ if TYPE_CHECKING:
         DescribeUserPoolClientOutput,
         DescribeUserPoolDomainOutput,
         DescribeUserPoolOutput,
+        DisassociateManagedLoginBrandingOutput,
+        DisassociateTermsOutput,
         ForgetDeviceOutput,
         ForgotPasswordOutput,
         GetCSVHeaderOutput,
@@ -128,9 +132,12 @@ if TYPE_CHECKING:
         ListDevicesOutput,
         ListGroupsOutput,
         ListIdentityProvidersOutput,
+        ListManagedLoginBrandingAssociationsOutput,
+        ListManagedLoginBrandingsOutput,
         ListPointInTimeRecoveriesOutput,
         ListResourceServersOutput,
         ListTagsForResourceOutput,
+        ListTermsAssociationsOutput,
         ListTermsOutput,
         ListUserImportJobsOutput,
         ListUserPoolClientSecretsOutput,
@@ -320,6 +327,9 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         Creates a new client secret for an existing confidential user pool app
         client. Supports up to 2 active secrets per app client for zero-downtime
         credential rotation workflows.
+
+        `DescribeUserPoolClient` and `UpdateUserPoolClient` don't return secrets
+        that you add with this operation.
 
         Args:
             plugins:
@@ -2439,6 +2449,77 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         )
 
     @_overload
+    def associate_managed_login_branding(
+        self,
+        request: _models.AssociateManagedLoginBrandingInput
+        | _models.AssociateManagedLoginBrandingInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> AssociateManagedLoginBrandingOutput: ...
+
+    @_overload
+    def associate_managed_login_branding(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.AssociateManagedLoginBrandingInputDict],
+    ) -> AssociateManagedLoginBrandingOutput:
+        """
+        Assigns an Amazon Cognito managed login branding style to an app client.
+        The app client then displays that style in managed login. You can assign
+        one style to multiple app clients and reuse a single style across your
+        user pool.
+
+        When the app client currently displays another style, this operation
+        moves it to the requested style in one step, so that managed login is
+        never without a style. The style that the app client left remains in
+        your user pool, even when it has no other app clients. You can assign it
+        to app clients again, or delete it.
+
+        When the app client already displays the requested style, this operation
+        changes nothing and returns the existing assignment.
+
+        You can assign a style to a maximum of 100 app clients. For more
+        information about quotas, see [Quotas in Amazon
+        Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html).
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `AssociateManagedLoginBrandingOutput`.
+        """
+
+    def associate_managed_login_branding(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> AssociateManagedLoginBrandingOutput:
+        return self._invoke(
+            self._select_input(_models.ASSOCIATE_MANAGED_LOGIN_BRANDING, args, kwargs),
+            _models.ASSOCIATE_MANAGED_LOGIN_BRANDING,
+            [],
+            plugins,
+        )
+
+    @_overload
     def associate_software_token(
         self,
         request: _models.AssociateSoftwareTokenInput
@@ -2493,6 +2574,84 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         return self._invoke(
             self._select_input(_models.ASSOCIATE_SOFTWARE_TOKEN, args, kwargs),
             _models.ASSOCIATE_SOFTWARE_TOKEN,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def associate_terms(
+        self,
+        request: _models.AssociateTermsInput | _models.AssociateTermsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> AssociateTermsOutput: ...
+
+    @_overload
+    def associate_terms(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.AssociateTermsInputDict],
+    ) -> AssociateTermsOutput:
+        """
+        Assigns a set of Amazon Cognito terms documents to an app client. The
+        app client then displays links to those documents in the sign-up page of
+        managed login. You can assign one set of terms documents to multiple app
+        clients and reuse a single set across your user pool.
+
+        An app client displays one set of terms documents for each `TermsName`,
+        for example one `terms-of-use` document and one `privacy-policy`
+        document. When the app client is already assigned another set with the
+        same `TermsName`, this operation moves it to the requested set in one
+        step. The set that the app client left remains in your user pool, even
+        when it has no other app clients. You can assign it to app clients
+        again, or delete it.
+
+        When the `TermsName` differs, the app client keeps its existing
+        assignment and gains an additional one.
+
+        When the app client is already assigned the requested terms documents,
+        this operation changes nothing and returns the existing assignment.
+
+        You can assign a set of terms documents to a maximum of 100 app clients.
+        For more information about quotas, see [Quotas in Amazon
+        Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html).
+
+        For more information, see [Terms
+        documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `AssociateTermsOutput`.
+        """
+
+    def associate_terms(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> AssociateTermsOutput:
+        return self._invoke(
+            self._select_input(_models.ASSOCIATE_TERMS, args, kwargs),
+            _models.ASSOCIATE_TERMS,
             [],
             plugins,
         )
@@ -2846,9 +3005,9 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         **kwargs: _Unpack[_models.CreateCIMDPolicyInputDict],
     ) -> CreateCIMDPolicyOutput:
         """
-        Creates a Client ID Metadata Document (CIMD) policy for an app client. A
-        CIMD policy lets OAuth clients identify themselves to your user pool
-        with an HTTPS URL as their client ID. Amazon Cognito retrieves the
+        Creates a Client ID Metadata Document (CIMD) policy for an app client.
+        With a CIMD policy, OAuth clients can identify themselves to your user
+        pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the
         client metadata document from that URL and accepts the client only when
         the URL matches one of the URL patterns in the policy.
 
@@ -3020,9 +3179,13 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         **kwargs: _Unpack[_models.CreateManagedLoginBrandingInputDict],
     ) -> CreateManagedLoginBrandingOutput:
         """
-        Creates a new set of branding settings for a user pool style and
-        associates it with an app client. This operation is the programmatic
-        option for the creation of a new style in the branding editor.
+        Creates a new set of branding settings for a user pool style in Amazon
+        Cognito. This operation programmatically creates a new style in the
+        branding editor.
+
+        To assign the new style to an app client immediately, provide a
+        `ClientId`. To create a style that you want to assign to app clients
+        later, omit `ClientId` and then assign the style with .
 
         Provides values for UI customization in a `Settings` JSON object and
         image files in an `Assets` array. To send the JSON object `Document`
@@ -3149,10 +3312,14 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         **kwargs: _Unpack[_models.CreateTermsInputDict],
     ) -> CreateTermsOutput:
         """
-        Creates terms documents for the requested app client. When Terms and
-        conditions and Privacy policy documents are configured, the app client
-        displays links to them in the sign-up page of managed login for the app
-        client.
+        Creates terms documents in an Amazon Cognito user pool. When Terms and
+        conditions and Privacy policy documents are configured, an app client
+        that is assigned them displays links to them in the sign-up page of
+        managed login for the app client.
+
+        To assign the new terms documents to an app client immediately, provide
+        a `ClientId`. To create terms documents that you want to assign to app
+        clients later, omit `ClientId` and then assign them with .
 
         You can provide URLs for terms documents in the languages that are
         supported by [managed login
@@ -3730,6 +3897,10 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         domain branding version.
 
         Note:
+            You can't delete a style that more than one app client displays.
+            Remove the additional assignments with before you delete the style.
+
+        Note:
             Amazon Cognito evaluates Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
             must use IAM credentials to authorize requests, and you must grant
@@ -3844,6 +4015,11 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
     ) -> DeleteTermsOutput:
         """
         Deletes the terms documents with the requested ID from your app client.
+
+        Note:
+            You can't delete terms documents that more than one app client
+            displays. Remove the additional assignments with before you delete
+            the documents.
 
         Note:
             Amazon Cognito evaluates Identity and Access Management (IAM)
@@ -4065,6 +4241,12 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         Deletes a user pool app client. After you delete an app client, users
         can no longer sign in to the associated application.
 
+        Note:
+            Deleting an app client doesn't delete the managed login branding
+            style or the terms documents that the app client displayed. Those
+            resources remain in your user pool, and you can assign them to other
+            app clients or delete them.
+
         Args:
             plugins:
                 A list of callables that modify the configuration dynamically.
@@ -4107,6 +4289,10 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         """
         Deletes a specific client secret from a user pool app client. You cannot
         delete the last remaining secret for an app client.
+
+        When you delete the secret that the app client had when you created it,
+        `DescribeUserPoolClient` and `UpdateUserPoolClient` no longer return
+        `ClientSecret` for the app client.
 
         Args:
             plugins:
@@ -4866,6 +5052,15 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         more information about app clients, see [App
         clients](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
+        The response includes `ClientSecret` only when Amazon Cognito generated
+        the app client's original secret and you haven't deleted it. The
+        response doesn't include custom secrets that you provided, or secrets
+        that you added with `AddUserPoolClientSecret`. After you delete the
+        original secret with `DeleteUserPoolClientSecret`, the response doesn't
+        include `ClientSecret`. To get the IDs and creation dates of all of an
+        app client's secrets without their values, use
+        `ListUserPoolClientSecrets`.
+
         Note:
             Amazon Cognito evaluates Identity and Access Management (IAM)
             policies in requests for this API operation. For this operation, you
@@ -4959,6 +5154,141 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         return self._invoke(
             self._select_input(_models.DESCRIBE_USER_POOL_DOMAIN, args, kwargs),
             _models.DESCRIBE_USER_POOL_DOMAIN,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def disassociate_managed_login_branding(
+        self,
+        request: _models.DisassociateManagedLoginBrandingInput
+        | _models.DisassociateManagedLoginBrandingInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DisassociateManagedLoginBrandingOutput: ...
+
+    @_overload
+    def disassociate_managed_login_branding(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DisassociateManagedLoginBrandingInputDict],
+    ) -> DisassociateManagedLoginBrandingOutput:
+        """
+        Removes the assignment of a managed login branding style from an app
+        client. The app client then displays the default Amazon Cognito style in
+        managed login.
+
+        The branding style remains in your user pool, even when the requested
+        app client was its last one. You can assign it to app clients again, or
+        delete it with .
+
+        When the requested app client doesn't display the requested style, this
+        operation changes nothing and succeeds. When the requested style doesn't
+        exist, this operation returns a `ResourceNotFoundException` error.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DisassociateManagedLoginBrandingOutput`.
+        """
+
+    def disassociate_managed_login_branding(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DisassociateManagedLoginBrandingOutput:
+        return self._invoke(
+            self._select_input(
+                _models.DISASSOCIATE_MANAGED_LOGIN_BRANDING, args, kwargs
+            ),
+            _models.DISASSOCIATE_MANAGED_LOGIN_BRANDING,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def disassociate_terms(
+        self,
+        request: _models.DisassociateTermsInput | _models.DisassociateTermsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> DisassociateTermsOutput: ...
+
+    @_overload
+    def disassociate_terms(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.DisassociateTermsInputDict],
+    ) -> DisassociateTermsOutput:
+        """
+        Removes the assignment of a set of terms documents from an app client.
+        The sign-up page of managed login for the app client stops displaying
+        links to those documents.
+
+        The terms documents remain in your user pool, even when the requested
+        app client was their last one. You can assign them to app clients again,
+        or delete them with .
+
+        When the requested app client isn't assigned the requested terms
+        documents, this operation changes nothing and succeeds. When the
+        requested terms documents don't exist, this operation returns a
+        `ResourceNotFoundException` error.
+
+        For more information, see [Terms
+        documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `DisassociateTermsOutput`.
+        """
+
+    def disassociate_terms(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> DisassociateTermsOutput:
+        return self._invoke(
+            self._select_input(_models.DISASSOCIATE_TERMS, args, kwargs),
+            _models.DISASSOCIATE_TERMS,
             [],
             plugins,
         )
@@ -6909,6 +7239,131 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         )
 
     @_overload
+    def list_managed_login_branding_associations(
+        self,
+        request: _models.ListManagedLoginBrandingAssociationsInput
+        | _models.ListManagedLoginBrandingAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListManagedLoginBrandingAssociationsOutput: ...
+
+    @_overload
+    def list_managed_login_branding_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListManagedLoginBrandingAssociationsInputDict],
+    ) -> ListManagedLoginBrandingAssociationsOutput:
+        """
+        Returns the app clients that display a managed login branding style.
+        Results are paginated. To retrieve additional results, present the
+        pagination token from the response in a new request with the same
+        parameters.
+
+        A pagination token is bound to the user pool and the branding style that
+        you requested it with. To list the app clients of another style, start a
+        new request without a pagination token.
+
+        When the requested style doesn't exist in the requested user pool, this
+        operation returns a `ResourceNotFoundException` error.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListManagedLoginBrandingAssociationsOutput`.
+        """
+
+    def list_managed_login_branding_associations(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListManagedLoginBrandingAssociationsOutput:
+        return self._invoke(
+            self._select_input(
+                _models.LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS, args, kwargs
+            ),
+            _models.LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def list_managed_login_brandings(
+        self,
+        request: _models.ListManagedLoginBrandingsInput
+        | _models.ListManagedLoginBrandingsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListManagedLoginBrandingsOutput: ...
+
+    @_overload
+    def list_managed_login_brandings(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListManagedLoginBrandingsInputDict],
+    ) -> ListManagedLoginBrandingsOutput:
+        """
+        Returns the managed login branding styles in a user pool, with a summary
+        of each. Results are paginated. To retrieve additional results, present
+        the pagination token from the response in a new request with the same
+        parameters.
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListManagedLoginBrandingsOutput`.
+        """
+
+    def list_managed_login_brandings(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListManagedLoginBrandingsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_MANAGED_LOGIN_BRANDINGS, args, kwargs),
+            _models.LIST_MANAGED_LOGIN_BRANDINGS,
+            [],
+            plugins,
+        )
+
+    @_overload
     def list_point_in_time_recoveries(
         self,
         request: _models.ListPointInTimeRecoveriesInput
@@ -7182,6 +7637,73 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         return self._invoke(
             self._select_input(_models.LIST_TERMS, args, kwargs),
             _models.LIST_TERMS,
+            [],
+            plugins,
+        )
+
+    @_overload
+    def list_terms_associations(
+        self,
+        request: _models.ListTermsAssociationsInput
+        | _models.ListTermsAssociationsInputDict,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+    ) -> ListTermsAssociationsOutput: ...
+
+    @_overload
+    def list_terms_associations(
+        self,
+        /,
+        *,
+        plugins: list[Plugin] | None = None,
+        **kwargs: _Unpack[_models.ListTermsAssociationsInputDict],
+    ) -> ListTermsAssociationsOutput:
+        """
+        Returns the app clients that display a set of terms documents. Results
+        are paginated. To retrieve additional results, present the pagination
+        token from the response in a new request with the same parameters.
+
+        A pagination token is bound to the user pool and the terms documents
+        that you requested it with. To list the app clients of another set of
+        terms documents, start a new request without a pagination token.
+
+        When the requested terms documents don't exist in the requested user
+        pool, this operation returns a `ResourceNotFoundException` error.
+
+        For more information, see [Terms
+        documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+        Note:
+            Amazon Cognito evaluates Identity and Access Management (IAM)
+            policies in requests for this API operation. For this operation, you
+            must use IAM credentials to authorize requests, and you must grant
+            yourself the corresponding IAM permission in a policy.
+
+            **Learn more**
+
+            - [Signing Amazon Web Services API
+        Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html)
+            - [Using the Amazon Cognito user pools API and user pool
+        endpoints](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html)
+
+        Args:
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListTermsAssociationsOutput`.
+        """
+
+    def list_terms_associations(
+        self, /, *args: object, plugins: list[Plugin] | None = None, **kwargs: object
+    ) -> ListTermsAssociationsOutput:
+        return self._invoke(
+            self._select_input(_models.LIST_TERMS_ASSOCIATIONS, args, kwargs),
+            _models.LIST_TERMS_ASSOCIATIONS,
             [],
             plugins,
         )
@@ -9166,8 +9688,8 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         **kwargs: _Unpack[_models.UpdateClientMetadataURLStateInputDict],
     ) -> UpdateClientMetadataURLStateOutput:
         """
-        Changes the cache state of a client metadata document URL for a client
-        ID metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito
+        Changes the cache state of a client metadata document URL for a Client
+        ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito
         retrieve the client metadata document again, or invalidate it to remove
         the cached document.
 
@@ -9471,9 +9993,10 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
         be between the default limit and your account-level maximum limit in
         Service Quotas.
 
-        Managed login user pools don't support adjustments to the
-        `UserAuthentication` or `UserFederation` categories. To increase these
-        limits, submit a Service Quotas increase request.
+        If you use managed login user pools, submit an Amazon Web Services
+        Support case and receive Amazon Cognito approval before you adjust the
+        `UserAuthentication` or `UserFederation` categories. Without approval,
+        adjustments succeed but don't apply to managed login.
 
         Note:
             Amazon Cognito evaluates Identity and Access Management (IAM)
@@ -9608,6 +10131,12 @@ class CognitoIdentityProviderClient(AwsClient[CognitoIdentityProviderConfig]):
 
         For more information, see [Terms
         documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+        Note:
+            You can't rename terms documents that more than one app client
+            displays. To give an app client terms documents with a different
+            name, assign it another set of documents with . To change where the
+            current documents point, update `Links`.
 
         Note:
             Amazon Cognito evaluates Identity and Access Management (IAM)

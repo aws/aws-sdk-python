@@ -1916,6 +1916,52 @@ class InstanceType(UnknownEnumMixin, StrEnum):
     R8GB_METAL_48XL = "r8gb.metal-48xl"
     M9GD_MEDIUM = "m9gd.medium"
     TRN2U_48XLARGE = "trn2u.48xlarge"
+    T9G_NANO = "t9g.nano"
+    T9G_MICRO = "t9g.micro"
+    T9G_SMALL = "t9g.small"
+    T9G_MEDIUM = "t9g.medium"
+    G7_METAL = "g7.metal"
+    TRN3_48XLARGE = "trn3.48xlarge"
+    I9G_LARGE = "i9g.large"
+    I9G_XLARGE = "i9g.xlarge"
+    I9G_2XLARGE = "i9g.2xlarge"
+    I9G_4XLARGE = "i9g.4xlarge"
+    I9G_8XLARGE = "i9g.8xlarge"
+    I9G_12XLARGE = "i9g.12xlarge"
+    I9G_16XLARGE = "i9g.16xlarge"
+    I9G_24XLARGE = "i9g.24xlarge"
+    I9G_48XLARGE = "i9g.48xlarge"
+    I9G_METAL_48XL = "i9g.metal-48xl"
+    I9GE_LARGE = "i9ge.large"
+    I9GE_XLARGE = "i9ge.xlarge"
+    I9GE_2XLARGE = "i9ge.2xlarge"
+    I9GE_3XLARGE = "i9ge.3xlarge"
+    I9GE_6XLARGE = "i9ge.6xlarge"
+    I9GE_12XLARGE = "i9ge.12xlarge"
+    I9GE_18XLARGE = "i9ge.18xlarge"
+    I9GE_24XLARGE = "i9ge.24xlarge"
+    I9GE_48XLARGE = "i9ge.48xlarge"
+    I9GE_METAL_48XL = "i9ge.metal-48xl"
+    X9G_MEDIUM = "x9g.medium"
+    X9G_LARGE = "x9g.large"
+    X9G_XLARGE = "x9g.xlarge"
+    X9G_2XLARGE = "x9g.2xlarge"
+    X9G_4XLARGE = "x9g.4xlarge"
+    X9G_12XLARGE = "x9g.12xlarge"
+    X9G_24XLARGE = "x9g.24xlarge"
+    X9G_48XLARGE = "x9g.48xlarge"
+    X9G_METAL_48XL = "x9g.metal-48xl"
+    X9GD_MEDIUM = "x9gd.medium"
+    X9GD_LARGE = "x9gd.large"
+    X9GD_XLARGE = "x9gd.xlarge"
+    X9GD_2XLARGE = "x9gd.2xlarge"
+    X9GD_4XLARGE = "x9gd.4xlarge"
+    X9GD_12XLARGE = "x9gd.12xlarge"
+    X9GD_24XLARGE = "x9gd.24xlarge"
+    X9GD_48XLARGE = "x9gd.48xlarge"
+    X9GD_METAL_48XL = "x9gd.metal-48xl"
+    P7_VERARUBIN_88XLARGE = "p7-verarubin.88xlarge"
+    P7_RUBIN_48XLARGE = "p7-rubin.48xlarge"
 
 class InstanceTypeHypervisor(UnknownEnumMixin, StrEnum):
     NITRO = "nitro"
@@ -2986,6 +3032,7 @@ class IpamPolicyDocument(_SerdeShape):
 
     - Elastic IP addresses
     - Application Load Balancers
+    - Network Load Balancers
     - Amazon RDS
     - NAT gateways in regional availability mode
     - Lambda Network Connector
@@ -3025,6 +3072,7 @@ class IpamPolicyResourceType(UnknownEnumMixin, StrEnum):
     RNAT = "rnat"
     LAMBDA_NETWORK_CONNECTOR = "lambda-network-connector"
     IGW_FIREWALL = "igw-firewall"
+    NLB = "nlb"
 
 class IpamPolicyState(UnknownEnumMixin, StrEnum):
     CREATE_IN_PROGRESS = "create-in-progress"

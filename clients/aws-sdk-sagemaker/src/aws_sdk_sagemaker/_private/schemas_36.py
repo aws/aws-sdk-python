@@ -37,9 +37,9 @@ _Tag = "Tags"
 _MPA = "ModelPackageArn"
 _ETn = "EndTime"
 _VCp = "VpcConfig"
+_Fil = "Filters"
 _NAME = "NAME"
 _CT__ = "CREATION_TIME"
-_SOP = "S3OutputPath"
 _USI = "UltraServerId"
 _SCt = "StoppingCondition"
 _BS = "BatchStrategy"
@@ -96,7 +96,6 @@ _CFM = "CertifyForMarketplace"
 _CSIC = "ConfiguredSpareInstanceCount"
 _MPN = "ModelPackageName"
 _MPe = "MetadataProperties"
-_PIroj = "ProjectId"
 _NCe = "NetworkConfig"
 _VSa = "ValidationSpecification"
 _ENn = "EndpointName"
@@ -148,14 +147,8 @@ _PIroce = "ProcessingInputs"
 _POC = "ProcessingOutputConfig"
 _PRr = "ProcessingResources"
 _PJA = "ProcessingJobArn"
-_SCPD = "ServiceCatalogProvisioningDetails"
-_PNr = "ProjectName"
-_PDr = "ProjectDescription"
-_PAr = "ProjectArn"
-_DPi = "DisableProfiler"
-_PIIM = "ProfilingIntervalInMilliseconds"
-_PPro = "ProfilingParameters"
 _TJA = "TrainingJobArn"
+_TSAr = "TrainingSessionArn"
 _DPa = "DataProcessing"
 _MCCode = "ModelClientConfig"
 _TJNr = "TransformJobName"
@@ -182,15 +175,11 @@ _EMx = "ExitMessage"
 _PJS = "ProcessingJobStatus"
 _PET = "ProcessingEndTime"
 _PST = "ProcessingStartTime"
-_PCD = "ProjectConfigDetails"
-_PSro = "ProjectStatus"
-_PTroj = "ProjectType"
-_SCPPD = "ServiceCatalogProvisionedProductDetails"
-_TPDe = "TemplateProviderDetails"
 _RCA = "ReservedCapacityArn"
 _USl = "UltraServer"
 _UST = "UltraServerType"
 _UIC = "UnhealthyInstanceCount"
+_TSSra = "TrainingSessionStatus"
 _TJSr = "TransformJobStatus"
 _TSTra = "TransformStartTime"
 _TETr = "TransformEndTime"
@@ -198,25 +187,40 @@ _TSr = "TrialSource"
 _TCSr = "TrialComponentSource"
 _CDre = "CreateDate"
 _MSonit = "MonitoringSchedules"
-_RPes = "ResourcePolicy"
 _MPod = "ModelPackage"
 _MPGo = "ModelPackageGroup"
 _Pipe = "Pipeline"
 _PEi = "PipelineExecution"
-_Proje = "Project"
 _PVi = "PipelineVersion"
 _SOo = "SortOrder"
 _CAreated = "CreatedAfter"
 _CBr = "CreatedBefore"
 _SBo = "SortBy"
+_SEt = "StatusEquals"
+_CTA = "CreationTimeAfter"
+_CTB = "CreationTimeBefore"
 _DIEo = "DomainIdEquals"
-_Filte = "Filters"
+_LMTA = "LastModifiedTimeAfter"
+_LMTB = "LastModifiedTimeBefore"
 _OK_ = "OK"
 _MASonit = "MonitoringAlertSummaries"
 _PJ = "ProcessingJob"
 _TJra = "TransformJob"
 _PPi = "PipelineParameters"
+_LTSI = "ListTrainingSessionsInput"
+_cLTSR = "com.amazonaws.sagemaker#ListTrainingSessionsRequest"
+_TSSrai = "TrainingSessionSummary"
+_TSSrain = "TrainingSessionSummaries"
+_LTSO = "ListTrainingSessionsOutput"
+_cLTSRo = "com.amazonaws.sagemaker#ListTrainingSessionsResponse"
+_LTS = "ListTrainingSessions"
+_LTJIi = "ListTransformJobsInput"
+_cLTJRom = "com.amazonaws.sagemaker#ListTransformJobsRequest"
+_TJSran = "TransformJobSummary"
 _TJSrans = "TransformJobSummaries"
+_LTJOi = "ListTransformJobsOutput"
+_cLTJRoma = "com.amazonaws.sagemaker#ListTransformJobsResponse"
+_LTJi = "ListTransformJobs"
 _TCKri = "TrialComponentKey256"
 _LTCK = "ListTrialComponentKey256"
 _STCB = "SortTrialComponentsBy"
@@ -313,12 +317,126 @@ _Paren = "Parents"
 _LEPEAa = "LastExecutedPipelineExecutionArn"
 _LEPEDN = "LastExecutedPipelineExecutionDisplayName"
 _LEPES = "LastExecutedPipelineExecutionStatus"
-_PCFU = "ProfilerConfigForUpdate"
-_PEPI = "PutEndpointPolicyInput"
-_cPEPR = "com.amazonaws.sagemaker#PutEndpointPolicyRequest"
-_PEPO = "PutEndpointPolicyOutput"
-_cPEPRo = "com.amazonaws.sagemaker#PutEndpointPolicyResponse"
-_PEP = "PutEndpointPolicy"
+
+LIST_TRAINING_SESSIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LTSI,
+    {_sSI: _cLTSR, _sm: None},
+    (_NTe, _MRa, _CTA, _CTB, _NCa, _SEt),
+    (
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.NAME_CONTAINS, 0),
+        (lambda: schemas.TRAINING_SESSION_STATUS, 0),
+    ),
+)
+
+LIST_TRAINING_SESSIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LTSO,
+    {_sSI: _cLTSRo, _smi: None},
+    (_NTe, _TSSrain),
+    (
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: TRAINING_SESSION_SUMMARIES, {_sO: None}),
+    ),
+)
+
+LIST_TRAINING_SESSIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _LTS,
+    0,
+    LIST_TRAINING_SESSIONS_INPUT,
+    LIST_TRAINING_SESSIONS_OUTPUT,
+    (),
+)
+
+TRAINING_SESSION_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _TSSrai,
+    0,
+    (_TSAr, _TSSra, _CT, _LMT),
+    (
+        (lambda: schemas.TRAINING_SESSION_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.TRAINING_SESSION_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+TRAINING_SESSION_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _TSSrain,
+    0,
+    (_me,),
+    ((TRAINING_SESSION_SUMMARY, 0),),
+)
+
+LIST_TRANSFORM_JOBS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LTJIi,
+    {_sSI: _cLTJRom, _sm: None},
+    (_CTA, _CTB, _LMTA, _LMTB, _NCa, _SEt, _SBo, _SOo, _NTe, _MRa),
+    (
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.NAME_CONTAINS, 0),
+        (lambda: schemas.TRANSFORM_JOB_STATUS, 0),
+        (lambda: schemas.SORT_BY, 0),
+        (lambda: schemas.SORT_ORDER, 0),
+        (lambda: schemas.NEXT_TOKEN, 0),
+        (lambda: schemas.MAX_RESULTS, 0),
+    ),
+)
+
+LIST_TRANSFORM_JOBS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LTJOi,
+    {_sSI: _cLTJRoma, _smi: None},
+    (_TJSrans, _NTe),
+    (
+        (lambda: TRANSFORM_JOB_SUMMARIES, {_sO: None, _s: None}),
+        (lambda: schemas.NEXT_TOKEN, 0),
+    ),
+)
+
+LIST_TRANSFORM_JOBS: StaticOperationSchema = (
+    23,
+    n0,
+    _LTJi,
+    0,
+    LIST_TRANSFORM_JOBS_INPUT,
+    LIST_TRANSFORM_JOBS_OUTPUT,
+    (),
+)
+
+TRANSFORM_JOB_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _TJSran,
+    0,
+    (_TJNr, _TJAr, _CT, _TETr, _LMT, _TJSr, _FR),
+    (
+        (lambda: schemas.TRANSFORM_JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.TRANSFORM_JOB_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TRANSFORM_JOB_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.FAILURE_REASON, 0),
+    ),
+)
 
 TRANSFORM_JOB_SUMMARIES: StaticSchema = (
     16,
@@ -326,7 +444,7 @@ TRANSFORM_JOB_SUMMARIES: StaticSchema = (
     _TJSrans,
     0,
     (_me,),
-    ((lambda: schemas.TRANSFORM_JOB_SUMMARY, 0),),
+    ((TRANSFORM_JOB_SUMMARY, 0),),
 )
 
 TRIAL_COMPONENT_KEY256: StaticSchema = (3, n0, _TCKri, 0)
@@ -1140,7 +1258,7 @@ NESTED_FILTERS: StaticSchema = (
     n0,
     _NFe,
     0,
-    (_NPN, _Filte),
+    (_NPN, _Fil),
     (
         (lambda: schemas.RESOURCE_PROPERTY_NAME, {_sO: None, _s: None}),
         (lambda: schemas.FILTER_LIST, {_sO: None, _s: None}),
@@ -1313,90 +1431,4 @@ PROCESSING_JOB: StaticSchema = (
         (lambda: schemas.TRAINING_JOB_ARN, 0),
         (lambda: schemas.TAG_LIST, 0),
     ),
-)
-
-PROFILER_CONFIG_FOR_UPDATE: StaticSchema = (
-    18,
-    n0,
-    _PCFU,
-    0,
-    (_SOP, _PIIM, _PPro, _DPi),
-    (
-        (lambda: schemas.S3_URI, 0),
-        (lambda: schemas.PROFILING_INTERVAL_IN_MILLISECONDS, 0),
-        (lambda: schemas.PROFILING_PARAMETERS, 0),
-        (lambda: schemas.DISABLE_PROFILER, 0),
-    ),
-)
-
-PROJECT: StaticSchema = (
-    18,
-    n0,
-    _Proje,
-    0,
-    (
-        _PAr,
-        _PNr,
-        _PIroj,
-        _PDr,
-        _SCPD,
-        _SCPPD,
-        _PSro,
-        _CB,
-        _CT,
-        _TPDe,
-        _Tag,
-        _LMT,
-        _LMB,
-        _PTroj,
-        _PCD,
-    ),
-    (
-        (lambda: schemas.PROJECT_ARN, 0),
-        (lambda: schemas.PROJECT_ENTITY_NAME, 0),
-        (lambda: schemas.PROJECT_ID, 0),
-        (lambda: schemas.ENTITY_DESCRIPTION, 0),
-        (lambda: schemas.SERVICE_CATALOG_PROVISIONING_DETAILS, 0),
-        (lambda: schemas.SERVICE_CATALOG_PROVISIONED_PRODUCT_DETAILS, 0),
-        (lambda: schemas.PROJECT_STATUS, 0),
-        (lambda: schemas.USER_CONTEXT, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TEMPLATE_PROVIDER_DETAIL_LIST, 0),
-        (lambda: schemas.TAG_LIST, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.USER_CONTEXT, 0),
-        (lambda: schemas.PROJECT_TYPE, 0),
-        (lambda: schemas.PROJECT_CONFIG_DETAILS, 0),
-    ),
-)
-
-PUT_ENDPOINT_POLICY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PEPI,
-    {_sSI: _cPEPR, _sm: None},
-    (_ENn, _RPes),
-    (
-        (lambda: schemas.ENDPOINT_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.ENDPOINT_POLICY_DOCUMENT, {_sO: None, _s: None}),
-    ),
-)
-
-PUT_ENDPOINT_POLICY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PEPO,
-    {_sSI: _cPEPRo, _smi: None},
-    (_EAn,),
-    ((lambda: schemas.ENDPOINT_ARN, 0),),
-)
-
-PUT_ENDPOINT_POLICY: StaticOperationSchema = (
-    23,
-    n0,
-    _PEP,
-    0,
-    PUT_ENDPOINT_POLICY_INPUT,
-    PUT_ENDPOINT_POLICY_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
 )

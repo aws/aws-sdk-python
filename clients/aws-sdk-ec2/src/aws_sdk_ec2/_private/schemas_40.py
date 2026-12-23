@@ -67,6 +67,7 @@ _lUT = "lastUpdateTimestamp"
 _sIe = "serviceId"
 _Rea = "Reason"
 _rea = "reason"
+_of = "off"
 _CTl = "ClientToken"
 _sU = "smithy.api#Unit"
 _FCa = "FailureCode"
@@ -102,6 +103,10 @@ _ATtt = "AttachTime"
 _aTtt = "attachTime"
 _VGI = "VpnGatewayId"
 _Fo = "Force"
+_bb = "block_bidirectional"
+_bb_ = "block-bidirectional"
+_bi = "block_ingress"
+_bi_ = "block-ingress"
 _IGBM = "InternetGatewayBlockMode"
 _iGBM = "internetGatewayBlockMode"
 _VECI = "VpcEncryptionControlId"
@@ -158,10 +163,14 @@ _SIer = "ServiceIds"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _smithy = "smithy.waiters#waitable"
-_mR = "maxResults"
+_mRa = "maxResults"
+_VBPAEA = "VpcBlockPublicAccessExclusionsAllowed"
+_allo = "allowed"
+_na_______ = "not_allowed"
+_na________ = "not-allowed"
 _VBPAS = "VpcBlockPublicAccessState"
 _VBPAO = "VpcBlockPublicAccessOptions"
 _ARw = "AwsRegion"
@@ -207,7 +216,7 @@ _VECpc = "VpcEncryptionControls"
 _VECSp = "VpcEncryptionControlSet"
 _vECS = "vpcEncryptionControlSet"
 _DVECe = "DescribeVpcEncryptionControls"
-_MRa = "MaxResults2"
+_MRax = "MaxResults2"
 _DVEAI = "DescribeVpcEndpointAssociationsInput"
 _cDVEAR = "com.amazonaws.ec2#DescribeVpcEndpointAssociationsRequest"
 _VEAp = "VpcEndpointAssociation"
@@ -391,13 +400,24 @@ _cDATRom = "com.amazonaws.ec2#DisableAddressTransferRequest"
 _DATOi = "DisableAddressTransferOutput"
 _cDATRoma = "com.amazonaws.ec2#DisableAddressTransferResult"
 _DATi = "DisableAddressTransfer"
-_DAISI = "DisableAllowedImagesSettingsInput"
-_cDAISR = "com.amazonaws.ec2#DisableAllowedImagesSettingsRequest"
-_DAISO = "DisableAllowedImagesSettingsOutput"
-_cDAISRo = "com.amazonaws.ec2#DisableAllowedImagesSettingsResult"
-_AISS = "AllowedImagesSettingsState"
-_aISS = "allowedImagesSettingsState"
-_DAIS = "DisableAllowedImagesSettings"
+
+VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_ALLOWED: StaticSchema = (
+    14,
+    n0,
+    _VBPAEA,
+    0,
+    (_allo, _na_______),
+    ((-1, {_sV: _allo}), (-1, {_sV: _na________})),
+)
+
+INTERNET_GATEWAY_BLOCK_MODE: StaticSchema = (
+    14,
+    n0,
+    _IGBM,
+    0,
+    (_of, _bb, _bi),
+    ((-1, {_sV: _of}), (-1, {_sV: _bb_}), (-1, {_sV: _bi_})),
+)
 
 VPC_BLOCK_PUBLIC_ACCESS_STATE: StaticSchema = (
     14,
@@ -418,14 +438,11 @@ VPC_BLOCK_PUBLIC_ACCESS_OPTIONS: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _AAIw, _sN: _aAI}),
         (lambda: schemas.STRING, {_aQN: _ARw, _sN: _aRw}),
         (VPC_BLOCK_PUBLIC_ACCESS_STATE, {_aQN: _St, _sN: _st}),
-        (lambda: schemas.INTERNET_GATEWAY_BLOCK_MODE, {_aQN: _IGBM, _sN: _iGBM}),
+        (INTERNET_GATEWAY_BLOCK_MODE, {_aQN: _IGBM, _sN: _iGBM}),
         (lambda: schemas.STRING, {_aQN: _Rea, _sN: _rea}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_aQN: _LUT, _sN: _lUT}),
         (lambda: schemas.MANAGED_BY, {_aQN: _MB, _sN: _mB}),
-        (
-            lambda: schemas.VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_ALLOWED,
-            {_aQN: _EAx, _sN: _eAx},
-        ),
+        (VPC_BLOCK_PUBLIC_ACCESS_EXCLUSIONS_ALLOWED, {_aQN: _EAx, _sN: _eAx}),
     ),
 )
 
@@ -501,10 +518,10 @@ DESCRIBE_VPC_CLASSIC_LINK_DNS_SUPPORT_INPUT: StaticSchema = (
     n0,
     _DVCLDSI,
     {_sSI: _cDVCLDSR, _sm: None},
-    (_VIp, _MR, _NTex),
+    (_VIp, _MRa, _NTex),
     (
         (VPC_CLASSIC_LINK_ID_LIST, {_sN: _VIp}),
-        (DESCRIBE_VPC_CLASSIC_LINK_DNS_SUPPORT_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
+        (DESCRIBE_VPC_CLASSIC_LINK_DNS_SUPPORT_MAX_RESULTS, {_aQN: _MRa, _sN: _mRa}),
         (DESCRIBE_VPC_CLASSIC_LINK_DNS_SUPPORT_NEXT_TOKEN, {_aQN: _NTex, _sN: _nT}),
     ),
 )
@@ -577,7 +594,7 @@ DESCRIBE_VPC_ENCRYPTION_CONTROLS_INPUT: StaticSchema = (
     n0,
     _DVECIe,
     {_sSI: _cDVECRom, _sm: None},
-    (_DR, _Fil, _VECIp, _VIp, _NTex, _MR),
+    (_DR, _Fil, _VECIp, _VIp, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -619,14 +636,14 @@ VPC_ENCRYPTION_CONTROL_LIST: StaticSchema = (
     ((lambda: schemas.VPC_ENCRYPTION_CONTROL, {_sN: _i}),),
 )
 
-MAX_RESULTS2: StaticSchema = (7, n0, _MRa, 0)
+MAX_RESULTS2: StaticSchema = (7, n0, _MRax, 0)
 
 DESCRIBE_VPC_ENDPOINT_ASSOCIATIONS_INPUT: StaticSchema = (
     18,
     n0,
     _DVEAI,
     {_sSI: _cDVEAR, _sm: None},
-    (_DR, _VEIp, _Fil, _MR, _NTex),
+    (_DR, _VEIp, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sN: _VEI}),
@@ -694,7 +711,7 @@ DESCRIBE_VPC_ENDPOINT_CONNECTION_NOTIFICATIONS_INPUT: StaticSchema = (
     n0,
     _DVECNIe,
     {_sSI: _cDVECNRom, _sm: None},
-    (_DR, _CNIo, _Fil, _MR, _NTex),
+    (_DR, _CNIo, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.CONNECTION_NOTIFICATION_ID, 0),
@@ -740,7 +757,7 @@ DESCRIBE_VPC_ENDPOINT_CONNECTIONS_INPUT: StaticSchema = (
     n0,
     _DVECIes,
     {_sSI: _cDVECRomam, _sm: None},
-    (_DR, _Fil, _MR, _NTex),
+    (_DR, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -826,7 +843,7 @@ DESCRIBE_VPC_ENDPOINTS_INPUT: StaticSchema = (
     n0,
     _DVEIe,
     {_sSI: _cDVERom, _sm: None},
-    (_DR, _VEIp, _Fil, _MR, _NTex),
+    (_DR, _VEIp, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VPC_ENDPOINT_ID_LIST, {_sN: _VEI}),
@@ -872,7 +889,7 @@ DESCRIBE_VPC_ENDPOINT_SERVICE_CONFIGURATIONS_INPUT: StaticSchema = (
     n0,
     _DVESCIe,
     {_sSI: _cDVESCRom, _sm: None},
-    (_DR, _SIer, _Fil, _MR, _NTex),
+    (_DR, _SIer, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VPC_ENDPOINT_SERVICE_ID_LIST, {_sN: _SIe}),
@@ -918,7 +935,7 @@ DESCRIBE_VPC_ENDPOINT_SERVICE_PERMISSIONS_INPUT: StaticSchema = (
     n0,
     _DVESPI,
     {_sSI: _cDVESPR, _sm: None},
-    (_DR, _SIe, _Fil, _MR, _NTex),
+    (_DR, _SIe, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VPC_ENDPOINT_SERVICE_ID, {_sO: None, _smi: None}),
@@ -955,7 +972,7 @@ DESCRIBE_VPC_ENDPOINT_SERVICES_INPUT: StaticSchema = (
     n0,
     _DVESI,
     {_sSI: _cDVESR, _sm: None},
-    (_DR, _SNerv, _Fil, _MR, _NTex, _SRer),
+    (_DR, _SNerv, _Fil, _MRa, _NTex, _SRer),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VALUE_STRING_LIST, {_sN: _SN}),
@@ -1077,7 +1094,7 @@ DESCRIBE_VPC_PEERING_CONNECTIONS_INPUT: StaticSchema = (
     n0,
     _DVPCIe,
     {_sSI: _cDVPCRom, _sm: None},
-    (_NTex, _MR, _DR, _VPCIp, _Fil),
+    (_NTex, _MRa, _DR, _VPCIp, _Fil),
     (
         (lambda: schemas.STRING, 0),
         (DESCRIBE_VPC_PEERING_CONNECTIONS_MAX_RESULTS, 0),
@@ -1186,7 +1203,7 @@ DESCRIBE_VPCS_INPUT: StaticSchema = (
     n0,
     _DVIesc,
     {_sSI: _cDVRomam, _sm: None},
-    (_Fil, _VIp, _NTex, _MR, _DR),
+    (_Fil, _VIp, _NTex, _MRa, _DR),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (VPC_ID_STRING_LIST, {_sN: _VI}),
@@ -1283,7 +1300,7 @@ DESCRIBE_VPN_CONCENTRATORS_INPUT: StaticSchema = (
     n0,
     _DVCIes,
     {_sSI: _cDVCRoma, _sm: None},
-    (_VCIpn, _Fil, _MR, _NTex, _DR),
+    (_VCIpn, _Fil, _MRa, _NTex, _DR),
     (
         (VPN_CONCENTRATOR_ID_STRING_LIST, {_sN: _VCI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1795,38 +1812,5 @@ DISABLE_ADDRESS_TRANSFER: StaticOperationSchema = (
     0,
     DISABLE_ADDRESS_TRANSFER_INPUT,
     DISABLE_ADDRESS_TRANSFER_OUTPUT,
-    (),
-)
-
-DISABLE_ALLOWED_IMAGES_SETTINGS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DAISI,
-    {_sSI: _cDAISR, _sm: None},
-    (_DR,),
-    ((lambda: schemas.BOOLEAN, 0),),
-)
-
-DISABLE_ALLOWED_IMAGES_SETTINGS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DAISO,
-    {_sSI: _cDAISRo, _smit: None},
-    (_AISS,),
-    (
-        (
-            lambda: schemas.ALLOWED_IMAGES_SETTINGS_DISABLED_STATE,
-            {_aQN: _AISS, _sN: _aISS},
-        ),
-    ),
-)
-
-DISABLE_ALLOWED_IMAGES_SETTINGS: StaticOperationSchema = (
-    23,
-    n0,
-    _DAIS,
-    0,
-    DISABLE_ALLOWED_IMAGES_SETTINGS_INPUT,
-    DISABLE_ALLOWED_IMAGES_SETTINGS_OUTPUT,
     (),
 )

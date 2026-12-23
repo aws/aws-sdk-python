@@ -37,7 +37,6 @@ _Ce = "Certificate"
 _CTLP = "CertificateTransparencyLoggingPreference"
 _CR = "CallerReference"
 _L = "Location"
-_RT = "RestrictionType"
 _DC = "DistributionConfig"
 _Dis = "Distribution"
 _sP = "smithy.api#httpPayload"
@@ -47,11 +46,6 @@ _FCu = "FunctionConfig"
 _Stag = "Stage"
 _CTr = "CreatedTime"
 _DI = "DistributionId"
-_GRC = "GeoRestrictionCustomization"
-_Loc = "Locations"
-_CAT = "CustomizationActionType"
-_ov = "override"
-_dis = "disable"
 _WAC = "WebAclCustomization"
 _Ac = "Action"
 _Cu = "Customizations"
@@ -84,7 +78,23 @@ _Act = "Active"
 _act = "active"
 _In = "Inactive"
 _in = "inactive"
+_SRC = "StatusReasonCode"
+_DCNE = "DomainControlNotEstablished"
+_dcne = "domain-control-not-established"
+_HONCC = "HttpOnlyNoCoveringCertificate"
+_honcc = "http-only-no-covering-certificate"
+_HOETC = "HttpOnlyExpiredTenantCertificate"
+_hoetc = "http-only-expired-tenant-certificate"
+_HOEDC = "HttpOnlyExpiredDistributionCertificate"
+_hoedc = "http-only-expired-distribution-certificate"
+_HDC = "HttpsDistributionCertificate"
+_hdc = "https-distribution-certificate"
+_HTC = "HttpsTenantCertificate"
+_htc = "https-tenant-certificate"
+_NE = "NotEvaluated"
+_ne = "not-evaluated"
 _DR = "DomainResult"
+_SR = "StatusReason"
 _DRL = "DomainResultList"
 _DT = "DistributionTenant"
 _CDTO = "CreateDistributionTenantOutput"
@@ -187,30 +197,6 @@ _S_ = "S3"
 _ISm = "ImportSource"
 _ST = "SourceType"
 _SARN = "SourceARN"
-_CKVSI = "CreateKeyValueStoreInput"
-_cCKVSR = "com.amazonaws.cloudfront#CreateKeyValueStoreRequest"
-_KVS = "KeyValueStore"
-_CKVSO = "CreateKeyValueStoreOutput"
-_cCKVSRo = "com.amazonaws.cloudfront#CreateKeyValueStoreResult"
-_CKVS = "CreateKeyValueStore"
-
-GEO_RESTRICTION_CUSTOMIZATION: StaticSchema = (
-    18,
-    n0,
-    _GRC,
-    0,
-    (_RT, _Loc),
-    ((lambda: schemas.GEO_RESTRICTION_TYPE, 1), (lambda: schemas.LOCATION_LIST, 0)),
-)
-
-CUSTOMIZATION_ACTION_TYPE: StaticSchema = (
-    14,
-    n0,
-    _CAT,
-    0,
-    (_ov, _dis),
-    ((-1, {_sV: _ov}), (-1, {_sV: _dis})),
-)
 
 WEB_ACL_CUSTOMIZATION: StaticSchema = (
     18,
@@ -218,7 +204,7 @@ WEB_ACL_CUSTOMIZATION: StaticSchema = (
     _WAC,
     0,
     (_Ac, _Ar),
-    ((CUSTOMIZATION_ACTION_TYPE, 1), (lambda: schemas.STRING, 0)),
+    ((lambda: schemas.CUSTOMIZATION_ACTION_TYPE, 1), (lambda: schemas.STRING, 0)),
 )
 
 CUSTOMIZATIONS: StaticSchema = (
@@ -230,7 +216,7 @@ CUSTOMIZATIONS: StaticSchema = (
     (
         (WEB_ACL_CUSTOMIZATION, 0),
         (lambda: schemas.CERTIFICATE, 0),
-        (GEO_RESTRICTION_CUSTOMIZATION, 0),
+        (lambda: schemas.GEO_RESTRICTION_CUSTOMIZATION, 0),
     ),
 )
 
@@ -348,13 +334,36 @@ DOMAIN_STATUS: StaticSchema = (
     ((-1, {_sV: _act}), (-1, {_sV: _in})),
 )
 
+STATUS_REASON_CODE: StaticSchema = (
+    14,
+    n0,
+    _SRC,
+    0,
+    (_DCNE, _HONCC, _HOETC, _HOEDC, _HDC, _HTC, _NE),
+    (
+        (-1, {_sV: _dcne}),
+        (-1, {_sV: _honcc}),
+        (-1, {_sV: _hoetc}),
+        (-1, {_sV: _hoedc}),
+        (-1, {_sV: _hdc}),
+        (-1, {_sV: _htc}),
+        (-1, {_sV: _ne}),
+    ),
+)
+
 DOMAIN_RESULT: StaticSchema = (
     18,
     n0,
     _DR,
     0,
-    (_Do, _St, _SO),
-    ((lambda: schemas.STRING, 1), (DOMAIN_STATUS, 0), (SERVE_ON, 0)),
+    (_Do, _St, _SRC, _SR, _SO),
+    (
+        (lambda: schemas.STRING, 1),
+        (DOMAIN_STATUS, 0),
+        (STATUS_REASON_CODE, 0),
+        (lambda: schemas.STRING, 0),
+        (SERVE_ON, 0),
+    ),
 )
 
 DOMAIN_RESULT_LIST: StaticSchema = (16, n0, _DRL, 0, (_m,), ((DOMAIN_RESULT, 0),))
@@ -1210,52 +1219,4 @@ IMPORT_SOURCE: StaticSchema = (
     0,
     (_ST, _SARN),
     ((IMPORT_SOURCE_TYPE, 1), (lambda: schemas.STRING, 1)),
-)
-
-CREATE_KEY_VALUE_STORE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CKVSI,
-    {_sSI: _cCKVSR, _smit: None},
-    (_N, _Comm, _ISm, _Tag),
-    (
-        (lambda: schemas.KEY_VALUE_STORE_NAME, 1),
-        (lambda: schemas.KEY_VALUE_STORE_COMMENT, 0),
-        (IMPORT_SOURCE, 0),
-        (lambda: schemas.TAGS, 0),
-    ),
-)
-
-CREATE_KEY_VALUE_STORE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CKVSO,
-    {_sSI: _cCKVSRo, _smith: None},
-    (_KVS, _ET, _L),
-    (
-        (lambda: schemas.KEY_VALUE_STORE, 16),
-        (lambda: schemas.STRING, {_sH: _ET}),
-        (lambda: schemas.STRING, {_sH: _L}),
-    ),
-)
-
-CREATE_KEY_VALUE_STORE: StaticOperationSchema = (
-    23,
-    n0,
-    _CKVS,
-    {
-        _smithy: MappingProxyType(
-            {"method": "POST", "uri": "/2020-05-31/key-value-store", "code": 201}
-        )
-    },
-    CREATE_KEY_VALUE_STORE_INPUT,
-    CREATE_KEY_VALUE_STORE_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED,
-        lambda: schemas.ENTITY_ALREADY_EXISTS,
-        lambda: schemas.ENTITY_LIMIT_EXCEEDED,
-        lambda: schemas.ENTITY_SIZE_LIMIT_EXCEEDED,
-        lambda: schemas.INVALID_ARGUMENT,
-        lambda: schemas.UNSUPPORTED_OPERATION,
-    ),
 )

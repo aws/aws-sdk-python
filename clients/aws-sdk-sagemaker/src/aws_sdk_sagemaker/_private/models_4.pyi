@@ -16,20 +16,13 @@ from ..models import (
     ActionSummary,
     AdditionalEnis,
     AgentVersion,
-    AlgorithmSummary,
     AnnotationConsolidationConfig,
     AnnotationConsolidationConfigDict,
-    AppDetails,
-    AppImageConfigDetails,
     AppLifecycleManagement,
     AppLifecycleManagementDict,
-    ArtifactSummary,
     AssociationInfo,
-    AssociationSummary,
-    AutoMLCandidate,
     AutoMLJobCompletionCriteria,
     AutoMLJobCompletionCriteriaDict,
-    AutoMLJobSummary,
     AutoRollbackConfig,
     AutoRollbackConfigDict,
     CapacityReservation,
@@ -57,9 +50,6 @@ from ..models import (
     EmrSettingsDict,
     EndpointOutputConfiguration,
     EvaluationConfig,
-    FileSystemConfig,
-    FileSystemConfigDict,
-    FinalHyperParameterTuningJobObjectiveMetric,
     MetricDefinition,
     MetricDefinitionDict,
     ModelConfiguration,
@@ -114,6 +104,509 @@ from ..models import (
     VpcConfigDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class FileSource(_SerdeShape):
+    """Contains details regarding the file source."""
+
+    content_type: str | None = ...
+    """The type of content stored in the file source."""
+    content_digest: str | None = ...
+    """The digest of the file source."""
+    s3_uri: str | None = ...
+    """The Amazon S3 URI for the file source."""
+
+class FileSourceDict(TypedDict, total=False):
+    """Dictionary form of `FileSource`."""
+
+    content_type: str | None
+    """The type of content stored in the file source."""
+    content_digest: str | None
+    """The digest of the file source."""
+    s3_uri: str | None
+    """The Amazon S3 URI for the file source."""
+
+class FileSystemAccessMode(UnknownEnumMixin, StrEnum):
+    RW = "rw"
+    RO = "ro"
+
+@dataclass(kw_only=True)
+class FileSystemConfig(_SerdeShape):
+    """
+    The Amazon Elastic File System storage configuration for a SageMaker AI
+    image.
+    """
+
+    mount_path: str | None = ...
+    """
+    The path within the image to mount the user's EFS home directory. The
+    directory should be empty. If not specified, defaults to
+    */home/sagemaker-user*.
+    """
+    default_uid: int | None = ...
+    """The default POSIX user ID (UID). If not specified, defaults to `1000`."""
+    default_gid: int | None = ...
+    """The default POSIX group ID (GID). If not specified, defaults to `100`."""
+
+class FileSystemConfigDict(TypedDict, total=False):
+    """Dictionary form of `FileSystemConfig`."""
+
+    mount_path: str | None
+    """
+    The path within the image to mount the user's EFS home directory. The
+    directory should be empty. If not specified, defaults to
+    */home/sagemaker-user*.
+    """
+    default_uid: int | None
+    """The default POSIX user ID (UID). If not specified, defaults to `1000`."""
+    default_gid: int | None
+    """The default POSIX group ID (GID). If not specified, defaults to `100`."""
+
+@dataclass(kw_only=True)
+class FileSystemDataSource(_SerdeShape):
+    """Specifies a file system data source for a channel."""
+
+    file_system_id: str | None = ...
+    """The file system id."""
+    file_system_access_mode: str | None = ...
+    """
+    The access mode of the mount of the directory associated with the
+    channel. A directory can be mounted either in `ro` (read-only) or `rw`
+    (read-write) mode.
+    """
+    file_system_type: str | None = ...
+    """The file system type."""
+    directory_path: str | None = ...
+    """The full path to the directory to associate with the channel."""
+
+class FileSystemDataSourceDict(TypedDict, total=False):
+    """Dictionary form of `FileSystemDataSource`."""
+
+    file_system_id: str | None
+    """The file system id."""
+    file_system_access_mode: str | None
+    """
+    The access mode of the mount of the directory associated with the
+    channel. A directory can be mounted either in `ro` (read-only) or `rw`
+    (read-write) mode.
+    """
+    file_system_type: str | None
+    """The file system type."""
+    directory_path: str | None
+    """The full path to the directory to associate with the channel."""
+
+class FileSystemType(UnknownEnumMixin, StrEnum):
+    EFS = "EFS"
+    FSXLUSTRE = "FSxLustre"
+
+class FillingType(UnknownEnumMixin, StrEnum):
+    FRONTFILL = "frontfill"
+    MIDDLEFILL = "middlefill"
+    BACKFILL = "backfill"
+    FUTUREFILL = "futurefill"
+    FRONTFILL_VALUE = "frontfill_value"
+    MIDDLEFILL_VALUE = "middlefill_value"
+    BACKFILL_VALUE = "backfill_value"
+    FUTUREFILL_VALUE = "futurefill_value"
+
+@dataclass(kw_only=True)
+class Filter(_SerdeShape):
+    """
+    A conditional statement for a search expression that includes a resource
+    property, a Boolean operator, and a value. Resources that match the
+    statement are returned in the results from the
+    [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html)
+    API.
+
+    If you specify a `Value`, but not an `Operator`, SageMaker uses the
+    equals operator.
+
+    In search, there are several property types:
+
+    Metrics
+
+    :   To define a metric filter, enter a value using the form
+        `"Metrics.<name>"`, where `<name>` is a metric name. For example,
+        the following filter searches for training jobs with an `"accuracy"`
+        metric greater than `"0.9"`:
+
+        `{`
+
+        `"Name": "Metrics.accuracy",`
+
+        `"Operator": "GreaterThan",`
+
+        `"Value": "0.9"`
+
+        `}`
+
+    HyperParameters
+
+    :   To define a hyperparameter filter, enter a value with the form
+        `"HyperParameters.<name>"`. Decimal hyperparameter values are
+        treated as a decimal in a comparison if the specified `Value` is
+        also a decimal value. If the specified `Value` is an integer, the
+        decimal hyperparameter values are treated as integers. For example,
+        the following filter is satisfied by training jobs with a
+        `"learning_rate"` hyperparameter that is less than `"0.5"`:
+
+        ` {`
+
+        ` "Name": "HyperParameters.learning_rate",`
+
+        ` "Operator": "LessThan",`
+
+        ` "Value": "0.5"`
+
+        ` }`
+
+    Tags
+
+    :   To define a tag filter, enter a value with the form `Tags.<key>`.
+    """
+
+    name: str | None = ...
+    """
+    A resource property name. For example, `TrainingJobName`. For valid
+    property names, see
+    [SearchRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html).
+    You must specify a valid property for the resource.
+    """
+    operator: str | None = ...
+    """
+    A Boolean binary operator that is used to evaluate the filter. The
+    operator field contains one of the following values:
+
+    Equals
+
+    :   The value of `Name` equals `Value`.
+
+    NotEquals
+
+    :   The value of `Name` doesn't equal `Value`.
+
+    Exists
+
+    :   The `Name` property exists.
+
+    NotExists
+
+    :   The `Name` property does not exist.
+
+    GreaterThan
+
+    :   The value of `Name` is greater than `Value`. Not supported for text
+        properties.
+
+    GreaterThanOrEqualTo
+
+    :   The value of `Name` is greater than or equal to `Value`. Not
+        supported for text properties.
+
+    LessThan
+
+    :   The value of `Name` is less than `Value`. Not supported for text
+        properties.
+
+    LessThanOrEqualTo
+
+    :   The value of `Name` is less than or equal to `Value`. Not supported
+        for text properties.
+
+    In
+
+    :   The value of `Name` is one of the comma delimited strings in
+        `Value`. Only supported for text properties.
+
+    Contains
+
+    :   The value of `Name` contains the string `Value`. Only supported for
+        text properties.
+
+        A `SearchExpression` can include the `Contains` operator multiple
+        times when the value of `Name` is one of the following:
+
+        - `Experiment.DisplayName`
+        - `Experiment.ExperimentName`
+        - `Experiment.Tags`
+        - `Trial.DisplayName`
+        - `Trial.TrialName`
+        - `Trial.Tags`
+        - `TrialComponent.DisplayName`
+        - `TrialComponent.TrialComponentName`
+        - `TrialComponent.Tags`
+        - `TrialComponent.InputArtifacts`
+        - `TrialComponent.OutputArtifacts`
+
+        A `SearchExpression` can include only one `Contains` operator for
+        all other values of `Name`. In these cases, if you include multiple
+        `Contains` operators in the `SearchExpression`, the result is the
+        following error message:
+        "`'CONTAINS' operator usage limit of 1 exceeded.`"
+    """
+    value: str | None = ...
+    """
+    A value used with `Name` and `Operator` to determine which resources
+    satisfy the filter's condition. For numerical properties, `Value` must
+    be an integer or floating-point decimal. For timestamp properties,
+    `Value` must be an ISO 8601 date-time string of the following format:
+    `YYYY-mm-dd'T'HH:MM:SS`.
+    """
+
+class FilterDict(TypedDict, total=False):
+    """Dictionary form of `Filter`."""
+
+    name: str | None
+    """
+    A resource property name. For example, `TrainingJobName`. For valid
+    property names, see
+    [SearchRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html).
+    You must specify a valid property for the resource.
+    """
+    operator: str | None
+    """
+    A Boolean binary operator that is used to evaluate the filter. The
+    operator field contains one of the following values:
+
+    Equals
+
+    :   The value of `Name` equals `Value`.
+
+    NotEquals
+
+    :   The value of `Name` doesn't equal `Value`.
+
+    Exists
+
+    :   The `Name` property exists.
+
+    NotExists
+
+    :   The `Name` property does not exist.
+
+    GreaterThan
+
+    :   The value of `Name` is greater than `Value`. Not supported for text
+        properties.
+
+    GreaterThanOrEqualTo
+
+    :   The value of `Name` is greater than or equal to `Value`. Not
+        supported for text properties.
+
+    LessThan
+
+    :   The value of `Name` is less than `Value`. Not supported for text
+        properties.
+
+    LessThanOrEqualTo
+
+    :   The value of `Name` is less than or equal to `Value`. Not supported
+        for text properties.
+
+    In
+
+    :   The value of `Name` is one of the comma delimited strings in
+        `Value`. Only supported for text properties.
+
+    Contains
+
+    :   The value of `Name` contains the string `Value`. Only supported for
+        text properties.
+
+        A `SearchExpression` can include the `Contains` operator multiple
+        times when the value of `Name` is one of the following:
+
+        - `Experiment.DisplayName`
+        - `Experiment.ExperimentName`
+        - `Experiment.Tags`
+        - `Trial.DisplayName`
+        - `Trial.TrialName`
+        - `Trial.Tags`
+        - `TrialComponent.DisplayName`
+        - `TrialComponent.TrialComponentName`
+        - `TrialComponent.Tags`
+        - `TrialComponent.InputArtifacts`
+        - `TrialComponent.OutputArtifacts`
+
+        A `SearchExpression` can include only one `Contains` operator for
+        all other values of `Name`. In these cases, if you include multiple
+        `Contains` operators in the `SearchExpression`, the result is the
+        following error message:
+        "`'CONTAINS' operator usage limit of 1 exceeded.`"
+    """
+    value: str | None
+    """
+    A value used with `Name` and `Operator` to determine which resources
+    satisfy the filter's condition. For numerical properties, `Value` must
+    be an integer or floating-point decimal. For timestamp properties,
+    `Value` must be an ISO 8601 date-time string of the following format:
+    `YYYY-mm-dd'T'HH:MM:SS`.
+    """
+
+@dataclass(kw_only=True)
+class FinalAutoMLJobObjectiveMetric(_SerdeShape):
+    """The best candidate result from an AutoML training job."""
+
+    type: str | None = ...
+    """The type of metric with the best result."""
+    metric_name: str | None = ...
+    """
+    The name of the metric with the best result. For a description of the
+    possible objective metrics, see
+    [AutoMLJobObjective$MetricName](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AutoMLJobObjective.html).
+    """
+    value: float | None = ...
+    """The value of the metric with the best result."""
+    standard_metric_name: str | None = ...
+    """
+    The name of the standard metric. For a description of the standard
+    metrics, see [Autopilot candidate
+    metrics](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html#autopilot-metrics).
+    """
+
+@dataclass(kw_only=True)
+class FinalHyperParameterTuningJobObjectiveMetric(_SerdeShape):
+    """
+    Shows the latest objective metric emitted by a training job that was
+    launched by a hyperparameter tuning job. You define the objective metric
+    in the `HyperParameterTuningJobObjective` parameter of
+    [HyperParameterTuningJobConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobConfig.html).
+    """
+
+    type: str | None = ...
+    """
+    Select if you want to minimize or maximize the objective metric during
+    hyperparameter tuning.
+    """
+    metric_name: str | None = ...
+    """
+    The name of the objective metric. For SageMaker built-in algorithms,
+    metrics are defined per algorithm. See the [metrics for
+    XGBoost](https://docs.aws.amazon.com/sagemaker/latest/dg/xgboost-tuning.html)
+    as an example. You can also use a custom algorithm for training and
+    define your own metrics. For more information, see [Define metrics and
+    environment
+    variables](https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-define-metrics-variables.html).
+    """
+    value: float | None = ...
+    """The value of the objective metric."""
+
+class FlatInvocations(UnknownEnumMixin, StrEnum):
+    CONTINUE_ = "Continue"
+    STOP = "Stop"
+
+@dataclass(kw_only=True)
+class FlowDefinitionOutputConfig(_SerdeShape):
+    """Contains information about where human output will be stored."""
+
+    s3_output_path: str | None = ...
+    """
+    The Amazon S3 path where the object containing human output will be made
+    available.
+
+    To learn more about the format of Amazon A2I output data, see [Amazon
+    A2I Output
+    Data](https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-output-data.html).
+    """
+    kms_key_id: str | None = ...
+    """
+    The Amazon Key Management Service (KMS) key ID for server-side
+    encryption.
+    """
+
+class FlowDefinitionOutputConfigDict(TypedDict, total=False):
+    """Dictionary form of `FlowDefinitionOutputConfig`."""
+
+    s3_output_path: str | None
+    """
+    The Amazon S3 path where the object containing human output will be made
+    available.
+
+    To learn more about the format of Amazon A2I output data, see [Amazon
+    A2I Output
+    Data](https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-output-data.html).
+    """
+    kms_key_id: str | None
+    """
+    The Amazon Key Management Service (KMS) key ID for server-side
+    encryption.
+    """
+
+class FlowDefinitionStatus(UnknownEnumMixin, StrEnum):
+    INITIALIZING = "Initializing"
+    ACTIVE = "Active"
+    FAILED = "Failed"
+    DELETING = "Deleting"
+
+@dataclass(kw_only=True)
+class FlowDefinitionSummary(_SerdeShape):
+    """Contains summary information about the flow definition."""
+
+    flow_definition_name: str | None = ...
+    """The name of the flow definition."""
+    flow_definition_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the flow definition."""
+    flow_definition_status: str | None = ...
+    """The status of the flow definition. Valid values:"""
+    creation_time: datetime | None = ...
+    """The timestamp when SageMaker created the flow definition."""
+    failure_reason: str | None = ...
+    """
+    The reason why the flow definition creation failed. A failure reason is
+    returned only when the flow definition status is `Failed`.
+    """
+
+@dataclass(kw_only=True)
+class ForEachSelectorResult(_SerdeShape):
+    """
+    The result of the selector that identifies an iteration of a ForEach
+    step.
+    """
+
+    step_name: str | None = ...
+    """The name of the step associated with the iteration."""
+    index: int | None = ...
+    """The index of the iteration within the ForEach step."""
+
+class ForEachStatus(UnknownEnumMixin, StrEnum):
+    """
+    The status of a ForEach step execution. Valid values are:
+
+    - `Succeeded` indicates that the ForEach step execution completed
+      successfully.
+    - `Failed` indicates that the ForEach step execution failed.
+    - `Stopped` indicates that the ForEach step execution was stopped.
+    """
+
+    SUCCEEDED = "Succeeded"
+    FAILED = "Failed"
+    STOPPED = "Stopped"
+
+@dataclass(kw_only=True)
+class ForEachStepMetadata(_SerdeShape):
+    """
+    The status, the iteration-step counts, and the selector information for
+    a ForEach step execution.
+    """
+
+    status: str | None = ...
+    """The status of the ForEach step execution."""
+    input_item_count: int | None = ...
+    """The number of input items that the ForEach step iterates over."""
+    total_step_count: int | None = ...
+    """
+    The total number of steps generated across all iterations of the ForEach
+    step.
+    """
+    succeeded_step_count: int | None = ...
+    """The number of iteration steps that completed successfully."""
+    failed_step_count: int | None = ...
+    """The number of iteration steps that failed."""
+    stopped_step_count: int | None = ...
+    """The number of iteration steps that were stopped."""
+    selector: ForEachSelectorResult | None = ...
+    """Identifies the body step and iteration selected within the ForEach step."""
 
 class Framework(UnknownEnumMixin, StrEnum):
     TENSORFLOW = "TENSORFLOW"
@@ -9497,686 +9990,3 @@ class ListAlgorithmsInputDict(TypedDict, total=False):
     """
     sort_order: str | None
     """The sort order for the results. The default is `Ascending`."""
-
-@dataclass(kw_only=True)
-class ListAlgorithmsOutput(_SerdeShape):
-    """Dataclass for ListAlgorithmsOutput structure."""
-
-    algorithm_summary_list: list[AlgorithmSummary] | None = ...
-    """
-    >An array of `AlgorithmSummary` objects, each of which lists an
-    algorithm.
-    """
-    next_token: str | None = ...
-    """
-    If the response is truncated, SageMaker returns this token. To retrieve
-    the next set of algorithms, use it in the subsequent request.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAliasesInput(_SerdeShape):
-    """Dataclass for ListAliasesInput structure."""
-
-    image_name: str | None = ...
-    """The name of the image."""
-    alias: str | None = ...
-    """The alias of the image version."""
-    version: int | None = ...
-    """
-    The version of the image. If image version is not specified, the aliases
-    of all versions of the image are listed.
-    """
-    max_results: int | None = ...
-    """The maximum number of aliases to return."""
-    next_token: str | None = ...
-    """
-    If the previous call to `ListAliases` didn't return the full set of
-    aliases, the call returns a token for retrieving the next set of
-    aliases.
-    """
-
-class ListAliasesInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAliasesInput`."""
-
-    image_name: str | None
-    """The name of the image."""
-    alias: str | None
-    """The alias of the image version."""
-    version: int | None
-    """
-    The version of the image. If image version is not specified, the aliases
-    of all versions of the image are listed.
-    """
-    max_results: int | None
-    """The maximum number of aliases to return."""
-    next_token: str | None
-    """
-    If the previous call to `ListAliases` didn't return the full set of
-    aliases, the call returns a token for retrieving the next set of
-    aliases.
-    """
-
-@dataclass(kw_only=True)
-class ListAliasesOutput(_SerdeShape):
-    """Dataclass for ListAliasesOutput structure."""
-
-    sage_maker_image_version_aliases: list[str] | None = ...
-    """A list of SageMaker AI image version aliases."""
-    next_token: str | None = ...
-    """A token for getting the next set of aliases, if more aliases exist."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAppImageConfigsInput(_SerdeShape):
-    """Dataclass for ListAppImageConfigsInput structure."""
-
-    max_results: int | None = ...
-    """
-    The total number of items to return in the response. If the total number
-    of items available is more than the value specified, a `NextToken` is
-    provided in the response. To resume pagination, provide the `NextToken`
-    value in the as part of a subsequent call. The default value is 10.
-    """
-    next_token: str | None = ...
-    """
-    If the previous call to `ListImages` didn't return the full set of
-    AppImageConfigs, the call returns a token for getting the next set of
-    AppImageConfigs.
-    """
-    name_contains: str | None = ...
-    """
-    A filter that returns only AppImageConfigs whose name contains the
-    specified string.
-    """
-    creation_time_before: datetime | None = ...
-    """
-    A filter that returns only AppImageConfigs created on or before the
-    specified time.
-    """
-    creation_time_after: datetime | None = ...
-    """
-    A filter that returns only AppImageConfigs created on or after the
-    specified time.
-    """
-    modified_time_before: datetime | None = ...
-    """
-    A filter that returns only AppImageConfigs modified on or before the
-    specified time.
-    """
-    modified_time_after: datetime | None = ...
-    """
-    A filter that returns only AppImageConfigs modified on or after the
-    specified time.
-    """
-    sort_by: str | None = ...
-    """The property used to sort results. The default value is `CreationTime`."""
-    sort_order: str | None = ...
-    """The sort order. The default value is `Descending`."""
-
-class ListAppImageConfigsInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAppImageConfigsInput`."""
-
-    max_results: int | None
-    """
-    The total number of items to return in the response. If the total number
-    of items available is more than the value specified, a `NextToken` is
-    provided in the response. To resume pagination, provide the `NextToken`
-    value in the as part of a subsequent call. The default value is 10.
-    """
-    next_token: str | None
-    """
-    If the previous call to `ListImages` didn't return the full set of
-    AppImageConfigs, the call returns a token for getting the next set of
-    AppImageConfigs.
-    """
-    name_contains: str | None
-    """
-    A filter that returns only AppImageConfigs whose name contains the
-    specified string.
-    """
-    creation_time_before: datetime | None
-    """
-    A filter that returns only AppImageConfigs created on or before the
-    specified time.
-    """
-    creation_time_after: datetime | None
-    """
-    A filter that returns only AppImageConfigs created on or after the
-    specified time.
-    """
-    modified_time_before: datetime | None
-    """
-    A filter that returns only AppImageConfigs modified on or before the
-    specified time.
-    """
-    modified_time_after: datetime | None
-    """
-    A filter that returns only AppImageConfigs modified on or after the
-    specified time.
-    """
-    sort_by: str | None
-    """The property used to sort results. The default value is `CreationTime`."""
-    sort_order: str | None
-    """The sort order. The default value is `Descending`."""
-
-@dataclass(kw_only=True)
-class ListAppImageConfigsOutput(_SerdeShape):
-    """Dataclass for ListAppImageConfigsOutput structure."""
-
-    next_token: str | None = ...
-    """A token for getting the next set of AppImageConfigs, if there are any."""
-    app_image_configs: list[AppImageConfigDetails] | None = ...
-    """A list of AppImageConfigs and their properties."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAppsInput(_SerdeShape):
-    """Dataclass for ListAppsInput structure."""
-
-    next_token: str | None = ...
-    """
-    If the previous response was truncated, you will receive this token. Use
-    it in your next request to receive the next set of results.
-    """
-    max_results: int | None = ...
-    """
-    This parameter defines the maximum number of results that can be return
-    in a single response. The `MaxResults` parameter is an upper bound, not
-    a target. If there are more results available than the value specified,
-    a `NextToken` is provided in the response. The `NextToken` indicates
-    that the user should get the next set of results by providing this token
-    as a part of a subsequent call. The default value for `MaxResults` is
-    10.
-    """
-    sort_order: str | None = ...
-    """The sort order for the results. The default is Ascending."""
-    sort_by: str | None = ...
-    """The parameter by which to sort the results. The default is CreationTime."""
-    domain_id_equals: str | None = ...
-    """A parameter to search for the domain ID."""
-    user_profile_name_equals: str | None = ...
-    """
-    A parameter to search by user profile name. If `SpaceNameEquals` is set,
-    then this value cannot be set.
-    """
-    space_name_equals: str | None = ...
-    """
-    A parameter to search by space name. If `UserProfileNameEquals` is set,
-    then this value cannot be set.
-    """
-
-class ListAppsInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAppsInput`."""
-
-    next_token: str | None
-    """
-    If the previous response was truncated, you will receive this token. Use
-    it in your next request to receive the next set of results.
-    """
-    max_results: int | None
-    """
-    This parameter defines the maximum number of results that can be return
-    in a single response. The `MaxResults` parameter is an upper bound, not
-    a target. If there are more results available than the value specified,
-    a `NextToken` is provided in the response. The `NextToken` indicates
-    that the user should get the next set of results by providing this token
-    as a part of a subsequent call. The default value for `MaxResults` is
-    10.
-    """
-    sort_order: str | None
-    """The sort order for the results. The default is Ascending."""
-    sort_by: str | None
-    """The parameter by which to sort the results. The default is CreationTime."""
-    domain_id_equals: str | None
-    """A parameter to search for the domain ID."""
-    user_profile_name_equals: str | None
-    """
-    A parameter to search by user profile name. If `SpaceNameEquals` is set,
-    then this value cannot be set.
-    """
-    space_name_equals: str | None
-    """
-    A parameter to search by space name. If `UserProfileNameEquals` is set,
-    then this value cannot be set.
-    """
-
-@dataclass(kw_only=True)
-class ListAppsOutput(_SerdeShape):
-    """Dataclass for ListAppsOutput structure."""
-
-    apps: list[AppDetails] | None = ...
-    """The list of apps."""
-    next_token: str | None = ...
-    """
-    If the previous response was truncated, you will receive this token. Use
-    it in your next request to receive the next set of results.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListArtifactsInput(_SerdeShape):
-    """Dataclass for ListArtifactsInput structure."""
-
-    source_uri: str | None = ...
-    """A filter that returns only artifacts with the specified source URI."""
-    artifact_type: str | None = ...
-    """A filter that returns only artifacts of the specified type."""
-    created_after: datetime | None = ...
-    """
-    A filter that returns only artifacts created on or after the specified
-    time.
-    """
-    created_before: datetime | None = ...
-    """
-    A filter that returns only artifacts created on or before the specified
-    time.
-    """
-    sort_by: str | None = ...
-    """The property used to sort results. The default value is `CreationTime`."""
-    sort_order: str | None = ...
-    """The sort order. The default value is `Descending`."""
-    next_token: str | None = ...
-    """
-    If the previous call to `ListArtifacts` didn't return the full set of
-    artifacts, the call returns a token for getting the next set of
-    artifacts.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of artifacts to return in the response. The default
-    value is 10.
-    """
-
-class ListArtifactsInputDict(TypedDict, total=False):
-    """Dictionary form of `ListArtifactsInput`."""
-
-    source_uri: str | None
-    """A filter that returns only artifacts with the specified source URI."""
-    artifact_type: str | None
-    """A filter that returns only artifacts of the specified type."""
-    created_after: datetime | None
-    """
-    A filter that returns only artifacts created on or after the specified
-    time.
-    """
-    created_before: datetime | None
-    """
-    A filter that returns only artifacts created on or before the specified
-    time.
-    """
-    sort_by: str | None
-    """The property used to sort results. The default value is `CreationTime`."""
-    sort_order: str | None
-    """The sort order. The default value is `Descending`."""
-    next_token: str | None
-    """
-    If the previous call to `ListArtifacts` didn't return the full set of
-    artifacts, the call returns a token for getting the next set of
-    artifacts.
-    """
-    max_results: int | None
-    """
-    The maximum number of artifacts to return in the response. The default
-    value is 10.
-    """
-
-@dataclass(kw_only=True)
-class ListArtifactsOutput(_SerdeShape):
-    """Dataclass for ListArtifactsOutput structure."""
-
-    artifact_summaries: list[ArtifactSummary] | None = ...
-    """A list of artifacts and their properties."""
-    next_token: str | None = ...
-    """A token for getting the next set of artifacts, if there are any."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAssociationsInput(_SerdeShape):
-    """Dataclass for ListAssociationsInput structure."""
-
-    source_arn: str | None = ...
-    """A filter that returns only associations with the specified source ARN."""
-    destination_arn: str | None = ...
-    """
-    A filter that returns only associations with the specified destination
-    Amazon Resource Name (ARN).
-    """
-    source_type: str | None = ...
-    """A filter that returns only associations with the specified source type."""
-    destination_type: str | None = ...
-    """
-    A filter that returns only associations with the specified destination
-    type.
-    """
-    association_type: str | None = ...
-    """A filter that returns only associations of the specified type."""
-    created_after: datetime | None = ...
-    """
-    A filter that returns only associations created on or after the
-    specified time.
-    """
-    created_before: datetime | None = ...
-    """
-    A filter that returns only associations created on or before the
-    specified time.
-    """
-    sort_by: str | None = ...
-    """The property used to sort results. The default value is `CreationTime`."""
-    sort_order: str | None = ...
-    """The sort order. The default value is `Descending`."""
-    next_token: str | None = ...
-    """
-    If the previous call to `ListAssociations` didn't return the full set of
-    associations, the call returns a token for getting the next set of
-    associations.
-    """
-    max_results: int | None = ...
-    """
-    The maximum number of associations to return in the response. The
-    default value is 10.
-    """
-
-class ListAssociationsInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAssociationsInput`."""
-
-    source_arn: str | None
-    """A filter that returns only associations with the specified source ARN."""
-    destination_arn: str | None
-    """
-    A filter that returns only associations with the specified destination
-    Amazon Resource Name (ARN).
-    """
-    source_type: str | None
-    """A filter that returns only associations with the specified source type."""
-    destination_type: str | None
-    """
-    A filter that returns only associations with the specified destination
-    type.
-    """
-    association_type: str | None
-    """A filter that returns only associations of the specified type."""
-    created_after: datetime | None
-    """
-    A filter that returns only associations created on or after the
-    specified time.
-    """
-    created_before: datetime | None
-    """
-    A filter that returns only associations created on or before the
-    specified time.
-    """
-    sort_by: str | None
-    """The property used to sort results. The default value is `CreationTime`."""
-    sort_order: str | None
-    """The sort order. The default value is `Descending`."""
-    next_token: str | None
-    """
-    If the previous call to `ListAssociations` didn't return the full set of
-    associations, the call returns a token for getting the next set of
-    associations.
-    """
-    max_results: int | None
-    """
-    The maximum number of associations to return in the response. The
-    default value is 10.
-    """
-
-@dataclass(kw_only=True)
-class ListAssociationsOutput(_SerdeShape):
-    """Dataclass for ListAssociationsOutput structure."""
-
-    association_summaries: list[AssociationSummary] | None = ...
-    """A list of associations and their properties."""
-    next_token: str | None = ...
-    """A token for getting the next set of associations, if there are any."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListAutoMLJobsInput(_SerdeShape):
-    """Dataclass for ListAutoMLJobsInput structure."""
-
-    creation_time_after: datetime | None = ...
-    """Request a list of jobs, using a filter for time."""
-    creation_time_before: datetime | None = ...
-    """Request a list of jobs, using a filter for time."""
-    last_modified_time_after: datetime | None = ...
-    """Request a list of jobs, using a filter for time."""
-    last_modified_time_before: datetime | None = ...
-    """Request a list of jobs, using a filter for time."""
-    name_contains: str | None = ...
-    """Request a list of jobs, using a search filter for name."""
-    status_equals: str | None = ...
-    """Request a list of jobs, using a filter for status."""
-    sort_order: str | None = ...
-    """The sort order for the results. The default is `Descending`."""
-    sort_by: str | None = ...
-    """The parameter by which to sort the results. The default is `Name`."""
-    max_results: int | None = ...
-    """Request a list of jobs up to a specified limit."""
-    next_token: str | None = ...
-    """
-    If the previous response was truncated, you receive this token. Use it
-    in your next request to receive the next set of results.
-    """
-
-class ListAutoMLJobsInputDict(TypedDict, total=False):
-    """Dictionary form of `ListAutoMLJobsInput`."""
-
-    creation_time_after: datetime | None
-    """Request a list of jobs, using a filter for time."""
-    creation_time_before: datetime | None
-    """Request a list of jobs, using a filter for time."""
-    last_modified_time_after: datetime | None
-    """Request a list of jobs, using a filter for time."""
-    last_modified_time_before: datetime | None
-    """Request a list of jobs, using a filter for time."""
-    name_contains: str | None
-    """Request a list of jobs, using a search filter for name."""
-    status_equals: str | None
-    """Request a list of jobs, using a filter for status."""
-    sort_order: str | None
-    """The sort order for the results. The default is `Descending`."""
-    sort_by: str | None
-    """The parameter by which to sort the results. The default is `Name`."""
-    max_results: int | None
-    """Request a list of jobs up to a specified limit."""
-    next_token: str | None
-    """
-    If the previous response was truncated, you receive this token. Use it
-    in your next request to receive the next set of results.
-    """
-
-@dataclass(kw_only=True)
-class ListAutoMLJobsOutput(_SerdeShape):
-    """Dataclass for ListAutoMLJobsOutput structure."""
-
-    auto_ml_job_summaries: list[AutoMLJobSummary] | None = ...
-    """Returns a summary list of jobs."""
-    next_token: str | None = ...
-    """
-    If the previous response was truncated, you receive this token. Use it
-    in your next request to receive the next set of results.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListCandidatesForAutoMLJobInput(_SerdeShape):
-    """Dataclass for ListCandidatesForAutoMLJobInput structure."""
-
-    auto_ml_job_name: str | None = ...
-    """List the candidates created for the job by providing the job's name."""
-    status_equals: str | None = ...
-    """List the candidates for the job and filter by status."""
-    candidate_name_equals: str | None = ...
-    """List the candidates for the job and filter by candidate name."""
-    sort_order: str | None = ...
-    """The sort order for the results. The default is `Ascending`."""
-    sort_by: str | None = ...
-    """The parameter by which to sort the results. The default is `Descending`."""
-    max_results: int | None = ...
-    """List the job's candidates up to a specified limit."""
-    next_token: str | None = ...
-    """
-    If the previous response was truncated, you receive this token. Use it
-    in your next request to receive the next set of results.
-    """
-
-class ListCandidatesForAutoMLJobInputDict(TypedDict, total=False):
-    """Dictionary form of `ListCandidatesForAutoMLJobInput`."""
-
-    auto_ml_job_name: str | None
-    """List the candidates created for the job by providing the job's name."""
-    status_equals: str | None
-    """List the candidates for the job and filter by status."""
-    candidate_name_equals: str | None
-    """List the candidates for the job and filter by candidate name."""
-    sort_order: str | None
-    """The sort order for the results. The default is `Ascending`."""
-    sort_by: str | None
-    """The parameter by which to sort the results. The default is `Descending`."""
-    max_results: int | None
-    """List the job's candidates up to a specified limit."""
-    next_token: str | None
-    """
-    If the previous response was truncated, you receive this token. Use it
-    in your next request to receive the next set of results.
-    """
-
-@dataclass(kw_only=True)
-class ListCandidatesForAutoMLJobOutput(_SerdeShape):
-    """Dataclass for ListCandidatesForAutoMLJobOutput structure."""
-
-    candidates: list[AutoMLCandidate] | None = ...
-    """Summaries about the `AutoMLCandidates`."""
-    next_token: str | None = ...
-    """
-    If the previous response was truncated, you receive this token. Use it
-    in your next request to receive the next set of results.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ListCandidatesInput(_SerdeShape):
-    """Dataclass for ListCandidatesInput structure."""
-
-    leaderboard_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the leaderboard."""
-    filters: LeaderboardCandidateFilters | None = ...
-    """
-    Filters that return only the candidates that match all of the filter
-    values that you specify.
-    """
-    sort_by: str | None = ...
-    """
-    The field to sort the candidates by. If you specify `METRIC`, you must
-    also specify `SortMetric`. If you don't specify `SortBy`, the candidates
-    are sorted by `CandidateId`.
-    """
-    sort_metric: LeaderboardSortMetric | None = ...
-    """
-    The metric to sort the candidates by. Required when `SortBy` is
-    `METRIC`. The response includes only the candidates whose most recent
-    evaluation run reports this metric.
-    """
-    sort_order: str | None = ...
-    """The sort order. The default is `DESCENDING`."""
-    max_results: int | None = ...
-    """
-    The maximum number of candidates to return in the response. The default
-    is 20.
-    """
-    next_token: str | None = ...
-    """
-    If the result of the previous `ListCandidates` request was truncated,
-    the response includes a `NextToken`. To retrieve the next set of
-    candidates, use the token in the next request. Use the same `Filters`,
-    `SortBy`, `SortMetric`, and `SortOrder` as in the previous request.
-    Otherwise, `ListCandidates` returns a `ValidationException` error.
-    """
-
-class ListCandidatesInputDict(TypedDict, total=False):
-    """Dictionary form of `ListCandidatesInput`."""
-
-    leaderboard_arn: str | None
-    """The Amazon Resource Name (ARN) of the leaderboard."""
-    filters: LeaderboardCandidateFilters | LeaderboardCandidateFiltersDict | None
-    """
-    Filters that return only the candidates that match all of the filter
-    values that you specify.
-    """
-    sort_by: str | None
-    """
-    The field to sort the candidates by. If you specify `METRIC`, you must
-    also specify `SortMetric`. If you don't specify `SortBy`, the candidates
-    are sorted by `CandidateId`.
-    """
-    sort_metric: LeaderboardSortMetric | LeaderboardSortMetricDict | None
-    """
-    The metric to sort the candidates by. Required when `SortBy` is
-    `METRIC`. The response includes only the candidates whose most recent
-    evaluation run reports this metric.
-    """
-    sort_order: str | None
-    """The sort order. The default is `DESCENDING`."""
-    max_results: int | None
-    """
-    The maximum number of candidates to return in the response. The default
-    is 20.
-    """
-    next_token: str | None
-    """
-    If the result of the previous `ListCandidates` request was truncated,
-    the response includes a `NextToken`. To retrieve the next set of
-    candidates, use the token in the next request. Use the same `Filters`,
-    `SortBy`, `SortMetric`, and `SortOrder` as in the previous request.
-    Otherwise, `ListCandidates` returns a `ValidationException` error.
-    """

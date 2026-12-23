@@ -32,6 +32,7 @@ from ..models import (
     CanvasAppSettingsDict,
     CapacitySize,
     CapacitySizeDict,
+    CfnTemplateProviderDetail,
     CfnUpdateTemplateProvider,
     CfnUpdateTemplateProviderDict,
     Channel,
@@ -137,6 +138,7 @@ from ..models import (
     MetricData,
     MetricDefinition,
     MetricDefinitionDict,
+    MetricSpecification,
     ModelAccessConfig,
     ModelAccessConfigDict,
     ModelArtifacts,
@@ -180,6 +182,8 @@ from ..models import (
     ProfilerConfigForUpdateDict,
     ProfilerRuleConfiguration,
     ProfilerRuleConfigurationDict,
+    PropertyNameQuery,
+    PropertyNameQueryDict,
     RSessionAppSettings,
     RSessionAppSettingsDict,
     RStudioServerProAppSettings,
@@ -193,6 +197,8 @@ from ..models import (
     ResourceConfigDict,
     ResourceConfigForUpdate,
     ResourceConfigForUpdateDict,
+    ResourceSpec,
+    ResourceSpecDict,
     RetryStrategy,
     RoutingTarget,
     RoutingTargetDict,
@@ -217,13 +223,542 @@ from ..models import (
     StoppingConditionDict,
     StudioWebPortalSettings,
     StudioWebPortalSettingsDict,
-    Tag,
-    TagDict,
-    TensorBoardAppSettings,
-    TensorBoardAppSettingsDict,
-    TensorBoardOutputConfig,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class SubscribedWorkteam(_SerdeShape):
+    """Describes a work team of a vendor that does the labelling job."""
+
+    workteam_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the vendor that you have subscribed."""
+    marketplace_title: str | None = ...
+    """
+    The title of the service provided by the vendor in the Amazon
+    Marketplace.
+    """
+    seller_name: str | None = ...
+    """The name of the vendor in the Amazon Marketplace."""
+    marketplace_description: str | None = ...
+    """The description of the vendor from the Amazon Marketplace."""
+    listing_id: str | None = ...
+    """Marketplace product listing ID."""
+
+@dataclass(kw_only=True)
+class SuggestionQuery(_SerdeShape):
+    """
+    Specified in the
+    [GetSearchSuggestions](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetSearchSuggestions.html)
+    request. Limits the property names that are included in the response.
+    """
+
+    property_name_query: PropertyNameQuery | None = ...
+    """
+    Defines a property name hint. Only property names that begin with the
+    specified hint are included in the response.
+    """
+
+class SuggestionQueryDict(TypedDict, total=False):
+    """Dictionary form of `SuggestionQuery`."""
+
+    property_name_query: PropertyNameQuery | PropertyNameQueryDict | None
+    """
+    Defines a property name hint. Only property names that begin with the
+    specified hint are included in the response.
+    """
+
+class TableFormat(UnknownEnumMixin, StrEnum):
+    DEFAULT = "Default"
+    GLUE = "Glue"
+    ICEBERG = "Iceberg"
+
+@dataclass(kw_only=True)
+class TabularJobConfig(_SerdeShape):
+    """
+    The collection of settings used by an AutoML job V2 for the tabular
+    problem type.
+    """
+
+    candidate_generation_config: CandidateGenerationConfig | None = ...
+    """The configuration information of how model candidates are generated."""
+    completion_criteria: AutoMLJobCompletionCriteria | None = ...
+    """
+    How long a job is allowed to run, or how many candidates a job is
+    allowed to generate.
+    """
+    feature_specification_s3_uri: str | None = ...
+    """
+    A URL to the Amazon S3 data source containing selected features from the
+    input data source to run an Autopilot job V2. You can input
+    `FeatureAttributeNames` (optional) in JSON format as shown below:
+
+    `{ "FeatureAttributeNames":["col1", "col2", ...] }`.
+
+    You can also specify the data type of the feature (optional) in the
+    format shown below:
+
+    `{ "FeatureDataTypes":{"col1":"numeric", "col2":"categorical" ... } }`
+
+    Note:
+        These column keys may not include the target column.
+
+    In ensembling mode, Autopilot only supports the following data types:
+    `numeric`, `categorical`, `text`, and `datetime`. In HPO mode, Autopilot
+    can support `numeric`, `categorical`, `text`, `datetime`, and
+    `sequence`.
+
+    If only `FeatureDataTypes` is provided, the column keys (`col1`,
+    `col2`,..) should be a subset of the column names in the input data.
+
+    If both `FeatureDataTypes` and `FeatureAttributeNames` are provided,
+    then the column keys should be a subset of the column names provided in
+    `FeatureAttributeNames`.
+
+    The key name `FeatureAttributeNames` is fixed. The values listed in
+    `["col1", "col2", ...]` are case sensitive and should be a list of
+    strings containing unique values that are a subset of the column names
+    in the input data. The list of columns provided must not include the
+    target column.
+    """
+    mode: str | None = ...
+    """
+    The method that Autopilot uses to train the data. You can either specify
+    the mode manually or let Autopilot choose for you based on the dataset
+    size by selecting `AUTO`. In `AUTO` mode, Autopilot chooses `ENSEMBLING`
+    for datasets smaller than 100 MB, and `HYPERPARAMETER_TUNING` for larger
+    ones.
+
+    The `ENSEMBLING` mode uses a multi-stack ensemble model to predict
+    classification and regression tasks directly from your dataset. This
+    machine learning mode combines several base models to produce an optimal
+    predictive model. It then uses a stacking ensemble method to combine
+    predictions from contributing members. A multi-stack ensemble model can
+    provide better performance over a single model by combining the
+    predictive capabilities of multiple models. See [Autopilot algorithm
+    support](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-algorithm-support)
+    for a list of algorithms supported by `ENSEMBLING` mode.
+
+    The `HYPERPARAMETER_TUNING` (HPO) mode uses the best hyperparameters to
+    train the best version of a model. HPO automatically selects an
+    algorithm for the type of problem you want to solve. Then HPO finds the
+    best hyperparameters according to your objective metric. See [Autopilot
+    algorithm
+    support](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-algorithm-support)
+    for a list of algorithms supported by `HYPERPARAMETER_TUNING` mode.
+    """
+    generate_candidate_definitions_only: bool | None = ...
+    """
+    Generates possible candidates without training the models. A model
+    candidate is a combination of data preprocessors, algorithms, and
+    algorithm parameter settings.
+    """
+    problem_type: str | None = ...
+    """
+    The type of supervised learning problem available for the model
+    candidates of the AutoML job V2. For more information, see [SageMaker
+    Autopilot problem
+    types](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-datasets-problem-types.html#autopilot-problem-types).
+
+    Note:
+        You must either specify the type of supervised learning problem in
+        `ProblemType` and provide the
+    [AutoMLJobObjective](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html#sagemaker-CreateAutoMLJobV2-request-AutoMLJobObjective)
+        metric, or none at all.
+    """
+    target_attribute_name: str | None = ...
+    """
+    The name of the target variable in supervised learning, usually
+    represented by 'y'.
+    """
+    sample_weight_attribute_name: str | None = ...
+    """
+    If specified, this column name indicates which column of the dataset
+    should be treated as sample weights for use by the objective metric
+    during the training, evaluation, and the selection of the best model.
+    This column is not considered as a predictive feature. For more
+    information on Autopilot metrics, see [Metrics and
+    validation](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html).
+
+    Sample weights should be numeric, non-negative, with larger values
+    indicating which rows are more important than others. Data points that
+    have invalid or no weight value are excluded.
+
+    Support for sample weights is available in
+    [Ensembling](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AutoMLAlgorithmConfig.html)
+    mode only.
+    """
+
+class TabularJobConfigDict(TypedDict, total=False):
+    """Dictionary form of `TabularJobConfig`."""
+
+    candidate_generation_config: (
+        CandidateGenerationConfig | CandidateGenerationConfigDict | None
+    )
+    """The configuration information of how model candidates are generated."""
+    completion_criteria: (
+        AutoMLJobCompletionCriteria | AutoMLJobCompletionCriteriaDict | None
+    )
+    """
+    How long a job is allowed to run, or how many candidates a job is
+    allowed to generate.
+    """
+    feature_specification_s3_uri: str | None
+    """
+    A URL to the Amazon S3 data source containing selected features from the
+    input data source to run an Autopilot job V2. You can input
+    `FeatureAttributeNames` (optional) in JSON format as shown below:
+
+    `{ "FeatureAttributeNames":["col1", "col2", ...] }`.
+
+    You can also specify the data type of the feature (optional) in the
+    format shown below:
+
+    `{ "FeatureDataTypes":{"col1":"numeric", "col2":"categorical" ... } }`
+
+    Note:
+        These column keys may not include the target column.
+
+    In ensembling mode, Autopilot only supports the following data types:
+    `numeric`, `categorical`, `text`, and `datetime`. In HPO mode, Autopilot
+    can support `numeric`, `categorical`, `text`, `datetime`, and
+    `sequence`.
+
+    If only `FeatureDataTypes` is provided, the column keys (`col1`,
+    `col2`,..) should be a subset of the column names in the input data.
+
+    If both `FeatureDataTypes` and `FeatureAttributeNames` are provided,
+    then the column keys should be a subset of the column names provided in
+    `FeatureAttributeNames`.
+
+    The key name `FeatureAttributeNames` is fixed. The values listed in
+    `["col1", "col2", ...]` are case sensitive and should be a list of
+    strings containing unique values that are a subset of the column names
+    in the input data. The list of columns provided must not include the
+    target column.
+    """
+    mode: str | None
+    """
+    The method that Autopilot uses to train the data. You can either specify
+    the mode manually or let Autopilot choose for you based on the dataset
+    size by selecting `AUTO`. In `AUTO` mode, Autopilot chooses `ENSEMBLING`
+    for datasets smaller than 100 MB, and `HYPERPARAMETER_TUNING` for larger
+    ones.
+
+    The `ENSEMBLING` mode uses a multi-stack ensemble model to predict
+    classification and regression tasks directly from your dataset. This
+    machine learning mode combines several base models to produce an optimal
+    predictive model. It then uses a stacking ensemble method to combine
+    predictions from contributing members. A multi-stack ensemble model can
+    provide better performance over a single model by combining the
+    predictive capabilities of multiple models. See [Autopilot algorithm
+    support](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-algorithm-support)
+    for a list of algorithms supported by `ENSEMBLING` mode.
+
+    The `HYPERPARAMETER_TUNING` (HPO) mode uses the best hyperparameters to
+    train the best version of a model. HPO automatically selects an
+    algorithm for the type of problem you want to solve. Then HPO finds the
+    best hyperparameters according to your objective metric. See [Autopilot
+    algorithm
+    support](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-model-support-validation.html#autopilot-algorithm-support)
+    for a list of algorithms supported by `HYPERPARAMETER_TUNING` mode.
+    """
+    generate_candidate_definitions_only: bool | None
+    """
+    Generates possible candidates without training the models. A model
+    candidate is a combination of data preprocessors, algorithms, and
+    algorithm parameter settings.
+    """
+    problem_type: str | None
+    """
+    The type of supervised learning problem available for the model
+    candidates of the AutoML job V2. For more information, see [SageMaker
+    Autopilot problem
+    types](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-datasets-problem-types.html#autopilot-problem-types).
+
+    Note:
+        You must either specify the type of supervised learning problem in
+        `ProblemType` and provide the
+    [AutoMLJobObjective](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateAutoMLJobV2.html#sagemaker-CreateAutoMLJobV2-request-AutoMLJobObjective)
+        metric, or none at all.
+    """
+    target_attribute_name: str | None
+    """
+    The name of the target variable in supervised learning, usually
+    represented by 'y'.
+    """
+    sample_weight_attribute_name: str | None
+    """
+    If specified, this column name indicates which column of the dataset
+    should be treated as sample weights for use by the objective metric
+    during the training, evaluation, and the selection of the best model.
+    This column is not considered as a predictive feature. For more
+    information on Autopilot metrics, see [Metrics and
+    validation](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html).
+
+    Sample weights should be numeric, non-negative, with larger values
+    indicating which rows are more important than others. Data points that
+    have invalid or no weight value are excluded.
+
+    Support for sample weights is available in
+    [Ensembling](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AutoMLAlgorithmConfig.html)
+    mode only.
+    """
+
+@dataclass(kw_only=True)
+class TabularResolvedAttributes(_SerdeShape):
+    """The resolved attributes specific to the tabular problem type."""
+
+    problem_type: str | None = ...
+    """
+    The type of supervised learning problem available for the model
+    candidates of the AutoML job V2 (Binary Classification, Multiclass
+    Classification, Regression). For more information, see [SageMaker
+    Autopilot problem
+    types](https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-datasets-problem-types.html#autopilot-problem-types).
+    """
+
+@dataclass(kw_only=True)
+class Tag(_SerdeShape):
+    """
+    A tag object that consists of a key and an optional value, used to
+    manage metadata for SageMaker Amazon Web Services resources.
+
+    You can add tags to notebook instances, training jobs, hyperparameter
+    tuning jobs, batch transform jobs, models, labeling jobs, work teams,
+    endpoint configurations, and endpoints. For more information on adding
+    tags to SageMaker resources, see
+    [AddTags](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AddTags.html).
+
+    For more information on adding metadata to your Amazon Web Services
+    resources with tagging, see [Tagging Amazon Web Services
+    resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html).
+    For advice on best practices for managing Amazon Web Services resources
+    with tagging, see [Tagging Best Practices: Implement an Effective Amazon
+    Web Services Resource Tagging
+    Strategy](https://d1.awsstatic.com/whitepapers/aws-tagging-best-practices.pdf).
+    """
+
+    key: str | None = ...
+    """The tag key. Tag keys must be unique per resource."""
+    value: str | None = ...
+    """The tag value."""
+
+class TagDict(TypedDict, total=False):
+    """Dictionary form of `Tag`."""
+
+    key: str | None
+    """The tag key. Tag keys must be unique per resource."""
+    value: str | None
+    """The tag value."""
+
+class TagPropagation(UnknownEnumMixin, StrEnum):
+    ENABLED = "ENABLED"
+    DISABLED = "DISABLED"
+
+class TargetDevice(UnknownEnumMixin, StrEnum):
+    LAMBDA_ = "lambda"
+    ML_M4 = "ml_m4"
+    ML_M5 = "ml_m5"
+    ML_M6_G = "ml_m6g"
+    ML_C4 = "ml_c4"
+    ML_C5 = "ml_c5"
+    ML_C6_G = "ml_c6g"
+    ML_P2 = "ml_p2"
+    ML_P3 = "ml_p3"
+    ML_G4_DN = "ml_g4dn"
+    ML_INF1 = "ml_inf1"
+    ML_INF2 = "ml_inf2"
+    ML_TRN1 = "ml_trn1"
+    ML_EIA2 = "ml_eia2"
+    JETSON_TX1 = "jetson_tx1"
+    JETSON_TX2 = "jetson_tx2"
+    JETSON_NANO = "jetson_nano"
+    JETSON_XAVIER = "jetson_xavier"
+    RASP3_B = "rasp3b"
+    RASP4_B = "rasp4b"
+    IMX8_QM = "imx8qm"
+    DEEPLENS = "deeplens"
+    RK3399 = "rk3399"
+    RK3288 = "rk3288"
+    AISAGE = "aisage"
+    SBE_C = "sbe_c"
+    QCS605 = "qcs605"
+    QCS603 = "qcs603"
+    SITARA_AM57_X = "sitara_am57x"
+    AMBA_CV2 = "amba_cv2"
+    AMBA_CV22 = "amba_cv22"
+    AMBA_CV25 = "amba_cv25"
+    X86_WIN32 = "x86_win32"
+    X86_WIN64 = "x86_win64"
+    COREML = "coreml"
+    JACINTO_TDA4_VM = "jacinto_tda4vm"
+    IMX8_MPLUS = "imx8mplus"
+
+@dataclass(kw_only=True)
+class TargetPlatform(_SerdeShape):
+    """
+    Contains information about a target platform that you want your model to
+    run on, such as OS, architecture, and accelerators. It is an alternative
+    of `TargetDevice`.
+    """
+
+    os: str | None = ...
+    """
+    Specifies a target platform OS.
+
+    - `LINUX`: Linux-based operating systems.
+    - `ANDROID`: Android operating systems. Android API level can be
+      specified using the `ANDROID_PLATFORM` compiler option. For example,
+      `"CompilerOptions": {'ANDROID_PLATFORM': 28}`
+    """
+    arch: str | None = ...
+    """
+    Specifies a target platform architecture.
+
+    - `X86_64`: 64-bit version of the x86 instruction set.
+    - `X86`: 32-bit version of the x86 instruction set.
+    - `ARM64`: ARMv8 64-bit CPU.
+    - `ARM_EABIHF`: ARMv7 32-bit, Hard Float.
+    - `ARM_EABI`: ARMv7 32-bit, Soft Float. Used by Android 32-bit ARM
+      platform.
+    """
+    accelerator: str | None = ...
+    """
+    Specifies a target platform accelerator (optional).
+
+    - `NVIDIA`: Nvidia graphics processing unit. It also requires
+      `gpu-code`, `trt-ver`, `cuda-ver` compiler options
+    - `MALI`: ARM Mali graphics processor
+    - `INTEL_GRAPHICS`: Integrated Intel graphics
+    """
+
+class TargetPlatformDict(TypedDict, total=False):
+    """Dictionary form of `TargetPlatform`."""
+
+    os: str | None
+    """
+    Specifies a target platform OS.
+
+    - `LINUX`: Linux-based operating systems.
+    - `ANDROID`: Android operating systems. Android API level can be
+      specified using the `ANDROID_PLATFORM` compiler option. For example,
+      `"CompilerOptions": {'ANDROID_PLATFORM': 28}`
+    """
+    arch: str | None
+    """
+    Specifies a target platform architecture.
+
+    - `X86_64`: 64-bit version of the x86 instruction set.
+    - `X86`: 32-bit version of the x86 instruction set.
+    - `ARM64`: ARMv8 64-bit CPU.
+    - `ARM_EABIHF`: ARMv7 32-bit, Hard Float.
+    - `ARM_EABI`: ARMv7 32-bit, Soft Float. Used by Android 32-bit ARM
+      platform.
+    """
+    accelerator: str | None
+    """
+    Specifies a target platform accelerator (optional).
+
+    - `NVIDIA`: Nvidia graphics processing unit. It also requires
+      `gpu-code`, `trt-ver`, `cuda-ver` compiler options
+    - `MALI`: ARM Mali graphics processor
+    - `INTEL_GRAPHICS`: Integrated Intel graphics
+    """
+
+class TargetPlatformAccelerator(UnknownEnumMixin, StrEnum):
+    INTEL_GRAPHICS = "INTEL_GRAPHICS"
+    MALI = "MALI"
+    NVIDIA = "NVIDIA"
+    NNA = "NNA"
+
+class TargetPlatformArch(UnknownEnumMixin, StrEnum):
+    X86_64 = "X86_64"
+    X86 = "X86"
+    ARM64 = "ARM64"
+    ARM_EABI = "ARM_EABI"
+    ARM_EABIHF = "ARM_EABIHF"
+
+class TargetPlatformOs(UnknownEnumMixin, StrEnum):
+    ANDROID = "ANDROID"
+    LINUX = "LINUX"
+
+@dataclass(kw_only=True)
+class TargetTrackingScalingPolicyConfiguration(_SerdeShape):
+    """
+    A target tracking scaling policy. Includes support for predefined or
+    customized metrics.
+
+    When using the
+    [PutScalingPolicy](https://docs.aws.amazon.com/autoscaling/application/APIReference/API_PutScalingPolicy.html)
+    API, this parameter is required when you are creating a policy with the
+    policy type `TargetTrackingScaling`.
+    """
+
+    metric_specification: MetricSpecification | None = ...
+    """An object containing information about a metric."""
+    target_value: float | None = ...
+    """
+    The recommended target value to specify for the metric when creating a
+    scaling policy.
+    """
+
+@dataclass(kw_only=True)
+class TemplateProviderDetail(_SerdeShape):
+    """
+    Details about a template provider configuration and associated
+    provisioning information.
+    """
+
+    cfn_template_provider_detail: CfnTemplateProviderDetail | None = ...
+    """
+    Details about a CloudFormation template provider configuration and
+    associated provisioning information.
+    """
+
+@dataclass(kw_only=True)
+class TensorBoardAppSettings(_SerdeShape):
+    """The TensorBoard app settings."""
+
+    default_resource_spec: ResourceSpec | None = ...
+    """
+    The default instance type and the Amazon Resource Name (ARN) of the
+    SageMaker AI image created on the instance.
+    """
+
+class TensorBoardAppSettingsDict(TypedDict, total=False):
+    """Dictionary form of `TensorBoardAppSettings`."""
+
+    default_resource_spec: ResourceSpec | ResourceSpecDict | None
+    """
+    The default instance type and the Amazon Resource Name (ARN) of the
+    SageMaker AI image created on the instance.
+    """
+
+@dataclass(kw_only=True)
+class TensorBoardOutputConfig(_SerdeShape):
+    """
+    Configuration of storage locations for the Amazon SageMaker Debugger
+    TensorBoard output data.
+    """
+
+    local_path: str | None = ...
+    """
+    Path to local storage location for tensorBoard output. Defaults to
+    `/opt/ml/output/tensorboard`.
+    """
+    s3_output_path: str | None = ...
+    """Path to Amazon S3 storage location for TensorBoard output."""
+
+class TensorBoardOutputConfigDict(TypedDict, total=False):
+    """Dictionary form of `TensorBoardOutputConfig`."""
+
+    local_path: str | None
+    """
+    Path to local storage location for tensorBoard output. Defaults to
+    `/opt/ml/output/tensorboard`.
+    """
+    s3_output_path: str | None
+    """Path to Amazon S3 storage location for TensorBoard output."""
 
 @dataclass(kw_only=True)
 class TextClassificationJobConfig(_SerdeShape):
@@ -2790,6 +3325,12 @@ class TransformInstanceType(UnknownEnumMixin, StrEnum):
     ML_G6_E_16_XLARGE = "ml.g6e.16xlarge"
     ML_G6_E_24_XLARGE = "ml.g6e.24xlarge"
     ML_G6_E_48_XLARGE = "ml.g6e.48xlarge"
+    ML_G7_2_XLARGE = "ml.g7.2xlarge"
+    ML_G7_4_XLARGE = "ml.g7.4xlarge"
+    ML_G7_8_XLARGE = "ml.g7.8xlarge"
+    ML_G7_12_XLARGE = "ml.g7.12xlarge"
+    ML_G7_24_XLARGE = "ml.g7.24xlarge"
+    ML_G7_48_XLARGE = "ml.g7.48xlarge"
 
 @dataclass(kw_only=True)
 class TransformJob(_SerdeShape):
@@ -3252,6 +3793,11 @@ class TransformResources(_SerdeShape):
 
     :   - Accelerator: GPU
         - NVIDIA driver version: 535
+
+    al2-ami-sagemaker-batch-gpu-580
+
+    :   - Accelerator: GPU
+        - NVIDIA driver version: 580
     """
 
 class TransformResourcesDict(TypedDict, total=False):
@@ -3314,6 +3860,11 @@ class TransformResourcesDict(TypedDict, total=False):
 
     :   - Accelerator: GPU
         - NVIDIA driver version: 535
+
+    al2-ami-sagemaker-batch-gpu-580
+
+    :   - Accelerator: GPU
+        - NVIDIA driver version: 580
     """
 
 @dataclass(kw_only=True)

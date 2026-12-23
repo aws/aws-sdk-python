@@ -103,7 +103,6 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "UPDATE_CAPACITY_PROVIDER_INPUT",
         "UPDATE_CAPACITY_PROVIDER_OUTPUT",
         "UPDATE_CAPACITY_PROVIDER",
-        "EXECUTE_COMMAND_LOG_CONFIGURATION",
         "NAMESPACE_NOT_FOUND_EXCEPTION",
         "SERVICE_DEPLOYMENT_NOT_FOUND_EXCEPTION",
         "SORT_ORDER",
@@ -113,6 +112,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "GATEWAY_ROUTE_STATUS",
     ),
     (
+        "EXECUTE_COMMAND_LOG_CONFIGURATION",
         "EXECUTE_COMMAND_LOGGING",
         "EXECUTE_COMMAND_CONFIGURATION",
         "MANAGED_STORAGE_CONFIGURATION",
@@ -216,7 +216,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "UPDATE_CLUSTER_SETTINGS_OUTPUT",
         "UPDATE_CLUSTER_SETTINGS",
         "PLATFORM_UNKNOWN_EXCEPTION",
-        "SERVICE_DEPLOYMENT_STATUS",
+        "TASK_SET_NOT_FOUND_EXCEPTION",
     ),
     (
         "DELETE_ATTRIBUTES_INPUT",
@@ -314,8 +314,7 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "DAEMON_CONTAINER_IMAGES",
         "DAEMON_REVISION",
         "IAM_ROLE_ARN",
-        "TASK_SETS",
-        "SERVICE_NOT_ACTIVE_EXCEPTION",
+        "SERVICE_DEPLOYMENT_STATUS",
     ),
     (
         "DAEMON_REVISIONS",
@@ -684,7 +683,8 @@ _PARTITION_NAMES: tuple[tuple[str, ...], ...] = (
         "SCALE",
         "STABILITY_STATUS",
         "TASK_SET",
-        "TASK_SET_NOT_FOUND_EXCEPTION",
+        "TASK_SETS",
+        "SERVICE_NOT_ACTIVE_EXCEPTION",
     ),
     (
         "DELETE_EXPRESS_GATEWAY_SERVICE_INPUT",

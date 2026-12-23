@@ -46,10 +46,15 @@ _MI = "MaxItems"
 _NM = "NextMarker"
 _sU = "smithy.api#Unit"
 _RAe = "ResourceArn"
+_STt = "StartTimestamp"
 _DC = "DurableConfig"
 _Tim = "Timeout"
 _DCe = "DestinationConfig"
 _MRA = "MaximumRetryAttempts"
+_JI = "JobId"
+_SDEBFt = "StopDurableExecutionsByFunction"
+_JS = "JobStatus"
+_JT = "JobType"
 _CPC = "CapacityProviderConfig"
 _SB = "S3Bucket"
 _SK = "S3Key"
@@ -96,13 +101,21 @@ _IM = "InvokeMode"
 _ATu = "AuthType"
 _FU = "FunctionUrl"
 _CTr = "CreationTime"
-_smithyw = "smithy.waiters#waitable"
+_SRt = "StopReason"
+_ESxecu = "ExecutionStatuses"
+_SBt = "StartedBefore"
+_DR = "DryRun"
+_RCEe = "ReservedConcurrentExecutions"
 _RL = "RecursiveLoop"
 _FSCu = "FunctionScalingConfig"
 _LMT = "LastModifiedTime"
 _Po = "Policy"
 _URO = "UpdateRuntimeOn"
-_DR = "DryRun"
+_PFCI = "PutFunctionConcurrencyInput"
+_cPFCR = "com.amazonaws.lambda#PutFunctionConcurrencyRequest"
+_PFCO = "PutFunctionConcurrencyOutput"
+_cC = "com.amazonaws.lambda#Concurrency"
+_PFC = "PutFunctionConcurrency"
 _PFRCI = "PutFunctionRecursionConfigInput"
 _cPFRCR = "com.amazonaws.lambda#PutFunctionRecursionConfigRequest"
 _PFRCO = "PutFunctionRecursionConfigOutput"
@@ -119,6 +132,10 @@ _cPRMCR = "com.amazonaws.lambda#PutRuntimeManagementConfigRequest"
 _PRMCO = "PutRuntimeManagementConfigOutput"
 _cPRMCRo = "com.amazonaws.lambda#PutRuntimeManagementConfigResponse"
 _PRMC = "PutRuntimeManagementConfig"
+_SDEBFI = "StopDurableExecutionsByFunctionInput"
+_cSDEBFR = "com.amazonaws.lambda#StopDurableExecutionsByFunctionRequest"
+_SDEBFO = "StopDurableExecutionsByFunctionOutput"
+_cSDEBFRo = "com.amazonaws.lambda#StopDurableExecutionsByFunctionResponse"
 _UFCI = "UpdateFunctionCodeInput"
 _cUFCR = "com.amazonaws.lambda#UpdateFunctionCodeRequest"
 _UFCO = "UpdateFunctionCodeOutput"
@@ -196,11 +213,51 @@ _cDLR = "com.amazonaws.lambda#DeleteLayerRequest"
 _DLO = "DeleteLayerOutput"
 _cDLRo = "com.amazonaws.lambda#DeleteLayerResponse"
 _DL = "DeleteLayer"
-_GLI = "GetLayerInput"
-_cGLR = "com.amazonaws.lambda#GetLayerRequest"
-_GLO = "GetLayerOutput"
-_cGLRo = "com.amazonaws.lambda#GetLayerResponse"
-_GL = "GetLayer"
+
+PUT_FUNCTION_CONCURRENCY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _PFCI,
+    {_sSI: _cPFCR, _smi: None},
+    (_FN, _RCEe),
+    (
+        (lambda: schemas.FUNCTION_NAME, 9),
+        (lambda: schemas.RESERVED_CONCURRENT_EXECUTIONS, 1),
+    ),
+)
+
+PUT_FUNCTION_CONCURRENCY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _PFCO,
+    {_sSI: _cC, _smit: None},
+    (_RCEe,),
+    ((lambda: schemas.RESERVED_CONCURRENT_EXECUTIONS, 0),),
+)
+
+PUT_FUNCTION_CONCURRENCY: StaticOperationSchema = (
+    23,
+    n0,
+    _PFC,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "PUT",
+                "uri": "/2017-10-31/functions/{FunctionName}/concurrency",
+                "code": 200,
+            }
+        )
+    },
+    PUT_FUNCTION_CONCURRENCY_INPUT,
+    PUT_FUNCTION_CONCURRENCY_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 PUT_FUNCTION_RECURSION_CONFIG_INPUT: StaticSchema = (
     18,
@@ -335,6 +392,60 @@ PUT_RUNTIME_MANAGEMENT_CONFIG: StaticOperationSchema = (
     },
     PUT_RUNTIME_MANAGEMENT_CONFIG_INPUT,
     PUT_RUNTIME_MANAGEMENT_CONFIG_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+STOP_DURABLE_EXECUTIONS_BY_FUNCTION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _SDEBFI,
+    {_sSI: _cSDEBFR, _smi: None},
+    (_FN, _ESxecu, _Q, _SBt, _SRt, _DR),
+    (
+        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 9),
+        (lambda: schemas.STOP_DURABLE_EXECUTIONS_BY_FUNCTION_STATUS_FILTER_LIST, 1),
+        (lambda: schemas.NUMERIC_LATEST_PUBLISHED_OR_ALIAS_QUALIFIER, {_sQ: _Q}),
+        (lambda: schemas.EXECUTION_TIMESTAMP, 0),
+        (lambda: schemas.STOP_REASON, 0),
+        (lambda: schemas.BOOLEAN, {_sm: False}),
+    ),
+)
+
+STOP_DURABLE_EXECUTIONS_BY_FUNCTION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _SDEBFO,
+    {_sSI: _cSDEBFRo, _smit: None},
+    (_JI, _JS, _JT, _STt),
+    (
+        (lambda: schemas.DURABLE_EXECUTION_JOB_ID, 1),
+        (lambda: schemas.DURABLE_EXECUTION_JOB_STATUS, 1),
+        (lambda: schemas.DURABLE_EXECUTION_JOB_TYPE, 1),
+        (lambda: schemas.JOB_TIMESTAMP, 1),
+    ),
+)
+
+STOP_DURABLE_EXECUTIONS_BY_FUNCTION: StaticOperationSchema = (
+    23,
+    n0,
+    _SDEBFt,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "POST",
+                "uri": "/2025-12-01/functions/{FunctionName}/durable-executions/stop",
+                "code": 200,
+            }
+        )
+    },
+    STOP_DURABLE_EXECUTIONS_BY_FUNCTION_INPUT,
+    STOP_DURABLE_EXECUTIONS_BY_FUNCTION_OUTPUT,
     (
         lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
         lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
@@ -1391,172 +1502,6 @@ DELETE_LAYER: StaticOperationSchema = (
     (
         lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
         lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-GET_LAYER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _GLI,
-    {_sSI: _cGLR, _smi: None},
-    (_LN,),
-    ((lambda: schemas.LAYER_NAME_OR_ARN, 9),),
-)
-
-GET_LAYER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GLO,
-    {_sSI: _cGLRo, _smit: None},
-    (_LN, _LAa, _D, _Sta, _LM, _SR, _SRCt, _LUS, _LUSR, _LUSRC),
-    (
-        (LAYER_NAME, 0),
-        (lambda: schemas.LAYER_ARN, 0),
-        (lambda: schemas.DESCRIPTION, 0),
-        (LAYER_STATE, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.STATE_REASON, 0),
-        (LAYER_STATE_REASON_CODE, 0),
-        (lambda: schemas.LAST_UPDATE_STATUS, 0),
-        (lambda: schemas.LAST_UPDATE_STATUS_REASON, 0),
-        (LAYER_LAST_UPDATE_STATUS_REASON_CODE, 0),
-    ),
-)
-
-GET_LAYER: StaticOperationSchema = (
-    23,
-    n0,
-    _GL,
-    {
-        _smithy: MappingProxyType(
-            {"method": "GET", "uri": "/2018-10-31/layers/{LayerName}", "code": 200}
-        ),
-        _smithyw: MappingProxyType(
-            {
-                "LayerActive": MappingProxyType(
-                    {
-                        "documentation": "Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer creation.",
-                        "acceptors": (
-                            MappingProxyType(
-                                {
-                                    "state": "success",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "State",
-                                                    "expected": "Active",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "failure",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "State",
-                                                    "expected": "Failed",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "retry",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "State",
-                                                    "expected": "Pending",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                        ),
-                        "minDelay": 1,
-                        "maxDelay": 300,
-                    }
-                ),
-                "LayerUpdated": MappingProxyType(
-                    {
-                        "documentation": "Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after layer updates.",
-                        "acceptors": (
-                            MappingProxyType(
-                                {
-                                    "state": "success",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "LastUpdateStatus",
-                                                    "expected": "Successful",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "failure",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "LastUpdateStatus",
-                                                    "expected": "Failed",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                            MappingProxyType(
-                                {
-                                    "state": "retry",
-                                    "matcher": MappingProxyType(
-                                        {
-                                            "output": MappingProxyType(
-                                                {
-                                                    "path": "LastUpdateStatus",
-                                                    "expected": "InProgress",
-                                                    "comparator": "stringEquals",
-                                                }
-                                            )
-                                        }
-                                    ),
-                                }
-                            ),
-                        ),
-                        "minDelay": 1,
-                        "maxDelay": 300,
-                    }
-                ),
-            }
-        ),
-    },
-    GET_LAYER_INPUT,
-    GET_LAYER_OUTPUT,
-    (
-        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SERVICE_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,

@@ -260,8 +260,8 @@ _cDDRRo = "com.amazonaws.ecs#DescribeDaemonRevisionsResponse"
 _dR = "daemonRevisions"
 _DDR = "DescribeDaemonRevisions"
 _IAMRA = "IAMRoleArn"
-_TSa = "TaskSets"
-_SNAE = "ServiceNotActiveException"
+_SDS = "ServiceDeploymentStatus"
+_RR_ = "ROLLBACK_REQUESTED"
 
 DELETE_ATTRIBUTES_INPUT: StaticSchema = (
     18,
@@ -1592,13 +1592,21 @@ DAEMON_REVISION: StaticSchema = (
 
 IAM_ROLE_ARN: StaticSchema = (3, n0, _IAMRA, 0)
 
-TASK_SETS: StaticSchema = (16, n0, _TSa, 0, (_me,), ((lambda: schemas.TASK_SET, 0),))
-
-SERVICE_NOT_ACTIVE_EXCEPTION: StaticSchema = (
-    18,
+SERVICE_DEPLOYMENT_STATUS: StaticSchema = (
+    14,
     n0,
-    _SNAE,
-    {_s: _c},
-    (_mes,),
-    ((lambda: schemas.STRING, 0),),
+    _SDS,
+    0,
+    (_PENDING, _SUCCESSFUL, _STOPPED, _SR, _IP, _RR_, _RIP, _RS, _RF__),
+    (
+        (-1, {_sV: _PENDING}),
+        (-1, {_sV: _SUCCESSFUL}),
+        (-1, {_sV: _STOPPED}),
+        (-1, {_sV: _SR}),
+        (-1, {_sV: _IP}),
+        (-1, {_sV: _RR_}),
+        (-1, {_sV: _RIP}),
+        (-1, {_sV: _RS}),
+        (-1, {_sV: _RF__}),
+    ),
 )

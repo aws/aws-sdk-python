@@ -90,6 +90,7 @@ from ._private.models_0 import (
     AdminRemoveUserFromGroupOutput as AdminRemoveUserFromGroupOutput,
     AdminResetUserPasswordInput as AdminResetUserPasswordInput,
     AdminResetUserPasswordInputDict as AdminResetUserPasswordInputDict,
+    AdminResetUserPasswordMessageActionType as AdminResetUserPasswordMessageActionType,
     AdminResetUserPasswordOutput as AdminResetUserPasswordOutput,
     AdminRespondToAuthChallengeInput as AdminRespondToAuthChallengeInput,
     AdminRespondToAuthChallengeInputDict as AdminRespondToAuthChallengeInputDict,
@@ -132,9 +133,15 @@ from ._private.models_0 import (
     AssetExtensionType as AssetExtensionType,
     AssetType as AssetType,
     AssetTypeDict as AssetTypeDict,
+    AssociateManagedLoginBrandingInput as AssociateManagedLoginBrandingInput,
+    AssociateManagedLoginBrandingInputDict as AssociateManagedLoginBrandingInputDict,
+    AssociateManagedLoginBrandingOutput as AssociateManagedLoginBrandingOutput,
     AssociateSoftwareTokenInput as AssociateSoftwareTokenInput,
     AssociateSoftwareTokenInputDict as AssociateSoftwareTokenInputDict,
     AssociateSoftwareTokenOutput as AssociateSoftwareTokenOutput,
+    AssociateTermsInput as AssociateTermsInput,
+    AssociateTermsInputDict as AssociateTermsInputDict,
+    AssociateTermsOutput as AssociateTermsOutput,
     AttributeDataType as AttributeDataType,
     AttributeType as AttributeType,
     AttributeTypeDict as AttributeTypeDict,
@@ -322,6 +329,12 @@ from ._private.models_0 import (
     DeviceSecretVerifierConfigType as DeviceSecretVerifierConfigType,
     DeviceSecretVerifierConfigTypeDict as DeviceSecretVerifierConfigTypeDict,
     DeviceType as DeviceType,
+    DisassociateManagedLoginBrandingInput as DisassociateManagedLoginBrandingInput,
+    DisassociateManagedLoginBrandingInputDict as DisassociateManagedLoginBrandingInputDict,
+    DisassociateManagedLoginBrandingOutput as DisassociateManagedLoginBrandingOutput,
+    DisassociateTermsInput as DisassociateTermsInput,
+    DisassociateTermsInputDict as DisassociateTermsInputDict,
+    DisassociateTermsOutput as DisassociateTermsOutput,
     DomainDescriptionType as DomainDescriptionType,
     DomainStatusType as DomainStatusType,
     DuplicateProviderException as DuplicateProviderException,
@@ -355,6 +368,9 @@ from ._private.models_0 import (
     ForbiddenException as ForbiddenException,
     ForgetDeviceInput as ForgetDeviceInput,
     ForgetDeviceInputDict as ForgetDeviceInputDict,
+)
+
+from ._private.models_1 import (
     ForgetDeviceOutput as ForgetDeviceOutput,
     ForgotPasswordInput as ForgotPasswordInput,
     ForgotPasswordInputDict as ForgotPasswordInputDict,
@@ -368,9 +384,6 @@ from ._private.models_0 import (
     GetDerivedTokenInput as GetDerivedTokenInput,
     GetDerivedTokenInputDict as GetDerivedTokenInputDict,
     GetDerivedTokenOutput as GetDerivedTokenOutput,
-)
-
-from ._private.models_1 import (
     GetDeviceInput as GetDeviceInput,
     GetDeviceInputDict as GetDeviceInputDict,
     GetDeviceOutput as GetDeviceOutput,
@@ -469,6 +482,12 @@ from ._private.models_1 import (
     ListIdentityProvidersInput as ListIdentityProvidersInput,
     ListIdentityProvidersInputDict as ListIdentityProvidersInputDict,
     ListIdentityProvidersOutput as ListIdentityProvidersOutput,
+    ListManagedLoginBrandingAssociationsInput as ListManagedLoginBrandingAssociationsInput,
+    ListManagedLoginBrandingAssociationsInputDict as ListManagedLoginBrandingAssociationsInputDict,
+    ListManagedLoginBrandingAssociationsOutput as ListManagedLoginBrandingAssociationsOutput,
+    ListManagedLoginBrandingsInput as ListManagedLoginBrandingsInput,
+    ListManagedLoginBrandingsInputDict as ListManagedLoginBrandingsInputDict,
+    ListManagedLoginBrandingsOutput as ListManagedLoginBrandingsOutput,
     ListPointInTimeRecoveriesInput as ListPointInTimeRecoveriesInput,
     ListPointInTimeRecoveriesInputDict as ListPointInTimeRecoveriesInputDict,
     ListPointInTimeRecoveriesOutput as ListPointInTimeRecoveriesOutput,
@@ -478,6 +497,9 @@ from ._private.models_1 import (
     ListTagsForResourceInput as ListTagsForResourceInput,
     ListTagsForResourceInputDict as ListTagsForResourceInputDict,
     ListTagsForResourceOutput as ListTagsForResourceOutput,
+    ListTermsAssociationsInput as ListTermsAssociationsInput,
+    ListTermsAssociationsInputDict as ListTermsAssociationsInputDict,
+    ListTermsAssociationsOutput as ListTermsAssociationsOutput,
     ListTermsInput as ListTermsInput,
     ListTermsInputDict as ListTermsInputDict,
     ListTermsOutput as ListTermsOutput,
@@ -512,7 +534,9 @@ from ._private.models_1 import (
     LogConfigurationTypeDict as LogConfigurationTypeDict,
     LogDeliveryConfigurationType as LogDeliveryConfigurationType,
     LogLevel as LogLevel,
+    ManagedLoginBrandingAssociationType as ManagedLoginBrandingAssociationType,
     ManagedLoginBrandingExistsException as ManagedLoginBrandingExistsException,
+    ManagedLoginBrandingsDescriptionType as ManagedLoginBrandingsDescriptionType,
     ManagedLoginBrandingType as ManagedLoginBrandingType,
     MessageActionType as MessageActionType,
     MessageTemplateType as MessageTemplateType,
@@ -649,6 +673,7 @@ from ._private.models_1 import (
     TagResourceInput as TagResourceInput,
     TagResourceInputDict as TagResourceInputDict,
     TagResourceOutput as TagResourceOutput,
+    TermsAssociationType as TermsAssociationType,
     TermsDescriptionType as TermsDescriptionType,
     TermsEnforcementType as TermsEnforcementType,
     TermsExistsException as TermsExistsException,
@@ -695,6 +720,9 @@ from ._private.models_1 import (
     UpdateProvisionedLimitInput as UpdateProvisionedLimitInput,
     UpdateProvisionedLimitInputDict as UpdateProvisionedLimitInputDict,
     UpdateProvisionedLimitOutput as UpdateProvisionedLimitOutput,
+)
+
+from ._private.models_2 import (
     UpdateReplicaStatusType as UpdateReplicaStatusType,
     UpdateResourceServerInput as UpdateResourceServerInput,
     UpdateResourceServerInputDict as UpdateResourceServerInputDict,
@@ -722,9 +750,6 @@ from ._private.models_1 import (
     UserContextDataType as UserContextDataType,
     UserContextDataTypeDict as UserContextDataTypeDict,
     UserImportInProgressException as UserImportInProgressException,
-)
-
-from ._private.models_2 import (
     UserImportJobStatusType as UserImportJobStatusType,
     UserImportJobType as UserImportJobType,
     UserLambdaValidationException as UserLambdaValidationException,
@@ -811,7 +836,9 @@ __all__ = [
     "ADMIN_UPDATE_DEVICE_STATUS",
     "ADMIN_UPDATE_USER_ATTRIBUTES",
     "ADMIN_USER_GLOBAL_SIGN_OUT",
+    "ASSOCIATE_MANAGED_LOGIN_BRANDING",
     "ASSOCIATE_SOFTWARE_TOKEN",
+    "ASSOCIATE_TERMS",
     "AccessDeniedException",
     "AccountRecoverySettingType",
     "AccountTakeoverActionType",
@@ -865,6 +892,7 @@ __all__ = [
     "AdminRemoveUserFromGroupInput",
     "AdminRemoveUserFromGroupOutput",
     "AdminResetUserPasswordInput",
+    "AdminResetUserPasswordMessageActionType",
     "AdminResetUserPasswordOutput",
     "AdminRespondToAuthChallengeInput",
     "AdminRespondToAuthChallengeOutput",
@@ -894,8 +922,12 @@ __all__ = [
     "AssetCategoryType",
     "AssetExtensionType",
     "AssetType",
+    "AssociateManagedLoginBrandingInput",
+    "AssociateManagedLoginBrandingOutput",
     "AssociateSoftwareTokenInput",
     "AssociateSoftwareTokenOutput",
+    "AssociateTermsInput",
+    "AssociateTermsOutput",
     "AttributeDataType",
     "AttributeType",
     "AuthEventType",
@@ -1008,6 +1040,8 @@ __all__ = [
     "DESCRIBE_USER_POOL",
     "DESCRIBE_USER_POOL_CLIENT",
     "DESCRIBE_USER_POOL_DOMAIN",
+    "DISASSOCIATE_MANAGED_LOGIN_BRANDING",
+    "DISASSOCIATE_TERMS",
     "DcrConfigurationType",
     "DefaultEmailOptionType",
     "DeleteCIMDPolicyInput",
@@ -1071,6 +1105,10 @@ __all__ = [
     "DeviceRememberedStatusType",
     "DeviceSecretVerifierConfigType",
     "DeviceType",
+    "DisassociateManagedLoginBrandingInput",
+    "DisassociateManagedLoginBrandingOutput",
+    "DisassociateTermsInput",
+    "DisassociateTermsOutput",
     "DomainDescriptionType",
     "DomainStatusType",
     "DuplicateProviderException",
@@ -1188,10 +1226,13 @@ __all__ = [
     "LIST_DEVICES",
     "LIST_GROUPS",
     "LIST_IDENTITY_PROVIDERS",
+    "LIST_MANAGED_LOGIN_BRANDINGS",
+    "LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS",
     "LIST_POINT_IN_TIME_RECOVERIES",
     "LIST_RESOURCE_SERVERS",
     "LIST_TAGS_FOR_RESOURCE",
     "LIST_TERMS",
+    "LIST_TERMS_ASSOCIATIONS",
     "LIST_USERS",
     "LIST_USERS_IN_GROUP",
     "LIST_USER_IMPORT_JOBS",
@@ -1216,12 +1257,18 @@ __all__ = [
     "ListGroupsOutput",
     "ListIdentityProvidersInput",
     "ListIdentityProvidersOutput",
+    "ListManagedLoginBrandingAssociationsInput",
+    "ListManagedLoginBrandingAssociationsOutput",
+    "ListManagedLoginBrandingsInput",
+    "ListManagedLoginBrandingsOutput",
     "ListPointInTimeRecoveriesInput",
     "ListPointInTimeRecoveriesOutput",
     "ListResourceServersInput",
     "ListResourceServersOutput",
     "ListTagsForResourceInput",
     "ListTagsForResourceOutput",
+    "ListTermsAssociationsInput",
+    "ListTermsAssociationsOutput",
     "ListTermsInput",
     "ListTermsOutput",
     "ListUserImportJobsInput",
@@ -1247,8 +1294,10 @@ __all__ = [
     "LogLevel",
     "MFAMethodNotFoundException",
     "MFAOptionType",
+    "ManagedLoginBrandingAssociationType",
     "ManagedLoginBrandingExistsException",
     "ManagedLoginBrandingType",
+    "ManagedLoginBrandingsDescriptionType",
     "MessageActionType",
     "MessageTemplateType",
     "NewDeviceMetadataType",
@@ -1361,6 +1410,7 @@ __all__ = [
     "TAG_RESOURCE",
     "TagResourceInput",
     "TagResourceOutput",
+    "TermsAssociationType",
     "TermsDescriptionType",
     "TermsEnforcementType",
     "TermsExistsException",
@@ -1565,9 +1615,13 @@ ADMIN_UPDATE_USER_ATTRIBUTES: APIOperation[
 ADMIN_USER_GLOBAL_SIGN_OUT: APIOperation[
     AdminUserGlobalSignOutInput, AdminUserGlobalSignOutOutput
 ]
+ASSOCIATE_MANAGED_LOGIN_BRANDING: APIOperation[
+    AssociateManagedLoginBrandingInput, AssociateManagedLoginBrandingOutput
+]
 ASSOCIATE_SOFTWARE_TOKEN: APIOperation[
     AssociateSoftwareTokenInput, AssociateSoftwareTokenOutput
 ]
+ASSOCIATE_TERMS: APIOperation[AssociateTermsInput, AssociateTermsOutput]
 CANCEL_POINT_IN_TIME_RECOVERY: APIOperation[
     CancelPointInTimeRecoveryInput, CancelPointInTimeRecoveryOutput
 ]
@@ -1671,6 +1725,10 @@ DESCRIBE_USER_POOL_CLIENT: APIOperation[
 DESCRIBE_USER_POOL_DOMAIN: APIOperation[
     DescribeUserPoolDomainInput, DescribeUserPoolDomainOutput
 ]
+DISASSOCIATE_MANAGED_LOGIN_BRANDING: APIOperation[
+    DisassociateManagedLoginBrandingInput, DisassociateManagedLoginBrandingOutput
+]
+DISASSOCIATE_TERMS: APIOperation[DisassociateTermsInput, DisassociateTermsOutput]
 FORGET_DEVICE: APIOperation[ForgetDeviceInput, ForgetDeviceOutput]
 FORGOT_PASSWORD: APIOperation[ForgotPasswordInput, ForgotPasswordOutput]
 GET_CLIENT_TOKEN: APIOperation[GetClientTokenInput, GetClientTokenOutput]
@@ -1721,6 +1779,13 @@ LIST_GROUPS: APIOperation[ListGroupsInput, ListGroupsOutput]
 LIST_IDENTITY_PROVIDERS: APIOperation[
     ListIdentityProvidersInput, ListIdentityProvidersOutput
 ]
+LIST_MANAGED_LOGIN_BRANDING_ASSOCIATIONS: APIOperation[
+    ListManagedLoginBrandingAssociationsInput,
+    ListManagedLoginBrandingAssociationsOutput,
+]
+LIST_MANAGED_LOGIN_BRANDINGS: APIOperation[
+    ListManagedLoginBrandingsInput, ListManagedLoginBrandingsOutput
+]
 LIST_POINT_IN_TIME_RECOVERIES: APIOperation[
     ListPointInTimeRecoveriesInput, ListPointInTimeRecoveriesOutput
 ]
@@ -1729,6 +1794,9 @@ LIST_TAGS_FOR_RESOURCE: APIOperation[
     ListTagsForResourceInput, ListTagsForResourceOutput
 ]
 LIST_TERMS: APIOperation[ListTermsInput, ListTermsOutput]
+LIST_TERMS_ASSOCIATIONS: APIOperation[
+    ListTermsAssociationsInput, ListTermsAssociationsOutput
+]
 LIST_USER_IMPORT_JOBS: APIOperation[ListUserImportJobsInput, ListUserImportJobsOutput]
 LIST_USER_POOL_CLIENTS: APIOperation[
     ListUserPoolClientsInput, ListUserPoolClientsOutput

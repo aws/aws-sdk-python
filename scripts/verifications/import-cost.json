@@ -12,7 +12,7 @@
   "aws_credentials_sts": 5,
   "aws_credentials_sts (all public modules)": 8,
   "aws_sdk_account": 1,
-  "aws_sdk_account (all public modules)": 11,
+  "aws_sdk_account (all public modules)": 12,
   "aws_sdk_acm": 1,
   "aws_sdk_acm (all public modules)": 12,
   "aws_sdk_amplify": 1,

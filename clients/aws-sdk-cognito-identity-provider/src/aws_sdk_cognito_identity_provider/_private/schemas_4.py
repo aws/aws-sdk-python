@@ -22,6 +22,7 @@ _sSI = "smithy.synthetic#originalShapeId"
 _smit = "smithy.api#input"
 _UPI = "UserPoolId"
 _smith = "smithy.api#output"
+_CI = "ClientId"
 _CS = "ClientSecret"
 _EMAIL = "EMAIL"
 _E = "Enabled"
@@ -39,11 +40,8 @@ _PN_ = "PHONE_NUMBER"
 _pn = "phone_number"
 _e = "email"
 _EIx = "ExternalId"
+_v_ = ""
 _Sta = "Status"
-_OAFT = "OAuthFlowType"
-_co = "code"
-_i = "implicit"
-_cc = "client_credentials"
 _OAFTu = "OAuthFlowsType"
 _STt = "StatusType"
 _Di = "Disabled"
@@ -143,7 +141,6 @@ _Reg = "Region"
 _OAT = "OptionalArnType"
 _SCTm = "SmsConfigurationType"
 _SCA = "SnsCallerArn"
-_v_ = ""
 _SR = "SnsRegion"
 _ESu = "EumsSms"
 _UAUST = "UserAttributeUpdateSettingsType"
@@ -155,6 +152,7 @@ _CSa = "CaseSensitive"
 _UPAOT = "UserPoolAddOnsType"
 _ASM = "AdvancedSecurityMode"
 _ASAF = "AdvancedSecurityAdditionalFlows"
+_TKT = "TagKeysType"
 _TVT = "TagValueType"
 _UPTT = "UserPoolTagsType"
 _UPTTs = "UserPoolTierType"
@@ -218,6 +216,7 @@ _UPTE = "UserPoolTaggingException"
 _CUP = "CreateUserPool"
 _RUT = "RedirectUrlType"
 _CURLLT = "CallbackURLsListType"
+_CNTl = "ClientNameType"
 _EAFT = "ExplicitAuthFlowsType"
 _CAFO = "CUSTOM_AUTH_FLOW_ONLY"
 _AAUPA = "ALLOW_ADMIN_USER_PASSWORD_AUTH"
@@ -279,21 +278,26 @@ _EPAUCD = "EnablePropagateAdditionalUserContextData"
 _ASV = "AuthSessionValidity"
 _RTR = "RefreshTokenRotation"
 _PSIAWSSM = "PublishSecretsInAWSSecretsManager"
+_CSAT = "ClientSecretArnType"
+_CTT = "ClientTypeType"
+_REGULAR = "REGULAR"
+_DCR = "DCR"
+_UPCT = "UserPoolClientType"
+_CSA = "ClientSecretArn"
+_CTl = "ClientType"
 _CUPCO = "CreateUserPoolClientOutput"
 _cCUPCRo = "com.amazonaws.cognitoidentityprovider#CreateUserPoolClientResponse"
 _UPC = "UserPoolClient"
 _CUPC = "CreateUserPoolClient"
 
-O_AUTH_FLOW_TYPE: StaticSchema = (
-    14,
+O_AUTH_FLOWS_TYPE: StaticSchema = (
+    16,
     n0,
-    _OAFT,
+    _OAFTu,
     0,
-    (_co, _i, _cc),
-    ((-1, {_sV: _co}), (-1, {_sV: _i}), (-1, {_sV: _cc})),
+    (_me,),
+    ((lambda: schemas.O_AUTH_FLOW_TYPE, 0),),
 )
-
-O_AUTH_FLOWS_TYPE: StaticSchema = (16, n0, _OAFTu, 0, (_me,), ((O_AUTH_FLOW_TYPE, 0),))
 
 STATUS_TYPE: StaticSchema = (
     14,
@@ -660,6 +664,8 @@ USER_POOL_ADD_ONS_TYPE: StaticSchema = (
     ),
 )
 
+TAG_KEYS_TYPE: StaticSchema = (3, n0, _TKT, 0)
+
 TAG_VALUE_TYPE: StaticSchema = (3, n0, _TVT, 0)
 
 USER_POOL_TAGS_TYPE: StaticSchema = (
@@ -668,7 +674,7 @@ USER_POOL_TAGS_TYPE: StaticSchema = (
     _UPTT,
     0,
     (_k, _v),
-    ((lambda: schemas.TAG_KEYS_TYPE, 0), (TAG_VALUE_TYPE, 0)),
+    ((TAG_KEYS_TYPE, 0), (TAG_VALUE_TYPE, 0)),
 )
 
 USER_POOL_TIER_TYPE: StaticSchema = (
@@ -923,6 +929,8 @@ CALLBACK_UR_LS_LIST_TYPE: StaticSchema = (
     ((REDIRECT_URL_TYPE, 0),),
 )
 
+CLIENT_NAME_TYPE: StaticSchema = (3, n0, _CNTl, 0)
+
 EXPLICIT_AUTH_FLOWS_TYPE: StaticSchema = (
     14,
     n0,
@@ -1069,7 +1077,7 @@ CREATE_USER_POOL_CLIENT_INPUT: StaticSchema = (
     ),
     (
         (lambda: schemas.USER_POOL_ID_TYPE, 1),
-        (lambda: schemas.CLIENT_NAME_TYPE, 1),
+        (CLIENT_NAME_TYPE, 1),
         (GENERATE_SECRET, {_smi: False}),
         (lambda: schemas.CLIENT_SECRET_TYPE, 0),
         (REFRESH_TOKEN_VALIDITY_TYPE, {_smi: 0}),
@@ -1102,7 +1110,7 @@ CREATE_USER_POOL_CLIENT_OUTPUT: StaticSchema = (
     _CUPCO,
     {_sSI: _cCUPCRo, _smith: None},
     (_UPC,),
-    ((lambda: schemas.USER_POOL_CLIENT_TYPE, 0),),
+    ((lambda: USER_POOL_CLIENT_TYPE, 0),),
 )
 
 CREATE_USER_POOL_CLIENT: StaticOperationSchema = (
@@ -1123,5 +1131,83 @@ CREATE_USER_POOL_CLIENT: StaticOperationSchema = (
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.SCOPE_DOES_NOT_EXIST_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+CLIENT_SECRET_ARN_TYPE: StaticSchema = (3, n0, _CSAT, 0)
+
+CLIENT_TYPE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _CTT,
+    0,
+    (_REGULAR, _DCR),
+    ((-1, {_sV: _REGULAR}), (-1, {_sV: _DCR})),
+)
+
+USER_POOL_CLIENT_TYPE: StaticSchema = (
+    18,
+    n0,
+    _UPCT,
+    0,
+    (
+        _UPI,
+        _CNl,
+        _CI,
+        _CS,
+        _CSA,
+        _LMD,
+        _CDr,
+        _RTV,
+        _ATV,
+        _ITV,
+        _TVU,
+        _RAe,
+        _WAr,
+        _EAF,
+        _SIPu,
+        _CURL,
+        _LURL,
+        _DRURI,
+        _AOAF,
+        _AOAS,
+        _AOAFUPC,
+        _ACn,
+        _PUEE,
+        _ETR,
+        _EPAUCD,
+        _ASV,
+        _RTR,
+        _CTl,
+    ),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 0),
+        (CLIENT_NAME_TYPE, 0),
+        (lambda: schemas.CLIENT_ID_TYPE, 0),
+        (lambda: schemas.CLIENT_SECRET_TYPE, 0),
+        (CLIENT_SECRET_ARN_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (lambda: schemas.DATE_TYPE, 0),
+        (REFRESH_TOKEN_VALIDITY_TYPE, {_smi: 0}),
+        (lambda: schemas.ACCESS_TOKEN_VALIDITY_TYPE, 0),
+        (ID_TOKEN_VALIDITY_TYPE, 0),
+        (TOKEN_VALIDITY_UNITS_TYPE, 0),
+        (CLIENT_PERMISSION_LIST_TYPE, 0),
+        (CLIENT_PERMISSION_LIST_TYPE, 0),
+        (EXPLICIT_AUTH_FLOWS_LIST_TYPE, 0),
+        (SUPPORTED_IDENTITY_PROVIDERS_LIST_TYPE, 0),
+        (CALLBACK_UR_LS_LIST_TYPE, 0),
+        (LOGOUT_UR_LS_LIST_TYPE, 0),
+        (REDIRECT_URL_TYPE, 0),
+        (O_AUTH_FLOWS_TYPE, 0),
+        (lambda: schemas.SCOPE_LIST_TYPE, 0),
+        (lambda: schemas.BOOLEAN_TYPE, {_smi: None}),
+        (lambda: schemas.ANALYTICS_CONFIGURATION_TYPE, 0),
+        (PREVENT_USER_EXISTENCE_ERROR_TYPES, 0),
+        (lambda: schemas.WRAPPED_BOOLEAN_TYPE, 0),
+        (lambda: schemas.WRAPPED_BOOLEAN_TYPE, 0),
+        (lambda: schemas.AUTH_SESSION_VALIDITY_TYPE, 0),
+        (REFRESH_TOKEN_ROTATION_TYPE, 0),
+        (CLIENT_TYPE_TYPE, 0),
     ),
 )

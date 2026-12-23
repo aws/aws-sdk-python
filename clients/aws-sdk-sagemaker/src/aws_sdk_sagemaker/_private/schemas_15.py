@@ -15,10 +15,14 @@ _IT = "InstanceType"
 _me = "member"
 _APT = "AcceleratorPartitionType"
 _RA = "RoleArn"
-_UNKNOWN = "UNKNOWN"
-_U = "Unknown"
+_COMPLETED = "COMPLETED"
+_Co = "Completed"
 _FAILED = "FAILED"
 _F = "Failed"
+_STOPPING = "STOPPING"
+_Sto = "Stopping"
+_k = "key"
+_v = "value"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
@@ -36,61 +40,133 @@ _CTon = "ContentType"
 _De = "Description"
 _SCT = "SupportedContentTypes"
 _SRMIMET = "SupportedResponseMIMETypes"
-_RAes = "ResourceArn"
 _Tag = "Tags"
 _ETn = "EndTime"
-_Sub = "Subnets"
 _VCp = "VpcConfig"
-_SGIe = "SecurityGroupIds"
+_IDC = "InputDataConfig"
+_RANDOM = "RANDOM"
 _ISN = "InferenceSpecificationName"
+_RL = "ResourceLimits"
+_TIM = "TrainingInputMode"
+_ASl = "AlgorithmSpecification"
+_TI = "TrainingImage"
+_ANlg = "AlgorithmName"
+_MDet = "MetricDefinitions"
 _DELETING = "DELETING"
 _Del = "Deleting"
-_KKI = "KmsKeyId"
-_SOP = "S3OutputPath"
+_ODC = "OutputDataConfig"
+_RCe = "ResourceConfig"
+_VSIGB = "VolumeSizeInGB"
 _VKKI = "VolumeKmsKeyId"
+_MRIS = "MaxRuntimeInSeconds"
+_SCt = "StoppingCondition"
 _TJD = "TrainingJobDefinition"
 _IAm = "ImageArn"
 _IVAm = "ImageVersionArn"
 _IS = "InService"
-_CCo = "ContainerConfig"
-_STu = "SuccessTopic"
-_ETr = "ErrorTopic"
-_NC = "NotificationConfig"
-_SFP = "S3FailurePath"
-_AIC = "AsyncInferenceConfig"
-_CCl = "ClientConfig"
-_OCu = "OutputConfig"
 _TRAINING = "TRAINING"
 _CPU = "CPU"
 _GPU = "GPU"
+_AUTO = "AUTO"
+_EICTE = "EnableInterContainerTrafficEncryption"
+_STARTING = "STARTING"
+_Star = "Starting"
+_APut = "AutoParameters"
 _Au = "Autotune"
 _RNe = "ReleaseNotes"
+_RUNNING = "RUNNING"
+_Ru = "Running"
+_BONI = "BestObjectiveNotImproving"
 _STt = "StartTime"
 _Endp = "Endpoints"
 _CPRa = "CategoricalParameterRanges"
+_CCh = "CheckpointConfig"
 _CREATING = "CREATING"
 _Cr = "Creating"
 _UPDATING = "UPDATING"
 _Up = "Updating"
 _CF_ = "CREATE_FAILED"
 _CREATED = "CREATED"
+_Cre = "Created"
 _UF = "UPDATE_FAILED"
 _DF__ = "DELETE_FAILED"
 _IN = "ImageName"
+_Stra = "Strategy"
 _CMCo = "ContainerMetricsConfig"
+_Auto = "Auto"
+_MVin = "MinValue"
+_MVa = "MaxValue"
+_STc = "ScalingType"
+_CPRon = "ContinuousParameterRanges"
+_CDon = "ConvergenceDetected"
+_HPTJO = "HyperParameterTuningJobObjective"
 _ENn = "EndpointName"
-_ICnp = "InputConfig"
-_MPVA = "ModelPackageVersionArn"
+_ENI = "EnableNetworkIsolation"
 _MNod = "ModelName"
 _SPa = "SamplingPercentage"
 _VN = "VariantName"
 _SCer = "ServerlessConfig"
 _MDDTIS = "ModelDataDownloadTimeoutInSeconds"
 _CSHCTIS = "ContainerStartupHealthCheckTimeoutInSeconds"
-_DEFAULT = "DEFAULT"
-_Def = "Default"
+_HTUA = "HumanTaskUiArn"
+_HTUN = "HumanTaskUiName"
+_TCem = "TemplateContent"
+_UT = "UiTemplate"
+_Conte = "Content"
+_CHTUI = "CreateHumanTaskUiInput"
+_cCHTUR = "com.amazonaws.sagemaker#CreateHumanTaskUiRequest"
+_CHTUO = "CreateHumanTaskUiOutput"
+_cCHTURo = "com.amazonaws.sagemaker#CreateHumanTaskUiResponse"
+_CHTU = "CreateHumanTaskUi"
+_IPR = "IntegerParameterRange"
+_IPRn = "IntegerParameterRanges"
+_PRa = "ParameterRanges"
+_RSa = "RandomSeed"
+_MNOTJ = "MaxNumberOfTrainingJobs"
+_MPTJ = "MaxParallelTrainingJobs"
+_HPTMRIS = "HyperParameterTuningMaxRuntimeInSeconds"
+_HPTJST = "HyperParameterTuningJobStrategyType"
+_BAYESIAN = "BAYESIAN"
+_Bay = "Bayesian"
+_Ran = "Random"
+_HYPERBAND = "HYPERBAND"
+_Hy = "Hyperband"
+_GRID = "GRID"
+_Gri = "Grid"
+_HSMR = "HyperbandStrategyMaxResource"
+_HSMRy = "HyperbandStrategyMinResource"
+_HSC = "HyperbandStrategyConfig"
+_MRi = "MinResource"
+_MRax = "MaxResource"
+_HPTJSC = "HyperParameterTuningJobStrategyConfig"
+_TJEST = "TrainingJobEarlyStoppingType"
+_OFF = "OFF"
+_Of = "Off"
+_TOMV = "TargetObjectiveMetricValue"
+_TJCC = "TuningJobCompletionCriteria"
 _HPTJC = "HyperParameterTuningJobConfig"
+_SCtr = "StrategyConfig"
 _HPTJN = "HyperParameterTuningJobName"
+_HPAS = "HyperParameterAlgorithmSpecification"
+_HPTJEK = "HyperParameterTrainingJobEnvironmentKey"
+_HPTJEV = "HyperParameterTrainingJobEnvironmentValue"
+_HPTJEM = "HyperParameterTrainingJobEnvironmentMap"
+_HPTAS = "HyperParameterTuningAllocationStrategy"
+_PRIORITIZED = "PRIORITIZED"
+_Prio = "Prioritized"
+_HPTIC = "HyperParameterTuningInstanceConfig"
+_HPTICy = "HyperParameterTuningInstanceConfigs"
+_HPTRC = "HyperParameterTuningResourceConfig"
+_ASll = "AllocationStrategy"
+_ICnst = "InstanceConfigs"
+_MRAa = "MaximumRetryAttempts"
+_RSet = "RetryStrategy"
+_HPTJD = "HyperParameterTrainingJobDefinition"
+_DNef = "DefinitionName"
+_TOu = "TuningObjective"
+_HPR = "HyperParameterRanges"
+_SHPt = "StaticHyperParameters"
+_EMST = "EnableManagedSpotTraining"
 _HPTJDy = "HyperParameterTrainingJobDefinitions"
 _PHPTJ = "ParentHyperParameterTuningJob"
 _PHPTJa = "ParentHyperParameterTuningJobs"
@@ -116,7 +192,6 @@ _cCIR = "com.amazonaws.sagemaker#CreateImageRequest"
 _CIO = "CreateImageOutput"
 _cCIRo = "com.amazonaws.sagemaker#CreateImageResponse"
 _CIr = "CreateImage"
-_SMIVAag = "SageMakerImageVersionAliases"
 _IBI = "ImageBaseImage"
 _Hor = "Horovod"
 _JTo = "JobType"
@@ -160,7 +235,7 @@ _ICPS = "InferenceComponentPlacementStrategy"
 _SPREAD = "SPREAD"
 _BINPACK = "BINPACK"
 _ICSC = "InferenceComponentSchedulingConfig"
-_PSla = "PlacementStrategy"
+_PSlac = "PlacementStrategy"
 _AZB = "AvailabilityZoneBalance"
 _ICSP = "InferenceComponentStartupParameters"
 _ICS = "InferenceComponentSpecification"
@@ -249,83 +324,324 @@ _Pha = "Phases"
 _NOSu = "NumberOfSteps"
 _UPS = "UsersPerStep"
 _Stai = "Stairs"
-_TTr = "TrafficType"
-_PHASES = "PHASES"
-_STAIRS = "STAIRS"
-_TPr = "TrafficPattern"
-_RJVSGI = "RecommendationJobVpcSecurityGroupId"
-_RJVSGIe = "RecommendationJobVpcSecurityGroupIds"
-_RJVSI = "RecommendationJobVpcSubnetId"
-_RJVS = "RecommendationJobVpcSubnets"
-_RJVC = "RecommendationJobVpcConfig"
-_RJIC = "RecommendationJobInputConfig"
-_RLeso = "ResourceLimit"
-_ECnd = "EndpointConfigurations"
-_RJD = "RecommendationJobDescription"
-_RJN = "RecommendationJobName"
-_RJT = "RecommendationJobType"
-_ADVANCED = "ADVANCED"
-_Adva = "Advanced"
-_RJCOC = "RecommendationJobCompiledOutputConfig"
-_SOU = "S3OutputUri"
-_RJOC = "RecommendationJobOutputConfig"
-_COCom = "CompiledOutputConfig"
-_FI = "FlatInvocations"
-_CONTINUE = "CONTINUE"
-_Contin = "Continue"
-_STOP = "STOP"
-_Stop_ = "Stop"
-_MLT = "ModelLatencyThreshold"
-_Perce = "Percentile"
-_VIM = "ValueInMilliseconds"
-_MLTo = "ModelLatencyThresholds"
-_RJSC = "RecommendationJobStoppingConditions"
-_MIax = "MaxInvocations"
-_CIRJI = "CreateInferenceRecommendationsJobInput"
-_cCIRJR = "com.amazonaws.sagemaker#CreateInferenceRecommendationsJobRequest"
-_JNo = "JobName"
-_JDo = "JobDescription"
-_SCto = "StoppingConditions"
-_RJA = "RecommendationJobArn"
-_CIRJO = "CreateInferenceRecommendationsJobOutput"
-_cCIRJRo = "com.amazonaws.sagemaker#CreateInferenceRecommendationsJobResponse"
-_JA = "JobArn"
-_CIRJ = "CreateInferenceRecommendationsJob"
-_IRCT = "InferenceRouterClientToken"
-_IRN = "InferenceRouterName"
-_IRMTIBS = "InferenceRouterMaxTimeInBacklogSeconds"
-_RTAICC = "RoutingTargetAsyncInferenceClientConfig"
-_MTIBS = "MaxTimeInBacklogSeconds"
-_IRSTA = "InferenceRouterSnsTopicArn"
-_RTAINC = "RoutingTargetAsyncInferenceNotificationConfig"
-_IRSU = "InferenceRouterS3Uri"
-_RTAIOC = "RoutingTargetAsyncInferenceOutputConfig"
-_RTAIC = "RoutingTargetAsyncInferenceConfig"
-_DRA = "DestinationResourceArn"
-_RSout = "RoutingStatus"
-_ROUTABLE = "ROUTABLE"
-_Routa = "Routable"
-_UNROUTABLE = "UNROUTABLE"
-_Unr = "Unroutable"
-_DLe = "DestinationList"
-_RTN = "RoutingTargetName"
-_IRRP = "InferenceRouterRoutingPreference"
-_LRF = "LOCAL_REGION_FIRST"
-_LRFo = "LocalRegionFirst"
-_IPO = "INSTANCE_POOL_ORDER"
-_IPOn = "InstancePoolOrder"
-_RTo = "RoutingTarget"
-_Desti = "Destinations"
-_RPo = "RoutingPreference"
-_RTL = "RoutingTargetList"
-_CIRI = "CreateInferenceRouterInput"
-_RTou = "RoutingTargets"
-_IRA = "InferenceRouterArn"
-_CIRO = "CreateInferenceRouterOutput"
-_CIRr = "CreateInferenceRouter"
 _IS__ = "IN_SERVICE"
 _ISm = "ImageStatus"
 _ICSn = "InferenceComponentStatus"
+_IESn = "InferenceExperimentStatus"
+_CANCELLED = "CANCELLED"
+_Can = "Cancelled"
+_IESR = "InferenceExperimentStatusReason"
+
+TEMPLATE_CONTENT: StaticSchema = (3, n0, _TCem, 0)
+
+UI_TEMPLATE: StaticSchema = (
+    18,
+    n0,
+    _UT,
+    0,
+    (_Conte,),
+    ((TEMPLATE_CONTENT, {_sO: None, _s: None}),),
+)
+
+CREATE_HUMAN_TASK_UI_INPUT: StaticSchema = (
+    18,
+    n0,
+    _CHTUI,
+    {_sSI: _cCHTUR, _sm: None},
+    (_HTUN, _UT, _Tag),
+    (
+        (lambda: schemas.HUMAN_TASK_UI_NAME, {_sO: None, _s: None}),
+        (UI_TEMPLATE, {_sO: None, _s: None}),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+CREATE_HUMAN_TASK_UI_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _CHTUO,
+    {_sSI: _cCHTURo, _smi: None},
+    (_HTUA,),
+    ((lambda: schemas.HUMAN_TASK_UI_ARN, {_sO: None, _s: None}),),
+)
+
+CREATE_HUMAN_TASK_UI: StaticOperationSchema = (
+    23,
+    n0,
+    _CHTU,
+    0,
+    CREATE_HUMAN_TASK_UI_INPUT,
+    CREATE_HUMAN_TASK_UI_OUTPUT,
+    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
+)
+
+INTEGER_PARAMETER_RANGE: StaticSchema = (
+    18,
+    n0,
+    _IPR,
+    0,
+    (_Na, _MVin, _MVa, _STc),
+    (
+        (lambda: schemas.PARAMETER_KEY, {_sO: None, _s: None}),
+        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
+        (lambda: schemas.PARAMETER_VALUE, {_sO: None, _s: None}),
+        (lambda: schemas.HYPER_PARAMETER_SCALING_TYPE, 0),
+    ),
+)
+
+INTEGER_PARAMETER_RANGES: StaticSchema = (
+    16,
+    n0,
+    _IPRn,
+    0,
+    (_me,),
+    ((INTEGER_PARAMETER_RANGE, 0),),
+)
+
+PARAMETER_RANGES: StaticSchema = (
+    18,
+    n0,
+    _PRa,
+    0,
+    (_IPRn, _CPRon, _CPRa, _APut),
+    (
+        (INTEGER_PARAMETER_RANGES, 0),
+        (lambda: schemas.CONTINUOUS_PARAMETER_RANGES, 0),
+        (lambda: schemas.CATEGORICAL_PARAMETER_RANGES, 0),
+        (lambda: schemas.AUTO_PARAMETERS, 0),
+    ),
+)
+
+RANDOM_SEED: StaticSchema = (7, n0, _RSa, 0)
+
+MAX_NUMBER_OF_TRAINING_JOBS: StaticSchema = (7, n0, _MNOTJ, 0)
+
+MAX_PARALLEL_TRAINING_JOBS: StaticSchema = (7, n0, _MPTJ, 0)
+
+HYPER_PARAMETER_TUNING_MAX_RUNTIME_IN_SECONDS: StaticSchema = (7, n0, _HPTMRIS, 0)
+
+RESOURCE_LIMITS: StaticSchema = (
+    18,
+    n0,
+    _RL,
+    0,
+    (_MNOTJ, _MPTJ, _MRIS),
+    (
+        (MAX_NUMBER_OF_TRAINING_JOBS, 0),
+        (MAX_PARALLEL_TRAINING_JOBS, {_sO: None, _s: None}),
+        (HYPER_PARAMETER_TUNING_MAX_RUNTIME_IN_SECONDS, 0),
+    ),
+)
+
+HYPER_PARAMETER_TUNING_JOB_STRATEGY_TYPE: StaticSchema = (
+    14,
+    n0,
+    _HPTJST,
+    0,
+    (_BAYESIAN, _RANDOM, _HYPERBAND, _GRID),
+    ((-1, {_sV: _Bay}), (-1, {_sV: _Ran}), (-1, {_sV: _Hy}), (-1, {_sV: _Gri})),
+)
+
+HYPERBAND_STRATEGY_MAX_RESOURCE: StaticSchema = (7, n0, _HSMR, 0)
+
+HYPERBAND_STRATEGY_MIN_RESOURCE: StaticSchema = (7, n0, _HSMRy, 0)
+
+HYPERBAND_STRATEGY_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HSC,
+    0,
+    (_MRi, _MRax),
+    ((HYPERBAND_STRATEGY_MIN_RESOURCE, 0), (HYPERBAND_STRATEGY_MAX_RESOURCE, 0)),
+)
+
+HYPER_PARAMETER_TUNING_JOB_STRATEGY_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HPTJSC,
+    0,
+    (_HSC,),
+    ((HYPERBAND_STRATEGY_CONFIG, 0),),
+)
+
+TRAINING_JOB_EARLY_STOPPING_TYPE: StaticSchema = (
+    14,
+    n0,
+    _TJEST,
+    0,
+    (_OFF, _AUTO),
+    ((-1, {_sV: _Of}), (-1, {_sV: _Auto})),
+)
+
+TARGET_OBJECTIVE_METRIC_VALUE: StaticSchema = (9, n0, _TOMV, 0)
+
+TUNING_JOB_COMPLETION_CRITERIA: StaticSchema = (
+    18,
+    n0,
+    _TJCC,
+    0,
+    (_TOMV, _BONI, _CDon),
+    (
+        (TARGET_OBJECTIVE_METRIC_VALUE, 0),
+        (lambda: schemas.BEST_OBJECTIVE_NOT_IMPROVING, 0),
+        (lambda: schemas.CONVERGENCE_DETECTED, 0),
+    ),
+)
+
+HYPER_PARAMETER_TUNING_JOB_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HPTJC,
+    0,
+    (_Stra, _SCtr, _HPTJO, _RL, _PRa, _TJEST, _TJCC, _RSa),
+    (
+        (HYPER_PARAMETER_TUNING_JOB_STRATEGY_TYPE, {_sO: None, _s: None}),
+        (HYPER_PARAMETER_TUNING_JOB_STRATEGY_CONFIG, 0),
+        (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_OBJECTIVE, 0),
+        (RESOURCE_LIMITS, {_sO: None, _s: None}),
+        (PARAMETER_RANGES, 0),
+        (TRAINING_JOB_EARLY_STOPPING_TYPE, 0),
+        (TUNING_JOB_COMPLETION_CRITERIA, 0),
+        (RANDOM_SEED, 0),
+    ),
+)
+
+HYPER_PARAMETER_ALGORITHM_SPECIFICATION: StaticSchema = (
+    18,
+    n0,
+    _HPAS,
+    0,
+    (_TI, _TIM, _ANlg, _MDet),
+    (
+        (lambda: schemas.ALGORITHM_IMAGE, 0),
+        (lambda: schemas.TRAINING_INPUT_MODE, {_sO: None, _s: None}),
+        (lambda: schemas.ARN_OR_NAME, 0),
+        (lambda: schemas.METRIC_DEFINITION_LIST, 0),
+    ),
+)
+
+HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_KEY: StaticSchema = (3, n0, _HPTJEK, 0)
+
+HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_VALUE: StaticSchema = (3, n0, _HPTJEV, 0)
+
+HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_MAP: StaticSchema = (
+    17,
+    n0,
+    _HPTJEM,
+    0,
+    (_k, _v),
+    (
+        (HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_KEY, 0),
+        (HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_VALUE, 0),
+    ),
+)
+
+HYPER_PARAMETER_TUNING_ALLOCATION_STRATEGY: StaticSchema = (
+    14,
+    n0,
+    _HPTAS,
+    0,
+    (_PRIORITIZED,),
+    ((-1, {_sV: _Prio}),),
+)
+
+VOLUME_SIZE_IN_GB: StaticSchema = (7, n0, _VSIGB, 0)
+
+HYPER_PARAMETER_TUNING_INSTANCE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HPTIC,
+    0,
+    (_IT, _IC, _VSIGB),
+    (
+        (lambda: schemas.TRAINING_INSTANCE_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.TRAINING_INSTANCE_COUNT, {_sO: None, _s: None}),
+        (VOLUME_SIZE_IN_GB, {_sO: None, _s: None}),
+    ),
+)
+
+HYPER_PARAMETER_TUNING_INSTANCE_CONFIGS: StaticSchema = (
+    16,
+    n0,
+    _HPTICy,
+    0,
+    (_me,),
+    ((HYPER_PARAMETER_TUNING_INSTANCE_CONFIG, 0),),
+)
+
+HYPER_PARAMETER_TUNING_RESOURCE_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _HPTRC,
+    0,
+    (_IT, _IC, _VSIGB, _VKKI, _ASll, _ICnst),
+    (
+        (lambda: schemas.TRAINING_INSTANCE_TYPE, 0),
+        (lambda: schemas.TRAINING_INSTANCE_COUNT, 0),
+        (lambda: schemas.OPTIONAL_VOLUME_SIZE_IN_GB, 0),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (HYPER_PARAMETER_TUNING_ALLOCATION_STRATEGY, 0),
+        (HYPER_PARAMETER_TUNING_INSTANCE_CONFIGS, 0),
+    ),
+)
+
+MAXIMUM_RETRY_ATTEMPTS: StaticSchema = (7, n0, _MRAa, 0)
+
+RETRY_STRATEGY: StaticSchema = (
+    18,
+    n0,
+    _RSet,
+    0,
+    (_MRAa,),
+    ((MAXIMUM_RETRY_ATTEMPTS, {_sO: None, _s: None}),),
+)
+
+HYPER_PARAMETER_TRAINING_JOB_DEFINITION: StaticSchema = (
+    18,
+    n0,
+    _HPTJD,
+    0,
+    (
+        _DNef,
+        _TOu,
+        _HPR,
+        _SHPt,
+        _ASl,
+        _RA,
+        _IDC,
+        _VCp,
+        _ODC,
+        _RCe,
+        _HPTRC,
+        _SCt,
+        _ENI,
+        _EICTE,
+        _EMST,
+        _CCh,
+        _RSet,
+        _En,
+    ),
+    (
+        (lambda: schemas.HYPER_PARAMETER_TRAINING_JOB_DEFINITION_NAME, 0),
+        (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_OBJECTIVE, 0),
+        (PARAMETER_RANGES, 0),
+        (lambda: schemas.HYPER_PARAMETERS, 0),
+        (HYPER_PARAMETER_ALGORITHM_SPECIFICATION, {_sO: None, _s: None}),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.INPUT_DATA_CONFIG, 0),
+        (lambda: schemas.VPC_CONFIG, 0),
+        (lambda: schemas.OUTPUT_DATA_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.RESOURCE_CONFIG, 0),
+        (HYPER_PARAMETER_TUNING_RESOURCE_CONFIG, 0),
+        (lambda: schemas.STOPPING_CONDITION, {_sO: None, _s: None}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.CHECKPOINT_CONFIG, 0),
+        (RETRY_STRATEGY, 0),
+        (HYPER_PARAMETER_TRAINING_JOB_ENVIRONMENT_MAP, 0),
+    ),
+)
 
 HYPER_PARAMETER_TRAINING_JOB_DEFINITIONS: StaticSchema = (
     16,
@@ -333,7 +649,7 @@ HYPER_PARAMETER_TRAINING_JOB_DEFINITIONS: StaticSchema = (
     _HPTJDy,
     0,
     (_me,),
-    ((lambda: schemas.HYPER_PARAMETER_TRAINING_JOB_DEFINITION, 0),),
+    ((HYPER_PARAMETER_TRAINING_JOB_DEFINITION, 0),),
 )
 
 PARENT_HYPER_PARAMETER_TUNING_JOB: StaticSchema = (
@@ -383,8 +699,8 @@ CREATE_HYPER_PARAMETER_TUNING_JOB_INPUT: StaticSchema = (
     (_HPTJN, _HPTJC, _TJD, _TJDra, _WSC, _Tag, _Au),
     (
         (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.HYPER_PARAMETER_TUNING_JOB_CONFIG, {_sO: None, _s: None}),
-        (lambda: schemas.HYPER_PARAMETER_TRAINING_JOB_DEFINITION, 0),
+        (HYPER_PARAMETER_TUNING_JOB_CONFIG, {_sO: None, _s: None}),
+        (HYPER_PARAMETER_TRAINING_JOB_DEFINITION, 0),
         (HYPER_PARAMETER_TRAINING_JOB_DEFINITIONS, 0),
         (HYPER_PARAMETER_TUNING_JOB_WARM_START_CONFIG, 0),
         (lambda: schemas.TAG_LIST, 0),
@@ -449,15 +765,6 @@ CREATE_IMAGE: StaticOperationSchema = (
     (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
 )
 
-SAGE_MAKER_IMAGE_VERSION_ALIASES: StaticSchema = (
-    16,
-    n0,
-    _SMIVAag,
-    0,
-    (_me,),
-    ((lambda: schemas.SAGE_MAKER_IMAGE_VERSION_ALIAS, 0),),
-)
-
 IMAGE_BASE_IMAGE: StaticSchema = (3, n0, _IBI, 0)
 
 HOROVOD: StaticSchema = (2, n0, _Hor, 0)
@@ -505,7 +812,7 @@ CREATE_IMAGE_VERSION_INPUT: StaticSchema = (
         (IMAGE_BASE_IMAGE, {_sO: None, _s: None}),
         (lambda: schemas.CLIENT_TOKEN, {_sO: None, _sT: None, _s: None}),
         (lambda: schemas.IMAGE_NAME, {_sO: None, _s: None}),
-        (SAGE_MAKER_IMAGE_VERSION_ALIASES, 0),
+        (lambda: schemas.SAGE_MAKER_IMAGE_VERSION_ALIASES, 0),
         (VENDOR_GUIDANCE, 0),
         (JOB_TYPE, 0),
         (ML_FRAMEWORK, 0),
@@ -627,7 +934,7 @@ INFERENCE_COMPONENT_SCHEDULING_CONFIG: StaticSchema = (
     n0,
     _ICSC,
     0,
-    (_PSla, _AZB),
+    (_PSlac, _AZB),
     (
         (INFERENCE_COMPONENT_PLACEMENT_STRATEGY, {_sO: None, _s: None}),
         (INFERENCE_COMPONENT_AVAILABILITY_ZONE_BALANCE, 0),
@@ -1044,330 +1351,6 @@ STAIRS: StaticSchema = (
     ((TRAFFIC_DURATION_IN_SECONDS, 0), (NUMBER_OF_STEPS, 0), (USERS_PER_STEP, 0)),
 )
 
-TRAFFIC_TYPE: StaticSchema = (
-    14,
-    n0,
-    _TTr,
-    0,
-    (_PHASES, _STAIRS),
-    ((-1, {_sV: _PHASES}), (-1, {_sV: _STAIRS})),
-)
-
-TRAFFIC_PATTERN: StaticSchema = (
-    18,
-    n0,
-    _TPr,
-    0,
-    (_TTr, _Pha, _Stai),
-    ((TRAFFIC_TYPE, 0), (PHASES, 0), (STAIRS, 0)),
-)
-
-RECOMMENDATION_JOB_VPC_SECURITY_GROUP_ID: StaticSchema = (3, n0, _RJVSGI, 0)
-
-RECOMMENDATION_JOB_VPC_SECURITY_GROUP_IDS: StaticSchema = (
-    16,
-    n0,
-    _RJVSGIe,
-    0,
-    (_me,),
-    ((RECOMMENDATION_JOB_VPC_SECURITY_GROUP_ID, 0),),
-)
-
-RECOMMENDATION_JOB_VPC_SUBNET_ID: StaticSchema = (3, n0, _RJVSI, 0)
-
-RECOMMENDATION_JOB_VPC_SUBNETS: StaticSchema = (
-    16,
-    n0,
-    _RJVS,
-    0,
-    (_me,),
-    ((RECOMMENDATION_JOB_VPC_SUBNET_ID, 0),),
-)
-
-RECOMMENDATION_JOB_VPC_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RJVC,
-    0,
-    (_SGIe, _Sub),
-    (
-        (RECOMMENDATION_JOB_VPC_SECURITY_GROUP_IDS, {_sO: None, _s: None}),
-        (RECOMMENDATION_JOB_VPC_SUBNETS, {_sO: None, _s: None}),
-    ),
-)
-
-RECOMMENDATION_JOB_INPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RJIC,
-    0,
-    (_MPVA, _MNod, _JDIS, _TPr, _RLeso, _ECnd, _VKKI, _CCo, _Endp, _VCp),
-    (
-        (lambda: schemas.MODEL_PACKAGE_ARN, 0),
-        (lambda: schemas.MODEL_NAME, 0),
-        (JOB_DURATION_IN_SECONDS, 0),
-        (TRAFFIC_PATTERN, 0),
-        (RECOMMENDATION_JOB_RESOURCE_LIMIT, 0),
-        (ENDPOINT_INPUT_CONFIGURATIONS, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (RECOMMENDATION_JOB_CONTAINER_CONFIG, 0),
-        (ENDPOINTS, 0),
-        (RECOMMENDATION_JOB_VPC_CONFIG, 0),
-    ),
-)
-
-RECOMMENDATION_JOB_DESCRIPTION: StaticSchema = (3, n0, _RJD, 0)
-
-RECOMMENDATION_JOB_NAME: StaticSchema = (3, n0, _RJN, 0)
-
-RECOMMENDATION_JOB_TYPE: StaticSchema = (
-    14,
-    n0,
-    _RJT,
-    0,
-    (_DEFAULT, _ADVANCED),
-    ((-1, {_sV: _Def}), (-1, {_sV: _Adva})),
-)
-
-RECOMMENDATION_JOB_COMPILED_OUTPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RJCOC,
-    0,
-    (_SOU,),
-    ((lambda: schemas.S3_URI, 0),),
-)
-
-RECOMMENDATION_JOB_OUTPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RJOC,
-    0,
-    (_KKI, _COCom),
-    ((lambda: schemas.KMS_KEY_ID, 0), (RECOMMENDATION_JOB_COMPILED_OUTPUT_CONFIG, 0)),
-)
-
-FLAT_INVOCATIONS: StaticSchema = (
-    14,
-    n0,
-    _FI,
-    0,
-    (_CONTINUE, _STOP),
-    ((-1, {_sV: _Contin}), (-1, {_sV: _Stop_})),
-)
-
-MODEL_LATENCY_THRESHOLD: StaticSchema = (
-    18,
-    n0,
-    _MLT,
-    0,
-    (_Perce, _VIM),
-    ((lambda: schemas.STRING64, 0), (lambda: schemas.INTEGER, 0)),
-)
-
-MODEL_LATENCY_THRESHOLDS: StaticSchema = (
-    16,
-    n0,
-    _MLTo,
-    0,
-    (_me,),
-    ((MODEL_LATENCY_THRESHOLD, 0),),
-)
-
-RECOMMENDATION_JOB_STOPPING_CONDITIONS: StaticSchema = (
-    18,
-    n0,
-    _RJSC,
-    0,
-    (_MIax, _MLTo, _FI),
-    (
-        (lambda: schemas.INTEGER, 0),
-        (MODEL_LATENCY_THRESHOLDS, 0),
-        (FLAT_INVOCATIONS, 0),
-    ),
-)
-
-CREATE_INFERENCE_RECOMMENDATIONS_JOB_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CIRJI,
-    {_sSI: _cCIRJR, _sm: None},
-    (_JNo, _JTo, _RA, _ICnp, _JDo, _SCto, _OCu, _Tag),
-    (
-        (RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
-        (RECOMMENDATION_JOB_TYPE, {_sO: None, _s: None}),
-        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (RECOMMENDATION_JOB_INPUT_CONFIG, {_sO: None, _s: None}),
-        (RECOMMENDATION_JOB_DESCRIPTION, 0),
-        (RECOMMENDATION_JOB_STOPPING_CONDITIONS, 0),
-        (RECOMMENDATION_JOB_OUTPUT_CONFIG, 0),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-CREATE_INFERENCE_RECOMMENDATIONS_JOB_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CIRJO,
-    {_sSI: _cCIRJRo, _smi: None},
-    (_JA,),
-    ((lambda: RECOMMENDATION_JOB_ARN, {_sO: None, _s: None}),),
-)
-
-CREATE_INFERENCE_RECOMMENDATIONS_JOB: StaticOperationSchema = (
-    23,
-    n0,
-    _CIRJ,
-    0,
-    CREATE_INFERENCE_RECOMMENDATIONS_JOB_INPUT,
-    CREATE_INFERENCE_RECOMMENDATIONS_JOB_OUTPUT,
-    (lambda: schemas.RESOURCE_IN_USE, lambda: schemas.RESOURCE_LIMIT_EXCEEDED),
-)
-
-RECOMMENDATION_JOB_ARN: StaticSchema = (3, n0, _RJA, 0)
-
-INFERENCE_ROUTER_CLIENT_TOKEN: StaticSchema = (3, n0, _IRCT, 0)
-
-INFERENCE_ROUTER_NAME: StaticSchema = (3, n0, _IRN, 0)
-
-INFERENCE_ROUTER_MAX_TIME_IN_BACKLOG_SECONDS: StaticSchema = (7, n0, _IRMTIBS, 0)
-
-ROUTING_TARGET_ASYNC_INFERENCE_CLIENT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RTAICC,
-    0,
-    (_MTIBS,),
-    ((INFERENCE_ROUTER_MAX_TIME_IN_BACKLOG_SECONDS, 0),),
-)
-
-INFERENCE_ROUTER_SNS_TOPIC_ARN: StaticSchema = (3, n0, _IRSTA, 0)
-
-ROUTING_TARGET_ASYNC_INFERENCE_NOTIFICATION_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RTAINC,
-    0,
-    (_STu, _ETr),
-    ((INFERENCE_ROUTER_SNS_TOPIC_ARN, 0), (INFERENCE_ROUTER_SNS_TOPIC_ARN, 0)),
-)
-
-INFERENCE_ROUTER_S3_URI: StaticSchema = (3, n0, _IRSU, 0)
-
-ROUTING_TARGET_ASYNC_INFERENCE_OUTPUT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RTAIOC,
-    0,
-    (_SOP, _SFP, _KKI, _NC),
-    (
-        (INFERENCE_ROUTER_S3_URI, {_sO: None, _s: None}),
-        (INFERENCE_ROUTER_S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (ROUTING_TARGET_ASYNC_INFERENCE_NOTIFICATION_CONFIG, 0),
-    ),
-)
-
-ROUTING_TARGET_ASYNC_INFERENCE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _RTAIC,
-    0,
-    (_OCu, _CCl),
-    (
-        (ROUTING_TARGET_ASYNC_INFERENCE_OUTPUT_CONFIG, {_sO: None, _s: None}),
-        (ROUTING_TARGET_ASYNC_INFERENCE_CLIENT_CONFIG, 0),
-    ),
-)
-
-DESTINATION_RESOURCE_ARN: StaticSchema = (3, n0, _DRA, 0)
-
-ROUTING_STATUS: StaticSchema = (
-    14,
-    n0,
-    _RSout,
-    0,
-    (_ROUTABLE, _UNROUTABLE, _UNKNOWN),
-    ((-1, {_sV: _Routa}), (-1, {_sV: _Unr}), (-1, {_sV: _U})),
-)
-
-DESTINATION: StaticSchema = (
-    18,
-    n0,
-    _Dest,
-    0,
-    (_RAes, _RSout),
-    ((DESTINATION_RESOURCE_ARN, {_sO: None, _s: None}), (ROUTING_STATUS, 0)),
-)
-
-DESTINATION_LIST: StaticSchema = (16, n0, _DLe, 0, (_me,), ((DESTINATION, 0),))
-
-ROUTING_TARGET_NAME: StaticSchema = (3, n0, _RTN, 0)
-
-INFERENCE_ROUTER_ROUTING_PREFERENCE: StaticSchema = (
-    14,
-    n0,
-    _IRRP,
-    0,
-    (_LRF, _IPO),
-    ((-1, {_sV: _LRFo}), (-1, {_sV: _IPOn})),
-)
-
-ROUTING_TARGET: StaticSchema = (
-    18,
-    n0,
-    _RTo,
-    0,
-    (_Na, _Desti, _AIC, _RPo),
-    (
-        (ROUTING_TARGET_NAME, {_sO: None, _s: None}),
-        (DESTINATION_LIST, {_sO: None, _s: None}),
-        (ROUTING_TARGET_ASYNC_INFERENCE_CONFIG, 0),
-        (INFERENCE_ROUTER_ROUTING_PREFERENCE, 0),
-    ),
-)
-
-ROUTING_TARGET_LIST: StaticSchema = (16, n0, _RTL, 0, (_me,), ((ROUTING_TARGET, 0),))
-
-CREATE_INFERENCE_ROUTER_INPUT: StaticSchema = (
-    18,
-    n0,
-    _CIRI,
-    {_sm: None},
-    (_IRN, _RTou, _CTl, _Tag),
-    (
-        (INFERENCE_ROUTER_NAME, {_sO: None, _s: None}),
-        (ROUTING_TARGET_LIST, {_sO: None, _s: None}),
-        (INFERENCE_ROUTER_CLIENT_TOKEN, 2),
-        (lambda: schemas.TAG_LIST, 0),
-    ),
-)
-
-CREATE_INFERENCE_ROUTER_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _CIRO,
-    {_smi: None},
-    (_IRA,),
-    ((lambda: INFERENCE_ROUTER_ARN, {_sO: None, _s: None}),),
-)
-
-CREATE_INFERENCE_ROUTER: StaticOperationSchema = (
-    23,
-    n0,
-    _CIRr,
-    0,
-    CREATE_INFERENCE_ROUTER_INPUT,
-    CREATE_INFERENCE_ROUTER_OUTPUT,
-    (
-        lambda: schemas.CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_ALREADY_EXISTS,
-        lambda: schemas.RESOURCE_LIMIT_EXCEEDED,
-    ),
-)
-
-INFERENCE_ROUTER_ARN: StaticSchema = (3, n0, _IRA, 0)
-
 IMAGE_STATUS: StaticSchema = (
     14,
     n0,
@@ -1399,3 +1382,32 @@ INFERENCE_COMPONENT_STATUS: StaticSchema = (
         (-1, {_sV: _Del}),
     ),
 )
+
+INFERENCE_EXPERIMENT_STATUS: StaticSchema = (
+    14,
+    n0,
+    _IESn,
+    0,
+    (
+        _CREATING,
+        _CREATED,
+        _UPDATING,
+        _RUNNING,
+        _STARTING,
+        _STOPPING,
+        _COMPLETED,
+        _CANCELLED,
+    ),
+    (
+        (-1, {_sV: _Cr}),
+        (-1, {_sV: _Cre}),
+        (-1, {_sV: _Up}),
+        (-1, {_sV: _Ru}),
+        (-1, {_sV: _Star}),
+        (-1, {_sV: _Sto}),
+        (-1, {_sV: _Co}),
+        (-1, {_sV: _Can}),
+    ),
+)
+
+INFERENCE_EXPERIMENT_STATUS_REASON: StaticSchema = (3, n0, _IESR, 0)

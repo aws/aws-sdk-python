@@ -291,6 +291,14 @@ _Kia = "Kiara"
 _Leo = "Leo"
 _Nat = "Nate"
 _Tin = "Tina"
+_Ger = "Gergely"
+_Kie = "Kieran"
+_Lub = "Lubomir"
+_Mai = "Maitane"
+_Nic = "Nick"
+_Sad = "Sadie"
+_Sp = "Spencer"
+_Te = "Tereixa"
 _LN = "LanguageName"
 _VN = "VoiceName"
 _VO = "VoiceOrigin"
@@ -797,6 +805,14 @@ VOICE_ID: StaticSchema = (
         _Leo,
         _Nat,
         _Tin,
+        _Ger,
+        _Kie,
+        _Lub,
+        _Mai,
+        _Nic,
+        _Sad,
+        _Sp,
+        _Te,
     ),
     (
         (-1, {_sV: _Ad}),
@@ -915,6 +931,14 @@ VOICE_ID: StaticSchema = (
         (-1, {_sV: _Leo}),
         (-1, {_sV: _Nat}),
         (-1, {_sV: _Tin}),
+        (-1, {_sV: _Ger}),
+        (-1, {_sV: _Kie}),
+        (-1, {_sV: _Lub}),
+        (-1, {_sV: _Mai}),
+        (-1, {_sV: _Nic}),
+        (-1, {_sV: _Sad}),
+        (-1, {_sV: _Sp}),
+        (-1, {_sV: _Te}),
     ),
 )
 

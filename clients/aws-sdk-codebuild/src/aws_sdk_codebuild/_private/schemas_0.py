@@ -141,6 +141,11 @@ _BL___ = "BUILD_LAMBDA_8GB"
 _BL____ = "BUILD_LAMBDA_10GB"
 _ABC = "ATTRIBUTE_BASED_COMPUTE"
 _CIT = "CUSTOM_INSTANCE_TYPE"
+_BMB = "BUILD_MICROVM_BASE_512MB"
+_BMB_ = "BUILD_MICROVM_BASE_1GB"
+_BMB__ = "BUILD_MICROVM_BASE_2GB"
+_BMB___ = "BUILD_MICROVM_BASE_4GB"
+_BMB____ = "BUILD_MICROVM_BASE_8GB"
 _SGI = "SecurityGroupIds"
 _DSS = "DockerServerStatus"
 _st = "status"
@@ -180,6 +185,7 @@ _LE = "LINUX_EC2"
 _AE = "ARM_EC2"
 _WE = "WINDOWS_EC2"
 _MA = "MAC_ARM"
+_ALM = "ARM_LAMBDA_MICROVM"
 _PE = "ProjectEnvironment"
 _im = "image"
 _cC = "computeConfiguration"
@@ -301,17 +307,6 @@ _sLA = "s3LogsArn"
 _NI = "NetworkInterface"
 _sIu = "subnetId"
 _nII = "networkInterfaceId"
-_BPT = "BuildPhaseType"
-_QUEUED = "QUEUED"
-_PROVISIONING = "PROVISIONING"
-_DS_ = "DOWNLOAD_SOURCE"
-_INSTALL = "INSTALL"
-_PB = "PRE_BUILD"
-_BUILD = "BUILD"
-_PB_ = "POST_BUILD"
-_UA = "UPLOAD_ARTIFACTS"
-_FINALIZING = "FINALIZING"
-_COMPLETED = "COMPLETED"
 _BGBO = "BatchGetBuildsOutput"
 _bu = "builds"
 _bNF = "buildsNotFound"
@@ -679,7 +674,25 @@ COMPUTE_TYPE: StaticSchema = (
     n0,
     _CTo,
     0,
-    (_BGS, _BGM, _BGL, _BGX, _BG_, _BL, _BL_, _BL__, _BL___, _BL____, _ABC, _CIT),
+    (
+        _BGS,
+        _BGM,
+        _BGL,
+        _BGX,
+        _BG_,
+        _BL,
+        _BL_,
+        _BL__,
+        _BL___,
+        _BL____,
+        _ABC,
+        _CIT,
+        _BMB,
+        _BMB_,
+        _BMB__,
+        _BMB___,
+        _BMB____,
+    ),
     (
         (-1, {_sV: _BGS}),
         (-1, {_sV: _BGM}),
@@ -693,6 +706,11 @@ COMPUTE_TYPE: StaticSchema = (
         (-1, {_sV: _BL____}),
         (-1, {_sV: _ABC}),
         (-1, {_sV: _CIT}),
+        (-1, {_sV: _BMB}),
+        (-1, {_sV: _BMB_}),
+        (-1, {_sV: _BMB__}),
+        (-1, {_sV: _BMB___}),
+        (-1, {_sV: _BMB____}),
     ),
 )
 
@@ -779,7 +797,7 @@ ENVIRONMENT_TYPE: StaticSchema = (
     n0,
     _ET,
     0,
-    (_WC, _LC, _LGC, _AC, _WSC, _WSC_, _LLC, _ALC, _LE, _AE, _WE, _MA),
+    (_WC, _LC, _LGC, _AC, _WSC, _WSC_, _LLC, _ALC, _LE, _AE, _WE, _MA, _ALM),
     (
         (-1, {_sV: _WC}),
         (-1, {_sV: _LC}),
@@ -793,6 +811,7 @@ ENVIRONMENT_TYPE: StaticSchema = (
         (-1, {_sV: _AE}),
         (-1, {_sV: _WE}),
         (-1, {_sV: _MA}),
+        (-1, {_sV: _ALM}),
     ),
 )
 
@@ -1178,39 +1197,6 @@ NETWORK_INTERFACE: StaticSchema = (
     0,
     (_sIu, _nII),
     ((NON_EMPTY_STRING, 0), (NON_EMPTY_STRING, 0)),
-)
-
-BUILD_PHASE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _BPT,
-    0,
-    (
-        _SUBMITTED,
-        _QUEUED,
-        _PROVISIONING,
-        _DS_,
-        _INSTALL,
-        _PB,
-        _BUILD,
-        _PB_,
-        _UA,
-        _FINALIZING,
-        _COMPLETED,
-    ),
-    (
-        (-1, {_sV: _SUBMITTED}),
-        (-1, {_sV: _QUEUED}),
-        (-1, {_sV: _PROVISIONING}),
-        (-1, {_sV: _DS_}),
-        (-1, {_sV: _INSTALL}),
-        (-1, {_sV: _PB}),
-        (-1, {_sV: _BUILD}),
-        (-1, {_sV: _PB_}),
-        (-1, {_sV: _UA}),
-        (-1, {_sV: _FINALIZING}),
-        (-1, {_sV: _COMPLETED}),
-    ),
 )
 
 SENSITIVE_NON_EMPTY_STRING: StaticSchema = (3, n0, _SNES, 4)

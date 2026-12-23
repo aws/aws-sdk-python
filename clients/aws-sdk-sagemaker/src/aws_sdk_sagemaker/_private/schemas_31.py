@@ -7,10 +7,10 @@ from . import schemas
 
 n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
-_T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _me = "member"
+_RA = "RoleArn"
 _S = "Status"
 _SU = "SourceUri"
 _ST = "SourceType"
@@ -27,6 +27,7 @@ _SAo = "SourceArn"
 _DA = "DestinationArn"
 _ATs = "AssociationType"
 _smi = "smithy.api#output"
+_FR = "FailureReason"
 _DAa = "DatasetArn"
 _ECA = "EvalCriteriaArn"
 _CN = "CriterionName"
@@ -42,13 +43,16 @@ _IGN = "InstanceGroupName"
 _CA = "ClusterArn"
 _Na = "Name"
 _Ar = "Arn"
+_Tag = "Tags"
 _Ve = "Version"
+_ETn = "EndTime"
+_Fil = "Filters"
 _AIWC = "AIWorkloadConfigs"
 _NAME = "NAME"
 _CT__ = "CREATION_TIME"
-_MN = "MetricName"
+_MNe = "MetricName"
 _ASL = "AlgorithmSummaryList"
-_TPA = "TrainingPlanArn"
+_ACLA = "AnnotationConsolidationLambdaArn"
 _ATr = "ArtifactType"
 _ASrti = "ArtifactSummaries"
 _DT = "DestinationType"
@@ -67,20 +71,77 @@ _RT = "ResourceType"
 _CRSap = "CapacityReservationSummaries"
 _OI = "OperationId"
 _CNSl = "ClusterNodeSummaries"
-_COSlu = "ClusterOperationSummaries"
-_CSlust = "ClusterSummaries"
 _IN = "ImageName"
-_CRSL = "CodeRepositorySummaryList"
-_CJSom = "CompilationJobSummaries"
 _ENx = "ExtensionName"
+_ICnp = "InputConfig"
 _NCa = "NameContains"
+_WA = "WorkteamArn"
 _MRa = "MaxResults"
 _NTe = "NextToken"
 _SMIVAag = "SageMakerImageVersionAliases"
+_JNo = "JobName"
+_JA = "JobArn"
+_IRN = "InferenceRouterName"
+_IRA = "InferenceRouterArn"
+_JC = "JobCategory"
+_JCD = "JobConfigDocument"
+_JCSV = "JobConfigSchemaVersion"
+_NOHWPDO = "NumberOfHumanWorkersPerDataObject"
+_PHTLA = "PreHumanTaskLambdaArn"
+_LJN = "LabelingJobName"
+_LJA = "LabelingJobArn"
+_CAFO = "CrossAccountFilterOption"
+_SA__ = "SAME_ACCOUNT"
+_SAam = "SameAccount"
+_CA_ = "CROSS_ACCOUNT"
+_CAro = "CrossAccount"
 _Alia = "Alias"
 _LGAi = "LineageGroupArn"
 _Art = "Artifact"
+_IETn = "InvocationEndTime"
+_IST = "InvocationStartTime"
+_MCodel = "ModelConfiguration"
+_ECndp = "EndpointConfiguration"
+_JSob = "JobStatus"
+_JSS = "JobSecondaryStatus"
+_SSe = "SecondaryStatus"
+_SST = "SecondaryStatusTransitions"
+_JRC = "JobReferenceCode"
+_LCab = "LabelCounters"
+_HL = "HumanLabeled"
+_LJO = "LabelingJobOutput"
+_LJS = "LabelingJobStatus"
 _LGN = "LineageGroupName"
+_Ind = "Index"
+_Jo = "Job"
+_RFR = "RecommendationFailureReason"
+_RJIB = "RecommendationJobInferenceBenchmark"
+_EMndp = "EndpointMetrics"
+_RST = "RecommendationStepType"
+_BENCHMARK = "BENCHMARK"
+_IRJS = "InferenceRecommendationsJobStep"
+_STte = "StepType"
+_IB = "InferenceBenchmark"
+_IRJSn = "InferenceRecommendationsJobSteps"
+_IRSnf = "InferenceRouterSummary"
+_IRSL = "InferenceRouterSummaryList"
+_String____ = "String12800"
+_ICt = "IterationContext"
+_PSN = "ParentStepName"
+_It = "Item"
+_JCSVS = "JobConfigSchemaVersionSummary"
+_JCSo = "JobConfigSchemas"
+_JRCC = "JobReferenceCodeContains"
+_JSM = "JobStepMetadata"
+_JSobu = "JobSummary"
+_JSobum = "JobSummaries"
+_LCFW = "LabelCountersForWorkteam"
+_PH = "PendingHuman"
+_To = "Total"
+_LJFWS = "LabelingJobForWorkteamSummary"
+_WRAI = "WorkRequesterAccountId"
+_LJFWSL = "LabelingJobForWorkteamSummaryList"
+_LJSa = "LabelingJobSummary"
 _LJSL = "LabelingJobSummaryList"
 _LSM = "LambdaStepMetadata"
 _LCER = "LeaderboardCandidateEvaluationResult"
@@ -101,7 +162,7 @@ _MSap = "MapString2048"
 _LMi = "LineageMetadata"
 _AAct = "ActionArns"
 _AArt = "ArtifactArns"
-_CAonte = "ContextArns"
+_CAontex = "ContextArns"
 _Ass = "Associations"
 _LTi = "LineageType"
 _TC_ = "TRIAL_COMPONENT"
@@ -194,7 +255,6 @@ _cLAMLJRo = "com.amazonaws.sagemaker#ListAutoMLJobsResponse"
 _LAMLJ = "ListAutoMLJobs"
 _LCIi = "ListCandidatesInput"
 _cLCR = "com.amazonaws.sagemaker#ListCandidatesRequest"
-_Filte = "Filters"
 _SMo = "SortMetric"
 _LCO = "ListCandidatesOutput"
 _cLCRo = "com.amazonaws.sagemaker#ListCandidatesResponse"
@@ -239,32 +299,233 @@ _INLI = "IncludeNodeLogicalIds"
 _LCNO = "ListClusterNodesOutput"
 _cLCNRo = "com.amazonaws.sagemaker#ListClusterNodesResponse"
 _LCNis = "ListClusterNodes"
-_LCOI = "ListClusterOperationsInput"
-_cLCOR = "com.amazonaws.sagemaker#ListClusterOperationsRequest"
-_LCOO = "ListClusterOperationsOutput"
-_cLCORo = "com.amazonaws.sagemaker#ListClusterOperationsResponse"
-_LCOi = "ListClusterOperations"
-_LCIis = "ListClustersInput"
-_cLCRom = "com.amazonaws.sagemaker#ListClustersRequest"
-_LCOis = "ListClustersOutput"
-_cLCRoma = "com.amazonaws.sagemaker#ListClustersResponse"
-_LCis = "ListClusters"
-_SCSCB = "SortClusterSchedulerConfigBy"
-_LCSCI = "ListClusterSchedulerConfigsInput"
-_cLCSCR = "com.amazonaws.sagemaker#ListClusterSchedulerConfigsRequest"
-_LCSCO = "ListClusterSchedulerConfigsOutput"
-_cLCSCRo = "com.amazonaws.sagemaker#ListClusterSchedulerConfigsResponse"
-_CSCSlu = "ClusterSchedulerConfigSummaries"
-_LCSC = "ListClusterSchedulerConfigs"
-_LCRIi = "ListCodeRepositoriesInput"
-_LCROi = "ListCodeRepositoriesOutput"
-_LCRi = "ListCodeRepositories"
-_LCJSB = "ListCompilationJobsSortBy"
-_LCJI = "ListCompilationJobsInput"
-_cLCJR = "com.amazonaws.sagemaker#ListCompilationJobsRequest"
-_LCJO = "ListCompilationJobsOutput"
-_cLCJRo = "com.amazonaws.sagemaker#ListCompilationJobsResponse"
-_LCJ = "ListCompilationJobs"
+
+CROSS_ACCOUNT_FILTER_OPTION: StaticSchema = (
+    14,
+    n0,
+    _CAFO,
+    0,
+    (_SA__, _CA_),
+    ((-1, {_sV: _SAam}), (-1, {_sV: _CAro})),
+)
+
+RECOMMENDATION_FAILURE_REASON: StaticSchema = (3, n0, _RFR, 0)
+
+RECOMMENDATION_JOB_INFERENCE_BENCHMARK: StaticSchema = (
+    18,
+    n0,
+    _RJIB,
+    0,
+    (_Met, _EMndp, _ECndp, _MCodel, _FR, _IETn, _IST),
+    (
+        (lambda: schemas.RECOMMENDATION_METRICS, 0),
+        (lambda: schemas.INFERENCE_METRICS, 0),
+        (lambda: schemas.ENDPOINT_OUTPUT_CONFIGURATION, 0),
+        (lambda: schemas.MODEL_CONFIGURATION, {_sO: None, _s: None}),
+        (RECOMMENDATION_FAILURE_REASON, 0),
+        (lambda: schemas.INVOCATION_END_TIME, 0),
+        (lambda: schemas.INVOCATION_START_TIME, 0),
+    ),
+)
+
+RECOMMENDATION_STEP_TYPE: StaticSchema = (
+    14,
+    n0,
+    _RST,
+    0,
+    (_BENCHMARK,),
+    ((-1, {_sV: _BENCHMARK}),),
+)
+
+INFERENCE_RECOMMENDATIONS_JOB_STEP: StaticSchema = (
+    18,
+    n0,
+    _IRJS,
+    0,
+    (_STte, _JNo, _S, _IB),
+    (
+        (RECOMMENDATION_STEP_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.RECOMMENDATION_JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.RECOMMENDATION_JOB_STATUS, {_sO: None, _s: None}),
+        (RECOMMENDATION_JOB_INFERENCE_BENCHMARK, 0),
+    ),
+)
+
+INFERENCE_RECOMMENDATIONS_JOB_STEPS: StaticSchema = (
+    16,
+    n0,
+    _IRJSn,
+    0,
+    (_me,),
+    ((INFERENCE_RECOMMENDATIONS_JOB_STEP, 0),),
+)
+
+INFERENCE_ROUTER_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _IRSnf,
+    0,
+    (_IRN, _IRA, _CT, _LMT),
+    (
+        (lambda: schemas.INFERENCE_ROUTER_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.INFERENCE_ROUTER_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+    ),
+)
+
+INFERENCE_ROUTER_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _IRSL,
+    0,
+    (_me,),
+    ((INFERENCE_ROUTER_SUMMARY, 0),),
+)
+
+STRING12800: StaticSchema = (3, n0, _String____, 0)
+
+ITERATION_CONTEXT: StaticSchema = (
+    18,
+    n0,
+    _ICt,
+    0,
+    (_PSN, _Ind, _It),
+    ((lambda: schemas.STRING256, 0), (lambda: schemas.INTEGER, 0), (STRING12800, 0)),
+)
+
+JOB: StaticSchema = (
+    18,
+    n0,
+    _Jo,
+    0,
+    (_JNo, _JA, _RA, _JC, _JCSV, _JCD, _CT, _LMT, _ETn, _JSob, _SSe, _SST, _FR, _Tag),
+    (
+        (lambda: schemas.JOB_NAME, 0),
+        (lambda: schemas.JOB_ARN, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.JOB_CATEGORY, 0),
+        (lambda: schemas.JOB_SCHEMA_VERSION, 0),
+        (lambda: schemas.JOB_CONFIG_DOCUMENT, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.JOB_STATUS, 0),
+        (lambda: schemas.JOB_SECONDARY_STATUS, 0),
+        (lambda: schemas.JOB_SECONDARY_STATUS_TRANSITIONS, 0),
+        (lambda: schemas.FAILURE_REASON, 0),
+        (lambda: schemas.TAG_LIST, 0),
+    ),
+)
+
+JOB_CONFIG_SCHEMA_VERSION_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _JCSVS,
+    0,
+    (_JCSV,),
+    ((lambda: schemas.JOB_SCHEMA_VERSION, {_sO: None, _s: None}),),
+)
+
+JOB_CONFIG_SCHEMAS: StaticSchema = (
+    16,
+    n0,
+    _JCSo,
+    0,
+    (_me,),
+    ((JOB_CONFIG_SCHEMA_VERSION_SUMMARY, 0),),
+)
+
+JOB_REFERENCE_CODE_CONTAINS: StaticSchema = (3, n0, _JRCC, 0)
+
+JOB_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _JSM,
+    0,
+    (_Ar,),
+    ((lambda: schemas.STRING1024, 0),),
+)
+
+JOB_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _JSobu,
+    0,
+    (_JA, _JNo, _JC, _JSob, _JSS, _CT, _LMT, _ETn),
+    (
+        (lambda: schemas.JOB_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.JOB_CATEGORY, {_sO: None, _s: None}),
+        (lambda: schemas.JOB_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.JOB_SECONDARY_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+JOB_SUMMARIES: StaticSchema = (16, n0, _JSobum, 0, (_me,), ((JOB_SUMMARY, 0),))
+
+LABEL_COUNTERS_FOR_WORKTEAM: StaticSchema = (
+    18,
+    n0,
+    _LCFW,
+    0,
+    (_HL, _PH, _To),
+    (
+        (lambda: schemas.LABEL_COUNTER, 0),
+        (lambda: schemas.LABEL_COUNTER, 0),
+        (lambda: schemas.LABEL_COUNTER, 0),
+    ),
+)
+
+LABELING_JOB_FOR_WORKTEAM_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _LJFWS,
+    0,
+    (_LJN, _JRC, _WRAI, _CT, _LCab, _NOHWPDO),
+    (
+        (lambda: schemas.LABELING_JOB_NAME, 0),
+        (lambda: schemas.JOB_REFERENCE_CODE, {_sO: None, _s: None}),
+        (lambda: schemas.ACCOUNT_ID, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (LABEL_COUNTERS_FOR_WORKTEAM, 0),
+        (lambda: schemas.NUMBER_OF_HUMAN_WORKERS_PER_DATA_OBJECT, 0),
+    ),
+)
+
+LABELING_JOB_FOR_WORKTEAM_SUMMARY_LIST: StaticSchema = (
+    16,
+    n0,
+    _LJFWSL,
+    0,
+    (_me,),
+    ((LABELING_JOB_FOR_WORKTEAM_SUMMARY, 0),),
+)
+
+LABELING_JOB_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _LJSa,
+    0,
+    (_LJN, _LJA, _CT, _LMT, _LJS, _LCab, _WA, _PHTLA, _ACLA, _FR, _LJO, _ICnp),
+    (
+        (lambda: schemas.LABELING_JOB_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.LABELING_JOB_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.LABELING_JOB_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.LABEL_COUNTERS, {_sO: None, _s: None}),
+        (lambda: schemas.WORKTEAM_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.LAMBDA_FUNCTION_ARN, 0),
+        (lambda: schemas.LAMBDA_FUNCTION_ARN, 0),
+        (lambda: schemas.FAILURE_REASON, 0),
+        (lambda: schemas.LABELING_JOB_OUTPUT, 0),
+        (lambda: schemas.LABELING_JOB_INPUT_CONFIG, 0),
+    ),
+)
 
 LABELING_JOB_SUMMARY_LIST: StaticSchema = (
     16,
@@ -272,7 +533,7 @@ LABELING_JOB_SUMMARY_LIST: StaticSchema = (
     _LJSL,
     0,
     (_me,),
-    ((lambda: schemas.LABELING_JOB_SUMMARY, 0),),
+    ((LABELING_JOB_SUMMARY, 0),),
 )
 
 LAMBDA_STEP_METADATA: StaticSchema = (
@@ -359,7 +620,7 @@ LEADERBOARD_SORT_METRIC: StaticSchema = (
     n0,
     _LSMe,
     0,
-    (_CN, _MN),
+    (_CN, _MNe),
     (
         (lambda: schemas.LEADERBOARD_CRITERION_NAME, {_sO: None, _s: None}),
         (lambda: schemas.LEADERBOARD_METRIC_NAME, {_sO: None, _s: None}),
@@ -436,7 +697,7 @@ LINEAGE_METADATA: StaticSchema = (
     n0,
     _LMi,
     0,
-    (_AAct, _AArt, _CAonte, _Ass),
+    (_AAct, _AArt, _CAontex, _Ass),
     (
         (MAP_STRING2048, 0),
         (MAP_STRING2048, 0),
@@ -948,7 +1209,7 @@ LIST_CANDIDATES_INPUT: StaticSchema = (
     n0,
     _LCIi,
     {_sSI: _cLCR, _sm: None},
-    (_LA, _Filte, _SBo, _SMo, _SOo, _MRa, _NTe),
+    (_LA, _Fil, _SBo, _SMo, _SOo, _MRa, _NTe),
     (
         (lambda: schemas.LEADERBOARD_ARN, {_sO: None, _s: None}),
         (LEADERBOARD_CANDIDATE_FILTERS, 0),
@@ -1023,7 +1284,7 @@ LIST_CAPACITY_RESERVATIONS_INPUT: StaticSchema = (
     n0,
     _LCRI,
     {_sSI: _cLCRR, _sm: None},
-    (_MRa, _NTe, _Filte),
+    (_MRa, _NTe, _Fil),
     (
         (lambda: schemas.MAX_RESULTS, 0),
         (lambda: schemas.NEXT_TOKEN, 0),
@@ -1204,226 +1465,6 @@ LIST_CLUSTER_NODES: StaticOperationSchema = (
     LIST_CLUSTER_NODES_INPUT,
     LIST_CLUSTER_NODES_OUTPUT,
     (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-LIST_CLUSTER_OPERATIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCOI,
-    {_sSI: _cLCOR, _sm: None},
-    (_CNl, _S, _T, _CTA, _CTB, _SBo, _SOo, _MRa, _NTe),
-    (
-        (lambda: schemas.CLUSTER_NAME_OR_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.CLUSTER_OPERATION_STATUS, 0),
-        (lambda: schemas.CLUSTER_OPERATION_TYPE, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.CLUSTER_OPERATION_SORT_BY, 0),
-        (SORT_ORDER, 0),
-        (lambda: schemas.CLUSTER_OPERATION_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_CLUSTER_OPERATIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCOO,
-    {_sSI: _cLCORo, _smi: None},
-    (_NTe, _COSlu),
-    ((lambda: schemas.NEXT_TOKEN, 0), (lambda: schemas.CLUSTER_OPERATION_SUMMARIES, 0)),
-)
-
-LIST_CLUSTER_OPERATIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _LCOi,
-    0,
-    LIST_CLUSTER_OPERATIONS_INPUT,
-    LIST_CLUSTER_OPERATIONS_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-LIST_CLUSTERS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCIis,
-    {_sSI: _cLCRom, _sm: None},
-    (_CTA, _CTB, _MRa, _NCa, _NTe, _SBo, _SOo, _TPA),
-    (
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-        (NAME_CONTAINS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.CLUSTER_SORT_BY, 0),
-        (SORT_ORDER, 0),
-        (lambda: schemas.TRAINING_PLAN_ARN, 0),
-    ),
-)
-
-LIST_CLUSTERS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCOis,
-    {_sSI: _cLCRoma, _smi: None},
-    (_NTe, _CSlust),
-    (
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.CLUSTER_SUMMARIES, {_sO: None, _s: None}),
-    ),
-)
-
-LIST_CLUSTERS: StaticOperationSchema = (
-    23,
-    n0,
-    _LCis,
-    0,
-    LIST_CLUSTERS_INPUT,
-    LIST_CLUSTERS_OUTPUT,
-    (),
-)
-
-SORT_CLUSTER_SCHEDULER_CONFIG_BY: StaticSchema = (
-    14,
-    n0,
-    _SCSCB,
-    0,
-    (_NAME, _CT__, _STATUS),
-    ((-1, {_sV: _Na}), (-1, {_sV: _CT}), (-1, {_sV: _S})),
-)
-
-LIST_CLUSTER_SCHEDULER_CONFIGS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCSCI,
-    {_sSI: _cLCSCR, _sm: None},
-    (_CAreated, _CBr, _NCa, _CA, _S, _SBo, _SOo, _NTe, _MRa),
-    (
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.ENTITY_NAME, 0),
-        (lambda: schemas.CLUSTER_ARN, 0),
-        (lambda: schemas.SCHEDULER_RESOURCE_STATUS, 0),
-        (SORT_CLUSTER_SCHEDULER_CONFIG_BY, 0),
-        (SORT_ORDER, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-    ),
-)
-
-LIST_CLUSTER_SCHEDULER_CONFIGS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCSCO,
-    {_sSI: _cLCSCRo, _smi: None},
-    (_CSCSlu, _NTe),
-    (
-        (lambda: schemas.CLUSTER_SCHEDULER_CONFIG_SUMMARY_LIST, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_CLUSTER_SCHEDULER_CONFIGS: StaticOperationSchema = (
-    23,
-    n0,
-    _LCSC,
-    0,
-    LIST_CLUSTER_SCHEDULER_CONFIGS_INPUT,
-    LIST_CLUSTER_SCHEDULER_CONFIGS_OUTPUT,
-    (),
-)
-
-LIST_CODE_REPOSITORIES_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCRIi,
-    {_sm: None},
-    (_CTA, _CTB, _LMTA, _LMTB, _MRa, _NCa, _NTe, _SBo, _SOo),
-    (
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-        (lambda: schemas.CODE_REPOSITORY_NAME_CONTAINS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.CODE_REPOSITORY_SORT_BY, 0),
-        (lambda: schemas.CODE_REPOSITORY_SORT_ORDER, 0),
-    ),
-)
-
-LIST_CODE_REPOSITORIES_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCROi,
-    {_smi: None},
-    (_CRSL, _NTe),
-    (
-        (lambda: schemas.CODE_REPOSITORY_SUMMARY_LIST, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_CODE_REPOSITORIES: StaticOperationSchema = (
-    23,
-    n0,
-    _LCRi,
-    0,
-    LIST_CODE_REPOSITORIES_INPUT,
-    LIST_CODE_REPOSITORIES_OUTPUT,
-    (),
-)
-
-LIST_COMPILATION_JOBS_SORT_BY: StaticSchema = (
-    14,
-    n0,
-    _LCJSB,
-    0,
-    (_NAME, _CT__, _STATUS),
-    ((-1, {_sV: _Na}), (-1, {_sV: _CT}), (-1, {_sV: _S})),
-)
-
-LIST_COMPILATION_JOBS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LCJI,
-    {_sSI: _cLCJR, _sm: None},
-    (_NTe, _MRa, _CTA, _CTB, _LMTA, _LMTB, _NCa, _SEt, _SBo, _SOo),
-    (
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.LAST_MODIFIED_TIME, 0),
-        (lambda: schemas.LAST_MODIFIED_TIME, 0),
-        (NAME_CONTAINS, 0),
-        (lambda: schemas.COMPILATION_JOB_STATUS, 0),
-        (LIST_COMPILATION_JOBS_SORT_BY, 0),
-        (SORT_ORDER, 0),
-    ),
-)
-
-LIST_COMPILATION_JOBS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LCJO,
-    {_sSI: _cLCJRo, _smi: None},
-    (_CJSom, _NTe),
-    (
-        (lambda: schemas.COMPILATION_JOB_SUMMARIES, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_COMPILATION_JOBS: StaticOperationSchema = (
-    23,
-    n0,
-    _LCJ,
-    0,
-    LIST_COMPILATION_JOBS_INPUT,
-    LIST_COMPILATION_JOBS_OUTPUT,
-    (),
 )
 
 SORT_BY: StaticSchema = (

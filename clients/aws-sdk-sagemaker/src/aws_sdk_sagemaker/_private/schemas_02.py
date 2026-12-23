@@ -225,6 +225,8 @@ _mlgxlarge_______________ = "ml.g7.48xlarge"
 _IT = "InstanceType"
 _me = "member"
 _AE = "AcceptEula"
+_ENABLED = "ENABLED"
+_DISABLED = "DISABLED"
 _IP = "IN_PROGRESS"
 _IPn = "InProgress"
 _COMPLETED = "COMPLETED"
@@ -236,13 +238,12 @@ _Sto = "Stopping"
 _STOPPED = "STOPPED"
 _Stop = "Stopped"
 _CT = "CreationTime"
+_E = "Enabled"
+_D = "Disabled"
 _k = "key"
 _v = "value"
 _sm = "smithy.api#input"
 _smi = "smithy.api#output"
-_smit = "smithy.api#error"
-_c = "client"
-_Me = "Message"
 _K = "Key"
 _V = "Value"
 _Id = "Identifier"
@@ -423,6 +424,11 @@ _AIRCCPI = "AIRecommendationCopyCountPerInstance"
 _AIRIC = "AIRecommendationInstanceCount"
 _AIRIT = "AIRecommendationInstanceType"
 _AIRMCMRIM = "AIRecommendationMinCpuMemoryRequiredInMb"
+_AIRRS = "AIRecommendationRoutingStrategy"
+_LOR = "LEAST_OUTSTANDING_REQUESTS"
+_RANDOM = "RANDOM"
+_AIRRC = "AIRecommendationRoutingConfig"
+_RS = "RoutingStrategy"
 _AIRDSC = "AIRecommendationDeploymentS3Channel"
 _Uri = "Uri"
 _AIRDSCL = "AIRecommendationDeploymentS3ChannelList"
@@ -431,39 +437,28 @@ _IU = "ImageUri"
 _CCPI = "CopyCountPerInstance"
 _EVn = "EnvironmentVariables"
 _MCMRIM = "MinCpuMemoryRequiredInMb"
-_AIRPM = "AIRecommendationPerformanceMetric"
-_Metr = "Metric"
-_Sta = "Stat"
-_Un = "Unit"
-_EPL = "ExpectedPerformanceList"
-_AIRID = "AIRecommendationInstanceDetail"
-_AIRIDL = "AIRecommendationInstanceDetailList"
-_AIRMD = "AIRecommendationModelDetails"
-_ISN = "InferenceSpecificationName"
-_IDn = "InstanceDetails"
-_AIROCM = "AIRecommendationOptimizationConfigMap"
-_AIROT = "AIRecommendationOptimizationType"
-_SD = "SPECULATIVE_DECODING"
-_SDp = "SpeculativeDecoding"
-_KT = "KERNEL_TUNING"
-_KTe = "KernelTuning"
-_AIROD = "AIRecommendationOptimizationDetail"
-_OT = "OptimizationType"
-_OC = "OptimizationConfig"
-_AIRODL = "AIRecommendationOptimizationDetailList"
-_KKI = "KmsKeyId"
-_ADpp = "ApprovalDescription"
+_RC = "RoutingConfig"
+_AIRCV = "AIRecommendationCostValue"
+_AIRC = "AIRecommendationCurrency"
+_USD = "USD"
+_AIRPFF = "AIRecommendationPriceFilterField"
+_AIRPFV = "AIRecommendationPriceFilterValue"
+_AIRPF = "AIRecommendationPriceFilter"
+_Fie = "Field"
+_AIRPFL = "AIRecommendationPriceFilterList"
+_AIRPSC = "AIRecommendationPriceServiceCode"
+_AIRPS = "AIRecommendationPriceSource"
+_SC = "ServiceCode"
+_Fil = "Filters"
+_ACCn = "AnnotationConsolidationConfig"
+_ACLA = "AnnotationConsolidationLambdaArn"
 _TN = "TrialName"
-_DSU = "DestinationS3Uri"
-_LP = "LocalPath"
+_AMHEFS = "AutoMountHomeEFS"
+_DAD = "DEFAULT_AS_DOMAIN"
+_DADe = "DefaultAsDomain"
 _BMA = "BaseModelArn"
-_BDCC = "BatchDataCaptureConfig"
-_GII = "GenerateInferenceId"
-_ISn = "InferenceSpecification"
-_CFM = "CertifyForMarketplace"
-_CCh = "CheckpointConfig"
 _ENxp = "ExperimentName"
-_RAE = "ResourceAlreadyExists"
+_LJA = "LabelingJobArn"
 _MPGA = "ModelPackageGroupArn"
 _ECxp = "ExperimentConfig"
 _TCDN = "TrialComponentDisplayName"
@@ -613,6 +608,12 @@ TRANSFORM_INSTANCE_TYPE: StaticSchema = (
         _MG___________________,
         _MG_____________________,
         _MG______________________,
+        _MG__________________________________,
+        _MG___________________________________,
+        _MG____________________________________,
+        _MG_____________________________________,
+        _MG______________________________________,
+        _MG_______________________________________,
     ),
     (
         (-1, {_sV: _mlmxlarge__}),
@@ -731,6 +732,12 @@ TRANSFORM_INSTANCE_TYPE: StaticSchema = (
         (-1, {_sV: _mlgexlar}),
         (-1, {_sV: _mlgexlarge}),
         (-1, {_sV: _mlgexlarge_}),
+        (-1, {_sV: _mlgxlarge__________}),
+        (-1, {_sV: _mlgxlarge___________}),
+        (-1, {_sV: _mlgxlarge____________}),
+        (-1, {_sV: _mlgxlarge_____________}),
+        (-1, {_sV: _mlgxlarge______________}),
+        (-1, {_sV: _mlgxlarge_______________}),
     ),
 )
 
@@ -930,6 +937,8 @@ AI_BENCHMARK_ENDPOINT: StaticSchema = (
     ),
 )
 
+AI_BENCHMARK_JOB_ARN: StaticSchema = (3, n0, _AIBJA, 0)
+
 AI_BENCHMARK_JOB_STATUS: StaticSchema = (
     14,
     n0,
@@ -953,7 +962,7 @@ AI_BENCHMARK_JOB_SUMMARY: StaticSchema = (
     (_AIBJN, _AIBJA, _AIBJS, _CT, _ETn, _AIWCN),
     (
         (lambda: schemas.AI_ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.AI_BENCHMARK_JOB_ARN, {_sO: None, _s: None}),
+        (AI_BENCHMARK_JOB_ARN, {_sO: None, _s: None}),
         (AI_BENCHMARK_JOB_STATUS, {_sO: None, _s: None}),
         (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
         (lambda: schemas.TIMESTAMP, 0),
@@ -1284,6 +1293,24 @@ AI_RECOMMENDATION_INSTANCE_TYPE: StaticSchema = (
 
 AI_RECOMMENDATION_MIN_CPU_MEMORY_REQUIRED_IN_MB: StaticSchema = (7, n0, _AIRMCMRIM, 0)
 
+AI_RECOMMENDATION_ROUTING_STRATEGY: StaticSchema = (
+    14,
+    n0,
+    _AIRRS,
+    0,
+    (_LOR, _RANDOM),
+    ((-1, {_sV: _LOR}), (-1, {_sV: _RANDOM})),
+)
+
+AI_RECOMMENDATION_ROUTING_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _AIRRC,
+    0,
+    (_RS,),
+    ((AI_RECOMMENDATION_ROUTING_STRATEGY, {_sO: None, _s: None}),),
+)
+
 AI_RECOMMENDATION_DEPLOYMENT_S3_CHANNEL: StaticSchema = (
     18,
     n0,
@@ -1307,7 +1334,7 @@ AI_RECOMMENDATION_DEPLOYMENT_CONFIGURATION: StaticSchema = (
     n0,
     _AIRDC,
     0,
-    (_S_, _IU, _IT, _IC, _CCPI, _EVn, _MCMRIM),
+    (_S_, _IU, _IT, _IC, _CCPI, _EVn, _MCMRIM, _RC),
     (
         (AI_RECOMMENDATION_DEPLOYMENT_S3_CHANNEL_LIST, 0),
         (lambda: schemas.STRING, 0),
@@ -1316,165 +1343,83 @@ AI_RECOMMENDATION_DEPLOYMENT_CONFIGURATION: StaticSchema = (
         (AI_RECOMMENDATION_COPY_COUNT_PER_INSTANCE, 0),
         (lambda: schemas.ENVIRONMENT_MAP, 0),
         (AI_RECOMMENDATION_MIN_CPU_MEMORY_REQUIRED_IN_MB, 0),
+        (AI_RECOMMENDATION_ROUTING_CONFIG, 0),
     ),
 )
 
-AI_RECOMMENDATION_PERFORMANCE_METRIC: StaticSchema = (
-    18,
-    n0,
-    _AIRPM,
-    0,
-    (_Metr, _Sta, _V, _Un),
-    (
-        (lambda: schemas.STRING, {_sO: None, _s: None}),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, {_sO: None, _s: None}),
-        (lambda: schemas.STRING, 0),
-    ),
-)
+AI_RECOMMENDATION_COST_VALUE: StaticSchema = (10, n0, _AIRCV, 0)
 
-EXPECTED_PERFORMANCE_LIST: StaticSchema = (
-    16,
-    n0,
-    _EPL,
-    0,
-    (_me,),
-    ((AI_RECOMMENDATION_PERFORMANCE_METRIC, 0),),
-)
-
-AI_RECOMMENDATION_INSTANCE_DETAIL: StaticSchema = (
-    18,
-    n0,
-    _AIRID,
-    0,
-    (_IT, _IC, _CCPI),
-    (
-        (AI_RECOMMENDATION_INSTANCE_TYPE, 0),
-        (AI_RECOMMENDATION_INSTANCE_COUNT, 0),
-        (AI_RECOMMENDATION_COPY_COUNT_PER_INSTANCE, 0),
-    ),
-)
-
-AI_RECOMMENDATION_INSTANCE_DETAIL_LIST: StaticSchema = (
-    16,
-    n0,
-    _AIRIDL,
-    0,
-    (_me,),
-    ((AI_RECOMMENDATION_INSTANCE_DETAIL, 0),),
-)
-
-AI_RECOMMENDATION_MODEL_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _AIRMD,
-    0,
-    (_MPA, _ISN, _IDn),
-    (
-        (lambda: schemas.MODEL_PACKAGE_ARN, 0),
-        (AI_INFERENCE_SPECIFICATION_NAME, 0),
-        (AI_RECOMMENDATION_INSTANCE_DETAIL_LIST, 0),
-    ),
-)
-
-AI_RECOMMENDATION_OPTIMIZATION_CONFIG_MAP: StaticSchema = (
-    17,
-    n0,
-    _AIROCM,
-    0,
-    (_k, _v),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-AI_RECOMMENDATION_OPTIMIZATION_TYPE: StaticSchema = (
+AI_RECOMMENDATION_CURRENCY: StaticSchema = (
     14,
     n0,
-    _AIROT,
+    _AIRC,
     0,
-    (_SD, _KT),
-    ((-1, {_sV: _SDp}), (-1, {_sV: _KTe})),
+    (_USD,),
+    ((-1, {_sV: _USD}),),
 )
 
-AI_RECOMMENDATION_OPTIMIZATION_DETAIL: StaticSchema = (
+AI_RECOMMENDATION_PRICE_FILTER_FIELD: StaticSchema = (3, n0, _AIRPFF, 0)
+
+AI_RECOMMENDATION_PRICE_FILTER_VALUE: StaticSchema = (3, n0, _AIRPFV, 0)
+
+AI_RECOMMENDATION_PRICE_FILTER: StaticSchema = (
     18,
     n0,
-    _AIROD,
+    _AIRPF,
     0,
-    (_OT, _OC),
+    (_Fie, _V),
     (
-        (AI_RECOMMENDATION_OPTIMIZATION_TYPE, {_sO: None, _s: None}),
-        (AI_RECOMMENDATION_OPTIMIZATION_CONFIG_MAP, 0),
+        (AI_RECOMMENDATION_PRICE_FILTER_FIELD, {_sO: None, _s: None}),
+        (AI_RECOMMENDATION_PRICE_FILTER_VALUE, {_sO: None, _s: None}),
     ),
 )
 
-AI_RECOMMENDATION_OPTIMIZATION_DETAIL_LIST: StaticSchema = (
+AI_RECOMMENDATION_PRICE_FILTER_LIST: StaticSchema = (
     16,
     n0,
-    _AIRODL,
+    _AIRPFL,
     0,
     (_me,),
-    ((AI_RECOMMENDATION_OPTIMIZATION_DETAIL, 0),),
+    ((AI_RECOMMENDATION_PRICE_FILTER, 0),),
 )
 
-APPROVAL_DESCRIPTION: StaticSchema = (3, n0, _ADpp, 0)
+AI_RECOMMENDATION_PRICE_SERVICE_CODE: StaticSchema = (3, n0, _AIRPSC, 0)
+
+AI_RECOMMENDATION_PRICE_SOURCE: StaticSchema = (
+    18,
+    n0,
+    _AIRPS,
+    0,
+    (_SC, _Fil),
+    (
+        (AI_RECOMMENDATION_PRICE_SERVICE_CODE, {_sO: None, _s: None}),
+        (AI_RECOMMENDATION_PRICE_FILTER_LIST, {_sO: None, _s: None}),
+    ),
+)
+
+ANNOTATION_CONSOLIDATION_CONFIG: StaticSchema = (
+    18,
+    n0,
+    _ACCn,
+    0,
+    (_ACLA,),
+    ((lambda: schemas.LAMBDA_FUNCTION_ARN, {_sO: None, _s: None}),),
+)
+
+AUTO_MOUNT_HOME_EFS: StaticSchema = (
+    14,
+    n0,
+    _AMHEFS,
+    0,
+    (_ENABLED, _DISABLED, _DAD),
+    ((-1, {_sV: _E}), (-1, {_sV: _D}), (-1, {_sV: _DADe})),
+)
 
 BASE_MODEL_ARN: StaticSchema = (3, n0, _BMA, 0)
 
-BATCH_DATA_CAPTURE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _BDCC,
-    0,
-    (_DSU, _KKI, _GII),
-    (
-        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-INFERENCE_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _ISn,
-    0,
-    (_Con, _STIT, _SRIIT, _SCT, _SRMIMET),
-    (
-        (
-            lambda: schemas.MODEL_PACKAGE_CONTAINER_DEFINITION_LIST,
-            {_sO: None, _s: None},
-        ),
-        (TRANSFORM_INSTANCE_TYPES, 0),
-        (REALTIME_INFERENCE_INSTANCE_TYPES, 0),
-        (lambda: schemas.CONTENT_TYPES, 0),
-        (RESPONSE_MIME_TYPES, 0),
-    ),
-)
-
-CERTIFY_FOR_MARKETPLACE: StaticSchema = (2, n0, _CFM, 0)
-
-CHECKPOINT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _CCh,
-    0,
-    (_SUr, _LP),
-    (
-        (lambda: schemas.S3_URI, {_sO: None, _s: None}),
-        (lambda: schemas.DIRECTORY_PATH, 0),
-    ),
-)
-
 SECURITY_GROUP_IDS: StaticSchema = (16, n0, _SGIe, 0, (_me,), ((SECURITY_GROUP_ID, 0),))
 
-RESOURCE_ALREADY_EXISTS: StaticSchema = (
-    18,
-    n0,
-    _RAE,
-    {_smit: _c},
-    (_Me,),
-    ((lambda: schemas.FAILURE_REASON, 0),),
-)
+LABELING_JOB_ARN: StaticSchema = (3, n0, _LJA, 0)
 
 MODEL_PACKAGE_GROUP_ARN: StaticSchema = (3, n0, _MPGA, 0)
 

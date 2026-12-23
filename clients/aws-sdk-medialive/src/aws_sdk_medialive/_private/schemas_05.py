@@ -15,9 +15,9 @@ _de = "destination"
 _sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _NONE = "NONE"
-_UC = "USE_CONFIGURED"
 _DISABLED = "DISABLED"
 _ENABLED = "ENABLED"
+_HEV = "HEV1"
 _P = "Profile"
 _p = "profile"
 _NP = "NO_PASSTHROUGH"
@@ -67,14 +67,20 @@ _mSt = "m2tsSettings"
 _AOS = "ArchiveOutputSettings"
 _CSont = "ContainerSettings"
 _cSont = "containerSettings"
+_NM = "NameModifier"
+_nM = "nameModifier"
 _CIOS = "CmafIngestOutputSettings"
 _FCOS = "FrameCaptureOutputSettings"
+_HVC = "HVC1"
 _KB = "KlvBehavior"
 _kB = "klvBehavior"
 _HOS = "HlsOutputSettings"
+_HPT = "H265PackagingType"
+_hPT = "h265PackagingType"
 _MCROS = "MediaConnectRouterOutputSettings"
 _OMIT = "OMIT"
 _MPOS = "MediaPackageOutputSettings"
+_MSHPT = "MsSmoothH265PackagingType"
 _MSOS = "MsSmoothOutputSettings"
 _MMS = "MultiplexM2tsSettings"
 _MCSu = "MultiplexContainerSettings"
@@ -422,10 +428,27 @@ _MVGS = "MediapackageV2GroupSettings"
 _mVGS = "mediapackageV2GroupSettings"
 _SGAOTC = "SmoothGroupAudioOnlyTimecodeControl"
 _UCC = "USE_CONFIGURED_CLOCK"
-_SGCM = "SmoothGroupCertificateMode"
-_SGEIM = "SmoothGroupEventIdMode"
-_NEI = "NO_EVENT_ID"
-_UT = "USE_TIMESTAMP"
+
+MS_SMOOTH_H265_PACKAGING_TYPE: StaticSchema = (
+    14,
+    n0,
+    _MSHPT,
+    0,
+    (_HEV, _HVC),
+    ((-1, {_sV: _HEV}), (-1, {_sV: _HVC})),
+)
+
+MS_SMOOTH_OUTPUT_SETTINGS: StaticSchema = (
+    18,
+    n0,
+    _MSOS,
+    0,
+    (_HPT, _NM),
+    (
+        (MS_SMOOTH_H265_PACKAGING_TYPE, {_sN: _hPT}),
+        (lambda: schemas.STRING, {_sN: _nM}),
+    ),
+)
 
 MULTIPLEX_M2TS_SETTINGS: StaticSchema = (
     18,
@@ -590,7 +613,7 @@ OUTPUT_SETTINGS: StaticSchema = (
         (lambda: schemas.FRAME_CAPTURE_OUTPUT_SETTINGS, {_sN: _fCOS}),
         (lambda: schemas.HLS_OUTPUT_SETTINGS, {_sN: _hOS}),
         (lambda: schemas.MEDIA_PACKAGE_OUTPUT_SETTINGS, {_sN: _mPOS}),
-        (lambda: schemas.MS_SMOOTH_OUTPUT_SETTINGS, {_sN: _mSOS}),
+        (MS_SMOOTH_OUTPUT_SETTINGS, {_sN: _mSOS}),
         (MULTIPLEX_OUTPUT_SETTINGS, {_sN: _mOS}),
         (RTMP_OUTPUT_SETTINGS, {_sN: _rOS}),
         (UDP_OUTPUT_SETTINGS, {_sN: _uOS}),
@@ -1452,22 +1475,4 @@ SMOOTH_GROUP_AUDIO_ONLY_TIMECODE_CONTROL: StaticSchema = (
     0,
     (_PASSTHROUGH, _UCC),
     ((-1, {_sV: _PASSTHROUGH}), (-1, {_sV: _UCC})),
-)
-
-SMOOTH_GROUP_CERTIFICATE_MODE: StaticSchema = (
-    14,
-    n0,
-    _SGCM,
-    0,
-    (_SS_, _VA),
-    ((-1, {_sV: _SS_}), (-1, {_sV: _VA})),
-)
-
-SMOOTH_GROUP_EVENT_ID_MODE: StaticSchema = (
-    14,
-    n0,
-    _SGEIM,
-    0,
-    (_NEI, _UC, _UT),
-    ((-1, {_sV: _NEI}), (-1, {_sV: _UC}), (-1, {_sV: _UT})),
 )

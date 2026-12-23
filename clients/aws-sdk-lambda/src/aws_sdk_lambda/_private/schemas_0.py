@@ -75,6 +75,7 @@ _RFCILE = "ReservedFunctionConcurrentInvocationLimitExceeded"
 _RFIRLE = "ReservedFunctionInvocationRateLimitExceeded"
 _CRLE = "CallerRateLimitExceeded"
 _CSCLE = "ConcurrentSnapshotCreateLimitExceeded"
+_CJLE = "ConcurrentJobLimitExceeded"
 _TMRE = "TooManyRequestsException"
 _rAS = "retryAfterSeconds"
 _sH = "smithy.api#httpHeader"
@@ -274,6 +275,11 @@ _cUCPR = "com.amazonaws.lambda#UpdateCapacityProviderRequest"
 _UCPO = "UpdateCapacityProviderOutput"
 _cUCPRo = "com.amazonaws.lambda#UpdateCapacityProviderResponse"
 _UCP = "UpdateCapacityProvider"
+_CSCI = "CodeSigningConfigId"
+_CSP = "CodeSigningPolicy"
+_En = "Enforce"
+_CSPo = "CodeSigningPolicies"
+_UAOD = "UntrustedArtifactOnDeployment"
 
 ACCELERATOR_MEMORY_GB: StaticSchema = (
     15,
@@ -470,7 +476,7 @@ THROTTLE_REASON: StaticSchema = (
     n0,
     _TR,
     0,
-    (_CILE, _FIRLE, _RFCILE, _RFIRLE, _CRLE, _CSCLE),
+    (_CILE, _FIRLE, _RFCILE, _RFIRLE, _CRLE, _CSCLE, _CJLE),
     (
         (-1, {_sV: _CILE}),
         (-1, {_sV: _FIRLE}),
@@ -478,6 +484,7 @@ THROTTLE_REASON: StaticSchema = (
         (-1, {_sV: _RFIRLE}),
         (-1, {_sV: _CRLE}),
         (-1, {_sV: _CSCLE}),
+        (-1, {_sV: _CJLE}),
     ),
 )
 
@@ -1285,4 +1292,24 @@ UPDATE_CAPACITY_PROVIDER: StaticOperationSchema = (
         SERVICE_EXCEPTION,
         TOO_MANY_REQUESTS_EXCEPTION,
     ),
+)
+
+CODE_SIGNING_CONFIG_ID: StaticSchema = (3, n0, _CSCI, 0)
+
+CODE_SIGNING_POLICY: StaticSchema = (
+    14,
+    n0,
+    _CSP,
+    0,
+    (_Wa, _En),
+    ((-1, {_sV: _Wa}), (-1, {_sV: _En})),
+)
+
+CODE_SIGNING_POLICIES: StaticSchema = (
+    18,
+    n0,
+    _CSPo,
+    0,
+    (_UAOD,),
+    ((CODE_SIGNING_POLICY, 0),),
 )

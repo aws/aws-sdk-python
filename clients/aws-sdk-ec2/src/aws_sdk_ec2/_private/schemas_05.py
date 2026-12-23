@@ -11,6 +11,10 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
+_Ke = "Key"
+_ke = "key"
+_Va = "Value"
+_va = "value"
 _TS = "TagSpecification"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
@@ -111,9 +115,6 @@ _vIo = "volumeId"
 _ATtt = "AttachTime"
 _aTtt = "attachTime"
 _ACC = "ApplyCancellationCharges"
-_CWD = "COMMITMENT_WIND_DOWN"
-_cwd = "commitment-wind-down"
-_CRCQI = "CapacityReservationCancellationQuoteId"
 _CCRI = "CancelCapacityReservationInput"
 _cCCRR = "com.amazonaws.ec2#CancelCapacityReservationRequest"
 _QI = "QuoteId"
@@ -455,6 +456,8 @@ _HCPDROe = "HealthCheckPathDestinationResponseObject"
 _HCPDRL = "HealthCheckPathDestinationResponseList"
 _HCPSROe = "HealthCheckPathSourceResponseObject"
 _HCPROe = "HealthCheckPathResponseObject"
+_HCPRLe = "HealthCheckPathResponseList"
+_CTKVRPu = "CustomTagKeyValueResponsePair"
 _CASCO = "CreateApplicationStatusCheckOutput"
 _cCASCRo = "com.amazonaws.ec2#CreateApplicationStatusCheckResult"
 _ASCp = "ApplicationStatusCheck"
@@ -468,17 +471,6 @@ _mm_____________________________________________________________________ = "memo
 _UNITS = "UNITS"
 _uni = "units"
 
-APPLY_CANCELLATION_CHARGES: StaticSchema = (
-    14,
-    n0,
-    _ACC,
-    0,
-    (_CWD,),
-    ((-1, {_sV: _cwd}),),
-)
-
-CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID: StaticSchema = (3, n0, _CRCQI, 0)
-
 CANCEL_CAPACITY_RESERVATION_INPUT: StaticSchema = (
     18,
     n0,
@@ -488,8 +480,8 @@ CANCEL_CAPACITY_RESERVATION_INPUT: StaticSchema = (
     (
         (lambda: schemas.CAPACITY_RESERVATION_ID, {_sO: None, _smi: None}),
         (lambda: schemas.BOOLEAN, 0),
-        (APPLY_CANCELLATION_CHARGES, 0),
-        (CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID, 0),
+        (lambda: schemas.APPLY_CANCELLATION_CHARGES, 0),
+        (lambda: schemas.CAPACITY_RESERVATION_CANCELLATION_QUOTE_ID, 0),
     ),
 )
 
@@ -1758,6 +1750,27 @@ HEALTH_CHECK_PATH_RESPONSE_OBJECT: StaticSchema = (
     (
         (HEALTH_CHECK_PATH_SOURCE_RESPONSE_OBJECT, {_aQN: _Sou, _sN: _so}),
         (HEALTH_CHECK_PATH_DESTINATION_RESPONSE_LIST, {_aQN: _DSe, _sN: _dSe}),
+    ),
+)
+
+HEALTH_CHECK_PATH_RESPONSE_LIST: StaticSchema = (
+    16,
+    n0,
+    _HCPRLe,
+    0,
+    (_me,),
+    ((HEALTH_CHECK_PATH_RESPONSE_OBJECT, {_sN: _i}),),
+)
+
+CUSTOM_TAG_KEY_VALUE_RESPONSE_PAIR: StaticSchema = (
+    18,
+    n0,
+    _CTKVRPu,
+    0,
+    (_Ke, _Va),
+    (
+        (lambda: schemas.STRING, {_aQN: _Ke, _sN: _ke}),
+        (lambda: schemas.STRING, {_aQN: _Va, _sN: _va}),
     ),
 )
 

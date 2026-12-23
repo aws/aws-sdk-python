@@ -1057,7 +1057,8 @@ class ParametersInCacheKeyAndForwardedToOriginDict(TypedDict, total=False):
 class Paths(_SerdeShape):
     """
     A complex type that contains information about the objects that you want
-    to invalidate. For more information, see [Specifying the Objects to
+    to invalidate using paths and tags. For more information, see
+    [Specifying the Objects to
     Invalidate](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects)
     in the *Amazon CloudFront Developer Guide*.
     """
@@ -1069,8 +1070,8 @@ class Paths(_SerdeShape):
     """
     items: list[str] | None = ...
     """
-    A complex type that contains a list of the paths that you want to
-    invalidate.
+    A complex type that contains a list of the paths and tags that you want
+    to invalidate.
     """
 
 class PathsDict(TypedDict, total=False):
@@ -1083,8 +1084,8 @@ class PathsDict(TypedDict, total=False):
     """
     items: Sequence[str] | None
     """
-    A complex type that contains a list of the paths that you want to
-    invalidate.
+    A complex type that contains a list of the paths and tags that you want
+    to invalidate.
     """
 
 @dataclass(kw_only=True)
@@ -3171,6 +3172,17 @@ class StatusCodesDict(TypedDict, total=False):
     items: Required[Sequence[int]]
     """The items (status codes) for an origin group."""
 
+class StatusReasonCode(UnknownEnumMixin, StrEnum):
+    DOMAIN_CONTROL_NOT_ESTABLISHED = "domain-control-not-established"
+    HTTP_ONLY_NO_COVERING_CERTIFICATE = "http-only-no-covering-certificate"
+    HTTP_ONLY_EXPIRED_TENANT_CERTIFICATE = "http-only-expired-tenant-certificate"
+    HTTP_ONLY_EXPIRED_DISTRIBUTION_CERTIFICATE = (
+        "http-only-expired-distribution-certificate"
+    )
+    HTTPS_DISTRIBUTION_CERTIFICATE = "https-distribution-certificate"
+    HTTPS_TENANT_CERTIFICATE = "https-tenant-certificate"
+    NOT_EVALUATED = "not-evaluated"
+
 @dataclass(kw_only=True)
 class StreamingDistribution(_SerdeShape):
     """
@@ -4790,8 +4802,8 @@ class TrustStore(_SerdeShape):
     """The trust store's reason."""
     use_client_certificate_ocsp_endpoint: bool | None = ...
     """
-    A Boolean that determines whether the trust store uses the CA
-    certificate's OCSP endpoint to check certificate revocation status.
+    A boolean. When true, performs real-time certificate revocation checks
+    by querying the OCSP endpoint specified within the client certificate.
     """
 
 @dataclass(kw_only=True)
@@ -6334,7 +6346,7 @@ class ViewerCertificate(_SerdeShape):
     - `static-ip` - Do not specify this value unless your distribution has
       been enabled for this feature by the CloudFront team. If you have a
       use case that requires static IP addresses for a distribution, contact
-      CloudFront through the [Amazon Web ServicesSupport
+      CloudFront through the [Amazon Web Services Support
       Center](https://console.aws.amazon.com/support/home).
 
     If the distribution uses the CloudFront domain name such as
@@ -6446,7 +6458,7 @@ class ViewerCertificateDict(TypedDict, total=False):
     - `static-ip` - Do not specify this value unless your distribution has
       been enabled for this feature by the CloudFront team. If you have a
       use case that requires static IP addresses for a distribution, contact
-      CloudFront through the [Amazon Web ServicesSupport
+      CloudFront through the [Amazon Web Services Support
       Center](https://console.aws.amazon.com/support/home).
 
     If the distribution uses the CloudFront domain name such as
@@ -6611,7 +6623,7 @@ class VpcOriginConfig(_SerdeShape):
     origin_keepalive_timeout: int | None = ...
     """
     Specifies how long, in seconds, CloudFront persists its connection to
-    the origin. The minimum timeout is 1 second, the maximum is 120 seconds,
+    the origin. The minimum timeout is 1 second, the maximum is 300 seconds,
     and the default (if you don't specify otherwise) is 5 seconds.
 
     For more information, see [Keep-alive timeout (custom origins
@@ -6620,22 +6632,11 @@ class VpcOriginConfig(_SerdeShape):
     """
     origin_http_version: str | None = ...
     """
-    The HTTP version that CloudFront uses for requests to the VPC origin for
-    this distribution. Valid values are `http1.1` and `http2`. If you don't
-    specify a value, CloudFront uses HTTP/1.1.
-
-    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
-    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
-    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
-    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
-
-    If you use a version of an AWS SDK or the AWS CLI that doesn't support
-    this field, an update that sends back a configuration you got from
-    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
-
-    For more information, see [Origin HTTP
-    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
-    in the *Amazon CloudFront Developer Guide*.
+    The HTTP version that CloudFront uses for connections to your VPC
+    origin. Valid values are `http1.1` and `http2`. With `http2`, CloudFront
+    negotiates HTTP/2 with the origin and falls back to HTTP/1.1 if the
+    origin doesn't support HTTP/2. CloudFront uses HTTP/2 only over TLS 1.2
+    or later. If you don't specify a value, CloudFront uses HTTP/1.1.
     """
 
 class VpcOriginConfigDict(TypedDict, total=False):
@@ -6662,7 +6663,7 @@ class VpcOriginConfigDict(TypedDict, total=False):
     origin_keepalive_timeout: int | None
     """
     Specifies how long, in seconds, CloudFront persists its connection to
-    the origin. The minimum timeout is 1 second, the maximum is 120 seconds,
+    the origin. The minimum timeout is 1 second, the maximum is 300 seconds,
     and the default (if you don't specify otherwise) is 5 seconds.
 
     For more information, see [Keep-alive timeout (custom origins
@@ -6671,22 +6672,11 @@ class VpcOriginConfigDict(TypedDict, total=False):
     """
     origin_http_version: str | None
     """
-    The HTTP version that CloudFront uses for requests to the VPC origin for
-    this distribution. Valid values are `http1.1` and `http2`. If you don't
-    specify a value, CloudFront uses HTTP/1.1.
-
-    When you specify `http2`, CloudFront offers HTTP/2 to the origin by
-    using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
-    HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security
-    (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
-
-    If you use a version of an AWS SDK or the AWS CLI that doesn't support
-    this field, an update that sends back a configuration you got from
-    CloudFront removes the value, and CloudFront then uses HTTP/1.1.
-
-    For more information, see [Origin HTTP
-    version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
-    in the *Amazon CloudFront Developer Guide*.
+    The HTTP version that CloudFront uses for connections to your VPC
+    origin. Valid values are `http1.1` and `http2`. With `http2`, CloudFront
+    negotiates HTTP/2 with the origin and falls back to HTTP/1.1 if the
+    origin doesn't support HTTP/2. CloudFront uses HTTP/2 only over TLS 1.2
+    or later. If you don't specify a value, CloudFront uses HTTP/1.1.
     """
 
 @dataclass(kw_only=True)

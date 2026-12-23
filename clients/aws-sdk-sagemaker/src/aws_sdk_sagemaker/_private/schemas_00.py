@@ -606,21 +606,22 @@ _LCN = "LeaderboardCriterionName"
 _LMN = "LeaderboardMetricName"
 _LMV = "LeaderboardMetricValue"
 _LMM = "LeaderboardMetricMap"
+_LCP = "LeaderboardCandidateProducer"
+_MLFLOW = "MLFLOW"
+_EXTERNAL = "EXTERNAL"
 _LA = "LeaderboardArn"
 _CTl = "ClientToken"
 _LCI = "LeaderboardCandidateId"
-_CIGN = "ClusterInstanceGroupName"
 _IGN = "InstanceGroupName"
 _ACTIVE = "ACTIVE"
 _EVd = "EdgeVersion"
-_AIBJA = "AIBenchmarkJobArn"
 _AIEN = "AIEntityName"
 _ISN = "InferenceSpecificationName"
 _AIRJA = "AIRecommendationJobArn"
 _AIWCA = "AIWorkloadConfigArn"
-_PENDING = "PENDING"
-_Pe = "Pending"
+_MNe = "MetricName"
 _DELETING = "DELETING"
+_FSI = "FileSystemId"
 _TPA = "TrainingPlanArn"
 _PVA = "PipelineVersionAlias"
 _PVAL = "PipelineVersionAliasList"
@@ -634,12 +635,12 @@ _SPV = "StringParameterValue"
 _TA = "TrialArn"
 _TCAri = "TrialComponentArn"
 _Strin = "String2048"
-_DSU = "DestinationS3Uri"
-_Cat = "Catalog"
 _String = "String1024"
-_CNOA = "ClusterNameOrArn"
-_CNI = "ClusterNodeId"
 _Fl = "Float"
+_MAXIMIZE = "MAXIMIZE"
+_Max = "Maximize"
+_MINIMIZE = "MINIMIZE"
+_Min = "Minimize"
 _AMLJA = "AutoMLJobArn"
 _AMLJN = "AutoMLJobName"
 _AZv = "AvailabilityZone"
@@ -650,27 +651,9 @@ _RDMLIV = "REKOGNITION_DETECT_MODERATION_LABELS_IMAGE_V3"
 _AWSRDMLIV = "AWS/Rekognition/DetectModerationLabels/Image/V3"
 _TADFV = "TEXTRACT_ANALYZE_DOCUMENT_FORMS_V1"
 _AWSTADFV = "AWS/Textract/AnalyzeDocument/Forms/V1"
-_CNLI = "ClusterNodeLogicalId"
-_CIS = "ClusterInstanceStatus"
-_RUNNING = "RUNNING"
-_Ru = "Running"
-_FAILURE = "FAILURE"
-_Fa = "Failure"
-_SD_ = "SHUTTING_DOWN"
-_SDh = "ShuttingDown"
-_SU_ = "SYSTEM_UPDATING"
-_SUy = "SystemUpdating"
-_DHCIP = "DEEP_HEALTH_CHECK_IN_PROGRESS"
-_DHCIPe = "DeepHealthCheckInProgress"
-_NF = "NOT_FOUND"
-_NFo = "NotFound"
-_DIP = "DETACH_IN_PROGRESS"
-_DIPe = "DetachInProgress"
-_AIP = "ATTACH_IN_PROGRESS"
-_AIPt = "AttachInProgress"
+_BN = "BucketName"
 _PEA = "PipelineExecutionArn"
 _CTa = "CallbackToken"
-_CU = "CapacityUnit"
 _Ce = "Cents"
 _CREATING = "CREATING"
 _UPDATING = "UPDATING"
@@ -678,10 +661,21 @@ _CSCI = "ClusterSchedulerConfigId"
 _IN = "ImageName"
 _IVN = "ImageVersionNumber"
 _CQI = "ComputeQuotaId"
+_MPFIS = "MetricPublishFrequencyInSeconds"
+_FS_ = "FREQ_10_S"
+_FS__ = "FREQ_30_S"
+_FS___ = "FREQ_60_S"
+_FS____ = "FREQ_120_S"
+_FS_____ = "FREQ_180_S"
+_FS______ = "FREQ_240_S"
+_FS_______ = "FREQ_300_S"
 _VAON = "VersionedArnOrName"
 _EDx = "ExperimentDescription"
 _LEP = "LineageEntityParameters"
-_MJDA = "MonitoringJobDefinitionArn"
+_HPTJOT = "HyperParameterTuningJobObjectiveType"
+_EA = "ExtensionArn"
+_PJN = "ProcessingJobName"
+_MJDN = "MonitoringJobDefinitionName"
 _IPAT = "IPAddressType"
 _IPV = "IPV4"
 _ip = "ipv4"
@@ -690,17 +684,19 @@ _du = "dualstack"
 _EDPA = "EdgeDeploymentPlanArn"
 _MNod = "ModelName"
 _ECN = "EndpointConfigName"
-_EAn = "EndpointArn"
-_VN = "VariantName"
-_ECAn = "EndpointConfigArn"
 _EAx = "ExperimentArn"
 _FN = "FeatureName"
 _FGN = "FeatureGroupName"
 _FDN = "FlowDefinitionName"
+_HTUA = "HumanTaskUiArn"
 _WA = "WorkteamArn"
+_TCas = "TaskCount"
 _GIGS = "GlobalInferenceGatewayStatus"
 _HTUN = "HumanTaskUiName"
 _HPTJN = "HyperParameterTuningJobName"
+_HPTJA = "HyperParameterTuningJobArn"
+_SMIVAag = "SageMakerImageVersionAliases"
+_RJN = "RecommendationJobName"
 
 INTEGER: StaticSchema = (7, n0, _I, 0)
 
@@ -1534,21 +1530,30 @@ LEADERBOARD_METRIC_MAP: StaticSchema = (
     ((LEADERBOARD_METRIC_NAME, 0), (LEADERBOARD_METRIC_VALUE, 0)),
 )
 
+LEADERBOARD_CANDIDATE_PRODUCER: StaticSchema = (
+    14,
+    n0,
+    _LCP,
+    0,
+    (_MLFLOW, _EXTERNAL),
+    ((-1, {_sV: _MLFLOW}), (-1, {_sV: _EXTERNAL})),
+)
+
 LEADERBOARD_ARN: StaticSchema = (3, n0, _LA, 0)
 
 LEADERBOARD_CANDIDATE_ID: StaticSchema = (3, n0, _LCI, 0)
 
-CLUSTER_INSTANCE_GROUP_NAME: StaticSchema = (3, n0, _CIGN, 0)
-
 EDGE_VERSION: StaticSchema = (3, n0, _EVd, 0)
-
-AI_BENCHMARK_JOB_ARN: StaticSchema = (3, n0, _AIBJA, 0)
 
 AI_ENTITY_NAME: StaticSchema = (3, n0, _AIEN, 0)
 
 AI_RECOMMENDATION_JOB_ARN: StaticSchema = (3, n0, _AIRJA, 0)
 
 AI_WORKLOAD_CONFIG_ARN: StaticSchema = (3, n0, _AIWCA, 0)
+
+METRIC_NAME: StaticSchema = (3, n0, _MNe, 0)
+
+FILE_SYSTEM_ID: StaticSchema = (3, n0, _FSI, 0)
 
 INSTANCE_GROUP_NAME: StaticSchema = (3, n0, _IGN, 0)
 
@@ -1583,13 +1588,7 @@ TRIAL_COMPONENT_ARN: StaticSchema = (3, n0, _TCAri, 0)
 
 STRING2048: StaticSchema = (3, n0, _Strin, 0)
 
-DESTINATION_S3_URI: StaticSchema = (3, n0, _DSU, 0)
-
 STRING1024: StaticSchema = (3, n0, _String, 0)
-
-CLUSTER_NAME_OR_ARN: StaticSchema = (3, n0, _CNOA, 0)
-
-CLUSTER_NODE_ID: StaticSchema = (3, n0, _CNI, 0)
 
 FLOAT: StaticSchema = (9, n0, _Fl, 0)
 
@@ -1612,34 +1611,11 @@ AWS_MANAGED_HUMAN_LOOP_REQUEST_SOURCE: StaticSchema = (
     ((-1, {_sV: _AWSRDMLIV}), (-1, {_sV: _AWSTADFV})),
 )
 
-CLUSTER_NODE_LOGICAL_ID: StaticSchema = (3, n0, _CNLI, 0)
-
-CLUSTER_INSTANCE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _CIS,
-    0,
-    (_RUNNING, _FAILURE, _PENDING, _SD_, _SU_, _DHCIP, _NF, _DIP, _AIP),
-    (
-        (-1, {_sV: _Ru}),
-        (-1, {_sV: _Fa}),
-        (-1, {_sV: _Pe}),
-        (-1, {_sV: _SDh}),
-        (-1, {_sV: _SUy}),
-        (-1, {_sV: _DHCIPe}),
-        (-1, {_sV: _NFo}),
-        (-1, {_sV: _DIPe}),
-        (-1, {_sV: _AIPt}),
-    ),
-)
+BUCKET_NAME: StaticSchema = (3, n0, _BN, 0)
 
 PIPELINE_EXECUTION_ARN: StaticSchema = (3, n0, _PEA, 0)
 
 CALLBACK_TOKEN: StaticSchema = (3, n0, _CTa, 0)
-
-CAPACITY_UNIT: StaticSchema = (7, n0, _CU, 0)
-
-CATALOG: StaticSchema = (3, n0, _Cat, 0)
 
 CENTS: StaticSchema = (7, n0, _Ce, 0)
 
@@ -1652,6 +1628,23 @@ IMAGE_NAME: StaticSchema = (3, n0, _IN, 0)
 IMAGE_VERSION_NUMBER: StaticSchema = (7, n0, _IVN, 0)
 
 COMPUTE_QUOTA_ID: StaticSchema = (3, n0, _CQI, 0)
+
+METRIC_PUBLISH_FREQUENCY_IN_SECONDS: StaticSchema = (
+    15,
+    n0,
+    _MPFIS,
+    0,
+    (_FS_, _FS__, _FS___, _FS____, _FS_____, _FS______, _FS_______),
+    (
+        (-1, {_sV: 10}),
+        (-1, {_sV: 30}),
+        (-1, {_sV: 60}),
+        (-1, {_sV: 120}),
+        (-1, {_sV: 180}),
+        (-1, {_sV: 240}),
+        (-1, {_sV: 300}),
+    ),
+)
 
 INFERENCE_SPECIFICATION_NAME: StaticSchema = (3, n0, _ISN, 0)
 
@@ -1668,7 +1661,20 @@ LINEAGE_ENTITY_PARAMETERS: StaticSchema = (
     ((STRING_PARAMETER_VALUE, 0), (STRING_PARAMETER_VALUE, 0)),
 )
 
-MONITORING_JOB_DEFINITION_ARN: StaticSchema = (3, n0, _MJDA, 0)
+HYPER_PARAMETER_TUNING_JOB_OBJECTIVE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _HPTJOT,
+    0,
+    (_MAXIMIZE, _MINIMIZE),
+    ((-1, {_sV: _Max}), (-1, {_sV: _Min})),
+)
+
+EXTENSION_ARN: StaticSchema = (3, n0, _EA, 0)
+
+PROCESSING_JOB_NAME: StaticSchema = (3, n0, _PJN, 0)
+
+MONITORING_JOB_DEFINITION_NAME: StaticSchema = (3, n0, _MJDN, 0)
 
 IP_ADDRESS_TYPE: StaticSchema = (
     14,
@@ -1683,13 +1689,7 @@ EDGE_DEPLOYMENT_PLAN_ARN: StaticSchema = (3, n0, _EDPA, 0)
 
 ENDPOINT_CONFIG_NAME: StaticSchema = (3, n0, _ECN, 0)
 
-ENDPOINT_ARN: StaticSchema = (3, n0, _EAn, 0)
-
 MODEL_NAME: StaticSchema = (3, n0, _MNod, 0)
-
-VARIANT_NAME: StaticSchema = (3, n0, _VN, 0)
-
-ENDPOINT_CONFIG_ARN: StaticSchema = (3, n0, _ECAn, 0)
 
 EXPERIMENT_ARN: StaticSchema = (3, n0, _EAx, 0)
 
@@ -1698,6 +1698,8 @@ FEATURE_NAME: StaticSchema = (3, n0, _FN, 0)
 FEATURE_GROUP_NAME: StaticSchema = (3, n0, _FGN, 0)
 
 FLOW_DEFINITION_NAME: StaticSchema = (3, n0, _FDN, 0)
+
+HUMAN_TASK_UI_ARN: StaticSchema = (3, n0, _HTUA, 0)
 
 WORKTEAM_ARN: StaticSchema = (3, n0, _WA, 0)
 
@@ -1720,4 +1722,19 @@ HUMAN_TASK_UI_NAME: StaticSchema = (3, n0, _HTUN, 0)
 
 HYPER_PARAMETER_TUNING_JOB_NAME: StaticSchema = (3, n0, _HPTJN, 0)
 
+HYPER_PARAMETER_TUNING_JOB_ARN: StaticSchema = (3, n0, _HPTJA, 0)
+
 SAGE_MAKER_IMAGE_VERSION_ALIAS: StaticSchema = (3, n0, _SMIVAa, 0)
+
+SAGE_MAKER_IMAGE_VERSION_ALIASES: StaticSchema = (
+    16,
+    n0,
+    _SMIVAag,
+    0,
+    (_me,),
+    ((SAGE_MAKER_IMAGE_VERSION_ALIAS, 0),),
+)
+
+TASK_COUNT: StaticSchema = (7, n0, _TCas, 0)
+
+RECOMMENDATION_JOB_NAME: StaticSchema = (3, n0, _RJN, 0)

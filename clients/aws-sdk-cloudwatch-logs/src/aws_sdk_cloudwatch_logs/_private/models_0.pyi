@@ -10,6 +10,8 @@ from smithy_core.response import ErrorResponseMetadata, ResponseMetadata
 from smithy_core.types import UnknownEnumMixin
 
 from ..models import (
+    LogFieldsListItem,
+    LogGroup,
     LogGroupField,
     LogGroupImpact,
     LogGroupSummary,
@@ -94,7 +96,7 @@ class ActionStatus(UnknownEnumMixin, StrEnum):
 class AddKeyEntry(_SerdeShape):
     """
     This object defines one key that will be added with the
-    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKey)
+    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
     processor.
     """
 
@@ -127,7 +129,7 @@ class AddKeys(_SerdeShape):
     This processor adds new key-value pairs to the log event.
 
     For more information about this processor including examples, see
-    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys)
+    [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -314,6 +316,38 @@ class AnomalyDetectorStatus(UnknownEnumMixin, StrEnum):
     PAUSED = "PAUSED"
 
 @dataclass(kw_only=True)
+class ApiKeyAuthentication(_SerdeShape):
+    """
+    Sends the secret value in the header named by `headerName`, for example
+    `x-api-key: secret-value`.
+    """
+
+    header_name: str
+    """
+    The name of the HTTP header that carries the API key. The name can't
+    start with `x-amz-` or `proxy-`.
+    """
+    secret_arn: str
+    """
+    The ARN of the Secrets Manager secret whose value is the API key,
+    exactly as the endpoint expects it.
+    """
+
+class ApiKeyAuthenticationDict(TypedDict, total=False):
+    """Dictionary form of `ApiKeyAuthentication`."""
+
+    header_name: Required[str]
+    """
+    The name of the HTTP header that carries the API key. The name can't
+    start with `x-amz-` or `proxy-`.
+    """
+    secret_arn: Required[str]
+    """
+    The ARN of the Secrets Manager secret whose value is the API key,
+    exactly as the endpoint expects it.
+    """
+
+@dataclass(kw_only=True)
 class AssociateKmsKeyInput(_SerdeShape):
     """Dataclass for AssociateKmsKeyInput structure."""
 
@@ -461,6 +495,19 @@ class AssociateSourceToS3TableIntegrationOutput(_SerdeShape):
     to investigate a call. Members of the metadata are individually
     optional.
     """
+
+@dataclass(kw_only=True)
+class BearerTokenAuthentication(_SerdeShape):
+    """Sends `Authorization: Bearer secret-value`."""
+
+    secret_arn: str
+    """The ARN of the Secrets Manager secret whose value is the bearer token."""
+
+class BearerTokenAuthenticationDict(TypedDict, total=False):
+    """Dictionary form of `BearerTokenAuthentication`."""
+
+    secret_arn: Required[str]
+    """The ARN of the Secrets Manager secret whose value is the bearer token."""
 
 @dataclass(kw_only=True)
 class CancelExportTaskInput(_SerdeShape):
@@ -667,7 +714,7 @@ class CopyValue(_SerdeShape):
     `@logGroupStream`, `@accountId`, `@regionName`.
 
     For more information about this processor including examples, see
-    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue)
+    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -690,7 +737,7 @@ class CopyValueDict(TypedDict, total=False):
 class CopyValueEntry(_SerdeShape):
     """
     This object defines one value to be copied with the
-    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copoyValue)
+    [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
     processor.
     """
 
@@ -1548,7 +1595,7 @@ class CSV(_SerdeShape):
     events into columns.
 
     For more information about this processor including examples, see
-    [csv](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-csv)
+    [csv](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -1691,7 +1738,7 @@ class DateTimeConverter(_SerdeShape):
     specify.
 
     For more information about this processor including examples, see
-    [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter)
+    [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -2077,7 +2124,7 @@ class DeleteKeys(_SerdeShape):
     key-value pairs.
 
     For more information about this processor including examples, see
-    [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys)
+    [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -6074,7 +6121,7 @@ class Grok(_SerdeShape):
     """
     The grok pattern to match against the log event. For a list of supported
     grok patterns, see [Supported grok
-    patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok).
+    patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns).
     """
 
 class GrokDict(TypedDict, total=False):
@@ -6089,7 +6136,7 @@ class GrokDict(TypedDict, total=False):
     """
     The grok pattern to match against the log event. For a list of supported
     grok patterns, see [Supported grok
-    patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok).
+    patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns).
     """
 
 @dataclass(kw_only=True)
@@ -6110,6 +6157,113 @@ class GroupingIdentifier(_SerdeShape):
     The value associated with the grouping characteristic. Examples are
     `amazon_vpc`, `flow`, and `OCSF`.
     """
+
+@dataclass
+class HttpAuthenticationApiKey(_SerdeShape):
+    """Sends the secret value in a header that you name."""
+
+    value: ApiKeyAuthentication
+
+@dataclass
+class HttpAuthenticationBearerToken(_SerdeShape):
+    """Sends the secret value as a bearer token in the `Authorization` header."""
+
+    value: BearerTokenAuthentication
+
+@dataclass
+class HttpAuthenticationHttpBasic(_SerdeShape):
+    """
+    Sends HTTP Basic authentication, with a user name that you specify and
+    the secret value as the password.
+    """
+
+    value: HttpBasicAuthentication
+
+@dataclass
+class HttpAuthenticationUnknown(_SerdeShape):
+    """
+    Represents an unknown variant. If you receive this value, you will need
+    to update your library to receive the parsed value. This value may not
+    be deliberately sent.
+    """
+
+    tag: str
+
+HttpAuthentication = Union[
+    HttpAuthenticationApiKey
+    | HttpAuthenticationBearerToken
+    | HttpAuthenticationHttpBasic
+    | HttpAuthenticationUnknown
+]
+"""
+The credential that CloudWatch Logs sends to an OTLP endpoint. Specify
+exactly one of `apiKey`, `bearerToken`, and `httpBasic`.
+
+Each method references a secret in Secrets Manager in the same account
+and Region as the subscription filter. The entire secret string is sent
+as the credential, so store it as plain text, not as a JSON key-value
+pair.
+
+You must have `secretsmanager:GetSecretValue` permission on the secret
+and `kms:Decrypt` permission on its key. The secret's resource policy
+must allow the `logs.amazonaws.com` service principal to call
+`secretsmanager:GetSecretValue`. The key policy of the customer managed
+KMS key that encrypts the secret must allow the same principal to call
+`kms:Decrypt`. You can't use the Amazon Web Services managed key
+`aws/secretsmanager`. When you update the secret value, CloudWatch Logs
+uses the new value without any change to the subscription filter.
+"""
+
+class _HttpAuthenticationDeserializer:
+    def deserialize(self, deserializer: ShapeDeserializer) -> HttpAuthentication: ...
+
+class HttpAuthenticationApiKeyDict(TypedDict):
+    api_key: ApiKeyAuthentication | ApiKeyAuthenticationDict
+    """Sends the secret value in a header that you name."""
+
+class HttpAuthenticationBearerTokenDict(TypedDict):
+    bearer_token: BearerTokenAuthentication | BearerTokenAuthenticationDict
+    """Sends the secret value as a bearer token in the `Authorization` header."""
+
+class HttpAuthenticationHttpBasicDict(TypedDict):
+    http_basic: HttpBasicAuthentication | HttpBasicAuthenticationDict
+    """
+    Sends HTTP Basic authentication, with a user name that you specify and
+    the secret value as the password.
+    """
+
+HttpAuthenticationDict = Union[
+    HttpAuthenticationApiKeyDict
+    | HttpAuthenticationBearerTokenDict
+    | HttpAuthenticationHttpBasicDict
+]
+"""Dictionary form of `HttpAuthentication`, setting exactly one variant."""
+
+@dataclass(kw_only=True)
+class HttpBasicAuthentication(_SerdeShape):
+    """
+    Sends `Authorization: Basic` followed by the Base64 encoding of
+    `username:secret-value`.
+    """
+
+    username: str
+    """
+    The user name for HTTP basic authentication. The user name can't contain
+    a colon (`:`).
+    """
+    secret_arn: str
+    """The ARN of the Secrets Manager secret whose value is the password."""
+
+class HttpBasicAuthenticationDict(TypedDict, total=False):
+    """Dictionary form of `HttpBasicAuthentication`."""
+
+    username: Required[str]
+    """
+    The user name for HTTP basic authentication. The user name can't contain
+    a colon (`:`).
+    """
+    secret_arn: Required[str]
+    """The ARN of the Secrets Manager secret whose value is the password."""
 
 @dataclass(kw_only=True)
 class Import(_SerdeShape):
@@ -7274,7 +7428,7 @@ class ListToMap(_SerdeShape):
     converts them into a map of target keys.
 
     For more information about this processor including examples, see
-    [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Processors.html#CloudWatch-Logs-Transformation-listToMap)
+    [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap)
     in the *CloudWatch Logs User Guide*.
     """
 
@@ -7459,148 +7613,3 @@ class LogEvent(_SerdeShape):
     """The time stamp of the log event."""
     message: str | None = ...
     """The message content of the log event."""
-
-@dataclass(kw_only=True)
-class LogFieldsListItem(_SerdeShape):
-    """
-    Represents a log field with its name and data type information for a
-    specific data source.
-    """
-
-    log_field_name: str | None = ...
-    """The name of the log field."""
-    log_field_type: LogFieldType | None = ...
-    """The data type information for the log field."""
-
-@dataclass(kw_only=True)
-class LogFieldType(_SerdeShape):
-    """
-    Defines the data type structure for a log field, including the type,
-    element information, and nested fields for complex types.
-    """
-
-    type: str | None = ...
-    """The data type of the log field."""
-    element: LogFieldType | None = ...
-    """For array or collection types, specifies the element type information."""
-    fields: list[LogFieldsListItem] | None = ...
-    """For complex types, contains the nested field definitions."""
-
-@dataclass(kw_only=True)
-class LogGroup(_SerdeShape):
-    """Represents a log group."""
-
-    log_group_name: str | None = ...
-    """The name of the log group."""
-    creation_time: int | None = ...
-    """
-    The creation time of the log group, expressed as the number of
-    milliseconds after Jan 1, 1970 00:00:00 UTC.
-    """
-    retention_in_days: int | None = ...
-    """
-    The number of days to retain the log events in the specified log group.
-    Possible values are: 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365,
-    400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653.
-
-    To set a log group so that its log events do not expire, use
-    [DeleteRetentionPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteRetentionPolicy.html).
-    """
-    metric_filter_count: int | None = ...
-    """The number of metric filters."""
-    arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the log group. This version of the ARN
-    includes a trailing `:*` after the log group name.
-
-    Use this version to refer to the ARN in IAM policies when specifying
-    permissions for most API actions. The exception is when specifying
-    permissions for
-    [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html),
-    [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html),
-    and
-    [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html).
-    The permissions for those three actions require the ARN version that
-    doesn't include a trailing `:*`.
-    """
-    stored_bytes: int | None = ...
-    """The number of bytes stored."""
-    kms_key_id: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the KMS key to use when encrypting log
-    data.
-    """
-    data_protection_status: str | None = ...
-    """
-    Displays whether this log group has a protection policy, or whether it
-    had one in the past. For more information, see
-    [PutDataProtectionPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDataProtectionPolicy.html).
-    """
-    inherited_properties: list[str] | None = ...
-    """
-    Displays all the properties that this log group has inherited from
-    account-level settings.
-    """
-    log_group_class: str | None = ...
-    """
-    This specifies the log group class for this log group. There are four
-    classes:
-
-    - The `Standard` log class supports all CloudWatch Logs features.
-    - The `Infrequent Access` log class supports a subset of CloudWatch Logs
-      features and incurs lower costs.
-    - The `Essentials` log class supports a subset of CloudWatch Logs
-      features and incurs lower costs.
-    - Use the `Delivery` log class only for delivering Lambda logs to store
-      in Amazon S3 or Amazon Data Firehose. Log events in log groups in the
-      Delivery class are kept in CloudWatch Logs for only one day. This log
-      class doesn't offer rich CloudWatch Logs capabilities such as
-      CloudWatch Logs Insights queries.
-
-    For details about the features supported by the Standard, Infrequent
-    Access, and Essentials classes, see [Log
-    classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)
-    """
-    log_group_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the log group. This version of the ARN
-    doesn't include a trailing `:*` after the log group name.
-
-    Use this version to refer to the ARN in the following situations:
-
-    - In the `logGroupIdentifier` input field in many CloudWatch Logs APIs.
-    - In the `resourceArn` field in tagging APIs
-    - In IAM policies, when specifying permissions for
-    [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html),
-    [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html),
-      and
-    [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html).
-    """
-    deletion_protection_enabled: bool | None = ...
-    """
-    Indicates whether deletion protection is enabled for this log group.
-    When enabled, deletion protection blocks all deletion operations until
-    it is explicitly disabled.
-    """
-    bearer_token_authentication_enabled: bool | None = ...
-    """
-    Indicates whether bearer token authentication is enabled for this log
-    group. When enabled, bearer token authentication is allowed on
-    operations until it is explicitly disabled.
-    """
-    retention_policy_name: str | None = ...
-    """
-    The name of the account-level retention policy that determines the
-    retention period of this log group. This field is returned only when an
-    account-level retention policy applies to the log group. When it is
-    returned, `retentionInDays` shows the retention period from that policy
-    instead of the retention period set on the log group. If the policy
-    specifies that log events never expire, `retentionInDays` is not
-    returned.
-    """
-
-class LogGroupClass(UnknownEnumMixin, StrEnum):
-    STANDARD = "STANDARD"
-    INFREQUENT_ACCESS = "INFREQUENT_ACCESS"
-    DELIVERY = "DELIVERY"
-    ESSENTIALS = "ESSENTIALS"

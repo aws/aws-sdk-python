@@ -26,10 +26,13 @@ _smi = "smithy.api#output"
 _FR = "FailureReason"
 _V = "Value"
 _Na = "Name"
+_Ar = "Arn"
 _De = "Description"
 _RAes = "ResourceArn"
 _Tag = "Tags"
 _ETn = "EndTime"
+_End = "Endpoint"
+_Fil = "Filters"
 _NAME = "NAME"
 _CT__ = "CREATION_TIME"
 _TPA = "TrainingPlanArn"
@@ -46,13 +49,22 @@ _As = "Ascending"
 _DESCENDING = "DESCENDING"
 _Des = "Descending"
 _AICv = "AvailableInstanceCount"
+_MPGN = "ModelPackageGroupName"
 _PEA = "PipelineExecutionArn"
 _CHR = "CacheHitResult"
+_SPEA = "SourcePipelineExecutionArn"
 _FOMV = "FinalObjectiveMetricValue"
 _TICo = "TotalInstanceCount"
 _STt = "StartTime"
 _IUIC = "InUseInstanceCount"
 _SM = "StatusMessage"
+_CThe = "CheckType"
+_BUFDCC = "BaselineUsedForDriftCheckConstraints"
+_CBC = "CalculatedBaselineConstraints"
+_VRi = "ViolationReport"
+_CJA = "CheckJobArn"
+_SCk = "SkipCheck"
+_RNB = "RegisterNewBaseline"
 _SNt = "StepName"
 _SUCCEEDED = "SUCCEEDED"
 _PIroj = "ProjectId"
@@ -62,6 +74,7 @@ _RAem = "RemoteAccess"
 _NCa = "NameContains"
 _SNta = "StageName"
 _EDPN = "EdgeDeploymentPlanName"
+_Mode = "Model"
 _MRa = "MaxResults"
 _NTe = "NextToken"
 _HPTJN = "HyperParameterTuningJobName"
@@ -82,9 +95,6 @@ _SLCN = "StudioLifecycleConfigName"
 _TJN = "TrainingJobName"
 _TJA = "TrainingJobArn"
 _TPN = "TrainingPlanName"
-_TSAr = "TrainingSessionArn"
-_TJNr = "TransformJobName"
-_TJAr = "TransformJobArn"
 _CCur = "CurrencyCode"
 _TJS = "TrainingJobStatus"
 _TET = "TrainingEndTime"
@@ -106,10 +116,10 @@ _RCSes = "ReservedCapacitySummaries"
 _UFpf = "UpfrontFee"
 _TUSC = "TotalUltraServerCount"
 _TRar = "TargetResources"
-_TSSra = "TrainingSessionStatus"
-_TJSr = "TransformJobStatus"
-_TETr = "TransformEndTime"
 _DDSevi = "DeviceDeploymentSummaries"
+_TJr = "TrainingJob"
+_Jo = "Job"
+_HCu = "HubContent"
 _ICt = "IterationContext"
 _SOo = "SortOrder"
 _CAreated = "CreatedAfter"
@@ -123,7 +133,39 @@ _MTA = "ModifiedTimeAfter"
 _DIEo = "DomainIdEquals"
 _LMTA = "LastModifiedTimeAfter"
 _LMTB = "LastModifiedTimeBefore"
-_Filte = "Filters"
+_MSM = "ModelStepMetadata"
+_PJSM = "ProcessingJobStepMetadata"
+_QCSM = "QualityCheckStepMetadata"
+_BUFDCS = "BaselineUsedForDriftCheckStatistics"
+_CBS = "CalculatedBaselineStatistics"
+_RMSM = "RegisterModelStepMetadata"
+_TJSM = "TrainingJobStepMetadata"
+_TJSMr = "TransformJobStepMetadata"
+_TJSMD = "TuningJobStepMetaData"
+_PESM = "PipelineExecutionStepMetadata"
+_PJ = "ProcessingJob"
+_TJra = "TransformJob"
+_TJu = "TuningJob"
+_RMeg = "RegisterModel"
+_Cond = "Condition"
+_Cal = "Callback"
+_Lam = "Lambda"
+_EMR = "EMR"
+_EMRS = "EMRServerless"
+_QC = "QualityCheck"
+_CCla = "ClarifyCheck"
+_Fai = "Fail"
+_AMLJ = "AutoMLJob"
+_ECndpoi = "EndpointConfig"
+_BCM = "BedrockCustomModel"
+_BCMD = "BedrockCustomModelDeployment"
+_BPMT = "BedrockProvisionedModelThroughput"
+_BMI = "BedrockModelImport"
+_ICnfer = "InferenceComponent"
+_Line = "Lineage"
+_At = "Athena"
+_Cle = "Cleanup"
+_FEo = "ForEach"
 _SER = "SelectiveExecutionResult"
 _SDte = "StepDescription"
 _SDNt = "StepDisplayName"
@@ -265,20 +307,156 @@ _TPSra = "TrainingPlanSummaries"
 _LTPO = "ListTrainingPlansOutput"
 _cLTPRo = "com.amazonaws.sagemaker#ListTrainingPlansResponse"
 _LTP = "ListTrainingPlans"
-_LTSI = "ListTrainingSessionsInput"
-_cLTSR = "com.amazonaws.sagemaker#ListTrainingSessionsRequest"
-_TSSrai = "TrainingSessionSummary"
-_TSSrain = "TrainingSessionSummaries"
-_LTSO = "ListTrainingSessionsOutput"
-_cLTSRo = "com.amazonaws.sagemaker#ListTrainingSessionsResponse"
-_LTS = "ListTrainingSessions"
-_LTJIi = "ListTransformJobsInput"
-_cLTJRom = "com.amazonaws.sagemaker#ListTransformJobsRequest"
-_TJSran = "TransformJobSummary"
-_TJSrans = "TransformJobSummaries"
-_LTJOi = "ListTransformJobsOutput"
-_cLTJRoma = "com.amazonaws.sagemaker#ListTransformJobsResponse"
-_LTJi = "ListTransformJobs"
+
+MODEL_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _MSM,
+    0,
+    (_Ar,),
+    ((lambda: schemas.STRING256, 0),),
+)
+
+PROCESSING_JOB_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _PJSM,
+    0,
+    (_Ar,),
+    ((lambda: schemas.PROCESSING_JOB_ARN, 0),),
+)
+
+QUALITY_CHECK_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _QCSM,
+    0,
+    (_CThe, _BUFDCS, _BUFDCC, _CBS, _CBC, _MPGN, _VRi, _CJA, _SCk, _RNB),
+    (
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.STRING1024, 0),
+        (lambda: schemas.STRING1024, 0),
+        (lambda: schemas.STRING1024, 0),
+        (lambda: schemas.STRING1024, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.STRING1024, 0),
+        (lambda: schemas.STRING256, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+REGISTER_MODEL_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _RMSM,
+    0,
+    (_Ar,),
+    ((lambda: schemas.STRING256, 0),),
+)
+
+TRAINING_JOB_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _TJSM,
+    0,
+    (_Ar,),
+    ((lambda: schemas.TRAINING_JOB_ARN, 0),),
+)
+
+TRANSFORM_JOB_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _TJSMr,
+    0,
+    (_Ar,),
+    ((lambda: schemas.TRANSFORM_JOB_ARN, 0),),
+)
+
+TUNING_JOB_STEP_META_DATA: StaticSchema = (
+    18,
+    n0,
+    _TJSMD,
+    0,
+    (_Ar,),
+    ((lambda: schemas.HYPER_PARAMETER_TUNING_JOB_ARN, 0),),
+)
+
+PIPELINE_EXECUTION_STEP_METADATA: StaticSchema = (
+    18,
+    n0,
+    _PESM,
+    0,
+    (
+        _TJr,
+        _PJ,
+        _TJra,
+        _TJu,
+        _Mode,
+        _RMeg,
+        _Cond,
+        _Cal,
+        _Lam,
+        _EMR,
+        _EMRS,
+        _QC,
+        _CCla,
+        _Fai,
+        _AMLJ,
+        _End,
+        _ECndpoi,
+        _BCM,
+        _BCMD,
+        _BPMT,
+        _BMI,
+        _ICnfer,
+        _Line,
+        _Jo,
+        _At,
+        _Cle,
+        _FEo,
+        _HCu,
+    ),
+    (
+        (TRAINING_JOB_STEP_METADATA, 0),
+        (PROCESSING_JOB_STEP_METADATA, 0),
+        (TRANSFORM_JOB_STEP_METADATA, 0),
+        (TUNING_JOB_STEP_META_DATA, 0),
+        (MODEL_STEP_METADATA, 0),
+        (REGISTER_MODEL_STEP_METADATA, 0),
+        (lambda: schemas.CONDITION_STEP_METADATA, 0),
+        (lambda: schemas.CALLBACK_STEP_METADATA, 0),
+        (lambda: schemas.LAMBDA_STEP_METADATA, 0),
+        (lambda: schemas.EMR_STEP_METADATA, 0),
+        (lambda: schemas.EMR_SERVERLESS_STEP_METADATA, 0),
+        (QUALITY_CHECK_STEP_METADATA, 0),
+        (lambda: schemas.CLARIFY_CHECK_STEP_METADATA, 0),
+        (lambda: schemas.FAIL_STEP_METADATA, 0),
+        (lambda: schemas.AUTO_ML_JOB_STEP_METADATA, 0),
+        (lambda: schemas.ENDPOINT_STEP_METADATA, 0),
+        (lambda: schemas.ENDPOINT_CONFIG_STEP_METADATA, 0),
+        (lambda: schemas.BEDROCK_CUSTOM_MODEL_METADATA, 0),
+        (lambda: schemas.BEDROCK_CUSTOM_MODEL_DEPLOYMENT_METADATA, 0),
+        (lambda: schemas.BEDROCK_PROVISIONED_MODEL_THROUGHPUT_METADATA, 0),
+        (lambda: schemas.BEDROCK_MODEL_IMPORT_METADATA, 0),
+        (lambda: schemas.INFERENCE_COMPONENT_METADATA, 0),
+        (lambda: schemas.LINEAGE_METADATA, 0),
+        (lambda: schemas.JOB_STEP_METADATA, 0),
+        (lambda: schemas.ATHENA_STEP_METADATA, 0),
+        (lambda: schemas.CLEANUP_STEP_METADATA, 0),
+        (lambda: schemas.FOR_EACH_STEP_METADATA, 0),
+        (lambda: schemas.HUB_CONTENT_STEP_METADATA, 0),
+    ),
+)
+
+SELECTIVE_EXECUTION_RESULT: StaticSchema = (
+    18,
+    n0,
+    _SER,
+    0,
+    (_SPEA,),
+    ((lambda: schemas.PIPELINE_EXECUTION_ARN, 0),),
+)
 
 STEP_DESCRIPTION: StaticSchema = (3, n0, _SDte, 0)
 
@@ -317,9 +495,9 @@ PIPELINE_EXECUTION_STEP: StaticSchema = (
         (STEP_STATUS, 0),
         (lambda: schemas.CACHE_HIT_RESULT, 0),
         (lambda: schemas.FAILURE_REASON, 0),
-        (lambda: schemas.PIPELINE_EXECUTION_STEP_METADATA, 0),
+        (PIPELINE_EXECUTION_STEP_METADATA, 0),
         (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.SELECTIVE_EXECUTION_RESULT, 0),
+        (SELECTIVE_EXECUTION_RESULT, 0),
         (lambda: schemas.ITERATION_CONTEXT, 0),
     ),
 )
@@ -1208,7 +1386,7 @@ LIST_TRAINING_PLANS_INPUT: StaticSchema = (
     n0,
     _LTPI,
     {_sSI: _cLTPR, _sm: None},
-    (_NTe, _MRa, _STAt, _STBt, _SBo, _SOo, _Filte),
+    (_NTe, _MRa, _STAt, _STBt, _SBo, _SOo, _Fil),
     (
         (lambda: schemas.NEXT_TOKEN, 0),
         (lambda: schemas.MAX_RESULTS, 0),
@@ -1292,124 +1470,4 @@ TRAINING_PLAN_SUMMARIES: StaticSchema = (
     0,
     (_me,),
     ((TRAINING_PLAN_SUMMARY, 0),),
-)
-
-LIST_TRAINING_SESSIONS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LTSI,
-    {_sSI: _cLTSR, _sm: None},
-    (_NTe, _MRa, _CTA, _CTB, _NCa, _SEt),
-    (
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.NAME_CONTAINS, 0),
-        (lambda: schemas.TRAINING_SESSION_STATUS, 0),
-    ),
-)
-
-LIST_TRAINING_SESSIONS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LTSO,
-    {_sSI: _cLTSRo, _smi: None},
-    (_NTe, _TSSrain),
-    (
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: TRAINING_SESSION_SUMMARIES, {_sO: None}),
-    ),
-)
-
-LIST_TRAINING_SESSIONS: StaticOperationSchema = (
-    23,
-    n0,
-    _LTS,
-    0,
-    LIST_TRAINING_SESSIONS_INPUT,
-    LIST_TRAINING_SESSIONS_OUTPUT,
-    (),
-)
-
-TRAINING_SESSION_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _TSSrai,
-    0,
-    (_TSAr, _TSSra, _CT, _LMT),
-    (
-        (lambda: schemas.TRAINING_SESSION_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.TRAINING_SESSION_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-TRAINING_SESSION_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _TSSrain,
-    0,
-    (_me,),
-    ((TRAINING_SESSION_SUMMARY, 0),),
-)
-
-LIST_TRANSFORM_JOBS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _LTJIi,
-    {_sSI: _cLTJRom, _sm: None},
-    (_CTA, _CTB, _LMTA, _LMTB, _NCa, _SEt, _SBo, _SOo, _NTe, _MRa),
-    (
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.NAME_CONTAINS, 0),
-        (lambda: schemas.TRANSFORM_JOB_STATUS, 0),
-        (lambda: schemas.SORT_BY, 0),
-        (lambda: schemas.SORT_ORDER, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-        (lambda: schemas.MAX_RESULTS, 0),
-    ),
-)
-
-LIST_TRANSFORM_JOBS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _LTJOi,
-    {_sSI: _cLTJRoma, _smi: None},
-    (_TJSrans, _NTe),
-    (
-        (lambda: schemas.TRANSFORM_JOB_SUMMARIES, {_sO: None, _s: None}),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-LIST_TRANSFORM_JOBS: StaticOperationSchema = (
-    23,
-    n0,
-    _LTJi,
-    0,
-    LIST_TRANSFORM_JOBS_INPUT,
-    LIST_TRANSFORM_JOBS_OUTPUT,
-    (),
-)
-
-TRANSFORM_JOB_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _TJSran,
-    0,
-    (_TJNr, _TJAr, _CT, _TETr, _LMT, _TJSr, _FR),
-    (
-        (lambda: schemas.TRANSFORM_JOB_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.TRANSFORM_JOB_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TRANSFORM_JOB_STATUS, {_sO: None, _s: None}),
-        (lambda: schemas.FAILURE_REASON, 0),
-    ),
 )

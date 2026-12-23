@@ -55,6 +55,8 @@ if TYPE_CHECKING:
         AcceptPrimaryEmailUpdateOutput,
         DeleteAlternateContactInput,
         DeleteAlternateContactOutput,
+        DeleteMpaConfigurationInput,
+        DeleteMpaConfigurationOutput,
         DisableRegionInput,
         DisableRegionOutput,
         EnableRegionInput,
@@ -67,6 +69,8 @@ if TYPE_CHECKING:
         GetContactInformationOutput,
         GetGovCloudAccountInformationInput,
         GetGovCloudAccountInformationOutput,
+        GetMpaConfigurationInput,
+        GetMpaConfigurationOutput,
         GetPrimaryEmailInput,
         GetPrimaryEmailOutput,
         GetPrimaryEmailUpdateStatusInput,
@@ -81,6 +85,8 @@ if TYPE_CHECKING:
         PutAlternateContactOutput,
         PutContactInformationInput,
         PutContactInformationOutput,
+        PutMpaConfigurationInput,
+        PutMpaConfigurationOutput,
         SendPhoneNumberVerificationInput,
         SendPhoneNumberVerificationOutput,
         StartPrimaryEmailUpdateInput,
@@ -96,6 +102,9 @@ if TYPE_CHECKING:
         Interceptor[
             DeleteAlternateContactInput, DeleteAlternateContactOutput, Any, Any
         ],
+        Interceptor[
+            DeleteMpaConfigurationInput, DeleteMpaConfigurationOutput, Any, Any
+        ],
         Interceptor[DisableRegionInput, DisableRegionOutput, Any, Any],
         Interceptor[EnableRegionInput, EnableRegionOutput, Any, Any],
         Interceptor[GetAccountInformationInput, GetAccountInformationOutput, Any, Any],
@@ -107,6 +116,7 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[GetMpaConfigurationInput, GetMpaConfigurationOutput, Any, Any],
         Interceptor[GetPrimaryEmailInput, GetPrimaryEmailOutput, Any, Any],
         Interceptor[
             GetPrimaryEmailUpdateStatusInput,
@@ -119,6 +129,7 @@ if TYPE_CHECKING:
         Interceptor[PutAccountNameInput, PutAccountNameOutput, Any, Any],
         Interceptor[PutAlternateContactInput, PutAlternateContactOutput, Any, Any],
         Interceptor[PutContactInformationInput, PutContactInformationOutput, Any, Any],
+        Interceptor[PutMpaConfigurationInput, PutMpaConfigurationOutput, Any, Any],
         Interceptor[
             SendPhoneNumberVerificationInput,
             SendPhoneNumberVerificationOutput,

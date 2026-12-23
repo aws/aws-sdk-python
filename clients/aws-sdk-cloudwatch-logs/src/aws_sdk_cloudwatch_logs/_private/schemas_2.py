@@ -31,10 +31,7 @@ _ar = "arn"
 _lSN = "logStreamName"
 _lTA = "lookupTableArn"
 _rA = "roleArn"
-_LGIo = "LogGroupImpact"
-_cR = "currentRetention"
-_pRr = "proposedRetention"
-_sB = "storedBytes"
+_DV = "DefaultValue"
 _LGIog = "LogGroupImpacts"
 _DRR = "DryRunResult"
 _tMLG = "totalMatchedLogGroups"
@@ -202,25 +199,31 @@ _DDOes = "DescribeDeliveriesOutput"
 _cDDRoma = "com.amazonaws.cloudwatchlogs#DescribeDeliveriesResponse"
 _deli = "deliveries"
 _DDes = "DescribeDeliveries"
+_DDDIe = "DescribeDeliveryDestinationsInput"
+_cDDDRo = "com.amazonaws.cloudwatchlogs#DescribeDeliveryDestinationsRequest"
+_na = "names"
+_DDDOe = "DescribeDeliveryDestinationsOutput"
+_cDDDRom = "com.amazonaws.cloudwatchlogs#DescribeDeliveryDestinationsResponse"
+_dD = "deliveryDestinations"
+_DDDe = "DescribeDeliveryDestinations"
 _FIN = "FieldIndexName"
+_PD = "PolicyDocument"
+_ILA = "IncludeLinkedAccounts"
+_Str = "String"
+_FK = "FromKey"
 _Po = "Policy"
 _dDP = "deliveryDestinationPolicy"
 
-LOG_GROUP_IMPACT: StaticSchema = (
-    18,
-    n0,
-    _LGIo,
-    0,
-    (_lGN, _cR, _pRr, _sB),
-    (
-        (lambda: schemas.LOG_GROUP_NAME, 0),
-        (lambda: schemas.RETENTION_VALUE, 0),
-        (lambda: schemas.RETENTION_VALUE, 0),
-        (lambda: schemas.STORED_BYTES, 0),
-    ),
-)
+DEFAULT_VALUE: StaticSchema = (10, n0, _DV, 0)
 
-LOG_GROUP_IMPACTS: StaticSchema = (16, n0, _LGIog, 0, (_me,), ((LOG_GROUP_IMPACT, 0),))
+LOG_GROUP_IMPACTS: StaticSchema = (
+    16,
+    n0,
+    _LGIog,
+    0,
+    (_me,),
+    ((lambda: schemas.LOG_GROUP_IMPACT, 0),),
+)
 
 DRY_RUN_RESULT: StaticSchema = (
     18,
@@ -1101,6 +1104,47 @@ DESCRIBE_DELIVERIES: StaticOperationSchema = (
     ),
 )
 
+DESCRIBE_DELIVERY_DESTINATIONS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDDIe,
+    {_sSI: _cDDDRo, _smit: None},
+    (_nT, _li, _na),
+    ((NEXT_TOKEN, 0), (DESCRIBE_LIMIT, 0), (DELIVERY_DESTINATION_NAMES, 0)),
+)
+
+DESCRIBE_DELIVERY_DESTINATIONS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDDOe,
+    {_sSI: _cDDDRom, _smith: None},
+    (_dD, _nT),
+    ((DELIVERY_DESTINATIONS, 0), (NEXT_TOKEN, 0)),
+)
+
+DESCRIBE_DELIVERY_DESTINATIONS: StaticOperationSchema = (
+    23,
+    n0,
+    _DDDe,
+    0,
+    DESCRIBE_DELIVERY_DESTINATIONS_INPUT,
+    DESCRIBE_DELIVERY_DESTINATIONS_OUTPUT,
+    (
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+        lambda: schemas.THROTTLING_EXCEPTION,
+        lambda: schemas.VALIDATION_EXCEPTION,
+    ),
+)
+
 FIELD_INDEX_NAME: StaticSchema = (3, n0, _FIN, 0)
+
+POLICY_DOCUMENT: StaticSchema = (3, n0, _PD, 0)
+
+INCLUDE_LINKED_ACCOUNTS: StaticSchema = (2, n0, _ILA, 0)
+
+STRING: StaticSchema = (3, n0, _Str, 0)
+
+FROM_KEY: StaticSchema = (3, n0, _FK, 0)
 
 POLICY: StaticSchema = (18, n0, _Po, 0, (_dDP,), ((DELIVERY_DESTINATION_POLICY, 0),))

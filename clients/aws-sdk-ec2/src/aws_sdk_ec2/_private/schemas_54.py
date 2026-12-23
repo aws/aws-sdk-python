@@ -217,6 +217,7 @@ _RIeq = "RequesterId"
 _rIeq = "requesterId"
 _SDC = "SourceDestCheck"
 _sDC = "sourceDestCheck"
+_mR = "maxRules"
 _Bl = "Blackhole"
 _VCIp = "VpnConnectionId"
 _Attr = "Attribute"
@@ -233,6 +234,8 @@ _rIa = "ramdiskId"
 _attr = "attribute"
 _rIes = "reservationId"
 _SGRIe = "SecurityGroupRuleIds"
+_MRUa = "MaxRulesUpdate"
+_mRU = "maxRulesUpdate"
 _ATddre = "AddressingType"
 _aTddr = "addressingType"
 _SPpo = "SpotPrice"
@@ -330,6 +333,12 @@ _RNIAI = "ResetNetworkInterfaceAttributeInput"
 _cRNIAR = "com.amazonaws.ec2#ResetNetworkInterfaceAttributeRequest"
 _RNIAO = "ResetNetworkInterfaceAttributeOutput"
 _RNIA = "ResetNetworkInterfaceAttribute"
+_SGAN = "SecurityGroupAttributeName"
+_RSGAI = "ResetSecurityGroupAttributeInput"
+_cRSGAR = "com.amazonaws.ec2#ResetSecurityGroupAttributeRequest"
+_RSGAO = "ResetSecurityGroupAttributeOutput"
+_cRSGARo = "com.amazonaws.ec2#ResetSecurityGroupAttributeResult"
+_RSGA = "ResetSecurityGroupAttribute"
 _RSAI = "ResetSnapshotAttributeInput"
 _cRSAR = "com.amazonaws.ec2#ResetSnapshotAttributeRequest"
 _RSAO = "ResetSnapshotAttributeOutput"
@@ -898,6 +907,50 @@ RESET_NETWORK_INTERFACE_ATTRIBUTE: StaticOperationSchema = (
     0,
     RESET_NETWORK_INTERFACE_ATTRIBUTE_INPUT,
     RESET_NETWORK_INTERFACE_ATTRIBUTE_OUTPUT,
+    (),
+)
+
+SECURITY_GROUP_ATTRIBUTE_NAME: StaticSchema = (
+    14,
+    n0,
+    _SGAN,
+    0,
+    (_mR,),
+    ((-1, {_sV: _mR}),),
+)
+
+RESET_SECURITY_GROUP_ATTRIBUTE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _RSGAI,
+    {_sSI: _cRSGAR, _sm: None},
+    (_GIr, _Attr, _DR),
+    (
+        (lambda: schemas.SECURITY_GROUP_ID, {_sO: None, _smi: None}),
+        (SECURITY_GROUP_ATTRIBUTE_NAME, {_sO: None, _smi: None}),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+RESET_SECURITY_GROUP_ATTRIBUTE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _RSGAO,
+    {_sSI: _cRSGARo, _smit: None},
+    (_GIr, _MRUa),
+    (
+        (lambda: schemas.SECURITY_GROUP_ID, {_aQN: _GIr, _sN: _gIr}),
+        (lambda: schemas.MAX_RULES_UPDATE, {_aQN: _MRUa, _sN: _mRU}),
+    ),
+)
+
+RESET_SECURITY_GROUP_ATTRIBUTE: StaticOperationSchema = (
+    23,
+    n0,
+    _RSGA,
+    0,
+    RESET_SECURITY_GROUP_ATTRIBUTE_INPUT,
+    RESET_SECURITY_GROUP_ATTRIBUTE_OUTPUT,
     (),
 )
 

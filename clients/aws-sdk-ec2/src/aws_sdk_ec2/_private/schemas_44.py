@@ -127,7 +127,7 @@ _CVAPS = "ClientVpnAuthorizationPolicyStatus"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _met = "metric"
 _Per = "Period"
@@ -482,8 +482,8 @@ _ASSt = "AttributeSummarySet"
 _aSSt = "attributeSummarySet"
 _GDPRS = "GetDeclarativePoliciesReportSummary"
 _USIF = "UnlimitedSupportedInstanceFamily"
-_t___________ = "t2"
-_t____________ = "t3"
+_t____________ = "t2"
+_t_____________ = "t3"
 _ta_ = "t3a"
 _ti_ = "t8i"
 _tg___ = "t9g"
@@ -702,7 +702,7 @@ GET_CAPACITY_MANAGER_METRIC_DATA_INPUT: StaticSchema = (
     n0,
     _GCMMDI,
     {_sSI: _cGCMMDR, _sm: None},
-    (_MN, _ST, _ETnd, _Per, _GB, _FB, _MR, _NTex, _DR),
+    (_MN, _ST, _ETnd, _Per, _GB, _FB, _MRa, _NTex, _DR),
     (
         (METRIC_SET, {_sO: None, _sN: _MNe, _smi: None}),
         (lambda: schemas.MILLISECOND_DATE_TIME, {_sO: None, _smi: None}),
@@ -876,7 +876,7 @@ GET_CAPACITY_MANAGER_METRIC_DIMENSIONS_INPUT: StaticSchema = (
     n0,
     _GCMMDIe,
     {_sSI: _cGCMMDRom, _sm: None},
-    (_GB, _FB, _ST, _ETnd, _MN, _MR, _NTex, _DR),
+    (_GB, _FB, _ST, _ETnd, _MN, _MRa, _NTex, _DR),
     (
         (GROUP_BY_SET, {_sO: None, _sN: _GB, _smi: None}),
         (lambda: schemas.CAPACITY_MANAGER_CONDITION_SET, 0),
@@ -932,7 +932,7 @@ GET_CAPACITY_MANAGER_MONITORED_TAG_KEYS_INPUT: StaticSchema = (
     n0,
     _GCMMTKI,
     {_sSI: _cGCMMTKR, _sm: None},
-    (_MR, _NTex, _DR),
+    (_MRa, _NTex, _DR),
     (
         (GET_CAPACITY_MANAGER_MONITORED_TAG_KEYS_REQUEST_MAX_RESULTS, 0),
         (lambda: schemas.STRING, 0),
@@ -1144,7 +1144,7 @@ GET_CAPACITY_RESERVATION_USAGE_INPUT: StaticSchema = (
     n0,
     _GCRUI,
     {_sSI: _cGCRUR, _sm: None},
-    (_CRI, _NTex, _MR, _DR),
+    (_CRI, _NTex, _MRa, _DR),
     (
         (lambda: schemas.CAPACITY_RESERVATION_ID, {_sO: None, _smi: None}),
         (lambda: schemas.STRING, 0),
@@ -1255,7 +1255,7 @@ GET_COIP_POOL_USAGE_INPUT: StaticSchema = (
     n0,
     _GCPUI,
     {_sSI: _cGCPUR, _sm: None},
-    (_PIo, _Fil, _MR, _NTex, _DR),
+    (_PIo, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.IPV4_POOL_COIP_ID, {_sO: None, _smi: None}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1475,10 +1475,10 @@ UNLIMITED_SUPPORTED_INSTANCE_FAMILY: StaticSchema = (
     n0,
     _USIF,
     0,
-    (_t___________, _t____________, _ta_, _tg, _ti_, _tg___),
+    (_t____________, _t_____________, _ta_, _tg, _ti_, _tg___),
     (
-        (-1, {_sV: _t___________}),
         (-1, {_sV: _t____________}),
+        (-1, {_sV: _t_____________}),
         (-1, {_sV: _ta_}),
         (-1, {_sV: _tg}),
         (-1, {_sV: _ti_}),

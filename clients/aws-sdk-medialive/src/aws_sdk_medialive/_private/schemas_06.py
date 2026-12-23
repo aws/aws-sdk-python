@@ -14,6 +14,7 @@ _de = "destination"
 _sm = "smithy.api#required"
 _sV = "smithy.api#enumValue"
 _NONE = "NONE"
+_UC = "USE_CONFIGURED"
 _DISABLED = "DISABLED"
 _ENABLED = "ENABLED"
 _N = "Name"
@@ -39,13 +40,8 @@ _PI = "PipelineId"
 _pI = "pipelineId"
 _P_________ = "PIPELINE_0"
 _P__________ = "PIPELINE_1"
-_CIS = "CdiInputSpecification"
-_CCh = "ChannelClass"
 _Ur = "Url"
 _ur = "url"
-_ISn = "InputSpecification"
-_JXIS = "JpegXsInputSpecification"
-_LLo = "LogLevel"
 _CF = "CREATE_FAILED"
 _IDLE = "IDLE"
 _DELETED = "DELETED"
@@ -53,36 +49,9 @@ _UF = "UPDATE_FAILED"
 _Ta = "Tags"
 _k = "key"
 _va = "value"
-_cIS = "cdiInputSpecification"
-_cCh = "channelClass"
-_De = "Destinations"
-_des = "destinations"
-_EE = "EgressEndpoints"
-_eE = "egressEndpoints"
-_IAn = "InputAttachments"
-_iA = "inputAttachments"
-_iSn = "inputSpecification"
-_lL = "logLevel"
-_Ma = "Maintenance"
-_ma = "maintenance"
-_PRC = "PipelinesRunningCount"
-_pRC = "pipelinesRunningCount"
-_RA = "RoleArn"
-_rA = "roleArn"
 _ta = "tags"
-_Vp = "Vpc"
-_vp = "vpc"
-_ASn = "AnywhereSettings"
-_aSn = "anywhereSettings"
 _CEV = "ChannelEngineVersion"
 _cEV = "channelEngineVersion"
-_LCS = "LinkedChannelSettings"
-_lCS = "linkedChannelSettings"
-_CSG = "ChannelSecurityGroups"
-_cSG = "channelSecurityGroups"
-_ISnf = "InferenceSettings"
-_iSnf = "inferenceSettings"
-_jXIS = "jpegXsInputSpecification"
 _DF_ = "DELETE_FAILED"
 _ACTIVE = "ACTIVE"
 _Ci = "Cidr"
@@ -90,6 +59,7 @@ _ci = "cidr"
 _Ga = "Gateway"
 _ga = "gateway"
 _IU = "IN_USE"
+_SSd = "SdiSource"
 _READY = "READY"
 _AZN = "AvailabilityZoneName"
 _aZN = "availabilityZoneName"
@@ -119,6 +89,8 @@ _UPs = "UsagePrice"
 _uP = "usagePrice"
 _DROP = "DROP"
 _MCROCM = "MediaConnectRouterOutputConnectionMap"
+_SS_ = "SELF_SIGNED"
+_VA = "VERIFY_AUTHENTICITY"
 _CMe = "CertificateMode"
 _cMe = "certificateMode"
 _CRIo = "ConnectionRetryInterval"
@@ -156,6 +128,10 @@ _SMegm = "SegmentationMode"
 _sMegm = "segmentationMode"
 _MCRGS = "MediaConnectRouterGroupSettings"
 _MPGS = "MediaPackageGroupSettings"
+_SGCM = "SmoothGroupCertificateMode"
+_SGEIM = "SmoothGroupEventIdMode"
+_NEI = "NO_EVENT_ID"
+_UT = "USE_TIMESTAMP"
 _SGESB = "SmoothGroupEventStopBehavior"
 _SE = "SEND_EOS"
 _ILAFMSO = "InputLossActionForMsSmoothOut"
@@ -490,11 +466,24 @@ _UIP = "UPDATE_IN_PROGRESS"
 _UC__ = "UPDATE_COMPLETE"
 _UR = "UPDATE_REVERTED"
 _NR_ = "NOT_READY"
-_ESn = "EncoderSettings"
-_Cha = "Channel"
-_eSn = "encoderSettings"
-_PDi = "PipelineDetails"
-_pDi = "pipelineDetails"
+
+SMOOTH_GROUP_CERTIFICATE_MODE: StaticSchema = (
+    14,
+    n0,
+    _SGCM,
+    0,
+    (_SS_, _VA),
+    ((-1, {_sV: _SS_}), (-1, {_sV: _VA})),
+)
+
+SMOOTH_GROUP_EVENT_ID_MODE: StaticSchema = (
+    14,
+    n0,
+    _SGEIM,
+    0,
+    (_NEI, _UC, _UT),
+    ((-1, {_sV: _NEI}), (-1, {_sV: _UC}), (-1, {_sV: _UT})),
+)
 
 SMOOTH_GROUP_EVENT_STOP_BEHAVIOR: StaticSchema = (
     14,
@@ -579,11 +568,11 @@ MS_SMOOTH_GROUP_SETTINGS: StaticSchema = (
     (
         (lambda: schemas.STRING, {_sN: _aPI}),
         (lambda: schemas.SMOOTH_GROUP_AUDIO_ONLY_TIMECODE_CONTROL, {_sN: _aOTC}),
-        (lambda: schemas.SMOOTH_GROUP_CERTIFICATE_MODE, {_sN: _cMe}),
+        (SMOOTH_GROUP_CERTIFICATE_MODE, {_sN: _cMe}),
         (lambda: schemas.INTEGER_MIN0, {_sN: _cRIo}),
         (lambda: schemas.OUTPUT_LOCATION_REF, {_sO: None, _sN: _de, _sm: None}),
         (lambda: schemas.STRING, {_sN: _eI}),
-        (lambda: schemas.SMOOTH_GROUP_EVENT_ID_MODE, {_sN: _eIM}),
+        (SMOOTH_GROUP_EVENT_ID_MODE, {_sN: _eIM}),
         (SMOOTH_GROUP_EVENT_STOP_BEHAVIOR, {_sN: _eSB}),
         (lambda: schemas.INTEGER_MIN0, {_sN: _fD}),
         (lambda: schemas.INTEGER_MIN1, {_sN: _fL}),
@@ -1540,61 +1529,19 @@ SIGNAL_MAP_STATUS: StaticSchema = (
     ),
 )
 
-CHANNEL: StaticSchema = (
+SDI_SOURCE: StaticSchema = (
     18,
     n0,
-    _Cha,
+    _SSd,
     0,
-    (
-        _Ar,
-        _CIS,
-        _CCh,
-        _De,
-        _EE,
-        _ESn,
-        _Id,
-        _IAn,
-        _ISn,
-        _LLo,
-        _Ma,
-        _N,
-        _PDi,
-        _PRC,
-        _RA,
-        _St,
-        _Ta,
-        _Vp,
-        _ASn,
-        _CEV,
-        _LCS,
-        _CSG,
-        _ISnf,
-        _JXIS,
-    ),
+    (_Ar, _Id, _Inp, _Mo, _N, _St, _Ty),
     (
         (lambda: schemas.STRING, {_sN: _ar}),
-        (lambda: schemas.CDI_INPUT_SPECIFICATION, {_sN: _cIS}),
-        (lambda: schemas.CHANNEL_CLASS, {_sN: _cCh}),
-        (lambda: schemas.LIST_OF_OUTPUT_DESTINATION, {_sN: _des}),
-        (lambda: schemas.LIST_OF_CHANNEL_EGRESS_ENDPOINT, {_sN: _eE}),
-        (lambda: schemas.ENCODER_SETTINGS, {_sN: _eSn}),
         (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.LIST_OF_INPUT_ATTACHMENT, {_sN: _iA}),
-        (lambda: schemas.INPUT_SPECIFICATION, {_sN: _iSn}),
-        (lambda: schemas.LOG_LEVEL, {_sN: _lL}),
-        (lambda: schemas.MAINTENANCE_STATUS, {_sN: _ma}),
+        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
+        (SDI_SOURCE_MODE, {_sN: _mo}),
         (lambda: schemas.STRING, {_sN: _n}),
-        (LIST_OF_PIPELINE_DETAIL, {_sN: _pDi}),
-        (lambda: schemas.INTEGER, {_sN: _pRC}),
-        (lambda: schemas.STRING, {_sN: _rA}),
-        (lambda: schemas.CHANNEL_STATE, {_sN: _st}),
-        (lambda: schemas.TAGS, {_sN: _ta}),
-        (lambda: schemas.VPC_OUTPUT_SETTINGS_DESCRIPTION, {_sN: _vp}),
-        (lambda: schemas.DESCRIBE_ANYWHERE_SETTINGS, {_sN: _aSn}),
-        (lambda: schemas.CHANNEL_ENGINE_VERSION_RESPONSE, {_sN: _cEV}),
-        (lambda: schemas.DESCRIBE_LINKED_CHANNEL_SETTINGS, {_sN: _lCS}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _cSG}),
-        (lambda: schemas.DESCRIBE_INFERENCE_SETTINGS, {_sN: _iSnf}),
-        (lambda: schemas.JPEG_XS_INPUT_SPECIFICATION, {_sN: _jXIS}),
+        (SDI_SOURCE_STATE, {_sN: _st}),
+        (SDI_SOURCE_TYPE, {_sN: _ty}),
     ),
 )

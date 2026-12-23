@@ -22,24 +22,22 @@ BDD = EndpointBdd(
         ((2, "stringEquals", (0, "ServiceType"), "ACM-ACME"), None),  # 2: stringEquals(ServiceType, "ACM-ACME")
         ((2, "stringEquals", (0, "ServiceType"), "ACM-INVENTORY"), None),  # 3: stringEquals(ServiceType, "ACM-INVENTORY")
         ((2, "booleanEquals", (0, "UseFIPS"), True), None),  # 4: booleanEquals(UseFIPS, true)
-        ((2, "stringEquals", (1, (0, "PartitionResult"), "name"), "aws"), None),  # 5: stringEquals(PartitionResult#name, "aws")
-        ((2, "booleanEquals", (0, "UseDualStack"), True), None),  # 6: booleanEquals(UseDualStack, true)
-        ((2, "stringEquals", (1, (0, "PartitionResult"), "name"), "aws-us-gov"), None),  # 7: stringEquals(PartitionResult#name, "aws-us-gov")
+        ((2, "booleanEquals", (0, "UseDualStack"), True), None),  # 5: booleanEquals(UseDualStack, true)
+        ((2, "stringEquals", (1, (0, "PartitionResult"), "name"), "aws-us-gov"), None),  # 6: stringEquals(PartitionResult#name, "aws-us-gov")
     ),
     results=(
         None,  # 0: no match
         (6, "{Endpoint}", None, ()),  # 1
         (5, "FIPS endpoints are not available for ACME operations"),  # 2
         (6, "https://acm-acme.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 3
-        (5, "ACME operations are only available in the aws and aws-us-gov partitions"),  # 4
-        (6, "https://acm-inventory-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 5
-        (6, "https://acm-inventory.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 6
-        (6, "https://acm-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 7
-        (6, "https://acm.{Region}.amazonaws.com", None, ()),  # 8
-        (6, "https://acm-fips.{Region}.{PartitionResult#dnsSuffix}", None, ()),  # 9
-        (6, "https://acm.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 10
-        (6, "https://acm.{Region}.{PartitionResult#dnsSuffix}", None, ()),  # 11
-        (5, "Region must be set to resolve an endpoint."),  # 12
+        (6, "https://acm-inventory-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 4
+        (6, "https://acm-inventory.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 5
+        (6, "https://acm-fips.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 6
+        (6, "https://acm.{Region}.amazonaws.com", None, ()),  # 7
+        (6, "https://acm-fips.{Region}.{PartitionResult#dnsSuffix}", None, ()),  # 8
+        (6, "https://acm.{Region}.{PartitionResult#dualStackDnsSuffix}", None, ()),  # 9
+        (6, "https://acm.{Region}.{PartitionResult#dnsSuffix}", None, ()),  # 10
+        (5, "Region must be set to resolve an endpoint."),  # 11
     ),
     root=2,
     # (condition, high, low); 1 and -1 are terminals, a negative reference is a
@@ -47,19 +45,15 @@ BDD = EndpointBdd(
     nodes=(
         -1, 1, -1,
         0, 100_000_001, 3,
-        1, 4, 100_000_012,
+        1, 4, 100_000_011,
         2, 11, 5,
         3, 10, 6,
         4, 8, 7,
-        6, 100_000_010, 100_000_011,
-        6, 100_000_007, 9,
-        7, 100_000_008, 100_000_009,
-        4, 100_000_005, 100_000_006,
-        4, 14, 12,
-        5, 100_000_003, 13,
-        7, 100_000_003, 100_000_004,
-        5, 100_000_002, 15,
-        7, 100_000_002, 100_000_004,
+        5, 100_000_009, 100_000_010,
+        5, 100_000_006, 9,
+        6, 100_000_007, 100_000_008,
+        4, 100_000_004, 100_000_005,
+        4, 100_000_002, 100_000_003,
     ),
 )
 # fmt: on

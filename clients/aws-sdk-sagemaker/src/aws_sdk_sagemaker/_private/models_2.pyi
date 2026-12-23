@@ -30,6 +30,8 @@ from ..models import (
     AlgorithmSpecificationDict,
     AlgorithmStatusDetails,
     AlgorithmValidationSpecification,
+    AppSpecification,
+    AppSpecificationDict,
     ArtifactSource,
     ArtifactSourceDict,
     AthenaDatasetDefinition,
@@ -80,9 +82,6 @@ from ..models import (
     CognitoConfigDict,
     CollectionConfiguration,
     CollectionConfigurationDict,
-    ComputeQuotaConfig,
-    ComputeQuotaTarget,
-    ContextSource,
     DetailedObservabilityConfig,
     DetailedObservabilityConfigDict,
     DeviceSelectionConfig,
@@ -94,8 +93,6 @@ from ..models import (
     EdgeDeploymentConfig,
     EdgeDeploymentConfigDict,
     EdgeDeploymentStatus,
-    EdgeModel,
-    EdgeOutputConfig,
     EndpointInput,
     EndpointInputDict,
     ExperimentConfig,
@@ -109,11 +106,9 @@ from ..models import (
     FSxLustreFileSystemDict,
     FileSystemDataSource,
     FileSystemDataSourceDict,
-    GitConfig,
     InferenceSpecification,
     InfraCheckConfig,
     InfraCheckConfigDict,
-    InputConfig,
     InstanceGroupHealthCheckConfiguration,
     JupyterLabAppImageConfig,
     JupyterLabAppSettings,
@@ -131,34 +126,44 @@ from ..models import (
     MetadataPropertiesDict,
     MlflowConfig,
     MlflowConfigDict,
-    ModelArtifacts,
     ModelClientConfig,
     ModelClientConfigDict,
     ModelDeployConfig,
     ModelDeployResult,
-    ModelDigests,
     ModelPackageConfig,
     ModelPackageConfigDict,
     MonitoringConstraintsResource,
     MonitoringConstraintsResourceDict,
-    MonitoringNetworkConfig,
-    MonitoringOutputConfig,
-    MonitoringResources,
     MonitoringStatisticsResource,
     MonitoringStatisticsResourceDict,
-    MonitoringStoppingCondition,
-    NeoVpcConfig,
+    NetworkConfig,
+    NetworkConfigDict,
     NotificationConfiguration,
     NotificationConfigurationDict,
     OidcConfig,
     OidcConfigDict,
-    OutputConfig,
     OutputDataConfig,
     OutputDataConfigDict,
+    OwnershipSettings,
+    OwnershipSettingsDict,
+    ParallelismConfiguration,
+    ParallelismConfigurationDict,
+    PipelineDefinitionS3Location,
+    PipelineDefinitionS3LocationDict,
+    ProcessingInput,
+    ProcessingInputDict,
+    ProcessingOutputConfig,
+    ProcessingOutputConfigDict,
+    ProcessingResources,
+    ProcessingResourcesDict,
+    ProcessingStoppingCondition,
+    ProcessingStoppingConditionDict,
     ProfilerConfig,
     ProfilerConfigDict,
     ProfilerRuleConfiguration,
     ProfilerRuleConfigurationDict,
+    ProjectConfig,
+    ProjectConfigDict,
     RealTimeInferenceRecommendation,
     RedshiftDatasetDefinition,
     RedshiftDatasetDefinitionDict,
@@ -182,13 +187,18 @@ from ..models import (
     S3FileSystemConfig,
     S3FileSystemConfigDict,
     S3FileSystemDict,
-    SchedulerConfig,
     ServerlessJobConfig,
     ServerlessJobConfigDict,
+    ServiceCatalogProvisioningDetails,
+    ServiceCatalogProvisioningDetailsDict,
     SessionChainingConfig,
     SessionChainingConfigDict,
     SourceIpConfig,
     SourceIpConfigDict,
+    SpaceSettings,
+    SpaceSettingsDict,
+    SpaceSharingSettings,
+    SpaceSharingSettingsDict,
     StoppingCondition,
     StoppingConditionDict,
     Tag,
@@ -223,6 +233,669 @@ from ..models import (
     WorkforceVpcConfigRequestDict,
     _SerdeShape,
 )
+
+@dataclass(kw_only=True)
+class CreatePartnerAppPresignedUrlOutput(_SerdeShape):
+    """Dataclass for CreatePartnerAppPresignedUrlOutput structure."""
+
+    url: str | None = ...
+    """
+    The presigned URL that you can use to access the SageMaker Partner AI
+    App.
+    """
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreatePipelineInput(_SerdeShape):
+    """Dataclass for CreatePipelineInput structure."""
+
+    pipeline_name: str | None = ...
+    """The name of the pipeline."""
+    pipeline_display_name: str | None = ...
+    """The display name of the pipeline."""
+    pipeline_definition: str | None = ...
+    """
+    The [JSON pipeline
+    definition](https://aws-sagemaker-mlops.github.io/sagemaker-model-building-pipeline-definition-JSON-schema/)
+    of the pipeline.
+    """
+    pipeline_definition_s3_location: PipelineDefinitionS3Location | None = ...
+    """
+    The location of the pipeline definition stored in Amazon S3. If
+    specified, SageMaker will retrieve the pipeline definition from this
+    location.
+    """
+    pipeline_description: str | None = ...
+    """A description of the pipeline."""
+    client_request_token: str | None = ...
+    """
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the operation. An idempotent operation completes no more
+    than one time.
+
+    This field is autopopulated if not provided.
+    """
+    role_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of the role used by the pipeline to
+    access and create resources.
+    """
+    tags: list[Tag] | None = ...
+    """A list of tags to apply to the created pipeline."""
+    parallelism_configuration: ParallelismConfiguration | None = ...
+    """
+    This is the configuration that controls the parallelism of the pipeline.
+    If specified, it applies to all runs of this pipeline by default.
+    """
+    pipeline_version_aliases: list[str] | None = ...
+    """
+    The aliases to assign to the first version of the pipeline. You can use
+    an alias instead of a pipeline version ID to start an execution,
+    describe the pipeline, or list its executions. Each alias can contain
+    1-128 letters, numbers, periods (.), hyphens (-), and underscores (_),
+    and can't consist of numbers only. An alias must be unique within the
+    pipeline, and a version can have up to 10 aliases.
+    """
+
+class CreatePipelineInputDict(TypedDict, total=False):
+    """Dictionary form of `CreatePipelineInput`."""
+
+    pipeline_name: str | None
+    """The name of the pipeline."""
+    pipeline_display_name: str | None
+    """The display name of the pipeline."""
+    pipeline_definition: str | None
+    """
+    The [JSON pipeline
+    definition](https://aws-sagemaker-mlops.github.io/sagemaker-model-building-pipeline-definition-JSON-schema/)
+    of the pipeline.
+    """
+    pipeline_definition_s3_location: (
+        PipelineDefinitionS3Location | PipelineDefinitionS3LocationDict | None
+    )
+    """
+    The location of the pipeline definition stored in Amazon S3. If
+    specified, SageMaker will retrieve the pipeline definition from this
+    location.
+    """
+    pipeline_description: str | None
+    """A description of the pipeline."""
+    client_request_token: str | None
+    """
+    A unique, case-sensitive identifier that you provide to ensure the
+    idempotency of the operation. An idempotent operation completes no more
+    than one time.
+
+    This field is autopopulated if not provided.
+    """
+    role_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of the role used by the pipeline to
+    access and create resources.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """A list of tags to apply to the created pipeline."""
+    parallelism_configuration: (
+        ParallelismConfiguration | ParallelismConfigurationDict | None
+    )
+    """
+    This is the configuration that controls the parallelism of the pipeline.
+    If specified, it applies to all runs of this pipeline by default.
+    """
+    pipeline_version_aliases: Sequence[str] | None
+    """
+    The aliases to assign to the first version of the pipeline. You can use
+    an alias instead of a pipeline version ID to start an execution,
+    describe the pipeline, or list its executions. Each alias can contain
+    1-128 letters, numbers, periods (.), hyphens (-), and underscores (_),
+    and can't consist of numbers only. An alias must be unique within the
+    pipeline, and a version can have up to 10 aliases.
+    """
+
+@dataclass(kw_only=True)
+class CreatePipelineOutput(_SerdeShape):
+    """Dataclass for CreatePipelineOutput structure."""
+
+    pipeline_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the created pipeline."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreatePresignedDomainUrlInput(_SerdeShape):
+    """Dataclass for CreatePresignedDomainUrlInput structure."""
+
+    domain_id: str | None = ...
+    """The domain ID."""
+    user_profile_name: str | None = ...
+    """The name of the UserProfile to sign-in as."""
+    session_expiration_duration_in_seconds: int | None = ...
+    """
+    The session expiration duration in seconds. This value defaults to
+    43200.
+    """
+    expires_in_seconds: int | None = ...
+    """
+    The number of seconds until the pre-signed URL expires. This value
+    defaults to 300.
+    """
+    space_name: str | None = ...
+    """The name of the space."""
+    landing_uri: str | None = ...
+    """
+    The landing page that the user is directed to when accessing the
+    presigned URL. Using this value, users can access Studio or Studio
+    Classic, even if it is not the default experience for the domain. The
+    supported values are:
+
+    - `studio::relative/path`: Directs users to the relative path in Studio.
+    - `app:JupyterServer:relative/path`: Directs users to the relative path
+      in the Studio Classic application.
+    - `app:JupyterLab:relative/path`: Directs users to the relative path in
+      the JupyterLab application.
+    - `app:RStudioServerPro:relative/path`: Directs users to the relative
+      path in the RStudio application.
+    - `app:CodeEditor:relative/path`: Directs users to the relative path in
+      the Code Editor, based on Code-OSS, Visual Studio Code - Open Source
+      application.
+    - `app:Canvas:relative/path`: Directs users to the relative path in the
+      Canvas application.
+    """
+
+class CreatePresignedDomainUrlInputDict(TypedDict, total=False):
+    """Dictionary form of `CreatePresignedDomainUrlInput`."""
+
+    domain_id: str | None
+    """The domain ID."""
+    user_profile_name: str | None
+    """The name of the UserProfile to sign-in as."""
+    session_expiration_duration_in_seconds: int | None
+    """
+    The session expiration duration in seconds. This value defaults to
+    43200.
+    """
+    expires_in_seconds: int | None
+    """
+    The number of seconds until the pre-signed URL expires. This value
+    defaults to 300.
+    """
+    space_name: str | None
+    """The name of the space."""
+    landing_uri: str | None
+    """
+    The landing page that the user is directed to when accessing the
+    presigned URL. Using this value, users can access Studio or Studio
+    Classic, even if it is not the default experience for the domain. The
+    supported values are:
+
+    - `studio::relative/path`: Directs users to the relative path in Studio.
+    - `app:JupyterServer:relative/path`: Directs users to the relative path
+      in the Studio Classic application.
+    - `app:JupyterLab:relative/path`: Directs users to the relative path in
+      the JupyterLab application.
+    - `app:RStudioServerPro:relative/path`: Directs users to the relative
+      path in the RStudio application.
+    - `app:CodeEditor:relative/path`: Directs users to the relative path in
+      the Code Editor, based on Code-OSS, Visual Studio Code - Open Source
+      application.
+    - `app:Canvas:relative/path`: Directs users to the relative path in the
+      Canvas application.
+    """
+
+@dataclass(kw_only=True)
+class CreatePresignedDomainUrlOutput(_SerdeShape):
+    """Dataclass for CreatePresignedDomainUrlOutput structure."""
+
+    authorized_url: str | None = ...
+    """The presigned URL."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreatePresignedMlflowAppUrlInput(_SerdeShape):
+    """Dataclass for CreatePresignedMlflowAppUrlInput structure."""
+
+    arn: str | None = ...
+    """The ARN of the MLflow App to connect to your MLflow UI."""
+    expires_in_seconds: int | None = ...
+    """
+    The duration in seconds that your presigned URL is valid. The presigned
+    URL can be used only once.
+    """
+    session_expiration_duration_in_seconds: int | None = ...
+    """
+    The duration in seconds that your presigned URL is valid. The presigned
+    URL can be used only once.
+    """
+
+class CreatePresignedMlflowAppUrlInputDict(TypedDict, total=False):
+    """Dictionary form of `CreatePresignedMlflowAppUrlInput`."""
+
+    arn: str | None
+    """The ARN of the MLflow App to connect to your MLflow UI."""
+    expires_in_seconds: int | None
+    """
+    The duration in seconds that your presigned URL is valid. The presigned
+    URL can be used only once.
+    """
+    session_expiration_duration_in_seconds: int | None
+    """
+    The duration in seconds that your presigned URL is valid. The presigned
+    URL can be used only once.
+    """
+
+@dataclass(kw_only=True)
+class CreatePresignedMlflowAppUrlOutput(_SerdeShape):
+    """Dataclass for CreatePresignedMlflowAppUrlOutput structure."""
+
+    authorized_url: str | None = ...
+    """A presigned URL with an authorization token."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreatePresignedMlflowTrackingServerUrlInput(_SerdeShape):
+    """Dataclass for CreatePresignedMlflowTrackingServerUrlInput structure."""
+
+    tracking_server_name: str | None = ...
+    """The name of the tracking server to connect to your MLflow UI."""
+    expires_in_seconds: int | None = ...
+    """
+    The duration in seconds that your presigned URL is valid. The presigned
+    URL can be used only once.
+    """
+    session_expiration_duration_in_seconds: int | None = ...
+    """The duration in seconds that your MLflow UI session is valid."""
+
+class CreatePresignedMlflowTrackingServerUrlInputDict(TypedDict, total=False):
+    """Dictionary form of `CreatePresignedMlflowTrackingServerUrlInput`."""
+
+    tracking_server_name: str | None
+    """The name of the tracking server to connect to your MLflow UI."""
+    expires_in_seconds: int | None
+    """
+    The duration in seconds that your presigned URL is valid. The presigned
+    URL can be used only once.
+    """
+    session_expiration_duration_in_seconds: int | None
+    """The duration in seconds that your MLflow UI session is valid."""
+
+@dataclass(kw_only=True)
+class CreatePresignedMlflowTrackingServerUrlOutput(_SerdeShape):
+    """Dataclass for CreatePresignedMlflowTrackingServerUrlOutput structure."""
+
+    authorized_url: str | None = ...
+    """A presigned URL with an authorization token."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreatePresignedNotebookInstanceUrlInput(_SerdeShape):
+    """Dataclass for CreatePresignedNotebookInstanceUrlInput structure."""
+
+    notebook_instance_name: str | None = ...
+    """The name of the notebook instance."""
+    session_expiration_duration_in_seconds: int | None = ...
+    """The duration of the session, in seconds. The default is 12 hours."""
+
+class CreatePresignedNotebookInstanceUrlInputDict(TypedDict, total=False):
+    """Dictionary form of `CreatePresignedNotebookInstanceUrlInput`."""
+
+    notebook_instance_name: str | None
+    """The name of the notebook instance."""
+    session_expiration_duration_in_seconds: int | None
+    """The duration of the session, in seconds. The default is 12 hours."""
+
+@dataclass(kw_only=True)
+class CreatePresignedNotebookInstanceUrlOutput(_SerdeShape):
+    """Dataclass for CreatePresignedNotebookInstanceUrlOutput structure."""
+
+    authorized_url: str | None = ...
+    """A JSON object that contains the URL string."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateProcessingJobInput(_SerdeShape):
+    """Dataclass for CreateProcessingJobInput structure."""
+
+    processing_inputs: list[ProcessingInput] | None = ...
+    """
+    An array of inputs configuring the data to download into the processing
+    container.
+    """
+    processing_output_config: ProcessingOutputConfig | None = ...
+    """Output configuration for the processing job."""
+    processing_job_name: str | None = ...
+    """
+    The name of the processing job. The name must be unique within an Amazon
+    Web Services Region in the Amazon Web Services account.
+    """
+    processing_resources: ProcessingResources | None = ...
+    """
+    Identifies the resources, ML compute instances, and ML storage volumes
+    to deploy for a processing job. In distributed training, you specify
+    more than one instance.
+    """
+    stopping_condition: ProcessingStoppingCondition | None = ...
+    """The time limit for how long the processing job is allowed to run."""
+    app_specification: AppSpecification | None = ...
+    """Configures the processing job to run a specified Docker container image."""
+    environment: dict[str, str] | None = ...
+    """
+    The environment variables to set in the Docker container. Up to 100 key
+    and values entries in the map are supported.
+
+    Warning:
+        Do not include any security-sensitive information including account
+        access IDs, secrets, or tokens in any environment fields. As part of
+        the shared responsibility model, you are responsible for any
+        potential exposure, unauthorized access, or compromise of your
+        sensitive data if caused by security-sensitive information included
+        in the request environment variable or plain text fields.
+    """
+    network_config: NetworkConfig | None = ...
+    """
+    Networking options for a processing job, such as whether to allow
+    inbound and outbound network calls to and from processing containers,
+    and the VPC subnets and security groups to use for VPC-enabled
+    processing jobs.
+    """
+    role_arn: str | None = ...
+    """
+    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker can
+    assume to perform tasks on your behalf.
+    """
+    tags: list[Tag] | None = ...
+    """
+    (Optional) An array of key-value pairs. For more information, see [Using
+    Cost Allocation
+    Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL)
+    in the *Amazon Web Services Billing and Cost Management User Guide*.
+
+    Warning:
+        Do not include any security-sensitive information including account
+        access IDs, secrets, or tokens in any tags. As part of the shared
+        responsibility model, you are responsible for any potential
+        exposure, unauthorized access, or compromise of your sensitive data
+        if caused by security-sensitive information included in the request
+        tag variable or plain text fields.
+    """
+    experiment_config: ExperimentConfig | None = ...
+    """
+    Associates a SageMaker job as a trial component with an experiment and
+    trial. Specified when you call the following APIs:
+
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    """
+
+class CreateProcessingJobInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateProcessingJobInput`."""
+
+    processing_inputs: Sequence[ProcessingInput | ProcessingInputDict] | None
+    """
+    An array of inputs configuring the data to download into the processing
+    container.
+    """
+    processing_output_config: ProcessingOutputConfig | ProcessingOutputConfigDict | None
+    """Output configuration for the processing job."""
+    processing_job_name: str | None
+    """
+    The name of the processing job. The name must be unique within an Amazon
+    Web Services Region in the Amazon Web Services account.
+    """
+    processing_resources: ProcessingResources | ProcessingResourcesDict | None
+    """
+    Identifies the resources, ML compute instances, and ML storage volumes
+    to deploy for a processing job. In distributed training, you specify
+    more than one instance.
+    """
+    stopping_condition: (
+        ProcessingStoppingCondition | ProcessingStoppingConditionDict | None
+    )
+    """The time limit for how long the processing job is allowed to run."""
+    app_specification: AppSpecification | AppSpecificationDict | None
+    """Configures the processing job to run a specified Docker container image."""
+    environment: Mapping[str, str] | None
+    """
+    The environment variables to set in the Docker container. Up to 100 key
+    and values entries in the map are supported.
+
+    Warning:
+        Do not include any security-sensitive information including account
+        access IDs, secrets, or tokens in any environment fields. As part of
+        the shared responsibility model, you are responsible for any
+        potential exposure, unauthorized access, or compromise of your
+        sensitive data if caused by security-sensitive information included
+        in the request environment variable or plain text fields.
+    """
+    network_config: NetworkConfig | NetworkConfigDict | None
+    """
+    Networking options for a processing job, such as whether to allow
+    inbound and outbound network calls to and from processing containers,
+    and the VPC subnets and security groups to use for VPC-enabled
+    processing jobs.
+    """
+    role_arn: str | None
+    """
+    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker can
+    assume to perform tasks on your behalf.
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """
+    (Optional) An array of key-value pairs. For more information, see [Using
+    Cost Allocation
+    Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL)
+    in the *Amazon Web Services Billing and Cost Management User Guide*.
+
+    Warning:
+        Do not include any security-sensitive information including account
+        access IDs, secrets, or tokens in any tags. As part of the shared
+        responsibility model, you are responsible for any potential
+        exposure, unauthorized access, or compromise of your sensitive data
+        if caused by security-sensitive information included in the request
+        tag variable or plain text fields.
+    """
+    experiment_config: ExperimentConfig | ExperimentConfigDict | None
+    """
+    Associates a SageMaker job as a trial component with an experiment and
+    trial. Specified when you call the following APIs:
+
+    -
+    [CreateProcessingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateProcessingJob.html)
+    -
+    [CreateTrainingJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingJob.html)
+    -
+    [CreateTransformJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html)
+    """
+
+@dataclass(kw_only=True)
+class CreateProcessingJobOutput(_SerdeShape):
+    """Dataclass for CreateProcessingJobOutput structure."""
+
+    processing_job_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the processing job."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateProjectInput(_SerdeShape):
+    """Dataclass for CreateProjectInput structure."""
+
+    project_name: str | None = ...
+    """The name of the project."""
+    project_description: str | None = ...
+    """A description for the project."""
+    service_catalog_provisioning_details: ServiceCatalogProvisioningDetails | None = ...
+    """
+    The product ID and provisioning artifact ID to provision a service
+    catalog. The provisioning artifact ID will default to the latest
+    provisioning artifact ID of the product, if you don't provide the
+    provisioning artifact ID. For more information, see [What is Amazon Web
+    Services Service
+    Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
+    """
+    tags: list[Tag] | None = ...
+    """
+    An array of key-value pairs that you want to use to organize and track
+    your Amazon Web Services resource costs. For more information, see
+    [Tagging Amazon Web Services
+    resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html)
+    in the *Amazon Web Services General Reference Guide*.
+    """
+    template_providers: list[CreateTemplateProvider] | None = ...
+    """
+    An array of template provider configurations for creating infrastructure
+    resources for the project.
+    """
+    project_config: ProjectConfig | None = ...
+    """
+    The configuration for a `STANDARD` project. Specify this to create a
+    `STANDARD` project. You can't specify `ProjectConfig` together with
+    `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
+    """
+
+class CreateProjectInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateProjectInput`."""
+
+    project_name: str | None
+    """The name of the project."""
+    project_description: str | None
+    """A description for the project."""
+    service_catalog_provisioning_details: (
+        ServiceCatalogProvisioningDetails | ServiceCatalogProvisioningDetailsDict | None
+    )
+    """
+    The product ID and provisioning artifact ID to provision a service
+    catalog. The provisioning artifact ID will default to the latest
+    provisioning artifact ID of the product, if you don't provide the
+    provisioning artifact ID. For more information, see [What is Amazon Web
+    Services Service
+    Catalog](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html).
+    """
+    tags: Sequence[Tag | TagDict] | None
+    """
+    An array of key-value pairs that you want to use to organize and track
+    your Amazon Web Services resource costs. For more information, see
+    [Tagging Amazon Web Services
+    resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html)
+    in the *Amazon Web Services General Reference Guide*.
+    """
+    template_providers: (
+        Sequence[CreateTemplateProvider | CreateTemplateProviderDict] | None
+    )
+    """
+    An array of template provider configurations for creating infrastructure
+    resources for the project.
+    """
+    project_config: ProjectConfig | ProjectConfigDict | None
+    """
+    The configuration for a `STANDARD` project. Specify this to create a
+    `STANDARD` project. You can't specify `ProjectConfig` together with
+    `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
+    """
+
+@dataclass(kw_only=True)
+class CreateProjectOutput(_SerdeShape):
+    """Dataclass for CreateProjectOutput structure."""
+
+    project_arn: str | None = ...
+    """The Amazon Resource Name (ARN) of the project."""
+    project_id: str | None = ...
+    """The ID of the new project."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class CreateSpaceInput(_SerdeShape):
+    """Dataclass for CreateSpaceInput structure."""
+
+    domain_id: str | None = ...
+    """The ID of the associated domain."""
+    space_name: str | None = ...
+    """The name of the space."""
+    tags: list[Tag] | None = ...
+    """
+    Tags to associated with the space. Each tag consists of a key and an
+    optional value. Tag keys must be unique for each resource. Tags are
+    searchable using the `Search` API.
+    """
+    space_settings: SpaceSettings | None = ...
+    """A collection of space settings."""
+    ownership_settings: OwnershipSettings | None = ...
+    """A collection of ownership settings."""
+    space_sharing_settings: SpaceSharingSettings | None = ...
+    """A collection of space sharing settings."""
+    space_display_name: str | None = ...
+    """The name of the space that appears in the SageMaker Studio UI."""
+
+class CreateSpaceInputDict(TypedDict, total=False):
+    """Dictionary form of `CreateSpaceInput`."""
+
+    domain_id: str | None
+    """The ID of the associated domain."""
+    space_name: str | None
+    """The name of the space."""
+    tags: Sequence[Tag | TagDict] | None
+    """
+    Tags to associated with the space. Each tag consists of a key and an
+    optional value. Tag keys must be unique for each resource. Tags are
+    searchable using the `Search` API.
+    """
+    space_settings: SpaceSettings | SpaceSettingsDict | None
+    """A collection of space settings."""
+    ownership_settings: OwnershipSettings | OwnershipSettingsDict | None
+    """A collection of ownership settings."""
+    space_sharing_settings: SpaceSharingSettings | SpaceSharingSettingsDict | None
+    """A collection of space sharing settings."""
+    space_display_name: str | None
+    """The name of the space that appears in the SageMaker Studio UI."""
 
 @dataclass(kw_only=True)
 class CreateSpaceOutput(_SerdeShape):
@@ -6051,507 +6724,6 @@ class DescribeClusterOutput(_SerdeShape):
     """
     auto_scaling: ClusterAutoScalingConfigOutput | None = ...
     """The current autoscaling configuration and status for the autoscaler."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeClusterSchedulerConfigInput(_SerdeShape):
-    """Dataclass for DescribeClusterSchedulerConfigInput structure."""
-
-    cluster_scheduler_config_id: str | None = ...
-    """ID of the cluster policy."""
-    cluster_scheduler_config_version: int | None = ...
-    """Version of the cluster policy."""
-
-class DescribeClusterSchedulerConfigInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeClusterSchedulerConfigInput`."""
-
-    cluster_scheduler_config_id: str | None
-    """ID of the cluster policy."""
-    cluster_scheduler_config_version: int | None
-    """Version of the cluster policy."""
-
-@dataclass(kw_only=True)
-class DescribeClusterSchedulerConfigOutput(_SerdeShape):
-    """Dataclass for DescribeClusterSchedulerConfigOutput structure."""
-
-    cluster_scheduler_config_arn: str | None = ...
-    """ARN of the cluster policy."""
-    cluster_scheduler_config_id: str | None = ...
-    """ID of the cluster policy."""
-    name: str | None = ...
-    """Name of the cluster policy."""
-    cluster_scheduler_config_version: int | None = ...
-    """Version of the cluster policy."""
-    status: str | None = ...
-    """Status of the cluster policy."""
-    failure_reason: str | None = ...
-    """Failure reason of the cluster policy."""
-    status_details: dict[str, str] | None = ...
-    """
-    Additional details about the status of the cluster policy. This field
-    provides context when the policy is in a non-active state, such as
-    during creation, updates, or if failures occur.
-    """
-    cluster_arn: str | None = ...
-    """ARN of the cluster where the cluster policy is applied."""
-    scheduler_config: SchedulerConfig | None = ...
-    """
-    Cluster policy configuration. This policy is used for task
-    prioritization and fair-share allocation. This helps prioritize critical
-    workloads and distributes idle compute across entities.
-    """
-    description: str | None = ...
-    """Description of the cluster policy."""
-    creation_time: datetime | None = ...
-    """Creation time of the cluster policy."""
-    created_by: UserContext | None = ...
-    """Information about the user who created or modified a SageMaker resource."""
-    last_modified_time: datetime | None = ...
-    """Last modified time of the cluster policy."""
-    last_modified_by: UserContext | None = ...
-    """Information about the user who created or modified a SageMaker resource."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeCodeRepositoryInput(_SerdeShape):
-    """Dataclass for DescribeCodeRepositoryInput structure."""
-
-    code_repository_name: str | None = ...
-    """The name of the Git repository to describe."""
-
-class DescribeCodeRepositoryInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeCodeRepositoryInput`."""
-
-    code_repository_name: str | None
-    """The name of the Git repository to describe."""
-
-@dataclass(kw_only=True)
-class DescribeCodeRepositoryOutput(_SerdeShape):
-    """Dataclass for DescribeCodeRepositoryOutput structure."""
-
-    code_repository_name: str | None = ...
-    """The name of the Git repository."""
-    code_repository_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the Git repository."""
-    creation_time: datetime | None = ...
-    """The date and time that the repository was created."""
-    last_modified_time: datetime | None = ...
-    """The date and time that the repository was last changed."""
-    git_config: GitConfig | None = ...
-    """
-    Configuration details about the repository, including the URL where the
-    repository is located, the default branch, and the Amazon Resource Name
-    (ARN) of the Amazon Web Services Secrets Manager secret that contains
-    the credentials used to access the repository.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeCompilationJobInput(_SerdeShape):
-    """Dataclass for DescribeCompilationJobInput structure."""
-
-    compilation_job_name: str | None = ...
-    """The name of the model compilation job that you want information about."""
-
-class DescribeCompilationJobInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeCompilationJobInput`."""
-
-    compilation_job_name: str | None
-    """The name of the model compilation job that you want information about."""
-
-@dataclass(kw_only=True)
-class DescribeCompilationJobOutput(_SerdeShape):
-    """Dataclass for DescribeCompilationJobOutput structure."""
-
-    compilation_job_name: str | None = ...
-    """The name of the model compilation job."""
-    compilation_job_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the model compilation job."""
-    compilation_job_status: str | None = ...
-    """The status of the model compilation job."""
-    compilation_start_time: datetime | None = ...
-    """
-    The time when the model compilation job started the `CompilationJob`
-    instances.
-
-    You are billed for the time between this timestamp and the timestamp in
-    the `CompilationEndTime` field. In Amazon CloudWatch Logs, the start
-    time might be later than this time. That's because it takes time to
-    download the compilation job, which depends on the size of the
-    compilation job container.
-    """
-    compilation_end_time: datetime | None = ...
-    """
-    The time when the model compilation job on a compilation job instance
-    ended. For a successful or stopped job, this is when the job's model
-    artifacts have finished uploading. For a failed job, this is when Amazon
-    SageMaker AI detected that the job failed.
-    """
-    stopping_condition: StoppingCondition | None = ...
-    """
-    Specifies a limit to how long a model compilation job can run. When the
-    job reaches the time limit, Amazon SageMaker AI ends the compilation
-    job. Use this API to cap model training costs.
-    """
-    inference_image: str | None = ...
-    """
-    The inference image to use when compiling a model. Specify an image only
-    if the target device is a cloud instance.
-    """
-    model_package_version_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the versioned model package that was
-    provided to SageMaker Neo when you initiated a compilation job.
-    """
-    creation_time: datetime | None = ...
-    """The time that the model compilation job was created."""
-    last_modified_time: datetime | None = ...
-    """The time that the status of the model compilation job was last modified."""
-    failure_reason: str | None = ...
-    """If a model compilation job failed, the reason it failed."""
-    model_artifacts: ModelArtifacts | None = ...
-    """
-    Information about the location in Amazon S3 that has been configured for
-    storing the model artifacts used in the compilation job.
-    """
-    model_digests: ModelDigests | None = ...
-    """
-    Provides a BLAKE2 hash value that identifies the compiled model
-    artifacts in Amazon S3.
-    """
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI
-    assumes to perform the model compilation job.
-    """
-    input_config: InputConfig | None = ...
-    """
-    Information about the location in Amazon S3 of the input model
-    artifacts, the name and shape of the expected data inputs, and the
-    framework in which the model was trained.
-    """
-    output_config: OutputConfig | None = ...
-    """
-    Information about the output location for the compiled model and the
-    target device that the model runs on.
-    """
-    vpc_config: NeoVpcConfig | None = ...
-    """
-    A
-    [VpcConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_VpcConfig.html)
-    object that specifies the VPC that you want your compilation job to
-    connect to. Control access to your models by configuring the VPC. For
-    more information, see [Protect Compilation Jobs by Using an Amazon
-    Virtual Private
-    Cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/neo-vpc.html).
-    """
-    derived_information: DerivedInformation | None = ...
-    """Information that SageMaker Neo automatically derived about the model."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeComputeQuotaInput(_SerdeShape):
-    """Dataclass for DescribeComputeQuotaInput structure."""
-
-    compute_quota_id: str | None = ...
-    """ID of the compute allocation definition."""
-    compute_quota_version: int | None = ...
-    """Version of the compute allocation definition."""
-
-class DescribeComputeQuotaInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeComputeQuotaInput`."""
-
-    compute_quota_id: str | None
-    """ID of the compute allocation definition."""
-    compute_quota_version: int | None
-    """Version of the compute allocation definition."""
-
-@dataclass(kw_only=True)
-class DescribeComputeQuotaOutput(_SerdeShape):
-    """Dataclass for DescribeComputeQuotaOutput structure."""
-
-    compute_quota_arn: str | None = ...
-    """ARN of the compute allocation definition."""
-    compute_quota_id: str | None = ...
-    """ID of the compute allocation definition."""
-    name: str | None = ...
-    """Name of the compute allocation definition."""
-    description: str | None = ...
-    """Description of the compute allocation definition."""
-    compute_quota_version: int | None = ...
-    """Version of the compute allocation definition."""
-    status: str | None = ...
-    """Status of the compute allocation definition."""
-    failure_reason: str | None = ...
-    """Failure reason of the compute allocation definition."""
-    cluster_arn: str | None = ...
-    """ARN of the cluster."""
-    compute_quota_config: ComputeQuotaConfig | None = ...
-    """
-    Configuration of the compute allocation definition. This includes the
-    resource sharing option, and the setting to preempt low priority tasks.
-    """
-    compute_quota_target: ComputeQuotaTarget | None = ...
-    """The target entity to allocate compute resources to."""
-    activation_state: str | None = ...
-    """
-    The state of the compute allocation being described. Use to enable or
-    disable compute allocation.
-
-    Default is `Enabled`.
-    """
-    creation_time: datetime | None = ...
-    """Creation time of the compute allocation configuration."""
-    created_by: UserContext | None = ...
-    """Information about the user who created or modified a SageMaker resource."""
-    last_modified_time: datetime | None = ...
-    """Last modified time of the compute allocation configuration."""
-    last_modified_by: UserContext | None = ...
-    """Information about the user who created or modified a SageMaker resource."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeContextInput(_SerdeShape):
-    """Dataclass for DescribeContextInput structure."""
-
-    context_name: str | None = ...
-    """The name of the context to describe."""
-
-class DescribeContextInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeContextInput`."""
-
-    context_name: str | None
-    """The name of the context to describe."""
-
-@dataclass(kw_only=True)
-class DescribeContextOutput(_SerdeShape):
-    """Dataclass for DescribeContextOutput structure."""
-
-    context_name: str | None = ...
-    """The name of the context."""
-    context_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the context."""
-    source: ContextSource | None = ...
-    """The source of the context."""
-    context_type: str | None = ...
-    """The type of the context."""
-    description: str | None = ...
-    """The description of the context."""
-    properties: dict[str, str] | None = ...
-    """A list of the context's properties."""
-    creation_time: datetime | None = ...
-    """When the context was created."""
-    created_by: UserContext | None = ...
-    """Information about the user who created or modified a SageMaker resource."""
-    last_modified_time: datetime | None = ...
-    """When the context was last modified."""
-    last_modified_by: UserContext | None = ...
-    """Information about the user who created or modified a SageMaker resource."""
-    lineage_group_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the lineage group."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeDataQualityJobDefinitionInput(_SerdeShape):
-    """Dataclass for DescribeDataQualityJobDefinitionInput structure."""
-
-    job_definition_name: str | None = ...
-    """The name of the data quality monitoring job definition to describe."""
-
-class DescribeDataQualityJobDefinitionInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeDataQualityJobDefinitionInput`."""
-
-    job_definition_name: str | None
-    """The name of the data quality monitoring job definition to describe."""
-
-@dataclass(kw_only=True)
-class DescribeDataQualityJobDefinitionOutput(_SerdeShape):
-    """Dataclass for DescribeDataQualityJobDefinitionOutput structure."""
-
-    job_definition_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of the data quality monitoring job
-    definition.
-    """
-    job_definition_name: str | None = ...
-    """The name of the data quality monitoring job definition."""
-    creation_time: datetime | None = ...
-    """The time that the data quality monitoring job definition was created."""
-    data_quality_baseline_config: DataQualityBaselineConfig | None = ...
-    """
-    The constraints and baselines for the data quality monitoring job
-    definition.
-    """
-    data_quality_app_specification: DataQualityAppSpecification | None = ...
-    """
-    Information about the container that runs the data quality monitoring
-    job.
-    """
-    data_quality_job_input: DataQualityJobInput | None = ...
-    """
-    The list of inputs for the data quality monitoring job. Currently
-    endpoints are supported.
-    """
-    data_quality_job_output_config: MonitoringOutputConfig | None = ...
-    """The output configuration for monitoring jobs."""
-    job_resources: MonitoringResources | None = ...
-    """Identifies the resources to deploy for a monitoring job."""
-    network_config: MonitoringNetworkConfig | None = ...
-    """The networking configuration for the data quality monitoring job."""
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI
-    can assume to perform tasks on your behalf.
-    """
-    stopping_condition: MonitoringStoppingCondition | None = ...
-    """
-    A time limit for how long the monitoring job is allowed to run before
-    stopping.
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeDeviceFleetInput(_SerdeShape):
-    """Dataclass for DescribeDeviceFleetInput structure."""
-
-    device_fleet_name: str | None = ...
-    """The name of the fleet."""
-
-class DescribeDeviceFleetInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeDeviceFleetInput`."""
-
-    device_fleet_name: str | None
-    """The name of the fleet."""
-
-@dataclass(kw_only=True)
-class DescribeDeviceFleetOutput(_SerdeShape):
-    """Dataclass for DescribeDeviceFleetOutput structure."""
-
-    device_fleet_name: str | None = ...
-    """The name of the fleet."""
-    device_fleet_arn: str | None = ...
-    """The The Amazon Resource Name (ARN) of the fleet."""
-    output_config: EdgeOutputConfig | None = ...
-    """The output configuration for storing sampled data."""
-    description: str | None = ...
-    """A description of the fleet."""
-    creation_time: datetime | None = ...
-    """Timestamp of when the device fleet was created."""
-    last_modified_time: datetime | None = ...
-    """Timestamp of when the device fleet was last updated."""
-    role_arn: str | None = ...
-    """
-    The Amazon Resource Name (ARN) that has access to Amazon Web Services
-    Internet of Things (IoT).
-    """
-    iot_role_alias: str | None = ...
-    """
-    The Amazon Resource Name (ARN) alias created in Amazon Web Services
-    Internet of Things (IoT).
-    """
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class DescribeDeviceInput(_SerdeShape):
-    """Dataclass for DescribeDeviceInput structure."""
-
-    next_token: str | None = ...
-    """Next token of device description."""
-    device_name: str | None = ...
-    """The unique ID of the device."""
-    device_fleet_name: str | None = ...
-    """The name of the fleet the devices belong to."""
-
-class DescribeDeviceInputDict(TypedDict, total=False):
-    """Dictionary form of `DescribeDeviceInput`."""
-
-    next_token: str | None
-    """Next token of device description."""
-    device_name: str | None
-    """The unique ID of the device."""
-    device_fleet_name: str | None
-    """The name of the fleet the devices belong to."""
-
-@dataclass(kw_only=True)
-class DescribeDeviceOutput(_SerdeShape):
-    """Dataclass for DescribeDeviceOutput structure."""
-
-    device_arn: str | None = ...
-    """The Amazon Resource Name (ARN) of the device."""
-    device_name: str | None = ...
-    """The unique identifier of the device."""
-    description: str | None = ...
-    """A description of the device."""
-    device_fleet_name: str | None = ...
-    """The name of the fleet the device belongs to."""
-    iot_thing_name: str | None = ...
-    """
-    The Amazon Web Services Internet of Things (IoT) object thing name
-    associated with the device.
-    """
-    registration_time: datetime | None = ...
-    """The timestamp of the last registration or de-reregistration."""
-    latest_heartbeat: datetime | None = ...
-    """The last heartbeat received from the device."""
-    models: list[EdgeModel] | None = ...
-    """Models on the device."""
-    max_models: int | None = ...
-    """The maximum number of models."""
-    next_token: str | None = ...
-    """
-    The response from the last list when returning a list large enough to
-    need tokening.
-    """
-    agent_version: str | None = ...
-    """Edge Manager agent version."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to

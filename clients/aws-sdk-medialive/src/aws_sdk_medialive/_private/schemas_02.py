@@ -64,6 +64,8 @@ _CIS = "CdiInputSpecification"
 _Re = "Resolution"
 _r = "resolution"
 _CCh = "ChannelClass"
+_STANDARD = "STANDARD"
+_SP = "SINGLE_PIPELINE"
 _MCROET = "MediaConnectRouterOutputEncryptionType"
 _AUTOMATIC = "AUTOMATIC"
 _SM_ = "SECRETS_MANAGER"
@@ -484,15 +486,15 @@ _lOR = "__listOfRoute"
 _NSet = "NetworkState"
 _IU = "IN_USE"
 _sPAMERTG = "__stringPatternArnMedialiveEventbridgeRuleTemplateGroup"
-_sMMPAt = "__stringMin1Max2048PatternArn"
-_TSB = "TransportStreamBitrate"
-_tSB = "transportStreamBitrate"
-_TSI = "TransportStreamId"
-_tSI = "transportStreamId"
-_MVBDM = "MaximumVideoBufferDelayMilliseconds"
-_mVBDM = "maximumVideoBufferDelayMilliseconds"
-_TSRB = "TransportStreamReservedBitrate"
-_tSRB = "transportStreamReservedBitrate"
+
+CHANNEL_CLASS: StaticSchema = (
+    14,
+    n0,
+    _CCh,
+    0,
+    (_STANDARD, _SP),
+    ((-1, {_sV: _STANDARD}), (-1, {_sV: _SP})),
+)
 
 MEDIA_CONNECT_ROUTER_OUTPUT_ENCRYPTION_TYPE: StaticSchema = (
     14,
@@ -1223,7 +1225,7 @@ CHANNEL_SUMMARY: StaticSchema = (
     (
         (lambda: schemas.STRING, {_sN: _ar}),
         (lambda: schemas.CDI_INPUT_SPECIFICATION, {_sN: _cIS}),
-        (lambda: schemas.CHANNEL_CLASS, {_sN: _cCh}),
+        (CHANNEL_CLASS, {_sN: _cCh}),
         (LIST_OF_OUTPUT_DESTINATION, {_sN: _des}),
         (lambda: schemas.LIST_OF_CHANNEL_EGRESS_ENDPOINT, {_sN: _eE}),
         (lambda: schemas.STRING, {_sN: _id}),
@@ -1671,23 +1673,4 @@ STRING_PATTERN_ARN_MEDIALIVE_EVENTBRIDGE_RULE_TEMPLATE_GROUP: StaticSchema = (
     n0,
     _sPAMERTG,
     0,
-)
-
-STRING_MIN1_MAX2048_PATTERN_ARN: StaticSchema = (3, n0, _sMMPAt, 0)
-
-MULTIPLEX_SETTINGS: StaticSchema = (
-    18,
-    n0,
-    _MSu,
-    0,
-    (_MVBDM, _TSB, _TSI, _TSRB),
-    (
-        (lambda: schemas.INTEGER_MIN800_MAX3000, {_sN: _mVBDM}),
-        (
-            lambda: schemas.INTEGER_MIN1000000_MAX100000000,
-            {_sO: None, _sN: _tSB, _sm: None},
-        ),
-        (lambda: schemas.INTEGER_MIN0_MAX65535, {_sO: None, _sN: _tSI, _sm: None}),
-        (lambda: schemas.INTEGER_MIN0_MAX100000000, {_sN: _tSRB}),
-    ),
 )

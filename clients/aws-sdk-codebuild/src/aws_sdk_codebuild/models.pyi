@@ -1792,6 +1792,11 @@ class ComputeType(UnknownEnumMixin, StrEnum):
     BUILD_LAMBDA_10_GB = "BUILD_LAMBDA_10GB"
     ATTRIBUTE_BASED_COMPUTE = "ATTRIBUTE_BASED_COMPUTE"
     CUSTOM_INSTANCE_TYPE = "CUSTOM_INSTANCE_TYPE"
+    BUILD_MICROVM_BASE_512_MB = "BUILD_MICROVM_BASE_512MB"
+    BUILD_MICROVM_BASE_1_GB = "BUILD_MICROVM_BASE_1GB"
+    BUILD_MICROVM_BASE_2_GB = "BUILD_MICROVM_BASE_2GB"
+    BUILD_MICROVM_BASE_4_GB = "BUILD_MICROVM_BASE_4GB"
+    BUILD_MICROVM_BASE_8_GB = "BUILD_MICROVM_BASE_8GB"
 
 @dataclass(kw_only=True)
 class CreateFleetInput(_SerdeShape):
@@ -3248,6 +3253,7 @@ class EnvironmentType(UnknownEnumMixin, StrEnum):
     ARM_EC2 = "ARM_EC2"
     WINDOWS_EC2 = "WINDOWS_EC2"
     MAC_ARM = "MAC_ARM"
+    ARM_LAMBDA_MICROVM = "ARM_LAMBDA_MICROVM"
 
 @dataclass(kw_only=True)
 class EnvironmentVariable(_SerdeShape):
@@ -5257,6 +5263,7 @@ class PlatformType(UnknownEnumMixin, StrEnum):
     AMAZON_LINUX = "AMAZON_LINUX"
     UBUNTU = "UBUNTU"
     WINDOWS_SERVER = "WINDOWS_SERVER"
+    ARM_LAMBDA_MICROVM = "ARM_LAMBDA_MICROVM"
 
 @dataclass(kw_only=True)
 class Project(_SerdeShape):
@@ -6085,6 +6092,21 @@ class ProjectEnvironment(_SerdeShape):
       available for environment type `LINUX_LAMBDA_CONTAINER` and
       `ARM_LAMBDA_CONTAINER`.
 
+    - `BUILD_MICROVM_BASE_512MB`: Use a baseline of 512 MiB memory for
+      builds. Only available for environment type `ARM_LAMBDA_MICROVM`.
+
+    - `BUILD_MICROVM_BASE_1GB`: Use a baseline of 1 GiB memory for builds.
+      Only available for environment type `ARM_LAMBDA_MICROVM`.
+
+    - `BUILD_MICROVM_BASE_2GB`: Use a baseline of 2 GiB memory for builds.
+      Only available for environment type `ARM_LAMBDA_MICROVM`.
+
+    - `BUILD_MICROVM_BASE_4GB`: Use a baseline of 4 GiB memory for builds.
+      Only available for environment type `ARM_LAMBDA_MICROVM`.
+
+    - `BUILD_MICROVM_BASE_8GB`: Use a baseline of 8 GiB memory for builds.
+      Only available for environment type `ARM_LAMBDA_MICROVM`.
+
     If you use `BUILD_GENERAL1_SMALL`:
 
     - For environment type `LINUX_CONTAINER`, you can use up to 4 GiB memory
@@ -6270,6 +6292,21 @@ class ProjectEnvironmentDict(TypedDict, total=False):
     - `BUILD_LAMBDA_10GB`: Use up to 10 GiB memory for builds. Only
       available for environment type `LINUX_LAMBDA_CONTAINER` and
       `ARM_LAMBDA_CONTAINER`.
+
+    - `BUILD_MICROVM_BASE_512MB`: Use a baseline of 512 MiB memory for
+      builds. Only available for environment type `ARM_LAMBDA_MICROVM`.
+
+    - `BUILD_MICROVM_BASE_1GB`: Use a baseline of 1 GiB memory for builds.
+      Only available for environment type `ARM_LAMBDA_MICROVM`.
+
+    - `BUILD_MICROVM_BASE_2GB`: Use a baseline of 2 GiB memory for builds.
+      Only available for environment type `ARM_LAMBDA_MICROVM`.
+
+    - `BUILD_MICROVM_BASE_4GB`: Use a baseline of 4 GiB memory for builds.
+      Only available for environment type `ARM_LAMBDA_MICROVM`.
+
+    - `BUILD_MICROVM_BASE_8GB`: Use a baseline of 8 GiB memory for builds.
+      Only available for environment type `ARM_LAMBDA_MICROVM`.
 
     If you use `BUILD_GENERAL1_SMALL`:
 
@@ -10500,6 +10537,15 @@ class WebhookFilter(_SerdeShape):
     for its `type` and the pattern `^refs/heads/` triggers a build when the
     head reference is a branch with a reference name
     `refs/heads/branch-name`.
+
+    CodeBuild evaluates filter patterns using [RE2 regular expression
+    syntax](https://github.com/google/re2/wiki/Syntax). RE2 does not support
+    lookahead assertions (`(?=`, `(?!`), lookbehind assertions (`(?<=`,
+    `(?), or backreferences (\\1). CreateWebhook and UpdateWebhook requests
+    that include an unsupported pattern fail with an InvalidInputException.
+    To trigger builds only on events that do not match a pattern, use a
+    matching pattern with excludeMatchedPattern set to true instead of
+    negative lookahead. `
     """
     exclude_matched_pattern: bool | None = ...
     """
@@ -10631,6 +10677,15 @@ class WebhookFilterDict(TypedDict, total=False):
     for its `type` and the pattern `^refs/heads/` triggers a build when the
     head reference is a branch with a reference name
     `refs/heads/branch-name`.
+
+    CodeBuild evaluates filter patterns using [RE2 regular expression
+    syntax](https://github.com/google/re2/wiki/Syntax). RE2 does not support
+    lookahead assertions (`(?=`, `(?!`), lookbehind assertions (`(?<=`,
+    `(?), or backreferences (\\1). CreateWebhook and UpdateWebhook requests
+    that include an unsupported pattern fail with an InvalidInputException.
+    To trigger builds only on events that do not match a pattern, use a
+    matching pattern with excludeMatchedPattern set to true instead of
+    negative lookahead. `
     """
     exclude_matched_pattern: bool | None
     """

@@ -14,6 +14,7 @@ _m = "message"
 _me = "member"
 _sV = "smithy.api#enumValue"
 _pN = "policyName"
+_pD = "policyDocument"
 _lUT = "lastUpdatedTime"
 _FAILED = "FAILED"
 _sm = "smithy.api#default"
@@ -68,9 +69,14 @@ _sta = "status"
 _nT = "nextToken"
 _li = "limit"
 _aPc = "accessPolicy"
-_mR = "maxResults"
 _sBi = "sizeBytes"
+_R = "Running"
+_Com = "Complete"
+_Fa = "Failed"
+_Tim = "Timeout"
 _bS = "bytesScanned"
+_ESx = "ExecutionStatus"
+_IQ = "InvalidQuery"
 _Fi = "Field"
 _iT = "ingestionTime"
 _sTt = "startTime"
@@ -78,6 +84,11 @@ _eTn = "endTime"
 _sFH = "startFromHead"
 _un = "unmask"
 _ev = "events"
+_GDPPI = "GetDataProtectionPolicyInput"
+_cGDPPR = "com.amazonaws.cloudwatchlogs#GetDataProtectionPolicyRequest"
+_GDPPO = "GetDataProtectionPolicyOutput"
+_cGDPPRo = "com.amazonaws.cloudwatchlogs#GetDataProtectionPolicyResponse"
+_GDPP = "GetDataProtectionPolicy"
 _GDI = "GetDeliveryInput"
 _cGDR = "com.amazonaws.cloudwatchlogs#GetDeliveryRequest"
 _GDO = "GetDeliveryOutput"
@@ -230,6 +241,9 @@ _eK = "encryptionKey"
 _GQR = "GetQueryResults"
 _GSQI = "GetScheduledQueryInput"
 _cGSQR = "com.amazonaws.cloudwatchlogs#GetScheduledQueryRequest"
+_STc = "ScheduleType"
+_CM = "CUSTOMER_MANAGED"
+_AM = "AWS_MANAGED"
 _GSQO = "GetScheduledQueryOutput"
 _cGSQRo = "com.amazonaws.cloudwatchlogs#GetScheduledQueryResponse"
 _sTc = "scheduleType"
@@ -237,13 +251,6 @@ _lTT = "lastTriggeredTime"
 _lES = "lastExecutionStatus"
 _GSQ = "GetScheduledQuery"
 _GSQHMR = "GetScheduledQueryHistoryMaxResults"
-_GSQHI = "GetScheduledQueryHistoryInput"
-_cGSQHR = "com.amazonaws.cloudwatchlogs#GetScheduledQueryHistoryRequest"
-_eS = "executionStatuses"
-_GSQHO = "GetScheduledQueryHistoryOutput"
-_cGSQHRo = "com.amazonaws.cloudwatchlogs#GetScheduledQueryHistoryResponse"
-_tH = "triggerHistory"
-_GSQH = "GetScheduledQueryHistory"
 _GLFO = "GetLogFieldsOutput"
 _cGLFRo = "com.amazonaws.cloudwatchlogs#GetLogFieldsResponse"
 _lF = "logFields"
@@ -251,7 +258,59 @@ _GLF = "GetLogFields"
 
 INTEGRATION_NAME: StaticSchema = (3, n0, _IN, 0)
 
+EXECUTION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _ESx,
+    0,
+    (_R, _IQ, _Com, _Fa, _Tim),
+    (
+        (-1, {_sV: _R}),
+        (-1, {_sV: _IQ}),
+        (-1, {_sV: _Com}),
+        (-1, {_sV: _Fa}),
+        (-1, {_sV: _Tim}),
+    ),
+)
+
 FIELD: StaticSchema = (3, n0, _Fi, 0)
+
+GET_DATA_PROTECTION_POLICY_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GDPPI,
+    {_sSI: _cGDPPR, _smit: None},
+    (_lGIo,),
+    ((lambda: schemas.LOG_GROUP_IDENTIFIER, 1),),
+)
+
+GET_DATA_PROTECTION_POLICY_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GDPPO,
+    {_sSI: _cGDPPRo, _smith: None},
+    (_lGIo, _pD, _lUT),
+    (
+        (lambda: schemas.LOG_GROUP_IDENTIFIER, 0),
+        (lambda: schemas.DATA_PROTECTION_POLICY_DOCUMENT, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+GET_DATA_PROTECTION_POLICY: StaticOperationSchema = (
+    23,
+    n0,
+    _GDPP,
+    0,
+    GET_DATA_PROTECTION_POLICY_INPUT,
+    GET_DATA_PROTECTION_POLICY_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.OPERATION_ABORTED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
+    ),
+)
 
 GET_DELIVERY_INPUT: StaticSchema = (
     18,
@@ -1038,9 +1097,9 @@ GET_SCHEDULED_QUERY_OUTPUT: StaticSchema = (
         (lambda: schemas.END_TIME_OFFSET, 0),
         (lambda: schemas.DESTINATION_CONFIGURATION, 0),
         (lambda: schemas.SCHEDULED_QUERY_STATE, 0),
-        (lambda: schemas.SCHEDULE_TYPE, 0),
+        (lambda: SCHEDULE_TYPE, 0),
         (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.EXECUTION_STATUS, 0),
+        (EXECUTION_STATUS, 0),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.ROLE_ARN, 0),
@@ -1065,50 +1124,13 @@ GET_SCHEDULED_QUERY: StaticOperationSchema = (
     ),
 )
 
-GET_SCHEDULED_QUERY_HISTORY_MAX_RESULTS: StaticSchema = (7, n0, _GSQHMR, 0)
-
-GET_SCHEDULED_QUERY_HISTORY_INPUT: StaticSchema = (
-    18,
+SCHEDULE_TYPE: StaticSchema = (
+    14,
     n0,
-    _GSQHI,
-    {_sSI: _cGSQHR, _smit: None},
-    (_i, _sTt, _eTn, _eS, _mR, _nT),
-    (
-        (lambda: schemas.SCHEDULED_QUERY_IDENTIFIER, 1),
-        (lambda: schemas.TIMESTAMP, 1),
-        (lambda: schemas.TIMESTAMP, 1),
-        (lambda: schemas.EXECUTION_STATUS_LIST, 0),
-        (GET_SCHEDULED_QUERY_HISTORY_MAX_RESULTS, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-GET_SCHEDULED_QUERY_HISTORY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _GSQHO,
-    {_sSI: _cGSQHRo, _smith: None},
-    (_n, _sQA, _tH, _nT),
-    (
-        (lambda: schemas.SCHEDULED_QUERY_NAME, 0),
-        (lambda: schemas.ARN, 0),
-        (lambda: schemas.TRIGGER_HISTORY_RECORD_LIST, 0),
-        (lambda: schemas.NEXT_TOKEN, 0),
-    ),
-)
-
-GET_SCHEDULED_QUERY_HISTORY: StaticOperationSchema = (
-    23,
-    n0,
-    _GSQH,
+    _STc,
     0,
-    GET_SCHEDULED_QUERY_HISTORY_INPUT,
-    GET_SCHEDULED_QUERY_HISTORY_OUTPUT,
-    (
-        lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.INTERNAL_SERVER_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.THROTTLING_EXCEPTION,
-        lambda: schemas.VALIDATION_EXCEPTION,
-    ),
+    (_CM, _AM),
+    ((-1, {_sV: _CM}), (-1, {_sV: _AM})),
 )
+
+GET_SCHEDULED_QUERY_HISTORY_MAX_RESULTS: StaticSchema = (7, n0, _GSQHMR, 0)

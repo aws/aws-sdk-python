@@ -71,6 +71,7 @@ _aSPF = "allowedSuffixPathFields"
 _dSC = "deliverySourceConfiguration"
 _sTI = "s3TablesIntegration"
 _CTon = "ConfigurationTemplates"
+_CEo = "ConflictException"
 _So = "Source"
 _Ta = "Target"
 _CVE = "CopyValueEntry"
@@ -87,6 +88,7 @@ _cCDR = "com.amazonaws.cloudwatchlogs#CreateDeliveryRequest"
 _dSN = "deliverySourceName"
 _dDA = "deliveryDestinationArn"
 _tag = "tags"
+_DI = "DeliveryId"
 _De = "Delivery"
 _id = "id"
 _ar = "arn"
@@ -97,6 +99,7 @@ _SQEE = "ServiceQuotaExceededException"
 _CD = "CreateDelivery"
 _EDB = "ExportDestinationBucket"
 _EDP = "ExportDestinationPrefix"
+_LSN = "LogStreamName"
 _ETN = "ExportTaskName"
 _CETIr = "CreateExportTaskInput"
 _cCETRo = "com.amazonaws.cloudwatchlogs#CreateExportTaskRequest"
@@ -111,6 +114,9 @@ _cCETRom = "com.amazonaws.cloudwatchlogs#CreateExportTaskResponse"
 _LEE = "LimitExceededException"
 _RAEE = "ResourceAlreadyExistsException"
 _CETr = "CreateExportTask"
+_IF = "ImportFilter"
+_sET = "startEventTime"
+_eET = "endEventTime"
 _RA = "RoleArn"
 _CITIr = "CreateImportTaskInput"
 _cCITRom = "com.amazonaws.cloudwatchlogs#CreateImportTaskRequest"
@@ -239,6 +245,10 @@ _cDAPR = "com.amazonaws.cloudwatchlogs#DeleteAccountPolicyRequest"
 _dR = "dryRun"
 _DRC = "DryRunCount"
 _RV = "RetentionValue"
+_LGIo = "LogGroupImpact"
+_cR = "currentRetention"
+_pRr = "proposedRetention"
+_sB = "storedBytes"
 _DAPO = "DeleteAccountPolicyOutput"
 _cDAPRo = "com.amazonaws.cloudwatchlogs#DeleteAccountPolicyResponse"
 _dRR = "dryRunResult"
@@ -246,19 +256,7 @@ _DAP = "DeleteAccountPolicy"
 _Suc = "Success"
 _SQI = "ScheduledQueryIdentifier"
 _VEI = "VpcEndpointId"
-_PD = "PolicyDocument"
-_ILA = "IncludeLinkedAccounts"
-_Str = "String"
-_R = "Running"
-_Com = "Complete"
-_Fa = "Failed"
-_Tim = "Timeout"
-_ESx = "ExecutionStatus"
-_IQ = "InvalidQuery"
 _ILSN = "InputLogStreamNames"
-_STc = "ScheduleType"
-_CM = "CUSTOMER_MANAGED"
-_AM = "AWS_MANAGED"
 _LGIogr = "LogGroupIdentifiers"
 
 DELIVERY_SOURCE_CONFIGURATION_SCHEMA: StaticSchema = (
@@ -336,6 +334,15 @@ CONFIGURATION_TEMPLATES: StaticSchema = (
     ((CONFIGURATION_TEMPLATE, 0),),
 )
 
+CONFLICT_EXCEPTION: StaticSchema = (
+    18,
+    n0,
+    _CEo,
+    {_s: _c},
+    (_m,),
+    ((lambda: schemas.MESSAGE, 0),),
+)
+
 SOURCE: StaticSchema = (3, n0, _So, 0)
 
 TARGET: StaticSchema = (3, n0, _Ta, 0)
@@ -395,7 +402,7 @@ CREATE_DELIVERY: StaticOperationSchema = (
     CREATE_DELIVERY_OUTPUT,
     (
         lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
+        CONFLICT_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: SERVICE_QUOTA_EXCEEDED_EXCEPTION,
         lambda: schemas.SERVICE_UNAVAILABLE_EXCEPTION,
@@ -404,6 +411,8 @@ CREATE_DELIVERY: StaticOperationSchema = (
     ),
 )
 
+DELIVERY_ID: StaticSchema = (3, n0, _DI, 0)
+
 DELIVERY: StaticSchema = (
     18,
     n0,
@@ -411,7 +420,7 @@ DELIVERY: StaticSchema = (
     0,
     (_id, _ar, _dSN, _dDA, _dDT, _rF, _fD, _sDC, _tag),
     (
-        (lambda: schemas.DELIVERY_ID, 0),
+        (DELIVERY_ID, 0),
         (lambda: schemas.ARN, 0),
         (DELIVERY_SOURCE_NAME, 0),
         (lambda: schemas.ARN, 0),
@@ -436,6 +445,8 @@ EXPORT_DESTINATION_BUCKET: StaticSchema = (3, n0, _EDB, 0)
 
 EXPORT_DESTINATION_PREFIX: StaticSchema = (3, n0, _EDP, 0)
 
+LOG_STREAM_NAME: StaticSchema = (3, n0, _LSN, 0)
+
 EXPORT_TASK_NAME: StaticSchema = (3, n0, _ETN, 0)
 
 CREATE_EXPORT_TASK_INPUT: StaticSchema = (
@@ -447,7 +458,7 @@ CREATE_EXPORT_TASK_INPUT: StaticSchema = (
     (
         (EXPORT_TASK_NAME, 0),
         (lambda: schemas.LOG_GROUP_NAME, 1),
-        (lambda: schemas.LOG_STREAM_NAME, 0),
+        (LOG_STREAM_NAME, 0),
         (lambda: schemas.TIMESTAMP, 1),
         (lambda: schemas.TIMESTAMP, 1),
         (EXPORT_DESTINATION_BUCKET, 1),
@@ -499,6 +510,15 @@ RESOURCE_ALREADY_EXISTS_EXCEPTION: StaticSchema = (
     ((lambda: schemas.MESSAGE, 0),),
 )
 
+IMPORT_FILTER: StaticSchema = (
+    18,
+    n0,
+    _IF,
+    0,
+    (_sET, _eET),
+    ((lambda: schemas.TIMESTAMP, 0), (lambda: schemas.TIMESTAMP, 0)),
+)
+
 ROLE_ARN: StaticSchema = (3, n0, _RA, 0)
 
 CREATE_IMPORT_TASK_INPUT: StaticSchema = (
@@ -507,7 +527,7 @@ CREATE_IMPORT_TASK_INPUT: StaticSchema = (
     _CITIr,
     {_sSI: _cCITRom, _smit: None},
     (_iSA, _iRA, _iF),
-    ((lambda: schemas.ARN, 1), (ROLE_ARN, 1), (lambda: schemas.IMPORT_FILTER, 0)),
+    ((lambda: schemas.ARN, 1), (ROLE_ARN, 1), (IMPORT_FILTER, 0)),
 )
 
 CREATE_IMPORT_TASK_OUTPUT: StaticSchema = (
@@ -532,7 +552,7 @@ CREATE_IMPORT_TASK: StaticOperationSchema = (
     CREATE_IMPORT_TASK_OUTPUT,
     (
         lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
+        CONFLICT_EXCEPTION,
         lambda: schemas.INVALID_OPERATION_EXCEPTION,
         lambda: schemas.INVALID_PARAMETER_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
@@ -640,7 +660,7 @@ CREATE_LOG_STREAM_INPUT: StaticSchema = (
     _CLSI,
     {_sSI: _cCLSR, _smit: None},
     (_lGN, _lSN),
-    ((lambda: schemas.LOG_GROUP_NAME, 1), (lambda: schemas.LOG_STREAM_NAME, 1)),
+    ((lambda: schemas.LOG_GROUP_NAME, 1), (LOG_STREAM_NAME, 1)),
 )
 
 CREATE_LOG_STREAM_OUTPUT: StaticSchema = (18, n0, _CLSO, {_sSI: _sUm, _smith: None})
@@ -836,7 +856,7 @@ CREATE_SCHEDULED_QUERY: StaticOperationSchema = (
     CREATE_SCHEDULED_QUERY_OUTPUT,
     (
         lambda: schemas.ACCESS_DENIED_EXCEPTION,
-        lambda: schemas.CONFLICT_EXCEPTION,
+        CONFLICT_EXCEPTION,
         lambda: schemas.INTERNAL_SERVER_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         SERVICE_QUOTA_EXCEEDED_EXCEPTION,
@@ -998,32 +1018,25 @@ DRY_RUN_COUNT: StaticSchema = (7, n0, _DRC, {_sm: 0})
 
 RETENTION_VALUE: StaticSchema = (3, n0, _RV, 0)
 
+LOG_GROUP_IMPACT: StaticSchema = (
+    18,
+    n0,
+    _LGIo,
+    0,
+    (_lGN, _cR, _pRr, _sB),
+    (
+        (lambda: schemas.LOG_GROUP_NAME, 0),
+        (RETENTION_VALUE, 0),
+        (RETENTION_VALUE, 0),
+        (lambda: schemas.STORED_BYTES, 0),
+    ),
+)
+
 SUCCESS: StaticSchema = (2, n0, _Suc, {_sm: False})
 
 SCHEDULED_QUERY_IDENTIFIER: StaticSchema = (3, n0, _SQI, 0)
 
 VPC_ENDPOINT_ID: StaticSchema = (3, n0, _VEI, 0)
-
-POLICY_DOCUMENT: StaticSchema = (3, n0, _PD, 0)
-
-INCLUDE_LINKED_ACCOUNTS: StaticSchema = (2, n0, _ILA, 0)
-
-STRING: StaticSchema = (3, n0, _Str, 0)
-
-EXECUTION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _ESx,
-    0,
-    (_R, _IQ, _Com, _Fa, _Tim),
-    (
-        (-1, {_sV: _R}),
-        (-1, {_sV: _IQ}),
-        (-1, {_sV: _Com}),
-        (-1, {_sV: _Fa}),
-        (-1, {_sV: _Tim}),
-    ),
-)
 
 INPUT_LOG_STREAM_NAMES: StaticSchema = (
     16,
@@ -1031,16 +1044,7 @@ INPUT_LOG_STREAM_NAMES: StaticSchema = (
     _ILSN,
     0,
     (_me,),
-    ((lambda: schemas.LOG_STREAM_NAME, 0),),
-)
-
-SCHEDULE_TYPE: StaticSchema = (
-    14,
-    n0,
-    _STc,
-    0,
-    (_CM, _AM),
-    ((-1, {_sV: _CM}), (-1, {_sV: _AM})),
+    ((LOG_STREAM_NAME, 0),),
 )
 
 LOG_GROUP_IDENTIFIERS: StaticSchema = (

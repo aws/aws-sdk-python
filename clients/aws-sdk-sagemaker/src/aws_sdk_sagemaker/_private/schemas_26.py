@@ -9,13 +9,14 @@ from . import schemas
 
 n0 = "com.amazonaws.sagemaker"
 _sV = "smithy.api#enumValue"
-_T = "Type"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _IT = "InstanceType"
 _me = "member"
 _RA = "RoleArn"
+_ACC = "AccessControlConfiguration"
 _S = "Status"
+_ADS = "AccountDefaultStatus"
 _SU = "SourceUri"
 _IP = "IN_PROGRESS"
 _IPn = "InProgress"
@@ -37,13 +38,11 @@ _Na = "Name"
 _ACTIVE = "ACTIVE"
 _Ar = "Arn"
 _Ur = "Url"
+_Con = "Containers"
 _AIS = "AdditionalInferenceSpecifications"
-_Ve = "Version"
 _MPA = "ModelPackageArn"
 _SIu = "SubnetId"
 _VCp = "VpcConfig"
-_MRA = "MlflowResourceArn"
-_MEN = "MlflowExperimentName"
 _PENDING = "PENDING"
 _Pe = "Pending"
 _DELETING = "DELETING"
@@ -56,17 +55,13 @@ _KKI = "KmsKeyId"
 _TPAr = "TrainingPlanArns"
 _VSIGB = "VolumeSizeInGB"
 _SCt = "StoppingCondition"
-_PVA = "PipelineVersionAlias"
-_AApp = "ApplicationArn"
 _ADpp = "ApprovalDescription"
-_TN = "TrialName"
 _CB = "CreatedBy"
 _OCu = "OutputConfig"
 _NII = "NetworkInterfaceId"
-_Suc = "Succeeded"
 _SCe = "SecurityConfig"
-_AUv = "AvailableUpgrade"
-_Cod = "Code"
+_STARTING = "STARTING"
+_Star = "Starting"
 _ISn = "InferenceSpecification"
 _MAS = "ModelApprovalStatus"
 _MPRT = "ModelPackageRegistrationType"
@@ -74,16 +69,28 @@ _MPS = "ModelPackageStatus"
 _MPV = "ModelPackageVersion"
 _MPGN = "ModelPackageGroupName"
 _MPD = "ModelPackageDescription"
-_PEA = "PipelineExecutionArn"
-_SPEA = "SourcePipelineExecutionArn"
 _ERA = "ExecutionRoleArn"
 _Act = "Active"
+_INACTIVE = "INACTIVE"
+_Ina = "Inactive"
+_STARTED = "STARTED"
+_Start = "Started"
 _CFM = "CertifyForMarketplace"
-_SNt = "StepName"
-_Rea = "Reason"
-_Er = "Error"
+_CREATING = "CREATING"
+_Cr = "Creating"
 _OCn = "OnCreate"
-_SUCCEEDED = "SUCCEEDED"
+_UPDATING = "UPDATING"
+_Up = "Updating"
+_CF_ = "CREATE_FAILED"
+_CFr = "CreateFailed"
+_CREATED = "CREATED"
+_Cre = "Created"
+_UF = "UPDATE_FAILED"
+_UFp = "UpdateFailed"
+_UPDATED = "UPDATED"
+_Upd = "Updated"
+_DF__ = "DELETE_FAILED"
+_DFel = "DeleteFailed"
 _MPN = "ModelPackageName"
 _MPe = "MetadataProperties"
 _NCe = "NetworkConfig"
@@ -91,17 +98,39 @@ _MSo = "ModelSource"
 _VSa = "ValidationSpecification"
 _ENn = "EndpointName"
 _MJDN = "MonitoringJobDefinitionName"
+_ENI = "EnableNetworkIsolation"
 _JDN = "JobDefinitionName"
 _JR = "JobResources"
 _JDA = "JobDefinitionArn"
 _SGe = "SecurityGroups"
 _IAT = "IpAddressType"
+_MNod = "ModelName"
 _MICa = "MaxInstanceCount"
-_ENxp = "ExperimentName"
+_Conte = "Content"
 _SPU = "SamplePayloadUrl"
 _Dom = "Domain"
 _Tas = "Task"
+_MA = "ModelArn"
+_DDIL = "DefaultDomainIdList"
+_MRMo = "ModelRegistrationMode"
+_WMWS = "WeeklyMaintenanceWindowStart"
+_ASU = "ArtifactStoreUri"
+_MVl = "MlflowVersion"
+_TSN = "TrackingServerName"
+_TSS = "TrackingServerSize"
+_AMR = "AutomaticModelRegistration"
+_SBOAI = "S3BucketOwnerAccountId"
+_SBOV = "S3BucketOwnerVerification"
+_TSA = "TrackingServerArn"
+_IEC = "InferenceExecutionConfig"
+_PCri = "PrimaryContainer"
+_MBAS = "ModelBiasAppSpecification"
+_MBBC = "ModelBiasBaselineConfig"
+_MBJI = "ModelBiasJobInput"
+_MBJOC = "ModelBiasJobOutputConfig"
+_MCSo = "ModelCardStatus"
 _MCN = "ModelCardName"
+_MCAo = "ModelCardArn"
 _MCV = "ModelCardVersion"
 _MCEJN = "ModelCardExportJobName"
 _MCEJA = "ModelCardExportJobArn"
@@ -145,27 +174,65 @@ _OJN = "OptimizationJobName"
 _DITe = "DeploymentInstanceType"
 _OEp = "OptimizationEnvironment"
 _OJA = "OptimizationJobArn"
-_IAns = "InstanceArn"
-_MCai = "MaintenanceConfig"
-_Tie = "Tier"
-_ACp = "ApplicationConfig"
-_ICd = "IdcConfig"
-_ATu = "AuthType"
-_EISBI = "EnableIamSessionBasedIdentity"
-_EAMVU = "EnableAutoMinorVersionUpgrade"
-_PCar = "ParallelismConfiguration"
-_PD = "PipelineDefinition"
-_PDi = "PipelineDescription"
-_PNi = "PipelineName"
-_PDN = "PipelineDisplayName"
-_PVAi = "PipelineVersionAliases"
-_PAi = "PipelineArn"
+_TSU = "TrackingServerUrl"
 _PJA = "ProcessingJobArn"
+_DRe = "DeploymentRecommendation"
 _LMB = "LastModifiedBy"
 _smithy = "smithy.waiters#waitable"
-_EXECUTING = "EXECUTING"
-_Exe = "Executing"
+_DMAIe = "DescribeMlflowAppInput"
+_cDMARom = "com.amazonaws.sagemaker#DescribeMlflowAppRequest"
+_MSa = "MaintenanceStatus"
+_MIP = "MAINTENANCE_IN_PROGRESS"
+_MIPa = "MaintenanceInProgress"
+_MC______________________________________________________________________________________________ = "MAINTENANCE_COMPLETE"
+_MCain = "MaintenanceComplete"
+_MF_ = "MAINTENANCE_FAILED"
+_MFai = "MaintenanceFailed"
+_DMAOe = "DescribeMlflowAppOutput"
+_cDMARoma = "com.amazonaws.sagemaker#DescribeMlflowAppResponse"
+_DMAe = "DescribeMlflowApp"
+_DMTSIe = "DescribeMlflowTrackingServerInput"
+_cDMTSRom = "com.amazonaws.sagemaker#DescribeMlflowTrackingServerRequest"
+_ITSA = "IsTrackingServerActive"
+_TSMS = "TrackingServerMaintenanceStatus"
+_TSSr = "TrackingServerStatus"
+_SF_ = "STOP_FAILED"
+_SFt = "StopFailed"
+_SF__ = "START_FAILED"
+_SFta = "StartFailed"
+_DMTSOe = "DescribeMlflowTrackingServerOutput"
+_cDMTSRoma = "com.amazonaws.sagemaker#DescribeMlflowTrackingServerResponse"
+_IAs = "IsActive"
+_DMTSe = "DescribeMlflowTrackingServer"
+_DMIe = "DescribeModelInput"
+_DMOe = "DescribeModelOutput"
+_DMes = "DescribeModel"
+_DMBJDIe = "DescribeModelBiasJobDefinitionInput"
+_cDMBJDRo = "com.amazonaws.sagemaker#DescribeModelBiasJobDefinitionRequest"
+_DMBJDOe = "DescribeModelBiasJobDefinitionOutput"
+_cDMBJDRom = "com.amazonaws.sagemaker#DescribeModelBiasJobDefinitionResponse"
+_DMBJDe = "DescribeModelBiasJobDefinition"
 _IDnc = "IncludedData"
+_AD___ = "ALL_DATA"
+_ADll = "AllData"
+_MO_ = "METADATA_ONLY"
+_MOe = "MetadataOnly"
+_DMCIe = "DescribeModelCardInput"
+_cDMCRo = "com.amazonaws.sagemaker#DescribeModelCardRequest"
+_MCPS = "ModelCardProcessingStatus"
+_DI_ = "DELETE_INPROGRESS"
+_DIPel = "DeleteInProgress"
+_DP_ = "DELETE_PENDING"
+_DPelet = "DeletePending"
+_CD_ = "CONTENT_DELETED"
+_CDont = "ContentDeleted"
+_ED_ = "EXPORTJOBS_DELETED"
+_EJD = "ExportJobsDeleted"
+_DC_ = "DELETE_COMPLETED"
+_DCelete = "DeleteCompleted"
+_DMCOe = "DescribeModelCardOutput"
+_cDMCRom = "com.amazonaws.sagemaker#DescribeModelCardResponse"
+_DMCe = "DescribeModelCard"
 _DMCEJI = "DescribeModelCardExportJobInput"
 _cDMCEJR = "com.amazonaws.sagemaker#DescribeModelCardExportJobRequest"
 _MCEA = "ModelCardExportArtifacts"
@@ -227,54 +294,364 @@ _cDOJRom = "com.amazonaws.sagemaker#DescribeOptimizationJobResponse"
 _OST = "OptimizationStartTime"
 _OET = "OptimizationEndTime"
 _DOJe = "DescribeOptimizationJob"
-_DPAIe = "DescribePartnerAppInput"
-_cDPARom = "com.amazonaws.sagemaker#DescribePartnerAppRequest"
-_IAU = "IncludeAvailableUpgrade"
-_EIr = "ErrorInfo"
-_ICO = "IdcConfigOutput"
-_DPAOe = "DescribePartnerAppOutput"
-_cDPARoma = "com.amazonaws.sagemaker#DescribePartnerAppResponse"
-_BU = "BaseUrl"
-_CVED = "CurrentVersionEolDate"
-_DPAe = "DescribePartnerApp"
-_PNOA = "PipelineNameOrArn"
-_PVI = "PipelineVersionId"
-_DPIes = "DescribePipelineInput"
-_cDPRom = "com.amazonaws.sagemaker#DescribePipelineRequest"
-_PSi = "PipelineStatus"
-_PVD = "PipelineVersionDescription"
-_PVN = "PipelineVersionName"
-_DPOes = "DescribePipelineOutput"
-_cDPRoma = "com.amazonaws.sagemaker#DescribePipelineResponse"
-_LRT = "LastRunTime"
-_PVDN = "PipelineVersionDisplayName"
-_DPes = "DescribePipeline"
-_DPDFEI = "DescribePipelineDefinitionForExecutionInput"
-_cDPDFER = "com.amazonaws.sagemaker#DescribePipelineDefinitionForExecutionRequest"
-_DPDFEO = "DescribePipelineDefinitionForExecutionOutput"
-_cDPDFERo = "com.amazonaws.sagemaker#DescribePipelineDefinitionForExecutionResponse"
-_DPDFE = "DescribePipelineDefinitionForExecution"
-_DPEI = "DescribePipelineExecutionInput"
-_cDPER = "com.amazonaws.sagemaker#DescribePipelineExecutionRequest"
-_PEFR = "PipelineExecutionFailureReason"
-_MEEN = "MlflowExperimentEntityName"
-_MLA = "MLflowArn"
-_MLCf = "MLflowConfiguration"
-_PED = "PipelineExecutionDescription"
-_PENi = "PipelineExecutionName"
-_PES = "PipelineExecutionStatus"
-_CWF = "COMPLETED_WITH_FAILURES"
-_CWFo = "CompletedWithFailures"
-_PEC = "PipelineExperimentConfig"
-_SSel = "SelectedStep"
-_SSL = "SelectedStepList"
-_SECe = "SelectiveExecutionConfig"
-_SSele = "SelectedSteps"
-_DPEO = "DescribePipelineExecutionOutput"
-_cDPERo = "com.amazonaws.sagemaker#DescribePipelineExecutionResponse"
-_PEDN = "PipelineExecutionDisplayName"
-_MLCfl = "MLflowConfig"
-_DPE = "DescribePipelineExecution"
+
+DESCRIBE_MLFLOW_APP_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DMAIe,
+    {_sSI: _cDMARom, _sm: None},
+    (_Ar,),
+    ((lambda: schemas.MLFLOW_APP_ARN, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_MLFLOW_APP_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMAOe,
+    {_sSI: _cDMARoma, _smi: None},
+    (
+        _Ar,
+        _Na,
+        _ASU,
+        _MVl,
+        _RA,
+        _KKI,
+        _ACC,
+        _S,
+        _MRMo,
+        _ADS,
+        _DDIL,
+        _CT,
+        _CB,
+        _LMT,
+        _LMB,
+        _WMWS,
+        _MSa,
+    ),
+    (
+        (lambda: schemas.MLFLOW_APP_ARN, 0),
+        (lambda: schemas.MLFLOW_APP_NAME, 0),
+        (lambda: schemas.S3_URI, 0),
+        (lambda: schemas.MLFLOW_VERSION, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.KMS_KEY_ID, 0),
+        (lambda: schemas.ACCESS_CONTROL_CONFIGURATION, 0),
+        (lambda: schemas.MLFLOW_APP_STATUS, 0),
+        (lambda: schemas.MODEL_REGISTRATION_MODE, 0),
+        (lambda: schemas.ACCOUNT_DEFAULT_STATUS, 0),
+        (lambda: schemas.DEFAULT_DOMAIN_ID_LIST, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.WEEKLY_MAINTENANCE_WINDOW_START, 0),
+        (lambda: MAINTENANCE_STATUS, 0),
+    ),
+)
+
+DESCRIBE_MLFLOW_APP: StaticOperationSchema = (
+    23,
+    n0,
+    _DMAe,
+    0,
+    DESCRIBE_MLFLOW_APP_INPUT,
+    DESCRIBE_MLFLOW_APP_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+MAINTENANCE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MSa,
+    0,
+    (
+        _MIP,
+        _MC______________________________________________________________________________________________,
+        _MF_,
+    ),
+    ((-1, {_sV: _MIPa}), (-1, {_sV: _MCain}), (-1, {_sV: _MFai})),
+)
+
+DESCRIBE_MLFLOW_TRACKING_SERVER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DMTSIe,
+    {_sSI: _cDMTSRom, _sm: None},
+    (_TSN,),
+    ((lambda: schemas.TRACKING_SERVER_NAME, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_MLFLOW_TRACKING_SERVER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMTSOe,
+    {_sSI: _cDMTSRoma, _smi: None},
+    (
+        _TSA,
+        _TSN,
+        _ASU,
+        _TSS,
+        _MVl,
+        _RA,
+        _TSSr,
+        _TSMS,
+        _IAs,
+        _TSU,
+        _WMWS,
+        _AMR,
+        _CT,
+        _CB,
+        _LMT,
+        _LMB,
+        _SBOAI,
+        _SBOV,
+    ),
+    (
+        (lambda: schemas.TRACKING_SERVER_ARN, 0),
+        (lambda: schemas.TRACKING_SERVER_NAME, 0),
+        (lambda: schemas.S3_URI, 0),
+        (lambda: schemas.TRACKING_SERVER_SIZE, 0),
+        (lambda: schemas.MLFLOW_VERSION, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: TRACKING_SERVER_STATUS, 0),
+        (lambda: TRACKING_SERVER_MAINTENANCE_STATUS, 0),
+        (lambda: IS_TRACKING_SERVER_ACTIVE, 0),
+        (lambda: schemas.TRACKING_SERVER_URL, 0),
+        (lambda: schemas.WEEKLY_MAINTENANCE_WINDOW_START, 0),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: schemas.ACCOUNT_ID, 0),
+        (lambda: schemas.BOOLEAN, 0),
+    ),
+)
+
+DESCRIBE_MLFLOW_TRACKING_SERVER: StaticOperationSchema = (
+    23,
+    n0,
+    _DMTSe,
+    0,
+    DESCRIBE_MLFLOW_TRACKING_SERVER_INPUT,
+    DESCRIBE_MLFLOW_TRACKING_SERVER_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+IS_TRACKING_SERVER_ACTIVE: StaticSchema = (
+    14,
+    n0,
+    _ITSA,
+    0,
+    (_ACTIVE, _INACTIVE),
+    ((-1, {_sV: _Act}), (-1, {_sV: _Ina})),
+)
+
+TRACKING_SERVER_MAINTENANCE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _TSMS,
+    0,
+    (
+        _MIP,
+        _MC______________________________________________________________________________________________,
+        _MF_,
+    ),
+    ((-1, {_sV: _MIPa}), (-1, {_sV: _MCain}), (-1, {_sV: _MFai})),
+)
+
+TRACKING_SERVER_STATUS: StaticSchema = (
+    14,
+    n0,
+    _TSSr,
+    0,
+    (
+        _CREATING,
+        _CREATED,
+        _CF_,
+        _UPDATING,
+        _UPDATED,
+        _UF,
+        _DELETING,
+        _DF__,
+        _STOPPING,
+        _STOPPED,
+        _SF_,
+        _STARTING,
+        _STARTED,
+        _SF__,
+        _MIP,
+        _MC______________________________________________________________________________________________,
+        _MF_,
+    ),
+    (
+        (-1, {_sV: _Cr}),
+        (-1, {_sV: _Cre}),
+        (-1, {_sV: _CFr}),
+        (-1, {_sV: _Up}),
+        (-1, {_sV: _Upd}),
+        (-1, {_sV: _UFp}),
+        (-1, {_sV: _Del}),
+        (-1, {_sV: _DFel}),
+        (-1, {_sV: _Sto}),
+        (-1, {_sV: _Stop}),
+        (-1, {_sV: _SFt}),
+        (-1, {_sV: _Star}),
+        (-1, {_sV: _Start}),
+        (-1, {_sV: _SFta}),
+        (-1, {_sV: _MIPa}),
+        (-1, {_sV: _MCain}),
+        (-1, {_sV: _MFai}),
+    ),
+)
+
+DESCRIBE_MODEL_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DMIe,
+    {_sm: None},
+    (_MNod,),
+    ((lambda: schemas.MODEL_NAME, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_MODEL_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMOe,
+    {_smi: None},
+    (_MNod, _PCri, _Con, _IEC, _ERA, _VCp, _CT, _MA, _ENI, _DRe),
+    (
+        (lambda: schemas.MODEL_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.CONTAINER_DEFINITION, 0),
+        (lambda: schemas.CONTAINER_DEFINITION_LIST, 0),
+        (lambda: schemas.INFERENCE_EXECUTION_CONFIG, 0),
+        (lambda: schemas.ROLE_ARN, 0),
+        (lambda: schemas.VPC_CONFIG, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.BOOLEAN, 0),
+        (lambda: schemas.DEPLOYMENT_RECOMMENDATION, 0),
+    ),
+)
+
+DESCRIBE_MODEL: StaticOperationSchema = (
+    23,
+    n0,
+    _DMes,
+    0,
+    DESCRIBE_MODEL_INPUT,
+    DESCRIBE_MODEL_OUTPUT,
+    (),
+)
+
+DESCRIBE_MODEL_BIAS_JOB_DEFINITION_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DMBJDIe,
+    {_sSI: _cDMBJDRo, _sm: None},
+    (_JDN,),
+    ((lambda: schemas.MONITORING_JOB_DEFINITION_NAME, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_MODEL_BIAS_JOB_DEFINITION_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMBJDOe,
+    {_sSI: _cDMBJDRom, _smi: None},
+    (_JDA, _JDN, _CT, _MBBC, _MBAS, _MBJI, _MBJOC, _JR, _NCe, _RA, _SCt),
+    (
+        (lambda: schemas.MONITORING_JOB_DEFINITION_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.MONITORING_JOB_DEFINITION_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_BIAS_BASELINE_CONFIG, 0),
+        (lambda: schemas.MODEL_BIAS_APP_SPECIFICATION, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_BIAS_JOB_INPUT, {_sO: None, _s: None}),
+        (lambda: schemas.MONITORING_OUTPUT_CONFIG, {_sO: None, _s: None}),
+        (lambda: schemas.MONITORING_RESOURCES, {_sO: None, _s: None}),
+        (lambda: schemas.MONITORING_NETWORK_CONFIG, 0),
+        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.MONITORING_STOPPING_CONDITION, 0),
+    ),
+)
+
+DESCRIBE_MODEL_BIAS_JOB_DEFINITION: StaticOperationSchema = (
+    23,
+    n0,
+    _DMBJDe,
+    0,
+    DESCRIBE_MODEL_BIAS_JOB_DEFINITION_INPUT,
+    DESCRIBE_MODEL_BIAS_JOB_DEFINITION_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+INCLUDED_DATA: StaticSchema = (
+    14,
+    n0,
+    _IDnc,
+    0,
+    (_AD___, _MO_),
+    ((-1, {_sV: _ADll}), (-1, {_sV: _MOe})),
+)
+
+DESCRIBE_MODEL_CARD_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DMCIe,
+    {_sSI: _cDMCRo, _sm: None},
+    (_MCN, _MCV, _IDnc),
+    (
+        (lambda: schemas.MODEL_CARD_NAME_OR_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.INTEGER, 0),
+        (INCLUDED_DATA, 0),
+    ),
+)
+
+DESCRIBE_MODEL_CARD_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMCOe,
+    {_sSI: _cDMCRom, _smi: None},
+    (_MCAo, _MCN, _MCV, _Conte, _MCSo, _SCe, _CT, _CB, _LMT, _LMB, _MCPS),
+    (
+        (lambda: schemas.MODEL_CARD_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
+        (lambda: schemas.INTEGER, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_CARD_CONTENT, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_CARD_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.MODEL_CARD_SECURITY_CONFIG, 0),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.USER_CONTEXT, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.USER_CONTEXT, 0),
+        (lambda: MODEL_CARD_PROCESSING_STATUS, 0),
+    ),
+)
+
+DESCRIBE_MODEL_CARD: StaticOperationSchema = (
+    23,
+    n0,
+    _DMCe,
+    0,
+    DESCRIBE_MODEL_CARD_INPUT,
+    DESCRIBE_MODEL_CARD_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+MODEL_CARD_PROCESSING_STATUS: StaticSchema = (
+    14,
+    n0,
+    _MCPS,
+    0,
+    (_DI_, _DP_, _CD_, _ED_, _DC_, _DF__),
+    (
+        (-1, {_sV: _DIPel}),
+        (-1, {_sV: _DPelet}),
+        (-1, {_sV: _CDont}),
+        (-1, {_sV: _EJD}),
+        (-1, {_sV: _DCelete}),
+        (-1, {_sV: _DFel}),
+    ),
+)
 
 DESCRIBE_MODEL_CARD_EXPORT_JOB_INPUT: StaticSchema = (
     18,
@@ -372,7 +749,7 @@ DESCRIBE_MODEL_PACKAGE_INPUT: StaticSchema = (
     (_MPN, _IDnc),
     (
         (lambda: schemas.VERSIONED_ARN_OR_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.INCLUDED_DATA, 0),
+        (INCLUDED_DATA, 0),
     ),
 )
 
@@ -964,338 +1341,4 @@ OPTIMIZATION_OUTPUT: StaticSchema = (
     0,
     (_RII,),
     ((lambda: schemas.OPTIMIZATION_CONTAINER_IMAGE, 0),),
-)
-
-DESCRIBE_PARTNER_APP_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DPAIe,
-    {_sSI: _cDPARom, _sm: None},
-    (_Ar, _IAU),
-    (
-        (lambda: schemas.PARTNER_APP_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.BOOLEAN, 0),
-    ),
-)
-
-DESCRIBE_PARTNER_APP_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DPAOe,
-    {_sSI: _cDPARoma, _smi: None},
-    (
-        _Ar,
-        _Na,
-        _T,
-        _S,
-        _CT,
-        _LMT,
-        _ERA,
-        _KKI,
-        _BU,
-        _MCai,
-        _Tie,
-        _Ve,
-        _ACp,
-        _ATu,
-        _EISBI,
-        _Er,
-        _EAMVU,
-        _CVED,
-        _AUv,
-        _ICd,
-    ),
-    (
-        (lambda: schemas.PARTNER_APP_ARN, 0),
-        (lambda: schemas.PARTNER_APP_NAME, 0),
-        (lambda: schemas.PARTNER_APP_TYPE, 0),
-        (lambda: schemas.PARTNER_APP_STATUS, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: schemas.KMS_KEY_ID, 0),
-        (lambda: schemas.STRING2048, 0),
-        (lambda: schemas.PARTNER_APP_MAINTENANCE_CONFIG, 0),
-        (lambda: schemas.NON_EMPTY_STRING64, 0),
-        (lambda: schemas.NON_EMPTY_STRING64, 0),
-        (lambda: schemas.PARTNER_APP_CONFIG, 0),
-        (lambda: schemas.PARTNER_APP_AUTH_TYPE, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: ERROR_INFO, 0),
-        (lambda: schemas.BOOLEAN, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.AVAILABLE_UPGRADE, 0),
-        (lambda: IDC_CONFIG_OUTPUT, 0),
-    ),
-)
-
-DESCRIBE_PARTNER_APP: StaticOperationSchema = (
-    23,
-    n0,
-    _DPAe,
-    0,
-    DESCRIBE_PARTNER_APP_INPUT,
-    DESCRIBE_PARTNER_APP_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-ERROR_INFO: StaticSchema = (
-    18,
-    n0,
-    _EIr,
-    0,
-    (_Cod, _Rea),
-    ((lambda: schemas.NON_EMPTY_STRING64, 0), (lambda: schemas.NON_EMPTY_STRING256, 0)),
-)
-
-IDC_CONFIG_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _ICO,
-    0,
-    (_IAns, _AApp),
-    ((lambda: schemas.INSTANCE_ARN, 1), (lambda: schemas.APPLICATION_ARN, 0)),
-)
-
-PIPELINE_NAME_OR_ARN: StaticSchema = (3, n0, _PNOA, 0)
-
-DESCRIBE_PIPELINE_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DPIes,
-    {_sSI: _cDPRom, _sm: None},
-    (_PNi, _PVI, _PVA),
-    (
-        (PIPELINE_NAME_OR_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.PIPELINE_VERSION_ID, 0),
-        (lambda: schemas.PIPELINE_VERSION_ALIAS, 0),
-    ),
-)
-
-DESCRIBE_PIPELINE_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DPOes,
-    {_sSI: _cDPRoma, _smi: None},
-    (
-        _PAi,
-        _PNi,
-        _PDN,
-        _PD,
-        _PDi,
-        _RA,
-        _PSi,
-        _CT,
-        _LMT,
-        _LRT,
-        _CB,
-        _LMB,
-        _PCar,
-        _PVDN,
-        _PVD,
-        _PVAi,
-    ),
-    (
-        (lambda: schemas.PIPELINE_ARN, 0),
-        (lambda: schemas.PIPELINE_NAME, 0),
-        (lambda: schemas.PIPELINE_NAME, 0),
-        (lambda: schemas.PIPELINE_DEFINITION, 0),
-        (lambda: schemas.PIPELINE_DESCRIPTION, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-        (lambda: PIPELINE_STATUS, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.USER_CONTEXT, 0),
-        (lambda: schemas.USER_CONTEXT, 0),
-        (lambda: schemas.PARALLELISM_CONFIGURATION, 0),
-        (lambda: PIPELINE_VERSION_NAME, 0),
-        (lambda: PIPELINE_VERSION_DESCRIPTION, 0),
-        (lambda: schemas.PIPELINE_VERSION_ALIAS_LIST, 0),
-    ),
-)
-
-DESCRIBE_PIPELINE: StaticOperationSchema = (
-    23,
-    n0,
-    _DPes,
-    0,
-    DESCRIBE_PIPELINE_INPUT,
-    DESCRIBE_PIPELINE_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-PIPELINE_STATUS: StaticSchema = (
-    14,
-    n0,
-    _PSi,
-    0,
-    (_ACTIVE, _DELETING),
-    ((-1, {_sV: _Act}), (-1, {_sV: _Del})),
-)
-
-PIPELINE_VERSION_DESCRIPTION: StaticSchema = (3, n0, _PVD, 0)
-
-PIPELINE_VERSION_NAME: StaticSchema = (3, n0, _PVN, 0)
-
-DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DPDFEI,
-    {_sSI: _cDPDFER, _sm: None},
-    (_PEA,),
-    ((lambda: schemas.PIPELINE_EXECUTION_ARN, {_sO: None, _s: None}),),
-)
-
-DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DPDFEO,
-    {_sSI: _cDPDFERo, _smi: None},
-    (_PD, _CT),
-    ((lambda: schemas.PIPELINE_DEFINITION, 0), (lambda: schemas.TIMESTAMP, 0)),
-)
-
-DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION: StaticOperationSchema = (
-    23,
-    n0,
-    _DPDFE,
-    0,
-    DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION_INPUT,
-    DESCRIBE_PIPELINE_DEFINITION_FOR_EXECUTION_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DESCRIBE_PIPELINE_EXECUTION_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DPEI,
-    {_sSI: _cDPER, _sm: None},
-    (_PEA,),
-    ((lambda: schemas.PIPELINE_EXECUTION_ARN, {_sO: None, _s: None}),),
-)
-
-DESCRIBE_PIPELINE_EXECUTION_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DPEO,
-    {_sSI: _cDPERo, _smi: None},
-    (
-        _PAi,
-        _PEA,
-        _PEDN,
-        _PES,
-        _PED,
-        _PEC,
-        _FR,
-        _CT,
-        _LMT,
-        _CB,
-        _LMB,
-        _PCar,
-        _SECe,
-        _PVI,
-        _MLCfl,
-        _PVAi,
-        _RA,
-    ),
-    (
-        (lambda: schemas.PIPELINE_ARN, 0),
-        (lambda: schemas.PIPELINE_EXECUTION_ARN, 0),
-        (lambda: PIPELINE_EXECUTION_NAME, 0),
-        (lambda: PIPELINE_EXECUTION_STATUS, 0),
-        (lambda: PIPELINE_EXECUTION_DESCRIPTION, 0),
-        (lambda: PIPELINE_EXPERIMENT_CONFIG, 0),
-        (lambda: PIPELINE_EXECUTION_FAILURE_REASON, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.USER_CONTEXT, 0),
-        (lambda: schemas.USER_CONTEXT, 0),
-        (lambda: schemas.PARALLELISM_CONFIGURATION, 0),
-        (lambda: SELECTIVE_EXECUTION_CONFIG, 0),
-        (lambda: schemas.PIPELINE_VERSION_ID, 0),
-        (lambda: M_LFLOW_CONFIGURATION, 0),
-        (lambda: schemas.PIPELINE_VERSION_ALIAS_LIST, 0),
-        (lambda: schemas.ROLE_ARN, 0),
-    ),
-)
-
-DESCRIBE_PIPELINE_EXECUTION: StaticOperationSchema = (
-    23,
-    n0,
-    _DPE,
-    0,
-    DESCRIBE_PIPELINE_EXECUTION_INPUT,
-    DESCRIBE_PIPELINE_EXECUTION_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-PIPELINE_EXECUTION_FAILURE_REASON: StaticSchema = (3, n0, _PEFR, 0)
-
-MLFLOW_EXPERIMENT_ENTITY_NAME: StaticSchema = (3, n0, _MEEN, 0)
-
-M_LFLOW_ARN: StaticSchema = (3, n0, _MLA, 0)
-
-M_LFLOW_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _MLCf,
-    0,
-    (_MRA, _MEN),
-    ((M_LFLOW_ARN, 0), (MLFLOW_EXPERIMENT_ENTITY_NAME, 0)),
-)
-
-PIPELINE_EXECUTION_DESCRIPTION: StaticSchema = (3, n0, _PED, 0)
-
-PIPELINE_EXECUTION_NAME: StaticSchema = (3, n0, _PENi, 0)
-
-PIPELINE_EXECUTION_STATUS: StaticSchema = (
-    14,
-    n0,
-    _PES,
-    0,
-    (_EXECUTING, _STOPPING, _STOPPED, _FAILED, _SUCCEEDED, _CWF),
-    (
-        (-1, {_sV: _Exe}),
-        (-1, {_sV: _Sto}),
-        (-1, {_sV: _Stop}),
-        (-1, {_sV: _F}),
-        (-1, {_sV: _Suc}),
-        (-1, {_sV: _CWFo}),
-    ),
-)
-
-PIPELINE_EXPERIMENT_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _PEC,
-    0,
-    (_ENxp, _TN),
-    (
-        (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
-        (lambda: schemas.EXPERIMENT_ENTITY_NAME, 0),
-    ),
-)
-
-SELECTED_STEP: StaticSchema = (
-    18,
-    n0,
-    _SSel,
-    0,
-    (_SNt,),
-    ((lambda: schemas.STRING256, {_sO: None, _s: None}),),
-)
-
-SELECTED_STEP_LIST: StaticSchema = (16, n0, _SSL, 0, (_me,), ((SELECTED_STEP, 0),))
-
-SELECTIVE_EXECUTION_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _SECe,
-    0,
-    (_SPEA, _SSele),
-    (
-        (lambda: schemas.PIPELINE_EXECUTION_ARN, 0),
-        (SELECTED_STEP_LIST, {_sO: None, _s: None}),
-    ),
 )

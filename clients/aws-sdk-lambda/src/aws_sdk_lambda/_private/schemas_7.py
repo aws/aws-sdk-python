@@ -71,14 +71,20 @@ _SRCt = "StateReasonCode"
 _CSode = "CodeSha256"
 _RSO = "ResolvedS3Object"
 _Lo = "Location"
+_smithyw = "smithy.waiters#waitable"
 _Po = "Policy"
 _RPCE = "RequestedProvisionedConcurrentExecutions"
 _APCE = "AvailableProvisionedConcurrentExecutions"
 _APCEl = "AllocatedProvisionedConcurrentExecutions"
-_SRt = "StatusReason"
+_SRta = "StatusReason"
 _MEAIS = "MaximumEventAgeInSeconds"
 _cFEIC = "com.amazonaws.lambda#FunctionEventInvokeConfig"
 _LAa = "LayerArn"
+_GLI = "GetLayerInput"
+_cGLR = "com.amazonaws.lambda#GetLayerRequest"
+_GLO = "GetLayerOutput"
+_cGLRo = "com.amazonaws.lambda#GetLayerResponse"
+_GL = "GetLayer"
 _MLLI = "MaxLayerListItems"
 _LSF = "LayerStateFilter"
 _LSFa = "LayerStateFilters"
@@ -223,6 +229,172 @@ _UFEIC = "UpdateFunctionEventInvokeConfig"
 _AWSGAS = "AWSGirApiService"
 _aw = "aws.api#service"
 _aJ = "aws.protocols#restJson1"
+
+GET_LAYER_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GLI,
+    {_sSI: _cGLR, _smi: None},
+    (_LN,),
+    ((lambda: schemas.LAYER_NAME_OR_ARN, 9),),
+)
+
+GET_LAYER_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GLO,
+    {_sSI: _cGLRo, _smit: None},
+    (_LN, _LAa, _D, _Sta, _LM, _SR, _SRCt, _LUS, _LUSR, _LUSRC),
+    (
+        (lambda: schemas.LAYER_NAME, 0),
+        (lambda: schemas.LAYER_ARN, 0),
+        (lambda: schemas.DESCRIPTION, 0),
+        (lambda: schemas.LAYER_STATE, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STATE_REASON, 0),
+        (lambda: schemas.LAYER_STATE_REASON_CODE, 0),
+        (lambda: schemas.LAST_UPDATE_STATUS, 0),
+        (lambda: schemas.LAST_UPDATE_STATUS_REASON, 0),
+        (lambda: schemas.LAYER_LAST_UPDATE_STATUS_REASON_CODE, 0),
+    ),
+)
+
+GET_LAYER: StaticOperationSchema = (
+    23,
+    n0,
+    _GL,
+    {
+        _smithy: MappingProxyType(
+            {"method": "GET", "uri": "/2018-10-31/layers/{LayerName}", "code": 200}
+        ),
+        _smithyw: MappingProxyType(
+            {
+                "LayerActive": MappingProxyType(
+                    {
+                        "documentation": "Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer creation.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Active",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "State",
+                                                    "expected": "Pending",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 1,
+                        "maxDelay": 300,
+                    }
+                ),
+                "LayerUpdated": MappingProxyType(
+                    {
+                        "documentation": "Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after layer updates.",
+                        "acceptors": (
+                            MappingProxyType(
+                                {
+                                    "state": "success",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "Successful",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "failure",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "Failed",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                            MappingProxyType(
+                                {
+                                    "state": "retry",
+                                    "matcher": MappingProxyType(
+                                        {
+                                            "output": MappingProxyType(
+                                                {
+                                                    "path": "LastUpdateStatus",
+                                                    "expected": "InProgress",
+                                                    "comparator": "stringEquals",
+                                                }
+                                            )
+                                        }
+                                    ),
+                                }
+                            ),
+                        ),
+                        "minDelay": 1,
+                        "maxDelay": 300,
+                    }
+                ),
+            }
+        ),
+    },
+    GET_LAYER_INPUT,
+    GET_LAYER_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
 
 MAX_LAYER_LIST_ITEMS: StaticSchema = (7, n0, _MLLI, 0)
 
@@ -983,7 +1155,7 @@ GET_PROVISIONED_CONCURRENCY_CONFIG_OUTPUT: StaticSchema = (
     n0,
     _GPCCO,
     {_sSI: _cGPCCRo, _smit: None},
-    (_RPCE, _APCE, _APCEl, _Stat, _SRt, _LM),
+    (_RPCE, _APCE, _APCEl, _Stat, _SRta, _LM),
     (
         (lambda: schemas.POSITIVE_INTEGER, 0),
         (lambda: schemas.NON_NEGATIVE_INTEGER, 0),
@@ -1045,7 +1217,7 @@ PUT_PROVISIONED_CONCURRENCY_CONFIG_OUTPUT: StaticSchema = (
     n0,
     _PPCCO,
     {_sSI: _cPPCCRo, _smit: None},
-    (_RPCE, _APCEl, _APCE, _Stat, _SRt, _LM),
+    (_RPCE, _APCEl, _APCE, _Stat, _SRta, _LM),
     (
         (lambda: schemas.POSITIVE_INTEGER, 0),
         (lambda: schemas.NON_NEGATIVE_INTEGER, 0),

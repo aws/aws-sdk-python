@@ -187,11 +187,11 @@ _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
 _Attr = "Attribute"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _TCo = "TotalCapacity"
 _tC = "totalCapacity"
-_mR = "maxResults"
+_mRa = "maxResults"
 _DFLISI = "DescribeFastLaunchImagesSuccessItem"
 _SCn = "SnapshotConfiguration"
 _sCn = "snapshotConfiguration"
@@ -449,6 +449,7 @@ _filt = "filter"
 _ICns = "InstanceCapacity"
 _ACv = "AvailableCapacity"
 _aCv = "availableCapacity"
+_AICL = "AvailableInstanceCapacityList"
 _DHO = "DescribeHostsOutput"
 _cDHRo = "com.amazonaws.ec2#DescribeHostsResult"
 _Host = "Hosts"
@@ -499,7 +500,7 @@ DESCRIBE_FAST_SNAPSHOT_RESTORES_INPUT: StaticSchema = (
     n0,
     _DFSRI,
     {_sSI: _cDFSRR, _sm: None},
-    (_Fil, _MR, _NTex, _DR),
+    (_Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (DESCRIBE_FAST_SNAPSHOT_RESTORES_MAX_RESULTS, 0),
@@ -575,7 +576,7 @@ DESCRIBE_FLEET_HISTORY_INPUT: StaticSchema = (
     n0,
     _DFHI,
     {_sSI: _cDFHR, _sm: None},
-    (_DR, _ETv, _MR, _NTex, _FIl, _ST),
+    (_DR, _ETv, _MRa, _NTex, _FIl, _ST),
     (
         (lambda: schemas.BOOLEAN, 0),
         (FLEET_EVENT_TYPE, 0),
@@ -651,7 +652,7 @@ DESCRIBE_FLEET_INSTANCES_INPUT: StaticSchema = (
     n0,
     _DFIIe,
     {_sSI: _cDFIRom, _sm: None},
-    (_DR, _MR, _NTex, _FIl, _Fil),
+    (_DR, _MRa, _NTex, _FIl, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.INTEGER, 0),
@@ -689,7 +690,7 @@ DESCRIBE_FLEETS_INPUT: StaticSchema = (
     n0,
     _DFIesc,
     {_sSI: _cDFRom, _sm: None},
-    (_DR, _MR, _NTex, _FIle, _Fil),
+    (_DR, _MRa, _NTex, _FIle, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.INTEGER, 0),
@@ -1001,7 +1002,7 @@ DESCRIBE_FLOW_LOGS_INPUT: StaticSchema = (
     n0,
     _DFLIes,
     {_sSI: _cDFLRom, _sm: None},
-    (_DR, _Fi, _FLI, _MR, _NTex),
+    (_DR, _Fi, _FLI, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, 0),
@@ -1239,7 +1240,7 @@ DESCRIBE_FPGA_IMAGES_INPUT: StaticSchema = (
     n0,
     _DFIIes,
     {_sSI: _cDFIRomam, _sm: None},
-    (_DR, _FIIp, _Own, _Fil, _NTex, _MR),
+    (_DR, _FIIp, _Own, _Fil, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (FPGA_IMAGE_ID_LIST, {_sN: _FII}),
@@ -1368,7 +1369,7 @@ DESCRIBE_HOST_RESERVATION_OFFERINGS_INPUT: StaticSchema = (
     n0,
     _DHROI,
     {_sSI: _cDHROR, _sm: None},
-    (_Fi, _MDa, _MR, _MDi, _NTex, _OI),
+    (_Fi, _MDa, _MRa, _MDi, _NTex, _OI),
     (
         (lambda: schemas.FILTER_LIST, 0),
         (lambda: schemas.INTEGER, 0),
@@ -1452,7 +1453,7 @@ DESCRIBE_HOST_RESERVATIONS_INPUT: StaticSchema = (
     n0,
     _DHRI,
     {_sSI: _cDHRR, _sm: None},
-    (_Fi, _HRIS, _MR, _NTex),
+    (_Fi, _HRIS, _MRa, _NTex),
     (
         (lambda: schemas.FILTER_LIST, 0),
         (HOST_RESERVATION_ID_SET, 0),
@@ -1530,11 +1531,11 @@ DESCRIBE_HOSTS_INPUT: StaticSchema = (
     n0,
     _DHIes,
     {_sSI: _cDHR, _sm: None},
-    (_HI, _NTex, _MR, _Fi),
+    (_HI, _NTex, _MRa, _Fi),
     (
         (lambda: schemas.REQUEST_HOST_ID_LIST, {_aQN: _HIo, _sN: _hI}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.INTEGER, {_aQN: _MRa, _sN: _mRa}),
         (lambda: schemas.FILTER_LIST, {_aQN: _Fi, _sN: _filt}),
     ),
 )
@@ -1572,4 +1573,13 @@ INSTANCE_CAPACITY: StaticSchema = (
         (lambda: schemas.STRING, {_aQN: _IT, _sN: _iT}),
         (lambda: schemas.INTEGER, {_aQN: _TCo, _sN: _tC}),
     ),
+)
+
+AVAILABLE_INSTANCE_CAPACITY_LIST: StaticSchema = (
+    16,
+    n0,
+    _AICL,
+    0,
+    (_me,),
+    ((INSTANCE_CAPACITY, {_sN: _i}),),
 )

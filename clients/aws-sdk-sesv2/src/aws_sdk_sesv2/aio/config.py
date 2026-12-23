@@ -73,6 +73,8 @@ if TYPE_CHECKING:
         CreateDedicatedIpPoolOutput,
         CreateDeliverabilityTestReportInput,
         CreateDeliverabilityTestReportOutput,
+        CreateDnsSetupUrlInput,
+        CreateDnsSetupUrlOutput,
         CreateEmailIdentityInput,
         CreateEmailIdentityOutput,
         CreateEmailIdentityPolicyInput,
@@ -155,12 +157,16 @@ if TYPE_CHECKING:
         GetEmailTemplateOutput,
         GetExportJobInput,
         GetExportJobOutput,
+        GetHealthInput,
+        GetHealthOutput,
         GetImportJobInput,
         GetImportJobOutput,
         GetMessageInsightsInput,
         GetMessageInsightsOutput,
         GetMultiRegionEndpointInput,
         GetMultiRegionEndpointOutput,
+        GetRecommendationInput,
+        GetRecommendationOutput,
         GetReputationEntityInput,
         GetReputationEntityOutput,
         GetSuppressedDestinationInput,
@@ -193,6 +199,8 @@ if TYPE_CHECKING:
         ListImportJobsOutput,
         ListMultiRegionEndpointsInput,
         ListMultiRegionEndpointsOutput,
+        ListRecommendationEventsInput,
+        ListRecommendationEventsOutput,
         ListRecommendationsInput,
         ListRecommendationsOutput,
         ListReputationEntitiesInput,
@@ -283,6 +291,8 @@ if TYPE_CHECKING:
         UpdateEmailIdentityPolicyOutput,
         UpdateEmailTemplateInput,
         UpdateEmailTemplateOutput,
+        UpdateRecommendationInput,
+        UpdateRecommendationOutput,
         UpdateReputationEntityCustomerManagedStatusInput,
         UpdateReputationEntityCustomerManagedStatusOutput,
         UpdateReputationEntityPolicyInput,
@@ -322,6 +332,7 @@ if TYPE_CHECKING:
             Any,
             Any,
         ],
+        Interceptor[CreateDnsSetupUrlInput, CreateDnsSetupUrlOutput, Any, Any],
         Interceptor[CreateEmailIdentityInput, CreateEmailIdentityOutput, Any, Any],
         Interceptor[
             CreateEmailIdentityPolicyInput, CreateEmailIdentityPolicyOutput, Any, Any
@@ -434,11 +445,13 @@ if TYPE_CHECKING:
         ],
         Interceptor[GetEmailTemplateInput, GetEmailTemplateOutput, Any, Any],
         Interceptor[GetExportJobInput, GetExportJobOutput, Any, Any],
+        Interceptor[GetHealthInput, GetHealthOutput, Any, Any],
         Interceptor[GetImportJobInput, GetImportJobOutput, Any, Any],
         Interceptor[GetMessageInsightsInput, GetMessageInsightsOutput, Any, Any],
         Interceptor[
             GetMultiRegionEndpointInput, GetMultiRegionEndpointOutput, Any, Any
         ],
+        Interceptor[GetRecommendationInput, GetRecommendationOutput, Any, Any],
         Interceptor[GetReputationEntityInput, GetReputationEntityOutput, Any, Any],
         Interceptor[
             GetSuppressedDestinationInput, GetSuppressedDestinationOutput, Any, Any
@@ -478,6 +491,9 @@ if TYPE_CHECKING:
         Interceptor[ListImportJobsInput, ListImportJobsOutput, Any, Any],
         Interceptor[
             ListMultiRegionEndpointsInput, ListMultiRegionEndpointsOutput, Any, Any
+        ],
+        Interceptor[
+            ListRecommendationEventsInput, ListRecommendationEventsOutput, Any, Any
         ],
         Interceptor[ListRecommendationsInput, ListRecommendationsOutput, Any, Any],
         Interceptor[
@@ -658,6 +674,7 @@ if TYPE_CHECKING:
             UpdateEmailIdentityPolicyInput, UpdateEmailIdentityPolicyOutput, Any, Any
         ],
         Interceptor[UpdateEmailTemplateInput, UpdateEmailTemplateOutput, Any, Any],
+        Interceptor[UpdateRecommendationInput, UpdateRecommendationOutput, Any, Any],
         Interceptor[
             UpdateReputationEntityCustomerManagedStatusInput,
             UpdateReputationEntityCustomerManagedStatusOutput,

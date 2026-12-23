@@ -12,7 +12,6 @@ from smithy_core.types import UnknownEnumMixin
 from ..models import (
     AccessScopePath,
     AdditionalDetail,
-    AddressAttribute,
     AlternatePathHint,
     AnalysisAclRule,
     AnalysisComponent,
@@ -136,6 +135,55 @@ from ..models import (
     UnsuccessfulItem,
     _SerdeShape,
 )
+
+class NatGatewayState(UnknownEnumMixin, StrEnum):
+    PENDING = "pending"
+    FAILED = "failed"
+    AVAILABLE = "available"
+    DELETING = "deleting"
+    DELETED = "deleted"
+
+@dataclass(kw_only=True)
+class NativeApplicationOidcOptions(_SerdeShape):
+    """Describes the OpenID Connect (OIDC) options."""
+
+    public_signing_key_endpoint: str | None = ...
+    """The public signing key endpoint."""
+    issuer: str | None = ...
+    """The OIDC issuer identifier of the IdP."""
+    authorization_endpoint: str | None = ...
+    """The authorization endpoint of the IdP."""
+    token_endpoint: str | None = ...
+    """The token endpoint of the IdP."""
+    user_info_endpoint: str | None = ...
+    """The user info endpoint of the IdP."""
+    client_id: str | None = ...
+    """The OAuth 2.0 client identifier."""
+    scope: str | None = ...
+    """The set of user claims to be requested from the IdP."""
+
+class NestedVirtualizationSpecification(UnknownEnumMixin, StrEnum):
+    ENABLED = "enabled"
+    DISABLED = "disabled"
+
+@dataclass(kw_only=True)
+class NetworkAcl(_SerdeShape):
+    """Describes a network ACL."""
+
+    associations: list[NetworkAclAssociation] | None = ...
+    """Any associations between the network ACL and your subnets"""
+    entries: list[NetworkAclEntry] | None = ...
+    """The entries (rules) in the network ACL."""
+    is_default: bool | None = ...
+    """Indicates whether this is the default network ACL for the VPC."""
+    network_acl_id: str | None = ...
+    """The ID of the network ACL."""
+    tags: list[Tag] | None = ...
+    """Any tags assigned to the network ACL."""
+    vpc_id: str | None = ...
+    """The ID of the VPC for the network ACL."""
+    owner_id: str | None = ...
+    """The ID of the Amazon Web Services account that owns the network ACL."""
 
 @dataclass(kw_only=True)
 class NetworkAclAssociation(_SerdeShape):
@@ -7425,79 +7473,3 @@ class ReservedInstancesOffering(_SerdeShape):
     """The purchase price of the Reserved Instance."""
     product_description: str | None = ...
     """The Reserved Instance product platform description."""
-
-class ReservedInstanceState(UnknownEnumMixin, StrEnum):
-    PAYMENT_PENDING = "payment-pending"
-    ACTIVE = "active"
-    PAYMENT_FAILED = "payment-failed"
-    RETIRED = "retired"
-    QUEUED = "queued"
-    QUEUED_DELETED = "queued-deleted"
-
-@dataclass(kw_only=True)
-class ResetAddressAttributeInput(_SerdeShape):
-    """Dataclass for ResetAddressAttributeInput structure."""
-
-    allocation_id: str | None = ...
-    """[EC2-VPC] The allocation ID."""
-    attribute: str | None = ...
-    """The attribute of the IP address."""
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ResetAddressAttributeInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetAddressAttributeInput`."""
-
-    allocation_id: str | None
-    """[EC2-VPC] The allocation ID."""
-    attribute: str | None
-    """The attribute of the IP address."""
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-@dataclass(kw_only=True)
-class ResetAddressAttributeOutput(_SerdeShape):
-    """Dataclass for ResetAddressAttributeOutput structure."""
-
-    address: AddressAttribute | None = ...
-    """Information about the IP address."""
-    response_metadata: ResponseMetadata = ...
-    """
-    Metadata about the response that produced this output. Use this to
-    recover the request identifiers a service's support team needs in order
-    to investigate a call. Members of the metadata are individually
-    optional.
-    """
-
-@dataclass(kw_only=True)
-class ResetEbsDefaultKmsKeyIdInput(_SerdeShape):
-    """Dataclass for ResetEbsDefaultKmsKeyIdInput structure."""
-
-    dry_run: bool | None = ...
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """
-
-class ResetEbsDefaultKmsKeyIdInputDict(TypedDict, total=False):
-    """Dictionary form of `ResetEbsDefaultKmsKeyIdInput`."""
-
-    dry_run: bool | None
-    """
-    Checks whether you have the required permissions for the action, without
-    actually making the request, and provides an error response. If you have
-    the required permissions, the error response is `DryRunOperation`.
-    Otherwise, it is `UnauthorizedOperation`.
-    """

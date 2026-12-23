@@ -27,6 +27,7 @@ _GN = "GroupName"
 _sU = "smithy.api#Unit"
 _CM = "ClientMetadata"
 _UA = "UserAttributes"
+_AN = "AttributeName"
 _At = "Attributes"
 _MFAO = "MFAOptions"
 _DK = "DeviceKey"
@@ -43,13 +44,14 @@ _L = "Limit"
 _LMD = "LastModifiedDate"
 _CDr = "CreationDate"
 _FP = "ForgotPassword"
+_MLBI = "ManagedLoginBrandingId"
+_TI = "TermsId"
 _SH = "SecretHash"
 _UCDs = "UserContextData"
 _Gr = "Group"
 _IPd = "IdentityProvider"
 _Sc = "Scopes"
 _TN = "TermsName"
-_TI = "TermsId"
 _Te = "Terms"
 _JI = "JobId"
 _Sta = "Status"
@@ -63,18 +65,6 @@ _CDC = "CustomDomainConfig"
 _Ro = "Routing"
 _CREATING = "CREATING"
 _DELETING = "DELETING"
-_RECT = "RiskExceptionConfigurationType"
-_BIPRL = "BlockedIPRangeList"
-_SIPRL = "SkippedIPRangeList"
-_RCTi = "RiskConfigurationType"
-_CCRC = "CompromisedCredentialsRiskConfiguration"
-_ATRC = "AccountTakeoverRiskConfiguration"
-_REC = "RiskExceptionConfiguration"
-_DTIe = "DescribeTermsInput"
-_cDTRo = "com.amazonaws.cognitoidentityprovider#DescribeTermsRequest"
-_DTOe = "DescribeTermsOutput"
-_cDTRom = "com.amazonaws.cognitoidentityprovider#DescribeTermsResponse"
-_DTesc = "DescribeTerms"
 _DTBCI = "DescribeTermsByClientInput"
 _cDTBCR = "com.amazonaws.cognitoidentityprovider#DescribeTermsByClientRequest"
 _DTBCO = "DescribeTermsByClientOutput"
@@ -111,6 +101,20 @@ _DUPDOe = "DescribeUserPoolDomainOutput"
 _cDUPDRoma = "com.amazonaws.cognitoidentityprovider#DescribeUserPoolDomainResponse"
 _DD = "DomainDescription"
 _DUPDe = "DescribeUserPoolDomain"
+_DMLBIi = "DisassociateManagedLoginBrandingInput"
+_cDMLBRoma = (
+    "com.amazonaws.cognitoidentityprovider#DisassociateManagedLoginBrandingRequest"
+)
+_DMLBOi = "DisassociateManagedLoginBrandingOutput"
+_cDMLBRomam = (
+    "com.amazonaws.cognitoidentityprovider#DisassociateManagedLoginBrandingResponse"
+)
+_DMLBi = "DisassociateManagedLoginBranding"
+_DTIi = "DisassociateTermsInput"
+_cDTRoma = "com.amazonaws.cognitoidentityprovider#DisassociateTermsRequest"
+_DTOi = "DisassociateTermsOutput"
+_cDTRomam = "com.amazonaws.cognitoidentityprovider#DisassociateTermsResponse"
+_DTi = "DisassociateTerms"
 _FDI = "ForgetDeviceInput"
 _cFDR = "com.amazonaws.cognitoidentityprovider#ForgetDeviceRequest"
 _FDO = "ForgetDeviceOutput"
@@ -255,69 +259,15 @@ _cGUR = "com.amazonaws.cognitoidentityprovider#GetUserRequest"
 _GUO = "GetUserOutput"
 _cGURo = "com.amazonaws.cognitoidentityprovider#GetUserResponse"
 _GU = "GetUser"
-
-RISK_EXCEPTION_CONFIGURATION_TYPE: StaticSchema = (
-    18,
-    n0,
-    _RECT,
-    0,
-    (_BIPRL, _SIPRL),
-    (
-        (lambda: schemas.BLOCKED_IP_RANGE_LIST_TYPE, 0),
-        (lambda: schemas.SKIPPED_IP_RANGE_LIST_TYPE, 0),
-    ),
+_GUAVCI = "GetUserAttributeVerificationCodeInput"
+_cGUAVCR = (
+    "com.amazonaws.cognitoidentityprovider#GetUserAttributeVerificationCodeRequest"
 )
-
-RISK_CONFIGURATION_TYPE: StaticSchema = (
-    18,
-    n0,
-    _RCTi,
-    0,
-    (_UPI, _CI, _CCRC, _ATRC, _REC, _LMD),
-    (
-        (lambda: schemas.USER_POOL_ID_TYPE, 0),
-        (lambda: schemas.CLIENT_ID_TYPE, 0),
-        (lambda: schemas.COMPROMISED_CREDENTIALS_RISK_CONFIGURATION_TYPE, 0),
-        (lambda: schemas.ACCOUNT_TAKEOVER_RISK_CONFIGURATION_TYPE, 0),
-        (RISK_EXCEPTION_CONFIGURATION_TYPE, 0),
-        (lambda: schemas.DATE_TYPE, 0),
-    ),
+_GUAVCO = "GetUserAttributeVerificationCodeOutput"
+_cGUAVCRo = (
+    "com.amazonaws.cognitoidentityprovider#GetUserAttributeVerificationCodeResponse"
 )
-
-DESCRIBE_TERMS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTIe,
-    {_sSI: _cDTRo, _smit: None},
-    (_TI, _UPI),
-    ((lambda: schemas.TERMS_ID_TYPE, 1), (lambda: schemas.USER_POOL_ID_TYPE, 1)),
-)
-
-DESCRIBE_TERMS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DTOe,
-    {_sSI: _cDTRom, _smith: None},
-    (_Te,),
-    ((lambda: schemas.TERMS_TYPE, 0),),
-)
-
-DESCRIBE_TERMS: StaticOperationSchema = (
-    23,
-    n0,
-    _DTesc,
-    0,
-    DESCRIBE_TERMS_INPUT,
-    DESCRIBE_TERMS_OUTPUT,
-    (
-        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
-        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
-        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
+_GUAVC = "GetUserAttributeVerificationCode"
 
 DESCRIBE_TERMS_BY_CLIENT_INPUT: StaticSchema = (
     18,
@@ -537,6 +487,82 @@ DOMAIN_DESCRIPTION_TYPE: StaticSchema = (
         (lambda: schemas.CUSTOM_DOMAIN_CONFIG_TYPE, 0),
         (lambda: schemas.WRAPPED_INTEGER_TYPE, 0),
         (lambda: schemas.ROUTING_TYPE, 0),
+    ),
+)
+
+DISASSOCIATE_MANAGED_LOGIN_BRANDING_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DMLBIi,
+    {_sSI: _cDMLBRoma, _smit: None},
+    (_UPI, _MLBI, _CI),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (lambda: schemas.MANAGED_LOGIN_BRANDING_ID_TYPE, 1),
+        (lambda: schemas.CLIENT_ID_TYPE, 1),
+    ),
+)
+
+DISASSOCIATE_MANAGED_LOGIN_BRANDING_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DMLBOi,
+    {_sSI: _cDMLBRomam, _smith: None},
+)
+
+DISASSOCIATE_MANAGED_LOGIN_BRANDING: StaticOperationSchema = (
+    23,
+    n0,
+    _DMLBi,
+    0,
+    DISASSOCIATE_MANAGED_LOGIN_BRANDING_INPUT,
+    DISASSOCIATE_MANAGED_LOGIN_BRANDING_OUTPUT,
+    (
+        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+DISASSOCIATE_TERMS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTIi,
+    {_sSI: _cDTRoma, _smit: None},
+    (_UPI, _TI, _CI),
+    (
+        (lambda: schemas.USER_POOL_ID_TYPE, 1),
+        (lambda: schemas.TERMS_ID_TYPE, 1),
+        (lambda: schemas.CLIENT_ID_TYPE, 1),
+    ),
+)
+
+DISASSOCIATE_TERMS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTOi,
+    {_sSI: _cDTRomam, _smith: None},
+)
+
+DISASSOCIATE_TERMS: StaticOperationSchema = (
+    23,
+    n0,
+    _DTi,
+    0,
+    DISASSOCIATE_TERMS_INPUT,
+    DISASSOCIATE_TERMS_OUTPUT,
+    (
+        lambda: schemas.CONCURRENT_MODIFICATION_EXCEPTION,
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
     ),
 )
 
@@ -1290,6 +1316,57 @@ GET_USER: StaticOperationSchema = (
         lambda: schemas.PASSWORD_RESET_REQUIRED_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
         lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+        lambda: schemas.USER_NOT_CONFIRMED_EXCEPTION,
+        lambda: schemas.USER_NOT_FOUND_EXCEPTION,
+    ),
+)
+
+GET_USER_ATTRIBUTE_VERIFICATION_CODE_INPUT: StaticSchema = (
+    18,
+    n0,
+    _GUAVCI,
+    {_sSI: _cGUAVCR, _smit: None},
+    (_ATc, _AN, _CM),
+    (
+        (lambda: schemas.TOKEN_MODEL_TYPE, 1),
+        (lambda: schemas.ATTRIBUTE_NAME_TYPE, 1),
+        (lambda: schemas.CLIENT_METADATA_TYPE, 0),
+    ),
+)
+
+GET_USER_ATTRIBUTE_VERIFICATION_CODE_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _GUAVCO,
+    {_sSI: _cGUAVCRo, _smith: None},
+    (_CDD,),
+    ((lambda: schemas.CODE_DELIVERY_DETAILS_TYPE, 0),),
+)
+
+GET_USER_ATTRIBUTE_VERIFICATION_CODE: StaticOperationSchema = (
+    23,
+    n0,
+    _GUAVC,
+    0,
+    GET_USER_ATTRIBUTE_VERIFICATION_CODE_INPUT,
+    GET_USER_ATTRIBUTE_VERIFICATION_CODE_OUTPUT,
+    (
+        lambda: schemas.CODE_DELIVERY_FAILURE_EXCEPTION,
+        lambda: schemas.FORBIDDEN_EXCEPTION,
+        lambda: schemas.INTERNAL_ERROR_EXCEPTION,
+        lambda: schemas.INVALID_EMAIL_ROLE_ACCESS_POLICY_EXCEPTION,
+        lambda: schemas.INVALID_LAMBDA_RESPONSE_EXCEPTION,
+        lambda: schemas.INVALID_PARAMETER_EXCEPTION,
+        lambda: schemas.INVALID_SMS_ROLE_ACCESS_POLICY_EXCEPTION,
+        lambda: schemas.INVALID_SMS_ROLE_TRUST_RELATIONSHIP_EXCEPTION,
+        lambda: schemas.LIMIT_EXCEEDED_EXCEPTION,
+        lambda: schemas.NOT_AUTHORIZED_EXCEPTION,
+        lambda: schemas.OPERATION_NOT_ENABLED_EXCEPTION,
+        lambda: schemas.PASSWORD_RESET_REQUIRED_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+        lambda: schemas.UNEXPECTED_LAMBDA_EXCEPTION,
+        lambda: schemas.USER_LAMBDA_VALIDATION_EXCEPTION,
         lambda: schemas.USER_NOT_CONFIRMED_EXCEPTION,
         lambda: schemas.USER_NOT_FOUND_EXCEPTION,
     ),

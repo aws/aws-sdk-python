@@ -326,7 +326,10 @@ class AcquireRoleOutput(_SerdeShape):
     """Dataclass for AcquireRoleOutput structure."""
 
     role: Role
-    """A structure that contains details about the IAM role that was created."""
+    """
+    A structure that contains details about the IAM role that `AcquireRole`
+    created or returned.
+    """
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to

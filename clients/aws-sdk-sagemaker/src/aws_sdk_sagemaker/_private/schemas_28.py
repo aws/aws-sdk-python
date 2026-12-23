@@ -12,11 +12,14 @@ _sV = "smithy.api#enumValue"
 _sO = "smithy.api#clientOptional"
 _s = "smithy.api#required"
 _C = "Count"
+_IT = "InstanceType"
 _me = "member"
 _RA = "RoleArn"
 _S = "Status"
 _ST = "SourceType"
 _IPn = "InProgress"
+_COMPLETED = "COMPLETED"
+_Co = "Completed"
 _FAILED = "FAILED"
 _F = "Failed"
 _STOPPING = "STOPPING"
@@ -29,19 +32,15 @@ _LMT = "LastModifiedTime"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
 _SAo = "SourceArn"
-_DA = "DestinationArn"
-_ATs = "AssociationType"
 _smi = "smithy.api#output"
 _FR = "FailureReason"
 _Met = "Metrics"
 _DN = "DisplayName"
 _CA = "ClusterArn"
 _ACTIVE = "ACTIVE"
-_Ur = "Url"
 _En = "Environment"
 _De = "Description"
 _Tag = "Tags"
-_AV = "AgentVersion"
 _Av = "Avg"
 _Mi = "Min"
 _Ma = "Max"
@@ -49,7 +48,9 @@ _ETn = "EndTime"
 _Sub = "Subnets"
 _VCp = "VpcConfig"
 _SGIe = "SecurityGroupIds"
-_MN = "MetricName"
+_MNe = "MetricName"
+_PENDING = "PENDING"
+_Pe = "Pending"
 _DELETING = "DELETING"
 _Del = "Deleting"
 _TPA = "TrainingPlanArn"
@@ -59,7 +60,6 @@ _MPIMB = "MaxPayloadInMB"
 _TIr = "TransformInput"
 _TO = "TransformOutput"
 _TR = "TransformResources"
-_AQS = "AmazonQSettings"
 _DI = "DomainId"
 _UPN = "UserProfileName"
 _TCN = "TrialComponentName"
@@ -74,39 +74,41 @@ _VI = "VolumeId"
 _ATt = "AttachTime"
 _DNev = "DeviceName"
 _AREP = "AuthenticationRequestExtraParams"
+_TRAINING = "TRAINING"
 _AMLJA = "AutoMLJobArn"
+_STARTING = "STARTING"
+_Star = "Starting"
 _AZv = "AvailabilityZone"
 _AZI = "AvailabilityZoneId"
+_AICv = "AvailableInstanceCount"
+_ASIC = "AvailableSpareInstanceCount"
 _BTU = "BillableTokenUsage"
+_SCHEDULED = "SCHEDULED"
+_Sch = "Scheduled"
 _Act = "Active"
+_EXPIRED = "EXPIRED"
+_Exp = "Expired"
+_TICo = "TotalInstanceCount"
 _STt = "StartTime"
+_IUIC = "InUseInstanceCount"
 _Par = "Parameters"
+_SM = "StatusMessage"
 _CIl = "ClientId"
 _UPDATING = "UPDATING"
 _Up = "Updating"
-_DRS = "DefaultResourceSpec"
+_TPS = "TrainingPlanStatus"
 _CCog = "CognitoConfig"
 _INPROGRESS = "INPROGRESS"
 _MPe = "MetadataProperties"
 _DFN = "DeviceFleetName"
-_Mod = "Models"
+_Trai = "Training"
 _US = "UserSettings"
-_DNo = "DomainName"
-_DSo = "DockerSettings"
-_ERIC = "ExecutionRoleIdentityConfig"
-_DERA = "DomainExecutionRoleArn"
-_RSCU = "RStudioConnectUrl"
-_RSPMU = "RStudioPackageManagerUrl"
-_TIPS = "TrustedIdentityPropagationSettings"
-_USS = "UnifiedStudioSettings"
 _IAT = "IpAddressType"
 _VIp = "VpcId"
-_DAo = "DomainArn"
 _SNta = "StageName"
 _EDPN = "EdgeDeploymentPlanName"
 _EDPA = "EdgeDeploymentPlanArn"
 _MNod = "ModelName"
-_MVo = "ModelVersion"
 _DCC = "DataCaptureConfig"
 _MCax = "MaxConcurrency"
 _PCro = "ProvisionedConcurrency"
@@ -118,6 +120,8 @@ _NTe = "NextToken"
 _LJA = "LabelingJobArn"
 _MPGA = "ModelPackageGroupArn"
 _ECxp = "ExperimentConfig"
+_TPN = "TrainingPlanName"
+_TPOI = "TrainingPlanOfferingId"
 _LC = "LoraConfig"
 _TSNr = "TrainingSessionName"
 _MCode = "ModelConfig"
@@ -134,7 +138,7 @@ _Sco = "Scope"
 _OCi = "OidcConfig"
 _Is = "Issuer"
 _AEu = "AuthorizationEndpoint"
-_TE = "TokenEndpoint"
+_TEo = "TokenEndpoint"
 _UIE = "UserInfoEndpoint"
 _LEo = "LogoutEndpoint"
 _JU = "JwksUri"
@@ -155,20 +159,89 @@ _LGAi = "LineageGroupArn"
 _LMB = "LastModifiedBy"
 _DAev = "DeviceArn"
 _ITN = "IotThingName"
-_RTeg = "RegistrationTime"
-_LHa = "LatestHeartbeat"
 _DFA = "DeviceFleetArn"
-_EDSd = "EdgeDeploymentSuccess"
-_EDP = "EdgeDeploymentPending"
-_EDF = "EdgeDeploymentFailed"
 _DWes = "DesiredWeight"
 _DICes = "DesiredInstanceCount"
 _smithy = "smithy.waiters#waitable"
 _INITIALIZING = "INITIALIZING"
 _Ini = "Initializing"
+_AVAILABLE = "AVAILABLE"
+_Ava = "Available"
+_DOWNLOADING = "DOWNLOADING"
+_Dow = "Downloading"
+_UPLOADING = "UPLOADING"
+_Upl = "Uploading"
+_MRE = "MAX_RUNTIME_EXCEEDED"
+_MREa = "MaxRuntimeExceeded"
+_INTERRUPTED = "INTERRUPTED"
+_Inte = "Interrupted"
+_RESTARTING = "RESTARTING"
+_Rest = "Restarting"
+_SSe = "SecondaryStatus"
+_SST = "SecondaryStatusTransitions"
+_RCA = "ReservedCapacityArn"
+_RCT = "ReservedCapacityType"
+_USC = "UltraServerCount"
+_UST = "UltraServerType"
+_UIC = "UnhealthyInstanceCount"
 _DHu = "DurationHours"
+_DMu = "DurationMinutes"
+_RAesou = "ResourceAssociations"
 _HEFSU = "HomeEfsFileSystemUid"
+_TSI = "TrainingStepIndex"
+_TEC = "TrainingEpochCount"
+_TSCPE = "TotalStepCountPerEpoch"
+_TPI = "TrainingProgressInfo"
+_CSu = "CurrentStep"
+_CEur = "CurrentEpoch"
+_MEa = "MaxEpoch"
+_LMI_ = "LAUNCHING_ML_INSTANCES"
+_LMLI = "LaunchingMLInstances"
+_PTS = "PREPARING_TRAINING_STACK"
+_PTSr = "PreparingTrainingStack"
+_DTI_ = "DOWNLOADING_TRAINING_IMAGE"
+_DTIo = "DownloadingTrainingImage"
+_MWTE = "MAX_WAIT_TIME_EXCEEDED"
+_MWTEa = "MaxWaitTimeExceeded"
+_SSTe = "SecondaryStatusTransition"
+_TTIS = "TrainingTimeInSeconds"
+_RRBTIS = "ResourceRetainedBillableTimeInSeconds"
+_WPRS = "WarmPoolResourceStatus"
+_TERMINATED = "TERMINATED"
+_Ter = "Terminated"
+_REUSED = "REUSED"
+_Reu = "Reused"
+_INUSE = "INUSE"
+_IUn = "InUse"
+_WPS = "WarmPoolStatus"
+_RBJ = "ReusedByJob"
+_TPNOA = "TrainingPlanNameOrArn"
+_DTPI = "DescribeTrainingPlanInput"
+_cDTPR = "com.amazonaws.sagemaker#DescribeTrainingPlanRequest"
+_TPDH = "TrainingPlanDurationHours"
+_TPDM = "TrainingPlanDurationMinutes"
+_RCSe = "ReservedCapacitySummary"
+_RCSes = "ReservedCapacitySummaries"
+_RAS = "ResourceAssociationStatus"
+_SMRN = "SageMakerResourceName"
+_TJ = "TRAINING_JOB"
+_tj = "training-job"
+_HC__ = "HYPERPOD_CLUSTER"
+_hc = "hyperpod-cluster"
+_ENDPOINT = "ENDPOINT"
+_end = "endpoint"
+_SA___ = "STUDIO_APPS"
+_sa__ = "studio-apps"
+_RAesour = "ResourceAssociation"
+_TRa = "TargetResource"
+_TPSM = "TrainingPlanStatusMessage"
+_SMRNa = "SageMakerResourceNames"
+_DTPO = "DescribeTrainingPlanOutput"
+_cDTPRo = "com.amazonaws.sagemaker#DescribeTrainingPlanResponse"
 _UFpf = "UpfrontFee"
+_TUSC = "TotalUltraServerCount"
+_TRar = "TargetResources"
+_DTP = "DescribeTrainingPlan"
 _DTPEHI = "DescribeTrainingPlanExtensionHistoryInput"
 _cDTPEHR = "com.amazonaws.sagemaker#DescribeTrainingPlanExtensionHistoryRequest"
 _TPEDH = "TrainingPlanExtensionDurationHours"
@@ -273,58 +346,301 @@ _Devi = "Devices"
 _DSev = "DeviceStats"
 _CDCo = "ConnectedDeviceCount"
 _RDCe = "RegisteredDeviceCount"
-_EMS = "EdgeModelSummary"
-_EMSd = "EdgeModelSummaries"
-_DSevi = "DeviceSummary"
-_DSevic = "DeviceSummaries"
-_Dire = "Direction"
-_BOTH = "BOTH"
-_Bo = "Both"
-_ASCENDANTS = "ASCENDANTS"
-_Asc = "Ascendants"
-_DESCENDANTS = "DESCENDANTS"
-_Desc = "Descendants"
-_DSSPI = "DisableSagemakerServicecatalogPortfolioInput"
-_DSSPO = "DisableSagemakerServicecatalogPortfolioOutput"
-_DSSP = "DisableSagemakerServicecatalogPortfolio"
-_DACR = "DisassociateAdditionalCodeRepositories"
-_DDCR = "DisassociateDefaultCodeRepository"
-_DNIAT = "DisassociateNotebookInstanceAcceleratorTypes"
-_DNILCi = "DisassociateNotebookInstanceLifecycleConfig"
-_DTCIi = "DisassociateTrialComponentInput"
-_cDTCRomam = "com.amazonaws.sagemaker#DisassociateTrialComponentRequest"
-_DTCOi = "DisassociateTrialComponentOutput"
-_cDTCRomama = "com.amazonaws.sagemaker#DisassociateTrialComponentResponse"
-_DTCi = "DisassociateTrialComponent"
-_DDo = "DomainDetails"
-_DLom = "DomainList"
-_RSSPDSFU = "RStudioServerProDomainSettingsForUpdate"
-_DSFU = "DomainSettingsForUpdate"
-_Dou = "Double"
-_PMS = "PredefinedMetricSpecification"
-_PMT = "PredefinedMetricType"
-_MSe = "MetricSpecification"
-_Pred = "Predefined"
-_Cust = "Customized"
-_TTSPC = "TargetTrackingScalingPolicyConfiguration"
-_TVa = "TargetValue"
-_SPc = "ScalingPolicy"
-_TTa = "TargetTracking"
-_SPca = "ScalingPolicies"
-_DSCy = "DynamicScalingConfiguration"
-_MCin = "MinCapacity"
-_MCaxa = "MaxCapacity"
-_SICc = "ScaleInCooldown"
-_SOC = "ScaleOutCooldown"
-_Ed = "Edge"
-_EDPS = "EdgeDeploymentPlanSummary"
-_EDPSd = "EdgeDeploymentPlanSummaries"
-_EMSdg = "EdgeModelStat"
-_ODCf = "OfflineDeviceCount"
-_ADC = "ActiveDeviceCount"
-_SDC = "SamplingDeviceCount"
+
+TRAINING_PLAN_NAME: StaticSchema = (3, n0, _TPN, 0)
+
+TRAINING_PLAN_OFFERING_ID: StaticSchema = (3, n0, _TPOI, 0)
+
+CURRENCY_CODE: StaticSchema = (3, n0, _CCur, 0)
 
 SOURCE_TYPE: StaticSchema = (3, n0, _ST, 0)
+
+TRAINING_STEP_INDEX: StaticSchema = (8, n0, _TSI, 0)
+
+TRAINING_EPOCH_COUNT: StaticSchema = (8, n0, _TEC, 0)
+
+TOTAL_STEP_COUNT_PER_EPOCH: StaticSchema = (8, n0, _TSCPE, 0)
+
+TRAINING_PROGRESS_INFO: StaticSchema = (
+    18,
+    n0,
+    _TPI,
+    0,
+    (_TSCPE, _CSu, _CEur, _MEa),
+    (
+        (TOTAL_STEP_COUNT_PER_EPOCH, 0),
+        (TRAINING_STEP_INDEX, 0),
+        (lambda: schemas.TRAINING_EPOCH_INDEX, 0),
+        (TRAINING_EPOCH_COUNT, 0),
+    ),
+)
+
+SECONDARY_STATUS: StaticSchema = (
+    14,
+    n0,
+    _SSe,
+    0,
+    (
+        _STARTING,
+        _LMI_,
+        _PTS,
+        _DOWNLOADING,
+        _DTI_,
+        _TRAINING,
+        _UPLOADING,
+        _STOPPING,
+        _STOPPED,
+        _MRE,
+        _COMPLETED,
+        _FAILED,
+        _INTERRUPTED,
+        _MWTE,
+        _UPDATING,
+        _RESTARTING,
+        _PENDING,
+    ),
+    (
+        (-1, {_sV: _Star}),
+        (-1, {_sV: _LMLI}),
+        (-1, {_sV: _PTSr}),
+        (-1, {_sV: _Dow}),
+        (-1, {_sV: _DTIo}),
+        (-1, {_sV: _Trai}),
+        (-1, {_sV: _Upl}),
+        (-1, {_sV: _Sto}),
+        (-1, {_sV: _Stop}),
+        (-1, {_sV: _MREa}),
+        (-1, {_sV: _Co}),
+        (-1, {_sV: _F}),
+        (-1, {_sV: _Inte}),
+        (-1, {_sV: _MWTEa}),
+        (-1, {_sV: _Up}),
+        (-1, {_sV: _Rest}),
+        (-1, {_sV: _Pe}),
+    ),
+)
+
+STATUS_MESSAGE: StaticSchema = (3, n0, _SM, 0)
+
+SECONDARY_STATUS_TRANSITION: StaticSchema = (
+    18,
+    n0,
+    _SSTe,
+    0,
+    (_S, _STt, _ETn, _SM),
+    (
+        (SECONDARY_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, {_sO: None, _s: None}),
+        (lambda: schemas.TIMESTAMP, 0),
+        (STATUS_MESSAGE, 0),
+    ),
+)
+
+SECONDARY_STATUS_TRANSITIONS: StaticSchema = (
+    16,
+    n0,
+    _SST,
+    0,
+    (_me,),
+    ((SECONDARY_STATUS_TRANSITION, 0),),
+)
+
+TRAINING_TIME_IN_SECONDS: StaticSchema = (7, n0, _TTIS, 0)
+
+RESOURCE_RETAINED_BILLABLE_TIME_IN_SECONDS: StaticSchema = (7, n0, _RRBTIS, 0)
+
+WARM_POOL_RESOURCE_STATUS: StaticSchema = (
+    14,
+    n0,
+    _WPRS,
+    0,
+    (_AVAILABLE, _TERMINATED, _REUSED, _INUSE),
+    ((-1, {_sV: _Ava}), (-1, {_sV: _Ter}), (-1, {_sV: _Reu}), (-1, {_sV: _IUn})),
+)
+
+WARM_POOL_STATUS: StaticSchema = (
+    18,
+    n0,
+    _WPS,
+    0,
+    (_S, _RRBTIS, _RBJ),
+    (
+        (WARM_POOL_RESOURCE_STATUS, {_sO: None, _s: None}),
+        (RESOURCE_RETAINED_BILLABLE_TIME_IN_SECONDS, 0),
+        (lambda: schemas.TRAINING_JOB_NAME, 0),
+    ),
+)
+
+TRAINING_PLAN_NAME_OR_ARN: StaticSchema = (3, n0, _TPNOA, 0)
+
+DESCRIBE_TRAINING_PLAN_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DTPI,
+    {_sSI: _cDTPR, _sm: None},
+    (_TPN,),
+    ((TRAINING_PLAN_NAME_OR_ARN, {_sO: None, _s: None}),),
+)
+
+DESCRIBE_TRAINING_PLAN_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DTPO,
+    {_sSI: _cDTPRo, _smi: None},
+    (
+        _TPA,
+        _TPN,
+        _S,
+        _SM,
+        _DHu,
+        _DMu,
+        _STt,
+        _ETn,
+        _UFpf,
+        _CCur,
+        _TICo,
+        _AICv,
+        _IUIC,
+        _UIC,
+        _ASIC,
+        _TUSC,
+        _TRar,
+        _RAesou,
+        _RCSes,
+    ),
+    (
+        (lambda: schemas.TRAINING_PLAN_ARN, {_sO: None, _s: None}),
+        (TRAINING_PLAN_NAME, {_sO: None, _s: None}),
+        (lambda: TRAINING_PLAN_STATUS, {_sO: None, _s: None}),
+        (lambda: TRAINING_PLAN_STATUS_MESSAGE, 0),
+        (lambda: TRAINING_PLAN_DURATION_HOURS, 0),
+        (lambda: TRAINING_PLAN_DURATION_MINUTES, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.STRING256, 0),
+        (CURRENCY_CODE, 0),
+        (lambda: schemas.TOTAL_INSTANCE_COUNT, 0),
+        (lambda: schemas.AVAILABLE_INSTANCE_COUNT, 0),
+        (lambda: schemas.IN_USE_INSTANCE_COUNT, 0),
+        (lambda: schemas.UNHEALTHY_INSTANCE_COUNT, 0),
+        (lambda: schemas.AVAILABLE_SPARE_INSTANCE_COUNT, 0),
+        (lambda: schemas.ULTRA_SERVER_COUNT, 0),
+        (lambda: SAGE_MAKER_RESOURCE_NAMES, 0),
+        (lambda: RESOURCE_ASSOCIATIONS, 0),
+        (lambda: RESERVED_CAPACITY_SUMMARIES, 0),
+    ),
+)
+
+DESCRIBE_TRAINING_PLAN: StaticOperationSchema = (
+    23,
+    n0,
+    _DTP,
+    0,
+    DESCRIBE_TRAINING_PLAN_INPUT,
+    DESCRIBE_TRAINING_PLAN_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND,),
+)
+
+TRAINING_PLAN_DURATION_HOURS: StaticSchema = (8, n0, _TPDH, 0)
+
+TRAINING_PLAN_DURATION_MINUTES: StaticSchema = (8, n0, _TPDM, 0)
+
+RESERVED_CAPACITY_SUMMARY: StaticSchema = (
+    18,
+    n0,
+    _RCSe,
+    0,
+    (_RCA, _RCT, _UST, _USC, _IT, _TICo, _S, _AZv, _AZI, _DHu, _DMu, _STt, _ETn),
+    (
+        (lambda: schemas.RESERVED_CAPACITY_ARN, {_sO: None, _s: None}),
+        (lambda: schemas.RESERVED_CAPACITY_TYPE, 0),
+        (lambda: schemas.ULTRA_SERVER_TYPE, 0),
+        (lambda: schemas.ULTRA_SERVER_COUNT, 0),
+        (lambda: schemas.RESERVED_CAPACITY_INSTANCE_TYPE, {_sO: None, _s: None}),
+        (lambda: schemas.TOTAL_INSTANCE_COUNT, {_sO: None, _s: None}),
+        (lambda: schemas.RESERVED_CAPACITY_STATUS, {_sO: None, _s: None}),
+        (lambda: schemas.AVAILABILITY_ZONE, 0),
+        (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
+        (lambda: schemas.RESERVED_CAPACITY_DURATION_HOURS, 0),
+        (lambda: schemas.RESERVED_CAPACITY_DURATION_MINUTES, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+        (lambda: schemas.TIMESTAMP, 0),
+    ),
+)
+
+RESERVED_CAPACITY_SUMMARIES: StaticSchema = (
+    16,
+    n0,
+    _RCSes,
+    0,
+    (_me,),
+    ((RESERVED_CAPACITY_SUMMARY, 0),),
+)
+
+RESOURCE_ASSOCIATION_STATUS: StaticSchema = (
+    14,
+    n0,
+    _RAS,
+    0,
+    (_PENDING, _ACTIVE, _FAILED, _DELETING),
+    ((-1, {_sV: _Pe}), (-1, {_sV: _Act}), (-1, {_sV: _F}), (-1, {_sV: _Del})),
+)
+
+SAGE_MAKER_RESOURCE_NAME: StaticSchema = (
+    14,
+    n0,
+    _SMRN,
+    0,
+    (_TJ, _HC__, _ENDPOINT, _SA___),
+    ((-1, {_sV: _tj}), (-1, {_sV: _hc}), (-1, {_sV: _end}), (-1, {_sV: _sa__})),
+)
+
+RESOURCE_ASSOCIATION: StaticSchema = (
+    18,
+    n0,
+    _RAesour,
+    0,
+    (_TRa, _S),
+    (
+        (SAGE_MAKER_RESOURCE_NAME, {_sO: None, _s: None}),
+        (RESOURCE_ASSOCIATION_STATUS, {_sO: None, _s: None}),
+    ),
+)
+
+RESOURCE_ASSOCIATIONS: StaticSchema = (
+    16,
+    n0,
+    _RAesou,
+    0,
+    (_me,),
+    ((RESOURCE_ASSOCIATION, 0),),
+)
+
+TRAINING_PLAN_STATUS: StaticSchema = (
+    14,
+    n0,
+    _TPS,
+    0,
+    (_PENDING, _ACTIVE, _SCHEDULED, _EXPIRED, _FAILED),
+    (
+        (-1, {_sV: _Pe}),
+        (-1, {_sV: _Act}),
+        (-1, {_sV: _Sch}),
+        (-1, {_sV: _Exp}),
+        (-1, {_sV: _F}),
+    ),
+)
+
+TRAINING_PLAN_STATUS_MESSAGE: StaticSchema = (3, n0, _TPSM, 0)
+
+SAGE_MAKER_RESOURCE_NAMES: StaticSchema = (
+    16,
+    n0,
+    _SMRNa,
+    0,
+    (_me,),
+    ((SAGE_MAKER_RESOURCE_NAME, 0),),
+)
 
 DESCRIBE_TRAINING_PLAN_EXTENSION_HISTORY_INPUT: StaticSchema = (
     18,
@@ -382,7 +698,7 @@ TRAINING_PLAN_EXTENSION: StaticSchema = (
         (lambda: schemas.AVAILABILITY_ZONE_ID, 0),
         (TRAINING_PLAN_EXTENSION_DURATION_HOURS, 0),
         (lambda: schemas.STRING256, 0),
-        (lambda: schemas.CURRENCY_CODE, 0),
+        (CURRENCY_CODE, 0),
     ),
 )
 
@@ -736,7 +1052,7 @@ TRIAL_COMPONENT_METRIC_SUMMARY: StaticSchema = (
     n0,
     _TCMS,
     0,
-    (_MN, _SAo, _TSi, _Ma, _Mi, _Las, _C, _Av, _SDtd),
+    (_MNe, _SAo, _TSi, _Ma, _Mi, _Las, _C, _Av, _SDtd),
     (
         (lambda: schemas.METRIC_NAME, 0),
         (TRIAL_COMPONENT_SOURCE_ARN, 0),
@@ -855,7 +1171,7 @@ OIDC_CONFIG_FOR_RESPONSE: StaticSchema = (
     n0,
     _OCFR,
     0,
-    (_CIl, _Is, _AEu, _TE, _UIE, _LEo, _JU, _Sco, _AREP),
+    (_CIl, _Is, _AEu, _TEo, _UIE, _LEo, _JU, _Sco, _AREP),
     (
         (lambda: schemas.CLIENT_ID, 0),
         (lambda: schemas.OIDC_ENDPOINT, 0),
@@ -1145,285 +1461,6 @@ DEVICE_STATS: StaticSchema = (
     0,
     (_CDCo, _RDCe),
     (
-        (lambda: schemas.LONG, {_sO: None, _s: None}),
-        (lambda: schemas.LONG, {_sO: None, _s: None}),
-    ),
-)
-
-EDGE_MODEL_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _EMS,
-    0,
-    (_MNod, _MVo),
-    (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.EDGE_VERSION, {_sO: None, _s: None}),
-    ),
-)
-
-EDGE_MODEL_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _EMSd,
-    0,
-    (_me,),
-    ((EDGE_MODEL_SUMMARY, 0),),
-)
-
-DEVICE_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _DSevi,
-    0,
-    (_DNev, _DAev, _De, _DFN, _ITN, _RTeg, _LHa, _Mod, _AV),
-    (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.DEVICE_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.DEVICE_DESCRIPTION, 0),
-        (lambda: schemas.ENTITY_NAME, 0),
-        (lambda: schemas.THING_NAME, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-        (EDGE_MODEL_SUMMARIES, 0),
-        (lambda: schemas.EDGE_VERSION, 0),
-    ),
-)
-
-DEVICE_SUMMARIES: StaticSchema = (16, n0, _DSevic, 0, (_me,), ((DEVICE_SUMMARY, 0),))
-
-DIRECTION: StaticSchema = (
-    14,
-    n0,
-    _Dire,
-    0,
-    (_BOTH, _ASCENDANTS, _DESCENDANTS),
-    ((-1, {_sV: _Bo}), (-1, {_sV: _Asc}), (-1, {_sV: _Desc})),
-)
-
-DISABLE_SAGEMAKER_SERVICECATALOG_PORTFOLIO_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DSSPI,
-    {_sm: None},
-)
-
-DISABLE_SAGEMAKER_SERVICECATALOG_PORTFOLIO_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DSSPO,
-    {_smi: None},
-)
-
-DISABLE_SAGEMAKER_SERVICECATALOG_PORTFOLIO: StaticOperationSchema = (
-    23,
-    n0,
-    _DSSP,
-    0,
-    DISABLE_SAGEMAKER_SERVICECATALOG_PORTFOLIO_INPUT,
-    DISABLE_SAGEMAKER_SERVICECATALOG_PORTFOLIO_OUTPUT,
-    (),
-)
-
-DISASSOCIATE_ADDITIONAL_CODE_REPOSITORIES: StaticSchema = (2, n0, _DACR, 0)
-
-DISASSOCIATE_DEFAULT_CODE_REPOSITORY: StaticSchema = (2, n0, _DDCR, 0)
-
-DISASSOCIATE_NOTEBOOK_INSTANCE_ACCELERATOR_TYPES: StaticSchema = (2, n0, _DNIAT, 0)
-
-DISASSOCIATE_NOTEBOOK_INSTANCE_LIFECYCLE_CONFIG: StaticSchema = (2, n0, _DNILCi, 0)
-
-DISASSOCIATE_TRIAL_COMPONENT_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DTCIi,
-    {_sSI: _cDTCRomam, _sm: None},
-    (_TCN, _TN),
-    (
-        (lambda: schemas.EXPERIMENT_ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.EXPERIMENT_ENTITY_NAME, {_sO: None, _s: None}),
-    ),
-)
-
-DISASSOCIATE_TRIAL_COMPONENT_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DTCOi,
-    {_sSI: _cDTCRomama, _smi: None},
-    (_TCAri, _TA),
-    ((lambda: schemas.TRIAL_COMPONENT_ARN, 0), (lambda: schemas.TRIAL_ARN, 0)),
-)
-
-DISASSOCIATE_TRIAL_COMPONENT: StaticOperationSchema = (
-    23,
-    n0,
-    _DTCi,
-    0,
-    DISASSOCIATE_TRIAL_COMPONENT_INPUT,
-    DISASSOCIATE_TRIAL_COMPONENT_OUTPUT,
-    (lambda: schemas.RESOURCE_NOT_FOUND,),
-)
-
-DOMAIN_DETAILS: StaticSchema = (
-    18,
-    n0,
-    _DDo,
-    0,
-    (_DAo, _DI, _DNo, _S, _CT, _LMT, _Ur),
-    (
-        (lambda: schemas.DOMAIN_ARN, 0),
-        (lambda: schemas.DOMAIN_ID, 0),
-        (lambda: schemas.DOMAIN_NAME, 0),
-        (lambda: schemas.DOMAIN_STATUS, 0),
-        (lambda: schemas.CREATION_TIME, 0),
-        (lambda: schemas.LAST_MODIFIED_TIME, 0),
-        (lambda: schemas.STRING1024, 0),
-    ),
-)
-
-DOMAIN_LIST: StaticSchema = (16, n0, _DLom, 0, (_me,), ((DOMAIN_DETAILS, 0),))
-
-R_STUDIO_SERVER_PRO_DOMAIN_SETTINGS_FOR_UPDATE: StaticSchema = (
-    18,
-    n0,
-    _RSSPDSFU,
-    0,
-    (_DERA, _DRS, _RSCU, _RSPMU),
-    (
-        (lambda: schemas.ROLE_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.RESOURCE_SPEC, 0),
-        (lambda: schemas.STRING, 0),
-        (lambda: schemas.STRING, 0),
-    ),
-)
-
-DOMAIN_SETTINGS_FOR_UPDATE: StaticSchema = (
-    18,
-    n0,
-    _DSFU,
-    0,
-    (_RSSPDSFU, _ERIC, _SGIe, _TIPS, _DSo, _AQS, _USS, _IAT),
-    (
-        (R_STUDIO_SERVER_PRO_DOMAIN_SETTINGS_FOR_UPDATE, 0),
-        (lambda: schemas.EXECUTION_ROLE_IDENTITY_CONFIG, 0),
-        (lambda: schemas.DOMAIN_SECURITY_GROUP_IDS, 0),
-        (lambda: schemas.TRUSTED_IDENTITY_PROPAGATION_SETTINGS, 0),
-        (lambda: schemas.DOCKER_SETTINGS, 0),
-        (lambda: schemas.AMAZON_Q_SETTINGS, 0),
-        (lambda: schemas.UNIFIED_STUDIO_SETTINGS, 0),
-        (lambda: schemas.IP_ADDRESS_TYPE, 0),
-    ),
-)
-
-DOUBLE: StaticSchema = (10, n0, _Dou, 0)
-
-PREDEFINED_METRIC_SPECIFICATION: StaticSchema = (
-    18,
-    n0,
-    _PMS,
-    0,
-    (_PMT,),
-    ((lambda: schemas.STRING, 0),),
-)
-
-METRIC_SPECIFICATION: StaticSchema = (
-    19,
-    n0,
-    _MSe,
-    0,
-    (_Pred, _Cust),
-    (
-        (PREDEFINED_METRIC_SPECIFICATION, 0),
-        (lambda: schemas.CUSTOMIZED_METRIC_SPECIFICATION, 0),
-    ),
-)
-
-TARGET_TRACKING_SCALING_POLICY_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _TTSPC,
-    0,
-    (_MSe, _TVa),
-    ((METRIC_SPECIFICATION, 0), (DOUBLE, 0)),
-)
-
-SCALING_POLICY: StaticSchema = (
-    19,
-    n0,
-    _SPc,
-    0,
-    (_TTa,),
-    ((TARGET_TRACKING_SCALING_POLICY_CONFIGURATION, 0),),
-)
-
-SCALING_POLICIES: StaticSchema = (16, n0, _SPca, 0, (_me,), ((SCALING_POLICY, 0),))
-
-DYNAMIC_SCALING_CONFIGURATION: StaticSchema = (
-    18,
-    n0,
-    _DSCy,
-    0,
-    (_MCin, _MCaxa, _SICc, _SOC, _SPca),
-    (
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.INTEGER, 0),
-        (lambda: schemas.INTEGER, 0),
-        (SCALING_POLICIES, 0),
-    ),
-)
-
-EDGE: StaticSchema = (
-    18,
-    n0,
-    _Ed,
-    0,
-    (_SAo, _DA, _ATs),
-    (
-        (lambda: schemas.ASSOCIATION_ENTITY_ARN, 0),
-        (lambda: schemas.ASSOCIATION_ENTITY_ARN, 0),
-        (lambda: schemas.ASSOCIATION_EDGE_TYPE, 0),
-    ),
-)
-
-EDGE_DEPLOYMENT_PLAN_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _EDPS,
-    0,
-    (_EDPA, _EDPN, _DFN, _EDSd, _EDP, _EDF, _CT, _LMT),
-    (
-        (lambda: schemas.EDGE_DEPLOYMENT_PLAN_ARN, {_sO: None, _s: None}),
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.INTEGER, {_sO: None, _s: None}),
-        (lambda: schemas.INTEGER, {_sO: None, _s: None}),
-        (lambda: schemas.INTEGER, {_sO: None, _s: None}),
-        (lambda: schemas.TIMESTAMP, 0),
-        (lambda: schemas.TIMESTAMP, 0),
-    ),
-)
-
-EDGE_DEPLOYMENT_PLAN_SUMMARIES: StaticSchema = (
-    16,
-    n0,
-    _EDPSd,
-    0,
-    (_me,),
-    ((EDGE_DEPLOYMENT_PLAN_SUMMARY, 0),),
-)
-
-EDGE_MODEL_STAT: StaticSchema = (
-    18,
-    n0,
-    _EMSdg,
-    0,
-    (_MNod, _MVo, _ODCf, _CDCo, _ADC, _SDC),
-    (
-        (lambda: schemas.ENTITY_NAME, {_sO: None, _s: None}),
-        (lambda: schemas.EDGE_VERSION, {_sO: None, _s: None}),
-        (lambda: schemas.LONG, {_sO: None, _s: None}),
-        (lambda: schemas.LONG, {_sO: None, _s: None}),
         (lambda: schemas.LONG, {_sO: None, _s: None}),
         (lambda: schemas.LONG, {_sO: None, _s: None}),
     ),

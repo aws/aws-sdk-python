@@ -78,7 +78,7 @@ _Vers = "Versions"
 _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _smithy = "smithy.waiters#waitable"
 _PIoo = "PoolIds"
@@ -345,7 +345,7 @@ DESCRIBE_IPAM_PREFIX_LIST_RESOLVERS_INPUT: StaticSchema = (
     n0,
     _DIPLRIe,
     {_sSI: _cDIPLRRom, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _IPLRIp),
+    (_DR, _Fil, _MRa, _NTex, _IPLRIp),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -391,7 +391,7 @@ DESCRIBE_IPAM_PREFIX_LIST_RESOLVER_TARGETS_INPUT: StaticSchema = (
     n0,
     _DIPLRTIe,
     {_sSI: _cDIPLRTRom, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _IPLRTIp, _IPLRI),
+    (_DR, _Fil, _MRa, _NTex, _IPLRTIp, _IPLRI),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -438,7 +438,7 @@ DESCRIBE_IPAM_RESOURCE_DISCOVERIES_INPUT: StaticSchema = (
     n0,
     _DIRDIe,
     {_sSI: _cDIRDRom, _sm: None},
-    (_DR, _IRDIp, _NTex, _MR, _Fil),
+    (_DR, _IRDIp, _NTex, _MRa, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VALUE_STRING_LIST, {_sN: _IRDI}),
@@ -484,7 +484,7 @@ DESCRIBE_IPAM_RESOURCE_DISCOVERY_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _DIRDAI,
     {_sSI: _cDIRDAR, _sm: None},
-    (_DR, _IRDAIp, _NTex, _MR, _Fil),
+    (_DR, _IRDAIp, _NTex, _MRa, _Fil),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.VALUE_STRING_LIST, {_sN: _IRDAI}),
@@ -530,7 +530,7 @@ DESCRIBE_IPAMS_INPUT: StaticSchema = (
     n0,
     _DIIescr,
     {_sSI: _cDIRomamazon, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _IIpa),
+    (_DR, _Fil, _MRa, _NTex, _IIpa),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -576,7 +576,7 @@ DESCRIBE_IPAM_SCOPES_INPUT: StaticSchema = (
     n0,
     _DISIes,
     {_sSI: _cDISRomam, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _ISIp),
+    (_DR, _Fil, _MRa, _NTex, _ISIp),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -631,7 +631,7 @@ DESCRIBE_IPV6_POOLS_INPUT: StaticSchema = (
     n0,
     _DIPIescr,
     {_sSI: _cDIPRomamazon, _sm: None},
-    (_PIoo, _NTex, _MR, _DR, _Fil),
+    (_PIoo, _NTex, _MRa, _DR, _Fil),
     (
         (IPV6_POOL_ID_LIST, {_sN: _PIo}),
         (lambda: schemas.NEXT_TOKEN, 0),
@@ -829,7 +829,7 @@ DESCRIBE_LAUNCH_TEMPLATES_INPUT: StaticSchema = (
     n0,
     _DLTIe,
     {_sSI: _cDLTRom, _sm: None},
-    (_DR, _LTIa, _LTNa, _Fil, _NTex, _MR, _IMR),
+    (_DR, _LTIa, _LTNa, _Fil, _NTex, _MRa, _IMR),
     (
         (lambda: schemas.BOOLEAN, 0),
         (LAUNCH_TEMPLATE_ID_STRING_LIST, {_sN: _LTI}),
@@ -877,7 +877,7 @@ DESCRIBE_LAUNCH_TEMPLATE_VERSIONS_INPUT: StaticSchema = (
     n0,
     _DLTVIe,
     {_sSI: _cDLTVRom, _sm: None},
-    (_DR, _LTI, _LTN, _Vers, _MV, _MVa, _NTex, _MR, _Fil, _RAes, _IMR),
+    (_DR, _LTI, _LTN, _Vers, _MV, _MVa, _NTex, _MRa, _Fil, _RAes, _IMR),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.LAUNCH_TEMPLATE_ID, 0),
@@ -940,7 +940,7 @@ DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLES_INPUT: StaticSchema = (
     n0,
     _DLGRTIe,
     {_sSI: _cDLGRTRom, _sm: None},
-    (_LGRTIo, _Fil, _MR, _NTex, _DR),
+    (_LGRTIo, _Fil, _MRa, _NTex, _DR),
     (
         (LOCAL_GATEWAY_ROUTE_TABLE_ID_SET, {_sN: _LGRTI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1002,7 +1002,7 @@ DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLE_VIRTUAL_INTERFACE_GROUP_ASSOCIATIONS_INPUT: S
     n0,
     _DLGRTVIGAIe,
     {_sSI: _cDLGRTVIGARom, _sm: None},
-    (_LGRTVIGAIo, _Fil, _MR, _NTex, _DR),
+    (_LGRTVIGAIo, _Fil, _MRa, _NTex, _DR),
     (
         (
             LOCAL_GATEWAY_ROUTE_TABLE_VIRTUAL_INTERFACE_GROUP_ASSOCIATION_ID_SET,
@@ -1070,7 +1070,7 @@ DESCRIBE_LOCAL_GATEWAY_ROUTE_TABLE_VPC_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _DLGRTVAIe,
     {_sSI: _cDLGRTVARom, _sm: None},
-    (_LGRTVAIo, _Fil, _MR, _NTex, _DR),
+    (_LGRTVAIo, _Fil, _MRa, _NTex, _DR),
     (
         (LOCAL_GATEWAY_ROUTE_TABLE_VPC_ASSOCIATION_ID_SET, {_sN: _LGRTVAI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1128,7 +1128,7 @@ DESCRIBE_LOCAL_GATEWAYS_INPUT: StaticSchema = (
     n0,
     _DLGI,
     {_sSI: _cDLGR, _sm: None},
-    (_LGIo, _Fil, _MR, _NTex, _DR),
+    (_LGIo, _Fil, _MRa, _NTex, _DR),
     (
         (LOCAL_GATEWAY_ID_SET, {_sN: _LGI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1198,7 +1198,7 @@ DESCRIBE_LOCAL_GATEWAY_VIRTUAL_INTERFACE_GROUPS_INPUT: StaticSchema = (
     n0,
     _DLGVIGIe,
     {_sSI: _cDLGVIGRom, _sm: None},
-    (_LGVIGIo, _Fil, _MR, _NTex, _DR),
+    (_LGVIGIo, _Fil, _MRa, _NTex, _DR),
     (
         (LOCAL_GATEWAY_VIRTUAL_INTERFACE_GROUP_ID_SET, {_sN: _LGVIGI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1247,7 +1247,7 @@ DESCRIBE_LOCAL_GATEWAY_VIRTUAL_INTERFACES_INPUT: StaticSchema = (
     n0,
     _DLGVIIe,
     {_sSI: _cDLGVIRom, _sm: None},
-    (_LGVIIo, _Fil, _MR, _NTex, _DR),
+    (_LGVIIo, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.LOCAL_GATEWAY_VIRTUAL_INTERFACE_ID_SET, {_sN: _LGVII}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1295,7 +1295,7 @@ DESCRIBE_LOCKED_SNAPSHOTS_INPUT: StaticSchema = (
     n0,
     _DLSI,
     {_sSI: _cDLSR, _sm: None},
-    (_Fil, _MR, _NTex, _SInap, _DR),
+    (_Fil, _MRa, _NTex, _SInap, _DR),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (DESCRIBE_LOCKED_SNAPSHOTS_MAX_RESULTS, 0),
@@ -1375,7 +1375,7 @@ DESCRIBE_MAC_HOSTS_INPUT: StaticSchema = (
     n0,
     _DMHI,
     {_sSI: _cDMHR, _sm: None},
-    (_Fil, _HI, _MR, _NTex),
+    (_Fil, _HI, _MRa, _NTex),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.REQUEST_HOST_ID_LIST, {_sN: _HIo}),
@@ -1445,7 +1445,7 @@ DESCRIBE_MAC_MODIFICATION_TASKS_INPUT: StaticSchema = (
     n0,
     _DMMTI,
     {_sSI: _cDMMTR, _sm: None},
-    (_DR, _Fil, _MMTIa, _MR, _NTex),
+    (_DR, _Fil, _MMTIa, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1491,7 +1491,7 @@ DESCRIBE_MANAGED_PREFIX_LISTS_INPUT: StaticSchema = (
     n0,
     _DMPLIe,
     {_sSI: _cDMPLRom, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _PLIr),
+    (_DR, _Fil, _MRa, _NTex, _PLIr),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1539,7 +1539,7 @@ DESCRIBE_METRIC_CATEGORIES_INPUT: StaticSchema = (
     n0,
     _DMCIe,
     {_sSI: _cDMCRom, _sm: None},
-    (_MCIe, _Fil, _MR, _NTex, _DR),
+    (_MCIe, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.METRIC_CATEGORY_ID_LIST, {_sN: _MCI}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),

@@ -17,6 +17,7 @@ _MAIN = "MAIN"
 _NONE = "NONE"
 _DISABLED = "DISABLED"
 _ENABLED = "ENABLED"
+_CBR = "CBR"
 _HIGH = "HIGH"
 _LOW = "LOW"
 _B = "Bitrate"
@@ -29,10 +30,6 @@ _CSo = "CodecSettings"
 _cSo = "codecSettings"
 _N = "Name"
 _n = "name"
-_Ar = "Arn"
-_ar = "arn"
-_Id = "Id"
-_id = "id"
 _M = "Message"
 _me = "message"
 _St = "State"
@@ -73,36 +70,29 @@ _NIe = "NetworkId"
 _nIe = "networkId"
 _CIha = "ChannelIds"
 _cIha = "channelIds"
-_SSd = "SdiSource"
 _DYNAMIC = "DYNAMIC"
-_Ty = "Type"
-_ty = "type"
 _INTERLACED = "INTERLACED"
 _PROGRESSIVE = "PROGRESSIVE"
 _MBa = "MaxBitrate"
 _mBa = "maxBitrate"
 _STc = "ScanType"
 _sTc = "scanType"
-_Inp = "Inputs"
-_in = "inputs"
+_MULTIPLEX = "MULTIPLEX"
 _SECONDS = "SECONDS"
 _FRAMES = "FRAMES"
 _DEFAULT = "DEFAULT"
 _MEDIUM = "MEDIUM"
 _INSERT = "INSERT"
 _SC__ = "SYSTEM_CLOCK"
-_Mo = "Mode"
-_mo = "mode"
 _API = "AcquisitionPointId"
 _aPI = "acquisitionPointId"
-_ZEROBASED = "ZEROBASED"
-_EMBEDDED = "EMBEDDED"
 _NRBF = "NoRegionalBlackoutFlag"
 _nRBF = "noRegionalBlackoutFlag"
 _WDAF = "WebDeliveryAllowedFlag"
 _wDAF = "webDeliveryAllowedFlag"
 _ASf = "AfdSignaling"
 _FAi = "FixedAfd"
+_QVBR = "QVBR"
 _TBS = "TimecodeBurninSettings"
 _ASv = "Av1Settings"
 _aSf = "afdSignaling"
@@ -161,6 +151,10 @@ _SLu = "SubgopLength"
 _sLu = "subgopLength"
 _MQ = "MinQp"
 _mQ = "minQp"
+_HMTP = "H265MvTemporalPredictor"
+_HPr = "H265Profile"
+_M__ = "MAIN_10BIT"
+_HRCMa = "H265RateControlMode"
 _HSTc = "H265ScanType"
 _HSCDc = "H265SceneChangeDetect"
 _HSGLu = "H265SubGopLength"
@@ -432,13 +426,6 @@ _NPTIT = "NielsenPcmToId3Tagging"
 _nPTIT = "nielsenPcmToId3Tagging"
 _TSh = "ThumbnailState"
 _TCh = "ThumbnailConfiguration"
-_TCS = "TimecodeConfigSource"
-_SYSTEMCLOCK = "SYSTEMCLOCK"
-_TCi = "TimecodeConfig"
-_Sou = "Source"
-_sou = "source"
-_STy = "SyncThreshold"
-_sTy = "syncThreshold"
 
 CHANNEL_PLACEMENT_GROUP_STATE: StaticSchema = (
     14,
@@ -455,6 +442,33 @@ CHANNEL_PLACEMENT_GROUP_STATE: StaticSchema = (
         (-1, {_sV: _DELETED}),
         (-1, {_sV: _UNASSIGNING}),
     ),
+)
+
+H265_MV_TEMPORAL_PREDICTOR: StaticSchema = (
+    14,
+    n0,
+    _HMTP,
+    0,
+    (_DISABLED, _ENABLED),
+    ((-1, {_sV: _DISABLED}), (-1, {_sV: _ENABLED})),
+)
+
+H265_PROFILE: StaticSchema = (
+    14,
+    n0,
+    _HPr,
+    0,
+    (_MAIN, _M__),
+    ((-1, {_sV: _MAIN}), (-1, {_sV: _M__})),
+)
+
+H265_RATE_CONTROL_MODE: StaticSchema = (
+    14,
+    n0,
+    _HRCMa,
+    0,
+    (_CBR, _MULTIPLEX, _QVBR),
+    ((-1, {_sV: _CBR}), (-1, {_sV: _MULTIPLEX}), (-1, {_sV: _QVBR})),
 )
 
 H265_SCAN_TYPE: StaticSchema = (
@@ -591,9 +605,9 @@ H265_SETTINGS: StaticSchema = (
         (lambda: schemas.INTEGER_MIN0_MAX30, {_sN: _mIIi}),
         (lambda: schemas.INTEGER_MIN1, {_sN: _pD}),
         (lambda: schemas.INTEGER_MIN1, {_sN: _pNa}),
-        (lambda: schemas.H265_PROFILE, {_sN: _p}),
+        (H265_PROFILE, {_sN: _p}),
         (lambda: schemas.INTEGER_MIN1_MAX10, {_sN: _qQL}),
-        (lambda: schemas.H265_RATE_CONTROL_MODE, {_sN: _rCM}),
+        (H265_RATE_CONTROL_MODE, {_sN: _rCM}),
         (H265_SCAN_TYPE, {_sN: _sTc}),
         (H265_SCENE_CHANGE_DETECT, {_sN: _sCD}),
         (lambda: schemas.INTEGER_MIN1_MAX16, {_sN: _sl}),
@@ -601,7 +615,7 @@ H265_SETTINGS: StaticSchema = (
         (H265_TIMECODE_INSERTION_BEHAVIOR, {_sN: _tIi}),
         (lambda: schemas.TIMECODE_BURNIN_SETTINGS, {_sN: _tBS}),
         (lambda: schemas.H265_MV_OVER_PICTURE_BOUNDARIES, {_sN: _mOPB}),
-        (lambda: schemas.H265_MV_TEMPORAL_PREDICTOR, {_sN: _mTP}),
+        (H265_MV_TEMPORAL_PREDICTOR, {_sN: _mTP}),
         (lambda: schemas.INTEGER_MIN64_MAX2160, {_sN: _tH}),
         (H265_TILE_PADDING, {_sN: _tPi}),
         (lambda: schemas.INTEGER_MIN256_MAX3840, {_sN: _tW}),
@@ -1656,42 +1670,4 @@ THUMBNAIL_CONFIGURATION: StaticSchema = (
     0,
     (_St,),
     ((THUMBNAIL_STATE, {_sO: None, _sN: _st, _sm: None}),),
-)
-
-TIMECODE_CONFIG_SOURCE: StaticSchema = (
-    14,
-    n0,
-    _TCS,
-    0,
-    (_EMBEDDED, _SYSTEMCLOCK, _ZEROBASED),
-    ((-1, {_sV: _EMBEDDED}), (-1, {_sV: _SYSTEMCLOCK}), (-1, {_sV: _ZEROBASED})),
-)
-
-TIMECODE_CONFIG: StaticSchema = (
-    18,
-    n0,
-    _TCi,
-    0,
-    (_Sou, _STy),
-    (
-        (TIMECODE_CONFIG_SOURCE, {_sO: None, _sN: _sou, _sm: None}),
-        (lambda: schemas.INTEGER_MIN1_MAX1000000, {_sN: _sTy}),
-    ),
-)
-
-SDI_SOURCE: StaticSchema = (
-    18,
-    n0,
-    _SSd,
-    0,
-    (_Ar, _Id, _Inp, _Mo, _N, _St, _Ty),
-    (
-        (lambda: schemas.STRING, {_sN: _ar}),
-        (lambda: schemas.STRING, {_sN: _id}),
-        (lambda: schemas.LIST_OF_STRING, {_sN: _in}),
-        (lambda: schemas.SDI_SOURCE_MODE, {_sN: _mo}),
-        (lambda: schemas.STRING, {_sN: _n}),
-        (lambda: schemas.SDI_SOURCE_STATE, {_sN: _st}),
-        (lambda: schemas.SDI_SOURCE_TYPE, {_sN: _ty}),
-    ),
 )

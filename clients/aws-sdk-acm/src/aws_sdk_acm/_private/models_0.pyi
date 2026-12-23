@@ -5741,6 +5741,7 @@ PrevalidationOptionsDict = Union[PrevalidationOptionsDnsPrevalidationDict]
 
 class PrevalidationType(UnknownEnumMixin, StrEnum):
     DNS_PREVALIDATION = "DNS_PREVALIDATION"
+    DNS = "DNS"
 
 @dataclass(kw_only=True)
 class PrivateCaCertificateAuthorityArnPredicate(_SerdeShape):

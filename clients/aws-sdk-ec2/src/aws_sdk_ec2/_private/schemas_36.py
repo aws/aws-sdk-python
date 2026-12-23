@@ -13,6 +13,8 @@ _sN = "smithy.api#xmlName"
 _sV = "smithy.api#enumValue"
 _me = "member"
 _i = "item"
+_Va = "Value"
+_va = "value"
 _Tag = "Tags"
 _sSI = "smithy.synthetic#originalShapeId"
 _sm = "smithy.api#input"
@@ -30,6 +32,8 @@ _St = "State"
 _st = "state"
 _OIw = "OwnerId"
 _oI = "ownerId"
+_Me = "Message"
+_mes = "message"
 _Sta = "Status"
 _sta = "status"
 _TSag = "TagSet"
@@ -51,8 +55,6 @@ _SGe = "SecurityGroups"
 _AIS = "ActiveInstanceSet"
 _ERROR = "ERROR"
 _Des = "Description"
-_PIAr = "PrivateIpAddress"
-_pIAr = "privateIpAddress"
 _SMt = "StatusMessage"
 _sMt = "statusMessage"
 _desc = "description"
@@ -86,7 +88,6 @@ _sTt = "startTime"
 _Prog = "Progress"
 _prog = "progress"
 _SFRI = "SpotFleetRequestId"
-_SFRIp = "SpotFleetRequestIds"
 _sFRI = "spotFleetRequestId"
 _En = "Encrypted"
 _enc = "encrypted"
@@ -98,6 +99,12 @@ _STs = "SseType"
 _sTs = "sseType"
 _VSol = "VolumeSize"
 _vSo = "volumeSize"
+_mip__ = "modify_in_progress"
+_mip___ = "modify-in-progress"
+_mc__ = "modify_complete"
+_mc___ = "modify-complete"
+_mf__________________________ = "modify_failed"
+_mf___________________________ = "modify-failed"
 _SITe = "SecondaryInterfaceType"
 _SSIe = "SecondarySubnetId"
 _VM = "VlanMode"
@@ -134,8 +141,10 @@ _SNAES = "SecondaryNetworkAclEntrySet"
 _sNAES = "secondaryNetworkAclEntrySet"
 _sNT = "secondaryNetworkType"
 _GD = "GroupDescription"
+_MR = "MaxRules"
 _SGA = "SecurityGroupArn"
 _sGA = "securityGroupArn"
+_mR = "maxRules"
 _AKKS = "AssociatedKmsKeySet"
 _STt = "StorageTier"
 _TTra = "TransferType"
@@ -166,11 +175,11 @@ _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
 _Attr = "Attribute"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _infor = "information"
 _smithy = "smithy.waiters#waitable"
-_mR = "maxResults"
+_mRa = "maxResults"
 _IC__ = "INSTANCE_CHANGE"
 _ETv = "EventType"
 _EIv = "EventInformation"
@@ -192,7 +201,6 @@ _SInap = "SnapshotIds"
 _SLVII = "ServiceLinkVirtualInterfaceId"
 _SLVIIe = "ServiceLinkVirtualInterfaceIds"
 _GIrou = "GroupIds"
-_SIIAe = "SecondaryInterfaceIpv4Address"
 _SIIALe = "SecondaryInterfaceIpv4AddressList"
 _PIAriv = "PrivateIpv4Addresses"
 _PIASriv = "PrivateIpv4AddressSet"
@@ -277,8 +285,11 @@ _GNSL = "GroupNameStringList"
 _DSGMR = "DescribeSecurityGroupsMaxResults"
 _DSGIe = "DescribeSecurityGroupsInput"
 _cDSGRom = "com.amazonaws.ec2#DescribeSecurityGroupsRequest"
+_MRUSC = "MaxRulesUpdateStatusCode"
+_MRUa = "MaxRulesUpdate"
 _IPE = "IpPermissionsEgress"
 _iPE = "ipPermissionsEgress"
+_mRU = "maxRulesUpdate"
 _gD = "groupDescription"
 _SGL = "SecurityGroupList"
 _DSGOe = "DescribeSecurityGroupsOutput"
@@ -394,23 +405,6 @@ _HRis = "HistoryRecord"
 _DSFRHO = "DescribeSpotFleetRequestHistoryOutput"
 _cDSFRHRo = "com.amazonaws.ec2#DescribeSpotFleetRequestHistoryResponse"
 _DSFRH = "DescribeSpotFleetRequestHistory"
-_DSFRI = "DescribeSpotFleetRequestsInput"
-_cDSFRR = "com.amazonaws.ec2#DescribeSpotFleetRequestsRequest"
-_SFRCS = "SpotFleetRequestConfigSet"
-_DSFRO = "DescribeSpotFleetRequestsOutput"
-_cDSFRRo = "com.amazonaws.ec2#DescribeSpotFleetRequestsResponse"
-_SFRCp = "SpotFleetRequestConfigs"
-_sFRCS = "spotFleetRequestConfigSet"
-_DSFR = "DescribeSpotFleetRequests"
-
-SECONDARY_INTERFACE_IPV4_ADDRESS: StaticSchema = (
-    18,
-    n0,
-    _SIIAe,
-    0,
-    (_PIAr,),
-    ((lambda: schemas.STRING, {_aQN: _PIAr, _sN: _pIAr}),),
-)
 
 SECONDARY_INTERFACE_IPV4_ADDRESS_LIST: StaticSchema = (
     16,
@@ -418,7 +412,7 @@ SECONDARY_INTERFACE_IPV4_ADDRESS_LIST: StaticSchema = (
     _SIIALe,
     0,
     (_me,),
-    ((SECONDARY_INTERFACE_IPV4_ADDRESS, {_sN: _i}),),
+    ((lambda: schemas.SECONDARY_INTERFACE_IPV4_ADDRESS, {_sN: _i}),),
 )
 
 SECONDARY_INTERFACE: StaticSchema = (
@@ -499,7 +493,7 @@ DESCRIBE_SECONDARY_NETWORK_ACL_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _DSNAAIe,
     {_sSI: _cDSNAARom, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _SNAAIe),
+    (_DR, _Fil, _MRa, _NTex, _SNAAIe),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -640,7 +634,7 @@ DESCRIBE_SECONDARY_NETWORK_ACL_ENTRIES_INPUT: StaticSchema = (
     n0,
     _DSNAEIe,
     {_sSI: _cDSNAERom, _sm: None},
-    (_DR, _Fil, _MR, _NTex),
+    (_DR, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -687,7 +681,7 @@ DESCRIBE_SECONDARY_NETWORK_ACLS_INPUT: StaticSchema = (
     n0,
     _DSNAIe,
     {_sSI: _cDSNARom, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _SNAIe),
+    (_DR, _Fil, _MRa, _NTex, _SNAIe),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -837,7 +831,7 @@ DESCRIBE_SECONDARY_NETWORKS_INPUT: StaticSchema = (
     n0,
     _DSNIe,
     {_sSI: _cDSNRom, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _SNIe),
+    (_DR, _Fil, _MRa, _NTex, _SNIe),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -987,7 +981,7 @@ DESCRIBE_SECONDARY_SUBNETS_INPUT: StaticSchema = (
     n0,
     _DSSIe,
     {_sSI: _cDSSRom, _sm: None},
-    (_DR, _Fil, _MR, _NTex, _SSIec),
+    (_DR, _Fil, _MRa, _NTex, _SSIec),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1204,7 +1198,7 @@ DESCRIBE_SECURITY_GROUP_RULES_INPUT: StaticSchema = (
     n0,
     _DSGRIe,
     {_sSI: _cDSGRRom, _sm: None},
-    (_Fil, _SGRIe, _DR, _NTex, _MR),
+    (_Fil, _SGRIe, _DR, _NTex, _MRa),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.SECURITY_GROUP_RULE_ID_LIST, {_sN: _SGRI}),
@@ -1252,7 +1246,7 @@ DESCRIBE_SECURITY_GROUPS_INPUT: StaticSchema = (
     n0,
     _DSGIe,
     {_sSI: _cDSGRom, _sm: None},
-    (_GIrou, _GNr, _NTex, _MR, _DR, _Fil),
+    (_GIrou, _GNr, _NTex, _MRa, _DR, _Fil),
     (
         (lambda: schemas.GROUP_ID_STRING_LIST, {_sN: _GIr}),
         (GROUP_NAME_STRING_LIST, {_sN: _GN}),
@@ -1321,18 +1315,46 @@ DESCRIBE_SECURITY_GROUPS: StaticOperationSchema = (
     (),
 )
 
+MAX_RULES_UPDATE_STATUS_CODE: StaticSchema = (
+    14,
+    n0,
+    _MRUSC,
+    0,
+    (_mip__, _mc__, _mf__________________________),
+    (
+        (-1, {_sV: _mip___}),
+        (-1, {_sV: _mc___}),
+        (-1, {_sV: _mf___________________________}),
+    ),
+)
+
+MAX_RULES_UPDATE: StaticSchema = (
+    18,
+    n0,
+    _MRUa,
+    0,
+    (_Va, _Sta, _Me),
+    (
+        (lambda: schemas.INTEGER, {_aQN: _Va, _sN: _va}),
+        (MAX_RULES_UPDATE_STATUS_CODE, {_aQN: _Sta, _sN: _sta}),
+        (lambda: schemas.STRING, {_aQN: _Me, _sN: _mes}),
+    ),
+)
+
 SECURITY_GROUP: StaticSchema = (
     18,
     n0,
     _SG,
     0,
-    (_GIr, _IPE, _Tag, _VI, _SGA, _OIw, _GN, _Des, _IPper),
+    (_GIr, _IPE, _Tag, _VI, _SGA, _MR, _MRUa, _OIw, _GN, _Des, _IPper),
     (
         (lambda: schemas.STRING, {_aQN: _GIr, _sN: _gIr}),
         (lambda: schemas.IP_PERMISSION_LIST, {_aQN: _IPE, _sN: _iPE}),
         (lambda: schemas.TAG_LIST, {_aQN: _TSag, _sN: _tS}),
         (lambda: schemas.STRING, {_aQN: _VI, _sN: _vI}),
         (lambda: schemas.STRING, {_aQN: _SGA, _sN: _sGA}),
+        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (MAX_RULES_UPDATE, {_aQN: _MRUa, _sN: _mRU}),
         (lambda: schemas.STRING, {_aQN: _OIw, _sN: _oI}),
         (lambda: schemas.STRING, {_aQN: _GN, _sN: _gN}),
         (lambda: schemas.STRING, {_aQN: _GD, _sN: _gD}),
@@ -1361,7 +1383,7 @@ DESCRIBE_SECURITY_GROUP_VPC_ASSOCIATIONS_INPUT: StaticSchema = (
     n0,
     _DSGVAI,
     {_sSI: _cDSGVAR, _sm: None},
-    (_Fil, _NTex, _MR, _DR),
+    (_Fil, _NTex, _MRa, _DR),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.STRING, 0),
@@ -1555,7 +1577,7 @@ DESCRIBE_SERVICE_LINK_VIRTUAL_INTERFACES_INPUT: StaticSchema = (
     n0,
     _DSLVII,
     {_sSI: _cDSLVIR, _sm: None},
-    (_SLVIIe, _Fil, _MR, _NTex, _DR),
+    (_SLVIIe, _Fil, _MRa, _NTex, _DR),
     (
         (lambda: schemas.SERVICE_LINK_VIRTUAL_INTERFACE_ID_SET, {_sN: _SLVII}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -1701,7 +1723,7 @@ DESCRIBE_SNAPSHOTS_INPUT: StaticSchema = (
     n0,
     _DSIescr,
     {_sSI: _cDSRom, _sm: None},
-    (_MR, _NTex, _OIwn, _RBUI, _SInap, _DR, _Fil),
+    (_MRa, _NTex, _OIwn, _RBUI, _SInap, _DR, _Fil),
     (
         (lambda: schemas.INTEGER, 0),
         (lambda: schemas.STRING, 0),
@@ -1850,7 +1872,7 @@ DESCRIBE_SNAPSHOT_TIER_STATUS_INPUT: StaticSchema = (
     n0,
     _DSTSI,
     {_sSI: _cDSTSR, _sm: None},
-    (_Fil, _DR, _NTex, _MR),
+    (_Fil, _DR, _NTex, _MRa),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.BOOLEAN, 0),
@@ -1966,7 +1988,7 @@ DESCRIBE_SPOT_FLEET_INSTANCES_INPUT: StaticSchema = (
     n0,
     _DSFII,
     {_sSI: _cDSFIR, _sm: None},
-    (_DR, _SFRI, _NTex, _MR),
+    (_DR, _SFRI, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
@@ -1974,7 +1996,7 @@ DESCRIBE_SPOT_FLEET_INSTANCES_INPUT: StaticSchema = (
             {_aQN: _SFRI, _sO: None, _sN: _sFRI, _smi: None},
         ),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (DESCRIBE_SPOT_FLEET_INSTANCES_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
+        (DESCRIBE_SPOT_FLEET_INSTANCES_MAX_RESULTS, {_aQN: _MRa, _sN: _mRa}),
     ),
 )
 
@@ -2017,7 +2039,7 @@ DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_INPUT: StaticSchema = (
     n0,
     _DSFRHI,
     {_sSI: _cDSFRHR, _sm: None},
-    (_DR, _SFRI, _ETv, _ST, _NTex, _MR),
+    (_DR, _SFRI, _ETv, _ST, _NTex, _MRa),
     (
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (
@@ -2027,7 +2049,7 @@ DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_INPUT: StaticSchema = (
         (EVENT_TYPE, {_aQN: _ETv, _sN: _eTv}),
         (lambda: schemas.DATE_TIME, {_aQN: _ST, _sO: None, _sN: _sTt, _smi: None}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_MAX_RESULTS, {_aQN: _MR, _sN: _mR}),
+        (DESCRIBE_SPOT_FLEET_REQUEST_HISTORY_MAX_RESULTS, {_aQN: _MRa, _sN: _mRa}),
     ),
 )
 
@@ -2076,40 +2098,4 @@ HISTORY_RECORDS: StaticSchema = (
     0,
     (_me,),
     ((HISTORY_RECORD, {_sN: _i}),),
-)
-
-DESCRIBE_SPOT_FLEET_REQUESTS_INPUT: StaticSchema = (
-    18,
-    n0,
-    _DSFRI,
-    {_sSI: _cDSFRR, _sm: None},
-    (_DR, _SFRIp, _NTex, _MR),
-    (
-        (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
-        (lambda: schemas.SPOT_FLEET_REQUEST_ID_LIST, {_aQN: _SFRI, _sN: _sFRI}),
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
-    ),
-)
-
-DESCRIBE_SPOT_FLEET_REQUESTS_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _DSFRO,
-    {_sSI: _cDSFRRo, _smit: None},
-    (_NTex, _SFRCp),
-    (
-        (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.SPOT_FLEET_REQUEST_CONFIG_SET, {_aQN: _SFRCS, _sN: _sFRCS}),
-    ),
-)
-
-DESCRIBE_SPOT_FLEET_REQUESTS: StaticOperationSchema = (
-    23,
-    n0,
-    _DSFR,
-    0,
-    DESCRIBE_SPOT_FLEET_REQUESTS_INPUT,
-    DESCRIBE_SPOT_FLEET_REQUESTS_OUTPUT,
-    (),
 )

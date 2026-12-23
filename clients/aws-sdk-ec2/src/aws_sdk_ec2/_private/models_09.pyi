@@ -98,8 +98,6 @@ from ..models import (
     LoadPermissionModifications,
     LoadPermissionModificationsDict,
     LocalGatewayRoute,
-    NetworkAclAssociation,
-    NetworkAclEntry,
     NetworkInterfaceAttachmentChanges,
     NetworkInterfaceAttachmentChangesDict,
     PayerResponsibilityEntry,
@@ -272,6 +270,38 @@ class MarketType(UnknownEnumMixin, StrEnum):
     CAPACITY_BLOCK = "capacity-block"
     INTERRUPTIBLE_CAPACITY_RESERVATION = "interruptible-capacity-reservation"
     ON_DEMAND = "on-demand"
+
+@dataclass(kw_only=True)
+class MaxRulesUpdate(_SerdeShape):
+    """
+    Describes the status and requested value of an update to the maximum
+    number of inbound or outbound rules (`MaxRules`) for a security group.
+    """
+
+    value: int | None = ...
+    """
+    The requested `MaxRules` value. This value isn't present if the update
+    removes `MaxRules` from the security group, or if you set `MaxRules`
+    when you created the security group.
+    """
+    status: str | None = ...
+    """
+    The status of the update can be one of the following:
+
+    - `modify-in-progress`: The update is in progress.
+    - `modify-complete`: The update succeeded.
+    - `modify-failed`: The update failed. For the reason, see `message`.
+    """
+    message: str | None = ...
+    """
+    The reason that the update failed. This value is present only if the
+    status is `modify-failed`.
+    """
+
+class MaxRulesUpdateStatusCode(UnknownEnumMixin, StrEnum):
+    MODIFY_IN_PROGRESS = "modify-in-progress"
+    MODIFY_COMPLETE = "modify-complete"
+    MODIFY_FAILED = "modify-failed"
 
 @dataclass(kw_only=True)
 class MediaAcceleratorInfo(_SerdeShape):
@@ -3951,6 +3981,7 @@ class ModifyIpamPolicyAllocationRulesInput(_SerdeShape):
 
     - Elastic IP addresses
     - Application Load Balancers
+    - Network Load Balancers
     - Amazon RDS
     - NAT gateways in regional availability mode
     - Lambda Network Connector
@@ -3990,6 +4021,7 @@ class ModifyIpamPolicyAllocationRulesInputDict(TypedDict, total=False):
 
     - Elastic IP addresses
     - Application Load Balancers
+    - Network Load Balancers
     - Amazon RDS
     - NAT gateways in regional availability mode
     - Lambda Network Connector
@@ -5752,6 +5784,63 @@ class ModifyRouteServerOutput(_SerdeShape):
 
     route_server: RouteServer | None = ...
     """Information about the modified route server."""
+    response_metadata: ResponseMetadata = ...
+    """
+    Metadata about the response that produced this output. Use this to
+    recover the request identifiers a service's support team needs in order
+    to investigate a call. Members of the metadata are individually
+    optional.
+    """
+
+@dataclass(kw_only=True)
+class ModifySecurityGroupAttributeInput(_SerdeShape):
+    """Dataclass for ModifySecurityGroupAttributeInput structure."""
+
+    group_id: str | None = ...
+    """The ID of the security group."""
+    max_rules: int | None = ...
+    """
+    The maximum number of inbound or outbound rules for the security group.
+    The value must be at least 1 and can't exceed your quota for security
+    group rules per network interface. If the security group has a
+    `MaxRules` value, the new value must differ from it.
+    """
+    dry_run: bool | None = ...
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+class ModifySecurityGroupAttributeInputDict(TypedDict, total=False):
+    """Dictionary form of `ModifySecurityGroupAttributeInput`."""
+
+    group_id: str | None
+    """The ID of the security group."""
+    max_rules: int | None
+    """
+    The maximum number of inbound or outbound rules for the security group.
+    The value must be at least 1 and can't exceed your quota for security
+    group rules per network interface. If the security group has a
+    `MaxRules` value, the new value must differ from it.
+    """
+    dry_run: bool | None
+    """
+    Checks whether you have the required permissions for the action, without
+    actually making the request, and provides an error response. If you have
+    the required permissions, the error response is `DryRunOperation`.
+    Otherwise, it is `UnauthorizedOperation`.
+    """
+
+@dataclass(kw_only=True)
+class ModifySecurityGroupAttributeOutput(_SerdeShape):
+    """Dataclass for ModifySecurityGroupAttributeOutput structure."""
+
+    group_id: str | None = ...
+    """The ID of the security group."""
+    max_rules_update: MaxRulesUpdate | None = ...
+    """The status and requested value of the update."""
     response_metadata: ResponseMetadata = ...
     """
     Metadata about the response that produced this output. Use this to
@@ -10854,52 +10943,3 @@ class NatGatewayAttachedAppliance(_SerdeShape):
     A descriptive message explaining the failure if the appliance attachment
     or modification operation failed.
     """
-
-class NatGatewayState(UnknownEnumMixin, StrEnum):
-    PENDING = "pending"
-    FAILED = "failed"
-    AVAILABLE = "available"
-    DELETING = "deleting"
-    DELETED = "deleted"
-
-@dataclass(kw_only=True)
-class NativeApplicationOidcOptions(_SerdeShape):
-    """Describes the OpenID Connect (OIDC) options."""
-
-    public_signing_key_endpoint: str | None = ...
-    """The public signing key endpoint."""
-    issuer: str | None = ...
-    """The OIDC issuer identifier of the IdP."""
-    authorization_endpoint: str | None = ...
-    """The authorization endpoint of the IdP."""
-    token_endpoint: str | None = ...
-    """The token endpoint of the IdP."""
-    user_info_endpoint: str | None = ...
-    """The user info endpoint of the IdP."""
-    client_id: str | None = ...
-    """The OAuth 2.0 client identifier."""
-    scope: str | None = ...
-    """The set of user claims to be requested from the IdP."""
-
-class NestedVirtualizationSpecification(UnknownEnumMixin, StrEnum):
-    ENABLED = "enabled"
-    DISABLED = "disabled"
-
-@dataclass(kw_only=True)
-class NetworkAcl(_SerdeShape):
-    """Describes a network ACL."""
-
-    associations: list[NetworkAclAssociation] | None = ...
-    """Any associations between the network ACL and your subnets"""
-    entries: list[NetworkAclEntry] | None = ...
-    """The entries (rules) in the network ACL."""
-    is_default: bool | None = ...
-    """Indicates whether this is the default network ACL for the VPC."""
-    network_acl_id: str | None = ...
-    """The ID of the network ACL."""
-    tags: list[Tag] | None = ...
-    """Any tags assigned to the network ACL."""
-    vpc_id: str | None = ...
-    """The ID of the VPC for the network ACL."""
-    owner_id: str | None = ...
-    """The ID of the Amazon Web Services account that owns the network ACL."""

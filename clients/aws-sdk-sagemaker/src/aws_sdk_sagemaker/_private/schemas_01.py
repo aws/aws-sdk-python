@@ -326,9 +326,6 @@ _smi = "smithy.api#output"
 _smit = "smithy.api#error"
 _c = "client"
 _Me = "Message"
-_LCP = "LeaderboardCandidateProducer"
-_MLFLOW = "MLFLOW"
-_EXTERNAL = "EXTERNAL"
 _LRK = "LeaderboardReferenceKey"
 _LRV = "LeaderboardReferenceValue"
 _LRM = "LeaderboardReferenceMap"
@@ -730,15 +727,6 @@ _MPA = "ModelPackageArn"
 _AON = "ArnOrName"
 _DNev = "DeviceName"
 
-LEADERBOARD_CANDIDATE_PRODUCER: StaticSchema = (
-    14,
-    n0,
-    _LCP,
-    0,
-    (_MLFLOW, _EXTERNAL),
-    ((-1, {_sV: _MLFLOW}), (-1, {_sV: _EXTERNAL})),
-)
-
 LEADERBOARD_REFERENCE_KEY: StaticSchema = (3, n0, _LRK, 0)
 
 LEADERBOARD_REFERENCE_VALUE: StaticSchema = (3, n0, _LRV, 0)
@@ -765,7 +753,7 @@ LEADERBOARD_EVALUATION_RESULT: StaticSchema = (
     (
         (lambda: schemas.LEADERBOARD_CRITERION_NAME, {_sO: None, _s: None}),
         (lambda: schemas.LEADERBOARD_METRIC_MAP, {_sO: None, _s: None}),
-        (LEADERBOARD_CANDIDATE_PRODUCER, 0),
+        (lambda: schemas.LEADERBOARD_CANDIDATE_PRODUCER, 0),
         (LEADERBOARD_SOURCE_ID, 0),
         (LEADERBOARD_SOURCE_URL, 0),
         (LEADERBOARD_REFERENCE_MAP, 0),

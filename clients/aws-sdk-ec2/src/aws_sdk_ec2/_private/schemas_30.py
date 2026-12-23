@@ -241,13 +241,13 @@ _Fi = "Filter"
 _Fil = "Filters"
 _NTex = "NextToken"
 _Attr = "Attribute"
-_MR = "MaxResults"
+_MRa = "MaxResults"
 _nT = "nextToken"
 _ZI = "ZoneId"
 _zI = "zoneId"
 _smithy = "smithy.waiters#waitable"
 _IISL = "InstanceIdStringList"
-_mR = "maxResults"
+_mRa = "maxResults"
 _termin = "terminated"
 _ru = "running"
 _EGI = "ElasticGpuId"
@@ -527,7 +527,7 @@ DESCRIBE_IMPORT_SNAPSHOT_TASKS_INPUT: StaticSchema = (
     n0,
     _DISTI,
     {_sSI: _cDISTR, _sm: None},
-    (_DR, _Fil, _ITIm, _MR, _NTex),
+    (_DR, _Fil, _ITIm, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fil}),
@@ -757,7 +757,7 @@ DESCRIBE_INSTANCE_CONNECT_ENDPOINTS_INPUT: StaticSchema = (
     n0,
     _DICEIe,
     {_sSI: _cDICERom, _sm: None},
-    (_DR, _MR, _NTex, _Fil, _ICEIn),
+    (_DR, _MRa, _NTex, _Fil, _ICEIn),
     (
         (lambda: schemas.BOOLEAN, 0),
         (INSTANCE_CONNECT_ENDPOINT_MAX_RESULTS, 0),
@@ -805,7 +805,7 @@ DESCRIBE_INSTANCE_CREDIT_SPECIFICATIONS_INPUT: StaticSchema = (
     n0,
     _DICSI,
     {_sSI: _cDICSR, _sm: None},
-    (_DR, _Fil, _IIn, _MR, _NTex),
+    (_DR, _Fil, _IIn, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
@@ -902,7 +902,7 @@ DESCRIBE_INSTANCE_EVENT_WINDOWS_INPUT: StaticSchema = (
     n0,
     _DIEWIe,
     {_sSI: _cDIEWRom, _sm: None},
-    (_DR, _IEWIn, _Fil, _MR, _NTex),
+    (_DR, _IEWIn, _Fil, _MRa, _NTex),
     (
         (lambda: schemas.BOOLEAN, 0),
         (INSTANCE_EVENT_WINDOW_ID_SET, {_sN: _IEWI}),
@@ -950,7 +950,7 @@ DESCRIBE_INSTANCE_IMAGE_METADATA_INPUT: StaticSchema = (
     n0,
     _DIIMI,
     {_sSI: _cDIIMR, _sm: None},
-    (_Fil, _IIn, _MR, _NTex, _DR),
+    (_Fil, _IIn, _MRa, _NTex, _DR),
     (
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (INSTANCE_ID_STRING_LIST, {_sN: _II}),
@@ -1064,14 +1064,14 @@ DESCRIBE_INSTANCES_INPUT: StaticSchema = (
     n0,
     _DIIesc,
     {_sSI: _cDIRomamaz, _sm: None},
-    (_IIn, _IMR, _DR, _Fil, _NTex, _MR),
+    (_IIn, _IMR, _DR, _Fil, _NTex, _MRa),
     (
         (INSTANCE_ID_STRING_LIST, {_sN: _II}),
         (lambda: schemas.BOOLEAN, 0),
         (lambda: schemas.BOOLEAN, {_aQN: _DR, _sN: _dRr}),
         (lambda: schemas.FILTER_LIST, {_sN: _Fi}),
         (lambda: schemas.STRING, {_aQN: _NTex, _sN: _nT}),
-        (lambda: schemas.INTEGER, {_aQN: _MR, _sN: _mR}),
+        (lambda: schemas.INTEGER, {_aQN: _MRa, _sN: _mRa}),
     ),
 )
 

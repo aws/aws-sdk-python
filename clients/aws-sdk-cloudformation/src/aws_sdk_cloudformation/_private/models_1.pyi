@@ -3918,6 +3918,12 @@ class StackSummary(_SerdeShape):
     """
     last_operations: list[OperationEntry] | None = ...
     """Information about the most recent operations performed on this stack."""
+    alias_name: str | None = ...
+    """
+    The alias that you assign to the stack, if any. You can use an alias in
+    place of the stack name in any CloudFormation API call that accepts the
+    `StackName` parameter.
+    """
 
 @dataclass(kw_only=True)
 class Stages(_SerdeShape):

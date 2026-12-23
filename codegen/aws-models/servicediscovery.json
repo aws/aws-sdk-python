@@ -429,7 +429,7 @@
                         "output": {
                             "Service": {
                                 "Arn": "arn:aws:servicediscovery:us-west-2:123456789012:service/srv-p5zdwlg5uvvzjita",
-                                "CreateDate": 1587081768.334,
+                                "CreateDate": 1.587081768334E9,
                                 "CreatorRequestId": "567c1193-6b00-4308-bd57-ad38a8822d25",
                                 "CreatedByAccount": "123456789012",
                                 "DnsConfig": {
@@ -488,7 +488,7 @@
                                     ]
                                 },
                                 "Type": "DNS_HTTP",
-                                "CreateDate": 1705161600.0,
+                                "CreateDate": 1.7051616E9,
                                 "CreatorRequestId": "abcd1234-xmpl-5678-9012-abcd1234xmpl",
                                 "CreatedByAccount": "111122223333"
                             }
@@ -1639,14 +1639,14 @@
                         },
                         "output": {
                             "Operation": {
-                                "CreateDate": 1587055860.121,
+                                "CreateDate": 1.587055860121E9,
                                 "Id": "gv4g5meo7ndmeh4fqskygvk23d2fijwa-k9302yzd",
                                 "Status": "SUCCESS",
                                 "Targets": {
                                     "NAMESPACE": "ns-ylexjili4cdxy3xm"
                                 },
                                 "Type": "CREATE_NAMESPACE",
-                                "UpdateDate": 1587055900.469
+                                "UpdateDate": 1.587055900469E9
                             }
                         }
                     }
@@ -1733,7 +1733,7 @@
                                     ]
                                 },
                                 "Type": "DNS_HTTP",
-                                "CreateDate": 1705161600.0,
+                                "CreateDate": 1.7051616E9,
                                 "CreatorRequestId": "abcd1234-xmpl-5678-9012-abcd1234xmpl",
                                 "CreatedByAccount": "111122223333"
                             }
@@ -2328,7 +2328,7 @@
                                             "HttpName": "local"
                                         }
                                     },
-                                    "CreateDate": 1705161600.0,
+                                    "CreateDate": 1.7051616E9,
                                     "ServiceCount": 2
                                 },
                                 {
@@ -2348,7 +2348,7 @@
                                             "HttpName": "My-second-namespace"
                                         }
                                     },
-                                    "CreateDate": 1705161600.0,
+                                    "CreateDate": 1.7051616E9,
                                     "ServiceCount": 1
                                 },
                                 {
@@ -2368,7 +2368,7 @@
                                             "HttpName": "example.com"
                                         }
                                     },
-                                    "CreateDate": 1705161600.0,
+                                    "CreateDate": 1.7051616E9,
                                     "ServiceCount": 3
                                 }
                             ]
@@ -2407,7 +2407,7 @@
                                             "HttpName": "example-namespace"
                                         }
                                     },
-                                    "CreateDate": 1705161600.0,
+                                    "CreateDate": 1.7051616E9,
                                     "ServiceCount": 2
                                 }
                             ]
@@ -2605,7 +2605,7 @@
                                         ],
                                         "RoutingPolicy": "MULTIVALUE"
                                     },
-                                    "CreateDate": 1587081768.334,
+                                    "CreateDate": 1.587081768334E9,
                                     "CreatedByAccount": "123456789012"
                                 }
                             ]

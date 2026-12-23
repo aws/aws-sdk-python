@@ -55,6 +55,8 @@ if TYPE_CHECKING:
         AddLayerVersionPermissionOutput,
         AddPermissionInput,
         AddPermissionOutput,
+        CancelDurableExecutionJobInput,
+        CancelDurableExecutionJobOutput,
         CheckpointDurableExecutionInput,
         CheckpointDurableExecutionOutput,
         CreateAliasInput,
@@ -110,6 +112,8 @@ if TYPE_CHECKING:
         GetDurableExecutionHistoryInput,
         GetDurableExecutionHistoryOutput,
         GetDurableExecutionInput,
+        GetDurableExecutionJobInput,
+        GetDurableExecutionJobOutput,
         GetDurableExecutionOutput,
         GetDurableExecutionStateInput,
         GetDurableExecutionStateOutput,
@@ -159,6 +163,8 @@ if TYPE_CHECKING:
         ListCapacityProvidersOutput,
         ListCodeSigningConfigsInput,
         ListCodeSigningConfigsOutput,
+        ListDurableExecutionJobsInput,
+        ListDurableExecutionJobsOutput,
         ListDurableExecutionsByFunctionInput,
         ListDurableExecutionsByFunctionOutput,
         ListEventSourceMappingsInput,
@@ -219,6 +225,8 @@ if TYPE_CHECKING:
         SendDurableExecutionCallbackSuccessOutput,
         StopDurableExecutionInput,
         StopDurableExecutionOutput,
+        StopDurableExecutionsByFunctionInput,
+        StopDurableExecutionsByFunctionOutput,
         TagResourceInput,
         TagResourceOutput,
         UntagResourceInput,
@@ -248,6 +256,9 @@ if TYPE_CHECKING:
             AddLayerVersionPermissionInput, AddLayerVersionPermissionOutput, Any, Any
         ],
         Interceptor[AddPermissionInput, AddPermissionOutput, Any, Any],
+        Interceptor[
+            CancelDurableExecutionJobInput, CancelDurableExecutionJobOutput, Any, Any
+        ],
         Interceptor[
             CheckpointDurableExecutionInput, CheckpointDurableExecutionOutput, Any, Any
         ],
@@ -316,6 +327,9 @@ if TYPE_CHECKING:
             GetDurableExecutionHistoryInput, GetDurableExecutionHistoryOutput, Any, Any
         ],
         Interceptor[
+            GetDurableExecutionJobInput, GetDurableExecutionJobOutput, Any, Any
+        ],
+        Interceptor[
             GetDurableExecutionStateInput, GetDurableExecutionStateOutput, Any, Any
         ],
         Interceptor[GetEventSourceMappingInput, GetEventSourceMappingOutput, Any, Any],
@@ -369,6 +383,9 @@ if TYPE_CHECKING:
         Interceptor[ListCapacityProvidersInput, ListCapacityProvidersOutput, Any, Any],
         Interceptor[
             ListCodeSigningConfigsInput, ListCodeSigningConfigsOutput, Any, Any
+        ],
+        Interceptor[
+            ListDurableExecutionJobsInput, ListDurableExecutionJobsOutput, Any, Any
         ],
         Interceptor[
             ListDurableExecutionsByFunctionInput,
@@ -476,6 +493,12 @@ if TYPE_CHECKING:
             Any,
         ],
         Interceptor[StopDurableExecutionInput, StopDurableExecutionOutput, Any, Any],
+        Interceptor[
+            StopDurableExecutionsByFunctionInput,
+            StopDurableExecutionsByFunctionOutput,
+            Any,
+            Any,
+        ],
         Interceptor[TagResourceInput, TagResourceOutput, Any, Any],
         Interceptor[UntagResourceInput, UntagResourceOutput, Any, Any],
         Interceptor[UpdateAliasInput, UpdateAliasOutput, Any, Any],

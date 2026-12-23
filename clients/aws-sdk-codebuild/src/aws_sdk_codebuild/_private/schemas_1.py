@@ -36,6 +36,7 @@ _n = "name"
 _v = "value"
 _cC = "computeConfiguration"
 _DISABLED = "DISABLED"
+_SUBMITTED = "SUBMITTED"
 _pT = "phaseType"
 _pS = "phaseStatus"
 _sT = "startTime"
@@ -61,7 +62,17 @@ _eK = "encryptionKey"
 _fSL = "fileSystemLocations"
 _bBC = "buildBatchConfig"
 _rA = "reportArns"
+_BPT = "BuildPhaseType"
+_QUEUED = "QUEUED"
+_PROVISIONING = "PROVISIONING"
+_DS_ = "DOWNLOAD_SOURCE"
+_INSTALL = "INSTALL"
+_PB = "PRE_BUILD"
 _BUILD = "BUILD"
+_PB_ = "POST_BUILD"
+_UA = "UPLOAD_ARTIFACTS"
+_FINALIZING = "FINALIZING"
+_COMPLETED = "COMPLETED"
 _BP = "BuildPhase"
 _BPu = "BuildPhases"
 _Bu = "Build"
@@ -292,15 +303,43 @@ _bM = "branchesMissed"
 _RST = "ReportStatusType"
 _GENERATING = "GENERATING"
 _INCOMPLETE = "INCOMPLETE"
-_RSC = "ReportStatusCounts"
-_TRS = "TestReportSummary"
-_to = "total"
-_sCt = "statusCounts"
-_dINS = "durationInNanoSeconds"
 _BGRO = "BatchGetReportsOutput"
 _rep = "reports"
 _rNF = "reportsNotFound"
 _BGR = "BatchGetReports"
+
+BUILD_PHASE_TYPE: StaticSchema = (
+    14,
+    n0,
+    _BPT,
+    0,
+    (
+        _SUBMITTED,
+        _QUEUED,
+        _PROVISIONING,
+        _DS_,
+        _INSTALL,
+        _PB,
+        _BUILD,
+        _PB_,
+        _UA,
+        _FINALIZING,
+        _COMPLETED,
+    ),
+    (
+        (-1, {_sV: _SUBMITTED}),
+        (-1, {_sV: _QUEUED}),
+        (-1, {_sV: _PROVISIONING}),
+        (-1, {_sV: _DS_}),
+        (-1, {_sV: _INSTALL}),
+        (-1, {_sV: _PB}),
+        (-1, {_sV: _BUILD}),
+        (-1, {_sV: _PB_}),
+        (-1, {_sV: _UA}),
+        (-1, {_sV: _FINALIZING}),
+        (-1, {_sV: _COMPLETED}),
+    ),
+)
 
 BUILD_PHASE: StaticSchema = (
     18,
@@ -309,7 +348,7 @@ BUILD_PHASE: StaticSchema = (
     0,
     (_pT, _pS, _sT, _eT, _dIS, _co),
     (
-        (lambda: schemas.BUILD_PHASE_TYPE, 0),
+        (BUILD_PHASE_TYPE, 0),
         (lambda: schemas.STATUS_TYPE, 0),
         (lambda: schemas.TIMESTAMP, 0),
         (lambda: schemas.TIMESTAMP, 0),
@@ -1190,27 +1229,5 @@ REPORT_STATUS_TYPE: StaticSchema = (
         (-1, {_sV: _FAILED}),
         (-1, {_sV: _INCOMPLETE}),
         (-1, {_sV: _DELETING}),
-    ),
-)
-
-REPORT_STATUS_COUNTS: StaticSchema = (
-    17,
-    n0,
-    _RSC,
-    0,
-    (_k, _v),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.WRAPPER_INT, 0)),
-)
-
-TEST_REPORT_SUMMARY: StaticSchema = (
-    18,
-    n0,
-    _TRS,
-    0,
-    (_to, _sCt, _dINS),
-    (
-        (lambda: schemas.WRAPPER_INT, 1),
-        (REPORT_STATUS_COUNTS, 1),
-        (lambda: schemas.WRAPPER_LONG, 1),
     ),
 )

@@ -34,6 +34,9 @@ _ta = "tags"
 _eC = "encryptionContext"
 _wAU = "webAppUrl"
 _wAC = "webAppConfiguration"
+_DDIe = "DeleteDomainInput"
+_DDOe = "DeleteDomainOutput"
+_DDe = "DeleteDomain"
 _GDI = "GetDatasetInput"
 _MCDA = "MedicalCodingDatasetArtifacts"
 _eSU = "evaluationS3Uri"
@@ -97,7 +100,7 @@ _eCn = "encounterContext"
 _oDC = "outputDataConfig"
 _mCO = "medicalCodingOutput"
 _GMCJ = "GetMedicalCodingJob"
-_smithyap = "smithy.api#endpoint"
+_smithyapi = "smithy.api#endpoint"
 _SSI = "ScribeSessionId"
 _GMSLSI = "GetMedicalScribeListeningSessionInput"
 _sIes = "sessionId"
@@ -196,9 +199,40 @@ _sQ = "smithy.api#httpQuery"
 _nT = "nextToken"
 _mR = "maxResults"
 _DSa = "DatasetSummary"
-_DSL = "DatasetSummaryList"
 _LDO = "ListDatasetsOutput"
 _LD = "ListDatasets"
+
+DELETE_DOMAIN_INPUT: StaticSchema = (
+    18,
+    n0,
+    _DDIe,
+    {_sm: None},
+    (_dI,),
+    ((lambda: schemas.DOMAIN_ID, 9),),
+)
+
+DELETE_DOMAIN_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _DDOe,
+    {_smit: None},
+    (_dI, _a, _st),
+    (
+        (lambda: schemas.DOMAIN_ID, 1),
+        (lambda: schemas.DOMAIN_ARN, 1),
+        (lambda: schemas.DOMAIN_STATUS, 1),
+    ),
+)
+
+DELETE_DOMAIN: StaticOperationSchema = (
+    23,
+    n0,
+    _DDe,
+    {_smithy: MappingProxyType({"method": "DELETE", "uri": "/domain/{domainId}"})},
+    DELETE_DOMAIN_INPUT,
+    DELETE_DOMAIN_OUTPUT,
+    (lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,),
+)
 
 GET_DATASET_INPUT: StaticSchema = (
     18,
@@ -348,7 +382,7 @@ GET_MEDICAL_CODING_JOB: StaticOperationSchema = (
     n0,
     _GMCJ,
     {
-        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithyapi: MappingProxyType({"hostPrefix": "runtime."}),
         _smithy: MappingProxyType(
             {
                 "code": 200,
@@ -495,7 +529,7 @@ GET_MEDICAL_SCRIBE_LISTENING_SESSION: StaticOperationSchema = (
     n0,
     _GMSLS,
     {
-        _smithyap: MappingProxyType({"hostPrefix": "streaming."}),
+        _smithyapi: MappingProxyType({"hostPrefix": "streaming."}),
         _smithy: MappingProxyType(
             {
                 "uri": "/medical-scribe-stream/domain/{domainId}/subscription/{subscriptionId}/session/{sessionId}",
@@ -683,7 +717,7 @@ GET_PATIENT_INSIGHTS_JOB: StaticOperationSchema = (
     n0,
     _GPIJ,
     {
-        _smithyap: MappingProxyType({"hostPrefix": "runtime."}),
+        _smithyapi: MappingProxyType({"hostPrefix": "runtime."}),
         _smithy: MappingProxyType(
             {
                 "code": 200,
@@ -849,7 +883,7 @@ LIST_DATASETS_OUTPUT: StaticSchema = (
     _LDO,
     {_smit: None},
     (_i, _nT),
-    ((lambda: DATASET_SUMMARY_LIST, 1), (3, 0)),
+    ((lambda: schemas.DATASET_SUMMARY_LIST, 1), (3, 0)),
 )
 
 LIST_DATASETS: StaticOperationSchema = (
@@ -889,5 +923,3 @@ DATASET_SUMMARY: StaticSchema = (
         (4, 1),
     ),
 )
-
-DATASET_SUMMARY_LIST: StaticSchema = (16, n0, _DSL, 0, (_me,), ((DATASET_SUMMARY, 0),))

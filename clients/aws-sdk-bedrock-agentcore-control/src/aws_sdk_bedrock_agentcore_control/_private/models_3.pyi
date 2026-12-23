@@ -2737,6 +2737,33 @@ class TokenExchangeGrantTypeConfigTypeDict(TypedDict, total=False):
     """
 
 @dataclass(kw_only=True)
+class TokenRefreshConfigType(_SerdeShape):
+    """Configuration for access token refresh."""
+
+    refresh_before_expiry_seconds: int
+    """
+    The number of seconds before the access token expires at which AgentCore
+    Identity attempts to obtain a new access token. When the remaining
+    lifetime of a stored access token is at or below this value, AgentCore
+    Identity no longer returns the stored access token from the token vault.
+    Instead, AgentCore Identity attempts to obtain a new access token. Valid
+    values are 0 to 3600.
+    """
+
+class TokenRefreshConfigTypeDict(TypedDict, total=False):
+    """Dictionary form of `TokenRefreshConfigType`."""
+
+    refresh_before_expiry_seconds: Required[int]
+    """
+    The number of seconds before the access token expires at which AgentCore
+    Identity attempts to obtain a new access token. When the remaining
+    lifetime of a stored access token is at or below this value, AgentCore
+    Identity no longer returns the stored access token from the token vault.
+    Instead, AgentCore Identity attempts to obtain a new access token. Valid
+    values are 0 to 3600.
+    """
+
+@dataclass(kw_only=True)
 class ToolDefinition(_SerdeShape):
     """
     A tool definition for a gateway target. This structure defines a tool

@@ -39,6 +39,7 @@ _CSCA = "CodeSigningConfigArn"
 _SC = "StatusCode"
 _sRC = "smithy.api#httpResponseCode"
 _DEA = "DurableExecutionArn"
+_CC = "ClientContext"
 _TI = "TenantId"
 _Pa = "Payload"
 _READY = "READY"
@@ -51,16 +52,20 @@ _RO = "ReverseOrder"
 _EV = "ExecutedVersion"
 _Ev = "Event"
 _ECrr = "ErrorCode"
+_JI = "JobId"
+_IP_ = "IN_PROGRESS"
+_JS = "JobStatus"
+_JT = "JobType"
 _IZFE = "InvalidZipFileException"
 _FE = "FunctionError"
-_SQEE = "ServiceQuotaExceededException"
 _RVA = "RuntimeVersionArn"
 _Cor = "Cors"
 _IM = "InvokeMode"
 _ATu = "AuthType"
 _FU = "FunctionUrl"
 _CTr = "CreationTime"
-_RCEe = "ReservedConcurrentExecutions"
+_SBt = "StartedBefore"
+_DR = "DryRun"
 _GFUCI = "GetFunctionUrlConfigInput"
 _cGFUCR = "com.amazonaws.lambda#GetFunctionUrlConfigRequest"
 _GFUCO = "GetFunctionUrlConfigOutput"
@@ -99,14 +104,12 @@ _ISGIDE = "InvalidSecurityGroupIDException"
 _ISIDE = "InvalidSubnetIDException"
 _ITn = "InvocationType"
 _RRe = "RequestResponse"
-_DR = "DryRun"
 _LT = "LogType"
 _Tai = "Tail"
 _IIn = "InvokeInput"
 _cIR = "com.amazonaws.lambda#InvocationRequest"
 _XAIT = "X-Amz-Invocation-Type"
 _XALT = "X-Amz-Log-Type"
-_CC = "ClientContext"
 _XACC = "X-Amz-Client-Context"
 _XADEN = "X-Amz-Durable-Execution-Name"
 _XATI_ = "X-Amz-Tenant-Id"
@@ -160,12 +163,22 @@ _ESv = "EventStream"
 _RSCT = "ResponseStreamContentType"
 _CT_ = "Content-Type"
 _IWRS = "InvokeWithResponseStream"
+_DEJSL = "DurableExecutionJobStatusList"
+_JLMI = "JobListMaxItems"
+_LDEJI = "ListDurableExecutionJobsInput"
+_cLDEJR = "com.amazonaws.lambda#ListDurableExecutionJobsRequest"
+_JSo = "JobStatuses"
+_DEJ = "DurableExecutionJob"
+_DEJL = "DurableExecutionJobList"
+_LDEJO = "ListDurableExecutionJobsOutput"
+_cLDEJRo = "com.amazonaws.lambda#ListDurableExecutionJobsResponse"
+_Jo = "Jobs"
+_LDEJ = "ListDurableExecutionJobs"
 _ESL = "ExecutionStatusList"
 _LDEBFI = "ListDurableExecutionsByFunctionInput"
 _cLDEBFR = "com.amazonaws.lambda#ListDurableExecutionsByFunctionRequest"
 _Statu = "Statuses"
 _SAt = "StartedAfter"
-_SBt = "StartedBefore"
 _Exe = "Execution"
 _DEu = "DurableExecutions"
 _LDEBFO = "ListDurableExecutionsByFunctionOutput"
@@ -193,12 +206,11 @@ _cLPCCR = "com.amazonaws.lambda#ListProvisionedConcurrencyConfigsRequest"
 _NNI = "NonNegativeInteger"
 _PIo = "PositiveInteger"
 _PCSE = "ProvisionedConcurrencyStatusEnum"
-_IP_ = "IN_PROGRESS"
 _PCCLI = "ProvisionedConcurrencyConfigListItem"
 _RPCE = "RequestedProvisionedConcurrentExecutions"
 _APCE = "AvailableProvisionedConcurrentExecutions"
 _APCEl = "AllocatedProvisionedConcurrentExecutions"
-_SRt = "StatusReason"
+_SRta = "StatusReason"
 _PCCL = "ProvisionedConcurrencyConfigList"
 _LPCCO = "ListProvisionedConcurrencyConfigsOutput"
 _cLPCCRo = "com.amazonaws.lambda#ListProvisionedConcurrencyConfigsResponse"
@@ -209,11 +221,6 @@ _cPFCSCR = "com.amazonaws.lambda#PutFunctionCodeSigningConfigRequest"
 _PFCSCO = "PutFunctionCodeSigningConfigOutput"
 _cPFCSCRo = "com.amazonaws.lambda#PutFunctionCodeSigningConfigResponse"
 _PFCSC = "PutFunctionCodeSigningConfig"
-_PFCI = "PutFunctionConcurrencyInput"
-_cPFCR = "com.amazonaws.lambda#PutFunctionConcurrencyRequest"
-_PFCO = "PutFunctionConcurrencyOutput"
-_cC = "com.amazonaws.lambda#Concurrency"
-_PFC = "PutFunctionConcurrency"
 
 GET_FUNCTION_URL_CONFIG_INPUT: StaticSchema = (
     18,
@@ -630,7 +637,7 @@ INVOKE: StaticOperationSchema = (
         lambda: S3_FILES_MOUNT_TIMEOUT_EXCEPTION,
         lambda: SERIALIZED_REQUEST_ENTITY_TOO_LARGE_EXCEPTION,
         lambda: schemas.SERVICE_EXCEPTION,
-        lambda: SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
         lambda: SNAP_START_EXCEPTION,
         lambda: SNAP_START_NOT_READY_EXCEPTION,
         lambda: SNAP_START_REGENERATION_FAILURE_EXCEPTION,
@@ -737,15 +744,6 @@ SERIALIZED_REQUEST_ENTITY_TOO_LARGE_EXCEPTION: StaticSchema = (
     _SRETLE,
     {_smith: _c, _sE: 413},
     (_T, _m),
-    ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
-)
-
-SERVICE_QUOTA_EXCEEDED_EXCEPTION: StaticSchema = (
-    18,
-    n0,
-    _SQEE,
-    {_smith: _c, _sE: 402},
-    (_T, _Me),
     ((lambda: schemas.STRING, 0), (lambda: schemas.STRING, 0)),
 )
 
@@ -862,7 +860,7 @@ INVOKE_ASYNC: StaticOperationSchema = (
         S3_FILES_MOUNT_FAILURE_EXCEPTION,
         S3_FILES_MOUNT_TIMEOUT_EXCEPTION,
         lambda: schemas.SERVICE_EXCEPTION,
-        SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
         SNAP_START_EXCEPTION,
         SNAP_START_NOT_READY_EXCEPTION,
         SNAP_START_REGENERATION_FAILURE_EXCEPTION,
@@ -963,7 +961,7 @@ INVOKE_WITH_RESPONSE_STREAM: StaticOperationSchema = (
         S3_FILES_MOUNT_TIMEOUT_EXCEPTION,
         SERIALIZED_REQUEST_ENTITY_TOO_LARGE_EXCEPTION,
         lambda: schemas.SERVICE_EXCEPTION,
-        SERVICE_QUOTA_EXCEEDED_EXCEPTION,
+        lambda: schemas.SERVICE_QUOTA_EXCEEDED_EXCEPTION,
         SNAP_START_EXCEPTION,
         SNAP_START_NOT_READY_EXCEPTION,
         SNAP_START_REGENERATION_FAILURE_EXCEPTION,
@@ -1006,6 +1004,92 @@ INVOKE_WITH_RESPONSE_STREAM_RESPONSE_EVENT: StaticSchema = (
         (INVOKE_RESPONSE_STREAM_UPDATE, 0),
         (INVOKE_WITH_RESPONSE_STREAM_COMPLETE_EVENT, 0),
     ),
+)
+
+DURABLE_EXECUTION_JOB_STATUS_LIST: StaticSchema = (
+    16,
+    n0,
+    _DEJSL,
+    0,
+    (_me,),
+    ((lambda: schemas.DURABLE_EXECUTION_JOB_STATUS, 0),),
+)
+
+JOB_LIST_MAX_ITEMS: StaticSchema = (7, n0, _JLMI, {_sm: 100})
+
+LIST_DURABLE_EXECUTION_JOBS_INPUT: StaticSchema = (
+    18,
+    n0,
+    _LDEJI,
+    {_sSI: _cLDEJR, _smi: None},
+    (_FN, _Q, _JSo, _JT, _DR, _Mar, _MI),
+    (
+        (lambda: schemas.NAMESPACED_FUNCTION_NAME, 9),
+        (lambda: schemas.NUMERIC_LATEST_PUBLISHED_OR_ALIAS_QUALIFIER, {_sQ: _Q}),
+        (DURABLE_EXECUTION_JOB_STATUS_LIST, {_sQ: _JSo}),
+        (lambda: schemas.DURABLE_EXECUTION_JOB_TYPE, {_sQ: _JT}),
+        (lambda: schemas.BOOLEAN, {_sm: None, _sQ: _DR}),
+        (lambda: schemas.STRING, {_sQ: _Mar}),
+        (JOB_LIST_MAX_ITEMS, {_sm: 100, _sQ: _MI}),
+    ),
+)
+
+LIST_DURABLE_EXECUTION_JOBS_OUTPUT: StaticSchema = (
+    18,
+    n0,
+    _LDEJO,
+    {_sSI: _cLDEJRo, _smit: None},
+    (_Jo, _NM),
+    ((lambda: DURABLE_EXECUTION_JOB_LIST, 1), (lambda: schemas.STRING, 0)),
+)
+
+LIST_DURABLE_EXECUTION_JOBS: StaticOperationSchema = (
+    23,
+    n0,
+    _LDEJ,
+    {
+        _smithy: MappingProxyType(
+            {
+                "method": "GET",
+                "uri": "/2025-12-01/functions/{FunctionName}/durable-execution-jobs",
+                "code": 200,
+            }
+        )
+    },
+    LIST_DURABLE_EXECUTION_JOBS_INPUT,
+    LIST_DURABLE_EXECUTION_JOBS_OUTPUT,
+    (
+        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
+        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
+        lambda: schemas.SERVICE_EXCEPTION,
+        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
+    ),
+)
+
+DURABLE_EXECUTION_JOB: StaticSchema = (
+    18,
+    n0,
+    _DEJ,
+    0,
+    (_JI, _JS, _JT, _STt, _ETn, _Q, _DR),
+    (
+        (lambda: schemas.DURABLE_EXECUTION_JOB_ID, 1),
+        (lambda: schemas.DURABLE_EXECUTION_JOB_STATUS, 1),
+        (lambda: schemas.DURABLE_EXECUTION_JOB_TYPE, 1),
+        (lambda: schemas.JOB_TIMESTAMP, 1),
+        (lambda: schemas.JOB_TIMESTAMP, 0),
+        (lambda: schemas.NUMERIC_LATEST_PUBLISHED_OR_ALIAS_QUALIFIER, 0),
+        (lambda: schemas.BOOLEAN, {_sm: False}),
+    ),
+)
+
+DURABLE_EXECUTION_JOB_LIST: StaticSchema = (
+    16,
+    n0,
+    _DEJL,
+    0,
+    (_me,),
+    ((DURABLE_EXECUTION_JOB, 0),),
 )
 
 EXECUTION_STATUS_LIST: StaticSchema = (
@@ -1270,7 +1354,7 @@ PROVISIONED_CONCURRENCY_CONFIG_LIST_ITEM: StaticSchema = (
     n0,
     _PCCLI,
     0,
-    (_FA, _RPCE, _APCE, _APCEl, _Stat, _SRt, _LM),
+    (_FA, _RPCE, _APCE, _APCEl, _Stat, _SRta, _LM),
     (
         (lambda: schemas.FUNCTION_ARN, 0),
         (POSITIVE_INTEGER, 0),
@@ -1329,51 +1413,6 @@ PUT_FUNCTION_CODE_SIGNING_CONFIG: StaticOperationSchema = (
     PUT_FUNCTION_CODE_SIGNING_CONFIG_OUTPUT,
     (
         lambda: schemas.CODE_SIGNING_CONFIG_NOT_FOUND_EXCEPTION,
-        lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
-        lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
-        lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,
-        lambda: schemas.SERVICE_EXCEPTION,
-        lambda: schemas.TOO_MANY_REQUESTS_EXCEPTION,
-    ),
-)
-
-PUT_FUNCTION_CONCURRENCY_INPUT: StaticSchema = (
-    18,
-    n0,
-    _PFCI,
-    {_sSI: _cPFCR, _smi: None},
-    (_FN, _RCEe),
-    (
-        (lambda: schemas.FUNCTION_NAME, 9),
-        (lambda: schemas.RESERVED_CONCURRENT_EXECUTIONS, 1),
-    ),
-)
-
-PUT_FUNCTION_CONCURRENCY_OUTPUT: StaticSchema = (
-    18,
-    n0,
-    _PFCO,
-    {_sSI: _cC, _smit: None},
-    (_RCEe,),
-    ((lambda: schemas.RESERVED_CONCURRENT_EXECUTIONS, 0),),
-)
-
-PUT_FUNCTION_CONCURRENCY: StaticOperationSchema = (
-    23,
-    n0,
-    _PFC,
-    {
-        _smithy: MappingProxyType(
-            {
-                "method": "PUT",
-                "uri": "/2017-10-31/functions/{FunctionName}/concurrency",
-                "code": 200,
-            }
-        )
-    },
-    PUT_FUNCTION_CONCURRENCY_INPUT,
-    PUT_FUNCTION_CONCURRENCY_OUTPUT,
-    (
         lambda: schemas.INVALID_PARAMETER_VALUE_EXCEPTION,
         lambda: schemas.RESOURCE_CONFLICT_EXCEPTION,
         lambda: schemas.RESOURCE_NOT_FOUND_EXCEPTION,

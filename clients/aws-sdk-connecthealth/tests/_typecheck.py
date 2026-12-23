@@ -8,6 +8,7 @@ from aws_sdk_connecthealth.models import (
     ActivateSubscriptionInput,
     ActivateSubscriptionInputDict,
     ActivateSubscriptionOutput,
+    AllBaseSections,
     ArtifactDetails,
     Checklist,
     ChecklistItem,
@@ -152,6 +153,7 @@ _: Any = ...
 
 ActivateSubscriptionInput()
 ActivateSubscriptionOutput()
+AllBaseSections()
 ArtifactDetails()
 Checklist(checklist_id=_, items=_)
 ChecklistItem(item_key=_, status=_)
@@ -167,7 +169,7 @@ CreateSubscriptionOutput(
     domain_id=_, subscription_id=_, arn=_, status=_, created_at=_, last_updated_at=_
 )
 CreateWebAppConfiguration(ehr_role=_, idc_instance_id=_, idc_region=_)
-CustomTemplate(template_type=_, template_instructions=_)
+CustomTemplate(template_type=_)
 CustomTemplateResponse()
 DatasetSummary(
     arn=_, dataset_id=_, name=_, type=_, status=_, created_at=_, updated_at=_

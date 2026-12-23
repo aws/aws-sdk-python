@@ -153,6 +153,11 @@ _cTS = "creationTimeStamp"
 _lMTS = "lastModifiedTimeStamp"
 _aVT = "anomalyVisibilityTime"
 _ADn = "AnomalyDetectors"
+_HHN = "HttpHeaderName"
+_SA = "SecretArn"
+_AKA = "ApiKeyAuthentication"
+_hN = "headerName"
+_sA = "secretArn"
 _AOTL = "ApplyOnTransformedLogs"
 _Ar = "Arn"
 _LGN = "LogGroupName"
@@ -190,6 +195,7 @@ _TE = "ThrottlingException"
 _VE = "ValidationException"
 _ASTSTI = "AssociateSourceToS3TableIntegration"
 _BI = "BatchId"
+_BTA = "BearerTokenAuthentication"
 _BTAE = "BearerTokenAuthenticationEnabled"
 _BSV = "BytesScannedValue"
 _ETI = "ExportTaskId"
@@ -259,12 +265,6 @@ _DOUBLE = "DOUBLE"
 _do = "double"
 _LONG = "LONG"
 _l = "long"
-_CEo = "ConflictException"
-_DI = "DeliveryId"
-_LSN = "LogStreamName"
-_IF = "ImportFilter"
-_sET = "startEventTime"
-_eET = "endEventTime"
 
 MESSAGE: StaticSchema = (3, n0, _M, 0)
 
@@ -621,6 +621,19 @@ ANOMALY_DETECTOR: StaticSchema = (
 
 ANOMALY_DETECTORS: StaticSchema = (16, n0, _ADn, 0, (_me,), ((ANOMALY_DETECTOR, 0),))
 
+HTTP_HEADER_NAME: StaticSchema = (3, n0, _HHN, 0)
+
+SECRET_ARN: StaticSchema = (3, n0, _SA, 0)
+
+API_KEY_AUTHENTICATION: StaticSchema = (
+    18,
+    n0,
+    _AKA,
+    0,
+    (_hN, _sA),
+    ((HTTP_HEADER_NAME, 1), (SECRET_ARN, 1)),
+)
+
 APPLY_ON_TRANSFORMED_LOGS: StaticSchema = (2, n0, _AOTL, {_sm: False})
 
 ARN: StaticSchema = (3, n0, _Ar, 0)
@@ -756,6 +769,15 @@ VALIDATION_EXCEPTION: StaticSchema = (18, n0, _VE, {_s: _c}, (_m,), ((MESSAGE, 0
 BASELINE: StaticSchema = (2, n0, _Ba, 0)
 
 BATCH_ID: StaticSchema = (3, n0, _BI, 0)
+
+BEARER_TOKEN_AUTHENTICATION: StaticSchema = (
+    18,
+    n0,
+    _BTA,
+    0,
+    (_sA,),
+    ((SECRET_ARN, 1),),
+)
 
 BEARER_TOKEN_AUTHENTICATION_ENABLED: StaticSchema = (2, n0, _BTAE, 0)
 
@@ -940,19 +962,4 @@ DELIVERY_SOURCE_CONFIGURATION_SCHEMA_VALUE_TYPE: StaticSchema = (
         (-1, {_sV: _do}),
         (-1, {_sV: _l}),
     ),
-)
-
-CONFLICT_EXCEPTION: StaticSchema = (18, n0, _CEo, {_s: _c}, (_m,), ((MESSAGE, 0),))
-
-DELIVERY_ID: StaticSchema = (3, n0, _DI, 0)
-
-LOG_STREAM_NAME: StaticSchema = (3, n0, _LSN, 0)
-
-IMPORT_FILTER: StaticSchema = (
-    18,
-    n0,
-    _IF,
-    0,
-    (_sET, _eET),
-    ((TIMESTAMP, 0), (TIMESTAMP, 0)),
 )

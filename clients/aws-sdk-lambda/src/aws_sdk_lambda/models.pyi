@@ -37,6 +37,9 @@ from ._private.models_0 import (
     CallbackSucceededDetails as CallbackSucceededDetails,
     CallbackTimedOutDetails as CallbackTimedOutDetails,
     CallbackTimeoutException as CallbackTimeoutException,
+    CancelDurableExecutionJobInput as CancelDurableExecutionJobInput,
+    CancelDurableExecutionJobInputDict as CancelDurableExecutionJobInputDict,
+    CancelDurableExecutionJobOutput as CancelDurableExecutionJobOutput,
     CapacityProvider as CapacityProvider,
     CapacityProviderConfig as CapacityProviderConfig,
     CapacityProviderConfigDict as CapacityProviderConfigDict,
@@ -158,6 +161,9 @@ from ._private.models_0 import (
     DurableConfig as DurableConfig,
     DurableConfigDict as DurableConfigDict,
     DurableExecutionAlreadyStartedException as DurableExecutionAlreadyStartedException,
+    DurableExecutionJob as DurableExecutionJob,
+    DurableExecutionJobStatus as DurableExecutionJobStatus,
+    DurableExecutionJobType as DurableExecutionJobType,
     EC2AccessDeniedException as EC2AccessDeniedException,
     EC2ThrottledException as EC2ThrottledException,
     EC2UnexpectedException as EC2UnexpectedException,
@@ -243,6 +249,9 @@ from ._private.models_0 import (
     GetDurableExecutionHistoryOutput as GetDurableExecutionHistoryOutput,
     GetDurableExecutionInput as GetDurableExecutionInput,
     GetDurableExecutionInputDict as GetDurableExecutionInputDict,
+    GetDurableExecutionJobInput as GetDurableExecutionJobInput,
+    GetDurableExecutionJobInputDict as GetDurableExecutionJobInputDict,
+    GetDurableExecutionJobOutput as GetDurableExecutionJobOutput,
     GetDurableExecutionOutput as GetDurableExecutionOutput,
     GetDurableExecutionStateInput as GetDurableExecutionStateInput,
     GetDurableExecutionStateInputDict as GetDurableExecutionStateInputDict,
@@ -342,6 +351,9 @@ from ._private.models_0 import (
     KafkaSchemaValidationConfigDict as KafkaSchemaValidationConfigDict,
     KMSAccessDeniedException as KMSAccessDeniedException,
     KMSDisabledException as KMSDisabledException,
+)
+
+from ._private.models_1 import (
     KMSInvalidStateException as KMSInvalidStateException,
     KMSNotFoundException as KMSNotFoundException,
     LambdaManagedInstancesCapacityProviderConfig as LambdaManagedInstancesCapacityProviderConfig,
@@ -350,9 +362,6 @@ from ._private.models_0 import (
     LastUpdateStatusReasonCode as LastUpdateStatusReasonCode,
     Layer as Layer,
     LayerLastUpdateStatusReasonCode as LayerLastUpdateStatusReasonCode,
-)
-
-from ._private.models_1 import (
     LayersListItem as LayersListItem,
     LayerState as LayerState,
     LayerStateFilter as LayerStateFilter,
@@ -370,6 +379,9 @@ from ._private.models_1 import (
     ListCodeSigningConfigsInput as ListCodeSigningConfigsInput,
     ListCodeSigningConfigsInputDict as ListCodeSigningConfigsInputDict,
     ListCodeSigningConfigsOutput as ListCodeSigningConfigsOutput,
+    ListDurableExecutionJobsInput as ListDurableExecutionJobsInput,
+    ListDurableExecutionJobsInputDict as ListDurableExecutionJobsInputDict,
+    ListDurableExecutionJobsOutput as ListDurableExecutionJobsOutput,
     ListDurableExecutionsByFunctionInput as ListDurableExecutionsByFunctionInput,
     ListDurableExecutionsByFunctionInputDict as ListDurableExecutionsByFunctionInputDict,
     ListDurableExecutionsByFunctionOutput as ListDurableExecutionsByFunctionOutput,
@@ -540,6 +552,11 @@ from ._private.models_1 import (
     StopDurableExecutionInput as StopDurableExecutionInput,
     StopDurableExecutionInputDict as StopDurableExecutionInputDict,
     StopDurableExecutionOutput as StopDurableExecutionOutput,
+    StopDurableExecutionsByFunctionDetails as StopDurableExecutionsByFunctionDetails,
+    StopDurableExecutionsByFunctionInput as StopDurableExecutionsByFunctionInput,
+    StopDurableExecutionsByFunctionInputDict as StopDurableExecutionsByFunctionInputDict,
+    StopDurableExecutionsByFunctionOutput as StopDurableExecutionsByFunctionOutput,
+    StopDurableExecutionsByFunctionStatusFilter as StopDurableExecutionsByFunctionStatusFilter,
     SubnetIPAddressLimitReachedException as SubnetIPAddressLimitReachedException,
     SystemLogLevel as SystemLogLevel,
     TagResourceInput as TagResourceInput,
@@ -619,6 +636,7 @@ __all__ = [
     "AmazonManagedKafkaEventSourceConfig",
     "ApplicationLogLevel",
     "Architecture",
+    "CANCEL_DURABLE_EXECUTION_JOB",
     "CHECKPOINT_DURABLE_EXECUTION",
     "CREATE_ALIAS",
     "CREATE_CAPACITY_PROVIDER",
@@ -634,6 +652,8 @@ __all__ = [
     "CallbackSucceededDetails",
     "CallbackTimedOutDetails",
     "CallbackTimeoutException",
+    "CancelDurableExecutionJobInput",
+    "CancelDurableExecutionJobOutput",
     "CapacityProvider",
     "CapacityProviderConfig",
     "CapacityProviderLimitExceededException",
@@ -733,6 +753,9 @@ __all__ = [
     "DocumentDBEventSourceConfig",
     "DurableConfig",
     "DurableExecutionAlreadyStartedException",
+    "DurableExecutionJob",
+    "DurableExecutionJobStatus",
+    "DurableExecutionJobType",
     "EC2AccessDeniedException",
     "EC2ThrottledException",
     "EC2UnexpectedException",
@@ -796,6 +819,7 @@ __all__ = [
     "GET_CODE_SIGNING_CONFIG",
     "GET_DURABLE_EXECUTION",
     "GET_DURABLE_EXECUTION_HISTORY",
+    "GET_DURABLE_EXECUTION_JOB",
     "GET_DURABLE_EXECUTION_STATE",
     "GET_EVENT_SOURCE_MAPPING",
     "GET_FUNCTION",
@@ -825,6 +849,8 @@ __all__ = [
     "GetDurableExecutionHistoryInput",
     "GetDurableExecutionHistoryOutput",
     "GetDurableExecutionInput",
+    "GetDurableExecutionJobInput",
+    "GetDurableExecutionJobOutput",
     "GetDurableExecutionOutput",
     "GetDurableExecutionStateInput",
     "GetDurableExecutionStateOutput",
@@ -905,6 +931,7 @@ __all__ = [
     "LIST_CAPACITY_PROVIDERS",
     "LIST_CODE_SIGNING_CONFIGS",
     "LIST_DURABLE_EXECUTIONS_BY_FUNCTION",
+    "LIST_DURABLE_EXECUTION_JOBS",
     "LIST_EVENT_SOURCE_MAPPINGS",
     "LIST_FUNCTIONS",
     "LIST_FUNCTIONS_BY_CODE_SIGNING_CONFIG",
@@ -934,6 +961,8 @@ __all__ = [
     "ListCapacityProvidersOutput",
     "ListCodeSigningConfigsInput",
     "ListCodeSigningConfigsOutput",
+    "ListDurableExecutionJobsInput",
+    "ListDurableExecutionJobsOutput",
     "ListDurableExecutionsByFunctionInput",
     "ListDurableExecutionsByFunctionOutput",
     "ListEventSourceMappingsInput",
@@ -1047,6 +1076,7 @@ __all__ = [
     "SEND_DURABLE_EXECUTION_CALLBACK_HEARTBEAT",
     "SEND_DURABLE_EXECUTION_CALLBACK_SUCCESS",
     "STOP_DURABLE_EXECUTION",
+    "STOP_DURABLE_EXECUTIONS_BY_FUNCTION",
     "ScalingConfig",
     "SchemaRegistryEventRecordFormat",
     "SelfManagedEventSource",
@@ -1080,6 +1110,10 @@ __all__ = [
     "StepSucceededDetails",
     "StopDurableExecutionInput",
     "StopDurableExecutionOutput",
+    "StopDurableExecutionsByFunctionDetails",
+    "StopDurableExecutionsByFunctionInput",
+    "StopDurableExecutionsByFunctionOutput",
+    "StopDurableExecutionsByFunctionStatusFilter",
     "SubnetIPAddressLimitReachedException",
     "SystemLogLevel",
     "TAG_RESOURCE",
@@ -1154,6 +1188,9 @@ ADD_LAYER_VERSION_PERMISSION: APIOperation[
     AddLayerVersionPermissionInput, AddLayerVersionPermissionOutput
 ]
 ADD_PERMISSION: APIOperation[AddPermissionInput, AddPermissionOutput]
+CANCEL_DURABLE_EXECUTION_JOB: APIOperation[
+    CancelDurableExecutionJobInput, CancelDurableExecutionJobOutput
+]
 CHECKPOINT_DURABLE_EXECUTION: APIOperation[
     CheckpointDurableExecutionInput, CheckpointDurableExecutionOutput
 ]
@@ -1216,6 +1253,9 @@ GET_DURABLE_EXECUTION: APIOperation[GetDurableExecutionInput, GetDurableExecutio
 GET_DURABLE_EXECUTION_HISTORY: APIOperation[
     GetDurableExecutionHistoryInput, GetDurableExecutionHistoryOutput
 ]
+GET_DURABLE_EXECUTION_JOB: APIOperation[
+    GetDurableExecutionJobInput, GetDurableExecutionJobOutput
+]
 GET_DURABLE_EXECUTION_STATE: APIOperation[
     GetDurableExecutionStateInput, GetDurableExecutionStateOutput
 ]
@@ -1271,6 +1311,9 @@ LIST_CAPACITY_PROVIDERS: APIOperation[
 ]
 LIST_CODE_SIGNING_CONFIGS: APIOperation[
     ListCodeSigningConfigsInput, ListCodeSigningConfigsOutput
+]
+LIST_DURABLE_EXECUTION_JOBS: APIOperation[
+    ListDurableExecutionJobsInput, ListDurableExecutionJobsOutput
 ]
 LIST_DURABLE_EXECUTIONS_BY_FUNCTION: APIOperation[
     ListDurableExecutionsByFunctionInput, ListDurableExecutionsByFunctionOutput
@@ -1347,6 +1390,9 @@ SEND_DURABLE_EXECUTION_CALLBACK_SUCCESS: APIOperation[
 ]
 STOP_DURABLE_EXECUTION: APIOperation[
     StopDurableExecutionInput, StopDurableExecutionOutput
+]
+STOP_DURABLE_EXECUTIONS_BY_FUNCTION: APIOperation[
+    StopDurableExecutionsByFunctionInput, StopDurableExecutionsByFunctionOutput
 ]
 TAG_RESOURCE: APIOperation[TagResourceInput, TagResourceOutput]
 UNTAG_RESOURCE: APIOperation[UntagResourceInput, UntagResourceOutput]
