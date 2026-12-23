@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "9127277eefe893c8a90a98df07fa5c677c5ca4b2563ca3cd7da504e9a8f0a2a1",
-    "pyproject.toml": "bc84e0412e3521d6ef1428cd704f8c4d575578fc4cb3d3155b1e8aae80e6ebf9",
+    "pyproject.toml": "e85a207d50675cfd239786b4ac74713e486598218b77552f33749b092e42fe30",
     "src/aws_sdk_elastic_load_balancing_v2/__init__.py": "39b24c3e65a3489dd47a126dff54a61a3b207b325d1cc87a80def45bffae6a9d",
     "src/aws_sdk_elastic_load_balancing_v2/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_elastic_load_balancing_v2/_private/endpoints.py": "72586e936b06c8e1886bef076fac2588c2bcf930060844dac01544f7612b8d74",

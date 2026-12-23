@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "4bf02c80a1d12b59216b6994575f5c930928ab019d009263b590f6e91039d797",
-    "pyproject.toml": "0537896da2f3eea4c06493e2ee03a03f0d6f575eabbaa90b1797f3b10a9c9b33",
+    "pyproject.toml": "d0f0ae350f7a21ebe87f7ce0682265377e2b7bc7693999f6ca84b9989aedbb79",
     "src/aws_sdk_lakeformation/__init__.py": "d4339d5b62ff0bd6f49a935b3e29e7824696ac916dc23849a8b0f2b30a3ec054",
     "src/aws_sdk_lakeformation/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_lakeformation/_private/endpoints.py": "a68737ef5a6f18890b9f0cc964f5095098beb67d8d2c24952de24a0bcf00c974",

@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "961ef33012e6c942a69e966e4f6fe76c272dd2370744921075d92d144f3604b6",
-    "pyproject.toml": "70cd7e9b78c999847cd59e7709822b84c0dc92b5cdabe4567274833f01c6c4ed",
+    "pyproject.toml": "1d6b9ab3480ec3961f67371225255145dce31deca62a020f37d5e1ed11471040",
     "src/aws_sdk_polly/__init__.py": "9c3ba69e3baca7c6190c6142bcd850f2fd4687d78aaac8ddbd2e3d48cd8d87e5",
     "src/aws_sdk_polly/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_polly/_private/endpoints.py": "eba7e57f5e2fa1c76f482ede75e901b8e7cb6e2a19bfcf325905390ac577d906",

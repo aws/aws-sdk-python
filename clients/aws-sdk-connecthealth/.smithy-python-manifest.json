@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "d10bf4b0fa0f28346c3fbc82ee001f865b13303f0cdcaf17532bde3280cfaf05",
-    "pyproject.toml": "8d60ca29d376f33c2f5057fed68676f99d5126fa6813203ff5ddf0499ae4d883",
+    "pyproject.toml": "cae5b632cbaf721c9a494efcf4ca5a9d23930208294b4ba4108ba0ba1d2b0ce2",
     "src/aws_sdk_connecthealth/__init__.py": "020f228c599514024e1b4056cc027e25d3ecacf9dfd2b47daf44ca9c5dc407bd",
     "src/aws_sdk_connecthealth/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_connecthealth/_private/endpoints.py": "d22153a3d2de720f6ab84c60f4799a9ae81f38778b4c783bbcb903b16ed8be70",

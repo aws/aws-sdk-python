@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "142dd365472648a1bbdff5bfef811e91f7e217fdeb6db936ca2697195141fe09",
-    "pyproject.toml": "f5ea14619b5add52385ba2f1315855783ce29b3c4f62ae30a6c23d571bce6596",
+    "pyproject.toml": "b43e616df8b0ad6b3c6d51da016007160a88eff96d99d28e99c4c4a381bd3242",
     "src/aws_sdk_athena/__init__.py": "7a9e37d2c5de5b58a54c6242a8e554cc123f71c77900eb0446cf0b7242960fad",
     "src/aws_sdk_athena/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_athena/_private/endpoints.py": "8716abe26ebfb22472eb7c005d7266bfd0bbdb45feabf0f3ab686d6fef30fc58",

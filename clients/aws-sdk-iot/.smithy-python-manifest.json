@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "b946b6a4dd886ed967c2f6f76e80c69d096a827faae76392e64cfaefb68bc315",
-    "pyproject.toml": "8feb8dab2ff68e97950d58a7595cab872f9062d5c23ec703afc450d1e35216a7",
+    "pyproject.toml": "d0a6635254df6556f22419d27d225b53ebdd81a33fa9071f3f2861eb67db3cfd",
     "src/aws_sdk_iot/__init__.py": "b1bc31496dd433f6a527dcb6b9c75bf15dc1357a7795a692b34f1219b82eca30",
     "src/aws_sdk_iot/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_iot/_private/endpoints.py": "474d5e4316272e5a28713dddc08cbe58a1b0bd2c848a2b79e6b2216551eb41aa",

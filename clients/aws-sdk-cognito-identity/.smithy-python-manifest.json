@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "3380a19587f76c4bc6fbbe41c4094005993e2b3b474ce7c8c3a5193fb9cd29ea",
-    "pyproject.toml": "c0b98b2aff6b3075803840f965a9f8d9fc4433f1bdc14bfb1750dd9afb79817c",
+    "pyproject.toml": "92e33de42b23641841398af527b61ccf73f8f622bf191be53947cac8a7359f7b",
     "src/aws_sdk_cognito_identity/__init__.py": "a597b34c983c80c7ac0caa6996b3540ca8ab23ccbd32d720f4405888672d8c6a",
     "src/aws_sdk_cognito_identity/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_cognito_identity/_private/endpoints.py": "3952d67cd9c24a10866aa2dce92bb578d49dbce25d1e0c4ec6affdbd52f2b464",

@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "9c1c107c1591f169edefff77689cc6c46319e9e85b0ed0afda10493ba875823d",
-    "pyproject.toml": "79204a71a03cb4bc9a3c964b14477954ee12da0551992bc3799d00a1027e4e38",
+    "pyproject.toml": "246d09927cab703cb88d76b15bfb6617be3d74a398a0c42cb5e13b3ecd26159d",
     "src/aws_sdk_dynamodb/__init__.py": "5026a2d979c7e902801a51269cef5897ff69c145b040e5be4aad8b5d7a7ccae2",
     "src/aws_sdk_dynamodb/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_dynamodb/_private/endpoints.py": "b7783a59e365543b75790a471256745ed2d6be0c2b7966de988e77b7edc8df5e",

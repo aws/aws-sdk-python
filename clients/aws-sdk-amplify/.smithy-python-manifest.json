@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "06adc53400ccfa3186e8df61de5a5a10c84c56910507207b8daf1fb9aa11543c",
-    "pyproject.toml": "5fe0a2edbd052136ee492cdcdbb6b257d930f34f0f3f845d6b2fb742a9775d43",
+    "pyproject.toml": "3ee7fc56bb28ab108d527cbc3ac3b50e33add458bf2787a067e86d539af5c860",
     "src/aws_sdk_amplify/__init__.py": "a4d8b45ff61ca3517a5147c4cb5eddcb89f45adf822ff4a9b3c4a58a96f38a1b",
     "src/aws_sdk_amplify/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_amplify/_private/endpoints.py": "d06ad92c83dacd59fc608743765ba6a386184dddfd2c3a8e4d59d4a5c5f561a4",

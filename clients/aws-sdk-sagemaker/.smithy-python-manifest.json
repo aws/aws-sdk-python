@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "408a4e960d035724c6a06e89c9ed99e7d1f856592204bb0903bba5010781fb47",
-    "pyproject.toml": "e8e3c4e66e32de8621f55f92ba21ea34189927eded396a6ccb133b9479b5a8e8",
+    "pyproject.toml": "7fab42f2c74f17808b309b5e27431d8ff38a09dae0959d00cfa89c21c47990c4",
     "src/aws_sdk_sagemaker/__init__.py": "448ccd3e4a5c15e5c0f03ec7942d1952983a890ce80b3fcf2d442c45e743def3",
     "src/aws_sdk_sagemaker/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_sagemaker/_private/endpoints.py": "0befbde0cea0f8edaa81d24c3e61b78d79c016047f5c443c1f915f630c84923b",
