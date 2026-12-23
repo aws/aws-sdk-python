@@ -10,9 +10,11 @@ from aws_credentials_sts._assume_role import (
     ProfileSource,
     _account_id_from_arn,
     is_assume_role_profile,
+    plan_feature_ids,
     plan_profile,
     resolve_sts_region,
 )
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity.chain import StandardProvider
@@ -253,3 +255,60 @@ def test_sso_source_profile_with_role_arn_assumes_role_first(
     assert plan.source.source == ProfileSource(  # type: ignore[union-attr]
         profile_name="sso", slot=StandardProvider.PROFILE_SSO_SESSION
     )
+
+
+STATIC = {"aws_access_key_id": "akid", "aws_secret_access_key": "secret"}
+SSO = {"sso_session": "corp", "sso_account_id": "123456789012", "sso_role_name": "Dev"}
+
+
+@pytest.mark.parametrize(
+    ("profiles", "expected"),
+    [
+        pytest.param(
+            {"dev": {"role_arn": ROLE_ARN, "source_profile": "base"}, "base": STATIC},
+            "oni",
+            id="static-source-profile",
+        ),
+        pytest.param(
+            {"dev": {"role_arn": ROLE_ARN, "source_profile": "dev", **STATIC}},
+            "oni",
+            id="self-referencing-profile",
+        ),
+        pytest.param(
+            {"dev": {"role_arn": ROLE_ARN, "source_profile": "base"}, "base": SSO},
+            "orsi",
+            id="sso-source-profile",
+        ),
+        pytest.param(
+            {"dev": {"role_arn": ROLE_ARN, "credential_source": "Environment"}},
+            "pgi",
+            id="environment-credential-source",
+        ),
+        pytest.param(
+            {"dev": {"role_arn": ROLE_ARN, "credential_source": "EcsContainer"}},
+            "pzi",
+            id="container-credential-source",
+        ),
+        pytest.param(
+            {"dev": {"role_arn": ROLE_ARN, "credential_source": "Ec2InstanceMetadata"}},
+            "p0i",
+            id="imds-credential-source",
+        ),
+        pytest.param(
+            {
+                "dev": {"role_arn": ROLE_ARN, "source_profile": "base"},
+                "base": {"role_arn": ROLE_ARN, "credential_source": "Environment"},
+            },
+            "opgi",
+            id="role-chain",
+        ),
+    ],
+)
+def test_plan_feature_ids(
+    merged_config: Callable[..., MergedConfig],
+    profiles: Mapping[str, Mapping[str, str]],
+    expected: str,
+) -> None:
+    feature_ids = plan_feature_ids(plan_profile(merged_config(profiles), "dev"))
+
+    assert feature_ids == tuple(AwsFeatureId(value) for value in expected)

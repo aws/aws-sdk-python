@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 from aws_credentials_sts.providers import ProfileAssumeRoleProvider
 from aws_credentials_sts.resolvers import ProfileAssumeRoleCredentialsResolver
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.file_parser import Section, StandardizedOutput
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity
@@ -117,3 +118,8 @@ def test_registers_terminal_resolver_for_role_arn(
     assert setup.terminal
     assert len(setup.resolvers) == 1
     assert isinstance(setup.resolvers[0].resolver, ProfileAssumeRoleCredentialsResolver)
+    assert setup.resolvers[0].feature_ids == (
+        AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE,
+        AwsFeatureId.CREDENTIALS_PROFILE,
+        AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE,
+    )

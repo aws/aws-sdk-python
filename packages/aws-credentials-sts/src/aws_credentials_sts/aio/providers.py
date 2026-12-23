@@ -23,6 +23,9 @@ from .resolvers import (
 class AsyncProfileAssumeRoleProvider:
     """Adds an STS AssumeRole resolver to the async credential chain."""
 
+    feature_ids: tuple[AwsFeatureId, ...] = ()
+    """The features recorded for the resolver, set by ``setup`` from the resolver."""
+
     @property
     def name(self) -> str:
         """Return the canonical provider name."""
@@ -44,14 +47,14 @@ class AsyncProfileAssumeRoleProvider:
         if profile_name is None or config_file is None:
             return
         if is_assume_role_profile(config_file, profile_name):
-            setup.add_terminal_resolver(
-                AsyncProfileAssumeRoleCredentialsResolver(
-                    profile_name=profile_name,
-                    config_file=config_file,
-                    region_override=setup.region_override,
-                    http_client=setup.http_client,
-                )
+            resolver = AsyncProfileAssumeRoleCredentialsResolver(
+                profile_name=profile_name,
+                config_file=config_file,
+                region_override=setup.region_override,
+                http_client=setup.http_client,
             )
+            self.feature_ids = resolver.feature_ids
+            setup.add_terminal_resolver(resolver)
 
 
 class AsyncWebIdentityTokenEnvProvider:

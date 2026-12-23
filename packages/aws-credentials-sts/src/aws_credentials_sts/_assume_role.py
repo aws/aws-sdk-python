@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from importlib import metadata
 from typing import TYPE_CHECKING, Any, cast
 
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import StandardProvider
@@ -40,6 +41,16 @@ _CREDENTIAL_SOURCE_SLOTS = {
     "Environment": StandardProvider.ENVIRONMENT,
     "EcsContainer": StandardProvider.ECS_CONTAINER,
     "Ec2InstanceMetadata": StandardProvider.EC2_INSTANCE_METADATA,
+}
+
+_SOURCE_FEATURE_IDS: dict[StandardProvider, tuple[AwsFeatureId, ...]] = {
+    StandardProvider.ENVIRONMENT: (AwsFeatureId.CREDENTIALS_ENV_VARS,),
+    StandardProvider.ECS_CONTAINER: (AwsFeatureId.CREDENTIALS_HTTP,),
+    StandardProvider.EC2_INSTANCE_METADATA: (AwsFeatureId.CREDENTIALS_IMDS,),
+    StandardProvider.PROFILE_SSO_SESSION: (
+        AwsFeatureId.CREDENTIALS_PROFILE_SSO,
+        AwsFeatureId.CREDENTIALS_SSO,
+    ),
 }
 
 
@@ -131,6 +142,11 @@ def validate_profile(config_file: MergedConfig, profile_name: str) -> None:
 def plan_profile(config_file: MergedConfig, profile_name: str) -> AssumeRolePlan:
     """Walk a profile's role chain into a plan, validating every step."""
     return _plan_assume_role(config_file, profile_name, (profile_name,))
+
+
+def plan_feature_ids(plan: AssumeRolePlan) -> tuple[AwsFeatureId, ...]:
+    """Return the features recorded for credentials from a profile's role chain."""
+    return tuple(dict.fromkeys(_plan_feature_ids(plan)))
 
 
 def find_provider(group: str, slot: StandardProvider) -> Any | None:
@@ -237,6 +253,31 @@ def identity_from_response(response: AssumeRoleOutput) -> AWSCredentialsIdentity
         expiration=credentials.expiration,
         account_id=_account_id_from_arn(assumed_role_arn),
     )
+
+
+def _plan_feature_ids(plan: AssumeRolePlan) -> list[AwsFeatureId]:
+    match plan.source:
+        case StaticSource():
+            source = [
+                AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE,
+                AwsFeatureId.CREDENTIALS_PROFILE,
+            ]
+        case ProfileSource(slot=slot):
+            source = [
+                AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE,
+                *_SOURCE_FEATURE_IDS[slot],
+            ]
+        case CredentialSource(slot=slot):
+            source = [
+                AwsFeatureId.CREDENTIALS_PROFILE_NAMED_PROVIDER,
+                *_SOURCE_FEATURE_IDS[slot],
+            ]
+        case AssumeRolePlan():
+            source = [
+                AwsFeatureId.CREDENTIALS_PROFILE_SOURCE_PROFILE,
+                *_plan_feature_ids(plan.source),
+            ]
+    return [*source, AwsFeatureId.CREDENTIALS_STS_ASSUME_ROLE]
 
 
 def _plan_assume_role(

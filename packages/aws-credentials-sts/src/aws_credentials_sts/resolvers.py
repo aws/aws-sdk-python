@@ -10,6 +10,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config import AwsConfigOverrides
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import (
@@ -37,6 +38,7 @@ from ._assume_role import (
     find_provider,
     first_resolver,
     identity_from_response,
+    plan_feature_ids,
     plan_profile,
     profile_mfa,
     require_provider,
@@ -173,9 +175,15 @@ class ProfileAssumeRoleCredentialsResolver(
             profile_name=profile_name,
             error=AssumeRoleConfigurationError,
         )
+        self._plan = plan_profile(config_file, profile_name)
         self._http_client = http_client
         self._delegate: AssumeRoleCredentialsResolver | None = None
         self._setup_lock = threading.Lock()
+
+    @property
+    def feature_ids(self) -> tuple[AwsFeatureId, ...]:
+        """The features the credential chain records for this resolver's credentials."""
+        return plan_feature_ids(self._plan)
 
     def get_identity(
         self,
@@ -190,9 +198,7 @@ class ProfileAssumeRoleCredentialsResolver(
         return self._delegate.get_identity(properties=properties)
 
     def _create_delegate(self) -> AssumeRoleCredentialsResolver:
-        return self._build_assume_role(
-            plan_profile(self._config_file, self._profile_name)
-        )
+        return self._build_assume_role(self._plan)
 
     def _find_provider(self, slot: StandardProvider) -> ChainIdentityProvider | None:
         return find_provider(_CHAIN_PROVIDER_ENTRY_POINT_GROUP, slot)
