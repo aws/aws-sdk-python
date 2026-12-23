@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import threading
 import time
+from collections.abc import Mapping
 from contextlib import suppress
 from inspect import isawaitable
 from typing import Any
@@ -82,8 +83,13 @@ class IMDSClient:
             http_client=self._http_client, config=self._config
         )
 
-    def get(self, *, path: str) -> str:
-        """Fetch the instance metadata at ``path``."""
+    def get(self, *, path: str, headers: Mapping[str, str] | None = None) -> str:
+        """Fetch the instance metadata at ``path``.
+
+        :param path: The metadata path to read.
+        :param headers: Headers to send in addition to the User-Agent and session
+            token headers.
+        """
         return run_program(
             get_metadata(
                 send=lambda request, config: self._http_client.send(
@@ -95,6 +101,7 @@ class IMDSClient:
                 invalidate_token=self._token_cache._invalidate,
                 config=self._config,
                 path=path,
+                headers=headers,
             )
         )
 

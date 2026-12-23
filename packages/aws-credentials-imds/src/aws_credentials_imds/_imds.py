@@ -6,7 +6,7 @@ import functools
 import json
 import math
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from types import MappingProxyType
@@ -30,6 +30,12 @@ from smithy_http.interfaces import HTTPRequestConfiguration
 _TOKEN_PATH = "/latest/api/token"  # noqa: S105
 _TOKEN_TTL_HEADER = "x-aws-ec2-metadata-token-ttl-seconds"  # noqa: S105
 _METADATA_PATH_BASE = "/latest/meta-data/iam/security-credentials/"
+# Asks IMDS to add AccountId to the credentials document. Sent only on the
+# credentials GET, never on the token PUT or the profile name lookup. IMDS that
+# doesn't support it ignores the header and returns the standard document.
+_EXTENDED_CREDENTIALS_HEADERS: Mapping[str, str] = MappingProxyType(
+    {"X-amzn-extended": "1"}
+)
 
 _DISABLED_ENV = "AWS_EC2_METADATA_DISABLED"
 _DISABLED_PROFILE = "disable_ec2_metadata"
@@ -263,17 +269,19 @@ def fetch_metadata(
     config: IMDSConfig,
     token: str,
     path: str,
+    headers: Mapping[str, str] | None = None,
 ) -> Program[str]:
     """Read one metadata path with an IMDSv2 session token."""
+    fields = [
+        _user_agent_field(),
+        Field(name="x-aws-ec2-metadata-token", values=[token]),
+    ]
+    for name, value in (headers or {}).items():
+        fields.append(Field(name=name, values=[value]))
     request = HTTPRequest(
         method="GET",
         destination=_endpoint_path(config.endpoint_uri, path),
-        fields=Fields(
-            [
-                _user_agent_field(),
-                Field(name="x-aws-ec2-metadata-token", values=[token]),
-            ]
-        ),
+        fields=Fields(fields),
     )
     status, _, body = yield from _exchange(send, read_body, request, config)
     if status != 200:
@@ -298,8 +306,12 @@ def get_metadata(
     invalidate_token: Callable[[Any], Any],
     config: IMDSConfig,
     path: str,
+    headers: Mapping[str, str] | None = None,
 ) -> Program[str]:
     """Read one metadata path, retrying the token fetch and read as one unit.
+
+    ``headers`` are sent on every attempt, in addition to the User-Agent and
+    session token headers.
 
     Retries follow ``config.retry_strategy``. A failed request is safe to retry
     except a token request answered with 400 or 403 and a metadata request answered
@@ -318,6 +330,7 @@ def get_metadata(
                 config=config,
                 token=token.value,
                 path=path,
+                headers=headers,
             )
         except _IMDSRequestError as error:
             if not error.is_retry_safe:
@@ -345,11 +358,13 @@ def get_metadata(
 
 def resolve_credentials(
     *,
-    get: Callable[[str], Any],
+    get: Callable[[str, Mapping[str, str] | None], Any],
     instance_profile_name: str | None,
     discovered_profile_name: str | None = None,
 ) -> Program[tuple[str | None, AWSCredentialsIdentity]]:
     """Resolve credentials, reusing the discovered name to skip the role lookup.
+
+    ``get`` reads a metadata path, sending the given extra headers, if any.
 
     A 404 means the profile was likely replaced, so the name is looked up again.
     """
@@ -363,15 +378,17 @@ def resolve_credentials(
         except _IMDSRequestError as error:
             if error.status != 404:
                 raise
-    profile: str = (yield lambda: get(_METADATA_PATH_BASE)).strip()
+    profile: str = (yield lambda: get(_METADATA_PATH_BASE, None)).strip()
     identity = yield from _fetch_identity(get, profile)
     return profile, identity
 
 
 def _fetch_identity(
-    get: Callable[[str], Any], profile: str
+    get: Callable[[str, Mapping[str, str] | None], Any], profile: str
 ) -> Program[AWSCredentialsIdentity]:
-    document: str = yield lambda: get(f"{_METADATA_PATH_BASE}{profile}")
+    document: str = yield lambda: get(
+        f"{_METADATA_PATH_BASE}{profile}", _EXTENDED_CREDENTIALS_HEADERS
+    )
     return _parse_identity(json.loads(document))
 
 

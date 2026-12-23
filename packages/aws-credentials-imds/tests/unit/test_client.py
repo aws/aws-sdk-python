@@ -696,3 +696,45 @@ def test_request_error_flags_timeouts(error: Exception, expected: bool) -> None:
 
     request_error = exc.value.__cause__
     assert getattr(request_error, "is_timeout_error") is expected
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "expected"),
+    [
+        # Omitting headers, as existing callers do, sends only the standard ones.
+        ({}, ["user-agent", "x-aws-ec2-metadata-token"]),
+        (
+            {"headers": {"X-amzn-extended": "1"}},
+            ["user-agent", "x-amzn-extended", "x-aws-ec2-metadata-token"],
+        ),
+    ],
+    ids=["default", "extra_headers"],
+)
+def test_get_sends_extra_headers(kwargs: dict[str, Any], expected: list[str]) -> None:
+    http_client = Mock()
+    http_client.send.side_effect = [_token(), _response(200, b"metadata")]
+    client = IMDSClient(http_client, IMDSConfig())
+
+    client.get(path="/test-path", **kwargs)
+
+    token_put, metadata_get = _requests(http_client)
+    assert "X-amzn-extended" not in token_put.fields
+    assert sorted(field.name.lower() for field in metadata_get.fields) == expected
+
+
+def test_get_sends_extra_headers_on_every_attempt() -> None:
+    http_client = Mock()
+    http_client.send.side_effect = [
+        _token(),
+        _response(500),
+        _response(200, b"metadata"),
+    ]
+    client = IMDSClient(http_client, IMDSConfig(max_attempts=3))
+
+    with patch("aws_credentials_imds.client.time.sleep"):
+        client.get(path="/test-path", headers={"X-amzn-extended": "1"})
+
+    metadata_gets = [r for r in _requests(http_client) if r.method == "GET"]
+    assert len(metadata_gets) == 2
+    for request in metadata_gets:
+        assert request.fields["X-amzn-extended"].values == ["1"]
