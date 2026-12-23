@@ -357,7 +357,15 @@ def test_profile_region_used_without_override(
     merged_config: Callable[..., MergedConfig], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.delenv("AWS_REGION")
-    config_file = merged_config({"dev": {"role_arn": ROLE_ARN, "region": "eu-west-1"}})
+    config_file = merged_config(
+        {
+            "dev": {
+                "role_arn": ROLE_ARN,
+                "credential_source": "Environment",
+                "region": "eu-west-1",
+            }
+        }
+    )
 
     resolver = ProfileAssumeRoleCredentialsResolver(
         profile_name="dev", config_file=config_file
@@ -678,14 +686,12 @@ def test_missing_source_profile_raises(
     config_file = merged_config(
         {"role": {"role_arn": ROLE_ARN, "source_profile": "ghost"}}
     )
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="role", config_file=config_file
-    )
-
     with pytest.raises(
         AssumeRoleConfigurationError, match="Source profile 'ghost' does not exist"
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="role", config_file=config_file
+        )
 
 
 def test_source_profile_without_credentials_or_role_raises(
@@ -697,14 +703,12 @@ def test_source_profile_without_credentials_or_role_raises(
             "base": {"region": "us-east-1"},
         }
     )
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="role", config_file=config_file
-    )
-
     with pytest.raises(
         match="Source profile 'base' has no supported credential source",
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="role", config_file=config_file
+        )
 
 
 def test_circular_source_profile_raises(
@@ -716,12 +720,8 @@ def test_circular_source_profile_raises(
             "b": {"role_arn": SOURCE_ROLE_ARN, "source_profile": "a"},
         }
     )
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="a", config_file=config_file
-    )
-
     with pytest.raises(AssumeRoleConfigurationError, match="Circular"):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(profile_name="a", config_file=config_file)
 
 
 def test_circular_source_profile_with_static_credentials_raises(
@@ -738,14 +738,10 @@ def test_circular_source_profile_with_static_credentials_raises(
             "b": {"role_arn": SOURCE_ROLE_ARN, "source_profile": "a"},
         }
     )
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="a", config_file=config_file
-    )
-
     with pytest.raises(
         match="Circular source_profile reference: a -> b -> a",
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(profile_name="a", config_file=config_file)
 
 
 def test_self_referencing_profile_requires_static_credentials(
@@ -755,14 +751,12 @@ def test_self_referencing_profile_requires_static_credentials(
     config_file = merged_config(
         {"role": {"role_arn": ROLE_ARN, "source_profile": "role"}}
     )
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="role", config_file=config_file
-    )
-
     with pytest.raises(
         match="Self-referencing profile 'role' must contain complete static credentials",
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="role", config_file=config_file
+        )
 
 
 def test_self_referencing_profile_with_static_credentials(
@@ -791,14 +785,12 @@ def test_missing_role_arn_raises(
     merged_config: Callable[..., MergedConfig],
 ) -> None:
     config_file = merged_config({"role": {"source_profile": "base"}})
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="role", config_file=config_file
-    )
-
     with pytest.raises(
         AssumeRoleConfigurationError, match="Profile 'role' does not define role_arn"
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="role", config_file=config_file
+        )
 
 
 def test_both_source_and_credential_source_raises(
@@ -813,28 +805,24 @@ def test_both_source_and_credential_source_raises(
             }
         }
     )
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="role", config_file=config_file
-    )
-
     with pytest.raises(
         match="Profile 'role' cannot define both 'source_profile' and 'credential_source'",
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="role", config_file=config_file
+        )
 
 
 def test_neither_source_nor_credential_source_raises(
     merged_config: Callable[..., MergedConfig],
 ) -> None:
     config_file = merged_config({"role": {"role_arn": ROLE_ARN}})
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="role", config_file=config_file
-    )
-
     with pytest.raises(
         match="Profile 'role' must define either 'source_profile' or 'credential_source'",
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="role", config_file=config_file
+        )
 
 
 def test_partial_static_credentials_raise(
@@ -846,14 +834,12 @@ def test_partial_static_credentials_raise(
             "base": {"aws_access_key_id": "akid"},
         }
     )
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="role", config_file=config_file
-    )
-
     with pytest.raises(
         match="Profile 'base' contains partial credentials",
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="role", config_file=config_file
+        )
 
 
 def test_unsupported_credential_source_raises(
@@ -862,14 +848,12 @@ def test_unsupported_credential_source_raises(
     config_file = merged_config(
         {"role": {"role_arn": ROLE_ARN, "credential_source": "ProfileSso"}}
     )
-    resolver = ProfileAssumeRoleCredentialsResolver(
-        profile_name="role", config_file=config_file
-    )
-
     with pytest.raises(
         match="Unsupported 'credential_source': 'ProfileSso'",
     ):
-        resolver._create_delegate()
+        ProfileAssumeRoleCredentialsResolver(
+            profile_name="role", config_file=config_file
+        )
 
 
 @pytest.mark.parametrize(

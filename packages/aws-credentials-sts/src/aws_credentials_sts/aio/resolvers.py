@@ -18,6 +18,7 @@ from smithy_aws_core.aio.identity.chain.provider import (
     AsyncChainIdentityProvider,
     AsyncChainSetup,
 )
+from smithy_aws_core.business_metrics import AwsFeatureId
 from smithy_aws_core.config.merged_config import MergedConfig
 from smithy_aws_core.identity import AWSCredentialsIdentity, AWSIdentityProperties
 from smithy_aws_core.identity.chain import StandardProvider
@@ -39,6 +40,7 @@ from .._assume_role import (
     find_provider,
     first_resolver,
     identity_from_response,
+    plan_feature_ids,
     plan_profile,
     profile_mfa,
     require_provider,
@@ -171,9 +173,15 @@ class AsyncProfileAssumeRoleCredentialsResolver(
             profile_name=profile_name,
             error=AssumeRoleConfigurationError,
         )
+        self._plan = plan_profile(config_file, profile_name)
         self._http_client = http_client
         self._delegate: AsyncAssumeRoleCredentialsResolver | None = None
         self._setup_lock = asyncio.Lock()
+
+    @property
+    def feature_ids(self) -> tuple[AwsFeatureId, ...]:
+        """The features the credential chain records for this resolver's credentials."""
+        return plan_feature_ids(self._plan)
 
     async def get_identity(
         self,
@@ -188,9 +196,7 @@ class AsyncProfileAssumeRoleCredentialsResolver(
         return await self._delegate.get_identity(properties=properties)
 
     async def _create_delegate(self) -> AsyncAssumeRoleCredentialsResolver:
-        return await self._build_assume_role(
-            plan_profile(self._config_file, self._profile_name)
-        )
+        return await self._build_assume_role(self._plan)
 
     def _find_provider(
         self, slot: StandardProvider

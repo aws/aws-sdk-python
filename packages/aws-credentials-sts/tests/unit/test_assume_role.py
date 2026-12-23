@@ -10,8 +10,8 @@ from aws_credentials_sts._assume_role import (
     ProfileSource,
     _account_id_from_arn,
     is_assume_role_profile,
+    plan_feature_ids,
     plan_profile,
-    profile_feature_ids,
     resolve_sts_region,
 )
 from smithy_aws_core.business_metrics import AwsFeatureId
@@ -302,18 +302,13 @@ SSO = {"sso_session": "corp", "sso_account_id": "123456789012", "sso_role_name":
             "opgi",
             id="role-chain",
         ),
-        pytest.param(
-            {"dev": {"role_arn": ROLE_ARN, "source_profile": "missing"}},
-            "",
-            id="invalid-profile",
-        ),
     ],
 )
-def test_profile_feature_ids(
+def test_plan_feature_ids(
     merged_config: Callable[..., MergedConfig],
     profiles: Mapping[str, Mapping[str, str]],
     expected: str,
 ) -> None:
-    feature_ids = profile_feature_ids(merged_config(profiles), "dev")
+    feature_ids = plan_feature_ids(plan_profile(merged_config(profiles), "dev"))
 
     assert feature_ids == tuple(AwsFeatureId(value) for value in expected)

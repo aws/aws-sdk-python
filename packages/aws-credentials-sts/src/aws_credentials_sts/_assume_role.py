@@ -144,17 +144,8 @@ def plan_profile(config_file: MergedConfig, profile_name: str) -> AssumeRolePlan
     return _plan_assume_role(config_file, profile_name, (profile_name,))
 
 
-def profile_feature_ids(
-    config_file: MergedConfig, profile_name: str
-) -> tuple[AwsFeatureId, ...]:
-    """Return the features recorded for credentials from a profile's role chain.
-
-    A profile that can't be planned records none, since its resolver fails.
-    """
-    try:
-        plan = plan_profile(config_file, profile_name)
-    except AssumeRoleConfigurationError:
-        return ()
+def plan_feature_ids(plan: AssumeRolePlan) -> tuple[AwsFeatureId, ...]:
+    """Return the features recorded for credentials from a profile's role chain."""
     return tuple(dict.fromkeys(_plan_feature_ids(plan)))
 
 

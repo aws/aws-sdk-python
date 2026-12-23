@@ -6,7 +6,7 @@ from smithy_aws_core.identity import AWSCredentialsIdentity
 from smithy_aws_core.identity.chain import Standard, StandardProvider
 from smithy_core.interfaces.identity import Identity
 
-from .._assume_role import is_assume_role_profile, profile_feature_ids
+from .._assume_role import is_assume_role_profile
 from .._web_identity import (
     ENV_FEATURE_IDS,
     PROFILE_FEATURE_IDS,
@@ -24,7 +24,7 @@ class AsyncProfileAssumeRoleProvider:
     """Adds an STS AssumeRole resolver to the async credential chain."""
 
     feature_ids: tuple[AwsFeatureId, ...] = ()
-    """The features recorded for the resolver, set by ``setup`` from the profile."""
+    """The features recorded for the resolver, set by ``setup`` from the resolver."""
 
     @property
     def name(self) -> str:
@@ -47,15 +47,14 @@ class AsyncProfileAssumeRoleProvider:
         if profile_name is None or config_file is None:
             return
         if is_assume_role_profile(config_file, profile_name):
-            self.feature_ids = profile_feature_ids(config_file, profile_name)
-            setup.add_terminal_resolver(
-                AsyncProfileAssumeRoleCredentialsResolver(
-                    profile_name=profile_name,
-                    config_file=config_file,
-                    region_override=setup.region_override,
-                    http_client=setup.http_client,
-                )
+            resolver = AsyncProfileAssumeRoleCredentialsResolver(
+                profile_name=profile_name,
+                config_file=config_file,
+                region_override=setup.region_override,
+                http_client=setup.http_client,
             )
+            self.feature_ids = resolver.feature_ids
+            setup.add_terminal_resolver(resolver)
 
 
 class AsyncWebIdentityTokenEnvProvider:
