@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "a2672c4b62914627e24ea6b89b9ad2932d52bf1c39ab4159712f71c18fc1a840",
-    "pyproject.toml": "2a169e9e48cbb708cfc3a03b8b50088d601837ed2e279b2d62cf5c68f44b94be",
+    "pyproject.toml": "d5860da4b110b98f402ac7935802dbe68ba2b8127fcce4620a162b17aaa096ff",
     "src/aws_sdk_cloudformation/__init__.py": "ed23f047e5409e0ac10e68da148cd3668e3260c27226ebf61b0f0d78da0e1d8c",
     "src/aws_sdk_cloudformation/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_cloudformation/_private/endpoints.py": "276a633d5bd624fac70cd03904d2157011db6a6e4903511665a48d2aaf991c57",

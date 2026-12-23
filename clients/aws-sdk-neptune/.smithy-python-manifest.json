@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "53359eceb0ed851885e0f3cee4a368f5bcf0afa138486b499c10565c4b0a0597",
-    "pyproject.toml": "10f37b97fb49a52738e94815e6085aaee70456df0721791e37a11d2e0b268d36",
+    "pyproject.toml": "12c9473c64bae247fbe1a5d31f54f1234ecedb66f2d66f95509c7d42d8ab7b2d",
     "src/aws_sdk_neptune/__init__.py": "25b0316eb8a01adcce78e419e6be939725e9ffceff9bc7252434f79bb8093506",
     "src/aws_sdk_neptune/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_neptune/_private/endpoints.py": "88a251fa83b35193163251748cfdfd328af4a277c0a9f074efaebea8757026c7",

@@ -144,7 +144,7 @@ def _generate_python_client(service: Service) -> tuple[str, float]:
             "--output",
             str(output),
             "--package",
-            _module(service.slug),
+            _package(service.slug),
             "--package-version",
             _client_version(service.slug),
         ],
@@ -300,8 +300,12 @@ def _module(slug: str) -> str:
     return "aws_sdk_" + slug.replace("-", "_")
 
 
+def _package(slug: str) -> str:
+    return f"aws-sdk-{slug}"
+
+
 def _client_version(slug: str) -> str:
-    pyproject = CLIENTS / f"aws-sdk-{slug}" / "pyproject.toml"
+    pyproject = CLIENTS / _package(slug) / "pyproject.toml"
     if pyproject.exists():
         return _read_version(pyproject)
     # As in the release build: clients share major.minor, so a new one starts at .0.
@@ -344,7 +348,7 @@ def _build(services: list[Service], gradle_args: list[str]) -> None:
 
 
 def _install_client(slug: str, projection: Path | None = None) -> None:
-    name = f"aws-sdk-{slug}"
+    name = _package(slug)
     projection = projection or (
         CODEGEN_DIR
         / "build"

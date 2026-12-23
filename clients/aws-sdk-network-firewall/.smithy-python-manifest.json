@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "664709abaf82357544a935694ce65a8be8907325532609bbf37ed23ef12b051e",
-    "pyproject.toml": "30bf9b2c388a9b195e2fe0ee5c7a7775b16f3dbdf8238c71685dde42ca972206",
+    "pyproject.toml": "30905b633800187bb5155bd4d0eb244f2e6b98fa9e0356963b06c097a2572e83",
     "src/aws_sdk_network_firewall/__init__.py": "1dc9feaec5f20642136ea8cdf3787e438b2835f96782e6cffae1e0174ba019e5",
     "src/aws_sdk_network_firewall/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_network_firewall/_private/endpoints.py": "77406355727867f13a0757a866267c3084d736bfd7348a48675eb428e653c6c9",

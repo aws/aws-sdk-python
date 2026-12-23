@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "75b62e59c08094ede93363df8d288e6645152c352c1cf90bda86820f96e9a44b",
-    "pyproject.toml": "25b5dd6e2f5d888e0249b5085a175e90a041ad2b8ee95afda16e3852c1c94aa2",
+    "pyproject.toml": "e01535d0a0258afe223e268b415500cf699dcd530bab6d2d1e43063a4eaa9585",
     "src/aws_sdk_bedrock_agent/__init__.py": "5a5b92bdeb31a60844d785c2fb00bf22798db46b404222c6dc716e5cb233d1d7",
     "src/aws_sdk_bedrock_agent/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_bedrock_agent/_private/endpoints.py": "b27ec7728ca9eb3f52c4bb3bc86b8fa6c837fcaf318a93cd39afff06d7d4af66",

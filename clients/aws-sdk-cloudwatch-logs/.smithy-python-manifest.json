@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "3619dec733b9fadb3d462b28aa14797c65829e4c7b467ad46c30d14375ef287f",
-    "pyproject.toml": "813801c2f995a9b246dca2b33b67ecacb2b77f2f529f80aa20a2d595384022d5",
+    "pyproject.toml": "b6f2d726dcc03264d0c3790ca0c75a175845374897ebc06c435d1a441aefa7a7",
     "src/aws_sdk_cloudwatch_logs/__init__.py": "afb567a7243388f121cc9827d0feb30a2831eef35ea472e625c91ae68811a49e",
     "src/aws_sdk_cloudwatch_logs/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_cloudwatch_logs/_private/endpoints.py": "95d44e15121cd971e3646ec4f266609b383454795126b708a0a017713a010130",

@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "bdafdb1e3ac152839bfea1c20d64fe346cfd6acf72f51d1ef74596e16cad1b66",
-    "pyproject.toml": "9854bc7f8d259524090d7353f427cfb7752e08f0f85ef6cd30faa18ef4017e1c",
+    "pyproject.toml": "b40d4259f4c1205f718210c37bd535173402cc833c28336ea4c973395befb7ce",
     "src/aws_sdk_scheduler/__init__.py": "537d8f541adcd3c10c18b9a24b60af7f8d83364d27a980108c827e68672596d7",
     "src/aws_sdk_scheduler/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_scheduler/_private/endpoints.py": "082be1915b06ab34ff33aaf6efdbc0d1bfe9b77e4138069452860a2b46cfadb0",

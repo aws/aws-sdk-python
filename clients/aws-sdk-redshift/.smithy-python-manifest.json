@@ -3,7 +3,7 @@
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
     "README.md": "5d3c871b191f79aab73314d51bb285fdd1fc13f5ff09ecdfc9fe76ea5c955cc9",
-    "pyproject.toml": "20d021348d544abe563db31116a8f55d20183a33ece4b8d2d1567e7bcbfb6c1e",
+    "pyproject.toml": "1cb4f75003184b6a43d032b369c6e4007a99f707a41fbff52317be44d32be795",
     "src/aws_sdk_redshift/__init__.py": "7cefe3560b012f38d88880da459c5609ae7021900ba25ea778aa641e4bde8f0e",
     "src/aws_sdk_redshift/_private/__init__.py": "0f1b09ab8d9ad0a7d0bfdcf32eba93d09569a17ad1f880c86051ae25ee20d467",
     "src/aws_sdk_redshift/_private/endpoints.py": "ee5d652d06a5068848f8f5ab8bdad23ee6ed927b60c7c1268a6ae544ce58f42e",
